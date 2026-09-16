@@ -83,6 +83,22 @@ judged *before* the key is derived so a forbidden path is refused without any
 plaintext ever having existed, and the write goes through a staging file and one
 `os.replace` so an interrupted attempt leaves the destination as it was.  The key
 is dropped on every exit, including the failing ones.
+
+T08.4 records the *claim* rather than the act: not "the release was published" but
+"*this reviewer* approved *this version*, under *these rules*, against *this safety
+report*, over *these bytes*".  The four things are four kinds of thing, so
+`signature.py` groups its field table by kind and pairs each of the four clauses
+with the kind that answers for it - which is what makes "all four were recorded"
+checkable instead of a claim about a paragraph.  Three of the four are claims about
+other documents and are re-derived rather than copied: the rule version is read out
+of this package's own catalogue, the safety report is refused in three
+distinguishable states (absent / contradicting the manifest / self-consistent and
+saying no), and the material root is recomputed from the bytes on disk rather than
+taken from the manifest it is checking.  The reviewer field is where this layer
+diverges from T08.3 on purpose: there the screen rewrites and the cleaned value is
+recorded, because an audit line narrates; here a signature asserts *who*, so the
+screen is a gate and a reviewer the screen touches is refused rather than
+laundered, and the reviewer is an identifier rather than a name.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -113,6 +129,15 @@ from . import recovery  # noqa: F401
 # into the product surface would let any caller that had only ever asked for a
 # scan mint audit lines.  The audit trail is reached through the module.
 from . import audit  # noqa: F401
+# T08.4.  Same discipline, and one more reason on top: this layer's subject is a
+# *release*, so re-exporting `record`/`seal` would hand the ability to sign a
+# published version to every caller that had only asked for a scan.  It is reached
+# through the module, by the acceptance and by whatever the workbench grows when
+# signing gets a screen.  Note what is deliberately *not* imported: this package
+# does not depend on `publish`, even though its subject is a release - the two
+# boards are independent, and `signature` takes the manifest and the report as
+# data rather than reaching for the modules that produce them.
+from . import signature  # noqa: F401
 from .vault import (CIPHER_VERSION, KDF_VERSION, MAPPING_SECTION, PUBLISH_ROOT_NAME,  # noqa: F401
                     VAULT_VERSION, VaultError, VaultLogFilter, CaseVault, SecretRedactor,
                     assert_mapping_target, contract as vault_contract, envelope_receipt,
@@ -168,6 +193,31 @@ if {name for name, _ in audit.ENTRY_FIELDS} != set(audit.entry(
     raise RuntimeError('SENSITIVE_AUDIT_FIELD_TABLE_INVALID')
 if {kind for _, kind in audit.ENTRY_FIELDS} != set(audit.FIELD_KINDS):
     raise RuntimeError('SENSITIVE_AUDIT_FIELD_KIND_INVALID')
+
+# T08.4.  Three equalities the signature layer's first clause rests on, asserted
+# here for the same reason as the three above.  The field table has to name exactly
+# the fields a record carries, or "records the reviewer, the rules, the report and
+# the materials" would be a claim about a list that had drifted from the documents
+# actually written; every field has to declare one of the seven kinds; and each of
+# the four clauses has to be answered by at least one field of its own kind, which
+# is the only check that can catch a clause being dropped while the table still
+# looks full.  The third is written against the *kind* and not the field name, so
+# renaming an answer does not silently retire a clause.
+if set(signature.RECORD_KEYS) | {'recordDigest'} != set(
+        signature._document({name: None for name in signature.RECORD_KEYS})):
+    raise RuntimeError('SENSITIVE_SIGNATURE_FIELD_TABLE_INVALID')
+if {kind for _, kind in signature.RECORD_FIELDS} != set(signature.FIELD_KINDS):
+    raise RuntimeError('SENSITIVE_SIGNATURE_FIELD_KIND_INVALID')
+# Each of the four clauses has to be answered by at least one field of its own
+# kind.  Written against the *kind* and not against a field name, so that renaming
+# the field that answers a clause cannot silently retire the clause; and phrased
+# as a loop over the pairs rather than as a set comparison, so dropping a pair is
+# caught too.
+for _step, _kind in signature.STEP_KINDS:
+    if not any(kind == _kind for _, kind in signature.RECORD_FIELDS):
+        raise RuntimeError('SENSITIVE_SIGNATURE_CLAUSE_UNANSWERED')
+if tuple(signature._scrubbable_fields()) != tuple(f for f, _ in signature.SCREEN_POLICY):
+    raise RuntimeError('SENSITIVE_SIGNATURE_SCREEN_POLICY_INVALID')
 
 
 def rule_variants():

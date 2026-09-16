@@ -1578,3 +1578,366 @@ export const sensitiveAuditContract: SensitiveAuditContract = {
   vaultCodes: Object.keys(sensitiveVaultMessages) as SensitiveVaultCode[],
 };
 
+// ---------------------------------------------------------------------------
+// T08.4 - the lawyer's signature over a published version
+// ---------------------------------------------------------------------------
+//
+// T08.3 records the *acts*; this records the **claim**: not "the release was
+// published" but "*this reviewer* approved *this version*, under *these rules*,
+// against *this safety report*, over *these bytes*".  The four things are four
+// kinds of thing, which is why the field table below is grouped by kind and why
+// each of the four clauses is paired with the kind that answers for it - a flat
+// list of thirteen names could not answer "where is the safety report answered".
+//
+// Three of the four are claims about other documents and the engine re-derives
+// each instead of copying it: the rule version is read out of the catalogue, the
+// safety report is refused in three distinguishable states (absent /
+// contradicting the manifest / self-consistent and saying no), and the material
+// root is recomputed from the bytes on disk rather than taken from the manifest
+// it is checking.  A fifth refusal exists for the fourth clause: a release is
+// signed **once**, so a second record for a version that already has one is not
+// another signature but an amendment.
+//
+// The reviewer is where this layer diverges from T08.3 on purpose, and the
+// screen policy table is where that divergence is written down.  There the screen
+// rewrites and the cleaned value is recorded, because an audit line narrates and
+// a scrubbed narration is still true.  A signature asserts *who*, so the screen is
+// a gate for the reviewer: a value it touches is refused rather than laundered,
+// and the reviewer is an identifier rather than a name (`张三` fails the shape and
+// is refused, which is the point; `13800138000` passes the shape and is caught by
+// the screen).
+export const SENSITIVE_SIGN_VERSION = 'sensitive-signature-v1';
+export const SENSITIVE_SIGN_RECORD_VERSION = 'release-signature-v1';
+export const SENSITIVE_SIGN_SECTION = '04_审计与恢复';
+export const SENSITIVE_SIGN_NAME = 'release-signatures.jsonl';
+export const SENSITIVE_SIGN_MANIFEST_NAME = 'manifest.json';
+export const SENSITIVE_SIGN_TEMP_SUFFIX = '.writing';
+export const SENSITIVE_SIGN_STEPS = ['reviewer-recorded', 'rules-version-recorded',
+  'report-attested', 'materials-rehashed'] as const;
+export const SENSITIVE_SIGN_FIELD_KINDS = ['release', 'signer', 'rules', 'report',
+  'materials', 'identifier', 'outcome'] as const;
+export const SENSITIVE_SIGN_FIELD_RULES = ['no-document-text', 'no-key-material',
+  'no-restored-value', 'no-absolute-path', 'closed-set'] as const;
+export const SENSITIVE_SIGN_SCREEN_POLICIES = ['refuse', 'rewrite'] as const;
+// The two shapes, as source text rather than as `RegExp` objects, so the pin and
+// the engine's own `re.compile(...).pattern` are the same string.  Both fields have
+// the *same* alphabet, which is deliberate and is the reason the policy table is
+// the interesting part of this layer: the reviewer and the correlation handle are
+// shape-identical, and the only thing that separates them is what happens when the
+// screen finds something.
+export const SENSITIVE_SIGN_REVIEWER_PATTERN = '^[A-Za-z0-9._-]{1,64}$';
+export const SENSITIVE_SIGN_CORRELATION_PATTERN = '^[A-Za-z0-9._-]{1,64}$';
+
+export type SensitiveSignStep = typeof SENSITIVE_SIGN_STEPS[number];
+export type SensitiveSignFieldKind = typeof SENSITIVE_SIGN_FIELD_KINDS[number];
+export type SensitiveSignScreenPolicy = typeof SENSITIVE_SIGN_SCREEN_POLICIES[number];
+
+// The closed field list, with the kind of each field.  Written as pairs rather
+// than as two lists so that a field cannot be added to one without the other,
+// which is the drift the engine's import-time assertion also refuses.
+export const SENSITIVE_SIGN_FIELDS = [
+  { name: 'recordVersion', kind: 'outcome' }, { name: 'releaseId', kind: 'release' },
+  { name: 'manifestDigest', kind: 'release' }, { name: 'reviewer', kind: 'signer' },
+  { name: 'ruleSetVersion', kind: 'rules' }, { name: 'policyVersion', kind: 'rules' },
+  { name: 'reportDigest', kind: 'report' }, { name: 'reportDocumentCount', kind: 'report' },
+  { name: 'reportRefusedCount', kind: 'report' },
+  { name: 'materialCount', kind: 'materials' }, { name: 'materialRoot', kind: 'materials' },
+  { name: 'signedAt', kind: 'outcome' }, { name: 'correlationId', kind: 'identifier' },
+] as const satisfies readonly { name: string; kind: SensitiveSignFieldKind }[];
+
+// The four clauses of the task, in the order the task states them, paired with
+// the kind of field that answers for each.  This is the one table that makes
+// "all four were recorded" checkable, and it travels in the pin because a reader
+// has to be able to check it without a round trip through the implementation.
+export const SENSITIVE_SIGN_STEP_KINDS = [
+  { step: 'reviewer-recorded', kind: 'signer' },
+  { step: 'rules-version-recorded', kind: 'rules' },
+  { step: 'report-attested', kind: 'report' },
+  { step: 'materials-rehashed', kind: 'materials' },
+] as const satisfies readonly { step: SensitiveSignStep; kind: SensitiveSignFieldKind }[];
+
+// The two fields the screen touches, and what happens when it finds something.
+// Splitting the two policies is what keeps "the screen ran" from being the whole
+// story: the same screen, applied to the same input, launders one field and
+// refuses the other, and only the second behaviour can support a claim about who.
+export const SENSITIVE_SIGN_SCRUBBED_FIELDS = ['reviewer', 'correlationId'] as const;
+export const SENSITIVE_SIGN_SCREEN_POLICY = [
+  { field: 'reviewer', policy: 'refuse' },
+  { field: 'correlationId', policy: 'rewrite' },
+] as const satisfies readonly { field: typeof SENSITIVE_SIGN_SCRUBBED_FIELDS[number];
+  policy: SensitiveSignScreenPolicy }[];
+
+// The vocabularies of the documents this layer reads.  Pinned rather than assumed
+// so that a manifest or a report which grew a key this layer would ignore is a
+// refusal rather than a silently narrower reading - the failure mode being a
+// signature that looks complete because the part it did not read was invisible.
+export const SENSITIVE_SIGN_MANIFEST_KEYS = ['schemaVersion', 'releaseVersion', 'releaseId',
+  'entries', 'counts', 'contentDigest', 'provenance'] as const;
+export const SENSITIVE_SIGN_PROVENANCE_KEYS = ['sourcePlanDigest', 'indexDigest',
+  'reportDigest'] as const;
+export const SENSITIVE_SIGN_MATERIAL_KEYS = ['path', 'byteSize', 'digest'] as const;
+export const SENSITIVE_SIGN_REPORT_KEYS = ['schemaVersion', 'publishVersion', 'releaseId',
+  'documents', 'findings', 'byKind', 'byFamily', 'stats', 'reportDigest'] as const;
+export const SENSITIVE_SIGN_REPORT_STATS_KEYS = ['documentCount', 'converged',
+  'refusedReferenceCount'] as const;
+
+export const SENSITIVE_SIGN_CODES = [
+  'SENSITIVE_SIGN_INPUT_INVALID', 'SENSITIVE_SIGN_FIELD_UNKNOWN',
+  'SENSITIVE_SIGN_REVIEWER_INVALID', 'SENSITIVE_SIGN_CORRELATION_INVALID',
+  'SENSITIVE_SIGN_TIME_INVALID', 'SENSITIVE_SIGN_MANIFEST_INVALID',
+  'SENSITIVE_SIGN_REPORT_ABSENT', 'SENSITIVE_SIGN_REPORT_DRIFT',
+  'SENSITIVE_SIGN_REPORT_BLOCKED', 'SENSITIVE_SIGN_MATERIAL_MISSING',
+  'SENSITIVE_SIGN_MATERIAL_MISMATCH', 'SENSITIVE_SIGN_ALREADY_SIGNED',
+  'SENSITIVE_SIGN_LEDGER_INVALID', 'SENSITIVE_SIGN_TARGET_FORBIDDEN',
+  'SENSITIVE_SIGN_WRITE_FAILED',
+] as const;
+export type SensitiveSignCode = typeof SENSITIVE_SIGN_CODES[number];
+
+export const sensitiveSignMessages: Readonly<Record<SensitiveSignCode, string>> =
+  Object.freeze({
+    SENSITIVE_SIGN_INPUT_INVALID: '签署请求无效，未记录。',
+    SENSITIVE_SIGN_FIELD_UNKNOWN: '签署记录带有本层不认识的字段，拒绝记录。',
+    SENSITIVE_SIGN_REVIEWER_INVALID: '复核人必须是标识（不是姓名），且不得包含被屏蔽的内容或超出长度上限；拒绝记录。',
+    SENSITIVE_SIGN_CORRELATION_INVALID: '关联编号含不允许的字符或超出长度上限，拒绝记录。',
+    SENSITIVE_SIGN_TIME_INVALID: '签署时间不是约定格式（UTC ISO-8601），拒绝记录。',
+    SENSITIVE_SIGN_MANIFEST_INVALID: '版本清单的形状不是本层认识的那一份，拒绝签署。',
+    SENSITIVE_SIGN_REPORT_ABSENT: '没有安全报告，无法签署。',
+    SENSITIVE_SIGN_REPORT_DRIFT: '安全报告与清单互相矛盾（报告自身摘要、所属版本或清单绑定不一致），拒绝签署。',
+    SENSITIVE_SIGN_REPORT_BLOCKED: '安全报告本身自洽，但列出了阻断项（未收敛或存在被拒引用），拒绝签署。',
+    SENSITIVE_SIGN_MATERIAL_MISSING: '清单声明的材料在版本目录里找不到，或路径不落在版本目录内，拒绝签署。',
+    SENSITIVE_SIGN_MATERIAL_MISMATCH: '材料的字节数或摘要与清单声明不一致，拒绝签署。',
+    SENSITIVE_SIGN_ALREADY_SIGNED: '该发布版本已经有一份签署记录，本层不接受第二次签署。',
+    SENSITIVE_SIGN_LEDGER_INVALID: '签署台账存在但读不出来，无法证明该版本尚未签署，拒绝写入。',
+    SENSITIVE_SIGN_TARGET_FORBIDDEN: '签署台账只能写入内部区「审计与恢复」，且文件名必须固定。',
+    SENSITIVE_SIGN_WRITE_FAILED: '写入签署台账失败，未留下半行内容。',
+  });
+
+export const sensitiveSignCodeSchema = z.enum(SENSITIVE_SIGN_CODES);
+export const sensitiveSignStepSchema = z.enum(SENSITIVE_SIGN_STEPS);
+export const sensitiveSignFieldKindSchema = z.enum(SENSITIVE_SIGN_FIELD_KINDS);
+export const sensitiveSignScreenPolicySchema = z.enum(SENSITIVE_SIGN_SCREEN_POLICIES);
+
+export type SensitiveSignTarget = { ok: true; section: typeof SENSITIVE_SIGN_SECTION }
+  | { ok: false; code: SensitiveSignCode };
+
+// Mirrors `signature.classify_target`, which delegates the *ordering* to the
+// vault's classifier - the publish area is refused before the section is looked
+// for - and checks the file name itself.  Both halves are reproduced here because
+// the destination question has to be answerable without a round trip, and an
+// answer table over paths is a measurement only if both sides can be asked.  Both
+// of the vault's refusals map onto this layer's single code: a caller of this
+// layer has one question, and two answers to it would be two places to drift.
+export function classifySignatureTarget(path: string,
+  publishRoot = SENSITIVE_PUBLISH_ROOT_NAME, section = SENSITIVE_SIGN_SECTION,
+  fileName = SENSITIVE_SIGN_NAME): SensitiveSignTarget {
+  const parts = String(path).split(/[\\/]+/).filter((part) => part.length > 0);
+  if (parts.length === 0 || parts.some((part) => part === '.' || part === '..'))
+    return { ok: false, code: 'SENSITIVE_SIGN_TARGET_FORBIDDEN' };
+  if (parts.some((part) => part.toLowerCase() === publishRoot.toLowerCase()))
+    return { ok: false, code: 'SENSITIVE_SIGN_TARGET_FORBIDDEN' };
+  const at = parts.indexOf(section);
+  if (at < 0 || at === parts.length - 1)
+    return { ok: false, code: 'SENSITIVE_SIGN_TARGET_FORBIDDEN' };
+  if (parts[parts.length - 1] !== fileName)
+    return { ok: false, code: 'SENSITIVE_SIGN_TARGET_FORBIDDEN' };
+  return { ok: true, section: SENSITIVE_SIGN_SECTION };
+}
+
+export type SensitiveSignReviewer = { ok: true; reviewer: string }
+  | { ok: false; code: SensitiveSignCode };
+
+// Mirrors `signature.classify_reviewer`.  Exposed because whether a candidate
+// reviewer is acceptable is a judgement a form has to make as the lawyer types,
+// and a twin that disagreed with the engine would ship a field that accepts what
+// the engine refuses.  Shape first, then the screen, in that order and for the
+// same reasons as the engine: the shape is what makes this an identifier rather
+// than a name, and the screen is what catches an identifier-shaped telephone
+// number.  The screen here is `scrubAuditText`, whose structural half is already
+// the vault-free half the renderer can run - the secret vocabulary never reaches
+// the renderer, which is why the engine's own screen remains the authority.
+export function classifySignatureReviewer(value: string): SensitiveSignReviewer {
+  if (typeof value !== 'string'
+    || !new RegExp(SENSITIVE_SIGN_REVIEWER_PATTERN).test(value))
+    return { ok: false, code: 'SENSITIVE_SIGN_REVIEWER_INVALID' };
+  return scrubAuditText(value).count > 0
+    ? { ok: false, code: 'SENSITIVE_SIGN_REVIEWER_INVALID' }
+    : { ok: true, reviewer: value };
+}
+
+export const sensitiveSignatureContractSchema = z.strictObject({ schemaVersion: z.literal(1),
+  signVersion: z.literal(SENSITIVE_SIGN_VERSION),
+  recordVersion: z.literal(SENSITIVE_SIGN_RECORD_VERSION),
+  signatureSection: z.literal(SENSITIVE_SIGN_SECTION),
+  signatureName: z.literal(SENSITIVE_SIGN_NAME),
+  signatureTempSuffix: z.literal(SENSITIVE_SIGN_TEMP_SUFFIX),
+  manifestName: z.literal(SENSITIVE_SIGN_MANIFEST_NAME),
+  steps: z.array(sensitiveSignStepSchema).min(1),
+  stepKinds: z.array(z.strictObject({ step: sensitiveSignStepSchema,
+    kind: sensitiveSignFieldKindSchema })).min(1),
+  fieldRules: z.array(z.enum(SENSITIVE_SIGN_FIELD_RULES)).min(1),
+  fields: z.array(z.strictObject({ name: z.string().min(1),
+    kind: sensitiveSignFieldKindSchema })).min(1),
+  fieldKinds: z.array(sensitiveSignFieldKindSchema).min(1),
+  scrubbedFields: z.array(z.enum(SENSITIVE_SIGN_SCRUBBED_FIELDS)).min(1),
+  screenPolicy: z.array(z.strictObject({ field: z.enum(SENSITIVE_SIGN_SCRUBBED_FIELDS),
+    policy: sensitiveSignScreenPolicySchema })).min(1),
+  // The two shapes travel as their source text, and the schema closes over them
+  // for the same reason it closes over the field table: a pin that kept a
+  // `reviewer` field but lost the pattern that makes it an identifier would still
+  // have the shape of a complete document while accepting a personal name.
+  reviewerPattern: z.literal(SENSITIVE_SIGN_REVIEWER_PATTERN),
+  correlationPattern: z.literal(SENSITIVE_SIGN_CORRELATION_PATTERN),
+  manifestKeys: z.array(z.enum(SENSITIVE_SIGN_MANIFEST_KEYS)).min(1),
+  provenanceKeys: z.array(z.enum(SENSITIVE_SIGN_PROVENANCE_KEYS)).min(1),
+  materialKeys: z.array(z.enum(SENSITIVE_SIGN_MATERIAL_KEYS)).min(1),
+  reportKeys: z.array(z.enum(SENSITIVE_SIGN_REPORT_KEYS)).min(1),
+  reportStatsKeys: z.array(z.enum(SENSITIVE_SIGN_REPORT_STATS_KEYS)).min(1),
+  limits: z.strictObject({ reviewerChars: z.number().int().positive(),
+    correlationChars: z.number().int().positive(),
+    materials: z.number().int().positive(),
+    materialBytes: z.number().int().positive(),
+    digestChars: z.number().int().positive() }),
+  redaction: z.literal(SENSITIVE_AUDIT_REDACTION),
+  ruleSetVersion: z.literal(SENSITIVE_RULE_SET_VERSION),
+  policyVersion: z.literal(SENSITIVE_POLICY_VERSION),
+  codes: z.array(sensitiveSignCodeSchema).min(1),
+  auditCodes: z.array(sensitiveAuditCodeSchema).min(1),
+  vaultVersion: z.literal(SENSITIVE_VAULT_VERSION),
+  vaultCodes: z.array(sensitiveVaultCodeSchema).min(1) })
+  .superRefine((contract, ctx) => {
+    const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
+    const same = (left: readonly string[], right: readonly string[]) =>
+      [...left].sort().join() === [...right].sort().join();
+    if (!same(contract.codes, SENSITIVE_SIGN_CODES)) invalid('The pin omits a signature code');
+    if (!same(contract.steps, SENSITIVE_SIGN_STEPS)) invalid('The pin omits a step');
+    if (!same(contract.fieldKinds, SENSITIVE_SIGN_FIELD_KINDS))
+      invalid('The pin omits a field kind');
+    // The field table is the first clause, and the way it stops being a claim
+    // about a paragraph is by being compared with the language's own list.  A pin
+    // that quietly dropped `reviewer` would leave "records the reviewer" naming a
+    // smaller record than the engine writes.
+    if (!same(contract.fields.map((field) => field.name),
+      SENSITIVE_SIGN_FIELDS.map((field) => field.name)))
+      invalid('The pin omits a signature field');
+    if (new Set(contract.fields.map((field) => field.kind)).size
+      !== SENSITIVE_SIGN_FIELD_KINDS.length)
+      invalid('A field kind is unrepresented in the pin');
+    // The clause table is the task itself.  Comparing it clause-by-clause rather
+    // than as two lists is what catches a clause whose *kind* was swapped - a
+    // report answered by a release field would still be four rows with four
+    // distinct kinds, and the contradiction would be invisible.
+    if (contract.stepKinds.length !== SENSITIVE_SIGN_STEP_KINDS.length)
+      invalid('The pin omits a clause');
+    for (const pair of SENSITIVE_SIGN_STEP_KINDS) {
+      const carried = contract.stepKinds.find((entry) => entry.step === pair.step);
+      if (!carried || carried.kind !== pair.kind)
+        invalid(`The pin answers ${pair.step} with the wrong kind of field`);
+    }
+    // Every clause has to be answered by at least one field of its own kind, so a
+    // clause cannot be retired by keeping the pair and deleting its field.
+    for (const pair of SENSITIVE_SIGN_STEP_KINDS)
+      if (!contract.fields.some((field) => field.kind === pair.kind))
+        invalid(`No field answers ${pair.step}`);
+    // The four kinds the task names are present, and named rather than counted:
+    // a table with four kinds could have four the task never asked for.
+    for (const kind of ['signer', 'rules', 'report', 'materials'] as const)
+      if (!contract.fieldKinds.includes(kind)) invalid(`The pin omits the ${kind} kind`);
+    // The field rules and the screen's scope were declared in the schema's shape
+    // and, if not compared here, a pin could keep the shape and lose the content -
+    // which is the difference between a shape that is pinned and one that only
+    // looks pinned.
+    if (!same(contract.fieldRules, SENSITIVE_SIGN_FIELD_RULES))
+      invalid('The pin omits a field rule');
+    if (!same(contract.scrubbedFields, SENSITIVE_SIGN_SCRUBBED_FIELDS))
+      invalid('The pin omits a scrubbed field');
+    if (contract.screenPolicy.length !== SENSITIVE_SIGN_SCREEN_POLICY.length)
+      invalid('The pin omits a screen policy');
+    for (const entry of SENSITIVE_SIGN_SCREEN_POLICY) {
+      const carried = contract.screenPolicy.find((item) => item.field === entry.field);
+      if (!carried || carried.policy !== entry.policy)
+        invalid(`The pin gives ${entry.field} the wrong screen policy`);
+    }
+    if (!same(contract.manifestKeys, SENSITIVE_SIGN_MANIFEST_KEYS))
+      invalid('The pin omits a manifest key');
+    if (!same(contract.provenanceKeys, SENSITIVE_SIGN_PROVENANCE_KEYS))
+      invalid('The pin omits a provenance key');
+    if (!same(contract.materialKeys, SENSITIVE_SIGN_MATERIAL_KEYS))
+      invalid('The pin omits a material key');
+    if (!same(contract.reportKeys, SENSITIVE_SIGN_REPORT_KEYS))
+      invalid('The pin omits a report key');
+    if (!same(contract.reportStatsKeys, SENSITIVE_SIGN_REPORT_STATS_KEYS))
+      invalid('The pin omits a report statistic');
+    // The three states of the report clause are the second-hardest thing to get
+    // right here, and a pin that kept only two of them would still look complete:
+    // ABSENT and DRIFT are the obvious pair, and BLOCKED is the one that carries
+    // the F07 acceptance.
+    for (const code of ['SENSITIVE_SIGN_REPORT_ABSENT', 'SENSITIVE_SIGN_REPORT_DRIFT',
+      'SENSITIVE_SIGN_REPORT_BLOCKED'] as const)
+      if (!contract.codes.includes(code)) invalid(`The report clause lost ${code}`);
+    // The reviewer's gate is the whole of the first clause's divergence from
+    // T08.3, so its policy is named rather than left to the table.
+    if (!contract.screenPolicy.some((entry) => entry.field === 'reviewer'
+      && entry.policy === 'refuse'))
+      invalid('The reviewer is no longer gated');
+    // A shape that is declared but never exercised is the difference between a
+    // pinned shape and one that only looks pinned, so the two patterns are tested
+    // against the boundary they exist to draw.  The reviewer's has to refuse a
+    // personal name and a space while accepting an identifier - the first is what
+    // makes this field an identifier rather than a name, and the second is the
+    // spelling a workbench will really produce.
+    if (new RegExp(contract.reviewerPattern).test('张三'))
+      invalid('The reviewer pattern accepts a personal name');
+    if (!new RegExp(contract.reviewerPattern).test('lawyer-001'))
+      invalid('The reviewer pattern rejects an identifier');
+    if (new RegExp(contract.reviewerPattern).test('lawyer 001'))
+      invalid('The reviewer pattern accepts a space');
+    // The handle's pattern is the audit layer's own, referenced rather than
+    // restated, because a handle that passed here but failed in the audit log
+    // would break the correlation the two records exist for.
+    if (contract.correlationPattern !== contract.reviewerPattern)
+      invalid('The signature handle is judged by a different shape than the audit log');
+    // The one thing that must never be true of the destination, and the same
+    // refusal the vault's classifier makes first.
+    if ((contract.signatureSection as string) === SENSITIVE_PUBLISH_ROOT_NAME)
+      invalid('The signature section is the publish area');
+    if (SENSITIVE_SIGN_CODES.some((code) => sensitiveSignMessages[code].length === 0))
+      invalid('A signature code has no sentence');
+    if (!same(contract.auditCodes, SENSITIVE_AUDIT_CODES))
+      invalid('The pin omits an audit code');
+    if (!same(contract.vaultCodes, sensitiveVaultCodeSchema.options))
+      invalid('The pin omits a vault code');
+  });
+export type SensitiveSignatureContract = z.infer<typeof sensitiveSignatureContractSchema>;
+
+// Mirrors `signature.contract()`; `contracts/sensitive/release-signature-v1.json` is
+// the pin that fails a test the moment either side moves alone.
+export const sensitiveSignatureContract: SensitiveSignatureContract = {
+  schemaVersion: 1, signVersion: SENSITIVE_SIGN_VERSION,
+  recordVersion: SENSITIVE_SIGN_RECORD_VERSION,
+  signatureSection: SENSITIVE_SIGN_SECTION, signatureName: SENSITIVE_SIGN_NAME,
+  signatureTempSuffix: SENSITIVE_SIGN_TEMP_SUFFIX,
+  manifestName: SENSITIVE_SIGN_MANIFEST_NAME,
+  steps: [...SENSITIVE_SIGN_STEPS],
+  stepKinds: SENSITIVE_SIGN_STEP_KINDS.map((pair) => ({ step: pair.step, kind: pair.kind })),
+  fieldRules: [...SENSITIVE_SIGN_FIELD_RULES],
+  fields: SENSITIVE_SIGN_FIELDS.map((field) => ({ name: field.name, kind: field.kind })),
+  fieldKinds: [...SENSITIVE_SIGN_FIELD_KINDS],
+  scrubbedFields: [...SENSITIVE_SIGN_SCRUBBED_FIELDS],
+  screenPolicy: SENSITIVE_SIGN_SCREEN_POLICY.map((entry) => ({ field: entry.field,
+    policy: entry.policy })),
+  reviewerPattern: SENSITIVE_SIGN_REVIEWER_PATTERN,
+  correlationPattern: SENSITIVE_SIGN_CORRELATION_PATTERN,
+  manifestKeys: [...SENSITIVE_SIGN_MANIFEST_KEYS],
+  provenanceKeys: [...SENSITIVE_SIGN_PROVENANCE_KEYS],
+  materialKeys: [...SENSITIVE_SIGN_MATERIAL_KEYS],
+  reportKeys: [...SENSITIVE_SIGN_REPORT_KEYS],
+  reportStatsKeys: [...SENSITIVE_SIGN_REPORT_STATS_KEYS],
+  limits: { reviewerChars: 64, correlationChars: 64, materials: 4096,
+    materialBytes: 1_048_576, digestChars: 64 },
+  redaction: SENSITIVE_AUDIT_REDACTION,
+  ruleSetVersion: SENSITIVE_RULE_SET_VERSION, policyVersion: SENSITIVE_POLICY_VERSION,
+  codes: [...SENSITIVE_SIGN_CODES], auditCodes: [...SENSITIVE_AUDIT_CODES],
+  vaultVersion: SENSITIVE_VAULT_VERSION,
+  vaultCodes: Object.keys(sensitiveVaultMessages) as SensitiveVaultCode[],
+};
+

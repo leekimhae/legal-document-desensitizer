@@ -76,6 +76,7 @@ it used so the caller can search for them; an artefact must never keep them.
 """
 import argparse
 import hashlib
+import inspect
 import json
 import logging
 import re
@@ -86,7 +87,7 @@ import sys
 REPO = Path(__file__).absolute().parents[2]
 sys.path.insert(0, str(REPO / 'python-core'))
 from desensitizer_core import sensitive  # noqa: E402
-from desensitizer_core.sensitive import audit, recovery, resolution, vault, verify  # noqa: E402
+from desensitizer_core.sensitive import audit, recovery, resolution, signature, vault, verify  # noqa: E402
 
 ALL = list(sensitive.IMPLEMENTED_IDS)
 CORPUS = REPO / 'python-core/tests/fixtures/sensitive-corpus-v3.json'
@@ -2168,6 +2169,570 @@ def _audit_write_failure(root, redactor):
     audit.append([entry], target)
 
 
+# ---------------------------------------------------------------------------
+# T08.4 - the lawyer's signature over a published version
+# ---------------------------------------------------------------------------
+SIGN_RELEASE_ID = '94c448ee-a165-42e9-a449-268ace3c0520'
+SIGN_OTHER_RELEASE_ID = '6f2b1d70-8c14-4a5f-9a3e-7c1d2b4e8f60'
+SIGN_DOCUMENT_ID = '11111111-1111-4111-8111-111111111111'
+
+
+def _sign_canonical(document):
+    return json.dumps(document, ensure_ascii=False, sort_keys=True,
+                      separators=(',', ':')).encode('utf-8')
+
+
+def _sign_files(root, files=None):
+    """Write a synthetic version directory and return the manifest entries for it."""
+    files = list(files) if files is not None else [
+        ('documents/%s.md' % SIGN_DOCUMENT_ID, '# 摘要\n已脱敏\n'),
+        ('AGENT.md', '# 说明\n'),
+        ('index.json', '{"schemaVersion":1}\n'),
+    ]
+    root.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for relative, text in files:
+        full = root / relative
+        full.parent.mkdir(parents=True, exist_ok=True)
+        data = text.encode('utf-8')
+        full.write_bytes(data)
+        entries.append({'path': relative, 'byteSize': len(data),
+                        'digest': hashlib.sha256(data).hexdigest()})
+    entries.sort(key=lambda entry: entry['path'].encode('utf-8'))
+    return entries
+
+
+def _sign_report(release_id, converged=True, refused=0, documents=1, extra=None):
+    """A safety report of the shape T07.1 produces, its own digest recomputed.
+
+    Recomputed rather than pasted, so that the cases which mutate the report are
+    mutating a *self-consistent* document.  A report whose digest was stale would
+    be caught by the drift rule and would never reach the blocked rule - which is
+    exactly the mistake that makes a three-state refusal look like a two-state one.
+    """
+    report = {'schemaVersion': 1, 'publishVersion': 'safe-markdown-v1',
+              'releaseId': release_id, 'documents': [], 'findings': [], 'byKind': [],
+              'byFamily': [], 'stats': {'sourceCharacterCount': 12, 'safeCharacterCount': 10,
+                                        'removedCharacterCount': 2, 'findingCount': 0,
+                                        'kindCount': 0, 'familyCount': 0, 'rounds': 1,
+                                        'converged': converged, 'keptReferenceCount': 0,
+                                        'refusedReferenceCount': refused,
+                                        'referenceCount': refused,
+                                        'documentCount': documents}}
+    if extra:
+        report.update(extra)
+    report['reportDigest'] = hashlib.sha256(_sign_canonical(
+        {key: value for key, value in report.items() if key != 'reportDigest'})).hexdigest()
+    return report
+
+
+def _sign_manifest(root, entries, report_digest, release_id=SIGN_RELEASE_ID, counts=None,
+                   extra=None):
+    """Write the manifest T07.4 would leave beside a version, and return it.
+
+    Written to disk as well as returned because `signature.record` reads the
+    manifest *file* for the digest it records: the pointer's `manifestDigest` is
+    the digest of the bytes on disk, so a fixture that only existed in memory
+    would make the recorded digest unverifiable.
+    """
+    manifest = {'schemaVersion': 1, 'releaseVersion': 'atomic-release-v1',
+                'releaseId': release_id, 'entries': entries,
+                'counts': counts if counts is not None
+                else {'entryCount': len(entries),
+                      'byteCount': sum(entry['byteSize'] for entry in entries)},
+                'contentDigest': signature.content_root(entries),
+                'provenance': {'sourcePlanDigest': None, 'indexDigest': None,
+                               'reportDigest': report_digest}}
+    if extra:
+        manifest.update(extra)
+    (root / signature.MANIFEST_NAME).write_bytes(_sign_canonical(manifest) + b'\n')
+    return manifest
+
+
+def _signature_target(root, name=signature.SIGNATURE_NAME, section=signature.SIGNATURE_SECTION,
+                      publish=False):
+    """A destination to try.  `publish` puts the *correct* section inside the publish
+    area on purpose.
+
+    The same vector T08.3's cases use, for the same reason: the dangerous path is
+    not the one that is obviously wrong - a ledger under some other section would
+    be refused by the section rule anyway - but the one that is right about
+    everything except whose folder it is in.  A signature names the reviewer, the
+    rules and the materials of a case, so leaving one inside the folder prepared
+    for someone outside the firm is the disclosure this rule exists to prevent.
+    """
+    base = root / ('publish-root' if publish else 'case')
+    directory = (base / vault.PUBLISH_ROOT_NAME / section) if publish else (base / section)
+    directory.mkdir(parents=True, exist_ok=True)
+    return directory / name
+
+
+def signature_stdin():
+    """The T08.4 signature battery, driven from stdin.
+
+    The request is ``{'op': 'contract'|'battery'|'targets', ...}``:
+
+    ``contract``  returns the layer's cross-language pin.
+    ``battery``   builds the battery here and returns, per case, **the expectation
+                  declared before the call and the observation made after it, side
+                  by side and uncompared**.  The comparison is the acceptance's to
+                  make - a battery that graded itself would be reporting its own
+                  arithmetic as a measurement of the engine.
+    ``targets``   judges a list of paths, for the agreement table with the
+                  TypeScript twin: where a durable record may land is the one
+                  judgement in this layer a renderer has to be able to make
+                  without a round trip, so both languages answering it the same
+                  way is a measurement rather than two paragraphs that look alike.
+
+    Every fixture is synthetic and built here rather than checked in, because the
+    interesting cases are states a caller should not be able to reach: a manifest
+    that binds a *blocked* report, a material whose bytes moved after the manifest
+    was written, a release that already has a signature.  None of it is real, and
+    none of it may reach an artefact.
+    """
+    request = json.loads(sys.stdin.read())
+    operation = request.get('op')
+    if operation == 'contract':
+        return {'contract': signature.contract()}
+    if operation == 'battery':
+        return _signature_battery(request)
+    if operation == 'reviewers':
+        rows = []
+        for value in request.get('values', []):
+            try:
+                cleaned = signature.classify_reviewer(value)
+                rows.append({'ok': True, 'reviewer': cleaned,
+                             'screenCount': audit.scrub(value).count})
+            except signature.SignatureError as error:
+                rows.append({'ok': False, 'code': error.code,
+                             'screenCount': audit.scrub(value).count})
+        return {'rows': rows, 'pattern': signature.REVIEWER_PATTERN.pattern,
+                'correlationPattern': audit.CORRELATION_PATTERN.pattern}
+    if operation == 'targets':
+        rows = []
+        for path in request.get('paths', []):
+            try:
+                section = signature.classify_target(path)
+                rows.append({'path': path, 'ok': True, 'section': section})
+            except signature.SignatureError as error:
+                rows.append({'path': path, 'ok': False, 'code': error.code})
+        return {'rows': rows}
+    raise SystemExit('unknown signature operation: %r' % (operation,))
+
+
+def _signature_battery(request):
+    """Run every declared case and return the declarations beside the readings.
+
+    The reading of interest differs per case, and that is the point: for a refusal
+    it is the code, for a record it is *the record that would be written* (because
+    "the four things were recorded" and "the reviewer's identifier reached the
+    record unmangled" are different claims), and for a forbidden destination it is
+    what the directory holds afterwards.
+    """
+    scratch = _fresh_tree(request.get('scratch') or REPO / '.runtime/tmp-signature-battery')
+    records, control = [], {}
+
+    def fixture(name, files=None, converged=True, refused=0, documents=1, counts=None,
+                manifest_extra=None, report_extra=None, release_id=SIGN_RELEASE_ID):
+        """A synthetic signed-version fixture: its directory, its manifest, its report."""
+        directory = scratch / name / 'release'
+        entries = _sign_files(directory, files)
+        report = _sign_report(release_id, converged, refused, documents, report_extra)
+        manifest = _sign_manifest(directory, entries, report['reportDigest'],
+                                 release_id=release_id, counts=counts, extra=manifest_extra)
+        return directory, manifest, report
+
+    def run(name, declared, body, watch=(), tree=None):
+        """Execute one case and collect the reading.
+
+        A declaration's key names the reading it is about: ``'refused'`` or
+        ``'residue'`` is read from the observation, and ``'record.reviewer'`` from
+        the record the layer returned.  The keys are resolved here so that the
+        acceptance receives, for every declared key, a value that exists - a dotted
+        key left unresolved would make ``undefined === undefined`` look like
+        agreement, which is the empty-`Buffer` trap in a new place.
+        """
+        def resolve(observation, key):
+            head, _, tail = key.partition('.')
+            if head not in observation:
+                raise SystemExit('declared key %r names no reading (%s)' % (key, name))
+            value = observation[head]
+            while tail:
+                head, _, tail = tail.partition('.')
+                if not isinstance(value, dict) or head not in value:
+                    return None
+                value = value[head]
+            return value
+
+        observation = {'refused': None, 'record': None, 'receipt': None}
+        if tree is not None:
+            observation['residue'] = []
+            observation['fileWritten'] = False
+        try:
+            produced = body()
+            document, receipt = (produced if isinstance(produced, tuple)
+                                 else (produced, None))
+            observation['record'] = document
+            # A case body may return a bare document.  Guarding here rather than
+            # calling unconditionally keeps a mutated engine reporting a *reading*
+            # instead of crashing the whole battery - a crash is not a measurement,
+            # and a failure set produced by the harness dying says nothing about
+            # which check caught what.
+            observation['receipt'] = None if receipt is None else receipt.as_receipt()
+        except signature.SignatureError as error:
+            observation['refused'] = error.code
+        except AssertionError as error:
+            observation['refused'] = 'ACCEPTED: %s' % (error,)
+        if tree is not None:
+            observation['residue'] = sorted(item.name for item in tree.iterdir())
+            observation['fileWritten'] = (tree / signature.SIGNATURE_NAME).is_file()
+        observation['declared'] = {key: resolve(observation, key) for key in declared}
+        case = {'caseId': name, 'declared': declared, 'observed': observation}
+        if watch:
+            case['watch'] = list(watch)
+        records.append(case)
+        return observation
+
+    # -- the honest case, and the four clauses answered in it
+    honest_directory, honest_manifest, honest_report = fixture('honest')
+    honest = run('honest',
+                 {'refused': None, 'record.reviewer': 'lawyer-001',
+                  'record.ruleSetVersion': 'sensitive-rules-v4',
+                  'record.policyVersion': 'sensitive-policy-v2',
+                  'record.releaseId': SIGN_RELEASE_ID,
+                  'record.reportRefusedCount': 0, 'record.reportDocumentCount': 1,
+                  'record.materialCount': 3, 'receipt.count': 0},
+                 lambda: signature.record(honest_manifest, honest_report, honest_directory,
+                                          'lawyer-001', '2026-09-16T12:00:00Z', 'run-7'))
+    control['honestRecordDigest'] = (honest['record'] or {}).get('recordDigest')
+    # The material root the record carries has to be the manifest's own content
+    # digest.  Declared as a *reading* rather than asserted inside the engine, so
+    # that "these two summaries of one tree agree" is measured on the honest case
+    # instead of inferred from the engine not raising.
+    control['materialRootMatchesManifest'] = (
+        (honest['record'] or {}).get('materialRoot') == honest_manifest['contentDigest'])
+    control['manifestDigestMatchesFile'] = (
+        (honest['record'] or {}).get('manifestDigest')
+        == hashlib.sha256(
+            (honest_directory / signature.MANIFEST_NAME).read_bytes()).hexdigest())
+    # The two quantities the record's own digests are compared *against*, so that
+    # the acceptance can say "the record's root equals the manifest's, and both
+    # were derived from the bytes" without one of the two halves being a literal
+    # written in the acceptance itself.
+    control['materialDigestFromManifest'] = honest_manifest['contentDigest']
+    control['materialEntryCount'] = len(honest_manifest['entries'])
+    control['reportDigestFromManifest'] = honest_manifest['provenance']['reportDigest']
+    control['limits'] = signature.contract()['limits']
+
+    # -- clause one: the reviewer is an identifier, screened and gated
+    for name, declared, reviewer in (
+            ('reviewer-name-refused', {'refused': 'SENSITIVE_SIGN_REVIEWER_INVALID'}, '张三'),
+            ('reviewer-phone-refused', {'refused': 'SENSITIVE_SIGN_REVIEWER_INVALID'},
+             '13800138000'),
+            ('reviewer-space-refused', {'refused': 'SENSITIVE_SIGN_REVIEWER_INVALID'},
+             'lawyer 001'),
+            ('reviewer-empty-refused', {'refused': 'SENSITIVE_SIGN_REVIEWER_INVALID'}, '   '),
+            ('reviewer-too-long-refused', {'refused': 'SENSITIVE_SIGN_REVIEWER_INVALID'},
+             'x' * (signature.MAX_REVIEWER_CHARS + 1))):
+        run(name, declared,
+            lambda reviewer=reviewer: signature.record(
+                honest_manifest, honest_report, honest_directory, reviewer,
+                '2026-09-16T12:00:00Z', 'run-7'))
+    # The pairing that makes "the reviewer is a gate" measurable rather than a
+    # word: the *same* screen, on the *same* input, launders the correlation handle
+    # and refuses the reviewer.  Without this case a layer that refused everything
+    # the screen touched would look identical to one with two policies.
+    run('correlation-rewritten-not-refused',
+        {'refused': None, 'record.correlationId': signature.audit.REDACTION},
+        lambda: signature.record(honest_manifest, honest_report, honest_directory,
+                                 'lawyer-001', '2026-09-16T12:00:00Z', '13800138000'))
+    run('reviewer-identifier-not-rewritten',
+        {'refused': None, 'record.reviewer': 'lawyer-001'},
+        lambda: signature.record(honest_manifest, honest_report, honest_directory,
+                                 'lawyer-001', '2026-09-16T12:00:00Z', 'run-7'))
+    for name, declared, kwargs in (
+            ('correlation-bad-char', {'refused': 'SENSITIVE_SIGN_CORRELATION_INVALID'},
+             {'correlation': 'run 1/2'}),
+            ('correlation-empty', {'refused': 'SENSITIVE_SIGN_CORRELATION_INVALID'},
+             {'correlation': '  '}),
+            ('time-malformed', {'refused': 'SENSITIVE_SIGN_TIME_INVALID'},
+             {'signed': '2026-09-16 12:00'})):
+        run(name, declared,
+            lambda kwargs=kwargs: signature.record(
+                honest_manifest, honest_report, honest_directory, 'lawyer-001',
+                kwargs.get('signed', '2026-09-16T12:00:00Z'),
+                kwargs.get('correlation', 'run-7')))
+    run('unknown-field-refused', {'refused': 'SENSITIVE_SIGN_FIELD_UNKNOWN'},
+        lambda: (signature.assert_known_fields(
+            {**(honest['record'] or {}), 'documentText': '整篇原文'}), None))
+
+    # -- clause two: the rule version is the engine's, not the caller's
+    #
+    # There is no parameter for it, and the case that measures that is the honest
+    # one above plus this reading: the version in the record is the catalogue's.
+    control['engineRuleSetVersion'] = sensitive.RULE_SET_VERSION
+    control['enginePolicyVersion'] = sensitive.POLICY_VERSION
+    # "There is no way to tell the engine which rules you signed under" is a claim
+    # about the constructor's *signature*, so the parameter list travels as the
+    # reading rather than the claim being asserted in prose.  A parameter named for
+    # a version, a rule set or a policy is exactly what this clause forbids, and the
+    # acceptance is what looks for one.
+    control['recordParameters'] = list(inspect.signature(signature.record).parameters)
+
+    # -- clause three: the safety report, in three distinguishable states
+    run('report-absent', {'refused': 'SENSITIVE_SIGN_REPORT_ABSENT'},
+        lambda: signature.record(honest_manifest, None, honest_directory, 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7'))
+    drifted = dict(honest_report)
+    drifted['reportDigest'] = '0' * 64
+    run('report-digest-tampered', {'refused': 'SENSITIVE_SIGN_REPORT_DRIFT'},
+        lambda: signature.record(honest_manifest, drifted, honest_directory,
+                                 'lawyer-001', '2026-09-16T12:00:00Z', 'run-7'))
+    wrong_release = _sign_report('11111111-2222-4333-8444-555555555555')
+    run('report-wrong-release', {'refused': 'SENSITIVE_SIGN_REPORT_DRIFT'},
+        lambda: signature.record(honest_manifest, wrong_release, honest_directory,
+                                 'lawyer-001', '2026-09-16T12:00:00Z', 'run-7'))
+    run('report-extra-key', {'refused': 'SENSITIVE_SIGN_REPORT_DRIFT'},
+        lambda: signature.record(honest_manifest,
+                                 _sign_report(SIGN_RELEASE_ID, extra={'verdict': 'ok'}),
+                                 honest_directory, 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7'))
+    # The body edited with the digest left alone.  This is the case that separates
+    # "the digest is recomputed" from "the digest is compared": both stored values
+    # still agree with each other, and only a recomputation notices the difference.
+    # A case that tampered with the *claimed* digest instead would be caught by the
+    # manifest binding as well, so it could not tell the two implementations apart.
+    edited_body = _sign_report(SIGN_RELEASE_ID)
+    edited_body['findings'] = ['一个在摘要之后加进去的发现']
+    run('report-body-edited', {'refused': 'SENSITIVE_SIGN_REPORT_DRIFT'},
+        lambda: signature.record(honest_manifest, edited_body, honest_directory,
+                                 'lawyer-001', '2026-09-16T12:00:00Z', 'run-7'))
+    # The two blocked cases whose manifest *binds* the blocked report.  That state
+    # is reachable in reality only if a release was published despite a report
+    # saying no - the publisher and the report generator disagreeing - and it is
+    # precisely what the clause exists to catch.  A blocked report whose digest the
+    # manifest does not bind is a *drift*, not a block, which is why these two
+    # fixtures rebuild the manifest rather than only the report.
+    blocked_refs = fixture('blocked-refused', refused=3)
+    run('report-blocked-refused-references',
+        {'refused': 'SENSITIVE_SIGN_REPORT_BLOCKED'},
+        lambda: signature.record(blocked_refs[1], blocked_refs[2], blocked_refs[0],
+                                 'lawyer-001', '2026-09-16T12:00:00Z', 'run-7'))
+    blocked_conv = fixture('blocked-unconverged', converged=False)
+    run('report-blocked-unconverged', {'refused': 'SENSITIVE_SIGN_REPORT_BLOCKED'},
+        lambda: signature.record(blocked_conv[1], blocked_conv[2], blocked_conv[0],
+                                 'lawyer-001', '2026-09-16T12:00:00Z', 'run-7'))
+
+    # -- clause four: the material hashes are recomputed, not copied
+    moved = fixture('moved-bytes')
+    (moved[0] / 'AGENT.md').write_bytes((moved[0] / 'AGENT.md').read_bytes() + b'X')
+    run('material-bytes-moved', {'refused': 'SENSITIVE_SIGN_MATERIAL_MISMATCH'},
+        lambda: signature.record(moved[1], moved[2], moved[0], 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7'))
+    absent = fixture('absent-material')
+    (absent[0] / 'index.json').unlink()
+    run('material-missing', {'refused': 'SENSITIVE_SIGN_MATERIAL_MISSING'},
+        lambda: signature.record(absent[1], absent[2], absent[0], 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7'))
+    miscount = fixture('miscounted', counts={'entryCount': 4, 'byteCount': 1})
+    run('material-count-disagrees', {'refused': 'SENSITIVE_SIGN_MATERIAL_MISMATCH'},
+        lambda: signature.record(miscount[1], miscount[2], miscount[0], 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7'))
+    # Every material present and each one's own bytes matching, while the manifest's
+    # *summary* of the tree is wrong.  Without this case the layer could copy
+    # `contentDigest` into the record and no reading would notice, because on an
+    # honest release the copied value and the recomputed one are the same string -
+    # which is exactly the difference between attesting the bytes and attesting the
+    # paperwork.
+    wrong_root = fixture('wrong-root', manifest_extra={'contentDigest': '0' * 64})
+    run('material-root-disagrees', {'refused': 'SENSITIVE_SIGN_MATERIAL_MISMATCH'},
+        lambda: signature.record(wrong_root[1], wrong_root[2], wrong_root[0], 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7'))
+    # A path that climbs out of the version directory.  Refused by the *shape* rule
+    # before the filesystem is asked anything, which is why the declaration is a
+    # mismatch rather than a missing file: answering "missing" would send a reader
+    # looking for something that was never nameable.
+    escape = scratch / 'escape' / 'release'
+    escape.mkdir(parents=True, exist_ok=True)
+    outside_bytes = '# 外部\n'.encode('utf-8')
+    (scratch / 'escape' / 'outside.md').write_bytes(outside_bytes)
+    escape_entries = [{'path': '../outside.md', 'byteSize': len(outside_bytes),
+                       'digest': hashlib.sha256(outside_bytes).hexdigest()}]
+    escape_manifest = _sign_manifest(escape, escape_entries, honest_report['reportDigest'])
+    run('material-path-escapes', {'refused': 'SENSITIVE_SIGN_MATERIAL_MISMATCH'},
+        lambda: signature.record(escape_manifest, honest_report, escape, 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7'))
+
+    # -- the manifest itself: a shape this layer does not know is refused
+    run('manifest-extra-key', {'refused': 'SENSITIVE_SIGN_MANIFEST_INVALID'},
+        lambda: signature.record(
+            {**honest_manifest, 'surprise': 1}, honest_report, honest_directory,
+            'lawyer-001', '2026-09-16T12:00:00Z', 'run-7'))
+    run('manifest-bad-release-id', {'refused': 'SENSITIVE_SIGN_MANIFEST_INVALID'},
+        lambda: signature.record({**honest_manifest, 'releaseId': 'not-a-uuid'},
+                                 honest_report, honest_directory, 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7'))
+
+    # -- one version is signed once
+    #
+    # Goes through `seal` rather than through a comparison, because the question is
+    # what the *writer* does with a version that already has a line - a case that
+    # checked the ledger itself would measure a rule this layer might not apply on
+    # the path that matters.
+    _, section, ledger = _signature_workspace(scratch, 'already-signed')
+    first, _ = signature.record(honest_manifest, honest_report, honest_directory,
+                                'lawyer-001', '2026-09-16T12:00:00Z', 'run-7')
+    signature.seal([first], ledger)
+    control['sealed'] = len(signature.read_records(ledger))
+    control['directory'] = sorted(item.name for item in section.iterdir())
+    run('already-signed-refused', {'refused': 'SENSITIVE_SIGN_ALREADY_SIGNED',
+                                   'residue': [signature.SIGNATURE_NAME],
+                                   'fileWritten': True},
+        lambda: _signature_reseal(honest_manifest, honest_report, honest_directory,
+                                  ledger),
+        watch=('residue', 'fileWritten'), tree=section)
+    control['afterRefusedSecondSeal'] = len(signature.read_records(ledger))
+
+    # -- the ledger accumulates: two signatures, two lines
+    #
+    # Read off the disk rather than from a counter the layer returns, because "it
+    # appended" and "it rewrote" leave the same return value and different files.
+    # Two *different* releases are needed: the uniqueness rule makes two signatures
+    # for one release impossible, so a second write for another release is the only
+    # way to ask the question at all.
+    _, _, running_ledger = _signature_workspace(scratch, 'ledger-accumulates')
+    other_directory, other_manifest, other_report = fixture(
+        'other-release', release_id=SIGN_OTHER_RELEASE_ID)
+    first_document, _ = signature.record(honest_manifest, honest_report, honest_directory,
+                                         'lawyer-001', '2026-09-16T12:00:00Z', 'run-7')
+    other_document, _ = signature.record(other_manifest, other_report, other_directory,
+                                         'lawyer-002', '2026-09-16T13:00:00Z', 'run-8')
+    signature.seal([first_document], running_ledger)
+    signature.seal([other_document], running_ledger)
+    accumulated = signature.read_records(running_ledger)
+    control['accumulated'] = len(accumulated)
+    control['accumulatedReleases'] = sorted(entry['releaseId'] for entry in accumulated)
+
+    # A ledger that exists and cannot be parsed.  Distinct from the `write-failed`
+    # case below, where a *directory* stands in the ledger's place and nothing was
+    # read at all: here a file was read and could not be understood, which is the
+    # state in which "this version is not signed yet" is unknowable rather than
+    # merely unwritable.  Both codes are reachable, and the pair is what keeps them
+    # from being two names for one condition.
+    _, _, broken_ledger = _signature_workspace(scratch, 'ledger-invalid')
+    broken_ledger.write_text('not json at all\n', encoding='utf-8')
+    run('ledger-invalid-refused', {'refused': 'SENSITIVE_SIGN_LEDGER_INVALID',
+                                   'residue': [signature.SIGNATURE_NAME],
+                                   'fileWritten': True},
+        lambda: _signature_reseal(honest_manifest, honest_report, honest_directory,
+                                  broken_ledger),
+        watch=('residue', 'fileWritten'), tree=broken_ledger.parent)
+
+    # -- the ledger lands internally, and never over the publish area
+    #
+    # The empty batch is here rather than with the record cases because it is the
+    # *writer* being asked, and it is the only way to reach the vocabulary's
+    # default code - a code no case can reach is this project's recurring "defined
+    # but never reached" fault, so the alternative to constructing the state is a
+    # refusal nobody has ever seen fire.
+    run('empty-batch-refused', {'refused': 'SENSITIVE_SIGN_INPUT_INVALID'},
+        lambda: signature.seal(
+            [], _signature_target(scratch, section=signature.SIGNATURE_SECTION)))
+    for name, declared, kwargs in (
+            ('publish-forbidden', {'refused': 'SENSITIVE_SIGN_TARGET_FORBIDDEN',
+                                   'residue': [], 'fileWritten': False}, {'publish': True}),
+            ('wrong-name-forbidden', {'refused': 'SENSITIVE_SIGN_TARGET_FORBIDDEN',
+                                      'residue': [], 'fileWritten': False},
+             {'name': 'signatures.json'}),
+            ('wrong-section-forbidden', {'refused': 'SENSITIVE_SIGN_TARGET_FORBIDDEN',
+                                         'residue': [], 'fileWritten': False},
+             {'section': '02_解析中间产物'})):
+        run(name, declared,
+            lambda kwargs=kwargs: _signature_refuse(scratch, honest_manifest,
+                                                    honest_report, honest_directory, **kwargs),
+            watch=('residue', 'fileWritten'),
+            tree=_signature_target(scratch, **kwargs).parent)
+
+    # -- a write that cannot complete is named, and leaves no half line
+    run('write-failed', {'refused': 'SENSITIVE_SIGN_WRITE_FAILED',
+                         'residue': [signature.SIGNATURE_NAME], 'fileWritten': False},
+        lambda: _signature_write_failure(scratch, honest_manifest, honest_report,
+                                         honest_directory),
+        watch=('residue', 'fileWritten'),
+        tree=_signature_target(scratch, section=signature.SIGNATURE_SECTION).parent)
+
+    control['fields'] = [name for name, _ in signature.RECORD_FIELDS]
+    control['fieldKinds'] = list(signature.FIELD_KINDS)
+    control['steps'] = list(signature.SIGN_STEPS)
+    control['stepKinds'] = [{'step': step, 'kind': kind}
+                            for step, kind in signature.STEP_KINDS]
+    control['scrubbedFields'] = list(signature._scrubbable_fields())
+    control['redaction'] = audit.REDACTION
+    control['releaseId'] = SIGN_RELEASE_ID
+    control['codes'] = list(signature.SIGN_CODES)
+
+    return {'records': records, 'control': control, 'contract': signature.contract(),
+            'codes': list(signature.SIGN_CODES)}
+
+
+def _signature_workspace(root, name):
+    """A fresh case root holding only the internal section the ledger lives in."""
+    base = root / name
+    section = base / signature.SIGNATURE_SECTION
+    section.mkdir(parents=True, exist_ok=True)
+    return base, section, section / signature.SIGNATURE_NAME
+
+
+def _signature_refuse(root, manifest, report, directory, **kwargs):
+    """One seal at one destination: returns the refusal, or raises if accepted.
+
+    Raising on acceptance is deliberate.  Every caller declares a refusal, so a
+    destination this layer *accepts* has to fail loudly rather than return a value
+    the caller would have to remember to check - an accepted publish-area write is
+    the exact defect these three cases exist to catch.
+    """
+    target = _signature_target(root, **kwargs)
+    record, _ = signature.record(manifest, report, directory, 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7')
+    try:
+        signature.seal([record], target)
+    except signature.SignatureError:
+        raise
+    raise AssertionError('a signature seal was accepted at %s' % (kwargs,))
+
+
+def _signature_reseal(manifest, report, directory, ledger):
+    """A second signature for a version that already has one.
+
+    Built through the layer's own constructor against the same release, so what the
+    case measures is the *writer's* uniqueness rule rather than a hand-made
+    duplicate line.  A caller assembling the line by hand would be measuring the
+    JSON it wrote, not the rule that refuses it.
+    """
+    record, _ = signature.record(manifest, report, directory, 'lawyer-002',
+                                 '2026-09-16T13:00:00Z', 'run-8')
+    signature.seal([record], ledger)
+
+
+def _signature_write_failure(root, manifest, report, directory):
+    """A seal whose destination cannot be opened: a directory in the ledger's place.
+
+    Building this state by hand is the only way to reach `WRITE_FAILED`, and a code
+    that no case can reach is this project's recurring "defined but never reached"
+    fault - so the alternative to constructing a bad destination is a vocabulary
+    entry nobody has ever seen fire.
+
+    The refusal is left to travel: `run` is what observes a `SignatureError`, so
+    catching it here would turn the case's reading into a return value and the
+    declaration would no longer be compared against the layer's own behaviour.
+    """
+    target = _signature_target(root, section=signature.SIGNATURE_SECTION)
+    target.mkdir(parents=True, exist_ok=True)
+    record, _ = signature.record(manifest, report, directory, 'lawyer-001',
+                                 '2026-09-16T12:00:00Z', 'run-7')
+    signature.seal([record], target)
+
+
 def refusal_codes():
     """The engine's named refusals, so the offline contract can pin the vocabulary."""
     return {'policyCodes': list(sensitive.POLICY_CODES), 'scanCodes': list(sensitive.SCAN_CODES),
@@ -2175,7 +2740,8 @@ def refusal_codes():
             'vaultCodes': list(sensitive.VAULT_CODES),
             'integrityCodes': list(verify.IntegrityError.CODES),
             'recoveryCodes': list(recovery.RecoveryError.CODES),
-            'auditCodes': list(audit.AUDIT_CODES)}
+            'auditCodes': list(audit.AUDIT_CODES),
+            'signatureCodes': list(signature.SIGN_CODES)}
 
 
 def scan_stdin():
@@ -2217,7 +2783,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('command', choices=('catalog', 'cases', 'corpus', 'redteam', 'resolution',
                                             'resolve', 'scan', 'variants', 'vault', 'verify',
-                                            'recovery', 'audit'))
+                                            'recovery', 'audit', 'signature'))
     arguments = parser.parse_args()
     if arguments.command == 'catalog':
         document = {'catalog': sensitive.catalog(), **refusal_codes()}
@@ -2241,6 +2807,8 @@ def main():
         document = recovery_stdin()
     elif arguments.command == 'audit':
         document = audit_stdin()
+    elif arguments.command == 'signature':
+        document = signature_stdin()
     else:
         document = report()
     sys.stdout.write(json.dumps(document, ensure_ascii=False, sort_keys=True))

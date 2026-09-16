@@ -884,14 +884,24 @@ def _paragraph_hits(paragraph, folded_needle, needle, index):
     """
     out, offset = [], 0
     for line in paragraph.split('\n'):
-        haystack = line.casefold()
-        start = haystack.find(folded_needle)
-        while start != -1:
+        # One source character may expand (ß -> ss, İ -> i + combining dot).
+        # Keep the owner of every folded code point so neither coordinates nor
+        # excerpt bounds refer to an expanded string the reader never sees.
+        folded, positions = [], []
+        for column, character in enumerate(line):
+            part = character.casefold()
+            folded.append(part)
+            positions.extend([column] * len(part))
+        haystack = ''.join(folded)
+        folded_start = haystack.find(folded_needle)
+        while folded_start != -1:
+            start = positions[folded_start]
+            end = positions[folded_start + len(folded_needle) - 1] + 1
             out.append({'paragraphIndex': index,
                         'line': offset,
                         'column': start,
-                        'text': line[max(0, start - 12):start + len(needle) + 12]})
-            start = haystack.find(folded_needle, start + 1)
+                        'text': line[max(0, start - 12):end + 12]})
+            folded_start = haystack.find(folded_needle, folded_start + 1)
         offset += 1
     return out
 

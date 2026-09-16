@@ -234,6 +234,44 @@ class AgentAccessTest(unittest.TestCase):
         self.assertEqual(caught.exception.code, aa.CODE_NOT_IN_RELEASE)
 
     # -- search ------------------------------------------------------------
+    def test_bug05_fold_expansions_map_back_to_original_codepoint_columns(self):
+        cases = [('ßABC', 'abc', 1), ('İABC', 'abc', 1), ('ﬃABC', 'abc', 1),
+                 ('𠮷ßABC', 'abc', 2), ('aStraßeZ', 'STRASSE', 1),
+                 ('xSSy', 'ß', 1), ('xﬃy', 'ffi', 1), ('xİy', 'i\u0307', 1)]
+        for text, query, column in cases:
+            with self.subTest(text=text, query=query):
+                hits = aa._paragraph_hits(text, query.casefold(), query, 3)
+                self.assertEqual(hits, [{'paragraphIndex': 3, 'line': 0,
+                                         'column': column, 'text': text}])
+
+    def test_bug05_excerpt_window_uses_original_start_and_end(self):
+        cases = [('ß' * 14 + '锚点' + '尾' * 20, '锚点', 14, 'ß' * 12 + '锚点' + '尾' * 12),
+                 ('前' * 20 + 'SS' + '尾' * 20, 'ß', 20, '前' * 12 + 'SS' + '尾' * 12),
+                 ('前' * 20 + 'ﬃ' + '尾' * 20, 'ffi', 20, '前' * 12 + 'ﬃ' + '尾' * 12)]
+        for text, query, column, excerpt in cases:
+            with self.subTest(query=query):
+                hits = aa._paragraph_hits(text, query.casefold(), query, 0)
+                self.assertEqual(len(hits), 1)
+                self.assertEqual(hits[0]['column'], column)
+                self.assertEqual(hits[0]['text'], excerpt)
+
+    def test_bug05_folded_occurrences_keep_their_original_character_location(self):
+        hits = aa._paragraph_hits('ßsß', 's', 's', 0)
+        # Preserve the existing every-folded-occurrence search semantics: both
+        # halves of one expansion belong to the same original character.
+        self.assertEqual([hit['column'] for hit in hits], [0, 0, 1, 2, 2])
+        self.assertTrue(all(hit['text'] == 'ßsß' for hit in hits))
+        overlap = aa._paragraph_hits('ßSS', 'ss', 'ss', 0)
+        self.assertEqual([hit['column'] for hit in overlap], [0, 0, 1])
+
+    def test_bug05_public_search_maps_headings_and_paragraph_lines(self):
+        published(self.base, RELEASE_TWO, body='# ß标题锚点\n\nİ首行\nﬃ第二行锚点\n\n𠮷ß锚点\n')
+        scope = 'documents/%s.md' % DOCUMENT_ID
+        outcome = aa.search(self.root, '锚点', scope=scope)
+        self.assertEqual([(hit['paragraphIndex'], hit['line'], hit['column'])
+                          for hit in outcome['hits']], [(-1, 0, 3), (0, 1, 4), (1, 0, 2)])
+        self.assertTrue(all(hit['path'] == scope and '锚点' in hit['text'] for hit in outcome['hits']))
+
     def test_a_search_returns_every_occurrence_with_its_coordinate(self):
         outcome = aa.search(self.root, '锚点')
         self.assertEqual(len(outcome['hits']), 2)

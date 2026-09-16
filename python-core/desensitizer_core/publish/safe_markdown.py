@@ -394,7 +394,7 @@ def _has_bare_attribute(text, name):
     return re.search(r'(?<![-\w])' + name + r'(?![-\w=])', text, re.IGNORECASE) is not None
 
 
-def _hides_its_body(name, attributes, attr_text):
+def _hides_its_body(name, attributes, attr_text, include_events=True):
     """Whether a reader of the rendered page would see this element's body as text."""
     if name in ACTIVE_ELEMENTS:
         return True
@@ -404,7 +404,7 @@ def _hides_its_body(name, attributes, attr_text):
         return True
     if _has_bare_attribute(attr_text, 'hidden') or _has_bare_attribute(attr_text, 'inert'):
         return True
-    if EVENT_ATTRIBUTE.search(attr_text):
+    if include_events and EVENT_ATTRIBUTE.search(attr_text):
         return True
     style = attributes.get('style', '')
     return bool(style) and HIDING_STYLE.search(style) is not None
@@ -423,8 +423,8 @@ def _destinations(attributes):
     return found
 
 
-def _matching_close(source, start, name):
-    """Just past the closing tag of `name`, or None when the element never closes."""
+def _matching_close(source, start, name, with_start=False):
+    """Closing-tag end (or span when requested), or None if it never closes."""
     depth = 1
     pattern = re.compile(r'<\s*(/?)\s*' + re.escape(name) + r'(?=[\s/>])', re.IGNORECASE)
     for match in pattern.finditer(source, start):
@@ -432,7 +432,8 @@ def _matching_close(source, start, name):
             depth -= 1
             if depth == 0:
                 close = source.find('>', match.end())
-                return len(source) if close == -1 else close + 1
+                end = len(source) if close == -1 else close + 1
+                return (match.start(), end) if with_start else end
             continue
         tail = source[match.end():]
         if re.match(r'\s*/>', tail):
@@ -629,6 +630,21 @@ def _scan_round(source, document_path, round_number, document_id):
                              KIND_EXTERNAL_IMAGE: 1, KIND_OUTSIDE_REFERENCE: 2}
                     refused.sort(key=lambda item: order.get(item[0], 3))
                     kind, scheme, disguises = refused[0] if refused else (KIND_HIDDEN_ELEMENT, None, ())
+                    if name == 'a' and refused and not _hides_its_body(
+                            name, attributes, tag.group('attrs'), include_events=False):
+                        # As with Markdown links, remove the link wrapper rather
+                        # than its reviewed label. The retained body is scanned
+                        # in the next fixed-point round, so hidden/active content
+                        # inside it never gains permission from these words.
+                        close = _matching_close(source, tag.end(), name, with_start=True)
+                        end = tag.end() if close is None else close[1]
+                        removals = [(index, tag.end())]
+                        if close is not None:
+                            removals.append(close)
+                        cut(index, end, kind, removals, scheme=scheme, disguises=disguises,
+                            element=name, unterminated=close is None)
+                        index = end
+                        continue
                     self_closing = tag.group('self') == '/' or name in VOID_ELEMENTS
                     unterminated = False
                     if self_closing:

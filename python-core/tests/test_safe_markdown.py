@@ -224,8 +224,7 @@ class Hidden(unittest.TestCase):
         for raw, name in (('<script>alert(1)</script>', 'script'),
                           ('<div hidden>x</div>', 'div'),
                           ('<span onclick="steal()">x</span>', 'span'),
-                          ('<iframe src="about:blank"></iframe>', 'iframe'),
-                          ('<a href="https://x.example.cn/a">x</a>', 'a')):
+                          ('<iframe src="about:blank"></iframe>', 'iframe')):
             safe, entry = safe_of('a' + raw + 'b')
             self.assertEqual('ab', safe, raw)
             self.assertEqual(1, len(entry['findings']), raw)
@@ -635,6 +634,58 @@ class Contract(unittest.TestCase):
         self.assertEqual(sm.MAX_DOCUMENTS, 64)
         self.assertEqual(sm.MAX_ROUNDS, 8)
         self.assertTrue(sm.INVISIBLE_CODEPOINTS.isdisjoint({0x09, 0x0A}))
+
+
+class HtmlLinkLabels(unittest.TestCase):
+    """BUG-04: removing a destination must not remove reviewed visible words."""
+
+    def test_bug04_refused_html_anchor_keeps_its_visible_label(self):
+        for destination in ['https://outside.example/a', 'mailto:x@example.test',
+                            'javascript:alert(1)', '../../private.md']:
+            with self.subTest(destination=destination):
+                source = '𠮷前<a href="' + destination + '">已复核的文字</a>后'
+                safe, entry = safe_of(source)
+                self.assertEqual(safe, '𠮷前已复核的文字后')
+                self.assertEqual(entry['findings'][0]['element'], 'a')
+                self.assertEqual(len(entry['findings'][0]['removals']), 2)
+
+    def test_bug04_preserved_label_still_cleans_hidden_and_active_contents(self):
+        body = ('可见<strong>强调</strong><!--secret--><span hidden>secret</span>'
+                '<script>secret()</script><img src="https://outside.example/p.png">'
+                '![secret](https://outside.example/q.png)结尾')
+        safe, entry = safe_of('<a href="https://outside.example/">' + body + '</a>')
+        self.assertEqual(safe, '可见<strong>强调</strong>结尾')
+        self.assertNotIn('secret', json.dumps(entry, ensure_ascii=False))
+        self.assertEqual(safe_of(safe)[0], safe)
+
+    def test_bug04_unclosed_visible_anchor_keeps_following_text(self):
+        safe, _entry = safe_of('前<a href="https://outside.example/">标签\n后续正文')
+        self.assertEqual(safe, '前标签\n后续正文')
+
+    def test_bug04_event_handler_is_removed_without_erasing_visible_label(self):
+        source = '<a href="https://outside.example/" onclick="secret()">可见文字</a>'
+        self.assertEqual(safe_of(source)[0], '可见文字')
+        hidden = '<a href="https://outside.example/" onclick="secret()" hidden>secret</a>'
+        self.assertEqual(safe_of(hidden)[0], '')
+
+    def test_bug04_nested_and_adjacent_anchors_keep_text_and_coordinates(self):
+        source = ('𠮷<A HREF="https://outside.example/">甲'
+                  '<a href="https://outside.example/b">乙</a>丙</A>'
+                  '<a href="https://outside.example/c">丁</a>')
+        self.assertEqual(safe_of(source)[0], '𠮷甲乙丙丁')
+
+    def test_bug04_hidden_anchors_and_external_images_still_go_whole(self):
+        for payload in ['<a href="https://outside.example/" hidden>secret</a>',
+                        '<a href="https://outside.example/" style="display:none">secret</a>',
+                        '<a href="https://outside.example/" aria-hidden="true">secret</a>',
+                        '<img src="https://outside.example/p.png" alt="secret">']:
+            with self.subTest(payload=payload):
+                self.assertEqual(safe_of('前' + payload + '后')[0], '前后')
+        self.assertEqual(safe_of('前<a href="https://outside.example/" hidden>secret\n尾')[0], '前')
+
+    def test_bug04_safe_local_html_anchor_is_unchanged(self):
+        source = '<a href="next.md"><em>已复核的文字</em></a>'
+        self.assertEqual(safe_of(source)[0], source)
 
 
 class AllowedLinkLabels(unittest.TestCase):

@@ -98,7 +98,15 @@ const redo = process.argv.includes('--redo');
 /** The budget one file is given.  It must stay strictly below the window below,
  *  or the inner timeout can never fire and one over-long file takes the whole
  *  invocation down with it — which is exactly the failure this file exists to
- *  make impossible. */
+ *  make impossible.
+ *
+ *  0 is a deliberate spelling for "no per-file limit": `spawnSync` treats
+ *  `timeout: 0` as no timeout at all, which is how the one suite that needs
+ *  eleven minutes (an offline MarkItDown rebuild) was measured.  It is not a
+ *  third meaning of "unset", and the artefact's contract test requires such a
+ *  reading to justify itself — its duration must exceed the ceiling recorded
+ *  here, because otherwise the limit would have been enough.  The window still
+ *  bounds the whole invocation; this only lifts the bound on one file. */
 const targetTimeoutMs = Number(argument('target-timeout-ms', '480000'));
 /** The deadline this run keeps for itself.  0 means "no deadline"; a caller
  *  that knows its own window (600s is the ceiling on one foreground command)
@@ -273,7 +281,16 @@ async function walkTests() {
 async function readTaskBookRow() {
   const text = await readFile(join(root, taskBookPath), 'utf8');
   const row = text.split(/\r?\n/).find((line) => line.startsWith('| T09.1 |'));
-  if (row === undefined) return { row: null, names: [] };
+  // The kinds the task book names as "malicious input".  Read from the book for
+  // the same reason the six category names are: a check that walks *this*
+  // repository's own list of kinds only asks whether the spells it wrote have
+  // witnesses, so deleting a kind deletes the obligation along with it.  The
+  // book is the only copy of the list that the partition's author did not write.
+  const kindLine = text.split(/\r?\n/).find((line) => line.includes('恶意输入测试：'));
+  const kinds = kindLine === undefined ? []
+    : kindLine.split('恶意输入测试：')[1].replace(/。/g, '').split('、')
+      .map((kind) => kind.trim()).filter(Boolean);
+  if (row === undefined) return { row: null, names: [], kinds };
   const cell = row.split('|')[3] ?? '';
   // Read in the order the words appear in that cell, so "six names, in this
   // order" is a measurement and not a second copy of the list.
@@ -282,7 +299,7 @@ async function readTaskBookRow() {
     .filter((entry) => entry.at >= 0)
     .sort((left, right) => left.at - right.at)
     .map((entry) => entry.name);
-  return { row, names };
+  return { row, names, kinds };
 }
 
 const discovered = await walkTests();
@@ -297,6 +314,18 @@ const missing = [...claimed.keys()].filter((file) => !discovered.includes(file))
 const emptyCategories = CATEGORY_NAMES.filter((name) => (MEMBERSHIP[name] ?? []).length === 0);
 const unknownCategories = Object.keys(MEMBERSHIP).filter((name) => !CATEGORY_NAMES.includes(name));
 const overlapped = [...claimed.entries()].filter(([, list]) => list.length > 1).map(([file]) => file).sort();
+
+/** Comparing names, not spellings: the task book writes 「损坏 PDF」 and a key
+ *  cannot hold that space without becoming a different string in every
+ *  comparison below. */
+const squeeze = (value) => value.replace(/\s+/g, '');
+const bookKinds = book.kinds.map(squeeze).sort();
+const declaredKinds = Object.keys(MALICIOUS_KINDS).map(squeeze).sort();
+const kindsWithNoWitness = bookKinds.filter((kind) => !declaredKinds.includes(kind));
+const kindsTheBookNeverNames = declaredKinds.filter((kind) => !bookKinds.includes(kind));
+const witnessesOutsideTheCategory = Object.entries(MALICIOUS_KINDS)
+  .filter(([, file]) => !(MEMBERSHIP['恶意文件'] ?? []).includes(file))
+  .map(([kind]) => squeeze(kind));
 
 const corpusTexts = (() => {
   try {
@@ -365,7 +394,7 @@ const categorySummary = (name) => {
   const pending = pendingOf(name);
   const targets = Object.values(targetReadings[name]).sort((left, right) => (left.file < right.file ? -1 : 1));
   return {
-    readingVersion: READING_VERSION, name, members: MEMBERSHIP[name].length,
+    readingVersion: READING_VERSION, name, members: (MEMBERSHIP[name] ?? []).length,
     tests: sumOf(name, 'tests'), pass: sumOf(name, 'pass'), fail: sumOf(name, 'fail'),
     cancelled: sumOf(name, 'cancelled'), skipped: sumOf(name, 'skipped'),
     durationMs: sumOf(name, 'durationMs'),
@@ -414,7 +443,10 @@ function buildChecks() {
   record('the-six-category-names-are-the-task-books-own-words',
     book.row !== null && book.names.join() === CATEGORY_NAMES.join(),
     book.row === null ? `任务书里找不到以「| T09.1 |」开头的行（${taskBookPath}），六类措辞无从引用`
-      : `任务书 T09.1 验收格按出现顺序给出 ${book.names.length} 个词：${book.names.join('、')}，与本板块判据逐词同序`);
+      : book.names.join() === CATEGORY_NAMES.join()
+        ? `任务书 T09.1 验收格按出现顺序给出 ${book.names.length} 个词：${book.names.join('、')}，与本板块判据逐词同序`
+        : `任务书 T09.1 验收格的词序与本板块判据不一致：任务书是 ${book.names.join('、')}`
+          + `（${book.names.length} 个），本板块是 ${CATEGORY_NAMES.join('、')}`);
 
   record('every-test-file-on-disk-is-claimed-by-a-category',
     unclaimed.length === 0,
@@ -430,18 +462,29 @@ function buildChecks() {
   record('no-category-is-an-empty-bin',
     emptyCategories.length === 0 && unknownCategories.length === 0,
     emptyCategories.length === 0 && unknownCategories.length === 0
-      ? `${CATEGORY_NAMES.length} 个类别各自至少认领 1 份文件（最少 ${Math.min(...CATEGORY_NAMES.map((name) => MEMBERSHIP[name].length))} 份）`
+      ? `${CATEGORY_NAMES.length} 个类别各自至少认领 1 份文件（最少 ${Math.min(...CATEGORY_NAMES.map((name) => (MEMBERSHIP[name] ?? []).length))} 份）`
       : `空类别：${emptyCategories.join('、') || '无'}；不在六个名字里的类别：${unknownCategories.join('、') || '无'}`);
 
   record('each-malicious-kind-has-a-witness-inside-the-category',
-    Object.values(MALICIOUS_KINDS).every((witness) => (MEMBERSHIP['恶意文件'] ?? []).includes(witness)),
-    `${Object.keys(MALICIOUS_KINDS).length} 类恶意输入各有一份见证文件，且都在「恶意文件」的成员表里：`
-    + Object.entries(MALICIOUS_KINDS).map(([kind, file]) => `${kind}=${file.split('/').pop()}`).join('、'));
+    bookKinds.length > 0 && kindsWithNoWitness.length === 0 && kindsTheBookNeverNames.length === 0
+      && witnessesOutsideTheCategory.length === 0,
+    bookKinds.length === 0
+      ? `任务书里找不到列出恶意输入类别的行（${taskBookPath}），六类见证无从引用`
+      : kindsWithNoWitness.length === 0 && kindsTheBookNeverNames.length === 0
+          && witnessesOutsideTheCategory.length === 0
+        ? `任务书 §10 点名的 ${bookKinds.length} 类恶意输入各有一份见证文件，且都在「恶意文件」的成员表里：`
+          + Object.entries(MALICIOUS_KINDS)
+            .map(([kind, file]) => `${squeeze(kind)}=${file.split('/').pop()}`).join('、')
+        : `与任务书 §10 的恶意输入类别对不上：任务书点名而本板块没有见证的 ${kindsWithNoWitness.length} 类`
+          + `（${kindsWithNoWitness.join('、') || '无'}）；本板块多出而任务书没有的 ${kindsTheBookNeverNames.length} 类`
+          + `（${kindsTheBookNeverNames.join('、') || '无'}）；见证文件不在「恶意文件」成员表里的 `
+          + `${witnessesOutsideTheCategory.length} 类（${witnessesOutsideTheCategory.join('、') || '无'}）`);
 
   record('the-overlap-between-categories-is-declared-and-small',
     overlapped.length <= 6,
     overlapped.length === 0 ? '六个类别的成员表互不重叠'
-      : `${overlapped.length} 份文件同属两个类别（交叉关注点，逐份声明）：${overlapped.join('、')}`);
+      : `${overlapped.length} 份文件同属两个及以上类别（交叉关注点，逐份声明）：${overlapped.join('、')}`
+        + (overlapped.length > 6 ? `——已超过上限 6 份，多出 ${overlapped.length - 6} 份` : ''));
 
   record('the-requested-subset-names-real-categories',
     unknownOnly.length === 0 && only.length > 0,
@@ -617,6 +660,8 @@ function buildArtifact() {
       unclaimed, missing, emptyCategories, unknownCategories, overlapped,
       categoryNamesFromTaskBook: book.names,
       categoryNamesRequired: CATEGORY_NAMES,
+      maliciousKindsFromTaskBook: book.kinds,
+      maliciousKindsRequired: Object.keys(MALICIOUS_KINDS),
     },
     measurements: {
       uniqueTestFiles: discovered.length,
@@ -650,6 +695,11 @@ function buildArtifact() {
       '执行环境是读数而不是判据，逐份文件记录在 `targets[].channel` 上。受限通道里 Electron 窗口的 GPU 子进程起不来（ERR_FAILED(-2)），'
       + 'MarkItDown 离线重建会被拖长，于是实测红集会多于登记表，由「红集恰好等于声明集」直接报出。'
       + '两个通道的判据相同，没有第二个开关可以把它调绿；把不同通道的读数混在一起时，本字段是唯一的线索。',
+      '产物是多次调用的合成：`environment` 记的是*最后一次*调用的配置，而每条读数的 `budgetMs` 是产生它的那次调用'
+      + '给这份文件的预算（0 表示那次调用解除了单份文件的时限，理由只能是所配置的上限不够用）。'
+      + '因此逐份文件的预算不能被拿来和 `environment.targetTimeoutMs` 比较——那会把「若干次调用」读成「一次调用」。'
+      + '这一条是被实测逼出来的：一次后台调用为了跑完 611 秒的重建解除了时限，'
+      + '产物里于是留下 `budgetMs: 0`，而那个字段当时没有任何检查读过它的内容。',
       '超时不等于失败：一份文件在自己的预算内没跑完，就不产生读数，也不会被判成红，只留在 `pending` 里等下一次运行补齐。'
       + '这是刻意的——未完成的测量不是缺陷的证据。但它也不能被用来无限期拖延：'
       + '`every-category-has-a-reading` 要求类别里每一份文件都有读数，所以期限只能推迟工作量，不能丢掉它。',
@@ -683,11 +733,22 @@ const refresh = (closing = null) => {
   const leak = leakCheck(artifact);
   record('the-artifact-records-no-corpus-content-and-no-absolute-path', leak.ok, leak.detail);
   // Recorded last so that its sweep covers every check above, including the two
-  // that could only be written after the artefact existed.
+  // that could only be written after the artefact existed.  Its own failure
+  // branch names the offenders: a check that polices self-explanation and then
+  // fails with a sentence that reads like a success is the defect it exists to
+  // catch, and it was caught doing exactly that by M4 and M7 (which emptied a
+  // category and pushed the overlap over the limit: in both, some other check
+  // failed with a sentence that never says anything is wrong).
+  const illExplained = checks.filter((check) => !(check.detail.length > 0
+    && !check.detail.includes('\n') && check.detail.length <= 400
+    && (check.ok || /未|没有|不|无|却|多出|失败|红|空/.test(check.detail))));
   record('every-check-explains-itself-in-one-line',
-    checks.every((check) => check.detail.length > 0 && !check.detail.includes('\n')
-      && check.detail.length <= 400 && (check.ok || /未|没有|不|无|却|多出|失败|红|空/.test(check.detail))),
-    `本轮 ${checks.length} 条检查逐条自述为单行且含实测值；失败分支必须含否定式标记词，否则会在产物上打红`);
+    illExplained.length === 0,
+    illExplained.length === 0
+      ? `本轮 ${checks.length} 条检查逐条自述为单行（不超过 400 字）且含实测值`
+      : `${illExplained.length} 条检查没有自述清楚，失败时在产物上会读成成功句：`
+        + illExplained.map((check) => `${check.id}（${check.ok ? '通过' : '失败'}、`
+          + `${check.detail.length} 字${check.detail.includes('\n') ? '、含换行' : ''}）`).join('、'));
   artifact = buildArtifact();
   artifact.status = artifact.checks.every((check) => check.ok) ? 'passed' : 'failed';
   return artifact;

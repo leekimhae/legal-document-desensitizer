@@ -17,7 +17,7 @@ import { readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  CATEGORY_NAMES, KNOWN_RED_REGISTER, MALICIOUS_KINDS, MEMBERSHIP, TEST_ROOTS,
+  CATEGORY_NAMES, CLOSING_CHECK, KNOWN_RED_REGISTER, MALICIOUS_KINDS, MEMBERSHIP, TEST_ROOTS,
 } from '../../tools/regression/categories.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -81,6 +81,27 @@ test('the six category names in the artefact are the task book T09.1 row own wor
   assert.deepEqual(artifact.plan.categoryNamesFromTaskBook, CATEGORY_NAMES);
   assert.deepEqual(artifact.plan.categoryNamesRequired, CATEGORY_NAMES);
   assert.deepEqual(artifact.measurements.byCategory.map((entry) => entry.name), CATEGORY_NAMES);
+});
+
+test('every member file of a category has exactly one reading, and no reading is a stranger', () => {
+  // The counts inside an artefact are all derived from `targets`, so an artefact
+  // whose `targets` lost an entry still adds up: `filesMeasured` would agree with
+  // the shorter list, and the category would still look measured.  The only way
+  // to see a missing reading is to check it against the membership, which lives
+  // outside the artefact.  This is the assertion that closes that hole.
+  for (const entry of artifact.measurements.byCategory) {
+    const expected = MEMBERSHIP[entry.name].filter((file) => file !== CLOSING_CHECK);
+    const recorded = entry.targets.map((target) => target.file);
+    assert.deepEqual(expected.filter((file) => !recorded.includes(file)), [],
+      `${entry.name}: member files with no reading at all`);
+    assert.deepEqual(recorded.filter((file) => !expected.includes(file)), [],
+      `${entry.name}: readings for files that are not members`);
+    assert.equal(new Set(recorded).size, recorded.length, `${entry.name}: a file was read twice`);
+    // "One reading" is stronger than "one entry": an entry may be the record of
+    // an attempt that ran out of budget, which is not a reading.
+    for (const target of entry.targets)
+      assert.equal(typeof target.measuredAt, 'string', `${entry.name}/${target.file}: entry without a reading`);
+  }
 });
 
 test('the artefact is still true of the test files that exist now', () => {
@@ -153,6 +174,33 @@ test('the runs that produced the readings were allowed to finish, and a timeout 
   assert.equal(artifact.environment.stoppedEarly, false, 'a `full` artefact was not stopped by its own deadline');
   assert.ok(artifact.environment.channels.length >= 1, 'the channels must be named');
   for (const channel of artifact.environment.channels) assert.ok(/\S/.test(channel));
+  // The second half of the name above — "a timeout took no reading" — has to be
+  // asserted per target, or the name is a promise the body never keeps: a check
+  // whose whole content is `targetTimeoutMs < windowMs` cannot notice a reading
+  // that was dressed as a timeout, and `timedOut` would be a field nothing
+  // reads.  Each direction is asserted separately so that a failure says which
+  // half is broken.
+  for (const entry of artifact.measurements.byCategory)
+    for (const target of entry.targets) {
+      assert.ok(Number.isInteger(target.budgetMs) && target.budgetMs >= 0,
+        `${entry.name}/${target.file}: the run must record the budget it was given`);
+      // 0 is this board's spelling for "that invocation gave the file no
+      // per-file limit" — `spawnSync` treats `timeout: 0` as no timeout — and it
+      // has to be *earned*: the limit this artefact records would have cut that
+      // run off, which is the only reason to lift it.  Without this, one field
+      // would mean both "no budget" and "unlimited budget" and a reading could
+      // be relabelled either way.  A reading's budget is not compared with
+      // `environment.targetTimeoutMs`: the artefact is a composite of several
+      // invocations (that is what carrying readings is for), and the environment
+      // records only the last one's configuration.
+      if (target.budgetMs === 0)
+        assert.ok(target.durationMs > artifact.environment.targetTimeoutMs,
+          `${entry.name}/${target.file}: a run that lifted the per-file limit must say why it had to`);
+      if (target.timedOut) assert.equal(target.measuredAt, null,
+        `${entry.name}/${target.file}: a timeout must not carry a reading`);
+      if (target.measuredAt !== null) assert.equal(target.timedOut, false,
+        `${entry.name}/${target.file}: a reading is not a timeout`);
+    }
 });
 
 test('the red set is exactly the declared register, and the register stays small', () => {
@@ -180,6 +228,20 @@ test('no suite was cancelled or skipped into a green', () => {
 });
 
 test('the malicious-input category keeps a witness for each kind the task book lists', () => {
+  const line = readFileSync(taskBookPath, 'utf8').split(/\r?\n/).find((row) => row.includes('恶意输入测试：'));
+  assert.ok(line, 'the task book must still spell out what malicious input is made of');
+  // Comparing two *sets* rather than walking the declared one.  A walk over
+  // MALICIOUS_KINDS only asks whether the spells somebody wrote have witnesses,
+  // so deleting a kind deletes the obligation with it and the check goes on
+  // passing.  The book is the only copy of that list the partition's author did
+  // not write, so the two have to be compared against each other.
+  const squeeze = (value) => value.replace(/\s+/g, '');
+  const fromBook = line.split('恶意输入测试：')[1].replace(/。/g, '').split('、')
+    .map((kind) => squeeze(kind.trim())).filter(Boolean).sort();
+  const declared = Object.keys(MALICIOUS_KINDS).map(squeeze).sort();
+  assert.deepEqual(declared, fromBook);
+  assert.deepEqual(artifact.plan.maliciousKindsFromTaskBook.map(squeeze).sort(), fromBook);
+  assert.deepEqual(artifact.plan.maliciousKindsRequired.map(squeeze).sort(), declared);
   const members = MEMBERSHIP['恶意文件'];
   assert.ok(members.length > 0);
   for (const [kind, witness] of Object.entries(MALICIOUS_KINDS))

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-16T16:54:37.307Z",
+  "generatedAt": "2026-09-16T17:07:46.220Z",
   "mode": "full",
   "measuredThisRun": [
     "单元",
@@ -29,11 +29,11 @@
     "cpus": 20,
     "workspaceReach": "granted",
     "targetTimeoutMs": 480000,
-    "windowMs": 560000,
-    "reserveMs": 30000,
+    "windowMs": 0,
+    "reserveMs": 20000,
     "stoppedEarly": false,
     "redo": false,
-    "elapsedMs": 1190,
+    "elapsedMs": 1187,
     "plannedFiles": 0,
     "attemptedFiles": 0,
     "channels": [
@@ -71,6 +71,22 @@
       "端到端",
       "隐私",
       "恶意文件"
+    ],
+    "maliciousKindsFromTaskBook": [
+      "目录穿越",
+      "符号链接",
+      "压缩炸弹",
+      "伪扩展名",
+      "超大页",
+      "损坏 PDF"
+    ],
+    "maliciousKindsRequired": [
+      "目录穿越",
+      "符号链接",
+      "压缩炸弹",
+      "伪扩展名",
+      "超大页",
+      "损坏PDF"
     ]
   },
   "measurements": {
@@ -3261,9 +3277,9 @@
   ],
   "sourceSha256": {
     "tools/regression/categories.mjs": "e9f6357243c517d4158f072a60f36a8177f86d783dfcabfdfa6422ae3c5db977",
-    "tools/regression/run-full-regression.mjs": "0b1f51f1a0d8bde038057d5019cb0f3f76db50f73df95d27824ccd6ebc7114c3",
-    "tests/product/full-regression-acceptance-contract.test.mjs": "a831abf31d8a7506e2407c8896a7fb59b8456823329aad1d3408360da1a082e1",
-    "docs/产品设计与分阶段任务书.md": "5243fea9a319df581c3eaac6efb7a928a1ba0a9e1860fd4b2128eee4bac31fdf"
+    "tools/regression/run-full-regression.mjs": "c36ff03e1ccab6661d4c82b75fcaebf70b44518763fe8dfb5e17effa735ccce0",
+    "tests/product/full-regression-acceptance-contract.test.mjs": "c3905211fff8f7e9040605183227cba8fde58e28dfb984d1bf29617b5a88ffa8",
+    "docs/产品设计与分阶段任务书.md": "e9fdfaa93bd88e354b06917987fa997a60595c1e7dcc9acf832a4e31a7784a07"
   },
   "checks": [
     {
@@ -3289,12 +3305,12 @@
     {
       "id": "each-malicious-kind-has-a-witness-inside-the-category",
       "ok": true,
-      "detail": "6 类恶意输入各有一份见证文件，且都在「恶意文件」的成员表里：目录穿越=path-grants.test.mjs、符号链接=native-path-broker.test.mjs、压缩炸弹=safe-import.test.mjs、伪扩展名=import-file-kind.test.mjs、超大页=window-security-policy.test.mjs、损坏PDF=test_pdf_quality.py"
+      "detail": "任务书 §10 点名的 6 类恶意输入各有一份见证文件，且都在「恶意文件」的成员表里：目录穿越=path-grants.test.mjs、符号链接=native-path-broker.test.mjs、压缩炸弹=safe-import.test.mjs、伪扩展名=import-file-kind.test.mjs、超大页=window-security-policy.test.mjs、损坏PDF=test_pdf_quality.py"
     },
     {
       "id": "the-overlap-between-categories-is-declared-and-small",
       "ok": true,
-      "detail": "2 份文件同属两个类别（交叉关注点，逐份声明）：python-core/tests/test_pdf_quality.py、tests/product/crash-recovery.test.mjs"
+      "detail": "2 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_pdf_quality.py、tests/product/crash-recovery.test.mjs"
     },
     {
       "id": "the-requested-subset-names-real-categories",
@@ -3354,17 +3370,17 @@
     {
       "id": "the-artifact-satisfies-its-own-contract-test",
       "ok": true,
-      "detail": "tests/product/full-regression-acceptance-contract.test.mjs 在本次运行刚写下的产物上通过（11 项断言）"
+      "detail": "tests/product/full-regression-acceptance-contract.test.mjs 在本次运行刚写下的产物上通过（12 项断言）"
     },
     {
       "id": "the-artifact-records-no-corpus-content-and-no-absolute-path",
       "ok": true,
-      "detail": "产物读数不含语料正文、绝对路径与缓存目录字样，且 9 条已知限制各自不含绝对路径"
+      "detail": "产物读数不含语料正文、绝对路径与缓存目录字样，且 10 条已知限制各自不含绝对路径"
     },
     {
       "id": "every-check-explains-itself-in-one-line",
       "ok": true,
-      "detail": "本轮 19 条检查逐条自述为单行且含实测值；失败分支必须含否定式标记词，否则会在产物上打红"
+      "detail": "本轮 19 条检查逐条自述为单行（不超过 400 字）且含实测值"
     }
   ],
   "knownLimitations": [
@@ -3372,6 +3388,7 @@
     "本板块只跑测试，不重跑各板块的验收台（tools/**/run-*-acceptance.mjs）。那些运行器会重写 artifacts/ 下各自产物的 generatedAt，整批重跑属 T09.4「打包应用真实旅程」。因此本产物的绿不等于 artifacts/ 全面新鲜，两者是分开的两件事。",
     "度量单位是一份测试文件，合并单位也是：每份文件各是一次独立命令，测完立刻写入本产物，因此中断最多损失一份文件，而不是一个类别。这个粒度是实测逼出来的——python-core/tests/test_markitdown_runtime.py 会做两次 MarkItDown 离线重建，同一份检出上观测到 27.6 秒到 600 秒以上，而单条前台命令的时间窗上限是 600 秒；任何比「一份文件」更粗的单位都会把整个类别赔进去。",
     "执行环境是读数而不是判据，逐份文件记录在 `targets[].channel` 上。受限通道里 Electron 窗口的 GPU 子进程起不来（ERR_FAILED(-2)），MarkItDown 离线重建会被拖长，于是实测红集会多于登记表，由「红集恰好等于声明集」直接报出。两个通道的判据相同，没有第二个开关可以把它调绿；把不同通道的读数混在一起时，本字段是唯一的线索。",
+    "产物是多次调用的合成：`environment` 记的是*最后一次*调用的配置，而每条读数的 `budgetMs` 是产生它的那次调用给这份文件的预算（0 表示那次调用解除了单份文件的时限，理由只能是所配置的上限不够用）。因此逐份文件的预算不能被拿来和 `environment.targetTimeoutMs` 比较——那会把「若干次调用」读成「一次调用」。这一条是被实测逼出来的：一次后台调用为了跑完 611 秒的重建解除了时限，产物里于是留下 `budgetMs: 0`，而那个字段当时没有任何检查读过它的内容。",
     "超时不等于失败：一份文件在自己的预算内没跑完，就不产生读数，也不会被判成红，只留在 `pending` 里等下一次运行补齐。这是刻意的——未完成的测量不是缺陷的证据。但它也不能被用来无限期拖延：`every-category-has-a-reading` 要求类别里每一份文件都有读数，所以期限只能推迟工作量，不能丢掉它。",
     "运行器自带期限（`--window-ms`），且单份文件的预算（`--target-timeout-ms`）被限制在该期限之内。这不是可选的谨慎：把内层预算设在期限之上，内层就永远来不及触发，外层窗口一到就把整批进度一起带走——本板块第一次六类实测正是这样丢掉了一整个类别的读数。",
     "登记表刻意只允许 2 条以内并逐轮核对：登记的失效一旦转绿，「红集恰好等于声明集」会因为「已声明却转绿」而失败。只有属于*已测*类别却转绿的登记项才算陈旧；属于尚未测完的类别的登记项记为 `pendingRed` 并排除在判断之外，否则分批测量的中间态会被读成登记表失效。这是要求清理登记表的指令，不是长期豁免。",

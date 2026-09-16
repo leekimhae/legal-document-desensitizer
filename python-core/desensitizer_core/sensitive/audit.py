@@ -264,9 +264,9 @@ def scrub(text, redactor=None):
         for label, start, end in redactor._spans(text):
             spans.append((start, end, label))
     source = text
+    collect(OPAQUE_TOKEN_PATTERN, 'opaque-token', source)
     for label, pattern in STRUCTURAL_PATTERNS:
         collect(pattern, label, source)
-    collect(OPAQUE_TOKEN_PATTERN, 'opaque-token', source)
 
     if not spans:
         return Redaction(text, [], 0, [])
@@ -480,6 +480,13 @@ def contract():
             'appendTempSuffix': APPEND_TEMP_SUFFIX,
             'steps': list(AUDIT_STEPS), 'fieldRules': list(FIELD_RULES),
             'fields': [{'name': name, 'kind': kind} for name, kind in ENTRY_FIELDS],
+            # The three fields the caller may put text into - the ones the screen
+            # touches - travel in the pin rather than being re-derived by a
+            # renderer, because "which fields does the screen cover" is the second
+            # clause of the task and a reader has to be able to check it without a
+            # round trip.  Derived from `_scrubbable` so that the pin cannot list a
+            # field the engine does not actually screen.
+            'scrubbedFields': list(_scrubbable({})),
             'policyFields': list(POLICY_FIELDS),
             'actions': list(AUDIT_ACTIONS), 'outcomes': list(AUDIT_OUTCOMES),
             'secretLabels': list(vault.SECRET_LABELS),

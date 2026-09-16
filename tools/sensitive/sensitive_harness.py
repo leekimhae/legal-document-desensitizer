@@ -86,7 +86,7 @@ import sys
 REPO = Path(__file__).absolute().parents[2]
 sys.path.insert(0, str(REPO / 'python-core'))
 from desensitizer_core import sensitive  # noqa: E402
-from desensitizer_core.sensitive import recovery, resolution, vault, verify  # noqa: E402
+from desensitizer_core.sensitive import audit, recovery, resolution, vault, verify  # noqa: E402
 
 ALL = list(sensitive.IMPLEMENTED_IDS)
 CORPUS = REPO / 'python-core/tests/fixtures/sensitive-corpus-v3.json'
@@ -1792,13 +1792,390 @@ def _recovery_flow(request):
             'secrets': {'master': master.hex()}}
 
 
+def audit_stdin():
+    """The T08.3 audit battery, driven from stdin.
+
+    The request is ``{'op': 'contract'|'battery'|'redaction'|'append', ...}``:
+
+    ``contract``   returns the layer's cross-language pin.
+    ``battery``    builds the battery here and returns, per case, **the
+                   expectation declared before the call and the observation made
+                   after it, side by side and uncompared**.  The comparison is
+                   the acceptance's to make - a battery that graded itself would
+                   be reporting its own arithmetic as a measurement of the
+                   engine.
+    ``redaction``  scrubs a list of strings, for the agreement table with the
+                   TypeScript twin: which kinds a piece of text is recognised as
+                   carrying is the one judgement in this layer a renderer has to
+                   be able to make without a round trip, so both languages
+                   answering it the same way is a measurement rather than two
+                   paragraphs that look alike.
+    ``append``     writes entries to a scratch log and reads them back, so the
+                   acceptance can grade what reached the disk rather than what
+                   the layer says it wrote.
+
+    The material is synthetic and the secrets are derived from a label, the way
+    T08.1's and T08.2's are; none of it is real, and none of it may reach an
+    artefact.  What this layer *records* is the point, so every case is graded on
+    the entry it produced as well as on the refusal it returned.
+    """
+    request = json.loads(sys.stdin.read())
+    operation = request.get('op')
+    if operation == 'contract':
+        return {'contract': audit.contract()}
+    if operation == 'battery':
+        return _audit_battery(request)
+    if operation == 'redaction':
+        return _audit_redaction(request)
+    if operation == 'append':
+        return _audit_append(request)
+    if operation == 'targets':
+        rows = []
+        for path in request.get('paths', []):
+            try:
+                section = audit.classify_target(path)
+                rows.append({'path': path, 'ok': True, 'section': section})
+            except audit.AuditError as error:
+                rows.append({'path': path, 'ok': False, 'code': error.code})
+        return {'rows': rows}
+    raise SystemExit('unknown audit operation: %r' % (operation,))
+
+
+def _audit_master(label):
+    return hashlib.sha256(('t08.3-audit-%s' % label).encode('utf-8')).digest()
+
+
+def _audit_redactor(label='battery'):
+    """A redactor holding every secret label, all of them derived from one label.
+
+    All six labels hold the *same* bytes, which is the strictest form for this
+    layer: the screen has to recognise the value under whichever name it arrives
+    under, and a case that leaked one spelling but caught another would show up
+    as a partial hit rather than as a clean pass.
+    """
+    master = _audit_master(label)
+    return vault.SecretRedactor([(name, master) for name in vault.SECRET_LABELS]), master
+
+
+def _audit_redaction(request):
+    """Scrub a list of strings and report kinds, never the values."""
+    redactor, _ = _audit_redactor(request.get('label', 'redaction'))
+    rows = []
+    for text in request.get('texts', []):
+        result = audit.scrub(text, redactor)
+        rows.append({'text': result.text, 'labels': result.labels, 'count': result.count})
+    return {'rows': rows, 'labels': sorted(audit.contract()['structuralLabels'])
+            + ['opaque-token'] + list(vault.SECRET_LABELS)}
+
+
+def _audit_append(request):
+    """Write entries to a scratch log and read them back.
+
+    Returns both halves deliberately: the entries the layer says it wrote, and
+    the bytes the file actually holds.  A reader that trusted the first would be
+    accepting the writer's account of itself.
+    """
+    case_id = request.get('caseId', 'case-audit-append')
+    redactor, _ = _audit_redactor(request.get('label', 'append'))
+    scratch = _fresh_tree(request.get('scratch') or REPO / '.runtime/tmp-audit-append')
+    section = scratch / audit.AUDIT_SECTION
+    section.mkdir(parents=True, exist_ok=True)
+    target = section / audit.AUDIT_NAME
+    prepared = [audit.entry(case_id, actor, action, outcome, '2026-01-01T00:00:00Z',
+                            'corr-%03d' % index, object_id=object_id, redactor=redactor)[0]
+                for index, (actor, action, outcome, object_id) in enumerate(
+                    request.get('rows', []), start=1)]
+    written = audit.append(prepared, target)
+    on_disk = audit.read_entries(target) if target.exists() else []
+    raw = target.read_text(encoding='utf-8') if target.exists() else ''
+    return {'caseId': case_id, 'written': written, 'entries': on_disk,
+            'lineCount': len([line for line in raw.split('\n') if line]),
+            'rawSha256': hashlib.sha256(raw.encode('utf-8')).hexdigest(),
+            'secrets': {'master': _audit_master(request.get('label', 'append')).hex()},
+            'contract': audit.contract(), 'codes': list(audit.AUDIT_CODES)}
+
+
+def _audit_battery(request):
+    """Run every declared case and return the declarations beside the readings.
+
+    The reading of interest differs per case, and that is the point: for a
+    refusal it is the code, for a screen it is the *entry that would be stored*
+    (because "the screen ran" and "the screen ran on the field whose value
+    matters" are different claims), and for a forbidden destination it is what
+    the directory holds afterwards.
+    """
+    case_id = request.get('caseId', 'case-audit')
+    redactor, master = _audit_redactor(request.get('label', 'battery'))
+    scratch = _fresh_tree(request.get('scratch') or REPO / '.runtime/tmp-audit-battery')
+    records = []
+    control = {}
+
+    def workspace(name):
+        """A fresh case root holding only the internal section the log lives in."""
+        root = scratch / name
+        section = root / audit.AUDIT_SECTION
+        section.mkdir(parents=True, exist_ok=True)
+        return root, section, section / audit.AUDIT_NAME
+
+    def build(actor='刘律师', action='text-scanned', outcome='succeeded',
+              object_id=None, case=None, occurred='2026-01-01T00:00:00Z',
+              correlation='corr-1', category=None, count=None, red=None):
+        return audit.entry(case or case_id, actor, action, outcome, occurred, correlation,
+                           object_id=object_id, category_id=category, record_count=count,
+                           redactor=redactor if red is None else red)
+
+    def run(name, declared, body, watch=(), tree=None):
+        """Execute one case and collect the reading.
+
+        ``tree`` names a directory whose contents are read after the call, for
+        the same reason T08.2's cases read the section: "it was refused" and "it
+        was refused and left nothing behind" are different claims, and the only
+        place the difference lives is on the disk.  Reading it here rather than
+        inside the case keeps the case body about the engine.
+
+        A declaration's key names the reading it is about: ``'refused'`` or
+        ``'residue'`` is read from the observation, and ``'entry.actor'`` from
+        the entry the layer returned.  The keys are resolved here so that the
+        acceptance receives, for every declared key, a value that exists - a
+        dotted key left unresolved would make ``undefined === undefined`` look
+        like agreement, which is the empty-`Buffer` trap in a new place.
+        """
+        def resolve(observation, key):
+            head, _, tail = key.partition('.')
+            if head not in observation:
+                raise SystemExit('declared key %r names no reading (%s)'
+                                 % (key, name))
+            value = observation[head]
+            while tail:
+                head, _, tail = tail.partition('.')
+                if not isinstance(value, dict) or head not in value:
+                    return None
+                value = value[head]
+            return value
+
+        observation = {'refused': None, 'entry': None, 'receipt': None}
+        if tree is not None:
+            observation['residue'] = []
+            observation['fileWritten'] = False
+        try:
+            produced = body()
+            document, receipt = (produced if isinstance(produced, tuple)
+                                 else (produced, None))
+            observation['entry'] = document
+            # A case body is allowed to return a bare document (the field-list
+            # cases do, because what they exercise is the refusal and not the
+            # receipt).  Guarding here rather than calling unconditionally keeps a
+            # mutated engine reporting a *reading* instead of crashing the whole
+            # battery - a crash is not a measurement, and a failure set produced
+            # by the harness dying says nothing about which check caught what.
+            observation['receipt'] = None if receipt is None else receipt.as_receipt()
+        except audit.AuditError as error:
+            observation['refused'] = error.code
+        except AssertionError as error:
+            observation['refused'] = 'ACCEPTED: %s' % (error,)
+        if tree is not None:
+            observation['residue'] = sorted(item.name for item in tree.iterdir())
+            observation['fileWritten'] = (tree / audit.AUDIT_NAME).is_file()
+        # Every declared key is echoed back as a resolved reading, so the
+        # comparison on the other side is key-for-key against a value that was
+        # actually taken rather than against a key that happened to be absent.
+        observation['declared'] = {key: resolve(observation, key) for key in declared}
+        case = {'caseId': name, 'declared': declared, 'observed': observation}
+        if watch:
+            case['watch'] = list(watch)
+        records.append(case)
+        return observation
+
+    # -- the honest case, and the control that makes the battery discriminating
+    honest = run('honest', {'refused': None, 'entry.redactionLabels': [],
+                            'entry.redactedCount': 0,
+                            'entry.entryVersion': audit.ENTRY_VERSION},
+                 lambda: build(object_id='材料A', category='id_card', count=3))
+    control['honestDigest'] = (honest['entry'] or {}).get('entryDigest')
+
+    # -- the screen, on the three fields that carry caller text
+    run('actor-scrubbed', {'refused': None, 'entry.actor': '律师[已屏蔽]',
+                           'entry.redactedCount': 1,
+                           'receipt.labels': ['mobile']},
+        lambda: build(actor='律师13800138000'))
+    run('object-scrubbed', {'refused': None,
+                            'entry.objectId': '材料[已屏蔽]',
+                            'receipt.labels': ['bank-card', 'id-card', 'unified-code']},
+        lambda: build(object_id='材料110101198503050039'))
+    # A resident ID is eighteen digits, so it is also a bank-card-length run and
+    # also a unified-code-shaped token.  All three labels are correct and all
+    # three are reported: naming only one would be this layer quietly discarding
+    # the other two rules' agreement, and the point of reporting kinds rather
+    # than values is that a reader can see the overlap instead of guessing at it.
+    run('key-material-scrubbed', {'refused': None,
+                                  'receipt.labels': ['master', 'opaque-token']},
+        lambda: build(object_id='密文 %s 完' % master.hex()))
+    # A field the layer generates itself is out of the screen's way on purpose:
+    # screening a value drawn from a closed set could only ever find nothing, and
+    # a check that cannot fail is not evidence.  This case is the pairing that
+    # makes the claim above measurable - the same text in a scrubbed field moves
+    # the counter, in a generated one it cannot.
+    run('generated-field-is-untouched', {'refused': None, 'entry.redactedCount': 0,
+                                         'entry.action': 'text-scanned'},
+        lambda: build(object_id='材料B'))
+
+    # -- identifiers only: the closed field list, and the bounds on the text
+    run('unknown-field-refused', {'refused': 'SENSITIVE_AUDIT_FIELD_UNKNOWN'},
+        lambda: (audit.assert_known_fields({**build()[0], 'documentText': '整篇原文'}), None))
+    for name, declared, kwargs in (
+            ('actor-empty', {'refused': 'SENSITIVE_AUDIT_ACTOR_INVALID'}, {'actor': '   '}),
+            ('actor-too-long',
+             {'refused': 'SENSITIVE_AUDIT_ACTOR_INVALID'},
+             {'actor': 'x' * (audit.MAX_ACTOR_CHARS + 1)}),
+            ('actor-newline',
+             {'refused': 'SENSITIVE_AUDIT_ACTOR_INVALID'}, {'actor': '刘律师\n伪造行'}),
+            ('object-too-long',
+             {'refused': 'SENSITIVE_AUDIT_OBJECT_ID_INVALID'},
+             {'object_id': 'x' * (audit.MAX_OBJECT_CHARS + 1)}),
+            ('correlation-bad-char',
+             {'refused': 'SENSITIVE_AUDIT_CORRELATION_INVALID'},
+             {'correlation': 'corr 1/2'}),
+            ('action-unknown', {'refused': 'SENSITIVE_AUDIT_ACTION_UNKNOWN'},
+             {'action': 'read-everything'}),
+            ('outcome-unknown', {'refused': 'SENSITIVE_AUDIT_OUTCOME_UNKNOWN'},
+             {'outcome': 'maybe'}),
+            ('time-malformed', {'refused': 'SENSITIVE_AUDIT_TIME_INVALID'},
+             {'occurred': '2026-01-01 00:00'}),
+            ('count-negative', {'refused': 'SENSITIVE_AUDIT_COUNT_INVALID'}, {'count': -1}),
+            ('category-unknown', {'refused': 'SENSITIVE_AUDIT_INPUT_INVALID'},
+             {'category': 'not-a-category'}),
+            ('case-id-invalid', {'refused': 'SENSITIVE_AUDIT_INPUT_INVALID'},
+             {'case': 'Case With Spaces'})):
+        run(name, declared, lambda kwargs=kwargs: build(**kwargs))
+
+    # -- append: internally, and never over the publish area
+    #
+    # These three go through `audit.append` rather than through the classifier
+    # directly.  The question is what the *writer* does with a bad destination,
+    # and a case that called `classify_target` itself would measure a function
+    # this layer might not use on the path that matters.
+    for name, declared, kwargs in (
+            ('publish-forbidden', {'refused': 'SENSITIVE_AUDIT_TARGET_FORBIDDEN',
+                                   'residue': [], 'fileWritten': False}, {'publish': True}),
+            ('wrong-name-forbidden', {'refused': 'SENSITIVE_AUDIT_TARGET_FORBIDDEN',
+                                      'residue': [], 'fileWritten': False},
+             {'name': 'audit.json'}),
+            ('wrong-section-forbidden', {'refused': 'SENSITIVE_AUDIT_TARGET_FORBIDDEN',
+                                         'residue': [], 'fileWritten': False},
+             {'section': '02_解析中间产物'})):
+        run(name, declared,
+            lambda kwargs=kwargs: _audit_refuse(root=scratch, redactor=redactor, **kwargs),
+            watch=('residue', 'fileWritten'), tree=_audit_target(scratch, **kwargs).parent)
+
+    # -- a write that cannot complete is named, and leaves no half line
+    #
+    # The destination is a *directory* named as the log file, so the open fails
+    # for a reason the layer cannot be blamed for but must still name.  Nothing
+    # is left behind because the failure happens at the open, before the payload
+    # exists - which is the fact the case records, and the reason the code is
+    # reachable at all rather than only in theory.  The residue watched here is
+    # the section, not the target: the directory standing in for the log is part
+    # of the fixture, so it is expected to still be there.  What must not appear
+    # is a half-written line beside it, which is why the check reads names.
+    run('write-failed', {'refused': 'SENSITIVE_AUDIT_WRITE_FAILED',
+                         'residue': [audit.AUDIT_NAME], 'fileWritten': False},
+        lambda: _audit_write_failure(scratch, redactor),
+        watch=('residue', 'fileWritten'),
+        tree=_audit_target(scratch, section=audit.AUDIT_SECTION).parent)
+
+    # -- the honest write, measured against the bytes that reached the disk
+    _, section, target = workspace('append-honest')
+    rows = [build(object_id='材料A', category='id_card', count=2)[0],
+            build(action='release-published', outcome='succeeded', object_id='v3')[0]]
+    audit.append(rows, target)
+    control['appended'] = len(audit.read_entries(target))
+    control['appendedLines'] = len([line for line in
+                                    target.read_text(encoding='utf-8').split('\n') if line])
+    control['appendedEntries'] = audit.read_entries(target)
+    control['directory'] = sorted(item.name for item in section.iterdir())
+    # A second append must add lines, not replace them: an audit log that
+    # overwrote itself would look identical right up until the second write.
+    audit.append([build(action='mapping-verified', outcome='succeeded')[0]], target)
+    control['afterSecondAppend'] = len(audit.read_entries(target))
+
+    control['actions'] = list(audit.AUDIT_ACTIONS)
+    control['outcomes'] = list(audit.AUDIT_OUTCOMES)
+    control['fields'] = [name for name, _ in audit.ENTRY_FIELDS]
+    control['scrubbedFields'] = list(audit._scrubbable({}))
+    control['structuralLabels'] = [label for label, _ in audit.STRUCTURAL_PATTERNS]
+    control['redaction'] = audit.REDACTION
+    control['entriesAreData'] = all(isinstance(entry, dict) for entry in control['appendedEntries'])
+
+    return {'caseId': case_id, 'records': records, 'control': control,
+            'secrets': {'master': master.hex()},
+            'contract': audit.contract(), 'codes': list(audit.AUDIT_CODES)}
+
+
+def _audit_target(root, name=audit.AUDIT_NAME, section=audit.AUDIT_SECTION, publish=False):
+    """A destination to try.  `publish` puts the *correct* section inside the
+    publish area on purpose.
+
+    The dangerous path is not the one that is wrong in an obvious way - a log in
+    the publish area under some other section name would be refused by the
+    section rule anyway, and a case built that way measures the section rule while
+    claiming to measure the publish rule.  What has to be reachable is the path
+    that is right about everything except whose folder it is in: the section is
+    the audit section and the file name is the audit file name, and the only
+    thing wrong is that the whole thing sits under `02_Agent脱敏材料`.  That is
+    the write which would put a durable record of the case into the material
+    prepared for someone outside the firm, so that is the vector.
+    """
+    base = root / ('publish-root' if publish else 'case')
+    directory = (base / vault.PUBLISH_ROOT_NAME / section) if publish else (base / section)
+    directory.mkdir(parents=True, exist_ok=True)
+    return directory / name
+
+
+def _audit_refuse(root, redactor, **kwargs):
+    """One append at one destination: returns the refusal, or raises if accepted.
+
+    Raising on acceptance is deliberate.  Every caller declares a refusal, so a
+    destination this layer *accepts* has to fail loudly rather than return a
+    value the caller would have to remember to check - an accepted publish-area
+    write is the exact defect these three cases exist to catch.
+    """
+    target = _audit_target(root, **kwargs)
+    entry = audit.entry('case-audit', '刘律师', 'text-scanned', 'succeeded',
+                        '2026-01-01T00:00:00Z', 'corr-1', redactor=redactor)[0]
+    try:
+        audit.append([entry], target)
+    except audit.AuditError as error:
+        raise
+    raise AssertionError('an audit append was accepted at %s' % (kwargs,))
+
+
+def _audit_write_failure(root, redactor):
+    """An append whose destination cannot be opened: a directory in the log's place.
+
+    Building this state by hand is the only way to reach `WRITE_FAILED`, and a
+    code that no case can reach is this project's recurring "defined but never
+    reached" fault - so the alternative to constructing a bad destination is a
+    vocabulary entry nobody has ever seen fire.
+
+    The refusal is left to travel: `run` is what observes an `AuditError`, so
+    catching it here would turn the case's reading into a return value and the
+    declaration would no longer be compared against the layer's own behaviour.
+    """
+    target = _audit_target(root, section=audit.AUDIT_SECTION)
+    target.mkdir(parents=True, exist_ok=True)
+    entry = audit.entry('case-audit', '刘律师', 'text-scanned', 'succeeded',
+                        '2026-01-01T00:00:00Z', 'corr-1', redactor=redactor)[0]
+    audit.append([entry], target)
+
+
 def refusal_codes():
     """The engine's named refusals, so the offline contract can pin the vocabulary."""
     return {'policyCodes': list(sensitive.POLICY_CODES), 'scanCodes': list(sensitive.SCAN_CODES),
             'resolutionCodes': list(sensitive.RESOLUTION_CODES),
             'vaultCodes': list(sensitive.VAULT_CODES),
             'integrityCodes': list(verify.IntegrityError.CODES),
-            'recoveryCodes': list(recovery.RecoveryError.CODES)}
+            'recoveryCodes': list(recovery.RecoveryError.CODES),
+            'auditCodes': list(audit.AUDIT_CODES)}
 
 
 def scan_stdin():
@@ -1840,7 +2217,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('command', choices=('catalog', 'cases', 'corpus', 'redteam', 'resolution',
                                             'resolve', 'scan', 'variants', 'vault', 'verify',
-                                            'recovery'))
+                                            'recovery', 'audit'))
     arguments = parser.parse_args()
     if arguments.command == 'catalog':
         document = {'catalog': sensitive.catalog(), **refusal_codes()}
@@ -1862,6 +2239,8 @@ def main():
         document = verify_stdin()
     elif arguments.command == 'recovery':
         document = recovery_stdin()
+    elif arguments.command == 'audit':
+        document = audit_stdin()
     else:
         document = report()
     sys.stdout.write(json.dumps(document, ensure_ascii=False, sort_keys=True))

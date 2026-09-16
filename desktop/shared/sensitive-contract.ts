@@ -1205,6 +1205,32 @@ export function classifyRecoveryTarget(path: string, publishRoot = SENSITIVE_PUB
   return { ok: true, section: SENSITIVE_RECOVERY_SECTION };
 }
 
+export type SensitiveAuditTarget = { ok: true; section: typeof SENSITIVE_AUDIT_SECTION }
+  | { ok: false; code: SensitiveAuditCode };
+
+// Mirrors `audit.classify_target`, which delegates the ordering to the vault's
+// classifier and checks the file name itself - the vault knows the recovery file's
+// name and not this one.  Kept here for the same reason the recovery twin exists:
+// the destination question has to be answerable without a round trip, and an
+// answer table over paths is a measurement only if both sides can be asked.
+//
+// The publish area is refused first, and it is refused under this layer's own
+// code rather than the vault's: `SENSITIVE_AUDIT_TARGET_FORBIDDEN` is what a
+// caller of this layer sees, which is why the Python side raises it here instead
+// of letting the vault's code travel.
+export function classifyAuditTarget(path: string, publishRoot = SENSITIVE_PUBLISH_ROOT_NAME,
+  section = SENSITIVE_AUDIT_SECTION, fileName = SENSITIVE_AUDIT_NAME): SensitiveAuditTarget {
+  const parts = String(path).split(/[\\/]+/).filter((part) => part.length > 0);
+  if (parts.length === 0 || parts.some((part) => part === '.' || part === '..'))
+    return { ok: false, code: 'SENSITIVE_AUDIT_TARGET_FORBIDDEN' };
+  if (parts.some((part) => part.toLowerCase() === publishRoot.toLowerCase()))
+    return { ok: false, code: 'SENSITIVE_AUDIT_TARGET_FORBIDDEN' };
+  const at = parts.indexOf(section);
+  if (at < 0 || at === parts.length - 1) return { ok: false, code: 'SENSITIVE_AUDIT_TARGET_FORBIDDEN' };
+  if (parts[parts.length - 1] !== fileName) return { ok: false, code: 'SENSITIVE_AUDIT_TARGET_FORBIDDEN' };
+  return { ok: true, section: SENSITIVE_AUDIT_SECTION };
+}
+
 export const sensitiveRecoveryContractSchema = z.strictObject({ schemaVersion: z.literal(1),
   recoveryVersion: z.literal(SENSITIVE_RECOVERY_VERSION),
   warningVersion: z.literal(SENSITIVE_RECOVERY_WARNING_VERSION),
@@ -1463,6 +1489,11 @@ export const sensitiveAuditContractSchema = z.strictObject({ schemaVersion: z.li
   fieldRules: z.array(z.enum(SENSITIVE_AUDIT_FIELD_RULES)).min(1),
   fields: z.array(z.strictObject({ name: z.string().min(1),
     kind: sensitiveAuditFieldKindSchema })).min(1),
+  // The fields the screen covers, declared here as well so a reader can check
+  // "which fields may carry text" against the pin without a round trip.  Without
+  // this key in the schema the pin could drop it entirely and still validate,
+  // which would leave the second clause with nothing in the pin to point at.
+  scrubbedFields: z.array(z.enum(SENSITIVE_AUDIT_SCRUBBED_FIELDS)).min(1),
   policyFields: z.array(z.enum(SENSITIVE_AUDIT_POLICY_FIELDS)).min(1),
   actions: z.array(sensitiveAuditActionSchema).min(1),
   outcomes: z.array(sensitiveAuditOutcomeSchema).min(1),
@@ -1497,6 +1528,19 @@ export const sensitiveAuditContractSchema = z.strictObject({ schemaVersion: z.li
     if (new Set(contract.fields.map((field) => field.kind)).size
       !== SENSITIVE_AUDIT_FIELD_KINDS.length)
       invalid('A field kind is unrepresented in the pin');
+    // The five field rules are what "only identifiers, actions and outcomes"
+    // means once it is written down, and the three scrubbed fields are the
+    // second clause's scope.  Both were declared in the schema's shape and
+    // neither was compared with the language's own list, so a pin could lose
+    // `no-document-text` or `actor` and still validate - a shape that is
+    // checked for its type but never for its contents is a shape that only
+    // looks pinned.
+    if (!same(contract.fieldRules, SENSITIVE_AUDIT_FIELD_RULES))
+      invalid('The pin omits a field rule');
+    if (!same(contract.scrubbedFields, SENSITIVE_AUDIT_SCRUBBED_FIELDS))
+      invalid('The pin omits a scrubbed field');
+    if (!same(contract.policyFields, SENSITIVE_AUDIT_POLICY_FIELDS))
+      invalid('The pin omits a policy field');
     // The three clauses have to be present by name: a pin that dropped
     // `scrub-before-write` would still validate as a shorter list, and the clause
     // this layer exists for is exactly the one a shorter list would lose.
@@ -1522,6 +1566,7 @@ export const sensitiveAuditContract: SensitiveAuditContract = {
   appendTempSuffix: '.writing',
   steps: [...SENSITIVE_AUDIT_STEPS], fieldRules: [...SENSITIVE_AUDIT_FIELD_RULES],
   fields: SENSITIVE_AUDIT_FIELDS.map((field) => ({ name: field.name, kind: field.kind })),
+  scrubbedFields: [...SENSITIVE_AUDIT_SCRUBBED_FIELDS],
   policyFields: [...SENSITIVE_AUDIT_POLICY_FIELDS],
   actions: [...SENSITIVE_AUDIT_ACTIONS], outcomes: [...SENSITIVE_AUDIT_OUTCOMES],
   secretLabels: [...SENSITIVE_VAULT_SECRET_LABELS],

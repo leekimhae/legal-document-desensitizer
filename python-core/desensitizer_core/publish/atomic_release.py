@@ -7,11 +7,14 @@ may be pointed at, because pointing a reader at something is a decision about
 time rather than about content.  This board is that decision.
 
 **The candidate is built somewhere the reader cannot name.**  Staging happens in
-`<parent>/.CaseRedactor.publish-staging-<uuid>` - outside the release root, a
+`<parent>/.CaseRedactor.publish-staging-<rootKey>-<uuid>` - outside the release root, a
 sibling of it, on the same volume - so a half-built release is never a name
 inside the directory an Agent was granted.  The architecture record says the same
 thing in one line, and the reason it holds is that the Agent's grant is written
 against the release root and never against its parent.
+The canonical root's digest scopes both candidates and journals: sharing a
+parent never gives recovery ownership of a sibling root's unfinished publish.
+Legacy names without that scope are left untouched because their owner is unknown.
 
 **A version is made visible by one rename.**  Nothing is ever created inside
 `versions/`: the finished candidate is renamed onto a name that does not exist
@@ -526,27 +529,43 @@ def _version_dir(root, release_id):
 
 
 def _staging_names(root):
-    """The staging directories this layer made, by name, and nothing else.
+    """The staging directories for this root, by name, and nothing else.
 
-    Selected by the full shape - the prefix *and* a parseable suffix - so that a
+    Selected by the root-specific prefix and a parseable UUID suffix, so that a
     directory that merely looks like one of ours is reported rather than deleted.
     """
     parent = os.path.dirname(root)
+    prefix = _staging_prefix(root)
     found = []
     try:
         names = os.listdir(parent)
     except OSError:
         return found
     for name in names:
-        if not name.startswith(STAGING_PREFIX):
+        if not name.startswith(prefix):
             continue
         try:
-            uuid.UUID(name[len(STAGING_PREFIX):])
+            uuid.UUID(name[len(prefix):])
         except ValueError:
             continue
         found.append(name)
     found.sort(key=_sort_key)
     return found
+
+
+def _root_key(root):
+    """Stable identity for one canonical root, without putting its path in reports."""
+    canonical = os.path.normcase(os.path.realpath(root)).replace('\\', '/')
+    return _digest_bytes(canonical.encode('utf-8'))
+
+
+def _staging_prefix(root):
+    return STAGING_PREFIX + _root_key(root) + '-'
+
+
+def _journal_path(root):
+    return os.path.join(os.path.dirname(root),
+                        JOURNAL_NAME[:-5] + '-' + _root_key(root) + '.json')
 
 
 # ---------------------------------------------------------------------------
@@ -713,7 +732,7 @@ def begin(agent_root, release_id, checkpoint=None):
     parent = _checked_staging(root)
     _checked_versions(root)
     _refuse_if_published(root, release_id)
-    name = STAGING_PREFIX + str(uuid.uuid4())
+    name = _staging_prefix(root) + str(uuid.uuid4())
     staging = os.path.join(parent, name)
     try:
         os.mkdir(staging)
@@ -906,7 +925,7 @@ def _write_journal(agent_root, fields):
     """The record of a publish that is in flight, or that there is none."""
     document = {'schemaVersion': 1, 'releaseVersion': RELEASE_VERSION}
     document.update({key: fields[key] for key in ('state', 'releaseId', 'staging')})
-    _write_by_single_rename(os.path.join(os.path.dirname(agent_root), JOURNAL_NAME),
+    _write_by_single_rename(_journal_path(agent_root),
                             _encode(document))
 
 
@@ -915,8 +934,8 @@ def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
 
     Ordered so that every interruption leaves a state a reader can live with:
 
-    * the journal is written before the candidate exists, so an interrupted run
-      leaves a record of the candidate rather than an unexplained directory;
+    * the journal is written before the candidate is filled; its root-scoped
+      name also identifies an empty orphan if the first journal write is interrupted;
     * the version is renamed into place *before* the journal says it was, so the
       journal never names a version that is not on disk;
     * the pointer is replaced last of the three, so between the rename and the
@@ -979,7 +998,7 @@ def _read_journal(root):
     treating a corrupt one as idle would erase the only record of a publish that
     was interrupted.
     """
-    path = os.path.join(os.path.dirname(root), JOURNAL_NAME)
+    path = _journal_path(root)
     if not os.path.exists(path):
         return None
     document = _read_document(path)
@@ -1053,7 +1072,7 @@ def _state_of(root):
             issues.append('pointer:SENSITIVE_PUBLISH_POINTER_DANGLING')
     staging = _staging_names(root)
     strays = [name for name in ROOT_STRAYS if os.path.exists(os.path.join(root, name))]
-    journal_next = os.path.exists(os.path.join(os.path.dirname(root), JOURNAL_STRAY))
+    journal_next = os.path.exists(_journal_path(root) + '.next')
     if staging:
         issues.append('staging:unpublished-candidate')
     issues.extend('stray:%s' % name for name in strays)
@@ -1160,12 +1179,12 @@ def recover(agent_root, checkpoint=None):
         if os.path.exists(os.path.join(root, name)):
             os.remove(os.path.join(root, name))
             actions.append('%s:%s' % (ACTION_REMOVED_STRAY, name))
-    if os.path.exists(os.path.join(parent, JOURNAL_STRAY)):
-        os.remove(os.path.join(parent, JOURNAL_STRAY))
+    if os.path.exists(_journal_path(root) + '.next'):
+        os.remove(_journal_path(root) + '.next')
         actions.append('%s:%s' % (ACTION_REMOVED_STRAY, JOURNAL_STRAY))
     leftovers = os.listdir(parent) if os.path.isdir(parent) else []
     for name in sorted(leftovers, key=_sort_key):
-        if name.startswith(STAGING_PREFIX) and name not in staging:
+        if name.startswith(_staging_prefix(root)) and name not in staging:
             actions.append('%s:%s' % (ACTION_LEFT_UNRECOGNISED, name))
     repaired = False
     if target is not None and (current is None or current['releaseId'] != target):
@@ -1264,6 +1283,9 @@ def contract():
         'nameRule': NAME_RULE,
         'releaseIdRule': 'one-component-ascii-name-not-a-device',
         'stagingRule': 'sibling-of-the-root-on-the-same-volume',
+        'rootScopeRule': 'sha256-of-normcase-realpath-with-forward-slashes',
+        'stagingNameRule': 'stagingPrefix-rootKey-uuid',
+        'journalNameRule': 'insert-rootKey-before-json-extension',
         'versionRule': 'one-rename-onto-a-name-that-does-not-exist',
         'pointerRule': 'single-file-replace-never-truncate',
         'recoveryRule': 'abstain-unless-exactly-one-candidate',

@@ -46,7 +46,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -141,7 +141,11 @@ const RELEASE_B = fixture.releases[1].releaseId;
 const VERSION_A = join(SWEPT, 's1', 'agent', 'versions', RELEASE_A);
 const pointerText = readFileSync(join(SWEPT, 's1', 'agent', atomicReleaseContract.pointerName), 'utf8');
 const manifestText = readFileSync(join(VERSION_A, atomicReleaseContract.manifestName), 'utf8');
-const journalText = readFileSync(join(SWEPT, 's1', atomicReleaseContract.journalName), 'utf8');
+const canonicalRoot = realpathSync(join(SWEPT, 's1', 'agent'));
+const rootKey = createHash('sha256').update((process.platform === 'win32'
+  ? canonicalRoot.toLowerCase() : canonicalRoot).replaceAll('\\', '/'), 'utf8').digest('hex');
+const journalText = readFileSync(join(SWEPT, 's1',
+  `${atomicReleaseContract.journalName.slice(0, -5)}-${rootKey}.json`), 'utf8');
 const pointer = JSON.parse(pointerText);
 const manifest = JSON.parse(manifestText);
 const journal = JSON.parse(journalText);

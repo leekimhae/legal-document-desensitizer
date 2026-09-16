@@ -14,8 +14,10 @@ the shape that would break them, so that "it passed" means "the counterexample
 was tried".
 """
 import json
+import hashlib
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -480,6 +482,100 @@ class AtomicReleaseTest(unittest.TestCase):
         self.assertEqual(caught.exception.code, ar.CODE_NO_VERSION)
 
     # -- recovery ----------------------------------------------------------
+    def test_bug02_sibling_roots_have_independent_journals_and_candidates(self):
+        other = make_root(self.base, 'agent-other')
+        first = ar.begin(self.root, 'v1')
+        first_journal = ar._read_journal(self.root)
+        second = ar.begin(other, 'v1')
+        self.assertEqual(ar._read_journal(self.root), first_journal)
+        self.assertEqual(ar.inspect(self.root)['staging'], [first['stagingName']])
+        self.assertEqual(ar.inspect(other)['staging'], [second['stagingName']])
+        self.assertNotEqual(ar._read_journal(other), first_journal)
+
+    def test_bug02_recovery_preserves_every_byte_of_the_sibling_publish(self):
+        other = make_root(self.base, 'agent-other')
+        first = ar.begin(self.root, 'v1')
+        second = ar.begin(other, 'v1')
+        fill_candidate(first['stagingPath'])
+        fill_candidate(second['stagingPath'])
+        foreign = snapshot(second['stagingPath'])
+        journal = ar._read_journal(other)
+        # Recovery runs in a fresh process: ownership must survive a restart,
+        # rather than depending on an in-memory list of sessions.
+        run = subprocess.run([sys.executable, '-B', '-c',
+                              'import sys,json; sys.path.insert(0,sys.argv[1]); '
+                              'from desensitizer_core.publish import atomic_release as ar; '
+                              'print(json.dumps(ar.recover(sys.argv[2])))',
+                              os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              self.root], capture_output=True, text=True, check=True, timeout=30)
+        recovered = json.loads(run.stdout)
+        self.assertEqual(recovered['removedStaging'], [first['stagingName']])
+        self.assertTrue(os.path.isdir(second['stagingPath']))
+        self.assertEqual(snapshot(second['stagingPath']), foreign)
+        self.assertEqual(ar._read_journal(other), journal)
+        prepared = ar.prepare(second['stagingPath'], 'v1')
+        ar.commit(other, second['stagingPath'], 'v1', prepared['manifestDigest'])
+        ar.switch(other, 'v1')
+        self.assertEqual(ar.inspect(other)['current']['releaseId'], 'v1')
+        self.assertEqual(ar.recover(self.root)['removedStaging'], [])
+
+    def test_bug02_journal_next_and_corruption_are_scoped_to_one_root(self):
+        other = make_root(self.base, 'agent-other')
+        ar.begin(self.root, 'v1')
+        second = ar.begin(other, 'v1')
+        def journal_path(root):
+            canonical = os.path.normcase(os.path.realpath(root)).replace('\\', '/')
+            key = hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+            return os.path.join(self.base, ar.JOURNAL_NAME[:-5] + '-' + key + '.json')
+        own, foreign = journal_path(self.root), journal_path(other)
+        write_bytes(own + '.next', b'own interrupted journal')
+        write_bytes(foreign + '.next', b'foreign interrupted journal')
+        write_bytes(foreign, b'foreign corrupt journal')
+        ar.recover(self.root)
+        self.assertFalse(os.path.exists(own + '.next'))
+        self.assertTrue(os.path.isdir(second['stagingPath']))
+        with open(foreign + '.next', 'rb') as handle:
+            self.assertEqual(handle.read(), b'foreign interrupted journal')
+        before = snapshot(self.base)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.recover(other)
+        self.assertEqual(caught.exception.code, ar.CODE_JOURNAL_INVALID)
+        self.assertEqual(snapshot(self.base), before)
+
+    def test_bug02_orphan_before_journal_write_only_belongs_to_its_root(self):
+        from unittest.mock import patch
+        other = make_root(self.base, 'agent-other')
+        second = ar.begin(other, 'v1')
+        fill_candidate(second['stagingPath'])
+        with patch.object(ar, '_write_journal', side_effect=OSError('interrupted')):
+            with self.assertRaises(OSError):
+                ar.begin(self.root, 'v1')
+        orphan = ar.inspect(self.root)['staging']
+        self.assertEqual(len(orphan), 1)
+        self.assertNotIn(second['stagingName'], orphan)
+        before = snapshot(second['stagingPath'])
+        self.assertEqual(ar.recover(self.root)['removedStaging'], orphan)
+        self.assertEqual(snapshot(second['stagingPath']), before)
+
+    def test_bug02_legacy_unowned_material_is_never_claimed_or_deleted(self):
+        legacy = os.path.join(self.base, ar.STAGING_PREFIX + '00000000-0000-4000-8000-000000000000')
+        os.mkdir(legacy)
+        fill_candidate(legacy)
+        write_bytes(os.path.join(self.base, ar.JOURNAL_NAME), b'legacy journal')
+        write_bytes(os.path.join(self.base, ar.JOURNAL_STRAY), b'legacy next')
+        before = snapshot(self.base)
+        self.assertEqual(ar.inspect(self.root)['staging'], [])
+        self.assertEqual(ar.recover(self.root)['removedStaging'], [])
+        self.assertEqual(snapshot(self.base), before)
+
+    def test_bug02_root_aliases_reopen_the_same_scope(self):
+        started = ar.begin(self.root, 'v1')
+        alias = os.path.join(self.root, '.')
+        if os.name == 'nt':
+            alias = alias.upper()
+        self.assertEqual(ar.inspect(alias)['staging'], [started['stagingName']])
+        self.assertEqual(ar.recover(alias)['removedStaging'], [started['stagingName']])
+
     def test_a_candidate_left_behind_is_removed_and_the_pointer_is_left_alone(self):
         ar.publish(self.root, 'v1', fill_candidate)
         started = ar.begin(self.root, 'v9')
@@ -570,7 +666,7 @@ class AtomicReleaseTest(unittest.TestCase):
 
     def test_a_journal_this_layer_cannot_read_is_refused_and_changes_nothing(self):
         ar.publish(self.root, 'v1', fill_candidate)
-        journal = os.path.join(self.base, ar.JOURNAL_NAME)
+        journal = ar._journal_path(self.root)
         with open(journal, 'wb') as handle:
             handle.write(b'not json at all')
         before = snapshot(self.root)

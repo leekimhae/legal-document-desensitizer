@@ -325,9 +325,10 @@ def look(root, contract):
                     and entry['manifestDigest'] == pointer.get('manifestDigest') \
                     and entry['whole']:
                 standing.append(entry['releaseId'])
+    prefix = contract['stagingPrefix'] + root_scope(root) + '-'
     staging = [name for name in try_listdir(parent)
-               if name.startswith(contract['stagingPrefix'])
-               and own_uuid_shape(name[len(contract['stagingPrefix']):])]
+               if name.startswith(prefix)
+               and own_uuid_shape(name[len(prefix):])]
     return {
         'rootDigest': hashlib.sha256(json.dumps(snapshot(root), sort_keys=True,
                                                 ensure_ascii=False).encode('utf-8')).hexdigest(),
@@ -343,12 +344,22 @@ def look(root, contract):
         'staging': staging,
         'stagingInsideRoot': [name for name in try_listdir(root)
                               if name.startswith(contract['stagingPrefix'])],
-        'journalPresent': os.path.exists(os.path.join(parent, contract['journalName'])),
-        'journal': read_json_or_none(os.path.join(parent, contract['journalName'])),
-        'journalStray': os.path.exists(os.path.join(parent, contract['journalStray'])),
+        'journalPresent': os.path.exists(scoped_journal(root, contract)),
+        'journal': read_json_or_none(scoped_journal(root, contract)),
+        'journalStray': os.path.exists(scoped_journal(root, contract) + '.next'),
         'strays': [name for name in contract['rootStrays']
                    if os.path.exists(os.path.join(root, name))],
     }
+
+
+def root_scope(root):
+    canonical = os.path.normcase(os.path.realpath(root)).replace('\\', '/')
+    return hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+
+
+def scoped_journal(root, contract):
+    return os.path.join(os.path.dirname(root),
+                        contract['journalName'][:-5] + '-' + root_scope(root) + '.json')
 
 
 def read_json_or_none(path):
@@ -743,7 +754,7 @@ class Sweep(object):
     def _shape_of(self, root, contract):
         """The pointer, the manifest and the journal as documents with fixed keys."""
         pointer = read_json_or_none(os.path.join(root, contract['pointerName']))
-        journal = read_json_or_none(os.path.join(os.path.dirname(root), contract['journalName']))
+        journal = read_json_or_none(scoped_journal(root, contract))
         versions_dir = os.path.join(root, contract['versionsDirectory'])
         version = try_listdir(versions_dir)
         manifest = read_json_or_none(os.path.join(versions_dir, version[0],
@@ -1004,7 +1015,7 @@ class Sweep(object):
         os.makedirs(journal_case)
         journal_root = os.path.join(journal_case, 'agent')
         os.makedirs(journal_root)
-        journal = os.path.join(journal_case, contract['journalName'])
+        journal = scoped_journal(journal_root, contract)
         write_bytes(journal, b'{ this is not a document\n')
         before = snapshot(journal_root)
         broken = self.catch('recover-journal', lambda: ar.recover(journal_root), {})

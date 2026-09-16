@@ -354,6 +354,10 @@ class AgentAccessTest(unittest.TestCase):
         os.makedirs(work)
         findings = aa.internal_tree_findings(work, self.root)
         self.assertTrue(findings)
+        # BUG-02 scopes the publisher's journal to the canonical release root.
+        # The outside-grant inventory must still identify that actual journal.
+        scoped = os.path.basename(ar._journal_path(self.root))
+        self.assertIn('beside-the-release:' + scoped, [f['probe'] for f in findings])
         self.assertFalse(aa.is_inside(self.root, work))
         with self.assertRaises(aa.AgentAccessError) as caught:
             aa.read_material(self.root, '../../work/src-%s/documents/x.md' % RELEASE_ONE)

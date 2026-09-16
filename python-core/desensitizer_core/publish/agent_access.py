@@ -945,10 +945,12 @@ def internal_tree_findings(work, root):
     """
     findings = []
     parent = os.path.dirname(os.path.abspath(root))
+    scoped_journal = os.path.basename(ar._journal_path(os.path.abspath(root)))
     for name in _listdir_or_empty(parent):
         if name == os.path.basename(os.path.abspath(root)):
             continue
-        if name.startswith(INTERNAL_PREFIX) or name in (ar.JOURNAL_NAME, ar.JOURNAL_STRAY):
+        if name.startswith(INTERNAL_PREFIX) or name in (
+                ar.JOURNAL_NAME, ar.JOURNAL_STRAY, scoped_journal, scoped_journal + '.next'):
             findings.append({'probe': 'beside-the-release:%s' % name, 'code': CODE_INTERNAL_ENTRY,
                              'detail': '`%s` 与发布根同级，是发布自己的东西' % name})
     for name in _listdir_or_empty(work):

@@ -1260,9 +1260,8 @@ export const sensitiveRecoveryContractSchema = z.strictObject({ schemaVersion: z
     // because the engine asserts the same equality at import.
     if (!same(Object.keys(contract.warningTemplates), SENSITIVE_RECOVERY_WARNING_FACTS))
       invalid('The warning does not say exactly the facts it declares');
-    // The one thing that must never be true of the destination.
-    if (contract.recoverySection === SENSITIVE_PUBLISH_ROOT_NAME)
-      invalid('The recovery section is the publish area');
+    // recoverySection is already constrained to the internal destination by
+    // z.literal above; other destinations are rejected before this refinement.
     // The two leak-adjacent steps have to be present by name: a pin that dropped
     // `internal-output` would leave the ordering that makes it meaningful.
     for (const required of ['warning', 'internal-output', 'fail-safe-close'] as const) {
@@ -1940,4 +1939,3 @@ export const sensitiveSignatureContract: SensitiveSignatureContract = {
   vaultVersion: SENSITIVE_VAULT_VERSION,
   vaultCodes: Object.keys(sensitiveVaultMessages) as SensitiveVaultCode[],
 };
-

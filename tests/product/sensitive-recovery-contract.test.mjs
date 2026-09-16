@@ -84,6 +84,16 @@ test('the pin passes its own schema, and a pin that lost a clause does not', () 
     assert.equal(sensitiveRecoveryContractSchema.safeParse(broken).success, false, label);
 });
 
+test('the recovery destination literal rejects publish and arbitrary sections before refinement', () => {
+  assert.equal(sensitiveRecoveryContractSchema.safeParse(pin).success, true);
+  for (const recoverySection of ['02_Agent脱敏材料', '其他目录', '', null]) {
+    const result = sensitiveRecoveryContractSchema.safeParse({ ...pin, recoverySection });
+    assert.equal(result.success, false);
+    assert.ok(result.error.issues.some((issue) =>
+      issue.path.join('.') === 'recoverySection' && issue.code === 'invalid_value'));
+  }
+});
+
 test('the four clauses of the task are four steps of one vocabulary', () => {
   // The order is the flow: the warning precedes the confirmation, the confirmation
   // precedes the write, and the close is what a failure falls back to.  Written as

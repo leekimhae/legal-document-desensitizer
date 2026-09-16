@@ -1159,6 +1159,9 @@ def recover(agent_root, checkpoint=None):
     interruption, and they are ordered so that a refusal happens *before* the
     first deletion: a journal this layer cannot read, or a pointer with nothing
     honest to point at, ends the run with the disk exactly as it was found.
+    Filesystem cleanup errors propagate before any pointer repair or journal
+    reset. Earlier successful deletions need not be undone: a retry enumerates
+    what remains, while the unchanged journal still records the interrupted run.
     """
     root = _checked_root(agent_root)
     parent = os.path.dirname(root)
@@ -1173,7 +1176,18 @@ def recover(agent_root, checkpoint=None):
     actions = []
     staging = _staging_names(root)
     for name in staging:
-        shutil.rmtree(os.path.join(parent, name), ignore_errors=True)
+        directory = os.path.join(parent, name)
+        try:
+            shutil.rmtree(directory)
+        except FileNotFoundError:
+            # An already-absent candidate is clean; a missing child alone is not.
+            pass
+        try:
+            os.lstat(directory)
+        except FileNotFoundError:
+            pass
+        else:
+            raise OSError('暂存区删除后仍存在')
         actions.append('%s:%s' % (ACTION_REMOVED_STAGING, name))
     for name in ROOT_STRAYS:
         if os.path.exists(os.path.join(root, name)):

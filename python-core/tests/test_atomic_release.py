@@ -482,6 +482,114 @@ class AtomicReleaseTest(unittest.TestCase):
         self.assertEqual(caught.exception.code, ar.CODE_NO_VERSION)
 
     # -- recovery ----------------------------------------------------------
+    def test_bug03_failed_cleanup_preserves_journal_pointer_and_retry(self):
+        from unittest.mock import patch
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v2')
+        fill_candidate(started['stagingPath'])
+        write_bytes(ar._journal_path(self.root) + '.next', b'interrupted journal')
+        write_bytes(os.path.join(self.root, ar.POINTER_NEXT), b'interrupted pointer')
+        before = snapshot(self.base)
+        checkpoints = []
+
+        def denied(path, ignore_errors=False):
+            if not ignore_errors:
+                raise PermissionError('staging is locked')
+
+        with patch.object(ar.shutil, 'rmtree', side_effect=denied):
+            with self.assertRaises(PermissionError):
+                ar.recover(self.root, checkpoint=checkpoints.append)
+        self.assertEqual(snapshot(self.base), before)
+        self.assertEqual(checkpoints, [])
+        self.assertEqual(ar._read_journal(self.root)['state'], 'staging')
+        result = ar.recover(self.root)
+        self.assertEqual(result['removedStaging'], [started['stagingName']])
+        self.assertFalse(os.path.lexists(started['stagingPath']))
+        self.assertEqual(ar._read_journal(self.root)['state'], 'idle')
+        self.assertEqual(result['current']['releaseId'], 'v1')
+        self.assertEqual(ar.recover(self.root)['removedStaging'], [])
+
+    def test_bug03_silent_cleanup_cannot_be_reported_as_success(self):
+        from unittest.mock import patch
+        started = ar.begin(self.root, 'v1')
+        fill_candidate(started['stagingPath'])
+        with open(ar._journal_path(self.root), 'rb') as handle:
+            journal = handle.read()
+        with patch.object(ar.shutil, 'rmtree', return_value=None):
+            with self.assertRaises(OSError):
+                ar.recover(self.root)
+        with open(ar._journal_path(self.root), 'rb') as handle:
+            self.assertEqual(handle.read(), journal)
+        self.assertTrue(os.path.isdir(started['stagingPath']))
+
+    def test_bug03_partial_batch_failure_is_retryable_without_clearing_journal(self):
+        from unittest.mock import patch
+        first = ar.begin(self.root, 'v1')
+        second = ar.begin(self.root, 'v2')
+        for candidate in (first, second):
+            fill_candidate(candidate['stagingPath'])
+        names = ar._staging_names(self.root)
+        remaining = os.path.join(self.base, names[1])
+        before_journal = ar._read_journal(self.root)
+        real_remove = shutil.rmtree
+
+        def remove_then_fail(path, ignore_errors=False):
+            if path == remaining:
+                if not ignore_errors:
+                    raise PermissionError('second candidate is locked')
+                return
+            real_remove(path)
+
+        with patch.object(ar.shutil, 'rmtree', side_effect=remove_then_fail):
+            with self.assertRaises(PermissionError):
+                ar.recover(self.root)
+        self.assertFalse(os.path.lexists(os.path.join(self.base, names[0])))
+        self.assertTrue(os.path.isdir(remaining))
+        self.assertEqual(ar._read_journal(self.root), before_journal)
+        self.assertEqual(ar.recover(self.root)['removedStaging'], [names[1]])
+        self.assertEqual(ar._read_journal(self.root)['state'], 'idle')
+
+    def test_bug03_missing_child_is_not_mistaken_for_missing_candidate(self):
+        from unittest.mock import patch
+        started = ar.begin(self.root, 'v1')
+        fill_candidate(started['stagingPath'])
+        journal = ar._read_journal(self.root)
+        with patch.object(ar.shutil, 'rmtree', side_effect=FileNotFoundError('missing child')):
+            with self.assertRaises(OSError):
+                ar.recover(self.root)
+        self.assertEqual(ar._read_journal(self.root), journal)
+        self.assertTrue(os.path.isdir(started['stagingPath']))
+
+    def test_bug03_candidate_already_gone_is_safe_to_finish(self):
+        from unittest.mock import patch
+        started = ar.begin(self.root, 'v1')
+        shutil.rmtree(started['stagingPath'])
+        with patch.object(ar, '_staging_names', return_value=[started['stagingName']]):
+            result = ar.recover(self.root)
+        self.assertEqual(result['removedStaging'], [started['stagingName']])
+        self.assertEqual(ar._read_journal(self.root)['state'], 'idle')
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows read-only deletion semantics')
+    def test_bug03_real_readonly_file_preserves_pending_journal_until_retry(self):
+        import stat
+        started = ar.begin(self.root, 'v1')
+        locked = os.path.join(started['stagingPath'], 'locked.txt')
+        write_bytes(locked, b'synthetic pending candidate')
+        before = snapshot(self.base)
+        os.chmod(locked, stat.S_IREAD)
+        try:
+            with self.assertRaises(PermissionError):
+                ar.recover(self.root)
+            self.assertEqual(snapshot(self.base), before)
+            self.assertEqual(ar._read_journal(self.root)['state'], 'staging')
+        finally:
+            if os.path.exists(locked):
+                os.chmod(locked, stat.S_IWRITE | stat.S_IREAD)
+        result = ar.recover(self.root)
+        self.assertEqual(result['removedStaging'], [started['stagingName']])
+        self.assertFalse(os.path.lexists(started['stagingPath']))
+        self.assertEqual(ar._read_journal(self.root)['state'], 'idle')
+
     def test_bug02_sibling_roots_have_independent_journals_and_candidates(self):
         other = make_root(self.base, 'agent-other')
         first = ar.begin(self.root, 'v1')

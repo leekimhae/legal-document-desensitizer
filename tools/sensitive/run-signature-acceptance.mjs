@@ -128,8 +128,206 @@ const sameData = (left, right) => JSON.stringify(canonicalize(left))
 //
 // These are recorded rather than re-applied: a check that mutated the sources
 // while grading them would be grading a tree it had just changed.
+//
+// The table below is one offline measurement typed in.  `declared` is the set the
+// break was *aimed* at and `observed` is what the run reported, and the two are
+// kept as separate fields rather than one so that "they are equal" remains a
+// comparison the file performs instead of a claim the file makes.  Each `note`
+// has to answer "why exactly these, and not one more or one fewer": that is the
+// question that separates a measured failure set from a plausible-looking list,
+// and the one the project has been burned by answering with "the measurement says
+// so" when the probe itself was broken.
 // ---------------------------------------------------------------------------
-const MUTATIONS = [];
+const MUTATIONS = [
+  { id: 'M1',
+    file: 'python-core/desensitizer_core/sensitive/signature.py',
+    change: '复核人的策略由 refuse 改成 rewrite（门变成改写）',
+    declared: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'an-identifier-shaped-telephone-number-is-caught-by-the-screen',
+      'the-same-screen-gates-the-reviewer-and-rewrites-the-handle',
+      'both-languages-classify-the-reviewer-the-same-way',
+      'the-pin-is-the-python-engines-own-contract',
+      'the-boards-own-generator-refuses-a-stale-pin'],
+    observed: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'an-identifier-shaped-telephone-number-is-caught-by-the-screen',
+      'the-same-screen-gates-the-reviewer-and-rewrites-the-handle',
+      'both-languages-classify-the-reviewer-the-same-way',
+      'the-pin-is-the-python-engines-own-contract',
+      'the-boards-own-generator-refuses-a-stale-pin'],
+    note: '这一条把本层与 T08.3 的**有意分叉**撤销：门变回改写，于是一个签名会记录一个'
+      + '被过筛编辑过的人。声明七条的理由：单测里「手机号形状的标识必须被拒」那条红；'
+      + '电池里该用例声明 REVIEWER_INVALID 而实得 null（every-case-observed-…）；'
+      + '两条具名检查直接读复核人这一侧（an-identifier-shaped-… 以及 the-same-screen-…——'
+      + '**后者正是本轮发现并修掉的一个洞**：它原先只比对策略表，不比对该字段的实测，'
+      + '因此这条变异第一次施加时它是绿的，而它的自述却在宣称复核人被拒。'
+      + '把复核人的拒绝从「表里写的」变成「用例测到的」之后它才红，'
+      + '这也是它现在出现在本行、而不是像上一轮那样缺席的原因）；'
+      + '两个语言的对表在同一个向量上分叉（both-languages-…）；'
+      + '策略表是契约的一部分，改了它 pin 不再等于引擎自己的打印（the-pin-is-…），'
+      + '而本板块自带的生成器 --check 也因此拒绝（the-boards-own-generator-…）。'
+      + '**这条变异改的是策略而不是字段表**：把 reviewer 从过筛字段里删掉会让包在导入时'
+      + '就断言失败、整套东西变成崩溃级联，那是「一个无效的变异不是一条检查失败」。' },
+  { id: 'M2',
+    file: 'python-core/desensitizer_core/sensitive/signature.py',
+    change: '规则版本变成调用方可以传入的参数',
+    declared: ['unit-test_sensitive_signature',
+      'the-rule-version-is-read-out-of-the-engine-rather-than-taken-from-the-caller'],
+    observed: ['unit-test_sensitive_signature',
+      'the-rule-version-is-read-out-of-the-engine-rather-than-taken-from-the-caller'],
+    note: '**这条变异的行为对任何不传该参数的调用方毫无影响**——默认路径一字未改，'
+      + '因此 33 个电池用例、全部产物读数与其余单测断言都不动，'
+      + 'every-case-observed-… 仍然绿。能看见它的只有两处「读形状而不读结果」的地方：'
+      + '单测里用内省读出记录函数参数表的那条，和本台同名的具名检查。'
+      + '这在别处是缺点，在这里恰恰是全部要点：一个「规则版本读自引擎目录」的主张，'
+      + '若只能靠行为来测，就永远测不出「有人给它开了一个入口」——'
+      + '而入口的后果不是某次签署出错，是此后每一次签署都可以由调用方声明规则版本。'
+      + '「恰好两条」是实测结果：第三条检查（记录里确实有这两个规则字段）在入口被打开时'
+      + '仍然成立，因为它测的是记录的内容而不是入口的存在。' },
+  { id: 'M3',
+    file: 'python-core/desensitizer_core/sensitive/signature.py',
+    change: '被阻断的报告改报「漂移」（三态塌成两态）',
+    declared: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'every-named-refusal-was-actually-raised',
+      'a-self-consistent-report-that-says-no-is-refused-as-blocked',
+      'a-report-that-has-not-converged-is-refused-as-blocked',
+      'the-three-report-states-are-three-distinguishable-names'],
+    observed: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'every-named-refusal-was-actually-raised',
+      'a-self-consistent-report-that-says-no-is-refused-as-blocked',
+      'a-report-that-has-not-converged-is-refused-as-blocked',
+      'the-three-report-states-are-three-distinguishable-names'],
+    note: '三态塌成两态。声明六条：单测里 BLOCKED 那两条断言；'
+      + '电池里两个 BLOCKED 用例（自洽但说不、以及未收敛）声明 REPORT_BLOCKED 而实得 REPORT_DRIFT'
+      + '（every-case-observed-…）；REPORT_BLOCKED 于是在整个电池里不再被任何用例触发'
+      + '（every-named-refusal-…，「定义了却到不了」）；两条具名检查各自盯住一个 BLOCKED 用例；'
+      + '以及那条只断言三个名字互不相同的检查——它红在「数量从三变二」上。'
+      + '**ABSENT 那一态不受影响**：它由「清单没有绑定报告」决定，与报告内容无关，'
+      + '所以塌的正好是「文档自相矛盾」与「文档自洽但说不」这两种需要不同下一步的处置。' },
+  { id: 'M4',
+    file: 'python-core/desensitizer_core/sensitive/signature.py',
+    change: '报告摘要改为信任清单绑定的值，不再重算',
+    declared: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'a-report-whose-body-was-edited-after-its-digest-is-refused'],
+    observed: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'a-report-whose-body-was-edited-after-its-digest-is-refused'],
+    note: '只有一条用例能看见它，而这不是覆盖不足：在诚实的发布上，「按正文重算」与'
+      + '「抄清单绑定的值」得到的是同一个字符串，因此其余 32 个用例、全部产物读数与'
+      + '「报告以摘要加两个计数与会」那条检查都不动。唯一能分开两种做法的是'
+      + '**正文在摘要写定之后被改过**的那个用例——单测里有它的同名断言，'
+      + '电池里它声明 DRIFT 而实得 null（every-case-observed-…），具名检查直接读它。'
+      + '这正是「重算而不是比对」这条设计要求能被测量的全部理由：'
+      + '一份存下来的校验和，如果只被拿来比较而不被重算，它证明的是**存储**，不是**内容**。' },
+  { id: 'M5',
+    file: 'python-core/desensitizer_core/sensitive/signature.py',
+    change: '材料根改为从清单抄写，不再从盘上重算',
+    declared: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'the-material-root-is-recomputed-rather-than-taken-from-the-manifest'],
+    observed: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'the-material-root-is-recomputed-rather-than-taken-from-the-manifest'],
+    note: '与 M4 同形：诚实发布上抄来的根与算出来的根相等，于是只有'
+      + '「清单里的 contentDigest 与盘上不一致」那个用例能看见它——'
+      + '单测同名断言、电池里该用例声明 REFUSED 而实得 null、具名检查各一。'
+      + '**注意另一条同名的具名检查仍然绿**：它盯的是（一）本层源码里没有一行引用发布层，'
+      + '（二）诚实记录里的材料根等于本台在产物侧独立算出的值。'
+      + '在 M5 之下这两条都成立——本层仍然没有依赖发布层，而清单里的值与盘上仍然一致。'
+      + '两条检查因此测的是**不同的东西**：一条测这个数**是谁给的**，一条测它**此刻是否还成立**，'
+      + '而这条变异只打红后者。这也是「两条名字相近的检查」不算冗余的一个实例。' },
+  { id: 'M6',
+    file: 'python-core/desensitizer_core/sensitive/signature.py',
+    change: '写入前不再读台账（一个版本可以被签第二次）',
+    declared: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'every-named-refusal-was-actually-raised',
+      'a-version-that-already-has-a-signature-cannot-be-signed-again',
+      'a-ledger-that-cannot-be-read-is-not-the-same-as-one-that-cannot-be-written'],
+    observed: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'every-named-refusal-was-actually-raised',
+      'a-version-that-already-has-a-signature-cannot-be-signed-again',
+      'a-ledger-that-cannot-be-read-is-not-the-same-as-one-that-cannot-be-written'],
+    note: '不读台账，唯一性规则随之消失。声明五条：单测；电池里已经签过的版本那个用例声明'
+      + 'ALREADY_SIGNED 而实得 null（every-case-observed-…）；ALREADY_SIGNED 不再被任何用例触发'
+      + '（every-named-refusal-…）；具名检查直接读它。**第五条是这条变异最值钱的读数**：'
+      + '不读台账之后，一份损坏的台账也能被追加成功，于是「读到了但读不懂」'
+      + '与「根本没读」两种状态塌成一态，而区分这两种状态的那条检查正是为此存在——'
+      + '它证明那条检查测的是**读台账这件事**，不是台账的内容。' },
+  { id: 'M7',
+    file: 'python-core/desensitizer_core/sensitive/vault.py',
+    change: '落点判定不再拒绝发布区（本层是委托金库的）',
+    declared: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'the-publish-area-is-refused-even-with-the-right-section',
+      'a-forbidden-destination-leaves-no-half-written-file',
+      'both-languages-answer-the-destination-question-the-same-way',
+      'a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code'],
+    observed: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
+      'the-publish-area-is-refused-even-with-the-right-section',
+      'a-forbidden-destination-leaves-no-half-written-file',
+      'both-languages-answer-the-destination-question-the-same-way',
+      'a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code'],
+    note: '**这条变异改的是金库，不是本层**，而它照样打红本台六条检查——'
+      + '这就是「本层把落点判定的次序委托给金库」为真的实测证据：'
+      + '若本层自己实现了一遍判定，改金库不会动这里分毫；'
+      + '若本层只是**照抄**了一遍判定，那么两侧会在同一处一起错，对表反而是绿的。'
+      + '六条：单测；电池里发布区用例声明 TARGET_FORBIDDEN 而实得 null；'
+      + '具名检查「发布区即便带着正确的分区也被拒」；'
+      + '「被拒的落点不留半个文件」——它现在不再被拒，于是文件**真的落在了发布区**，'
+      + '这是这条变异最坏的后果；两语言落点对表分叉（both-languages-…）；'
+      + '以及「两种错法都错」的用例现在按另一个原因被拒（a-destination-wrong-in-both-ways-…）。' },
+  { id: 'M8',
+    file: 'python-core/desensitizer_core/sensitive/signature.py',
+    change: '台账以覆盖方式打开而不是追加',
+    declared: ['the-ledger-accumulates-across-signatures'],
+    observed: ['the-ledger-accumulates-across-signatures'],
+    note: '这是全表唯一的单元素失败集，**而它只能是单元素**：'
+      + '诚实的第一次写入、以及「已签过的版本再签一次被拒」那条路径，'
+      + '在追加与覆盖两种写法下留下的是同一份文件；'
+      + '唯一能分开它们的是往同一份台账里签进**两个不同版本**之后数行数，'
+      + '而「一个版本签一次」这条规则恰恰排除了用同一版本做这件事，'
+      + '所以这份两行的台账只存在于本台的开头读数里，电池里根本造不出来。'
+      + '失败集很小不等于覆盖不足，它是「唯一性规则把可观察面收窄到这个程度」的读数。'
+      + '（这条失败自述第一稿写的是「两次签署后台账为 2 行」，'
+      + '措辞里没有一个失败标记词，元检查因此把这条**通过**的检查判红——'
+      + '**元检查是有效的，不是装饰**；改成「未累积，只有 N 行：第二次写入覆盖了第一次」后两处都绿。）' },
+  { id: 'M9',
+    file: 'desktop/shared/sensitive-contract.ts',
+    change: 'TS 孪生去掉复核人的门（只改 TS）',
+    declared: ['both-languages-classify-the-reviewer-the-same-way'],
+    observed: ['both-languages-classify-the-reviewer-the-same-way'],
+    note: '只改 TS，Python 一字未动，因此电池、单测、产物读数与 pin 全都不动。'
+      + '唯一能看见它的是那条把同一批向量同时交给两种语言的对表。'
+      + '**这一条是「两语言是一份规则写了两遍」这个主张的实测下限**：'
+      + '它诚实地说明该主张的全部证据集中在一条检查上——'
+      + '删掉那条检查，这个主张就没有证据了。'
+      + '这也正是它必须留在表里的原因：一个只有一个读数的断言，'
+      + '如果没人给它施加一次变异，就没人知道那个读数是否真的盯着它。' },
+  { id: 'M10',
+    file: 'desktop/shared/sensitive-contract.ts',
+    change: 'TS 字段表里删掉 ruleSetVersion（只改 TS 声明）',
+    declared: ['the-field-table-is-closed-and-every-kind-is-represented',
+      'the-record-digest-covers-every-field-but-itself', 'the-pin-passes-its-own-schema',
+      'a-pin-that-moved-the-destination-or-lost-a-step-or-a-field-is-refused',
+      'the-pin-and-the-typescript-document-are-the-same-document'],
+    observed: ['the-field-table-is-closed-and-every-kind-is-represented',
+      'the-record-digest-covers-every-field-but-itself', 'the-pin-passes-its-own-schema',
+      'a-pin-that-moved-the-destination-or-lost-a-step-or-a-field-is-refused',
+      'the-pin-and-the-typescript-document-are-the-same-document'],
+    note: '删掉**一个**声明项，五条检查变红，这就是「字段表被三向绑定」的意思：'
+      + 'TS 声明对引擎自述（the-field-table-…）、摘要字段的覆盖面（the-record-digest-…）、'
+      + 'pin 对 TS schema（the-pin-passes-its-own-schema）、'
+      + 'schema 的 superRefine 对字段缺失的拒绝（a-pin-that-moved-…）、'
+      + '以及两份文档的逐字段相等（the-pin-and-the-typescript-document-…）。'
+      + '**注意 the-rule-version-is-read-out-of-the-engine-… 仍然绿**：'
+      + '它测的是引擎构造函数里没有入口，删掉一份声明不会给它开入口。'
+      + '同一个交付要求的两半各归各管：M2 打的是引擎那个入口，'
+      + '而声明表这一半由字段表的三向绑定盯着（本行就是打向那里的一记），'
+      + '两半都不是靠对方那条检查顺带证明的。' },
+  { id: 'M11',
+    file: 'python-core/desensitizer_core/sensitive/signature.py',
+    change: '对照：只加一行注释，不改任何行为',
+    declared: [],
+    observed: [],
+    note: '对照行。声明与实测都是空集，因此上表十处非空命中不是「随便改点什么都会红」。'
+      + '它放在表末且**不瞄准任何交付要求**——否则「每项交付要求都有变异瞄准」'
+      + '就可能被对照这条凑数满足，那条检查也就失去了意义。' },
+];
 
 // ---------------------------------------------------------------------------
 // The unit suite, run first so a broken engine stops the rig early.
@@ -268,17 +466,28 @@ record('an-oversized-reviewer-is-refused-by-the-length-bound',
 // identical to one with two policies.
 const rewritten = observedFor('correlation-rewritten-not-refused');
 const untouched = observedFor('reviewer-identifier-not-rewritten');
+const gated = observedFor('reviewer-phone-refused');
 const rewrittenTo = rewritten?.record?.correlationId ?? null;
+// All three readings are needed, and the third is the one this check used to
+// *assert in prose* without measuring: the pairing is "the same screen, the same
+// input, two answers", so the reviewer's answer has to be read off a case rather
+// than inferred from the policy table.  A table comparison says which policy was
+// declared; only the case says which policy was applied - and a rig that reported
+// the first as the second would go green on a layer that gated nothing at all.
 record('the-same-screen-gates-the-reviewer-and-rewrites-the-handle',
   rewritten?.refused === null && rewrittenTo === control.redaction
   && untouched?.refused === null && untouched?.record?.reviewer === 'lawyer-001'
+  && gated?.refused === 'SENSITIVE_SIGN_REVIEWER_INVALID'
   && sameData(SENSITIVE_SIGN_SCREEN_POLICY,
     [{ field: 'reviewer', policy: 'refuse' }, { field: 'correlationId', policy: 'rewrite' }]),
   rewritten?.refused === null && rewrittenTo === control.redaction
+    && gated?.refused === 'SENSITIVE_SIGN_REVIEWER_INVALID'
     ? `同一段手机号放进关联编号被改写为「${control.redaction}」，`
-      + '同一段手机号放进复核人则被拒绝——同一个过筛，两种策略，一次输入'
+      + `同一段手机号放进复核人则被拒绝为 ${gated.refused}`
+      + '——同一个过筛，两种策略，一次输入，且两侧都是实测的'
     : `两种策略未被区分（关联编号实得 ${JSON.stringify(rewrittenTo)}，`
-      + `复核人实得 ${JSON.stringify(untouched?.record?.reviewer ?? null)}）`);
+      + `复核人实得 ${JSON.stringify(gated?.refused ?? null)}，`
+      + `合规标识实得 ${JSON.stringify(untouched?.record?.reviewer ?? null)}）`);
 
 record('the-reviewer-reaches-the-record-unmangled',
   honestRecord?.reviewer === 'lawyer-001'
@@ -546,8 +755,8 @@ record('the-ledger-accumulates-across-signatures',
   (control.accumulated ?? 0) === 2 && new Set(control.accumulatedReleases ?? []).size === 2
     ? `两次签署（两个不同版本）之后，读回台账得到 ${control.accumulated} 行、`
       + `${new Set(control.accumulatedReleases).size} 个不同版本——台账是累加而不是覆盖`
-    : `两次签署后台账为 ${control.accumulated} 行、`
-      + `${new Set(control.accumulatedReleases ?? []).size} 个版本，第二次写入覆盖了第一次`);
+    : `两次签署后台账未累积，只有 ${control.accumulated} 行、`
+      + `${new Set(control.accumulatedReleases ?? []).size} 个版本：第二次写入覆盖了第一次`);
 
 // Two states that look alike and must not share a name.  A file that was read and
 // could not be parsed means "this version's status is unknowable"; a destination

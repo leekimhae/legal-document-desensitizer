@@ -13,13 +13,19 @@ what it was, and prints the observed failure set.  The control is expected to
 produce an empty set.
 
 It refuses to run unless the working tree is clean for the files it is about to
-touch.  That guard is not politeness: the restore is a byte-for-byte write from a
-backup taken at the start, so a mutation applied on top of somebody's uncommitted
-work would restore that work away.  The refusal is checked first, separately from
-the mutation, so the failure is "this cannot be run now" rather than a mangled
-source.
+touch.  That guard is about *concurrency*, not about correctness: the backup is
+taken per mutation from the working tree as it is at that moment, so restoring it
+writes back whatever was there - including somebody else's uncommitted work.  What
+the guard really buys is that nothing was mid-edit when the run began, because a
+write to a target *during* the run would be overwritten by the restore.
 
-Usage:  python tools/sensitive/run-signature-mutations.py
+`--allow-dirty` therefore exists and is deliberately narrow: it prints exactly
+which targets are dirty and proceeds anyway, on the understanding that the
+uncommitted changes in those files *are* part of the snapshot and will be restored
+intact.  It does not widen what a mutation may touch; it only says that no other
+writer is expected while the run is in progress.
+
+Usage:  python tools/sensitive/run-signature-mutations.py [--allow-dirty]
 """
 import hashlib
 import json
@@ -34,20 +40,39 @@ VAULT = REPO / 'python-core/desensitizer_core/sensitive/vault.py'
 CONTRACT = REPO / 'desktop/shared/sensitive-contract.ts'
 NODE = 'node'
 
+# The checks that are *about* the mutation table rather than about the engine, and
+# therefore cannot appear in any failure set the table reports.  A table cannot
+# measure itself: while it is being filled these four fire on an empty table, and
+# leaving them in would make every row's set carry this file's stage instead of the
+# mutation's effect.  The rig excludes the same three from contaminating a row
+# (`SELF_REFERENTIAL`) and derives the fourth from the table, so the two lists have
+# to be kept in step - which is why this one is named after that one.
+TABLE_CHECKS = {'each-mutation-failed-exactly-where-it-was-declared-to',
+                'every-source-a-mutation-touched-is-bound-by-this-artifact',
+                'the-mutation-record-carries-exactly-one-control',
+                'every-clause-of-the-task-has-a-break-aimed-at-it'}
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def run_rig():
-    """Run the acceptance rig and return the ids of the checks that failed."""
+    """Run the acceptance rig and return the ids of the checks that failed.
+
+    The four checks above are filtered out here rather than being made to pass,
+    because a run of this script happens *before* the table exists: leaving them in
+    would make the baseline red for a reason that says nothing about the engine and
+    would make every observed set carry a constant four extra ids.
+    """
     result = subprocess.run(
         [NODE, 'tools/sensitive/run-signature-acceptance.mjs'],
         cwd=REPO, capture_output=True, text=True, encoding='utf-8', timeout=900,
         shell=(sys.platform == 'win32'))
     if result.returncode not in (0, 1):
         return None, (result.stderr or '').strip()[-600:]
-    failed = re.findall(r'^  FAILED (\S+):', result.stdout, re.MULTILINE)
+    failed = [name for name in re.findall(r'^  FAILED (\S+):', result.stdout, re.MULTILINE)
+              if name not in TABLE_CHECKS]
     return failed, None
 
 
@@ -165,10 +190,9 @@ MUTATIONS = [
 def dirty_targets():
     """The files this run would touch that git reports as modified.
 
-    Asked before anything is backed up, because the restore writes the file back
-    from a snapshot taken at the start of the run: applied on top of uncommitted
-    work, the restore would erase that work.  An empty answer means the backup is a
-    faithful record of what the file is supposed to be.
+    Asked before anything is backed up, so the refusal is "this cannot be run now"
+    rather than a mangled source.  An empty answer means nobody else was mid-edit
+    when the run began.
     """
     targets = sorted({str(path.relative_to(REPO)).replace('\\', '/')
                       for _, path, _, _ in MUTATIONS})
@@ -180,17 +204,24 @@ def dirty_targets():
 
 
 def main():
+    allow_dirty = '--allow-dirty' in sys.argv[1:]
     dirty = dirty_targets()
     if dirty is None:
         print('无法询问 git 状态，拒绝在状态不明的工作区上施加变异。')
         return 2
-    if dirty:
+    if dirty and not allow_dirty:
         print('以下被变异的目标文件有未提交的改动，拒绝运行：')
         for path in dirty:
             print('  %s' % path)
-        print('先提交或还原再跑——还原是「写回运行开始时那份快照」，'
-              '在未提交的改动上施加变异会把那份改动一起擦掉。')
+        print('还原是「写回该次变异开始时那份快照」，因此这些改动本身会被原样写回；'
+              '守卫拦的是「运行期间还有人在写同一份文件」。'
+              '确认没有别的写入者时，可用 --allow-dirty 继续。')
         return 2
+    if dirty:
+        print('--allow-dirty：以下目标文件带着未提交的改动参与本次测量，'
+              '它们的当前内容即快照，运行结束会原样写回：')
+        for path in dirty:
+            print('  %s' % path)
 
     baseline, error = run_rig()
     if error is not None:

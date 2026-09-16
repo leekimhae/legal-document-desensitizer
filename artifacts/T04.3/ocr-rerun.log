@@ -1,0 +1,20 @@
+Native: recovered
+Native: recovered
+Starting ready
+Native: recovered
+Native: prepared
+Native: started
+ready starting 0
+ready checking 10
+ready loading-model 40
+Native: exited
+Native: cleaned
+SidecarError: 操作未能完成。
+    at normalizeChildError (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:12:10)
+    at MineruOcrService.run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/mineru-ocr-service.ts:115:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async MineruOcrService.convert (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/mineru-ocr-service.ts:84:14)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-mineru-ocr.mjs:49:17 {
+  code: 'INTERNAL_ERROR',
+  jobId: '705fda28-b4c4-49b4-9fce-943c8fe060b0'
+}

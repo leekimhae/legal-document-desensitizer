@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "accessVersion": {
+      "type": "string",
+      "const": "agent-access-v1"
+    },
+    "releaseId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "releasePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "version": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "releaseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "versionPath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "manifestDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "releaseId",
+        "versionPath",
+        "manifestDigest"
+      ],
+      "additionalProperties": false
+    },
+    "pointerReleaseId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "documents": {
+      "maxItems": 512,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "byteSize": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4194304
+          },
+          "heading": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paragraphs": {
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "documentId",
+          "path",
+          "digest",
+          "byteSize",
+          "heading",
+          "paragraphs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries": {
+      "maxItems": 514,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "material",
+              "instructions",
+              "index"
+            ]
+          },
+          "byteSize": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4194304
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "role",
+          "byteSize",
+          "digest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sectionCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "byteCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "findings": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "probe": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "probe",
+          "code",
+          "detail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "contract": {}
+  },
+  "required": [
+    "schemaVersion",
+    "accessVersion",
+    "releaseId",
+    "releasePath",
+    "version",
+    "pointerReleaseId",
+    "documents",
+    "entries",
+    "sectionCount",
+    "byteCount",
+    "findings",
+    "contract"
+  ],
+  "additionalProperties": false
+}

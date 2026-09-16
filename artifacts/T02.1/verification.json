@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "task": "T02.1",
+  "status": "passed",
+  "date": "2026-09-05",
+  "nodeTests": { "command": "node --test tests/product/*.test.mjs demo/tests/*.test.mjs", "passed": 156, "failed": 0 },
+  "pythonTests": { "runtime": "3.12.10", "command": ".runtime/python/python.exe python-core/tests/test_self_check.py", "passed": 2, "failed": 0 },
+  "checks": {
+    "typecheckMain": "passed",
+    "typecheckRenderer": "passed",
+    "lint": "passed with one pre-existing no-control-regex warning in tools/verify-upstream-lock.mjs",
+    "build": "passed with pre-existing Zod comment annotation warnings",
+    "schemaCheck": "10 schemas passed",
+    "workspaceWindow": "8 checks passed",
+    "securityWindow": "passed; screenshot uses production preload",
+    "ipcWindow": "15 checks passed",
+    "shellWindow": "15 checks passed",
+    "readOnlyReview": "two important findings fixed and rechecked",
+    "screenshots": "1366x768, 960x640, 1920x1080 inspected",
+    "temporaryDirectories": "removed"
+  },
+  "limits": [
+    "Native folder-picker selection is substituted with synthetic paths in automated acceptance.",
+    "No Agent grants, document import, real publication, automatic recovery or power-loss durability claim.",
+    "Installed tool entrypoints used directly because package-manager auto-install probing fails in this sandbox/noninteractive environment; dependencies unchanged."
+  ]
+}

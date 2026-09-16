@@ -1,0 +1,25 @@
+✔ OCR provenance validates pixel and PDF coordinate correspondence (10.8465ms)
+✖ OCR protocol binds results to the requested source and rejects init results (0.5921ms)
+✔ OCR table structure rejects executable HTML and keeps its original region (0.8877ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.4616
+
+✖ failing tests:
+
+test at tests\product\mineru-ocr.test.mjs:19:1
+✖ OCR protocol binds results to the requested source and rejects init results (0.5921ms)
+  Error: PROTOCOL_ERROR
+      at new SidecarConversation (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/ipc/sidecar-codec.ts:85:32)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/mineru-ocr.test.mjs:22:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

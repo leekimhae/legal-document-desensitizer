@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: T03.1 real embedded Python conversion and offline integrity regression
+ok 1 - T03.1 real embedded Python conversion and offline integrity regression
+  ---
+  duration_ms: 16474.8677
+  type: 'test'
+  ...
+# Subtest: T03.1 exact closure, SBOM, hash lock and license materials agree
+ok 2 - T03.1 exact closure, SBOM, hash lock and license materials agree
+  ---
+  duration_ms: 21.0118
+  type: 'test'
+  ...
+# Subtest: T04.1 offline installation rejection and source identity regressions
+ok 3 - T04.1 offline installation rejection and source identity regressions
+  ---
+  duration_ms: 1729.1855
+  type: 'test'
+  ...
+# Subtest: T04.1 exact CPU closure, per-file model hashes and SBOM agree
+ok 4 - T04.1 exact CPU closure, per-file model hashes and SBOM agree
+  ---
+  duration_ms: 35.1548
+  type: 'test'
+  ...
+# Subtest: T04.1 actual offline deployment and CPU model loading evidence bind current sources
+ok 5 - T04.1 actual offline deployment and CPU model loading evidence bind current sources
+  ---
+  duration_ms: 5.5389
+  type: 'test'
+  ...
+# Subtest: T03.3 real DOCX/TXT/HTML structure, Unicode and explicit failure corpus
+ok 6 - T03.3 real DOCX/TXT/HTML structure, Unicode and explicit failure corpus
+  ---
+  duration_ms: 2713.2419
+  type: 'test'
+  ...
+# Subtest: T03.4 real embedded PDF quality corpus
+ok 7 - T03.4 real embedded PDF quality corpus
+  ---
+  duration_ms: 2605.7591
+  type: 'test'
+  ...
+# Subtest: T03.4 handoff rejects cross-case/source/job bindings, content fields and inconsistent metrics
+ok 8 - T03.4 handoff rejects cross-case/source/job bindings, content fields and inconsistent metrics
+  ---
+  duration_ms: 3.9979
+  type: 'test'
+  ...
+# Subtest: T03.4 non-PDF requests cannot claim a MinerU handoff
+ok 9 - T03.4 non-PDF requests cannot claim a MinerU handoff
+  ---
+  duration_ms: 2.4241
+  type: 'test'
+  ...
+# Subtest: T03.4 real routing evidence binds current source and PDF corpus
+ok 10 - T03.4 real routing evidence binds current source and PDF corpus
+  ---
+  duration_ms: 12.2519
+  type: 'test'
+  ...
+# Subtest: real Python worker framing, identity, log isolation, cancellation and atomic output regressions
+ok 11 - real Python worker framing, identity, log isolation, cancellation and atomic output regressions
+  ---
+  duration_ms: 10381.0848
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16594.7624

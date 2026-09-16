@@ -1,0 +1,282 @@
+=== node --test document-routing / route-record-store / renderer-shell ===
+TAP version 13
+# Subtest: deadline spent before the first engine persists TIMEOUT without blocking subsequent routes
+ok 1 - deadline spent before the first engine persists TIMEOUT without blocking subsequent routes
+  ---
+  duration_ms: 162.219
+  type: 'test'
+  ...
+# Subtest: completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation
+ok 2 - completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation
+  ---
+  duration_ms: 4.8368
+  type: 'test'
+  ...
+# Subtest: text and scanned PDFs choose the sampled engine and expose metadata only
+ok 3 - text and scanned PDFs choose the sampled engine and expose metadata only
+  ---
+  duration_ms: 1.6494
+  type: 'test'
+  ...
+# Subtest: recoverable failures use the other engine once with a shared deadline
+ok 4 - recoverable failures use the other engine once with a shared deadline
+  ---
+  duration_ms: 1.4602
+  type: 'test'
+  ...
+# Subtest: every non-recoverable or unknown error terminates without fallback
+ok 5 - every non-recoverable or unknown error terminates without fallback
+  ---
+  duration_ms: 4.1715
+  type: 'test'
+  ...
+# Subtest: sample failure creates a zero-attempt final record and starts no engine
+ok 6 - sample failure creates a zero-attempt final record and starts no engine
+  ---
+  duration_ms: 0.3463
+  type: 'test'
+  ...
+# Subtest: forced engines skip sampling; non-PDF never reaches MinerU
+ok 7 - forced engines skip sampling; non-PDF never reaches MinerU
+  ---
+  duration_ms: 1.3563
+  type: 'test'
+  ...
+# Subtest: handoff records quality rejection and only automatic mode switches engine
+ok 8 - handoff records quality rejection and only automatic mode switches engine
+  ---
+  duration_ms: 0.9734
+  type: 'test'
+  ...
+# Subtest: busy rejection, close cancellation and pre-engine cancellation persist only safe records
+ok 9 - busy rejection, close cancellation and pre-engine cancellation persist only safe records
+  ---
+  duration_ms: 1.3471
+  type: 'test'
+  ...
+# Subtest: a failed immutable commit blocks requests until successful recovery
+ok 10 - a failed immutable commit blocks requests until successful recovery
+  ---
+  duration_ms: 1.1134
+  type: 'test'
+  ...
+# Subtest: a spent deadline or late cancellation cannot start a fallback or publish success
+ok 11 - a spent deadline or late cancellation cannot start a fallback or publish success
+  ---
+  duration_ms: 1.1426
+  type: 'test'
+  ...
+# Subtest: failed attempts preserve only validated real child identities
+ok 12 - failed attempts preserve only validated real child identities
+  ---
+  duration_ms: 0.8197
+  type: 'test'
+  ...
+# Subtest: child normalization never turns path or imported-source failures into recoverable transport errors
+ok 13 - child normalization never turns path or imported-source failures into recoverable transport errors
+  ---
+  duration_ms: 0.4205
+  type: 'test'
+  ...
+# Subtest: both child services classify final lease cleanup failure as isolation failure and remain blocked
+ok 14 - both child services classify final lease cleanup failure as isolation failure and remain blocked
+  ---
+  duration_ms: 2.1052
+  type: 'test'
+  ...
+# Subtest: isolation failure takes precedence over cancellation and blocks the coordinator until recovery
+ok 15 - isolation failure takes precedence over cancellation and blocks the coordinator until recovery
+  ---
+  duration_ms: 0.5736
+  type: 'test'
+  ...
+# Subtest: a source-mismatched sample is discarded before final failure persistence
+ok 16 - a source-mismatched sample is discarded before final failure persistence
+  ---
+  duration_ms: 0.39
+  type: 'test'
+  ...
+# Subtest: recovery calls both children despite first failure and retries only failures after locks are released
+ok 17 - recovery calls both children despite first failure and retries only failures after locks are released
+  ---
+  duration_ms: 0.7312
+  type: 'test'
+  ...
+# Subtest: a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine
+ok 18 - a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine
+  ---
+  duration_ms: 0.9255
+  type: 'test'
+  ...
+# Subtest: recovery failure stops fallback, preserves the original attempt and requires explicit recovery
+ok 19 - recovery failure stops fallback, preserves the original attempt and requires explicit recovery
+  ---
+  duration_ms: 0.5707
+  type: 'test'
+  ...
+# Subtest: recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt
+ok 20 - recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt
+  ---
+  duration_ms: 0.8282
+  type: 'test'
+  ...
+# Subtest: a recoverable error beyond the deadline still recovers its child before the next lawyer retry
+ok 21 - a recoverable error beyond the deadline still recovers its child before the next lawyer retry
+  ---
+  duration_ms: 1.1718
+  type: 'test'
+  ...
+# Subtest: recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results
+ok 22 - recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results
+  ---
+  duration_ms: 1970.8438
+  type: 'test'
+  ...
+# Subtest: four allowlisted routes resolve on entry, reload and history; unknown input defaults safely
+ok 23 - four allowlisted routes resolve on entry, reload and history; unknown input defaults safely
+  ---
+  duration_ms: 0.6666
+  type: 'test'
+  ...
+# Subtest: every stage has an honest prerequisite and unavailable business action
+ok 24 - every stage has an honest prerequisite and unavailable business action
+  ---
+  duration_ms: 0.1144
+  type: 'test'
+  ...
+# Subtest: all IPC errors have fixed safe presentation; unknown values never echo exception data
+ok 25 - all IPC errors have fixed safe presentation; unknown values never echo exception data
+  ---
+  duration_ms: 0.2462
+  type: 'test'
+  ...
+# Subtest: network signal distinguishes online, offline and unavailable
+ok 26 - network signal distinguishes online, offline and unavailable
+  ---
+  duration_ms: 0.0914
+  type: 'test'
+  ...
+# Subtest: task starts idle, publishes real success, prevents duplicate in-flight requests
+ok 27 - task starts idle, publishes real success, prevents duplicate in-flight requests
+  ---
+  duration_ms: 0.2497
+  type: 'test'
+  ...
+# Subtest: cancel aborts, becomes terminal immediately, and ignores late success
+ok 28 - cancel aborts, becomes terminal immediately, and ignores late success
+  ---
+  duration_ms: 0.1425
+  type: 'test'
+  ...
+# Subtest: retry owns a new generation so a late cancelled result cannot overwrite it
+ok 29 - retry owns a new generation so a late cancelled result cannot overwrite it
+  ---
+  duration_ms: 0.1987
+  type: 'test'
+  ...
+# Subtest: task maps TIMEOUT to timed-out and permits explicit retry
+ok 30 - task maps TIMEOUT to timed-out and permits explicit retry
+  ---
+  duration_ms: 0.2007
+  type: 'test'
+  ...
+# Subtest: task maps CANCELLED to cancelled and permits explicit retry
+ok 31 - task maps CANCELLED to cancelled and permits explicit retry
+  ---
+  duration_ms: 0.1989
+  type: 'test'
+  ...
+# Subtest: task maps INTERNAL_ERROR to failed and permits explicit retry
+ok 32 - task maps INTERNAL_ERROR to failed and permits explicit retry
+  ---
+  duration_ms: 0.0809
+  type: 'test'
+  ...
+# Subtest: task maps TRANSPORT_ERROR to failed and permits explicit retry
+ok 33 - task maps TRANSPORT_ERROR to failed and permits explicit retry
+  ---
+  duration_ms: 0.0368
+  type: 'test'
+  ...
+# Subtest: unexpected sync/async transport exceptions are sanitized
+ok 34 - unexpected sync/async transport exceptions are sanitized
+  ---
+  duration_ms: 0.1586
+  type: 'test'
+  ...
+# Subtest: cleanup aborts work, ignores old results, and allows StrictMode re-subscription
+ok 35 - cleanup aborts work, ignores old results, and allows StrictMode re-subscription
+  ---
+  duration_ms: 0.0987
+  type: 'test'
+  ...
+# Subtest: empty before-engine timeout is durable and its router remains available
+ok 36 - empty before-engine timeout is durable and its router remains available
+  ---
+  duration_ms: 3016.1375
+  type: 'test'
+  ...
+# Subtest: record and public summary admit only cancelled or timed-out empty before-engine routes
+ok 37 - record and public summary admit only cancelled or timed-out empty before-engine routes
+  ---
+  duration_ms: 1.7538
+  type: 'test'
+  ...
+# Subtest: route provenance validates UTC time nonnegative duration and exact engine-version binding
+ok 38 - route provenance validates UTC time nonnegative duration and exact engine-version binding
+  ---
+  duration_ms: 0.8038
+  type: 'test'
+  ...
+# Subtest: route history puts later completion before earlier random UUID and uses deterministic tie break
+ok 39 - route history puts later completion before earlier random UUID and uses deterministic tie break
+  ---
+  duration_ms: 2701.3171
+  type: 'test'
+  ...
+# Subtest: strict route schemas reject impossible states, paths, unknown fields and duplicate engines
+ok 40 - strict route schemas reject impossible states, paths, unknown fields and duplicate engines
+  ---
+  duration_ms: 0.7513
+  type: 'test'
+  ...
+# Subtest: write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts
+ok 41 - write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts
+  ---
+  duration_ms: 3333.5914
+  type: 'test'
+  ...
+# Subtest: record reads reject cross material/source, missing child jobs and extra files
+ok 42 - record reads reject cross material/source, missing child jobs and extra files
+  ---
+  duration_ms: 2369.6047
+  type: 'test'
+  ...
+# Subtest: failed records may omit preflight identities but reject missing non-null child directories
+ok 43 - failed records may omit preflight identities but reject missing non-null child directories
+  ---
+  duration_ms: 2316.1044
+  type: 'test'
+  ...
+# Subtest: completed OCR requires a bound Main receipt and revalidates every asset hash
+ok 44 - completed OCR requires a bound Main receipt and revalidates every asset hash
+  ---
+  duration_ms: 2694.5945
+  type: 'test'
+  ...
+# Subtest: forced MarkItDown preserves validated handoff quality reasons without an artifact
+ok 45 - forced MarkItDown preserves validated handoff quality reasons without an artifact
+  ---
+  duration_ms: 1449.7738
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18164.6926
+EXIT=0

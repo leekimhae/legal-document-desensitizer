@@ -1,0 +1,120 @@
+TAP version 13
+# Subtest: recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results
+not ok 1 - recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results
+  ---
+  duration_ms: 3948.5883
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\renderer-shell.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    
+    [500:0911/011313.786:ERROR:content\browser\gpu\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1
+    [500:0911/011313.899:ERROR:content\browser\gpu\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1
+    Error: ERR_FAILED (-2) loading 'file:///C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\T04.4\task3-ui\index.html'
+        at rejectAndCleanup (node:electron/js2c/browser_init:2:99203)
+        at finishListener (node:electron/js2c/browser_init:2:99365)
+        at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:99752)
+        at WebContents.emit (node:events:509:28) {
+      errno: -2,
+      code: 'ERR_FAILED',
+      url: 'file:///C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\T04.4\\task3-ui\\index.html'
+    }
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    rejectAndCleanup (node:electron/js2c/browser_init:2:99203)
+    finishListener (node:electron/js2c/browser_init:2:99365)
+    WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:99752)
+    WebContents.emit (node:events:509:28) {
+    ChildProcess.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/renderer-shell.test.mjs:25:111)
+    ChildProcess.emit (node:events:519:28)
+    maybeClose (node:internal/child_process:1101:16)
+    ChildProcess._handle.onexit (node:internal/child_process:304:5)
+  ...
+# Subtest: four allowlisted routes resolve on entry, reload and history; unknown input defaults safely
+ok 2 - four allowlisted routes resolve on entry, reload and history; unknown input defaults safely
+  ---
+  duration_ms: 1.2593
+  type: 'test'
+  ...
+# Subtest: every stage has an honest prerequisite and unavailable business action
+ok 3 - every stage has an honest prerequisite and unavailable business action
+  ---
+  duration_ms: 0.1964
+  type: 'test'
+  ...
+# Subtest: all IPC errors have fixed safe presentation; unknown values never echo exception data
+ok 4 - all IPC errors have fixed safe presentation; unknown values never echo exception data
+  ---
+  duration_ms: 0.408
+  type: 'test'
+  ...
+# Subtest: network signal distinguishes online, offline and unavailable
+ok 5 - network signal distinguishes online, offline and unavailable
+  ---
+  duration_ms: 0.1399
+  type: 'test'
+  ...
+# Subtest: task starts idle, publishes real success, prevents duplicate in-flight requests
+ok 6 - task starts idle, publishes real success, prevents duplicate in-flight requests
+  ---
+  duration_ms: 0.4099
+  type: 'test'
+  ...
+# Subtest: cancel aborts, becomes terminal immediately, and ignores late success
+ok 7 - cancel aborts, becomes terminal immediately, and ignores late success
+  ---
+  duration_ms: 0.2245
+  type: 'test'
+  ...
+# Subtest: retry owns a new generation so a late cancelled result cannot overwrite it
+ok 8 - retry owns a new generation so a late cancelled result cannot overwrite it
+  ---
+  duration_ms: 0.2875
+  type: 'test'
+  ...
+# Subtest: task maps TIMEOUT to timed-out and permits explicit retry
+ok 9 - task maps TIMEOUT to timed-out and permits explicit retry
+  ---
+  duration_ms: 0.2753
+  type: 'test'
+  ...
+# Subtest: task maps CANCELLED to cancelled and permits explicit retry
+ok 10 - task maps CANCELLED to cancelled and permits explicit retry
+  ---
+  duration_ms: 0.332
+  type: 'test'
+  ...
+# Subtest: task maps INTERNAL_ERROR to failed and permits explicit retry
+ok 11 - task maps INTERNAL_ERROR to failed and permits explicit retry
+  ---
+  duration_ms: 0.1139
+  type: 'test'
+  ...
+# Subtest: task maps TRANSPORT_ERROR to failed and permits explicit retry
+ok 12 - task maps TRANSPORT_ERROR to failed and permits explicit retry
+  ---
+  duration_ms: 0.0447
+  type: 'test'
+  ...
+# Subtest: unexpected sync/async transport exceptions are sanitized
+ok 13 - unexpected sync/async transport exceptions are sanitized
+  ---
+  duration_ms: 0.1956
+  type: 'test'
+  ...
+# Subtest: cleanup aborts work, ignores old results, and allows StrictMode re-subscription
+ok 14 - cleanup aborts work, ignores old results, and allows StrictMode re-subscription
+  ---
+  duration_ms: 0.1264
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 13
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4622.7098

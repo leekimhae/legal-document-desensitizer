@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_denied_local_capability_probes_do_not_mask_outbound_attempts (__main__.AdapterTests.test_denied_local_capability_probes_do_not_mask_outbound_attempts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_mineru_adapter.py", line 29, in test_denied_local_capability_probes_do_not_mask_outbound_attempts
+    with self.assertRaises(PermissionError): audit(event, ())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PermissionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

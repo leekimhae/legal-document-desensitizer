@@ -1,0 +1,395 @@
+{
+  "conflicts": [
+    {
+      "candidateGroups": [
+        [
+          "q1:3"
+        ],
+        [
+          "q2:3"
+        ]
+      ],
+      "categoryId": "name",
+      "conflictId": "c1",
+      "kind": "ambiguous-name",
+      "mentionIds": [
+        "q3:2"
+      ],
+      "reason": "同一写法的 1 处发现与 2 组身份标识都相容，无法判定它属于哪一组；前 2 组已由各自的身份证号分开。引擎不在「并为一个」与「拆为数个」之间替律师猜：这处发现不分配代称，案件记为未完成，直到律师给出分组决定。"
+    }
+  ],
+  "decisions": [],
+  "documents": [
+    {
+      "documentId": "q1",
+      "findings": [
+        {
+          "categoryId": "name",
+          "confidencePermille": 880,
+          "contextAfter": "，身份证号 110101198503050039",
+          "contextBefore": "被告人",
+          "end": 5,
+          "entityId": "name-1",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "valid",
+            "plan": "not-applicable",
+            "structure": "valid"
+          },
+          "length": 2,
+          "mentionId": "q1:3",
+          "ruleId": "name:name-role",
+          "start": 3,
+          "suggestedToken": "【姓名1】",
+          "text": "张三",
+          "variant": "name-role",
+          "verified": true
+        },
+        {
+          "categoryId": "id_card",
+          "confidencePermille": 970,
+          "contextAfter": "，联系电话 13800138000。",
+          "contextBefore": "被告人张三，身份证号 ",
+          "end": 29,
+          "entityId": "id_card-1",
+          "evidence": {
+            "checksum": "valid",
+            "context": "confirmed",
+            "date": "valid",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "not-applicable",
+            "structure": "not-applicable"
+          },
+          "length": 18,
+          "mentionId": "q1:11",
+          "ruleId": "id_card:id18",
+          "start": 11,
+          "suggestedToken": "【身份证1】",
+          "text": "110101198503050039",
+          "variant": "id18",
+          "verified": true
+        },
+        {
+          "categoryId": "phone",
+          "confidencePermille": 620,
+          "contextAfter": "。",
+          "contextBefore": "110101198503050039，联系电话 ",
+          "end": 46,
+          "entityId": "phone-1",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "valid",
+            "structure": "not-applicable"
+          },
+          "length": 11,
+          "mentionId": "q1:35",
+          "ruleId": "phone:mobile",
+          "start": 35,
+          "suggestedToken": "【电话1】",
+          "text": "13800138000",
+          "variant": "mobile",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "documentId": "q2",
+      "findings": [
+        {
+          "categoryId": "name",
+          "confidencePermille": 880,
+          "contextAfter": "，身份证号 110101198503050039",
+          "contextBefore": "被告人",
+          "end": 5,
+          "entityId": "name-2",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "valid",
+            "plan": "not-applicable",
+            "structure": "valid"
+          },
+          "length": 2,
+          "mentionId": "q2:3",
+          "ruleId": "name:name-role",
+          "start": 3,
+          "suggestedToken": "【姓名2】",
+          "text": "张三",
+          "variant": "name-role",
+          "verified": true
+        },
+        {
+          "categoryId": "id_card",
+          "confidencePermille": 970,
+          "contextAfter": "，另见 13900139000。",
+          "contextBefore": "被告人张三，身份证号 ",
+          "end": 29,
+          "entityId": "id_card-1",
+          "evidence": {
+            "checksum": "valid",
+            "context": "confirmed",
+            "date": "valid",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "not-applicable",
+            "structure": "not-applicable"
+          },
+          "length": 18,
+          "mentionId": "q2:11",
+          "ruleId": "id_card:id18",
+          "start": 11,
+          "suggestedToken": "【身份证1】",
+          "text": "110101198503050039",
+          "variant": "id18",
+          "verified": true
+        },
+        {
+          "categoryId": "phone",
+          "confidencePermille": 620,
+          "contextAfter": "。",
+          "contextBefore": "号 110101198503050039，另见 ",
+          "end": 44,
+          "entityId": "phone-2",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "valid",
+            "structure": "not-applicable"
+          },
+          "length": 11,
+          "mentionId": "q2:33",
+          "ruleId": "phone:mobile",
+          "start": 33,
+          "suggestedToken": "【电话2】",
+          "text": "13900139000",
+          "variant": "mobile",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "documentId": "q3",
+      "findings": [
+        {
+          "categoryId": "name",
+          "confidencePermille": 880,
+          "contextAfter": "本所办理手续。",
+          "contextBefore": "另有",
+          "end": 5,
+          "entityId": null,
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "valid",
+            "plan": "not-applicable",
+            "structure": "valid"
+          },
+          "length": 3,
+          "mentionId": "q3:2",
+          "ruleId": "name:name-role",
+          "start": 2,
+          "suggestedToken": null,
+          "text": "张三到",
+          "variant": "name-role",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "enabled": [
+    "id_card",
+    "credit_code",
+    "bank_card",
+    "plate",
+    "phone",
+    "email",
+    "name",
+    "organization",
+    "court",
+    "case_number",
+    "address",
+    "account"
+  ],
+  "entities": [
+    {
+      "basis": "anchor",
+      "categoryId": "name",
+      "documentIds": [
+        "q1"
+      ],
+      "entityId": "name-1",
+      "mentionIds": [
+        "q1:3"
+      ],
+      "ordinal": 1,
+      "surfaceForms": [
+        "张三"
+      ],
+      "token": "【姓名1】"
+    },
+    {
+      "basis": "anchor",
+      "categoryId": "name",
+      "documentIds": [
+        "q2"
+      ],
+      "entityId": "name-2",
+      "mentionIds": [
+        "q2:3"
+      ],
+      "ordinal": 2,
+      "surfaceForms": [
+        "张三"
+      ],
+      "token": "【姓名2】"
+    },
+    {
+      "basis": "identity",
+      "categoryId": "id_card",
+      "documentIds": [
+        "q1",
+        "q2"
+      ],
+      "entityId": "id_card-1",
+      "mentionIds": [
+        "q1:11",
+        "q2:11"
+      ],
+      "ordinal": 1,
+      "surfaceForms": [
+        "110101198503050039"
+      ],
+      "token": "【身份证1】"
+    },
+    {
+      "basis": "identity",
+      "categoryId": "phone",
+      "documentIds": [
+        "q1"
+      ],
+      "entityId": "phone-1",
+      "mentionIds": [
+        "q1:35"
+      ],
+      "ordinal": 1,
+      "surfaceForms": [
+        "13800138000"
+      ],
+      "token": "【电话1】"
+    },
+    {
+      "basis": "identity",
+      "categoryId": "phone",
+      "documentIds": [
+        "q2"
+      ],
+      "entityId": "phone-2",
+      "mentionIds": [
+        "q2:33"
+      ],
+      "ordinal": 2,
+      "surfaceForms": [
+        "13900139000"
+      ],
+      "token": "【电话2】"
+    }
+  ],
+  "groups": [
+    {
+      "categoryId": "name",
+      "entityIds": [
+        "name-1",
+        "name-2"
+      ],
+      "groupId": "name#1",
+      "mentionIds": [
+        "q1:3",
+        "q2:3"
+      ],
+      "outcome": "single",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "id_card",
+      "entityIds": [
+        "id_card-1"
+      ],
+      "groupId": "id_card#1",
+      "mentionIds": [
+        "q1:11",
+        "q2:11"
+      ],
+      "outcome": "identity",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "phone",
+      "entityIds": [
+        "phone-1",
+        "phone-2"
+      ],
+      "groupId": "phone#1",
+      "mentionIds": [
+        "q1:35",
+        "q2:33"
+      ],
+      "outcome": "identity",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "name",
+      "entityIds": [],
+      "groupId": "name#2",
+      "mentionIds": [
+        "q3:2"
+      ],
+      "outcome": "conflict",
+      "unresolvedMentionIds": [
+        "q3:2"
+      ]
+    }
+  ],
+  "normalizationVersion": "resolution-normalization-v1",
+  "policyVersion": "sensitive-policy-v2",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "resolved": false,
+  "ruleSetVersion": "sensitive-rules-v4",
+  "stats": {
+    "basisCounts": {
+      "anchor": 2,
+      "identity": 3
+    },
+    "byCategory": {
+      "id_card": 1,
+      "name": 2,
+      "phone": 2
+    },
+    "conflictCount": 1,
+    "decisionCount": 0,
+    "documentCount": 3,
+    "entityCount": 5,
+    "mentionCount": 7,
+    "mentionsByCategory": {
+      "id_card": 2,
+      "name": 3,
+      "phone": 2
+    },
+    "unifiedEntityCount": 2,
+    "unresolvedMentionCount": 1
+  }
+}

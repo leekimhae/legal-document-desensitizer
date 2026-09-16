@@ -1,0 +1,12 @@
+Error: Shell acceptance failed (1, timeout=false): 
+Error: Script failed to execute, this normally means an error was thrown. Check the renderer console for the error.
+    at node:electron/js2c/sandbox_bundle:2:105688
+    at IpcRendererInternal.<anonymous> (node:electron/js2c/sandbox_bundle:2:100192)
+    at IpcRendererInternal.emit (node:electron/js2c/sandbox_bundle:2:37735)
+    at Object.onMessage (node:electron/js2c/sandbox_bundle:2:99258)
+
+    at ChildProcess.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-shell-window.mjs:36:47)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5)

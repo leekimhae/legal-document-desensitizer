@@ -1,0 +1,324 @@
+using System;
+using System.Collections;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Security.AccessControl;
+using System.Security.Cryptography;
+using System.Security.Principal;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Web.Script.Serialization;
+using Microsoft.Win32.SafeHandles;
+
+namespace CaseRedactor {
+sealed class HostFailure : Exception { internal HostFailure(string code) : base(code) {} }
+public static class SidecarHost {
+    const int Maximum = 1048576;
+    static readonly bool IsMineru = SidecarIntegrity.Engine == "mineru";
+    static readonly string[] RuntimeRoots = IsMineru ? new[]{".runtime/mineru-3.4.5-cpu"} : new[]{".runtime/python",".runtime/markitdown-0.1.7"};
+    static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
+    static readonly object OutputLock = new object(), TreeLock = new object();
+    static readonly Stream Output = Console.OpenStandardOutput();
+    static readonly List<IDisposable> Pins = new List<IDisposable>();
+    static readonly HashSet<string> Pinned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    static readonly SortedSet<string> Targets = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+    static readonly BlockingCollection<byte[]> Requests = new BlockingCollection<byte[]>(4);
+    static string Install, Recovery, JobId, Profile, ProfileDirectory, Record;
+    static SecurityIdentifier Sid;
+    static FileStream Journal;
+    static IntPtr Job, Process;
+    static FileStream WorkerInput, WorkerOutput, WorkerError;
+    static Thread Monitor, Reader, ErrorReader, Writer;
+    static volatile bool Prepared, Started, Exited, Failed;
+    static long StderrBytes;
+    static int FailureSent;
+    static string RequestId, CaseId, Method;
+    static int Sequence, ProgressIndex = -1;
+    [StructLayout(LayoutKind.Sequential)] struct SA { public int Length; public IntPtr Descriptor; [MarshalAs(UnmanagedType.Bool)] public bool Inherit; }
+    [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)] struct SI {
+        public int cb; public string reserved, desktop, title; public int x,y,xSize,ySize,xCount,yCount,fill;
+        public uint flags; public short show,reservedSize; public IntPtr reserved2,input,output,error;
+    }
+    [StructLayout(LayoutKind.Sequential)] struct SIX { public SI info; public IntPtr attributes; }
+    [StructLayout(LayoutKind.Sequential)] struct PI { public IntPtr process,thread; public uint pid,tid; }
+    [StructLayout(LayoutKind.Sequential)] struct Caps { public IntPtr sid,capabilities; public int count,reserved; }
+    [StructLayout(LayoutKind.Sequential)] struct FileInfo {
+        public uint attributes; public System.Runtime.InteropServices.ComTypes.FILETIME created,accessed,written;
+        public uint volume,sizeHigh,sizeLow,links,indexHigh,indexLow;
+    }
+    [StructLayout(LayoutKind.Sequential)] struct BasicLimits { public long processTime,jobTime; public uint flags; public UIntPtr min,max; public uint processes; public UIntPtr affinity; public uint priority,scheduling; }
+    [StructLayout(LayoutKind.Sequential)] struct IoCounters { public ulong read,write,other,readBytes,writeBytes,otherBytes; }
+    [StructLayout(LayoutKind.Sequential)] struct Limits { public BasicLimits basic; public IoCounters io; public UIntPtr processMemory,jobMemory,peakProcess,peakJob; }
+    [StructLayout(LayoutKind.Sequential)] struct Cpu { public uint flags,rate; }
+    [StructLayout(LayoutKind.Sequential)] struct Accounting { public long user,kernel,periodUser,periodKernel; public uint faults,total,active,terminated; }
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern SafeFileHandle CreateFileW(string name,uint access,uint share,IntPtr security,uint disposition,uint flags,IntPtr template);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool GetFileInformationByHandle(SafeFileHandle h,out FileInfo info);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern uint GetFinalPathNameByHandleW(SafeFileHandle h,StringBuilder path,uint length,uint flags);
+    [DllImport("userenv.dll", CharSet=CharSet.Unicode)] static extern int CreateAppContainerProfile(string name,string display,string description,IntPtr caps,int count,out IntPtr sid);
+    [DllImport("userenv.dll", CharSet=CharSet.Unicode)] static extern int DeriveAppContainerSidFromAppContainerName(string name,out IntPtr sid);
+    [DllImport("userenv.dll", CharSet=CharSet.Unicode)] static extern int DeleteAppContainerProfile(string name);
+    [DllImport("userenv.dll", CharSet=CharSet.Unicode)] static extern int GetAppContainerFolderPath(string sid,out IntPtr path);
+    [DllImport("advapi32.dll")] static extern IntPtr FreeSid(IntPtr sid);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool CreatePipe(out IntPtr read,out IntPtr write,ref SA attributes,uint size);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool SetHandleInformation(IntPtr h,uint mask,uint flags);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool InitializeProcThreadAttributeList(IntPtr list,int count,int flags,ref IntPtr size);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool UpdateProcThreadAttribute(IntPtr list,uint flags,IntPtr attribute,IntPtr value,IntPtr size,IntPtr prev,IntPtr result);
+    [DllImport("kernel32.dll")] static extern void DeleteProcThreadAttributeList(IntPtr list);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern bool CreateProcessW(string application,StringBuilder command,IntPtr processAttributes,IntPtr threadAttributes,bool inherit,uint flags,IntPtr env,string cwd,ref SIX startup,out PI process);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)] static extern IntPtr CreateJobObject(IntPtr attributes,string name);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool SetInformationJobObject(IntPtr job,int kind,IntPtr info,uint size);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool QueryInformationJobObject(IntPtr job,int kind,out Accounting info,uint size,IntPtr returned);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool AssignProcessToJobObject(IntPtr job,IntPtr process);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool TerminateJobObject(IntPtr job,uint code);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool TerminateProcess(IntPtr process,uint code);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern uint ResumeThread(IntPtr thread);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern uint WaitForSingleObject(IntPtr handle,uint ms);
+    [DllImport("kernel32.dll", SetLastError=true)] static extern bool GetExitCodeProcess(IntPtr process,out uint code);
+    [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
+    static void Fail(string code) { throw new HostFailure(code); }
+    static void Check(bool ok) { if (!ok) Fail("HOST_NATIVE"); }
+    static JavaScriptSerializer Json() { return new JavaScriptSerializer { MaxJsonLength=4194304, RecursionLimit=24 }; }
+    // Only the pinned, build-authenticated runtime lock gets the larger budget.
+    // Pipe frames and recovery journals retain their existing small bounds.
+    static Dictionary<string,object> RuntimeLock(string path) {
+        if(new System.IO.FileInfo(path).Length>16777216)Fail("HOST_INTEGRITY");
+        return new JavaScriptSerializer { MaxJsonLength=16777216, RecursionLimit=24 }.Deserialize<Dictionary<string,object>>(File.ReadAllText(path,Utf8));
+    }
+    static string Text(Dictionary<string,object> d,string key) { object v; if (!d.TryGetValue(key,out v) || !(v is string)) Fail("HOST_PROTOCOL"); return (string)v; }
+    static void Keys(Dictionary<string,object> d,params string[] names) { var set=new HashSet<string>(names); foreach(string k in d.Keys) if(!set.Contains(k)) Fail("HOST_PROTOCOL"); }
+    static void Version(Dictionary<string,object> d) { object v; if(!d.TryGetValue("protocolVersion",out v)||!(v is int)||(int)v!=1) Fail("HOST_PROTOCOL"); }
+    static string Uuid(string text) { Guid id; if(!Guid.TryParseExact(text,"D",out id) || text!=id.ToString("D")) Fail("HOST_PROTOCOL"); return text; }
+    static void Send(object value) { byte[] bytes=Utf8.GetBytes(Json().Serialize(value)); Write(Output,bytes,true); }
+    static void Event(string name,params object[] fields) { var d=new Dictionary<string,object>{{"protocolVersion",1},{"type","host"},{"event",name}}; for(int i=0;i<fields.Length;i+=2)d.Add((string)fields[i],fields[i+1]); Send(d); }
+    static void Write(Stream stream,byte[] bytes,bool locked) { if(bytes.Length<1||bytes.Length>Maximum)Fail("HOST_PROTOCOL"); if(locked) {lock(OutputLock){Write(stream,bytes,false);} return;} byte[] h={(byte)(bytes.Length>>24),(byte)(bytes.Length>>16),(byte)(bytes.Length>>8),(byte)bytes.Length}; stream.Write(h,0,4);stream.Write(bytes,0,bytes.Length);stream.Flush(); }
+    static byte[] Read(Stream stream) { byte[] h=new byte[4]; int first=stream.ReadByte(); if(first<0)return null;h[0]=(byte)first;Exact(stream,h,1,3);long n=((long)h[0]<<24)|(h[1]<<16)|(h[2]<<8)|h[3];if(n<1||n>Maximum)Fail("HOST_PROTOCOL");byte[] bytes=new byte[(int)n];Exact(stream,bytes,0,(int)n);return bytes; }
+    static void Exact(Stream s,byte[] b,int offset,int count) { while(count>0){int n=s.Read(b,offset,count);if(n==0)Fail("HOST_PROTOCOL");offset+=n;count-=n;} }
+    // JavaScriptSerializer silently overwrites duplicate keys. Reject those before
+    // deserializing either a pipe frame or an untrusted recovery record.
+    sealed class JsonKeys {
+        readonly string text; int pos; internal JsonKeys(string value){text=value;}
+        void White(){while(pos<text.Length&&" \r\n\t".IndexOf(text[pos])>=0)pos++;}
+        char Peek(){White();if(pos>=text.Length)Fail("HOST_PROTOCOL");return text[pos];}
+        string String(){int start=pos;if(text[pos++]!='"')Fail("HOST_PROTOCOL");bool closed=false;while(pos<text.Length){char c=text[pos++];if(c=='\\'){if(pos>=text.Length)Fail("HOST_PROTOCOL");pos++;}else if(c=='"'){closed=true;break;}}if(!closed)Fail("HOST_PROTOCOL");return Json().Deserialize<string>(text.Substring(start,pos-start));}
+        void Value(int depth){if(depth>24)Fail("HOST_PROTOCOL");char c=Peek();if(c=='{'){pos++;var keys=new HashSet<string>(StringComparer.Ordinal);if(Peek()=='}'){pos++;return;}while(true){if(Peek()!='"')Fail("HOST_PROTOCOL");if(!keys.Add(String()))Fail("HOST_PROTOCOL");if(Peek()!=':')Fail("HOST_PROTOCOL");pos++;Value(depth+1);c=Peek();pos++;if(c=='}')return;if(c!=',')Fail("HOST_PROTOCOL");}}else if(c=='['){pos++;if(Peek()==']'){pos++;return;}while(true){Value(depth+1);c=Peek();pos++;if(c==']')return;if(c!=',')Fail("HOST_PROTOCOL");}}else if(c=='"')String();else{int start=pos;while(pos<text.Length&&",]} \r\n\t".IndexOf(text[pos])<0)pos++;if(start==pos)Fail("HOST_PROTOCOL");}}
+        internal void Validate(){Value(0);White();if(pos!=text.Length)Fail("HOST_PROTOCOL");}
+    }
+    static Dictionary<string,object> StrictJson(byte[] bytes){string text=Utf8.GetString(bytes);new JsonKeys(text).Validate();var d=Json().Deserialize<Dictionary<string,object>>(text);if(d==null)Fail("HOST_PROTOCOL");return d;}
+    static Dictionary<string,object> Decode(byte[] bytes) { try {var result=StrictJson(bytes);Version(result);return result;} catch(HostFailure){throw;}catch{Fail("HOST_PROTOCOL");return null;} }
+    static string Canonical(string path) {
+        if(path==null||path.Length>1024||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PATH");path=path.Replace('/','\\');
+        foreach(string part in path.Substring(3).Split('\\'))if(part.Length==0||part=="."||part==".."||Regex.IsMatch(part,"[\\x00-\\x1f\\x7f<>:\"|?*]|[. ]$")||Regex.IsMatch(part,@"^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)",RegexOptions.IgnoreCase))Fail("HOST_PATH");
+        return Path.GetFullPath(path);
+    }
+    static SafeFileHandle PinOne(string path,bool directory) {
+        path=path.Replace('/','\\');
+        SafeFileHandle h=CreateFileW(@"\\?\"+path,directory?0x81u:0x80000000u,directory?3u:1u,IntPtr.Zero,3,0x02200000,IntPtr.Zero);
+        if(h.IsInvalid){h.Dispose();Fail("HOST_PATH_OPEN");} try {FileInfo info;Check(GetFileInformationByHandle(h,out info)); if((info.attributes&0x400)!=0||((info.attributes&0x10)!=0)!=directory||(!directory&&info.links!=1))Fail("HOST_PATH_LINK");
+        StringBuilder b=new StringBuilder(32768);uint n=GetFinalPathNameByHandleW(h,b,32768,0);if(n==0||n>=32768||!String.Equals(b.ToString(),@"\\?\"+path,StringComparison.OrdinalIgnoreCase))Fail("HOST_PATH_ID");return h;}catch{h.Dispose();throw;}
+    }
+    static void PinDirectories(string path) { path=path.Replace('/','\\');string current=Path.GetPathRoot(path);if(Pinned.Add(current))Pins.Add(PinOne(current,true));foreach(string part in path.Substring(3).Split('\\')){if(part.Length==0)continue;current=Path.Combine(current,part);if(Pinned.Add(current))Pins.Add(PinOne(current,true));} }
+    static FileStream PinFile(string path) { PinDirectories(Path.GetDirectoryName(path));SafeFileHandle handle=PinOne(path,false);var stream=new FileStream(handle,FileAccess.Read);Pins.Add(stream);return stream; }
+    static string Digest(Stream stream) {stream.Position=0;using(var h=SHA256.Create()){string value=BitConverter.ToString(h.ComputeHash(stream)).Replace("-","").ToLowerInvariant();stream.Position=0;return value;} }
+    static void Target(string path) { path=path.Replace('/','\\');Targets.Add(path);string parent=Path.GetDirectoryName(path);while(parent!=null && (parent.Equals(Install,StringComparison.OrdinalIgnoreCase)||parent.StartsWith(Install+"\\",StringComparison.OrdinalIgnoreCase))){Targets.Add(parent);parent=Path.GetDirectoryName(parent);} }
+    static void VerifyFile(string path,string digest,long bytes) {var s=PinFile(path);if((bytes>=0&&s.Length!=bytes)||Digest(s)!=digest)Fail("HOST_INTEGRITY");Target(path); }
+    static string Relative(string value) {if(String.IsNullOrEmpty(value)||value.Contains("\\"))Fail("HOST_INTEGRITY");Canonical(Path.Combine(Install,value.Replace('/','\\')));return value; }
+    static void VerifyTree(string root,object raw) {
+        root=root.Replace('/','\\');
+        var expected=new Dictionary<string,Dictionary<string,object>>(StringComparer.OrdinalIgnoreCase);var dirs=new HashSet<string>(StringComparer.OrdinalIgnoreCase){root};
+        foreach(object obj in (IEnumerable)raw){var e=(Dictionary<string,object>)obj;string p=Path.Combine(root,Relative(Text(e,"path")).Replace('/','\\'));if(expected.ContainsKey(p))Fail("HOST_INTEGRITY");expected.Add(p,e);string d=Path.GetDirectoryName(p);while(d!=null&&d.StartsWith(root,StringComparison.OrdinalIgnoreCase)){dirs.Add(d);if(d==root)break;d=Path.GetDirectoryName(d);} }
+        var todo=new Stack<string>();todo.Push(root);int actual=0;
+        while(todo.Count>0){string dir=todo.Pop();if(!dirs.Contains(dir))Fail("HOST_INTEGRITY");PinDirectories(dir);Target(dir);
+            foreach(string path in Directory.EnumerateFileSystemEntries(dir)){if((File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)Fail("HOST_PATH");if(Directory.Exists(path)){todo.Push(path);continue;}Dictionary<string,object> e;if(!expected.TryGetValue(path,out e))Fail("HOST_INTEGRITY");VerifyFile(path,Text(e,"sha256"),Convert.ToInt64(e["bytes"]));actual++;}}
+        if(actual!=expected.Count)Fail("HOST_INTEGRITY");
+    }
+    static void VerifyRuntime() {
+        foreach(var pair in SidecarIntegrity.Hashes)VerifyFile(Path.Combine(Install,pair.Key.Replace('/','\\')),pair.Value,-1);
+        if(IsMineru){var locked=RuntimeLock(Path.Combine(Install,"references/mineru/runtime-lock.json"));VerifyTree(Path.Combine(Install,RuntimeRoots[0]),locked["files"]);return;}
+        string baseLock=Path.Combine(Install,"references/runtime/python-3.12.10-embed-amd64.files.json");string depLock=Path.Combine(Install,"references/markitdown/runtime-lock.json");
+        var a=Json().Deserialize<Dictionary<string,object>>(File.ReadAllText(baseLock,Utf8));var b=Json().Deserialize<Dictionary<string,object>>(File.ReadAllText(depLock,Utf8));
+        VerifyTree(Path.Combine(Install,".runtime/python"),a["entries"]);VerifyTree(Path.Combine(Install,".runtime/markitdown-0.1.7"),b["files"]);
+    }
+    static void Acl(string path,bool remove) {bool directory=Directory.Exists(path);FileSystemSecurity security=directory?(FileSystemSecurity)Directory.GetAccessControl(path,AccessControlSections.Access):File.GetAccessControl(path,AccessControlSections.Access);
+        if(remove){bool present=false;foreach(FileSystemAccessRule rule in security.GetAccessRules(true,true,typeof(SecurityIdentifier)))if(rule.IdentityReference.Equals(Sid)){present=true;break;}if(!present)return;security.PurgeAccessRules(Sid);}else {foreach(FileSystemAccessRule rule in security.GetAccessRules(true,true,typeof(SecurityIdentifier)))if(rule.IdentityReference.Equals(Sid))Fail("HOST_COLLISION");
+            security.AddAccessRule(new FileSystemAccessRule(Sid,FileSystemRights.ReadAndExecute|FileSystemRights.Synchronize,AccessControlType.Allow));}
+        if(directory)Directory.SetAccessControl(path,(DirectorySecurity)security);else File.SetAccessControl(path,(FileSecurity)security);
+    }
+    static void SetRoots(Dictionary<string,object> d) {Install=Canonical(Text(d,"installRoot"));Recovery=Canonical(Text(d,"recoveryRoot"));PinDirectories(Install);PinDirectories(Recovery);}
+    static string InstallKey(){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(Install.ToUpperInvariant()))).Replace("-","");}
+    static void RuntimeAcl(bool remove){using(var mutex=new Mutex(false,"Global\\CaseRedactor.SidecarAcl")){bool held=false;try{try{held=mutex.WaitOne(60000);}catch(AbandonedMutexException){held=true;}if(!held)Fail("HOST_BUSY");foreach(string target in Targets)Acl(target,remove);}finally{if(held)mutex.ReleaseMutex();}}}
+    static void Prepare(Dictionary<string,object> d) {
+        if(Prepared||JobId!=null)Fail("HOST_STATE");Keys(d,"protocolVersion","type","jobId","installRoot","recoveryRoot");SetRoots(d);JobId=Uuid(Text(d,"jobId"));Profile=ProfileName(JobId);Record=Path.Combine(Recovery,JobId+".sidecar.json");
+        // This write-ahead record contains no recoverable arbitrary path. It is flushed
+        // before profile creation or the first runtime ACE is installed.
+        Journal=new FileStream(Record,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.Read,4096,FileOptions.WriteThrough);
+        byte[] intent=Utf8.GetBytes(Json().Serialize(new Dictionary<string,object>{{"version",2},{"engine",SidecarIntegrity.Engine},{"jobId",JobId},{"installKey",InstallKey()}}));Journal.Write(intent,0,intent.Length);Journal.Flush(true);
+        IntPtr sid=IntPtr.Zero;try{if(CreateAppContainerProfile(Profile,Profile,"Isolated document conversion",IntPtr.Zero,0,out sid)<0)Fail("HOST_PROFILE");Sid=new SecurityIdentifier(sid);}finally{if(sid!=IntPtr.Zero)FreeSid(sid);}
+        IntPtr folder=IntPtr.Zero;try{if(GetAppContainerFolderPath(Sid.Value,out folder)<0)Fail("HOST_PROFILE");ProfileDirectory=Canonical(Marshal.PtrToStringUni(folder));}finally{if(folder!=IntPtr.Zero)Marshal.FreeCoTaskMem(folder);}
+        try{PinDirectories(ProfileDirectory);Directory.CreateDirectory(Path.Combine(ProfileDirectory,"Temp"));}catch{Fail("HOST_PROFILE_PATH");}
+        VerifyRuntime();RuntimeAcl(false);Prepared=true;Event("prepared","jobId",JobId,"sid",Sid.Value);
+    }
+    static void SetJobInfo(int kind,object value) {int size=Marshal.SizeOf(value);IntPtr mem=Marshal.AllocHGlobal(size);try{Marshal.StructureToPtr(value,mem,false);Check(SetInformationJobObject(Job,kind,mem,(uint)size));}finally{Marshal.FreeHGlobal(mem);} }
+    static void Close(ref IntPtr h) {if(h!=IntPtr.Zero){CloseHandle(h);h=IntPtr.Zero;} }
+    static FileStream Pipe(ref IntPtr h,FileAccess access) {var result=new FileStream(new SafeFileHandle(h,true),access,4096,false);h=IntPtr.Zero;return result; }
+    static string Quote(string value) { return "\""+value.Replace("\"","\\\"")+"\""; }
+    static void Run(Dictionary<string,object> d) {
+        if(!Prepared||Started)Fail("HOST_STATE");
+        if(IsMineru)Keys(d,"protocolVersion","type","jobId");else Keys(d,"protocolVersion","type","jobId","workingDirectory");
+        if(d.ContainsKey("jobId")&&Text(d,"jobId")!=JobId)Fail("HOST_PROTOCOL");
+        string cwd=Canonical(IsMineru?Path.Combine(ProfileDirectory,"Temp"):Text(d,"workingDirectory"));PinDirectories(cwd);
+        IntPtr ir=IntPtr.Zero,iw=IntPtr.Zero,orr=IntPtr.Zero,ow=IntPtr.Zero,er=IntPtr.Zero,ew=IntPtr.Zero,list=IntPtr.Zero,handles=IntPtr.Zero,sid=IntPtr.Zero,caps=IntPtr.Zero,env=IntPtr.Zero;PI pi=new PI();bool assigned=false;
+        try {
+            Job=CreateJobObject(IntPtr.Zero,null);Check(Job!=IntPtr.Zero);
+            // No BREAKAWAY_OK or SILENT_BREAKAWAY_OK. All descendants remain in this job.
+            var limits=new Limits();limits.basic.flags=0x2000|0x8|0x100|0x200;limits.basic.processes=IsMineru?2u:8u;limits.processMemory=new UIntPtr(IsMineru?12884901888ul:1073741824ul);limits.jobMemory=new UIntPtr(IsMineru?15032385536ul:2147483648ul);SetJobInfo(9,limits);SetJobInfo(15,new Cpu{flags=1|4,rate=5000});
+            var sa=new SA{Length=Marshal.SizeOf(typeof(SA)),Inherit=true};Check(CreatePipe(out ir,out iw,ref sa,0));Check(CreatePipe(out orr,out ow,ref sa,0));Check(CreatePipe(out er,out ew,ref sa,0));Check(SetHandleInformation(iw,1,0));Check(SetHandleInformation(orr,1,0));Check(SetHandleInformation(er,1,0));
+            IntPtr size=IntPtr.Zero;InitializeProcThreadAttributeList(IntPtr.Zero,2,0,ref size);list=Marshal.AllocHGlobal(size);Check(InitializeProcThreadAttributeList(list,2,0,ref size));
+            byte[] binary=new byte[Sid.BinaryLength];Sid.GetBinaryForm(binary,0);sid=Marshal.AllocHGlobal(binary.Length);Marshal.Copy(binary,0,sid,binary.Length);var capability=new Caps{sid=sid,capabilities=IntPtr.Zero,count=0};caps=Marshal.AllocHGlobal(Marshal.SizeOf(capability));Marshal.StructureToPtr(capability,caps,false);
+            Check(UpdateProcThreadAttribute(list,0,new IntPtr(0x20009),caps,new IntPtr(Marshal.SizeOf(capability)),IntPtr.Zero,IntPtr.Zero));
+            handles=Marshal.AllocHGlobal(IntPtr.Size*3);Marshal.WriteIntPtr(handles,0,ir);Marshal.WriteIntPtr(handles,IntPtr.Size,ow);Marshal.WriteIntPtr(handles,2*IntPtr.Size,ew);Check(UpdateProcThreadAttribute(list,0,new IntPtr(0x20002),handles,new IntPtr(IntPtr.Size*3),IntPtr.Zero,IntPtr.Zero));
+            string windows=Environment.GetFolderPath(Environment.SpecialFolder.Windows),temp=Path.Combine(ProfileDirectory,"Temp");
+            var vars=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase){{"SystemRoot",windows},{"WINDIR",windows},{"TEMP",temp},{"TMP",temp},{"USERPROFILE",ProfileDirectory},{"LOCALAPPDATA",ProfileDirectory},{"APPDATA",ProfileDirectory}};var block=new StringBuilder();foreach(var item in vars)block.Append(item.Key).Append('=').Append(item.Value).Append('\0');block.Append('\0');env=Marshal.StringToHGlobalUni(block.ToString());
+            string python=Path.Combine(Install,IsMineru?".runtime/mineru-3.4.5-cpu/python/python.exe":".runtime/python/python.exe"),worker=Path.Combine(Install,IsMineru?"python-core/desensitizer_core/mineru_worker.py":"python-core/desensitizer_core/sidecar_worker.py");var startup=new SIX();startup.info.cb=Marshal.SizeOf(startup);startup.info.flags=0x100;startup.info.input=ir;startup.info.output=ow;startup.info.error=ew;startup.attributes=list;
+            Check(CreateProcessW(python,new StringBuilder(Quote(python)+" -I -B -u "+Quote(worker)),IntPtr.Zero,IntPtr.Zero,true,0x80000|0x400|0x08000000|0x4,env,cwd,ref startup,out pi));
+            Check(AssignProcessToJobObject(Job,pi.process));assigned=true;Process=pi.process;pi.process=IntPtr.Zero;
+            WorkerInput=Pipe(ref iw,FileAccess.Write);WorkerOutput=Pipe(ref orr,FileAccess.Read);WorkerError=Pipe(ref er,FileAccess.Read);Close(ref ir);Close(ref ow);Close(ref ew);
+            if(ResumeThread(pi.thread)==0xffffffff)Fail("HOST_NATIVE");Started=true;Event("started","jobId",JobId,"pid",pi.pid);
+            Reader=Background(ReadWorker);ErrorReader=Background(DiscardErrors);Writer=Background(WriteWorker);Monitor=Background(WatchProcess);
+        } finally {if(pi.process!=IntPtr.Zero){TerminateProcess(pi.process,125);WaitForSingleObject(pi.process,5000);}Close(ref pi.process);Close(ref pi.thread);Close(ref ir);Close(ref iw);Close(ref orr);Close(ref ow);Close(ref er);Close(ref ew);if(list!=IntPtr.Zero){DeleteProcThreadAttributeList(list);Marshal.FreeHGlobal(list);}foreach(IntPtr p in new[]{handles,sid,caps,env})if(p!=IntPtr.Zero)Marshal.FreeHGlobal(p);if(!Started&&assigned)Reap();}
+    }
+    static Thread Background(ThreadStart action) {var t=new Thread(action){IsBackground=true};t.Start();return t;}
+    static int Integer(Dictionary<string,object>d,string key,int min,int max){object v;if(!d.TryGetValue(key,out v)||!(v is int)||(int)v<min||(int)v>max)Fail("HOST_PROTOCOL");return(int)v;}
+    static void ValidateOcrParams(Dictionary<string,object> p){
+        Keys(p,"inputPath","outputPath","inputIdentity","outputDirectoryIdentity","format","sourceSha256");
+        if(Text(p,"format")!="pdf"||!Regex.IsMatch(Text(p,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"inputIdentity","outputDirectoryIdentity"})if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{8}:[a-f0-9]{16}$"))Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
+        if(Path.GetFileName(Text(p,"outputPath"))!="ocr.json"||!Text(p,"inputPath").EndsWith(".pdf",StringComparison.OrdinalIgnoreCase))Fail("HOST_PROTOCOL");
+    }
+    // `ocr-quality-v1` crosses the same boundary as the OCR result it describes.
+    // The host pins the key sets, types and bounds; cross-field semantics stay with
+    // the Python worker that measured them and with Main's strict schema.
+    static readonly string[] ConfidenceReasons={"LOGPROBS_UNAVAILABLE","MODEL_GENERATE_UNAVAILABLE","SCORED_OUTPUT_UNAVAILABLE","SCORED_PATCH_FAILED"};
+    static System.Collections.IList List(Dictionary<string,object> d,string key,int min,int max){object v;if(!d.TryGetValue(key,out v)||v is string||!(v is System.Collections.IList)||((System.Collections.IList)v).Count<min||((System.Collections.IList)v).Count>max)Fail("HOST_PROTOCOL");return(System.Collections.IList)v;}
+    static Dictionary<string,object> Child(Dictionary<string,object> d,string key){object v;if(!d.TryGetValue(key,out v)||!(v is Dictionary<string,object>))Fail("HOST_PROTOCOL");return(Dictionary<string,object>)v;}
+    static bool Flag(Dictionary<string,object> d,string key){object v;if(!d.TryGetValue(key,out v)||!(v is bool))Fail("HOST_PROTOCOL");return(bool)v;}
+    static int? MaybeInteger(Dictionary<string,object> d,string key,int min,int max){object v;if(!d.TryGetValue(key,out v))Fail("HOST_PROTOCOL");if(v==null)return null;if(!(v is int)||(int)v<min||(int)v>max)Fail("HOST_PROTOCOL");return(int)v;}
+    static string MaybeReason(Dictionary<string,object> d,string key){object v;if(!d.TryGetValue(key,out v))Fail("HOST_PROTOCOL");if(v==null)return null;if(!(v is string)||System.Array.IndexOf(ConfidenceReasons,(string)v)<0)Fail("HOST_PROTOCOL");return(string)v;}
+    static void ValidateConfidence(Dictionary<string,object> c){
+        Keys(c,"available","tokenCount","meanLogprobMilli","minLogprobMilli","perplexityMilli","scoredBlocks","totalBlocks","reason");
+        bool available=Flag(c,"available");int tokens=Integer(c,"tokenCount",0,200000000),scored=Integer(c,"scoredBlocks",0,40000),total=Integer(c,"totalBlocks",0,40000);
+        int? mean=MaybeInteger(c,"meanLogprobMilli",-1000000,0),low=MaybeInteger(c,"minLogprobMilli",-1000000,0),perplexity=MaybeInteger(c,"perplexityMilli",1000,1000000000);
+        string reason=MaybeReason(c,"reason");
+        if(scored>total)Fail("HOST_PROTOCOL");
+        if(available){if(reason!=null||tokens<1||mean==null||low==null||perplexity==null||low>mean)Fail("HOST_PROTOCOL");}
+        else if(reason==null||tokens!=0||mean!=null||low!=null||perplexity!=null)Fail("HOST_PROTOCOL");
+    }
+    static void ValidateOcrQuality(Dictionary<string,object> q,int pageCount){
+        Keys(q,"policyVersion","pageCount","totalChars","totalBadChars","blankRatePermille","garbledRatePermille","blankPages","lowConfidencePages","confidence","pages");
+        if(Text(q,"policyVersion")!="ocr-quality-v1"||Integer(q,"pageCount",1,20)!=pageCount)Fail("HOST_PROTOCOL");
+        int totalChars=Integer(q,"totalChars",0,20000000),totalBad=Integer(q,"totalBadChars",0,20000000);
+        if(totalBad>totalChars)Fail("HOST_PROTOCOL");
+        Integer(q,"blankRatePermille",0,1000);Integer(q,"garbledRatePermille",0,1000);
+        foreach(string key in new[]{"blankPages","lowConfidencePages"}){foreach(object number in List(q,key,0,20))if(!(number is int)||(int)number<1||(int)number>pageCount)Fail("HOST_PROTOCOL");}
+        System.Collections.IList pages=List(q,"pages",1,20);if(pages.Count!=pageCount)Fail("HOST_PROTOCOL");
+        int chars=0,bad=0,blocks=0,scored=0;
+        for(int index=0;index<pages.Count;index++){
+            var page=pages[index] as Dictionary<string,object>;if(page==null)Fail("HOST_PROTOCOL");
+            Keys(page,"page","chars","badChars","blank","lowConfidence","confidence");
+            if(Integer(page,"page",1,20)!=index+1)Fail("HOST_PROTOCOL");
+            int pageChars=Integer(page,"chars",0,1000000),pageBad=Integer(page,"badChars",0,1000000);
+            var confidence=Child(page,"confidence");ValidateConfidence(confidence);
+            if(pageBad>pageChars||Flag(page,"blank")!=(pageChars==0)||(Flag(page,"lowConfidence")&&!Flag(confidence,"available")))Fail("HOST_PROTOCOL");
+            chars+=pageChars;bad+=pageBad;blocks+=Integer(confidence,"totalBlocks",0,40000);scored+=Integer(confidence,"scoredBlocks",0,40000);
+        }
+        if(chars!=totalChars||bad!=totalBad)Fail("HOST_PROTOCOL");
+        var document=Child(q,"confidence");ValidateConfidence(document);
+        if(Integer(document,"totalBlocks",0,40000)!=blocks||Integer(document,"scoredBlocks",0,40000)!=scored)Fail("HOST_PROTOCOL");
+    }
+    static void ValidateOcrResult(Dictionary<string,object> r){
+        Keys(r,"engine","state","output","sha256","bytes","sourceSha256","pageCount","quality","productionReady");object approved;
+        if(Text(r,"engine")!="mineru"||Text(r,"state")!="ocr-complete"||Text(r,"output")!="ocr.json"||!r.TryGetValue("productionReady",out approved)||!(approved is bool)||(bool)approved)Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"sha256","sourceSha256"})if(!Regex.IsMatch(Text(r,key),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        ValidateOcrQuality(Child(r,"quality"),Integer(r,"pageCount",1,20));Integer(r,"bytes",1,1048576);
+    }
+    static void ValidateDocumentParams(Dictionary<string,object> p,bool sample){
+        Keys(p,"inputPath","outputPath","inputIdentity","outputDirectoryIdentity","format","sourceSha256");
+        string format=Text(p,"format");if(sample?format!="pdf":Array.IndexOf(new[]{"txt","html","docx","pdf"},format)<0)Fail("HOST_PROTOCOL");
+        if(!Regex.IsMatch(Text(p,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"inputIdentity","outputDirectoryIdentity"})if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{8}:[a-f0-9]{16}$"))Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
+        if(sample&&(Path.GetFileName(Text(p,"outputPath"))!="pdf-sample.json"||!Text(p,"inputPath").EndsWith(".pdf",StringComparison.OrdinalIgnoreCase)))Fail("HOST_PROTOCOL");
+    }
+    static void ValidateSampleResult(Dictionary<string,object> r){
+        Keys(r,"output","sha256","sourceSha256","bytes");
+        if(Text(r,"output")!="pdf-sample.json"||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        Integer(r,"bytes",1,1048576);
+    }
+    static void ValidateRequest(Dictionary<string,object>d){
+        Keys(d,"protocolVersion","type","jobId","requestId","caseId","method","params","timeoutMs");
+        string method=Text(d,"method");Integer(d,"timeoutMs",1,IsMineru?840000:1800000);
+        var p=d.ContainsKey("params")?d["params"]as Dictionary<string,object>:null;if(p==null)Fail("HOST_PROTOCOL");
+        if(IsMineru){if(method=="mineru.ocr")ValidateOcrParams(p);else if(method!="mineru.initialize"||p.Count!=0)Fail("HOST_PROTOCOL");}
+        else if(method=="core.status"){if(p.Count!=0)Fail("HOST_PROTOCOL");}
+        else if(method=="document.convert")ValidateDocumentParams(p,false);
+        else if(method=="document.pdf-sample")ValidateDocumentParams(p,true);
+        else Fail("HOST_PROTOCOL");
+    }
+    static void WorkerFrame(Dictionary<string,object>d){
+        string type=Text(d,"type");if(Text(d,"jobId")!=JobId||Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");if(Integer(d,"sequence",1,1000000)!=++Sequence)Fail("HOST_PROTOCOL");
+        if(type=="progress"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","stage","percent");string stage=Text(d,"stage");string[] stages=IsMineru?(Method=="mineru.ocr"?new[]{"starting","checking","loading-model","rendering","recognizing","writing","complete"}:new[]{"starting","checking","loading-model","ready"}):(Method=="document.pdf-sample"?new[]{"starting","checking","sampling","writing"}:Method=="document.convert"?new[]{"starting","checking","converting"}:new[]{"starting","checking"});int index=Array.IndexOf(stages,stage);if(index<0||index<ProgressIndex)Fail("HOST_PROTOCOL");ProgressIndex=index;Integer(d,"percent",0,100);}
+        else if(type=="result"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","result");var r=d["result"]as Dictionary<string,object>;if(r==null)Fail("HOST_PROTOCOL");
+            if(IsMineru&&Method=="mineru.ocr"){ValidateOcrResult(r);}else if(IsMineru){Keys(r,"engine","state","device","modelRevision","productionReady");object approved;if(Text(r,"engine")!="mineru"||Text(r,"state")!="ready"||Text(r,"device")!="cpu"||Text(r,"modelRevision")!="bff20d4ae2bf202df9f45284b4d43681555a97ed"||!r.TryGetValue("productionReady",out approved)||!(approved is bool)||(bool)approved)Fail("HOST_PROTOCOL");}
+            else if(r.ContainsKey("core")){Keys(r,"core");if(Method=="document.convert"||Method=="document.pdf-sample"||Text(r,"core")!="ready")Fail("HOST_PROTOCOL");}else if(Method=="document.pdf-sample")ValidateSampleResult(r);else{Keys(r,"output","sha256","sourceSha256","bytes");if(Method=="core.status"||(Text(r,"output")!="document.md"&&Text(r,"output")!="mineru-request.json")||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");Integer(r,"bytes",0,33554432);}}
+        else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，无法读取。"},{"INVALID_PDF","PDF 文件无效或已损坏。"},{"DOCUMENT_LIMIT_EXCEEDED","文档超出处理限制。"},{"MARKITDOWN_RUNTIME_INTEGRITY","MarkItDown 运行环境完整性校验失败。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="document.pdf-sample"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","MARKITDOWN_RUNTIME_INTEGRITY"},code)>=0)Fail("HOST_PROTOCOL");string expected;if(!messages.TryGetValue(code,out expected)||Text(e,"message")!=expected)Fail("HOST_PROTOCOL");}
+        else Fail("HOST_PROTOCOL");
+    }
+    static void ReadWorker() {try{byte[] bytes;while((bytes=Read(WorkerOutput))!=null){var d=Decode(bytes);WorkerFrame(d);Write(Output,bytes,true);}}catch{Failure("HOST_PROTOCOL");} }
+    static void DiscardErrors() {try{byte[] b=new byte[8192];int n;while((n=WorkerError.Read(b,0,b.Length))>0)Interlocked.Add(ref StderrBytes,n);}catch{} }
+    static void WriteWorker() {try{foreach(byte[] b in Requests.GetConsumingEnumerable())Write(WorkerInput,b,false);}catch{if(!Exited)Failure("HOST_PIPE");} }
+    static bool Reap() {lock(TreeLock){if(Job==IntPtr.Zero)return Process==IntPtr.Zero;Check(TerminateJobObject(Job,125));for(int i=0;i<500;i++){Accounting a;Check(QueryInformationJobObject(Job,1,out a,(uint)Marshal.SizeOf(typeof(Accounting)),IntPtr.Zero));if(a.active==0)return true;Thread.Sleep(10);}return false;} }
+    static void WatchProcess() {try{Check(WaitForSingleObject(Process,0xffffffff)==0);uint code;Check(GetExitCodeProcess(Process,out code));bool empty=Reap();if(!empty)Fail("HOST_REAP");Requests.CompleteAdding();if(Reader!=null)Reader.Join(5000);if(ErrorReader!=null)ErrorReader.Join(5000);Exited=true;Event("exited","jobId",JobId,"exitCode",unchecked((int)code),"stderrBytes",Interlocked.Read(ref StderrBytes),"treeReaped",true);}catch{Failure("HOST_REAP");} }
+    static void Failure(string code) {Failed=true;try{Reap();}catch{}if(Interlocked.Exchange(ref FailureSent,1)==0)try{Event("failed","code",code);}catch{} }
+    static void ReleasePins() {for(int i=Pins.Count-1;i>=0;i--)Pins[i].Dispose();Pins.Clear();Pinned.Clear();}
+    static void RemoveRuntime() {RuntimeAcl(true);}
+    static void DeleteProfile() { // The OS derives profile storage; no journal-supplied path is used.
+        int result=DeleteAppContainerProfile(Profile);if(result<0&&result!=unchecked((int)0x80070002))Fail("HOST_CLEANUP");
+    }
+    static void Cleanup() {if(JobId==null||Started&&!Exited)Fail("HOST_STATE");RemoveRuntime();ReleasePins();DeleteProfile();if(Journal!=null){Journal.Dispose();Journal=null;}File.Delete(Record);Event("cleaned","jobId",JobId,"runtimeAclRemoved",true,"profileDeleted",true);}
+    static void RecoveryTargets() {
+        foreach(string relative in SidecarIntegrity.Hashes.Keys){string p=Path.Combine(Install,relative.Replace('/','\\'));if(File.Exists(p)){PinFile(p);Target(p);}}
+        // Recovery removes only this engine's fixed ACLs, even if a runtime file
+        // was corrupted or deleted. It must not require hash verification first.
+        foreach(string name in RuntimeRoots){string root=Path.Combine(Install,name.Replace('/','\\'));
+            if(!Directory.Exists(root)){string parent=Path.GetDirectoryName(root);while(parent!=null&&parent.StartsWith(Install+"\\",StringComparison.OrdinalIgnoreCase)&&!Directory.Exists(parent))parent=Path.GetDirectoryName(parent);if(parent!=null&&Directory.Exists(parent)){PinDirectories(parent);Target(parent);}continue;}
+            PinDirectories(root);Target(root);var todo=new Stack<string>();todo.Push(root);int count=0;while(todo.Count>0){foreach(string p in Directory.EnumerateFileSystemEntries(todo.Pop())){if(++count>(IsMineru?200000:20000))Fail("HOST_CLEANUP");if((File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0)Fail("HOST_PATH");if(Directory.Exists(p)){PinDirectories(p);todo.Push(p);}else PinFile(p);Target(p);}}}
+    }
+    static string ProfileName(string id){return (IsMineru?"CaseRedactor.Mineru.Job.":"CaseRedactor.Job.")+id;}
+    static bool RecoveryEngine(Dictionary<string,object> data){
+        object version;if(!data.TryGetValue("version",out version)||!(version is int))Fail("HOST_CLEANUP");
+        if((int)version==1){Keys(data,"version","jobId","installKey");return !IsMineru;}
+        if((int)version!=2)Fail("HOST_CLEANUP");Keys(data,"version","jobId","installKey","engine");string engine=Text(data,"engine");
+        if(engine!="mineru"&&engine!="markitdown")Fail("HOST_CLEANUP");return engine==SidecarIntegrity.Engine;
+    }
+    static void Recover(Dictionary<string,object> d) {
+        if(JobId!=null)Fail("HOST_STATE");Keys(d,"protocolVersion","type","installRoot","recoveryRoot");SetRoots(d);int jobs=0;
+        foreach(string path in Directory.EnumerateFiles(Recovery,"*.sidecar.json")){string id=Path.GetFileName(path).Replace(".sidecar.json","");Uuid(id);using(PinOne(path,false))using(var record=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read)){if(record.Length>4096)Fail("HOST_CLEANUP");byte[] bytes=new byte[(int)record.Length];Exact(record,bytes,0,bytes.Length);var data=StrictJson(bytes);if(!RecoveryEngine(data))continue;if(Text(data,"jobId")!=id||Text(data,"installKey")!=InstallKey())Fail("HOST_CLEANUP");
+            Profile=ProfileName(id);IntPtr sid=IntPtr.Zero;try{if(DeriveAppContainerSidFromAppContainerName(Profile,out sid)<0)Fail("HOST_PROFILE");Sid=new SecurityIdentifier(sid);}finally{if(sid!=IntPtr.Zero)FreeSid(sid);}RecoveryTargets();RemoveRuntime();Targets.Clear();ReleasePins();DeleteProfile();}File.Delete(path);jobs++;}
+        Event("recovered","jobs",jobs);
+    }
+    public static int Main() {
+        try {Stream input=Console.OpenStandardInput();byte[] bytes;while((bytes=Read(input))!=null){var d=Decode(bytes);string type=Text(d,"type");
+            if(type=="host.prepare")Prepare(d);else if(type=="host.recover"){Recover(d);return 0;}else if(type=="host.run")Run(d);
+            else if(type=="host.terminate"){Keys(d,"protocolVersion","type","jobId");if(JobId==null)Fail("HOST_STATE");if(!Reap())Fail("HOST_REAP");}
+            else if(type=="host.cleanup"){Keys(d,"protocolVersion","type","jobId");Cleanup();return 0;}
+            else if(type=="request"||type=="cancel"){if(!Started||Exited||Failed)Fail("HOST_STATE");if(Text(d,"jobId")!=JobId)Fail("HOST_PROTOCOL");if(type=="request"){if(RequestId!=null)Fail("HOST_PROTOCOL");ValidateRequest(d);Method=Text(d,"method");RequestId=Uuid(Text(d,"requestId"));CaseId=Uuid(Text(d,"caseId"));}else if(Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");if(!Requests.TryAdd(bytes))Fail("HOST_PROTOCOL");}
+            else Fail("HOST_PROTOCOL");}
+            return 0;
+        }catch(HostFailure e){Failure(e.Message);return 2;}catch{Failure("HOST_IO");return 2;}
+        finally {try{Reap();}catch{}if(Monitor!=null)Monitor.Join(6000);Close(ref Job);Close(ref Process);ReleasePins();if(Journal!=null)Journal.Dispose();}
+    }
+}
+}

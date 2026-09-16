@@ -1,0 +1,35 @@
+✔ compiled MinerU host accepts only its fixed initialized result (777.4278ms)
+✔ MinerU run rejects caller-controlled cwd and executables before launching (298.5719ms)
+✔ MinerU only accepts fixed initialize requests with empty params (566.5343ms)
+✔ MinerU loading stages and fixed errors cannot cross into ordinary host (1513.4614ms)
+✔ recovery binds journals to an engine and retains ordinary v1 compatibility (633.747ms)
+✖ real synthetic interrupted prepare recovers corrupt runtime and skips another engine journal (546.6825ms)
+✔ wrong build-authenticated lock reports integrity and leaves a recoverable profile journal (230.7039ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5138.7564
+
+✖ failing tests:
+
+test at tests\product\mineru-native.test.mjs:120:1
+✖ real synthetic interrupted prepare recovers corrupt runtime and skips another engine journal (546.6825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/mineru-native.test.mjs:127:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

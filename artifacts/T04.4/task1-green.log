@@ -1,0 +1,35 @@
+T04.4 Task 1 GREEN - 2026-09-10
+
+COMMAND: node tools/windows/build-sidecar-host.mjs
+EXIT: 0
+KEY OUTPUT: Native sidecar host built.
+
+COMMAND: .runtime/python/python.exe -I -B python-core/tests/test_pdf_quality.py
+EXIT: 0
+KEY OUTPUT: Ran 20 tests; OK.
+
+COMMAND: .runtime/python/python.exe -I -B python-core/tests/test_sidecar_worker.py
+EXIT: 0
+KEY OUTPUT: Ran 23 tests; OK.
+
+COMMAND: node --test tests/product/pdf-routing.test.mjs tests/product/sidecar-native.test.mjs tests/product/sidecar-worker.test.mjs
+EXIT: 0
+KEY OUTPUT: 14 tests passed; 0 failed, 0 skipped.
+
+COMMAND: pnpm typecheck
+EXIT: 0
+KEY OUTPUT: desktop node and web TypeScript checks passed.
+
+COMMAND: pnpm lint
+EXIT: 0
+KEY OUTPUT: lint passed; one pre-existing no-control-regex warning remains in tools/verify-upstream-lock.mjs.
+
+COMMAND: pnpm schema:check
+EXIT: 0
+KEY OUTPUT: 11 IPC JSON Schemas verified.
+
+COMMAND: git diff --check
+EXIT: 0
+KEY OUTPUT: no whitespace errors; Git reported only line-ending conversion notices.
+
+ENVIRONMENT NOTE: pnpm reported the existing node_modules/lockfile global-store setting warning; no install or dependency rewrite was performed.

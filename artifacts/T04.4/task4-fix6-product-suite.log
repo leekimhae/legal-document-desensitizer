@@ -1,0 +1,1709 @@
+[WARN] Unsupported engine: wanted: {"node":"24.19.0"} (current: {"node":"v22.22.2","pnpm":"11.19.0"})
+$ node tools/windows/build-path-broker.mjs && node tools/windows/build-sidecar-host.mjs && node --test tests/product/*.test.mjs && pnpm --dir demo test
+Native path broker built.
+Native sidecar host built.
+TAP version 13
+# Subtest: T01.1 has real production acceptance evidence
+ok 1 - T01.1 has real production acceptance evidence
+  ---
+  duration_ms: 4.2118
+  type: 'test'
+  ...
+# Subtest: T01.1 production screenshots have exact content dimensions
+ok 2 - T01.1 production screenshots have exact content dimensions
+  ---
+  duration_ms: 4.0271
+  type: 'test'
+  ...
+# Subtest: T01.1 stays recorded as complete after its checked-in acceptance passes
+ok 3 - T01.1 stays recorded as complete after its checked-in acceptance passes
+  ---
+  duration_ms: 1.5408
+  type: 'test'
+  ...
+# Subtest: T02.4 policy evidence binds real CLI decisions, Main reads, cleanup and generated artifacts
+ok 4 - T02.4 policy evidence binds real CLI decisions, Main reads, cleanup and generated artifacts
+  ---
+  duration_ms: 11.3173
+  type: 'test'
+  ...
+# Subtest: exported machine policy, schema and Agent instructions are generated without drift
+ok 5 - exported machine policy, schema and Agent instructions are generated without drift
+  ---
+  duration_ms: 255.207
+  type: 'test'
+  ...
+# Subtest: command-line policy validation rejects malformed, private and oversized declarations without echoing them
+ok 6 - command-line policy validation rejects malformed, private and oversized declarations without echoing them
+  ---
+  duration_ms: 1073.6584
+  type: 'test'
+  ...
+# Subtest: policy accepts only fixed, reviewed public artifacts and approved sanitized images
+ok 7 - policy accepts only fixed, reviewed public artifacts and approved sanitized images
+  ---
+  duration_ms: 127.0661
+  type: 'test'
+  ...
+# Subtest: private classes, unknown properties and missing approval never become eligible by renaming
+ok 8 - private classes, unknown properties and missing approval never become eligible by renaming
+  ---
+  duration_ms: 6.6191
+  type: 'test'
+  ...
+# Subtest: paths deny traversal, encoded aliases, unknown control files and private filenames
+ok 9 - paths deny traversal, encoded aliases, unknown control files and private filenames
+  ---
+  duration_ms: 0.9814
+  type: 'test'
+  ...
+# Subtest: plans require one release, mandatory control files, unique targets and bounded declarations
+ok 10 - plans require one release, mandatory control files, unique targets and bounded declarations
+  ---
+  duration_ms: 39.8037
+  type: 'test'
+  ...
+# Subtest: Agent reads are limited to root control files and the current release
+ok 11 - Agent reads are limited to root control files and the current release
+  ---
+  duration_ms: 3.2024
+  type: 'test'
+  ...
+# Subtest: AppContainer harness creates a zero-capability process without a shell fallback
+ok 12 - AppContainer harness creates a zero-capability process without a shell fallback
+  ---
+  duration_ms: 4.3192
+  type: 'test'
+  ...
+# Subtest: CreateProcessW marshals Chinese repository paths as UTF-16
+ok 13 - CreateProcessW marshals Chinese repository paths as UTF-16
+  ---
+  duration_ms: 2.1061
+  type: 'test'
+  ...
+# Subtest: AppContainer child uses its OS profile storage instead of a host-writable work directory
+ok 14 - AppContainer child uses its OS profile storage instead of a host-writable work directory
+  ---
+  duration_ms: 0.6891
+  type: 'test'
+  ...
+# Subtest: AppContainer orchestration accepts only repository paths and deletes its exact temporary children
+ok 15 - AppContainer orchestration accepts only repository paths and deletes its exact temporary children
+  ---
+  duration_ms: 0.5789
+  type: 'test'
+  ...
+# Subtest: checked-in AppContainer result proves fixed startup, denied read and complete cleanup
+ok 16 - checked-in AppContainer result proves fixed startup, denied read and complete cleanup
+  ---
+  duration_ms: 1.6524
+  type: 'test'
+  ...
+# Subtest: readers only see complete old/new JSON; immutable targets cannot be replaced; failed writes leave no temp
+ok 17 - readers only see complete old/new JSON; immutable targets cannot be replaced; failed writes leave no temp
+  ---
+  duration_ms: 1368.9574
+  type: 'test'
+  ...
+# Subtest: failed flush never commits new bytes and removes its temporary file
+ok 18 - failed flush never commits new bytes and removes its temporary file
+  ---
+  duration_ms: 260.4821
+  type: 'test'
+  ...
+# Subtest: root product package pins the approved stack and exposes one command per acceptance path
+ok 19 - root product package pins the approved stack and exposes one command per acceptance path
+  ---
+  duration_ms: 1.412
+  type: 'test'
+  ...
+# Subtest: product workspace excludes the concept demo and generated runtime paths
+ok 20 - product workspace excludes the concept demo and generated runtime paths
+  ---
+  duration_ms: 55.3314
+  type: 'test'
+  ...
+# Subtest: minimal Electron entrypoints exist before product build is enabled
+ok 21 - minimal Electron entrypoints exist before product build is enabled
+  ---
+  duration_ms: 1.6127
+  type: 'test'
+  ...
+# Subtest: preload build keeps the fixed CommonJS output consumed through an entry-owned path
+ok 22 - preload build keeps the fixed CommonJS output consumed through an entry-owned path
+  ---
+  duration_ms: 0.6334
+  type: 'test'
+  ...
+# Subtest: reopening rolls back an interrupted configuration and permits retry of the same revision
+ok 23 - reopening rolls back an interrupted configuration and permits retry of the same revision
+  ---
+  duration_ms: 3429.151
+  type: 'test'
+  ...
+# Subtest: interrupted import removes uncommitted copies while retaining earlier receipts and permits retry
+ok 24 - interrupted import removes uncommitted copies while retaining earlier receipts and permits retry
+  ---
+  duration_ms: 6774.3587
+  type: 'test'
+  ...
+# Subtest: interrupted creation never exposes an incomplete publication and startup finishes it idempotently
+ok 25 - interrupted creation never exposes an incomplete publication and startup finishes it idempotently
+  ---
+  duration_ms: 1685.9528
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:journal
+ok 26 - real process termination and fresh-process recovery: creation:journal
+  ---
+  duration_ms: 3205.5504
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:configuration
+ok 27 - real process termination and fresh-process recovery: creation:configuration
+  ---
+  duration_ms: 3295.718
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:staged
+ok 28 - real process termination and fresh-process recovery: creation:staged
+  ---
+  duration_ms: 2495.3031
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:published
+ok 29 - real process termination and fresh-process recovery: creation:published
+  ---
+  duration_ms: 2668.2057
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:journal
+ok 30 - real configuration crash selects only its committed revision: configuration:journal
+  ---
+  duration_ms: 2466.1112
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:version:flushed
+ok 31 - real configuration crash selects only its committed revision: configuration:version:flushed
+  ---
+  duration_ms: 2101.2163
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:version:promoted
+ok 32 - real configuration crash selects only its committed revision: configuration:version:promoted
+  ---
+  duration_ms: 2343.0262
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:pointer:flushed
+ok 33 - real configuration crash selects only its committed revision: configuration:pointer:flushed
+  ---
+  duration_ms: 2291.388
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:pointer:promoted
+ok 34 - real configuration crash selects only its committed revision: configuration:pointer:promoted
+  ---
+  duration_ms: 2102.0686
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:journal
+ok 35 - real import crash retains receipts and removes only uncommitted copies: import:journal
+  ---
+  duration_ms: 1991.1452
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:mkdir
+ok 36 - real import crash retains receipts and removes only uncommitted copies: import:mkdir
+  ---
+  duration_ms: 1975.3682
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:directory
+ok 37 - real import crash retains receipts and removes only uncommitted copies: import:directory
+  ---
+  duration_ms: 1996.725
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:copy:flushed
+ok 38 - real import crash retains receipts and removes only uncommitted copies: import:copy:flushed
+  ---
+  duration_ms: 2052.37
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:copy:promoted
+ok 39 - real import crash retains receipts and removes only uncommitted copies: import:copy:promoted
+  ---
+  duration_ms: 2039.0511
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:receipt:flushed
+ok 40 - real import crash retains receipts and removes only uncommitted copies: import:receipt:flushed
+  ---
+  duration_ms: 2317.7146
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:receipt:promoted
+ok 41 - real import crash retains receipts and removes only uncommitted copies: import:receipt:promoted
+  ---
+  duration_ms: 2100.9577
+  type: 'test'
+  ...
+# Subtest: recovery itself can be killed after rollback and safely repeated
+ok 42 - recovery itself can be killed after rollback and safely repeated
+  ---
+  duration_ms: 2035.1018
+  type: 'test'
+  ...
+# Subtest: a live ACL lease cannot be recovered; a dead broker lease is actually revoked by a fresh process
+ok 43 - a live ACL lease cannot be recovered; a dead broker lease is actually revoked by a fresh process
+  ---
+  duration_ms: 1440.1272
+  type: 'test'
+  ...
+# Subtest: corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations
+ok 44 - corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations
+  ---
+  duration_ms: 1689.4803
+  type: 'test'
+  ...
+# Subtest: links or directory replacement in uncommitted copies block recovery without touching outside files
+ok 45 - links or directory replacement in uncommitted copies block recovery without touching outside files
+  ---
+  duration_ms: 3270.0321
+  type: 'test'
+  ...
+# Subtest: a normal replacement directory cannot be mistaken for the interrupted import batch
+ok 46 - a normal replacement directory cannot be mistaken for the interrupted import batch
+  ---
+  duration_ms: 1615.7015
+  type: 'test'
+  ...
+# Subtest: module ACL recovery accepts canonical Windows casing, removes inherited permissions and preserves partial output
+ok 47 - module ACL recovery accepts canonical Windows casing, removes inherited permissions and preserves partial output
+  ---
+  duration_ms: 1833.0767
+  type: 'test'
+  ...
+# Subtest: a directory disguised as an abandoned creation temporary file is never recursively deleted
+ok 48 - a directory disguised as an abandoned creation temporary file is never recursively deleted
+  ---
+  duration_ms: 194.092
+  type: 'test'
+  ...
+# Subtest: an import interrupted before directory identity is durable cannot delete newly added content
+ok 49 - an import interrupted before directory identity is durable cannot delete newly added content
+  ---
+  duration_ms: 981.0023
+  type: 'test'
+  ...
+# Subtest: routing acceptance refuses to relabel previous passes through resume
+ok 50 - routing acceptance refuses to relabel previous passes through resume
+  ---
+  duration_ms: 477.9603
+  type: 'test'
+  ...
+# Subtest: real routing evidence proves text, scan, forced modes, one fallback and bound source hashes
+ok 51 - real routing evidence proves text, scan, forced modes, one fallback and bound source hashes
+  ---
+  duration_ms: 22.8177
+  type: 'test'
+  ...
+# Subtest: retry, immutability, recovery and cleanup are proven by the same real run
+ok 52 - retry, immutability, recovery and cleanup are proven by the same real run
+  ---
+  duration_ms: 1.5337
+  type: 'test'
+  ...
+# Subtest: window evidence and screenshot bind the current renderer and main sources
+ok 53 - window evidence and screenshot bind the current renderer and main sources
+  ---
+  duration_ms: 9.7362
+  type: 'test'
+  ...
+# Subtest: deadline spent before the first engine persists TIMEOUT without blocking subsequent routes
+ok 54 - deadline spent before the first engine persists TIMEOUT without blocking subsequent routes
+  ---
+  duration_ms: 261.3994
+  type: 'test'
+  ...
+# Subtest: completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation
+ok 55 - completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation
+  ---
+  duration_ms: 8.8818
+  type: 'test'
+  ...
+# Subtest: text and scanned PDFs choose the sampled engine and expose metadata only
+ok 56 - text and scanned PDFs choose the sampled engine and expose metadata only
+  ---
+  duration_ms: 4.9491
+  type: 'test'
+  ...
+# Subtest: recoverable failures use the other engine once with a shared deadline
+ok 57 - recoverable failures use the other engine once with a shared deadline
+  ---
+  duration_ms: 5.0093
+  type: 'test'
+  ...
+# Subtest: every non-recoverable or unknown error terminates without fallback
+ok 58 - every non-recoverable or unknown error terminates without fallback
+  ---
+  duration_ms: 14.1019
+  type: 'test'
+  ...
+# Subtest: sample failure creates a zero-attempt final record and starts no engine
+ok 59 - sample failure creates a zero-attempt final record and starts no engine
+  ---
+  duration_ms: 0.9878
+  type: 'test'
+  ...
+# Subtest: forced engines skip sampling; non-PDF never reaches MinerU
+ok 60 - forced engines skip sampling; non-PDF never reaches MinerU
+  ---
+  duration_ms: 4.6399
+  type: 'test'
+  ...
+# Subtest: handoff records quality rejection and only automatic mode switches engine
+ok 61 - handoff records quality rejection and only automatic mode switches engine
+  ---
+  duration_ms: 1.9813
+  type: 'test'
+  ...
+# Subtest: busy rejection, close cancellation and pre-engine cancellation persist only safe records
+ok 62 - busy rejection, close cancellation and pre-engine cancellation persist only safe records
+  ---
+  duration_ms: 3.3522
+  type: 'test'
+  ...
+# Subtest: a failed immutable commit blocks requests until successful recovery
+ok 63 - a failed immutable commit blocks requests until successful recovery
+  ---
+  duration_ms: 2.7537
+  type: 'test'
+  ...
+# Subtest: transient workspace contention stays retryable and never blocks the instance
+ok 64 - transient workspace contention stays retryable and never blocks the instance
+  ---
+  duration_ms: 2.789
+  type: 'test'
+  ...
+# Subtest: a spent deadline or late cancellation cannot start a fallback or publish success
+ok 65 - a spent deadline or late cancellation cannot start a fallback or publish success
+  ---
+  duration_ms: 1.9886
+  type: 'test'
+  ...
+# Subtest: failed attempts preserve only validated real child identities
+ok 66 - failed attempts preserve only validated real child identities
+  ---
+  duration_ms: 1.8369
+  type: 'test'
+  ...
+# Subtest: child normalization never turns path or imported-source failures into recoverable transport errors
+ok 67 - child normalization never turns path or imported-source failures into recoverable transport errors
+  ---
+  duration_ms: 0.8345
+  type: 'test'
+  ...
+# Subtest: both child services classify final lease cleanup failure as isolation failure and remain blocked
+ok 68 - both child services classify final lease cleanup failure as isolation failure and remain blocked
+  ---
+  duration_ms: 4.3743
+  type: 'test'
+  ...
+# Subtest: isolation failure takes precedence over cancellation and blocks the coordinator until recovery
+ok 69 - isolation failure takes precedence over cancellation and blocks the coordinator until recovery
+  ---
+  duration_ms: 1.7196
+  type: 'test'
+  ...
+# Subtest: a source-mismatched sample is discarded before final failure persistence
+ok 70 - a source-mismatched sample is discarded before final failure persistence
+  ---
+  duration_ms: 0.8314
+  type: 'test'
+  ...
+# Subtest: recovery calls both children despite first failure and retries only failures after locks are released
+ok 71 - recovery calls both children despite first failure and retries only failures after locks are released
+  ---
+  duration_ms: 1.4232
+  type: 'test'
+  ...
+# Subtest: a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine
+ok 72 - a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine
+  ---
+  duration_ms: 3.3125
+  type: 'test'
+  ...
+# Subtest: recovery failure stops fallback, preserves the original attempt and requires explicit recovery
+ok 73 - recovery failure stops fallback, preserves the original attempt and requires explicit recovery
+  ---
+  duration_ms: 1.3573
+  type: 'test'
+  ...
+# Subtest: recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt
+ok 74 - recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt
+  ---
+  duration_ms: 1.4487
+  type: 'test'
+  ...
+# Subtest: a recoverable error beyond the deadline still recovers its child before the next lawyer retry
+ok 75 - a recoverable error beyond the deadline still recovers its child before the next lawyer retry
+  ---
+  duration_ms: 2.4219
+  type: 'test'
+  ...
+# Subtest: window boundary stays local and isolated
+ok 76 - window boundary stays local and isolated
+  ---
+  duration_ms: 7.0124
+  type: 'test'
+  ...
+# Subtest: fixed Electron smoke reports one ready record after the renderer loads
+ok 77 - fixed Electron smoke reports one ready record after the renderer loads
+  ---
+  duration_ms: 3.0006
+  type: 'test'
+  ...
+# Subtest: T02.2 real Electron import evidence binds the implementation and three screenshots
+ok 78 - T02.2 real Electron import evidence binds the implementation and three screenshots
+  ---
+  duration_ms: 29.0968
+  type: 'test'
+  ...
+# Subtest: recognizes supported container signatures without extracting or executing document contents
+ok 79 - recognizes supported container signatures without extracting or executing document contents
+  ---
+  duration_ms: 3.2783
+  type: 'test'
+  ...
+# Subtest: DOCX signature checks reject traversal, links, encryption, expansion bombs and mismatched headers
+ok 80 - DOCX signature checks reject traversal, links, encryption, expansion bombs and mismatched headers
+  ---
+  duration_ms: 3.0004
+  type: 'test'
+  ...
+# Subtest: import action is scoped to active case, validates both sides and survives a real disk reopen
+ok 81 - import action is scoped to active case, validates both sides and survives a real disk reopen
+  ---
+  duration_ms: 8215.8016
+  type: 'test'
+  ...
+# Subtest: window invalidation while picking files cannot start an import
+ok 82 - window invalidation while picking files cannot start an import
+  ---
+  duration_ms: 2119.375
+  type: 'test'
+  ...
+# Subtest: IPC acceptance is bound to current sources and real production bridge behavior
+ok 83 - IPC acceptance is bound to current sources and real production bridge behavior
+  ---
+  duration_ms: 35.7345
+  type: 'test'
+  ...
+# Subtest: exported JSON Schemas match their executable runtime contracts
+ok 84 - exported JSON Schemas match their executable runtime contracts
+  ---
+  duration_ms: 477.8469
+  type: 'test'
+  ...
+# Subtest: preload permits only named API calls and rejects extra fields before sending
+ok 85 - preload permits only named API calls and rejects extra fields before sending
+  ---
+  duration_ms: 8.6413
+  type: 'test'
+  ...
+# Subtest: malformed, mismatched and thrown responses become safe typed errors
+ok 86 - malformed, mismatched and thrown responses become safe typed errors
+  ---
+  duration_ms: 1.2537
+  type: 'test'
+  ...
+# Subtest: preload times out a silent transport and sends bounded best-effort cancellation
+ok 87 - preload times out a silent transport and sends bounded best-effort cancellation
+  ---
+  duration_ms: 119.4124
+  type: 'test'
+  ...
+# Subtest: Renderer AbortSignal cancels through the actual bridge and dispatcher
+ok 88 - Renderer AbortSignal cancels through the actual bridge and dispatcher
+  ---
+  duration_ms: 13.8302
+  type: 'test'
+  ...
+# Subtest: pre-aborted requests perform no IPC and bad renderer responses are rejected
+ok 89 - pre-aborted requests perform no IPC and bad renderer responses are rejected
+  ---
+  duration_ms: 0.8609
+  type: 'test'
+  ...
+# Subtest: renderer deadline works even when a broken bridge never responds
+ok 90 - renderer deadline works even when a broken bridge never responds
+  ---
+  duration_ms: 270.4125
+  type: 'test'
+  ...
+# Subtest: successful calls remove AbortSignal listeners and never send late cancellation
+ok 91 - successful calls remove AbortSignal listeners and never send late cancellation
+  ---
+  duration_ms: 1.9411
+  type: 'test'
+  ...
+# Subtest: aborting a silent bridge clears the renderer deadline timer immediately
+ok 92 - aborting a silent bridge clears the renderer deadline timer immediately
+  ---
+  duration_ms: 13.0554
+  type: 'test'
+  ...
+# Subtest: workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout
+ok 93 - workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout
+  ---
+  duration_ms: 6.6792
+  type: 'test'
+  ...
+# Subtest: valid status request returns a schema-bound result with its correlation ID
+ok 94 - valid status request returns a schema-bound result with its correlation ID
+  ---
+  duration_ms: 6.2969
+  type: 'test'
+  ...
+# Subtest: malformed, unknown and version-mismatched requests never execute handlers
+ok 95 - malformed, unknown and version-mismatched requests never execute handlers
+  ---
+  duration_ms: 2.2166
+  type: 'test'
+  ...
+# Subtest: invalid handler output and exceptions cannot leak private details
+ok 96 - invalid handler output and exceptions cannot leak private details
+  ---
+  duration_ms: 3.9673
+  type: 'test'
+  ...
+# Subtest: timeout aborts work once and discards a late successful result
+ok 97 - timeout aborts work once and discards a late successful result
+  ---
+  duration_ms: 28.2752
+  type: 'test'
+  ...
+# Subtest: cancellation settles the target and separately acknowledges whether it was active
+ok 98 - cancellation settles the target and separately acknowledges whether it was active
+  ---
+  duration_ms: 14.0753
+  type: 'test'
+  ...
+# Subtest: a window cannot cancel another window request even if it knows the ID
+ok 99 - a window cannot cancel another window request even if it knows the ID
+  ---
+  duration_ms: 0.739
+  type: 'test'
+  ...
+# Subtest: duplicate IDs never execute again, including after cancellation and completion
+ok 100 - duplicate IDs never execute again, including after cancellation and completion
+  ---
+  duration_ms: 1.2115
+  type: 'test'
+  ...
+# Subtest: closing a document aborts pending work and blocks new calls
+ok 101 - closing a document aborts pending work and blocks new calls
+  ---
+  duration_ms: 2.362
+  type: 'test'
+  ...
+# Subtest: cancelled but uncooperative handlers still occupy execution slots
+ok 102 - cancelled but uncooperative handlers still occupy execution slots
+  ---
+  duration_ms: 7.6821
+  type: 'test'
+  ...
+# Subtest: request-ID budget rejects excess traffic without evicting replay protection
+ok 103 - request-ID budget rejects excess traffic without evicting replay protection
+  ---
+  duration_ms: 188.495
+  type: 'test'
+  ...
+# Subtest: document replacement does not release execution capacity still held by old handlers
+ok 104 - document replacement does not release execution capacity still held by old handlers
+  ---
+  duration_ms: 20.9109
+  type: 'test'
+  ...
+# Subtest: admitted work remains cancellable after request-ID capacity and no-op cancel traffic
+ok 105 - admitted work remains cancellable after request-ID capacity and no-op cancel traffic
+  ---
+  duration_ms: 210.3356
+  type: 'test'
+  ...
+# Subtest: sender authorization rejects foreign windows, child frames, absent frames and different documents
+ok 106 - sender authorization rejects foreign windows, child frames, absent frames and different documents
+  ---
+  duration_ms: 1.3638
+  type: 'test'
+  ...
+# Subtest: T03.1 real embedded Python conversion and offline integrity regression
+not ok 107 - T03.1 real embedded Python conversion and offline integrity regression
+  ---
+  duration_ms: 32795.2866
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\markitdown-adapter.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    test_markitdown_bundle.py: 
+    
+    F
+    ======================================================================
+    FAIL: test_offline_bundle_matches_every_declared_member (__main__.BundleTests.test_offline_bundle_matches_every_declared_member)
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_markitdown_bundle.py", line 23, in test_offline_bundle_matches_every_declared_member
+        self.assertEqual(hashlib.sha256((REPO / entry["path"]).read_bytes()).hexdigest(), entry["sha256"])
+    AssertionError: 'ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0' != 'b8dfda51782fab127a8a6be51eceafbe65056985bd7097cdca18a2191ddf752f'
+    - ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0
+    + b8dfda51782fab127a8a6be51eceafbe65056985bd7097cdca18a2191ddf752f
+    
+    
+    ----------------------------------------------------------------------
+    Ran 1 test in 0.307s
+    
+    FAILED (failures=1)
+    
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/markitdown-adapter.test.mjs:17:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: T03.1 exact closure, SBOM, hash lock and license materials agree
+ok 108 - T03.1 exact closure, SBOM, hash lock and license materials agree
+  ---
+  duration_ms: 63.0169
+  type: 'test'
+  ...
+# Subtest: MinerU Python gates, private framing and fixed error regressions
+ok 109 - MinerU Python gates, private framing and fixed error regressions
+  ---
+  duration_ms: 9922.6249
+  type: 'test'
+  ...
+# Subtest: T04.2 real confined model initialization, cancellation and cleanup evidence is current
+ok 110 - T04.2 real confined model initialization, cancellation and cleanup evidence is current
+  ---
+  duration_ms: 11.9331
+  type: 'test'
+  ...
+# Subtest: MinerU native fixture proves process-tree, network and filesystem boundaries
+ok 111 - MinerU native fixture proves process-tree, network and filesystem boundaries
+  ---
+  duration_ms: 2.3133
+  type: 'test'
+  ...
+# Subtest: T04.1 offline installation rejection and source identity regressions
+ok 112 - T04.1 offline installation rejection and source identity regressions
+  ---
+  duration_ms: 7444.0502
+  type: 'test'
+  ...
+# Subtest: T04.1 exact CPU closure, per-file model hashes and SBOM agree
+ok 113 - T04.1 exact CPU closure, per-file model hashes and SBOM agree
+  ---
+  duration_ms: 78.5049
+  type: 'test'
+  ...
+# Subtest: T04.1 actual offline deployment and CPU model loading evidence bind current sources
+ok 114 - T04.1 actual offline deployment and CPU model loading evidence bind current sources
+  ---
+  duration_ms: 17.6208
+  type: 'test'
+  ...
+# Subtest: compiled MinerU host accepts only its fixed initialized result
+ok 115 - compiled MinerU host accepts only its fixed initialized result
+  ---
+  duration_ms: 2780.9766
+  type: 'test'
+  ...
+# Subtest: MinerU run rejects caller-controlled cwd and executables before launching
+ok 116 - MinerU run rejects caller-controlled cwd and executables before launching
+  ---
+  duration_ms: 806.8026
+  type: 'test'
+  ...
+# Subtest: MinerU only accepts fixed initialize requests with empty params
+ok 117 - MinerU only accepts fixed initialize requests with empty params
+  ---
+  duration_ms: 1887.4699
+  type: 'test'
+  ...
+# Subtest: native OCR accepts fixed PDF parameters and rejects output and format substitution
+ok 118 - native OCR accepts fixed PDF parameters and rejects output and format substitution
+  ---
+  duration_ms: 1397.4059
+  type: 'test'
+  ...
+# Subtest: native OCR result limits metadata and never permits production approval
+ok 119 - native OCR result limits metadata and never permits production approval
+  ---
+  duration_ms: 1198.3792
+  type: 'test'
+  ...
+# Subtest: MinerU loading stages and fixed errors cannot cross into ordinary host
+ok 120 - MinerU loading stages and fixed errors cannot cross into ordinary host
+  ---
+  duration_ms: 2487.1848
+  type: 'test'
+  ...
+# Subtest: recovery binds journals to an engine and retains ordinary v1 compatibility
+ok 121 - recovery binds journals to an engine and retains ordinary v1 compatibility
+  ---
+  duration_ms: 853.186
+  type: 'test'
+  ...
+# Subtest: real synthetic interrupted prepare recovers corrupt runtime and skips another engine journal
+ok 122 - real synthetic interrupted prepare recovers corrupt runtime and skips another engine journal
+  ---
+  duration_ms: 3578.5911
+  type: 'test'
+  ...
+# Subtest: wrong build-authenticated lock reports integrity and leaves a recoverable profile journal
+ok 123 - wrong build-authenticated lock reports integrity and leaves a recoverable profile journal
+  ---
+  duration_ms: 362.9036
+  type: 'test'
+  ...
+# Subtest: verification refuses to relabel previous passes through resume
+ok 124 - verification refuses to relabel previous passes through resume
+  ---
+  duration_ms: 307.1175
+  type: 'test'
+  ...
+# Subtest: real synthetic OCR evidence binds current source, page artifacts and clean terminal outcomes
+ok 125 - real synthetic OCR evidence binds current source, page artifacts and clean terminal outcomes
+  ---
+  duration_ms: 41.7088
+  type: 'test'
+  ...
+# Subtest: OCR Python normalization and real PDFium rotation/crop regressions
+ok 126 - OCR Python normalization and real PDFium rotation/crop regressions
+  ---
+  duration_ms: 22770.8021
+  type: 'test'
+  ...
+# Subtest: OCR provenance validates pixel and PDF coordinate correspondence
+ok 127 - OCR provenance validates pixel and PDF coordinate correspondence
+  ---
+  duration_ms: 11.8749
+  type: 'test'
+  ...
+# Subtest: Main verifies OCR image hashes and rejects unlisted artifacts before completion
+ok 128 - Main verifies OCR image hashes and rejects unlisted artifacts before completion
+  ---
+  duration_ms: 332.8694
+  type: 'test'
+  ...
+# Subtest: Main counts manifest bytes in the aggregate artifact limit before reading assets
+ok 129 - Main counts manifest bytes in the aggregate artifact limit before reading assets
+  ---
+  duration_ms: 1.969
+  type: 'test'
+  ...
+# Subtest: Main rejects a crop whose matching hash hides dimensions inconsistent with its pixel region
+ok 130 - Main rejects a crop whose matching hash hides dimensions inconsistent with its pixel region
+  ---
+  duration_ms: 172.2933
+  type: 'test'
+  ...
+# Subtest: cancellation during post-exit cleanup prevents the Main completion receipt
+ok 131 - cancellation during post-exit cleanup prevents the Main completion receipt
+  ---
+  duration_ms: 132.0491
+  type: 'test'
+  ...
+# Subtest: OCR protocol binds results to the requested source and rejects init results
+ok 132 - OCR protocol binds results to the requested source and rejects init results
+  ---
+  duration_ms: 6.1482
+  type: 'test'
+  ...
+# Subtest: OCR table structure rejects executable HTML and keeps its original region
+ok 133 - OCR table structure rejects executable HTML and keeps its original region
+  ---
+  duration_ms: 2.1073
+  type: 'test'
+  ...
+# Subtest: MinerU initialization accepts no paths, models, URLs or case input
+ok 134 - MinerU initialization accepts no paths, models, URLs or case input
+  ---
+  duration_ms: 28.7299
+  type: 'test'
+  ...
+# Subtest: MinerU progress is method-bound, stage-monotonic and terminal-safe
+ok 135 - MinerU progress is method-bound, stage-monotonic and terminal-safe
+  ---
+  duration_ms: 2.0308
+  type: 'test'
+  ...
+# Subtest: MinerU errors have fixed messages and never permit raw diagnostics
+ok 136 - MinerU errors have fixed messages and never permit raw diagnostics
+  ---
+  duration_ms: 3.3071
+  type: 'test'
+  ...
+# Subtest: MinerU supervisor sends profile-owned cwd and waits for cleanup before ready
+ok 137 - MinerU supervisor sends profile-owned cwd and waits for cleanup before ready
+  ---
+  duration_ms: 11.5114
+  type: 'test'
+  ...
+# Subtest: MinerU Main only accepts bounded initialization and rejects caller paths before spawning
+ok 138 - MinerU Main only accepts bounded initialization and rejects caller paths before spawning
+  ---
+  duration_ms: 6.6832
+  type: 'test'
+  ...
+# Subtest: MinerU Main serializes model jobs and returns ready only after native cleanup
+ok 139 - MinerU Main serializes model jobs and returns ready only after native cleanup
+  ---
+  duration_ms: 29.642
+  type: 'test'
+  ...
+# Subtest: MinerU close cancels the active job and waits for its cleanup
+ok 140 - MinerU close cancels the active job and waits for its cleanup
+  ---
+  duration_ms: 5.0347
+  type: 'test'
+  ...
+# Subtest: a clean model error remains normalized and does not disable subsequent jobs
+ok 141 - a clean model error remains normalized and does not disable subsequent jobs
+  ---
+  duration_ms: 4.549
+  type: 'test'
+  ...
+# Subtest: all concurrent callers observe the same fixed recovery failure
+ok 142 - all concurrent callers observe the same fixed recovery failure
+  ---
+  duration_ms: 3.029
+  type: 'test'
+  ...
+# Subtest: native integrity failures become specific errors only after successful recovery
+ok 143 - native integrity failures become specific errors only after successful recovery
+  ---
+  duration_ms: 4.8093
+  type: 'test'
+  ...
+# Subtest: Main refuses unprocessed recovery records even after a recovered event
+ok 144 - Main refuses unprocessed recovery records even after a recovered event
+  ---
+  duration_ms: 2623.5125
+  type: 'test'
+  ...
+# Subtest: native hosts rebuild byte-identically so binary-bound evidence cannot go stale
+ok 145 - native hosts rebuild byte-identically so binary-bound evidence cannot go stale
+  ---
+  duration_ms: 2819.0818
+  type: 'test'
+  ...
+# Subtest: native path broker locks identity and rejects traversal, links and collisions
+ok 146 - native path broker locks identity and rejects traversal, links and collisions
+  ---
+  duration_ms: 586.83
+  type: 'test'
+  ...
+# Subtest: native operations verify the granted root identity and bounded reads
+ok 147 - native operations verify the granted root identity and bounded reads
+  ---
+  duration_ms: 305.3788
+  type: 'test'
+  ...
+# Subtest: failed ACL grants cannot revoke a pre-existing lease owned by another broker
+ok 148 - failed ACL grants cannot revoke a pre-existing lease owned by another broker
+  ---
+  duration_ms: 650.2383
+  type: 'test'
+  ...
+# Subtest: ACL revocation works for large untrusted output and does not touch junction targets
+ok 149 - ACL revocation works for large untrusted output and does not touch junction targets
+  ---
+  duration_ms: 9389.1346
+  type: 'test'
+  ...
+# Subtest: T03.3 real confined service evidence binds the current source and complete corpus
+ok 150 - T03.3 real confined service evidence binds the current source and complete corpus
+  ---
+  duration_ms: 545.9537
+  type: 'test'
+  ...
+# Subtest: T03.3 structured DOCX, BOM UTF-16 TXT and declared GB18030 HTML reach conversion through import
+ok 151 - T03.3 structured DOCX, BOM UTF-16 TXT and declared GB18030 HTML reach conversion through import
+  ---
+  duration_ms: 26.6857
+  type: 'test'
+  ...
+# Subtest: T03.3 unmarked legacy TXT and malformed UTF-8 HTML remain rejected at import
+ok 152 - T03.3 unmarked legacy TXT and malformed UTF-8 HTML remain rejected at import
+  ---
+  duration_ms: 46.7441
+  type: 'test'
+  ...
+# Subtest: T03.3 complete import copies GB18030 unchanged and rejects a truncated character beyond the sniff prefix
+ok 153 - T03.3 complete import copies GB18030 unchanged and rejects a truncated character beyond the sniff prefix
+  ---
+  duration_ms: 2115.8046
+  type: 'test'
+  ...
+# Subtest: T03.3 real DOCX/TXT/HTML structure, Unicode and explicit failure corpus
+ok 154 - T03.3 real DOCX/TXT/HTML structure, Unicode and explicit failure corpus
+  ---
+  duration_ms: 5224.3845
+  type: 'test'
+  ...
+# Subtest: T02.3 real AppContainer evidence binds minimum access, expiry, cleanup and production sources
+ok 155 - T02.3 real AppContainer evidence binds minimum access, expiry, cleanup and production sources
+  ---
+  duration_ms: 84.7085
+  type: 'test'
+  ...
+# Subtest: module capabilities expose only selected input files and one job output directory
+ok 156 - module capabilities expose only selected input files and one job output directory
+  ---
+  duration_ms: 5142.3564
+  type: 'test'
+  ...
+# Subtest: module lease renewal starts a fresh bounded execution window without reviving dead grants
+ok 157 - module lease renewal starts a fresh bounded execution window without reviving dead grants
+  ---
+  duration_ms: 4223.0587
+  type: 'test'
+  ...
+# Subtest: Agent grant is read-only, disjoint and revocable; links cannot broaden it
+ok 158 - Agent grant is read-only, disjoint and revocable; links cannot broaden it
+  ---
+  duration_ms: 1708.1877
+  type: 'test'
+  ...
+# Subtest: uncommitted inputs and reused job directories cannot obtain module grants
+ok 159 - uncommitted inputs and reused job directories cannot obtain module grants
+  ---
+  duration_ms: 3566.0723
+  type: 'test'
+  ...
+# Subtest: unresolved ACL journals block new grants and invalid SID identities cannot change permissions
+ok 160 - unresolved ACL journals block new grants and invalid SID identities cannot change permissions
+  ---
+  duration_ms: 2378.8727
+  type: 'test'
+  ...
+# Subtest: concurrent grants cannot reuse one AppContainer SID across cases
+ok 161 - concurrent grants cannot reuse one AppContainer SID across cases
+  ---
+  duration_ms: 1666.6368
+  type: 'test'
+  ...
+# Subtest: Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes
+ok 162 - Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes
+  ---
+  duration_ms: 1634.7641
+  type: 'test'
+  ...
+# Subtest: current-release reads reject pointer changes during access and linked version roots
+ok 163 - current-release reads reject pointer changes during access and linked version roots
+  ---
+  duration_ms: 1478.027
+  type: 'test'
+  ...
+# Subtest: cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry
+ok 164 - cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry
+  ---
+  duration_ms: 2331.7231
+  type: 'test'
+  ...
+# Subtest: T04.4 fixed PDF sample positions and preferred engine are deterministic
+ok 165 - T04.4 fixed PDF sample positions and preferred engine are deterministic
+  ---
+  duration_ms: 2.3967
+  type: 'test'
+  ...
+# Subtest: T04.4 PDF sample schema binds exact pages, totals, reasons, engine and source
+ok 166 - T04.4 PDF sample schema binds exact pages, totals, reasons, engine and source
+  ---
+  duration_ms: 9.9156
+  type: 'test'
+  ...
+# Subtest: T04.4 ordinary sidecar exposes PDF sampling as a separate child job
+ok 167 - T04.4 ordinary sidecar exposes PDF sampling as a separate child job
+  ---
+  duration_ms: 8.0043
+  type: 'test'
+  ...
+# Subtest: T04.4 sample protocol preserves only fixed safe PDF failure codes
+ok 168 - T04.4 sample protocol preserves only fixed safe PDF failure codes
+  ---
+  duration_ms: 11.645
+  type: 'test'
+  ...
+# Subtest: T03.4 real embedded PDF quality corpus
+ok 169 - T03.4 real embedded PDF quality corpus
+  ---
+  duration_ms: 5540.6902
+  type: 'test'
+  ...
+# Subtest: T03.4 handoff rejects cross-case/source/job bindings, content fields and inconsistent metrics
+ok 170 - T03.4 handoff rejects cross-case/source/job bindings, content fields and inconsistent metrics
+  ---
+  duration_ms: 5.1897
+  type: 'test'
+  ...
+# Subtest: T03.4 non-PDF requests cannot claim a MinerU handoff
+ok 171 - T03.4 non-PDF requests cannot claim a MinerU handoff
+  ---
+  duration_ms: 0.6091
+  type: 'test'
+  ...
+# Subtest: T03.4 real routing evidence binds current source and PDF corpus
+ok 172 - T03.4 real routing evidence binds current source and PDF corpus
+  ---
+  duration_ms: 53.0049
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 173 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 15.6774
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 174 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.3642
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 175 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.39
+  type: 'test'
+  ...
+# Subtest: embedded runtime manifest is immutable and its file inventory is deterministic
+ok 176 - embedded runtime manifest is immutable and its file inventory is deterministic
+  ---
+  duration_ms: 13.6388
+  type: 'test'
+  ...
+# Subtest: runtime preparation is explicit, hash-bound and refuses unsafe archives or mismatched installs
+ok 177 - runtime preparation is explicit, hash-bound and refuses unsafe archives or mismatched installs
+  ---
+  duration_ms: 3.0403
+  type: 'test'
+  ...
+# Subtest: Python core has one fixed standard-library self-check and Main never launches it
+ok 178 - Python core has one fixed standard-library self-check and Main never launches it
+  ---
+  duration_ms: 20.6351
+  type: 'test'
+  ...
+# Subtest: T02.5 real process crash and Electron recovery evidence matches the current sources
+ok 179 - T02.5 real process crash and Electron recovery evidence matches the current sources
+  ---
+  duration_ms: 216.631
+  type: 'test'
+  ...
+# Subtest: recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results
+not ok 180 - recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results
+  ---
+  duration_ms: 8427.9434
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\renderer-shell.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    
+    [Error: UnknownVizError]
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    ChildProcess.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/renderer-shell.test.mjs:25:111)
+    ChildProcess.emit (node:events:519:28)
+    maybeClose (node:internal/child_process:1101:16)
+    ChildProcess._handle.onexit (node:internal/child_process:304:5)
+  ...
+# Subtest: four allowlisted routes resolve on entry, reload and history; unknown input defaults safely
+ok 181 - four allowlisted routes resolve on entry, reload and history; unknown input defaults safely
+  ---
+  duration_ms: 2.3255
+  type: 'test'
+  ...
+# Subtest: every stage has an honest prerequisite and unavailable business action
+ok 182 - every stage has an honest prerequisite and unavailable business action
+  ---
+  duration_ms: 0.2605
+  type: 'test'
+  ...
+# Subtest: all IPC errors have fixed safe presentation; unknown values never echo exception data
+ok 183 - all IPC errors have fixed safe presentation; unknown values never echo exception data
+  ---
+  duration_ms: 0.4896
+  type: 'test'
+  ...
+# Subtest: network signal distinguishes online, offline and unavailable
+ok 184 - network signal distinguishes online, offline and unavailable
+  ---
+  duration_ms: 0.3098
+  type: 'test'
+  ...
+# Subtest: task starts idle, publishes real success, prevents duplicate in-flight requests
+ok 185 - task starts idle, publishes real success, prevents duplicate in-flight requests
+  ---
+  duration_ms: 0.5375
+  type: 'test'
+  ...
+# Subtest: cancel aborts, becomes terminal immediately, and ignores late success
+ok 186 - cancel aborts, becomes terminal immediately, and ignores late success
+  ---
+  duration_ms: 0.3114
+  type: 'test'
+  ...
+# Subtest: retry owns a new generation so a late cancelled result cannot overwrite it
+ok 187 - retry owns a new generation so a late cancelled result cannot overwrite it
+  ---
+  duration_ms: 0.4399
+  type: 'test'
+  ...
+# Subtest: task maps TIMEOUT to timed-out and permits explicit retry
+ok 188 - task maps TIMEOUT to timed-out and permits explicit retry
+  ---
+  duration_ms: 0.4042
+  type: 'test'
+  ...
+# Subtest: task maps CANCELLED to cancelled and permits explicit retry
+ok 189 - task maps CANCELLED to cancelled and permits explicit retry
+  ---
+  duration_ms: 0.3512
+  type: 'test'
+  ...
+# Subtest: task maps INTERNAL_ERROR to failed and permits explicit retry
+ok 190 - task maps INTERNAL_ERROR to failed and permits explicit retry
+  ---
+  duration_ms: 0.164
+  type: 'test'
+  ...
+# Subtest: task maps TRANSPORT_ERROR to failed and permits explicit retry
+ok 191 - task maps TRANSPORT_ERROR to failed and permits explicit retry
+  ---
+  duration_ms: 0.0861
+  type: 'test'
+  ...
+# Subtest: unexpected sync/async transport exceptions are sanitized
+ok 192 - unexpected sync/async transport exceptions are sanitized
+  ---
+  duration_ms: 0.3572
+  type: 'test'
+  ...
+# Subtest: cleanup aborts work, ignores old results, and allows StrictMode re-subscription
+ok 193 - cleanup aborts work, ignores old results, and allows StrictMode re-subscription
+  ---
+  duration_ms: 0.2716
+  type: 'test'
+  ...
+# Subtest: empty before-engine timeout is durable and its router remains available
+ok 194 - empty before-engine timeout is durable and its router remains available
+  ---
+  duration_ms: 10149.4335
+  type: 'test'
+  ...
+# Subtest: record and public summary admit only cancelled or timed-out empty before-engine routes
+ok 195 - record and public summary admit only cancelled or timed-out empty before-engine routes
+  ---
+  duration_ms: 2.5114
+  type: 'test'
+  ...
+# Subtest: route provenance validates UTC time nonnegative duration and exact engine-version binding
+ok 196 - route provenance validates UTC time nonnegative duration and exact engine-version binding
+  ---
+  duration_ms: 2.2322
+  type: 'test'
+  ...
+# Subtest: route history puts later completion before earlier random UUID and uses deterministic tie break
+ok 197 - route history puts later completion before earlier random UUID and uses deterministic tie break
+  ---
+  duration_ms: 6735.2204
+  type: 'test'
+  ...
+# Subtest: strict route schemas reject impossible states, paths, unknown fields and duplicate engines
+ok 198 - strict route schemas reject impossible states, paths, unknown fields and duplicate engines
+  ---
+  duration_ms: 1.6382
+  type: 'test'
+  ...
+# Subtest: write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts
+ok 199 - write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts
+  ---
+  duration_ms: 6902.5003
+  type: 'test'
+  ...
+# Subtest: record reads reject cross material/source, missing child jobs and extra files
+ok 200 - record reads reject cross material/source, missing child jobs and extra files
+  ---
+  duration_ms: 3561.419
+  type: 'test'
+  ...
+# Subtest: failed records may omit preflight identities but reject missing non-null child directories
+ok 201 - failed records may omit preflight identities but reject missing non-null child directories
+  ---
+  duration_ms: 3649.6747
+  type: 'test'
+  ...
+# Subtest: completed OCR requires a bound Main receipt and revalidates every asset hash
+ok 202 - completed OCR requires a bound Main receipt and revalidates every asset hash
+  ---
+  duration_ms: 3380.1979
+  type: 'test'
+  ...
+# Subtest: forced MarkItDown preserves validated handoff quality reasons without an artifact
+ok 203 - forced MarkItDown preserves validated handoff quality reasons without an artifact
+  ---
+  duration_ms: 1754.7984
+  type: 'test'
+  ...
+# Subtest: imports a Chinese file unchanged, hashes both copies, protects copy and restores the source record
+ok 204 - imports a Chinese file unchanged, hashes both copies, protects copy and restores the source record
+  ---
+  duration_ms: 3989.3116
+  type: 'test'
+  ...
+# Subtest: folder imports report bad files individually and same names from separate selections never overwrite
+ok 205 - folder imports report bad files individually and same names from separate selections never overwrite
+  ---
+  duration_ms: 3828.9051
+  type: 'test'
+  ...
+# Subtest: traversal, ADS, device and linked selections cannot be read or imported
+ok 206 - traversal, ADS, device and linked selections cannot be read or imported
+  ---
+  duration_ms: 8074.7901
+  type: 'test'
+  ...
+# Subtest: a linked child in a directory is rejected without traversing its target
+ok 207 - a linked child in a directory is rejected without traversing its target
+  ---
+  duration_ms: 1180.0684
+  type: 'test'
+  ...
+# Subtest: internal roots, overlapping folder selections and destination directory collisions are refused
+ok 208 - internal roots, overlapping folder selections and destination directory collisions are refused
+  ---
+  duration_ms: 3077.2738
+  type: 'test'
+  ...
+# Subtest: oversized files and binary text are rejected before successful records are emitted
+ok 209 - oversized files and binary text are rejected before successful records are emitted
+  ---
+  duration_ms: 1284.8453
+  type: 'test'
+  ...
+# Subtest: changing the source during copy is detected and never recorded as a successful import
+ok 210 - changing the source during copy is detected and never recorded as a successful import
+  ---
+  duration_ms: 1286.3896
+  type: 'test'
+  ...
+# Subtest: mutated stored copies fail revalidation and never restore success after reopening
+ok 211 - mutated stored copies fail revalidation and never restore success after reopening
+  ---
+  duration_ms: 1211.3232
+  type: 'test'
+  ...
+# Subtest: copy flush failures do not commit documents, and receipt failures cannot report success
+ok 212 - copy flush failures do not commit documents, and receipt failures cannot report success
+  ---
+  duration_ms: 1730.1263
+  type: 'test'
+  ...
+# Subtest: existing batch directories and files are never replaced by colliding IDs
+ok 213 - existing batch directories and files are never replaced by colliding IDs
+  ---
+  duration_ms: 618.6275
+  type: 'test'
+  ...
+# Subtest: current source size must fit the remaining capacity at the actual copy boundary
+ok 214 - current source size must fit the remaining capacity at the actual copy boundary
+  ---
+  duration_ms: 349.939
+  type: 'test'
+  ...
+# Subtest: reopening uses sequence even when the system clock moves backwards
+ok 215 - reopening uses sequence even when the system clock moves backwards
+  ---
+  duration_ms: 1745.8125
+  type: 'test'
+  ...
+# Subtest: text validation scans beyond the header and accepts UTF-16 without altering its bytes
+ok 216 - text validation scans beyond the header and accepts UTF-16 without altering its bytes
+  ---
+  duration_ms: 830.1707
+  type: 'test'
+  ...
+# Subtest: overflowing rejection reports fails explicitly instead of silently dropping failed files
+ok 217 - overflowing rejection reports fails explicitly instead of silently dropping failed files
+  ---
+  duration_ms: 1159.8987
+  type: 'test'
+  ...
+# Subtest: readers see busy rather than corrupted data while another writer commits its receipt
+ok 218 - readers see busy rather than corrupted data while another writer commits its receipt
+  ---
+  duration_ms: 1315.7431
+  type: 'test'
+  ...
+# Subtest: T01.2 records real default-deny Electron behavior without machine-local paths
+ok 219 - T01.2 records real default-deny Electron behavior without machine-local paths
+  ---
+  duration_ms: 173.4714
+  type: 'test'
+  ...
+# Subtest: T01.2 security screenshot has the checked production content size
+ok 220 - T01.2 security screenshot has the checked production content size
+  ---
+  duration_ms: 39.3308
+  type: 'test'
+  ...
+# Subtest: T01.2 remains complete with passing security evidence as later stages advance
+ok 221 - T01.2 remains complete with passing security evidence as later stages advance
+  ---
+  duration_ms: 48.9889
+  type: 'test'
+  ...
+# Subtest: T01.4 real Electron journeys and screenshots match the current shell sources
+ok 222 - T01.4 real Electron journeys and screenshots match the current shell sources
+  ---
+  duration_ms: 367.6209
+  type: 'test'
+  ...
+# (node:23744) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared runtime ACL cleanup survives a 50 second MinerU lock wait
+ok 223 - shared runtime ACL cleanup survives a 50 second MinerU lock wait
+  ---
+  duration_ms: 25.7228
+  type: 'test'
+  ...
+# Subtest: shared runtime ACL cleanup still has a hard deadline
+ok 224 - shared runtime ACL cleanup still has a hard deadline
+  ---
+  duration_ms: 3.6206
+  type: 'test'
+  ...
+# Subtest: real ordinary conversions survive MinerU ACL contention with current service code
+ok 225 - real ordinary conversions survive MinerU ACL contention with current service code
+  ---
+  duration_ms: 4.3253
+  type: 'test'
+  ...
+# Subtest: T03.2 native evidence binds real descendant termination and recovery to current host source
+ok 226 - T03.2 native evidence binds real descendant termination and recovery to current host source
+  ---
+  duration_ms: 5.7774
+  type: 'test'
+  ...
+# Subtest: native host executable is delivered
+ok 227 - native host executable is delivered
+  ---
+  duration_ms: 1.3802
+  type: 'test'
+  ...
+# Subtest: native host rejects an oversized frame before reading its body
+ok 228 - native host rejects an oversized frame before reading its body
+  ---
+  duration_ms: 297.8937
+  type: 'test'
+  ...
+# Subtest: native host rejects a run before prepare without exposing supplied paths
+ok 229 - native host rejects a run before prepare without exposing supplied paths
+  ---
+  duration_ms: 336.0588
+  type: 'test'
+  ...
+# Subtest: native host rejects malformed UTF-8 and incomplete frames
+ok 230 - native host rejects malformed UTF-8 and incomplete frames
+  ---
+  duration_ms: 459.7061
+  type: 'test'
+  ...
+# Subtest: native host rejects duplicate control keys
+ok 231 - native host rejects duplicate control keys
+  ---
+  duration_ms: 217.3575
+  type: 'test'
+  ...
+# Subtest: native host validates PDF sample requests and result envelopes independently
+ok 232 - native host validates PDF sample requests and result envelopes independently
+  ---
+  duration_ms: 2797.2689
+  type: 'test'
+  ...
+# Subtest: native host accepts only fixed safe PDF sample error frames
+ok 233 - native host accepts only fixed safe PDF sample error frames
+  ---
+  duration_ms: 1836.9993
+  type: 'test'
+  ...
+# Subtest: sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation
+ok 234 - sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation
+  ---
+  duration_ms: 6.9474
+  type: 'test'
+  ...
+# Subtest: coalesced messages preserve order and strict UTF-8 Chinese errors round-trip
+ok 235 - coalesced messages preserve order and strict UTF-8 Chinese errors round-trip
+  ---
+  duration_ms: 4.4234
+  type: 'test'
+  ...
+# Subtest: invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder
+ok 236 - invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder
+  ---
+  duration_ms: 2.4218
+  type: 'test'
+  ...
+# Subtest: unapproved payloads cannot be encoded for a sidecar
+ok 237 - unapproved payloads cannot be encoded for a sidecar
+  ---
+  duration_ms: 0.3274
+  type: 'test'
+  ...
+# Subtest: conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages
+ok 238 - conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages
+  ---
+  duration_ms: 3.3752
+  type: 'test'
+  ...
+# Subtest: progress cannot regress and cancellation prevents later success
+ok 239 - progress cannot regress and cancellation prevents later success
+  ---
+  duration_ms: 1.5438
+  type: 'test'
+  ...
+# Subtest: sidecar deadline emits timeout cancellation and demands termination after its grace period
+ok 240 - sidecar deadline emits timeout cancellation and demands termination after its grace period
+  ---
+  duration_ms: 3.1227
+  type: 'test'
+  ...
+# Subtest: cancellation drains in-flight progress and accepts an error while preserving the local cancellation result
+ok 241 - cancellation drains in-flight progress and accepts an error while preserving the local cancellation result
+  ---
+  duration_ms: 0.7588
+  type: 'test'
+  ...
+# Subtest: wire error codes cannot be paired with a contradictory fixed message
+ok 242 - wire error codes cannot be paired with a contradictory fixed message
+  ---
+  duration_ms: 2.0402
+  type: 'test'
+  ...
+# Subtest: T03.2 real Main service evidence binds conversion, cancellation and resource cleanup to current sources
+ok 243 - T03.2 real Main service evidence binds conversion, cancellation and resource cleanup to current sources
+  ---
+  duration_ms: 154.4459
+  type: 'test'
+  ...
+# Subtest: concurrent calls awaiting recovery reserve exactly one Job and close waits for it
+ok 244 - concurrent calls awaiting recovery reserve exactly one Job and close waits for it
+  ---
+  duration_ms: 14.4424
+  type: 'test'
+  ...
+# Subtest: closing during recovery prevents a waiting conversion from starting
+ok 245 - closing during recovery prevents a waiting conversion from starting
+  ---
+  duration_ms: 0.8656
+  type: 'test'
+  ...
+# Subtest: shutdown retries retained failed lease cleanup and releases successful retries
+ok 246 - shutdown retries retained failed lease cleanup and releases successful retries
+  ---
+  duration_ms: 0.4388
+  type: 'test'
+  ...
+# Subtest: native recovery failures block workspace requests until explicit retry succeeds
+ok 247 - native recovery failures block workspace requests until explicit retry succeeds
+  ---
+  duration_ms: 1.7763
+  type: 'test'
+  ...
+# Subtest: every quit request waits for cleanup, including repeated last-window closure
+ok 248 - every quit request waits for cleanup, including repeated last-window closure
+  ---
+  duration_ms: 8.038
+  type: 'test'
+  ...
+# Subtest: cancel has a bounded grace period, terminates the Job, then waits for cleanup
+ok 249 - cancel has a bounded grace period, terminates the Job, then waits for cleanup
+  ---
+  duration_ms: 1040.1444
+  type: 'test'
+  ...
+# Subtest: timeout sends a protocol cancellation and reaps an unresponsive worker
+ok 250 - timeout sends a protocol cancellation and reaps an unresponsive worker
+  ---
+  duration_ms: 1061.1756
+  type: 'test'
+  ...
+# Subtest: cleanup failure overrides cancellation and keeps native recovery intent
+ok 251 - cleanup failure overrides cancellation and keeps native recovery intent
+  ---
+  duration_ms: 2.4535
+  type: 'test'
+  ...
+# Subtest: host loss during cancellation is a cleanup failure, not successful cancellation
+ok 252 - host loss during cancellation is a cleanup failure, not successful cancellation
+  ---
+  duration_ms: 1.4409
+  type: 'test'
+  ...
+# Subtest: a burst exceeding the bounded pending-event queue terminates the Job
+ok 253 - a burst exceeding the bounded pending-event queue terminates the Job
+  ---
+  duration_ms: 17.5345
+  type: 'test'
+  ...
+# Subtest: raw stderr and malformed identities never become user-visible diagnostics
+ok 254 - raw stderr and malformed identities never become user-visible diagnostics
+  ---
+  duration_ms: 4.4958
+  type: 'test'
+  ...
+# Subtest: host decoder rejects oversized, truncated, duplicate and secret-bearing frames
+ok 255 - host decoder rejects oversized, truncated, duplicate and secret-bearing frames
+  ---
+  duration_ms: 3.9079
+  type: 'test'
+  ...
+# Subtest: supervisor waits for OS cleanup and maps arbitrary helper diagnostics to fixed errors
+ok 256 - supervisor waits for OS cleanup and maps arbitrary helper diagnostics to fixed errors
+  ---
+  duration_ms: 12.8813
+  type: 'test'
+  ...
+# Subtest: conversion protocol permits only bounded authorized descriptors and digest results
+ok 257 - conversion protocol permits only bounded authorized descriptors and digest results
+  ---
+  duration_ms: 6.7574
+  type: 'test'
+  ...
+# Subtest: duplicate JSON keys are rejected instead of discarding hidden values
+ok 258 - duplicate JSON keys are rejected instead of discarding hidden values
+  ---
+  duration_ms: 0.8103
+  type: 'test'
+  ...
+# Subtest: real Python worker framing, identity, log isolation, cancellation and atomic output regressions
+ok 259 - real Python worker framing, identity, log isolation, cancellation and atomic output regressions
+  ---
+  duration_ms: 20963.8598
+  type: 'test'
+  ...
+# Subtest: renderer-driven document navigation and redirects are denied
+ok 260 - renderer-driven document navigation and redirects are denied
+  ---
+  duration_ms: 45.6702
+  type: 'test'
+  ...
+# Subtest: renderer requests cannot create a new window
+ok 261 - renderer requests cannot create a new window
+  ---
+  duration_ms: 2.3133
+  type: 'test'
+  ...
+# Subtest: permission checks, requests, devices and display capture are denied by default
+ok 262 - permission checks, requests, devices and display capture are denied by default
+  ---
+  duration_ms: 1.2487
+  type: 'test'
+  ...
+# Subtest: T02.1 real window evidence matches current sources and screenshot bytes
+ok 263 - T02.1 real window evidence matches current sources and screenshot bytes
+  ---
+  duration_ms: 37.841
+  type: 'test'
+  ...
+# Subtest: routing IPC binds active workspace, holds busy and replay protection, cancels renderer-gone and suppresses late results
+ok 264 - routing IPC binds active workspace, holds busy and replay protection, cancels renderer-gone and suppresses late results
+  ---
+  duration_ms: 80.4447
+  type: 'test'
+  ...
+# Subtest: routing bridge rejects wrong workspace, material, mode, missing summaries and extra route data
+ok 265 - routing bridge rejects wrong workspace, material, mode, missing summaries and extra route data
+  ---
+  duration_ms: 12.0361
+  type: 'test'
+  ...
+# Subtest: workspace boundary validates requests and responses before exposing any capability
+ok 266 - workspace boundary validates requests and responses before exposing any capability
+  ---
+  duration_ms: 3.5278
+  type: 'test'
+  ...
+# Subtest: real store/controller supports cancel, create, reload status, reopen, collision and replay without leaking paths
+ok 267 - real store/controller supports cancel, create, reload status, reopen, collision and replay without leaking paths
+  ---
+  duration_ms: 3490.5597
+  type: 'test'
+  ...
+# Subtest: creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+ok 268 - creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+  ---
+  duration_ms: 1988.7754
+  type: 'test'
+  ...
+# Subtest: separate cases never reuse IDs or directories; existing publish root is untouched
+ok 269 - separate cases never reuse IDs or directories; existing publish root is untouched
+  ---
+  duration_ms: 2068.9047
+  type: 'test'
+  ...
+# Subtest: configuration changes preserve immutable versions and reject stale concurrent saves
+ok 270 - configuration changes preserve immutable versions and reject stale concurrent saves
+  ---
+  duration_ms: 2788.2218
+  type: 'test'
+  ...
+# Subtest: corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+ok 271 - corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+  ---
+  duration_ms: 4130.3558
+  type: 'test'
+  ...
+# Subtest: rejects intersecting roots, traversal IDs, junction parents and linked manifests
+ok 272 - rejects intersecting roots, traversal IDs, junction parents and linked manifests
+  ---
+  duration_ms: 867.849
+  type: 'test'
+  ...
+# Subtest: existing future revision is never overwritten or selected by a failed commit
+ok 273 - existing future revision is never overwritten or selected by a failed commit
+  ---
+  duration_ms: 1204.8182
+  type: 'test'
+  ...
+# Subtest: a second case cannot be created inside another case publication tree
+ok 274 - a second case cannot be created inside another case publication tree
+  ---
+  duration_ms: 761.9628
+  type: 'test'
+  ...
+1..274
+# tests 274
+# suites 0
+# pass 272
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63023.6449
+[ELIFECYCLE] Test failed. See above for more details.

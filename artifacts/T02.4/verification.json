@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "task": "T02.4",
+  "status": "passed",
+  "verifiedAt": "2026-09-05T16:06:48.512Z",
+  "checks": {
+    "nodeTests": {
+      "passed": 197,
+      "failed": 0,
+      "log": "artifacts/T02.4/node-tests.log"
+    },
+    "pythonSelfCheck": {
+      "passed": 2,
+      "failed": 0
+    },
+    "nodeTypecheck": true,
+    "webTypecheck": true,
+    "productionBuild": true,
+    "ipcSchemaCount": 11,
+    "agentExportCount": 3,
+    "lintErrors": 0,
+    "newLintWarnings": 0,
+    "independentReview": "passed after fixes"
+  },
+  "evidence": [
+    {
+      "file": "artifacts/T02.2/import-acceptance.json",
+      "task": "T02.2",
+      "capturedAt": "2026-09-05T16:56:34.134Z",
+      "sha256": "27e85a4767dfd365e66d05a5c57417f0f1516f0a46301766440e9b282c9c8a58"
+    },
+    {
+      "file": "artifacts/T02.3/path-grants-acceptance.json",
+      "task": "T02.3",
+      "capturedAt": "2026-09-05T16:56:38.963Z",
+      "sha256": "855af26bd3d1c53739f5ac215cf67facd2a2882205c0dd0410a1dc9b422009ec"
+    },
+    {
+      "file": "artifacts/T02.4/policy-acceptance.json",
+      "task": "T02.4",
+      "capturedAt": "2026-09-05T16:56:44.651Z",
+      "sha256": "4f577f393368e9e6abf4513d2c0f082cc9d1640215d00c4c01eed37c2bbe0799"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "artifacts/T02.2/import-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "9a8ba6f53ed87bc6b8a21d843b6cd9da5e87932600d442d446ce0bab28a8a6d8"
+    },
+    {
+      "file": "artifacts/T02.2/rejections-960x640.png",
+      "width": 960,
+      "height": 640,
+      "sha256": "d5e315d7d5f376de311e7b97642e36abe99dc15d838bdca1b2acd22d63564dd1"
+    },
+    {
+      "file": "artifacts/T02.2/reopened-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "7d873cc8cfed589db1084070df341efd3c2caececddcb290b652fced47fcd41a"
+    }
+  ],
+  "screenshotScope": "Real current Electron import regression; no new T02.4 page. Data policy evidence tests declarations and the Main API; OS ACL evidence remains a separate physical boundary test.",
+  "lastRegressionTask": "T02.5",
+  "lastRegressionAt": "2026-09-05T16:59:47.708Z",
+  "historicalResults": "Original task counts and verification time retained; evidence references refreshed by the T02.5 regression. See artifacts/T02.5/verification.json for current totals."
+}

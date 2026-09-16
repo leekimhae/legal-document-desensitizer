@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "task": "T06.6",
+  "generatedAt": "2026-09-12T15:28:40.873Z",
+  "manualVersion": "sensitive-manual-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "reviewVersion": "sensitive-review-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "id": "the-engine-unit-suite-passes",
+      "ok": true,
+      "detail": "OK\r"
+    },
+    {
+      "id": "every-corpus-case-produced-a-plan",
+      "ok": true,
+      "detail": "3 个语料案件全部产出计划"
+    },
+    {
+      "id": "the-paragraphs-tile-the-text-and-the-page-map-tiles-it-too",
+      "ok": true,
+      "detail": "5 份材料的段落由本文件重新一遍划分、逐段拼回原文，页码是一张划分（1 份声明了页码）"
+    },
+    {
+      "id": "a-hits-segments-rejoin-to-the-hit",
+      "ok": true,
+      "detail": "本文件重新划分段落并算出每个命中落在哪些段里：7 个命中、7 个分段，逐段拼回命中本身"
+    },
+    {
+      "id": "a-cross-paragraph-selection-is-one-hit-with-two-segments",
+      "ok": true,
+      "detail": "跨段选区是一个命中、两个分段（第 0 段与第 1 段之间隔着换行，分段经它拼回选区，全文 6 字）；对照：同一材料第一段内的选区只有一个分段"
+    },
+    {
+      "id": "a-selection-may-not-begin-or-end-on-a-newline",
+      "ok": true,
+      "detail": "起于第 5 个字符（换行）被拒 SENSITIVE_MANUAL_SELECTION_INVALID；止于换行被拒 SENSITIVE_MANUAL_SELECTION_INVALID；对照：从换行后一个字符开始，同一句话被接受"
+    },
+    {
+      "id": "the-empty-paragraph-is-a-paragraph-and-contributes-no-segment",
+      "ok": true,
+      "detail": "m1 有 4 段（第 3 段为空、长 0）；跨过空段的选区有 3 个分段（第 0、1、3 段），空段没有分段，选区里的两个换行原样保留"
+    },
+    {
+      "id": "the-three-scopes-are-three-enumerations",
+      "ok": true,
+      "detail": "同一个选区（m1 的第二处电话，起点 52）：仅本处 1 处、当前位置及后文 2 处（起点 [52, 74]，全部不早于选区起点）、全部材料 5 处；三者的命中集都由本文件按范围定义独立重推"
+    },
+    {
+      "id": "the-counts-and-the-pages-are-the-enumerations-own-lengths",
+      "ok": true,
+      "detail": "全部材料：5 个命中＝3 份材料逐份计数之和＝逐份命中数 3/1/1；每个命中的页码由本文件从页码表重推（m1 的两处在第 1 页、一处在第 2 页；未声明页码的材料落在「没有页码」）"
+    },
+    {
+      "id": "the-token-is-the-existing-name-or-minted-from-the-categorys-label",
+      "ok": true,
+      "detail": "电话在案已有 【电话1】（沿用，来源 existing，5 处命中）；引擎从未命名的那个姓名（0–4）由类别标签铸出 【姓名3】（来源 minted，本文件按「最低未占用序号」独立算出同一个，未与在案 4 个代称冲突）；改用 【姓名2】 命名别的值被拒 SENSITIVE_MANUAL_TOKEN_TAKEN；同一串字用同一代称被接受（产出）"
+    },
+    {
+      "id": "half-of-a-value-is-refused-and-the-whole-of-it-is-subsumed",
+      "ok": true,
+      "detail": "只盖住身份证号的前半（12–21）与后半都被具名拒绝 SENSITIVE_MANUAL_ENTITY_PARTIAL；整段盖住则被接受，并把这行记为已包含（subsumed 1 行，不是「多遮了一处」）"
+    },
+    {
+      "id": "a-phrase-that-occurs-inside-itself-is-refused-rather-than-ordered",
+      "ok": true,
+      "detail": "选区长度 2 的两处命中互相重叠（该短语出现在它自己里面：在 [3, 4] 各出现一次），按全部材料枚举被具名拒绝 SENSITIVE_MANUAL_HITS_OVERLAP（先拼接哪一处不可发明）；对照：同一个选区只取本处则是一个命中"
+    },
+    {
+      "id": "two-rules-may-not-cover-the-same-words-and-a-revoke-releases-them",
+      "ok": true,
+      "detail": "第二处电话已被第一条规则盖住（选区 47–63 与命中 52–63 重叠），再加一条被具名拒绝 SENSITIVE_MANUAL_RULE_OVERLAP；撤销第一条后再加同一个选区被接受（1 个命中）"
+    },
+    {
+      "id": "a-revoke-is-a-new-record-and-withdrawing-twice-is-refused",
+      "ok": true,
+      "detail": "2 条记录添加后撤销成为第 3 条记录（kind=revoke，revokes=1），前两条逐字节不变；对同一条规则撤销两次被拒 SENSITIVE_MANUAL_REVOKE_STALE"
+    },
+    {
+      "id": "revoking-one-rule-does-not-restore-what-another-has-since-covered",
+      "ok": true,
+      "detail": "两条规则都在时 m1 里的电话与那个姓名都不见；撤销电话规则后电话回来了、而名字仍然不见（撤销没有把另一条规则已经遮掉的字放回来）；反过来撤销名字规则则恰好互补"
+    },
+    {
+      "id": "the-draft-is-the-source-minus-the-hits-and-one-token-per-hit",
+      "ok": true,
+      "detail": "3 个材料的分段逐段拼回草稿、非命中部分是原文减去命中（由本文件独立重算）；6 个命中＝6 个代称分段；草稿长度＝非命中字数＋每个命中一个代称"
+    },
+    {
+      "id": "a-draft-cannot-be-undone-by-splicing-the-original-back-in-place",
+      "ok": true,
+      "detail": "把姓名那条规则按它记录的源坐标 0–4 直接拼回两规则草稿，得到的文本与「如实撤销后重算」的草稿不同：规则记录的是**材料**的坐标，草稿里同一处已经不在那个位置，所以撤销只能是重算而不是回填"
+    },
+    {
+      "id": "the-trail-survives-a-step-change-and-encodes-to-one-spelling",
+      "ok": true,
+      "detail": "日记编码为 1267 字节规范文本（重读后再编码逐字节相同，再读一遍仍是同一串字节）；用重读的状态作出的草稿与原来逐键相同，用重读的状态作的计划摘要 544aa180109ae1f9 也与原来一致——规则状态是会话持有的，切换步骤只是把同一串字节再读一遍"
+    },
+    {
+      "id": "the-trail-holds-no-selected-words",
+      "ok": true,
+      "detail": "日记（1267 字节）里不出现电话号、身份证号与姓名，只出现代称 【姓名3】 与值的摘要——记录装不下所选文字，所以记录抄不走它"
+    },
+    {
+      "id": "a-moved-rule-a-missing-material-and-a-gap-in-the-trail-are-refused-by-name",
+      "ok": true,
+      "detail": "所选文字被换成同长的别的字后规则被拒 SENSITIVE_MANUAL_RULE_STALE（规则记录了值的摘要，所以它不能被挪到别的字上）；规则点名的材料不在案被拒 SENSITIVE_MANUAL_RULE_UNKNOWN；日记删掉中间一条记录被拒 SENSITIVE_MANUAL_JOURNAL_TAMPERED"
+    },
+    {
+      "id": "the-draft-reports-what-it-is-not",
+      "ok": true,
+      "detail": "草稿带上了「引擎还没能落位的 0 行」，并且不带任何可发布性的结论（判定是决定层的问题）；在效规则 2 条、命中 6 处、涉及 3 份材料"
+    },
+    {
+      "id": "the-same-input-is-answered-the-same-way-twice",
+      "ok": true,
+      "detail": "语料中 3 个案件各按同一请求再计划一次，答案与第一次逐案相同（全部被接受：crossing→产出、m1→产出、overlap→产出）"
+    },
+    {
+      "id": "every-input-refusal-is-producible",
+      "ok": true,
+      "detail": "14 类可被输入触发的拒绝码逐条真的产生过（另有 2 类守卫码声明在案、不由输入触发）：bad-category→SENSITIVE_MANUAL_CATEGORY_INVALID、bad-scope→SENSITIVE_MANUAL_SCOPE_INVALID、bad-selection→SENSITIVE_MANUAL_SELECTION_INVALID、bad-token→SENSITIVE_MANUAL_TOKEN_INVALID、empty-case→SENSITIVE_MANUAL_INPUT_INVALID、entity-partial→SENSITIVE_MANUAL_ENTITY_PARTIAL、hits-overlap→SENSITIVE_MANUAL_HITS_OVERLAP、journal-tampered→SENSITIVE_MANUAL_JOURNAL_TAMP"
+    },
+    {
+      "id": "no-well-formed-case-raises-a-guard",
+      "ok": true,
+      "detail": "语料与上述 14 个请求没有一个触发守卫码（守卫只在草稿拼接出错时该响，不该对着正常输入响）；两个守卫码由验收台的变异各证一次"
+    },
+    {
+      "id": "the-contract-is-derivable-from-the-module",
+      "ok": true,
+      "detail": "契约由模块自身导出：16 类拒绝码（其中 2 类守卫）、3 种范围、2 种记录、选区上限 200 字、20 个键元组"
+    },
+    {
+      "id": "the-measurement-is-not-vacuous",
+      "ok": true,
+      "detail": "3 个案件：一个跨两段的命中（2 段）、一个跨空段的命中（3 段）、1 份材料含空段落（m1）、1 份材料声明了多页、1 个案件里有既有实体被整段盖住；三种范围的命中数 [1, 2, 5]"
+    },
+    {
+      "id": "the-sweep-ran-every-check",
+      "ok": true,
+      "detail": "25 checks"
+    },
+    {
+      "id": "the-fixture-is-what-its-generator-produces",
+      "ok": true,
+      "detail": "Manual fixtures verified: 3 cases, 5 materials, 179 characters, sha256 c155feb2a7e2ba05"
+    },
+    {
+      "id": "every-plan-and-draft-the-engine-produced-satisfies-the-shared-contract",
+      "ok": true,
+      "detail": "14 份计划与 7 份草稿逐份通过共享契约；2 个请求具名拒绝：a-phrase-inside-itself→SENSITIVE_MANUAL_HITS_OVERLAP、half-a-value→SENSITIVE_MANUAL_ENTITY_PARTIAL"
+    },
+    {
+      "id": "the-paragraphs-the-segments-and-the-pages-are-the-same-arithmetic-in-both-languages",
+      "ok": true,
+      "detail": "62 个段落、32 个分段、0 个跨页选区在两种语言里算出同一组数（段落的拼接还原全文、分段拼回命中、页由映射推出、影响字数由枚举自身求和）"
+    },
+    {
+      "id": "a-selection-across-a-paragraph-break-is-one-hit-in-several-pieces",
+      "ok": true,
+      "detail": "选区 [4, 8) 起于第 1 段、止于第 2 段（换行在第 5 个字符），于是这 4 个字是**一个命中、两个分段**（第 0 段与第 1 段），两个分段经那个换行拼回的材料原文与命中逐字相同（本侧读夹具核对，不是把计划抄一遍）"
+    },
+    {
+      "id": "the-three-scopes-are-three-different-reaches-of-the-same-words",
+      "ok": true,
+      "detail": "同一段电话在三种范围下分别命中 1／2／5 处（仅本处、当前位置及后文、全部材料）"
+    },
+    {
+      "id": "a-rule-that-reaches-other-materials-says-so-and-counts-each",
+      "ok": true,
+      "detail": "一条规则落到 3 份材料、5 处命中、55 字，逐材料 3/1/1，另有 5 个既有实体被整段盖住"
+    },
+    {
+      "id": "withdrawing-one-rule-leaves-every-other-rule-and-word-exactly-as-it-was",
+      "ok": true,
+      "detail": "撤销的是被点名的那一条：它的字回来了（张三），另一条盖住的字仍然不在（原告李四）；两条同时在效时命中 6 处、撤销一条后 1 处"
+    },
+    {
+      "id": "a-token-may-be-longer-than-the-words-it-replaces-so-the-draft-may-grow",
+      "ok": true,
+      "detail": "代称比被替换的字更长时草稿会变长（across-paragraphs:34→35、one-withdrawn:134→135），比它更短时变短；两个方向都出现过，契约只要求它是原文减命中加代称"
+    },
+    {
+      "id": "the-state-is-spelled-one-way-in-both-languages",
+      "ok": true,
+      "detail": "3 份日记被本侧按（键排序、无空格）重拼，逐字节与引擎写出的一致，并且逐份通过共享契约——所以换一步再回来读到的还是同一份状态"
+    },
+    {
+      "id": "the-shared-contract-refuses-every-falsified-plan-and-draft",
+      "ok": true,
+      "detail": "23 种被咬坏的产物逐种被共享契约拒绝，同一批诚实产物被接受"
+    },
+    {
+      "id": "the-refusals-an-input-can-reach-are-named-by-this-layer's-own-vocabulary",
+      "ok": true,
+      "detail": "输入能触发的拒绝逐条具名（SENSITIVE_MANUAL_HITS_OVERLAP、SENSITIVE_MANUAL_ENTITY_PARTIAL），且都不是守卫码"
+    },
+    {
+      "id": "the-three-copies-of-the-contract-agree",
+      "ok": true,
+      "detail": "引擎、TypeScript 与 contracts/review/manual-v1.json 在 43 个键上一致（其中 20 个键元组）"
+    },
+    {
+      "id": "the-guards-are-declared-and-are-not-input-refusals",
+      "ok": true,
+      "detail": "2 类守卫码声明在案、不由输入触发：SENSITIVE_MANUAL_HIT_NOT_REPLACED、SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED（另有 14 类可由输入触发）"
+    },
+    {
+      "id": "the-checked-in-schemas-are-fresh",
+      "ok": true,
+      "detail": "Manual contracts verified: 3 (contracts/review/)"
+    },
+    {
+      "id": "the-screen-is-part-of-the-delivery-and-holds-no-state-of-its-own",
+      "ok": true,
+      "detail": "三份范围标签来自共享的那一份声明；面板自己不留状态（因此换一步再回来没有可丢的东西），并对两件产物先校验再作画"
+    },
+    {
+      "id": "eight-mutations-were-declared-before-any-of-them-was-applied",
+      "ok": true,
+      "detail": "9 个变异，其中 8 个声明了失败集，锚点逐条唯一"
+    },
+    {
+      "id": "every-mutation-was-caught-by-the-check-that-named-it",
+      "ok": true,
+      "detail": "[\"the-token-piece-carries-the-words-it-replaced:caught-as-declared\",\"a-plain-stretch-eats-one-selected-character:caught-as-declared\",\"from-here-on-reaches-backwards:caught-as-declared\",\"the-empty-paragraph-stops-being-a-paragraph:caught-as-declared\",\"a-selection-may-not-cross-a-line-break:caught-as-declared\",\"a-withdrawn-rule-keeps-working:caught-as-declared\",\"the-value-digest-is-not-checked-again"
+    },
+    {
+      "id": "the-control-mutation-left-the-sweep-green",
+      "ok": true,
+      "detail": "只改一句文档字符串的变异没有让任何检查变红"
+    },
+    {
+      "id": "every-mutation-restored-its-file-byte-for-byte",
+      "ok": true,
+      "detail": "引擎逐字节回到原样"
+    },
+    {
+      "id": "every-mutation-declares-why-it-exists",
+      "ok": true,
+      "detail": "9 条意图记录在案"
+    },
+    {
+      "id": "the-hit-not-replaced-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "代称被写回原字时 SENSITIVE_MANUAL_HIT_NOT_REPLACED 真的响过"
+    },
+    {
+      "id": "the-plain-text-changed-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "朴素段多吃了一个字符时 SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED 真的响过"
+    },
+    {
+      "id": "the-mutated-sweeps-raised-no-other-guard",
+      "ok": true,
+      "detail": "变异下观察到守卫码：SENSITIVE_MANUAL_HIT_NOT_REPLACED、SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED"
+    },
+    {
+      "id": "the-sweep-is-green-once-the-engine-is-restored",
+      "ok": true,
+      "detail": "没有给下一个读者留下红的产物，也没有留下会误响的守卫"
+    },
+    {
+      "id": "the-limits-are-stated-rather-than-implied",
+      "ok": true,
+      "detail": "12 条已知限制记录在案"
+    },
+    {
+      "id": "the-artefact-carries-no-document-text",
+      "ok": true,
+      "detail": "夹具里 5 段正文（每段 ≥ 6 字）没有一段出现在产物里：只带计数、指纹、坐标与行号"
+    },
+    {
+      "id": "the-artefact-leaks-neither-a-path-nor-a-value",
+      "ok": true,
+      "detail": "相对路径、计数与指纹，没有绝对路径、没有正文、没有当事人号码"
+    },
+    {
+      "id": "every-check-explains-itself-in-one-line",
+      "ok": true,
+      "detail": "54 条检查逐条自述：一行、非空、不超过 400 字"
+    }
+  ],
+  "measurements": {
+    "engine": {
+      "byMaterial": [
+        3,
+        1,
+        1
+      ],
+      "cases": 3,
+      "corpusCases": 3,
+      "crossMaterialCases": 1,
+      "declaredTokens": 4,
+      "draftHits": 6,
+      "draftLength": 105,
+      "draftTokens": 6,
+      "emptyParagraphMaterials": [
+        "m1"
+      ],
+      "encodedBytes": 1267,
+      "failures": [],
+      "guardsRaised": [],
+      "hitCount": 5,
+      "inForceRules": 2,
+      "materials": 5,
+      "pagesDeclared": 2,
+      "paragraphs": 10,
+      "refusals": {
+        "bad-category": "SENSITIVE_MANUAL_CATEGORY_INVALID",
+        "bad-scope": "SENSITIVE_MANUAL_SCOPE_INVALID",
+        "bad-selection": "SENSITIVE_MANUAL_SELECTION_INVALID",
+        "bad-token": "SENSITIVE_MANUAL_TOKEN_INVALID",
+        "empty-case": "SENSITIVE_MANUAL_INPUT_INVALID",
+        "entity-partial": "SENSITIVE_MANUAL_ENTITY_PARTIAL",
+        "hits-overlap": "SENSITIVE_MANUAL_HITS_OVERLAP",
+        "journal-tampered": "SENSITIVE_MANUAL_JOURNAL_TAMPERED",
+        "revoke-stale": "SENSITIVE_MANUAL_REVOKE_STALE",
+        "rule-overlap": "SENSITIVE_MANUAL_RULE_OVERLAP",
+        "rule-stale": "SENSITIVE_MANUAL_RULE_STALE",
+        "rule-unknown": "SENSITIVE_MANUAL_RULE_UNKNOWN",
+        "token-taken": "SENSITIVE_MANUAL_TOKEN_TAKEN",
+        "unknown-document": "SENSITIVE_MANUAL_DOCUMENT_UNKNOWN"
+      },
+      "rejoinedHits": 7,
+      "ruleRecords": 3,
+      "scopeCounts": {
+        "every-material": 5,
+        "from-here-on": 2,
+        "this-occurrence": 1
+      },
+      "segments": 7,
+      "sourceLength": 134,
+      "subsumedRows": 5,
+      "threeSegmentHit": 3,
+      "twoSegmentHit": 2,
+      "unplacedRows": 0
+    },
+    "plansParsed": 14,
+    "draftsParsed": 7,
+    "journalBytes": 3,
+    "refusedByInput": {
+      "a-phrase-inside-itself": "SENSITIVE_MANUAL_HITS_OVERLAP",
+      "half-a-value": "SENSITIVE_MANUAL_ENTITY_PARTIAL"
+    },
+    "scopeHitCounts": {
+      "this-occurrence": 1,
+      "from-here-on": 2,
+      "every-material": 5
+    },
+    "draftLengths": [
+      {
+        "id": "this-occurrence",
+        "source": 134,
+        "draft": 128
+      },
+      {
+        "id": "from-here-on",
+        "source": 134,
+        "draft": 122
+      },
+      {
+        "id": "every-material",
+        "source": 134,
+        "draft": 104
+      },
+      {
+        "id": "across-paragraphs",
+        "source": 34,
+        "draft": 35
+      },
+      {
+        "id": "existing-token",
+        "source": 134,
+        "draft": 122
+      },
+      {
+        "id": "one-withdrawn",
+        "source": 134,
+        "draft": 135
+      },
+      {
+        "id": "two-standing",
+        "source": 134,
+        "draft": 105
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "id": "the-token-piece-carries-the-words-it-replaced",
+      "intent": "代称必须真的替换掉命中的字：把代称写回原字，就是\"这些字已经没了而草稿里还看得见\"的反面，守卫码 HIT_NOT_REPLACED 为它准备——守卫响在良构脚本上，失败的是\"没有良构案件触发守卫\"这条检查，且失败它的正是那个守卫码本身",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "no-well-formed-case-raises-a-guard"
+      ],
+      "expectedGuard": "SENSITIVE_MANUAL_HIT_NOT_REPLACED",
+      "observedGuards": [
+        "SENSITIVE_MANUAL_HIT_NOT_REPLACED"
+      ],
+      "caughtBy": [
+        "no-well-formed-case-raises-a-guard"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-plain-stretch-eats-one-selected-character",
+      "intent": "两条命中之间的文字一个字都不许动；让朴素段多吃一个被选中的字符，就是\"顺手多擦一点\"的反面，守卫码 PLAIN_TEXT_CHANGED 为它准备——同样地，被具名失败的是\"没有良构案件触发守卫\"，而实测到的守卫码就是它",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "no-well-formed-case-raises-a-guard"
+      ],
+      "expectedGuard": "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED",
+      "observedGuards": [
+        "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED"
+      ],
+      "caughtBy": [
+        "no-well-formed-case-raises-a-guard"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "from-here-on-reaches-backwards",
+      "intent": "「当前位置及后文」只能向前：让它回收选区之前的同文，这个范围就成了「全部材料」的同义词",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-three-scopes-are-three-enumerations",
+        "the-measurement-is-not-vacuous"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-three-scopes-are-three-enumerations",
+        "the-measurement-is-not-vacuous"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "the-empty-paragraph-stops-being-a-paragraph",
+      "intent": "段落列表就是全文按换行切开的结果，空段落也算一段：丢掉一段，后面每一段的起点都会挪位，而屏幕上的数字仍然合理",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-paragraphs-tile-the-text-and-the-page-map-tiles-it-too",
+        "a-hits-segments-rejoin-to-the-hit",
+        "the-empty-paragraph-is-a-paragraph-and-contributes-no-segment"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-paragraphs-tile-the-text-and-the-page-map-tiles-it-too",
+        "a-hits-segments-rejoin-to-the-hit",
+        "the-empty-paragraph-is-a-paragraph-and-contributes-no-segment"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-selection-may-not-cross-a-line-break",
+      "intent": "跨段框选是一次命中、按段切成多个分段：拒绝任何含换行的选区，会把这条要求整个删掉",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-cross-paragraph-selection-is-one-hit-with-two-segments",
+        "the-empty-paragraph-is-a-paragraph-and-contributes-no-segment",
+        "the-measurement-is-not-vacuous"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-cross-paragraph-selection-is-one-hit-with-two-segments",
+        "the-empty-paragraph-is-a-paragraph-and-contributes-no-segment",
+        "the-measurement-is-not-vacuous"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-withdrawn-rule-keeps-working",
+      "intent": "撤销是追加一条记录、只让被点名的那一条失效：让它继续参与拼接，被撤销的规则就会照常生效",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "two-rules-may-not-cover-the-same-words-and-a-revoke-releases-them",
+        "a-revoke-is-a-new-record-and-withdrawing-twice-is-refused",
+        "revoking-one-rule-does-not-restore-what-another-has-since-covered",
+        "every-input-refusal-is-producible"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "two-rules-may-not-cover-the-same-words-and-a-revoke-releases-them",
+        "a-revoke-is-a-new-record-and-withdrawing-twice-is-refused",
+        "revoking-one-rule-does-not-restore-what-another-has-since-covered",
+        "every-input-refusal-is-producible"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "the-value-digest-is-not-checked-against-the-words",
+      "intent": "规则记录了值的摘要，所以它不能被挪到别的字上：不比对摘要，一条规则就能被悄悄搬到同长度的别的字上",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-moved-rule-a-missing-material-and-a-gap-in-the-trail-are-refused-by-name",
+        "every-input-refusal-is-producible"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-moved-rule-a-missing-material-and-a-gap-in-the-trail-are-refused-by-name",
+        "every-input-refusal-is-producible"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "the-existing-token-is-not-reused",
+      "intent": "同一个值在本案里只能有一个代称：不沿用已有代称，同一个值就会被脱敏成两个名字，而两次都\"看起来对\"",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-token-is-the-existing-name-or-minted-from-the-categorys-label"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-token-is-the-existing-name-or-minted-from-the-categorys-label"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+      "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+      "file": "python-core/desensitizer_core/sensitive/manual.py",
+      "control": true,
+      "anchorsUnique": true,
+      "expectedChecks": [],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [],
+      "unspent": [],
+      "verdict": "clean-control",
+      "ok": true,
+      "restored": true
+    }
+  ],
+  "contractSha256": "a209261d308a1e95be2d6315973c3aed298bd45a29ffce1df70b0fb148a79f33",
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/manual.py": "235dc86fa3f4d7885b0df4c6e7eae26e389bde0c54832a95c61f0c222e80241a",
+    "python-core/tests/test_sensitive_manual.py": "efd73c42dbd421cb3e2ff2e01e7130dc2d9611a3cf4ab1fb1bbc9eb68fb5d6c1",
+    "desktop/shared/manual-contract.ts": "1ee0825f137bd7a9f7503acf5371be17fc898b3e96d7433d91b6e8f496dd8aa3",
+    "tools/review/manual_harness.py": "453e0f0a003ed3ba6ae9948325797157fc8c184d9515406a585376d8f846cb9a",
+    "tools/review/export-manual-contracts.mjs": "01136629847cc2a725a553e356ee4104d10400ecee8f0b27a63b9dc3c33d2c36",
+    "tools/review/make-manual-fixtures.mjs": "4ca4d2105fd51ec8df9e647828086834544d2afa91bf20188f35bc0d8a2e69b7",
+    "contracts/review/manual-v1.json": "ac15fce8d47e70382189ba709f1f67032884f31e84cbe4e66092858a48780bdc",
+    "contracts/review/manual-plan-v1.json": "a240925cccf3829a2edd7bbb9b11ddc89baa4e41f609faeeee47baa2faae7137",
+    "contracts/review/manual-draft-v1.json": "e83866a0b61b5eee6ee1f244f604493ba749c914aafce1ccdabafd16b9674102",
+    "tests/product/fixtures/manual-materials.json": "c155feb2a7e2ba059c22f5a1db2b1af1804026e47112711009467acb4c900f82",
+    "desktop/renderer/src/ManualRulePanel.tsx": "6ee8f4feffa6637c111ba2a5da969c872be6acf4af01fa63fcb0ac2605481d33",
+    "desktop/renderer/src/manual.css": "c6911837e23980a75035de16bec8ffa6f9508efd198a13e1e2a565ef10564bdf"
+  },
+  "knownLimitations": [
+    "本产物是 T06.6 的交付证据：手工规则版本 sensitive-manual-v1。坐标、命中与草稿由 Python 引擎算出，渲染进程只做词汇、形状与算术校验；它不写任何规则。",
+    "本层尚未接入 IPC，也还没有人工选词的面板接进工作台：引擎是 main 进程调用的库，`plan_manual`／`add_rule`／`revoke_rule`／`compose` 是给界面用的接口。通道与入口属 P06 后续任务。",
+    "规则记录的是坐标与摘要，**不是字**：日记里只有 `documentId`／`start`／`end`、每案盐下的 `valueDigest` 与命中集的 `hitDigest`，所以「这条规则当时选的是哪几个字」要拿原文去比对摘要才能回答。命中项（计划与草稿里的 `hits`）带着它盖住的那段字，好让读者把坐标和字对上——两者的取舍不同，凡是把命中项也当作\"不含正文的产物\"往外带的用法，都会把原文一起带出去。",
+    "「仅本处」以外的两个范围是**枚举**而不是设置：作用多远由\"同文出现几次\"决定，所以面板给出的是逐条命中与逐材料计数，而不是一个\"影响行数\"。",
+    "跨材料命中按材料 ID 与原文坐标记录。`crossMaterialHitCount` 在只有一份材料的案子里等于命中数而不是零——它说的是\"这些命中都是跨材料范围枚举出来的\"，不是\"它们跨了几份材料\"；要读跨没跨，看 `stats.crossMaterial`（受影响材料数是否大于一）。",
+    "重叠有两层：与既有实体部分重叠一律具名拒绝 `ENTITY_PARTIAL`（只遮一半，剩下的仍是那个值），整段包住则允许并记在 `subsumed` 里；同一条规则的命中互相重叠（短语出现在它自己里面）拒绝 `HITS_OVERLAP`，因为先拼接哪一处不可发明。两条规则覆盖同一段文字拒绝 `RULE_OVERLAP`。",
+    "草稿是从原文与在效规则**重算**出来的，不是上一份草稿改出来的：所以撤销一条规则时，别条规则已经盖住的字不会\"复活\"。代价是每次拼接都要重扫全部命中，好处是\"撤销不恢复后来被覆盖的内容\"这条性质由构造保证，而不是靠拼接顺序正确。",
+    "代称可以比被它替换的字更长（`【姓名1】` 五个字换掉 `张三` 两个字），所以草稿可能比原文**长**。共享契约里曾经有\"草稿不长于原文\"这条断言，被本板的跨段用例证伪并删除——两个长度都印在屏幕上并排给读者看，就是为了让人自己看出方向，而不是从一个上界去推。",
+    "选中的字不得起止于换行，但可以**跨**换行；跨段选区是一次命中、按段切成多个分段，分段靠之间的换行重新拼回选区。空段落也算段落（列表就是全文按换行切开的结果），但它不贡献任何分段——所以跨一个空行的选区是两个分段而不是三个。",
+    "两个守卫码（`HIT_NOT_REPLACED`、`PLAIN_TEXT_CHANGED`）不由输入触发，只能由本层自己的拼接出错触发：它们由验收台的变异各证一次，而不是靠编造输入去够。",
+    "夹具是合成的三段文书（含空段落、重复电话、身份证号与自重叠短语），不是真实卷宗：本层验证的是坐标、枚举与拼接，不是识别质量。语料由 `make-manual-fixtures.mjs` 生成并被 `--check` 绑定。",
+    "变异探针结束时引擎被逐字节还原，但验收台本身不跑全量产品套件；全量归因在验证文档里单独报告。"
+  ],
+  "status": "passed"
+}

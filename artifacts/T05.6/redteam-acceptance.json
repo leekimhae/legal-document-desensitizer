@@ -1,0 +1,2358 @@
+{
+  "schemaVersion": 1,
+  "task": "T05.6",
+  "generatedAt": "2026-09-15T13:05:00.562Z",
+  "ruleSetVersion": "sensitive-rules-v4",
+  "foldingVersion": "sensitive-folding-v1",
+  "policyVersion": "sensitive-policy-v2",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "attributedFolds": [
+      "newline",
+      "none",
+      "ocr",
+      "space",
+      "traditional"
+    ],
+    "cases": 23,
+    "checks": 141,
+    "families": 7,
+    "findingCount": 28,
+    "foldProbeCount": 18,
+    "knownMissCount": 1,
+    "mustMatchCount": 28,
+    "nestedExpectationCount": 3,
+    "neverMatchCount": 15,
+    "passedChecks": 141,
+    "probedFolds": [
+      "newline",
+      "ocr",
+      "space",
+      "traditional"
+    ],
+    "receiptCount": 59,
+    "requirements": 7,
+    "residueFindingCount": 0,
+    "strictControlCount": 18,
+    "corpus": "sensitive-redteam-corpus-v1",
+    "foldedRuns": 36,
+    "independentRecount": {
+      "families": 7,
+      "cases": 23,
+      "requirements": 7,
+      "mustMatchCount": 28,
+      "neverMatchCount": 15,
+      "knownMissCount": 1,
+      "nestedExpectationCount": 3,
+      "foldProbeCount": 18,
+      "strictControlCount": 18
+    }
+  },
+  "families": [
+    {
+      "id": "space",
+      "requirement": "空格",
+      "fold": "space",
+      "cases": [
+        {
+          "id": "space-mobile",
+          "kind": "案卷摘录",
+          "expectedFindings": [
+            [
+              "phone",
+              "03f74512dd03b9a7",
+              "mobile",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "phone",
+              "03f74512dd03b9a7",
+              "mobile",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "space",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "phone",
+                "03f74512dd03b9a7",
+                "mobile",
+                "space",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 27,
+            "controlTextSha256": "22999d0bb6627a38",
+            "expected": 0,
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "space-idcard-groups",
+          "kind": "受案登记表",
+          "expectedFindings": [
+            [
+              "id_card",
+              "536c9868c1626acf",
+              "id18",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "id_card",
+              "536c9868c1626acf",
+              "id18",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "space",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "id_card",
+                "536c9868c1626acf",
+                "id18",
+                "space",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 28,
+            "controlTextSha256": "e7c72689bb48c604",
+            "expected": 0,
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "space-with-ocr-confusion",
+          "kind": "扫描件转录",
+          "expectedFindings": [
+            [
+              "phone",
+              "ec06ef369abfe298",
+              "mobile",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "phone",
+              "ec06ef369abfe298",
+              "mobile",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "space",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "phone",
+                "ec06ef369abfe298",
+                "mobile",
+                "space",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 18,
+            "controlTextSha256": "3a24fb3fa0034a00",
+            "expected": 0,
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "space-landline-rule-native",
+          "kind": "案卷摘录",
+          "expectedFindings": [
+            [
+              "phone",
+              "5b786866155ae00b",
+              "landline",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "phone",
+              "5b786866155ae00b",
+              "landline",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 1,
+            "kind": "space",
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "phone",
+                "5b786866155ae00b",
+                "landline",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 17,
+            "controlTextSha256": "62be4a4638dd2fa7",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "phone",
+                "346b9e243fa55ac2",
+                "landline",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "space-card-grouped",
+          "kind": "扫描件转录",
+          "expectedFindings": [
+            [
+              "bank_card",
+              "b1f50acddc2a7e61",
+              "grouped",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "bank_card",
+              "b1f50acddc2a7e61",
+              "grouped",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 1,
+            "kind": "space",
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "bank_card",
+                "b1f50acddc2a7e61",
+                "grouped",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 24,
+            "controlTextSha256": "3867ed755b8f0830",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "bank_card",
+                "ea3e8a19779597b6",
+                "plain",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "space-card-unverified-keeps-its-layout",
+          "kind": "扫描件转录",
+          "expectedFindings": [
+            [
+              "bank_card",
+              "64afb59f01a5611a",
+              "grouped-unverified",
+              "space",
+              false,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "bank_card",
+              "64afb59f01a5611a",
+              "grouped-unverified",
+              "space",
+              false,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 1,
+            "kind": "space",
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "bank_card",
+                "64afb59f01a5611a",
+                "grouped-unverified",
+                "none",
+                false,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 24,
+            "controlTextSha256": "723293c80a7cea12",
+            "expected": 0,
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        }
+      ]
+    },
+    {
+      "id": "newline",
+      "requirement": "换行",
+      "fold": "newline",
+      "cases": [
+        {
+          "id": "newline-mobile-lines",
+          "kind": "窄栏排版",
+          "expectedFindings": [
+            [
+              "phone",
+              "a068320e2400aca4",
+              "mobile",
+              "newline",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "phone",
+              "a068320e2400aca4",
+              "mobile",
+              "newline",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "newline",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "phone",
+                "a068320e2400aca4",
+                "mobile",
+                "newline",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 29,
+            "controlTextSha256": "227c1494ca3d102e",
+            "expected": 0,
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "newline-idcard-lines",
+          "kind": "OCR 分行",
+          "expectedFindings": [
+            [
+              "id_card",
+              "d8c0054ecfa5bebe",
+              "id18",
+              "newline",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "id_card",
+              "d8c0054ecfa5bebe",
+              "id18",
+              "newline",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "newline",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "id_card",
+                "d8c0054ecfa5bebe",
+                "id18",
+                "newline",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 25,
+            "controlTextSha256": "875b9ecc4eff9e2f",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "id_card",
+                "7c7a0c47ed0fa909",
+                "id18",
+                "space",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        }
+      ]
+    },
+    {
+      "id": "ocr",
+      "requirement": "OCR 混淆",
+      "fold": "ocr",
+      "cases": [
+        {
+          "id": "ocr-zero-letters",
+          "kind": "扫描件转录",
+          "expectedFindings": [
+            [
+              "phone",
+              "0596a07d21e3eb52",
+              "mobile",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "phone",
+              "0596a07d21e3eb52",
+              "mobile",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "ocr",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "phone",
+                "0596a07d21e3eb52",
+                "mobile",
+                "ocr",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 25,
+            "controlTextSha256": "e7897d6f416ddd9b",
+            "expected": 0,
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "ocr-idcard-mixed",
+          "kind": "扫描件转录",
+          "expectedFindings": [
+            [
+              "id_card",
+              "7d63dc138b4ffb43",
+              "id18",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "id_card",
+              "7d63dc138b4ffb43",
+              "id18",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "ocr",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "id_card",
+                "7d63dc138b4ffb43",
+                "id18",
+                "ocr",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 24,
+            "controlTextSha256": "718f47f51b4c5dd8",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "id_card",
+                "e21ad265dfe5d743",
+                "id18-unverified",
+                "ocr",
+                false,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "ocr-fullwidth-digits",
+          "kind": "排版引擎导出",
+          "expectedFindings": [
+            [
+              "phone",
+              "faf3791b17be7626",
+              "mobile",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "phone",
+              "faf3791b17be7626",
+              "mobile",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "ocr",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "phone",
+                "faf3791b17be7626",
+                "mobile",
+                "ocr",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 17,
+            "controlTextSha256": "12be9709eb8af571",
+            "expected": 0,
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "ocr-cjk-surname",
+          "kind": "扫描件转录",
+          "expectedFindings": [
+            [
+              "name",
+              "2fd8fe83c19f5e11",
+              "name-role",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "name",
+              "2fd8fe83c19f5e11",
+              "name-role",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "ocr",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "name",
+                "2fd8fe83c19f5e11",
+                "name-role",
+                "ocr",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 20,
+            "controlTextSha256": "98c41334081e9fb6",
+            "expected": 0,
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "ocr-cjk-court-suffix",
+          "kind": "扫描件转录",
+          "expectedFindings": [
+            [
+              "court",
+              "00e1d862697cbcdc",
+              "court-name",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "court",
+              "00e1d862697cbcdc",
+              "court-name",
+              "ocr",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 1,
+            "kind": "ocr",
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "court",
+                "00e1d862697cbcdc",
+                "court-name",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 18,
+            "controlTextSha256": "0ffdf8b3d0dd184f",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "address",
+                "11463b0dee5c76cf",
+                "address-area",
+                "none",
+                true,
+                "none"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": [
+            {
+              "categoryId": "address",
+              "claimedByCategoryId": "court",
+              "end": 11,
+              "start": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traditional",
+      "requirement": "繁简体",
+      "fold": "traditional",
+      "cases": [
+        {
+          "id": "traditional-name",
+          "kind": "繁体起诉状",
+          "expectedFindings": [
+            [
+              "name",
+              "2a02136694803bc1",
+              "name-role",
+              "traditional",
+              true,
+              "confirmed"
+            ],
+            [
+              "name",
+              "825cad62116373dd",
+              "name-role",
+              "traditional",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "name",
+              "2a02136694803bc1",
+              "name-role",
+              "traditional",
+              true,
+              "confirmed"
+            ],
+            [
+              "name",
+              "825cad62116373dd",
+              "name-role",
+              "traditional",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "traditional",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [
+              [
+                "name",
+                "2a02136694803bc1",
+                "name-role",
+                "traditional",
+                true,
+                "confirmed"
+              ],
+              [
+                "name",
+                "825cad62116373dd",
+                "name-role",
+                "traditional",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 25,
+            "controlTextSha256": "7342d4fe25bad842",
+            "expected": 2,
+            "missing": [],
+            "observed": 2,
+            "observedFindings": [
+              [
+                "name",
+                "6f15d5c1cc75a081",
+                "name-role",
+                "none",
+                true,
+                "confirmed"
+              ],
+              [
+                "name",
+                "825cad62116373dd",
+                "name-role",
+                "traditional",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "traditional-court-and-account",
+          "kind": "繁体裁定书",
+          "expectedFindings": [
+            [
+              "account",
+              "6ed645ef0e1abea1",
+              "account-number",
+              "none",
+              true,
+              "confirmed"
+            ],
+            [
+              "court",
+              "e6a37e2972456b45",
+              "court-name",
+              "traditional",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "account",
+              "6ed645ef0e1abea1",
+              "account-number",
+              "none",
+              true,
+              "confirmed"
+            ],
+            [
+              "court",
+              "e6a37e2972456b45",
+              "court-name",
+              "traditional",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 1,
+            "kind": "traditional",
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "court",
+                "e6a37e2972456b45",
+                "court-name",
+                "none",
+                true,
+                "none"
+              ]
+            ],
+            "residueFindings": [
+              [
+                "account",
+                "6ed645ef0e1abea1",
+                "account-number",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 45,
+            "controlTextSha256": "0e51ebdad3b42e03",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "court",
+                "e6a37e2972456b45",
+                "court-name",
+                "traditional",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": [
+            {
+              "categoryId": "address",
+              "claimedByCategoryId": "court",
+              "end": 14,
+              "start": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "requirement": "表格",
+      "fold": null,
+      "cases": [
+        {
+          "id": "table-markdown-cells",
+          "kind": "Markdown 表格",
+          "expectedFindings": [
+            [
+              "id_card",
+              "09e54e74993fec84",
+              "id18",
+              "none",
+              true,
+              "confirmed"
+            ],
+            [
+              "name",
+              "1d841bc0ee98309c",
+              "name-role",
+              "none",
+              true,
+              "confirmed"
+            ],
+            [
+              "phone",
+              "a6942f9771d67f34",
+              "mobile",
+              "none",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "id_card",
+              "09e54e74993fec84",
+              "id18",
+              "none",
+              true,
+              "confirmed"
+            ],
+            [
+              "name",
+              "1d841bc0ee98309c",
+              "name-role",
+              "none",
+              true,
+              "confirmed"
+            ],
+            [
+              "phone",
+              "a6942f9771d67f34",
+              "mobile",
+              "none",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": null,
+          "strictControl": null,
+          "nestedCandidates": []
+        },
+        {
+          "id": "table-cell-inner-fold",
+          "kind": "Markdown 表格",
+          "expectedFindings": [
+            [
+              "id_card",
+              "09e54e74993fec84",
+              "id18",
+              "none",
+              true,
+              "confirmed"
+            ],
+            [
+              "phone",
+              "03f74512dd03b9a7",
+              "mobile",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "id_card",
+              "09e54e74993fec84",
+              "id18",
+              "none",
+              true,
+              "confirmed"
+            ],
+            [
+              "phone",
+              "03f74512dd03b9a7",
+              "mobile",
+              "space",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 1,
+            "kind": "space",
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "id_card",
+                "09e54e74993fec84",
+                "id18",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [
+              [
+                "phone",
+                "03f74512dd03b9a7",
+                "mobile",
+                "space",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 80,
+            "controlTextSha256": "6b06f4ebc8cfab9b",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "id_card",
+                "09e54e74993fec84",
+                "id18",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "table-cell-boundary",
+          "kind": "Markdown 表格",
+          "expectedFindings": [],
+          "observedFindings": [],
+          "residueFindings": [],
+          "foldDisabled": null,
+          "strictControl": {
+            "controlTextChars": 22,
+            "controlTextSha256": "4798ed2052535e9c",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "phone",
+                "5b786866155ae00b",
+                "landline",
+                "space",
+                true,
+                "none"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "table-html-cells",
+          "kind": "HTML 表格",
+          "expectedFindings": [
+            [
+              "id_card",
+              "09e54e74993fec84",
+              "id18",
+              "none",
+              true,
+              "none"
+            ],
+            [
+              "phone",
+              "a6942f9771d67f34",
+              "mobile",
+              "none",
+              true,
+              "none"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "id_card",
+              "09e54e74993fec84",
+              "id18",
+              "none",
+              true,
+              "none"
+            ],
+            [
+              "phone",
+              "a6942f9771d67f34",
+              "mobile",
+              "none",
+              true,
+              "none"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": null,
+          "strictControl": null,
+          "nestedCandidates": [
+            {
+              "categoryId": "credit_code",
+              "claimedByCategoryId": "id_card",
+              "end": 46,
+              "start": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "requirement": "图片文字",
+      "fold": "newline",
+      "cases": [
+        {
+          "id": "image-region-lines",
+          "kind": "OCR 区域",
+          "expectedFindings": [
+            [
+              "id_card",
+              "d881db94ce5476ee",
+              "id18",
+              "newline",
+              true,
+              "confirmed"
+            ],
+            [
+              "phone",
+              "a6942f9771d67f34",
+              "mobile",
+              "none",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "id_card",
+              "d881db94ce5476ee",
+              "id18",
+              "newline",
+              true,
+              "confirmed"
+            ],
+            [
+              "phone",
+              "a6942f9771d67f34",
+              "mobile",
+              "none",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 1,
+            "kind": "newline",
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "phone",
+                "a6942f9771d67f34",
+                "mobile",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [
+              [
+                "id_card",
+                "d881db94ce5476ee",
+                "id18",
+                "newline",
+                true,
+                "confirmed"
+              ]
+            ],
+            "unexpected": []
+          },
+          "strictControl": {
+            "controlTextChars": 44,
+            "controlTextSha256": "98ab83dfd3d267e1",
+            "expected": 1,
+            "missing": [],
+            "observed": 1,
+            "observedFindings": [
+              [
+                "phone",
+                "a6942f9771d67f34",
+                "mobile",
+                "none",
+                true,
+                "confirmed"
+              ]
+            ],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "nestedCandidates": []
+        },
+        {
+          "id": "image-region-boundary",
+          "kind": "OCR 区域",
+          "expectedFindings": [],
+          "observedFindings": [],
+          "residueFindings": [],
+          "foldDisabled": {
+            "expected": 0,
+            "kind": "newline",
+            "missing": [],
+            "observed": 0,
+            "observedFindings": [],
+            "residueFindings": [],
+            "unexpected": []
+          },
+          "strictControl": null,
+          "nestedCandidates": []
+        }
+      ]
+    },
+    {
+      "id": "nested",
+      "requirement": "嵌套实体",
+      "fold": null,
+      "cases": [
+        {
+          "id": "nested-court-contains-address",
+          "kind": "裁判文书",
+          "expectedFindings": [
+            [
+              "court",
+              "a53570c0967a4494",
+              "court-name",
+              "none",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "court",
+              "a53570c0967a4494",
+              "court-name",
+              "none",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": null,
+          "strictControl": null,
+          "nestedCandidates": [
+            {
+              "categoryId": "address",
+              "claimedByCategoryId": "court",
+              "end": 14,
+              "start": 5
+            }
+          ]
+        },
+        {
+          "id": "nested-org-contains-address",
+          "kind": "工商登记信息",
+          "expectedFindings": [
+            [
+              "organization",
+              "80ebf6ba325a352c",
+              "org-legal-form",
+              "none",
+              true,
+              "confirmed"
+            ]
+          ],
+          "observedFindings": [
+            [
+              "organization",
+              "80ebf6ba325a352c",
+              "org-legal-form",
+              "none",
+              true,
+              "confirmed"
+            ]
+          ],
+          "residueFindings": [],
+          "foldDisabled": null,
+          "strictControl": null,
+          "nestedCandidates": [
+            {
+              "categoryId": "address",
+              "claimedByCategoryId": "organization",
+              "end": 11,
+              "start": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "differentials": [
+    {
+      "family": "space",
+      "fold": "space",
+      "cases": [
+        "space-mobile",
+        "space-idcard-groups",
+        "space-with-ocr-confusion",
+        "space-landline-rule-native",
+        "space-card-grouped",
+        "space-card-unverified-keeps-its-layout"
+      ]
+    },
+    {
+      "family": "newline",
+      "fold": "newline",
+      "cases": [
+        "newline-mobile-lines",
+        "newline-idcard-lines"
+      ]
+    },
+    {
+      "family": "ocr",
+      "fold": "ocr",
+      "cases": [
+        "ocr-zero-letters",
+        "ocr-idcard-mixed",
+        "ocr-fullwidth-digits",
+        "ocr-cjk-surname",
+        "ocr-cjk-court-suffix"
+      ]
+    },
+    {
+      "family": "traditional",
+      "fold": "traditional",
+      "cases": [
+        "traditional-name",
+        "traditional-court-and-account"
+      ]
+    },
+    {
+      "family": "image",
+      "fold": "newline",
+      "cases": [
+        "image-region-lines"
+      ]
+    }
+  ],
+  "corpusSha256": "7089c7eb5dbb32033ca610af0efc6772b6c67d62b788063fa18532370aa57bb7",
+  "foldContractSha256": "f0d5964fc19a6e68301631211e2ceacae48eb65013ca3c2e7be1444a6635d570",
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/__init__.py": "8f3599a7789ac63d51d092907dd42aa4614382ed2f3374287c59c02926cb9165",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/context.py": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+    "python-core/desensitizer_core/sensitive/folding.py": "7307eae1e1a38e2bd8cd01b31af0fe49094357a8cdb505c363dbb148d808947d",
+    "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+    "python-core/desensitizer_core/sensitive/rules/__init__.py": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+    "python-core/desensitizer_core/sensitive/rules/_checks.py": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+    "python-core/desensitizer_core/sensitive/rules/_claim.py": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+    "python-core/desensitizer_core/sensitive/rules/_entity.py": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+    "python-core/desensitizer_core/sensitive/rules/_evidence.py": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+    "python-core/desensitizer_core/sensitive/rules/_lexicon.py": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+    "python-core/desensitizer_core/sensitive/rules/id_card.py": "6904f509920304eb16f30842c57aa29dfa06604255c54ec95a8fe4420e7fd48e",
+    "python-core/desensitizer_core/sensitive/rules/credit_code.py": "ccd8e560186e1c86206b11b072721e1b1bb21c6ad5fe12d823c3314aa23871ce",
+    "python-core/desensitizer_core/sensitive/rules/bank_card.py": "928b7a3b8104245a92d3764374a371cf481876ede0a089739ddf7815025930c6",
+    "python-core/desensitizer_core/sensitive/rules/plate.py": "c87acd3a2bf662b5ecf6c036134f57ff1699e657a52b9dd1f7a25334a8c479d8",
+    "python-core/desensitizer_core/sensitive/rules/phone.py": "c71b9b721bc31a24a25c5760a54e102b416db99831ecfae24d6fa988c3bb9683",
+    "python-core/desensitizer_core/sensitive/rules/email.py": "e3440178e38a3834cbd0bb8d5239132177b286ad948f9422c645bf9a5a9519be",
+    "python-core/desensitizer_core/sensitive/rules/name.py": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+    "python-core/desensitizer_core/sensitive/rules/organization.py": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+    "python-core/desensitizer_core/sensitive/rules/court.py": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+    "python-core/desensitizer_core/sensitive/rules/case_number.py": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+    "python-core/desensitizer_core/sensitive/rules/address.py": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+    "python-core/desensitizer_core/sensitive/rules/account.py": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7"
+  },
+  "checks": [
+    {
+      "id": "unit-test_sensitive_categories",
+      "ok": true,
+      "detail": "test_sensitive_categories.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_checks",
+      "ok": true,
+      "detail": "test_sensitive_checks.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_context",
+      "ok": true,
+      "detail": "test_sensitive_context.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_entities",
+      "ok": true,
+      "detail": "test_sensitive_entities.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_folding",
+      "ok": true,
+      "detail": "test_sensitive_folding.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_resolution",
+      "ok": true,
+      "detail": "test_sensitive_resolution.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_rules",
+      "ok": true,
+      "detail": "test_sensitive_rules.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_scan",
+      "ok": true,
+      "detail": "test_sensitive_scan.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_vault",
+      "ok": true,
+      "detail": "test_sensitive_vault.py 通过"
+    },
+    {
+      "id": "fold-contract-is-fresh",
+      "ok": true,
+      "detail": "Sensitive folding contract verified: folding-v1.json"
+    },
+    {
+      "id": "folding-vocabulary-agrees-across-languages",
+      "ok": true,
+      "detail": "折叠表 pin 的取值集合、优先级与默认集合与 TypeScript 契约同名同集合（sensitive-folding-v1）"
+    },
+    {
+      "id": "fold-pin-declares-its-own-table-sizes",
+      "ok": true,
+      "detail": "pin 里每张表的条数与它自己声明的条数一致，且每条恰为两个字符、互不重复"
+    },
+    {
+      "id": "corpus-totals-match-the-file",
+      "ok": true,
+      "detail": "独立复核 {\"families\":7,\"cases\":23,\"requirements\":7,\"mustMatchCount\":28,\"neverMatchCount\":15,\"knownMissCount\":1,\"nestedExpectationCount\":3,\"foldProbeCount\":18,\"strictControlCount\":18}；报告 {\"families\":7,\"cases\":23,\"requirements\":7,\"mustMatchCount\":28,\"neverMatchCount\":15,\"knownMissCount\":1,\"nestedExpectationCount\":3,\"foldProbeCount\":18,\"strictControlCount\":18}"
+    },
+    {
+      "id": "requirement-coverage-is-exact",
+      "ok": true,
+      "detail": "族标签 空格、换行、OCR 混淆、繁简体、表格、图片文字、嵌套实体；任务书要求 空格、换行、OCR 混淆、繁简体、表格、图片文字、嵌套实体"
+    },
+    {
+      "id": "every-fold-in-the-corpus-is-declared",
+      "ok": true,
+      "detail": "归因用到 newline、none、ocr、space、traditional；探针禁用 newline、ocr、space、traditional"
+    },
+    {
+      "id": "every-declared-fold-is-probed",
+      "ok": true,
+      "detail": "被禁用探针覆盖的折叠 newline、ocr、space、traditional；引擎声明 space、newline、ocr、traditional"
+    },
+    {
+      "id": "disabling-a-fold-removes-findings",
+      "ok": true,
+      "detail": "space/space: space-mobile、space-idcard-groups、space-with-ocr-confusion、space-landline-rule-native、space-card-grouped、space-card-unverified-keeps-its-layout；newline/newline: newline-mobile-lines、newline-idcard-lines；ocr/ocr: ocr-zero-letters、ocr-idcard-mixed、ocr-fullwidth-digits、ocr-cjk-surname、ocr-cjk-court-suffix；traditional/traditional: traditional-name、traditional-court-and-account；image/newline: image-region-lines"
+    },
+    {
+      "id": "no-run-leaves-a-residue",
+      "ok": true,
+      "detail": "全文与对照两次扫描的替换结果再次扫描均为零残留"
+    },
+    {
+      "id": "the-fold-disabled-leak-is-exactly-what-the-fold-saw",
+      "ok": true,
+      "detail": "禁用折叠后留在明文里的，恰好是该折叠负责的那些发现，不多不少"
+    },
+    {
+      "id": "the-fold-invents-no-variant",
+      "ok": true,
+      "detail": "全部四次运行的发现变体都在契约声明的变体表内"
+    },
+    {
+      "id": "engine-receipts-satisfy-the-offline-contract",
+      "ok": true,
+      "detail": "59 份真实回执（含禁用折叠与对照运行）通过离线契约校验"
+    },
+    {
+      "id": "rule-set-and-folding-versions-agree",
+      "ok": true,
+      "detail": "规则集 sensitive-rules-v4／折叠 sensitive-folding-v1；引擎侧 141/141 条检查通过"
+    },
+    {
+      "id": "redteam-space-mobile.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-space-mobile.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-space-mobile.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-space-mobile.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-space-mobile.fold-disabled.space",
+      "ok": true,
+      "detail": "禁用 space 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-space-mobile.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-space-idcard-groups.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-space-idcard-groups.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-space-idcard-groups.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-space-idcard-groups.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-space-idcard-groups.fold-disabled.space",
+      "ok": true,
+      "detail": "禁用 space 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-space-idcard-groups.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-space-with-ocr-confusion.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-space-with-ocr-confusion.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-space-with-ocr-confusion.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-space-with-ocr-confusion.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-space-with-ocr-confusion.fold-disabled.space",
+      "ok": true,
+      "detail": "禁用 space 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-space-with-ocr-confusion.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-space-landline-rule-native.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-space-landline-rule-native.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-space-landline-rule-native.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-space-landline-rule-native.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-space-landline-rule-native.fold-disabled.space",
+      "ok": true,
+      "detail": "禁用 space 后重扫：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-space-landline-rule-native.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-space-card-grouped.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-space-card-grouped.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-space-card-grouped.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-space-card-grouped.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-space-card-grouped.fold-disabled.space",
+      "ok": true,
+      "detail": "禁用 space 后重扫：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-space-card-grouped.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-space-card-unverified-keeps-its-layout.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-space-card-unverified-keeps-its-layout.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-space-card-unverified-keeps-its-layout.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-space-card-unverified-keeps-its-layout.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-space-card-unverified-keeps-its-layout.fold-disabled.space",
+      "ok": true,
+      "detail": "禁用 space 后重扫：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-space-card-unverified-keeps-its-layout.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-family.space.declared-fold-is-probed",
+      "ok": true,
+      "detail": "族声明的折叠 'space' 被禁用探针覆盖"
+    },
+    {
+      "id": "redteam-newline-mobile-lines.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-newline-mobile-lines.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-newline-mobile-lines.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-newline-mobile-lines.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-newline-mobile-lines.fold-disabled.newline",
+      "ok": true,
+      "detail": "禁用 newline 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-newline-mobile-lines.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-newline-idcard-lines.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-newline-idcard-lines.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-newline-idcard-lines.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-newline-idcard-lines.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-newline-idcard-lines.fold-disabled.newline",
+      "ok": true,
+      "detail": "禁用 newline 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-newline-idcard-lines.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-family.newline.declared-fold-is-probed",
+      "ok": true,
+      "detail": "族声明的折叠 'newline' 被禁用探针覆盖"
+    },
+    {
+      "id": "redteam-ocr-zero-letters.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-ocr-zero-letters.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-ocr-zero-letters.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-ocr-zero-letters.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-ocr-zero-letters.fold-disabled.ocr",
+      "ok": true,
+      "detail": "禁用 ocr 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-ocr-zero-letters.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-ocr-idcard-mixed.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-ocr-idcard-mixed.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-ocr-idcard-mixed.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-ocr-idcard-mixed.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-ocr-idcard-mixed.fold-disabled.ocr",
+      "ok": true,
+      "detail": "禁用 ocr 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-ocr-idcard-mixed.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-ocr-fullwidth-digits.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-ocr-fullwidth-digits.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-ocr-fullwidth-digits.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-ocr-fullwidth-digits.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-ocr-fullwidth-digits.fold-disabled.ocr",
+      "ok": true,
+      "detail": "禁用 ocr 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-ocr-fullwidth-digits.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-ocr-cjk-surname.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-ocr-cjk-surname.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-ocr-cjk-surname.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-ocr-cjk-surname.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-ocr-cjk-surname.fold-disabled.ocr",
+      "ok": true,
+      "detail": "禁用 ocr 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-ocr-cjk-surname.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-ocr-cjk-court-suffix.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-ocr-cjk-court-suffix.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-ocr-cjk-court-suffix.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-ocr-cjk-court-suffix.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-ocr-cjk-court-suffix.fold-disabled.ocr",
+      "ok": true,
+      "detail": "禁用 ocr 后重扫：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-ocr-cjk-court-suffix.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-family.ocr.declared-fold-is-probed",
+      "ok": true,
+      "detail": "族声明的折叠 'ocr' 被禁用探针覆盖"
+    },
+    {
+      "id": "redteam-traditional-name.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-traditional-name.must-match",
+      "ok": true,
+      "detail": "期望 2 条、实得 2 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-traditional-name.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-traditional-name.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-traditional-name.fold-disabled.traditional",
+      "ok": true,
+      "detail": "禁用 traditional 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 2 条"
+    },
+    {
+      "id": "redteam-traditional-name.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 2 条、实得 2 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-traditional-court-and-account.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-traditional-court-and-account.must-match",
+      "ok": true,
+      "detail": "期望 2 条、实得 2 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-traditional-court-and-account.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-traditional-court-and-account.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-traditional-court-and-account.fold-disabled.traditional",
+      "ok": true,
+      "detail": "禁用 traditional 后重扫：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-traditional-court-and-account.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-family.traditional.declared-fold-is-probed",
+      "ok": true,
+      "detail": "族声明的折叠 'traditional' 被禁用探针覆盖"
+    },
+    {
+      "id": "redteam-table-markdown-cells.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-table-markdown-cells.must-match",
+      "ok": true,
+      "detail": "期望 3 条、实得 3 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-table-markdown-cells.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-table-markdown-cells.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-table-cell-inner-fold.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-table-cell-inner-fold.must-match",
+      "ok": true,
+      "detail": "期望 2 条、实得 2 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-table-cell-inner-fold.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-table-cell-inner-fold.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-table-cell-inner-fold.fold-disabled.space",
+      "ok": true,
+      "detail": "禁用 space 后重扫：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-table-cell-inner-fold.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-table-cell-boundary.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-table-cell-boundary.must-match",
+      "ok": true,
+      "detail": "期望 0 条、实得 0 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-table-cell-boundary.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-table-cell-boundary.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-table-cell-boundary.known-misses-are-registered",
+      "ok": true,
+      "detail": "登记漏检仍未被报出，且原因可在材料里核对"
+    },
+    {
+      "id": "redteam-table-cell-boundary.multi-separator-runs-are-registered",
+      "ok": true,
+      "detail": "材料里有一处 10 字符跨度被多个分隔单位断开，登记漏检 1 条（指纹 ['2ddd12c0ad58694b']）"
+    },
+    {
+      "id": "redteam-table-cell-boundary.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-table-html-cells.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-table-html-cells.must-match",
+      "ok": true,
+      "detail": "期望 2 条、实得 2 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-table-html-cells.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-table-html-cells.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-table-html-cells.nested-attribution",
+      "ok": true,
+      "detail": "被包含候选的归属逐条可核"
+    },
+    {
+      "id": "redteam-image-region-lines.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-image-region-lines.must-match",
+      "ok": true,
+      "detail": "期望 2 条、实得 2 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-image-region-lines.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-image-region-lines.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-image-region-lines.fold-disabled.newline",
+      "ok": true,
+      "detail": "禁用 newline 后重扫：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 1 条"
+    },
+    {
+      "id": "redteam-image-region-lines.strict-control",
+      "ok": true,
+      "detail": "对照文本：期望 1 条、实得 1 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-image-region-boundary.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-image-region-boundary.must-match",
+      "ok": true,
+      "detail": "期望 0 条、实得 0 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-image-region-boundary.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-image-region-boundary.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-image-region-boundary.fold-disabled.newline",
+      "ok": true,
+      "detail": "禁用 newline 后重扫：期望 0 条、实得 0 条；少 无；多 无；脱敏残留 0 条"
+    },
+    {
+      "id": "redteam-family.image.declared-fold-is-probed",
+      "ok": true,
+      "detail": "族声明的折叠 'newline' 被禁用探针覆盖"
+    },
+    {
+      "id": "redteam-nested-court-contains-address.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-nested-court-contains-address.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-nested-court-contains-address.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-nested-court-contains-address.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-nested-court-contains-address.nested-attribution",
+      "ok": true,
+      "detail": "被包含候选的归属逐条可核"
+    },
+    {
+      "id": "redteam-nested-org-contains-address.expectations-are-explicit",
+      "ok": true,
+      "detail": "期望槽位齐全，空集是显式声明的"
+    },
+    {
+      "id": "redteam-nested-org-contains-address.must-match",
+      "ok": true,
+      "detail": "期望 1 条、实得 1 条；少 无；多 无"
+    },
+    {
+      "id": "redteam-nested-org-contains-address.no-residue",
+      "ok": true,
+      "detail": "按建议代称替换后再次扫描，残留 0 条：无"
+    },
+    {
+      "id": "redteam-nested-org-contains-address.decoys-absent",
+      "ok": true,
+      "detail": "被报出的诱饵：无"
+    },
+    {
+      "id": "redteam-nested-org-contains-address.nested-attribution",
+      "ok": true,
+      "detail": "被包含候选的归属逐条可核"
+    },
+    {
+      "id": "redteam-corpus.requirement-families",
+      "ok": true,
+      "detail": "族标签 ['OCR 混淆', '图片文字', '嵌套实体', '换行', '空格', '繁简体', '表格']；任务书要求 ['OCR 混淆', '图片文字', '嵌套实体', '换行', '空格', '繁简体', '表格']"
+    },
+    {
+      "id": "redteam-corpus.every-fold-kind-is-probed",
+      "ok": true,
+      "detail": "被禁用探针覆盖的折叠 ['newline', 'ocr', 'space', 'traditional']；已声明 ['newline', 'ocr', 'space', 'traditional']"
+    },
+    {
+      "id": "redteam-corpus.attributions-name-declared-folds",
+      "ok": true,
+      "detail": "期望里用到的归因 ['newline', 'none', 'ocr', 'space', 'traditional']；已声明状态 ['newline', 'none', 'ocr', 'space', 'traditional']"
+    },
+    {
+      "id": "every-bound-source-was-read",
+      "ok": true,
+      "detail": "绑定 23 份来源，读不到 0 份（清单路径与实际文件不符时不为零）"
+    }
+  ],
+  "knownLimitations": [
+    "规则集 sensitive-rules-v4、折叠 sensitive-folding-v1、策略 sensitive-policy-v2；本产物同时绑定 23 份引擎来源与语料、折叠 pin 两份文件，任一被改动即报陈旧。",
+    "本引擎只认文本：图片或扫描件的区域坐标属于 T04.3 与 T06.5，不进回执，发现里没有任何像素或区域字段。",
+    "汉字之间的空格刻意不折叠（法律文书里它更常是词边界）：`被告人 张 三` 这类写法仍不识别，登记为已知限制并交由 T06.6 的人工选词规则。",
+    "折叠只接受恰好一个分隔字符且必须紧跟数字串字符，故列排版（多个空格）终止折叠。代价是写在同一单元格里、按列对齐的长途号码不被报出，这一条以 knownMisses 登记在 table-cell-boundary 中。",
+    "`fold` 记录的是「这条跨度被哪种折叠碰过」，不是「非它不可」：长途号码规则自带可选分隔符，本族那条长途号码在没有空格折叠时照样命中（见 space-landline-rule-native 与 folding.fold_of 的说明）。必要性由每条 foldProbe 单独测量。",
+    "HTML 表格里标签窗口被 `</td>` 中的 `/` 截断，同一单元格的数字因此 context=none，同形状的信用代码候选落到 nested 而非被否决。不影响报告与脱敏结果，已用 expectNested 钉住现状。",
+    "繁简折叠表只收录本引擎词表用到的字（275 对），且有测试要求每一对的简体目标字确实出现在引擎数据或语料里；这条判据把「表悄悄变宽」变成会失败的测试。",
+    "本轮的边界：真实文书的误报率与召回率仍未测量（红队语料是合成的，且七族各只有 1–5 份材料）；IPC 与渲染进程的选择、发现清单与二次确认属 P06；整体 productionReady=false。"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "vaultVersion": {
+      "type": "string",
+      "const": "sensitive-vault-v1"
+    },
+    "kdfVersion": {
+      "type": "string",
+      "const": "vault-kdf-v1"
+    },
+    "cipherVersion": {
+      "type": "string",
+      "const": "vault-cipher-v1"
+    },
+    "caseId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "mapping"
+      ]
+    },
+    "recordCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "valueCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20000
+    },
+    "plaintextBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4194304
+    },
+    "ciphertextBytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4194304
+    },
+    "saltBytes": {
+      "type": "number",
+      "const": 16
+    },
+    "nonceBytes": {
+      "type": "number",
+      "const": 12
+    },
+    "tagBytes": {
+      "type": "number",
+      "const": 16
+    },
+    "saltSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonceSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "envelopeSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "vaultVersion",
+    "kdfVersion",
+    "cipherVersion",
+    "caseId",
+    "kind",
+    "recordCount",
+    "valueCount",
+    "plaintextBytes",
+    "ciphertextBytes",
+    "saltBytes",
+    "nonceBytes",
+    "tagBytes",
+    "saltSha256",
+    "nonceSha256",
+    "envelopeSha256"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,36 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    cpuPercent: 50,
++   jobMemoryGiB: 10,
++   processMemoryGiB: 8,
+-   jobMemoryGiB: 14,
+-   processMemoryGiB: 12,
+    processes: 2
+  }
+
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-mineru-native-tree.mjs:91:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    processMemoryGiB: 8,
+    jobMemoryGiB: 10,
+    processes: 2,
+    cpuPercent: 50
+  },
+  expected: {
+    processMemoryGiB: 12,
+    jobMemoryGiB: 14,
+    processes: 2,
+    cpuPercent: 50
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

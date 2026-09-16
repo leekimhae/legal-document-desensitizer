@@ -1,0 +1,28 @@
+✔ text and scanned PDFs choose the sampled engine and expose metadata only (140.4955ms)
+✔ recoverable failures use the other engine once with a shared deadline (1.5838ms)
+✔ every non-recoverable or unknown error terminates without fallback (4.0854ms)
+✔ sample failure creates a zero-attempt final record and starts no engine (0.3847ms)
+✔ forced engines skip sampling; non-PDF never reaches MinerU (2.6218ms)
+✔ handoff records quality rejection and only automatic mode switches engine (0.7255ms)
+✔ busy rejection, close cancellation and pre-engine cancellation persist only safe records (0.7822ms)
+✔ a failed immutable commit blocks requests until successful recovery (0.4997ms)
+✔ a spent deadline or late cancellation cannot start a fallback or publish success (0.81ms)
+✔ failed attempts preserve only validated real child identities (0.7159ms)
+✔ child normalization never turns path or imported-source failures into recoverable transport errors (0.3571ms)
+✔ both child services classify final lease cleanup failure as isolation failure and remain blocked (1.69ms)
+✔ isolation failure takes precedence over cancellation and blocks the coordinator until recovery (0.4579ms)
+✔ a source-mismatched sample is discarded before final failure persistence (0.355ms)
+✔ strict route schemas reject impossible states, paths, unknown fields and duplicate engines (9.4044ms)
+✔ write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts (4072.4079ms)
+✔ record reads reject cross material/source, missing child jobs and extra files (2868.6633ms)
+✔ failed records may omit preflight identities but reject missing non-null child directories (2749.3097ms)
+✔ completed OCR requires a bound Main receipt and revalidates every asset hash (3055.371ms)
+✔ forced MarkItDown preserves validated handoff quality reasons without an artifact (1520.1177ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14515.9643

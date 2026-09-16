@@ -1,0 +1,67 @@
+✖ deadline spent before the first engine persists TIMEOUT without blocking subsequent routes (148.7951ms)
+✖ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (1768.9076ms)
+✖ empty before-engine timeout is durable and its router remains available (1112.5183ms)
+✖ record and public summary admit only cancelled or timed-out empty before-engine routes (1.6192ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2012.1514
+
+✖ failing tests:
+
+test at tests\product\document-routing.test.mjs:21:1
+✖ deadline spent before the first engine persists TIMEOUT without blocking subsequent routes (148.7951ms)
+  Error: 通信连接不可用。
+      at DocumentRoutingService.run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/document-routing-service.ts:86:194)
+      at async DocumentRoutingService.route (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/document-routing-service.ts:30:14)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing.test.mjs:23:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'TRANSPORT_ERROR',
+    jobId: undefined
+  }
+
+test at tests\product\renderer-shell.test.mjs:14:1
+✖ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (1768.9076ms)
+  Error: 
+  Error: Error: same-time UUID tie must match persisted order
+      at C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\fixtures\recognition-electron.cjs:11:31
+  
+      at ChildProcess.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/renderer-shell.test.mjs:25:111)
+      at ChildProcess.emit (node:events:509:28)
+      at maybeClose (node:internal/child_process:1141:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+test at tests\product\route-record-store.test.mjs:11:1
+✖ empty before-engine timeout is durable and its router remains available (1112.5183ms)
+  Error: 通信连接不可用。
+      at DocumentRoutingService.run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/document-routing-service.ts:86:194)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async DocumentRoutingService.route (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/document-routing-service.ts:30:14)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-record-store.test.mjs:17:15)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'TRANSPORT_ERROR',
+    jobId: undefined
+  }
+
+test at tests\product\route-record-store.test.mjs:21:1
+✖ record and public summary admit only cancelled or timed-out empty before-engine routes (1.6192ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-record-store.test.mjs:26:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

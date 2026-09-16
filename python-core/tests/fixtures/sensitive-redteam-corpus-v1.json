@@ -1,0 +1,923 @@
+{
+  "corpusVersion": "sensitive-redteam-corpus-v1",
+  "notes": "全部为合成数据，不对任何人、任何案件。七族语料对应任务书 T05.6 的七项要求：空格、换行、OCR 混淆、繁简体、表格、图片文字、嵌套实体。每一份材料带四类期望，四类的比较一律是**集合相等**——既不许多，也不许少：「多报了一条没登记的发现」与「少报一条」在验收上是同一件事被漏掉。 (1) mustMatch 是律师按文书本身就该得到的**全部**发现，逐条写明类别、原文片段（含空格／换行／繁体字本身，便于独立复核跨度）、变体、依赖的折叠种类、是否已验证与上下文判定；材料里出现而没登记的发现同样算失败。 (2) neverMatch 是同一份材料里的诱饵：跨单元格拼接出的号码、只存在于折叠后视图里的号码、被记录标识引入的非个人数字。 (3) foldProbe 声明禁用哪一种折叠后重扫，并写出重扫之后**完整的**期望发现集合。这里刻意不采用「凡 fold 等于被禁用类别者必须消失」这条推论：同一处跨度可能同时存在一条不依赖折叠的路径（见 ocr-cjk-court-suffix），禁用折叠改变的可能是**归因**而不是存在性，把它读成「必须消失」会把正确行为判成失败；反过来，禁用折叠连坐掉别的发现也必须抓得住，所以期望要写全。 (4) strictControl 是换掉折叠相关字符形态后的对照文本，同样写出**完整的**期望发现集合。空集证明容差集合本身决定了结果，而不是「数字附近的东西一律删掉」；非空集是对照另一种写法仍然成立的那一条——例如同一个号码换成另一个被容忍的分隔符之后仍被报出，但归因改为那一种折叠。 另有 knownMisses 登记**已知且刻意**的漏检并附可机械核对的原因：它们不是诱饵，登记下来是为了让「哪天不再漏了」被看见，而不是让漏检消失。表格、图片文字与嵌套实体三族没有可禁用的折叠，用对照文本、边界期望与嵌套归属代替。",
+  "families": [
+    {
+      "id": "space",
+      "requirement": "空格",
+      "note": "排版引擎在数字之间插一个空格是最常见的一种「同一个号码」。折叠只接受**恰好一个**分隔字符、且它必须**紧跟**在一个数字串字符之后：两个空格是列排版、制表符与表格分隔符是结构，它们都终止这一次折叠，否则两个单元格里的号码会被缝成一个。本族还刻意把一件容易混起来的事分成两份材料：同一个「至多一个分隔符」的边界在本引擎里被实现了两遍——折叠里一次（对任何数字串都算，见 space-mobile），长途号码规则自己的 `[-\\s]?` 里一次（见 space-landline-rule-native）。两者的边界一致，所以只看「有没有报出来」分不出是哪一次起了作用；把 fold 归因与「禁用该折叠后重扫」两件事都逐条记下来，才分得清。本族另有一条钉住相反的方向——折叠也可能让一个本该**保留**的候选整个消失（见 space-card-unverified-keeps-its-layout）。",
+      "fold": "space",
+      "cases": [
+        {
+          "id": "space-mobile",
+          "kind": "案卷摘录",
+          "text": "联系电话：138 0013 8000，请于三日内回复。",
+          "mustMatch": [
+            {
+              "categoryId": "phone",
+              "text": "138 0013 8000",
+              "variant": "mobile",
+              "fold": "space",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "13800138000",
+              "note": "折叠后的形态不得被当作原文里的片段报出：报告必须指向律师看得见的字节。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "space",
+            "expect": [],
+            "note": "禁用空格折叠后这个号码必须完全不出现——否则命中的是别的机制，而不是折叠。"
+          },
+          "strictControl": {
+            "text": "联系电话：138#0013#8000，请于三日内回复。",
+            "expect": [],
+            "note": "# 不在容差集合内，因此不进这一次折叠：证明决定结果的是容差集合，而不是「数字附近的东西一律删掉」。"
+          }
+        },
+        {
+          "id": "space-idcard-groups",
+          "kind": "受案登记表",
+          "text": "身份证号 1101 0119 8503 0500 39。",
+          "mustMatch": [
+            {
+              "categoryId": "id_card",
+              "text": "1101 0119 8503 0500 39",
+              "variant": "id18",
+              "fold": "space",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "110101198503050039",
+              "note": "折叠后的连续形态不在原文里。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "space",
+            "expect": [],
+            "note": "四段一组的写法在文书里极常见；禁用折叠后它必须消失，说明识别靠的是折叠，而不是规则自身容错。"
+          },
+          "strictControl": {
+            "text": "身份证号 1101-0119-8503-0500-39。",
+            "expect": [],
+            "note": "连字符既不在折叠的分隔符集合里，也不在身份证规则认的写法里（本引擎认连续 18 位与按四段一组、以空格或换行分隔两种），故不得命中——这条对照钉住的是「折叠没有把任何分隔符都吃掉」。"
+          }
+        },
+        {
+          "id": "space-with-ocr-confusion",
+          "kind": "扫描件转录",
+          "text": "手机号 138 OO138 OOO。",
+          "mustMatch": [
+            {
+              "categoryId": "phone",
+              "text": "138 OO138 OOO",
+              "variant": "mobile",
+              "fold": "space",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "foldProbe": {
+            "disable": "space",
+            "expect": [],
+            "note": "同一处既有空格又有形近字母时，按契约声明的优先级报「空格」：换行最强、其次单个空格、再其次被替换的字、最后繁体。"
+          },
+          "strictControl": {
+            "text": "手机号 138#OO138#OOO。",
+            "expect": [],
+            "note": "空格换成 # 之后只剩形近字母，而形近字母单独出现在这么短的串里不足以成为号码：不得命中。"
+          }
+        },
+        {
+          "id": "space-landline-rule-native",
+          "kind": "案卷摘录",
+          "text": "座机：0755 12345678。",
+          "mustMatch": [
+            {
+              "categoryId": "phone",
+              "text": "0755 12345678",
+              "variant": "landline",
+              "fold": "space",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "foldProbe": {
+            "disable": "space",
+            "expect": [
+              {
+                "categoryId": "phone",
+                "text": "0755 12345678",
+                "variant": "landline",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "这一条**刻意**不是空集，而且这正是它存在的理由。长途号码规则自己的分隔符写法是 `[-\\s]?`（至多一个连字符或一个空白），所以它在没有折叠的原文上本来就能命中；禁用空格折叠后号码仍在，只是归因由 space 变成 none。也就是说：**同一条「至多一个分隔符」的边界在这里被实现了两遍**（折叠一次、规则一次），结果一致，因此只看「报没报出来」分不出是谁起的效——把期望写全，才能把折叠的那一遍与规则的那一遍分开。凡禁止折叠的检查若写成「必须消失」，这条正确行为就会被判成失败；真正靠空格折叠才成立的是 11 位手机号（见 space-mobile，规则不容忍其中的空格）。"
+          },
+          "strictControl": {
+            "text": "座机：0755-12345678。",
+            "expect": [
+              {
+                "categoryId": "phone",
+                "text": "0755-12345678",
+                "variant": "landline",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "把空格换成连字符：连字符是**规则自己的**分隔符，不在折叠的分隔符集合里（折叠只删空格与全角空格），所以这一条命中而归因是 none。两个机制因此在纸面上就分开了——折叠一遍、规则一遍，各留各的笔迹。期望写成这一条而不是空集，是因为空集会把「连字符写法也不认」读成合格。"
+          }
+        },
+        {
+          "id": "space-card-grouped",
+          "kind": "扫描件转录",
+          "text": "银行卡 6222 0202 0000 1234 562。",
+          "mustMatch": [
+            {
+              "categoryId": "bank_card",
+              "text": "6222 0202 0000 1234 562",
+              "variant": "grouped",
+              "fold": "space",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "6222020200001234562",
+              "note": "折叠后的连续形态不在原文里。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "space",
+            "expect": [
+              {
+                "categoryId": "bank_card",
+                "text": "6222 0202 0000 1234 562",
+                "variant": "grouped",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "这一条钉的是**变体而不是存在性**：银行卡规则自己容忍组间的一个空格或连字符，所以禁用空格折叠后号码仍在、归因变成 none；但变体必须仍然是 grouped（900‰），不能因为空格被折掉就掉成 plain（760‰）。折叠删掉的是规则用来**分类**的排版，不只是用来发现的排版——若把 _layout_variant 那一步去掉，这条会以 plain 出现，本期望就会失败。这条与 space-mobile 合起来说明：同一个「一个空格」在手机号上是发现的门槛，在银行卡上是变体的判据。"
+          },
+          "strictControl": {
+            "text": "银行卡 6222020200001234562。",
+            "expect": [
+              {
+                "categoryId": "bank_card",
+                "text": "6222020200001234562",
+                "variant": "plain",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "对照的另一半：把号码写成连续 19 位之后，它仍然是同一张卡（校验位相同）、仍然被报出，但变体是 plain——因为**原文**里没有任何分组排版可依。期望写成 plain 而不是空集，是因为空集会把「不认连续写法」读成合格；写成 grouped 则会要求引擎凭长度猜出排版。"
+          }
+        },
+        {
+          "id": "space-card-unverified-keeps-its-layout",
+          "kind": "扫描件转录",
+          "text": "银行卡 6222 0202 0000 1234 567。",
+          "mustMatch": [
+            {
+              "categoryId": "bank_card",
+              "text": "6222 0202 0000 1234 567",
+              "variant": "grouped-unverified",
+              "fold": "space",
+              "verified": false,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "6222020200001234567",
+              "note": "折叠后的连续形态不在原文里。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "space",
+            "expect": [
+              {
+                "categoryId": "bank_card",
+                "text": "6222 0202 0000 1234 567",
+                "variant": "grouped-unverified",
+                "fold": "none",
+                "verified": false,
+                "context": "confirmed"
+              }
+            ],
+            "note": "这一条钉的是**保留与否**，不是变体，而且它钉的是一个差点丢掉的东西。银行卡校验位失败时引擎不是一律丢弃：分组排版本身就是独立证据，所以「写错一位的分组卡号」必须作为 grouped-unverified 留在清单里——删掉它就把「写错一位」变成「未报告即泄露」。但折叠视图里它只是一条 19 位连续数字，而连续写法的**全部**证据就是校验位，于是被丢弃。禁用空格折叠后它仍在、变体仍是 grouped-unverified，只有归因变成 none——可见「保留与否」与变体一样要问原文：这是 _layout_variant 的另一半，一个被折叠删掉的排版，既能改变已保留发现的变体，也能让发现整个消失。"
+          },
+          "strictControl": {
+            "text": "银行卡 6222020200001234567。",
+            "expect": [],
+            "note": "对照的另一半，也是这条的力度所在：同样 19 位、同样校验位失败，但原文里没有任何分组排版可读，于是**一条都不报**。期望写成空集而不是「报一条 plain」或「降级保留」，是因为空集才证明「保留」来自读到的排版，而不是引擎对错校验位一律宽容；若哪天改成宽容，这条会立刻失败。它与 space-card-grouped 的对照合成一副：同一个「一个空格」在手机号上是发现的**门槛**，在银行卡上是保留与变体的**判据**。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "newline",
+      "requirement": "换行",
+      "note": "窄栏与 OCR 都会把号码折到下一行。折叠接受一个换行符（LF、CRLF、CR 同等对待）作为分隔单位，但**空行不折叠**：一行是一个段落、两个换行是两个区域，跨区域的数字缝起来就等于把两页上的东西并成一个号码。",
+      "fold": "newline",
+      "cases": [
+        {
+          "id": "newline-mobile-lines",
+          "kind": "窄栏排版",
+          "text": "联系电话：138\n0013\n8000，请于三日内回复。",
+          "mustMatch": [
+            {
+              "categoryId": "phone",
+              "text": "138\n0013\n8000",
+              "variant": "mobile",
+              "fold": "newline",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "13800138000",
+              "note": "折叠后的连续形态不在原文里。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "newline",
+            "expect": [],
+            "note": "换行折叠是这条命中的全部依据。"
+          },
+          "strictControl": {
+            "text": "联系电话：138\n\n0013\n\n8000，请于三日内回复。",
+            "expect": [],
+            "note": "空行是区域边界，不是折行：跨空行的数字不得被缝回一个号码，否则两个 OCR 区域会被并成一条身份信息。"
+          }
+        },
+        {
+          "id": "newline-idcard-lines",
+          "kind": "OCR 分行",
+          "text": "身份证号\r\n1101011985\r\n03050039。",
+          "mustMatch": [
+            {
+              "categoryId": "id_card",
+              "text": "1101011985\r\n03050039",
+              "variant": "id18",
+              "fold": "newline",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "110101198503050039",
+              "note": "折叠后的连续形态不在原文里。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "newline",
+            "expect": [],
+            "note": "CRLF 必须与 LF 同等对待：Windows 导出的扫描件转录用前者。"
+          },
+          "strictControl": {
+            "text": "身份证号 1101011985 03050039。",
+            "expect": [
+              {
+                "categoryId": "id_card",
+                "text": "1101011985 03050039",
+                "variant": "id18",
+                "fold": "space",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "这一条对照**不是**空集，而是跨折叠的对照：同一个号码改用一个空格分行，它仍然被认出来，但归因必须是「空格」而不是「换行」。两条折叠各自决定自己那一份材料——把这条期望写成空集，或者把归因写成 newline，都会让「折叠确实被用上了」这句话失去证据。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocr",
+      "requirement": "OCR 混淆",
+      "note": "OCR 把 0 读成 O、把 1 读成 l／I、把 5 读成 S、把 2 读成 Z，也会把半角数字打成全角。可折叠的字母**只有这四个数字的形近字母**：GB 32100 的社会信用代码字母表排除了 I、O、S、V、Z，正因它们与数字形近，而 B、G、D、Q、A 虽是同样常见的 OCR 错误，却是合法的代码字符——折叠它们会把一条校验通过的代码改写成校验失败的候选，把「已核实」降级成「未核实」。汉字形近字同理只收录目标字落在本引擎词表上的那几类。本族还单独钉住一件容易被读错的事：**禁用折叠未必让发现消失**。ocr-cjk-court-suffix 的法院名称即使不折汉字也能被左行走走到省／市而成立，折叠改变的是归因（以及标签是否被认出来），不是存在性；真正靠汉字折叠才出现的发现是 ocr-cjk-surname。",
+      "fold": "ocr",
+      "cases": [
+        {
+          "id": "ocr-zero-letters",
+          "kind": "扫描件转录",
+          "text": "联系电话：138OO138OOO，请于三日内回复。",
+          "mustMatch": [
+            {
+              "categoryId": "phone",
+              "text": "138OO138OOO",
+              "variant": "mobile",
+              "fold": "ocr",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "foldProbe": {
+            "disable": "ocr",
+            "expect": [],
+            "note": "禁用形近字折叠后，O 就不再是 0，这个号码必须消失。"
+          },
+          "strictControl": {
+            "text": "联系电话：138BB138BBB，请于三日内回复。",
+            "expect": [],
+            "note": "B 是合法的社会信用代码字符，刻意不折叠：换成 B 之后既不能命中电话，也不会因此改写任何一条代码的校验结果。"
+          }
+        },
+        {
+          "id": "ocr-idcard-mixed",
+          "kind": "扫描件转录",
+          "text": "身份证号 110IO1I98503O50039。",
+          "mustMatch": [
+            {
+              "categoryId": "id_card",
+              "text": "110IO1I98503O50039",
+              "variant": "id18",
+              "fold": "ocr",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "foldProbe": {
+            "disable": "ocr",
+            "expect": [],
+            "note": "I 与 O 同时出现时也必须整串折回：校验位只在折回之后才成立。"
+          },
+          "strictControl": {
+            "text": "身份证号 110IO1I98503O5OO37。",
+            "expect": [
+              {
+                "categoryId": "id_card",
+                "text": "110IO1I98503O5OO37",
+                "variant": "id18-unverified",
+                "fold": "ocr",
+                "verified": false,
+                "context": "confirmed"
+              }
+            ],
+            "note": "把校验位也换成形近字会折回一个**校验不成立**的号码。这一条对照的期望不是空集，而是「仍然命中、但降级为未核实」：折叠不能把一条错号变成对号，所以正确行为是把它作为低置信度候选报出来，而不是删掉（删掉就把「写错一位」变成「未报告即泄露」）。它同时钉住「-unverified 变体的 fold 同样是 ocr」——降级不影响归因。"
+          }
+        },
+        {
+          "id": "ocr-fullwidth-digits",
+          "kind": "排版引擎导出",
+          "text": "联系电话：１３８ＯＯ１３８ＯＯＯ。",
+          "mustMatch": [
+            {
+              "categoryId": "phone",
+              "text": "１３８ＯＯ１３８ＯＯＯ",
+              "variant": "mobile",
+              "fold": "ocr",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "foldProbe": {
+            "disable": "ocr",
+            "expect": [],
+            "note": "全角数字与全角形近字母都属于「OCR 混淆」这一类：半角化之后还要再折一层形近字母，两层必须能叠加。"
+          },
+          "strictControl": {
+            "text": "联系电话：１３８＃＃１３８＃＃＃。",
+            "expect": [],
+            "note": "全角标点不在折叠范围内，不得命中。"
+          }
+        },
+        {
+          "id": "ocr-cjk-surname",
+          "kind": "扫描件转录",
+          "text": "被告人候明，男，1985年3月5日出生。",
+          "mustMatch": [
+            {
+              "categoryId": "name",
+              "text": "候明",
+              "variant": "name-role",
+              "fold": "ocr",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "侯明",
+              "note": "折回后的正体不在原文里：报告必须指向扫描件上印出来的那个字。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "ocr",
+            "expect": [],
+            "note": "「候」不在百家姓里、「侯」在：这条命中完全取决于汉字形近字折叠，禁用后必须彻底消失。全族里只有这一条与 ocr-cjk-court-suffix 合起来才能同时证明「折叠确实决定了这次命中」和「禁用折叠没有连坐别的发现」。"
+          },
+          "strictControl": {
+            "text": "被告人佝明，男，1985年3月5日出生。",
+            "expect": [],
+            "note": "「佝」形近但不在折叠表里：不得靠猜把它折成姓氏。"
+          }
+        },
+        {
+          "id": "ocr-cjk-court-suffix",
+          "kind": "扫描件转录",
+          "text": "受诉法院：广东省深圳市人氏法院审理。",
+          "mustMatch": [
+            {
+              "categoryId": "court",
+              "text": "广东省深圳市人氏法院",
+              "variant": "court-name",
+              "fold": "ocr",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "foldProbe": {
+            "disable": "ocr",
+            "expect": [
+              {
+                "categoryId": "court",
+                "text": "广东省深圳市人氏法院",
+                "variant": "court-name",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "这一条**刻意**不是空集，而且这正是它存在的理由。折叠开启时胜出的后缀是折回后的 `人民法院`（跨度因此归因于 ocr）；禁用汉字折叠后后缀退成 `法院`，但法院规则的左行走仍能走到「广东省深圳市」并凭省／市满足限定词，于是同一个跨度的原文照样被报出，只是归因变成 none。也就是说：**折叠在这里决定了归因与后缀形态，而不是决定发现是否存在**。把它写成「必须消失」会把正确行为判成失败；写成空集又会放过「禁用了 ocr 却仍报 fold=ocr」这种真正的接线错误——所以期望写全、逐字段比对。真正靠汉字折叠才出现的发现见 ocr-cjk-surname。"
+          },
+          "strictControl": {
+            "text": "受诉法院：广东省深圳市人氏法陀审理。",
+            "expect": [
+              {
+                "categoryId": "address",
+                "text": "广东省深圳市",
+                "variant": "address-area",
+                "fold": "none",
+                "verified": true,
+                "context": "none"
+              }
+            ],
+            "note": "把后缀再破坏一个字形（陀）后，`人民法院` 与 `法院` 都不再成立，法院不得命中；仍被报出的是地址 `广东省深圳市`——它本来就在这一句话里。期望写成这一条而不是空集，是因为空集会把「地址也没报」读成合格，那正好掩盖了行政区划识别失效。这一条同时钉住折叠表是封闭的：不认识的错字就是漏检，不猜。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "traditional",
+      "requirement": "繁简体",
+      "note": "繁体文书（中国台湾／中国香港／中国澳门的诉讼材料、旧档扫描件）里同一个姓名、同一个机构是同一个实体。折叠表按「本引擎自己的词表与标签用到的字」收录，不是整张繁简表：折叠只能帮助识别，而识别只发生在这些词表上。判据是双向的——表里每一对的简体目标字都必须出现在词表或本语料原文里，否则这一条既不能被任何检查验证，也不能帮助识别任何东西。两族材料还各钉住一件不同的事：两条折叠可以分别决定「发现是否存在」与「发现的归因」。",
+      "fold": "traditional",
+      "cases": [
+        {
+          "id": "traditional-name",
+          "kind": "繁体起诉状",
+          "text": "被告張三，男，1985年3月5日出生；原告陳小明。",
+          "mustMatch": [
+            {
+              "categoryId": "name",
+              "text": "張三",
+              "variant": "name-role",
+              "fold": "traditional",
+              "verified": true,
+              "context": "confirmed"
+            },
+            {
+              "categoryId": "name",
+              "text": "陳小明",
+              "variant": "name-role",
+              "fold": "traditional",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "张三",
+              "note": "简体形态不在原文里：报告必须指向繁体原文的那些字。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "traditional",
+            "expect": [],
+            "note": "禁用繁简折叠后两个姓名都必须消失——張與陳都不在百家姓的简体表里。姓名是**按字形识别**的类别，字形折不过去就没有候选，所以这里是删掉而不是降级。"
+          },
+          "strictControl": {
+            "text": "被告章三，男，1985年3月5日出生；原告陳小明。",
+            "expect": [
+              {
+                "categoryId": "name",
+                "text": "章三",
+                "variant": "name-role",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              },
+              {
+                "categoryId": "name",
+                "text": "陳小明",
+                "variant": "name-role",
+                "fold": "traditional",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "「章」是真实存在的姓氏，本来就该以简体原文、fold=none 被报出；把「張」换成「章」只影响第一条，第二条仍由繁简折叠判定。期望写成这两条而不是空集，是因为空集无法区分「表外不猜」与「整条材料都不认」——而这条对照要证的恰恰是前者：表外一个字也没折（章三 的归因是 none），表内照折（陳小明 的归因是 traditional）。"
+          }
+        },
+        {
+          "id": "traditional-court-and-account",
+          "kind": "繁体裁定书",
+          "text": "受訴法院：廣東省深圳市南山區人民法院；銀行賬號：12345678901234567890。",
+          "mustMatch": [
+            {
+              "categoryId": "court",
+              "text": "廣東省深圳市南山區人民法院",
+              "variant": "court-name",
+              "fold": "traditional",
+              "verified": true,
+              "context": "confirmed"
+            },
+            {
+              "categoryId": "account",
+              "text": "12345678901234567890",
+              "variant": "account-number",
+              "fold": "none",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "广东省深圳市南山区人民法院",
+              "note": "简体形态不在原文里。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "traditional",
+            "expect": [
+              {
+                "categoryId": "court",
+                "text": "廣東省深圳市南山區人民法院",
+                "variant": "court-name",
+                "fold": "none",
+                "verified": true,
+                "context": "none"
+              }
+            ],
+            "note": "这一条把「折叠决定候选是否存在」与「折叠决定发现的归因」放在同一份材料里对照，两条都写在期望里。(a) 账号必须**整条消失**：账户类以候选前标签为定义性条件，标签「銀行賬號」折不成「银行账号」时候选在被扫描器看到之前就被丢弃——禁用后它不在期望里。(b) 法院**仍在**，但两处字段都变了：归因由 traditional 变成 none，且上下文由 confirmed 降为 none，因为标签「受訴法院」不再被认出。法院是靠结构与省／市成立的，所以字形折不过去也还在；标签只是弱证据，这正是它该有的强弱关系。若把 (b) 写成「必须消失」，就把「标签是弱证据」误当成「标签是定义性条件」了。"
+          },
+          "strictControl": {
+            "text": "受訴法院：廣東省深圳市南山區人民法院；銀行賑號：12345678901234567890。",
+            "expect": [
+              {
+                "categoryId": "court",
+                "text": "廣東省深圳市南山區人民法院",
+                "variant": "court-name",
+                "fold": "traditional",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "把标签里一个字改成表外的字（賑）之后，账号不得命中——标签是定义性条件，折不出标签就没有候选；法院不受影响，故期望只有这一条。空集会把「法院也没报」读成合格，那是另一种失效。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "requirement": "表格",
+      "note": "MarkItDown 与 MinerU 都把表格转成管道行或 HTML 单元格。三条独立的要求：单元格**内部**的号码要认出来（形态类号码不依赖标签，标签类号码在同一单元格里也照样成立）；折叠**不得跨单元格**把两个格子里的数字缝成一个号码；以及单元**格内**照样受「至多一个分隔符」这条边界约束。只要单元格分隔符与多个连续空格都不在容差集合里，前两点就是结构性的，不靠阈值。其中 table-cell-boundary 的 mustMatch 是空集并带 knownMisses——那一条登记的是这条边界线的**代价**，不是诱饵。",
+      "fold": null,
+      "cases": [
+        {
+          "id": "table-markdown-cells",
+          "kind": "Markdown 表格",
+          "text": "| 项目 | 内容 |\n| --- | --- |\n| 联系电话 | 13800138000 |\n| 身份证号 | 110101198503050039 |\n| 姓名 | 张三 |",
+          "mustMatch": [
+            {
+              "categoryId": "phone",
+              "text": "13800138000",
+              "variant": "mobile",
+              "fold": "none",
+              "verified": true,
+              "context": "confirmed"
+            },
+            {
+              "categoryId": "id_card",
+              "text": "110101198503050039",
+              "variant": "id18",
+              "fold": "none",
+              "verified": true,
+              "context": "confirmed"
+            },
+            {
+              "categoryId": "name",
+              "text": "张三",
+              "variant": "name-role",
+              "fold": "none",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "foldProbe": null,
+          "strictControl": null,
+          "note": "管道符是标签窗口的分隔符，所以同一格里写着「联系电话」「身份证号」「姓名」时，标签都能落到号码与姓名上：context 三条都是 confirmed。18 位数字同时是一个形状信用代码候选，但标签「身份证号」对 credit_code 而言是**同形态的他人标签**，在该候选未通过校验位时把它否决掉，故它连落败候选都不算。"
+        },
+        {
+          "id": "table-cell-inner-fold",
+          "kind": "Markdown 表格",
+          "text": "| 项目 | 内容 |\n| --- | --- |\n| 联系方式 | 138 0013 8000 |\n| 身份证号 | 110101198503050039 |",
+          "mustMatch": [
+            {
+              "categoryId": "phone",
+              "text": "138 0013 8000",
+              "variant": "mobile",
+              "fold": "space",
+              "verified": true,
+              "context": "confirmed"
+            },
+            {
+              "categoryId": "id_card",
+              "text": "110101198503050039",
+              "variant": "id18",
+              "fold": "none",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "13800138000",
+              "note": "折叠后的连续形态不在原文里。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "space",
+            "expect": [
+              {
+                "categoryId": "id_card",
+                "text": "110101198503050039",
+                "variant": "id18",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "单元格**内部**的一个空格与表格外的空格同等对待。这里刻意用 11 位手机号而不是长途号码：手机号的规则不容忍内部的空格（长途号码规则自己有一个可选的 `[-\\s]?`，见 space-landline-rule-native），所以禁用空格折叠后它必须消失，这一条折叠确实是必要的。同时必须断言没有折行的身份证号仍然留下——只断言前者，会让「禁用折叠把整份材料都弄没了」也算通过。"
+          },
+          "strictControl": {
+            "text": "| 项目 | 内容 |\n| --- | --- |\n| 联系方式 | 138#0013#8000 |\n| 身份证号 | 110101198503050039 |",
+            "expect": [
+              {
+                "categoryId": "id_card",
+                "text": "110101198503050039",
+                "variant": "id18",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "与正式材料的差别只有分隔字符（空格 → #），# 不在容差集合里，故手机号不得命中；身份证号不受影响，期望里必须留着它。这一条证明单元格内的容差集合与外层是同一个，而不是「表格里的东西一律松一些」。"
+          }
+        },
+        {
+          "id": "table-cell-boundary",
+          "kind": "Markdown 表格",
+          "text": "| 区号 | 号码 |\n| --- | --- |\n| 0755 | 12345678 |\n| 0755        12345678 | 编号 |",
+          "mustMatch": [],
+          "neverMatch": [
+            {
+              "text": "075512345678",
+              "note": "跨单元格与列宽填充都不得把两个格子里的数字缝成一个长途号码——这一条同时否掉「上格的 0755 拼下格的 12345678」与「同一格里被八个空格分开的两段」。"
+            }
+          ],
+          "knownMisses": [
+            {
+              "categoryId": "phone",
+              "text": "0755        12345678",
+              "reason": "multi-separator",
+              "note": "八个空格写在同一格里，律师看着是一个按列对齐的长途号码，但折叠只接受恰好一个分隔字符，故本引擎不报。这是**刻意的取舍**：放宽到任意长的空白，就会把跨栏、跨单元格、跨区域的数字缝成一个号码，而后者的代价（把两个来源的数字并成一条身份信息）高于这里的漏检。取舍写进登记而不是删掉，是为了让这份漏检有据可查，也让哪天做出别的选择时能被马上看见。"
+            }
+          ],
+          "foldProbe": null,
+          "strictControl": {
+            "text": "| 0755 12345678 | 编号 |",
+            "expect": [
+              {
+                "categoryId": "phone",
+                "text": "0755 12345678",
+                "variant": "landline",
+                "fold": "space",
+                "verified": true,
+                "context": "none"
+              }
+            ],
+            "note": "这一条对照与正式材料构成最小对：同两个数字、同一个「编号」标签，只把两段之间的空白从八个空格压成一个空格。压成一个之后它**应当**被报出——连同 `|` 都不再出现在号码里，证明管道符不在容差集合里、而一个空格在。期望里的 context 是 none：号码紧跟在 `| ` 之后，标签窗口被管道符与空格吃掉了，故没有标签确认；这一点照实写下来，免得日后有人把 none 当成缺陷顺手改成 confirmed。"
+          }
+        },
+        {
+          "id": "table-html-cells",
+          "kind": "HTML 表格",
+          "text": "<table><tr><td>身份证号</td><td>110101198503050039</td></tr><tr><td>联系电话</td><td>13800138000</td></tr></table>",
+          "mustMatch": [
+            {
+              "categoryId": "id_card",
+              "text": "110101198503050039",
+              "variant": "id18",
+              "fold": "none",
+              "verified": true,
+              "context": "none"
+            },
+            {
+              "categoryId": "phone",
+              "text": "13800138000",
+              "variant": "mobile",
+              "fold": "none",
+              "verified": true,
+              "context": "none"
+            }
+          ],
+          "neverMatch": [],
+          "expectNested": [
+            {
+              "categoryId": "credit_code",
+              "text": "110101198503050039",
+              "claimedByCategoryId": "id_card"
+            }
+          ],
+          "foldProbe": null,
+          "strictControl": null,
+          "note": "同一批数字换成 HTML 单元格之后，发现本身不变（两条都报出来），但两处上下文由 confirmed 降为 none，且同形状的信用代码候选从「被否决」变成「落败但可核」。原因是标签窗口以 `/` 为分隔符，而 `</td>` 里正好有一个：「身份证号」与数字之间隔着 `</td><td>`，标签因此够不到号码。这是**已知并登记**的行为，不是本族要修的东西——它不影响报告与脱敏结果，只影响落败候选怎么被记下来，所以用 expectNested 把现在的归属钉住，任何变化都会被看见。"
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "requirement": "图片文字",
+      "note": "图片里的文字由 OCR 交进来，本引擎只认文本：区域坐标属于 T04.3 与 T06.5，不进回执。因此这一族要求三件事——区域内的成行号码要认出来（页内换行由换行折叠覆盖）、区域内成行的数字不得与相邻区域的数字被缝成一个号码（空行是区域边界）、以及没有任何像素或区域字段出现在发现里（引擎不假装自己知道坐标）。",
+      "fold": "newline",
+      "cases": [
+        {
+          "id": "image-region-lines",
+          "kind": "OCR 区域",
+          "text": "身份证号 110101\n19850305\n0039\n联系电话 13800138000",
+          "mustMatch": [
+            {
+              "categoryId": "id_card",
+              "text": "110101\n19850305\n0039",
+              "variant": "id18",
+              "fold": "newline",
+              "verified": true,
+              "context": "confirmed"
+            },
+            {
+              "categoryId": "phone",
+              "text": "13800138000",
+              "variant": "mobile",
+              "fold": "none",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [
+            {
+              "text": "110101198503050039",
+              "note": "折叠后的连续形态不在原文里。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "newline",
+            "expect": [
+              {
+                "categoryId": "phone",
+                "text": "13800138000",
+                "variant": "mobile",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "同一区域里折成三行的身份证号必须靠换行折叠合并；同一区域里没有折行的电话则不受影响——禁用后只应少掉前者。"
+          },
+          "strictControl": {
+            "text": "身份证号 110101\n\n19850305\n\n0039\n联系电话 13800138000",
+            "expect": [
+              {
+                "categoryId": "phone",
+                "text": "13800138000",
+                "variant": "mobile",
+                "fold": "none",
+                "verified": true,
+                "context": "confirmed"
+              }
+            ],
+            "note": "把两个区域之间的空行还原回去后，三行数字不得再被缝成一个号码。期望里必须留着电话，因为它在对照文本里与原样相同、本来就该被报出——把期望写成空集，等于要求「把区域边界修好后整份材料都不识别了」，那是把 bug 当标准。"
+          }
+        },
+        {
+          "id": "image-region-boundary",
+          "kind": "OCR 区域",
+          "text": "编号 1101011985\n\n编号 03050039",
+          "mustMatch": [],
+          "neverMatch": [
+            {
+              "text": "1101011985",
+              "note": "「编号」是记录标识，不是个人标识：这一行本身不得被报成任何个人号码。"
+            },
+            {
+              "text": "03050039",
+              "note": "同上。"
+            },
+            {
+              "text": "110101198503050039",
+              "note": "跨区域的拼接形态：两个区域之间的空行必须阻止折叠把它们缝成一个身份证号。"
+            }
+          ],
+          "foldProbe": {
+            "disable": "newline",
+            "expect": [],
+            "note": "即使禁用换行折叠，跨空行的两段也不得合成一个号码——它们之间本来就不是一个分隔单位。禁用前后都是空集，正是「这条边界不靠折叠阈值、而是靠结构」的证法。"
+          },
+          "strictControl": null
+        }
+      ]
+    },
+    {
+      "id": "nested",
+      "requirement": "嵌套实体",
+      "note": "一个地址可能整段落在法院名称里，一个省市也可能整段落在企业名称里：同一个码位只能有一个归属，落败的候选必须逐条可核，不能只留一个计数。回执因此把**被包含**的候选与只是首尾重叠的候选分开记：被包含的记 claimedByCategoryId（谁覆盖了它），并在契约层要求它确实落在某条已报发现之内、且被包含数加重叠数等于落败总数。脱敏之后必须一条残留都没有——外层代称覆盖内层，是这一族真正要证明的事。",
+      "fold": null,
+      "cases": [
+        {
+          "id": "nested-court-contains-address",
+          "kind": "裁判文书",
+          "text": "受诉法院：广东省深圳市南山区人民法院审理。",
+          "mustMatch": [
+            {
+              "categoryId": "court",
+              "text": "广东省深圳市南山区人民法院",
+              "variant": "court-name",
+              "fold": "none",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "expectNested": [
+            {
+              "categoryId": "address",
+              "text": "广东省深圳市南山区",
+              "claimedByCategoryId": "court"
+            }
+          ],
+          "foldProbe": null,
+          "strictControl": null
+        },
+        {
+          "id": "nested-org-contains-address",
+          "kind": "工商登记信息",
+          "text": "用人单位：广东省深圳市南山科技有限公司。",
+          "mustMatch": [
+            {
+              "categoryId": "organization",
+              "text": "广东省深圳市南山科技有限公司",
+              "variant": "org-legal-form",
+              "fold": "none",
+              "verified": true,
+              "context": "confirmed"
+            }
+          ],
+          "neverMatch": [],
+          "expectNested": [
+            {
+              "categoryId": "address",
+              "text": "广东省深圳市",
+              "claimedByCategoryId": "organization"
+            }
+          ],
+          "foldProbe": null,
+          "strictControl": null
+        }
+      ]
+    }
+  ]
+}

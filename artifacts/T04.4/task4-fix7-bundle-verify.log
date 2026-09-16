@@ -1,0 +1,20 @@
+== 离线依赖覆盖包重建后核验 ==
+包体            : releases/markitdown/markitdown-0.1.7-cp312-win_amd64-offline.zip
+包体字节        : 71208540
+包体 SHA-256    : 8ddb47f0413ab436f3e7013626ddf3af1da4dae9073ba95f1971c8724a5e210c
+成员数          : 130 (.whl 35)
+成员与磁盘一致  : 130 / 130
+缺失成员        : 0 []
+哈希不符成员    : 0 []
+包体自洽        : True
+成员已排序      : True
+成员无重复      : True
+结论            : PASS
+verify exit=0
+
+$ python-core/tests/test_markitdown_bundle.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.315s
+
+OK

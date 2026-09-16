@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "resolutionVersion": "sensitive-resolution-v1",
+  "normalizationVersion": "resolution-normalization-v1",
+  "ruleSetVersion": "sensitive-rules-v4",
+  "identityCategoryIds": [
+    "id_card",
+    "credit_code",
+    "bank_card",
+    "plate",
+    "phone",
+    "email",
+    "organization",
+    "court",
+    "case_number",
+    "address",
+    "account"
+  ],
+  "ambiguousCategoryIds": [
+    "name"
+  ],
+  "anchorCategoryIds": [
+    "id_card"
+  ],
+  "bases": [
+    "anchor",
+    "decision",
+    "identity",
+    "surface"
+  ],
+  "outcomes": [
+    "conflict",
+    "identity",
+    "single",
+    "split"
+  ],
+  "conflictKinds": [
+    "ambiguous-name"
+  ],
+  "decisionKinds": [
+    "partition"
+  ],
+  "anchorMaxGap": 40,
+  "segmentBreaks": [
+    "。",
+    "！",
+    "？",
+    "；",
+    "\n",
+    "\r"
+  ],
+  "codes": [
+    "SENSITIVE_RESOLUTION_INPUT_INVALID",
+    "SENSITIVE_RESOLUTION_LIMIT_EXCEEDED",
+    "SENSITIVE_RESOLUTION_DECISION_INVALID",
+    "SENSITIVE_RESOLUTION_DECISION_UNKNOWN",
+    "SENSITIVE_RESOLUTION_DECISION_CONFLICT",
+    "SENSITIVE_RESOLUTION_INCOMPLETE"
+  ]
+}

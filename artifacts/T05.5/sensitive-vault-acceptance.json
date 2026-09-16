@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "task": "T05.5",
+  "generatedAt": "2026-09-15T13:04:52.909Z",
+  "vaultVersion": "sensitive-vault-v1",
+  "kdfVersion": "vault-kdf-v1",
+  "cipherVersion": "vault-cipher-v1",
+  "ruleSetVersion": null,
+  "policyVersion": null,
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "unitSuites": 8,
+    "unitTestCount": 250,
+    "cipher": "AES-256-GCM (standard library, cross-checked against OpenSSL)",
+    "kdf": "HKDF-SHA256",
+    "opensslVectorCount": 36,
+    "opensslHkdfVectorCount": 5,
+    "liveMatrixCount": 18,
+    "liveHkdfCount": 4,
+    "guardPathCount": 12,
+    "associatedDataParts": 3,
+    "publishRefusalCount": 4,
+    "targetRefusalCount": 6,
+    "caseCount": 2,
+    "recordCount": 3,
+    "valueCount": 4,
+    "envelopeBytes": 348,
+    "keyMaterialLeakCount": 0,
+    "logLeakCount": 0,
+    "publishFileCount": 0,
+    "logRecords": 6,
+    "logDropped": 4,
+    "logWritten": 2,
+    "controlDetected": true,
+    "unguardedLeakKinds": 2
+  },
+  "receipts": [
+    {
+      "caseId": "7f3a1c92-0001-4a2b-9c31-6d0e5b7a8f10",
+      "cipherVersion": "vault-cipher-v1",
+      "ciphertextBytes": 348,
+      "envelopeSha256": "eeb73fabde4db5fe58a0d4ee4e75e42e772f54c096ff37cc558899f6e033a5a5",
+      "kdfVersion": "vault-kdf-v1",
+      "kind": "mapping",
+      "nonceBytes": 12,
+      "nonceSha256": "5ad038fdebb636c9e97242787314fea13d5eb1c37dbb4f185960115c80f02f5d",
+      "plaintextBytes": 348,
+      "recordCount": 3,
+      "saltBytes": 16,
+      "saltSha256": "9bf73066e5c20e7b4775fd78534cce9c4d14ed825706595b89ed806ccb7136c7",
+      "schemaVersion": 1,
+      "tagBytes": 16,
+      "valueCount": 4,
+      "vaultVersion": "sensitive-vault-v1"
+    },
+    {
+      "caseId": "1b2c3d4e-0002-4f5a-8b6c-7d8e9f0a1b2c",
+      "cipherVersion": "vault-cipher-v1",
+      "ciphertextBytes": 348,
+      "envelopeSha256": "0a9bba9470011f4d324f172367c15eb4c47d54bee0fdd1c300cc85c76e36b83c",
+      "kdfVersion": "vault-kdf-v1",
+      "kind": "mapping",
+      "nonceBytes": 12,
+      "nonceSha256": "5ad038fdebb636c9e97242787314fea13d5eb1c37dbb4f185960115c80f02f5d",
+      "plaintextBytes": 348,
+      "recordCount": 3,
+      "saltBytes": 16,
+      "saltSha256": "9bf73066e5c20e7b4775fd78534cce9c4d14ed825706595b89ed806ccb7136c7",
+      "schemaVersion": 1,
+      "tagBytes": 16,
+      "valueCount": 4,
+      "vaultVersion": "sensitive-vault-v1"
+    }
+  ],
+  "leakScan": {
+    "policy": "主密钥、派生密钥与还原值：全树必须为零；盐、随机数与密文：只允许出现在内部区映射分节；扫描同时按整串与 32 字符十六进制切片比对",
+    "sliceChars": 32,
+    "mappingSection": "03_实体与映射",
+    "publishRootName": "02_Agent脱敏材料",
+    "guarded": {
+      "files": 2,
+      "neverAnywhere": 0,
+      "envelopeOutsideMapping": 0,
+      "envelopeInsideMapping": 3,
+      "logDropped": 4,
+      "logWritten": 2
+    },
+    "control": {
+      "filterOff": true,
+      "files": 2,
+      "neverAnywhere": [
+        "master",
+        "value"
+      ],
+      "envelopeOutsideMapping": 3,
+      "logDropped": 0
+    }
+  },
+  "receiptsSatisfySchema": true,
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/__init__.py": "8f3599a7789ac63d51d092907dd42aa4614382ed2f3374287c59c02926cb9165",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+    "tools/sensitive/sensitive_harness.py": "12157be9afa65eb931d40402811c9f43c53cd2d450b2e85493416104d05f0d09",
+    "tools/sensitive/generate-vault-vectors.mjs": "ee8612542c71e4ec51a58ada378c7ff2ff404b9ac01e669d5024cfdd2aced8be",
+    "python-core/tests/test_sensitive_vault.py": "b60ff1e86395f293675feb06ff0d00dcb587025fa8c874c650c381a4d34c057f"
+  },
+  "vectorSha256": {
+    "python-core/tests/fixtures/vault-crypto-vectors-v1.json": "8913e38671e541f0bf6e857487448fd3a973188506d336ad7a56d9f229e6dc16"
+  },
+  "checks": [
+    {
+      "id": "unit-test_sensitive_categories",
+      "ok": true,
+      "detail": "test_sensitive_categories.py 通过（6 条）"
+    },
+    {
+      "id": "unit-test_sensitive_checks",
+      "ok": true,
+      "detail": "test_sensitive_checks.py 通过（11 条）"
+    },
+    {
+      "id": "unit-test_sensitive_context",
+      "ok": true,
+      "detail": "test_sensitive_context.py 通过（15 条）"
+    },
+    {
+      "id": "unit-test_sensitive_entities",
+      "ok": true,
+      "detail": "test_sensitive_entities.py 通过（26 条）"
+    },
+    {
+      "id": "unit-test_sensitive_resolution",
+      "ok": true,
+      "detail": "test_sensitive_resolution.py 通过（55 条）"
+    },
+    {
+      "id": "unit-test_sensitive_rules",
+      "ok": true,
+      "detail": "test_sensitive_rules.py 通过（9 条）"
+    },
+    {
+      "id": "unit-test_sensitive_scan",
+      "ok": true,
+      "detail": "test_sensitive_scan.py 通过（15 条）"
+    },
+    {
+      "id": "unit-test_sensitive_vault",
+      "ok": true,
+      "detail": "test_sensitive_vault.py 通过（113 条）"
+    },
+    {
+      "id": "the-vault-contract-agrees-across-three-languages",
+      "ok": true,
+      "detail": "Python 引擎、contracts/sensitive/mapping-vault-v1.json 与 TypeScript 副本三方一致（含 9 类拒绝码、1 种记录种类、16/12/16 字节盐/随机数/标签）"
+    },
+    {
+      "id": "the-pinned-contract-is-valid-under-its-own-schema",
+      "ok": true,
+      "detail": "入库契约通过其自身 schema 的校验"
+    },
+    {
+      "id": "a-broken-pin-is-rejected-rather-than-compared",
+      "ok": true,
+      "detail": "8/8 处被篡改的契约被 schema 拒绝（盐长度、算法、分节名、发布区名、关联数据组成、拒绝码、类别、密钥长度）"
+    },
+    {
+      "id": "the-refusal-vocabulary-is-complete-and-typed",
+      "ok": true,
+      "detail": "9 类拒绝码在 Python 与 TypeScript 两侧同名同数"
+    },
+    {
+      "id": "the-frozen-vectors-are-what-openssl-produces-now",
+      "ok": true,
+      "detail": "vault crypto vectors verified: 36 GCM + 1 block + 5 HKDF, produced by node:crypto (OpenSSL)"
+    },
+    {
+      "id": "the-standard-library-cipher-matches-openssl",
+      "ok": true,
+      "detail": "36/36 组 AES-256-GCM 密文与标签、36/36 组解密、5/5 组 HKDF 与 OpenSSL 逐字节一致（向量由 node:crypto (OpenSSL) 生成）"
+    },
+    {
+      "id": "a-matrix-built-here-and-now-also-matches-openssl",
+      "ok": true,
+      "detail": "本次现算的 18 组密文与 4 组 HKDF 全部与 OpenSSL 一致"
+    },
+    {
+      "id": "the-comparison-can-fail",
+      "ok": true,
+      "detail": "把一条向量的明文首字节改掉后，比对确实转为不一致（比对不是空转）"
+    },
+    {
+      "id": "a-flipped-bit-is-refused-by-name",
+      "ok": true,
+      "detail": "6 组被改动一字节的密文全部以 SENSITIVE_VAULT_AUTH_FAILED 拒绝，且不返回明文"
+    },
+    {
+      "id": "the-publish-guard-agrees-with-its-typescript-twin",
+      "ok": true,
+      "detail": "12 条路径在 Python 与 TypeScript 两侧判定一致（含发布区、错误分节、目录穿越与两种分隔符）"
+    },
+    {
+      "id": "both-guard-outcomes-are-reachable",
+      "ok": true,
+      "detail": "发布区拒绝 4 条、其他非法目标 6 条、合法目标 2 条"
+    },
+    {
+      "id": "a-path-wrong-in-both-ways-reports-the-leaking-one",
+      "ok": true,
+      "detail": "既在发布区又不在映射分节的路径，两侧都先报发布区——先报的是会泄漏的那一个"
+    },
+    {
+      "id": "a-sealed-mapping-opens-back-whole",
+      "ok": true,
+      "detail": "3 条记录、4 个原值封存后可完整开封"
+    },
+    {
+      "id": "each-case-draws-its-own-random-salt",
+      "ok": true,
+      "detail": "3 个案件的盐摘要互不相同且各为 16 字节：同一主密钥、同一密文长度下密文也互不相同（未注入盐，走生产路径）"
+    },
+    {
+      "id": "a-drawn-salt-travels-with-its-envelope",
+      "ok": true,
+      "detail": "随机盐写在信封里，因此重新打开不需要另存盐；而把案件一的信封拿到案件四下打开会被拒绝"
+    },
+    {
+      "id": "one-salt-and-one-master-still-give-two-cases-two-keys",
+      "ok": true,
+      "detail": "同一主密钥、同一盐下，案件一与案件二派生出的密钥摘要不同，而同一案件两次派生相同：案件编号确实进了派生，不是「换个案件就换一串字节」"
+    },
+    {
+      "id": "two-seals-of-one-mapping-differ",
+      "ok": true,
+      "detail": "同一案件的两次封存使用不同随机数，密文不同"
+    },
+    {
+      "id": "a-reused-nonce-is-refused",
+      "ok": true,
+      "detail": "同一密钥下第二次使用同一随机数被拒绝且不产生第二个信封：GCM 下重复随机数即失去保密性"
+    },
+    {
+      "id": "re-reading-an-envelope-is-not-a-reuse",
+      "ok": true,
+      "detail": "开封不是消费随机数：同一信封可以被反复读出，只有再次封存才算重用"
+    },
+    {
+      "id": "an-envelope-transplanted-into-another-case-is-refused",
+      "ok": true,
+      "detail": "把案件一的信封放到案件二下开封，按案件不符拒绝，不返回任何记录"
+    },
+    {
+      "id": "an-envelope-relabelled-as-another-case-is-still-refused",
+      "ok": true,
+      "detail": "把信封里的案件编号改成案件二后，声明层已经一致而拒绝依旧：改一个字段绕不过 AEAD。这里先拦下它的是案件二那把密钥，关联数据自身的作用由下一条单独取证"
+    },
+    {
+      "id": "the-associated-data-is-what-the-contract-declares",
+      "ok": true,
+      "detail": "按契约声明的 3 个字段与声明的分隔符（U+001F）拼出的关联数据，与引擎实际绑定的逐字节一致，且两个案件不同：声明里写了案件编号，引擎就真的绑上了它"
+    },
+    {
+      "id": "a-wrong-master-does-not-open",
+      "ok": true,
+      "detail": "换一个主密钥开封：校验失败，不返回明文"
+    },
+    {
+      "id": "a-missing-master-fails-closed",
+      "ok": true,
+      "detail": "主密钥缺失或过短时拒绝封存，不降级为明文落盘"
+    },
+    {
+      "id": "the-envelope-carries-no-plaintext-value-in-any-common-form",
+      "ok": true,
+      "detail": "信封里没有姓名、身份证号或电话号的原文、十六进制（大小写）或 base64url 形态；且密文 348 字节恰等于明文 348 字节（流式密码的长度特征，膨胀式编码做不到）"
+    },
+    {
+      "id": "the-mapping-really-reached-the-mapping-section",
+      "ok": true,
+      "detail": "映射写入内部区「03_实体与映射」一次（3 项信封材料在该文件中），因此下面的「零泄漏」不是因为什么都没写"
+    },
+    {
+      "id": "no-plain-value-no-master-and-no-key-anywhere-on-disk",
+      "ok": true,
+      "detail": "全树扫描：主密钥、派生密钥与还原后的原值在任何文件里都不出现（含日志与映射文件本身）"
+    },
+    {
+      "id": "the-log-holds-no-key-material",
+      "ok": true,
+      "detail": "日志文件中没有盐、随机数或密文（含截断形态）"
+    },
+    {
+      "id": "the-publish-area-is-refused-and-stays-empty",
+      "ok": true,
+      "detail": "向发布区写入收到 SENSITIVE_VAULT_PUBLISH_FORBIDDEN，且发布目录里没有留下任何文件（目录名 02_Agent脱敏材料）"
+    },
+    {
+      "id": "a-wrong-internal-section-is-refused-too",
+      "ok": true,
+      "detail": "写入「01_原始材料」等非映射分节同样被拒（不是发布泄漏，但也不是这个产物该在的地方）"
+    },
+    {
+      "id": "the-filter-dropped-the-records-that-carried-secrets",
+      "ok": true,
+      "detail": "日志共发出 6 条记录，其中携带密钥材料或原值的 4 条被整条丢弃，只有 2 条无害记录落盘：过滤器不是空转"
+    },
+    {
+      "id": "the-scan-can-actually-find-a-secret",
+      "ok": true,
+      "detail": "在同一棵临时目录里植入一份密钥后扫描确实报出泄漏，证明上面的「零泄漏」不是扫描器失灵"
+    },
+    {
+      "id": "without-the-guard-the-same-run-does-leak",
+      "ok": true,
+      "detail": "关掉过滤器后同一段代码立刻在日志里留下 master、value：差异来自过滤器本身，而不是两次运行内容不同"
+    },
+    {
+      "id": "the-artifact-records-no-secret-and-no-absolute-path",
+      "ok": true,
+      "detail": "产物只含计数、摘要与校验和：没有主密钥、派生密钥、盐、随机数、密文或还原值，也没有绝对路径"
+    },
+    {
+      "id": "the-handover-to-later-boards-is-named",
+      "ok": true,
+      "detail": "移交账目点名了 T05.6、P06、T07.3 与 artifacts/T05.4/，不留隐含工作"
+    },
+    {
+      "id": "a-receipt-cannot-carry-a-secret-by-construction",
+      "ok": true,
+      "detail": "回执通过其自身 schema；给它加一个 salt 字段即被拒绝——泄漏形态在类型层面不可表达"
+    }
+  ],
+  "knownLimitations": [
+    "本产物是 T05.5 的交付证据：封存版本 sensitive-vault-v1、派生版本 vault-kdf-v1、密码版本 vault-cipher-v1。引擎整体验收仍是 artifacts/T05.1/，实体识别是 artifacts/T05.3/，跨文件解析是 artifacts/T05.4/。",
+    "密码与派生用标准库实现，因为离线规则不允许引入加密依赖；正确性不靠本仓库自己的测试，而靠对拍 OpenSSL（Node 的绑定）。固定运行时为 CPython 3.12.10，AES-256-GCM 由本模块的 GF(2^8) 与 GHASH 实现，未经第三方审计，因此 productionReady=false。",
+    "主密钥的持有与下发属宿主职责：本层只接受 32 字节以上的主密钥，缺失或过短即具名拒绝，不降级、不明文落盘。密钥轮换意味着重新封存映射，属密钥生命周期任务，不在本轮。",
+    "代称只在同一次解析内稳定（决定会改变部分发现所落的实体），跨次稳定的映射持久化即本轮的加密信封；信封只保证内容机密与完整，不保证可否认性。",
+    "发布目录只扫描了本轮流程写下的文件：更早遗留的文件、操作系统临时文件与磁盘层面的残留不在扫描范围；发布器自身的允许列表重建属 T07.3。",
+    "日志守卫按「整条丢弃」而非打码，并会把任何 16 字符以上的已登记秘密切片视为泄漏；代价是可能丢弃无害记录，这是刻意选择的安全方向。跨进程日志汇聚与第三方库日志属 P06/P08。",
+    "本轮未接入 IPC 与渲染进程：律师通过界面查看映射状态、触发重新封存与密钥更换属 P06；跨空格、换行、OCR 混淆与繁简体的红队语料属 T05.6，本轮不宣称对这些形态的映射稳定性。",
+    "真实案件的映射规模、真实磁盘与杀毒软件对密文文件的影响未测量；本产物中的一切数值都来自合成材料。"
+  ],
+  "status": "passed"
+}

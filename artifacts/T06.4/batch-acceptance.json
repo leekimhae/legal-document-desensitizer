@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "task": "T06.4",
+  "generatedAt": "2026-09-12T12:02:12.374Z",
+  "batchVersion": "sensitive-batch-v1",
+  "decisionsVersion": "sensitive-decisions-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "reviewVersion": "sensitive-review-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "id": "the-engine-unit-suite-passes",
+      "ok": true,
+      "detail": "OK\r "
+    },
+    {
+      "id": "the-preview-changes-nothing",
+      "ok": true,
+      "detail": "planning wrote no record to either journal"
+    },
+    {
+      "id": "the-same-request-plans-the-same-scope-twice",
+      "ok": true,
+      "detail": "scope 8a7b42cae5d5… planned twice"
+    },
+    {
+      "id": "the-scope-names-every-occurrence-it-will-change",
+      "ok": true,
+      "detail": "7 affected occurrences, each named once, in list order"
+    },
+    {
+      "id": "selected-and-affected-are-not-the-same-number",
+      "ok": true,
+      "detail": "10 selected, 7 changed, 3 already carried the token"
+    },
+    {
+      "id": "a-confirmation-whose-scope-moved-is-refused",
+      "ok": true,
+      "detail": "the digest from the empty case is refused, code SENSITIVE_BATCH_SCOPE_STALE"
+    },
+    {
+      "id": "a-batch-that-changes-nothing-is-refused",
+      "ok": true,
+      "detail": "the third act re-planned: 2 matched, 0 changed, refused by SENSITIVE_BATCH_NO_EFFECT"
+    },
+    {
+      "id": "a-replace-cannot-merge-two-entities",
+      "ok": true,
+      "detail": "the same values asked for as a replace: SENSITIVE_BATCH_CONFLICT"
+    },
+    {
+      "id": "a-merge-of-one-entity-with-itself-is-not-a-merge",
+      "ok": true,
+      "detail": "a merge naming one entity is refused by SENSITIVE_BATCH_MERGE_INCOMPLETE"
+    },
+    {
+      "id": "a-merge-may-only-select-by-entity",
+      "ok": true,
+      "detail": "a merge asked for by category is refused by SENSITIVE_BATCH_MERGE_INCOMPLETE"
+    },
+    {
+      "id": "a-merge-cannot-accept-the-engines-suggestions",
+      "ok": true,
+      "detail": "a merge accepting each side's suggestion is refused by SENSITIVE_BATCH_MERGE_INCOMPLETE"
+    },
+    {
+      "id": "a-merge-is-what-makes-one-token-legal-for-two-entities",
+      "ok": true,
+      "detail": "the same two records: refused without the merge map (SENSITIVE_DECISION_TOKEN_CONFLICT), accepted with it"
+    },
+    {
+      "id": "the-merge-leaves-every-row-of-both-entities-with-one-token",
+      "ok": true,
+      "detail": "2 occurrences of two entities carry ['【姓名1】']"
+    },
+    {
+      "id": "the-draft-shows-one-token-where-two-entities-used-to-be",
+      "ok": true,
+      "detail": "both documents carry the merged token and neither the old one"
+    },
+    {
+      "id": "the-case-reaches-ready-through-the-batch-path",
+      "ok": true,
+      "detail": "every occurrence settled by a batch: state ready"
+    },
+    {
+      "id": "the-ledger-verifies-from-its-bytes-alone",
+      "ok": true,
+      "detail": "decode(encode(l)) is l, and re-encoding is byte-identical"
+    },
+    {
+      "id": "encoding-is-a-fixpoint",
+      "ok": true,
+      "detail": "reading the ledger and writing it again yields the same 2933 bytes"
+    },
+    {
+      "id": "a-trail-that-lost-a-record-is-refused-by-the-ledger",
+      "ok": true,
+      "detail": "the last batch named a record the trail no longer holds: SENSITIVE_BATCH_JOURNAL_TAMPERED"
+    },
+    {
+      "id": "a-ledger-refuses-a-trail-whose-last-record-was-rewritten",
+      "ok": true,
+      "detail": "same length, rewritten tail: the batch digest no longer matches, SENSITIVE_BATCH_JOURNAL_TAMPERED"
+    },
+    {
+      "id": "a-rewritten-ledger-is-refused-by-name",
+      "ok": true,
+      "detail": "{\"edited\": \"SENSITIVE_BATCH_JOURNAL_TAMPERED\", \"dropped\": \"SENSITIVE_BATCH_JOURNAL_TAMPERED\", \"reordered\": \"SENSITIVE_BATCH_JOURNAL_TAMPERED\", \"truncated\": \"SENSITIVE_BATCH_JOURNAL_TAMPERED\", \"renamed\": \"SENSITIVE_BATCH_JOURNAL_TAMPERED\", \"extra-field\": \"SENSITIVE_BATCH_JOURNAL_TAMPERED\"}"
+    },
+    {
+      "id": "the-ledger-names-the-records-it-produced",
+      "ok": true,
+      "detail": "5 batches re-expanded from their own axis and values"
+    },
+    {
+      "id": "the-ledger-carries-no-value-it-changed",
+      "ok": true,
+      "detail": "5 reported values, 0 leaked, salt absent"
+    },
+    {
+      "id": "the-record-shape-cannot-hold-a-recovered-value",
+      "ok": true,
+      "detail": "every batch record carries exactly its own keys, and none of the three the internal side adds"
+    },
+    {
+      "id": "a-restart-reproduces-the-same-state",
+      "ok": true,
+      "detail": "the merges, the groups and the counts survive the round trip"
+    },
+    {
+      "id": "the-state-of-a-row-is-the-fold-of-its-records",
+      "ok": true,
+      "detail": "an independent fold agrees on all 7 rows"
+    },
+    {
+      "id": "a-merge-that-would-cycle-is-refused",
+      "ok": true,
+      "detail": "a cyclic merge is not a statement about anyone: SENSITIVE_DECISION_INPUT_INVALID"
+    },
+    {
+      "id": "every-refusal-code-is-producible",
+      "ok": true,
+      "detail": "reached 12 of 12: SENSITIVE_BATCH_AXIS_INVALID,SENSITIVE_BATCH_CONFLICT,SENSITIVE_BATCH_INPUT_INVALID,SENSITIVE_BATCH_JOURNAL_TAMPERED,SENSITIVE_BATCH_KIND_INVALID,SENSITIVE_BATCH_MERGE_INCOMPLETE,SENSITIVE_BATCH_NO_EFFECT,SENSITIVE_BATCH_SCOPE_STALE,SENSITIVE_BATCH_SELECTION_EMPTY,SENSITIVE_BATCH_TARGET_UNKNOWN,SENSITIVE_BATCH_TOKEN_INVALID,SENSITIVE_BATCH_UNPLACED_SELECTED"
+    },
+    {
+      "id": "the-measurement-is-not-vacuous",
+      "ok": true,
+      "detail": "one merge and four replaces; both methods; 7 records for 5 acts"
+    },
+    {
+      "id": "the-contract-is-derivable-from-the-module",
+      "ok": true,
+      "detail": "the checked-in pin and the engine agree on all 24 keys"
+    },
+    {
+      "id": "the-sweep-ran-every-check",
+      "ok": true,
+      "detail": "28 checks"
+    },
+    {
+      "id": "both-languages-write-the-same-ledger-byte-for-byte",
+      "ok": true,
+      "detail": "2933 bytes from the engine, 2933 from the main process"
+    },
+    {
+      "id": "both-languages-write-the-same-trail-byte-for-byte",
+      "ok": true,
+      "detail": "2689 bytes of decisions from the engine, 2689 from the main process"
+    },
+    {
+      "id": "the-main-process-can-read-back-what-the-engine-wrote",
+      "ok": true,
+      "detail": "5 batches and 7 decisions both ways"
+    },
+    {
+      "id": "both-languages-refuse-the-same-inputs-by-the-same-name",
+      "ok": true,
+      "detail": "[\"SENSITIVE_BATCH_KIND_INVALID\",\"SENSITIVE_BATCH_TOKEN_INVALID\",\"SENSITIVE_BATCH_SELECTION_EMPTY\",\"SENSITIVE_BATCH_TARGET_UNKNOWN\",\"SENSITIVE_BATCH_MERGE_INCOMPLETE\"]"
+    },
+    {
+      "id": "the-two-languages-answer-the-same-bad-inputs-the-same-way",
+      "ok": true,
+      "detail": "the engine asked its own five inputs: [\"SENSITIVE_BATCH_KIND_INVALID\",\"SENSITIVE_BATCH_TOKEN_INVALID\",\"SENSITIVE_BATCH_SELECTION_EMPTY\",\"SENSITIVE_BATCH_TARGET_UNKNOWN\",\"SENSITIVE_BATCH_MERGE_INCOMPLETE\"], the main process: [\"SENSITIVE_BATCH_KIND_INVALID\",\"SENSITIVE_BATCH_TOKEN_INVALID\",\"SENSITIVE_BATCH_SELECTION_EMPTY\",\"SENSITIVE_BATCH_TARGET_UNKNOWN\",\"SENSITIVE_BATCH_MERGE_INCOMPLETE\"]"
+    },
+    {
+      "id": "the-three-copies-of-the-contract-agree",
+      "ok": true,
+      "detail": "engine, TypeScript and contracts/review/batch-v1.json over 24 keys"
+    },
+    {
+      "id": "the-pin-is-the-current-version",
+      "ok": true,
+      "detail": "sensitive-batch-v1"
+    },
+    {
+      "id": "the-ledger-survives-a-restart-byte-for-byte",
+      "ok": true,
+      "detail": "2933 bytes of ledger and 2689 of decisions read back"
+    },
+    {
+      "id": "the-merges-survive-the-restart-and-still-bind-the-decisions",
+      "ok": true,
+      "detail": "re-read from disk: 1 merged group, 5 batches"
+    },
+    {
+      "id": "a-tampered-ledger-file-is-refused-by-name",
+      "ok": true,
+      "detail": "reading it reported SENSITIVE_BATCH_JOURNAL_TAMPERED"
+    },
+    {
+      "id": "restoring-the-file-restores-the-ledger",
+      "ok": true,
+      "detail": "the file reads back as it did before the tamper"
+    },
+    {
+      "id": "an-edited-record-with-a-repaired-chain-passes-the-renderer-and-that-is-the-boundary",
+      "ok": true,
+      "detail": "the renderer can prove the ledger was not rewritten, not that a record means what it says"
+    },
+    {
+      "id": "the-binding-to-the-decisions-catches-a-trail-that-lost-one",
+      "ok": true,
+      "detail": "a trail missing its last record is refused by name: SENSITIVE_BATCH_JOURNAL_TAMPERED"
+    },
+    {
+      "id": "six-mutations-were-declared-before-any-of-them-was-applied",
+      "ok": true,
+      "detail": "7 mutations, 6 of them with a declared failing set"
+    },
+    {
+      "id": "every-mutation-was-caught-by-the-check-that-named-it",
+      "ok": true,
+      "detail": "[\"the-unchanged-rows-are-counted-as-changed:caught-as-declared\",\"the-conflict-check-is-dropped:caught-as-declared\",\"a-batch-does-not-check-the-scope-it-was-shown:caught-as-declared\",\"a-batch-that-changes-nothing-is-recorded:caught-as-declared\",\"the-ledger-stops-checking-the-decisions-it-names:caught-as-declared\",\"a-merge-needs-two-named-entities:caught-as-declared\",\"a-comment-is-rewritten-and-noth"
+    },
+    {
+      "id": "the-control-mutation-left-the-sweep-green",
+      "ok": true,
+      "detail": "one mutation changes a comment and nothing else"
+    },
+    {
+      "id": "every-mutation-restored-its-file-byte-for-byte",
+      "ok": true,
+      "detail": "the engine is back exactly as it was"
+    },
+    {
+      "id": "every-mutation-declares-why-it-exists",
+      "ok": true,
+      "detail": "7 intentions recorded"
+    },
+    {
+      "id": "the-sweep-is-green-once-the-engine-is-restored",
+      "ok": true,
+      "detail": "no red artefact is left behind for the next reader"
+    },
+    {
+      "id": "the-limits-are-stated-rather-than-implied",
+      "ok": true,
+      "detail": "10 known limitations recorded"
+    },
+    {
+      "id": "the-artefact-carries-no-document-text",
+      "ok": true,
+      "detail": "counts, digests and ids only"
+    },
+    {
+      "id": "the-artefact-leaks-neither-a-path-nor-a-value",
+      "ok": true,
+      "detail": "相对路径、计数与指纹"
+    }
+  ],
+  "measurements": {
+    "rowCount": 7,
+    "documentCount": 3,
+    "batchCount": 5,
+    "decisionRecordCount": 7,
+    "affectedTotal": 7,
+    "unchangedTotal": 3,
+    "selectedTotal": 10,
+    "ledgerBytes": 2933,
+    "trailBytes": 2689,
+    "undecidedAfter": 0,
+    "engine": {
+      "rowCount": 7,
+      "documentCount": 3,
+      "batchCount": 5,
+      "decisionRecordCount": 7,
+      "affectedTotal": 7,
+      "unchangedTotal": 3,
+      "selectedTotal": 10,
+      "batchesByKind": {
+        "merge": 1,
+        "replace": 4
+      },
+      "methodsUsed": [
+        "confirm",
+        "token"
+      ],
+      "mergedGroups": [
+        {
+          "into": "name-1",
+          "from": [
+            "name-1",
+            "name-2"
+          ]
+        }
+      ],
+      "ledgerBytes": 2933,
+      "trailBytes": 2689,
+      "substitutedCount": 7,
+      "undecidedAfter": 0
+    },
+    "refusalInputs": [
+      "an act outside the vocabulary",
+      "a replacement that is not a token",
+      "a level no occurrence is at",
+      "an entity this case does not have",
+      "a merge of one entity with itself"
+    ],
+    "refusalAnswers": {
+      "engine": [
+        "SENSITIVE_BATCH_KIND_INVALID",
+        "SENSITIVE_BATCH_TOKEN_INVALID",
+        "SENSITIVE_BATCH_SELECTION_EMPTY",
+        "SENSITIVE_BATCH_TARGET_UNKNOWN",
+        "SENSITIVE_BATCH_MERGE_INCOMPLETE"
+      ],
+      "mainProcess": [
+        "SENSITIVE_BATCH_KIND_INVALID",
+        "SENSITIVE_BATCH_TOKEN_INVALID",
+        "SENSITIVE_BATCH_SELECTION_EMPTY",
+        "SENSITIVE_BATCH_TARGET_UNKNOWN",
+        "SENSITIVE_BATCH_MERGE_INCOMPLETE"
+      ]
+    }
+  },
+  "mutations": [
+    {
+      "id": "the-unchanged-rows-are-counted-as-changed",
+      "intent": "匹配与改动必须分开：已经带着这个代称的行是被选中的，不是被改动的",
+      "file": "python-core/desensitizer_core/sensitive/batch.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-scope-names-every-occurrence-it-will-change",
+        "selected-and-affected-are-not-the-same-number",
+        "a-confirmation-whose-scope-moved-is-refused",
+        "a-batch-that-changes-nothing-is-refused",
+        "the-merge-leaves-every-row-of-both-entities-with-one-token",
+        "every-refusal-code-is-producible",
+        "the-measurement-is-not-vacuous"
+      ],
+      "caughtBy": [
+        "the-scope-names-every-occurrence-it-will-change",
+        "selected-and-affected-are-not-the-same-number",
+        "a-confirmation-whose-scope-moved-is-refused",
+        "a-batch-that-changes-nothing-is-refused",
+        "the-merge-leaves-every-row-of-both-entities-with-one-token",
+        "every-refusal-code-is-producible",
+        "the-measurement-is-not-vacuous"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "the-scope-names-every-occurrence-it-will-change",
+        "selected-and-affected-are-not-the-same-number",
+        "a-confirmation-whose-scope-moved-is-refused",
+        "a-batch-that-changes-nothing-is-refused",
+        "the-merge-leaves-every-row-of-both-entities-with-one-token",
+        "every-refusal-code-is-producible",
+        "the-measurement-is-not-vacuous"
+      ],
+      "restored": true
+    },
+    {
+      "id": "the-conflict-check-is-dropped",
+      "intent": "一个实体一个代称、一个代称一个实体；两个实体共用一个代称必须走合并",
+      "file": "python-core/desensitizer_core/sensitive/batch.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-replace-cannot-merge-two-entities",
+        "every-refusal-code-is-producible"
+      ],
+      "caughtBy": [
+        "a-replace-cannot-merge-two-entities",
+        "every-refusal-code-is-producible"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "a-replace-cannot-merge-two-entities",
+        "every-refusal-code-is-producible"
+      ],
+      "restored": true
+    },
+    {
+      "id": "a-batch-does-not-check-the-scope-it-was-shown",
+      "intent": "确认绑定在律师看过的那个范围上，改动了就按名拒绝",
+      "file": "python-core/desensitizer_core/sensitive/batch.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-confirmation-whose-scope-moved-is-refused",
+        "every-refusal-code-is-producible"
+      ],
+      "caughtBy": [
+        "a-confirmation-whose-scope-moved-is-refused",
+        "every-refusal-code-is-producible"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "a-confirmation-whose-scope-moved-is-refused",
+        "every-refusal-code-is-producible"
+      ],
+      "restored": true
+    },
+    {
+      "id": "a-batch-that-changes-nothing-is-recorded",
+      "intent": "什么都没改变的批量操作不得被记下：它既没有内容也没有痕迹价值",
+      "file": "python-core/desensitizer_core/sensitive/batch.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-batch-that-changes-nothing-is-refused",
+        "every-refusal-code-is-producible"
+      ],
+      "caughtBy": [
+        "a-batch-that-changes-nothing-is-refused",
+        "every-refusal-code-is-producible"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "a-batch-that-changes-nothing-is-refused",
+        "every-refusal-code-is-producible"
+      ],
+      "restored": true
+    },
+    {
+      "id": "the-ledger-stops-checking-the-decisions-it-names",
+      "intent": "账本要指名它产出的那些决定，决定日记被截断或被改写即拒",
+      "file": "python-core/desensitizer_core/sensitive/batch.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-trail-that-lost-a-record-is-refused-by-the-ledger",
+        "a-ledger-refuses-a-trail-whose-last-record-was-rewritten"
+      ],
+      "caughtBy": [
+        "a-trail-that-lost-a-record-is-refused-by-the-ledger",
+        "a-ledger-refuses-a-trail-whose-last-record-was-rewritten"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "a-trail-that-lost-a-record-is-refused-by-the-ledger",
+        "a-ledger-refuses-a-trail-whose-last-record-was-rewritten"
+      ],
+      "restored": true
+    },
+    {
+      "id": "a-merge-needs-two-named-entities",
+      "intent": "合并要两个不同的实体、按实体选择、并且只能自带一个代称：三者缺一都不是合并",
+      "file": "python-core/desensitizer_core/sensitive/batch.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-merge-may-only-select-by-entity",
+        "a-merge-cannot-accept-the-engines-suggestions"
+      ],
+      "caughtBy": [
+        "a-merge-may-only-select-by-entity",
+        "a-merge-cannot-accept-the-engines-suggestions"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "a-merge-may-only-select-by-entity",
+        "a-merge-cannot-accept-the-engines-suggestions"
+      ],
+      "restored": true
+    },
+    {
+      "id": "a-comment-is-rewritten-and-nothing-else",
+      "intent": "对照组：只改注释，扫描必须保持全绿",
+      "file": "python-core/desensitizer_core/sensitive/batch.py",
+      "control": true,
+      "anchorsUnique": true,
+      "expectedChecks": [],
+      "caughtBy": [],
+      "unspent": [],
+      "verdict": "clean-control",
+      "ok": true,
+      "observed": [],
+      "restored": true
+    }
+  ],
+  "ledgerSha256": "6dfa648a92d32ea196e07b97f1cd0649a4ed0c232eb8f62921ce009625dce877",
+  "trailSha256": "01325992db39b11f7f1242fd1f7b084be7c60533f760a73d7234ae47a26651d1",
+  "unitSuites": [
+    "python-core/tests/test_sensitive_batch.py"
+  ],
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/batch.py": "6645f98d9288789bb3e93a4b26fcb44e0dc255d4e2c7485f29ff7502d37175ef",
+    "python-core/desensitizer_core/sensitive/decisions.py": "c981cd3eee1606657d44dabb8fba2e0f0ab3820b071d5658f2be15ef0c127270",
+    "python-core/desensitizer_core/sensitive/review.py": "f24ca93b6cd29b3a8d3c2343b6febab5aac387f8119b3f2b14c9e4e3732971fa",
+    "python-core/tests/test_sensitive_batch.py": "3d0eaf612deba1a5d85b3f33143d30d544dedcdc3964bc5098679377cc98100e",
+    "desktop/shared/batch-contract.ts": "e8339c69ddf5cdbe2e75d7323115adbd10bb5b3e7d3d58bebaed67e4a73a9a97",
+    "desktop/electron/review/batch-journal.ts": "a04977a0e17eb41bb9fdd2cb22fe165f2ed460ce84421e803bf07c508bd45081",
+    "desktop/electron/review/decision-journal.ts": "9747877d8acffbf26c702925a13c6c4d69f58a14c2612b3bf998e4cdeca61ab7",
+    "tools/review/batch_harness.py": "6351e0231f422626bb7bca4a7dec9016c4ab7e0f1b815c2a27bf66d486b95d2a",
+    "tools/review/run-batch-acceptance.mjs": "0f74e0f72565acfa14dc709e7331a4d18ee8448f7540f8fa24237ef16f45fd42",
+    "tools/review/export-batch-contracts.mjs": "c9ed40a9bc784995c92bc9580dc34169356f0c7f91e399ae8ea4a9246cd50166",
+    "contracts/review/batch-v1.json": "82c20e7b10761fd339c2a89913ff913609b1aa32340af7e28a1a79232e01ce30",
+    "contracts/review/batch-journal-v1.json": "0ffa31b3f304c445832577c47db31515bb086a244b2e58bafb15a4e1337b9875",
+    "tests/product/fixtures/batch-case.mjs": "f891a33a5f2eb31f6d447a1a90cdf1c08811395d7d82332d65be2323ae244856",
+    "tests/product/fixtures/batch-case-receipt.json": "6a2381493f9b1ac4def4f8d7b8ced26d74b0c2f27b89bd72a474bbb0725b7c9d",
+    "tests/product/fixtures/batch-documents.json": "02f4ed122f6eb343fcc1baed4a7a3e694b28f66cc96a87ca454a632cae17f40e"
+  },
+  "knownLimitations": [
+    "本产物是 T06.4 的交付证据：批次版本 sensitive-batch-v1。合并与批量替换由引擎（Python）与 main 进程（node:crypto）各自独立实现，账本与决定日记都逐字节比对；渲染进程只做词汇、形状与链结构校验，不重算任何摘要。",
+    "本层尚未接入 IPC，也还没有批量复核的面板：引擎是 main 进程调用的库，`planBatch` 与 `confirmBatch` 是给界面用的接口。图片区域复核属 T06.5，人工选词规则属 T06.6，通道与界面属 P06 后续任务。",
+    "影响范围计划是 O(选中行数 × 已生效的修改数)：冲突检查每加一条记录都要与已生效的修改比对一次。数万行的批量在真实案件里需要按实体分桶的索引，本轮没有建。",
+    "「确认」绑定的是范围摘要，而摘要只覆盖**将要改动**的那些行；已被选中但本来就不需要改动的行不在摘要里。这是刻意的——它们不改动，移动了也不影响将被写入的内容。",
+    "核对「账本指名的那些决定确实是它写下的」需要同时持有决定日记与账本；只有账本字节的读者能证明账本自身没有被改写，无法核出它指的那几条记录是否还在。",
+    "值绑定需要案件盐：账本只留 `saltFingerprint`，盐刻意不进日记，所以「这一批确实作用在这些值上」只能在持有案件盐的一侧核对。只有账本字节的读者得到的是「这些 id 属于同一批」，不是「这些值确实是那些值」。",
+    "共享契约把摘要当字符串比较、绝不重算（渲染进程没有哈希）。因此「改了内容又修好整条链」的账本在共享层按设计通过，只在持有哈希处被拒。",
+    "行为人只做形状校验：本层能拒绝空名字，拒绝不了假名字。同理，合并是律师的事实主张，本层只保证身份算术自洽（一个实体一个代称、一个代称一个实体），不保证两个人真的是同一个人。",
+    "合并之后，被并掉的那个实体在引擎里的建议代称（例如 `【姓名2】`）与合并结果相抵触，因此对那一行再执行「确认」会被代称冲突拒绝。这是正确行为，但意味着批量确认「所有 verified 行」在合并之后会被整体拒绝，律师需要改用按实体或按行选择。",
+    "变异探针结束时引擎被逐字节还原，但验收台本身不跑全量产品套件；全量归因在验证文档里单独报告。"
+  ],
+  "status": "passed"
+}

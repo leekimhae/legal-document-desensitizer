@@ -1,0 +1,18 @@
+Error: 
+[26068:0912/103257.369:ERROR:content\browser\gpu\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1
+Error: ERR_FAILED (-2) loading 'file:///C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\T04.4\routing-ui\index.html'
+    at rejectAndCleanup (node:electron/js2c/browser_init:2:99203)
+    at finishListener (node:electron/js2c/browser_init:2:99365)
+    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:99752)
+    at WebContents.emit (node:events:509:28) {
+  errno: -2,
+  code: 'ERR_FAILED',
+  url: 'file:///C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\T04.4\\routing-ui\\index.html'
+}
+[26068:0912/103257.651:ERROR:content\browser\gpu\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1
+
+    at ChildProcess.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-routing-window.mjs:48:75)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5)

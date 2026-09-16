@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "scope": "restricted-maintenance-only",
+  "productionReady": false,
+  "decision": "Retain known advisories and original compatible wheels for fixed, hash-verified local model-load acceptance only. This is not a remediation or production risk acceptance.",
+  "packages": [
+    {
+      "name": "accelerate",
+      "version": "1.14.0",
+      "advisoryIds": ["GHSA-4j2p-28q2-5m79"],
+      "restriction": "Only one hash-verified model.safetensors. No index/weight_map, sharded checkpoints, user paths or load_checkpoint_and_dispatch API. Production adapter remains blocked."
+    },
+    {
+      "name": "torch",
+      "version": "2.10.0+cpu",
+      "advisoryIds": ["PYSEC-2026-139", "GHSA-rrmf-rvhw-rf47"],
+      "restriction": "No user checkpoint, pt2 archive, torch.load/pickle input or user torch.jit.script input. The probe loads fixed safetensors and performs a constant CPU tensor operation only. No claim that these upstream flaws are patched."
+    },
+    {
+      "name": "transformers",
+      "version": "4.57.6",
+      "advisoryIds": ["PYSEC-2025-217", "GHSA-69w3-r845-3855", "GHSA-29pf-2h5f-8g72", "PYSEC-2026-2290", "PYSEC-2026-2288", "PYSEC-2026-2289", "GHSA-fgcw-684q-jj6r", "GHSA-xrqw-3rrv-vx5w"],
+      "restriction": "No Trainer, RNG-state loading, X-CLIP checkpoint conversion, LightGlue, save_pretrained or external model. Fixed Qwen2VL architecture and processor; recursive configuration key rejection; eager attention; local_files_only and trust_remote_code=False; no kernels dependency; OS network denial during probe. MinerU 3.4.5 constrains Transformers below 5, so a patched 5.x version cannot be substituted silently."
+    }
+  ],
+  "requiredControls": ["complete-file-sha256", "fixed-single-safetensors", "recursive-config-rejection", "fixed-qwen2vl-processor", "eager-attention", "os-network-denial", "no-case-input", "no-production-adapter"],
+  "nextGate": "T04.2 must implement and audit equivalent process and model-input restrictions, or migrate/backport to a reviewed patched inference stack before processing case material."
+}

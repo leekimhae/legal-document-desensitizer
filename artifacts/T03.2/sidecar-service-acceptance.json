@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "task": "T03.2",
+  "status": "passed",
+  "syntheticOnly": true,
+  "capturedAt": "2026-09-12T02:42:27.953Z",
+  "formats": {
+    "txt": {
+      "metadataOnly": true,
+      "sourceHashVerified": true,
+      "outputHashVerified": true,
+      "privateContentVerified": true,
+      "bytes": 116,
+      "sha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "progress": [
+        "starting",
+        "checking",
+        "converting"
+      ],
+      "cleanup": {
+        "caseJournalAbsent": true,
+        "nativeJournalAbsent": true,
+        "serviceWaitedForNativeCleanup": true
+      },
+      "regression": {
+        "caseId": "txt-utf16-le",
+        "sourceSha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21",
+        "structureAndEncodingVerified": true
+      }
+    },
+    "docx": {
+      "metadataOnly": true,
+      "sourceHashVerified": true,
+      "outputHashVerified": true,
+      "privateContentVerified": true,
+      "bytes": 209,
+      "sha256": "9d4c95a394311108a87d417c4387e2b9f9ce84c479e59f4bd8c56e97843bb784",
+      "progress": [
+        "starting",
+        "checking",
+        "converting"
+      ],
+      "cleanup": {
+        "caseJournalAbsent": true,
+        "nativeJournalAbsent": true,
+        "serviceWaitedForNativeCleanup": true
+      },
+      "regression": {
+        "caseId": "docx-structure",
+        "sourceSha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560",
+        "structureAndEncodingVerified": true
+      }
+    },
+    "html": {
+      "metadataOnly": true,
+      "sourceHashVerified": true,
+      "outputHashVerified": true,
+      "privateContentVerified": true,
+      "bytes": 188,
+      "sha256": "42853c5ecf31602259a8bd130008fb9feda8c9cf1c14b4aea546fd0d3438c770",
+      "progress": [
+        "starting",
+        "checking",
+        "converting"
+      ],
+      "cleanup": {
+        "caseJournalAbsent": true,
+        "nativeJournalAbsent": true,
+        "serviceWaitedForNativeCleanup": true
+      },
+      "regression": {
+        "caseId": "html-gb18030-structure",
+        "sourceSha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565",
+        "structureAndEncodingVerified": true
+      }
+    },
+    "pdf": {
+      "metadataOnly": true,
+      "sourceHashVerified": true,
+      "outputHashVerified": true,
+      "privateContentVerified": true,
+      "bytes": 21,
+      "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
+      "progress": [
+        "starting",
+        "checking",
+        "converting"
+      ],
+      "cleanup": {
+        "caseJournalAbsent": true,
+        "nativeJournalAbsent": true,
+        "serviceWaitedForNativeCleanup": true
+      }
+    }
+  },
+  "limitations": [
+    "Crash recovery and forced process-tree termination are exercised by the separate native acceptance.",
+    "This runner observes absent case/native journals and the service cleanup handshake; it does not independently inspect the Windows profile registry."
+  ],
+  "cancellation": {
+    "code": "CANCELLED",
+    "noOutput": true,
+    "elapsedMs": 29166,
+    "cleanup": {
+      "caseJournalAbsent": true,
+      "nativeJournalAbsent": true,
+      "serviceWaitedForNativeCleanup": true
+    },
+    "triggeredAt": "converting"
+  },
+  "timeout": {
+    "code": "TIMEOUT",
+    "noOutput": true,
+    "elapsedMs": 29129,
+    "cleanup": {
+      "caseJournalAbsent": true,
+      "nativeJournalAbsent": true,
+      "serviceWaitedForNativeCleanup": true
+    }
+  },
+  "recovery": {
+    "cleanRecovery": true,
+    "idempotent": true,
+    "jobsPreserved": true
+  },
+  "pdfRouting": {
+    "mixedPageDetected": true,
+    "noMarkdown": true,
+    "sourceHashVerified": true,
+    "metadataOnly": true,
+    "pendingEngine": "mineru",
+    "state": "pending-runtime",
+    "restartPreserved": true,
+    "jobId": "f158eb41-a26f-48b8-874e-cc55bd319475",
+    "requestHash": "a018e90bd37258c217a17a5a6a65c90cd2dffc14d0823644f0f6f8a266506e8c",
+    "cleanup": {
+      "caseJournalAbsent": true,
+      "nativeJournalAbsent": true,
+      "serviceWaitedForNativeCleanup": true
+    }
+  },
+  "sourceSha256": {
+    "desktop/electron/sidecar/mineru-handoff.ts": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+    "desktop/shared/pdf-routing-contract.ts": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+    "desktop/electron/import/file-kind.ts": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
+    "desktop/electron/import/source-copy.ts": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+    "desktop/electron/sidecar/service.ts": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+    "desktop/electron/sidecar/supervisor.ts": "f7d084f52c84c7e503678f737dd756724a2c632c49716097d2d9325cee15e313",
+    "desktop/electron/sidecar/host-transport.ts": "80817f4be30dd8aeb993427e22a213bcf6e8b45d275be647b3dc9497c708a668",
+    "desktop/electron/ipc/sidecar-codec.ts": "012099aac14f122bd3aa46962db0aabb8dedb77453fa721703cded23dda1dfee",
+    "desktop/electron/ipc/strict-json.ts": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
+    "desktop/shared/sidecar-contract.ts": "3fe93a5ca7cc001903ab5729ba8983291f831bc13496462e2c5f4e22d2cb0b7e",
+    "desktop/native/SidecarHost.cs": "4a575399b5f56eee357d23c5395b3164519c567a2b06d3345ffab2518222e812",
+    "desktop/electron/paths/path-grant-service.ts": "e11e64f0e4a98f5bd87fc23a60fafafccddb21a63ea84760eb7452df8a4adbd7",
+    "desktop/electron/paths/native-broker.ts": "378e12d9d75e747947f2b56fd4d5824a2689689671c54c49c665d9321e072635",
+    "desktop/native/PathBroker.cs": "54259d2e8f741a9125f55a4b5289a3164d4afe6cedb86b9b354f4f0686377318",
+    "python-core/desensitizer_core/sidecar_worker.py": "486002bb567766177c3c7d4958b7736c1380c9b24717f85071be5f8019e9a8fa",
+    "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+    "python-core/desensitizer_core/markitdown_runtime.py": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
+    "tools/windows/build-sidecar-host.mjs": "83968dd5e4ed961118340f058e99ad0f460ee91a3c1658010c67d2df25addcdf",
+    "tools/acceptance/run-sidecar-service.mjs": "932caaecccca360ae91bcc293594ad4484801b39d87971c5d5369f70c6c2146c"
+  },
+  "nativeBinarySha256": {
+    "SidecarHost.exe": "5c75e8fa184c87724a77cec162bfcbb6be49fa8b83ddf1b5e092487b69c30c4a",
+    "PathBroker.exe": "3ecd6a04a41b4ed2602bdea1b7f04af58bad26da6e2da64226192b946d6fbebc"
+  },
+  "corpusSha256": {
+    "cases.json": "263508023f9f0fa5b23bd38a7d8d4ec833d0399b4b0ad0ec2fbf4f5fae45afdf",
+    "txt-utf8.txt": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+    "txt-utf8.expected.md": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+    "txt-utf8-bom.txt": "b8c46a40a22a8436f3ef4b4fa593fc6e566fd35cabb68930de54d9eddcec7f61",
+    "txt-utf8-bom.expected.md": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+    "txt-utf16-le.txt": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21",
+    "txt-utf16-le.expected.md": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+    "txt-utf16-be.txt": "64d8d490f5c4ab8e0834abd0612c367ac829e849d997d1d57237ae7662b3f63e",
+    "txt-utf16-be.expected.md": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+    "txt-line-endings.txt": "cf85d0039c97f743b2d1a6085ceee5b19dfe5ec841f1639c34d5886678e3f789",
+    "txt-line-endings.expected.md": "a7078a303e73e3d6d8f776637b0bf3ffb215ef61bf7029d99b15c66f7bb8cc3e",
+    "txt-gb18030-unmarked.txt": "e9a92cb2152c11af2c09eae63d893060ca4aefdde3dc16e2ac29a88bb1037862",
+    "txt-truncated-utf8.txt": "62fd19fe7c1a8f974e2420b8b3820edad375089d9d848e2fd30188390abc0a19",
+    "txt-utf16-no-bom.txt": "3101a057c4ab0cd97f1ab9db596ca4a54811ce2bb1415a2ad588947e2aff77d9",
+    "txt-utf32.txt": "32de35c5d68c1c20dc24e7d113f5a3ab65aaa756e6cb040c791a469c5796aef2",
+    "txt-control.txt": "bb90618fa4663930bf76112ed35e063f685932ea9e5c67920909995eba35d4df",
+    "txt-empty.txt": "708708aa72d48546834083dabeebec20af2cf4be1fd2c237dd74bc3c7f61ed75",
+    "html-gb18030-structure.html": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565",
+    "html-gb18030-structure.expected.md": "42853c5ecf31602259a8bd130008fb9feda8c9cf1c14b4aea546fd0d3438c770",
+    "html-utf8-fragment.html": "177ccd71944f5bbe0cc05ca96e2f7daaa360afefe6136610a1834a6ea3c56cb2",
+    "html-utf8-fragment.expected.md": "ef9fd9251230bda727dac0f1bda56b6287780ce44a70c1b6d5feb2a71ed06ee6",
+    "html-utf16-bom.html": "ad1bbae8f4a1da1f569a2fa17a905965ff774d936f8b31b8f9e7d2f8becff5c2",
+    "html-utf16-bom.expected.md": "e46c9a8724c24570ddb0d0df31954c51c91a48a62394148e5b80c740f3f0525f",
+    "html-legacy-meta.html": "5af635fdf56a439137c509961db6f369cb3325f8f2e50974a5b4bed7a6dc3685",
+    "html-legacy-meta.expected.md": "e46c9a8724c24570ddb0d0df31954c51c91a48a62394148e5b80c740f3f0525f",
+    "html-malformed-tolerated.html": "877c1ea79c1998c123b33ddc5adae446319f83d8181c88f70a2425c8823b0bbf",
+    "html-malformed-tolerated.expected.md": "230060f6369c9b00cc6d229619adc16063166270cff9710d164923916ddbcb6d",
+    "html-comment-meta.html": "33e6bf3d72e00b77eb049cd209fe50ff732fcccb6763d5d08635e8a725e9d6fd",
+    "html-comment-meta.expected.md": "a116c9ed46d6207734a43317d30fd88f52ac8634c37d904bbf4e41d865f90475",
+    "html-conflict.html": "0b3c14a1c0cd3aa802a7029cbae8872bc3e9e8d296b0c0eb9d520ee0b8093050",
+    "html-bom-conflict.html": "f38840f1258758d0fb48fc6feafe8d61aefad64f12fabd96cd91e88d31250eae",
+    "html-unknown-codec.html": "cbd612aa5980d8d762974e3c4bb7d33634a4a31345aa5eb5ba62acdf5581e31e",
+    "html-invalid-byte.html": "6139defcc15274b1f84a51123f53a0fc1746dce70acccf5593ed2733293a54c4",
+    "html-empty-visible.html": "5e3c763fd578e03f69f875636c985d8844fdcc3eb0ba6c60574f0aa12048f816",
+    "html-deep.html": "e2475158125ec6dd459d289183426669cc335bcf8008da8028e936884136cf8d",
+    "docx-structure.docx": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560",
+    "docx-unicode-break.docx": "73059b634a825ce3e98cdb6b9fad063b4a5f70594f4bad87b8d319c790e96751",
+    "docx-unicode-break.expected.md": "8f712455d2749302e2c40e8a4c6914bc33d56789d9d483155e03cdaffa180176",
+    "docx-truncated.docx": "9e357d7e1fe133f915ac8f2599f80b55ab06c2068f9fa16f6ba2ce994e94546a",
+    "docx-malformed-xml.docx": "ffb11ec44c97609f401285467fc75eb03af8975fafdd6ddae3a05ca98cc81c96",
+    "docx-empty.docx": "e40a81056b160de9e303c95dfbbaee17fe6fe0a5846115e18dd9551b355cd22c",
+    "docx-revision.docx": "999aa4305767d9a642640aaccfaadb6d1fe09b9d61fe3618ee6e034f169add4f",
+    "docx-merged-table.docx": "bdd761bb47d36472ab1b536d343f1f483ccb351b9a4f540e4353926848094d77",
+    "docx-external-link.docx": "f393b3085a8e3c8d88b127d554d2ddcdd0b3d49b9a2d8ef620be5a5c5565ee68"
+  },
+  "pdfCorpusSha256": {
+    "cases.json": "19907e411bb8c712982355d92aa19edc1d0e9a2e361bb4a60415d27c32164252",
+    "text-english.pdf": "1a68ee97d43fc0c118728b96d0991914b32ff38a651da1e53da68cfe3fa06422",
+    "text-chinese.pdf": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+    "text-short.pdf": "7c28965b5fdfb0bbe3f9680ac72a78d1eccb10ee66c8fef0780bfc8111161033",
+    "text-blank-page.pdf": "ef21864dde3220fca24a0da873c108a95e45f1dc7a8e69c94bf8433253a09388",
+    "scan-only.pdf": "bc66279cc3abf6baf483ab1e8e9c03a0ed209d1b7ee5f7e7dbf11675441d305f",
+    "mixed-pages.pdf": "f6582705ee5369380ae5ae2661f7f76d4eea8995b8a8bcb50f51df9705df5cfa",
+    "sparse-layer.pdf": "fd0bd68f63932a4c5af3bf470f2d2b38b944e3811cdc393d1e9620ac57afc62b",
+    "image-dominant.pdf": "6d0d47f2fbc912e0f554d7206c094fe11f95c4341fdacb3258872b5f34774aa7",
+    "scan-long-header.pdf": "9228f4894a961a356044cc70963d711cad470bcd547889ea7fbd294e3695a276",
+    "replacement-glyphs.pdf": "a85b0480b17f94289fa256782bd1db5ed6075e9b6896bc51adc88dcc45db6147",
+    "private-glyphs.pdf": "26bcbde9e06497c75219d34b4187aa7fd57dd4d5fc8ac1b6461051a2690cbc71",
+    "cid-glyphs.pdf": "8e1cf63df535dbfc5563fae16cc939ab5006e8d514a9e0a3513347771048b08a",
+    "repeated-glyphs.pdf": "95f0612797668470fa549fb4a5459f0821d0fdd718137ffd28d8cd4876fefe00",
+    "empty-document.pdf": "49e4b174eb0d6e875ec14741a50c8510dcf4778e54c6ad7f8d20fa9a5f0b9711",
+    "broken.pdf": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30"
+  },
+  "temporaryRemoved": true
+}

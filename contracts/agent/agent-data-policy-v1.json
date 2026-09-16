@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": 1,
+  "id": "case-redactor-agent-data-v1",
+  "defaultDecision": "deny",
+  "rootName": "02_Agent脱敏材料",
+  "access": "read-only",
+  "versionSelection": "current-pointer-only",
+  "maxArtifacts": 1024,
+  "maxTotalBytes": 268435456,
+  "forbiddenData": [
+    "original-documents",
+    "raw-ocr",
+    "reversible-mapping",
+    "internal-configuration",
+    "database",
+    "cache",
+    "logs",
+    "keys",
+    "credentials"
+  ],
+  "requiredChecks": {
+    "review": "approved",
+    "sensitiveScan": "passed",
+    "metadataScan": "passed",
+    "linkScan": "passed",
+    "linkType": "none"
+  },
+  "trust": "Main supplies verified declarations; declarations alone do not scan or sanitize bytes.",
+  "network": "no-automatic-network-or-remote-mcp",
+  "rules": [
+    {
+      "id": "instructions",
+      "kind": "instructions",
+      "path": "AGENTS.md",
+      "pattern": "^AGENTS\\.md$",
+      "mediaType": "text/markdown",
+      "classification": "public-control",
+      "origin": "main-generated",
+      "required": true,
+      "maxBytes": 1048576,
+      "imageApproval": false
+    },
+    {
+      "id": "pointer",
+      "kind": "pointer",
+      "path": "current.json",
+      "pattern": "^current\\.json$",
+      "mediaType": "application/json",
+      "classification": "public-control",
+      "origin": "main-generated",
+      "required": true,
+      "maxBytes": 1048576,
+      "imageApproval": false
+    },
+    {
+      "id": "manifest",
+      "kind": "manifest",
+      "path": "versions/<release-id>/manifest.json",
+      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/manifest\\.json$",
+      "mediaType": "application/json",
+      "classification": "public-control",
+      "origin": "main-generated",
+      "required": true,
+      "maxBytes": 1048576,
+      "imageApproval": false
+    },
+    {
+      "id": "safety-report",
+      "kind": "safety-report",
+      "path": "versions/<release-id>/safety-report.json",
+      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/safety-report\\.json$",
+      "mediaType": "application/json",
+      "classification": "public-control",
+      "origin": "main-generated",
+      "required": true,
+      "maxBytes": 1048576,
+      "imageApproval": false
+    },
+    {
+      "id": "index",
+      "kind": "index",
+      "path": "versions/<release-id>/案件材料索引.md",
+      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/案件材料索引\\.md$",
+      "mediaType": "text/markdown",
+      "classification": "deidentified",
+      "origin": "main-generated",
+      "required": true,
+      "maxBytes": 1048576,
+      "imageApproval": false
+    },
+    {
+      "id": "document",
+      "kind": "document",
+      "path": "versions/<release-id>/documents/<artifact-id>.md",
+      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/documents/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.md$",
+      "mediaType": "text/markdown",
+      "classification": "deidentified",
+      "origin": "redaction-pipeline",
+      "required": false,
+      "maxBytes": 1048576,
+      "imageApproval": false
+    },
+    {
+      "id": "table",
+      "kind": "table",
+      "path": "versions/<release-id>/tables/<artifact-id>.json",
+      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/tables/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.json$",
+      "mediaType": "application/json",
+      "classification": "deidentified",
+      "origin": "redaction-pipeline",
+      "required": false,
+      "maxBytes": 1048576,
+      "imageApproval": false
+    },
+    {
+      "id": "png",
+      "kind": "image",
+      "path": "versions/<release-id>/assets/<artifact-id>.png",
+      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/assets/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.png$",
+      "mediaType": "image/png",
+      "classification": "deidentified",
+      "origin": "redaction-pipeline",
+      "required": false,
+      "maxBytes": 8388608,
+      "imageApproval": true
+    },
+    {
+      "id": "jpeg",
+      "kind": "image",
+      "path": "versions/<release-id>/assets/<artifact-id>.jpg",
+      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/assets/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.jpg$",
+      "mediaType": "image/jpeg",
+      "classification": "deidentified",
+      "origin": "redaction-pipeline",
+      "required": false,
+      "maxBytes": 8388608,
+      "imageApproval": true
+    }
+  ]
+}

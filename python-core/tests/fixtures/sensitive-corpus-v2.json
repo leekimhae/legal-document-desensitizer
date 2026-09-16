@@ -1,0 +1,82 @@
+{
+  "corpusVersion": "sensitive-corpus-v2",
+  "notes": "全部为合成数据，不对应真实案件、真实当事人或真实身份信息。labels 是必须命中的标注；mustMatch（T05.2 新增）是必须命中且必须带指定变体与证据的候选，用来固定「降级为 -unverified」和「上下文确认」的行为；vetoed（T05.2 新增）是必须不命中、但去掉其标签后就会命中的候选，用来证明决定成败的是上下文规则而不是别的；neverMatch 是任何情况下都不得命中的诱饵；knownFalsePositive 是登记在案、规则层无法消除的误报，必须逐条写明成因。",
+  "documents": [
+    {
+      "id": "doc-01",
+      "kind": "民事判决书摘录",
+      "text": "原告：李某某，男，1985 年 3 月 5 日出生，身份证号 110101198503050039，住北京市朝阳区建国路 88 号。\n被告：王某某，女，1987 年出生，身份证号 110101199003070011。\n被告联系电话：010-12345678 转 8001，手机 13800138000。\n被告电子邮箱：wang.moumou@example.com。\n被告名下银行账户：6222 0202 0000 1234 562。",
+      "labels": [
+        { "categoryId": "id_card", "text": "110101198503050039", "variant": "id18", "checksum": "valid" },
+        { "categoryId": "id_card", "text": "110101199003070011", "variant": "id18", "checksum": "valid" },
+        { "categoryId": "phone", "text": "010-12345678 转 8001", "variant": "landline-extension" },
+        { "categoryId": "phone", "text": "13800138000", "variant": "mobile" },
+        { "categoryId": "email", "text": "wang.moumou@example.com", "variant": "email" },
+        { "categoryId": "bank_card", "text": "6222 0202 0000 1234 562", "variant": "grouped", "checksum": "valid" }
+      ],
+      "mustMatch": [],
+      "vetoed": [],
+      "knownFalsePositive": [],
+      "neverMatch": ["1985 年 3 月 5 日", "建国路 88 号"]
+    },
+    {
+      "id": "doc-02",
+      "kind": "执行裁定书摘录",
+      "text": "申请执行人：某某科技有限公司，统一社会信用代码 91440300MA5DA1234H，住所地广东省深圳市南山区。\n被执行人：赵某某，身份证号 110101198503050100，户籍地湖南省长沙市。\n查封被执行人名下小型汽车一辆，号牌 湘A12345，并冻结其银行账户 6222020200001235。\n案款档案内部编号 123456789012345678，不属于本案对外披露范围。\n被执行人配偶联系电话：+8613800138000。",
+      "labels": [
+        { "categoryId": "credit_code", "text": "91440300MA5DA1234H", "variant": "credit-code", "checksum": "valid" },
+        { "categoryId": "id_card", "text": "110101198503050100", "variant": "id18", "checksum": "valid" },
+        { "categoryId": "plate", "text": "湘A12345", "variant": "standard" },
+        { "categoryId": "bank_card", "text": "6222020200001235", "variant": "plain", "checksum": "valid" },
+        { "categoryId": "phone", "text": "+8613800138000", "variant": "mobile-cn" }
+      ],
+      "mustMatch": [],
+      "vetoed": [],
+      "knownFalsePositive": [
+        { "categoryId": "credit_code", "text": "123456789012345678", "owner": "残余", "note": "18 位内部编号的 MOD 31-2 校验位偶然成立（随机命中率约 1/31），规则层无法与信用代码区分；改判为身份证已由出生日期消除，改判为信用代码则只剩校验位这一个信号。上下文标签本可消除它，但那需要允许词组否决已验证号码，本任务不采用该权衡（见 T05.2 说明第 4 节）" }
+      ],
+      "neverMatch": ["91440300MA5DA1234", "湖南省长沙市", "12345678901234567"]
+    },
+    {
+      "id": "doc-03",
+      "kind": "委托合同摘录",
+      "text": "甲方（委托方）联系人手机：18612345678；办公电话：0755-88886666。\n乙方（受托方）电子邮箱：contact@law-firm.example.cn。\n合同编号：HT-2023-0456，签订日期：2023 年 5 月 12 日，合同金额 1234567.89 元。\n结算账号 12345678901234567 未纳入本案脱敏范围。",
+      "labels": [
+        { "categoryId": "phone", "text": "18612345678", "variant": "mobile" },
+        { "categoryId": "phone", "text": "0755-88886666", "variant": "landline" },
+        { "categoryId": "email", "text": "contact@law-firm.example.cn", "variant": "email" }
+      ],
+      "mustMatch": [],
+      "vetoed": [],
+      "knownFalsePositive": [],
+      "neverMatch": ["HT-2023-0456", "2023 年 5 月 12 日", "1234567.89", "12345678901234567"]
+    },
+    {
+      "id": "doc-04",
+      "kind": "询问笔录摘录（全部为诱饵）",
+      "text": "问：请提供你的联系方式。\n答：手机号是 1380013800，后面几位记不清了；邮箱是 user@localhost，公司代码是 91440300MA5DA1234。\n问：车辆信息？\n答：车牌是 京A1234，去年已经过户。\n问：银行账号？\n答：只记得 6222 0202 0000 这三组数字。",
+      "labels": [],
+      "mustMatch": [],
+      "vetoed": [],
+      "knownFalsePositive": [],
+      "neverMatch": ["1380013800", "user@localhost", "91440300MA5DA1234", "京A1234", "6222 0202 0000"]
+    },
+    {
+      "id": "doc-05",
+      "kind": "询问笔录摘录（校验位、降级与上下文）",
+      "text": "问：请核对下列号码。\n答：身份证号 110101198503050039，卡号 6222 0202 0000 1234 562，座机 020-12345678 转 3021。\n答：另一处写的身份证号是 110101198503050040，我不确定是否准确。\n答：档案编号 110101198503050030，催收电话 010-1234567，另有一串数字 6222020200001236 无法确认归属。",
+      "labels": [],
+      "mustMatch": [
+        { "categoryId": "id_card", "text": "110101198503050039", "variant": "id18", "verified": true, "context": "confirmed" },
+        { "categoryId": "bank_card", "text": "6222 0202 0000 1234 562", "variant": "grouped", "verified": true, "context": "confirmed" },
+        { "categoryId": "phone", "text": "020-12345678 转 3021", "variant": "landline-extension", "verified": true, "context": "confirmed" },
+        { "categoryId": "id_card", "text": "110101198503050040", "variant": "id18-unverified", "verified": false, "context": "confirmed" }
+      ],
+      "vetoed": [
+        { "categoryId": "id_card", "text": "110101198503050030", "label": "档案编号", "stripTo": "档案", "reason": "校验位不成立的未验证候选，被记录标识标签否决；去掉标签后它会被报告为 id18-unverified，所以决定成败的是上下文而不是形状" }
+      ],
+      "knownFalsePositive": [],
+      "neverMatch": ["010-1234567", "6222020200001236"]
+    }
+  ]
+}

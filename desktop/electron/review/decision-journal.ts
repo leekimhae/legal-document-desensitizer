@@ -1,0 +1,431 @@
+// The decision trail as the main process keeps it.
+//
+// `desktop/shared/decision-contract.ts` holds the vocabulary and the shape; this
+// module is what turns a decision into a record and a trail into a state, and it
+// lives here rather than in `shared/` for one reason: it needs a hash, and the
+// renderer has none.  The two implementations - this one and the Python engine -
+// are compared **byte for byte** on the same input by the acceptance, including
+// the refusals they produce, so "the two sides agree about this case" is a
+// measurement rather than a hope.
+//
+// Two rules from the engine are repeated here rather than imported, because
+// importing them would make one board's evidence depend on another board's file:
+// the row shape a decision binds to, and the basic-plane guard.  The engine
+// counts offsets in code points, JavaScript slices UTF-16 code units, and a text
+// outside the basic plane would be located at different offsets in the two
+// languages - so such a case is refused on both sides instead of being handled
+// differently by each.
+import { createHash } from 'node:crypto';
+import {
+  SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISION_KINDS, SENSITIVE_DECISION_KEEP_KIND,
+  SENSITIVE_DECISION_MAX_DOCUMENTS, SENSITIVE_DECISION_MAX_RECORDS, SENSITIVE_DECISION_MAX_SALT,
+  SENSITIVE_DECISION_RECORD_KEYS, SENSITIVE_DECISION_REVOKE_KIND, SENSITIVE_DECISION_UNDECIDED,
+  SensitiveDecisionError, sensitiveDecisionActorSchema, sensitiveDecisionAtSchema,
+  sensitiveDecisionJournalSchema, sensitiveDecisionRowIdSchema, sensitiveDecisionTokenSchema,
+  sensitiveDecisionViewSchema,
+  type SensitiveDecisionJournal, type SensitiveDecisionView,
+} from '../../shared/decision-contract.ts';
+import { SENSITIVE_REVIEW_RISKS, SENSITIVE_REVIEW_VERSION } from '../../shared/review-contract.ts';
+
+export interface DecisionRow {
+  rowId: string; documentId: string; categoryId: string; text: string; risk: string;
+  start: number; end: number; entityId: string | null; suggestedToken: string | null;
+}
+
+interface DecisionRecord {
+  seq: number; rowId: string; kind: string; actor: string; at: string;
+  token: string | null; revokes: number | null;
+  valueDigest: string; previousDigest: string | null; digest: string;
+}
+
+export interface DecisionInput {
+  rowId: string; kind: string; actor: string; at: string;
+  token?: string | null; revokes?: number | null;
+}
+
+// Key order must never decide whether two trails agree.  The engine sorts keys
+// and drops incidental whitespace; the same walk here, so one input digests to
+// one name in both languages.
+export const canonicalDecision = (value: unknown): string => JSON.stringify(value, (_key, item) =>
+  item && typeof item === 'object' && !Array.isArray(item)
+    ? Object.fromEntries(Object.entries(item as Record<string, unknown>)
+      .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)))
+    : item);
+
+const sha256Hex = (payload: Buffer): string => createHash('sha256').update(payload).digest('hex');
+
+function saltOf(salt: unknown): string {
+  if (typeof salt !== 'string' || salt.length === 0 || salt.length > SENSITIVE_DECISION_MAX_SALT)
+    throw new SensitiveDecisionError();
+  return salt;
+}
+
+// What the journal may keep about the salt: a fingerprint, never the salt.
+export const decisionSaltFingerprint = (salt: unknown): string => sha256Hex(Buffer.from(saltOf(salt), 'utf8'));
+
+// A name for a value that lets the audit check a decision without holding it.
+// Salted, because an unsalted digest of a resident identity number is not a
+// secret but a lookup.
+export function decisionValueDigest(salt: unknown, categoryId: unknown, text: unknown): string {
+  if (typeof categoryId !== 'string' || categoryId.length === 0 || typeof text !== 'string' || text.length === 0)
+    throw new SensitiveDecisionError();
+  return sha256Hex(Buffer.concat([Buffer.from(saltOf(salt), 'utf8'), Buffer.from([0]),
+    Buffer.from(canonicalDecision({ categoryId, text }), 'utf8')]));
+}
+
+// The digest covers every other field, including the link to the previous
+// record, so editing a record, dropping one, or moving two of them around all
+// break the chain at a place a reader can point at.
+export function decisionRecordDigest(record: Record<string, unknown>): string {
+  const unsigned: Record<string, unknown> = {};
+  for (const key of SENSITIVE_DECISION_RECORD_KEYS) if (key !== 'digest') unsigned[key] = record[key];
+  return sha256Hex(Buffer.from(canonicalDecision(unsigned), 'utf8'));
+}
+
+// Structure *and* contents.  The schema checks that the trail holds together as
+// a sequence; the recomputation is the part the shared contract cannot do, and
+// it is why this side is the one a stored journal is verified against.
+export function parseDecisionJournal(raw: unknown): SensitiveDecisionJournal {
+  let journal: SensitiveDecisionJournal;
+  try {
+    journal = sensitiveDecisionJournalSchema.parse(raw);
+  } catch {
+    throw new SensitiveDecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+  }
+  for (const record of journal.records)
+    if (decisionRecordDigest(record as unknown as Record<string, unknown>) !== record.digest)
+      throw new SensitiveDecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+  return journal;
+}
+
+export function newDecisionJournal(resolutionVersion: unknown, salt: unknown): SensitiveDecisionJournal {
+  if (typeof resolutionVersion !== 'string' || resolutionVersion.length === 0) throw new SensitiveDecisionError();
+  return parseDecisionJournal({
+    decisionsVersion: SENSITIVE_DECISIONS_VERSION, resolutionVersion,
+    saltFingerprint: decisionSaltFingerprint(salt), records: [],
+  });
+}
+
+// Mirrors the engine's row check: only the fields a decision refers to or
+// repeats, each required here rather than defaulted later, so a listing missing
+// a field is refused on both sides instead of producing two different digests.
+export function decisionRows(listing: unknown): DecisionRow[] {
+  if (typeof listing !== 'object' || listing === null || Array.isArray(listing)) throw new SensitiveDecisionError();
+  const entry = listing as Record<string, unknown>;
+  if (entry.reviewVersion !== SENSITIVE_REVIEW_VERSION) throw new SensitiveDecisionError();
+  const rows = entry.rows as unknown;
+  const stats = entry.stats as Record<string, unknown> | undefined;
+  if (!Array.isArray(rows) || rows.length > SENSITIVE_DECISION_MAX_RECORDS) throw new SensitiveDecisionError();
+  if (!stats || typeof stats !== 'object' || stats.rowCount !== rows.length) throw new SensitiveDecisionError();
+  const seen = new Set<string>();
+  for (const raw of rows as Record<string, unknown>[]) {
+    if (typeof raw !== 'object' || raw === null
+      || !sensitiveDecisionRowIdSchema.safeParse(raw.rowId).success || seen.has(raw.rowId as string)
+      || typeof raw.documentId !== 'string' || raw.documentId.length === 0
+      || typeof raw.categoryId !== 'string' || raw.categoryId.length === 0
+      || typeof raw.text !== 'string' || raw.text.length === 0
+      || typeof raw.risk !== 'string' || !(SENSITIVE_REVIEW_RISKS as readonly string[]).includes(raw.risk)
+      || typeof raw.start !== 'number' || typeof raw.end !== 'number' || !(raw.start < raw.end)
+      || (raw.suggestedToken !== null && typeof raw.suggestedToken !== 'string')
+      || (raw.entityId !== null && typeof raw.entityId !== 'string')) throw new SensitiveDecisionError();
+    // An entity and a token come as a pair, exactly as the list layer requires.
+    const placed = (raw.entityId ?? null) !== null;
+    const carriesToken = (raw.suggestedToken ?? null) !== null;
+    if (placed !== carriesToken) throw new SensitiveDecisionError();
+    seen.add(raw.rowId as string);
+  }
+  return rows as DecisionRow[];
+}
+
+// The record that currently speaks for each row, in one fold.  A revoke removes
+// the standing record rather than rewriting it, so the row it leaves behind is
+// undecided again - not reverted to whatever was said before it, which would let
+// an old statement come back into force without anyone saying so.
+function effectiveRecords(records: readonly DecisionRecord[]): Map<string, DecisionRecord> {
+  const effective = new Map<string, DecisionRecord>();
+  for (const record of records) {
+    if (record.kind === SENSITIVE_DECISION_REVOKE_KIND) effective.delete(record.rowId);
+    else effective.set(record.rowId, record);
+  }
+  return effective;
+}
+
+// The token **in force** at an occurrence, whatever settled it: a confirmed row
+// carries the engine's suggestion and an edited one carries the lawyer's.
+// Reading only the second would be a hole - a confirmation at one occurrence and
+// an edit to that same token at another entity would publish two people as one,
+// and the edit alone would never be compared with the confirmation already there.
+function tokenInForce(record: DecisionRecord, row: DecisionRow): string | null {
+  if (record.kind === 'edit') return record.token;
+  if (record.kind === 'confirm') return row.suggestedToken;
+  return null;
+}
+
+// The entity an id belongs to once the declared merges are followed.  A merge is
+// not a fact this layer can discover - it is a lawyer's statement that two ids
+// were one person - so it is an input, and the only thing done with it is
+// following it.  The whole chain is walked, because a merge of a merge is still
+// one person; a cycle is refused rather than followed.
+export function canonicalEntityId(merges: Record<string, string> | null | undefined, entityId: string | null): string | null {
+  if (!merges || entityId === null) return entityId;
+  const seen = new Set<string>();
+  let current = entityId;
+  while (current in merges) {
+    if (seen.has(current)) throw new SensitiveDecisionError();
+    seen.add(current);
+    current = merges[current];
+  }
+  return current;
+}
+
+function mergesOf(raw: Record<string, string> | null | undefined): Record<string, string> | null {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw !== 'object' || Array.isArray(raw)) throw new SensitiveDecisionError();
+  for (const [key, value] of Object.entries(raw)) {
+    if (typeof key !== 'string' || key.length === 0 || typeof value !== 'string' || value.length === 0)
+      throw new SensitiveDecisionError();
+    // Every chain is walked here rather than at the point of use, so a map that
+    // cannot be followed is refused whatever the act happens to be - a cycle is
+    // not a statement about anyone, and discovering that only when some other
+    // row sends the rule down that path would make the refusal depend on the
+    // rest of the case.
+    canonicalEntityId(raw, key);
+  }
+  return raw;
+}
+
+// Record one decision, returning a new journal rather than changing this one:
+// the caller decides when a decision becomes durable, and a function that edited
+// the journal in place would make "the file on disk still holds the old state"
+// indistinguishable from "the write failed".
+export function appendDecision(journal: unknown, listing: unknown, salt: unknown, input: DecisionInput,
+  declaredMerges?: Record<string, string> | null): SensitiveDecisionJournal {
+  const current = parseDecisionJournal(journal);
+  if (decisionSaltFingerprint(salt) !== current.saltFingerprint) throw new SensitiveDecisionError();
+  const { rowId, actor, at } = input;
+  const kind = input.kind;
+  const token = input.token ?? null;
+  const revokes = input.revokes ?? null;
+  if (typeof kind !== 'string' || !(SENSITIVE_DECISION_KINDS as readonly string[]).includes(kind))
+    throw new SensitiveDecisionError('SENSITIVE_DECISION_KIND_INVALID');
+  if (!sensitiveDecisionActorSchema.safeParse(actor).success || !sensitiveDecisionAtSchema.safeParse(at).success)
+    throw new SensitiveDecisionError();
+  const merges = mergesOf(declaredMerges);
+  const rows = decisionRows(listing);
+  const row = rows.find((entry) => entry.rowId === rowId);
+  if (!row) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNKNOWN');
+
+  if (kind === 'edit') {
+    if (!sensitiveDecisionTokenSchema.safeParse(token).success)
+      throw new SensitiveDecisionError('SENSITIVE_DECISION_TOKEN_INVALID');
+    if (revokes !== null) throw new SensitiveDecisionError('SENSITIVE_DECISION_KIND_INVALID');
+  } else if (kind === SENSITIVE_DECISION_REVOKE_KIND) {
+    if (token !== null || typeof revokes !== 'number') throw new SensitiveDecisionError('SENSITIVE_DECISION_KIND_INVALID');
+  } else if (token !== null || revokes !== null) throw new SensitiveDecisionError('SENSITIVE_DECISION_KIND_INVALID');
+  // Nothing to confirm: the engine never proposed a token for this occurrence,
+  // so "confirm" would silently mean "keep".  The lawyer has `keep` for that.
+  if (kind === 'confirm' && row.suggestedToken === null) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNPLACED');
+
+  const effective = effectiveRecords(current.records as unknown as DecisionRecord[]);
+  if (kind === SENSITIVE_DECISION_REVOKE_KIND) {
+    const standing = effective.get(rowId);
+    // Revoking something that is not the standing decision is a stale click or a
+    // doctored trail; either way the row would change state without the record
+    // saying what it changed from.
+    if (!standing || standing.seq !== revokes) throw new SensitiveDecisionError('SENSITIVE_DECISION_REVOKE_STALE');
+  } else if (kind === 'confirm' || kind === 'edit') {
+    const proposed = kind === 'confirm' ? row.suggestedToken : token;
+    for (const [otherId, record] of effective) {
+      if (otherId === rowId) continue;
+      const other = rows.find((entry) => entry.rowId === otherId);
+      if (!other) continue;
+      const otherToken = tokenInForce(record, other);
+      if (otherToken === null) continue;
+      // One entity may never carry two tokens, and two entities may never share
+      // one: the first hides that one person is called two things across files,
+      // and the second merges two people on the published side without anyone
+      // asking for a merge - which is what a declared merge records.
+      const sameEntity = row.entityId !== null && other.entityId !== null
+        && canonicalEntityId(merges, row.entityId) === canonicalEntityId(merges, other.entityId);
+      if ((sameEntity && otherToken !== proposed) || (!sameEntity && otherToken === proposed))
+        throw new SensitiveDecisionError('SENSITIVE_DECISION_TOKEN_CONFLICT');
+    }
+  }
+
+  const seq = current.records.length + 1;
+  if (seq > SENSITIVE_DECISION_MAX_RECORDS) throw new SensitiveDecisionError();
+  const record: Record<string, unknown> = {
+    seq, rowId, kind, actor, at,
+    token: kind === 'edit' ? token : null,
+    revokes: kind === SENSITIVE_DECISION_REVOKE_KIND ? revokes : null,
+    valueDigest: decisionValueDigest(salt, row.categoryId, row.text),
+    previousDigest: current.records.length ? (current.records as unknown as DecisionRecord[])[current.records.length - 1].digest : null,
+    digest: '',
+  };
+  record.digest = decisionRecordDigest(record);
+  return parseDecisionJournal({ ...current, records: [...current.records, record] });
+}
+
+// The trail as a state a reader can act on, with every binding checked: every
+// record must name a row this case has, and the digest it carries must be the
+// digest of *that row's own value* - without which a decision could be lifted
+// onto a different occurrence and still verify.
+export function replayDecisions(journal: unknown, listing: unknown, salt: unknown): SensitiveDecisionView {
+  const current = parseDecisionJournal(journal);
+  saltOf(salt);
+  if (decisionSaltFingerprint(salt) !== current.saltFingerprint) throw new SensitiveDecisionError();
+  const rows = decisionRows(listing);
+  const byId = new Map(rows.map((row) => [row.rowId, row]));
+  for (const record of current.records) {
+    const row = byId.get(record.rowId);
+    if (!row) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNKNOWN');
+    if (decisionValueDigest(salt, row.categoryId, row.text) !== record.valueDigest)
+      throw new SensitiveDecisionError('SENSITIVE_DECISION_VALUE_MISMATCH');
+  }
+  const effective = effectiveRecords(current.records as unknown as DecisionRecord[]);
+  const revoked = new Map<string, DecisionRecord>();
+  const revisions = new Map<string, number>();
+  for (const record of current.records as unknown as DecisionRecord[]) {
+    revisions.set(record.rowId, (revisions.get(record.rowId) ?? 0) + 1);
+    if (record.kind === SENSITIVE_DECISION_REVOKE_KIND) revoked.set(record.rowId, record);
+  }
+  const entries = rows.map((row) => {
+    const standing = effective.get(row.rowId);
+    const lastRevoked = revoked.get(row.rowId);
+    return {
+      rowId: row.rowId, documentId: row.documentId, categoryId: row.categoryId, risk: row.risk,
+      entityId: row.entityId, placed: row.suggestedToken !== null,
+      state: standing ? standing.kind : SENSITIVE_DECISION_UNDECIDED,
+      token: standing?.kind === 'edit' ? standing.token : (standing?.kind === 'confirm' ? row.suggestedToken : null),
+      seq: standing ? standing.seq : null,
+      actor: standing ? standing.actor : null,
+      at: standing ? standing.at : null,
+      revokedSeq: lastRevoked ? lastRevoked.seq : null,
+      revisionCount: revisions.get(row.rowId) ?? 0,
+    };
+  });
+  const byKind: Record<string, number> = {};
+  for (const record of current.records) byKind[record.kind] = (byKind[record.kind] ?? 0) + 1;
+  const undecided = entries.filter((entry) => entry.state === SENSITIVE_DECISION_UNDECIDED).length;
+  return sensitiveDecisionViewSchema.parse({
+    decisionsVersion: SENSITIVE_DECISIONS_VERSION, resolutionVersion: current.resolutionVersion,
+    saltFingerprint: current.saltFingerprint, records: current.records, entries,
+    stats: {
+      rowCount: rows.length, recordCount: current.records.length,
+      undecidedCount: undecided,
+      keptCount: entries.filter((entry) => entry.state === SENSITIVE_DECISION_KEEP_KIND).length,
+      settledCount: entries.length - undecided,
+      unplacedCount: entries.filter((entry) => !entry.placed).length,
+      unplacedSettledCount: entries.filter((entry) => !entry.placed && entry.state !== SENSITIVE_DECISION_UNDECIDED).length,
+      revokedRecordCount: byKind[SENSITIVE_DECISION_REVOKE_KIND] ?? 0,
+      revisedRowCount: entries.filter((entry) => entry.revisionCount > 1).length,
+      byKind, readyToPublish: undecided === 0,
+    },
+  });
+}
+
+function preparedDocuments(raw: unknown): { documentId: string; text: string }[] {
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > SENSITIVE_DECISION_MAX_DOCUMENTS)
+    throw new SensitiveDecisionError();
+  const seen = new Set<string>();
+  const prepared: { documentId: string; text: string }[] = [];
+  for (const entry of raw as Record<string, unknown>[]) {
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) throw new SensitiveDecisionError();
+    if (Object.keys(entry).length !== 2 || !('documentId' in entry) || !('text' in entry)) throw new SensitiveDecisionError();
+    const { documentId, text } = entry as { documentId: unknown; text: unknown };
+    if (typeof documentId !== 'string' || documentId.length === 0 || seen.has(documentId)
+      || typeof text !== 'string' || [...text].length !== text.length) throw new SensitiveDecisionError();
+    seen.add(documentId);
+    prepared.push({ documentId, text });
+  }
+  return prepared;
+}
+
+// The draft the decisions produce, with kept values still in it.
+//
+// This is where `keep` and undecided would otherwise become one thing: both
+// leave the original text where it is, so the draft alone cannot tell them
+// apart.  The result carries the per-row state as well as the text, and the
+// acceptance checks that the kept rows and the undecided rows *add up to* every
+// span left untouched - `keptCount + undecidedCount === untouchedCount` is that
+// identity stated once, and one number alone would not prove which of the two it
+// counted.
+export function applyDecisions(documents: unknown, listing: unknown, journal: unknown, salt: unknown) {
+  const view = replayDecisions(journal, listing, salt);
+  const rows = decisionRows(listing);
+  const prepared = preparedDocuments(documents);
+  const texts = new Map(prepared.map((entry) => [entry.documentId, entry.text]));
+  const stateOf = new Map(view.entries.map((entry) => [entry.rowId, entry]));
+  const grouped = new Map<string, DecisionRow[]>();
+  for (const row of rows) {
+    if (!texts.has(row.documentId)) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNKNOWN');
+    grouped.set(row.documentId, [...(grouped.get(row.documentId) ?? []), row]);
+  }
+  const outcomes: Record<string, unknown>[] = [];
+  const out = prepared.map((entry) => {
+    const text = entry.text;
+    const pieces: string[] = [];
+    let cursor = 0;
+    let substitutedCount = 0;
+    for (const row of grouped.get(entry.documentId) ?? []) {
+      const { start, end } = row;
+      if (!(start >= 0 && start < end && end <= text.length && start >= cursor) || text.slice(start, end) !== row.text)
+        throw new SensitiveDecisionError();
+      const state = stateOf.get(row.rowId)!.state;
+      let replacement: string;
+      if (state === 'confirm' || state === 'edit') {
+        if (state === 'confirm' && row.suggestedToken === null) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNPLACED');
+        replacement = stateOf.get(row.rowId)!.token as string;
+        substitutedCount += 1;
+      } else replacement = row.text;
+      pieces.push(text.slice(cursor, start), replacement);
+      cursor = end;
+      outcomes.push({ rowId: row.rowId, documentId: entry.documentId, state,
+        token: state === 'confirm' || state === 'edit' ? replacement : null,
+        replacement, start, end });
+    }
+    pieces.push(text.slice(cursor));
+    const joined = pieces.join('');
+    return { documentId: entry.documentId, text: joined, length: joined.length,
+      substitutedCount, untouchedCount: (grouped.get(entry.documentId) ?? []).length - substitutedCount };
+  });
+  const stats = view.stats;
+  return {
+    decisionsVersion: SENSITIVE_DECISIONS_VERSION, resolutionVersion: view.resolutionVersion,
+    state: stats.readyToPublish ? 'ready' : 'blocked',
+    rows: outcomes, documents: out,
+    stats: {
+      rowCount: rows.length,
+      substitutedCount: out.reduce((total, document) => total + document.substitutedCount, 0),
+      // `keptCount` counts one act and `untouchedCount` counts a shape: a kept
+      // row and an undecided row look identical in the draft, which is why the
+      // two totals must not share a name.
+      keptCount: rows.filter((row) => stateOf.get(row.rowId)!.state === SENSITIVE_DECISION_KEEP_KIND).length,
+      untouchedCount: out.reduce((total, document) => total + document.untouchedCount, 0),
+      undecidedCount: stats.undecidedCount,
+      keptCharacterCount: rows.filter((row) => stateOf.get(row.rowId)!.state === SENSITIVE_DECISION_KEEP_KIND)
+        .reduce((total, row) => total + row.text.length, 0),
+      undecidedCharacterCount: rows.filter((row) => stateOf.get(row.rowId)!.state === SENSITIVE_DECISION_UNDECIDED)
+        .reduce((total, row) => total + row.text.length, 0),
+      readyToPublish: stats.readyToPublish,
+    },
+  };
+}
+
+// The trail as bytes, spelled one way in both languages.  Canonical, so
+// `encode(decode(encode(j)))` is `encode(j)` byte for byte - which is what makes
+// "the state survived the restart" a comparison of two byte strings rather than
+// of two objects that both claim to be the same.
+export const encodeDecisionJournal = (journal: unknown): Buffer =>
+  Buffer.from(`${canonicalDecision(parseDecisionJournal(journal))}\n`, 'utf8');
+
+export function decodeDecisionJournal(bytes: unknown): SensitiveDecisionJournal {
+  if (!Buffer.isBuffer(bytes)) throw new SensitiveDecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  } catch {
+    throw new SensitiveDecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+  }
+  return parseDecisionJournal(parsed);
+}

@@ -1,0 +1,91 @@
+✖ completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation (148.5291ms)
+✖ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (3572.9859ms)
+✖ route provenance validates UTC time nonnegative duration and exact engine-version binding (4.0163ms)
+✖ route history puts later completion before earlier random UUID and uses deterministic tie break (811.0162ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3813.6282
+
+✖ failing tests:
+
+test at tests\product\document-routing.test.mjs:21:1
+✖ completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation (148.5291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - '2026-09-10T12:00:00.000Z'
+
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing.test.mjs:24:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '2026-09-10T12:00:00.000Z',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\renderer-shell.test.mjs:14:1
+✖ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (3572.9859ms)
+  Error:
+  Error: Error: Condition timeout
+      at C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\fixtures\recognition-electron.cjs:11:31
+
+      at ChildProcess.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/renderer-shell.test.mjs:25:111)
+      at ChildProcess.emit (node:events:509:28)
+      at maybeClose (node:internal/child_process:1141:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+test at tests\product\route-record-store.test.mjs:11:1
+✖ route provenance validates UTC time nonnegative duration and exact engine-version binding (4.0163ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-record-store.test.mjs:14:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\route-record-store.test.mjs:20:1
+✖ route history puts later completion before earlier random UUID and uses deterministic tie break (811.0162ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "engineVersion",
+        "durationMs"
+      ],
+      "path": [
+        "attempts",
+        0
+      ],
+      "message": "Unrecognized keys: \"engineVersion\", \"durationMs\""
+    },
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "completedAt",
+        "durationMs"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"completedAt\", \"durationMs\""
+    }
+  ]
+      at RouteRecordStore.commit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/route-record-store.ts:48:34)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/route-record-store.test.mjs:24:18)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

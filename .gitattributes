@@ -1,0 +1,30 @@
+tests/fixtures/T00.4/** -text
+# Preserve upstream notices and hash-bound generated evidence byte for byte.
+references/markitdown/** -text -whitespace
+artifacts/T03.1/** -text -whitespace
+python-core/desensitizer_core/markitdown_*.py text eol=lf
+python-core/desensitizer_core/sidecar_worker.py text eol=lf
+artifacts/T03.2/** -text -whitespace
+tests/fixtures/T03.3/** -text -whitespace
+artifacts/T03.3/** -text -whitespace
+tests/fixtures/T03.4/** -text -whitespace
+artifacts/T03.4/** -text -whitespace
+python-core/tests/test_pdf_quality.py text eol=lf
+python-core/tests/test_office_text.py text eol=lf
+tools/office/*.py text eol=lf
+python-core/tests/test_markitdown*.py text eol=lf
+python-core/requirements-markitdown.lock -text whitespace=cr-at-eol
+tools/markitdown/*.py text eol=lf
+tests/product/markitdown-adapter.test.mjs text eol=lf
+# Preserve MinerU lock, bundled scripts and acceptance evidence without newline conversion.
+references/mineru/** -text -whitespace
+artifacts/T04.1/** -text -whitespace
+tools/mineru/** -text whitespace=cr-at-eol
+tools/acceptance/verify-t041.mjs -text whitespace=cr-at-eol
+tests/product/mineru-management.test.mjs -text whitespace=cr-at-eol
+python-core/tests/test_mineru_*.py -text whitespace=cr-at-eol
+python-core/requirements-mineru.lock -text whitespace=cr-at-eol
+python-core/desensitizer_core/mineru_*.py -text whitespace=cr-at-eol
+artifacts/T04.2/** -text -whitespace
+artifacts/T04.3/** -text -whitespace
+tests/fixtures/T04.3/** -text -whitespace

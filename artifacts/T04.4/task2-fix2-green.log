@@ -1,0 +1,27 @@
+✔ text and scanned PDFs choose the sampled engine and expose metadata only (137.7483ms)
+✔ recoverable failures use the other engine once with a shared deadline (1.5387ms)
+✔ every non-recoverable or unknown error terminates without fallback (5.6176ms)
+✔ sample failure creates a zero-attempt final record and starts no engine (0.3522ms)
+✔ forced engines skip sampling; non-PDF never reaches MinerU (1.113ms)
+✔ handoff records quality rejection and only automatic mode switches engine (0.9785ms)
+✔ busy rejection, close cancellation and pre-engine cancellation persist only safe records (1.0171ms)
+✔ a failed immutable commit blocks requests until successful recovery (0.7702ms)
+✔ a spent deadline or late cancellation cannot start a fallback or publish success (0.7962ms)
+✔ failed attempts preserve only validated real child identities (0.7011ms)
+✔ child normalization never turns path or imported-source failures into recoverable transport errors (0.3592ms)
+✔ both child services classify final lease cleanup failure as isolation failure and remain blocked (1.7177ms)
+✔ isolation failure takes precedence over cancellation and blocks the coordinator until recovery (0.4772ms)
+✔ a source-mismatched sample is discarded before final failure persistence (0.328ms)
+✔ recovery calls both children despite first failure and retries only failures after locks are released (0.5359ms)
+✔ a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine (0.6202ms)
+✔ recovery failure stops fallback, preserves the original attempt and requires explicit recovery (0.4626ms)
+✔ recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt (0.6251ms)
+✔ a recoverable error beyond the deadline still recovers its child before the next lawyer retry (0.8195ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 246.9648

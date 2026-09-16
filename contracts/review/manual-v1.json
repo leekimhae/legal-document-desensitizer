@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "manualVersion": "sensitive-manual-v1",
+  "reviewVersion": "sensitive-review-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "scopes": [
+    "this-occurrence",
+    "from-here-on",
+    "every-material"
+  ],
+  "scopeLabels": [
+    "仅本处",
+    "当前位置及后文",
+    "全部材料"
+  ],
+  "thisScope": "this-occurrence",
+  "afterScope": "from-here-on",
+  "allScope": "every-material",
+  "recordKinds": [
+    "add",
+    "revoke"
+  ],
+  "addKind": "add",
+  "revokeKind": "revoke",
+  "requestKeys": [
+    "documentId",
+    "start",
+    "end",
+    "categoryId",
+    "scope",
+    "token"
+  ],
+  "planKeys": [
+    "manualVersion",
+    "reviewVersion",
+    "resolutionVersion",
+    "scope",
+    "scopeLabel",
+    "selection",
+    "token",
+    "materials",
+    "byMaterial",
+    "hitCount",
+    "affectedMaterialCount",
+    "crossMaterialHitCount",
+    "subsumed",
+    "planDigest",
+    "stats"
+  ],
+  "selectionKeys": [
+    "documentId",
+    "start",
+    "end",
+    "text",
+    "length",
+    "paragraphCount",
+    "pages"
+  ],
+  "tokenKeys": [
+    "categoryId",
+    "suggested",
+    "suggestedFrom",
+    "effective",
+    "source"
+  ],
+  "materialKeys": [
+    "documentId",
+    "text",
+    "paragraphs",
+    "pages",
+    "hits"
+  ],
+  "paragraphKeys": [
+    "index",
+    "textStart",
+    "length"
+  ],
+  "pageKeys": [
+    "page",
+    "start",
+    "end"
+  ],
+  "segmentKeys": [
+    "paragraphIndex",
+    "start",
+    "end"
+  ],
+  "hitKeys": [
+    "documentId",
+    "start",
+    "end",
+    "text",
+    "pages",
+    "firstParagraph",
+    "lastParagraph",
+    "segments"
+  ],
+  "subsumedKeys": [
+    "documentId",
+    "rowId",
+    "start",
+    "end"
+  ],
+  "byMaterialKeys": [
+    "documentId",
+    "hitCount",
+    "redactedCharacterCount"
+  ],
+  "planStatsKeys": [
+    "caseMaterialCount",
+    "affectedMaterialCount",
+    "paragraphCount",
+    "hitCount",
+    "crossMaterial",
+    "crossMaterialHitCount",
+    "subsumedRowCount",
+    "selectionLength",
+    "redactedCharacterCount"
+  ],
+  "recordKeys": [
+    "seq",
+    "ruleId",
+    "kind",
+    "documentId",
+    "start",
+    "end",
+    "categoryId",
+    "scope",
+    "token",
+    "actor",
+    "at",
+    "valueDigest",
+    "hitCount",
+    "hitDigest",
+    "revokes",
+    "previousDigest",
+    "digest"
+  ],
+  "journalKeys": [
+    "manualVersion",
+    "reviewVersion",
+    "resolutionVersion",
+    "saltFingerprint",
+    "records"
+  ],
+  "draftKeys": [
+    "manualVersion",
+    "reviewVersion",
+    "resolutionVersion",
+    "documents",
+    "rules",
+    "hits",
+    "byMaterial",
+    "stats"
+  ],
+  "pieceKeys": [
+    "kind",
+    "ruleId",
+    "text"
+  ],
+  "draftDocumentKeys": [
+    "documentId",
+    "text",
+    "length",
+    "pieces",
+    "replacedHitCount",
+    "redactedCharacterCount",
+    "plainCharacterCount",
+    "tokenCharacterCount"
+  ],
+  "draftRuleKeys": [
+    "ruleId",
+    "seq",
+    "inForce",
+    "documentId",
+    "start",
+    "end",
+    "categoryId",
+    "scope",
+    "token",
+    "hitCount",
+    "valueDigest",
+    "revokedBy"
+  ],
+  "draftHitKeys": [
+    "ruleId",
+    "documentId",
+    "start",
+    "end",
+    "text"
+  ],
+  "draftStatsKeys": [
+    "ruleCount",
+    "inForceCount",
+    "revokedCount",
+    "hitCount",
+    "replacedHitCount",
+    "replacedRuleCount",
+    "tokenCount",
+    "redactedCharacterCount",
+    "plainCharacterCount",
+    "draftLength",
+    "sourceLength",
+    "unplacedRowCount",
+    "affectedMaterialCount"
+  ],
+  "maxRules": 2000,
+  "maxHitsPerRule": 2000,
+  "maxSelectionLength": 200,
+  "maxDocuments": 64,
+  "maxActor": 64,
+  "maxSalt": 256,
+  "tokenPattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$",
+  "atPattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$",
+  "ruleIdPattern": "^rule-\\d{6}$",
+  "guardCodes": [
+    "SENSITIVE_MANUAL_HIT_NOT_REPLACED",
+    "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED"
+  ],
+  "codes": [
+    "SENSITIVE_MANUAL_INPUT_INVALID",
+    "SENSITIVE_MANUAL_SCOPE_INVALID",
+    "SENSITIVE_MANUAL_CATEGORY_INVALID",
+    "SENSITIVE_MANUAL_DOCUMENT_UNKNOWN",
+    "SENSITIVE_MANUAL_SELECTION_INVALID",
+    "SENSITIVE_MANUAL_TOKEN_INVALID",
+    "SENSITIVE_MANUAL_TOKEN_TAKEN",
+    "SENSITIVE_MANUAL_ENTITY_PARTIAL",
+    "SENSITIVE_MANUAL_RULE_OVERLAP",
+    "SENSITIVE_MANUAL_HITS_OVERLAP",
+    "SENSITIVE_MANUAL_RULE_UNKNOWN",
+    "SENSITIVE_MANUAL_RULE_STALE",
+    "SENSITIVE_MANUAL_REVOKE_STALE",
+    "SENSITIVE_MANUAL_HIT_NOT_REPLACED",
+    "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED",
+    "SENSITIVE_MANUAL_JOURNAL_TAMPERED"
+  ]
+}

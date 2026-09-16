@@ -1,0 +1,17 @@
+Native: recovered
+Starting ready
+Native: failed HOST_INTEGRITY
+Native: recovered
+file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/mineru-service.ts:84
+        throw new SidecarError('RUNTIME_INTEGRITY');
+              ^
+
+SidecarError: 运行环境完整性校验失败。
+    at MineruService.run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/mineru-service.ts:84:15)
+    at async MineruService.initialize (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/mineru-service.ts:62:16)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-mineru-service.mjs:57:20 {
+  code: 'RUNTIME_INTEGRITY',
+  jobId: undefined
+}
+
+Node.js v22.22.2

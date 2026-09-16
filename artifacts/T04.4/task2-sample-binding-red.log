@@ -1,0 +1,23 @@
+✖ a source-mismatched sample is discarded before final failure persistence (140.3069ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.5522
+
+✖ failing tests:
+
+test at tests\product\document-routing.test.mjs:77:1
+✖ a source-mismatched sample is discarded before final failure persistence (140.3069ms)
+  Error: 通信连接不可用。
+      at DocumentRoutingService.run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/document-routing-service.ts:78:194)
+      at async DocumentRoutingService.route (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/document-routing-service.ts:30:14)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing.test.mjs:78:60)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'TRANSPORT_ERROR',
+    jobId: undefined
+  }

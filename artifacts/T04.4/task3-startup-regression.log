@@ -1,0 +1,13 @@
+✔ concurrent calls awaiting recovery reserve exactly one Job and close waits for it (4.3499ms)
+✔ closing during recovery prevents a waiting conversion from starting (0.4621ms)
+✔ shutdown retries retained failed lease cleanup and releases successful retries (0.1864ms)
+✔ native recovery failures block workspace requests until explicit retry succeeds (0.3156ms)
+✔ every quit request waits for cleanup, including repeated last-window closure (2.652ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.4085

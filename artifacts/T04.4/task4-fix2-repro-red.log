@@ -1,0 +1,5 @@
+build a: bytes=16384 sha256=7612d672081acd0a4bd8461e66e491630c77816f38f2587064055479e5397e8b COFF-TimeDateStamp=0x6aa3f752
+build b: bytes=16384 sha256=26fc362c6d821d31ff230c10b4d942be8b7bd969e317c589842ef229e9266493 COFF-TimeDateStamp=0x6aa3f753
+
+两次构建哈希相同: no（不可复现）
+结论：同一源码两次构建产出不同字节 → 修复前「二进制绑定」类证据每轮重建即失效。

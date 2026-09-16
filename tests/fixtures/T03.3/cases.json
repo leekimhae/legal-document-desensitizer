@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "syntheticOnly": true,
+  "cases": [
+    {
+      "id": "txt-utf8",
+      "format": "txt",
+      "file": "txt-utf8.txt",
+      "category": "encoding",
+      "sha256": "0a209987c85512318bb549a2a211e649588d853cb2a3202186ebff67344786ff",
+      "expected": "txt-utf8.expected.md"
+    },
+    {
+      "id": "txt-utf8-bom",
+      "format": "txt",
+      "file": "txt-utf8-bom.txt",
+      "category": "encoding",
+      "sha256": "b8c46a40a22a8436f3ef4b4fa593fc6e566fd35cabb68930de54d9eddcec7f61",
+      "expected": "txt-utf8-bom.expected.md"
+    },
+    {
+      "id": "txt-utf16-le",
+      "format": "txt",
+      "file": "txt-utf16-le.txt",
+      "category": "encoding",
+      "sha256": "76730ea22fc7494fe2abb19c7fd3c89d0bc8c47edc573f31591c63e7f80ffe21",
+      "expected": "txt-utf16-le.expected.md",
+      "smoke": true
+    },
+    {
+      "id": "txt-utf16-be",
+      "format": "txt",
+      "file": "txt-utf16-be.txt",
+      "category": "encoding",
+      "sha256": "64d8d490f5c4ab8e0834abd0612c367ac829e849d997d1d57237ae7662b3f63e",
+      "expected": "txt-utf16-be.expected.md"
+    },
+    {
+      "id": "txt-line-endings",
+      "format": "txt",
+      "file": "txt-line-endings.txt",
+      "category": "structure",
+      "sha256": "cf85d0039c97f743b2d1a6085ceee5b19dfe5ec841f1639c34d5886678e3f789",
+      "expected": "txt-line-endings.expected.md"
+    },
+    {
+      "id": "txt-gb18030-unmarked",
+      "format": "txt",
+      "file": "txt-gb18030-unmarked.txt",
+      "category": "exception",
+      "sha256": "e9a92cb2152c11af2c09eae63d893060ca4aefdde3dc16e2ac29a88bb1037862",
+      "error": "UNSUPPORTED_TEXT_ENCODING"
+    },
+    {
+      "id": "txt-truncated-utf8",
+      "format": "txt",
+      "file": "txt-truncated-utf8.txt",
+      "category": "exception",
+      "sha256": "62fd19fe7c1a8f974e2420b8b3820edad375089d9d848e2fd30188390abc0a19",
+      "error": "UNSUPPORTED_TEXT_ENCODING"
+    },
+    {
+      "id": "txt-utf16-no-bom",
+      "format": "txt",
+      "file": "txt-utf16-no-bom.txt",
+      "category": "exception",
+      "sha256": "3101a057c4ab0cd97f1ab9db596ca4a54811ce2bb1415a2ad588947e2aff77d9",
+      "error": "UNSUPPORTED_TEXT_ENCODING"
+    },
+    {
+      "id": "txt-utf32",
+      "format": "txt",
+      "file": "txt-utf32.txt",
+      "category": "exception",
+      "sha256": "32de35c5d68c1c20dc24e7d113f5a3ab65aaa756e6cb040c791a469c5796aef2",
+      "error": "UNSUPPORTED_TEXT_ENCODING"
+    },
+    {
+      "id": "txt-control",
+      "format": "txt",
+      "file": "txt-control.txt",
+      "category": "exception",
+      "sha256": "bb90618fa4663930bf76112ed35e063f685932ea9e5c67920909995eba35d4df",
+      "error": "INVALID_DOCUMENT"
+    },
+    {
+      "id": "txt-empty",
+      "format": "txt",
+      "file": "txt-empty.txt",
+      "category": "exception",
+      "sha256": "708708aa72d48546834083dabeebec20af2cf4be1fd2c237dd74bc3c7f61ed75",
+      "error": "EMPTY_DOCUMENT"
+    },
+    {
+      "id": "html-gb18030-structure",
+      "format": "html",
+      "file": "html-gb18030-structure.html",
+      "category": "structure-encoding",
+      "sha256": "64ffe589102eb5dec7dba89a2870e6d14eb0d2df6c5e2d552e198c9f8bcb8565",
+      "expected": "html-gb18030-structure.expected.md",
+      "absent": [
+        "SECRET SCRIPT",
+        "SECRET STYLE",
+        "private title"
+      ],
+      "smoke": true
+    },
+    {
+      "id": "html-utf8-fragment",
+      "format": "html",
+      "file": "html-utf8-fragment.html",
+      "category": "encoding-structure",
+      "sha256": "177ccd71944f5bbe0cc05ca96e2f7daaa360afefe6136610a1834a6ea3c56cb2",
+      "expected": "html-utf8-fragment.expected.md"
+    },
+    {
+      "id": "html-utf16-bom",
+      "format": "html",
+      "file": "html-utf16-bom.html",
+      "category": "encoding-structure",
+      "sha256": "ad1bbae8f4a1da1f569a2fa17a905965ff774d936f8b31b8f9e7d2f8becff5c2",
+      "expected": "html-utf16-bom.expected.md"
+    },
+    {
+      "id": "html-legacy-meta",
+      "format": "html",
+      "file": "html-legacy-meta.html",
+      "category": "encoding-structure",
+      "sha256": "5af635fdf56a439137c509961db6f369cb3325f8f2e50974a5b4bed7a6dc3685",
+      "expected": "html-legacy-meta.expected.md"
+    },
+    {
+      "id": "html-malformed-tolerated",
+      "format": "html",
+      "file": "html-malformed-tolerated.html",
+      "category": "encoding-structure",
+      "sha256": "877c1ea79c1998c123b33ddc5adae446319f83d8181c88f70a2425c8823b0bbf",
+      "expected": "html-malformed-tolerated.expected.md"
+    },
+    {
+      "id": "html-comment-meta",
+      "format": "html",
+      "file": "html-comment-meta.html",
+      "category": "encoding-structure",
+      "sha256": "33e6bf3d72e00b77eb049cd209fe50ff732fcccb6763d5d08635e8a725e9d6fd",
+      "expected": "html-comment-meta.expected.md"
+    },
+    {
+      "id": "html-conflict",
+      "format": "html",
+      "file": "html-conflict.html",
+      "category": "exception",
+      "sha256": "0b3c14a1c0cd3aa802a7029cbae8872bc3e9e8d296b0c0eb9d520ee0b8093050",
+      "error": "UNSUPPORTED_TEXT_ENCODING"
+    },
+    {
+      "id": "html-bom-conflict",
+      "format": "html",
+      "file": "html-bom-conflict.html",
+      "category": "exception",
+      "sha256": "f38840f1258758d0fb48fc6feafe8d61aefad64f12fabd96cd91e88d31250eae",
+      "error": "UNSUPPORTED_TEXT_ENCODING"
+    },
+    {
+      "id": "html-unknown-codec",
+      "format": "html",
+      "file": "html-unknown-codec.html",
+      "category": "exception",
+      "sha256": "cbd612aa5980d8d762974e3c4bb7d33634a4a31345aa5eb5ba62acdf5581e31e",
+      "error": "UNSUPPORTED_TEXT_ENCODING"
+    },
+    {
+      "id": "html-invalid-byte",
+      "format": "html",
+      "file": "html-invalid-byte.html",
+      "category": "exception",
+      "sha256": "6139defcc15274b1f84a51123f53a0fc1746dce70acccf5593ed2733293a54c4",
+      "error": "UNSUPPORTED_TEXT_ENCODING"
+    },
+    {
+      "id": "html-empty-visible",
+      "format": "html",
+      "file": "html-empty-visible.html",
+      "category": "exception",
+      "sha256": "5e3c763fd578e03f69f875636c985d8844fdcc3eb0ba6c60574f0aa12048f816",
+      "error": "EMPTY_DOCUMENT"
+    },
+    {
+      "id": "html-deep",
+      "format": "html",
+      "file": "html-deep.html",
+      "category": "exception",
+      "sha256": "e2475158125ec6dd459d289183426669cc335bcf8008da8028e936884136cf8d",
+      "error": "DOCUMENT_LIMIT_EXCEEDED"
+    },
+    {
+      "id": "docx-structure",
+      "format": "docx",
+      "file": "docx-structure.docx",
+      "category": "structure",
+      "sha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560",
+      "contains": [
+        "# 合成案件",
+        "## 事实",
+        "**重点**与*备注*",
+        "1. 第一项\n2. 第二项",
+        "* 补充项",
+        "| 名称 | 金额 |",
+        "| 费用 | 100 |",
+        "[来源](https://example.invalid/evidence)"
+      ],
+      "smoke": true
+    },
+    {
+      "id": "docx-unicode-break",
+      "format": "docx",
+      "file": "docx-unicode-break.docx",
+      "category": "structure",
+      "sha256": "73059b634a825ce3e98cdb6b9fad063b4a5f70594f4bad87b8d319c790e96751",
+      "expected": "docx-unicode-break.expected.md"
+    },
+    {
+      "id": "docx-truncated",
+      "format": "docx",
+      "file": "docx-truncated.docx",
+      "category": "exception",
+      "sha256": "9e357d7e1fe133f915ac8f2599f80b55ab06c2068f9fa16f6ba2ce994e94546a",
+      "error": "DOCUMENT_CONVERSION_FAILED"
+    },
+    {
+      "id": "docx-malformed-xml",
+      "format": "docx",
+      "file": "docx-malformed-xml.docx",
+      "category": "exception",
+      "sha256": "ffb11ec44c97609f401285467fc75eb03af8975fafdd6ddae3a05ca98cc81c96",
+      "error": "DOCUMENT_CONVERSION_FAILED"
+    },
+    {
+      "id": "docx-empty",
+      "format": "docx",
+      "file": "docx-empty.docx",
+      "category": "exception",
+      "sha256": "e40a81056b160de9e303c95dfbbaee17fe6fe0a5846115e18dd9551b355cd22c",
+      "error": "EMPTY_DOCUMENT"
+    },
+    {
+      "id": "docx-revision",
+      "format": "docx",
+      "file": "docx-revision.docx",
+      "category": "exception",
+      "sha256": "999aa4305767d9a642640aaccfaadb6d1fe09b9d61fe3618ee6e034f169add4f",
+      "error": "UNSUPPORTED_DOCX_STRUCTURE"
+    },
+    {
+      "id": "docx-merged-table",
+      "format": "docx",
+      "file": "docx-merged-table.docx",
+      "category": "exception",
+      "sha256": "bdd761bb47d36472ab1b536d343f1f483ccb351b9a4f540e4353926848094d77",
+      "error": "UNSUPPORTED_DOCX_STRUCTURE"
+    },
+    {
+      "id": "docx-external-link",
+      "format": "docx",
+      "file": "docx-external-link.docx",
+      "category": "exception",
+      "sha256": "f393b3085a8e3c8d88b127d554d2ddcdd0b3d49b9a2d8ef620be5a5c5565ee68",
+      "error": "EXTERNAL_RESOURCE_DENIED"
+    }
+  ]
+}

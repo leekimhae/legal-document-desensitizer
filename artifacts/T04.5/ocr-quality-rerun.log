@@ -1,0 +1,26 @@
+Starting the real automatic route
+starting 0
+checking 10
+sampling 20
+writing 90
+starting 0
+checking 10
+loading-model 40
+starting 0
+checking 10
+converting 20
+AssertionError [ERR_ASSERTION]: [{"engine":"mineru","engineVersion":"3.4.5","durationMs":158910,"status":"failed","jobId":"025f9766-9710-400d-8b0c-232b3ed271c0","errorCode":"INTERNAL_ERROR"},{"engine":"markitdown","engineVersion":"0.1.7","durationMs":35731,"status":"quality-rejected","jobId":"4eb5985f-c2d2-4cf0-b17c-a8ef993ea97a","errorCode":"INVALID_RESPONSE","reasons":["IMAGE_DOMINANT","NO_TEXT_LAYER"]}]
++ actual - expected
+
++ 'failed'
+- 'succeeded'
+
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-mineru-quality.mjs:87:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'failed',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

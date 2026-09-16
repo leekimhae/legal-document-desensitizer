@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "sensitive-policy-v2",
+  "ruleSetVersion": "sensitive-rules-v4",
+  "categories": [
+    {
+      "id": "id_card",
+      "label": "身份证号",
+      "tokenLabel": "身份证",
+      "priority": 10,
+      "implemented": true,
+      "description": "居民身份证号码：18 位（末位可为 X）或 15 位旧证号，校验行政区划码、出生日期与 ISO 7064 MOD 11-2 校验位"
+    },
+    {
+      "id": "credit_code",
+      "label": "统一社会信用代码",
+      "tokenLabel": "信用代码",
+      "priority": 20,
+      "implemented": true,
+      "description": "18 位统一社会信用代码（GB 32100-2015 字符集），校验 MOD 31-2 校验位"
+    },
+    {
+      "id": "bank_card",
+      "label": "银行卡号",
+      "tokenLabel": "银行卡",
+      "priority": 30,
+      "implemented": true,
+      "description": "银行卡号：15–19 位，可含每 4 位一个空格或连字符，校验 Luhn 校验位"
+    },
+    {
+      "id": "plate",
+      "label": "车牌号",
+      "tokenLabel": "车牌",
+      "priority": 40,
+      "implemented": true,
+      "description": "车牌号码：普通、新能源与使领馆号牌，校验省份字与号牌字母表"
+    },
+    {
+      "id": "phone",
+      "label": "电话",
+      "tokenLabel": "电话",
+      "priority": 50,
+      "implemented": true,
+      "description": "电话号码：手机号（含 +86）与固定电话（含区号和分机），校验区号结构与本地号长度"
+    },
+    {
+      "id": "email",
+      "label": "电子邮箱",
+      "tokenLabel": "邮箱",
+      "priority": 60,
+      "implemented": true,
+      "description": "电子邮件地址，校验本地部分、域名与顶级域结构"
+    },
+    {
+      "id": "name",
+      "label": "姓名",
+      "tokenLabel": "姓名",
+      "priority": 70,
+      "implemented": true,
+      "description": "自然人姓名：姓氏词表＋称谓标签＋非姓名用字边界；无称谓的姓氏开头词组不报告，已写「某」的姓名不重复脱敏"
+    },
+    {
+      "id": "organization",
+      "label": "企业名称",
+      "tokenLabel": "企业",
+      "priority": 80,
+      "implemented": true,
+      "description": "企业与社会组织名称：须有字号与组织形式后缀（公司、事务所、合伙企业、协会等）；无字号的国家机关名称不在本类"
+    },
+    {
+      "id": "court",
+      "label": "法院名称",
+      "tokenLabel": "法院",
+      "priority": 90,
+      "implemented": true,
+      "description": "人民法院与专门法院名称：须有法院后缀与层级、行政区划或专门化限定语"
+    },
+    {
+      "id": "case_number",
+      "label": "案号",
+      "tokenLabel": "案号",
+      "priority": 100,
+      "implemented": true,
+      "description": "法院案号：（年度）＋法院代字＋案件类型代字＋编号＋号，校验年份窗口与案件类型代字表"
+    },
+    {
+      "id": "address",
+      "label": "地址",
+      "tokenLabel": "地址",
+      "priority": 110,
+      "implemented": true,
+      "description": "住所地、经常居住地等地址：须两级以上行政区划，或一级行政区划加道路／村组／门牌，或道路加门牌"
+    },
+    {
+      "id": "account",
+      "label": "银行账户",
+      "tokenLabel": "账户",
+      "priority": 120,
+      "implemented": true,
+      "description": "银行账户及其他支付账号：8–32 位数字（可分组），须有账号类标签；补上裸数字串且非 Luhn 时银行卡类别丢弃的那一档"
+    }
+  ]
+}

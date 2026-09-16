@@ -1,0 +1,16 @@
+[WARN] Unsupported engine: wanted: {"node":"24.19.0"} (current: {"node":"v22.22.2","pnpm":"11.19.0"})
+$ oxlint desktop tools tests/product
+
+  ! eslint(no-control-regex): Unexpected control characters
+    ,-[tools/verify-upstream-lock.mjs:37:32]
+ 36 |   if (typeof path !== 'string' || path.length === 0 || path.startsWith('/') || /^[A-Za-z]:/.test(path)) return false;
+ 37 |   if (path.includes('\\') || /[\u0000-\u001f\u007f]/.test(path)) return false;
+    :                                ^^^|^^ ^^^|^^
+    :                                   |      `-- 'U+001F' is a control character.
+    :                                   `-- 'U+0000' is a control character.
+ 38 |   const segments = path.split('/');
+    `----
+  help: Avoid matching control characters in regular expressions. If intentional, consider using a Unicode escape instead.
+
+Found 1 warning and 0 errors.
+Finished in 15ms on 169 files with 96 rules using 20 threads.

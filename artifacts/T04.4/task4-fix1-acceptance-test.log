@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: routing acceptance refuses to relabel previous passes through resume
+ok 1 - routing acceptance refuses to relabel previous passes through resume
+  ---
+  duration_ms: 732.1137
+  type: 'test'
+  ...
+# Subtest: real routing evidence proves text, scan, forced modes, one fallback and bound source hashes
+ok 2 - real routing evidence proves text, scan, forced modes, one fallback and bound source hashes
+  ---
+  duration_ms: 11.4261
+  type: 'test'
+  ...
+# Subtest: retry, immutability, recovery and cleanup are proven by the same real run
+ok 3 - retry, immutability, recovery and cleanup are proven by the same real run
+  ---
+  duration_ms: 0.7312
+  type: 'test'
+  ...
+# Subtest: window evidence and screenshot bind the current renderer and main sources
+ok 4 - window evidence and screenshot bind the current renderer and main sources
+  ---
+  duration_ms: 5.9944
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1288.9777

@@ -1,0 +1,92 @@
+import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { z } from 'zod';
+
+export const pathCodes = ['PATH_INVALID','PATH_DENIED','PATH_LINK','PATH_CHANGED','PATH_COLLISION','PATH_LIMIT','PATH_BUSY','PATH_IO','PATH_PROTOCOL','PATH_EXPIRED','PATH_REVOKED','PATH_RECOVERY'] as const;
+export class PathError extends Error { readonly code: typeof pathCodes[number]; constructor(code: typeof pathCodes[number]) { super(code); this.code = code; } }
+export const nativeInfoSchema = z.strictObject({ identity: z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/), directory: z.boolean(), readonly: z.boolean(), bytes: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER) });
+export type NativeInfo = z.infer<typeof nativeInfoSchema>;
+export interface PathCheck { identity?: string; anchor?: string; anchorIdentity?: string; maxBytes?: number }
+const replySchema = z.discriminatedUnion('ok', [z.strictObject({ id: z.uuid(), ok: z.literal(true), result: z.unknown() }), z.strictObject({ id: z.uuid(), ok: z.literal(false), code: z.enum(pathCodes) })]);
+function binaryPath(): string {
+  const here = dirname(fileURLToPath(import.meta.url));
+  // Source tests and bundled Main both use the fixed build asset, never caller-supplied executables.
+  return here.endsWith('paths') ? resolve(here, '../../..', 'out/native/PathBroker.exe') : resolve(here, '..', here.endsWith('chunks') ? '../native/PathBroker.exe' : 'native/PathBroker.exe');
+}
+export class NativePathBroker {
+  private child?: ChildProcessWithoutNullStreams;
+  private pending = new Map<string, { resolve: (value: unknown) => void; reject: (error: PathError) => void; timer: NodeJS.Timeout }>();
+  private buffer = ''; private closed = false;
+  private start(): void {
+    if (this.child) return;
+    if (this.closed || process.platform !== 'win32') throw new PathError('PATH_IO');
+    const child = spawn(binaryPath(), [], { windowsHide: true, stdio: 'pipe', env: { SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR } }); this.child = child;
+    child.stdout.setEncoding('utf8'); child.stdout.on('data', (chunk: string) => {
+      this.buffer += chunk; if (this.buffer.length > 2 * 1024 * 1024) { this.fail(); return; }
+      let end: number; while ((end = this.buffer.indexOf('\n')) >= 0) {
+        const line = this.buffer.slice(0,end); this.buffer = this.buffer.slice(end + 1);
+        try {
+          const response = replySchema.parse(JSON.parse(line)); const pending = this.pending.get(response.id);
+          if (!pending) throw Error('Unknown reply'); this.pending.delete(response.id); clearTimeout(pending.timer);
+          if (response.ok) pending.resolve(response.result); else pending.reject(new PathError(response.code));
+        } catch { this.fail(); return; }
+      }
+    });
+    child.stderr.on('data', () => this.fail()); child.on('error', () => this.fail()); child.on('exit', () => this.fail());
+  }
+  private fail(): void {
+    this.closed = true; this.child?.kill();
+    for (const item of this.pending.values()) { clearTimeout(item.timer); item.reject(new PathError('PATH_IO')); } this.pending.clear();
+  }
+  private async request(op: string, path: string, options: Record<string, unknown> = {}): Promise<unknown> {
+    if (this.closed) throw new PathError('PATH_IO'); if (this.pending.size >= 32) throw new PathError('PATH_LIMIT'); this.start();
+    const id = randomUUID(); const data = JSON.stringify({ id, op, path, ...options }) + '\n'; if (Buffer.byteLength(data) > 2 * 1024 * 1024) throw new PathError('PATH_LIMIT');
+    return new Promise((resolve, reject) => { const timer = setTimeout(() => this.fail(), 15000); this.pending.set(id, { resolve, reject, timer }); this.child!.stdin.write(data, (error) => { if (error) this.fail(); }); });
+  }
+  async inspect(path: string, check: PathCheck = {}): Promise<NativeInfo> { return nativeInfoSchema.parse(await this.request('inspect', path, { ...check })); }
+  async read(path: string, check: PathCheck = {}): Promise<Buffer> {
+    const result = z.strictObject({ data: z.string().max(1398104).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).parse(await this.request('read', path, { maxBytes: 1048576, ...check })); return Buffer.from(result.data,'base64');
+  }
+  async hash(path: string, check: PathCheck = {}): Promise<string> { return z.strictObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/) }).parse(await this.request('hash', path, { maxBytes: 33554432, ...check })).sha256; }
+  async writeNew(path: string, bytes: Buffer, check: PathCheck = {}): Promise<void> {
+    if (bytes.length > 1048576) throw new PathError('PATH_LIMIT'); z.strictObject({ bytes: z.literal(bytes.length) }).parse(await this.request('write', path, { ...check, data: bytes.toString('base64') }));
+  }
+  async mkdir(path: string, check: PathCheck = {}): Promise<NativeInfo> { return nativeInfoSchema.parse(await this.request('mkdir', path, { ...check })); }
+  async acl(path: string, sid: string, access: 'read' | 'output', revoke: boolean, check: PathCheck): Promise<void> {
+    z.strictObject({ applied: z.literal(true) }).parse(await this.request(revoke ? 'acl-revoke' : 'acl-grant', path, { ...check, sid, access }));
+  }
+  async lock(path: string, scope: 'workspace' | 'creation' | 'acl', release = false): Promise<void> {
+    z.strictObject({ applied: z.literal(true) }).parse(await this.request(release ? 'unlock' : 'lock',path,{access:scope}));
+  }
+  async moveNew(path: string, destination: string, check: PathCheck = {}): Promise<void> {
+    z.strictObject({ applied: z.literal(true) }).parse(await this.request('move-new',path,{...check,destination}));
+  }
+  async remove(path: string, check: Required<Pick<PathCheck,'identity'|'anchor'|'anchorIdentity'>>, emptyOnly=false): Promise<void> {
+    z.strictObject({ applied: z.literal(true) }).parse(await this.request(emptyOnly?'remove-empty':'remove',path,{...check}));
+  }
+  // Main's recovery validator must derive every target from the fixed workspace
+  // layout and committed receipts before calling this with the ACL mutex held.
+  async recoverAcl(path: string, sid: string, check: PathCheck): Promise<void> {
+    z.strictObject({ applied: z.literal(true) }).parse(await this.request('acl-recover',path,{...check,sid}));
+  }
+  async checkAclAbsent(path:string,sid:string,check:PathCheck):Promise<void> {
+    z.strictObject({applied:z.literal(true)}).parse(await this.request('acl-check',path,{...check,sid}));
+  }
+  async close(): Promise<void> {
+    this.closed = true;
+    const child = this.child; if (!child || child.exitCode !== null) return;
+    await new Promise<void>((resolve) => { child.once('exit', () => resolve()); child.stdin.end(); const timer = setTimeout(() => child.kill(), 2000); timer.unref(); });
+  }
+}
+
+let shared: NativePathBroker | undefined; let users = 0; let idle: NodeJS.Timeout | undefined;
+export async function withNativePaths<T>(operation: (broker: NativePathBroker) => Promise<T>): Promise<T> {
+  if (idle) clearTimeout(idle); shared ??= new NativePathBroker(); const broker = shared; users++;
+  try { return await operation(broker); }
+  finally {
+    users--;
+    if (!users) idle = setTimeout(() => { shared = undefined; void broker.close(); }, 100);
+  }
+}

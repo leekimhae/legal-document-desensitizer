@@ -1,0 +1,299 @@
+{
+  "task": "T04.5",
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionReady": false,
+  "capturedAt": "2026-09-12T01:33:03.328Z",
+  "sourceSha256": {
+    "desktop/shared/ocr-contract.ts": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+    "desktop/shared/routing-contract.ts": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+    "desktop/shared/pdf-routing-contract.ts": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+    "desktop/native/SidecarHost.cs": "4a575399b5f56eee357d23c5395b3164519c567a2b06d3345ffab2518222e812",
+    "desktop/electron/sidecar/document-routing-service.ts": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+    "desktop/electron/sidecar/ocr-quality-report.ts": "52e421b843c44c07a53080f2ab4c0403f8186a6edbc02b7e7647f77f570db4ab",
+    "desktop/electron/sidecar/route-record-store.ts": "5870d9854a3f82459bbeb56278ab59162d63c93b959e34960974e7e523f6c3ee",
+    "python-core/desensitizer_core/ocr_quality.py": "ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176",
+    "python-core/desensitizer_core/mineru_scored.py": "e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43",
+    "python-core/desensitizer_core/mineru_ocr.py": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+    "python-core/desensitizer_core/mineru_worker.py": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+    "references/mineru/ocr-policy.json": "d18f5dc2f32aa87e6c81eeddd32a3f705865db7126a446916fd3a7417a768a00",
+    "tools/windows/build-mineru-host.mjs": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+    "tools/acceptance/run-mineru-quality.mjs": "dff1a9d16ddfe17306fdbb459ccab878a3cb61c6f8a2a26a7fc8e10072c528a1"
+  },
+  "lastAttempt": {
+    "progress": [
+      {
+        "stage": "starting",
+        "percent": 0
+      },
+      {
+        "stage": "checking",
+        "percent": 10
+      },
+      {
+        "stage": "sampling",
+        "percent": 20
+      },
+      {
+        "stage": "writing",
+        "percent": 90
+      },
+      {
+        "stage": "starting",
+        "percent": 0
+      },
+      {
+        "stage": "checking",
+        "percent": 10
+      },
+      {
+        "stage": "loading-model",
+        "percent": 40
+      },
+      {
+        "stage": "rendering",
+        "percent": 50
+      },
+      {
+        "stage": "recognizing",
+        "percent": 60
+      },
+      {
+        "stage": "writing",
+        "percent": 90
+      },
+      {
+        "stage": "complete",
+        "percent": 100
+      }
+    ]
+  },
+  "elapsedMs": 308399,
+  "mineruWorkerStarts": 1,
+  "mineruWorkerPeakWorkingSetMiB": 7607.3,
+  "confidenceMeasured": true,
+  "summary": {
+    "schemaVersion": 1,
+    "policyVersion": "pdf-route-v1",
+    "workspaceId": "fb16d71c-0712-440e-9c4c-b4a545df533d",
+    "materialId": "b52575e1-49d2-4441-818e-17a35661829d",
+    "routeJobId": "8f0532a0-02f7-4d40-a9a1-4fe346bc2c1b",
+    "completedAt": "2026-09-12T01:38:14.368Z",
+    "durationMs": 306592,
+    "mode": "auto",
+    "attempts": [
+      {
+        "engine": "mineru",
+        "engineVersion": "3.4.5",
+        "durationMs": 272772,
+        "status": "succeeded",
+        "jobId": "db912bbb-523f-46b2-8afd-fd670716507b"
+      }
+    ],
+    "status": "succeeded",
+    "finalEngine": "mineru",
+    "productionReady": false,
+    "sample": {
+      "policyVersion": "pdf-route-v1",
+      "pageCount": 2,
+      "samplePages": [
+        1,
+        2
+      ],
+      "reasons": [
+        "IMAGE_DOMINANT",
+        "NO_TEXT_LAYER"
+      ],
+      "preferredEngine": "mineru"
+    },
+    "quality": {
+      "policyVersion": "ocr-quality-v1",
+      "pageCount": 2,
+      "totalChars": 70,
+      "totalBadChars": 0,
+      "blankRatePermille": 0,
+      "garbledRatePermille": 0,
+      "blankPages": [],
+      "lowConfidencePages": [],
+      "confidence": {
+        "available": true,
+        "tokenCount": 71,
+        "meanLogprobMilli": -9,
+        "minLogprobMilli": -350,
+        "perplexityMilli": 1009,
+        "scoredBlocks": 8,
+        "totalBlocks": 9,
+        "reason": null
+      },
+      "pages": [
+        {
+          "page": 1,
+          "chars": 35,
+          "badChars": 0,
+          "blank": false,
+          "lowConfidence": false,
+          "confidence": {
+            "available": true,
+            "tokenCount": 39,
+            "meanLogprobMilli": -7,
+            "minLogprobMilli": -267,
+            "perplexityMilli": 1007,
+            "scoredBlocks": 4,
+            "totalBlocks": 4,
+            "reason": null
+          }
+        },
+        {
+          "page": 2,
+          "chars": 35,
+          "badChars": 0,
+          "blank": false,
+          "lowConfidence": false,
+          "confidence": {
+            "available": true,
+            "tokenCount": 32,
+            "meanLogprobMilli": -11,
+            "minLogprobMilli": -350,
+            "perplexityMilli": 1011,
+            "scoredBlocks": 4,
+            "totalBlocks": 5,
+            "reason": null
+          }
+        }
+      ],
+      "sampleComparison": [
+        {
+          "page": 1,
+          "sample": {
+            "chars": 0,
+            "badChars": 0,
+            "imageCoveragePermille": 1000,
+            "reasons": [
+              "IMAGE_DOMINANT",
+              "NO_TEXT_LAYER"
+            ]
+          },
+          "ocr": {
+            "chars": 35,
+            "badChars": 0,
+            "meanLogprobMilli": -7
+          },
+          "verdict": "recovered"
+        },
+        {
+          "page": 2,
+          "sample": {
+            "chars": 0,
+            "badChars": 0,
+            "imageCoveragePermille": 1000,
+            "reasons": [
+              "IMAGE_DOMINANT",
+              "NO_TEXT_LAYER"
+            ]
+          },
+          "ocr": {
+            "chars": 35,
+            "badChars": 0,
+            "meanLogprobMilli": -11
+          },
+          "verdict": "recovered"
+        }
+      ]
+    }
+  },
+  "quality": {
+    "policyVersion": "ocr-quality-v1",
+    "pageCount": 2,
+    "totalChars": 70,
+    "totalBadChars": 0,
+    "blankRatePermille": 0,
+    "garbledRatePermille": 0,
+    "blankPages": [],
+    "lowConfidencePages": [],
+    "confidence": {
+      "available": true,
+      "tokenCount": 71,
+      "meanLogprobMilli": -9,
+      "minLogprobMilli": -350,
+      "perplexityMilli": 1009,
+      "scoredBlocks": 8,
+      "totalBlocks": 9,
+      "reason": null
+    },
+    "pages": [
+      {
+        "page": 1,
+        "chars": 35,
+        "badChars": 0,
+        "blank": false,
+        "lowConfidence": false,
+        "confidence": {
+          "available": true,
+          "tokenCount": 39,
+          "meanLogprobMilli": -7,
+          "minLogprobMilli": -267,
+          "perplexityMilli": 1007,
+          "scoredBlocks": 4,
+          "totalBlocks": 4,
+          "reason": null
+        }
+      },
+      {
+        "page": 2,
+        "chars": 35,
+        "badChars": 0,
+        "blank": false,
+        "lowConfidence": false,
+        "confidence": {
+          "available": true,
+          "tokenCount": 32,
+          "meanLogprobMilli": -11,
+          "minLogprobMilli": -350,
+          "perplexityMilli": 1011,
+          "scoredBlocks": 4,
+          "totalBlocks": 5,
+          "reason": null
+        }
+      }
+    ],
+    "sampleComparison": [
+      {
+        "page": 1,
+        "sample": {
+          "chars": 0,
+          "badChars": 0,
+          "imageCoveragePermille": 1000,
+          "reasons": [
+            "IMAGE_DOMINANT",
+            "NO_TEXT_LAYER"
+          ]
+        },
+        "ocr": {
+          "chars": 35,
+          "badChars": 0,
+          "meanLogprobMilli": -7
+        },
+        "verdict": "recovered"
+      },
+      {
+        "page": 2,
+        "sample": {
+          "chars": 0,
+          "badChars": 0,
+          "imageCoveragePermille": 1000,
+          "reasons": [
+            "IMAGE_DOMINANT",
+            "NO_TEXT_LAYER"
+          ]
+        },
+        "ocr": {
+          "chars": 35,
+          "badChars": 0,
+          "meanLogprobMilli": -11
+        },
+        "verdict": "recovered"
+      }
+    ]
+  },
+  "temporaryRemoved": true
+}

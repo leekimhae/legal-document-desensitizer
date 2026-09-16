@@ -1,0 +1,54 @@
+/* The findings list (T06.1), kept in its own sheet.
+ *
+ * Not appended to `styles.css` on purpose: that sheet is bound by the acceptance
+ * evidence of the shell, workspace, import, native and routing windows, so a rule
+ * added there invalidates five screenshots that were taken of a different
+ * stylesheet - and the honest repair for a stale screenshot is to re-take it, not
+ * to re-hash it.  Here the file is bound only by the findings window that renders
+ * it, and the existing screenshots stay both valid and accurate because the
+ * application bundle does not import this panel yet (see the T06.1 limitations:
+ * the shell still shows its placeholder for the review step).
+ *
+ * The list is a wide, dense screen: filters, tallies and rows stack in one
+ * column rather than sitting beside the step copy.
+ */
+/* Compound selector, not a bare `.findings-panel`: this sheet is bundled before
+   `styles.css`, and `.import-card { display: grid }` has the same specificity, so
+   the later sheet would win and the rows would be squeezed into the second
+   column.  The extra class is what makes the one-column layout independent of
+   import order. */
+.findings-panel.import-card { display: block; }
+.findings-panel .import-card-copy { max-width: none; }
+.findings-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; margin-top: 20px; }
+.findings-filters fieldset { min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid #e2dcd3; border-radius: 8px; background: #fbfaf8; }
+.findings-filters legend { padding: 0 6px; color: #354154; font-size: 12px; font-weight: 600; }
+.findings-filters label { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.6; color: #3d4a5c; cursor: pointer; }
+.findings-filters input { flex-shrink: 0; accent-color: #8f2430; }
+.findings-filters ul { max-height: 172px; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.findings-filters li + li { margin-top: 6px; }
+.findings-filters small { margin-left: auto; color: #7b8592; font-size: 10px; white-space: nowrap; }
+.findings-axis-any { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #ddd6cc; }
+.findings-axis-any span { color: #6b6355; }
+.findings-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; padding: 12px 14px; border-radius: 8px; background: #f2f5f7; list-style: none; color: #4a586b; font-size: 12px; }
+.findings-stats strong { color: #1a2a40; font-family: Consolas, monospace; }
+.findings-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.findings-list > li { padding: 12px 14px; border: 1px solid #dde3e8; border-left: 4px solid #b9c3cc; border-radius: 8px; background: #fff; overflow-wrap: anywhere; }
+/* The most serious level is the one that has to be visible at a glance, and a
+   held-back row is shaded so "shown anyway" is legible without reading labels. */
+.findings-list > li[data-risk="pending-decision"] { border-left-color: #a22f3c; }
+.findings-list > li[data-risk="unverified"] { border-left-color: #b8862f; }
+.findings-list > li[data-pinned="true"] { background: #fffbf8; }
+.finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; color: #5c6a7d; }
+.finding-risk, .finding-awaiting, .finding-pinned { padding: 2px 8px; border-radius: 99px; font-size: 11px; white-space: nowrap; }
+.finding-risk { background: #eef1f4; color: #4a586b; }
+.finding-risk.pending-decision { background: #fbe9e9; color: #8f2430; }
+.finding-risk.unverified { background: #fdf3e2; color: #7a5a18; }
+.finding-awaiting { border: 1px solid #eed3d3; background: #fbe9e9; color: #8f2430; }
+.finding-pinned { border: 1px dashed #dcb6b6; background: #fff5f3; color: #8f2430; }
+.finding-text { margin: 8px 0 0; color: #23303f; font-size: 14px; line-height: 1.7; }
+.finding-text mark { padding: 0 2px; border-radius: 2px; background: #fbe3a6; color: inherit; }
+.finding-meta { margin: 6px 0 0; color: #6f7a88; font-size: 11px; line-height: 1.7; }
+.findings-notice { margin: 10px 0 0; color: #6b6355; font-size: 11px; line-height: 1.7; }
+.findings-unresolved { margin: 14px 0 0; padding: 10px 14px; border-left: 3px solid #b8862f; background: #fdf7ea; color: #6d5620; font-size: 12px; line-height: 1.75; }
+.findings-panel .material-empty { display: grid; gap: 6px; }
+.findings-panel .material-empty span { color: #526071; }

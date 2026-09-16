@@ -1,0 +1,85 @@
+{
+  "task": "T02.3",
+  "status": "passed",
+  "verifiedAt": "2026-09-05T15:48:44.445Z",
+  "checks": {
+    "nodeTests": {
+      "passed": 187,
+      "failed": 0,
+      "log": "artifacts/T02.3/node-tests.log"
+    },
+    "pythonSelfCheck": {
+      "passed": 2,
+      "failed": 0
+    },
+    "nodeTypecheck": true,
+    "webTypecheck": true,
+    "productionBuild": true,
+    "schemaCount": 11,
+    "lintErrors": 0,
+    "newLintWarnings": 0,
+    "review": "passed after fixes"
+  },
+  "evidence": [
+    {
+      "file": "artifacts/T01.2/security-acceptance.json",
+      "task": "T01.2",
+      "capturedAt": "2026-09-05T16:56:00.843Z",
+      "sha256": "d700608a65e91aa4d2117f5e5285dd075e5324501edbce398c8039a3a041e218"
+    },
+    {
+      "file": "artifacts/T01.3/ipc-acceptance.json",
+      "task": "T01.3",
+      "capturedAt": "2026-09-05T16:56:02.236Z",
+      "sha256": "345e8a387f5eeba4009f943f87f878729da0aeecbf667786729806d5b018ad45"
+    },
+    {
+      "file": "artifacts/T01.4/shell-acceptance.json",
+      "task": "T01.4",
+      "capturedAt": "2026-09-05T16:56:19.019Z",
+      "sha256": "e5ee3497d28978d41e2f9e190c999469c0ce36d68d7a04ffe5e790d0146290bb"
+    },
+    {
+      "file": "artifacts/T02.1/workspace-acceptance.json",
+      "task": "T02.1",
+      "capturedAt": "2026-09-05T16:56:25.502Z",
+      "sha256": "a6a1460e9d62ec99788b824ee215a47e8def9656cf3e901cc71e8c4b4e699ff9"
+    },
+    {
+      "file": "artifacts/T02.2/import-acceptance.json",
+      "task": "T02.2",
+      "capturedAt": "2026-09-05T16:56:34.134Z",
+      "sha256": "27e85a4767dfd365e66d05a5c57417f0f1516f0a46301766440e9b282c9c8a58"
+    },
+    {
+      "file": "artifacts/T02.3/path-grants-acceptance.json",
+      "task": "T02.3",
+      "capturedAt": "2026-09-05T16:56:38.963Z",
+      "sha256": "855af26bd3d1c53739f5ac215cf67facd2a2882205c0dd0410a1dc9b422009ec"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "artifacts/T02.2/import-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "9a8ba6f53ed87bc6b8a21d843b6cd9da5e87932600d442d446ce0bab28a8a6d8"
+    },
+    {
+      "file": "artifacts/T02.2/rejections-960x640.png",
+      "width": 960,
+      "height": 640,
+      "sha256": "d5e315d7d5f376de311e7b97642e36abe99dc15d838bdca1b2acd22d63564dd1"
+    },
+    {
+      "file": "artifacts/T02.2/reopened-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "7d873cc8cfed589db1084070df341efd3c2caececddcb290b652fced47fcd41a"
+    }
+  ],
+  "screenshotScope": "Current real Electron import/workspace regression; T02.3 adds no new UI. OS permission evidence is path-grants-acceptance.json.",
+  "lastRegressionTask": "T02.5",
+  "lastRegressionAt": "2026-09-05T16:59:47.708Z",
+  "historicalResults": "Original task counts and verification time retained; evidence references refreshed by the T02.5 regression. See artifacts/T02.5/verification.json for current totals."
+}

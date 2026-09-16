@@ -1,0 +1,68 @@
+/* The image-region review (T06.5), kept in its own sheet.
+ *
+ * Not appended to `styles.css` on purpose: that sheet is bound by the acceptance
+ * evidence of the shell, workspace, import, native and routing windows, so a rule
+ * added there invalidates five screenshots taken of a different stylesheet - and
+ * the honest repair for a stale screenshot is to re-take it, not to re-hash it.
+ * Here the file is bound only by the region panel that renders it.  The same
+ * reason the T06.2 sheet gives, and the same discipline: one board, one sheet.
+ *
+ * Two rules below are load-bearing rather than cosmetic.
+ *
+ * The picture and the overlay share one positioned box whose aspect ratio comes
+ * from the page's own numbers (`aspectRatio: width / height`, set inline), so the
+ * percentages the panel computes are percentages *of the page* rather than of
+ * whatever the layout happened to make the container.  A screenshot of a mismatch
+ * - the outline sliding off the black rectangle at some window width - would be
+ * the visible symptom of scaling the coordinates instead of the geometry.
+ *
+ * The outline is drawn *outside* the fill rather than over it: a box whose own
+ * pixels were translucent would hide the very thing the lawyer is checking, and a
+ * mark that covered the fill would make "the rectangle is where the value was"
+ * unfalsifiable on screen.
+ */
+.region-panel { display: block; color: #23303f; }
+.region-panel h2 { margin: 0 0 6px; color: #1a2a40; font-size: 16px; }
+.region-head { padding: 12px 14px; border: 1px solid #dde3e8; border-radius: 8px; background: #fbfaf8; }
+.region-summary { margin: 0; color: #3d4a5c; font-size: 12px; line-height: 1.8; }
+.region-legend { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid #4a6b8a; background: #f2f5f7; color: #3d4a5c; font-size: 12px; line-height: 1.75; }
+.region-refusal { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid #8f2430; background: #fdf3f3; color: #6d2130; font-size: 12px; line-height: 1.8; }
+.region-documents { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.region-documents button { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border: 1px solid #dde3e8; border-radius: 8px; background: #fff; color: #23303f; font-size: 12px; text-align: left; cursor: pointer; }
+.region-documents button[aria-pressed="true"] { border-color: #1f4e79; box-shadow: inset 0 0 0 1px #1f4e79; }
+.region-document-facts { color: #6f7a88; font-size: 11px; }
+.region-page { margin-top: 14px; padding: 12px 14px; border: 1px solid #dde3e8; border-radius: 8px; background: #fff; }
+.region-page-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.region-page-head h3 { margin: 0; color: #1a2a40; font-size: 13px; }
+.region-page-facts { margin: 0; color: #6f7a88; font-size: 11px; }
+/* The overlay is the page: percentages below are percentages of this box, and the
+   box's shape is the page's shape. */
+.region-overlay { position: relative; margin-top: 10px; max-width: 420px; border: 1px solid #e8edf1; border-radius: 6px; background: #fcfcfb; overflow: hidden; }
+.region-picture { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.region-withheld { margin: 0; padding: 24px 14px; color: #6d2130; font-size: 12px; line-height: 1.8; }
+.region-box { position: absolute; border: 2px solid #8f2430; box-shadow: inset 0 0 0 1px #fff; background: transparent; pointer-events: none; }
+.region-box[data-box-selected="true"] { border-color: #1f4e79; border-width: 3px; }
+.region-outs { margin-top: 10px; }
+.region-verdict { margin: 0; padding: 8px 12px; border-left: 3px solid #4a7a52; background: #f7faf6; color: #2f5a37; font-size: 12px; line-height: 1.75; }
+.region-outs[data-page-moved="false"] .region-verdict { border-left-color: #6f7a88; background: #f4f6f8; color: #3d4a5c; }
+.region-measures { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 8px 12px; border-radius: 6px; background: #f7f4f0; list-style: none; color: #4a586b; font-size: 11px; }
+.region-measures div { display: flex; align-items: baseline; gap: 6px; }
+.region-measures dt { color: #6f7a88; }
+.region-measures dd { margin: 0; color: #1a2a40; font-family: Consolas, monospace; }
+.region-digests { margin: 8px 0 0; color: #6f7a88; font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+.region-blocks { display: grid; gap: 10px; margin-top: 12px; }
+.region-block { padding: 10px 12px; border: 1px solid #e8edf1; border-radius: 6px; background: #fcfcfb; }
+.region-block h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0; font-size: 11px; }
+.region-block-id { color: #1a2a40; font-family: Consolas, monospace; }
+.region-block-bbox { color: #4a586b; font-family: Consolas, monospace; }
+.region-block-covered { color: #6f7a88; }
+.region-block[data-block-covered="0"] .region-block-covered { color: #8f2430; }
+.region-text { margin: 8px 0 0; padding: 8px 10px; border: 1px solid #e8edf1; border-radius: 6px; background: #fff; color: #23303f; font-size: 13px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.region-text mark { padding: 0 2px; border-radius: 2px; background: #fbe3a6; color: inherit; }
+.region-text mark[data-selected="true"] { outline: 2px solid #1f4e79; outline-offset: 1px; }
+.region-offsets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.region-offsets button { display: flex; align-items: baseline; gap: 8px; padding: 4px 10px; border: 1px solid #dde3e8; border-radius: 99px; background: #fff; color: #3d4a5c; font-size: 11px; cursor: pointer; }
+.region-offsets button[aria-pressed="true"] { border-color: #1f4e79; box-shadow: inset 0 0 0 1px #1f4e79; }
+.region-offset-text { color: #6d2130; font-family: Consolas, monospace; }
+.region-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e8edf1; color: #6f7a88; font-size: 11px; line-height: 1.8; }
+.region-footer p { margin: 0 0 4px; }

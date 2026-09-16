@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "SENSITIVE_AGENT_REQUEST_INVALID",
+        "SENSITIVE_AGENT_PATH_OUTSIDE_RELEASE",
+        "SENSITIVE_AGENT_LINK_ESCAPES_RELEASE",
+        "SENSITIVE_AGENT_NOT_IN_INDEX",
+        "SENSITIVE_AGENT_RELEASE_INVALID",
+        "SENSITIVE_AGENT_REPORT_INVALID",
+        "SENSITIVE_AGENT_ENTRY_TOO_LARGE",
+        "SENSITIVE_AGENT_TOO_MANY_ENTRIES",
+        "SENSITIVE_AGENT_DOCUMENT_MISSING",
+        "SENSITIVE_AGENT_DOCUMENT_UNREPORTED",
+        "SENSITIVE_AGENT_RELEASE_NOT_CLEANED",
+        "SENSITIVE_AGENT_DIGEST_MISMATCH",
+        "SENSITIVE_AGENT_WALK_UNSTABLE",
+        "SENSITIVE_AGENT_INSTRUCTION_DRIFT"
+      ]
+    },
+    "path": {
+      "type": "string",
+      "maxLength": 240
+    }
+  },
+  "required": [
+    "request",
+    "outcome"
+  ],
+  "additionalProperties": false
+}

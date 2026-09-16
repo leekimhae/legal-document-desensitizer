@@ -1,0 +1,101 @@
+{
+  "task": "T03.3",
+  "status": "passed",
+  "syntheticOnly": true,
+  "capturedAt": "2026-09-08T15:46:18.452Z",
+  "steps": [
+    {
+      "name": "path-grants",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 5341,
+      "log": "path-grants.log"
+    },
+    {
+      "name": "recovery-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 9128,
+      "log": "recovery-window.log"
+    },
+    {
+      "name": "import-evidence-retest",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 204,
+      "log": "import-evidence-retest.log"
+    }
+  ],
+  "previousRun": {
+    "task": "T03.3",
+    "status": "failed",
+    "syntheticOnly": true,
+    "capturedAt": "2026-09-08T15:41:51.051Z",
+    "steps": [
+      {
+        "name": "typecheck-main",
+        "passed": true,
+        "exitCode": 0,
+        "durationMs": 1360,
+        "log": "typecheck-main.log"
+      },
+      {
+        "name": "typecheck-renderer",
+        "passed": true,
+        "exitCode": 0,
+        "durationMs": 979,
+        "log": "typecheck-renderer.log"
+      },
+      {
+        "name": "lint",
+        "passed": true,
+        "exitCode": 0,
+        "durationMs": 102,
+        "log": "lint.log"
+      },
+      {
+        "name": "ipc-schema",
+        "passed": true,
+        "exitCode": 0,
+        "durationMs": 191,
+        "log": "ipc-schema.log"
+      },
+      {
+        "name": "agent-policy",
+        "passed": true,
+        "exitCode": 0,
+        "durationMs": 160,
+        "log": "agent-policy.log"
+      },
+      {
+        "name": "build",
+        "passed": true,
+        "exitCode": 0,
+        "durationMs": 2154,
+        "log": "build.log"
+      },
+      {
+        "name": "import-window",
+        "passed": true,
+        "exitCode": 0,
+        "durationMs": 8314,
+        "log": "import-window.log"
+      },
+      {
+        "name": "office-service",
+        "passed": true,
+        "exitCode": 0,
+        "durationMs": 159474,
+        "log": "office-service.log"
+      },
+      {
+        "name": "product-demo-tests",
+        "passed": false,
+        "exitCode": 1,
+        "durationMs": 53698,
+        "log": "product-demo-tests.log"
+      }
+    ]
+  },
+  "resolution": "257 full-suite tests passed; refresh two stale import-dependent evidence records and retest only their two contracts. No production code changes after the full suite."
+}

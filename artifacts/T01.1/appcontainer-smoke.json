@@ -1,0 +1,27 @@
+{
+    "schemaVersion":  1,
+    "task":  "T01.1",
+    "status":  "passed",
+    "verifiedAt":  "2026-09-04T12:10:26.1219812+00:00",
+    "runtime":  {
+                    "version":  "3.12.10",
+                    "artifactSha256":  "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3",
+                    "inventoryFileCount":  35
+                },
+    "selfCheck":  {
+                      "exitCode":  0,
+                      "payload":  {
+                                      "protocol":  "t01.1-self-check.v1",
+                                      "python":  "3.12.10",
+                                      "status":  "ok"
+                                  }
+                  },
+    "denyProbe":  {
+                      "exitCode":  13,
+                      "denied":  true
+                  },
+    "capabilitiesGranted":  0,
+    "profileDeleted":  true,
+    "aclRestored":  true,
+    "tempDirectoriesRemoved":  true
+}

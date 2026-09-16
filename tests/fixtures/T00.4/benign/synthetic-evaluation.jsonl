@@ -1,0 +1,4 @@
+{"id":"structured","note":"原创结构化号码样例","text":"申请人身份证号110101198001011232，联系电话13800138000。","expect_masked":[{"type":"身份证号","value":"110101198001011232"},{"type":"手机号","value":"13800138000"}],"expect_kept":[]}
+{"id":"amount","note":"原创金额样例","text":"本案尾款为80万元。","expect_masked":[{"type":"金额","value":"80万元"}],"expect_kept":[]}
+{"id":"email","note":"原创邮箱样例","text":"送达邮箱case.test@example.invalid。","expect_masked":[{"type":"邮箱","value":"case.test@example.invalid"}],"expect_kept":[]}
+{"id":"ordinary-number","note":"原创负样例","text":"内部材料编号202609020001仅用于测试。","expect_masked":[],"expect_kept":[{"type":"普通编号","value":"202609020001"}]}

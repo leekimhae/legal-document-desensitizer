@@ -1,0 +1,174 @@
+TAP version 13
+# Subtest: T03.3 real confined service evidence binds the current source and complete corpus
+not ok 1 - T03.3 real confined service evidence binds the current source and complete corpus
+  ---
+  duration_ms: 5.4425
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\office-acceptance-contract.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    desktop/shared/pdf-routing-contract.ts
+    + actual - expected
+    
+    + '302403645bf830a036981be1a770537ba9c9e885857464a8026a2474cd9a6783'
+    - '06c968f251fd1bdd5de509bf94b28dee2b674eeb75bdf299a5629640b7401390'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '06c968f251fd1bdd5de509bf94b28dee2b674eeb75bdf299a5629640b7401390'
+  actual: '302403645bf830a036981be1a770537ba9c9e885857464a8026a2474cd9a6783'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/office-acceptance-contract.test.mjs:18:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: T02.3 real AppContainer evidence binds minimum access, expiry, cleanup and production sources
+not ok 2 - T02.3 real AppContainer evidence binds minimum access, expiry, cleanup and production sources
+  ---
+  duration_ms: 8.2357
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\path-grants-acceptance-contract.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    tools/windows/build-path-broker.mjs: stale acceptance
+    + actual - expected
+    
+    + 'a8776213f4c33dbf4460bfc675fbcaa0ce535150c8a0b4f8b2c3fc5e401bb620'
+    - 'a8d1d7ace7a0731d6fb0eb3acdfa8dfdba8721b0bfd211ffee013413545dd4e0'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'a8d1d7ace7a0731d6fb0eb3acdfa8dfdba8721b0bfd211ffee013413545dd4e0'
+  actual: 'a8776213f4c33dbf4460bfc675fbcaa0ce535150c8a0b4f8b2c3fc5e401bb620'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/path-grants-acceptance-contract.test.mjs:26:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: T04.4 fixed PDF sample positions and preferred engine are deterministic
+ok 3 - T04.4 fixed PDF sample positions and preferred engine are deterministic
+  ---
+  duration_ms: 1.0885
+  type: 'test'
+  ...
+# Subtest: T04.4 PDF sample schema binds exact pages, totals, reasons, engine and source
+ok 4 - T04.4 PDF sample schema binds exact pages, totals, reasons, engine and source
+  ---
+  duration_ms: 3.2283
+  type: 'test'
+  ...
+# Subtest: T04.4 ordinary sidecar exposes PDF sampling as a separate child job
+ok 5 - T04.4 ordinary sidecar exposes PDF sampling as a separate child job
+  ---
+  duration_ms: 4.2548
+  type: 'test'
+  ...
+# Subtest: T04.4 sample protocol preserves only fixed safe PDF failure codes
+ok 6 - T04.4 sample protocol preserves only fixed safe PDF failure codes
+  ---
+  duration_ms: 2.45
+  type: 'test'
+  ...
+# Subtest: T03.4 real embedded PDF quality corpus
+ok 7 - T03.4 real embedded PDF quality corpus
+  ---
+  duration_ms: 5025.3141
+  type: 'test'
+  ...
+# Subtest: T03.4 handoff rejects cross-case/source/job bindings, content fields and inconsistent metrics
+ok 8 - T03.4 handoff rejects cross-case/source/job bindings, content fields and inconsistent metrics
+  ---
+  duration_ms: 2.35
+  type: 'test'
+  ...
+# Subtest: T03.4 non-PDF requests cannot claim a MinerU handoff
+ok 9 - T03.4 non-PDF requests cannot claim a MinerU handoff
+  ---
+  duration_ms: 0.2871
+  type: 'test'
+  ...
+# Subtest: T03.4 real routing evidence binds current source and PDF corpus
+not ok 10 - T03.4 real routing evidence binds current source and PDF corpus
+  ---
+  duration_ms: 7.6263
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\pdf-routing.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    tools/windows/build-sidecar-host.mjs
+    + actual - expected
+    
+    + '83968dd5e4ed961118340f058e99ad0f460ee91a3c1658010c67d2df25addcdf'
+    - '172690cf23fb53fa83ce0863a052459bc0a3df960a46c366bef21d8f9623ff9b'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '172690cf23fb53fa83ce0863a052459bc0a3df960a46c366bef21d8f9623ff9b'
+  actual: '83968dd5e4ed961118340f058e99ad0f460ee91a3c1658010c67d2df25addcdf'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/pdf-routing.test.mjs:103:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T03.2 native evidence binds real descendant termination and recovery to current host source
+not ok 11 - T03.2 native evidence binds real descendant termination and recovery to current host source
+  ---
+  duration_ms: 3.1844
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\sidecar-native-acceptance-contract.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    desktop/native/SidecarHost.cs: stale acceptance
+    + actual - expected
+    
+    + '3bf35874392892a16b688e779b2cd16a681e63031939f4f3b16e6fd1b30acad7'
+    - '412a44394ef63d486f1fd3b2ec4bbdb623245f7add5e76ac3843ca0c21024afa'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '412a44394ef63d486f1fd3b2ec4bbdb623245f7add5e76ac3843ca0c21024afa'
+  actual: '3bf35874392892a16b688e779b2cd16a681e63031939f4f3b16e6fd1b30acad7'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-native-acceptance-contract.test.mjs:11:280)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: T03.2 real Main service evidence binds conversion, cancellation and resource cleanup to current sources
+not ok 12 - T03.2 real Main service evidence binds conversion, cancellation and resource cleanup to current sources
+  ---
+  duration_ms: 5.8122
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\sidecar-service-acceptance-contract.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    desktop/shared/pdf-routing-contract.ts: stale acceptance
+    + actual - expected
+    
+    + '302403645bf830a036981be1a770537ba9c9e885857464a8026a2474cd9a6783'
+    - '06c968f251fd1bdd5de509bf94b28dee2b674eeb75bdf299a5629640b7401390'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '06c968f251fd1bdd5de509bf94b28dee2b674eeb75bdf299a5629640b7401390'
+  actual: '302403645bf830a036981be1a770537ba9c9e885857464a8026a2474cd9a6783'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sidecar-service-acceptance-contract.test.mjs:44:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 7
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6110.0798

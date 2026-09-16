@@ -1,0 +1,21 @@
+T04.4 Task 1 RED - 2026-09-10
+
+COMMAND: .runtime/python/python.exe -I -B python-core/tests/test_pdf_quality.py
+EXIT: 1
+KEY OUTPUT: ImportError: cannot import name '_sample_page_numbers' from desensitizer_core.markitdown_adapter
+
+COMMAND: .runtime/python/python.exe -I -B python-core/tests/test_sidecar_worker.py
+EXIT: 1
+KEY OUTPUT: document.sample-pdf was rejected with ProtocolError; worker sample request returned exit 2.
+
+COMMAND: node --test tests/product/pdf-routing.test.mjs
+EXIT: 1
+KEY OUTPUT: SyntaxError: pdf-routing-contract.ts does not provide an export named 'pdfSampleResultSchema'.
+
+COMMAND: node tools/windows/build-sidecar-host.mjs; node --test tests/product/sidecar-native.test.mjs
+EXIT: 1
+KEY OUTPUT: native PDF sample request validator returned HOST_PROTOCOL instead of OK (5 passed, 1 failed).
+
+RED CONFIRMATION: failures are caused by the missing PDF sampling API/method and protocol branches, not fixture or setup errors.
+
+SPEC BINDING CLARIFICATION: the approved design binds the wire method as document.pdf-sample. The pre-implementation host and worker accepted only core.status/document.convert, so the same RED establishes that document.pdf-sample was absent. Implementation and GREEN use document.pdf-sample exclusively.

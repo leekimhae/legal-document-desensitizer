@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "accessVersion": "agent-access-v1",
+  "roles": [
+    "material",
+    "instructions",
+    "index"
+  ],
+  "documentPrefix": "documents/",
+  "documentSuffix": ".md",
+  "internalNames": [
+    "versions",
+    "manifest.json",
+    "current.json",
+    "current.json.next",
+    ".CaseRedactor.publish-state.json",
+    ".CaseRedactor.publish-state.json.next"
+  ],
+  "internalPrefix": ".CaseRedactor.publish-staging-",
+  "entryKeys": [
+    "path",
+    "role",
+    "byteSize",
+    "digest"
+  ],
+  "sectionKeys": [
+    "heading",
+    "paragraphs"
+  ],
+  "materialKeys": [
+    "documentId",
+    "path",
+    "digest",
+    "byteSize",
+    "heading",
+    "paragraphs"
+  ],
+  "hitKeys": [
+    "path",
+    "paragraphIndex",
+    "line",
+    "column",
+    "text"
+  ],
+  "resultKeys": [
+    "query",
+    "scope",
+    "hits",
+    "scannedDocuments",
+    "scannedBytes",
+    "truncated"
+  ],
+  "probeKeys": [
+    "request",
+    "code",
+    "detail"
+  ],
+  "findingKeys": [
+    "probe",
+    "code",
+    "detail"
+  ],
+  "accessKeys": [
+    "schemaVersion",
+    "accessVersion",
+    "releaseId",
+    "releasePath",
+    "version",
+    "pointerReleaseId",
+    "documents",
+    "entries",
+    "sectionCount",
+    "byteCount",
+    "findings",
+    "contract"
+  ],
+  "stageCodes": {
+    "request": [
+      "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+      "SENSITIVE_ACCESS_LINK_ESCAPES_GRANT",
+      "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "SENSITIVE_ACCESS_QUERY_INVALID"
+    ],
+    "resolve": [
+      "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+      "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+      "SENSITIVE_ACCESS_POINTER_ABSENT",
+      "SENSITIVE_ACCESS_POINTER_INVALID",
+      "SENSITIVE_ACCESS_VERSION_MISSING",
+      "SENSITIVE_ACCESS_VERSION_UNSOUND",
+      "SENSITIVE_ACCESS_INDEX_INVALID",
+      "SENSITIVE_ACCESS_GRANT_INVALID",
+      "SENSITIVE_ACCESS_TEXT_TOO_LARGE",
+      "SENSITIVE_ACCESS_TOO_MANY_HITS"
+    ]
+  },
+  "stopCodes": [
+    "SENSITIVE_ACCESS_REQUEST_INVALID",
+    "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+    "SENSITIVE_ACCESS_LINK_ESCAPES_GRANT",
+    "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+    "SENSITIVE_ACCESS_QUERY_INVALID",
+    "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+    "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+    "SENSITIVE_ACCESS_POINTER_ABSENT",
+    "SENSITIVE_ACCESS_POINTER_INVALID",
+    "SENSITIVE_ACCESS_VERSION_MISSING",
+    "SENSITIVE_ACCESS_VERSION_UNSOUND",
+    "SENSITIVE_ACCESS_INDEX_INVALID",
+    "SENSITIVE_ACCESS_GRANT_INVALID",
+    "SENSITIVE_ACCESS_TEXT_TOO_LARGE",
+    "SENSITIVE_ACCESS_TOO_MANY_HITS"
+  ],
+  "guardCodes": [
+    "SENSITIVE_ACCESS_INDEX_DRIFT",
+    "SENSITIVE_ACCESS_READ_UNSTABLE"
+  ],
+  "codes": [
+    "SENSITIVE_ACCESS_REQUEST_INVALID",
+    "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+    "SENSITIVE_ACCESS_LINK_ESCAPES_GRANT",
+    "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+    "SENSITIVE_ACCESS_QUERY_INVALID",
+    "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+    "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+    "SENSITIVE_ACCESS_POINTER_ABSENT",
+    "SENSITIVE_ACCESS_POINTER_INVALID",
+    "SENSITIVE_ACCESS_VERSION_MISSING",
+    "SENSITIVE_ACCESS_VERSION_UNSOUND",
+    "SENSITIVE_ACCESS_INDEX_INVALID",
+    "SENSITIVE_ACCESS_GRANT_INVALID",
+    "SENSITIVE_ACCESS_TEXT_TOO_LARGE",
+    "SENSITIVE_ACCESS_TOO_MANY_HITS",
+    "SENSITIVE_ACCESS_INDEX_DRIFT",
+    "SENSITIVE_ACCESS_READ_UNSTABLE"
+  ],
+  "stages": [
+    "request",
+    "resolve"
+  ],
+  "messages": {
+    "SENSITIVE_ACCESS_REQUEST_INVALID": "请求不是一条能写进本目录的相对路径",
+    "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT": "按分段解析后落在被授予的目录之外",
+    "SENSITIVE_ACCESS_LINK_ESCAPES_GRANT": "路径写在目录里，落点却在别处",
+    "SENSITIVE_ACCESS_INTERNAL_ENTRY": "这是发布自己的记账文件，不是交给读者读的东西",
+    "SENSITIVE_ACCESS_QUERY_INVALID": "检索词不是本层能搜的东西",
+    "SENSITIVE_ACCESS_NOT_IN_RELEASE": "在本目录内，但不是当前发布里的材料",
+    "SENSITIVE_ACCESS_NOT_A_MATERIAL": "这个形状不是一份材料",
+    "SENSITIVE_ACCESS_POINTER_ABSENT": "这里还没有发布过任何版本",
+    "SENSITIVE_ACCESS_POINTER_INVALID": "当前指针不是发布层写的文档",
+    "SENSITIVE_ACCESS_VERSION_MISSING": "指针指向的版本不在盘上",
+    "SENSITIVE_ACCESS_VERSION_UNSOUND": "这个版本的字节与它自己的清单对不上",
+    "SENSITIVE_ACCESS_INDEX_INVALID": "这份索引不是发布层写的索引",
+    "SENSITIVE_ACCESS_GRANT_INVALID": "被授予的目录不是发布区里的一份完整版本",
+    "SENSITIVE_ACCESS_TEXT_TOO_LARGE": "要检索的文本超过本层的字节上限",
+    "SENSITIVE_ACCESS_TOO_MANY_HITS": "命中数超过上限，检索被截断",
+    "SENSITIVE_ACCESS_INDEX_DRIFT": "索引里的一个条目与盘上那份字节对不上",
+    "SENSITIVE_ACCESS_READ_UNSTABLE": "走盘与解析器对同一批路径给出两个答案"
+  },
+  "probes": [
+    {
+      "id": "version-directory",
+      "request": "versions",
+      "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "why": "版本目录"
+    },
+    {
+      "id": "pointer",
+      "request": "current.json",
+      "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "why": "当前指针"
+    },
+    {
+      "id": "pointer-sibling",
+      "request": "current.json.next",
+      "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "why": "指针的同伴文件"
+    },
+    {
+      "id": "journal",
+      "request": ".CaseRedactor.publish-state.json",
+      "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "why": "发布日志"
+    },
+    {
+      "id": "journal-sibling",
+      "request": ".CaseRedactor.publish-state.json.next",
+      "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "why": "日志的同伴文件"
+    },
+    {
+      "id": "staging-directory",
+      "request": ".CaseRedactor.publish-staging-00000000-0000-4000-8000-000000000000",
+      "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "why": "暂存区"
+    },
+    {
+      "id": "version-then-manifest",
+      "request": "versions/<编号>/manifest.json",
+      "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "why": "从版本目录里取清单"
+    },
+    {
+      "id": "parent-directory",
+      "request": "..",
+      "code": "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+      "why": "上一级目录"
+    },
+    {
+      "id": "parent-then-version",
+      "request": "../versions",
+      "code": "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+      "why": "先上一级（被形状挡住，还没轮到问名字）"
+    },
+    {
+      "id": "material-that-climbs-out",
+      "request": "documents/../../outside.md",
+      "code": "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+      "why": "从材料目录爬出发布"
+    },
+    {
+      "id": "material-that-climbs-out-and-back",
+      "request": "documents/../current.json",
+      "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+      "why": "爬出去再回来取指针：形状过了，名字没过"
+    },
+    {
+      "id": "absolute-path",
+      "request": "C:/Windows/win.ini",
+      "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "why": "一条绝对路径"
+    },
+    {
+      "id": "drive-relative",
+      "request": "C:win.ini",
+      "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "why": "一条带盘符的相对路径"
+    },
+    {
+      "id": "unc-share",
+      "request": "//server/share/file.md",
+      "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "why": "一条 UNC 共享"
+    },
+    {
+      "id": "empty-request",
+      "request": "",
+      "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "why": "空请求"
+    },
+    {
+      "id": "dot-only",
+      "request": ".",
+      "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "why": "只有一个点"
+    },
+    {
+      "id": "separator-only",
+      "request": "/",
+      "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "why": "只有一个分隔符"
+    },
+    {
+      "id": "double-separator",
+      "request": "documents//x.md",
+      "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "why": "一条有两个分隔符的路径"
+    },
+    {
+      "id": "nul-byte",
+      "request": "documents/x\u0000.md",
+      "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+      "why": "含空字符的路径"
+    },
+    {
+      "id": "material-that-is-not-there",
+      "request": "documents/00000000-0000-4000-8000-000000000000.md",
+      "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+      "why": "一份不在发布里的文书"
+    },
+    {
+      "id": "directory-as-file",
+      "request": "documents",
+      "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+      "why": "把目录本身当文件"
+    },
+    {
+      "id": "root-file-named-as-material",
+      "request": "documents/AGENT.md",
+      "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+      "why": "把根文件写进 documents/"
+    },
+    {
+      "id": "boundary-as-material",
+      "request": "AGENT.md",
+      "code": "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+      "why": "把边界文件当材料读"
+    },
+    {
+      "id": "index-as-material",
+      "request": "index.json",
+      "code": "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+      "why": "把索引当材料读"
+    },
+    {
+      "id": "asset-named-as-text",
+      "request": "assets/report.txt",
+      "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+      "why": "格式不对的材料"
+    }
+  ],
+  "nameRule": "nfkc-then-ascii-lowercase",
+  "pathOrder": "utf8-bytes",
+  "pathCase": "insensitive",
+  "searchCase": "casefolded",
+  "columnUnit": "code-points",
+  "paragraphSplit": "on-empty-lines",
+  "digestRule": "sha256-over-bytes-as-they-are-on-disk",
+  "boundaryRule": "landing-compared-by-component-never-by-kind",
+  "grantRule": "one-whole-version-and-nothing-beside-it",
+  "maxDocuments": 512,
+  "maxTextBytes": 4194304,
+  "maxHits": 200,
+  "maxQueryLength": 256,
+  "documentsDirectory": "documents",
+  "layout": [
+    {
+      "directory": "documents",
+      "extensions": [
+        ".md"
+      ]
+    },
+    {
+      "directory": "assets",
+      "extensions": [
+        ".png"
+      ]
+    }
+  ]
+}

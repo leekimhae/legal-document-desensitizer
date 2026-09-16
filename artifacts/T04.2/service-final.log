@@ -1,0 +1,21 @@
+Native: recovered
+Starting ready
+Native: prepared
+Native: started
+ready: starting 0
+ready: checking 10
+ready: loading-model 40
+Worker: MODEL_LOAD_FAILED
+Native: exited exitCode=2
+Native: cleaned
+file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:76
+      if(reason)reject(new SidecarError(reason));else if(terminal)resolve(terminal);else reject(new SidecarError('TRANSPORT_ERROR'));
+                       ^
+
+SidecarError: 模型加载失败。
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:76:24
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  code: 'MODEL_LOAD_FAILED'
+}
+
+Node.js v24.19.0

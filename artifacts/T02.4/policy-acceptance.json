@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "task": "T02.4",
+  "status": "passed",
+  "capturedAt": "2026-09-09T16:00:12.193Z",
+  "checks": {
+    "validDeclarationsEligible": true,
+    "unknownPathRejected": true,
+    "rawDataRejected": true,
+    "missingReviewRejected": true,
+    "privateFieldRejected": true,
+    "duplicateRejected": true,
+    "otherReleaseRejected": true,
+    "generatedInstructionsReadable": true,
+    "unknownDiskFileDenied": true,
+    "modifiedInstructionsDenied": true,
+    "pointerProjectionSafe": true
+  },
+  "sourceSha256": {
+    "desktop/shared/agent-policy.ts": "11c575fdfd18ebfef1d647be36a6356874996624ac5406957092f7e00315e993",
+    "desktop/shared/agent-instructions.ts": "941337cd561ba0606e920e66cbf253fde0f22ad6cc8136411da48e22ac506ead",
+    "desktop/electron/paths/path-grant-service.ts": "e11e64f0e4a98f5bd87fc23a60fafafccddb21a63ea84760eb7452df8a4adbd7",
+    "tools/agent/export-policy.mjs": "054bb0808eb04ba5eca9f1895c79773e78fa4b44b9d565bee416529bf973873a",
+    "tools/agent/check-publication-plan.mjs": "22a056d02e6c33ccf6a01034bcd9bd776c1ae92b7332118c79cc872c1853bac1",
+    "tools/acceptance/run-agent-policy.mjs": "bbcd41a275d6d12db8455c3a98d6bb89e3ea70c8d0e600b624a0368698e859b8",
+    "contracts/agent/agent-data-policy-v1.json": "53f32dc84c5a14d71593370929ca2d24895f353e28e5a0d6a212e53f4bd174d6",
+    "contracts/agent/publication-plan-v1.schema.json": "5106dcef279848000fab9171d209dba6a30f49f05748dae644176e5436ea2e88",
+    "templates/agent/AGENTS.md": "17427047647478fc7dba8e2859672798900709e187b761d0212f5acb7146df4a",
+    "tests/fixtures/T02.4/publication-plan.json": "79cdb4688b0a94bff20c52e5eae677c543e2e693c6b2ab81939b5dc74f06a614"
+  },
+  "scope": "Declarations and Main read API only. Does not attest to byte sanitization, publish material, grant an external Agent access or implement crash recovery.",
+  "temporaryRemoved": true
+}

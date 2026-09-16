@@ -1,0 +1,123 @@
+=== node --test document-routing-acceptance (RED, frozen test) ===
+TAP version 13
+# Subtest: routing acceptance refuses to relabel previous passes through resume
+not ok 1 - routing acceptance refuses to relabel previous passes through resume
+  ---
+  duration_ms: 513.3939
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\document-routing-acceptance.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Resume is disabled/. Input:
+    
+    'node:internal/modules/cjs/loader:1386\r\n' +
+      '  throw err;\r\n' +
+      '  ^\r\n' +
+      '\r\n' +
+      "Error: Cannot find module 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\acceptance\\run-document-routing.mjs'\r\n" +
+      '    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)\r\n' +
+      '    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\r\n' +
+      '    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\r\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1192:37)\r\n' +
+      '    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\r\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\r\n' +
+      '    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n' +
+      '    at node:internal/main/run_main_module:36:49 {\r\n' +
+      "  code: 'MODULE_NOT_FOUND',\r\n" +
+      '  requireStack: []\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'Node.js v22.22.2\r\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    node:internal/modules/cjs/loader:1386
+      throw err;
+      ^
+    
+    Error: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\tools\acceptance\run-document-routing.mjs'
+        at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+        at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+        at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+        at Function._load (node:internal/modules/cjs/loader:1192:37)
+        at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+        at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:36:49 {
+      code: 'MODULE_NOT_FOUND',
+      requireStack: []
+    }
+    
+    Node.js v22.22.2
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing-acceptance.test.mjs:15:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: real routing evidence proves text, scan, forced modes, one fallback and bound source hashes
+not ok 2 - real routing evidence proves text, scan, forced modes, one fallback and bound source hashes
+  ---
+  duration_ms: 2.8769
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\document-routing-acceptance.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\T04.4\\routing-acceptance.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async Object.readFile (node:internal/fs/promises:1249:14)
+    async read (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing-acceptance.test.mjs:10:35)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing-acceptance.test.mjs:19:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: retry, immutability, recovery and cleanup are proven by the same real run
+not ok 3 - retry, immutability, recovery and cleanup are proven by the same real run
+  ---
+  duration_ms: 0.7066
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\document-routing-acceptance.test.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\T04.4\\routing-acceptance.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async Object.readFile (node:internal/fs/promises:1249:14)
+    async read (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing-acceptance.test.mjs:10:35)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing-acceptance.test.mjs:74:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: window evidence and screenshot bind the current renderer and main sources
+not ok 4 - window evidence and screenshot bind the current renderer and main sources
+  ---
+  duration_ms: 0.6278
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\document-routing-acceptance.test.mjs:93:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\T04.4\\routing-window.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async Object.readFile (node:internal/fs/promises:1249:14)
+    async read (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing-acceptance.test.mjs:10:35)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing-acceptance.test.mjs:94:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1038.7551
+EXIT=1

@@ -1,0 +1,74 @@
+/* The side-by-side preview (T06.2), kept in its own sheet.
+ *
+ * Not appended to `styles.css` on purpose: that sheet is bound by the acceptance
+ * evidence of the shell, workspace, import, native and routing windows, so a rule
+ * added there invalidates five screenshots taken of a different stylesheet - and
+ * the honest repair for a stale screenshot is to re-take it, not to re-hash it.
+ * Here the file is bound only by the preview window that renders it, and the
+ * existing screenshots stay both valid and accurate because the application
+ * bundle does not import this panel yet (the shell still shows its placeholder
+ * for the review step).
+ *
+ * The layout is a real grid whose track count *is* the number of panes, so the
+ * two- and three-column screens are one component under a parameter rather than
+ * two components that can drift apart.  The window bench measures the geometry
+ * rather than the class name: a preview whose panes were stacked would satisfy
+ * every count in the evidence file and be unusable.
+ */
+/* Compound selector, not a bare `.preview-panel`: this sheet is bundled before
+   `styles.css`, and `.import-card { display: grid }` has the same specificity, so
+   the later sheet would win and the grid below would be squeezed into the second
+   column.  The extra class makes the layout independent of import order. */
+.preview-panel.import-card { display: block; }
+.preview-panel .import-card-copy { max-width: none; }
+.preview-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+.preview-controls fieldset { min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid #e2dcd3; border-radius: 8px; background: #fbfaf8; }
+.preview-controls legend { padding: 0 6px; color: #354154; font-size: 12px; font-weight: 600; }
+.preview-controls ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.preview-controls label { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.6; color: #3d4a5c; cursor: pointer; }
+.preview-controls input { flex-shrink: 0; accent-color: #8f2430; }
+.preview-controls small { margin-left: auto; color: #7b8592; font-size: 10px; white-space: nowrap; }
+.preview-legend { margin: 14px 0 0; padding: 10px 14px; border-left: 3px solid #4a6b8a; background: #f2f5f7; color: #3d4a5c; font-size: 12px; line-height: 1.75; }
+.preview-legend strong { color: #1a2a40; }
+.preview-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: #f7f4f0; list-style: none; color: #4a586b; font-size: 12px; }
+.preview-stats strong { color: #1a2a40; font-family: Consolas, monospace; }
+.preview-stats [data-blocking-tally] { color: #8f2430; }
+/* Three tracks when the findings index is offered, two when it is not.  The
+   reading pair is in both, because a narrower preview that stopped showing the
+   draft would be a different screen rather than a narrower one. */
+.preview-grid { display: grid; gap: 14px; margin-top: 14px; align-items: start; }
+.preview-grid[data-layout="full"] { grid-template-columns: minmax(190px, 0.75fr) minmax(240px, 1.15fr) minmax(240px, 1.15fr); }
+.preview-grid[data-layout="focused"] { grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr); }
+.preview-pane { min-width: 0; padding: 10px 12px 12px; border: 1px solid #dde3e8; border-radius: 8px; background: #fff; }
+/* The pane that leaves the machine is drawn as a different surface, not merely
+   labelled: the shading is the same distinction the legend states in words. */
+.preview-pane.agent { border-color: #cfd9c8; border-left: 4px solid #4a7a52; background: #f7faf6; }
+.preview-pane-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.preview-pane-head h3 { margin: 0; color: #1a2a40; font-size: 13px; }
+.preview-pane-where { color: #6f7a88; font-size: 11px; }
+.preview-badge { padding: 2px 8px; border-radius: 99px; font-size: 10px; white-space: nowrap; }
+.preview-badge.internal { background: #eef1f4; color: #4a586b; }
+.preview-badge.agent { background: #e7f0e6; color: #2f5a37; }
+.preview-text { position: relative; max-height: 320px; margin-top: 10px; padding: 10px 12px; overflow: auto; border: 1px solid #e8edf1; border-radius: 6px; background: #fcfcfb; color: #23303f; font-size: 13px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.preview-pane.agent .preview-text { background: #fbfdfa; }
+.preview-text mark { padding: 0 2px; border-radius: 2px; background: #fbe3a6; color: inherit; }
+.preview-text mark[data-audience="agent"] { background: #d9ead4; }
+/* The selected occurrence is the same one in both panes, so it is marked the
+   same way in both: any styling that made one pane's selection look like a
+   different kind of thing would undo the point of selecting from one place. */
+.preview-text mark[data-selected="true"] { outline: 2px solid #1f4e79; outline-offset: 1px; }
+.preview-pane-foot { margin: 8px 0 0; color: #6f7a88; font-size: 11px; line-height: 1.7; }
+.preview-index { display: grid; gap: 6px; max-height: 330px; margin: 10px 0 0; padding: 0; overflow: auto; list-style: none; }
+.preview-index button { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; width: 100%; padding: 7px 9px; border: 1px solid transparent; border-radius: 6px; background: #f7f9fa; color: #3d4a5c; font: inherit; font-size: 11px; text-align: left; cursor: pointer; }
+.preview-index button[data-selected="true"] { border-color: #1f4e79; background: #eef4fa; }
+.preview-index button:disabled { cursor: default; opacity: 0.7; }
+.preview-risk { padding: 1px 6px; border-radius: 99px; font-size: 10px; white-space: nowrap; background: #eef1f4; color: #4a586b; }
+.preview-risk.pending-decision { background: #fbe9e9; color: #8f2430; }
+.preview-risk.unverified { background: #fdf3e2; color: #7a5a18; }
+.preview-index-text { overflow-wrap: anywhere; color: #23303f; }
+.preview-index-where, .preview-index-token { grid-column: 2; color: #6f7a88; font-size: 10px; }
+.preview-index-empty { color: #6f7a88; font-size: 11px; }
+.preview-refused { margin-top: 10px; padding: 10px 12px; border: 1px dashed #cbb0b0; border-radius: 6px; background: #fdf7f6; color: #6d3a3a; font-size: 12px; line-height: 1.75; }
+.preview-refused p { margin: 0; }
+.preview-refused-why { margin-top: 8px; color: #8a6a6a; }
+.preview-refused ul { margin: 6px 0 0; padding-left: 18px; color: #6d3a3a; font-family: Consolas, monospace; font-size: 11px; }

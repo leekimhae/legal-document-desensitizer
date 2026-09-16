@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "batchVersion": {
+      "type": "string",
+      "const": "sensitive-batch-v1"
+    },
+    "decisionsVersion": {
+      "type": "string",
+      "const": "sensitive-decisions-v1"
+    },
+    "resolutionVersion": {
+      "type": "string",
+      "const": "sensitive-resolution-v1"
+    },
+    "saltFingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "records": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "batchId": {
+            "type": "string",
+            "pattern": "^batch-\\d{6}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "merge",
+              "replace"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "confirm",
+              "token"
+            ]
+          },
+          "axis": {
+            "type": "string",
+            "enum": [
+              "entity",
+              "category",
+              "document",
+              "row",
+              "risk"
+            ]
+          },
+          "values": {
+            "minItems": 1,
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+          },
+          "at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
+          },
+          "affectedCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "scopeDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 40,
+                "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decisionSeqFrom": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "decisionSeqTo": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "decisionDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "previousDigest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "seq",
+          "batchId",
+          "kind",
+          "method",
+          "axis",
+          "values",
+          "actor",
+          "at",
+          "affectedCount",
+          "scopeDigest",
+          "token",
+          "decisionSeqFrom",
+          "decisionSeqTo",
+          "decisionDigest",
+          "previousDigest",
+          "digest"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "batchVersion",
+    "decisionsVersion",
+    "resolutionVersion",
+    "saltFingerprint",
+    "records"
+  ],
+  "additionalProperties": false
+}

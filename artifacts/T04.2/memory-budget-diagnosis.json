@@ -1,0 +1,14 @@
+{
+  "syntheticOnly": true,
+  "stage": "diagnostic full-model loading under old limit",
+  "nativeException": "0xC0000005",
+  "oldProcessLimitBytes": 8589934592,
+  "lastSample": {
+    "tensor": "model.visual.blocks.26.attn.qkv.weight torch.Size([3840, 1280]) torch.bfloat16 torch.float32",
+    "privateBytes": 8568729600
+  },
+  "maximumSampledPrivateBytes": 8568729600,
+  "newProcessLimitBytes": 12884901888,
+  "newJobLimitBytes": 15032385536,
+  "scope": "Resource sizing evidence only; final production-worker acceptance is mineru-service.json"
+}

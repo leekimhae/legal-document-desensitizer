@@ -1,0 +1,113 @@
+{
+  "task": "T04.1",
+  "status": "passed",
+  "capturedAt": "2026-09-09T12:14:40.993Z",
+  "steps": [
+    {
+      "name": "typecheck-main",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1567,
+      "log": "typecheck-main.log"
+    },
+    {
+      "name": "typecheck-renderer",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1002,
+      "log": "typecheck-renderer.log"
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 157,
+      "log": "lint.log"
+    },
+    {
+      "name": "ipc-schema",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 247,
+      "log": "ipc-schema.log"
+    },
+    {
+      "name": "agent-policy",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 166,
+      "log": "agent-policy.log"
+    },
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2352,
+      "log": "build.log"
+    },
+    {
+      "name": "product-demo-tests",
+      "passed": false,
+      "exitCode": 1,
+      "durationMs": 53015,
+      "log": "product-demo-tests.log",
+      "resolvedBy": "affected-regression-retest"
+    },
+    {
+      "name": "affected-regression-retest",
+      "passed": true,
+      "log": "affected-regression-retest.log",
+      "resolvedTests": [
+        "T03.1 real embedded Python conversion and offline integrity regression",
+        "T03.3 real DOCX/TXT/HTML structure, Unicode and explicit failure corpus",
+        "T03.4 real embedded PDF quality corpus",
+        "real Python worker framing, identity, log isolation, cancellation and atomic output regressions"
+      ]
+    },
+    {
+      "tests": 9,
+      "passed": true,
+      "log": "roadmap-final-tests.log",
+      "name": "final-roadmap-tests"
+    },
+    {
+      "passed": true,
+      "scope": "Verifier from project root and roadmap tests from demo root; both exit 0. Combined invocation rejected nested demo config; separate root invocations passed.",
+      "name": "final-source-lint"
+    },
+    {
+      "name": "git-staged-byte-integrity",
+      "passed": true,
+      "files": 32,
+      "scope": "All MinerU references, bundled tools and requirements match staged bytes; all recorded source hashes match staged and working files."
+    }
+  ],
+  "preconditions": [
+    "runtime-probe.json",
+    "offline-deployment.json"
+  ],
+  "resumedFrom": "2026-09-09T12:13:58.368Z",
+  "sourceHashes": {
+    "tools/mineru/acquire.py": "47ea73da6f665333b4d9b45e01ef5018d7539f07a81af86fa4d85a3593fb36c0",
+    "tools/mineru/lock.py": "5783d89b736f775ab8e6ab6b607e1e67d1f6a4b5fa8d587bf416386a2a4663f7",
+    "tools/mineru/integrity.py": "2837a384312b7795c1b38a8b1df20399fb913af5638f70bd7f506c2c6a194c95",
+    "tools/mineru/prepare.py": "64ad2fe508b7053059a9af02711c0358e214051b1a13b8b75f108743d3d23a6a",
+    "tools/mineru/bundle.py": "2658b923b99ebbbacf5f0093d8f2ca269f755295381bf21827316a53010f15e4",
+    "tools/mineru/install.ps1": "ef2549fb1610f97e594a7118813ca15bf2b59aaddc00fd50a15bb3ba02baddf9",
+    "tools/mineru/probe.py": "48a92dac47b06bcca711b88277ff4e8b9f475f3b32be988fb7f37b9a8a796b2c",
+    "tools/mineru/verify_deployment.py": "552ec5cfec7ce378b3bc053e8f9679a9da6884090450080c6e0ad2d72c950499",
+    "tools/mineru/fetch_ranges.py": "7d135339630095c555513bef6d61767afb2e10c1651f482c7b280ff3bd0487dd",
+    "tests/product/mineru-management.test.mjs": "b37bf33b2f7ca7f51de9ee1b7148ba32540e5682e21572929436466d9788aa26",
+    "python-core/tests/test_mineru_lock.py": "d03ee011bc243d59893ee1ee0821f51238bc36c0c5ba0b096ee1090ed1b265df",
+    "tools/acceptance/verify-t041.mjs": "432963b870eb21d60338cb513f046670a055ac3daa9fe0007b8811b33207f8d7"
+  },
+  "aggregateFinalResult": {
+    "tests": 268,
+    "initialPassed": 264,
+    "initialFailed": 4,
+    "finalPassed": 268,
+    "finalFailed": 0,
+    "scope": "Retain unchanged passing tests; every initial failure passed targeted retest"
+  },
+  "resolution": "New lock tests wrote 13 bytecode cache files into the existing MarkItDown tree. Tests now import packaging from the MinerU wheel without bytecode; only generated cache files were removed; four affected regressions and MinerU tests passed."
+}

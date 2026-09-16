@@ -1,0 +1,10 @@
+{
+  "afterSddl": "O:S-1-5-21-236398971-2336516974-3509494105-1003G:S-1-5-21-236398971-2336516974-3509494105-513D:PAI(A;OICI;FA;;;OW)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1600a9;;;S-1-5-21-236398971-2336516974-3509494105-1001)",
+  "rights": "ReadAndExecute, ChangePermissions, Synchronize",
+  "sid": "S-1-5-21-236398971-2336516974-3509494105-1001",
+  "scope": ".runtime/mineru-3.4.5-cpu",
+  "reason": "Enable the current Windows Main host to read and manage per-job ACLs on the fixed runtime; content and ownership unchanged.",
+  "beforeSddl": "O:S-1-5-21-236398971-2336516974-3509494105-1003G:S-1-5-21-236398971-2336516974-3509494105-513D:P(A;OICI;FA;;;OW)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)",
+  "status": "passed",
+  "note": "PowerShell Set-Acl attempted an unavailable security privilege and made no change; native icacls updated only the DACL successfully."
+}

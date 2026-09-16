@@ -1,0 +1,78 @@
+import { useEffect, useRef, useState } from 'react';
+import { workspaceFailure, workspaceResponseSchema, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { importMessages, type ImportView } from '../../shared/import-contract.ts';
+
+const empty: ImportView = { documents: [], lastBatch: null };
+function size(bytes: number): string { return bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`; }
+
+export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabled, hidden }: {
+  workspace: WorkspaceSummary | null; onWorkspaceChange: (value: WorkspaceSummary | null) => void;
+  onBusyChange: (value: boolean) => void; disabled: boolean; hidden: boolean;
+}): React.JSX.Element {
+  const [view, setView] = useState<ImportView>(empty);
+  const [busy, setBusy] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState('');
+  const pending = useRef(false);
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
+  useEffect(() => () => onBusyChange(false), [onBusyChange]);
+  useEffect(() => { if (error && !hidden) errorRef.current?.focus(); }, [error, hidden]);
+
+  async function request(action: 'list-imports' | 'import-files' | 'import-folder', live = () => true): Promise<void> {
+    if (!workspace || pending.current) return;
+    pending.current = true; setBusy(true); setError(null); setNotice('');
+    const id = crypto.randomUUID();
+    try {
+      const raw = await window.caseWorkspace.request({ protocolVersion: 1, requestId: id, action });
+      const parsed = workspaceResponseSchema.safeParse(raw);
+      const response = parsed.success && parsed.data.requestId === id ? parsed.data : workspaceFailure(id, 'INVALID_RESPONSE');
+      if (!live()) return;
+      if (response.ok && response.imports) {
+        setView(response.imports); setVerified(true);
+        setNotice(response.cancelled ? '已取消选择，材料记录未改变。' : action === 'list-imports' ? '' : '本批结果已保存，原件保持不变。');
+      } else if (!response.ok) {
+        setError(`${response.error.message}（${response.error.code}）`);
+        if (response.error.code === 'BUSY') setVerified(false);
+        else if (action === 'list-imports' || response.error.code === 'IMPORT_INTEGRITY' || response.error.code.startsWith('WORKSPACE_')) {
+          setView(empty); onWorkspaceChange(null);
+        }
+      } else { setError('材料记录响应不完整，请重新打开工作区。'); setView(empty); onWorkspaceChange(null); }
+    } catch { if (live()) { setError('本地导入连接中断，请重新打开工作区核对结果。'); setView(empty); onWorkspaceChange(null); } }
+    finally { pending.current = false; if (live()) setBusy(false); }
+  }
+  useEffect(() => {
+    let live = true;
+    setView(empty); setVerified(false); setNotice('');
+    if (workspace) { setError(null); void request('list-imports', () => live); }
+    else setBusy(false);
+    return () => { live = false; };
+  }, [workspace]);
+
+  const locked = disabled || busy || !workspace || !verified;
+  return <section hidden={hidden} className="import-card materials-panel" aria-labelledby="import-title"
+    data-stage={hidden ? undefined : 'import'} data-import-state={busy ? 'busy' : workspace ? 'ready' : 'empty'}>
+    <div className="import-card-copy"><p className="card-kicker">步骤 01</p><h2 id="import-title">导入案件材料</h2>
+      <p>创建只读工作副本并记录来源校验值，原件保持不变。材料仅保存在本机内部区。</p></div>
+    <div className="material-actions">
+      <button className="primary-button" type="button" data-action="select-files" disabled={locked} onClick={() => void request('import-files')}>选择文件</button>
+      <button className="secondary-button" type="button" data-action="select-folder" disabled={locked} onClick={() => void request('import-folder')}>选择文件夹</button>
+      {workspace && error ? <button className="secondary-button" type="button" data-action="refresh-imports" disabled={disabled || busy} onClick={() => void request('list-imports')}>重新校验材料</button> : null}
+      <span id={hidden ? undefined : 'stage-prerequisite'}>{workspace ? '支持 PDF、DOCX、TXT、HTML' : '请先创建或打开工作区'}</span>
+    </div>
+    <p className="workspace-help">单文件最多 32 MB，每批最多 64 份、256 MB；链接及异常路径会被拒绝。</p>
+    {busy ? <p role="status" className="workspace-help">正在选择或校验材料，请稍候；选择窗口可以取消。</p> : null}
+    {notice ? <p role="status" className="workspace-help" data-import-notice>{notice}</p> : null}
+    {error ? <p ref={errorRef} tabIndex={-1} role="alert" className="workspace-error" data-import-error>{error}</p> : null}
+    <div className="material-summary" role="status"><strong data-material-count>已导入 {view.documents.length} 份</strong>
+      <span>{view.lastBatch ? `最近一批：成功 ${view.lastBatch.accepted} 份，未导入 ${view.lastBatch.rejected.length} 项` : '尚未读取案件文件'}</span></div>
+    {view.lastBatch?.rejected.length ? <details className="import-rejections" open><summary>查看未导入原因</summary><ul>
+      {view.lastBatch.rejected.map((item, index) => <li key={index}><strong>{item.name}</strong><span>{importMessages[item.code]}</span><small>{item.code}</small></li>)}
+    </ul></details> : null}
+    {view.documents.length ? <ul className="material-list" aria-label="已导入材料">{view.documents.map((doc) => <li key={doc.materialId} data-material-id={doc.materialId}>
+      <div><strong>{doc.name}</strong><span>{size(doc.bytes)} · 只读副本</span></div>
+      <details><summary>来源校验值 SHA-256</summary><code>{doc.sha256}</code><small>材料编号：{doc.materialId}</small></details>
+    </li>)}</ul> : <div className="material-empty"><strong>将材料放入安全工作区</strong><p>导入后可查看文件清单和来源校验值。解析与识别将在后续任务开放。</p></div>}
+  </section>;
+}

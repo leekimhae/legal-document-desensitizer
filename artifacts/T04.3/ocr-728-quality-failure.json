@@ -1,0 +1,184 @@
+{
+  "task": "T04.3",
+  "status": "failed",
+  "syntheticOnly": true,
+  "productionReady": false,
+  "capturedAt": "2026-09-09T15:29:21.174Z",
+  "sourceSha256": {
+    "desktop/shared/ocr-contract.ts": "3067fdeb44715814afe733276a854c95e5f091a069d503e2bbbc130fd0a0aa69",
+    "desktop/shared/sidecar-contract.ts": "831763530499d26023bc2e7c11fe0bcbf58f40c210e8ec053fc0e45a3cb14feb",
+    "desktop/electron/ipc/sidecar-codec.ts": "f522e24d09090aac353fe06f76446c8f82e3e610d1586ef0704c15d5da3769cb",
+    "desktop/electron/sidecar/mineru-ocr-service.ts": "b9c99c174b1ced3168950ff3f802de8a0e01c3a30c555127f04b5dd1b55bfa39",
+    "desktop/native/SidecarHost.cs": "3bf35874392892a16b688e779b2cd16a681e63031939f4f3b16e6fd1b30acad7",
+    "tools/windows/build-mineru-host.mjs": "71e0465750cc9a4c37fac0c3cc498b4f1d49b1ce473e935a90c106c84a1e2ad3",
+    "python-core/desensitizer_core/mineru_ocr.py": "34ec8c1b2f17a8cff819c206f0bf11939a96a21b2ac62198320126e6c7467436",
+    "python-core/desensitizer_core/mineru_worker.py": "2fc61fb7519bd10f4e3be190f5922362e3ede82246f426196f1a104f9fcbd64d",
+    "python-core/desensitizer_core/mineru_adapter.py": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+    "references/mineru/ocr-policy.json": "d18f5dc2f32aa87e6c81eeddd32a3f705865db7126a446916fd3a7417a768a00",
+    "tools/acceptance/run-mineru-ocr.mjs": "bceb3436b46d0ca5beb74111650336a7066ee38bd99869049b44d3dc5f24a008"
+  },
+  "nativeBinarySha256": "2e8aeef7047067541821b9a1fc6b8a37623d24c8abcf141c61db457b4ab8855d",
+  "jobs": {},
+  "unlistedInputRejected": true,
+  "lastAttempt": {
+    "mode": "ready",
+    "progress": [
+      {
+        "stage": "starting",
+        "percent": 0
+      },
+      {
+        "stage": "checking",
+        "percent": 10
+      },
+      {
+        "stage": "loading-model",
+        "percent": 40
+      },
+      {
+        "stage": "rendering",
+        "percent": 50
+      },
+      {
+        "stage": "recognizing",
+        "percent": 60
+      },
+      {
+        "stage": "writing",
+        "percent": 90
+      },
+      {
+        "stage": "complete",
+        "percent": 100
+      }
+    ],
+    "events": [
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "recovered",
+        "jobs": 0
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "event": "prepared",
+        "sid": "S-1-15-2-759260785-4233945877-3289186282-2304088991-3748991939-3845861516-2732277489"
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "event": "started",
+        "pid": 3004
+      },
+      {
+        "protocolVersion": 1,
+        "requestId": "eafe79ca-f577-45fd-8e57-1a12bc786bd0",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "caseId": "6dda630a-2702-4a8c-96e5-8280ab0d5d36",
+        "sequence": 1,
+        "type": "progress",
+        "stage": "starting",
+        "percent": 0
+      },
+      {
+        "protocolVersion": 1,
+        "requestId": "eafe79ca-f577-45fd-8e57-1a12bc786bd0",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "caseId": "6dda630a-2702-4a8c-96e5-8280ab0d5d36",
+        "sequence": 2,
+        "type": "progress",
+        "stage": "checking",
+        "percent": 10
+      },
+      {
+        "protocolVersion": 1,
+        "requestId": "eafe79ca-f577-45fd-8e57-1a12bc786bd0",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "caseId": "6dda630a-2702-4a8c-96e5-8280ab0d5d36",
+        "sequence": 3,
+        "type": "progress",
+        "stage": "loading-model",
+        "percent": 40
+      },
+      {
+        "protocolVersion": 1,
+        "requestId": "eafe79ca-f577-45fd-8e57-1a12bc786bd0",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "caseId": "6dda630a-2702-4a8c-96e5-8280ab0d5d36",
+        "sequence": 4,
+        "type": "progress",
+        "stage": "rendering",
+        "percent": 50
+      },
+      {
+        "protocolVersion": 1,
+        "requestId": "eafe79ca-f577-45fd-8e57-1a12bc786bd0",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "caseId": "6dda630a-2702-4a8c-96e5-8280ab0d5d36",
+        "sequence": 5,
+        "type": "progress",
+        "stage": "recognizing",
+        "percent": 60
+      },
+      {
+        "protocolVersion": 1,
+        "requestId": "eafe79ca-f577-45fd-8e57-1a12bc786bd0",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "caseId": "6dda630a-2702-4a8c-96e5-8280ab0d5d36",
+        "sequence": 6,
+        "type": "progress",
+        "stage": "writing",
+        "percent": 90
+      },
+      {
+        "protocolVersion": 1,
+        "requestId": "eafe79ca-f577-45fd-8e57-1a12bc786bd0",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "caseId": "6dda630a-2702-4a8c-96e5-8280ab0d5d36",
+        "sequence": 7,
+        "type": "progress",
+        "stage": "complete",
+        "percent": 100
+      },
+      {
+        "protocolVersion": 1,
+        "requestId": "eafe79ca-f577-45fd-8e57-1a12bc786bd0",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "caseId": "6dda630a-2702-4a8c-96e5-8280ab0d5d36",
+        "sequence": 8,
+        "type": "result",
+        "result": {
+          "engine": "mineru",
+          "state": "ocr-complete",
+          "output": "ocr.json",
+          "sha256": "171e9a325a0102f14d17b1d92a12f1a603bc7d3286ba53a0f6fa181145ab9c00",
+          "bytes": 9901,
+          "sourceSha256": "a31356d5a034ae732074a6e086319a4122213510d0e828f0631bd5995e0fb7b3",
+          "pageCount": 2,
+          "productionReady": false
+        }
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "event": "exited",
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "54d6cc75-c87b-4d14-b4dd-63a111a80d9e",
+        "event": "cleaned",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      }
+    ]
+  },
+  "failureCode": "ERR_ASSERTION"
+}

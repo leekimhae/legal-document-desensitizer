@@ -1,0 +1,192 @@
+import { randomUUID, createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { lstat, unlink } from 'node:fs/promises';
+import { performance } from 'node:perf_hooks';
+import { z } from 'zod';
+import { uuidSchema } from '../../shared/ipc-contract.ts';
+import { agentPointerSchema, classifyAgentPath, isAgentReadPathAllowed } from '../../shared/agent-policy.ts';
+import { renderAgentInstructions } from '../../shared/agent-instructions.ts';
+import type { WorkspaceStore } from '../workspace/workspace-store.ts';
+import { atomicWrite } from '../workspace/atomic-file.ts';
+import { importedInputs } from '../import/import-store.ts';
+import { assertDisjoint } from '../workspace/layout.ts';
+import { NativePathBroker, PathError, type PathCheck } from './native-broker.ts';
+
+const bindingSchema = z.strictObject({ owner: uuidSchema, workspaceId: uuidSchema, jobId: uuidSchema.optional() });
+export type GrantBinding = z.infer<typeof bindingSchema>;
+export interface GrantSummary { id: string; role: 'module' | 'agent'; inputIds: string[]; ttlMs: number }
+interface Resource { path: string; identity: string; anchor: string; anchorIdentity: string; sha256?: string }
+interface Grant { id: string; binding: GrantBinding; role: 'module' | 'agent'; expires: number; caseRoot: string;
+  inputs: Map<string, Resource>; output?: Resource; publication?: Resource; revoked: boolean; pending: Set<Promise<unknown>>;
+  timer?: NodeJS.Timeout; aclReserved?: boolean; cleanupFailed?: boolean; cleanup?: Promise<void>; acl?: { sid: string; journal: string; targets: Array<{ resource: Resource; access: 'read' | 'output' }> }; }
+function deny(code: ConstructorParameters<typeof PathError>[0] = 'PATH_DENIED'): never { throw new PathError(code); }
+function parseBinding(raw: GrantBinding): GrantBinding { const value = bindingSchema.safeParse(raw); if (!value.success) deny('PATH_INVALID'); return value.data; }
+function child(root: string, relative: string): string {
+  if (typeof relative !== 'string' || !relative || relative.length > 512 || relative.includes('\\') || relative.split('/').some((part) => !part || part === '.' || part === '..' || /[:<>"|?*]|[. ]$/.test(part))) deny('PATH_INVALID');
+  return join(root, ...relative.split('/'));
+}
+const check = (resource: Resource): PathCheck => ({ anchor: resource.anchor, anchorIdentity: resource.anchorIdentity });
+async function exists(path: string): Promise<boolean> { try { await lstat(path); return true; } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false; throw error; } }
+
+// Never exposed through preload. Main creates binding identities from its own job/window context.
+export class PathGrantService {
+  private readonly store: WorkspaceStore; private readonly broker: NativePathBroker; private readonly now: () => number;
+  private grants = new Map<string, Grant>(); private sids = new Set<string>(); private creating = 0; private closed = false;
+  constructor(store: WorkspaceStore, options: { now?: () => number; broker?: NativePathBroker } = {}) {
+    this.store = store; this.broker = options.broker ?? new NativePathBroker(); this.now = options.now ?? (() => performance.now());
+  }
+  private async context(id: string): Promise<{ caseRoot: string; publishRoot: string; caseIdentity: string; publishIdentity: string }> {
+    const roots = await this.store.importContext(id); assertDisjoint(this.store.internalRoot, roots.publishRoot);
+    const internal = await this.broker.inspect(roots.caseRoot); const publication = await this.broker.inspect(roots.publishRoot);
+    if (!internal.directory || !publication.directory) deny('PATH_INVALID');
+    const journal = join(roots.caseRoot, '04_审计与恢复/.path-lease.json');
+    if (await exists(journal) && ![...this.grants.values()].some((grant) => grant.acl?.journal === journal && !grant.revoked && !grant.cleanupFailed)) deny('PATH_RECOVERY');
+    return { ...roots, caseIdentity: internal.identity, publishIdentity: publication.identity };
+  }
+  private async issue(binding: GrantBinding, ttlMs: number, role: 'agent' | 'module', materialIds: string[]): Promise<GrantSummary> {
+    binding = parseBinding(binding);
+    if (this.closed || this.grants.size + this.creating >= 4096 || [...this.grants.values()].filter((g) => !g.revoked).length + this.creating >= 64) deny('PATH_LIMIT');
+    if (!Number.isInteger(ttlMs) || ttlMs < 1 || ttlMs > 900000) deny('PATH_LIMIT');
+    if ((role === 'module') !== !!binding.jobId) deny('PATH_INVALID');
+    if (role === 'module' && (!materialIds.length || materialIds.length > 64 || new Set(materialIds).size !== materialIds.length || materialIds.some((id) => !uuidSchema.safeParse(id).success))) deny('PATH_INVALID');
+    this.creating++;
+    try {
+      const context = await this.context(binding.workspaceId); const inputs = new Map<string,Resource>();
+      const grant: Grant = { id: randomUUID(), binding, role, expires: this.now() + ttlMs, caseRoot: context.caseRoot, inputs, revoked: false, pending: new Set() };
+      if (role === 'module') {
+        const records = await importedInputs(this.store, binding.workspaceId);
+        for (const id of materialIds) {
+          const record = records.find((record) => record.materialId === id); if (!record) deny();
+          const info = await this.broker.inspect(record.path, { anchor: context.caseRoot, anchorIdentity: context.caseIdentity });
+          if (info.directory || !info.readonly || info.bytes !== record.bytes || await this.broker.hash(record.path, { identity: info.identity, anchor: context.caseRoot, anchorIdentity: context.caseIdentity, maxBytes: record.bytes }) !== record.sha256) deny('PATH_CHANGED');
+          inputs.set(id, { path: record.path, identity: info.identity, anchor: context.caseRoot, anchorIdentity: context.caseIdentity, sha256: record.sha256 });
+        }
+        const path = join(context.caseRoot,'02_解析中间产物',binding.jobId!);
+        const info = await this.broker.mkdir(path, { anchor: context.caseRoot, anchorIdentity: context.caseIdentity });
+        grant.output = { path, identity: info.identity, anchor: path, anchorIdentity: info.identity };
+      } else grant.publication = { path: context.publishRoot, identity: context.publishIdentity, anchor: context.publishRoot, anchorIdentity: context.publishIdentity };
+      if (this.closed) deny('PATH_REVOKED'); grant.expires = this.now() + ttlMs; this.grants.set(grant.id,grant);
+      grant.timer = setTimeout(() => { void this.revoke(grant.id,grant.binding).catch(() => { grant.cleanupFailed = true; }); }, ttlMs);
+      grant.timer.unref();
+      return { id: grant.id, role, inputIds: [...inputs.keys()], ttlMs };
+    } finally { this.creating--; }
+  }
+  grantModule(binding: GrantBinding, materialIds: string[], ttlMs = 300000): Promise<GrantSummary> { return this.issue(binding,ttlMs,'module',materialIds); }
+  renewModule(id: string, binding: GrantBinding, ttlMs: number): GrantSummary {
+    if (!Number.isInteger(ttlMs) || ttlMs < 1 || ttlMs > 900000) deny('PATH_LIMIT');
+    const grant = this.find(id,binding); if (grant.role !== 'module') deny();
+    grant.expires = this.now() + ttlMs;
+    if (grant.timer) clearTimeout(grant.timer);
+    grant.timer = setTimeout(() => { void this.revoke(grant.id,grant.binding).catch(() => { grant.cleanupFailed = true; }); },ttlMs);
+    grant.timer.unref();
+    return { id: grant.id, role: grant.role, inputIds: [...grant.inputs.keys()], ttlMs };
+  }
+  // Calling this is a trusted Main decision about a lawyer-selected publication root; it is not a renderer API.
+  grantAgent(binding: GrantBinding, ttlMs = 300000): Promise<GrantSummary> { return this.issue(binding,ttlMs,'agent',[]); }
+  private find(id: string, binding: GrantBinding, allowRevoked = false): Grant {
+    binding = parseBinding(binding); const grant = this.grants.get(id);
+    if (!grant || grant.binding.owner !== binding.owner || grant.binding.workspaceId !== binding.workspaceId || grant.binding.jobId !== binding.jobId) deny();
+    if (!allowRevoked) { if (this.now() >= grant.expires) deny('PATH_EXPIRED'); if (grant.revoked || this.closed) deny('PATH_REVOKED'); }
+    return grant;
+  }
+  private async operation<T>(grant: Grant, run: () => Promise<T>): Promise<T> {
+    if (grant.pending.size >= 16) deny('PATH_LIMIT');
+    const pending = run(); grant.pending.add(pending);
+    try { const value = await pending; this.find(grant.id,grant.binding); return value; } finally { grant.pending.delete(pending); }
+  }
+  async read(id: string, binding: GrantBinding, kind: 'input' | 'output' | 'publication', name: string): Promise<Buffer> {
+    const grant = this.find(id,binding);
+    const resource = kind === 'input' ? grant.inputs.get(name) : kind === 'output' ? grant.output : kind === 'publication' ? grant.publication : undefined;
+    if (!resource) deny();
+    return this.operation(grant, async () => {
+      const path = kind === 'input' ? resource.path : child(resource.path,name);
+      let pointerBytes: Buffer | undefined;
+      if (kind === 'publication') {
+        if (!classifyAgentPath(name)) deny();
+        if (name.startsWith('versions/')) {
+          let pointer;
+          try {
+            pointerBytes = await this.broker.read(child(resource.path,'current.json'),check(resource));
+            pointer = agentPointerSchema.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(pointerBytes)));
+          }
+          catch { deny(); }
+          if (!isAgentReadPathAllowed(name,pointer.releaseId)) deny();
+        }
+      }
+      let data = await this.broker.read(path, { ...check(resource), ...(kind === 'input' ? { identity: resource.identity } : {}) });
+      if (pointerBytes && !pointerBytes.equals(await this.broker.read(child(resource.path,'current.json'),check(resource)))) deny('PATH_CHANGED');
+      if (kind === 'publication' && name === 'AGENTS.md') {
+        if (data.toString('utf8').replace(/\r\n/g,'\n') !== renderAgentInstructions()) deny();
+        data = Buffer.from(renderAgentInstructions());
+      }
+      if (kind === 'publication' && name === 'current.json') {
+        // Rebuild only the three verified public fields. Returning the original
+        // JSON would expose values hidden behind duplicate keys discarded by parse.
+        try { data = Buffer.from(JSON.stringify(agentPointerSchema.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data))))+'\n'); }
+        catch { deny(); }
+      }
+      if (resource.sha256 && createHash('sha256').update(data).digest('hex') !== resource.sha256) deny('PATH_CHANGED'); return data;
+    });
+  }
+  async write(id: string, binding: GrantBinding, name: string, data: Buffer): Promise<void> {
+    const grant = this.find(id,binding); if (!grant.output || grant.role !== 'module') deny();
+    const resource = grant.output;
+    return this.operation(grant, () => this.broker.writeNew(child(resource.path,name),data,check(resource)));
+  }
+  async applyAcl(id: string, binding: GrantBinding, sid: string): Promise<void> {
+    const grant = this.find(id,binding);
+    return this.operation(grant, async () => {
+    if (!/^S-1-15-2(?:-\d+){7}$/.test(sid) || this.sids.has(sid) || grant.aclReserved) deny();
+    // Reserve synchronously before any filesystem await. Failed or revoked leases
+    // never recycle a process SID; Main must create a fresh AppContainer identity.
+    this.sids.add(sid); grant.aclReserved = true;
+    const targets: NonNullable<Grant['acl']>['targets'] = [...grant.inputs.values()].map((resource) => ({ resource, access: 'read' }));
+    if (grant.output) targets.push({ resource: grant.output, access: 'output' });
+    if (grant.publication) targets.push({ resource: grant.publication, access: 'read' });
+    const journal = join(grant.caseRoot,'04_审计与恢复/.path-lease.json');
+    await this.broker.lock(grant.caseRoot,'acl');
+    try {
+    if (await exists(journal)) deny('PATH_BUSY');
+    for(const target of targets)await this.broker.checkAclAbsent(target.resource.path,sid,{...check(target.resource),identity:target.resource.identity});
+    const payload = { schemaVersion:2, grantId:id, binding:grant.binding, sid, targets };
+    const bytes = JSON.stringify(payload); const sha256 = createHash('sha256').update(bytes).digest('hex');
+    await atomicWrite(journal,JSON.stringify({ payload, sha256 }) + '\n','create');
+    grant.acl = { sid,journal,targets };
+    } catch(error) {await this.broker.lock(grant.caseRoot,'acl',true);throw error;}
+    await this.store.checkpoint('acl:journal');
+    try { for (const target of targets) { this.find(id,binding); await this.broker.acl(target.resource.path,sid,target.access,false,{ ...check(target.resource),identity:target.resource.identity }); } }
+    catch { grant.revoked = true; try { await this.removeAcl(grant); } catch { deny('PATH_RECOVERY'); } deny('PATH_IO'); }
+    await this.store.checkpoint('acl:applied');
+    });
+  }
+  private async removeAcl(grant: Grant): Promise<void> {
+    if (!grant.acl) return;
+    let failed = false;
+    for (const target of [...grant.acl.targets].reverse()) {
+      try { await this.broker.acl(target.resource.path,grant.acl.sid,target.access,true,{ ...check(target.resource), identity:target.resource.identity }); }
+      catch { failed = true; }
+    }
+    if (failed) { grant.cleanupFailed = true; deny('PATH_RECOVERY'); }
+    // Journal removal occurs only after every ACE has been removed successfully.
+    await unlink(grant.acl.journal); grant.acl = undefined;
+    await this.broker.lock(grant.caseRoot,'acl',true);
+  }
+  async revoke(id: string, binding: GrantBinding): Promise<void> {
+    const grant = this.find(id,binding,true); grant.revoked = true;
+    if (grant.timer) clearTimeout(grant.timer);
+    if (!grant.cleanup) grant.cleanup = (async () => { await Promise.allSettled(grant.pending); await this.removeAcl(grant); })().finally(() => { grant.cleanup = undefined; });
+    await grant.cleanup;
+  }
+  async close(): Promise<void> {
+    this.closed = true;
+    for (const grant of this.grants.values()) grant.revoked = true;
+    let failed = false;
+    for (const grant of this.grants.values()) {
+      try { await this.revoke(grant.id,grant.binding); } catch { failed = true; }
+    }
+    // Keep broker ownership records alive when cleanup needs a retry. The caller
+    // receives a recovery failure, never a successful close with residual rights.
+    if (failed) deny('PATH_RECOVERY');
+    await this.broker.close();
+  }
+}

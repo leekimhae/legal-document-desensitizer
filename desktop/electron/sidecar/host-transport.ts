@@ -1,0 +1,61 @@
+import { EventEmitter } from 'node:events';
+import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import { join } from 'node:path';
+import { z } from 'zod';
+import { uuidSchema } from '../../shared/ipc-contract.ts';
+import { MAX_FRAME_BYTES, sidecarMessageSchema } from '../../shared/sidecar-contract.ts';
+import { strictJson } from '../ipc/strict-json.ts';
+
+const identity={protocolVersion:z.literal(1),type:z.literal('host'),jobId:uuidSchema};
+export const hostEventSchema=z.discriminatedUnion('event',[
+  z.strictObject({...identity,event:z.literal('prepared'),sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/)}),
+  z.strictObject({...identity,event:z.literal('started'),pid:z.number().int().positive()}),
+  z.strictObject({...identity,event:z.literal('exited'),exitCode:z.number().int(),stderrBytes:z.number().int().nonnegative(),treeReaped:z.literal(true)}),
+  z.strictObject({...identity,event:z.literal('cleaned'),runtimeAclRemoved:z.literal(true),profileDeleted:z.literal(true)}),
+  z.strictObject({protocolVersion:z.literal(1),type:z.literal('host'),event:z.literal('recovered'),jobs:z.number().int().nonnegative()}),
+  z.strictObject({protocolVersion:z.literal(1),type:z.literal('host'),event:z.literal('failed'),code:z.string().regex(/^[A-Z_]{1,64}$/)}),
+]);
+export function hostFrame(message:unknown):Buffer {
+  const body=Buffer.from(JSON.stringify(message),'utf8');if(!body.length||body.length>MAX_FRAME_BYTES)throw Error('PROTOCOL_ERROR');
+  const header=Buffer.alloc(4);header.writeUInt32BE(body.length);return Buffer.concat([header,body]);
+}
+export class HostFrameDecoder {
+  private header=Buffer.alloc(4);private headerLength=0;private body:Buffer|null=null;private used=0;private closed=false;
+  push(chunk:Buffer):unknown[] {
+    if(this.closed)throw Error('PROTOCOL_ERROR');const messages:unknown[]=[];let offset=0;
+    try {while(offset<chunk.length) {
+      if(!this.body) {const count=Math.min(4-this.headerLength,chunk.length-offset);chunk.copy(this.header,this.headerLength,offset,offset+count);this.headerLength+=count;offset+=count;
+        if(this.headerLength<4)continue;const bytes=this.header.readUInt32BE();if(bytes<1||bytes>MAX_FRAME_BYTES)throw Error();this.body=Buffer.allocUnsafe(bytes);this.used=0;}
+      const count=Math.min(this.body.length-this.used,chunk.length-offset);chunk.copy(this.body,this.used,offset,offset+count);offset+=count;this.used+=count;
+      if(this.used!==this.body.length)continue;
+      const raw=strictJson(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(this.body));
+      const host=hostEventSchema.safeParse(raw);const worker=sidecarMessageSchema.safeParse(raw);
+      if(host.success)messages.push(host.data);
+      else if(worker.success && ['progress','result','error'].includes(worker.data.type))messages.push(worker.data);
+      else throw Error();
+      this.body=null;this.headerLength=0;
+    }}catch {this.closed=true;this.body=null;throw Error('PROTOCOL_ERROR');}return messages;
+  }
+  end():void {if(this.closed||this.body||this.headerLength)throw Error('PROTOCOL_ERROR');this.closed=true;}
+}
+export interface HostTransport extends EventEmitter {send(message:unknown):void;close():void;terminate():void;}
+export class NativeHostTransport extends EventEmitter implements HostTransport {
+  private readonly child:ChildProcessWithoutNullStreams;private readonly decoder=new HostFrameDecoder();private failed=false;
+  constructor(installRoot:string,engine:'markitdown'|'mineru'='markitdown') {
+    super();
+    this.child=spawn(join(installRoot,engine==='mineru'?'out/native/MineruHost.exe':'out/native/SidecarHost.exe'),[],{windowsHide:true,stdio:'pipe',
+      env:{SystemRoot:process.env.SystemRoot,WINDIR:process.env.WINDIR}});
+    this.child.stdout.on('data',(chunk:Buffer)=>{try {for(const message of this.decoder.push(chunk))this.emit('message',message);}catch {this.fault();}});
+    // No raw child output is ever interpolated into errors or logs.
+    this.child.stderr.on('data',()=>this.fault());this.child.on('error',()=>this.fault());
+    this.child.on('close',(code)=>{try {this.decoder.end();}catch {this.fault();}this.emit('close',code);});
+    this.child.stdin.on('error',()=>this.fault());
+  }
+  private fault():void {if(this.failed)return;this.failed=true;this.emit('fault');}
+  send(message:unknown):void {
+    if(this.child.stdin.destroyed||this.child.stdin.writableLength>2*MAX_FRAME_BYTES)throw Error('TRANSPORT_ERROR');
+    this.child.stdin.write(hostFrame(message));
+  }
+  close():void {this.child.stdin.end();}
+  terminate():void {this.child.kill();}
+}

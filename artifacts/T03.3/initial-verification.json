@@ -1,0 +1,64 @@
+{
+  "task": "T03.3",
+  "status": "failed",
+  "syntheticOnly": true,
+  "capturedAt": "2026-09-08T15:39:40.802Z",
+  "steps": [
+    {
+      "name": "typecheck-main",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1350,
+      "log": "typecheck-main.log"
+    },
+    {
+      "name": "typecheck-renderer",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 985,
+      "log": "typecheck-renderer.log"
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 100,
+      "log": "lint.log"
+    },
+    {
+      "name": "ipc-schema",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 200,
+      "log": "ipc-schema.log"
+    },
+    {
+      "name": "agent-policy",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 167,
+      "log": "agent-policy.log"
+    },
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2197,
+      "log": "build.log"
+    },
+    {
+      "name": "import-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 8405,
+      "log": "import-window.log"
+    },
+    {
+      "name": "office-service",
+      "passed": false,
+      "exitCode": 1,
+      "durationMs": 1097,
+      "log": "office-service.log"
+    }
+  ]
+}

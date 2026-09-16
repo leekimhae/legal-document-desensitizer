@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "task": "T02.5",
+  "status": "passed",
+  "verifiedAt": "2026-09-05T16:57:39.764Z",
+  "nodeTests": {
+    "passed": 225,
+    "failed": 0
+  },
+  "checks": {
+    "native-build": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 214,
+      "log": "artifacts/T02.5/native-build.log"
+    },
+    "typecheck-node": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 1354,
+      "log": "artifacts/T02.5/typecheck-node.log"
+    },
+    "typecheck-web": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 983,
+      "log": "artifacts/T02.5/typecheck-web.log"
+    },
+    "lint": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 102,
+      "log": "artifacts/T02.5/lint.log"
+    },
+    "ipc-schemas": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 191,
+      "log": "artifacts/T02.5/ipc-schemas.log"
+    },
+    "agent-exports": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 160,
+      "log": "artifacts/T02.5/agent-exports.log"
+    },
+    "build": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 1899,
+      "log": "artifacts/T02.5/build.log"
+    },
+    "security-window": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 936,
+      "log": "artifacts/T02.5/security-window.log"
+    },
+    "ipc-window": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 1418,
+      "log": "artifacts/T02.5/ipc-window.log"
+    },
+    "shell-window": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 16786,
+      "log": "artifacts/T02.5/shell-window.log"
+    },
+    "workspace-window": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 6470,
+      "log": "artifacts/T02.5/workspace-window.log"
+    },
+    "import-window": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 8644,
+      "log": "artifacts/T02.5/import-window.log"
+    },
+    "recovery-window": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 4497,
+      "log": "artifacts/T02.5/recovery-window.log"
+    },
+    "path-grants": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 5708,
+      "log": "artifacts/T02.5/path-grants.log"
+    },
+    "agent-policy": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 1856,
+      "log": "artifacts/T02.5/agent-policy.log"
+    },
+    "python-self-check": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 153,
+      "log": "artifacts/T02.5/python-self-check.log"
+    },
+    "node-tests": {
+      "passed": true,
+      "exitCode": 0,
+      "elapsedMs": 53302,
+      "log": "artifacts/T02.5/node-tests.log"
+    }
+  },
+  "evidence": [
+    {
+      "file": "artifacts/T01.2/security-acceptance.json",
+      "task": "T01.2",
+      "capturedAt": "2026-09-05T16:56:00.843Z",
+      "sha256": "d700608a65e91aa4d2117f5e5285dd075e5324501edbce398c8039a3a041e218"
+    },
+    {
+      "file": "artifacts/T01.3/ipc-acceptance.json",
+      "task": "T01.3",
+      "capturedAt": "2026-09-05T16:56:02.236Z",
+      "sha256": "345e8a387f5eeba4009f943f87f878729da0aeecbf667786729806d5b018ad45"
+    },
+    {
+      "file": "artifacts/T01.4/shell-acceptance.json",
+      "task": "T01.4",
+      "capturedAt": "2026-09-05T16:56:19.019Z",
+      "sha256": "e5ee3497d28978d41e2f9e190c999469c0ce36d68d7a04ffe5e790d0146290bb"
+    },
+    {
+      "file": "artifacts/T02.1/workspace-acceptance.json",
+      "task": "T02.1",
+      "capturedAt": "2026-09-05T16:56:25.502Z",
+      "sha256": "a6a1460e9d62ec99788b824ee215a47e8def9656cf3e901cc71e8c4b4e699ff9"
+    },
+    {
+      "file": "artifacts/T02.2/import-acceptance.json",
+      "task": "T02.2",
+      "capturedAt": "2026-09-05T16:56:34.134Z",
+      "sha256": "27e85a4767dfd365e66d05a5c57417f0f1516f0a46301766440e9b282c9c8a58"
+    },
+    {
+      "file": "artifacts/T02.3/path-grants-acceptance.json",
+      "task": "T02.3",
+      "capturedAt": "2026-09-05T16:56:38.963Z",
+      "sha256": "855af26bd3d1c53739f5ac215cf67facd2a2882205c0dd0410a1dc9b422009ec"
+    },
+    {
+      "file": "artifacts/T02.4/policy-acceptance.json",
+      "task": "T02.4",
+      "capturedAt": "2026-09-05T16:56:44.651Z",
+      "sha256": "4f577f393368e9e6abf4513d2c0f082cc9d1640215d00c4c01eed37c2bbe0799"
+    },
+    {
+      "file": "artifacts/T02.5/recovery-window.json",
+      "task": "T02.5",
+      "capturedAt": "2026-09-05T16:56:38.633Z",
+      "sha256": "98ebeba59cbec0daecc000e56673c0237678e238da9823787971c830e84564eb"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "artifacts/T02.5/recovered-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "4353931d02f40d56288e29914a04f67c04b1837b109de854fe3ddd804c42e4aa"
+    },
+    {
+      "file": "artifacts/T02.5/recovery-blocked-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "012ed4592128f3a49f1424cec5398bcd4f87a0fc2b1661cef6d6e75e70a86b01"
+    }
+  ],
+  "scope": "Current production build, synthetic process crashes, fresh-process and Electron startup recovery, real AppContainer regression. No completed P07 publishing pipeline, installer, hardware power-loss test or business Job Object host claimed.",
+  "nativeBinarySha256": "f56d0ebfa6685a7ec53d8d83faf4d800fdf2f93561556fb86f71e5b4a8a9da6a",
+  "independentReview": {
+    "status": "passed after fixes",
+    "unresolvedP1P2": 0
+  },
+  "visualReview": {
+    "status": "passed",
+    "reviewedAt": "2026-09-05T16:59:47.708Z"
+  }
+}

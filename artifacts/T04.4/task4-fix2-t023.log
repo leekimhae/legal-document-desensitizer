@@ -1,0 +1,34 @@
+file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-path-grants.mjs:78
+if(failures.length)throw new AggregateError(failures,'ACL acceptance failed');
+                         ^
+
+AggregateError: ACL acceptance failed
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-path-grants.mjs:78:26
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  [errors]: [
+    Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":65,"threshold":50,"scope":"turn","targets":["C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.t02.3-smoke-LZBzYs\\内部\\585991b1-94d7-4749-805b-5773aeebe21d\\04_审计与恢复\\.path-lease.json"],"targetCount":1}
+        at checkBulkDeleteGuard (E:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\node-safe-delete-shim.cjs:214:19)
+        at tryTrash (E:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\node-safe-delete-shim.cjs:566:5)
+        at E:\workbuddy\resources\app.asar.unpacked\cli\vendor\shim\node-safe-delete-shim.cjs:707:9
+        at PathGrantService.removeAcl (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:171:11)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:177:97
+        at async PathGrantService.revoke (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:178:5)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-path-grants.mjs:49:32,
+    AggregateError: ACL acceptance cleanup failed; synthetic workspace retained
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-path-grants.mjs:76:22
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+      [errors]: [
+        PathError: PATH_RECOVERY
+            at deny (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:22:96)
+            at PathGrantService.close (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:189:17)
+            at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-path-grants.mjs:74:18 {
+          code: 'PATH_RECOVERY'
+        }
+      ]
+    }
+  ]
+}
+
+Node.js v22.22.2

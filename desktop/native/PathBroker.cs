@@ -1,0 +1,268 @@
+using System;
+using System.IO;
+using System.Text;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Security.Cryptography;
+using System.Web.Script.Serialization;
+using System.Text.RegularExpressions;
+using System.Threading;
+using Microsoft.Win32.SafeHandles;
+
+// Only Electron Main owns this private stdin/stdout pipe. No shell or document interpreter.
+namespace CaseRedactor.Paths {
+public sealed class PathFailure : Exception { public PathFailure(string code) : base(code) {} }
+public sealed class PathLease : IDisposable {
+    internal readonly List<SafeFileHandle> Handles = new List<SafeFileHandle>();
+    internal Broker.FileInfo Info; internal string Path;
+    internal SafeFileHandle Handle { get { return Handles[Handles.Count - 1]; } }
+    public void Dispose() { for (int i = Handles.Count - 1; i >= 0; i--) Handles[i].Dispose(); }
+}
+public static class Broker {
+    static readonly HashSet<string> OwnedAcls = new HashSet<string>();
+    static readonly Dictionary<string, Mutex> Locks = new Dictionary<string, Mutex>();
+    static readonly Dictionary<string, PathLease> LockPaths = new Dictionary<string, PathLease>();
+    [StructLayout(LayoutKind.Sequential)] public struct FileInfo {
+        public uint Attributes; public System.Runtime.InteropServices.ComTypes.FILETIME Created, Accessed, Written;
+        public uint Volume, SizeHigh, SizeLow, Links, IndexHigh, IndexLow;
+    }
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+    static extern SafeFileHandle CreateFileW(string path, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
+    [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)] static extern bool SetFileInformationByHandle(SafeFileHandle handle, int kind, byte[] data, uint size);
+    [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)] static extern bool GetFileInformationByHandle(SafeFileHandle handle, out FileInfo info);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern uint GetFinalPathNameByHandleW(SafeFileHandle handle, StringBuilder path, uint size, uint flags);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern bool CreateDirectoryW(string path, IntPtr security);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true)] static extern uint GetDriveTypeW(string root);
+    static void Fail(string code) { throw new PathFailure(code); }
+    static string Identity(FileInfo info) { return info.Volume.ToString("x8") + ":" + info.IndexHigh.ToString("x8") + info.IndexLow.ToString("x8"); }
+    static long Size(FileInfo info) { return ((long)info.SizeHigh << 32) | info.SizeLow; }
+    static void NativeFailure() {
+        int code = Marshal.GetLastWin32Error();
+        Fail(code == 80 || code == 183 ? "PATH_COLLISION" : code == 32 || code == 33 ? "PATH_BUSY" : "PATH_IO");
+    }
+    public static string Validate(string path) {
+        if (path == null || path.Length > 1024 || !Regex.IsMatch(path, @"^[A-Za-z]:[\\/]")) Fail("PATH_INVALID");
+        path = path.Replace('/', '\\');
+        if (path.Length > 3) foreach (string part in path.Substring(3).Split('\\')) {
+            if (part.Length == 0 || part == "." || part == ".." || Regex.IsMatch(part, "[\\x00-\\x1f\\x7f<>:\"|?*]|[. ]$") ||
+                Regex.IsMatch(part, @"^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)", RegexOptions.IgnoreCase)) Fail("PATH_INVALID");
+        }
+        uint drive = GetDriveTypeW(path.Substring(0, 3)); if (drive != 2 && drive != 3) Fail("PATH_INVALID");
+        return path;
+    }
+    static FileInfo Check(SafeFileHandle handle, string expected) {
+        FileInfo info; if (!GetFileInformationByHandle(handle, out info)) NativeFailure();
+        if ((info.Attributes & 0x400) != 0 || ((info.Attributes & 0x10) == 0 && info.Links != 1)) Fail("PATH_LINK");
+        StringBuilder final = new StringBuilder(32768); uint n = GetFinalPathNameByHandleW(handle, final, 32768, 0);
+        if (n == 0 || n >= 32768) Fail("PATH_IO");
+        string path = final.ToString(); if (!path.StartsWith(@"\\?\", StringComparison.Ordinal)) Fail("PATH_INVALID");
+        path = path.Substring(4);
+        if (!String.Equals(path, expected, StringComparison.OrdinalIgnoreCase)) Fail("PATH_CHANGED");
+        return info;
+    }
+    static PathLease Open(string path, uint access, uint disposition, string anchor, string anchorIdentity) {
+        path = Validate(path); if (anchor != null) anchor = Validate(anchor);
+        if (anchor != null && !String.Equals(path, anchor, StringComparison.OrdinalIgnoreCase) && !path.StartsWith(anchor.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
+        PathLease lease = new PathLease(); lease.Path = path;
+        try {
+            string[] parts = path.Substring(3).Split('\\'); string current = path.Substring(0,3); bool anchored = anchor == null;
+            for (int i = -1; i < parts.Length; i++) {
+                if (i >= 0) { if (parts[i].Length == 0) continue; current = System.IO.Path.Combine(current, parts[i]); }
+                bool last = String.Equals(current, path, StringComparison.OrdinalIgnoreCase);
+                // Attribute-only handles do not participate in Windows share-access
+                // checks. Include READ_DATA/LIST_DIRECTORY so denying SHARE_DELETE
+                // really pins both the ancestors and metadata/ACL target handles.
+                uint desired = last ? (access == 0x80 ? 0x81u : access) : 0x81u;
+                // Metadata/directory pins permit child writes, but never rename.
+                // Actual content I/O still disallows concurrent writers.
+                SafeFileHandle handle = CreateFileW(@"\\?\" + current, desired, last && access != 0x80 ? 1u : 3u,
+                    IntPtr.Zero, last ? disposition : 3u, 0x02200000, IntPtr.Zero);
+                if (handle.IsInvalid) { handle.Dispose(); NativeFailure(); }
+                lease.Handles.Add(handle); FileInfo info = Check(handle, current);
+                if (!last && (info.Attributes & 0x10) == 0) Fail("PATH_INVALID");
+                if (anchor != null && String.Equals(current, anchor, StringComparison.OrdinalIgnoreCase)) {
+                    if (Identity(info) != anchorIdentity) Fail("PATH_CHANGED"); anchored = true;
+                }
+                if (last) lease.Info = info;
+            }
+            if (!anchored) Fail("PATH_DENIED"); return lease;
+        } catch { lease.Dispose(); throw; }
+    }
+    static string Str(Dictionary<string, object> input, string name, bool optional = false) {
+        object value; if (!input.TryGetValue(name, out value)) { if (optional) return null; Fail("PATH_PROTOCOL"); }
+        string text = value as string; if (text == null) Fail("PATH_PROTOCOL"); return text;
+    }
+    static int Number(Dictionary<string, object> input, string name, int maximum) {
+        object raw; if (!input.TryGetValue(name, out raw) || !(raw is int)) { Fail("PATH_PROTOCOL"); return 0; }
+        int value = (int)raw; if (value < 1 || value > maximum) Fail("PATH_LIMIT"); return value;
+    }
+    static void Expected(PathLease lease, string identity) { if (identity != null && Identity(lease.Info) != identity) Fail("PATH_CHANGED"); }
+    static Dictionary<string, object> Info(PathLease lease) { return new Dictionary<string, object> {
+        {"identity", Identity(lease.Info)}, {"directory", (lease.Info.Attributes & 0x10) != 0}, {"readonly", (lease.Info.Attributes & 1) != 0}, {"bytes", Size(lease.Info)} }; }
+    static FileSystemSecurity Security(string path, bool directory) { return directory ? (FileSystemSecurity)Directory.GetAccessControl(path, AccessControlSections.Access) : File.GetAccessControl(path, AccessControlSections.Access); }
+    static void SaveSecurity(string path, bool directory, FileSystemSecurity security) { if (directory) Directory.SetAccessControl(path, (DirectorySecurity)security); else File.SetAccessControl(path, (FileSecurity)security); }
+    static object Acl(PathLease lease, Dictionary<string, object> input, bool revoke) {
+        string sidText = Str(input, "sid"); if (!Regex.IsMatch(sidText, @"^S-1-15-2(?:-\d+){7}$")) Fail("PATH_DENIED");
+        SecurityIdentifier sid = new SecurityIdentifier(sidText); bool directory = (lease.Info.Attributes & 0x10) != 0;
+        string ownerKey = sidText + "/" + Identity(lease.Info);
+        if (Str(input,"op") == "acl-check") {
+            foreach (FileSystemAccessRule rule in Security(lease.Path,directory).GetAccessRules(true,true,typeof(SecurityIdentifier))) if (rule.IdentityReference.Equals(sid)) Fail("PATH_COLLISION");
+            return new Dictionary<string, object> {{"applied",true}};
+        }
+        bool recovery = Str(input,"op") == "acl-recover";
+        if (recovery && (Str(input,"identity",true) == null || Str(input,"anchor",true) == null || Locks.Count == 0)) Fail("PATH_DENIED");
+        if (revoke && !recovery && !OwnedAcls.Contains(ownerKey)) return new Dictionary<string, object> {{"applied", true}};
+        // Granting requires a small, locked, link-free tree. Revocation must still remove
+        // our root ACE after untrusted output grows; Windows propagates inherited ACE
+        // removal without following junction targets.
+        List<PathLease> descendants = new List<PathLease>();
+        try {
+        if (directory && !revoke) ValidateTree(lease, lease.Path, 0, descendants);
+        FileSystemSecurity security = Security(lease.Path, directory);
+        if (revoke) security.PurgeAccessRules(sid);
+        else {
+            string access = Str(input, "access"); if (access != "read" && access != "output") Fail("PATH_DENIED");
+            if (access == "output" && !directory) Fail("PATH_DENIED");
+            foreach (FileSystemAccessRule rule in security.GetAccessRules(true, true, typeof(SecurityIdentifier))) if (rule.IdentityReference.Equals(sid)) Fail("PATH_COLLISION");
+            FileSystemRights fileRights = FileSystemRights.Read | FileSystemRights.Synchronize;
+            if (access == "output") fileRights |= FileSystemRights.Write | FileSystemRights.Delete;
+            if (!directory) security.AddAccessRule(new FileSystemAccessRule(sid, fileRights, AccessControlType.Allow));
+            else {
+                FileSystemRights directoryRights = fileRights | FileSystemRights.Traverse;
+                security.AddAccessRule(new FileSystemAccessRule(sid, directoryRights & ~FileSystemRights.Delete, AccessControlType.Allow));
+                security.AddAccessRule(new FileSystemAccessRule(sid, directoryRights, InheritanceFlags.ContainerInherit, PropagationFlags.InheritOnly, AccessControlType.Allow));
+                security.AddAccessRule(new FileSystemAccessRule(sid, fileRights, InheritanceFlags.ObjectInherit, PropagationFlags.InheritOnly, AccessControlType.Allow));
+            }
+        }
+        if (!revoke) OwnedAcls.Add(ownerKey);
+        SaveSecurity(lease.Path, directory, security);
+        if (revoke) OwnedAcls.Remove(ownerKey);
+        return new Dictionary<string, object> {{"applied", true}};
+        } finally { foreach (PathLease item in descendants) item.Dispose(); }
+    }
+    static void ValidateTree(PathLease root, string path, int depth, List<PathLease> handles) {
+        if (depth > 16) Fail("PATH_LIMIT");
+        foreach (string name in Directory.EnumerateFileSystemEntries(path)) {
+            if (handles.Count >= 1024) Fail("PATH_LIMIT");
+            PathLease item = Open(name, 0x80, 3, root.Path, Identity(root.Info)); handles.Add(item);
+            if ((item.Info.Attributes & 0x10) != 0) ValidateTree(root, name, depth + 1, handles);
+        }
+    }
+    static object Lock(PathLease lease, Dictionary<string, object> input) {
+        string scope = Str(input,"access"); if (scope != "workspace" && scope != "creation" && scope != "acl") Fail("PATH_DENIED");
+        if ((lease.Info.Attributes & 0x10) == 0) Fail("PATH_DENIED");
+        string key = Identity(lease.Info) + "/" + scope;
+        if (Str(input,"op") == "unlock") {
+            Mutex owned; if (!Locks.TryGetValue(key,out owned)) Fail("PATH_DENIED");
+            LockPaths[key].Dispose(); LockPaths.Remove(key); owned.ReleaseMutex(); owned.Dispose(); Locks.Remove(key);
+        } else {
+            if (Locks.ContainsKey(key) || Locks.Count >= 8) Fail("PATH_BUSY");
+            string name;
+            using (SHA256 hash = SHA256.Create()) name = BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(key))).Replace("-","");
+            Mutex mutex = new Mutex(false,"Global\\CaseRedactor." + name); bool acquired = false;
+            try { acquired = mutex.WaitOne(0); } catch (AbandonedMutexException) { acquired = true; }
+            if (!acquired) { mutex.Dispose(); Fail("PATH_BUSY"); }
+            try { LockPaths.Add(key,Open(lease.Path,0x80,3,null,null)); Locks.Add(key,mutex); }
+            catch { mutex.ReleaseMutex(); mutex.Dispose(); throw; }
+        }
+        return new Dictionary<string, object> {{"applied",true}};
+    }
+    static void RemoveOne(string path, string identity, string anchor, string anchorIdentity) {
+        using (PathLease lease = Open(path,0x10180,3,anchor,anchorIdentity)) {
+            Expected(lease,identity);
+            if ((lease.Info.Attributes & 1) != 0) {
+                byte[] basic = new byte[40]; Array.Copy(BitConverter.GetBytes(lease.Info.Attributes & ~1u),0,basic,32,4);
+                if (!SetFileInformationByHandle(lease.Handle,0,basic,40)) NativeFailure();
+            }
+            if (!SetFileInformationByHandle(lease.Handle,4,new byte[] {1},1)) NativeFailure();
+        }
+    }
+    static object Remove(string path, string identity, string anchor, string anchorIdentity, bool emptyOnly) {
+        if (identity == null || anchor == null || String.Equals(Validate(path),Validate(anchor),StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
+        var paths = new List<string>(); var ids = new List<string>(); var handles = new List<PathLease>();
+        using (PathLease root = Open(path,0x80,3,anchor,anchorIdentity)) {
+            Expected(root,identity);
+            try {
+                if (!emptyOnly && (root.Info.Attributes & 0x10) != 0) ValidateTree(root,path,0,handles);
+                for (int i=handles.Count-1;i>=0;i--) { paths.Add(handles[i].Path); ids.Add(Identity(handles[i].Info)); }
+            } finally { foreach (PathLease item in handles) item.Dispose(); }
+        }
+        // Re-open by identity immediately before every handle-based deletion. A replaced
+        // entry or inserted junction cannot redirect recovery into another tree.
+        for (int i=0;i<paths.Count;i++) RemoveOne(paths[i],ids[i],anchor,anchorIdentity);
+        RemoveOne(path,identity,anchor,anchorIdentity);
+        return new Dictionary<string, object> {{"applied",true}};
+    }
+    static object Execute(Dictionary<string, object> input) {
+        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","data","sid","access","destination"};
+        foreach (string key in input.Keys) if (!allowed.Contains(key)) Fail("PATH_PROTOCOL");
+        string op = Str(input,"op"), path = Str(input,"path"), anchor = Str(input,"anchor",true), anchorIdentity = Str(input,"anchorIdentity",true);
+        string identity = Str(input,"identity",true);
+        if ((anchor == null) != (anchorIdentity == null)) Fail("PATH_PROTOCOL");
+        if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");
+        if (op == "move-new") {
+            string destination = Validate(Str(input,"destination"));
+            // Only a same-parent insertion; never replace even an empty destination.
+            if (!String.Equals(System.IO.Path.GetDirectoryName(Validate(path)),System.IO.Path.GetDirectoryName(destination),StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
+            using (PathLease source = Open(path,0x10080,3,anchor,anchorIdentity)) {
+                Expected(source,identity); byte[] name = Encoding.Unicode.GetBytes(destination);
+                int offset = 2 * IntPtr.Size + 4; byte[] data = new byte[offset + name.Length + 2];
+                Array.Copy(BitConverter.GetBytes(name.Length),0,data,2*IntPtr.Size,4); Array.Copy(name,0,data,offset,name.Length);
+                if (!SetFileInformationByHandle(source.Handle,3,data,(uint)data.Length)) NativeFailure();
+            }
+            return new Dictionary<string, object> {{"applied",true}};
+        }
+        if (op == "mkdir") {
+            path = Validate(path);
+            using (PathLease parent = Open(System.IO.Path.GetDirectoryName(path), 0x80, 3, anchor, anchorIdentity)) {
+                if (!CreateDirectoryW(@"\\?\" + path, IntPtr.Zero)) NativeFailure();
+                using (PathLease created = Open(path, 0x80, 3, anchor, anchorIdentity)) return Info(created);
+            }
+        }
+        if (op != "inspect" && op != "read" && op != "hash" && op != "write" && op != "acl-grant" && op != "acl-revoke" && op != "acl-recover" && op != "acl-check" && op != "lock" && op != "unlock") Fail("PATH_PROTOCOL");
+        byte[] writeBytes = null;
+        if (op == "write") { writeBytes = Convert.FromBase64String(Str(input,"data")); if (writeBytes.Length > 1048576) Fail("PATH_LIMIT"); }
+        uint rights = op == "read" || op == "hash" ? 0x80000000u : op == "write" ? 0x40000000u : 0x80u;
+        using (PathLease lease = Open(path, rights, op == "write" ? 1u : 3u, anchor, anchorIdentity)) {
+            Expected(lease, identity);
+            if (op == "inspect") return Info(lease);
+            if (op == "lock" || op == "unlock") return Lock(lease,input);
+            if (op == "acl-grant" || op == "acl-revoke" || op == "acl-recover" || op == "acl-check") return Acl(lease, input, op != "acl-grant");
+            if ((lease.Info.Attributes & 0x10) != 0) Fail("PATH_DENIED");
+            if (op == "write") {
+                using (FileStream stream = new FileStream(lease.Handle, FileAccess.Write)) { stream.Write(writeBytes,0,writeBytes.Length); stream.Flush(true); }
+                return new Dictionary<string, object> {{"bytes", writeBytes.Length}};
+            }
+            int maximum = Number(input,"maxBytes", 33554432); if (Size(lease.Info) > maximum) Fail("PATH_LIMIT");
+            using (FileStream stream = new FileStream(lease.Handle, FileAccess.Read)) {
+                if (op == "hash") { using (SHA256 hash = SHA256.Create()) return new Dictionary<string, object> {{"sha256", BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant()}}; }
+                if (maximum > 1048576) Fail("PATH_LIMIT");
+                byte[] data = new byte[(int)Size(lease.Info)]; int offset = 0;
+                while (offset < data.Length) { int n = stream.Read(data,offset,data.Length-offset); if (n == 0) Fail("PATH_CHANGED"); offset += n; }
+                return new Dictionary<string, object> {{"data", Convert.ToBase64String(data)}};
+            }
+        }
+    }
+    public static int Main() {
+        Console.InputEncoding = new UTF8Encoding(false,true); Console.OutputEncoding = new UTF8Encoding(false,true);
+        JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 2097152, RecursionLimit = 12 };
+        while (true) {
+            // Bound the frame before allocation; Console.ReadLine is unbounded.
+            StringBuilder line = new StringBuilder(); int ch;
+            while ((ch = Console.Read()) != -1 && ch != '\n') { if (line.Length >= 2097152) return 2; line.Append((char)ch); }
+            if (ch == -1) return line.Length == 0 ? 0 : 2;
+            string id = null; object result;
+            try {
+                var request = json.Deserialize<Dictionary<string,object>>(line.ToString()); id = Str(request,"id"); Guid guid;
+                if (!Guid.TryParseExact(id,"D",out guid)) Fail("PATH_PROTOCOL");
+                result = new Dictionary<string,object> {{"id",id},{"ok",true},{"result",Execute(request)}};
+            } catch (PathFailure error) { result = new Dictionary<string,object> {{"id",id},{"ok",false},{"code",error.Message}}; }
+            catch { result = new Dictionary<string,object> {{"id",id},{"ok",false},{"code","PATH_IO"}}; }
+            Console.WriteLine(json.Serialize(result)); Console.Out.Flush();
+        }
+    }
+}
+}

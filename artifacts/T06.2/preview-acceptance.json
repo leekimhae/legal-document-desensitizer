@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "task": "T06.2",
+  "generatedAt": "2026-09-15T13:23:32.299Z",
+  "previewVersion": "sensitive-preview-v1",
+  "reviewVersion": "sensitive-review-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "cases": 7,
+    "layouts": 2,
+    "previews": 14,
+    "publishablePreviews": 10,
+    "refusedAgentPanes": 4,
+    "occurrences": 56,
+    "blockingOccurrences": 4,
+    "substitutedCharacters": 418,
+    "unfinishedCases": [
+      "case-c",
+      "unplaced-name"
+    ],
+    "layoutColumns": [
+      2,
+      3
+    ],
+    "comparedPreviews": 14,
+    "publishableCompared": 10,
+    "refusedPreviews": 6,
+    "previewMismatchCount": 0,
+    "refusalMismatchCount": 0,
+    "caseCorpus": "sensitive-case-corpus-v1",
+    "caseCorpusPath": "python-core/tests/fixtures/sensitive-case-corpus-v1.json"
+  },
+  "refusals": {
+    "unknown-layout": "SENSITIVE_PREVIEW_LAYOUT_INVALID",
+    "unreadable-receipt": "SENSITIVE_PREVIEW_INPUT_INVALID",
+    "missing-file": "SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN",
+    "offset-mismatch": "SENSITIVE_PREVIEW_INPUT_INVALID",
+    "outside-the-basic-plane": "SENSITIVE_PREVIEW_INPUT_INVALID",
+    "unpublishable-pane": "SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE"
+  },
+  "mutations": [
+    {
+      "id": "an-unfinished-case-renders-an-agent-pane",
+      "intent": "未完成案件照样渲染 Agent 栏，把带洞的草案当成可以交给 Agent 的东西",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-an-unfinished-case-refuses-the-agent-pane",
+        "sweep-every-refusal-is-producible"
+      ],
+      "caughtBy": [
+        "sweep-an-unfinished-case-refuses-the-agent-pane",
+        "sweep-every-refusal-is-producible"
+      ],
+      "ok": true
+    },
+    {
+      "id": "the-agent-pane-is-no-longer-last",
+      "intent": "把 Agent 栏从最右挪到最左，让栏位顺序不再表达边界",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-exactly-one-agent-pane-and-it-is-last"
+      ],
+      "caughtBy": [
+        "sweep-exactly-one-agent-pane-and-it-is-last"
+      ],
+      "ok": true
+    },
+    {
+      "id": "the-narrow-layout-drops-a-reading-pane",
+      "intent": "让双栏版式丢掉原文栏——看似更窄，实则换成了另一块屏",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-every-layout-keeps-both-reading-panes",
+        "sweep-the-two-layouts-really-differ",
+        "sweep-an-unfinished-case-refuses-the-agent-pane"
+      ],
+      "caughtBy": [
+        "sweep-an-unfinished-case-refuses-the-agent-pane",
+        "sweep-every-layout-keeps-both-reading-panes",
+        "sweep-the-two-layouts-really-differ"
+      ],
+      "ok": true
+    },
+    {
+      "id": "a-row-is-dropped-from-the-agent-side",
+      "intent": "让 Agent 侧少一处跨度，两侧不再是同一份文档",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-the-two-panes-key-the-same-occurrences",
+        "sweep-the-untouched-text-is-identical"
+      ],
+      "caughtBy": [
+        "sweep-the-two-panes-key-the-same-occurrences",
+        "sweep-the-untouched-text-is-identical"
+      ],
+      "ok": true
+    },
+    {
+      "id": "the-source-coordinate-loses-a-character",
+      "intent": "让原文侧跨度的文本与它自己的偏移对不上",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-the-source-span-holds-the-raw-value"
+      ],
+      "caughtBy": [
+        "sweep-the-source-span-holds-the-raw-value"
+      ],
+      "ok": true
+    },
+    {
+      "id": "the-agent-coordinate-is-off-by-one",
+      "intent": "把脱稿侧的跨度末端少算一个字符",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-the-agent-span-holds-the-token",
+        "sweep-the-untouched-text-is-identical"
+      ],
+      "caughtBy": [
+        "sweep-the-agent-span-holds-the-token",
+        "sweep-the-untouched-text-is-identical"
+      ],
+      "ok": true
+    },
+    {
+      "id": "the-draft-gains-a-character-the-engine-never-wrote",
+      "intent": "往脱稿文本尾部补一个字符：脱稿不再是引擎的脱稿",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-the-untouched-text-is-identical",
+        "sweep-the-agent-text-is-the-engine-redaction"
+      ],
+      "caughtBy": [
+        "sweep-the-agent-text-is-the-engine-redaction",
+        "sweep-the-untouched-text-is-identical"
+      ],
+      "ok": true
+    },
+    {
+      "id": "the-agent-record-smuggles-a-field-beside-the-text",
+      "intent": "在 Agent 侧记录里加一个字段——文本仍然干净，泄漏不走文本走形状",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-the-agent-record-carries-nothing-else"
+      ],
+      "caughtBy": [
+        "sweep-the-agent-record-carries-nothing-else"
+      ],
+      "ok": true
+    },
+    {
+      "id": "the-basic-plane-guard-is-removed",
+      "intent": "去掉基本平面守卫：码位偏移与 JS 码元偏移的分歧不再被拒绝",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-every-refusal-is-producible"
+      ],
+      "caughtBy": [
+        "sweep-every-refusal-is-producible"
+      ],
+      "ok": true
+    },
+    {
+      "id": "control-no-op",
+      "intent": "对照组：把一处文本替换成它自己，任何检查都不应因此失败",
+      "control": true,
+      "anchorsUnique": true,
+      "expectedChecks": [],
+      "caughtBy": [],
+      "ok": true
+    }
+  ],
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/preview.py": "4763b91b8235c0e6997b362f94805febf8e1601026b72dff509edb6099d0a4fb",
+    "python-core/desensitizer_core/sensitive/review.py": "f24ca93b6cd29b3a8d3c2343b6febab5aac387f8119b3f2b14c9e4e3732971fa",
+    "python-core/desensitizer_core/sensitive/resolution.py": "58a15bf832d6f511cad1ee9854480a88e24264fad23c9d768dc8ab8e42d02d7e",
+    "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+    "python-core/desensitizer_core/sensitive/folding.py": "7307eae1e1a38e2bd8cd01b31af0fe49094357a8cdb505c363dbb148d808947d",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "desktop/shared/preview-contract.ts": "0257aff7f8d9cd6e3e77e430b498e0502eb8d5e1325358ab213861dd506fe0ab",
+    "desktop/shared/review-contract.ts": "a478e63d8ab6cc046e6840c3da7c17f786b0e218e98db6288b5719e19412bbc5",
+    "desktop/shared/sensitive-contract.ts": "f1b511be325d748ed6f1ccc5f1f6b6336aea60ac1073ccf23990736bbdc9f6c4",
+    "contracts/review/preview-v1.json": "81cc3f44459fbda3d37a7b3bcde631bb38e0fe7eb2920758036b3a2d46bc70be",
+    "contracts/review/preview-document-v1.json": "8fc0e1f392b542a908d34c891b21783ebade2826634cd097c1bd0e01bd2b3e4a",
+    "tools/review/preview_harness.py": "bb784ae588bc7dcf401dcb1932667027df7de2b0e0134886253343f48003e8be",
+    "tools/review/export-preview-contracts.mjs": "ae42855b60c80be6e35fc72aff486094a1cee24ba5f9edfb5fdbfa4d8f4a8c93",
+    "tools/review/run-preview-acceptance.mjs": "7c4176454d61a82d453ad506036020a70710f8fd1d610185c26b88c0032014b9",
+    "python-core/tests/test_sensitive_preview.py": "fc2cba382613444e77f78d228d5110529ea96c4c1d83ba1f73ad33034da96bfe"
+  },
+  "checks": [
+    {
+      "id": "unit-test_sensitive_preview",
+      "ok": true,
+      "detail": "test_sensitive_preview.py 通过"
+    },
+    {
+      "id": "sweep-every-occurrence-appears-in-both-panes",
+      "ok": true,
+      "detail": "14 份预览逐份等于清单的行（共 56 处发现）"
+    },
+    {
+      "id": "sweep-the-two-panes-key-the-same-occurrences",
+      "ok": true,
+      "detail": "原文与脱稿两侧逐份按同一顺序绑定同一批 rowId"
+    },
+    {
+      "id": "sweep-the-source-span-holds-the-raw-value",
+      "ok": true,
+      "detail": "原文侧每一处跨度的文本等于该发现的原文值"
+    },
+    {
+      "id": "sweep-the-agent-span-holds-the-token",
+      "ok": true,
+      "detail": "Agent 侧每一处跨度的文本等于该发现的建议代称"
+    },
+    {
+      "id": "sweep-every-span-is-ordered-and-inside-its-own-text",
+      "ok": true,
+      "detail": "两侧跨度逐份升序、互不重叠且落在各自身文本内"
+    },
+    {
+      "id": "sweep-the-untouched-text-is-identical",
+      "ok": true,
+      "detail": "两侧未被替换的文字逐段逐字节相同"
+    },
+    {
+      "id": "sweep-the-agent-text-is-the-engine-redaction",
+      "ok": true,
+      "detail": "Agent 侧文本逐份等于引擎自身的 redacted_case 输出"
+    },
+    {
+      "id": "sweep-the-agent-text-rescans-clean",
+      "ok": true,
+      "detail": "对 Agent 侧文本重跑引擎扫描，逐份残留为零"
+    },
+    {
+      "id": "sweep-the-source-text-still-rescans-dirty",
+      "ok": true,
+      "detail": "同一扫描器在原文侧仍报出发现（否则「零残留」是空话）"
+    },
+    {
+      "id": "sweep-no-raw-value-survives-on-the-agent-side",
+      "ok": true,
+      "detail": "Agent 侧文本不含任何一条发现的原文值"
+    },
+    {
+      "id": "sweep-the-agent-record-carries-nothing-else",
+      "ok": true,
+      "detail": "Agent 侧逐份恰为 text/length/spans、每个跨度恰为 rowId/start/end；同一批发现留在内部侧的额外字段共 280 个"
+    },
+    {
+      "id": "sweep-the-internal-side-carries-the-values",
+      "ok": true,
+      "detail": "原文侧逐份含其全部发现的原文值"
+    },
+    {
+      "id": "sweep-exactly-one-agent-pane-and-it-is-last",
+      "ok": true,
+      "detail": "每份预览恰有一个 Agent 栏且位于最右，各栏都声明了受众"
+    },
+    {
+      "id": "sweep-every-layout-keeps-both-reading-panes",
+      "ok": true,
+      "detail": "两种版式都同时保留原文与脱稿两栏"
+    },
+    {
+      "id": "sweep-the-two-layouts-really-differ",
+      "ok": true,
+      "detail": "版式确实分为双栏与三栏（实测列数 [2, 3]）"
+    },
+    {
+      "id": "sweep-an-unfinished-case-refuses-the-agent-pane",
+      "ok": true,
+      "detail": "未完成案件的 Agent 栏逐份具名拒绝并列出阻塞行，原文栏照常渲染"
+    },
+    {
+      "id": "sweep-an-unfinished-case-is-really-measured",
+      "ok": true,
+      "detail": "样本中确有未完成案件（case-c、unplaced-name）"
+    },
+    {
+      "id": "sweep-a-finished-case-really-renders-the-agent-pane",
+      "ok": true,
+      "detail": "10 份预览来自可完成案件，Agent 栏确有内容可显示"
+    },
+    {
+      "id": "sweep-the-redaction-really-removes-text",
+      "ok": true,
+      "detail": "16 份脱稿短于其原文，共替换 418 个字符"
+    },
+    {
+      "id": "sweep-every-refusal-is-producible",
+      "ok": true,
+      "detail": "四类拒绝码由 8 组输入逐条触发：none→None、drop-a-document→SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN、tamper-an-offset→SENSITIVE_PREVIEW_INPUT_INVALID、claim-the-case-is-resolved→SENSITIVE_PREVIEW_INPUT_INVALID、relabel-the-receipt→SENSITIVE_PREVIEW_INPUT_INVALID、use-a-character-outside-the-basic-plane→SENSITIVE_PREVIEW_INPUT_INVALID、unknown-layout→SENSITIVE_PREVIEW_LAYOUT_INVALID、unfinished-case→SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE"
+    },
+    {
+      "id": "the-sweep-checks-are-actually-present",
+      "ok": true,
+      "detail": "不变量扫描的 20 项检查全部出现在报告里"
+    },
+    {
+      "id": "the-preview-contract-agrees-across-three-languages",
+      "ok": true,
+      "detail": "Python 引擎、contracts/review/preview-v1.json 与 TypeScript 副本三方一致（3 个栏位、2 种版式、4 类拒绝码）"
+    },
+    {
+      "id": "the-pinned-contract-is-valid-under-its-own-schema",
+      "ok": true,
+      "detail": "入库契约通过其自身 schema 的校验"
+    },
+    {
+      "id": "the-boundary-is-stated-by-the-contract-itself",
+      "ok": true,
+      "detail": "双侧边界由契约给出：3 栏中恰有 1 栏属 Agent（redacted），两种版式都以它收尾且都保留 source 与 redacted 两栏"
+    },
+    {
+      "id": "the-pin-names-the-same-document-a-document-may-be",
+      "ok": true,
+      "detail": "文档结构单列一份 pin（contracts/review/preview-document-v1.json），既有取值 pin 也有形状 pin，后者不与实现共享同一份声明"
+    },
+    {
+      "id": "every-preview-refusal-code-has-a-message",
+      "ok": true,
+      "detail": "4 类拒绝码各有中文说明，可供界面逐条呈现"
+    },
+    {
+      "id": "the-two-implementations-agree-on-every-preview",
+      "ok": true,
+      "detail": "14 份预览在两侧逐字节一致（其中 10 份可发布、4 份的 Agent 栏具名拒绝）"
+    },
+    {
+      "id": "the-two-implementations-refuse-the-same-inputs",
+      "ok": true,
+      "detail": "20 组输入在两侧得到相同的预览或相同的拒绝码（拒绝 6 组）"
+    },
+    {
+      "id": "both-branches-of-the-comparison-were-really-taken",
+      "ok": true,
+      "detail": "两类结果都真的出现过：10 份可发布、4 份未完成案件（外加 6 组具名拒绝）"
+    },
+    {
+      "id": "the-request-enumeration-agrees-with-the-sweeps-own-count",
+      "ok": true,
+      "detail": "本文件按 7 案 × 2 版式枚举出 14 份预览，引擎侧扫描报出 14 份"
+    },
+    {
+      "id": "this-language-can-produce-its-own-refusals",
+      "ok": true,
+      "detail": "渲染侧逐条产出 4 类拒绝码（第 4 类以「产出预览＋栏位拒绝」的形态出现），而不是只知道它们的名字"
+    },
+    {
+      "id": "the-pinned-vocabulary-is-exactly-what-was-produced",
+      "ok": true,
+      "detail": "pin 声明的 4 类拒绝码在本文件中逐条被真实产生过"
+    },
+    {
+      "id": "mutation-an-unfinished-case-renders-an-agent-pane",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-an-unfinished-case-refuses-the-agent-pane、sweep-every-refusal-is-producible"
+    },
+    {
+      "id": "mutation-the-agent-pane-is-no-longer-last",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-exactly-one-agent-pane-and-it-is-last"
+    },
+    {
+      "id": "mutation-the-narrow-layout-drops-a-reading-pane",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-an-unfinished-case-refuses-the-agent-pane、sweep-every-layout-keeps-both-reading-panes、sweep-the-two-layouts-really-differ"
+    },
+    {
+      "id": "mutation-a-row-is-dropped-from-the-agent-side",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-the-two-panes-key-the-same-occurrences、sweep-the-untouched-text-is-identical"
+    },
+    {
+      "id": "mutation-the-source-coordinate-loses-a-character",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-the-source-span-holds-the-raw-value"
+    },
+    {
+      "id": "mutation-the-agent-coordinate-is-off-by-one",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-the-agent-span-holds-the-token、sweep-the-untouched-text-is-identical"
+    },
+    {
+      "id": "mutation-the-draft-gains-a-character-the-engine-never-wrote",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-the-agent-text-is-the-engine-redaction、sweep-the-untouched-text-is-identical"
+    },
+    {
+      "id": "mutation-the-agent-record-smuggles-a-field-beside-the-text",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-the-agent-record-carries-nothing-else"
+    },
+    {
+      "id": "mutation-the-basic-plane-guard-is-removed",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-every-refusal-is-producible"
+    },
+    {
+      "id": "mutation-control-no-op",
+      "ok": true,
+      "detail": "对照组未被任何检查抓住：失败在 无检查"
+    },
+    {
+      "id": "the-tampered-engine-is-restored-byte-for-byte",
+      "ok": true,
+      "detail": "变异探针结束后引擎源码按字节恢复"
+    },
+    {
+      "id": "the-restored-engine-is-green-again",
+      "ok": true,
+      "detail": "恢复后重新扫描，全部不变量再次成立"
+    },
+    {
+      "id": "the-artifact-records-no-corpus-content",
+      "ok": true,
+      "detail": "产物只含计数、指纹与检查项；7 条已知限制已记录"
+    },
+    {
+      "id": "the-handover-to-later-boards-is-named",
+      "ok": true,
+      "detail": "移交账目点名了 T06.3、T06.4、T06.1、IPC 与 P06 的剩余工作，不留隐含任务"
+    }
+  ],
+  "knownLimitations": [
+    "本产物是 T06.2 的交付证据：预览版本 sensitive-preview-v1、清单版本 sensitive-review-v1、解析版本 sensitive-resolution-v1。两个面板坐标由单遍行程算出而不是用 find 搜索——重复值上的搜索会定位到第一处副本，比不定位更危险；本层因此不能对每一处发现都给出「位置正确」的独立证明，只能证明两侧偏移互相一致、且各自跨度持其自身文本。",
+    "未完成案件不产出「有洞的草稿」：任一发现没有实体时该发现没有代称，草稿会留着原值，于是 Agent 栏具名拒绝（SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE）并列出阻塞行，原文栏照常渲染。代价是律师在未定论期间看不到 Agent 会收到什么；这是刻意的——一块标着「Agent」却显示着原值的面板，正是本任务要消除的混淆。",
+    "「区分内部与 Agent」被实现为形状不可表达：Agent 侧记录恰为 text/length/spans，跨度恰为 rowId/start/end，没有任何字段能装下原值、类别或置信度。扫描同时读形状与文本，因为把原值放进文本之外的字段会通过文本检查。",
+    "偏移以码位计（引擎口径），渲染层以 UTF-16 码元切片，两者只在基本平面内一致；含空天字符的文本在两侧同样被具名拒绝，而不是在一侧静默错位。因此本层拒绝一切含空天字符的案件，代价是这类案件暂时无法预览。",
+    "本层只做预览与定位，不做决定：确认、保留、修改与撤销属 T06.3，批量复核与影响范围预览属 T06.4。清单栏在预览里只是定位索引，可筛选的清单属 T06.1。",
+    "引擎尚未接入 IPC 与渲染进程的真实数据通道：本轮的界面验收以脚本化桥接驱动真实渲染包，工作区动作、请求/响应契约与 preload 通道留待 P06 后续任务与 T06.3，以免改动 T01-T02 已固定的共享 IPC 契约而使既有验收证据失效。",
+    "文档正文会出现在界面上（律师必须看得见原文），而本产物只记录计数、指纹与检查项：产物中不出现任何一份合成文档的正文，也不出现绝对路径。"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,130 @@
+✖ workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout (1.9193ms)
+✔ valid status request returns a schema-bound result with its correlation ID (4.5059ms)
+✔ malformed, unknown and version-mismatched requests never execute handlers (0.8261ms)
+✔ invalid handler output and exceptions cannot leak private details (1.4045ms)
+✔ timeout aborts work once and discards a late successful result (41.2138ms)
+✔ cancellation settles the target and separately acknowledges whether it was active (15.0533ms)
+✔ a window cannot cancel another window request even if it knows the ID (0.3431ms)
+✔ duplicate IDs never execute again, including after cancellation and completion (0.2789ms)
+✔ closing a document aborts pending work and blocks new calls (15.1767ms)
+✔ cancelled but uncooperative handlers still occupy execution slots (15.411ms)
+✔ request-ID budget rejects excess traffic without evicting replay protection (51.8967ms)
+✔ document replacement does not release execution capacity still held by old handlers (10.8377ms)
+✔ admitted work remains cancellable after request-ID capacity and no-op cancel traffic (61.0526ms)
+✖ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (2.9108ms)
+✔ four allowlisted routes resolve on entry, reload and history; unknown input defaults safely (1.3277ms)
+✔ every stage has an honest prerequisite and unavailable business action (0.1239ms)
+✔ all IPC errors have fixed safe presentation; unknown values never echo exception data (0.2025ms)
+✔ network signal distinguishes online, offline and unavailable (0.1058ms)
+✔ task starts idle, publishes real success, prevents duplicate in-flight requests (0.2314ms)
+✔ cancel aborts, becomes terminal immediately, and ignores late success (0.1089ms)
+✔ retry owns a new generation so a late cancelled result cannot overwrite it (0.1795ms)
+✔ task maps TIMEOUT to timed-out and permits explicit retry (0.2108ms)
+✔ task maps CANCELLED to cancelled and permits explicit retry (0.0998ms)
+✔ task maps INTERNAL_ERROR to failed and permits explicit retry (0.1901ms)
+✔ task maps TRANSPORT_ERROR to failed and permits explicit retry (0.0538ms)
+✔ unexpected sync/async transport exceptions are sanitized (0.1484ms)
+✔ cleanup aborts work, ignores old results, and allows StrictMode re-subscription (0.106ms)
+✖ routing IPC binds active workspace, holds busy and replay protection, cancels renderer-gone and suppresses late results (7.7129ms)
+✖ routing bridge rejects wrong workspace, material, mode, missing summaries and extra route data (2.1114ms)
+✔ workspace boundary validates requests and responses before exposing any capability (3.5363ms)
+✖ real store/controller supports cancel, create, reload status, reopen, collision and replay without leaking paths (110.9403ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 26
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 504.1059
+
+✖ failing tests:
+
+test at tests\product\ipc-contract.test.mjs:4:1
+✖ workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout (1.9193ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/ipc-contract.test.mjs:6:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\renderer-shell.test.mjs:14:1
+✖ recognition panel exposes explicit safe retries, busy gating, history, failure focus and ignores unmounted results (2.9108ms)
+  Error: ENOENT: no such file or directory, access 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\renderer\src\RecognitionPanel.tsx'
+      at async access (node:internal/fs/promises:664:10)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/renderer-shell.test.mjs:15:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'access',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\desktop\\renderer\\src\\RecognitionPanel.tsx'
+  }
+
+test at tests\product\workspace-ipc.test.mjs:13:1
+✖ routing IPC binds active workspace, holds busy and replay protection, cancels renderer-gone and suppresses late results (7.7129ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'INVALID_REQUEST'
+  - 'IMPORT_NO_WORKSPACE'
+
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/workspace-ipc.test.mjs:18:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'INVALID_REQUEST',
+    expected: 'IMPORT_NO_WORKSPACE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\workspace-ipc.test.mjs:31:1
+✖ routing bridge rejects wrong workspace, material, mode, missing summaries and extra route data (2.1114ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'INVALID_REQUEST'
+  - 'INVALID_RESPONSE'
+               ^
+
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/workspace-ipc.test.mjs:35:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'INVALID_REQUEST',
+    expected: 'INVALID_RESPONSE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\workspace-ipc.test.mjs:51:1
+✖ real store/controller supports cancel, create, reload status, reopen, collision and replay without leaking paths (110.9403ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/workspace-ipc.test.mjs:63:57)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

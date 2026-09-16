@@ -1,0 +1,129 @@
+{
+  "task": "T04.2",
+  "status": "passed",
+  "capturedAt": "2026-09-09T13:06:08.899Z",
+  "steps": [
+    {
+      "name": "typecheck-main",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1381,
+      "log": "typecheck-main.log"
+    },
+    {
+      "name": "typecheck-renderer",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1009,
+      "log": "typecheck-renderer.log"
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 118,
+      "log": "lint.log"
+    },
+    {
+      "name": "ipc-schema",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 205,
+      "log": "ipc-schema.log"
+    },
+    {
+      "name": "agent-policy",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 171,
+      "log": "agent-policy.log"
+    },
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2558,
+      "log": "build.log"
+    },
+    {
+      "name": "ordinary-native-tree",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 43188,
+      "log": "ordinary-native-tree.log"
+    },
+    {
+      "name": "ordinary-document-service",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 271816,
+      "log": "ordinary-document-service.log"
+    },
+    {
+      "name": "security-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1856,
+      "log": "security-window.log"
+    },
+    {
+      "name": "ipc-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 3134,
+      "log": "ipc-window.log"
+    },
+    {
+      "name": "shell-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 13863,
+      "log": "shell-window.log"
+    },
+    {
+      "name": "workspace-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 6485,
+      "log": "workspace-window.log"
+    },
+    {
+      "name": "import-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 8723,
+      "log": "import-window.log"
+    },
+    {
+      "name": "recovery-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 6522,
+      "log": "recovery-window.log"
+    },
+    {
+      "name": "product-demo-tests",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 60221,
+      "log": "product-demo-tests.log"
+    }
+  ],
+  "sourceSha256": {
+    "desktop/native/SidecarHost.cs": "8b758f4096890e5c2122e3faee04e6f60b9f6cecc9fc5b568eb1c76ec0136b22",
+    "desktop/electron/sidecar/mineru-service.ts": "70c94483f0d042e430d189bf0ee01ab1a7e11f6029d96598c80b080ccc27d2e4",
+    "desktop/electron/sidecar/supervisor.ts": "1ff48256497fe0d168d0c75d62331574e928a564e7c95c7e9e0a95c4176a24f5",
+    "desktop/electron/sidecar/service.ts": "e5da1a0a7798e04daeaf0362e5b20a9ce046df8f26336e1b2727e570e1a81d9d",
+    "desktop/electron/ipc/sidecar-codec.ts": "6755af04705b81a0326797842175c984d0994e58441cca83c25781ed8fa9fe9f",
+    "desktop/shared/sidecar-contract.ts": "e561aaedd3a80a804edc6fcd9d06fbde77a0ad760aeaf91c516c0304990d0abc",
+    "desktop/shared/ipc-contract.ts": "0b7af6415e0d8849b6281ad35a867401c900737e182e65902afc58d3ca3eb06c",
+    "python-core/desensitizer_core/mineru_adapter.py": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+    "python-core/desensitizer_core/mineru_worker.py": "72736ef39534685b3c28b7bef0f6fc7ac861e13f80529d484601ebd785ec8e04"
+  },
+  "finalBuild": {
+    "passed": true,
+    "exitCode": 0,
+    "durationMs": 2558,
+    "log": "build-final.log"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "task": "T05.3",
+  "generatedAt": "2026-09-15T13:04:30.085Z",
+  "ruleSetVersion": "sensitive-rules-v4",
+  "policyVersion": "sensitive-policy-v2",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "corpus": "sensitive-corpus-v3",
+    "corpusPath": "python-core/tests/fixtures/sensitive-corpus-v3.json",
+    "documents": 9,
+    "labelCount": 43,
+    "findingCount": 48,
+    "recallPermille": 1000,
+    "precisionPermille": 979,
+    "entityLabels": 28,
+    "entityFindings": 28,
+    "entityCategoryCount": 6,
+    "measuredCategoryCount": 12,
+    "demotedEntityCount": 0,
+    "probeCount": 7,
+    "probeMismatchCount": 0,
+    "byCategory": {
+      "account": {
+        "findings": 1,
+        "labels": 1,
+        "matched": 1,
+        "mustMatch": 1,
+        "mustMatchMatched": 1
+      },
+      "address": {
+        "findings": 6,
+        "labels": 6,
+        "matched": 6,
+        "mustMatch": 4,
+        "mustMatchMatched": 4
+      },
+      "bank_card": {
+        "findings": 3,
+        "labels": 2,
+        "matched": 2,
+        "mustMatch": 1,
+        "mustMatchMatched": 1
+      },
+      "case_number": {
+        "findings": 4,
+        "labels": 4,
+        "matched": 4,
+        "mustMatch": 2,
+        "mustMatchMatched": 2
+      },
+      "court": {
+        "findings": 7,
+        "labels": 7,
+        "matched": 7,
+        "mustMatch": 2,
+        "mustMatchMatched": 2
+      },
+      "credit_code": {
+        "findings": 2,
+        "labels": 1,
+        "matched": 1,
+        "mustMatch": 0,
+        "mustMatchMatched": 0
+      },
+      "email": {
+        "findings": 2,
+        "labels": 2,
+        "matched": 2,
+        "mustMatch": 0,
+        "mustMatchMatched": 0
+      },
+      "id_card": {
+        "findings": 6,
+        "labels": 4,
+        "matched": 4,
+        "mustMatch": 2,
+        "mustMatchMatched": 2
+      },
+      "name": {
+        "findings": 4,
+        "labels": 4,
+        "matched": 4,
+        "mustMatch": 2,
+        "mustMatchMatched": 2
+      },
+      "organization": {
+        "findings": 6,
+        "labels": 6,
+        "matched": 6,
+        "mustMatch": 4,
+        "mustMatchMatched": 4
+      },
+      "phone": {
+        "findings": 6,
+        "labels": 5,
+        "matched": 5,
+        "mustMatch": 1,
+        "mustMatchMatched": 1
+      },
+      "plate": {
+        "findings": 1,
+        "labels": 1,
+        "matched": 1,
+        "mustMatch": 0,
+        "mustMatchMatched": 0
+      }
+    }
+  },
+  "probes": [
+    {
+      "id": "clause-boundary-word",
+      "kind": "缺陷回归",
+      "fingerprint": "aeb71e636b96216b",
+      "ok": true,
+      "findings": 2
+    },
+    {
+      "id": "country-prefix",
+      "kind": "缺陷回归",
+      "fingerprint": "2641b0d247a9c800",
+      "ok": true,
+      "findings": 1
+    },
+    {
+      "id": "boundary-word-list",
+      "kind": "缺陷回归",
+      "fingerprint": "4fc2c23d3d7b4da7",
+      "ok": true,
+      "findings": 2
+    },
+    {
+      "id": "label-gated-name",
+      "kind": "定义性条件",
+      "fingerprint": "9f6345bd200c3649",
+      "ok": true,
+      "findings": 0
+    },
+    {
+      "id": "label-gated-account",
+      "kind": "定义性条件",
+      "fingerprint": "b986c46a4d317717",
+      "ok": true,
+      "findings": 0
+    },
+    {
+      "id": "long-label-window",
+      "kind": "标签窗口",
+      "fingerprint": "f03f54de34b9604e",
+      "ok": true,
+      "findings": 1
+    },
+    {
+      "id": "court-name",
+      "kind": "闭合词表",
+      "fingerprint": "d933d7131971bf0d",
+      "ok": true,
+      "findings": 1
+    }
+  ],
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/__init__.py": "8f3599a7789ac63d51d092907dd42aa4614382ed2f3374287c59c02926cb9165",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/context.py": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+    "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+    "python-core/desensitizer_core/sensitive/rules/__init__.py": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+    "python-core/desensitizer_core/sensitive/rules/_claim.py": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+    "python-core/desensitizer_core/sensitive/rules/_checks.py": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+    "python-core/desensitizer_core/sensitive/rules/_entity.py": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+    "python-core/desensitizer_core/sensitive/rules/_evidence.py": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+    "python-core/desensitizer_core/sensitive/rules/_lexicon.py": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+    "python-core/desensitizer_core/sensitive/rules/id_card.py": "6904f509920304eb16f30842c57aa29dfa06604255c54ec95a8fe4420e7fd48e",
+    "python-core/desensitizer_core/sensitive/rules/credit_code.py": "ccd8e560186e1c86206b11b072721e1b1bb21c6ad5fe12d823c3314aa23871ce",
+    "python-core/desensitizer_core/sensitive/rules/bank_card.py": "928b7a3b8104245a92d3764374a371cf481876ede0a089739ddf7815025930c6",
+    "python-core/desensitizer_core/sensitive/rules/plate.py": "c87acd3a2bf662b5ecf6c036134f57ff1699e657a52b9dd1f7a25334a8c479d8",
+    "python-core/desensitizer_core/sensitive/rules/phone.py": "c71b9b721bc31a24a25c5760a54e102b416db99831ecfae24d6fa988c3bb9683",
+    "python-core/desensitizer_core/sensitive/rules/email.py": "e3440178e38a3834cbd0bb8d5239132177b286ad948f9422c645bf9a5a9519be",
+    "python-core/desensitizer_core/sensitive/rules/name.py": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+    "python-core/desensitizer_core/sensitive/rules/organization.py": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+    "python-core/desensitizer_core/sensitive/rules/court.py": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+    "python-core/desensitizer_core/sensitive/rules/case_number.py": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+    "python-core/desensitizer_core/sensitive/rules/address.py": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+    "python-core/desensitizer_core/sensitive/rules/account.py": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7"
+  },
+  "corpusSha256": {
+    "python-core/tests/fixtures/sensitive-corpus-v3.json": "3ed85259735dfb25557714b402a519c06e4b9d75b3eee70c2268b33157882181"
+  },
+  "checks": [
+    {
+      "id": "unit-test_sensitive_categories",
+      "ok": true,
+      "detail": "test_sensitive_categories.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_checks",
+      "ok": true,
+      "detail": "test_sensitive_checks.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_context",
+      "ok": true,
+      "detail": "test_sensitive_context.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_entities",
+      "ok": true,
+      "detail": "test_sensitive_entities.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_rules",
+      "ok": true,
+      "detail": "test_sensitive_rules.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_scan",
+      "ok": true,
+      "detail": "test_sensitive_scan.py 通过"
+    },
+    {
+      "id": "the-six-entities-are-selectable-like-any-other-category",
+      "ok": true,
+      "detail": "仅选择六类实体被接受：启用 name、organization、court、case_number、address、account"
+    },
+    {
+      "id": "every-catalogue-entry-is-implemented-in-both-languages",
+      "ok": true,
+      "detail": "12 个类别条目全部 implemented，且渲染端副本与入库契约一致"
+    },
+    {
+      "id": "open-set-entities-can-never-be-demoted",
+      "ok": true,
+      "detail": "六类实体各有至少一个变体、共 7 条，其中可降级的 0 条：name:name-role、organization:org-legal-form、court:court-name、case_number:case-number、address:address-detail、address:address-area、account:account-number"
+    },
+    {
+      "id": "entity-variants-agree-across-both-languages",
+      "ok": true,
+      "detail": "Python 变体表、TypeScript 变体表与 contracts/sensitive/rule-variants-v1.json 三方一致"
+    },
+    {
+      "id": "corpus-finding-model-is-unified",
+      "ok": true,
+      "detail": "全部 48 条发现共用同一组字段：categoryId,confidencePermille,contextAfter,contextBefore,end,evidence,length,ruleId,start,suggestedToken,text,variant,verified"
+    },
+    {
+      "id": "corpus-evidence-record-is-uniform",
+      "ok": true,
+      "detail": "每条发现的证据记录都带全部 7 个属性：checksum,context,date,fold,lexicon,plan,structure"
+    },
+    {
+      "id": "corpus-every-finding-records-a-checked-property",
+      "ok": true,
+      "detail": "没有一条发现是在「什么都没检查」的情况下报出来的"
+    },
+    {
+      "id": "corpus-every-category-is-measured",
+      "ok": true,
+      "detail": "全部 12 个可选类别都在语料里出现过：account,address,bank_card,case_number,court,credit_code,email,id_card,name,organization,phone,plate"
+    },
+    {
+      "id": "the-unified-model-checks-are-actually-present",
+      "ok": true,
+      "detail": "统一模型与覆盖度的 4 项检查都出现在报告里"
+    },
+    {
+      "id": "every-entity-category-is-measured-with-its-own-counts",
+      "ok": true,
+      "detail": "六类实体的 28 个标注全部命中，共报出 28 条发现：name 4/4、organization 6/6、court 7/7、case_number 4/4、address 6/6、account 1/1"
+    },
+    {
+      "id": "no-reported-entity-is-demoted",
+      "ok": true,
+      "detail": "语料中的六类实体没有一条降级变体"
+    },
+    {
+      "id": "engine-receipts-satisfy-the-offline-contract",
+      "ok": true,
+      "detail": "9 份真实回执通过离线契约校验"
+    },
+    {
+      "id": "the-defect-regressions-and-definitional-rules-hold",
+      "ok": true,
+      "detail": "7 条实体向量在引擎入口处表现符合设计（含 3 条自检缺陷回归）"
+    },
+    {
+      "id": "probe-receipts-satisfy-the-offline-contract",
+      "ok": true,
+      "detail": "7/7 份探针回执通过离线契约校验"
+    }
+  ],
+  "knownLimitations": [
+    "规则集为 sensitive-rules-v4、策略为 sensitive-policy-v2；本产物是 T05.3 的交付证据，引擎整体验收仍是 artifacts/T05.1/sensitive-engine-acceptance.json，T05.2 的移交账目仍是 artifacts/T05.2/。",
+    "六类实体是开放集合，没有校验位可判真伪：它们不能被降级为 -unverified，只能「具备类别要求的层次」或丢弃。因此姓名与账户把候选前标签当作定义性条件，这两类的 vetoed 计数恒为零，是设计而非漏检。",
+    "姓名规则宁多脱一字也不切断真实姓名：称谓后的人名若直接跟动词而没有标点，可能多取一个字。多出的部分留待 P06 的发现清单让律师二次确认；收紧规则去赌会走向另一端，把以常用词开头的真姓名整条丢掉。",
+    "企业、法院、地址依赖词表（组织形式后缀、法院后缀、行政区划层级与通名）。词表是穷举式白名单：表外的新组织形式、简称、境外法院或非行政区划地址不会被识别，属已知漏检方向。",
+    "跨文件的代称与同一实体在不同文书间的指代归并属 T05.4；密钥、凭证类信息属 T05.5。本轮未接入 IPC 与渲染进程，律师端的选择、发现清单与二次确认属 P06。",
+    "真实文书的误报率与召回率仍未测量：本产物的精确率与召回率只对合成语料 sensitive-corpus-v3 成立，空格／换行／OCR 混淆／繁简体／表格／图片文字与红队语料由 T05.6 覆盖。"
+  ],
+  "status": "passed"
+}

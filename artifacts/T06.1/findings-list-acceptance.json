@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "task": "T06.1",
+  "generatedAt": "2026-09-15T13:05:11.628Z",
+  "reviewVersion": "sensitive-review-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "cases": 7,
+    "rows": 28,
+    "pendingRows": 3,
+    "pendingDecisionRows": 2,
+    "selectorSweeps": 585,
+    "comparedSelectors": 585,
+    "comparedViews": 585,
+    "listMismatchCount": 0,
+    "viewMismatchCount": 0,
+    "refusalMismatchCount": 0,
+    "caseCorpus": "sensitive-case-corpus-v1",
+    "caseCorpusPath": "python-core/tests/fixtures/sensitive-case-corpus-v1.json",
+    "byCase": [
+      {
+        "caseId": "case-a",
+        "rows": 7,
+        "resolved": true,
+        "riskCounts": {
+          "verified": 7
+        },
+        "documents": 3,
+        "categories": [
+          "address",
+          "id_card",
+          "name"
+        ]
+      },
+      {
+        "caseId": "case-b",
+        "rows": 4,
+        "resolved": true,
+        "riskCounts": {
+          "verified": 4
+        },
+        "documents": 2,
+        "categories": [
+          "id_card",
+          "name"
+        ]
+      },
+      {
+        "caseId": "case-c",
+        "rows": 5,
+        "resolved": false,
+        "riskCounts": {
+          "pending-decision": 1,
+          "verified": 4
+        },
+        "documents": 3,
+        "categories": [
+          "id_card",
+          "name"
+        ]
+      },
+      {
+        "caseId": "case-d",
+        "rows": 4,
+        "resolved": true,
+        "riskCounts": {
+          "verified": 4
+        },
+        "documents": 2,
+        "categories": [
+          "address",
+          "bank_card"
+        ]
+      },
+      {
+        "caseId": "demoted-card",
+        "rows": 1,
+        "resolved": true,
+        "riskCounts": {
+          "unverified": 1
+        },
+        "documents": 1,
+        "categories": [
+          "bank_card"
+        ]
+      },
+      {
+        "caseId": "unplaced-name",
+        "rows": 5,
+        "resolved": false,
+        "riskCounts": {
+          "pending-decision": 1,
+          "verified": 4
+        },
+        "documents": 3,
+        "categories": [
+          "id_card",
+          "name"
+        ]
+      },
+      {
+        "caseId": "cleared-name",
+        "rows": 2,
+        "resolved": true,
+        "riskCounts": {
+          "verified": 2
+        },
+        "documents": 1,
+        "categories": [
+          "id_card",
+          "name"
+        ]
+      }
+    ]
+  },
+  "refusals": {
+    "unknown-document": "SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN",
+    "empty-axis": "SENSITIVE_REVIEW_FILTER_INVALID",
+    "unknown-axis": "SENSITIVE_REVIEW_FILTER_INVALID",
+    "unusable-input": "SENSITIVE_REVIEW_INPUT_INVALID"
+  },
+  "mutations": [
+    {
+      "id": "visible-is-matches-only",
+      "intent": "把「命中 ∪ 待确认」改成「只留命中」",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-view-rows-are-the-union",
+        "sweep-view-row-order-is-list-order",
+        "sweep-no-awaiting-row-is-hidden",
+        "sweep-counts-agree-with-the-rows",
+        "sweep-awaiting-count-is-reported",
+        "sweep-an-empty-match-still-shows-the-awaiting",
+        "sweep-demoted-card-awaits-confirmation",
+        "sweep-unplaced-name-awaits-confirmation"
+      ],
+      "caughtBy": [
+        "sweep-an-empty-match-still-shows-the-awaiting",
+        "sweep-awaiting-count-is-reported",
+        "sweep-counts-agree-with-the-rows",
+        "sweep-demoted-card-awaits-confirmation",
+        "sweep-no-awaiting-row-is-hidden",
+        "sweep-unplaced-name-awaits-confirmation",
+        "sweep-view-row-order-is-list-order",
+        "sweep-view-rows-are-the-union"
+      ],
+      "ok": true
+    },
+    {
+      "id": "pending-levels-drop-the-unplaced",
+      "intent": "待确认等级缩到只剩降级候选",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-pending-count-is-derived",
+        "sweep-view-rows-are-the-union",
+        "sweep-view-row-order-is-list-order",
+        "sweep-no-awaiting-row-is-hidden",
+        "sweep-counts-agree-with-the-rows",
+        "sweep-awaiting-count-is-reported",
+        "sweep-an-empty-match-still-shows-the-awaiting",
+        "sweep-demoted-card-awaits-confirmation",
+        "sweep-unplaced-name-awaits-confirmation"
+      ],
+      "caughtBy": [
+        "sweep-awaiting-count-is-reported",
+        "sweep-counts-agree-with-the-rows",
+        "sweep-no-awaiting-row-is-hidden",
+        "sweep-pending-count-is-derived",
+        "sweep-unplaced-name-awaits-confirmation",
+        "sweep-view-row-order-is-list-order",
+        "sweep-view-rows-are-the-union"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unplaced-row-loses-its-level",
+      "intent": "把「待决定」降级成「未验证」",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-pending-decision-equals-unplaced",
+        "sweep-unplaced-name-awaits-confirmation"
+      ],
+      "caughtBy": [
+        "sweep-pending-decision-equals-unplaced",
+        "sweep-unplaced-name-awaits-confirmation"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unknown-document-is-answered",
+      "intent": "用空清单回答一个本案没有的文件",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-every-refusal-is-producible"
+      ],
+      "caughtBy": [
+        "sweep-every-refusal-is-producible"
+      ],
+      "ok": true
+    },
+    {
+      "id": "first-finding-of-each-document-vanishes",
+      "intent": "让每份文书的第一条发现在投影时消失",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-every-row-appears",
+        "sweep-pending-decision-equals-unplaced",
+        "sweep-an-empty-match-still-shows-the-awaiting",
+        "sweep-demoted-card-awaits-confirmation",
+        "sweep-unplaced-name-awaits-confirmation"
+      ],
+      "caughtBy": [
+        "sweep-an-empty-match-still-shows-the-awaiting",
+        "sweep-demoted-card-awaits-confirmation",
+        "sweep-every-row-appears",
+        "sweep-pending-decision-equals-unplaced",
+        "sweep-unplaced-name-awaits-confirmation"
+      ],
+      "ok": true
+    },
+    {
+      "id": "present-but-empty-axis-is-allowed",
+      "intent": "允许「该轴一个都没选」的写法",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-every-refusal-is-producible"
+      ],
+      "caughtBy": [
+        "sweep-every-refusal-is-producible"
+      ],
+      "ok": true
+    },
+    {
+      "id": "counts-are-hardcoded-to-look-harmless",
+      "intent": "既丢掉待确认行，又把计数写成「没有隐藏」",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-view-rows-are-the-union",
+        "sweep-view-row-order-is-list-order",
+        "sweep-no-awaiting-row-is-hidden",
+        "sweep-counts-agree-with-the-rows",
+        "sweep-awaiting-count-is-reported",
+        "sweep-an-empty-match-still-shows-the-awaiting",
+        "sweep-demoted-card-awaits-confirmation",
+        "sweep-unplaced-name-awaits-confirmation"
+      ],
+      "caughtBy": [
+        "sweep-an-empty-match-still-shows-the-awaiting",
+        "sweep-awaiting-count-is-reported",
+        "sweep-counts-agree-with-the-rows",
+        "sweep-demoted-card-awaits-confirmation",
+        "sweep-no-awaiting-row-is-hidden",
+        "sweep-unplaced-name-awaits-confirmation",
+        "sweep-view-row-order-is-list-order",
+        "sweep-view-rows-are-the-union"
+      ],
+      "ok": true
+    },
+    {
+      "id": "risk-axis-stops-filtering",
+      "intent": "让风险轴再也不参与匹配",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "sweep-view-rows-are-the-union",
+        "sweep-view-row-order-is-list-order",
+        "sweep-no-awaiting-row-is-hidden",
+        "sweep-counts-agree-with-the-rows",
+        "sweep-awaiting-count-is-reported",
+        "sweep-demoted-card-awaits-confirmation"
+      ],
+      "caughtBy": [
+        "sweep-awaiting-count-is-reported",
+        "sweep-counts-agree-with-the-rows",
+        "sweep-demoted-card-awaits-confirmation",
+        "sweep-no-awaiting-row-is-hidden",
+        "sweep-view-row-order-is-list-order",
+        "sweep-view-rows-are-the-union"
+      ],
+      "ok": true
+    },
+    {
+      "id": "control-no-op",
+      "intent": "对照组：把一处文本替换成它自己，任何检查都不应因此失败",
+      "control": true,
+      "anchorsUnique": true,
+      "expectedChecks": [],
+      "caughtBy": [],
+      "ok": true
+    }
+  ],
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/review.py": "f24ca93b6cd29b3a8d3c2343b6febab5aac387f8119b3f2b14c9e4e3732971fa",
+    "python-core/desensitizer_core/sensitive/resolution.py": "58a15bf832d6f511cad1ee9854480a88e24264fad23c9d768dc8ab8e42d02d7e",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+    "python-core/desensitizer_core/sensitive/folding.py": "7307eae1e1a38e2bd8cd01b31af0fe49094357a8cdb505c363dbb148d808947d",
+    "desktop/shared/review-contract.ts": "a478e63d8ab6cc046e6840c3da7c17f786b0e218e98db6288b5719e19412bbc5",
+    "desktop/shared/sensitive-contract.ts": "f1b511be325d748ed6f1ccc5f1f6b6336aea60ac1073ccf23990736bbdc9f6c4",
+    "contracts/review/findings-list-v1.json": "5dab0683a97d6b8945b7863709e3fc7f5f2639f2330f4b09eac6cb19f374a182",
+    "tools/review/review_harness.py": "c5eee0ded44a61bc9b7bcd6c8373932e934ac87f55098a4cdb61b2d9032adfa4",
+    "tools/review/export-contracts.mjs": "6f5c5690a21bcd156032edbfe7bae52f14e26c03f8280ebf0e1b0eead34c5736",
+    "tools/review/run-findings-acceptance.mjs": "bfff48ee0bc400f1300ef732169633c8e313ce07a1e5c68beedf2d83b32d7cce",
+    "python-core/tests/test_sensitive_review.py": "5e11c967f4798a1378c2e2254ed4e469c2a8a7cbf9741069826b23220a165f99"
+  },
+  "checks": [
+    {
+      "id": "unit-test_sensitive_review",
+      "ok": true,
+      "detail": "test_sensitive_review.py 通过"
+    },
+    {
+      "id": "sweep-sweep-every-row-appears",
+      "ok": true,
+      "detail": "7 个案件共 28 行，逐案等于回执的 mentionCount"
+    },
+    {
+      "id": "sweep-sweep-pending-decision-equals-unplaced",
+      "ok": true,
+      "detail": "待决定行数与回执的未决发现数逐案一致（共 2 处）"
+    },
+    {
+      "id": "sweep-sweep-pending-count-is-derived",
+      "ok": true,
+      "detail": "待确认行数逐案由行自身重新推出（共 3 行）"
+    },
+    {
+      "id": "sweep-sweep-view-rows-are-the-union",
+      "ok": true,
+      "detail": "585 组筛选条件逐组与独立并集一致"
+    },
+    {
+      "id": "sweep-sweep-view-row-order-is-list-order",
+      "ok": true,
+      "detail": "可见行顺序逐组等于清单原顺序"
+    },
+    {
+      "id": "sweep-sweep-no-awaiting-row-is-hidden",
+      "ok": true,
+      "detail": "585 组筛选条件下没有任何待确认行被隐藏"
+    },
+    {
+      "id": "sweep-sweep-counts-agree-with-the-rows",
+      "ok": true,
+      "detail": "五类计数逐组由行重推一致"
+    },
+    {
+      "id": "sweep-sweep-awaiting-count-is-reported",
+      "ok": true,
+      "detail": "待确认行逐组被如实报告为可见且注明是被钉住的"
+    },
+    {
+      "id": "sweep-sweep-the-filter-really-filters",
+      "ok": true,
+      "detail": "452 组条件确实筛掉了已验证行（case-a/{\"risks\": [\"pending-decision\"]}）"
+    },
+    {
+      "id": "sweep-sweep-an-empty-match-still-shows-the-awaiting",
+      "ok": true,
+      "detail": "case-c/{\"risks\": [\"unverified\"]}：筛选命中为零时清单仍非空"
+    },
+    {
+      "id": "sweep-sweep-unconstrained-hides-nothing",
+      "ok": true,
+      "detail": "空条件逐案返回整份清单"
+    },
+    {
+      "id": "sweep-sweep-selector-is-normalised-in-case-order",
+      "ok": true,
+      "detail": "三轴归一化逐组落在案件自身顺序上"
+    },
+    {
+      "id": "sweep-sweep-demoted-card-awaits-confirmation",
+      "ok": true,
+      "detail": "降级银行卡被判为待确认，且在「只看已验证」下仍可见并被注明为钉住（risk=unverified）"
+    },
+    {
+      "id": "sweep-sweep-unplaced-name-awaits-confirmation",
+      "ok": true,
+      "detail": "只筛选 w1 时清单仍含 w3 的待决定行：可见 3 行 = 命中 2 行 + 钉住 1 行（清单共 5 行）"
+    },
+    {
+      "id": "sweep-sweep-every-refusal-is-producible",
+      "ok": true,
+      "detail": "三类拒绝码由 6 组输入逐条触发：unknown-document→SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN、unknown-category→SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN、empty-axis→SENSITIVE_REVIEW_FILTER_INVALID、unknown-axis→SENSITIVE_REVIEW_FILTER_INVALID、unusable-input→SENSITIVE_REVIEW_INPUT_INVALID、torn-token-pair→SENSITIVE_REVIEW_INPUT_INVALID"
+    },
+    {
+      "id": "the-sweep-checks-are-actually-present",
+      "ok": true,
+      "detail": "不变量扫描的 15 项检查全部出现在报告里"
+    },
+    {
+      "id": "the-review-contract-agrees-across-three-languages",
+      "ok": true,
+      "detail": "Python 引擎、contracts/review/findings-list-v1.json 与 TypeScript 副本三方一致（3 个风险等级、3 条筛选轴、3 类拒绝码）"
+    },
+    {
+      "id": "the-pinned-contract-is-valid-under-its-own-schema",
+      "ok": true,
+      "detail": "入库契约通过其自身 schema 的校验"
+    },
+    {
+      "id": "the-awaiting-levels-are-the-head-of-the-risk-vocabulary",
+      "ok": true,
+      "detail": "待确认等级 pending-decision、unverified 恰好是风险词表 pending-decision、unverified、verified 的前缀，因此「不可隐藏」是词表的推论而不是渲染层要记住的约定"
+    },
+    {
+      "id": "every-review-refusal-code-has-a-message",
+      "ok": true,
+      "detail": "3 类拒绝码各有中文说明，可供界面逐条呈现"
+    },
+    {
+      "id": "the-two-implementations-agree-on-every-list",
+      "ok": true,
+      "detail": "7 个案件的发现清单在两侧逐字节一致，且逐份通过离线契约"
+    },
+    {
+      "id": "the-two-implementations-agree-on-every-view",
+      "ok": true,
+      "detail": "585 个筛选视图在两侧逐字节一致；每个视图都报告待确认项全部可见"
+    },
+    {
+      "id": "the-two-implementations-refuse-the-same-selectors",
+      "ok": true,
+      "detail": "585 组筛选条件在两侧得到相同的视图或相同的拒绝"
+    },
+    {
+      "id": "the-selector-enumeration-agrees-between-the-two-languages",
+      "ok": true,
+      "detail": "本文件枚举出 585 组条件，引擎侧扫描报出 585 组"
+    },
+    {
+      "id": "this-language-can-produce-its-own-refusals",
+      "ok": true,
+      "detail": "渲染侧逐条产出 4 类拒绝码，而不是只知道它们的名字"
+    },
+    {
+      "id": "mutation-visible-is-matches-only",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-an-empty-match-still-shows-the-awaiting、sweep-awaiting-count-is-reported、sweep-counts-agree-with-the-rows、sweep-demoted-card-awaits-confirmation、sweep-no-awaiting-row-is-hidden、sweep-unplaced-name-awaits-confirmation、sweep-view-row-order-is-list-order、sweep-view-rows-are-the-union"
+    },
+    {
+      "id": "mutation-pending-levels-drop-the-unplaced",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-awaiting-count-is-reported、sweep-counts-agree-with-the-rows、sweep-no-awaiting-row-is-hidden、sweep-pending-count-is-derived、sweep-unplaced-name-awaits-confirmation、sweep-view-row-order-is-list-order、sweep-view-rows-are-the-union"
+    },
+    {
+      "id": "mutation-unplaced-row-loses-its-level",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-pending-decision-equals-unplaced、sweep-unplaced-name-awaits-confirmation"
+    },
+    {
+      "id": "mutation-unknown-document-is-answered",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-every-refusal-is-producible"
+    },
+    {
+      "id": "mutation-first-finding-of-each-document-vanishes",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-an-empty-match-still-shows-the-awaiting、sweep-demoted-card-awaits-confirmation、sweep-every-row-appears、sweep-pending-decision-equals-unplaced、sweep-unplaced-name-awaits-confirmation"
+    },
+    {
+      "id": "mutation-present-but-empty-axis-is-allowed",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-every-refusal-is-producible"
+    },
+    {
+      "id": "mutation-counts-are-hardcoded-to-look-harmless",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-an-empty-match-still-shows-the-awaiting、sweep-awaiting-count-is-reported、sweep-counts-agree-with-the-rows、sweep-demoted-card-awaits-confirmation、sweep-no-awaiting-row-is-hidden、sweep-unplaced-name-awaits-confirmation、sweep-view-row-order-is-list-order、sweep-view-rows-are-the-union"
+    },
+    {
+      "id": "mutation-risk-axis-stops-filtering",
+      "ok": true,
+      "detail": "按预期被抓住：失败在 sweep-awaiting-count-is-reported、sweep-counts-agree-with-the-rows、sweep-demoted-card-awaits-confirmation、sweep-no-awaiting-row-is-hidden、sweep-view-row-order-is-list-order、sweep-view-rows-are-the-union"
+    },
+    {
+      "id": "mutation-control-no-op",
+      "ok": true,
+      "detail": "对照组未被任何检查抓住：失败在 无检查"
+    },
+    {
+      "id": "the-tampered-engine-is-restored-byte-for-byte",
+      "ok": true,
+      "detail": "变异探针结束后引擎源码按字节恢复"
+    },
+    {
+      "id": "the-restored-engine-is-green-again",
+      "ok": true,
+      "detail": "恢复后重新扫描，全部不变量再次成立"
+    },
+    {
+      "id": "the-artifact-records-no-corpus-content",
+      "ok": true,
+      "detail": "产物只含计数、指纹与检查项；6 条已知限制已记录"
+    },
+    {
+      "id": "the-handover-to-later-boards-is-named",
+      "ok": true,
+      "detail": "移交账目点名了 T06.2、T06.3、T06.4 与 P06 的剩余工作，不留隐含任务"
+    }
+  ],
+  "knownLimitations": [
+    "本产物是 T06.1 的交付证据：清单版本 sensitive-review-v1、解析版本 sensitive-resolution-v1。风险等级由回执事实派生（未放置→待决定、完整性检查失败→未验证、其余→已验证），清单层不新增也不改动回执字段；被投影的回执由 T05 层产出，其验收是 artifacts/T05.4/，本层不重复证明解析本身。",
+    "「待确认项不可被隐藏」被实现为「可见 = 命中 ∪ 待确认」，并在两侧逐组重推：585 组筛选条件共用一份独立并集作为判据，而不是问实现自己隐藏了几行。代价是筛选后的清单可能长于命中数；这是刻意的——律师若把待决定行筛掉，看到的短清单会被读成「没有需要处理的东西」。",
+    "三轴筛选拒绝指向本案不存在的材料或未扫描的类别，也拒绝「该轴一个值都没选」的写法：空清单与「我们没看那里」是两句不同的话，不能由界面含糊过去。这一取舍使筛选项必须由界面显式给出，而不是留空数组。",
+    "本层只做投影与筛选，不做决定：确认、保留、修改、撤销的持久化与留痕属 T06.3；批量复核与影响范围预览属 T06.4。清单不含任何律师决定，也不写入回执。",
+    "引擎尚未接入 IPC 与渲染进程的真实数据通道：本轮的界面验收以脚本化桥接驱动真实渲染包，工作区动作、请求/响应契约与 preload 通道留待 T06.2/T06.3 与 P06 后续任务，避免改动 T01-T02 已固定的共享 IPC 契约而使既有验收证据失效。",
+    "清单携带发现正文（复核界面必须看得见原文），而本产物只记录计数、指纹与检查项：产物中不出现任何一条合成语料正文，也不出现绝对路径。"
+  ],
+  "status": "passed"
+}

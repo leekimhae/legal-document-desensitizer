@@ -1,0 +1,50 @@
+✔ text and scanned PDFs choose the sampled engine and expose metadata only (136.8641ms)
+✔ recoverable failures use the other engine once with a shared deadline (1.5115ms)
+✔ every non-recoverable or unknown error terminates without fallback (5.8289ms)
+✔ sample failure creates a zero-attempt final record and starts no engine (0.3724ms)
+✔ forced engines skip sampling; non-PDF never reaches MinerU (1.1614ms)
+✔ handoff records quality rejection and only automatic mode switches engine (0.6891ms)
+✔ busy rejection, close cancellation and pre-engine cancellation persist only safe records (0.791ms)
+✔ a failed immutable commit blocks requests until successful recovery (0.5816ms)
+✔ a spent deadline or late cancellation cannot start a fallback or publish success (0.7377ms)
+✔ failed attempts preserve only validated real child identities (0.6899ms)
+✔ child normalization never turns path or imported-source failures into recoverable transport errors (0.3579ms)
+✔ both child services classify final lease cleanup failure as isolation failure and remain blocked (1.7681ms)
+✔ isolation failure takes precedence over cancellation and blocks the coordinator until recovery (0.4737ms)
+✔ a source-mismatched sample is discarded before final failure persistence (0.3571ms)
+✔ recovery calls both children despite first failure and retries only failures after locks are released (0.6786ms)
+✔ a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine (0.6448ms)
+✔ recovery failure stops fallback, preserves the original attempt and requires explicit recovery (0.506ms)
+✔ recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt (0.6261ms)
+✖ a recoverable error beyond the deadline still recovers its child before the next lawyer retry (1.2657ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 247.7315
+
+✖ failing tests:
+
+test at tests\product\document-routing.test.mjs:101:1
+✖ a recoverable error beyond the deadline still recovers its child before the next lawyer retry (1.2657ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'markitdown'
+  - ]
+
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/document-routing.test.mjs:105:52)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'markitdown' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

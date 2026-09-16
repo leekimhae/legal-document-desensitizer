@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "task": "T06.5",
+  "generatedAt": "2026-09-12T14:18:06.356Z",
+  "regionVersion": "sensitive-regions-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "reviewVersion": "sensitive-review-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "id": "the-engine-unit-suite-passes",
+      "ok": true,
+      "detail": "OK\r"
+    },
+    {
+      "id": "every-corpus-case-produced-a-review",
+      "ok": true,
+      "detail": "5 个语料案件全部产出区域复核"
+    },
+    {
+      "id": "the-recognised-text-is-the-blocks-read-in-order",
+      "ok": true,
+      "detail": "每份材料的识别文本等于其区块按序拼接（9 份材料）"
+    },
+    {
+      "id": "the-coordinate-belongs-to-the-page-it-was-declared-on",
+      "ok": true,
+      "detail": "每页声明的尺寸与图片自身 IHDR 的尺寸一致，且都是 8 位 RGB/RGBA（9 页）"
+    },
+    {
+      "id": "a-block-and-the-values-inside-it-speak-the-same-offsets",
+      "ok": true,
+      "detail": "每块声明自己在识别文本中的起点，逐块首尾相接铺满全文；命中按该起点换算后落在本章区块里、且恰是那个值（17 个命中）；对照探针：两页同文时区块起点为 [0, 32]，第二页的命中归于第二页的区块"
+    },
+    {
+      "id": "the-box-is-the-block-the-occurrence-lives-in",
+      "ok": true,
+      "detail": "遮挡框由本文件从识别文本与清单行独立推出，与计划逐字节一致（8 个框）"
+    },
+    {
+      "id": "every-occurrence-is-named-by-exactly-one-box",
+      "ok": true,
+      "detail": "每个命中恰被一个框指名一次（共 13 个命中）"
+    },
+    {
+      "id": "a-block-with-no-occurrence-gets-no-box",
+      "ok": true,
+      "detail": "有框的区块恰是有命中的区块：两个集合相等，没有命中不会多画一个框"
+    },
+    {
+      "id": "the-boxes-are-disjoint-and-inside-their-page",
+      "ok": true,
+      "detail": "所有遮挡框互不重叠、都落在本页像素范围内"
+    },
+    {
+      "id": "the-value-stays-inside-one-block",
+      "ok": true,
+      "detail": "跨块的值被具名拒绝（SENSITIVE_REGION_SPAN_SPLIT）；同一段文本合成一个区块则被接受（产出，1 个框）——拒绝是关于粒度而不是关于文本"
+    },
+    {
+      "id": "a-plan-presented-against-another-picture-is-refused",
+      "ok": true,
+      "detail": "同一像素换一个文件（多一个合法 tEXt 块）后，按原计划渲染被拒：SENSITIVE_REGION_REGION_STALE"
+    },
+    {
+      "id": "the-plan-and-the-render-agree-on-what-was-shown",
+      "ok": true,
+      "detail": "每案的摘要由计划产出并被渲染接受（64 位十六进制）"
+    },
+    {
+      "id": "a-painted-page-really-changed-pixels",
+      "ok": true,
+      "detail": "4 个被涂页面：框内共 4296 个像素真的变了（文本说删了而图片没动，在这里是不可能的）"
+    },
+    {
+      "id": "inside-every-box-every-pixel-is-the-fill",
+      "ok": true,
+      "detail": "用本文件自己的读取器复核输出图：4296 个像素、框内每个都等于填充色（4 页）"
+    },
+    {
+      "id": "outside-the-boxes-nothing-moved",
+      "ok": true,
+      "detail": "4 页被涂，框外 0 处变动（逐像素复核，与引擎上报的数一致）"
+    },
+    {
+      "id": "a-page-with-no-box-comes-back-byte-identical",
+      "ok": true,
+      "detail": "2 个无框页面原样返回调用者的字节：未重新编码、文件摘要与像素摘要都不变"
+    },
+    {
+      "id": "the-picture-is-what-changed-not-the-file",
+      "ok": true,
+      "detail": "演示：把输入像素原样重编码，文件摘要必变而像素摘要不变——所以「图片变了没有」的判据只能是像素，不能是文件"
+    },
+    {
+      "id": "the-text-and-the-picture-redact-the-same-occurrences",
+      "ok": true,
+      "detail": "图片的改动集与文本被换成代称的那些处相等；不可发布案件里图片不会假装等同（r1：2 个命中＝2 个有代称＝2 个被框覆盖，文本缩短 9；r2：2 个命中＝2 个有代称＝2 个被框覆盖，文本缩短 9；r3：0 个命中＝0 个有代称＝0 个被框覆盖，文本缩短 0；r4：4 个命中＝4 个有代称＝4 个被框覆盖，文本缩短 18；w：5 个命中全部有框，其中 1 个没有代称（图片比文本多遮 1 处，正因如此不产出输出图））"
+    },
+    {
+      "id": "an-unfinished-case-produces-no-output-image",
+      "ok": true,
+      "detail": "1 案不可发布：3 页输出逐页具名拒绝（SENSITIVE_REGION_AGENT_UNPUBLISHABLE）、阻塞行被列名，而坐标与 3 个框照常给出"
+    },
+    {
+      "id": "the-plan-needs-the-header-and-the-render-needs-the-pixels",
+      "ok": true,
+      "detail": "IHDR 完好而 IDAT 损坏的文件：仍能列出 2 个坐标，产出图片时具名拒绝（SENSITIVE_REGION_INPUT_INVALID）"
+    },
+    {
+      "id": "the-reader-reads-another-implementations-png",
+      "ok": true,
+      "detail": "Node 的 zlib 写出的 9 页全部被读出，扫描线过滤器覆盖 [0, 1, 2, 3, 4]"
+    },
+    {
+      "id": "the-codec-is-a-round-trip-and-the-writer-is-steady",
+      "ok": true,
+      "detail": "每页读—写—读回像素不变，且同一输入两次写出同一串字节"
+    },
+    {
+      "id": "the-reader-refuses-what-it-cannot-read",
+      "ok": true,
+      "detail": "6 种读不出的文件逐条被拒：broken-crc(chunk CRC)、not-a-picture(signature)、palette-colour-type(unsupported colour type or layout)、truncated(truncated chunk header)、unknown-critical-chunk(unknown critical chunk)、unknown-filter(unknown filter)"
+    },
+    {
+      "id": "every-input-refusal-is-producible",
+      "ok": true,
+      "detail": "6 类可被输入触发的拒绝码逐条真的产生过（另有 2 类守卫码声明在案、不由输入触发）：claim-the-case-is-resolved→SENSITIVE_REGION_INPUT_INVALID、corrupt-an-image→SENSITIVE_REGION_INPUT_INVALID、drop-a-material→SENSITIVE_REGION_DOCUMENT_UNKNOWN、none→None、relabel-the-receipt→SENSITIVE_REGION_INPUT_INVALID、split-value→SENSITIVE_REGION_SPAN_SPLIT、stale-plan→SENSITIVE_REGION_REGION_STALE、tamper-an-offset→SENSITIVE_REGION_TEXT_MISMATCH、unpublishab"
+    },
+    {
+      "id": "no-well-formed-case-raises-a-guard",
+      "ok": true,
+      "detail": "语料中没有任何合法案件触发守卫码（守卫只在画笔出错时该响，不该对着正常输入响）；两个守卫码由验收台的变异各证一次"
+    },
+    {
+      "id": "the-page-bounds-are-the-ocr-contracts-own-numbers",
+      "ok": true,
+      "detail": "页码上限 20、边长上限 2400、每页区块上限 2000、区块名形状 p\\d{4}-b\\d{4}\\Z 与 OCR 契约同源"
+    },
+    {
+      "id": "the-contract-is-derivable-from-the-module",
+      "ok": true,
+      "detail": "契约由模块自身导出：8 类拒绝码（其中 2 类守卫）、12 个类别、填充色 [0, 0, 0, 255]"
+    },
+    {
+      "id": "the-measurement-is-not-vacuous",
+      "ok": true,
+      "detail": "5 案：4 个被涂页面、2 个无框页面、4 个多页材料、3 个「两命中共用一框」、1 个不可发布；框内共改变 4296 个像素"
+    },
+    {
+      "id": "the-sweep-ran-every-check",
+      "ok": true,
+      "detail": "27 checks"
+    },
+    {
+      "id": "the-fixture-is-what-its-generator-produces",
+      "ok": true,
+      "detail": "Region fixtures verified: 5 cases, 9 pages, 51932 bytes, sha256 44fcfb230dc5e68d"
+    },
+    {
+      "id": "every-preview-the-engine-produced-satisfies-the-shared-contract",
+      "ok": true,
+      "detail": "5 份引擎产物逐份通过共享契约；7 份具名拒绝：dropped-material→SENSITIVE_REGION_DOCUMENT_UNKNOWN、tampered-offset→SENSITIVE_REGION_TEXT_MISMATCH、relabelled-receipt→SENSITIVE_REGION_INPUT_INVALID、claims-resolved→SENSITIVE_REGION_INPUT_INVALID、outside-the-basic-plane→SENSITIVE_REGION_INPUT_INVALID、corrupt-image→SENSITIVE_REGION_INPUT_INVALID、split-value→SENSITIVE_REGION_SPAN_SPLIT"
+    },
+    {
+      "id": "the-same-input-is-refused-by-the-same-name-twice",
+      "ok": true,
+      "detail": "dropped-material→SENSITIVE_REGION_DOCUMENT_UNKNOWN、tampered-offset→SENSITIVE_REGION_TEXT_MISMATCH、relabelled-receipt→SENSITIVE_REGION_INPUT_INVALID、claims-resolved→SENSITIVE_REGION_INPUT_INVALID、outside-the-basic-plane→SENSITIVE_REGION_INPUT_INVALID、corrupt-image→SENSITIVE_REGION_INPUT_INVALID、split-value→SENSITIVE_REGION_SPAN_SPLIT"
+    },
+    {
+      "id": "the-shared-contract-refuses-every-falsified-preview",
+      "ok": true,
+      "detail": "19 种被咬坏的产物逐种被共享契约拒绝，同一批诚实产物被接受"
+    },
+    {
+      "id": "the-overlay-geometry-is-the-same-formula-in-both-languages",
+      "ok": true,
+      "detail": "两个语言对 8 个框算出同一组千分比矩形（半进位，不交给各语言的 round）"
+    },
+    {
+      "id": "the-three-copies-of-the-contract-agree",
+      "ok": true,
+      "detail": "引擎、TypeScript 与 contracts/review/regions-v1.json 在 16 个键上一致"
+    },
+    {
+      "id": "the-pin-is-the-current-version",
+      "ok": true,
+      "detail": "sensitive-regions-v1，填充色 [0,0,0,255]（alpha 255 表示值真的从文件里消失）"
+    },
+    {
+      "id": "the-guards-are-declared-and-are-not-input-refusals",
+      "ok": true,
+      "detail": "2 类守卫码声明在案，不由输入触发：SENSITIVE_REGION_IMAGE_UNCHANGED、SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+    },
+    {
+      "id": "the-checked-in-schemas-are-fresh",
+      "ok": true,
+      "detail": "Region contracts verified: 2 (contracts/review/)"
+    },
+    {
+      "id": "seven-mutations-were-declared-before-any-of-them-was-applied",
+      "ok": true,
+      "detail": "8 个变异，其中 7 个声明了失败集"
+    },
+    {
+      "id": "every-mutation-was-caught-by-the-check-that-named-it",
+      "ok": true,
+      "detail": "[\"the-painter-becomes-the-identity:caught-as-declared\",\"the-painter-paints-the-whole-scanline:caught-as-declared\",\"the-boxes-stop-naming-what-they-cover:caught-as-declared\",\"the-box-is-no-longer-the-block:caught-as-declared\",\"an-unfinished-case-is-published-anyway:caught-as-declared\",\"a-value-may-span-two-blocks:caught-as-declared\",\"the-block-forgets-where-it-begins:caught-as-declared\",\"a-comment-"
+    },
+    {
+      "id": "the-control-mutation-left-the-sweep-green",
+      "ok": true,
+      "detail": "只改一处注释的变异没有让任何检查变红"
+    },
+    {
+      "id": "every-mutation-restored-its-file-byte-for-byte",
+      "ok": true,
+      "detail": "引擎逐字节回到原样"
+    },
+    {
+      "id": "every-mutation-declares-why-it-exists",
+      "ok": true,
+      "detail": "8 条意图记录在案"
+    },
+    {
+      "id": "the-image-unchanged-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "画笔恒等时 IMAGE_UNCHANGED（文字已改、图片未改）真的响过"
+    },
+    {
+      "id": "the-outside-pixels-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "画笔涂满整行时 PIXELS_OUTSIDE_CHANGED（动了框外）真的响过"
+    },
+    {
+      "id": "the-mutated-sweeps-raised-no-other-guard",
+      "ok": true,
+      "detail": "变异下观察到守卫码：SENSITIVE_REGION_IMAGE_UNCHANGED、SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+    },
+    {
+      "id": "the-sweep-is-green-once-the-engine-is-restored",
+      "ok": true,
+      "detail": "没有给下一个读者留下红的产物，也没有留下会误响的守卫"
+    },
+    {
+      "id": "the-limits-are-stated-rather-than-implied",
+      "ok": true,
+      "detail": "11 条已知限制记录在案"
+    },
+    {
+      "id": "the-artefact-carries-no-document-text",
+      "ok": true,
+      "detail": "只带计数、指纹、坐标与行号，不带正文"
+    },
+    {
+      "id": "the-artefact-leaks-neither-a-path-nor-a-value",
+      "ok": true,
+      "detail": "相对路径、计数与指纹，没有绝对路径、没有正文、没有当事人号码"
+    }
+  ],
+  "measurements": {
+    "engine": {
+      "boxes": 8,
+      "cases": 5,
+      "changedPixels": 4296,
+      "corpusCases": 5,
+      "coveredOccurrences": 13,
+      "craftedFiles": 6,
+      "failures": [],
+      "guardsRaised": [],
+      "hitlessPages": 2,
+      "insidePixels": 4296,
+      "loadedFilters": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "materials": 7,
+      "multiPageMaterials": 4,
+      "occurrences": 13,
+      "outsidePixels": 0,
+      "pages": 9,
+      "paintedPages": 4,
+      "plannedBoxPixels": 6984,
+      "publishableCases": 4,
+      "refusals": {
+        "claim-the-case-is-resolved": "SENSITIVE_REGION_INPUT_INVALID",
+        "corrupt-an-image": "SENSITIVE_REGION_INPUT_INVALID",
+        "drop-a-material": "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
+        "none": null,
+        "relabel-the-receipt": "SENSITIVE_REGION_INPUT_INVALID",
+        "split-value": "SENSITIVE_REGION_SPAN_SPLIT",
+        "stale-plan": "SENSITIVE_REGION_REGION_STALE",
+        "tamper-an-offset": "SENSITIVE_REGION_TEXT_MISMATCH",
+        "unpublishable": "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
+        "use-a-character-outside-the-basic-plane": "SENSITIVE_REGION_INPUT_INVALID"
+      },
+      "sharedBoxCases": 3,
+      "unpublishableCases": 1
+    },
+    "previewsParsed": 5,
+    "previewsRefused": 7,
+    "refusalCodes": {
+      "dropped-material": "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
+      "tampered-offset": "SENSITIVE_REGION_TEXT_MISMATCH",
+      "relabelled-receipt": "SENSITIVE_REGION_INPUT_INVALID",
+      "claims-resolved": "SENSITIVE_REGION_INPUT_INVALID",
+      "outside-the-basic-plane": "SENSITIVE_REGION_INPUT_INVALID",
+      "corrupt-image": "SENSITIVE_REGION_INPUT_INVALID",
+      "split-value": "SENSITIVE_REGION_SPAN_SPLIT"
+    },
+    "overlayRects": 8,
+    "coveragePermille": [
+      {
+        "id": "r1",
+        "permille": 215
+      },
+      {
+        "id": "r2",
+        "permille": 182
+      },
+      {
+        "id": "r3",
+        "permille": 0
+      },
+      {
+        "id": "r4",
+        "permille": 144
+      },
+      {
+        "id": "w",
+        "permille": 160
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "id": "the-painter-becomes-the-identity",
+      "intent": "文字改了图片也必须改：画笔恒等是这一条的反面，守卫码 IMAGE_UNCHANGED 就是为它准备的",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "every-corpus-case-produced-a-review",
+        "the-value-stays-inside-one-block",
+        "inside-every-box-every-pixel-is-the-fill",
+        "outside-the-boxes-nothing-moved",
+        "the-text-and-the-picture-redact-the-same-occurrences",
+        "every-input-refusal-is-producible",
+        "no-well-formed-case-raises-a-guard",
+        "the-measurement-is-not-vacuous"
+      ],
+      "expectedGuard": "SENSITIVE_REGION_IMAGE_UNCHANGED",
+      "observedGuards": [
+        "SENSITIVE_REGION_IMAGE_UNCHANGED"
+      ],
+      "caughtBy": [
+        "every-corpus-case-produced-a-review",
+        "the-value-stays-inside-one-block",
+        "inside-every-box-every-pixel-is-the-fill",
+        "outside-the-boxes-nothing-moved",
+        "the-text-and-the-picture-redact-the-same-occurrences",
+        "every-input-refusal-is-producible",
+        "no-well-formed-case-raises-a-guard",
+        "the-measurement-is-not-vacuous"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "the-painter-paints-the-whole-scanline",
+      "intent": "只许动框内的像素；涂满整行是\"顺手把旁边也擦了\"的反面，守卫码 PIXELS_OUTSIDE_CHANGED 为它准备",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "every-corpus-case-produced-a-review",
+        "the-value-stays-inside-one-block",
+        "inside-every-box-every-pixel-is-the-fill",
+        "outside-the-boxes-nothing-moved",
+        "the-text-and-the-picture-redact-the-same-occurrences",
+        "every-input-refusal-is-producible",
+        "no-well-formed-case-raises-a-guard",
+        "the-measurement-is-not-vacuous"
+      ],
+      "expectedGuard": "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
+      "observedGuards": [
+        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+      ],
+      "caughtBy": [
+        "every-corpus-case-produced-a-review",
+        "the-value-stays-inside-one-block",
+        "inside-every-box-every-pixel-is-the-fill",
+        "outside-the-boxes-nothing-moved",
+        "the-text-and-the-picture-redact-the-same-occurrences",
+        "every-input-refusal-is-producible",
+        "no-well-formed-case-raises-a-guard",
+        "the-measurement-is-not-vacuous"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "the-boxes-stop-naming-what-they-cover",
+      "intent": "每个命中恰被一个框指名，且每个框要说出它盖住的是谁",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-box-is-the-block-the-occurrence-lives-in",
+        "every-occurrence-is-named-by-exactly-one-box",
+        "the-text-and-the-picture-redact-the-same-occurrences"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-box-is-the-block-the-occurrence-lives-in",
+        "every-occurrence-is-named-by-exactly-one-box",
+        "the-text-and-the-picture-redact-the-same-occurrences"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "the-box-is-no-longer-the-block",
+      "intent": "框就是持有这个值的那个识别区块的矩形，不是另画的矩形",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "every-corpus-case-produced-a-review",
+        "the-box-is-the-block-the-occurrence-lives-in",
+        "the-value-stays-inside-one-block",
+        "inside-every-box-every-pixel-is-the-fill",
+        "outside-the-boxes-nothing-moved",
+        "the-text-and-the-picture-redact-the-same-occurrences",
+        "every-input-refusal-is-producible",
+        "no-well-formed-case-raises-a-guard",
+        "the-measurement-is-not-vacuous"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [
+        "SENSITIVE_REGION_IMAGE_UNCHANGED"
+      ],
+      "caughtBy": [
+        "every-corpus-case-produced-a-review",
+        "the-box-is-the-block-the-occurrence-lives-in",
+        "the-value-stays-inside-one-block",
+        "inside-every-box-every-pixel-is-the-fill",
+        "outside-the-boxes-nothing-moved",
+        "the-text-and-the-picture-redact-the-same-occurrences",
+        "every-input-refusal-is-producible",
+        "no-well-formed-case-raises-a-guard",
+        "the-measurement-is-not-vacuous"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "an-unfinished-case-is-published-anyway",
+      "intent": "未完成案件照常给坐标，但绝不产出\"图片已干净而草稿还带原值\"的输出",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "an-unfinished-case-produces-no-output-image"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "an-unfinished-case-produces-no-output-image"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-value-may-span-two-blocks",
+      "intent": "一个值必须落在一个区块内：跨块要具名拒绝，而不是画一个盖不住的框",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-value-stays-inside-one-block",
+        "every-input-refusal-is-producible"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-value-stays-inside-one-block",
+        "every-input-refusal-is-producible"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "the-block-forgets-where-it-begins",
+      "intent": "区块必须说出自己在识别文本中的真实起点：偏一个字符，屏幕上高亮的就不是那个值，而所有数字看上去仍然合理",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-block-and-the-values-inside-it-speak-the-same-offsets"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-block-and-the-values-inside-it-speak-the-same-offsets"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-comment-is-rewritten-and-nothing-else",
+      "intent": "对照组：只改注释，扫描必须保持全绿",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": true,
+      "anchorsUnique": true,
+      "expectedChecks": [],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [],
+      "unspent": [],
+      "verdict": "clean-control",
+      "ok": true,
+      "restored": true
+    }
+  ],
+  "contractSha256": "660011d09eb8401cdd2815b9fa34b53ed8f244c378524ba6ccb26a7a9a4b9476",
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/regions.py": "4e26e5d517dc1890342504137c57ee6ce3874722863014982661cf02bc902dac",
+    "python-core/tests/test_sensitive_regions.py": "f8ee4f2c8451f2f3e607617f6e544cb8a5fdee1a177a1b1ba193be34b1639f4c",
+    "desktop/shared/region-contract.ts": "422fc76cbe79869c9519df987c8eb729799e6a3a6c550504542d12c4ab044911",
+    "tools/review/region_harness.py": "9ab1c9acc713e07678c1d2ab38c79227302147935726be04ffdff0a57fcae9bb",
+    "tools/review/run-region-acceptance.mjs": "7b4df8ae68e422cf9f95ce158896a56a305b11c6b169607afe84d597b773ee06",
+    "tools/review/export-region-contracts.mjs": "e5f0f3e657afebf8d10b9a69954c7e8198144e963d106254a39d91c494676c11",
+    "tools/review/make-region-fixtures.mjs": "b524907bf4b4806dbf9a5395f41d91d6bf37cac6d2e887d33451a4fc40426c85",
+    "contracts/review/regions-v1.json": "4ef5c5cc6a1ad835fcdc46f2d97c0ac6ce8a651fd56afb39dfd1717cb5e3d7cb",
+    "contracts/review/region-preview-v1.json": "8d1ac8b95611a894ae83bed63e19ae1436f2633d7ff80b87de7c00a5d00f3915",
+    "tests/product/fixtures/region-materials.json": "44fcfb230dc5e68d7601b6e2810e0107de63df6f966cb2bc44a1c50d3ed776eb",
+    "desktop/renderer/src/ImageRegionPanel.tsx": "1100c968ae23c685f39639c97d697e84b18b95687a720cad7e00453793f7cf1f",
+    "desktop/renderer/src/region.css": "24191d9699f9f24b2ab1069e60d6df440de9e82a1ff78ee7b2902b771b8e16fa"
+  },
+  "knownLimitations": [
+    "本产物是 T06.5 的交付证据：区域版本 sensitive-regions-v1。坐标与遮框由 Python 引擎算出，渲染进程只做词汇、形状与算术校验；它不解码任何图片，也不重算任何摘要。",
+    "本层尚未接入 IPC，也还没有图片区域复核的面板接进工作台：引擎是 main 进程调用的库，`build_region_preview` 是给界面用的接口。人工选词规则属 T06.6，通道与界面属 P06 后续任务。",
+    "PNG 编解码是本层自持的最小实现（8bit RGB/RGBA、非隔行、filter 0-4、逐块 CRC、拒绝未知关键块），不是通用解码器：调色板、灰度、16bit 与隔行一律具名拒绝，而不是转换后继续。",
+    "「图片真的改了」判据是解码后像素矩阵的摘要，文件摘要是审计记录。重编码会改文件而不动一个像素，所以任何用文件摘要代替像素摘要的说法都会把\"只重排了字节\"读成\"擦掉了值\"。",
+    "框的粒度是一个识别区块：一个区块里有两个值时它们共用一个矩形（因此宁可多遮），而一个值跨两个区块时本层给不出盖得住的矩形，只能具名拒绝 `SPAN_SPLIT`。这是取舍，不是缺陷。",
+    "识别文本里有两套坐标：命中的偏移索引的是**材料**的全文（所以两页文书的第二页起点是任何区块都解释不了的数），而每个区块声明自己的起点 `textStart`，两者相减才是值在该区块内的位置——界面高亮用的是后者。契约要求区块逐块首尾相接铺满全文，因此这两套坐标不是两张表，而是同一段文字量了两遍。",
+    "未完成案件会照常给出坐标与遮框，但逐页具名拒绝输出图片。这个不对称是刻意的：一张已经干净的图片旁边的草稿仍然带着原值，比少一张图片更难被发现。",
+    "遮框计划绑定在 regionDigest 上（填充色 + 每个材料的文书编号 + 每页的页码/宽高/图片指纹 + 全部框），因此同一批像素换一个文件（哪怕只多一个合法的 tEXt 块）也会被 `REGION_STALE` 拒绝。摘要由引擎重算，共享契约把摘要当字符串比较。",
+    "两个守卫码（IMAGE_UNCHANGED、PIXELS_OUTSIDE_CHANGED）不由输入触发，只能由本层自己的画笔出错触发：它们由验收台的变异各证一次，而不是靠编造输入去够。",
+    "夹具是合成的坐标与图片（渐变底＋区块暗带），不是真实卷宗的渲染：本层验证的是几何与像素，不是 OCR 质量。语料本身由 `make-region-fixtures.mjs` 生成并被 `--check` 绑定。",
+    "变异探针结束时引擎被逐字节还原，但验收台本身不跑全量产品套件；全量归因在验证文档里单独报告。"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,842 @@
+{
+  "task": "T04.4",
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionReady": false,
+  "policyVersion": "pdf-route-v1",
+  "capturedAt": "2026-09-12T02:46:21.205Z",
+  "sourceSha256": {
+    "desktop/shared/routing-contract.ts": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+    "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
+    "desktop/shared/workspace-client.ts": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+    "desktop/shared/ipc-contract.ts": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+    "desktop/electron/sidecar/document-routing-service.ts": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+    "desktop/electron/sidecar/route-record-store.ts": "5870d9854a3f82459bbeb56278ab59162d63c93b959e34960974e7e523f6c3ee",
+    "desktop/electron/sidecar/service.ts": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+    "desktop/electron/sidecar/mineru-ocr-service.ts": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+    "desktop/electron/sidecar/mineru-handoff.ts": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+    "desktop/electron/workspace/workspace-controller.ts": "c7fa5b0f4c8698195d4c74734977311b0e5049cabb0b72b3ac59d635875fcc5a",
+    "desktop/electron/workspace/register.ts": "f7957cf1be4be248f9f859e52450858fd62c120a23c3bc1c63aff5222c22ef6a",
+    "desktop/renderer/src/RecognitionPanel.tsx": "56c7783d09eae7b5cc36916264734d49ecfc03bd6ed6861ba88b9c50ff882d53",
+    "desktop/renderer/src/shell-model.ts": "b36fb6d058b6cfc38b262a35e922a14acdb35462e40c5febc18fc64ccc745627",
+    "desktop/electron/preload.ts": "e2d907d5e7d6e8609c67812080dc989011895ad4cba735cf499be6129ef47738",
+    "desktop/native/SidecarHost.cs": "4a575399b5f56eee357d23c5395b3164519c567a2b06d3345ffab2518222e812",
+    "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+    "python-core/desensitizer_core/sidecar_worker.py": "486002bb567766177c3c7d4958b7736c1380c9b24717f85071be5f8019e9a8fa",
+    "references/mineru/ocr-policy.json": "d18f5dc2f32aa87e6c81eeddd32a3f705865db7126a446916fd3a7417a768a00",
+    "tools/acceptance/run-document-routing.mjs": "787e160e0c9c07efbceb3c2c4255510cdb29172e2dc54264df9a636d3222d983"
+  },
+  "nativeBinarySha256": {
+    "out/native/SidecarHost.exe": "5c75e8fa184c87724a77cec162bfcbb6be49fa8b83ddf1b5e092487b69c30c4a",
+    "out/native/PathBroker.exe": "3ecd6a04a41b4ed2602bdea1b7f04af58bad26da6e2da64226192b946d6fbebc",
+    "out/native/MineruHost.exe": "dd289f7425ae83e08f20353bd372a39f479314b7f8227a1184a7ca64b1b74654"
+  },
+  "runtimeSha256": {
+    ".runtime/python/python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "references/mineru/runtime-lock.json": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa"
+  },
+  "jobs": {
+    "textAuto": {
+      "attemptCount": 1,
+      "mode": "auto",
+      "status": "succeeded",
+      "finalEngine": "markitdown",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "markitdown"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "961bf39c-6327-48ed-a44b-367ee973bb3e"
+      ],
+      "attemptVersions": [
+        "0.1.7"
+      ],
+      "routeJobId": "aff29822-311b-45b6-a1ae-7b41520e9c86",
+      "routeSha256": "89f9216872c2b50f90eb5583a686cd0e92eebe9f7425252ab69f71f8e0124ab2",
+      "samplePages": [
+        1
+      ],
+      "reasons": [],
+      "productionReady": false,
+      "durationMs": 55795,
+      "artifact": {
+        "name": "document.md",
+        "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
+        "bytes": 21
+      }
+    },
+    "scanAuto": {
+      "attemptCount": 1,
+      "mode": "auto",
+      "status": "succeeded",
+      "finalEngine": "mineru",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "mineru"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "931a4c40-6717-482a-b452-fba388e70458"
+      ],
+      "attemptVersions": [
+        "3.4.5"
+      ],
+      "routeJobId": "6441982d-06b2-44c9-ba8d-c1af6f28ce34",
+      "routeSha256": "0c164129f15cd475050b11ab47359b16a3362b20cdba3ad1ee3e4e51837d158a",
+      "samplePages": [
+        1,
+        2
+      ],
+      "reasons": [
+        "IMAGE_DOMINANT",
+        "NO_TEXT_LAYER"
+      ],
+      "productionReady": false,
+      "durationMs": 292064,
+      "artifact": {
+        "name": "ocr.json",
+        "sha256": "4227e3042e70f515637450f639e7809c123836579621a04b96a9f1719f2e0d8d",
+        "bytes": 3755
+      }
+    },
+    "forceMarkitdown": {
+      "attemptCount": 1,
+      "mode": "force-markitdown",
+      "status": "succeeded",
+      "finalEngine": "markitdown",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "markitdown"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "fe3aa2a4-1371-4fbe-82b9-aa1f62acd788"
+      ],
+      "attemptVersions": [
+        "0.1.7"
+      ],
+      "routeJobId": "319456da-dce9-4d5d-afed-a93abd3dac0a",
+      "routeSha256": "522a0a922a9fad99cfa028897567efe81c15b6420b79d26c80a184a596cbe599",
+      "samplePages": null,
+      "reasons": null,
+      "productionReady": false,
+      "durationMs": 33449,
+      "artifact": {
+        "name": "document.md",
+        "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
+        "bytes": 21
+      }
+    },
+    "forceMineru": {
+      "attemptCount": 1,
+      "mode": "force-mineru",
+      "status": "succeeded",
+      "finalEngine": "mineru",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "mineru"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "811448fc-299f-49f9-b1ac-27d7c4a140c2"
+      ],
+      "attemptVersions": [
+        "3.4.5"
+      ],
+      "routeJobId": "8f5d3a97-9a8c-4027-8387-7515445894fa",
+      "routeSha256": "711390b2046bd0dd578bc50672bd7e3c8d455fc46c1b832a651fa6b5a7f4590a",
+      "samplePages": null,
+      "reasons": null,
+      "productionReady": false,
+      "durationMs": 280822,
+      "artifact": {
+        "name": "ocr.json",
+        "sha256": "4227e3042e70f515637450f639e7809c123836579621a04b96a9f1719f2e0d8d",
+        "bytes": 3755
+      }
+    },
+    "retry": {
+      "attemptCount": 1,
+      "mode": "auto",
+      "status": "succeeded",
+      "finalEngine": "markitdown",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "markitdown"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "57e662be-7405-4b94-acb8-a527feaca167"
+      ],
+      "attemptVersions": [
+        "0.1.7"
+      ],
+      "routeJobId": "089d1884-083b-4beb-a7c2-ac41f08d3305",
+      "routeSha256": "5e4af000c15343e2076a30189367f08c1e0940ecff5edd281b53637ee05246a7",
+      "samplePages": [
+        1
+      ],
+      "reasons": [],
+      "productionReady": false,
+      "durationMs": 65551,
+      "artifact": {
+        "name": "document.md",
+        "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
+        "bytes": 21
+      }
+    },
+    "fallback": {
+      "injectedRecoverableFault": "mineru:INTERNAL_ERROR",
+      "attemptCount": 2,
+      "mode": "auto",
+      "status": "failed",
+      "finalEngine": null,
+      "errorCode": "INVALID_RESPONSE",
+      "failureStage": "engine",
+      "attempts": [
+        "mineru",
+        "markitdown"
+      ],
+      "attemptStatuses": [
+        "failed",
+        "quality-rejected"
+      ],
+      "attemptCodes": [
+        "INTERNAL_ERROR",
+        "INVALID_RESPONSE"
+      ],
+      "attemptJobIds": [
+        null,
+        "684d9bed-d349-4434-83cc-6c5a1a66da21"
+      ],
+      "attemptVersions": [
+        "3.4.5",
+        "0.1.7"
+      ],
+      "routeJobId": "1b4d8ad7-8105-41fb-85df-7f7c7c1f50f9",
+      "routeSha256": "72835b273ef0892bae8380d1805285ca6f3cd675ddcd83234084790969f75ff5",
+      "samplePages": [
+        1,
+        2
+      ],
+      "reasons": [
+        "IMAGE_DOMINANT",
+        "NO_TEXT_LAYER"
+      ],
+      "productionReady": false,
+      "durationMs": 62263,
+      "artifact": null,
+      "childDirectoriesCreated": 2,
+      "fallbackCode": "INTERNAL_ERROR",
+      "samplePreferredEngine": "mineru",
+      "thirdAttemptAbsent": true
+    }
+  },
+  "startupRecoveryIdempotent": true,
+  "retry": {
+    "firstRouteJobId": "aff29822-311b-45b6-a1ae-7b41520e9c86",
+    "secondRouteJobId": "089d1884-083b-4beb-a7c2-ac41f08d3305",
+    "distinctRouteJobIds": true,
+    "previousRouteSha256": "89f9216872c2b50f90eb5583a686cd0e92eebe9f7425252ab69f71f8e0124ab2",
+    "previousRouteBytesUnchanged": true,
+    "listedCount": 5
+  },
+  "recovery": {
+    "runs": 2,
+    "idempotent": true,
+    "journalAbsent": true
+  },
+  "cleanup": {
+    "workerExited": true,
+    "profileMappingAbsent": true,
+    "processLeakAbsent": true,
+    "cleanupEvidence": {
+      "nativeCleanedReceipts": 10,
+      "preExistingNativeHelpers": 0,
+      "registryProbe": "unavailable:reg.exe-blocked-by-local-policy"
+    }
+  },
+  "immutability": {
+    "recordsNeverOverwritten": true,
+    "artifactCountStable": true
+  },
+  "runtimeUnchanged": true,
+  "nativeEvents": [
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-2972349605-2140500270-1430922486-3860633579-361279307-803654641-113839323"
+    },
+    {
+      "event": "started",
+      "pid": 5608
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-3127741713-1067662078-3083176331-3222743622-3505129385-541279513-1225732632"
+    },
+    {
+      "event": "started",
+      "pid": 27612
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-4019180190-2320099264-1728135552-3635037339-735349155-3584858146-2669682816"
+    },
+    {
+      "event": "started",
+      "pid": 17632
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-654944254-449188987-3310985109-3333912300-2673683518-4029875902-169257321"
+    },
+    {
+      "event": "started",
+      "pid": 22180
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-921040055-2262142140-4057808455-2144718072-2661021330-3005963655-1763005543"
+    },
+    {
+      "event": "started",
+      "pid": 30056
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-1594214831-2054582509-1688955117-3960761806-3384895661-2714952072-1355790869"
+    },
+    {
+      "event": "started",
+      "pid": 3584
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-3823544760-1252709157-4249676714-665826889-3630534707-3845338235-3617250634"
+    },
+    {
+      "event": "started",
+      "pid": 14808
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-795890641-3590613954-1654243144-2261042497-4026576673-1255704681-436965518"
+    },
+    {
+      "event": "started",
+      "pid": 28932
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-3279473607-2893557036-3769328235-3156489135-2901384071-3262857958-2592786259"
+    },
+    {
+      "event": "started",
+      "pid": 23632
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-1848200818-4049987251-2679571887-3112843489-3917209146-3015270043-1743032019"
+    },
+    {
+      "event": "started",
+      "pid": 30364
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    }
+  ],
+  "workerMessages": [
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "result",
+      "sequence": 5
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "type": "result",
+      "sequence": 4
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "result",
+      "sequence": 5
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "loading-model",
+      "percent": 40
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "rendering",
+      "percent": 50
+    },
+    {
+      "type": "progress",
+      "sequence": 5,
+      "stage": "recognizing",
+      "percent": 60
+    },
+    {
+      "type": "progress",
+      "sequence": 6,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "progress",
+      "sequence": 7,
+      "stage": "complete",
+      "percent": 100
+    },
+    {
+      "type": "result",
+      "sequence": 8
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "type": "result",
+      "sequence": 4
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "loading-model",
+      "percent": 40
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "rendering",
+      "percent": 50
+    },
+    {
+      "type": "progress",
+      "sequence": 5,
+      "stage": "recognizing",
+      "percent": 60
+    },
+    {
+      "type": "progress",
+      "sequence": 6,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "progress",
+      "sequence": 7,
+      "stage": "complete",
+      "percent": 100
+    },
+    {
+      "type": "result",
+      "sequence": 8
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "result",
+      "sequence": 5
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "type": "result",
+      "sequence": 4
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "result",
+      "sequence": 5
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "type": "result",
+      "sequence": 4
+    }
+  ],
+  "temporaryRemoved": true
+}

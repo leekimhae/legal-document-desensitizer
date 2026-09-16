@@ -1,0 +1,1274 @@
+"""Publishing a release as one step that either happened or did not
+(`atomic-release-v1`).
+
+T07.3 rebuilds a release directory from an allowlist.  What it leaves behind is a
+*candidate*: complete as far as content goes, and still not something a reader
+may be pointed at, because pointing a reader at something is a decision about
+time rather than about content.  This board is that decision.
+
+**The candidate is built somewhere the reader cannot name.**  Staging happens in
+`<parent>/.CaseRedactor.publish-staging-<uuid>` - outside the release root, a
+sibling of it, on the same volume - so a half-built release is never a name
+inside the directory an Agent was granted.  The architecture record says the same
+thing in one line, and the reason it holds is that the Agent's grant is written
+against the release root and never against its parent.
+
+**A version is made visible by one rename.**  Nothing is ever created inside
+`versions/`: the finished candidate is renamed onto a name that does not exist
+yet.  So `versions/<id>` either is not there or is a whole release - there is no
+state in which a reader can catch one half-written, and no operation in this
+module writes inside a version once it is there.  Windows cannot replace a
+non-empty directory in one step (`MOVEFILE_REPLACE_EXISTING` fails on one), and
+this board does not need it to: the directory is *added*, never replaced.
+
+**The pointer is replaced, never truncated.**  The new pointer is written to
+`current.json.next`, flushed, then moved onto `current.json` with a single
+file-replace.  The live pointer is therefore always one of exactly two documents
+- the old one or the new one - and a crash in between leaves the old one intact
+beside an unfinished `.next` that recovery removes.  That is why this board
+writes a sibling and replaces rather than opening the pointer for writing: a
+truncated pointer is a reader who cannot find anything.
+
+**Nothing here overwrites the release that was safe.**  A version number that is
+already taken is refused rather than replaced (`VERSION_EXISTS`), and no code
+path in this module writes inside `versions/` after the rename.  The previous
+version stays readable and byte-for-byte unchanged, which is exactly what makes
+it available to go back to.
+
+**Recovery never guesses.**  The pointer is authoritatively the current version,
+so recovery's first job is to clean up what an interrupted run left - the staging
+candidate and the unfinished `.next` - and its second is to check that the
+pointer still stands behind something.  When it does not, recovery falls back to
+the remaining version **only when there is exactly one**, because with two
+candidates "the one that was current" is a guess, and a guess about which release
+a reader is handed is worse than a refusal.  It follows that a recovery which
+refuses changes nothing at all, which is measured rather than asserted.
+
+Nothing here decides whether a case may be published, and nothing here reads a
+clock: the only ordering this board knows is the one written in its own journal,
+and an at-rest journal says nothing rather than saying when.
+"""
+import hashlib
+import json
+import os
+import shutil
+import sys
+import unicodedata
+import uuid
+
+sys.dont_write_bytecode = True
+
+RELEASE_VERSION = 'atomic-release-v1'
+
+# ---------------------------------------------------------------------------
+# The vocabulary
+# ---------------------------------------------------------------------------
+CODE_ROOT_INVALID = 'SENSITIVE_PUBLISH_ROOT_INVALID'
+CODE_RELEASE_ID_INVALID = 'SENSITIVE_PUBLISH_RELEASE_ID_INVALID'
+CODE_STAGING_INVALID = 'SENSITIVE_PUBLISH_STAGING_INVALID'
+CODE_CANDIDATE_INVALID = 'SENSITIVE_PUBLISH_CANDIDATE_INVALID'
+CODE_ENTRY_TOO_LARGE = 'SENSITIVE_PUBLISH_ENTRY_TOO_LARGE'
+CODE_TOO_MANY_ENTRIES = 'SENSITIVE_PUBLISH_TOO_MANY_ENTRIES'
+CODE_VERSION_EXISTS = 'SENSITIVE_PUBLISH_VERSION_EXISTS'
+CODE_POINTER_INVALID = 'SENSITIVE_PUBLISH_POINTER_INVALID'
+CODE_ALREADY_CURRENT = 'SENSITIVE_PUBLISH_ALREADY_CURRENT'
+CODE_JOURNAL_INVALID = 'SENSITIVE_PUBLISH_JOURNAL_INVALID'
+CODE_POINTER_DANGLING = 'SENSITIVE_PUBLISH_POINTER_DANGLING'
+CODE_NO_VERSION = 'SENSITIVE_PUBLISH_NO_VERSION'
+CODE_CANDIDATE_DRIFT = 'SENSITIVE_PUBLISH_CANDIDATE_DRIFT'
+CODE_POINTER_DRIFT = 'SENSITIVE_PUBLISH_POINTER_DRIFT'
+
+# The layout of one version.  Two directories carrying one kind of thing each,
+# and two documents that are not material: `AGENT.md` and `index.json` are what
+# T07.2 puts beside the material to tell a reader what may be read, and a version
+# without them is a directory of files rather than something to point at.
+ROOT_FILES = ('AGENT.md', 'index.json')
+LAYOUT = (('documents', ('.md',)), ('assets', ('.png',)))
+MANIFEST_NAME = 'manifest.json'
+
+POINTER_NAME = 'current.json'
+POINTER_NEXT = 'current.json.next'
+ROOT_INSTRUCTIONS = 'AGENTS.md'
+VERSIONS_DIR = 'versions'
+STAGING_PREFIX = '.CaseRedactor.publish-staging-'
+JOURNAL_NAME = '.CaseRedactor.publish-state.json'
+
+MAX_ENTRIES = 512
+MAX_FILE_BYTES = 1_048_576
+DIGEST_LENGTH = 64
+RELEASE_ID_MAX_LENGTH = 64
+NAME_RULE = 'nfkc-then-ascii-lowercase'
+
+# The reasons a walked entry can be refused, and which of them are about a bound
+# rather than about the entry being in the wrong place.  Kept apart because they
+# are two different questions with two different codes: one sends a reader to
+# move a file, the other to shrink it.
+BOUND_REASONS = ('too-large',)
+
+# The note left in the release root.  It deliberately names no version: a second
+# document saying which release is current would be a second pointer, and the one
+# that goes stale is the one a reader happens to open.
+ROOT_INSTRUCTIONS_TEXT = """# 这份目录
+
+这里只有一样东西是权威的：`current.json`。
+
+## 怎么读
+
+1. 先读 `current.json`。它给出当前版本的编号、版本的相对路径，以及那份版本里
+   `manifest.json` 的 SHA-256。
+2. 只读它指向的 `versions/<编号>/`。同一个 `versions/` 里还有别的编号，那是旧版本，
+   不是当前版本。
+3. 进到版本里先读 `AGENT.md` 与 `index.json`——它们说明哪些材料可读、边界在哪里。
+
+## 不要做的事
+
+- 不要把本文件当作第二份指针：**本文件不记录当前是哪个版本**，因为它一旦写下就会过期。
+- 不要读 `current.json.next`（如果碰巧在）：那是一次还没完成的切换留下的半成品，不是指针。
+- 不要修改 `versions/` 下的任何东西。旧版本同样是通过安全闸门的成果，可供回退，但不得改动。
+"""
+
+# The points an interrupted publish can be modelled at, in the order they happen.
+# Printed in the contract because the crash matrix is part of this layer's
+# vocabulary: an acceptance that iterated over its own list of points would keep
+# passing after a point was added here.
+CHECKPOINTS = ('staging-created',
+               'candidate-filled',
+               'candidate-prepared',
+               'version-committed',
+               'pointer-written',
+               'pointer-switched',
+               'instructions-written',
+               'done')
+
+POINTER_KEYS = ('schemaVersion', 'releaseVersion', 'releaseId', 'manifestDigest',
+                'versionPath', 'previousReleaseId')
+MANIFEST_KEYS = ('schemaVersion', 'releaseVersion', 'releaseId', 'entries', 'counts',
+                 'contentDigest', 'provenance')
+MANIFEST_ENTRY_KEYS = ('path', 'byteSize', 'digest')
+MANIFEST_COUNT_KEYS = ('entryCount', 'byteCount')
+PROVENANCE_KEYS = ('sourcePlanDigest', 'indexDigest', 'reportDigest')
+JOURNAL_KEYS = ('schemaVersion', 'releaseVersion', 'state', 'releaseId', 'staging')
+JOURNAL_STATES = ('idle', 'staging', 'committed')
+
+# What a recovery leaves behind, and why.  One word per thing done, in the order
+# it was done, because a recovery that could only say "it is fine now" would be
+# indistinguishable from one that did nothing.
+ACTION_REMOVED_STAGING = 'removed-staging'
+ACTION_REMOVED_STRAY = 'removed-stray'
+ACTION_REPAIRED_POINTER = 'repaired-pointer'
+ACTION_CLEARED_JOURNAL = 'cleared-journal'
+ACTION_LEFT_UNRECOGNISED = 'left-unrecognised'
+ACTION_KEPT_UNREFERENCED = 'kept-unreferenced'
+ACTION_NOTHING_TO_DO = 'nothing-to-do'
+
+# The `.next` names this layer can leave behind, and where.  Named rather than
+# searched for: a leftover whose name nobody can predict is a file no recovery
+# can point at.
+ROOT_STRAYS = (POINTER_NAME + '.next', ROOT_INSTRUCTIONS + '.next')
+JOURNAL_STRAY = JOURNAL_NAME + '.next'
+
+
+class AtomicReleaseError(Exception):
+    """A publish that stopped, or one of this layer's own guards.
+
+    The two are told apart by name.  A stop says something about the release
+    area, the caller's version number or the candidate handed over; a guard says
+    this module contradicted itself and cannot be reached by asking it anything -
+    which is why a guard is proved with a mutation rather than with an input.
+    """
+    STAGE_CODES = {
+        'stage': (CODE_ROOT_INVALID,
+                  CODE_RELEASE_ID_INVALID,
+                  CODE_STAGING_INVALID,
+                  CODE_CANDIDATE_INVALID,
+                  CODE_ENTRY_TOO_LARGE,
+                  CODE_TOO_MANY_ENTRIES),
+        'commit': (CODE_VERSION_EXISTS,),
+        'switch': (CODE_POINTER_INVALID,
+                   CODE_ALREADY_CURRENT),
+        'recover': (CODE_JOURNAL_INVALID,
+                    CODE_POINTER_DANGLING,
+                    CODE_NO_VERSION),
+    }
+    # Spelled out rather than derived from `STAGE_CODES`, and that is on purpose:
+    # a comprehension in a class body cannot see the class's own names, and a
+    # derived list would hide the very identity the contract asserts - that every
+    # stop belongs to exactly one stage and no code belongs to two.
+    STOP_CODES = (CODE_ROOT_INVALID,
+                  CODE_RELEASE_ID_INVALID,
+                  CODE_STAGING_INVALID,
+                  CODE_CANDIDATE_INVALID,
+                  CODE_ENTRY_TOO_LARGE,
+                  CODE_TOO_MANY_ENTRIES,
+                  CODE_VERSION_EXISTS,
+                  CODE_POINTER_INVALID,
+                  CODE_ALREADY_CURRENT,
+                  CODE_JOURNAL_INVALID,
+                  CODE_POINTER_DANGLING,
+                  CODE_NO_VERSION)
+    GUARD_CODES = (CODE_CANDIDATE_DRIFT,
+                   CODE_POINTER_DRIFT)
+    # Every code this layer can give, guards included: printing them together is
+    # what stops a guard being deleted unnoticed.  `STAGES` says which of them a
+    # release area can be refused with - a guard is never something a caller did,
+    # so it belongs to no stage and a reader is never sent looking for it.
+    CODES = STOP_CODES + GUARD_CODES
+    STAGES = ('stage', 'commit', 'switch', 'recover')
+    MESSAGES = {
+        CODE_ROOT_INVALID: '发布区不是一个本层能按路径写进去的地方',
+        CODE_RELEASE_ID_INVALID: '版本号不是本层认识的一个名字',
+        CODE_STAGING_INVALID: '暂存区与版本目录不在同一个卷上，或建不出来',
+        CODE_CANDIDATE_INVALID: '候选不是一份本层能交出去的版本',
+        CODE_ENTRY_TOO_LARGE: '单份文件超过字节上限',
+        CODE_TOO_MANY_ENTRIES: '条目数超过上限',
+        CODE_VERSION_EXISTS: '这个版本号已经发布过了，本层不覆盖它',
+        CODE_POINTER_INVALID: '当前的指针不是本层认识的文档',
+        CODE_ALREADY_CURRENT: '这个版本就是当前版本，没有可切换的东西',
+        CODE_JOURNAL_INVALID: '恢复日志不是本层认识的文档',
+        CODE_POINTER_DANGLING: '指针指向的东西不是本层能背书的版本',
+        CODE_NO_VERSION: '没有可以回退到的版本',
+        CODE_CANDIDATE_DRIFT: '校验过的候选与正在提交的候选不是同一棵树',
+        CODE_POINTER_DRIFT: '写出去的指针与读回来的指针不是同一份',
+    }
+
+    def __init__(self, code, detail=''):
+        super().__init__(detail or self.MESSAGES.get(code, code))
+        self.code = code
+        self.detail = detail
+
+    def __str__(self):
+        return '%s（%s）' % (self.MESSAGES.get(self.code, self.code), self.code) \
+            if not self.detail else '%s：%s' % (self.code, self.detail)
+
+
+# ---------------------------------------------------------------------------
+# Names
+# ---------------------------------------------------------------------------
+def _ascii_lower(text):
+    """`A`-`Z` and nothing else.  See `_fold_name` for why that is the whole of it."""
+    return ''.join(chr(ord(character) + 32) if 'A' <= character <= 'Z' else character
+                   for character in text)
+
+
+def _fold_name(name):
+    """The form a name is compared in: compatibility-normalised, then ASCII-lowered.
+
+    Taken from the board below rather than re-decided here, and printed in the
+    contract as the same rule (`nameRule`), because the same release is read by
+    both: a version built with `Documents/` accepted and refused here, or an
+    extension folded one way while it is being written and another way while it
+    is being published, would be two rules that agree until the day they do not.
+    Folding `A`-`Z` by hand rather than `casefold` is the deliberate limit the
+    two boards below already state: `ß`, `İ` and `Σ` are where the languages
+    disagree.
+    """
+    return _ascii_lower(unicodedata.normalize('NFKC', name))
+
+
+def _extension_of(name):
+    """Everything after the last dot, folded.  The last one, as the layer below."""
+    head, dot, tail = name.rpartition('.')
+    if not dot or not head:
+        return ''
+    return '.' + _fold_name(tail)
+
+
+def _placement(name):
+    """Where an entry belongs, by the folded name of its directory."""
+    folded = _fold_name(name)
+    for directory, extensions in LAYOUT:
+        if _fold_name(directory) == folded:
+            return directory, extensions
+    return None, ()
+
+
+def _parts(path):
+    normalised = os.path.normpath(path).replace('\\', '/')
+    return [part for part in normalised.split('/') if part not in ('', '.')]
+
+
+def _fold(part):
+    """Compare path components the way this filesystem does, and nothing more."""
+    return part.casefold() if os.name == 'nt' else part
+
+
+def _fold_key(path):
+    """A path as comparable components: separators normalised, then folded."""
+    return '/'.join(_fold(part) for part in _parts(path))
+
+
+def is_inside(root, candidate):
+    """Whether `candidate` is `root` or lives under it, compared by component.
+
+    A string prefix test answers yes for `<parent>/release-extra` when the root is
+    `<parent>/release`, and that shape has already caught this project once.
+    """
+    root_parts = _fold_key(os.path.realpath(root)).split('/')
+    candidate_parts = _fold_key(os.path.realpath(candidate)).split('/')
+    if len(candidate_parts) < len(root_parts):
+        return False
+    return candidate_parts[:len(root_parts)] == root_parts
+
+
+def _lands_elsewhere(full):
+    """Whether this path is not where its bytes are.
+
+    Asked by where the path lands, never by what kind of link it is: a Windows
+    directory junction is reported by neither `os.path.islink` (measured: it
+    answers `False`) nor by a reference count, and the only question that
+    survives both is whether the path resolves to itself.
+    """
+    landed = os.path.realpath(full)
+    return os.path.normcase(landed) != os.path.normcase(os.path.abspath(full))
+
+
+def _sort_key(path):
+    return path.encode('utf-8')
+
+
+def _volume(path):
+    """Which volume a path is on, as the operating system sees it.
+
+    A junction answers with the volume it points *at*, not the one it was created
+    on, and that is exactly the fact this board needs: whether the directory that
+    will be renamed and the directory it is renamed into are the same device.
+    """
+    return os.stat(path).st_dev
+
+
+# ---------------------------------------------------------------------------
+# Digests and documents
+# ---------------------------------------------------------------------------
+def _digest_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _canonical(document):
+    return json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+
+
+def _digest_of(document):
+    return _digest_bytes(_canonical(document).encode('utf-8'))
+
+
+def content_digest(entries):
+    """A version summarised as paths, sizes and bytes.
+
+    Two claims about one tree - what was validated and what is about to be
+    renamed - are reduced to this one quantity, and the manifest carries it so
+    that a reader can recompute it without trusting the manifest.
+    """
+    return _digest_of([{'path': entry['path'], 'byteSize': entry['byteSize'],
+                        'digest': entry['digest']} for entry in entries])
+
+
+def _encode(document):
+    """The bytes of a document this layer writes: canonical JSON and one newline.
+
+    Canonical rather than pretty, because the digest of a file two writers could
+    print differently is not the digest of its content.  The trailing newline is
+    part of the bytes and therefore of the digest, so a file edited by something
+    that appends one is a different file.
+    """
+    return (_canonical(document) + '\n').encode('utf-8')
+
+
+def _read_document(path):
+    """A JSON document from disk, or `None` when it is not one."""
+    try:
+        with open(path, 'rb') as handle:
+            return json.loads(handle.read().decode('utf-8'))
+    except (OSError, ValueError, UnicodeDecodeError):
+        return None
+
+
+def _read_bytes(path):
+    with open(path, 'rb') as handle:
+        return handle.read()
+
+
+def _write_by_single_rename(target, data, checkpoint=None, flushed=None, switched=None):
+    """Write a sibling, flush it, then move it onto the name in one operation.
+
+    The live name is never opened for writing, so it never exists in a truncated
+    state.  The sibling's name is fixed rather than randomised (`<name>.next`) so
+    that recovery can find it by name alone: a randomly named leftover would be a
+    file nobody can point at.
+    """
+    temporary = target + '.next'
+    handle = open(temporary, 'wb')
+    try:
+        handle.write(data)
+        handle.flush()
+        os.fsync(handle.fileno())
+    finally:
+        handle.close()
+    if checkpoint is not None and flushed is not None:
+        checkpoint(flushed)
+    os.replace(temporary, target)
+    if checkpoint is not None and switched is not None:
+        checkpoint(switched)
+
+
+# ---------------------------------------------------------------------------
+# The release area
+# ---------------------------------------------------------------------------
+def _checked_root(agent_root):
+    """The release root, or a named refusal about the path handed over.
+
+    Two questions, in this order, because the second assumes the first: the path
+    has to be a directory, and it has to be *this* directory - a root whose
+    landing is somewhere else is a root no grant can be written against, since
+    every path under it is outside the name that was granted.
+    """
+    if type(agent_root) is not str or not agent_root:
+        raise AtomicReleaseError(CODE_ROOT_INVALID, '发布根不是一条路径')
+    root = os.path.abspath(agent_root)
+    if not os.path.isdir(root):
+        raise AtomicReleaseError(CODE_ROOT_INVALID, '`%s` 不是目录' % agent_root)
+    if _lands_elsewhere(root):
+        raise AtomicReleaseError(CODE_ROOT_INVALID,
+                                 '`%s` 的落点在 `%s`' % (agent_root, os.path.realpath(root)))
+    return root
+
+
+def _checked_versions(root):
+    """The version directory: a directory, reachable by path, or a refusal."""
+    versions = os.path.join(root, VERSIONS_DIR)
+    if os.path.exists(versions):
+        if not os.path.isdir(versions):
+            raise AtomicReleaseError(CODE_ROOT_INVALID, '`%s` 已经是一个文件' % VERSIONS_DIR)
+        if _lands_elsewhere(versions):
+            raise AtomicReleaseError(CODE_ROOT_INVALID,
+                                     '`%s` 的落点在 `%s`'
+                                     % (VERSIONS_DIR, os.path.realpath(versions)))
+    return versions
+
+
+def _landmark(root):
+    """The directory a rename will land in, or the root it will be created under."""
+    versions = os.path.join(root, VERSIONS_DIR)
+    return versions if os.path.isdir(versions) else root
+
+
+def _checked_staging(root):
+    """The staging volume question, asked before anything is written.
+
+    Measured on the directories rather than assumed from their names: in the
+    configuration where the version directory is reached through a junction onto
+    another volume, the rename would not be a rename but a copy that can fail
+    halfway, and this layer has no way to make that atomic.  Asked *before* the
+    question of whether the version directory is reachable by path, because it is
+    this one that decides whether a single rename is available at all.
+    """
+    parent = os.path.dirname(root)
+    if _volume(parent) != _volume(_landmark(root)):
+        raise AtomicReleaseError(CODE_STAGING_INVALID,
+                                 '暂存区所在的卷是 %d，`%s` 所在的卷是 %d'
+                                 % (_volume(parent), VERSIONS_DIR, _volume(_landmark(root))))
+    return parent
+
+
+def _checked_release_id(release_id):
+    """One safe path component, or a named refusal.
+
+    The version number becomes a directory name inside the release root, so it is
+    a path this layer is about to create: nothing that could leave the directory,
+    nothing that could name something other than itself, and nothing this
+    operating system treats as a device rather than a directory.
+    """
+    if type(release_id) is not str or not release_id:
+        raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '版本号不是一条名字')
+    if len(release_id) > RELEASE_ID_MAX_LENGTH:
+        raise AtomicReleaseError(CODE_RELEASE_ID_INVALID,
+                                 '版本号长 %d 个字符' % len(release_id))
+    if release_id.startswith('.'):
+        raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '版本号以点开头')
+    allowed = set('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._-')
+    if not set(release_id) <= allowed:
+        raise AtomicReleaseError(CODE_RELEASE_ID_INVALID,
+                                 '版本号里有 `%s`'
+                                 % ''.join(sorted(set(release_id) - allowed))[:8])
+    stem = release_id.split('.')[0].upper()
+    if stem in ('CON', 'PRN', 'AUX', 'NUL') or \
+            (len(stem) == 4 and stem[:3] in ('COM', 'LPT') and stem[3] in '123456789'):
+        raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '版本号是设备名 `%s`' % stem)
+    return release_id
+
+
+def version_path(release_id):
+    """Where a version lives, relative to the root, in forward slashes."""
+    return '%s/%s' % (VERSIONS_DIR, release_id)
+
+
+def _refuse_if_published(root, release_id):
+    """The version-number question, asked where it can cost nothing.
+
+    Asked before a candidate exists as well as before the rename, so that the
+    common mistake - publishing a release id twice - is refused having written
+    nothing at all rather than after a whole candidate was built.  Folded
+    case-insensitively, because that is how this filesystem reads names: a version
+    number differing only in case is the *same* directory here, and a rename onto
+    it would replace the release that was safe.
+    """
+    versions = os.path.join(root, VERSIONS_DIR)
+    if not os.path.isdir(versions):
+        return
+    for existing in os.listdir(versions):
+        if existing == release_id or _fold(existing) == _fold(release_id):
+            raise AtomicReleaseError(CODE_VERSION_EXISTS,
+                                     '`%s` 已经在版本目录里（那里有 %d 个条目）'
+                                     % (release_id, len(os.listdir(versions))))
+
+
+def _version_dir(root, release_id):
+    return os.path.join(root, VERSIONS_DIR, release_id)
+
+
+def _staging_names(root):
+    """The staging directories this layer made, by name, and nothing else.
+
+    Selected by the full shape - the prefix *and* a parseable suffix - so that a
+    directory that merely looks like one of ours is reported rather than deleted.
+    """
+    parent = os.path.dirname(root)
+    found = []
+    try:
+        names = os.listdir(parent)
+    except OSError:
+        return found
+    for name in names:
+        if not name.startswith(STAGING_PREFIX):
+            continue
+        try:
+            uuid.UUID(name[len(STAGING_PREFIX):])
+        except ValueError:
+            continue
+        found.append(name)
+    found.sort(key=_sort_key)
+    return found
+
+
+# ---------------------------------------------------------------------------
+# The candidate
+# ---------------------------------------------------------------------------
+def _take_file(full, relative, entries, problems):
+    """One file of a candidate, or the reason it cannot be handed over."""
+    if _lands_elsewhere(full):
+        problems.append((relative, 'lands-elsewhere'))
+        return
+    if os.lstat(full).st_nlink > 1:
+        # Not reported as a link by anything, because a hardlink *is* the file.
+        # What it is not is alone: these bytes have a second name, and a release
+        # whose bytes can still be changed through a name outside it is not a
+        # version anything can be promised about.
+        problems.append((relative, 'has-another-name'))
+        return
+    size = os.path.getsize(full)
+    if size > MAX_FILE_BYTES:
+        problems.append((relative, 'too-large'))
+        return
+    data = _read_bytes(full)
+    entries.append({'path': relative, 'byteSize': len(data), 'digest': _digest_bytes(data)})
+
+
+def _scan_candidate(directory):
+    """Every file of a candidate by walk, and every reason it is not a version.
+
+    The walk is this board's own: what T07.3 rebuilt is a claim about a
+    directory, and a claim about a directory is not a check of one.  The manifest
+    is skipped rather than collected - it *describes* the tree, so the tree cannot
+    be summarised by something the summary contains.
+    """
+    entries, problems = [], []
+    for name in sorted(os.listdir(directory), key=_sort_key):
+        full = os.path.join(directory, name)
+        if os.path.isdir(full):
+            directory_name, extensions = _placement(name)
+            if directory_name is None:
+                problems.append((name, 'directory-outside-layout'))
+                continue
+            for child in sorted(os.listdir(full), key=_sort_key):
+                relative = '%s/%s' % (name, child)
+                if os.path.isdir(os.path.join(full, child)):
+                    problems.append((relative, 'directory-in-material'))
+                    continue
+                if _extension_of(child) not in extensions:
+                    problems.append((relative, 'extension-not-allowed'))
+                    continue
+                _take_file(os.path.join(full, child), relative, entries, problems)
+        elif name == MANIFEST_NAME:
+            continue
+        elif name in ROOT_FILES:
+            _take_file(full, name, entries, problems)
+        else:
+            problems.append((name, 'file-outside-layout'))
+    entries.sort(key=lambda entry: _sort_key(entry['path']))
+    problems.sort(key=lambda item: _sort_key(item[0]))
+    return entries, problems
+
+
+def _checked_candidate(directory):
+    """A candidate's files, or the refusal its problems earn.
+
+    Two kinds of problem, asked in this order, because the second assumes the
+    first: an entry that is not a release entry at all is not answered with "too
+    large" - that would send a reader to shrink a file that is in the wrong place
+    - and the bounds are then asked only about entries the layout accepted.
+    """
+    entries, problems = _scan_candidate(directory)
+    structural = [item for item in problems if item[1] not in BOUND_REASONS]
+    if structural:
+        relative, reason = structural[0]
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID,
+                                 '候选里有 %d 个问题，第一个是 `%s`（%s）'
+                                 % (len(structural), relative, reason))
+    if problems:
+        relative, _reason = problems[0]
+        raise AtomicReleaseError(CODE_ENTRY_TOO_LARGE,
+                                 '`%s` 越过 %d 字节的上限' % (relative, MAX_FILE_BYTES))
+    if len(entries) > MAX_ENTRIES:
+        raise AtomicReleaseError(CODE_TOO_MANY_ENTRIES,
+                                 '候选里 %d 个条目，上限是 %d' % (len(entries), MAX_ENTRIES))
+    present = {entry['path'] for entry in entries}
+    missing = [name for name in ROOT_FILES if name not in present]
+    if missing:
+        # Not material, and not optional: these two documents are what tells a
+        # reader what may be read.  A version without them is a directory of
+        # files, and pointing a reader at one is the failure this board exists to
+        # prevent rather than to cause.
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID,
+                                 '候选里没有 %s' % '、'.join('`%s`' % name for name in missing))
+    return entries
+
+
+def _checked_provenance(provenance):
+    """What the candidate was built from, as three digests or three nothings."""
+    if provenance is None:
+        return dict.fromkeys(PROVENANCE_KEYS)
+    if type(provenance) is not dict or not set(provenance) <= set(PROVENANCE_KEYS):
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '来路记录不是本层认识的形状')
+    out = {}
+    for key in PROVENANCE_KEYS:
+        value = provenance.get(key)
+        if value is not None and (type(value) is not str or len(value) != DIGEST_LENGTH):
+            raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '来路记录里的 `%s` 不是摘要' % key)
+        out[key] = value
+    return out
+
+
+def prepare(staging_dir, release_id, provenance=None):
+    """Validate a candidate and write the manifest that describes it.
+
+    This is the only place a candidate is read *as a release* rather than as a
+    directory, and the manifest it leaves behind is the claim every later step is
+    compared against: the commit re-derives the same quantity and refuses if it
+    moved, and a reader can recompute it from the tree without trusting it.
+    """
+    _checked_release_id(release_id)
+    if type(staging_dir) is not str or not os.path.isdir(staging_dir):
+        raise AtomicReleaseError(CODE_STAGING_INVALID, '`%s` 不是目录' % staging_dir)
+    entries = _checked_candidate(staging_dir)
+    manifest = {
+        'schemaVersion': 1,
+        'releaseVersion': RELEASE_VERSION,
+        'releaseId': release_id,
+        'entries': entries,
+        'counts': {'entryCount': len(entries),
+                   'byteCount': sum(entry['byteSize'] for entry in entries)},
+        'contentDigest': content_digest(entries),
+        'provenance': _checked_provenance(provenance),
+    }
+    target = os.path.join(staging_dir, MANIFEST_NAME)
+    handle = open(target, 'wb')
+    try:
+        handle.write(_encode(manifest))
+        handle.flush()
+        os.fsync(handle.fileno())
+    finally:
+        handle.close()
+    return {'releaseId': release_id,
+            'entries': entries,
+            'contentDigest': manifest['contentDigest'],
+            'manifestDigest': _digest_bytes(_read_bytes(target)),
+            'entryCount': manifest['counts']['entryCount'],
+            'byteCount': manifest['counts']['byteCount']}
+
+
+# ---------------------------------------------------------------------------
+# The three steps
+# ---------------------------------------------------------------------------
+def begin(agent_root, release_id, checkpoint=None):
+    """Make a private candidate directory and say where it is.
+
+    Nothing of the release root is touched: the candidate is a name the Agent
+    cannot express.  The version number is checked here as well as at the commit,
+    so that publishing a release id twice is refused *before* a candidate is
+    built rather than after - and the journal is written before the caller fills
+    anything in, so an interrupted run leaves a record of a candidate that was
+    being built rather than an unexplained directory.
+    """
+    root = _checked_root(agent_root)
+    _checked_release_id(release_id)
+    parent = _checked_staging(root)
+    _checked_versions(root)
+    _refuse_if_published(root, release_id)
+    name = STAGING_PREFIX + str(uuid.uuid4())
+    staging = os.path.join(parent, name)
+    try:
+        os.mkdir(staging)
+    except OSError as error:
+        raise AtomicReleaseError(CODE_STAGING_INVALID,
+                                 '建不出暂存目录（%s）' % error.__class__.__name__)
+    if _volume(staging) != _volume(_landmark(root)):
+        shutil.rmtree(staging, ignore_errors=True)
+        raise AtomicReleaseError(CODE_STAGING_INVALID, '暂存目录建在了另一个卷上')
+    _write_journal(root, {'state': 'staging', 'releaseId': None, 'staging': name})
+    if checkpoint is not None:
+        checkpoint('staging-created')
+    return {'stagingName': name, 'stagingPath': staging}
+
+
+def commit(agent_root, staging_dir, release_id, manifest_digest, checkpoint=None):
+    """Rename a validated candidate onto a version number that does not exist.
+
+    One operation, and the only thing this module ever does inside `versions/`.
+    The candidate is re-derived first rather than trusted: a tree that changed
+    between being validated and being renamed is a tree nobody checked, and the
+    guard for that is this layer catching itself rather than a caller's mistake.
+    """
+    root = _checked_root(agent_root)
+    _checked_staging(root)
+    _checked_versions(root)
+    _checked_release_id(release_id)
+    if type(manifest_digest) is not str or len(manifest_digest) != DIGEST_LENGTH:
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '提交必须带上它校验过的清单摘要')
+    manifest_file = os.path.join(staging_dir, MANIFEST_NAME)
+    if not os.path.isfile(manifest_file):
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '候选里没有 `%s`' % MANIFEST_NAME)
+    fresh = _digest_bytes(_read_bytes(manifest_file))
+    if fresh != manifest_digest:
+        raise AtomicReleaseError(CODE_CANDIDATE_DRIFT,
+                                 '候选的清单是 %s，校验过的是 %s'
+                                 % (fresh[:16], manifest_digest[:16]))
+    manifest = _read_document(manifest_file)
+    if type(manifest) is not dict or set(manifest) != set(MANIFEST_KEYS) \
+            or manifest.get('releaseId') != release_id:
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '候选的清单不是本层写的那一份')
+    entries = _checked_candidate(staging_dir)
+    if content_digest(entries) != manifest['contentDigest']:
+        # The manifest and the tree it describes are two claims about one
+        # candidate; one that does not describe itself cannot be published by
+        # naming either half.
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID,
+                                 '清单说内容是 %s，走盘得到 %s'
+                                 % (str(manifest['contentDigest'])[:16],
+                                    content_digest(entries)[:16]))
+    versions = os.path.join(root, VERSIONS_DIR)
+    os.makedirs(versions, exist_ok=True)
+    _refuse_if_published(root, release_id)
+    destination = os.path.join(versions, release_id)
+    if os.path.exists(destination):
+        raise AtomicReleaseError(CODE_VERSION_EXISTS, '`%s` 已经存在' % release_id)
+    os.rename(staging_dir, destination)
+    if checkpoint is not None:
+        checkpoint('version-committed')
+    return {'releaseId': release_id,
+            'versionPath': version_path(release_id),
+            'contentDigest': manifest['contentDigest'],
+            'manifestDigest': manifest_digest,
+            'entryCount': manifest['counts']['entryCount'],
+            'byteCount': manifest['counts']['byteCount']}
+
+
+def _read_pointer(root):
+    """The live pointer, or `None` when there is not one yet.
+
+    A pointer that is present and unreadable is a refusal rather than a nothing:
+    it is the only record of which release a reader is being handed, and a
+    publish that overwrote it would destroy the answer to the question it is
+    about to change.  Deleting it is the caller's decision, not this layer's.
+    """
+    path = os.path.join(root, POINTER_NAME)
+    if not os.path.exists(path):
+        return None
+    document = _read_document(path)
+    if type(document) is not dict or set(document) != set(POINTER_KEYS) \
+            or type(document['releaseId']) is not str \
+            or (document['previousReleaseId'] is not None
+                and type(document['previousReleaseId']) is not str):
+        raise AtomicReleaseError(CODE_POINTER_INVALID, '`%s` 不是本层写的指针' % POINTER_NAME)
+    return document
+
+
+def _verify_version(root, release_id):
+    """`(manifest_digest, reason)` - whether a version is one to stand behind.
+
+    Non-raising on purpose, because two callers want the same answer and only one
+    of them wants it as a refusal: `switch` refuses, and recovery asks the same
+    question to decide whether the pointer still stands behind something.  Two
+    implementations of "is this version whole" would be two answers, and the one a
+    reader depends on would be whichever ran last.
+    """
+    directory = _version_dir(root, release_id)
+    if not os.path.isdir(directory):
+        return None, 'absent'
+    if _lands_elsewhere(directory):
+        return None, 'lands-elsewhere'
+    manifest_file = os.path.join(directory, MANIFEST_NAME)
+    if not os.path.isfile(manifest_file):
+        return None, 'no-manifest'
+    raw = _read_bytes(manifest_file)
+    manifest = _read_document(manifest_file)
+    if type(manifest) is not dict or set(manifest) != set(MANIFEST_KEYS) \
+            or manifest.get('releaseId') != release_id:
+        return None, 'manifest-not-ours'
+    entries, problems = _scan_candidate(directory)
+    if problems or content_digest(entries) != manifest['contentDigest']:
+        # Either this version was changed after it was published, or it was never
+        # whole.  Both are findings rather than conditions to route around, and
+        # neither is repaired by pointing somewhere else.
+        return None, 'bytes-do-not-match-the-manifest'
+    return _digest_bytes(raw), None
+
+
+def _usable_version(root, release_id, missing_code, detail=''):
+    """A version this layer can stand behind, or the refusal it earns."""
+    digest, reason = _verify_version(root, release_id)
+    if reason is not None:
+        if reason == 'lands-elsewhere':
+            raise AtomicReleaseError(CODE_ROOT_INVALID,
+                                     '`%s` 的落点在 `%s`'
+                                     % (release_id, os.path.realpath(_version_dir(root, release_id))))
+        raise AtomicReleaseError(missing_code, detail or '`%s` 是 %s' % (release_id, reason))
+    return {'releaseId': release_id, 'manifestDigest': digest}
+
+
+def switch(agent_root, release_id, checkpoint=None):
+    """Make an existing version the current one, by replacing one file.
+
+    The pointer is the whole of "what is published", so this is the only step
+    visible from outside and it is one file-replace with nothing in between.  The
+    version it names must already be on disk and whole - a pointer written ahead
+    of its version would be a reader sent to an empty directory.  No volume
+    question is asked here: switching writes nothing outside the root, and only
+    the rename that *creates* a version needs the two to be one device.
+    """
+    root = _checked_root(agent_root)
+    _checked_versions(root)
+    _checked_release_id(release_id)
+    version = _usable_version(root, release_id, CODE_NO_VERSION,
+                              '`%s` 不是本层能背书的版本' % release_id)
+    existing = _read_pointer(root)
+    previous = existing['releaseId'] if existing else None
+    if previous is not None and previous == release_id:
+        raise AtomicReleaseError(CODE_ALREADY_CURRENT, '`%s` 就是当前版本' % release_id)
+    pointer = {
+        'schemaVersion': 1,
+        'releaseVersion': RELEASE_VERSION,
+        'releaseId': release_id,
+        'manifestDigest': version['manifestDigest'],
+        'versionPath': version_path(release_id),
+        'previousReleaseId': previous,
+    }
+    target = os.path.join(root, POINTER_NAME)
+    _write_by_single_rename(target, _encode(pointer), checkpoint=checkpoint,
+                            flushed='pointer-written', switched='pointer-switched')
+    read_back = _read_document(target)
+    if read_back != pointer:
+        # Two halves of one write.  Nothing a caller can do to a release
+        # produces this, so it is this layer catching itself rather than a
+        # refusal about anyone's directory.
+        raise AtomicReleaseError(CODE_POINTER_DRIFT,
+                                 '写出去的是 `%s`，读回来的是 `%s`'
+                                 % (release_id, str(read_back)[:32]))
+    return pointer
+
+
+def _write_root_instructions(agent_root):
+    """The note a reader finds before the pointer, written once, idempotently.
+
+    It names no version on purpose, and the check that it names none is a check
+    about the text rather than about how it was written.
+    """
+    target = os.path.join(agent_root, ROOT_INSTRUCTIONS)
+    data = ROOT_INSTRUCTIONS_TEXT.encode('utf-8')
+    try:
+        if _read_bytes(target) == data:
+            return False
+    except OSError:
+        pass
+    _write_by_single_rename(target, data)
+    return True
+
+
+def _write_journal(agent_root, fields):
+    """The record of a publish that is in flight, or that there is none."""
+    document = {'schemaVersion': 1, 'releaseVersion': RELEASE_VERSION}
+    document.update({key: fields[key] for key in ('state', 'releaseId', 'staging')})
+    _write_by_single_rename(os.path.join(os.path.dirname(agent_root), JOURNAL_NAME),
+                            _encode(document))
+
+
+def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
+    """Build a candidate, validate it, make it a version, then point at it.
+
+    Ordered so that every interruption leaves a state a reader can live with:
+
+    * the journal is written before the candidate exists, so an interrupted run
+      leaves a record of the candidate rather than an unexplained directory;
+    * the version is renamed into place *before* the journal says it was, so the
+      journal never names a version that is not on disk;
+    * the pointer is replaced last of the three, so between the rename and the
+      replace the release that was current is still the one being read;
+    * the journal is cleared only once the note is in place, so "at rest" is one
+      state rather than a judgement.
+
+    `fill` is handed the staging directory and is the only thing that writes into
+    the candidate.  It is the seam this board deliberately leaves open: what goes
+    inside a release is T07.1 to T07.3, and folding it into the same function that
+    decides when a release becomes visible would put two decisions in one place to
+    get wrong.
+
+    Nothing here deletes anything.  A `fill` that fails or a `prepare` that
+    refuses leaves the candidate and the journal exactly where they are, and it is
+    `recover` that cleans up - one owner for deletion rather than a cleanup path
+    per failure, each with its own idea of what is safe to remove.
+    """
+    root = _checked_root(agent_root)
+    _checked_release_id(release_id)
+    started = begin(root, release_id, checkpoint=checkpoint)
+    fill(started['stagingPath'])
+    if checkpoint is not None:
+        checkpoint('candidate-filled')
+    prepared = prepare(started['stagingPath'], release_id, provenance)
+    if checkpoint is not None:
+        checkpoint('candidate-prepared')
+    committed = commit(root, started['stagingPath'], release_id, prepared['manifestDigest'],
+                       checkpoint=checkpoint)
+    _write_journal(root, {'state': 'committed', 'releaseId': release_id, 'staging': None})
+    pointer = switch(root, release_id, checkpoint=checkpoint)
+    wrote_instructions = _write_root_instructions(root)
+    if checkpoint is not None:
+        checkpoint('instructions-written')
+    _write_journal(root, {'state': 'idle', 'releaseId': None, 'staging': None})
+    if checkpoint is not None:
+        checkpoint('done')
+    return {'schemaVersion': 1,
+            'releaseVersion': RELEASE_VERSION,
+            'releaseId': release_id,
+            'versionPath': committed['versionPath'],
+            'stagingName': started['stagingName'],
+            'manifestDigest': committed['manifestDigest'],
+            'contentDigest': committed['contentDigest'],
+            'entryCount': committed['entryCount'],
+            'byteCount': committed['byteCount'],
+            'previousReleaseId': pointer['previousReleaseId'],
+            'wroteInstructions': wrote_instructions,
+            'current': pointer}
+
+
+# ---------------------------------------------------------------------------
+# Looking, without writing
+# ---------------------------------------------------------------------------
+def _read_journal(root):
+    """The journal as this layer reads it: a document, or `None`, or a refusal.
+
+    An unreadable journal is a refusal rather than a silence: its absence is a
+    legitimate state ("no publish in flight"), so `None` means exactly that, and
+    treating a corrupt one as idle would erase the only record of a publish that
+    was interrupted.
+    """
+    path = os.path.join(os.path.dirname(root), JOURNAL_NAME)
+    if not os.path.exists(path):
+        return None
+    document = _read_document(path)
+    if type(document) is not dict or set(document) != set(JOURNAL_KEYS) \
+            or document.get('state') not in JOURNAL_STATES:
+        raise AtomicReleaseError(CODE_JOURNAL_INVALID, '`%s` 不是本层写的日志' % JOURNAL_NAME)
+    return document
+
+
+def _journal_issues(document):
+    """What a journal says that this layer could not have written, as named lines."""
+    if document is None:
+        return []
+    issues = []
+    state, release_id, staging = document['state'], document['releaseId'], document['staging']
+    if state == 'idle':
+        if release_id is not None or staging is not None:
+            issues.append('journal:idle-with-a-name')
+    elif state == 'staging':
+        if not isinstance(staging, str) or release_id is not None:
+            issues.append('journal:staging-without-a-staging-name')
+    elif not isinstance(release_id, str) or staging is not None:
+        issues.append('journal:committed-without-a-release')
+    return issues
+
+
+def _list_versions(root):
+    """Every version on disk, with the digest of its manifest when it has one."""
+    found = []
+    versions = os.path.join(root, VERSIONS_DIR)
+    if not os.path.isdir(versions):
+        return found
+    for name in sorted(os.listdir(versions), key=_sort_key):
+        directory = os.path.join(versions, name)
+        if not os.path.isdir(directory):
+            continue
+        manifest_file = os.path.join(directory, MANIFEST_NAME)
+        digest = _digest_bytes(_read_bytes(manifest_file)) \
+            if os.path.isfile(manifest_file) else None
+        found.append({'releaseId': name, 'manifestDigest': digest})
+    return found
+
+
+def _state_of(root):
+    """Everything this layer can see about a release area, as one document.
+
+    Read-only, and named rather than pathed: the report says `versions/<id>` and a
+    staging directory's *name*, never a path to this machine - so an evidence
+    file built from it cannot leak one even if the caller forgets to redact it.
+    """
+    issues = []
+    current = None
+    try:
+        current = _read_pointer(root)
+    except AtomicReleaseError:
+        issues.append('pointer:SENSITIVE_PUBLISH_POINTER_INVALID')
+    journal = None
+    try:
+        journal = _read_journal(root)
+        issues.extend(_journal_issues(journal))
+    except AtomicReleaseError:
+        issues.append('journal:SENSITIVE_PUBLISH_JOURNAL_INVALID')
+    versions = _list_versions(root)
+    for entry in versions:
+        entry['current'] = bool(current and current['releaseId'] == entry['releaseId'])
+    if current is not None:
+        standing = [entry for entry in versions
+                    if entry['releaseId'] == current['releaseId']
+                    and entry['manifestDigest'] == current['manifestDigest']]
+        if not standing:
+            issues.append('pointer:SENSITIVE_PUBLISH_POINTER_DANGLING')
+    staging = _staging_names(root)
+    strays = [name for name in ROOT_STRAYS if os.path.exists(os.path.join(root, name))]
+    journal_next = os.path.exists(os.path.join(os.path.dirname(root), JOURNAL_STRAY))
+    if staging:
+        issues.append('staging:unpublished-candidate')
+    issues.extend('stray:%s' % name for name in strays)
+    if journal_next:
+        issues.append('journal:%s' % JOURNAL_STRAY)
+    if journal is not None and journal['state'] != 'idle':
+        issues.append('journal:in-flight')
+    return {'schemaVersion': 1,
+            'releaseVersion': RELEASE_VERSION,
+            'current': current,
+            'versions': versions,
+            'staging': staging,
+            'strays': strays,
+            'journalStray': journal_next,
+            'journal': journal,
+            'issues': issues,
+            'consistent': not issues}
+
+
+def inspect(agent_root):
+    """The state of a release area, read and never written."""
+    return _state_of(_checked_root(agent_root))
+
+
+# ---------------------------------------------------------------------------
+# Recovery and going back
+# ---------------------------------------------------------------------------
+def _repair_decision(root, current, versions):
+    """Whether the pointer can be put back, and onto what.
+
+    Returns `(release_id_or_None, refusal_or_None)`.  The rule is abstention: with
+    two candidates "the one that was current" is unknowable, and a reader handed
+    the wrong release by a recovery is worse off than one handed a refusal that
+    names the versions to choose between.
+
+    "Standing behind" is the same question `switch` asks, content and all - not a
+    comparison of manifest digests, which would let a version whose *material* was
+    edited after publication keep the pointer by keeping its manifest.  A version
+    the pointer names and this layer cannot stand behind is never routed around:
+    that is an outside edit of a published release, and swallowing it would erase
+    the alarm rather than answer it.
+    """
+    if current is None:
+        if not versions:
+            return None, None
+        if len(versions) > 1:
+            return None, AtomicReleaseError(
+                CODE_POINTER_DANGLING,
+                '指针不在，而盘上有 %d 个版本（%s），本层说不出哪个是当前版本'
+                % (len(versions), '、'.join(entry['releaseId'] for entry in versions[:3])))
+        only = versions[0]['releaseId']
+        _digest, reason = _verify_version(root, only)
+        if reason is None:
+            return only, None
+        return None, AtomicReleaseError(CODE_POINTER_DANGLING,
+                                        '盘上只有 `%s`，而它是 %s' % (only, reason))
+    digest, reason = _verify_version(root, current['releaseId'])
+    if reason is None:
+        if digest == current['manifestDigest']:
+            return current['releaseId'], None
+        # Whole, but not the release the pointer named: the two documents that
+        # together say what is published disagree, and neither is repaired by
+        # rewriting the other.
+        return None, AtomicReleaseError(
+            CODE_POINTER_DANGLING,
+            '`%s` 是完整的，但它现在的清单摘要与指针记的不是同一个' % current['releaseId'])
+    if reason != 'absent':
+        return None, AtomicReleaseError(
+            CODE_POINTER_DANGLING,
+            '`%s` 在盘上，但它是 %s' % (current['releaseId'], reason))
+    others = [entry for entry in versions if entry['releaseId'] != current['releaseId']]
+    if len(others) == 1 and _verify_version(root, others[0]['releaseId'])[1] is None:
+        return others[0]['releaseId'], None
+    return None, AtomicReleaseError(
+        CODE_POINTER_DANGLING,
+        '指针指向的 `%s` 不在盘上，而剩下的候选有 %d 个'
+        % (current['releaseId'], len(others)))
+
+
+def recover(agent_root, checkpoint=None):
+    """Put an interrupted publish back into a state a reader can live with.
+
+    Every step is one this board can justify without knowing anything about the
+    interruption, and they are ordered so that a refusal happens *before* the
+    first deletion: a journal this layer cannot read, or a pointer with nothing
+    honest to point at, ends the run with the disk exactly as it was found.
+    """
+    root = _checked_root(agent_root)
+    parent = os.path.dirname(root)
+    journal = _read_journal(root)
+    current = _read_pointer(root)
+    _checked_versions(root)
+    versions = _list_versions(root)
+    target, refusal = _repair_decision(root, current, versions)
+    if refusal is not None:
+        raise refusal
+
+    actions = []
+    staging = _staging_names(root)
+    for name in staging:
+        shutil.rmtree(os.path.join(parent, name), ignore_errors=True)
+        actions.append('%s:%s' % (ACTION_REMOVED_STAGING, name))
+    for name in ROOT_STRAYS:
+        if os.path.exists(os.path.join(root, name)):
+            os.remove(os.path.join(root, name))
+            actions.append('%s:%s' % (ACTION_REMOVED_STRAY, name))
+    if os.path.exists(os.path.join(parent, JOURNAL_STRAY)):
+        os.remove(os.path.join(parent, JOURNAL_STRAY))
+        actions.append('%s:%s' % (ACTION_REMOVED_STRAY, JOURNAL_STRAY))
+    leftovers = os.listdir(parent) if os.path.isdir(parent) else []
+    for name in sorted(leftovers, key=_sort_key):
+        if name.startswith(STAGING_PREFIX) and name not in staging:
+            actions.append('%s:%s' % (ACTION_LEFT_UNRECOGNISED, name))
+    repaired = False
+    if target is not None and (current is None or current['releaseId'] != target):
+        switch(root, target)
+        repaired = True
+        actions.append('%s:%s' % (ACTION_REPAIRED_POINTER, target))
+    unreferenced = [entry['releaseId'] for entry in versions if entry['releaseId'] != target]
+    actions.extend('%s:%s' % (ACTION_KEPT_UNREFERENCED, name) for name in unreferenced)
+    if journal is not None:
+        if journal['state'] != 'idle':
+            actions.append(ACTION_CLEARED_JOURNAL)
+        _write_journal(root, {'state': 'idle', 'releaseId': None, 'staging': None})
+    if checkpoint is not None:
+        checkpoint('recovered')
+    return {'schemaVersion': 1,
+            'releaseVersion': RELEASE_VERSION,
+            'actions': actions or [ACTION_NOTHING_TO_DO],
+            'removedStaging': staging,
+            'pointerRepaired': repaired,
+            'pending': None if journal is None or journal['state'] == 'idle'
+            else {'state': journal['state'], 'releaseId': journal['releaseId'],
+                  'staging': journal['staging']},
+            'unreferenced': unreferenced,
+            'current': _read_pointer(root),
+            'after': _state_of(root)}
+
+
+def rollback(agent_root, to=None, previous=False, checkpoint=None):
+    """Point at a version that was published before, without touching either one.
+
+    Rolling back and finishing an interrupted publish are the same operation: what
+    a caller wants in both cases is that a version already on disk becomes the
+    current one, and that is `switch` and nothing else.  Neither version is
+    written to, which is why the release being left behind stays available.
+    """
+    root = _checked_root(agent_root)
+    if previous and to is not None:
+        raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '回退只说一个目标')
+    if previous:
+        current = _read_pointer(root)
+        if current is None or current['previousReleaseId'] is None:
+            raise AtomicReleaseError(CODE_NO_VERSION, '指针没有记上一个版本')
+        to = current['previousReleaseId']
+    elif to is None:
+        raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '回退要说清回到哪个版本')
+    _checked_release_id(to)
+    pointer = switch(root, to, checkpoint=checkpoint)
+    return {'schemaVersion': 1,
+            'releaseVersion': RELEASE_VERSION,
+            'releaseId': to,
+            'versionPath': pointer['versionPath'],
+            'previousReleaseId': pointer['previousReleaseId'],
+            'current': pointer}
+
+
+# ---------------------------------------------------------------------------
+# The vocabulary, for the cross-language pin
+# ---------------------------------------------------------------------------
+def contract():
+    """Everything a second language would otherwise have to be told twice."""
+    return {
+        'schemaVersion': 1,
+        'releaseVersion': RELEASE_VERSION,
+        'layout': [{'directory': directory, 'extensions': list(extensions)}
+                   for directory, extensions in LAYOUT],
+        'rootFiles': list(ROOT_FILES),
+        'manifestName': MANIFEST_NAME,
+        'pointerName': POINTER_NAME,
+        'pointerNextName': POINTER_NEXT,
+        'versionsDirectory': VERSIONS_DIR,
+        'rootInstructionsName': ROOT_INSTRUCTIONS,
+        'rootStrays': list(ROOT_STRAYS),
+        'stagingPrefix': STAGING_PREFIX,
+        'journalName': JOURNAL_NAME,
+        'journalStray': JOURNAL_STRAY,
+        'checkpoints': list(CHECKPOINTS),
+        'pointerKeys': list(POINTER_KEYS),
+        'manifestKeys': list(MANIFEST_KEYS),
+        'manifestEntryKeys': list(MANIFEST_ENTRY_KEYS),
+        'manifestCountKeys': list(MANIFEST_COUNT_KEYS),
+        'provenanceKeys': list(PROVENANCE_KEYS),
+        'journalKeys': list(JOURNAL_KEYS),
+        'journalStates': list(JOURNAL_STATES),
+        'stageCodes': {stage: list(AtomicReleaseError.STAGE_CODES[stage])
+                       for stage in AtomicReleaseError.STAGES},
+        'stopCodes': list(AtomicReleaseError.STOP_CODES),
+        'guardCodes': list(AtomicReleaseError.GUARD_CODES),
+        'codes': list(AtomicReleaseError.CODES),
+        'stages': list(AtomicReleaseError.STAGES),
+        'messages': {code: AtomicReleaseError.MESSAGES[code]
+                     for code in AtomicReleaseError.CODES},
+        # The rules a language could get wrong quietly, printed rather than left
+        # in whichever library happened to be used.
+        'pathOrder': 'utf8-bytes',
+        'pathCase': 'insensitive',
+        'nameRule': NAME_RULE,
+        'releaseIdRule': 'one-component-ascii-name-not-a-device',
+        'stagingRule': 'sibling-of-the-root-on-the-same-volume',
+        'versionRule': 'one-rename-onto-a-name-that-does-not-exist',
+        'pointerRule': 'single-file-replace-never-truncate',
+        'recoveryRule': 'abstain-unless-exactly-one-candidate',
+        'contentDigestExcludes': [MANIFEST_NAME],
+        'maxEntries': MAX_ENTRIES,
+        'maxFileBytes': MAX_FILE_BYTES,
+        'releaseIdMaxLength': RELEASE_ID_MAX_LENGTH,
+    }

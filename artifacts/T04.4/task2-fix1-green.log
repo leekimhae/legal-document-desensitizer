@@ -1,0 +1,41 @@
+✔ text and scanned PDFs choose the sampled engine and expose metadata only (149.4296ms)
+✔ recoverable failures use the other engine once with a shared deadline (2.592ms)
+✔ every non-recoverable or unknown error terminates without fallback (4.9972ms)
+✔ sample failure creates a zero-attempt final record and starts no engine (0.4402ms)
+✔ forced engines skip sampling; non-PDF never reaches MinerU (4.7319ms)
+✔ handoff records quality rejection and only automatic mode switches engine (0.9185ms)
+✔ busy rejection, close cancellation and pre-engine cancellation persist only safe records (0.8767ms)
+✔ a failed immutable commit blocks requests until successful recovery (0.7466ms)
+✔ a spent deadline or late cancellation cannot start a fallback or publish success (0.9189ms)
+✔ failed attempts preserve only validated real child identities (0.7131ms)
+✔ child normalization never turns path or imported-source failures into recoverable transport errors (0.3834ms)
+✔ both child services classify final lease cleanup failure as isolation failure and remain blocked (1.889ms)
+✔ isolation failure takes precedence over cancellation and blocks the coordinator until recovery (0.6447ms)
+✔ a source-mismatched sample is discarded before final failure persistence (0.3994ms)
+✔ recovery calls both children despite first failure and retries only failures after locks are released (0.5287ms)
+✔ a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine (0.671ms)
+✔ recovery failure stops fallback, preserves the original attempt and requires explicit recovery (0.5974ms)
+✔ recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt (0.6619ms)
+✔ concurrent calls awaiting recovery reserve exactly one Job and close waits for it (3.9863ms)
+✔ closing during recovery prevents a waiting conversion from starting (0.4784ms)
+✔ shutdown retries retained failed lease cleanup and releases successful retries (0.156ms)
+✔ native recovery failures block workspace requests until explicit retry succeeds (0.3128ms)
+✔ every quit request waits for cleanup, including repeated last-window closure (2.2729ms)
+✔ cancel has a bounded grace period, terminates the Job, then waits for cleanup (1021.9611ms)
+✔ timeout sends a protocol cancellation and reaps an unresponsive worker (1055.5614ms)
+✔ cleanup failure overrides cancellation and keeps native recovery intent (0.9045ms)
+✔ host loss during cancellation is a cleanup failure, not successful cancellation (0.4337ms)
+✔ a burst exceeding the bounded pending-event queue terminates the Job (3.796ms)
+✔ raw stderr and malformed identities never become user-visible diagnostics (1.2676ms)
+✔ host decoder rejects oversized, truncated, duplicate and secret-bearing frames (1.4387ms)
+✔ supervisor waits for OS cleanup and maps arbitrary helper diagnostics to fixed errors (0.6628ms)
+✔ conversion protocol permits only bounded authorized descriptors and digest results (2.3197ms)
+✔ duplicate JSON keys are rejected instead of discarding hidden values (0.2014ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2351.8483

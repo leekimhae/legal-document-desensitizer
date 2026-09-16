@@ -1,0 +1,99 @@
+{
+  "task": "T04.3",
+  "status": "historical-preflight-passed",
+  "capturedAt": "2026-09-09T15:17:51.856Z",
+  "steps": [
+    {
+      "name": "typecheck-main",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1530
+    },
+    {
+      "name": "typecheck-renderer",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1035
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 124
+    },
+    {
+      "name": "ipc-schema",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 214
+    },
+    {
+      "name": "agent-policy",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 174
+    },
+    {
+      "name": "build",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2525
+    },
+    {
+      "name": "ordinary-native",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 38421
+    },
+    {
+      "name": "mineru-native",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 4369
+    },
+    {
+      "name": "ordinary-service",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 218181
+    },
+    {
+      "name": "security-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 2307
+    },
+    {
+      "name": "ipc-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1450
+    },
+    {
+      "name": "shell-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 12873
+    },
+    {
+      "name": "workspace-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 6393
+    },
+    {
+      "name": "import-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 8704
+    },
+    {
+      "name": "recovery-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 4478
+    }
+  ],
+  "completedAt": "2026-09-09T15:28:15.385Z",
+  "scope": "Compatibility checks before final Main aggregate and Python inference-budget fixes; static/build checks superseded by fresh final verification"
+}

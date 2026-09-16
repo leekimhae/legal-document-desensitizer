@@ -1,0 +1,288 @@
+{
+  "task": "T04.2",
+  "status": "passed",
+  "syntheticOnly": true,
+  "sourceSha256": {
+    "desktop/native/SidecarHost.cs": "4a575399b5f56eee357d23c5395b3164519c567a2b06d3345ffab2518222e812",
+    "tools/acceptance/run-mineru-native-tree.mjs": "220a2ae827cb69507b13834d3573955e3ed3fef08697efdbdca7be71e76a6dff"
+  },
+  "rows": [
+    {
+      "mode": "terminate",
+      "passed": true,
+      "pids": [
+        4776,
+        25088
+      ],
+      "boundary": {
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "runtimeWriteDenied": true,
+        "networkDenied": true
+      },
+      "jobLimits": {
+        "processMemoryGiB": 12,
+        "jobMemoryGiB": 14,
+        "processes": 2,
+        "cpuPercent": 50
+      },
+      "parentAndChildDead": true,
+      "journalAbsent": true,
+      "profileAbsent": true,
+      "recoveredJobs": 0,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "f924f9a7-5b31-4de9-a509-60bfcd583124",
+          "sid": "S-1-15-2-3193218177-14058401-340634283-313192772-1032027021-2208265645-3879117612"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "f924f9a7-5b31-4de9-a509-60bfcd583124",
+          "pid": 4776
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "exited",
+          "jobId": "f924f9a7-5b31-4de9-a509-60bfcd583124",
+          "exitCode": 125,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "cleaned",
+          "jobId": "f924f9a7-5b31-4de9-a509-60bfcd583124",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        }
+      ]
+    },
+    {
+      "mode": "parent-eof",
+      "passed": true,
+      "pids": [
+        25044,
+        26152
+      ],
+      "boundary": {
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "runtimeWriteDenied": true,
+        "networkDenied": true
+      },
+      "jobLimits": {
+        "processMemoryGiB": 12,
+        "jobMemoryGiB": 14,
+        "processes": 2,
+        "cpuPercent": 50
+      },
+      "parentAndChildDead": true,
+      "journalAbsent": true,
+      "profileAbsent": true,
+      "recoveredJobs": 1,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "77deec32-1572-484a-87fe-7212b6166ec9",
+          "sid": "S-1-15-2-27948750-3158284021-965186933-1166859950-12819289-2142189700-305408499"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "77deec32-1572-484a-87fe-7212b6166ec9",
+          "pid": 25044
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "exited",
+          "jobId": "77deec32-1572-484a-87fe-7212b6166ec9",
+          "exitCode": 125,
+          "stderrBytes": 0,
+          "treeReaped": true
+        }
+      ]
+    },
+    {
+      "mode": "host-kill",
+      "passed": true,
+      "pids": [
+        12504,
+        9740
+      ],
+      "boundary": {
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "runtimeWriteDenied": true,
+        "networkDenied": true
+      },
+      "jobLimits": {
+        "processMemoryGiB": 12,
+        "jobMemoryGiB": 14,
+        "processes": 2,
+        "cpuPercent": 50
+      },
+      "parentAndChildDead": true,
+      "journalAbsent": true,
+      "profileAbsent": true,
+      "recoveredJobs": 1,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "ebb651f5-5182-4bc4-a807-15b608a8315e",
+          "sid": "S-1-15-2-430751658-2222454701-1719489836-3957695789-858618409-2810300940-2785735005"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "ebb651f5-5182-4bc4-a807-15b608a8315e",
+          "pid": 12504
+        }
+      ]
+    },
+    {
+      "mode": "bad-header",
+      "passed": true,
+      "pids": [
+        29640,
+        29468
+      ],
+      "boundary": {
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "runtimeWriteDenied": true,
+        "networkDenied": true
+      },
+      "jobLimits": {
+        "processMemoryGiB": 12,
+        "jobMemoryGiB": 14,
+        "processes": 2,
+        "cpuPercent": 50
+      },
+      "parentAndChildDead": true,
+      "journalAbsent": true,
+      "profileAbsent": true,
+      "recoveredJobs": 0,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "e17dfd60-23aa-4284-aea7-1666fa623b08",
+          "sid": "S-1-15-2-222427676-3221442831-888749151-2728594341-3962433053-2226646602-2907933878"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "e17dfd60-23aa-4284-aea7-1666fa623b08",
+          "pid": 29640
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "failed",
+          "code": "HOST_PROTOCOL"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "exited",
+          "jobId": "e17dfd60-23aa-4284-aea7-1666fa623b08",
+          "exitCode": 125,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "cleaned",
+          "jobId": "e17dfd60-23aa-4284-aea7-1666fa623b08",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        }
+      ]
+    },
+    {
+      "mode": "bad-type",
+      "passed": true,
+      "pids": [
+        22660,
+        30688
+      ],
+      "boundary": {
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "runtimeWriteDenied": true,
+        "networkDenied": true
+      },
+      "jobLimits": {
+        "processMemoryGiB": 12,
+        "jobMemoryGiB": 14,
+        "processes": 2,
+        "cpuPercent": 50
+      },
+      "parentAndChildDead": true,
+      "journalAbsent": true,
+      "profileAbsent": true,
+      "recoveredJobs": 0,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "0fa896f4-e1e0-4840-8fcc-ca0d5872851b",
+          "sid": "S-1-15-2-3640928405-1174910314-1849055189-777213721-3777095954-1707088675-3941931027"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "0fa896f4-e1e0-4840-8fcc-ca0d5872851b",
+          "pid": 22660
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "failed",
+          "code": "HOST_PROTOCOL"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "exited",
+          "jobId": "0fa896f4-e1e0-4840-8fcc-ca0d5872851b",
+          "exitCode": 125,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "cleaned",
+          "jobId": "0fa896f4-e1e0-4840-8fcc-ca0d5872851b",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "atomic-release-v1",
+  "rootFiles": [
+    "AGENT.md",
+    "index.json"
+  ],
+  "releases": [
+    {
+      "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+      "documentId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+      "heading": "# 第一版",
+      "body": "这一段里有一处 [外链](https://example.invalid/one)，它会被上游删掉。"
+    },
+    {
+      "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+      "documentId": "b2c3d4e5-2222-4b22-8b22-222222222222",
+      "heading": "# 第二版",
+      "body": "这一段的行文与第一版不同，所以两版的摘要不同。"
+    },
+    {
+      "releaseId": "7d3f2c56-9e84-4f73-b0a5-3c4d5e6f7081",
+      "documentId": "c3d4e5f6-3333-4c33-8c33-333333333333",
+      "heading": "# 第三版",
+      "body": "第三版用来确认旧版本在它之后仍然逐字节没变。"
+    }
+  ],
+  "assetName": "附图.png",
+  "assetHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000",
+  "orderNames": [
+    ".png",
+    "𠮷.png"
+  ],
+  "excludedName": "internal-notes.md",
+  "names": [
+    {
+      "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+      "directory": "documents",
+      "why": "一份普通的文书",
+      "extension": ".md",
+      "canonicalDirectory": "documents",
+      "allowedExtensions": [
+        ".md"
+      ],
+      "crosses": true
+    },
+    {
+      "name": "a1b2c3d4-1111-4a11-8a11-111111111111.MD",
+      "directory": "documents",
+      "why": "大写扩展名：折叠之后是同一个",
+      "extension": ".md",
+      "canonicalDirectory": "documents",
+      "allowedExtensions": [
+        ".md"
+      ],
+      "crosses": true
+    },
+    {
+      "name": "Ａ.ＭＤ",
+      "directory": "documents",
+      "why": "全角字母：NFKC 之后是同一个扩展名",
+      "extension": ".md",
+      "canonicalDirectory": "documents",
+      "allowedExtensions": [
+        ".md"
+      ],
+      "crosses": true
+    },
+    {
+      "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md.bak",
+      "directory": "documents",
+      "why": "最后一个点才是扩展名",
+      "extension": ".bak",
+      "canonicalDirectory": "documents",
+      "allowedExtensions": [
+        ".md"
+      ],
+      "crosses": false
+    },
+    {
+      "name": "md",
+      "directory": "documents",
+      "why": "没有点就没有扩展名",
+      "extension": "",
+      "canonicalDirectory": "documents",
+      "allowedExtensions": [
+        ".md"
+      ],
+      "crosses": false
+    },
+    {
+      "name": ".md",
+      "directory": "documents",
+      "why": "整个名字就是点加扩展名，点前没有东西",
+      "extension": "",
+      "canonicalDirectory": "documents",
+      "allowedExtensions": [
+        ".md"
+      ],
+      "crosses": false
+    },
+    {
+      "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+      "directory": "Documents",
+      "why": "目录名大小写不同仍是同一个目录",
+      "extension": ".md",
+      "canonicalDirectory": "documents",
+      "allowedExtensions": [
+        ".md"
+      ],
+      "crosses": true
+    },
+    {
+      "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+      "directory": "ＡＳＳＥＴＳ",
+      "why": "全角目录名：NFKC 之后是布局里的资产目录，所以是布局内错位而不是布局外",
+      "extension": ".md",
+      "canonicalDirectory": "assets",
+      "allowedExtensions": [
+        ".png"
+      ],
+      "crosses": false
+    },
+    {
+      "name": "a1b2c3d4-1111-4a11-8a11-111111111111.png",
+      "directory": "documents",
+      "why": "资产扩展名出现在材料目录里",
+      "extension": ".png",
+      "canonicalDirectory": "documents",
+      "allowedExtensions": [
+        ".md"
+      ],
+      "crosses": false
+    },
+    {
+      "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+      "directory": "assets",
+      "why": "文书扩展名出现在资产目录里",
+      "extension": ".md",
+      "canonicalDirectory": "assets",
+      "allowedExtensions": [
+        ".png"
+      ],
+      "crosses": false
+    },
+    {
+      "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+      "directory": "tables",
+      "why": "布局之外的目录",
+      "extension": ".md",
+      "canonicalDirectory": null,
+      "allowedExtensions": [],
+      "crosses": false
+    },
+    {
+      "name": "附表.md",
+      "directory": "assets",
+      "why": "普通中文名落在资产目录里：折叠不动它，是扩展名把它挡住",
+      "extension": ".md",
+      "canonicalDirectory": "assets",
+      "allowedExtensions": [
+        ".png"
+      ],
+      "crosses": false
+    }
+  ],
+  "releaseIds": [
+    {
+      "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+      "why": "一个 v4 UUID：正常的版本号",
+      "refused": false
+    },
+    {
+      "releaseId": "2026-09-13T21-47-39",
+      "why": "日期式版本号：点、横线、冒号里只有冒号不行",
+      "refused": false
+    },
+    {
+      "releaseId": "2026-09-13.1",
+      "why": "带点的版本号是允许的",
+      "refused": false
+    },
+    {
+      "releaseId": "release_2026-09",
+      "why": "下划线是允许的",
+      "refused": false
+    },
+    {
+      "releaseId": "9f3a",
+      "why": "以数字开头是允许的",
+      "refused": false
+    },
+    {
+      "releaseId": "..",
+      "why": "只有点",
+      "refused": true
+    },
+    {
+      "releaseId": "../escape",
+      "why": "想离开目录",
+      "refused": true
+    },
+    {
+      "releaseId": "a/b",
+      "why": "正斜杠",
+      "refused": true
+    },
+    {
+      "releaseId": "a\\b",
+      "why": "反斜杠",
+      "refused": true
+    },
+    {
+      "releaseId": "a:b",
+      "why": "冒号是盘符的一截",
+      "refused": true
+    },
+    {
+      "releaseId": "附表",
+      "why": "非 ASCII：一个跨语言的规则说不清它",
+      "refused": true
+    },
+    {
+      "releaseId": "con",
+      "why": "Windows 设备名",
+      "refused": true
+    },
+    {
+      "releaseId": "COM1",
+      "why": "Windows 设备名，大写",
+      "refused": true
+    },
+    {
+      "releaseId": "nul.txt",
+      "why": "点前面是设备名",
+      "refused": true
+    },
+    {
+      "releaseId": "",
+      "why": "空名字",
+      "refused": true
+    },
+    {
+      "releaseId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "why": "超过长度上限",
+      "refused": true
+    }
+  ]
+}

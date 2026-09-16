@@ -1,0 +1,75 @@
+{
+  "categories": [
+    "id_card",
+    "credit_code",
+    "bank_card",
+    "plate",
+    "phone",
+    "email",
+    "name",
+    "organization",
+    "court",
+    "case_number",
+    "address",
+    "account"
+  ],
+  "checkpoints": [
+    "plaintext-staged"
+  ],
+  "codes": [
+    "SENSITIVE_RECOVERY_INPUT_INVALID",
+    "SENSITIVE_RECOVERY_SESSION_CLOSED",
+    "SENSITIVE_RECOVERY_WARNING_ABSENT",
+    "SENSITIVE_RECOVERY_WARNING_DRIFT",
+    "SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED",
+    "SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH",
+    "SENSITIVE_RECOVERY_CONFIRMATION_REPLAY",
+    "SENSITIVE_RECOVERY_GRANT_UNKNOWN",
+    "SENSITIVE_RECOVERY_GRANT_SPENT",
+    "SENSITIVE_RECOVERY_REALM_MISMATCH",
+    "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN",
+    "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+    "SENSITIVE_RECOVERY_DECRYPT_FAILED",
+    "SENSITIVE_RECOVERY_WRITE_FAILED"
+  ],
+  "grantVersion": "recovery-grant-v1",
+  "receiptVersion": "recovery-receipt-v1",
+  "recoveredName": "recovered-mapping.json",
+  "recoverySection": "04_审计与恢复",
+  "recoveryVersion": "sensitive-recovery-v1",
+  "schemaVersion": 1,
+  "stagingSuffix": ".staging",
+  "steps": [
+    "warning",
+    "confirmation",
+    "internal-output",
+    "fail-safe-close"
+  ],
+  "vaultCodes": [
+    "SENSITIVE_VAULT_INPUT_INVALID",
+    "SENSITIVE_VAULT_KEY_MISSING",
+    "SENSITIVE_VAULT_NONCE_REUSED",
+    "SENSITIVE_VAULT_AUTH_FAILED",
+    "SENSITIVE_VAULT_REALM_MISMATCH",
+    "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+    "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+    "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+    "SENSITIVE_VAULT_SECRET_IN_LOG"
+  ],
+  "vaultVersion": "sensitive-vault-v1",
+  "warningFacts": [
+    "reveals-real-identities",
+    "identity-count",
+    "stays-internal",
+    "is-recorded",
+    "no-sharing"
+  ],
+  "warningTemplates": {
+    "identity-count": "将被还原的条目数为 %d 项，涉及 %d 个取值。",
+    "is-recorded": "本次恢复与确认人将被记入审计。",
+    "no-sharing": "恢复结果不得对外提供；确需交付，请另行重新发布。",
+    "reveals-real-identities": "本次恢复会把代称还原为真实身份，明文将出现在内部工作区。",
+    "stays-internal": "恢复结果只写入内部区「04_审计与恢复」，不会写入发布区，也不会进入 Agent 可读目录。"
+  },
+  "warningVersion": "recovery-warning-v1"
+}

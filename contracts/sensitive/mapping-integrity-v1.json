@@ -1,0 +1,107 @@
+{
+  "caseBindingVersion": "case-binding-v1",
+  "cipherVersion": "vault-cipher-v1",
+  "claims": [
+    "tokens",
+    "envelope",
+    "binding"
+  ],
+  "envelopeIntegrityVersion": "envelope-integrity-v1",
+  "inputCodes": [
+    "SENSITIVE_INTEGRITY_INPUT_INVALID",
+    "SENSITIVE_INTEGRITY_KEY_MISSING",
+    "SENSITIVE_INTEGRITY_CLAIM_UNKNOWN"
+  ],
+  "integrityVersion": "sensitive-integrity-v1",
+  "issueCodes": [
+    "SENSITIVE_INTEGRITY_ENTITY_INVALID",
+    "SENSITIVE_INTEGRITY_TOKEN_MALFORMED",
+    "SENSITIVE_INTEGRITY_TOKEN_DUPLICATE",
+    "SENSITIVE_INTEGRITY_TOKEN_LABEL_MISMATCH",
+    "SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH",
+    "SENSITIVE_INTEGRITY_FINDING_UNPAIRED",
+    "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+    "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+    "SENSITIVE_INTEGRITY_ENVELOPE_DIGEST_MISMATCH",
+    "SENSITIVE_VAULT_AUTH_FAILED",
+    "SENSITIVE_VAULT_REALM_MISMATCH",
+    "SENSITIVE_VAULT_INPUT_INVALID",
+    "SENSITIVE_INTEGRITY_BINDING_DECLARATION_DRIFT"
+  ],
+  "schemaVersion": 1,
+  "tokenIssueCodes": [
+    "SENSITIVE_INTEGRITY_ENTITY_INVALID",
+    "SENSITIVE_INTEGRITY_TOKEN_MALFORMED",
+    "SENSITIVE_INTEGRITY_TOKEN_DUPLICATE",
+    "SENSITIVE_INTEGRITY_TOKEN_LABEL_MISMATCH",
+    "SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH",
+    "SENSITIVE_INTEGRITY_FINDING_UNPAIRED",
+    "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+    "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH"
+  ],
+  "tokenLabels": [
+    {
+      "categoryId": "id_card",
+      "tokenLabel": "身份证"
+    },
+    {
+      "categoryId": "credit_code",
+      "tokenLabel": "信用代码"
+    },
+    {
+      "categoryId": "bank_card",
+      "tokenLabel": "银行卡"
+    },
+    {
+      "categoryId": "plate",
+      "tokenLabel": "车牌"
+    },
+    {
+      "categoryId": "phone",
+      "tokenLabel": "电话"
+    },
+    {
+      "categoryId": "email",
+      "tokenLabel": "邮箱"
+    },
+    {
+      "categoryId": "name",
+      "tokenLabel": "姓名"
+    },
+    {
+      "categoryId": "organization",
+      "tokenLabel": "企业"
+    },
+    {
+      "categoryId": "court",
+      "tokenLabel": "法院"
+    },
+    {
+      "categoryId": "case_number",
+      "tokenLabel": "案号"
+    },
+    {
+      "categoryId": "address",
+      "tokenLabel": "地址"
+    },
+    {
+      "categoryId": "account",
+      "tokenLabel": "账户"
+    }
+  ],
+  "tokenMaxChars": 40,
+  "tokenMinChars": 3,
+  "tokenUniquenessVersion": "token-uniqueness-v1",
+  "vaultCodes": [
+    "SENSITIVE_VAULT_INPUT_INVALID",
+    "SENSITIVE_VAULT_KEY_MISSING",
+    "SENSITIVE_VAULT_NONCE_REUSED",
+    "SENSITIVE_VAULT_AUTH_FAILED",
+    "SENSITIVE_VAULT_REALM_MISMATCH",
+    "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+    "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+    "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+    "SENSITIVE_VAULT_SECRET_IN_LOG"
+  ],
+  "vaultVersion": "sensitive-vault-v1"
+}

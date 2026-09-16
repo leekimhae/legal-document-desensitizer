@@ -1,0 +1,45 @@
+{
+  "task": "T04.4",
+  "status": "passed",
+  "productionReady": false,
+  "capturedAt": "2026-09-12T02:36:08.078Z",
+  "screenshot": "artifacts/T04.4/routing-ui/routing.png",
+  "sourceSha256": {
+    "desktop/renderer/src/RecognitionPanel.tsx": "56c7783d09eae7b5cc36916264734d49ecfc03bd6ed6861ba88b9c50ff882d53",
+    "desktop/renderer/src/App.tsx": "699003340bf18c18e99f2b3109c8465ca7ad7614f866c2a6ac76310fb71a6f44",
+    "desktop/renderer/src/shell-model.ts": "b36fb6d058b6cfc38b262a35e922a14acdb35462e40c5febc18fc64ccc745627",
+    "desktop/renderer/src/styles.css": "24cb920fde7e4de14f07b27fc83cdfcee63e16025157725deaeb4a5e53a72847",
+    "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
+    "desktop/shared/workspace-client.ts": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+    "desktop/shared/routing-contract.ts": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+    "desktop/electron/main.ts": "43a59db1fa114199f763752f56a97bb3815ea3705e731836137c50bc516c91b5",
+    "desktop/electron/window.ts": "e4ba14e437875b4535277e7dca8b4c2e0f255d2069b3de58f1b32c8c9b59f7fe",
+    "desktop/electron/preload.ts": "e2d907d5e7d6e8609c67812080dc989011895ad4cba735cf499be6129ef47738",
+    "desktop/electron/workspace/workspace-controller.ts": "c7fa5b0f4c8698195d4c74734977311b0e5049cabb0b72b3ac59d635875fcc5a",
+    "desktop/electron/workspace/register.ts": "f7957cf1be4be248f9f859e52450858fd62c120a23c3bc1c63aff5222c22ef6a",
+    "tests/product/fixtures/recognition-browser.tsx": "f2854a28cede53be4e54919663f5de665ffa759c47f85f624cf350c9f1bbb167",
+    "tools/acceptance/run-routing-window.mjs": "2eb213eb636e294c971decb9e1c951c6a23beb7bed9a19fa3690744fe72f90e0",
+    "tools/acceptance/routing-window.cjs": "a602e7759db8c148b569d94254755262fb19a17f636f00948f8392e6e7685942"
+  },
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "tabOrder": [
+    "强制 MarkItDown",
+    "强制 MinerU"
+  ],
+  "checks": {
+    "twoMaterialRows": true,
+    "pdfThreeRetries": true,
+    "nonPdfHidesMineru": true,
+    "historyVisible": true,
+    "samplePagesVisible": true,
+    "failureCodesVisible": true,
+    "noPrivatePaths": true,
+    "noHorizontalOverflow": true,
+    "tabOrderNavigatesControls": true
+  },
+  "reasonsVisible": false,
+  "bridge": "scripted synthetic workspace bridge over the real renderer bundle; no case data, no internal paths. Main IPC contracts are covered by workspace-ipc and ipc-contract tests."
+}

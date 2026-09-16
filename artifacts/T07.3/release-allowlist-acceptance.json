@@ -1,0 +1,1933 @@
+{
+  "schemaVersion": 1,
+  "task": "T07.3",
+  "generatedAt": "2026-09-13T17:22:50.415Z",
+  "allowlistVersion": "release-allowlist-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "ipcConnected": false,
+  "checks": [
+    {
+      "id": "the-engine-unit-suite-passes",
+      "ok": true,
+      "detail": "OK\r"
+    },
+    {
+      "id": "the-corpus-is-what-the-harness-materialised",
+      "ok": true,
+      "detail": "夹具的 7 个案例在盘上物化出 572 个具名条目（名字电池 35 + 诚实对照 6）"
+    },
+    {
+      "id": "every-marker-in-the-vocabulary-has-a-name-of-its-own",
+      "ok": true,
+      "detail": "词表 35 个标记（13 词 + 14 词素 + 2 前缀 + 6 后缀）各有 35 个具名用法"
+    },
+    {
+      "id": "every-file-the-fixture-calls-a-copy-is-on-disk",
+      "ok": true,
+      "detail": "夹具声明要复制的 18 份材料，逐个在它那个案例的源树里找到了（无一缺失）"
+    },
+    {
+      "id": "release-copies-what-the-fixture-declares",
+      "ok": true,
+      "detail": "实测 9 份、声明 9 份；多出 []、缺少 []"
+    },
+    {
+      "id": "release-refuses-what-the-fixture-declares",
+      "ok": true,
+      "detail": "实测 11 条、声明 11 条；不同 []"
+    },
+    {
+      "id": "private-copies-what-the-fixture-declares",
+      "ok": true,
+      "detail": "实测 6 份、声明 6 份；多出 []、缺少 []"
+    },
+    {
+      "id": "private-refuses-what-the-fixture-declares",
+      "ok": true,
+      "detail": "实测 35 条、声明 35 条；不同 []"
+    },
+    {
+      "id": "oversize-stops-for-the-reason-it-declares",
+      "ok": true,
+      "detail": "实测 SENSITIVE_RELEASE_ENTRY_TOO_LARGE，夹具声明 SENSITIVE_RELEASE_ENTRY_TOO_LARGE"
+    },
+    {
+      "id": "flood-stops-for-the-reason-it-declares",
+      "ok": true,
+      "detail": "实测 SENSITIVE_RELEASE_TOO_MANY_ENTRIES，夹具声明 SENSITIVE_RELEASE_TOO_MANY_ENTRIES"
+    },
+    {
+      "id": "hardlink-stops-for-the-reason-it-declares",
+      "ok": true,
+      "detail": "实测 SENSITIVE_RELEASE_SOURCE_IS_A_HARDLINK，夹具声明 SENSITIVE_RELEASE_SOURCE_IS_A_HARDLINK"
+    },
+    {
+      "id": "junction-stops-for-the-reason-it-declares",
+      "ok": true,
+      "detail": "实测 SENSITIVE_RELEASE_SOURCE_IS_A_LINK，夹具声明 SENSITIVE_RELEASE_SOURCE_IS_A_LINK"
+    },
+    {
+      "id": "composed-copies-what-the-fixture-declares",
+      "ok": true,
+      "detail": "实测 3 份、声明 3 份；多出 []、缺少 []"
+    },
+    {
+      "id": "composed-refuses-what-the-fixture-declares",
+      "ok": true,
+      "detail": "实测 0 条、声明 0 条；不同 []"
+    },
+    {
+      "id": "the-five-exclusions-are-each-carried-by-their-own-entry",
+      "ok": true,
+      "detail": "实测激出 5 个排除码：DIRECTORY_NOT_ALLOWED=1、ENTRY_NOT_A_FILE=1、EXTENSION_NOT_ALLOWED=2、MISPLACED_MATERIAL=2、NAME_IS_PRIVATE=40"
+    },
+    {
+      "id": "a-second-implementation-reaches-the-same-verdict-on-every-path",
+      "ok": true,
+      "detail": "本文件独立重推 46 个落点的判决，引擎实测 46 个，夹具声明 46 个，三边逐条相同（无一不同）"
+    },
+    {
+      "id": "both-implementations-speak-the-same-five-words",
+      "ok": true,
+      "detail": "本文件用到的码 ['DIRECTORY_NOT_ALLOWED', 'ENTRY_NOT_A_FILE', 'EXTENSION_NOT_ALLOWED', 'MISPLACED_MATERIAL', 'NAME_IS_PRIVATE']；引擎用到的码 ['DIRECTORY_NOT_ALLOWED', 'ENTRY_NOT_A_FILE', 'EXTENSION_NOT_ALLOWED', 'MISPLACED_MATERIAL', 'NAME_IS_PRIVATE']；契约印的排除码 ['DIRECTORY_NOT_ALLOWED', 'ENTRY_NOT_A_FILE', 'EXTENSION_NOT_ALLOWED', 'MISPLACED_MATERIAL', 'NAME_IS_PRIVATE']"
+    },
+    {
+      "id": "the-engine-and-this-file-answer-one-name-the-same-way",
+      "ok": true,
+      "detail": "电池 35 个名字与 6 个诚实对照逐个重推一致；本文件答不一致的：无"
+    },
+    {
+      "id": "the-word-rule-and-the-substring-rule-are-two-rules",
+      "ok": true,
+      "detail": "带 raw/temp 字母的诚实名字被放行（template-附表.png、withdrawal-notice.md、示意图-drawing.png）；14 个中文标记写在名字中间照样被拒（例如 会议内部纪要.md）"
+    },
+    {
+      "id": "the-fold-reaches-exactly-the-two-shapes-it-says-it-does",
+      "ok": true,
+      "detail": "大写与全角写法各自被拒（documents/INTERNAL-清单.md、documents/ｐｒｉｖａｔｅ-附表.md）"
+    },
+    {
+      "id": "the-last-dot-is-the-extension",
+      "ok": true,
+      "detail": "`notes.md.bak` 的扩展名是 `.bak`（最后一个点），故它按名字被拒而非按扩展名：documents/notes.md.bak"
+    },
+    {
+      "id": "a-plan-writes-nothing",
+      "ok": true,
+      "detail": "走一遍计划前后源的 19 个文件大小、时间与字节摘要全部相同，且目标仍不存在"
+    },
+    {
+      "id": "the-build-writes-the-bytes-the-plan-described",
+      "ok": true,
+      "detail": "每一份复制品的盘上摘要都等于计划里的摘要（无一不同），记录绑定的是它执行的那个计划"
+    },
+    {
+      "id": "the-target-holds-the-copies-and-nothing-else",
+      "ok": true,
+      "detail": "本文件按 `listdir` 与字节摘要独立枚举目标，逐份等于记录里的复制品（全部相同）"
+    },
+    {
+      "id": "a-plan-carries-exclusions-and-never-a-stop",
+      "ok": true,
+      "detail": "计划与记录里出现过的码共 5 个（DIRECTORY_NOT_ALLOWED、ENTRY_NOT_A_FILE、EXTENSION_NOT_ALLOWED、MISPLACED_MATERIAL、NAME_IS_PRIVATE），恰好等于 5 个排除码；0 个停止码一个也没混进来"
+    },
+    {
+      "id": "the-counts-are-the-sums-of-what-they-name",
+      "ok": true,
+      "detail": "逐案从复制品自身重算四类计数再与记录比对（全部相同）"
+    },
+    {
+      "id": "a-link-that-lands-elsewhere-stops-the-build",
+      "ok": true,
+      "detail": "`assets/照片归档` 是目录联接，落点在 `assets`，而 `os.path.islink` 对它答 False；实测码 SENSITIVE_RELEASE_SOURCE_IS_A_LINK"
+    },
+    {
+      "id": "bytes-with-another-name-stop-the-build",
+      "ok": true,
+      "detail": "`assets/副本.png` 的引用计数是 2（`os.path.islink` 对它答 False），实测码 SENSITIVE_RELEASE_SOURCE_IS_A_HARDLINK"
+    },
+    {
+      "id": "the-two-bounds-are-bounds",
+      "ok": true,
+      "detail": "越界的一份（1048576 字节上限）实测 SENSITIVE_RELEASE_ENTRY_TOO_LARGE；越界的条目数（上限 512）实测 SENSITIVE_RELEASE_TOO_MANY_ENTRIES"
+    },
+    {
+      "id": "nothing-is-written-when-a-build-stops",
+      "ok": true,
+      "detail": "四个停住的案例里目标各有 flood=0、hardlink=0、junction=0、oversize=0 个条目"
+    },
+    {
+      "id": "the-source-and-the-target-are-checked-before-anything-else",
+      "ok": true,
+      "detail": "源不存在实测 SENSITIVE_RELEASE_SOURCE_INVALID；目标落在源里面实测 SENSITIVE_RELEASE_TARGET_INVALID；目标就是源实测 SENSITIVE_RELEASE_TARGET_INVALID"
+    },
+    {
+      "id": "a-target-that-already-holds-something-is-refused-and-left-alone",
+      "ok": true,
+      "detail": "目标里先放一个条目，实测 SENSITIVE_RELEASE_TARGET_NOT_EMPTY；那个条目逐字节未被触碰（True）"
+    },
+    {
+      "id": "the-plan-is-recomputed-rather-than-trusted",
+      "ok": true,
+      "detail": "一个不存在的计划摘要实测 SENSITIVE_RELEASE_PLAN_STALE；一个差一位的摘要实测 SENSITIVE_RELEASE_PLAN_STALE——构建对着的不是它被确认的那个计划"
+    },
+    {
+      "id": "the-source-is-not-the-target",
+      "ok": true,
+      "detail": "源有 19 个文件，重建出来的目标有 9 个——不被允许的条目根本没有出现在目标里"
+    },
+    {
+      "id": "no-well-formed-source-raises-a-guard",
+      "ok": true,
+      "detail": "7 个案例各走一遍，守卫码响起 0 个（无）；崩溃即失败：无"
+    },
+    {
+      "id": "every-case-that-declares-no-stop-reaches-a-record",
+      "ok": true,
+      "detail": "3 个声明\"应当建得成\"的案例都拿到了记录；没拿到的：无"
+    },
+    {
+      "id": "neither-the-plan-nor-the-record-carries-the-case-prose",
+      "ok": true,
+      "detail": "按夹具里 65 段正文（含 2 份原文）搜计划与记录这 11724 字节，命中 0 段"
+    },
+    {
+      "id": "what-this-layer-builds-is-what-the-index-layer-accepts",
+      "ok": true,
+      "detail": "重建出来的目标交给上一板的索引器：接受；索引出的 3 份材料与计划里的复制品逐条相同"
+    },
+    {
+      "id": "the-published-documents-are-the-cleaned-text-and-not-the-source",
+      "ok": true,
+      "detail": "1 份文书在安全化之后与原文不同（['a1b2c3d4-1111-4a11-8a11-111111111111']），而盘上的是安全文本那一份"
+    },
+    {
+      "id": "the-sweep-ran-every-check",
+      "ok": true,
+      "detail": "38 checks"
+    },
+    {
+      "id": "the-fixture-is-what-its-generator-produces",
+      "ok": true,
+      "detail": "release-allowlist fixtures: 7 case(s), 35 marker name(s), 6 accepted control(s), sha256 95e555f731263d46"
+    },
+    {
+      "id": "the-checked-in-contracts-are-what-their-generator-produces",
+      "ok": true,
+      "detail": "release-allowlist contracts: 3 document(s) verified under contracts\\publish"
+    },
+    {
+      "id": "the-pin-the-engine-and-the-renderer-print-one-vocabulary",
+      "ok": true,
+      "detail": "25 个契约键逐一比对：Python 引擎、TypeScript 契约与签入的 pin 三方一致（9 个停止码、5 个排除码、2 个守卫，而阶段只有 stop 与 exclusion）"
+    },
+    {
+      "id": "the-two-languages-fold-and-match-one-name-the-same-way",
+      "ok": true,
+      "detail": "41 个名字（词表 35 个标记各一个 + 6 个诚实对照）两语言给出同一份折叠、同一批命中标记、同一个扩展名与同一个判决码"
+    },
+    {
+      "id": "every-plan-and-record-the-engine-wrote-is-one-the-renderer-would-draw",
+      "ok": true,
+      "detail": "3 份计划与 3 份记录通过 TypeScript 侧的两份 schema（含 superRefine：路径唯一、字节序、排除项不重复、计数等于枚举、每项都能穿过布局、记录的目标条目数等于复制品数）"
+    },
+    {
+      "id": "the-sentence-three-exclusions-each-carry-a-code-of-their-own",
+      "ok": true,
+      "detail": "拒绝码按家族各命中一次：DIRECTORY_NOT_ALLOWED=1、ENTRY_NOT_A_FILE=1、EXTENSION_NOT_ALLOWED=2、MISPLACED_MATERIAL=2、NAME_IS_PRIVATE=40（其中 35 条是名字本身，5 条在别处）"
+    },
+    {
+      "id": "eight-mutations-were-declared-before-any-of-them-was-applied",
+      "ok": true,
+      "detail": "9 个变异，其中 8 个声明了失败集，锚点逐条唯一"
+    },
+    {
+      "id": "every-mutation-was-caught-by-the-check-that-named-it",
+      "ok": true,
+      "detail": "[\"a-path-is-compared-by-string-prefix-again:caught-as-declared\",\"the-extension-allowlist-is-not-asked-at-all:caught-as-declared\",\"a-private-name-is-a-substring-for-ascii-too:caught-as-declared\",\"a-junction-is-a-place-you-cannot-see:caught-as-declared\",\"a-target-that-is-not-empty-is-merged-into:caught-as-declared\",\"the-plan-is-trusted-rather-than-recomputed:caught-as-declared\",\"the-bytes-written-ar"
+    },
+    {
+      "id": "the-control-mutation-left-the-sweep-green",
+      "ok": true,
+      "detail": "只改一句文档字符串的变异没有让任何检查变红"
+    },
+    {
+      "id": "every-mutation-restored-its-file-byte-for-byte",
+      "ok": true,
+      "detail": "9 个变异改动了引擎并逐字节还原，0 个从未落笔"
+    },
+    {
+      "id": "every-mutation-declares-why-it-exists",
+      "ok": true,
+      "detail": "9 条意图记录在案"
+    },
+    {
+      "id": "the-copy-changed-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "写出去的字节与回读到的字节不同时 SENSITIVE_RELEASE_COPY_CHANGED 真的响过（按名字认出，而不是崩成 harness-crash）"
+    },
+    {
+      "id": "the-record-drift-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "记录与它自己回读出来的目录不一致时 SENSITIVE_RELEASE_RECORD_DRIFT 真的响过（按名字认出，而不是崩成 harness-crash）"
+    },
+    {
+      "id": "the-mutated-sweeps-raised-no-other-guard",
+      "ok": true,
+      "detail": "变异下观察到守卫码：SENSITIVE_RELEASE_COPY_CHANGED、SENSITIVE_RELEASE_RECORD_DRIFT"
+    },
+    {
+      "id": "the-sweep-is-green-once-the-engine-is-restored",
+      "ok": true,
+      "detail": "没有给下一个读者留下红的产物，也没有留下会误响的守卫"
+    },
+    {
+      "id": "the-limits-are-stated-rather-than-implied",
+      "ok": true,
+      "detail": "11 条已知限制记录在案"
+    },
+    {
+      "id": "the-artefact-carries-no-document-text",
+      "ok": true,
+      "detail": "夹具里 65 段正文没有一段出现在产物里：只带计数、指纹、拒绝码与路径名"
+    },
+    {
+      "id": "the-artefact-leaks-neither-a-path-nor-a-value",
+      "ok": true,
+      "detail": "相对路径、计数与指纹：盘符路径、本仓库目录名、构建目录与运行目录都搜不到"
+    },
+    {
+      "id": "every-check-explains-itself-in-one-line",
+      "ok": true,
+      "detail": "连同本条共 59 条检查逐条自述：一行、非空、不超过 400 字"
+    }
+  ],
+  "measurements": {
+    "engine": {
+      "cases": {
+        "composed": {
+          "caseId": "composed",
+          "copies": [
+            "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+            "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md"
+          ],
+          "counts": {
+            "assetCount": 1,
+            "byteCount": 96,
+            "copyCount": 3,
+            "documentCount": 2,
+            "refusedCount": 0
+          },
+          "planDigest": "1e56793a5709dd647a9216cdafc70d2862c2ce36291e3a07e93d7717b83664e0",
+          "planWrote": false,
+          "refused": {},
+          "targetAfterPlan": false
+        },
+        "flood": {
+          "caseId": "flood",
+          "codeDetail": "条目与排除合计已超过上限 512",
+          "stop": "SENSITIVE_RELEASE_TOO_MANY_ENTRIES"
+        },
+        "hardlink": {
+          "caseId": "hardlink",
+          "codeDetail": "`assets/b2c3d4e5-6666-4b66-8b66-666666666666.png` 的引用计数是 2",
+          "stop": "SENSITIVE_RELEASE_SOURCE_IS_A_HARDLINK"
+        },
+        "junction": {
+          "caseId": "junction",
+          "codeDetail": "`assets/照片归档` 落点在 `<runtime>/junction/src/assets`",
+          "stop": "SENSITIVE_RELEASE_SOURCE_IS_A_LINK"
+        },
+        "oversize": {
+          "caseId": "oversize",
+          "codeDetail": "`documents/a1b2c3d4-1111-4a11-8a11-111111111111.md` 有 1048577 字节，上限 1048576",
+          "stop": "SENSITIVE_RELEASE_ENTRY_TOO_LARGE"
+        },
+        "private": {
+          "caseId": "private",
+          "copies": [
+            "assets/template-附表.png",
+            "assets/示意图-drawing.png",
+            "documents/withdrawal-notice.md",
+            "documents/原件说明.md",
+            "documents/工资表.md",
+            "documents/说明.MD"
+          ],
+          "counts": {
+            "assetCount": 2,
+            "byteCount": 126,
+            "copyCount": 6,
+            "documentCount": 4,
+            "refusedCount": 35
+          },
+          "planDigest": "8c41bb468d130a73115eb60f40dc5bb99f59d2fda38580778e03959ebe96657b",
+          "planWrote": false,
+          "refused": {
+            "documents/.附表.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/backup-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/confidential-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/draft-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/internal-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/original-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/private-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/raw-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/scratch-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/secret-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/source-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/temp-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/todo-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/unredacted-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/~$附表.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议内部纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议原始纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议名单纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议底稿纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议当事人纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议报价纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议未脱敏纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议机密纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议私密纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议秘密纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议草稿纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议费用纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议身份纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/会议通讯录纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/附表.bak": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/附表.lnk": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/附表.lock": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/附表.orig": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/附表.swp": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/附表.tmp": "SENSITIVE_RELEASE_NAME_IS_PRIVATE"
+          },
+          "targetAfterPlan": false
+        },
+        "release": {
+          "caseId": "release",
+          "copies": [
+            "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+            "assets/template-附表.png",
+            "assets/示意图-drawing.png",
+            "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md",
+            "documents/withdrawal-notice.md",
+            "documents/原件说明.md",
+            "documents/说明.MD",
+            "documents/鉴定意见-附表.md"
+          ],
+          "counts": {
+            "assetCount": 3,
+            "byteCount": 240,
+            "copyCount": 9,
+            "documentCount": 6,
+            "refusedCount": 11
+          },
+          "planDigest": "17018335607ad98c8f9a80f9db6614e28bab52fb0e17e1b040b6f46d7848034d",
+          "planWrote": false,
+          "refused": {
+            ".DS_Store": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "assets/附表.md": "SENSITIVE_RELEASE_MISPLACED_MATERIAL",
+            "documents/INTERNAL-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/notes.md.bak": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/notes.txt": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+            "documents/内部纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "documents/子目录.md": "SENSITIVE_RELEASE_ENTRY_NOT_A_FILE",
+            "documents/材料": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+            "documents/ｐｒｉｖａｔｅ-附表.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+            "drafts": "SENSITIVE_RELEASE_DIRECTORY_NOT_ALLOWED",
+            "notes.md": "SENSITIVE_RELEASE_MISPLACED_MATERIAL"
+          },
+          "targetAfterPlan": false
+        }
+      },
+      "composed": {
+        "report": {
+          "byFamily": [
+            {
+              "count": 1,
+              "family": "egress",
+              "label": "外链",
+              "removedCharacterCount": 31
+            },
+            {
+              "count": 0,
+              "family": "hidden",
+              "label": "隐藏数据",
+              "removedCharacterCount": 0
+            },
+            {
+              "count": 0,
+              "family": "uri",
+              "label": "危险 URI",
+              "removedCharacterCount": 0
+            },
+            {
+              "count": 0,
+              "family": "resource",
+              "label": "目录外资源引用",
+              "removedCharacterCount": 0
+            }
+          ],
+          "byKind": [
+            {
+              "count": 1,
+              "family": "egress",
+              "kind": "external-link",
+              "removedCharacterCount": 31
+            },
+            {
+              "count": 0,
+              "family": "egress",
+              "kind": "external-image",
+              "removedCharacterCount": 0
+            },
+            {
+              "count": 0,
+              "family": "egress",
+              "kind": "bare-url",
+              "removedCharacterCount": 0
+            },
+            {
+              "count": 0,
+              "family": "hidden",
+              "kind": "html-comment",
+              "removedCharacterCount": 0
+            },
+            {
+              "count": 0,
+              "family": "hidden",
+              "kind": "invisible-character",
+              "removedCharacterCount": 0
+            },
+            {
+              "count": 0,
+              "family": "hidden",
+              "kind": "hidden-element",
+              "removedCharacterCount": 0
+            },
+            {
+              "count": 0,
+              "family": "uri",
+              "kind": "dangerous-uri",
+              "removedCharacterCount": 0
+            },
+            {
+              "count": 0,
+              "family": "resource",
+              "kind": "out-of-directory-reference",
+              "removedCharacterCount": 0
+            }
+          ],
+          "documents": [
+            {
+              "converged": true,
+              "documentId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+              "findings": [
+                {
+                  "codepoint": null,
+                  "disguises": null,
+                  "documentId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+                  "element": null,
+                  "end": 45,
+                  "family": "egress",
+                  "kind": "external-link",
+                  "length": 33,
+                  "removals": [
+                    {
+                      "end": 13,
+                      "start": 12
+                    },
+                    {
+                      "end": 45,
+                      "start": 15
+                    }
+                  ],
+                  "round": 1,
+                  "scheme": "https",
+                  "start": 12,
+                  "unterminated": null
+                }
+              ],
+              "path": "versions/7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+              "roundDetails": [
+                {
+                  "findingCount": 1,
+                  "inputDigest": "a4cc5cd623be98111e587e8158fe874b42900a22c728c9ddee04d86091e5cc2e",
+                  "inputLength": 48,
+                  "keptReferenceCount": 0,
+                  "outputDigest": "075d25e9438ea6afb0f164bbac1a3482c1d0d6924d363cf0ff273927b2b97e26",
+                  "outputLength": 17,
+                  "refusedReferenceCount": 1,
+                  "removedCharacterCount": 31,
+                  "round": 1
+                },
+                {
+                  "findingCount": 0,
+                  "inputDigest": "075d25e9438ea6afb0f164bbac1a3482c1d0d6924d363cf0ff273927b2b97e26",
+                  "inputLength": 17,
+                  "keptReferenceCount": 0,
+                  "outputDigest": "075d25e9438ea6afb0f164bbac1a3482c1d0d6924d363cf0ff273927b2b97e26",
+                  "outputLength": 17,
+                  "refusedReferenceCount": 0,
+                  "removedCharacterCount": 0,
+                  "round": 2
+                }
+              ],
+              "rounds": 2,
+              "safeDigest": "075d25e9438ea6afb0f164bbac1a3482c1d0d6924d363cf0ff273927b2b97e26",
+              "safeLength": 17,
+              "sourceDigest": "a4cc5cd623be98111e587e8158fe874b42900a22c728c9ddee04d86091e5cc2e",
+              "sourceLength": 48,
+              "stats": {
+                "converged": true,
+                "familyCount": 1,
+                "findingCount": 1,
+                "keptReferenceCount": 0,
+                "kindCount": 1,
+                "referenceCount": 1,
+                "refusedReferenceCount": 1,
+                "removedCharacterCount": 31,
+                "rounds": 2,
+                "safeCharacterCount": 17,
+                "sourceCharacterCount": 48
+              }
+            },
+            {
+              "converged": true,
+              "documentId": "a1b2c3d4-2222-4a22-8a22-222222222222",
+              "findings": [],
+              "path": "versions/7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47/documents/a1b2c3d4-2222-4a22-8a22-222222222222.md",
+              "roundDetails": [
+                {
+                  "findingCount": 0,
+                  "inputDigest": "88eea74a147e81a17826d366cc775f5b85c010c589193dfbd221bdad3eca1ac3",
+                  "inputLength": 7,
+                  "keptReferenceCount": 0,
+                  "outputDigest": "88eea74a147e81a17826d366cc775f5b85c010c589193dfbd221bdad3eca1ac3",
+                  "outputLength": 7,
+                  "refusedReferenceCount": 0,
+                  "removedCharacterCount": 0,
+                  "round": 1
+                }
+              ],
+              "rounds": 1,
+              "safeDigest": "88eea74a147e81a17826d366cc775f5b85c010c589193dfbd221bdad3eca1ac3",
+              "safeLength": 7,
+              "sourceDigest": "88eea74a147e81a17826d366cc775f5b85c010c589193dfbd221bdad3eca1ac3",
+              "sourceLength": 7,
+              "stats": {
+                "converged": true,
+                "familyCount": 0,
+                "findingCount": 0,
+                "keptReferenceCount": 0,
+                "kindCount": 0,
+                "referenceCount": 0,
+                "refusedReferenceCount": 0,
+                "removedCharacterCount": 0,
+                "rounds": 1,
+                "safeCharacterCount": 7,
+                "sourceCharacterCount": 7
+              }
+            }
+          ],
+          "findings": [
+            {
+              "codepoint": null,
+              "disguises": null,
+              "documentId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+              "element": null,
+              "end": 45,
+              "family": "egress",
+              "kind": "external-link",
+              "length": 33,
+              "removals": [
+                {
+                  "end": 13,
+                  "start": 12
+                },
+                {
+                  "end": 45,
+                  "start": 15
+                }
+              ],
+              "round": 1,
+              "scheme": "https",
+              "start": 12,
+              "unterminated": null
+            }
+          ],
+          "publishVersion": "safe-markdown-v1",
+          "releaseId": "7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47",
+          "reportDigest": "f9ccfc0deb20e2474021d7d950c1c3d745a646c9178e9a1d9147d4bd0c624687",
+          "schemaVersion": 1,
+          "stats": {
+            "converged": true,
+            "documentCount": 2,
+            "familyCount": 1,
+            "findingCount": 1,
+            "keptReferenceCount": 0,
+            "kindCount": 1,
+            "referenceCount": 1,
+            "refusedReferenceCount": 1,
+            "removedCharacterCount": 31,
+            "rounds": 2,
+            "safeCharacterCount": 24,
+            "sourceCharacterCount": 55
+          }
+        },
+        "safe": {
+          "a1b2c3d4-1111-4a11-8a11-111111111111": "第一份材料。参考资料见 附表 。\n",
+          "a1b2c3d4-2222-4a22-8a22-222222222222": "第二份材料。\n"
+        }
+      },
+      "guardsRaised": [],
+      "occupied": {
+        "code": "SENSITIVE_RELEASE_TARGET_NOT_EMPTY",
+        "decoySurvived": true
+      },
+      "plans": {
+        "composed": {
+          "allowlistVersion": "release-allowlist-v1",
+          "copies": [
+            {
+              "byteSize": 32,
+              "digest": "9656be35bd353ebedd79d7d24a14df408ef96b99fb4e4b4542e3bdd56de73134",
+              "kind": "asset",
+              "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png"
+            },
+            {
+              "byteSize": 45,
+              "digest": "075d25e9438ea6afb0f164bbac1a3482c1d0d6924d363cf0ff273927b2b97e26",
+              "kind": "document",
+              "path": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md"
+            },
+            {
+              "byteSize": 19,
+              "digest": "88eea74a147e81a17826d366cc775f5b85c010c589193dfbd221bdad3eca1ac3",
+              "kind": "document",
+              "path": "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md"
+            }
+          ],
+          "counts": {
+            "assetCount": 1,
+            "byteCount": 96,
+            "copyCount": 3,
+            "documentCount": 2,
+            "refusedCount": 0
+          },
+          "planDigest": "1e56793a5709dd647a9216cdafc70d2862c2ce36291e3a07e93d7717b83664e0",
+          "refused": [],
+          "schemaVersion": 1
+        },
+        "private": {
+          "allowlistVersion": "release-allowlist-v1",
+          "copies": [
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "asset",
+              "path": "assets/template-附表.png"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "asset",
+              "path": "assets/示意图-drawing.png"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "document",
+              "path": "documents/withdrawal-notice.md"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "document",
+              "path": "documents/原件说明.md"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "document",
+              "path": "documents/工资表.md"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "document",
+              "path": "documents/说明.MD"
+            }
+          ],
+          "counts": {
+            "assetCount": 2,
+            "byteCount": 126,
+            "copyCount": 6,
+            "documentCount": 4,
+            "refusedCount": 35
+          },
+          "planDigest": "8c41bb468d130a73115eb60f40dc5bb99f59d2fda38580778e03959ebe96657b",
+          "refused": [
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/.附表.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/backup-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/confidential-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/draft-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/internal-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/original-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/private-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/raw-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/scratch-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/secret-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/source-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/temp-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/todo-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/unredacted-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/~$附表.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议内部纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议原始纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议名单纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议底稿纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议当事人纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议报价纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议未脱敏纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议机密纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议私密纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议秘密纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议草稿纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议费用纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议身份纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议通讯录纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.bak"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.lnk"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.lock"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.orig"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.swp"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.tmp"
+            }
+          ],
+          "schemaVersion": 1
+        },
+        "release": {
+          "allowlistVersion": "release-allowlist-v1",
+          "copies": [
+            {
+              "byteSize": 32,
+              "digest": "9656be35bd353ebedd79d7d24a14df408ef96b99fb4e4b4542e3bdd56de73134",
+              "kind": "asset",
+              "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png"
+            },
+            {
+              "byteSize": 32,
+              "digest": "9656be35bd353ebedd79d7d24a14df408ef96b99fb4e4b4542e3bdd56de73134",
+              "kind": "asset",
+              "path": "assets/template-附表.png"
+            },
+            {
+              "byteSize": 32,
+              "digest": "9656be35bd353ebedd79d7d24a14df408ef96b99fb4e4b4542e3bdd56de73134",
+              "kind": "asset",
+              "path": "assets/示意图-drawing.png"
+            },
+            {
+              "byteSize": 24,
+              "digest": "9e71d3ee6574b1af055c2ae914e7a59f92944b81bef30840971d4f02baee8a6c",
+              "kind": "document",
+              "path": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md"
+            },
+            {
+              "byteSize": 24,
+              "digest": "479dc391c31b1eb04ddd65ff89fe492fb5f3f8fed588469cf96143276dac834a",
+              "kind": "document",
+              "path": "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md"
+            },
+            {
+              "byteSize": 21,
+              "digest": "24f72181ccccaac6b531a41eb10f4010f4462515362f2d9bb87f0d1345ce27e1",
+              "kind": "document",
+              "path": "documents/withdrawal-notice.md"
+            },
+            {
+              "byteSize": 24,
+              "digest": "db3431f359b03e18d406cda4939f0d3532014c1ec1c33a889e094fa8e619184d",
+              "kind": "document",
+              "path": "documents/原件说明.md"
+            },
+            {
+              "byteSize": 24,
+              "digest": "a40ecb161962a7316da1ce930bf8fb7684e4dc0b37fc1fe02801bd5f3983c529",
+              "kind": "document",
+              "path": "documents/说明.MD"
+            },
+            {
+              "byteSize": 27,
+              "digest": "c82e9547c31d1e95eeabc52e2ca7b9c908d5376fcf64299a9ff18a86b9aa79df",
+              "kind": "document",
+              "path": "documents/鉴定意见-附表.md"
+            }
+          ],
+          "counts": {
+            "assetCount": 3,
+            "byteCount": 240,
+            "copyCount": 9,
+            "documentCount": 6,
+            "refusedCount": 11
+          },
+          "planDigest": "17018335607ad98c8f9a80f9db6614e28bab52fb0e17e1b040b6f46d7848034d",
+          "refused": [
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": ".DS_Store"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_MISPLACED_MATERIAL",
+              "path": "assets/附表.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/INTERNAL-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/notes.md.bak"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+              "path": "documents/notes.txt"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/内部纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_ENTRY_NOT_A_FILE",
+              "path": "documents/子目录.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+              "path": "documents/材料"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/ｐｒｉｖａｔｅ-附表.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_DIRECTORY_NOT_ALLOWED",
+              "path": "drafts"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_MISPLACED_MATERIAL",
+              "path": "notes.md"
+            }
+          ],
+          "schemaVersion": 1
+        }
+      },
+      "records": {
+        "composed": {
+          "allowlistVersion": "release-allowlist-v1",
+          "copied": [
+            {
+              "byteSize": 32,
+              "digest": "9656be35bd353ebedd79d7d24a14df408ef96b99fb4e4b4542e3bdd56de73134",
+              "kind": "asset",
+              "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png"
+            },
+            {
+              "byteSize": 45,
+              "digest": "075d25e9438ea6afb0f164bbac1a3482c1d0d6924d363cf0ff273927b2b97e26",
+              "kind": "document",
+              "path": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md"
+            },
+            {
+              "byteSize": 19,
+              "digest": "88eea74a147e81a17826d366cc775f5b85c010c589193dfbd221bdad3eca1ac3",
+              "kind": "document",
+              "path": "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md"
+            }
+          ],
+          "counts": {
+            "assetCount": 1,
+            "byteCount": 96,
+            "copyCount": 3,
+            "documentCount": 2,
+            "refusedCount": 0
+          },
+          "planDigest": "1e56793a5709dd647a9216cdafc70d2862c2ce36291e3a07e93d7717b83664e0",
+          "refused": [],
+          "schemaVersion": 1,
+          "targetDigest": "f746be0c45ded7792751b2723ced68fc6ea36d79a5a70335cbb162deb0451f28",
+          "targetEntryCount": 3
+        },
+        "private": {
+          "allowlistVersion": "release-allowlist-v1",
+          "copied": [
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "asset",
+              "path": "assets/template-附表.png"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "asset",
+              "path": "assets/示意图-drawing.png"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "document",
+              "path": "documents/withdrawal-notice.md"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "document",
+              "path": "documents/原件说明.md"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "document",
+              "path": "documents/工资表.md"
+            },
+            {
+              "byteSize": 21,
+              "digest": "cb9e40973f9c52a1080e716022e8410875aa6b29a649a77d91c103aaaa2af7f7",
+              "kind": "document",
+              "path": "documents/说明.MD"
+            }
+          ],
+          "counts": {
+            "assetCount": 2,
+            "byteCount": 126,
+            "copyCount": 6,
+            "documentCount": 4,
+            "refusedCount": 35
+          },
+          "planDigest": "8c41bb468d130a73115eb60f40dc5bb99f59d2fda38580778e03959ebe96657b",
+          "refused": [
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/.附表.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/backup-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/confidential-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/draft-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/internal-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/original-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/private-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/raw-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/scratch-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/secret-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/source-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/temp-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/todo-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/unredacted-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/~$附表.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议内部纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议原始纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议名单纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议底稿纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议当事人纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议报价纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议未脱敏纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议机密纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议私密纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议秘密纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议草稿纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议费用纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议身份纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/会议通讯录纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.bak"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.lnk"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.lock"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.orig"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.swp"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/附表.tmp"
+            }
+          ],
+          "schemaVersion": 1,
+          "targetDigest": "6c10a684a85132801ffc67210162486b9f954a5a03e66603abc15c625b3baa67",
+          "targetEntryCount": 6
+        },
+        "release": {
+          "allowlistVersion": "release-allowlist-v1",
+          "copied": [
+            {
+              "byteSize": 32,
+              "digest": "9656be35bd353ebedd79d7d24a14df408ef96b99fb4e4b4542e3bdd56de73134",
+              "kind": "asset",
+              "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png"
+            },
+            {
+              "byteSize": 32,
+              "digest": "9656be35bd353ebedd79d7d24a14df408ef96b99fb4e4b4542e3bdd56de73134",
+              "kind": "asset",
+              "path": "assets/template-附表.png"
+            },
+            {
+              "byteSize": 32,
+              "digest": "9656be35bd353ebedd79d7d24a14df408ef96b99fb4e4b4542e3bdd56de73134",
+              "kind": "asset",
+              "path": "assets/示意图-drawing.png"
+            },
+            {
+              "byteSize": 24,
+              "digest": "9e71d3ee6574b1af055c2ae914e7a59f92944b81bef30840971d4f02baee8a6c",
+              "kind": "document",
+              "path": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md"
+            },
+            {
+              "byteSize": 24,
+              "digest": "479dc391c31b1eb04ddd65ff89fe492fb5f3f8fed588469cf96143276dac834a",
+              "kind": "document",
+              "path": "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md"
+            },
+            {
+              "byteSize": 21,
+              "digest": "24f72181ccccaac6b531a41eb10f4010f4462515362f2d9bb87f0d1345ce27e1",
+              "kind": "document",
+              "path": "documents/withdrawal-notice.md"
+            },
+            {
+              "byteSize": 24,
+              "digest": "db3431f359b03e18d406cda4939f0d3532014c1ec1c33a889e094fa8e619184d",
+              "kind": "document",
+              "path": "documents/原件说明.md"
+            },
+            {
+              "byteSize": 24,
+              "digest": "a40ecb161962a7316da1ce930bf8fb7684e4dc0b37fc1fe02801bd5f3983c529",
+              "kind": "document",
+              "path": "documents/说明.MD"
+            },
+            {
+              "byteSize": 27,
+              "digest": "c82e9547c31d1e95eeabc52e2ca7b9c908d5376fcf64299a9ff18a86b9aa79df",
+              "kind": "document",
+              "path": "documents/鉴定意见-附表.md"
+            }
+          ],
+          "counts": {
+            "assetCount": 3,
+            "byteCount": 240,
+            "copyCount": 9,
+            "documentCount": 6,
+            "refusedCount": 11
+          },
+          "planDigest": "17018335607ad98c8f9a80f9db6614e28bab52fb0e17e1b040b6f46d7848034d",
+          "refused": [
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": ".DS_Store"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_MISPLACED_MATERIAL",
+              "path": "assets/附表.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/INTERNAL-清单.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/notes.md.bak"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+              "path": "documents/notes.txt"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/内部纪要.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_ENTRY_NOT_A_FILE",
+              "path": "documents/子目录.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+              "path": "documents/材料"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+              "path": "documents/ｐｒｉｖａｔｅ-附表.md"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_DIRECTORY_NOT_ALLOWED",
+              "path": "drafts"
+            },
+            {
+              "code": "SENSITIVE_RELEASE_MISPLACED_MATERIAL",
+              "path": "notes.md"
+            }
+          ],
+          "schemaVersion": 1,
+          "targetDigest": "54b425153797b5bafe425f5374a0274edf18ce4a797576a88cbd58f27e5653e9",
+          "targetEntryCount": 9
+        }
+      },
+      "stops": {
+        "flood": "SENSITIVE_RELEASE_TOO_MANY_ENTRIES",
+        "hardlink": "SENSITIVE_RELEASE_SOURCE_IS_A_HARDLINK",
+        "junction": "SENSITIVE_RELEASE_SOURCE_IS_A_LINK",
+        "oversize": "SENSITIVE_RELEASE_ENTRY_TOO_LARGE"
+      },
+      "variants": {
+        "absent-source": "SENSITIVE_RELEASE_SOURCE_INVALID",
+        "target-inside-source": "SENSITIVE_RELEASE_TARGET_INVALID",
+        "target-is-the-source": "SENSITIVE_RELEASE_TARGET_INVALID"
+      },
+      "verdicts": {
+        "declared": 46,
+        "disagreements": [],
+        "engine": 46,
+        "mine": 46
+      }
+    },
+    "mutations": [
+      {
+        "id": "a-path-is-compared-by-string-prefix-again",
+        "intent": "目标落在源里面必须被认出：Windows 的 `realpath` 给回的是反斜杠，按 `/` 切分的路径只剩一个分量，\"在源里面\"就答成了否——而计划照样返回一份完整的复制清单，看起来完全正常。这条变异同时踩到单元测试，说明那条回归测试是载重的，不是装饰",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "the-source-and-the-target-are-checked-before-anything-else",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "the-source-and-the-target-are-checked-before-anything-else",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-extension-allowlist-is-not-asked-at-all",
+        "intent": "允许列表不问就等于没有允许列表：扩展名那一问撤掉之后，`documents/notes.txt` 与 `documents/材料` 仍然会被拒，但理由是\"位置不对\"而不是\"扩展名不在表里\"——**被拒的条目数没变，变的只有那个码**，而码正是调用方与读者据以分辨的两个字；这条同时说明五个排除码是一条一条被检查背着的，少一个就有人红",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "release-refuses-what-the-fixture-declares",
+          "the-five-exclusions-are-each-carried-by-their-own-entry",
+          "a-second-implementation-reaches-the-same-verdict-on-every-path",
+          "both-implementations-speak-the-same-five-words",
+          "a-plan-carries-exclusions-and-never-a-stop",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "release-refuses-what-the-fixture-declares",
+          "the-five-exclusions-are-each-carried-by-their-own-entry",
+          "a-second-implementation-reaches-the-same-verdict-on-every-path",
+          "both-implementations-speak-the-same-five-words",
+          "a-plan-carries-exclusions-and-never-a-stop",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "a-private-name-is-a-substring-for-ascii-too",
+        "intent": "ASCII 标记是整词，不是子串：改成子串判据，`withdrawal-notice.md`、`template-附表.png`、`示意图-drawing.png` 三个诚实名字立刻被冤拒——语料里这三个名字就是为这条规则准备的",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "release-copies-what-the-fixture-declares",
+          "release-refuses-what-the-fixture-declares",
+          "private-copies-what-the-fixture-declares",
+          "private-refuses-what-the-fixture-declares",
+          "the-five-exclusions-are-each-carried-by-their-own-entry",
+          "a-second-implementation-reaches-the-same-verdict-on-every-path",
+          "both-implementations-speak-the-same-five-words",
+          "the-engine-and-this-file-answer-one-name-the-same-way",
+          "the-word-rule-and-the-substring-rule-are-two-rules",
+          "a-plan-carries-exclusions-and-never-a-stop",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "release-copies-what-the-fixture-declares",
+          "release-refuses-what-the-fixture-declares",
+          "private-copies-what-the-fixture-declares",
+          "private-refuses-what-the-fixture-declares",
+          "the-five-exclusions-are-each-carried-by-their-own-entry",
+          "a-second-implementation-reaches-the-same-verdict-on-every-path",
+          "both-implementations-speak-the-same-five-words",
+          "the-engine-and-this-file-answer-one-name-the-same-way",
+          "the-word-rule-and-the-substring-rule-are-two-rules",
+          "a-plan-carries-exclusions-and-never-a-stop",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "a-junction-is-a-place-you-cannot-see",
+        "intent": "不问落点就等于不问\"这些字节在哪\"：目录联接不被 `os.path.islink` 报告，判据一旦撤掉，本来要停下的树会照常建出来，而目标里那份材料的来路没有任何人核对过",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "junction-stops-for-the-reason-it-declares",
+          "a-second-implementation-reaches-the-same-verdict-on-every-path",
+          "a-link-that-lands-elsewhere-stops-the-build",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "junction-stops-for-the-reason-it-declares",
+          "a-second-implementation-reaches-the-same-verdict-on-every-path",
+          "a-link-that-lands-elsewhere-stops-the-build",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "a-target-that-is-not-empty-is-merged-into",
+        "intent": "目标非空既不许合并也不许清空：合并会把本次运行里没有任何规则看过的条目留在发布区，被具名失败的是\"目标非空要被拒且原样不动\"",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "a-target-that-already-holds-something-is-refused-and-left-alone",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-target-that-already-holds-something-is-refused-and-left-alone",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-plan-is-trusted-rather-than-recomputed",
+        "intent": "构建对着的是重算出来的计划，不是调用方手里那份：换成信任调用方，一个位数之差就会被放行，而调用方确认过的清单没有任何人执行",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "the-plan-is-recomputed-rather-than-trusted",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "the-plan-is-recomputed-rather-than-trusted",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-bytes-written-are-not-the-bytes-read-back",
+        "intent": "写出去的字节必须回读核对：让判据永远为真，守卫码 COPY_CHANGED 立刻响起，被具名失败的是\"没有良构案件触发守卫\"，而实测到的守卫码就是它；同时\"声明应当建得成的案例都拿到了记录\"与交给索引器那一条也红——这正是守卫穿透到调用方的样子，而不是一次崩溃",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "no-well-formed-source-raises-a-guard",
+          "every-case-that-declares-no-stop-reaches-a-record",
+          "what-this-layer-builds-is-what-the-index-layer-accepts",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": "SENSITIVE_RELEASE_COPY_CHANGED",
+        "observedGuards": [
+          "SENSITIVE_RELEASE_COPY_CHANGED"
+        ],
+        "caughtBy": [
+          "no-well-formed-source-raises-a-guard",
+          "every-case-that-declares-no-stop-reaches-a-record",
+          "what-this-layer-builds-is-what-the-index-layer-accepts",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-record-and-the-directory-are-never-made-to-agree",
+        "intent": "记录与目录是两个方向的同一件事：让判据反过来，守卫码 RECORD_DRIFT 为它准备（被具名失败的是\"良构案件触发了守卫\"）",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "no-well-formed-source-raises-a-guard",
+          "every-case-that-declares-no-stop-reaches-a-record",
+          "what-this-layer-builds-is-what-the-index-layer-accepts",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": "SENSITIVE_RELEASE_RECORD_DRIFT",
+        "observedGuards": [
+          "SENSITIVE_RELEASE_RECORD_DRIFT"
+        ],
+        "caughtBy": [
+          "no-well-formed-source-raises-a-guard",
+          "every-case-that-declares-no-stop-reaches-a-record",
+          "what-this-layer-builds-is-what-the-index-layer-accepts",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+        "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+        "control": true,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [],
+        "unspent": [],
+        "verdict": "clean-control",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "id": "a-path-is-compared-by-string-prefix-again",
+      "intent": "目标落在源里面必须被认出：Windows 的 `realpath` 给回的是反斜杠，按 `/` 切分的路径只剩一个分量，\"在源里面\"就答成了否——而计划照样返回一份完整的复制清单，看起来完全正常。这条变异同时踩到单元测试，说明那条回归测试是载重的，不是装饰",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "the-source-and-the-target-are-checked-before-anything-else",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-source-and-the-target-are-checked-before-anything-else",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-extension-allowlist-is-not-asked-at-all",
+      "intent": "允许列表不问就等于没有允许列表：扩展名那一问撤掉之后，`documents/notes.txt` 与 `documents/材料` 仍然会被拒，但理由是\"位置不对\"而不是\"扩展名不在表里\"——**被拒的条目数没变，变的只有那个码**，而码正是调用方与读者据以分辨的两个字；这条同时说明五个排除码是一条一条被检查背着的，少一个就有人红",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "release-refuses-what-the-fixture-declares",
+        "the-five-exclusions-are-each-carried-by-their-own-entry",
+        "a-second-implementation-reaches-the-same-verdict-on-every-path",
+        "both-implementations-speak-the-same-five-words",
+        "a-plan-carries-exclusions-and-never-a-stop",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "release-refuses-what-the-fixture-declares",
+        "the-five-exclusions-are-each-carried-by-their-own-entry",
+        "a-second-implementation-reaches-the-same-verdict-on-every-path",
+        "both-implementations-speak-the-same-five-words",
+        "a-plan-carries-exclusions-and-never-a-stop",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "a-private-name-is-a-substring-for-ascii-too",
+      "intent": "ASCII 标记是整词，不是子串：改成子串判据，`withdrawal-notice.md`、`template-附表.png`、`示意图-drawing.png` 三个诚实名字立刻被冤拒——语料里这三个名字就是为这条规则准备的",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "release-copies-what-the-fixture-declares",
+        "release-refuses-what-the-fixture-declares",
+        "private-copies-what-the-fixture-declares",
+        "private-refuses-what-the-fixture-declares",
+        "the-five-exclusions-are-each-carried-by-their-own-entry",
+        "a-second-implementation-reaches-the-same-verdict-on-every-path",
+        "both-implementations-speak-the-same-five-words",
+        "the-engine-and-this-file-answer-one-name-the-same-way",
+        "the-word-rule-and-the-substring-rule-are-two-rules",
+        "a-plan-carries-exclusions-and-never-a-stop",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "release-copies-what-the-fixture-declares",
+        "release-refuses-what-the-fixture-declares",
+        "private-copies-what-the-fixture-declares",
+        "private-refuses-what-the-fixture-declares",
+        "the-five-exclusions-are-each-carried-by-their-own-entry",
+        "a-second-implementation-reaches-the-same-verdict-on-every-path",
+        "both-implementations-speak-the-same-five-words",
+        "the-engine-and-this-file-answer-one-name-the-same-way",
+        "the-word-rule-and-the-substring-rule-are-two-rules",
+        "a-plan-carries-exclusions-and-never-a-stop",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "a-junction-is-a-place-you-cannot-see",
+      "intent": "不问落点就等于不问\"这些字节在哪\"：目录联接不被 `os.path.islink` 报告，判据一旦撤掉，本来要停下的树会照常建出来，而目标里那份材料的来路没有任何人核对过",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "junction-stops-for-the-reason-it-declares",
+        "a-second-implementation-reaches-the-same-verdict-on-every-path",
+        "a-link-that-lands-elsewhere-stops-the-build",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "junction-stops-for-the-reason-it-declares",
+        "a-second-implementation-reaches-the-same-verdict-on-every-path",
+        "a-link-that-lands-elsewhere-stops-the-build",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "a-target-that-is-not-empty-is-merged-into",
+      "intent": "目标非空既不许合并也不许清空：合并会把本次运行里没有任何规则看过的条目留在发布区，被具名失败的是\"目标非空要被拒且原样不动\"",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "a-target-that-already-holds-something-is-refused-and-left-alone",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-target-that-already-holds-something-is-refused-and-left-alone",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-plan-is-trusted-rather-than-recomputed",
+      "intent": "构建对着的是重算出来的计划，不是调用方手里那份：换成信任调用方，一个位数之差就会被放行，而调用方确认过的清单没有任何人执行",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "the-plan-is-recomputed-rather-than-trusted",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-plan-is-recomputed-rather-than-trusted",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-bytes-written-are-not-the-bytes-read-back",
+      "intent": "写出去的字节必须回读核对：让判据永远为真，守卫码 COPY_CHANGED 立刻响起，被具名失败的是\"没有良构案件触发守卫\"，而实测到的守卫码就是它；同时\"声明应当建得成的案例都拿到了记录\"与交给索引器那一条也红——这正是守卫穿透到调用方的样子，而不是一次崩溃",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "no-well-formed-source-raises-a-guard",
+        "every-case-that-declares-no-stop-reaches-a-record",
+        "what-this-layer-builds-is-what-the-index-layer-accepts",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": "SENSITIVE_RELEASE_COPY_CHANGED",
+      "observedGuards": [
+        "SENSITIVE_RELEASE_COPY_CHANGED"
+      ],
+      "caughtBy": [
+        "no-well-formed-source-raises-a-guard",
+        "every-case-that-declares-no-stop-reaches-a-record",
+        "what-this-layer-builds-is-what-the-index-layer-accepts",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-record-and-the-directory-are-never-made-to-agree",
+      "intent": "记录与目录是两个方向的同一件事：让判据反过来，守卫码 RECORD_DRIFT 为它准备（被具名失败的是\"良构案件触发了守卫\"）",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "no-well-formed-source-raises-a-guard",
+        "every-case-that-declares-no-stop-reaches-a-record",
+        "what-this-layer-builds-is-what-the-index-layer-accepts",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": "SENSITIVE_RELEASE_RECORD_DRIFT",
+      "observedGuards": [
+        "SENSITIVE_RELEASE_RECORD_DRIFT"
+      ],
+      "caughtBy": [
+        "no-well-formed-source-raises-a-guard",
+        "every-case-that-declares-no-stop-reaches-a-record",
+        "what-this-layer-builds-is-what-the-index-layer-accepts",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+      "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+      "control": true,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [],
+      "unspent": [],
+      "verdict": "clean-control",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    }
+  ],
+  "contractSha256": "1b47f902b486fae72f2059d54750e1c0bb421e5c052944ed0c373f3e818a588a",
+  "sourceSha256": {
+    "python-core/desensitizer_core/publish/release_allowlist.py": "b470409a3af1d4b1f8226a81e523139962f37d3dd6f5447604793cc9c65ff173",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "python-core/tests/test_release_allowlist.py": "daf0077b920de60d06401537d30b1ce640e017f5cc7208a74f693d00b1a4536d",
+    "desktop/shared/release-allowlist-contract.ts": "49593e3d55fdb9e8975c953b29c7f47b4777537b8413b597f90c578c87b937ce",
+    "tools/review/release_allowlist_harness.py": "9747d7a039ea007eac3b3fccd21b5be3ff6ee21c9cc2ee32554bbd2b4420f541",
+    "tools/review/export-release-allowlist-contracts.mjs": "e35c655b8db5c1cc0b2e8ec20cd833b6efdfad488a021db39f40c8e94373c773",
+    "tools/review/make-release-allowlist-fixtures.mjs": "5c86c72a5b7c8121fdece0d9fa012b6e24b6c65d626bfb3a870f5602ad6ef31c",
+    "desktop/shared/agent-index-contract.ts": "9a4279c4e53e15df85c0aed13ba7556f9b5ea984557d4685c2eae4dcb92f383b",
+    "contracts/publish/release-allowlist-v1.json": "11c69f2df56314b3340214aa4bd2a5842fb27932d35e7ce7b674a6b8a99b040d",
+    "contracts/publish/release-plan-v1.json": "2eb828b2dc91363242bb0cf0dc277356ab4b7817ff03fc9eb2aa05a11dd61e6f",
+    "contracts/publish/release-record-v1.json": "4b2621823cbf449972701edf73699436153b3a0494d1d81b67fa8ee021dc64be",
+    "tests/product/fixtures/release-allowlist-materials.json": "95e555f731263d46c09335dc1cc37dd22c4d96b7def51afeff7f81d3589a95b4"
+  },
+  "knownLimitations": [
+    "本产物是 T07.3 的交付证据：发布允许列表版本 release-allowlist-v1。重建目录、两级拒收、名字与扩展名规则、两条上限、三条调用前校验（源、目标、计划摘要）全部由 Python 引擎算出；TypeScript 侧只做词汇、名字判决与形状校验，它不读盘。",
+    "本层尚未接入 IPC，也没有把发布目录交给任何人：`plan` 只读、`build` 是它唯一的写入，未知扩展名／链接／私密文件名三类拒收则落在这两者之间。原子版本发布与真实 Agent 读取验证属 P07 后续任务，本层不做版本目录、不做回滚、不做并发。",
+    "**本层不做符号链接**：本机沙箱不允许创建文件符号链接（`WinError 14007`），且 `os.symlink` 失败前会留下一个 0 字节普通文件。语料里的两个链接是硬链接与目录联接，**文件符号链接的行为没有被这份语料测到**——判据（落点与引用计数）覆盖它，但没有实测它。",
+    "目录联接不被 `os.path.islink` 报告（实测 False）而遍历照样进去，所以判据问的是**落点**；硬链接连落点也答\"就是自己\"，只能靠**引用计数**测出。两者都不是\"链接类型\"的问题，因此**别的平台上的挂载点与符号链接没有被测**。",
+    "折叠规则被印进 pin（`nameRule` 为 `nfkc-then-ascii-lowercase`）：NFKC 之后**只折 ASCII A-Z**，不用 `casefold`／`toLowerCase`——两者在 `ß`、`İ`、`Σ` 上分歧，而一条依赖 Unicode 表版本的规则不是一条规则而是两条。语料里放了全角与大写两种形状让它测得出真假，但**补充平面字符没有被这条规则测到**（按设计它们不被折叠）。",
+    "名字规则是两条：ASCII 标记按**整词**、中文标记按**子串**（中文没有词边界可测，词表相应收窄）。语料里三个诚实名字（`withdrawal-notice.md`、`示意图-drawing.png`、`template-附表.png`）与十四个中文标记各自为这两条规则存在，但**词表本身是人工维护的**：它拒的是\"像私密件\"的名字，不是\"是私密件\"的文件。",
+    "两条上限（条目数 512、单份 1 MiB）是**策略常量**而不是测量结果：它们来自\"一次发布不该是一个人等了很久才知道结果\"这个判断，换一个案子或换一批材料就可能要改，改的时候要同时改 pin 与夹具生成器里的断言。",
+    "本层只认两个目录与两种扩展名（`documents/*.md`、`assets/*.png`）。**这不是通用的文件发布器**：布局之外的目录整棵被拒、材料目录里的子目录被拒，而不被允许的条目**留在原地**——它们不会被删除，也不会被搬走。",
+    "两个守卫码（`COPY_CHANGED`、`RECORD_DRIFT`）不由输入触发，只能由本层自己的两半互相矛盾触发：它们由验收台的变异各证一次，而不是靠编造输入去够。扫描台按名字认出守卫并继续，所以守卫响起时被具名失败的是\"没有良构来源触发守卫\"，不是一次崩溃。",
+    "夹具是合成的七案（一次干净重建、词表电池、两条上限、硬链接、目录联接、跨板合成），不是真实卷宗：本层验证的是重建与拒收，不是识别质量。语料由 `make-release-allowlist-fixtures.mjs` 生成并被 `--check` 绑定。",
+    "变异探针结束时引擎被逐字节还原，但验收台本身不跑全量产品套件；全量归因在验证文档里单独报告。"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import test from 'node:test';
+import { FrameDecoder, SidecarConversation, encodeFrame } from '../../desktop/electron/ipc/sidecar-codec.ts';
+import { EventEmitter } from 'node:events';
+import { superviseConversation } from '../../desktop/electron/sidecar/supervisor.ts';
+import { HostFrameDecoder,hostFrame } from '../../desktop/electron/sidecar/host-transport.ts';
+
+const tick=()=>new Promise(resolve=>setImmediate(resolve));
+class ControlledHost extends EventEmitter {
+  sent=[];killed=false;
+  send(message){this.sent.push(message);this.emit('sent',message);}
+  close(){this.emit('close',0);}
+  terminate(){this.killed=true;this.emit('close',1);}
+}
+async function running({timeoutMs=5000,revoke=async()=>{}}={}) {
+  const host=new ControlledHost(),input={...request(),method:'core.status',params:{},timeoutMs},abort=new AbortController();
+  const result=superviseConversation(host,input,{onPrepared:async()=>{},onExited:revoke,workingDirectory:'C:\\private',signal:abort.signal});
+  // Attach rejection immediately, including tests which deliberately kill the host.
+  result.catch(()=>{});
+  const event=(event,extra={})=>host.emit('message',{protocolVersion:1,type:'host',event,jobId:input.jobId,...extra});
+  event('prepared',{sid:'S-1-15-2-1-2-3-4-5-6-7'});await tick();event('started',{pid:100});await tick();
+  const finish=async(exitCode=0,stderrBytes=0)=>{event('exited',{exitCode,stderrBytes,treeReaped:true});await tick();if(!host.killed){event('cleaned',{runtimeAclRemoved:true,profileDeleted:true});await tick();}};
+  return {host,input,abort,result,event,finish};
+}
+
+test('cancel has a bounded grace period, terminates the Job, then waits for cleanup',async()=>{
+  const s=await running();s.abort.abort();assert.equal(s.host.sent.at(-1).type,'cancel');
+  await new Promise(resolve=>{const timer=setTimeout(()=>assert.fail('No bounded termination'),2500);s.host.on('sent',m=>{if(m.type==='host.terminate'){clearTimeout(timer);resolve();}});});
+  await s.finish(1);await assert.rejects(s.result,{code:'CANCELLED'});assert.equal(s.host.killed,false);
+});
+test('timeout sends a protocol cancellation and reaps an unresponsive worker',async()=>{
+  const s=await running({timeoutMs:30});
+  await new Promise(resolve=>{const timer=setTimeout(()=>assert.fail('No timeout termination'),2500);s.host.on('sent',m=>{if(m.type==='host.terminate'){clearTimeout(timer);resolve();}});});
+  assert.equal(s.host.sent.find(m=>m.type==='cancel').reason,'TIMEOUT');await s.finish(1);await assert.rejects(s.result,{code:'TIMEOUT'});
+});
+test('cleanup failure overrides cancellation and keeps native recovery intent',async()=>{
+  const s=await running({revoke:async()=>{throw Error('secret filesystem detail');}});s.abort.abort();await s.finish(1);
+  await assert.rejects(s.result,{code:'ISOLATION_REQUIRED'});assert.equal(s.host.sent.some(m=>m.type==='host.cleanup'),false);assert.equal(s.host.killed,true);
+});
+test('host loss during cancellation is a cleanup failure, not successful cancellation',async()=>{
+  const s=await running();s.abort.abort();s.host.terminate();await assert.rejects(s.result,{code:'ISOLATION_REQUIRED'});
+});
+test('a burst exceeding the bounded pending-event queue terminates the Job',async()=>{
+  const s=await running();for(let sequence=1;sequence<=130;sequence++)s.host.emit('message',{
+    protocolVersion:1,type:'progress',requestId:s.input.requestId,jobId:s.input.jobId,caseId:s.input.caseId,sequence,stage:'checking',percent:0});
+  assert.equal(s.host.sent.at(-1).type,'host.terminate');await tick();await s.finish(1);await assert.rejects(s.result,{code:'PROTOCOL_ERROR'});
+});
+test('raw stderr and malformed identities never become user-visible diagnostics',async()=>{
+  const s=await running();s.host.emit('message',{protocolVersion:1,type:'result',requestId:s.input.requestId,jobId:s.input.jobId,caseId:s.input.caseId,sequence:1,result:{core:'ready'}});
+  await s.finish(0,20);await assert.rejects(s.result,error=>error.code==='PROTOCOL_ERROR'&&!error.message.includes('secret'));
+  const other=await running();other.event('exited',{jobId:randomUUID(),exitCode:0,stderrBytes:0,treeReaped:true});await tick();assert.equal(other.host.sent.at(-1).type,'host.terminate');other.host.terminate();await assert.rejects(other.result,{code:'ISOLATION_REQUIRED'});
+});
+test('host decoder rejects oversized, truncated, duplicate and secret-bearing frames',()=>{
+  const valid={protocolVersion:1,type:'host',event:'recovered',jobs:0};
+  const decoder=new HostFrameDecoder(),frame=hostFrame(valid);assert.deepEqual(decoder.push(frame.subarray(0,3)),[]);assert.deepEqual(decoder.push(frame.subarray(3)),[valid]);decoder.end();
+  for(const frame of [Buffer.from([0,16,0,1]),hostFrame({...valid,secret:'sentinel'}),hostFrame({protocolVersion:1,type:'host',event:'failed',code:'private path'})]) {
+    const bad=new HostFrameDecoder();assert.throws(()=>bad.push(frame),{message:'PROTOCOL_ERROR'});assert.throws(()=>bad.push(hostFrame(valid)));
+  }
+  const short=new HostFrameDecoder();short.push(Buffer.from([0,0]));assert.throws(()=>short.end());
+});
+
+test('supervisor waits for OS cleanup and maps arbitrary helper diagnostics to fixed errors', async () => {
+  const { superviseConversation }=await import('../../desktop/electron/sidecar/supervisor.ts');
+  const input={...request(),method:'core.status',params:{}};
+  class FakeHost extends EventEmitter { sent=[]; send(value){this.sent.push(value);} close(){this.emit('close',0);} terminate(){this.emit('close',1);} }
+  const host=new FakeHost();let revoked=false;
+  const promise=superviseConversation(host,input,{onPrepared:async()=>{},onExited:async()=>{revoked=true;},workingDirectory:'C:\\private',signal:new AbortController().signal});
+  host.emit('message',{protocolVersion:1,type:'host',event:'prepared',jobId:input.jobId,sid:'S-1-15-2-1-2-3-4-5-6-7'});
+  await new Promise(r=>setImmediate(r));
+  host.emit('message',{protocolVersion:1,type:'host',event:'started',jobId:input.jobId,pid:100});
+  host.emit('message',{protocolVersion:1,type:'result',requestId:input.requestId,jobId:input.jobId,caseId:input.caseId,sequence:1,result:{core:'ready'}});
+  host.emit('message',{protocolVersion:1,type:'host',event:'exited',jobId:input.jobId,exitCode:0,stderrBytes:0,treeReaped:true});
+  await new Promise(r=>setImmediate(r));assert.equal(revoked,true);assert.equal(host.sent.at(-1).type,'host.cleanup');
+  host.emit('message',{protocolVersion:1,type:'host',event:'cleaned',jobId:input.jobId,runtimeAclRemoved:true,profileDeleted:true});
+  host.close();assert.equal((await promise).result.core,'ready');
+});
+
+const request = () => ({protocolVersion:1,type:'request',requestId:randomUUID(),jobId:randomUUID(),caseId:randomUUID(),
+  method:'document.convert',params:{inputPath:'C:\\private\\input.txt',outputPath:'C:\\private\\document.md',inputIdentity:'01234567:0000000000000001',outputDirectoryIdentity:'01234567:0000000000000002',format:'txt',sourceSha256:'a'.repeat(64)},timeoutMs:5000});
+
+test('conversion protocol permits only bounded authorized descriptors and digest results', () => {
+  const input=request();const decoded=new FrameDecoder().push(encodeFrame(input));assert.deepEqual(decoded,[input]);
+  for(const params of [{...input.params,llm_client:'secret'},{...input.params,format:'zip'},{...input.params,inputPath:'https://outside/doc'},
+    {...input.params,inputIdentity:undefined},{...input.params,outputDirectoryIdentity:'private path'}])
+    assert.throws(()=>encodeFrame({...input,params}),{message:'PROTOCOL_ERROR'});
+  const result={protocolVersion:1,type:'result',requestId:input.requestId,jobId:input.jobId,caseId:input.caseId,sequence:1,
+    result:{output:'document.md',sha256:'b'.repeat(64),bytes:42,sourceSha256:input.params.sourceSha256}};
+  assert.deepEqual(new SidecarConversation(input).accept(result),result);
+  assert.throws(()=>new SidecarConversation(input).accept({...result,result:{core:'ready'}}),{message:'PROTOCOL_ERROR'});
+  assert.throws(()=>encodeFrame({...result,result:{...result.result,markdown:'private text'}}),{message:'PROTOCOL_ERROR'});
+});
+
+test('duplicate JSON keys are rejected instead of discarding hidden values', () => {
+  const input={...request(),method:'core.status',params:{}};
+  const text=JSON.stringify(input).replace('"params":{}','"params":{"secret":"sentinel"},"params":{}');
+  const body=Buffer.from(text);const header=Buffer.alloc(4);header.writeUInt32BE(body.length);
+  assert.throws(()=>new FrameDecoder().push(Buffer.concat([header,body])),{message:'PROTOCOL_ERROR'});
+});

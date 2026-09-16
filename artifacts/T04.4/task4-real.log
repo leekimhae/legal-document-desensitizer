@@ -1,0 +1,28 @@
+Managed delete refused, falling back: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":162,"threshold":50,"scope":"turn","targets":["C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.t04.4-route-oATe5q"],"targetCount":1}
+Native: recovered
+Native: recovered
+Native: recovered
+Native: recovered
+Native: recovered
+Native: recovered
+Starting textAuto
+Native: prepared
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress sampling
+Worker: progress writing
+Worker: result 
+Native: exited
+Commit rejected: Error BUSY []
+WorkspaceError: BUSY
+    at exclusively (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/recovery-io.ts:44:82)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async RouteRecordStore.commit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/route-record-store.ts:48:52)
+    at async RouteRecordStore.commit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-document-routing.mjs:72:13)
+    at async DocumentRoutingService.run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/document-routing-service.ts:93:47)
+    at async DocumentRoutingService.route (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/document-routing-service.ts:37:14)
+    at async run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-document-routing.mjs:175:16)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-document-routing.mjs:193:17 {
+  code: 'BUSY'
+}

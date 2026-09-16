@@ -1,0 +1,1367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "core.status"
+            },
+            "params": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "document.convert"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "inputPath": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 1024,
+                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                },
+                "outputPath": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 1024,
+                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                },
+                "inputIdentity": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                },
+                "outputDirectoryIdentity": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "docx",
+                    "txt",
+                    "html",
+                    "pdf"
+                  ]
+                },
+                "sourceSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "inputPath",
+                "outputPath",
+                "inputIdentity",
+                "outputDirectoryIdentity",
+                "format",
+                "sourceSha256"
+              ],
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "document.pdf-sample"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "inputPath": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 1024,
+                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                },
+                "outputPath": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 1024,
+                  "allOf": [
+                    {
+                      "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                    },
+                    {
+                      "pattern": "[\\\\/]pdf-sample\\.json$"
+                    }
+                  ]
+                },
+                "inputIdentity": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                },
+                "outputDirectoryIdentity": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                },
+                "format": {
+                  "type": "string",
+                  "const": "pdf"
+                },
+                "sourceSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "inputPath",
+                "outputPath",
+                "inputIdentity",
+                "outputDirectoryIdentity",
+                "format",
+                "sourceSha256"
+              ],
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "mineru.initialize"
+            },
+            "params": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 840000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "mineru.ocr"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "inputPath": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 1024,
+                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                },
+                "outputPath": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 1024,
+                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                },
+                "inputIdentity": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                },
+                "outputDirectoryIdentity": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                },
+                "format": {
+                  "type": "string",
+                  "const": "pdf"
+                },
+                "sourceSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "inputPath",
+                "outputPath",
+                "inputIdentity",
+                "outputDirectoryIdentity",
+                "format",
+                "sourceSha256"
+              ],
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 840000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "jobId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "caseId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "type": {
+          "type": "string",
+          "const": "cancel"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "CANCELLED",
+            "TIMEOUT"
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "jobId",
+        "caseId",
+        "type",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "jobId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "caseId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "type": {
+          "type": "string",
+          "const": "progress"
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "starting",
+            "checking",
+            "converting",
+            "sampling",
+            "loading-model",
+            "ready",
+            "rendering",
+            "recognizing",
+            "writing",
+            "complete"
+          ]
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "jobId",
+        "caseId",
+        "sequence",
+        "type",
+        "stage",
+        "percent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "jobId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "caseId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "type": {
+          "type": "string",
+          "const": "result"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "core": {
+                  "type": "string",
+                  "const": "ready"
+                }
+              },
+              "required": [
+                "core"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "output": {
+                  "type": "string",
+                  "enum": [
+                    "document.md",
+                    "mineru-request.json"
+                  ]
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 33554432
+                },
+                "sourceSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "output",
+                "sha256",
+                "bytes",
+                "sourceSha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "output": {
+                  "type": "string",
+                  "const": "pdf-sample.json"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1048576
+                },
+                "sourceSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "output",
+                "sha256",
+                "bytes",
+                "sourceSha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "engine": {
+                  "type": "string",
+                  "const": "mineru"
+                },
+                "state": {
+                  "type": "string",
+                  "const": "ready"
+                },
+                "device": {
+                  "type": "string",
+                  "const": "cpu"
+                },
+                "modelRevision": {
+                  "type": "string",
+                  "const": "bff20d4ae2bf202df9f45284b4d43681555a97ed"
+                },
+                "productionReady": {
+                  "type": "boolean",
+                  "const": false
+                }
+              },
+              "required": [
+                "engine",
+                "state",
+                "device",
+                "modelRevision",
+                "productionReady"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "engine": {
+                  "type": "string",
+                  "const": "mineru"
+                },
+                "state": {
+                  "type": "string",
+                  "const": "ocr-complete"
+                },
+                "output": {
+                  "type": "string",
+                  "const": "ocr.json"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1048576
+                },
+                "sourceSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "pageCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "quality": {
+                  "type": "object",
+                  "properties": {
+                    "policyVersion": {
+                      "type": "string",
+                      "const": "ocr-quality-v1"
+                    },
+                    "pageCount": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20
+                    },
+                    "totalChars": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 20000000
+                    },
+                    "totalBadChars": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 20000000
+                    },
+                    "blankRatePermille": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "garbledRatePermille": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "blankPages": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 20
+                      }
+                    },
+                    "lowConfidencePages": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 20
+                      }
+                    },
+                    "confidence": {
+                      "type": "object",
+                      "properties": {
+                        "available": {
+                          "type": "boolean"
+                        },
+                        "tokenCount": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 40000000000
+                        },
+                        "meanLogprobMilli": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -1000000,
+                              "maximum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "minLogprobMilli": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": -1000000,
+                              "maximum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "perplexityMilli": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1000,
+                              "maximum": 1000000000
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "scoredBlocks": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 40000
+                        },
+                        "totalBlocks": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 40000
+                        },
+                        "reason": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "LOGPROBS_UNAVAILABLE",
+                                "MODEL_GENERATE_UNAVAILABLE",
+                                "SCORED_OUTPUT_UNAVAILABLE",
+                                "SCORED_PATCH_FAILED"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "available",
+                        "tokenCount",
+                        "meanLogprobMilli",
+                        "minLogprobMilli",
+                        "perplexityMilli",
+                        "scoredBlocks",
+                        "totalBlocks",
+                        "reason"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "pages": {
+                      "minItems": 1,
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "page": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 20
+                          },
+                          "chars": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000
+                          },
+                          "badChars": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000000
+                          },
+                          "blank": {
+                            "type": "boolean"
+                          },
+                          "lowConfidence": {
+                            "type": "boolean"
+                          },
+                          "confidence": {
+                            "type": "object",
+                            "properties": {
+                              "available": {
+                                "type": "boolean"
+                              },
+                              "tokenCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 40000000000
+                              },
+                              "meanLogprobMilli": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": -1000000,
+                                    "maximum": 0
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "minLogprobMilli": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": -1000000,
+                                    "maximum": 0
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "perplexityMilli": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 1000,
+                                    "maximum": 1000000000
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "scoredBlocks": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 40000
+                              },
+                              "totalBlocks": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 40000
+                              },
+                              "reason": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "LOGPROBS_UNAVAILABLE",
+                                      "MODEL_GENERATE_UNAVAILABLE",
+                                      "SCORED_OUTPUT_UNAVAILABLE",
+                                      "SCORED_PATCH_FAILED"
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "available",
+                              "tokenCount",
+                              "meanLogprobMilli",
+                              "minLogprobMilli",
+                              "perplexityMilli",
+                              "scoredBlocks",
+                              "totalBlocks",
+                              "reason"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "page",
+                          "chars",
+                          "badChars",
+                          "blank",
+                          "lowConfidence",
+                          "confidence"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "policyVersion",
+                    "pageCount",
+                    "totalChars",
+                    "totalBadChars",
+                    "blankRatePermille",
+                    "garbledRatePermille",
+                    "blankPages",
+                    "lowConfidencePages",
+                    "confidence",
+                    "pages"
+                  ],
+                  "additionalProperties": false
+                },
+                "productionReady": {
+                  "type": "boolean",
+                  "const": false
+                }
+              },
+              "required": [
+                "engine",
+                "state",
+                "output",
+                "sha256",
+                "bytes",
+                "sourceSha256",
+                "pageCount",
+                "quality",
+                "productionReady"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "jobId",
+        "caseId",
+        "sequence",
+        "type",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "jobId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "caseId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "type": {
+          "type": "string",
+          "const": "error"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INVALID_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "请求格式不符合约定。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "UNSUPPORTED_VERSION"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "不支持此通信协议版本。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "UNKNOWN_METHOD"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "不支持此操作。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "此页面无权执行该操作。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INVALID_RESPONSE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "响应格式不符合约定。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INTERNAL_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "操作未能完成。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "CANCELLED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "操作已取消。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "TIMEOUT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "操作已超时。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "DUPLICATE_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "请求标识已使用。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "RESOURCE_LIMIT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "请求数量已达上限。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "TRANSPORT_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "通信连接不可用。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "PROTOCOL_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "通信协议校验失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "RUNTIME_INTEGRITY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "运行环境完整性校验失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MODEL_LOAD_FAILED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "模型加载失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "ISOLATION_REQUIRED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "缺少必要的进程隔离。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MEMORY_LIMIT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "运行内存不足。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "PDF_ENCRYPTED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "PDF 已加密，无法读取。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "INVALID_PDF"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "PDF 文件无效或已损坏。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "DOCUMENT_LIMIT_EXCEEDED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "文档超出处理限制。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MARKITDOWN_RUNTIME_INTEGRITY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "MarkItDown 运行环境完整性校验失败。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "jobId",
+        "caseId",
+        "sequence",
+        "type",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

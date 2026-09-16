@@ -1,0 +1,45 @@
+✔ text and scanned PDFs choose the sampled engine and expose metadata only (143.0198ms)
+✔ recoverable failures use the other engine once with a shared deadline (1.3935ms)
+✔ every non-recoverable or unknown error terminates without fallback (4.0391ms)
+✔ sample failure creates a zero-attempt final record and starts no engine (0.3166ms)
+✔ forced engines skip sampling; non-PDF never reaches MinerU (1.0265ms)
+✔ handoff records quality rejection and only automatic mode switches engine (0.6355ms)
+✔ busy rejection, close cancellation and pre-engine cancellation persist only safe records (0.8914ms)
+✔ a failed immutable commit blocks requests until successful recovery (0.7432ms)
+✔ strict route schemas reject impossible states, paths, unknown fields and duplicate engines (9.8238ms)
+✖ write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts (142.7092ms)
+✖ record reads reject cross material/source, missing child jobs and extra files (5.1796ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 500.7033
+
+✖ failing tests:
+
+test at tests\product\route-record-store.test.mjs:26:1
+✖ write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts (142.7092ms)
+  Error: PATH_IO
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:33:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_IO'
+  }
+
+test at tests\product\route-record-store.test.mjs:31:1
+✖ record reads reject cross material/source, missing child jobs and extra files (5.1796ms)
+  Error: PATH_IO
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:33:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_IO'
+  }

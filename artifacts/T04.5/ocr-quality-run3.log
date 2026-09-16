@@ -1,0 +1,25 @@
+Starting the real automatic route
+starting 0
+checking 10
+sampling 20
+writing 90
+starting 0
+checking 10
+loading-model 40
+rendering 50
+recognizing 60
+writing 90
+complete 100
+Confidence unavailable: LOGPROBS_UNAVAILABLE
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+3 !== 1
+
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-mineru-quality.mjs:136:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

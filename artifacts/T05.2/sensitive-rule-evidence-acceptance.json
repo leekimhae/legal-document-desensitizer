@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "task": "T05.2",
+  "generatedAt": "2026-09-15T13:04:22.559Z",
+  "ruleSetVersion": "sensitive-rules-v4",
+  "policyVersion": "sensitive-policy-v2",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "baseline": {
+    "precisionPermille": 875,
+    "source": "T05.1 交付时的实测值，见 docs/verification/T05.1-敏感信息引擎验收.md 与提交 b3135bf"
+  },
+  "measurements": {
+    "corpus": "sensitive-corpus-v3",
+    "corpusPath": "python-core/tests/fixtures/sensitive-corpus-v3.json",
+    "documents": 9,
+    "precisionPermille": 979,
+    "recallPermille": 1000,
+    "findingCount": 48,
+    "verifiedCount": 47,
+    "unverifiedCount": 1,
+    "shapeOnlyFalsePositiveCount": 0,
+    "integrityOnlyFalsePositiveCount": 1,
+    "handedOverCount": 2,
+    "eliminatedCount": 1,
+    "reclassifiedCount": 1,
+    "unresolvedCount": 0,
+    "probeCount": 12,
+    "probeMismatchCount": 0
+  },
+  "handedOver": [
+    {
+      "fingerprint": "37f96542b663971b",
+      "was": "id_card",
+      "now": "credit_code",
+      "nowVerified": true,
+      "outcome": "reclassified",
+      "reason": "18 位内部编号，形状与身份证不可分"
+    },
+    {
+      "fingerprint": "97f40b8ae3e4d311",
+      "was": "bank_card",
+      "now": null,
+      "nowVerified": null,
+      "outcome": "eliminated",
+      "reason": "17 位数字串落在银行卡长度范围内"
+    }
+  ],
+  "probes": [
+    {
+      "fingerprint": "004821bba2ee3071",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "6a9660a37a35e000",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "7bd28d41e7bb793e",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "510d6ae3b00af3f9",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "cac94938479d7b0a",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "21c42841f7378361",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "6e5203e69f453819",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "8d81b09adeb0b095",
+      "findings": 0,
+      "ok": true
+    },
+    {
+      "fingerprint": "1eb7593dbe303058",
+      "findings": 0,
+      "ok": true
+    },
+    {
+      "fingerprint": "80eb9045e2557a6e",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "149d16bb12619b86",
+      "findings": 1,
+      "ok": true
+    },
+    {
+      "fingerprint": "118624304cc57426",
+      "findings": 0,
+      "ok": true
+    }
+  ],
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/__init__.py": "8f3599a7789ac63d51d092907dd42aa4614382ed2f3374287c59c02926cb9165",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/context.py": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+    "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+    "python-core/desensitizer_core/sensitive/rules/__init__.py": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+    "python-core/desensitizer_core/sensitive/rules/_claim.py": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+    "python-core/desensitizer_core/sensitive/rules/_checks.py": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+    "python-core/desensitizer_core/sensitive/rules/_evidence.py": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+    "python-core/desensitizer_core/sensitive/rules/id_card.py": "6904f509920304eb16f30842c57aa29dfa06604255c54ec95a8fe4420e7fd48e",
+    "python-core/desensitizer_core/sensitive/rules/credit_code.py": "ccd8e560186e1c86206b11b072721e1b1bb21c6ad5fe12d823c3314aa23871ce",
+    "python-core/desensitizer_core/sensitive/rules/bank_card.py": "928b7a3b8104245a92d3764374a371cf481876ede0a089739ddf7815025930c6",
+    "python-core/desensitizer_core/sensitive/rules/plate.py": "c87acd3a2bf662b5ecf6c036134f57ff1699e657a52b9dd1f7a25334a8c479d8",
+    "python-core/desensitizer_core/sensitive/rules/phone.py": "c71b9b721bc31a24a25c5760a54e102b416db99831ecfae24d6fa988c3bb9683",
+    "python-core/desensitizer_core/sensitive/rules/email.py": "e3440178e38a3834cbd0bb8d5239132177b286ad948f9422c645bf9a5a9519be"
+  },
+  "corpusSha256": {
+    "python-core/tests/fixtures/sensitive-corpus-v1.json": "f369e9ac69ee5bb1f666e85ae7fcb615deca61bbf766c7009ddd24926419b07c",
+    "python-core/tests/fixtures/sensitive-corpus-v2.json": "9a0a729345639da52815b5372b4f4d0be505b2bb7af146b0a29db77b851ab323",
+    "python-core/tests/fixtures/sensitive-corpus-v3.json": "3ed85259735dfb25557714b402a519c06e4b9d75b3eee70c2268b33157882181"
+  },
+  "checks": [
+    {
+      "id": "unit-test_sensitive_checks",
+      "ok": true,
+      "detail": "test_sensitive_checks.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_context",
+      "ok": true,
+      "detail": "test_sensitive_context.py 通过"
+    },
+    {
+      "id": "rule-variant-table-three-way-agreement",
+      "ok": true,
+      "detail": "Python 变体表、TypeScript 变体表与 contracts/sensitive/rule-variants-v1.json 三方一致"
+    },
+    {
+      "id": "engine-reports-the-evidence-it-checked",
+      "ok": true,
+      "detail": "12 条校验位／日期／号段／上下文向量在引擎入口处表现符合标准"
+    },
+    {
+      "id": "probe-receipts-satisfy-the-offline-contract",
+      "ok": true,
+      "detail": "12/12 份探针回执通过离线契约校验"
+    },
+    {
+      "id": "t05.2-handed-over-false-positives-are-resolved",
+      "ok": true,
+      "detail": "T05.1 移交 2 条：消除 1 条、改判到别的类别 1 条、未处理 0 条"
+    },
+    {
+      "id": "every-surviving-false-positive-is-itemised-with-a-cause",
+      "ok": true,
+      "detail": "1 条残余误报均逐条写明成因与归属，且与移交结果一致"
+    },
+    {
+      "id": "precision-improves-on-the-t05.1-baseline",
+      "ok": true,
+      "detail": "精确率 979‰（T05.1 基线 875‰），形状级误报 0 条"
+    },
+    {
+      "id": "the-demotion-path-is-exercised",
+      "ok": true,
+      "detail": "已核实 47 条、降级 1 条"
+    },
+    {
+      "id": "surviving-false-positives-are-integrity-only",
+      "ok": true,
+      "detail": "残余 1 条全部来自校验位的偶然成立"
+    },
+    {
+      "id": "refusal-vocabulary-still-agrees",
+      "ok": true,
+      "detail": "策略与扫描的拒绝码在两个语言间同名同集合"
+    }
+  ],
+  "knownLimitations": [
+    "本产物是 T05.2 的交付证据：它回答的是「T05.1 移交的误报去了哪里、校验位／日期／上下文向量在引擎入口处是否按标准表现」。移交账目读 sensitive-corpus-v1，残余误报登记读 T05.2 交付时的 sensitive-corpus-v2，语料级数字（精确率／召回率／降级条数）则来自当前规则集下的 sensitive-corpus-v3——三份语料的哈希都在 corpusSha256 里，读者据此可判断每个数字的来源；引擎整体验收仍是 artifacts/T05.1/sensitive-engine-acceptance.json。",
+    "残余误报仍为 1 条：18 位内部编号的 MOD 31-2 校验位偶然成立（随机命中率约 1/31），规则层无法与统一社会信用代码区分。T05.1 移交的 17 位纯数字串已被 Luhn 门禁消除。",
+    "上下文否决只作用于同一形态组内的未验证候选；已验证号码不会被邻近词组否决。代价正是上一条残余误报无法用上下文消除——若允许词组否决已验证号码，一个词就足以抑制一条真实身份信息。",
+    "精确率与召回率只对合成语料成立；真实文书、空格／换行／OCR 混淆／繁简体／表格／图片文字与嵌套实体由 T05.6 覆盖。",
+    "本产物不测量六类实体的识别质量：姓名、企业、法院、案号、地址、账户已由 T05.3 实现并成为合法选择，其召回率、精确率与统一 Finding 模型由 artifacts/T05.3/ 单独测量。这里的语料级数字会随规则集升高，正是因为同一份验收台在更完整的规则集下重跑。",
+    "本轮未接入 IPC 与渲染进程，律师端的选择、发现清单与二次确认属 P06。"
+  ],
+  "status": "passed"
+}

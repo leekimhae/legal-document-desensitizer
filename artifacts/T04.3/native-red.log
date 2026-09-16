@@ -1,0 +1,31 @@
+✖ native OCR accepts fixed PDF parameters and rejects output and format substitution (106.3351ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 693.2174
+
+✖ failing tests:
+
+test at tests\product\mineru-native.test.mjs:76:1
+✖ native OCR accepts fixed PDF parameters and rejects output and format substitution (106.3351ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'HOST_PROTOCOL'
+  - 'OK'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/mineru-native.test.mjs:79:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'HOST_PROTOCOL',
+    expected: 'OK',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

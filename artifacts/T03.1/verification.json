@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "task": "T03.1",
+  "status": "passed",
+  "verifiedAt": "2026-09-08T14:07:17.052809+00:00",
+  "nodeTests": {
+    "passed": 231,
+    "failed": 0
+  },
+  "pythonTests": {
+    "adapter": 7,
+    "runtime": 10,
+    "lockBuilder": 2,
+    "offlineBundle": 1,
+    "baseSelfCheck": 2
+  },
+  "checks": {
+    "node-tests": {
+      "passed": true,
+      "log": "artifacts/T03.1/node-tests.log",
+      "sha256": "160111c1fda00a6ee011991fa8f943b4eb2b30b0190b4acfc9aa8213d485ae65"
+    },
+    "typecheck-node": {
+      "passed": true,
+      "log": "artifacts/T03.1/typecheck-node.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck-web": {
+      "passed": true,
+      "log": "artifacts/T03.1/typecheck-web.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "passed": true,
+      "log": "artifacts/T03.1/lint.log",
+      "sha256": "e81305c9f4705483ffe0a2447b23f421b87abb77f5646edf736685208f06be3d"
+    },
+    "ipc-schemas": {
+      "passed": true,
+      "log": "artifacts/T03.1/ipc-schemas.log",
+      "sha256": "f5d70303a79d0ac4c2a468c253c90ce5cc95a20c106b8a026104504e9a8355bb"
+    },
+    "agent-policy": {
+      "passed": true,
+      "log": "artifacts/T03.1/agent-policy.log",
+      "sha256": "6db7bc387719c5ca2cca17fae2687ecf9a3c081017933552ce7150f2b9bf3b4f"
+    },
+    "build": {
+      "passed": true,
+      "log": "artifacts/T03.1/build.log",
+      "sha256": "758b53162e6acdb781e7cfa3eabcf4e0f2c6c8126557574acb2c1482659c2347"
+    },
+    "python-self-check": {
+      "passed": true,
+      "log": "artifacts/T03.1/python-self-check.log",
+      "sha256": "cae7bbce9e12fd5d287a1e1b9e242ec97e7568485e45525dfecdd8e96477b916"
+    }
+  },
+  "sources": [
+    {
+      "file": "python-core/desensitizer_core/markitdown_adapter.py",
+      "sha256": "cf888f8f8419ba665c05ce978c16993823ec26bf8141202761063986e08808bd"
+    },
+    {
+      "file": "python-core/desensitizer_core/markitdown_runtime.py",
+      "sha256": "f8c3e9eff3671dbb94ce49f2d5ab6c7c0f444bb799fd7f7e7693cf22580893b2"
+    },
+    {
+      "file": "python-core/requirements-markitdown.lock",
+      "sha256": "68528f6d6e0f12c2411cb38791f524c2f3412dffa55d25c70a13ff51582fd8e6"
+    },
+    {
+      "file": "python-core/tests/test_markitdown_adapter.py",
+      "sha256": "eb7b186ee64df4e238d95574ed2e05448c3830de4879858f78883dc33f9decbc"
+    },
+    {
+      "file": "python-core/tests/test_markitdown_bundle.py",
+      "sha256": "3223abe8d4c98cdfca90444837f02386ce4850dae0411b6f217c2671c95b3ca8"
+    },
+    {
+      "file": "python-core/tests/test_markitdown_lock.py",
+      "sha256": "049e118315ea39f039f4e910dde3131d5ef030ee5cc9a575393ae3062a6054fa"
+    },
+    {
+      "file": "python-core/tests/test_markitdown_runtime.py",
+      "sha256": "e8aff4e9e2ab4313009b51dac98ac0b748f229086fcf489ab65990895aeb1096"
+    },
+    {
+      "file": "references/markitdown/NOTICE.md",
+      "sha256": "250246bee58b463c3fbd5a7df81e0c8ba628e1e2dbf07a1d0646f26ad6af56d2"
+    },
+    {
+      "file": "references/markitdown/offline-bundle.json",
+      "sha256": "639a4767b74c384114b1b43bcb2c637245113bb67dacff72dc74b5cde9e856d5"
+    },
+    {
+      "file": "references/markitdown/README.md",
+      "sha256": "d35b3b9240536e66a593430210222174a4cda851361e1ca0f7ec7abd08791424"
+    },
+    {
+      "file": "references/markitdown/runtime-lock.json",
+      "sha256": "b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a"
+    },
+    {
+      "file": "references/markitdown/sbom.cdx.json",
+      "sha256": "ccf271c9642eaa21752b8932c6cbe784eb7304d350f50960e7fd4594320ada2c"
+    },
+    {
+      "file": "references/markitdown/supplemental-licenses.json",
+      "sha256": "88e40539c57114aa7af02d8209b26c1971587b013f369cee2988974ed2d906e4"
+    },
+    {
+      "file": "references/markitdown/vulnerability-review.json",
+      "sha256": "6b0a6823e071734ca39284d15c38b7f63e4596abdb0ceb97713a2337fb88e37d"
+    },
+    {
+      "file": "tests/product/markitdown-adapter.test.mjs",
+      "sha256": "1f73cdb0fb090f0c7a24eb20152e61cbb74e540c3141d0aa2b9c9b8b356650c7"
+    },
+    {
+      "file": "tools/markitdown/bundle.py",
+      "sha256": "9dab483ecc2e42a266a82b631f0fdc6884e508b9c3835aba31344d4305612259"
+    },
+    {
+      "file": "tools/markitdown/lock.py",
+      "sha256": "d32c29b891d867b81c5ddeb22f8a6b903695e18648c74cf24b64df43d02c8a49"
+    },
+    {
+      "file": "tools/markitdown/prepare.py",
+      "sha256": "b334725c5fa53a99e0769952782a5e51857b08020c9e63adcf26f4e823f50037"
+    }
+  ],
+  "baseRuntime": {
+    "version": "3.12.10",
+    "files": 35,
+    "unchanged": true
+  },
+  "offlineBundle": "dea0d453c631a03f67da9189e694fe287da4c63db548ac2faf3e77144c2ee0e7",
+  "review": {
+    "closedFindings": [
+      "Reject malicious wheel license paths and package identities before any writes"
+    ],
+    "remainingBlockers": 0
+  },
+  "scope": "Fixed local adapter and offline closure; no UI/Main process hookup, AppContainer business parsing, cancellation, full format quality, installer or end-to-end release claimed."
+}

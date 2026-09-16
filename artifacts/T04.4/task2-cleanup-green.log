@@ -1,0 +1,31 @@
+✔ text and scanned PDFs choose the sampled engine and expose metadata only (142.5921ms)
+✔ recoverable failures use the other engine once with a shared deadline (1.5633ms)
+✔ every non-recoverable or unknown error terminates without fallback (5.9345ms)
+✔ sample failure creates a zero-attempt final record and starts no engine (0.4453ms)
+✔ forced engines skip sampling; non-PDF never reaches MinerU (1.1938ms)
+✔ handoff records quality rejection and only automatic mode switches engine (0.793ms)
+✔ busy rejection, close cancellation and pre-engine cancellation persist only safe records (0.8567ms)
+✔ a failed immutable commit blocks requests until successful recovery (0.5078ms)
+✔ a spent deadline or late cancellation cannot start a fallback or publish success (0.9104ms)
+✔ failed attempts preserve only validated real child identities (0.9551ms)
+✔ child normalization never turns path or imported-source failures into recoverable transport errors (0.3657ms)
+✔ both child services classify final lease cleanup failure as isolation failure and remain blocked (1.8266ms)
+✔ isolation failure takes precedence over cancellation and blocks the coordinator until recovery (0.5441ms)
+✔ cancel has a bounded grace period, terminates the Job, then waits for cleanup (1023.2336ms)
+✔ timeout sends a protocol cancellation and reaps an unresponsive worker (1056.0274ms)
+✔ cleanup failure overrides cancellation and keeps native recovery intent (0.9917ms)
+✔ host loss during cancellation is a cleanup failure, not successful cancellation (0.433ms)
+✔ a burst exceeding the bounded pending-event queue terminates the Job (4.1367ms)
+✔ raw stderr and malformed identities never become user-visible diagnostics (1.3122ms)
+✔ host decoder rejects oversized, truncated, duplicate and secret-bearing frames (1.4528ms)
+✔ supervisor waits for OS cleanup and maps arbitrary helper diagnostics to fixed errors (0.7671ms)
+✔ conversion protocol permits only bounded authorized descriptors and digest results (2.7413ms)
+✔ duplicate JSON keys are rejected instead of discarding hidden values (0.2031ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2312.6111

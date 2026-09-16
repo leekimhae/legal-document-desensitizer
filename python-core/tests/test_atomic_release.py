@@ -1,0 +1,698 @@
+"""The atomic release publisher, one property at a time.
+
+Run from `python-core`:
+
+    python -m unittest discover -s tests -p test_atomic_release.py
+
+Every test here is written against a real filesystem, because the questions this
+board answers are all questions about one: whether two paths are the same device,
+whether a rename onto an existing name replaces it, whether a junction reports a
+volume other than the one it was created on.  The three claims the task's
+sentence makes - staging outside the root on the same volume, one rename making
+an immutable version, one file-replace moving the pointer - are each paired with
+the shape that would break them, so that "it passed" means "the counterexample
+was tried".
+"""
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from desensitizer_core.publish import agent_index as ai  # noqa: E402
+from desensitizer_core.publish import atomic_release as ar  # noqa: E402
+from desensitizer_core.publish import release_allowlist as ra  # noqa: E402
+
+PNG = bytes.fromhex('89504e470d0a1a0a') + b'\x00' * 24
+DOCUMENT_ID = 'a1b2c3d4-1111-4a11-8a11-111111111111'
+SAFE_DOCUMENT = '# 材料一\n\n这段文字里没有指向别处的引用。\n'
+
+
+def make_root(base, name='02_Agent脱敏材料'):
+    root = os.path.join(base, name)
+    os.makedirs(root)
+    return root
+
+
+def fill_candidate(staging, documents=(('d1', SAFE_DOCUMENT),), assets=(('a1', PNG),)):
+    os.makedirs(os.path.join(staging, 'documents'), exist_ok=True)
+    os.makedirs(os.path.join(staging, 'assets'), exist_ok=True)
+    for name, text in documents:
+        with open(os.path.join(staging, 'documents', name + '.md'), 'wb') as handle:
+            handle.write(text.encode('utf-8'))
+    for name, data in assets:
+        with open(os.path.join(staging, 'assets', name + '.png'), 'wb') as handle:
+            handle.write(data)
+    with open(os.path.join(staging, 'AGENT.md'), 'wb') as handle:
+        handle.write('# 说明\n'.encode('utf-8'))
+    with open(os.path.join(staging, 'index.json'), 'wb') as handle:
+        handle.write(b'{}\n')
+
+
+def write_bytes(path, data):
+    with open(path, 'wb') as handle:
+        handle.write(data)
+
+
+def snapshot(directory):
+    """Every byte under a directory, keyed by relative path."""
+    found = {}
+    for current, directories, names in os.walk(directory):
+        directories.sort()
+        for name in sorted(names):
+            full = os.path.join(current, name)
+            with open(full, 'rb') as handle:
+                found[os.path.relpath(full, directory).replace('\\', '/')] = handle.read()
+    return found
+
+
+def junction(link, target):
+    """A Windows directory junction, or a skipped test on a machine without one."""
+    if os.name != 'nt':
+        raise unittest.SkipTest('junctions are a Windows shape')
+    import subprocess
+    done = subprocess.run('mklink /J "%s" "%s"' % (link, target), shell=True,
+                          capture_output=True)
+    if done.returncode != 0:
+        raise unittest.SkipTest('mklink refused: %s'
+                                % (done.stdout or done.stderr).decode('gbk', 'replace')[:80])
+
+
+def another_volume():
+    """A second writable volume, or a skipped test on a one-volume machine."""
+    for letter in 'DEFGH':
+        candidate = letter + ':\\'
+        try:
+            if os.path.isdir(candidate) and os.access(candidate, os.W_OK):
+                if os.stat(candidate).st_dev != os.stat('C:\\').st_dev:
+                    return candidate
+        except OSError:
+            continue
+    raise unittest.SkipTest('no second writable volume')
+
+
+class AtomicReleaseTest(unittest.TestCase):
+    def setUp(self):
+        self.base = tempfile.mkdtemp(prefix='t074-')
+        self.addCleanup(shutil.rmtree, self.base, ignore_errors=True)
+        self.root = make_root(self.base)
+
+    # -- the shape of the release area -------------------------------------
+    def test_a_root_that_is_not_a_directory_is_refused(self):
+        target = os.path.join(self.base, 'nothing-here')
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.publish(target, 'v1', fill_candidate)
+        self.assertEqual(caught.exception.code, ar.CODE_ROOT_INVALID)
+
+    def test_a_root_whose_landing_is_elsewhere_is_refused(self):
+        elsewhere = os.path.join(self.base, 'elsewhere')
+        os.makedirs(elsewhere)
+        link = os.path.join(self.base, 'linked-root')
+        junction(link, elsewhere)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.publish(link, 'v1', fill_candidate)
+        self.assertEqual(caught.exception.code, ar.CODE_ROOT_INVALID)
+
+    def test_a_version_directory_that_lands_elsewhere_is_refused(self):
+        # Same volume, so the single-rename question is not what is being asked:
+        # this is the boundary question, and a version renamed through a junction
+        # would land outside the root the Agent was granted.
+        elsewhere = os.path.join(self.base, 'versions-elsewhere')
+        os.makedirs(elsewhere)
+        junction(os.path.join(self.root, 'versions'), elsewhere)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.publish(self.root, 'v1', fill_candidate)
+        self.assertEqual(caught.exception.code, ar.CODE_ROOT_INVALID)
+
+    def test_staging_on_another_volume_is_refused_before_anything_is_written(self):
+        # The one configuration where the rename would not be one operation: the
+        # version directory is reached through a junction onto a second volume,
+        # while the candidate is built beside the root.  Measured on the devices,
+        # because that is the only thing that decides it.
+        target = os.path.join(another_volume(), 'CaseRedactor-t074-versions')
+        shutil.rmtree(target, ignore_errors=True)
+        os.makedirs(target)
+        self.addCleanup(shutil.rmtree, target, ignore_errors=True)
+        junction(os.path.join(self.root, 'versions'), target)
+        before = snapshot(self.root)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.publish(self.root, 'v1', fill_candidate)
+        self.assertEqual(caught.exception.code, ar.CODE_STAGING_INVALID)
+        self.assertEqual(snapshot(self.root), before,
+                         'a refusal about volumes must not have written anything')
+        self.assertEqual([name for name in os.listdir(self.base)
+                          if name.startswith(ar.STAGING_PREFIX)], [])
+
+    def test_the_candidate_is_a_sibling_of_the_root_and_the_volume_agrees(self):
+        started = ar.begin(self.root, 'v1')
+        self.addCleanup(shutil.rmtree, started['stagingPath'], ignore_errors=True)
+        self.assertEqual(os.path.dirname(started['stagingPath']), self.base)
+        self.assertFalse(ar.is_inside(self.root, started['stagingPath']))
+        self.assertTrue(ar.is_inside(self.base, started['stagingPath']))
+        self.assertEqual(ar._volume(started['stagingPath']), ar._volume(self.root))
+
+    def test_a_sibling_whose_name_starts_the_same_way_is_not_inside_the_root(self):
+        sibling = self.root + '-extra'
+        os.makedirs(sibling)
+        self.assertFalse(ar.is_inside(self.root, sibling))
+        self.assertTrue(ar.is_inside(self.base, sibling))
+
+    # -- the version number ------------------------------------------------
+    def test_a_release_id_that_is_a_path_is_refused(self):
+        for release_id in ('../escape', 'a/b', 'a\\b', '..', '.hidden', '', 'a:b',
+                           'con', 'COM1', 'x' * 65, 'nul.txt'):
+            with self.subTest(release_id=release_id):
+                with self.assertRaises(ar.AtomicReleaseError) as caught:
+                    ar.publish(self.root, release_id, fill_candidate)
+                self.assertEqual(caught.exception.code, ar.CODE_RELEASE_ID_INVALID)
+
+    def test_a_release_id_is_refused_before_a_candidate_is_built(self):
+        calls = []
+        def fill(staging):
+            calls.append(staging)
+            fill_candidate(staging)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.publish(self.root, 'bad/name', fill)
+        self.assertEqual(caught.exception.code, ar.CODE_RELEASE_ID_INVALID)
+        self.assertEqual(calls, [], 'the check happens before anything is built')
+
+    # -- one candidate in, one version out ---------------------------------
+    def test_the_manifest_describes_the_tree_and_the_reader_can_recompute_it(self):
+        prepared = None
+        def fill(staging):
+            nonlocal prepared
+            fill_candidate(staging, documents=(('d1', SAFE_DOCUMENT), ('d2', '# 二\n')))
+            prepared = staging
+        result = ar.publish(self.root, 'v1', fill, provenance={'indexDigest': 'a' * 64})
+        manifest_file = os.path.join(self.root, ar.version_path('v1'), ar.MANIFEST_NAME)
+        with open(manifest_file, 'rb') as handle:
+            manifest = json.loads(handle.read().decode('utf-8'))
+        self.assertEqual(set(manifest), set(ar.MANIFEST_KEYS))
+        self.assertEqual(manifest['counts']['entryCount'], result['entryCount'])
+        entries, problems = ar._scan_candidate(os.path.dirname(manifest_file))
+        self.assertEqual(problems, [])
+        self.assertEqual(ar.content_digest(entries), manifest['contentDigest'])
+        self.assertEqual(manifest['provenance']['indexDigest'], 'a' * 64)
+        self.assertNotIn(ar.MANIFEST_NAME,
+                         [entry['path'] for entry in manifest['entries']],
+                         'a summary cannot be part of what it summarises')
+
+    def test_a_candidate_without_its_boundary_documents_is_refused(self):
+        for missing in (('AGENT.md',), ('index.json',), ('AGENT.md', 'index.json')):
+            with self.subTest(missing=missing):
+                staging = os.path.join(self.base, 'candidate')
+                shutil.rmtree(staging, ignore_errors=True)
+                os.makedirs(os.path.join(staging, 'documents'))
+                with open(os.path.join(staging, 'documents', 'd1.md'), 'wb') as handle:
+                    handle.write(('# 一\n').encode('utf-8'))
+                with open(os.path.join(staging, 'AGENT.md'), 'wb') as handle:
+                    handle.write(('# 说明\n').encode('utf-8'))
+                with open(os.path.join(staging, 'index.json'), 'wb') as handle:
+                    handle.write(b'{}\n')
+                for name in missing:
+                    os.remove(os.path.join(staging, name))
+                with self.assertRaises(ar.AtomicReleaseError) as caught:
+                    ar.prepare(staging, 'v1')
+                self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+                self.assertIn('`%s`' % missing[0], caught.exception.detail)
+
+    def test_every_way_a_candidate_is_not_a_version_has_its_own_reason(self):
+        cases = {
+            'file-outside-layout': lambda s: write_bytes(os.path.join(s, 'notes.txt'), b'x'),
+            'directory-outside-layout': lambda s: os.makedirs(os.path.join(s, 'tables')),
+            'extension-not-allowed': lambda s: write_bytes(
+                os.path.join(s, 'documents', 'a.txt'), b'x'),
+            'directory-in-material': lambda s: os.makedirs(os.path.join(s, 'documents', 'inner')),
+        }
+        for reason, break_it in cases.items():
+            with self.subTest(reason=reason):
+                staging = os.path.join(self.base, 'candidate')
+                shutil.rmtree(staging, ignore_errors=True)
+                fill_candidate(staging)
+                break_it(staging)
+                with self.assertRaises(ar.AtomicReleaseError) as caught:
+                    ar.prepare(staging, 'v1')
+                self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+                self.assertIn(reason, caught.exception.detail)
+
+    def test_a_candidate_is_refused_when_the_material_owns_a_second_name(self):
+        staging = os.path.join(self.base, 'candidate')
+        fill_candidate(staging)
+        os.link(os.path.join(staging, 'documents', 'd1.md'),
+                os.path.join(staging, 'assets', 'twin.png'))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.prepare(staging, 'v1')
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+        self.assertIn('has-another-name', caught.exception.detail)
+
+    def test_a_candidate_is_refused_when_a_file_is_a_link_somewhere_else(self):
+        staging = os.path.join(self.base, 'candidate')
+        fill_candidate(staging)
+        outside = os.path.join(self.base, 'outside')
+        os.makedirs(outside)
+        junction(os.path.join(staging, 'documents', 'redirect'), outside)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.prepare(staging, 'v1')
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+        self.assertIn('directory-in-material', caught.exception.detail)
+
+    def test_the_name_rule_is_the_one_the_layer_below_states(self):
+        # The same release is read by both boards: a version T07.3 built with a
+        # full-width or capitalised name in it must not be refused here.
+        self.assertEqual(ar.NAME_RULE, ra.contract()['nameRule'])
+        self.assertEqual(ar._extension_of('Ａ.ＭＤ'), ra.extension_of('Ａ.ＭＤ'))
+        self.assertEqual(ar._placement('Documents')[0], 'documents')
+        self.assertEqual(ar._extension_of('附表.md.bak'), ra.extension_of('附表.md.bak'))
+
+    def test_the_two_bounds_are_the_ones_the_layers_below_use(self):
+        # Parity rather than coincidence: a release that passed the layer below
+        # cannot fail a bound here, because a bound that differed would refuse
+        # material that had already been allowed.
+        self.assertEqual(ar.MAX_ENTRIES, ra.MAX_ENTRIES)
+        self.assertEqual(ar.MAX_FILE_BYTES, ra.MAX_FILE_BYTES)
+        self.assertEqual(ar.MAX_ENTRIES, ai.MAX_ENTRIES)
+        self.assertEqual(ar.MAX_FILE_BYTES, ai.MAX_FILE_BYTES)
+
+    def test_a_candidate_over_the_byte_bound_is_refused_under_its_own_code(self):
+        staging = os.path.join(self.base, 'candidate')
+        fill_candidate(staging)
+        with open(os.path.join(staging, 'assets', 'big.png'), 'wb') as handle:
+            handle.write(b'\x00' * (ar.MAX_FILE_BYTES + 1))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.prepare(staging, 'v1')
+        self.assertEqual(caught.exception.code, ar.CODE_ENTRY_TOO_LARGE)
+        self.assertIn('assets/big.png', caught.exception.detail)
+
+    def test_an_entry_in_the_wrong_place_is_not_answered_with_a_size(self):
+        # The order matters: a file outside the layout is not answered with
+        # "too large", because that reason sends a reader to shrink a file that is
+        # in the wrong directory.
+        staging = os.path.join(self.base, 'candidate')
+        fill_candidate(staging)
+        with open(os.path.join(staging, 'notes.txt'), 'wb') as handle:
+            handle.write(b'x')
+        with open(os.path.join(staging, 'assets', 'big.png'), 'wb') as handle:
+            handle.write(b'\x00' * (ar.MAX_FILE_BYTES + 1))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.prepare(staging, 'v1')
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+        self.assertIn('file-outside-layout', caught.exception.detail)
+
+    # -- publishing --------------------------------------------------------
+    def test_publishing_leaves_the_root_holding_a_pointer_and_a_whole_version(self):
+        result = ar.publish(self.root, 'v1', fill_candidate)
+        state = ar.inspect(self.root)
+        self.assertTrue(state['consistent'], state['issues'])
+        self.assertEqual(state['current']['releaseId'], 'v1')
+        self.assertEqual(state['current']['versionPath'], 'versions/v1')
+        self.assertEqual(result['previousReleaseId'], None)
+        self.assertIsNone(ar._read_journal(self.root)['releaseId'])
+        self.assertEqual(ar._read_journal(self.root)['state'], 'idle')
+        self.assertEqual(sorted(os.listdir(self.root)),
+                         [ar.ROOT_INSTRUCTIONS, ar.POINTER_NAME, ar.VERSIONS_DIR])
+
+    def test_the_root_note_names_no_version_and_is_written_once(self):
+        first = ar.publish(self.root, 'v1', fill_candidate)
+        self.assertTrue(first['wroteInstructions'])
+        second = ar.publish(self.root, 'v2', fill_candidate)
+        self.assertFalse(second['wroteInstructions'], 'the same text is not rewritten')
+        with open(os.path.join(self.root, ar.ROOT_INSTRUCTIONS), 'rb') as handle:
+            text = handle.read().decode('utf-8')
+        self.assertNotIn('v1', text)
+        self.assertNotIn('v2', text)
+        self.assertIn(ar.POINTER_NAME, text)
+
+    def test_a_published_version_is_never_overwritten(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        before = snapshot(os.path.join(self.root, ar.VERSIONS_DIR, 'v1'))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.publish(self.root, 'v1', fill_candidate, provenance=None)
+        self.assertEqual(caught.exception.code, ar.CODE_VERSION_EXISTS)
+        self.assertEqual(snapshot(os.path.join(self.root, ar.VERSIONS_DIR, 'v1')), before)
+        # The refusal happened before a candidate was even made, so nothing at
+        # all was left behind by the attempt.
+        self.assertEqual(ar._staging_names(self.root), [])
+
+    def test_a_version_number_differing_only_in_case_is_the_same_version(self):
+        ar.publish(self.root, 'Version-1', fill_candidate)
+        before = snapshot(os.path.join(self.root, ar.VERSIONS_DIR))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.publish(self.root, 'version-1', fill_candidate)
+        self.assertEqual(caught.exception.code, ar.CODE_VERSION_EXISTS)
+        self.assertEqual(snapshot(os.path.join(self.root, ar.VERSIONS_DIR)), before)
+
+    def test_the_previous_version_survives_a_publish_byte_for_byte(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        first = snapshot(os.path.join(self.root, ar.VERSIONS_DIR, 'v1'))
+        ar.publish(self.root, 'v2', fill_candidate)
+        self.assertEqual(snapshot(os.path.join(self.root, ar.VERSIONS_DIR, 'v1')), first)
+        state = ar.inspect(self.root)
+        self.assertEqual([entry['releaseId'] for entry in state['versions']], ['v1', 'v2'])
+        self.assertEqual([entry['releaseId'] for entry in state['versions'] if entry['current']],
+                         ['v2'])
+        self.assertEqual(state['current']['previousReleaseId'], 'v1')
+
+    def test_the_pointer_is_one_document_and_the_next_name_is_gone(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        self.assertFalse(os.path.exists(os.path.join(self.root, ar.POINTER_NEXT)))
+        with open(os.path.join(self.root, ar.POINTER_NAME), 'rb') as handle:
+            raw = handle.read()
+        self.assertEqual(set(json.loads(raw.decode('utf-8'))), set(ar.POINTER_KEYS))
+        # Canonical bytes and one newline: a pointer printed some other way is a
+        # different file, and the digest of a file two writers print differently
+        # is not the digest of its content.
+        self.assertTrue(raw.endswith(b'\n'))
+        self.assertEqual(raw, ar._encode(json.loads(raw.decode('utf-8'))))
+
+    def test_every_point_the_contract_prints_is_one_a_publish_actually_reaches(self):
+        # The contract prints eight points an interruption can be modelled at, and
+        # the acceptance kills a process at each of them.  A point the pipeline
+        # never fires would leave that test killing a child that runs to
+        # completion - and a child that exits zero is indistinguishable, from the
+        # outside, from one that finished the publish it was supposed to abandon.
+        seen = []
+
+        def hook(name):
+            pointer = os.path.join(self.root, ar.POINTER_NAME)
+            current = None
+            if os.path.exists(pointer):
+                with open(pointer, 'rb') as handle:
+                    current = json.loads(handle.read().decode('utf-8'))
+            versions = os.path.join(self.root, ar.VERSIONS_DIR)
+            seen.append((name, current, sorted(os.listdir(versions)) if os.path.isdir(versions)
+                         else []))
+
+        ar.publish(self.root, 'v1', fill_candidate, checkpoint=hook)
+        self.assertEqual([name for name, _current, _versions in seen], list(ar.CHECKPOINTS))
+        at = dict((name, (current, versions)) for name, current, versions in seen)
+        # The version directory is not there until the rename, and the pointer does
+        # not name it until the swap: the two ordering claims of this board, read at
+        # the points they are about.
+        self.assertEqual(at['candidate-prepared'][1], [])
+        self.assertEqual(at['version-committed'][1], ['v1'])
+        self.assertIsNone(at['version-committed'][0])
+        self.assertIsNone(at['pointer-written'][0])
+        self.assertEqual(at['pointer-switched'][0]['releaseId'], 'v1')
+        self.assertTrue(all(current is None or set(current) == set(ar.POINTER_KEYS)
+                            for _name, current, _versions in seen))
+
+    def test_a_pointer_this_layer_cannot_read_is_refused_rather_than_replaced(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        with open(os.path.join(self.root, ar.POINTER_NAME), 'wb') as handle:
+            handle.write(b'{"releaseId": ')
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.publish(self.root, 'v2', fill_candidate)
+        self.assertEqual(caught.exception.code, ar.CODE_POINTER_INVALID)
+        with open(os.path.join(self.root, ar.POINTER_NAME), 'rb') as handle:
+            self.assertEqual(handle.read(), b'{"releaseId": ',
+                             'the unreadable pointer was left for the caller to decide about')
+
+    def test_a_version_whose_bytes_moved_is_not_published(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        with open(os.path.join(self.root, ar.VERSIONS_DIR, 'v1', 'documents', 'd1.md'), 'wb') as handle:
+            handle.write(('# 改过的\n').encode('utf-8'))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.switch(self.root, 'v1')
+        self.assertEqual(caught.exception.code, ar.CODE_NO_VERSION)
+
+    def test_switching_to_the_current_version_is_refused(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.switch(self.root, 'v1')
+        self.assertEqual(caught.exception.code, ar.CODE_ALREADY_CURRENT)
+
+    def test_the_commit_refuses_a_candidate_that_moved_after_being_validated(self):
+        started = ar.begin(self.root, 'v1')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v1')
+        with open(os.path.join(started['stagingPath'], 'documents', 'd1.md'), 'wb') as handle:
+            handle.write(('# 换了一段\n').encode('utf-8'))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.commit(self.root, started['stagingPath'], 'v1', prepared['manifestDigest'])
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+        self.assertIn('清单说内容是', caught.exception.detail)
+
+    def test_a_manifest_swapped_for_another_is_the_guard_and_not_a_refusal(self):
+        started = ar.begin(self.root, 'v1')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v1')
+        with open(os.path.join(started['stagingPath'], ar.MANIFEST_NAME), 'wb') as handle:
+            handle.write(b'{"schemaVersion": 1}\n')
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.commit(self.root, started['stagingPath'], 'v1', prepared['manifestDigest'])
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_DRIFT)
+        self.assertIn(caught.exception.code, ar.AtomicReleaseError.GUARD_CODES)
+
+    # -- going back --------------------------------------------------------
+    def test_going_back_points_at_the_earlier_version_without_touching_either(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        ar.publish(self.root, 'v2', fill_candidate)
+        before = snapshot(os.path.join(self.root, ar.VERSIONS_DIR))
+        result = ar.rollback(self.root, previous=True)
+        self.assertEqual(result['releaseId'], 'v1')
+        self.assertEqual(result['previousReleaseId'], 'v2')
+        state = ar.inspect(self.root)
+        self.assertTrue(state['consistent'], state['issues'])
+        self.assertEqual(state['current']['releaseId'], 'v1')
+        self.assertEqual(snapshot(os.path.join(self.root, ar.VERSIONS_DIR)), before,
+                         'going back writes nothing into either version')
+
+    def test_going_back_to_a_named_version_that_is_not_there_is_refused(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.rollback(self.root, to='v9')
+        self.assertEqual(caught.exception.code, ar.CODE_NO_VERSION)
+
+    def test_going_back_without_saying_where_to_is_refused(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.rollback(self.root)
+        self.assertEqual(caught.exception.code, ar.CODE_RELEASE_ID_INVALID)
+
+    def test_the_first_publish_has_nothing_to_go_back_to(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.rollback(self.root, previous=True)
+        self.assertEqual(caught.exception.code, ar.CODE_NO_VERSION)
+
+    # -- recovery ----------------------------------------------------------
+    def test_a_candidate_left_behind_is_removed_and_the_pointer_is_left_alone(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v9')
+        before = snapshot(self.root)
+        result = ar.recover(self.root)
+        self.assertEqual(result['removedStaging'], [started['stagingName']])
+        self.assertFalse(result['pointerRepaired'])
+        self.assertEqual(result['current']['releaseId'], 'v1')
+        self.assertEqual(snapshot(self.root), before,
+                         'nothing inside the root was touched')
+        self.assertFalse(os.path.exists(started['stagingPath']))
+        self.assertTrue(result['after']['consistent'], result['after']['issues'])
+
+    def test_an_unfinished_pointer_next_is_removed_and_the_old_pointer_is_kept(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        with open(os.path.join(self.root, ar.POINTER_NEXT), 'wb') as handle:
+            handle.write(b'{"half": ')
+        self.assertFalse(ar.inspect(self.root)['consistent'])
+        result = ar.recover(self.root)
+        self.assertFalse(os.path.exists(os.path.join(self.root, ar.POINTER_NEXT)))
+        self.assertEqual(result['current']['releaseId'], 'v1')
+        self.assertTrue(result['after']['consistent'], result['after']['issues'])
+
+    def test_a_lost_pointer_is_put_back_when_there_is_only_one_candidate(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        os.remove(os.path.join(self.root, ar.POINTER_NAME))
+        result = ar.recover(self.root)
+        self.assertTrue(result['pointerRepaired'])
+        self.assertEqual(result['current']['releaseId'], 'v1')
+        self.assertTrue(result['after']['consistent'], result['after']['issues'])
+
+    def test_a_lost_pointer_with_two_candidates_is_refused_and_changes_nothing(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        ar.publish(self.root, 'v2', fill_candidate)
+        os.remove(os.path.join(self.root, ar.POINTER_NAME))
+        started = ar.begin(self.root, 'v9')
+        before_root = snapshot(self.root)
+        before_parent = sorted(os.listdir(self.base))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.recover(self.root)
+        self.assertEqual(caught.exception.code, ar.CODE_POINTER_DANGLING)
+        self.assertEqual(snapshot(self.root), before_root,
+                         'a recovery that refuses must change nothing at all')
+        self.assertEqual(sorted(os.listdir(self.base)), before_parent,
+                         'not even the candidate that was waiting to be cleaned')
+        self.assertTrue(os.path.isdir(started['stagingPath']))
+
+    def test_a_pointer_naming_a_missing_version_falls_back_only_to_a_single_one(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        ar.publish(self.root, 'v2', fill_candidate)
+        shutil.rmtree(os.path.join(self.root, ar.VERSIONS_DIR, 'v2'))
+        result = ar.recover(self.root)
+        self.assertEqual(result['current']['releaseId'], 'v1')
+        self.assertTrue(result['pointerRepaired'])
+        self.assertTrue(result['after']['consistent'], result['after']['issues'])
+
+    def test_a_version_edited_after_publication_is_never_routed_around(self):
+        # Two ways an outside edit can show, and neither is repaired by pointing
+        # somewhere else: the manifest can be replaced, or the material can be
+        # changed while the manifest still claims the old bytes.  The second is
+        # the one a digest comparison alone would miss.
+        ar.publish(self.root, 'v1', fill_candidate)
+        ar.publish(self.root, 'v2', fill_candidate)
+        current = os.path.join(self.root, ar.VERSIONS_DIR, 'v2')
+        with open(os.path.join(current, ar.MANIFEST_NAME), 'ab') as handle:
+            handle.write(b' ')
+        before = snapshot(self.root)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.recover(self.root)
+        self.assertEqual(caught.exception.code, ar.CODE_POINTER_DANGLING)
+        self.assertEqual(snapshot(self.root), before)
+
+        # The first edit is undone by hand, and the canonical bytes are restored
+        # exactly, so the second run starts from a version the pointer agrees with.
+        with open(os.path.join(current, ar.MANIFEST_NAME), 'rb') as handle:
+            manifest = json.loads(handle.read().decode('utf-8'))
+        with open(os.path.join(current, ar.MANIFEST_NAME), 'wb') as handle:
+            handle.write(ar._encode(manifest))
+        with open(os.path.join(current, 'documents', 'd1.md'), 'wb') as handle:
+            handle.write(('# 换过一段\n').encode('utf-8'))
+        self.assertEqual(ar.inspect(self.root)['current']['releaseId'], 'v2')
+        before = snapshot(self.root)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.recover(self.root)
+        self.assertEqual(caught.exception.code, ar.CODE_POINTER_DANGLING)
+        self.assertIn('bytes-do-not-match-the-manifest', caught.exception.detail)
+        self.assertEqual(snapshot(self.root), before)
+
+    def test_a_journal_this_layer_cannot_read_is_refused_and_changes_nothing(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        journal = os.path.join(self.base, ar.JOURNAL_NAME)
+        with open(journal, 'wb') as handle:
+            handle.write(b'not json at all')
+        before = snapshot(self.root)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.recover(self.root)
+        self.assertEqual(caught.exception.code, ar.CODE_JOURNAL_INVALID)
+        self.assertEqual(snapshot(self.root), before)
+        with open(journal, 'rb') as handle:
+            self.assertEqual(handle.read(), b'not json at all')
+
+    def test_recovery_reports_the_publish_that_was_in_flight(self):
+        started = ar.begin(self.root, 'v1')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v1')
+        ar.commit(self.root, started['stagingPath'], 'v1', prepared['manifestDigest'])
+        ar._write_journal(self.root, {'state': 'committed', 'releaseId': 'v1', 'staging': None})
+        state = ar.inspect(self.root)
+        self.assertIn('journal:in-flight', state['issues'])
+        self.assertEqual(state['staging'], [], 'the candidate became the version')
+        result = ar.recover(self.root)
+        self.assertEqual(result['pending'], {'state': 'committed', 'releaseId': 'v1',
+                                            'staging': None})
+        # A committed version is never deleted: it is a whole release, and it is
+        # exactly what finishing the interrupted publish needs.  With one version
+        # on disk and no pointer, putting the pointer back is not a guess.
+        self.assertTrue(os.path.isdir(os.path.join(self.root, ar.VERSIONS_DIR, 'v1')))
+        self.assertTrue(result['pointerRepaired'])
+        self.assertEqual(result['current']['releaseId'], 'v1')
+        self.assertTrue(result['after']['consistent'], result['after']['issues'])
+        self.assertEqual(result['actions'],
+                         ['%s:v1' % ar.ACTION_REPAIRED_POINTER, ar.ACTION_CLEARED_JOURNAL])
+
+    def test_a_journal_naming_a_candidate_that_is_gone_is_still_believed(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        ar._write_journal(self.root, {'state': 'staging',
+                                      'releaseId': None, 'staging': ar.STAGING_PREFIX + '0' * 8})
+        state = ar.inspect(self.root)
+        self.assertIn('journal:in-flight', state['issues'])
+        result = ar.recover(self.root)
+        self.assertEqual(result['pending']['state'], 'staging')
+        self.assertTrue(result['after']['consistent'], result['after']['issues'])
+
+    def test_inspecting_writes_nothing(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v9')
+        before_root, before_parent = snapshot(self.root), snapshot(self.base)
+        ar.inspect(self.root)
+        self.assertEqual(snapshot(self.root), before_root)
+        self.assertEqual(snapshot(self.base), before_parent)
+        self.assertEqual(ar._staging_names(self.root), [started['stagingName']])
+
+    def test_inspecting_never_names_a_path_on_this_machine(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v9')
+        ar._write_journal(self.root, {'state': 'staging', 'releaseId': None,
+                                      'staging': started['stagingName']})
+        text = json.dumps(ar.inspect(self.root), ensure_ascii=False)
+        self.assertNotIn(self.base, text)
+        self.assertNotIn(self.root, text)
+        self.assertIn('versions/v1', text)
+
+    # -- the pipeline this board publishes ---------------------------------
+    def test_what_the_layers_below_build_is_what_this_board_publishes(self):
+        # The candidate is produced by T07.3 into the staging directory and read
+        # by T07.2, so the thing this board makes visible is a real release rather
+        # than a directory of files that look like one.  The report comes from
+        # T07.1 rather than from a hand-written dictionary: a report assembled by
+        # this test would be a shape this test believes in.
+        from desensitizer_core.publish import safe_markdown as sm
+        release_id = '7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47'
+        source = os.path.join(self.base, 'src')
+        os.makedirs(os.path.join(source, 'documents'))
+        os.makedirs(os.path.join(source, 'assets'))
+        with open(os.path.join(source, 'assets', 'a1.png'), 'wb') as handle:
+            handle.write(PNG)
+        with open(os.path.join(source, 'documents', 'internal-notes.md'), 'wb') as handle:
+            handle.write(('# 内部\n').encode('utf-8'))
+        raw = '# 材料一\n\n这段文字里有一处 [外链](https://example.invalid/x)。\n'
+        report = sm.sanitize([{'documentId': DOCUMENT_ID,
+                               'path': 'versions/%s/documents/%s.md' % (release_id, DOCUMENT_ID),
+                               'markdown': raw}], release_id)
+        document = report['documents'][0]
+        removals = sorted((span for finding in document['findings']
+                           for span in finding['removals']), key=lambda item: item['start'])
+        pieces, cursor = [], 0
+        for span in removals:
+            pieces.append(raw[cursor:span['start']])
+            cursor = span['end']
+        pieces.append(raw[cursor:])
+        safe = ''.join(pieces)
+        with open(os.path.join(source, 'documents', DOCUMENT_ID + '.md'), 'wb') as handle:
+            handle.write(safe.encode('utf-8'))
+
+        provenance = {'reportDigest': report['reportDigest']}
+
+        def fill(staging):
+            plan = ra.plan(source, staging)
+            ra.build(source, staging, plan['planDigest'])
+            provenance['sourcePlanDigest'] = plan['planDigest']
+            index, instructions = ai.build_index(staging, report)
+            ai.write_release(staging, index, instructions)
+            provenance['indexDigest'] = index['indexDigest']
+
+        result = ar.publish(self.root, release_id, fill, provenance=provenance)
+        version = os.path.join(self.root, ar.version_path(release_id))
+        self.assertTrue(os.path.isfile(os.path.join(version, 'AGENT.md')))
+        self.assertTrue(os.path.isfile(os.path.join(version, 'index.json')))
+        self.assertTrue(os.path.isfile(os.path.join(version, 'documents', DOCUMENT_ID + '.md')))
+        self.assertFalse(os.path.exists(os.path.join(version, 'documents', 'internal-notes.md')),
+                         'the material nobody allowed stayed in the source')
+        with open(os.path.join(version, ar.MANIFEST_NAME), 'rb') as handle:
+            manifest = json.loads(handle.read().decode('utf-8'))
+        self.assertEqual(manifest['provenance'], provenance)
+        self.assertEqual(set(manifest['provenance']), set(ar.PROVENANCE_KEYS))
+        # And the index the layer below produced still reads this version back:
+        # a version this board made visible is one T07.2 can describe again.
+        index, _instructions = ai.build_index(version, report)
+        self.assertEqual(index['releaseId'], release_id)
+        self.assertEqual(result['entryCount'], manifest['counts']['entryCount'])
+        self.assertEqual(result['entryCount'], len(os.listdir(os.path.join(version, 'documents')))
+                         + len(os.listdir(os.path.join(version, 'assets'))) + len(ar.ROOT_FILES))
+
+
+if __name__ == '__main__':
+    unittest.main()

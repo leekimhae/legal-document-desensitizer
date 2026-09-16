@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "task": "T01.1",
+  "status": "passed",
+  "capturedAt": "2026-09-04T12:10:45.393Z",
+  "sizes": [
+    "1366x768",
+    "1920x1080"
+  ],
+  "horizontalOverflow": false,
+  "fileButtonDisabled": true,
+  "productionDevBadgeVisible": false,
+  "runtimeStatusVisible": true,
+  "landmarksPresent": true,
+  "focusVisible": true,
+  "skipLinkHiddenAtCapture": true,
+  "appContainer": {
+    "schemaVersion": 1,
+    "task": "T01.1",
+    "status": "passed",
+    "verifiedAt": "2026-09-04T12:10:26.1219812+00:00",
+    "runtime": {
+      "version": "3.12.10",
+      "artifactSha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3",
+      "inventoryFileCount": 35
+    },
+    "selfCheck": {
+      "exitCode": 0,
+      "payload": {
+        "protocol": "t01.1-self-check.v1",
+        "python": "3.12.10",
+        "status": "ok"
+      }
+    },
+    "denyProbe": {
+      "exitCode": 13,
+      "denied": true
+    },
+    "capabilitiesGranted": 0,
+    "profileDeleted": true,
+    "aclRestored": true,
+    "tempDirectoriesRemoved": true
+  },
+  "leftoverProcessCount": 0,
+  "verification": {
+    "status": "passed",
+    "verifiedAt": "2026-09-04T12:11:22.6727603Z",
+    "commands": [
+      { "command": "pnpm test", "status": "passed", "details": "19/19 product tests and 75/75 demo/baseline tests" },
+      { "command": "pnpm lint", "status": "passed", "details": "0 errors; 1 pre-existing no-control-regex warning" },
+      { "command": "pnpm typecheck", "status": "passed" },
+      { "command": "pnpm build", "status": "passed" },
+      { "command": "T011_SMOKE=1 pnpm dev", "status": "passed", "details": "one development ready record; exit 0" },
+      { "command": "T011_SMOKE=1 pnpm start", "status": "passed", "details": "one production ready record; exit 0" },
+      { "command": "pnpm verify:python", "status": "passed" },
+      { "command": "node tools/verify-upstream-lock.mjs", "status": "passed" },
+      { "command": "node tools/verify-license-baseline.mjs", "status": "passed" },
+      { "command": "node tools/verify-security-baseline.mjs", "status": "passed" },
+      { "command": "node tools/verify-test-baseline.mjs", "status": "passed" },
+      { "command": "node tools/verify-architecture-decisions.mjs", "status": "passed" },
+      { "command": "pnpm acceptance:ui", "status": "passed" }
+    ],
+    "versions": {
+      "node": "24.19.0",
+      "pnpm": "11.19.0",
+      "electron": "44.1.1",
+      "electronVite": "5.0.0",
+      "vite": "7.2.6",
+      "react": "19.2.8",
+      "reactDom": "19.2.8",
+      "typescript": "5.9.3",
+      "pythonEmbeddedX64": "3.12.10"
+    },
+    "cleanup": {
+      "taskOwnedElectronProcesses": 0,
+      "appContainerProfileDeleted": true,
+      "appContainerProfileDirectories": 0,
+      "aclRestored": true,
+      "taskTempDirectories": 0
+    },
+    "visualReview": {
+      "status": "passed",
+      "approvedDirection": "A 卷宗工作台",
+      "clippingOrUnexpectedBlankAreas": false
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "decisionsVersion": "sensitive-decisions-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "reviewVersion": "sensitive-review-v1",
+  "kinds": [
+    "confirm",
+    "keep",
+    "edit",
+    "revoke"
+  ],
+  "settlingKinds": [
+    "confirm",
+    "keep",
+    "edit"
+  ],
+  "keepKind": "keep",
+  "revokeKind": "revoke",
+  "undecided": "undecided",
+  "rowStates": [
+    "confirm",
+    "keep",
+    "edit",
+    "undecided"
+  ],
+  "recordKeys": [
+    "seq",
+    "rowId",
+    "kind",
+    "actor",
+    "at",
+    "token",
+    "revokes",
+    "valueDigest",
+    "previousDigest",
+    "digest"
+  ],
+  "journalKeys": [
+    "decisionsVersion",
+    "resolutionVersion",
+    "saltFingerprint",
+    "records"
+  ],
+  "maxRecords": 20000,
+  "maxActor": 64,
+  "maxSalt": 256,
+  "maxDocuments": 64,
+  "tokenPattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$",
+  "atPattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$",
+  "codes": [
+    "SENSITIVE_DECISION_INPUT_INVALID",
+    "SENSITIVE_DECISION_KIND_INVALID",
+    "SENSITIVE_DECISION_ROW_UNKNOWN",
+    "SENSITIVE_DECISION_ROW_UNPLACED",
+    "SENSITIVE_DECISION_VALUE_MISMATCH",
+    "SENSITIVE_DECISION_TOKEN_INVALID",
+    "SENSITIVE_DECISION_TOKEN_CONFLICT",
+    "SENSITIVE_DECISION_REVOKE_STALE",
+    "SENSITIVE_DECISION_JOURNAL_TAMPERED"
+  ]
+}

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const read = path => readFileSync(resolve(root, path), 'utf8');
+const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r\n', '\n');
 const entries = ['agents.md', 'README.md', 'docs/项目导航.md'];
 
 test('project entry links resolve inside this checkout without requiring local runtime assets', () => {

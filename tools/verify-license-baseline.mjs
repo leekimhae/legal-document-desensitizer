@@ -161,6 +161,7 @@ export function validateLicenseBaseline(baseline, notice) {
   invariant(JSON.stringify(baseline?.releaseGates) === JSON.stringify(expectedReleaseGates), 'release gates do not match the reviewed T00.2 decisions');
   invariant(JSON.stringify(baseline?.requiredFollowUps) === JSON.stringify(expectedFollowUps), 'required follow-ups do not match the reviewed T00.2 decisions');
 
+  if (typeof notice === 'string') notice = notice.replaceAll('\r\n', '\n');
   invariant(typeof notice === 'string' && notice.startsWith('# Third-Party Notices — DRAFT / 草案\n'), 'NOTICE must remain explicitly marked as a draft during T00.2');
   invariant(notice.includes('当前仓库尚未捆绑这些第三方组件'), 'NOTICE must state that T00.2 has not bundled third-party components');
   for (const id of expectedComponents.keys()) invariant(notice.includes(`\`${id}\``), `NOTICE missing component: ${id}`);

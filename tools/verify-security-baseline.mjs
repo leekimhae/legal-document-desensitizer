@@ -316,7 +316,9 @@ async function verifyLocalPrototypeHashes(baseline) {
   invariant(demo !== undefined, 'demo-prototype source is required');
   for (const evidence of demo.evidence) {
     invariant(sha256Pattern.test(evidence.sha256 ?? ''), `${evidence.path} sha256 must be valid`);
-    const file = await readFile(resolve(repoRoot, evidence.path));
+    // These reviewed JSON/YAML files are text; Git checkout may use CRLF.
+    // Preserve all other bytes, including trailing whitespace and final newlines.
+    const file = (await readFile(resolve(repoRoot, evidence.path), 'utf8')).replaceAll('\r\n', '\n');
     const actual = createHash('sha256').update(file).digest('hex');
     invariant(actual === evidence.sha256, `${evidence.path} no longer matches the audited dependency snapshot`);
   }

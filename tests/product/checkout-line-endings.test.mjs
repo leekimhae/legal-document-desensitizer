@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const notice = 'THIRD_PARTY_NOTICES.DRAFT.md';
+const baseline = 'references/licenses/T00.2-license-baseline.json';
+const inputs = [notice, baseline, 'references/security/T00.3-dependency-security-baseline.json',
+  'docs/research/T00.3-依赖与安全审计.md', 'demo/package.json', 'demo/pnpm-lock.yaml'];
+const programs = ['tools/verify-license-baseline.mjs', 'tools/verify-security-baseline.mjs',
+  'tests/product/project-navigation.test.mjs'];
+const lf = text => text.replaceAll('\r\n', '\n');
+const endings = {
+  LF: lf,
+  CRLF: text => lf(text).replaceAll('\n', '\r\n'),
+  mixed: text => lf(text).split('\n').map((line, index, lines) =>
+    line + (index === lines.length - 1 ? '' : index % 2 ? '\n' : '\r\n')).join(''),
+};
+
+async function put(directory, path, text) {
+  await mkdir(dirname(join(directory, path)), { recursive: true });
+  await writeFile(join(directory, path), text, 'utf8');
+}
+
+async function checkout(t, convert) {
+  const directory = await mkdtemp(join(tmpdir(), 'checkout-newlines-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  for (const path of [...inputs, ...programs])
+    await put(directory, path, convert(await readFile(join(root, path), 'utf8')));
+  // Exactly the LF reading budget, but over budget on a Windows CRLF checkout.
+  const guide = '[readme](README.md)\n';
+  await put(directory, 'agents.md', convert(guide + 'x\n'.repeat(100) +
+    'x'.repeat(4096 - Buffer.byteLength(guide) - 200)));
+  await put(directory, 'README.md', convert('> 当前阶段：P00\n[nav](docs/项目导航.md)\n'));
+  await put(directory, 'docs/项目导航.md', convert('[rules](../agents.md)\n'));
+  await put(directory, 'docs/产品设计与分阶段任务书.md', convert('> 当前阶段：P00\n'));
+  return directory;
+}
+
+function run(directory, program) {
+  return spawnSync(process.execPath, [join(directory, program)], {
+    cwd: directory, encoding: 'utf8', timeout: 30_000, windowsHide: true,
+  });
+}
+
+for (const [name, convert] of Object.entries(endings)) {
+  for (const program of programs) {
+    test(`fresh ${name} checkout passes ${program}`, async t => {
+      const directory = await checkout(t, convert);
+      const result = run(directory, program);
+      assert.equal(result.status, 0, `${program}: ${result.stderr}\n${result.stdout}`);
+    });
+  }
+}
+
+test('CRLF normalization still rejects content edits and genuine reading-budget overflow', async t => {
+  const directory = await checkout(t, endings.CRLF);
+  for (const [path, program, expected] of [
+    [notice, programs[0], /NOTICE content does not match/],
+    ['demo/package.json', programs[1], /no longer matches the audited dependency snapshot/],
+    ['demo/pnpm-lock.yaml', programs[1], /no longer matches the audited dependency snapshot/],
+    ['agents.md', programs[2], /exceeds its startup reading budget/],
+  ]) {
+    const original = await readFile(join(directory, path), 'utf8');
+    // Even one extra trailing space must not be trimmed away by normalization.
+    await put(directory, path, original + ' ');
+    const result = run(directory, program);
+    assert.notEqual(result.status, 0, path);
+    assert.match(result.stderr + result.stdout, expected);
+    await put(directory, path, original);
+  }
+});

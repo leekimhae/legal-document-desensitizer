@@ -637,5 +637,48 @@ class Contract(unittest.TestCase):
         self.assertTrue(sm.INVISIBLE_CODEPOINTS.isdisjoint({0x09, 0x0A}))
 
 
+class AllowedLinkLabels(unittest.TestCase):
+    """BUG-01: approving a local target never approves the label's contents."""
+
+    def test_allowed_links_scan_each_label_with_original_coordinates(self):
+        payloads = [
+            ('<!--secret-->', '', sm.KIND_HTML_COMMENT),
+            ('<span hidden>secret</span>', '', sm.KIND_HIDDEN_ELEMENT),
+            ('<script>secret()</script>', '', sm.KIND_HIDDEN_ELEMENT),
+            ('![secret](https://outside.example/image.png)', '', sm.KIND_EXTERNAL_IMAGE),
+            ('<img src="https://outside.example/image.png">', '', sm.KIND_EXTERNAL_IMAGE),
+            ('\u200b', '', sm.KIND_INVISIBLE),
+            ('[visible](javascript:secret)', 'visible', sm.KIND_DANGEROUS_URI),
+        ]
+        for payload, replacement, kind in payloads:
+            label = 'before' + payload + 'after'
+            safe_label = 'before' + replacement + 'after'
+            for suffix, definition in [
+                ('(next.md)', ''),
+                ('[local]', '\n\n[local]: next.md'),
+                ('[]', '\n\n[' + label + ']: next.md'),
+                ('', '\n\n[' + label + ']: next.md'),
+            ]:
+                with self.subTest(payload=payload, suffix=suffix):
+                    source = '𠮷[' + label + ']' + suffix + definition
+                    safe, entry = safe_of(source)
+                    self.assertTrue(safe.startswith('𠮷[' + safe_label + ']' + suffix))
+                    self.assertNotIn(payload, safe)
+                    self.assertIn(kind, [f['kind'] for f in entry['findings']])
+                    self.assertEqual(safe_of(safe)[0], safe)
+
+    def test_safe_labels_and_nested_local_images_stay_byte_for_byte(self):
+        for source in ['[plain](next.md)', '[![alt](../assets/a.png)](next.md)',
+                       '[plain][local]\n\n[local]: next.md',
+                       '[plain][]\n\n[plain]: next.md', '[plain]\n\n[plain]: next.md']:
+            with self.subTest(source=source):
+                self.assertEqual(safe_of(source)[0], source)
+
+    def test_unterminated_hidden_label_does_not_expose_the_document_tail(self):
+        for payload in ['<!--secret', '<span hidden>secret', '<script>secret']:
+            source = 'prefix[visible' + payload + '](next.md)\nprivate tail'
+            self.assertEqual(safe_of(source)[0], 'prefix[visible')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

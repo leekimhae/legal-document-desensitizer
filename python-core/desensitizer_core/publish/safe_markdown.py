@@ -472,15 +472,20 @@ def _collect_definitions(source, document_path):
 
 
 def _bracket_end(source, index, limit=1000):
-    """Just past the `]` matching the `[` at `index`, or None."""
+    """The `]` matching the `[` at `index`, or None (including nested labels)."""
     position = index + 1
+    depth = 1
     while position < len(source) and position - index <= limit:
         character = source[position]
         if character == '\\':
             position += 2
             continue
-        if character == ']':
-            return position
+        if character == '[':
+            depth += 1
+        elif character == ']':
+            depth -= 1
+            if depth == 0:
+                return position
         position += 1
     return None
 
@@ -527,6 +532,7 @@ def _scan_round(source, document_path, round_number, document_id):
     by_line = definitions['by_line']
     refused_labels = definitions['refused_labels']
     kept_labels = definitions['kept_labels']
+    kept_label_ends = {}
 
     def emit(kind, start, end, removals, scheme=None, disguises=(), codepoint=None,
              element=None, unterminated=None):
@@ -564,6 +570,11 @@ def _scan_round(source, document_path, round_number, document_id):
     index = 0
     length = len(source)
     while index < length:
+        # Permission for a destination does not extend to its label. Walk the
+        # label normally, then skip only the already classified link suffix.
+        if index in kept_label_ends:
+            index = kept_label_ends[index]
+            continue
         character = source[index]
 
         # A reference definition's line, decided in the collection pass: either
@@ -643,7 +654,7 @@ def _scan_round(source, document_path, round_number, document_id):
         if character == '[' or source.startswith('![', index):
             start = index + 1 if character == '[' else index + 2
             image = character == '!'
-            label_end = _bracket_end(source, index + 1)
+            label_end = _bracket_end(source, start - 1)
             if label_end is not None and label_end > start:
                 after = label_end + 1
                 if after < length and source[after] == '(':
@@ -653,7 +664,8 @@ def _scan_round(source, document_path, round_number, document_id):
                             raw, document_path, image)
                         if kind is None:
                             tally['kept'] += 1
-                            index = end
+                            kept_label_ends[label_end] = end
+                            index = start
                             continue
                         tally['refused'] += 1
                         # A link keeps its label; an image has no words worth
@@ -670,7 +682,8 @@ def _scan_round(source, document_path, round_number, document_id):
                         end = reference_end + 1
                         if reference in kept_labels:
                             tally['kept'] += 1
-                            index = end
+                            kept_label_ends[label_end] = end
+                            index = start
                             continue
                         if reference in refused_labels:
                             tally['refused'] += 1
@@ -682,7 +695,8 @@ def _scan_round(source, document_path, round_number, document_id):
                     label = source[start:label_end]
                     if label in kept_labels:
                         tally['kept'] += 1
-                        index = label_end + 1
+                        kept_label_ends[label_end] = label_end + 1
+                        index = start
                         continue
                     if label in refused_labels:
                         tally['refused'] += 1

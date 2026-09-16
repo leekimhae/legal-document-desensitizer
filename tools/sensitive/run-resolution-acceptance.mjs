@@ -39,6 +39,8 @@ const caseCorpusPath = 'python-core/tests/fixtures/sensitive-case-corpus-v1.json
 // delegates to the scanner, so the scanner's sources are bound too: a rule change
 // there would change what a name is anchored to just as surely as a change here.
 const engineSources = [
+  'python-core/desensitizer_core/sensitive/source_binding.py',
+  'python-core/tests/test_sensitive_source_binding.py',
   'python-core/desensitizer_core/sensitive/__init__.py',
   'python-core/desensitizer_core/sensitive/categories.py',
   'python-core/desensitizer_core/sensitive/context.py',

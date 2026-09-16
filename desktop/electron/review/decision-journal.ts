@@ -1,3 +1,4 @@
+import { sourceBindingsSchema, sourcesMatch } from '../../shared/source-binding.ts';
 // The decision trail as the main process keeps it.
 //
 // `desktop/shared/decision-contract.ts` holds the vocabulary and the shape; this
@@ -113,6 +114,7 @@ export function decisionRows(listing: unknown): DecisionRow[] {
   if (typeof listing !== 'object' || listing === null || Array.isArray(listing)) throw new SensitiveDecisionError();
   const entry = listing as Record<string, unknown>;
   if (entry.reviewVersion !== SENSITIVE_REVIEW_VERSION) throw new SensitiveDecisionError();
+  if (!sourceBindingsSchema.safeParse(entry.documents).success) throw new SensitiveDecisionError();
   const rows = entry.rows as unknown;
   const stats = entry.stats as Record<string, unknown> | undefined;
   if (!Array.isArray(rows) || rows.length > SENSITIVE_DECISION_MAX_RECORDS) throw new SensitiveDecisionError();
@@ -258,7 +260,7 @@ export function appendDecision(journal: unknown, listing: unknown, salt: unknown
     seq, rowId, kind, actor, at,
     token: kind === 'edit' ? token : null,
     revokes: kind === SENSITIVE_DECISION_REVOKE_KIND ? revokes : null,
-    valueDigest: decisionValueDigest(salt, row.categoryId, row.text),
+    valueDigest: boundValueDigest(salt, row, listing),
     previousDigest: current.records.length ? (current.records as unknown as DecisionRecord[])[current.records.length - 1].digest : null,
     digest: '',
   };
@@ -279,7 +281,7 @@ export function replayDecisions(journal: unknown, listing: unknown, salt: unknow
   for (const record of current.records) {
     const row = byId.get(record.rowId);
     if (!row) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNKNOWN');
-    if (decisionValueDigest(salt, row.categoryId, row.text) !== record.valueDigest)
+    if (boundValueDigest(salt, row, listing) !== record.valueDigest)
       throw new SensitiveDecisionError('SENSITIVE_DECISION_VALUE_MISMATCH');
   }
   const effective = effectiveRecords(current.records as unknown as DecisionRecord[]);
@@ -350,6 +352,12 @@ function preparedDocuments(raw: unknown): { documentId: string; text: string }[]
 // span left untouched - `keptCount + undecidedCount === untouchedCount` is that
 // identity stated once, and one number alone would not prove which of the two it
 // counted.
+function boundValueDigest(salt: unknown, row: DecisionRow, listing: unknown): string {
+  const parsed = sourceBindingsSchema.safeParse((listing as { documents?: unknown }).documents);
+  if (!parsed.success) throw new SensitiveDecisionError();
+  return sha256Hex(Buffer.from(decisionValueDigest(salt, row.categoryId, row.text) + '\n' + canonicalDecision(parsed.data), 'utf8'));
+}
+
 export function applyDecisions(documents: unknown, listing: unknown, journal: unknown, salt: unknown) {
   const view = replayDecisions(journal, listing, salt);
   const rows = decisionRows(listing);
@@ -361,6 +369,7 @@ export function applyDecisions(documents: unknown, listing: unknown, journal: un
     if (!texts.has(row.documentId)) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNKNOWN');
     grouped.set(row.documentId, [...(grouped.get(row.documentId) ?? []), row]);
   }
+  if (!sourcesMatch(prepared, (listing as { documents?: unknown }).documents)) throw new SensitiveDecisionError();
   const outcomes: Record<string, unknown>[] = [];
   const out = prepared.map((entry) => {
     const text = entry.text;

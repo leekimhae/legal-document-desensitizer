@@ -1,3 +1,4 @@
+import { sourcesMatch } from './source-binding.ts';
 import { z } from 'zod';
 import { SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema } from './sensitive-contract.ts';
 import {
@@ -457,6 +458,7 @@ export function buildSensitivePreview(documents: unknown, receipt: unknown, layo
     if (bucket) bucket.push(row); else rowsByDocument.set(row.documentId, [row]);
     if (row.entityId === null) blocking.push(row.rowId);
   }
+  if (!sourcesMatch(prepared, list.documents)) throw new SensitivePreviewError();
   const publishable = blocking.length === 0;
   if (publishable !== ((receipt as Record<string, unknown>).resolved === true))
     throw new SensitivePreviewError();

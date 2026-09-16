@@ -56,6 +56,7 @@ than the three-column one, not a narrower version of it.
 Nothing here reads a file, a clock or a log, and nothing here decides anything:
 confirming, keeping, editing or revoking an occurrence is T06.3.
 """
+from .source_binding import matches
 import sys
 sys.dont_write_bytecode = True
 
@@ -241,6 +242,8 @@ def build_preview(documents, receipt, layout=DEFAULT_LAYOUT):
         rows_by_document.setdefault(row['documentId'], []).append(row)
         if row['entityId'] is None:
             blocking.append(row['rowId'])
+    if not matches(prepared, listing.get('documents')):
+        raise PreviewError()
     publishable = not blocking
     if publishable != (receipt.get('resolved') is True):
         raise PreviewError()

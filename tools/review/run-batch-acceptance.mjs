@@ -397,6 +397,8 @@ record('the-sweep-is-green-once-the-engine-is-restored',
 
 // --- bindings and limits --------------------------------------------------
 const BOUND = [
+  'python-core/desensitizer_core/sensitive/source_binding.py',
+  'desktop/shared/source-binding.ts',
   'python-core/desensitizer_core/sensitive/batch.py',
   'python-core/desensitizer_core/sensitive/decisions.py',
   'python-core/desensitizer_core/sensitive/review.py',

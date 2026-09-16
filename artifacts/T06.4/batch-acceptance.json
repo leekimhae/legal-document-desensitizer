@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T06.4",
-  "generatedAt": "2026-09-12T12:02:12.374Z",
+  "generatedAt": "2026-09-16T14:15:30.297Z",
   "batchVersion": "sensitive-batch-v1",
   "decisionsVersion": "sensitive-decisions-v1",
   "resolutionVersion": "sensitive-resolution-v1",
@@ -504,26 +504,28 @@
       "restored": true
     }
   ],
-  "ledgerSha256": "6dfa648a92d32ea196e07b97f1cd0649a4ed0c232eb8f62921ce009625dce877",
-  "trailSha256": "01325992db39b11f7f1242fd1f7b084be7c60533f760a73d7234ae47a26651d1",
+  "ledgerSha256": "1a46fe5a9aead89cbacdfd99cf12a061daa126c30da2389c245e3f99588a14d1",
+  "trailSha256": "09315627249c3d3e9c055a8b23f37174acff5ab7329c1307334d39ac4d84d3f4",
   "unitSuites": [
     "python-core/tests/test_sensitive_batch.py"
   ],
   "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
     "python-core/desensitizer_core/sensitive/batch.py": "6645f98d9288789bb3e93a4b26fcb44e0dc255d4e2c7485f29ff7502d37175ef",
-    "python-core/desensitizer_core/sensitive/decisions.py": "c981cd3eee1606657d44dabb8fba2e0f0ab3820b071d5658f2be15ef0c127270",
-    "python-core/desensitizer_core/sensitive/review.py": "f24ca93b6cd29b3a8d3c2343b6febab5aac387f8119b3f2b14c9e4e3732971fa",
+    "python-core/desensitizer_core/sensitive/decisions.py": "8017049a6d28790eeed5ceeb29e0f83a9b557865a9ba5909e758f314a2ed87a9",
+    "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
     "python-core/tests/test_sensitive_batch.py": "3d0eaf612deba1a5d85b3f33143d30d544dedcdc3964bc5098679377cc98100e",
     "desktop/shared/batch-contract.ts": "e8339c69ddf5cdbe2e75d7323115adbd10bb5b3e7d3d58bebaed67e4a73a9a97",
     "desktop/electron/review/batch-journal.ts": "a04977a0e17eb41bb9fdd2cb22fe165f2ed460ce84421e803bf07c508bd45081",
-    "desktop/electron/review/decision-journal.ts": "9747877d8acffbf26c702925a13c6c4d69f58a14c2612b3bf998e4cdeca61ab7",
+    "desktop/electron/review/decision-journal.ts": "0be7ad4995cab042b10a0144827249cd30714c05805247813fdfaa6749df4c58",
     "tools/review/batch_harness.py": "6351e0231f422626bb7bca4a7dec9016c4ab7e0f1b815c2a27bf66d486b95d2a",
-    "tools/review/run-batch-acceptance.mjs": "0f74e0f72565acfa14dc709e7331a4d18ee8448f7540f8fa24237ef16f45fd42",
+    "tools/review/run-batch-acceptance.mjs": "47bd50f998d16048a9ee4a1079dcdaa30c8a9934d12cce7ba578e1326c593a75",
     "tools/review/export-batch-contracts.mjs": "c9ed40a9bc784995c92bc9580dc34169356f0c7f91e399ae8ea4a9246cd50166",
     "contracts/review/batch-v1.json": "82c20e7b10761fd339c2a89913ff913609b1aa32340af7e28a1a79232e01ce30",
     "contracts/review/batch-journal-v1.json": "0ffa31b3f304c445832577c47db31515bb086a244b2e58bafb15a4e1337b9875",
     "tests/product/fixtures/batch-case.mjs": "f891a33a5f2eb31f6d447a1a90cdf1c08811395d7d82332d65be2323ae244856",
-    "tests/product/fixtures/batch-case-receipt.json": "6a2381493f9b1ac4def4f8d7b8ced26d74b0c2f27b89bd72a474bbb0725b7c9d",
+    "tests/product/fixtures/batch-case-receipt.json": "745a5f4165beab56cba22e9f8a32bf6a2f579a48592b1fd8ba7d926a3c42187c",
     "tests/product/fixtures/batch-documents.json": "02f4ed122f6eb343fcc1baed4a7a3e694b28f66cc96a87ca454a632cae17f40e"
   },
   "knownLimitations": [

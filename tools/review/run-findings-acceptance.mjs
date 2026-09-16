@@ -52,6 +52,10 @@ const artifactPath = join(root, 'artifacts/T06.1/findings-list-acceptance.json')
 // of the resolution receipt, so the resolution layer and the scanner behind it are
 // bound too: a rule change there moves what lands on the list.
 const sources = [
+  'python-core/desensitizer_core/sensitive/source_binding.py',
+  'python-core/tests/test_sensitive_source_binding.py',
+  'desktop/shared/source-binding.ts',
+  'tests/product/source-binding.test.mjs',
   'python-core/desensitizer_core/sensitive/review.py',
   'python-core/desensitizer_core/sensitive/resolution.py',
   'python-core/desensitizer_core/sensitive/categories.py',

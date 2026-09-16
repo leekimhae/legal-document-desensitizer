@@ -50,7 +50,7 @@ const focusedShot = resolve(dir, 'preview-focused.png');
 const blockedShot = resolve(dir, 'preview-blocked.png');
 const panelSource = 'desktop/renderer/src/PreviewPanel.tsx';
 const styleSource = 'desktop/renderer/src/preview.css';
-const sources = [panelSource, styleSource, 'desktop/renderer/src/styles.css',
+const sources = ['desktop/shared/source-binding.ts', panelSource, styleSource, 'desktop/renderer/src/styles.css',
   'desktop/shared/preview-contract.ts', 'desktop/shared/review-contract.ts', 'desktop/shared/sensitive-contract.ts',
   'python-core/desensitizer_core/sensitive/preview.py', 'contracts/review/preview-v1.json',
   'tests/product/fixtures/preview-browser.tsx', 'tests/product/fixtures/preview-case.mjs',

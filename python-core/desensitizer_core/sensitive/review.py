@@ -42,6 +42,7 @@ Nothing here touches a file, a clock or a log, and no third-party module is
 imported.  The list carries finding text because it is the review surface; the
 acceptance artefacts carry counts and fingerprints only.
 """
+from .source_binding import bindings_valid
 import sys
 sys.dont_write_bytecode = True
 
@@ -96,7 +97,7 @@ def _documents_of(resolution):
     if type(resolution) is not dict or resolution.get('resolutionVersion') != RESOLUTION_VERSION:
         raise ReviewError()
     documents = resolution.get('documents')
-    if type(documents) is not list or not documents:
+    if not bindings_valid(documents):
         raise ReviewError()
     conflicts = resolution.get('conflicts', [])
     if type(conflicts) is not list:
@@ -215,6 +216,7 @@ def findings_list(resolution):
         'resolutionVersion': RESOLUTION_VERSION,
         'resolved': resolution.get('resolved') is True,
         'rows': rows,
+        'documents': [{k: d[k] for k in ('documentId', 'textLength', 'textSha256')} for d in documents],
         'stats': {
             'rowCount': len(rows),
             'documentCount': len(documents),

@@ -140,11 +140,13 @@ def _damage(kind, documents, receipt):
         return documents, damaged
     if kind == 'use-a-character-outside-the-basic-plane':
         # Appended, not inserted, so the receipt's offsets still describe the
-        # text: the refusal must come from the character itself and not from an
-        # offset that no longer lines up.
+        # text. Re-scan so the material binding is current: the refusal must
+        # come from the character guard, not from stale material.
         outside = [dict(entry) for entry in documents]
         outside[-1] = dict(outside[-1], text=outside[-1]['text'] + '\U0001f600')
-        return outside, receipt
+        current = sensitive.resolve(outside, {'policyVersion': receipt['policyVersion'],
+                                               'enabled': receipt['enabled']})
+        return outside, current
     damaged = json.loads(json.dumps(receipt))
     damaged['resolutionVersion'] = 'sensitive-resolution-v0'
     return documents, damaged

@@ -1,3 +1,4 @@
+import { sourceBindingsSchema } from './source-binding.ts';
 import { z } from 'zod';
 import { SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema, sensitiveEvidenceSchema,
   SENSITIVE_UNVERIFIED_SUFFIX } from './sensitive-contract.ts';
@@ -139,6 +140,7 @@ export const sensitiveReviewListSchema = z.strictObject({
   reviewVersion: z.literal(SENSITIVE_REVIEW_VERSION),
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
   resolved: z.boolean(),
+  documents: sourceBindingsSchema,
   rows: z.array(sensitiveReviewRowSchema).max(SENSITIVE_REVIEW_MAX_ROWS),
   stats: z.strictObject({
     rowCount: z.number().int().min(0).max(SENSITIVE_REVIEW_MAX_ROWS),
@@ -160,7 +162,7 @@ export const sensitiveReviewListSchema = z.strictObject({
     invalid('Pending count disagrees with the list');
   if (list.stats.conflictRowCount !== list.rows.filter((row) => row.conflictIds.length > 0).length)
     invalid('Conflict row count disagrees with the list');
-  if (list.stats.documentCount !== new Set(list.rows.map((row) => row.documentId)).size)
+  if (list.stats.documentCount !== list.documents.length)
     invalid('Document count disagrees with the list');
   const agrees = (tally: Record<string, number>, reported: Record<string, number | undefined>): boolean =>
     [...new Set([...Object.keys(tally), ...Object.keys(reported)])]
@@ -262,7 +264,7 @@ interface ReceiptFinding {
   evidence: z.infer<typeof sensitiveEvidenceSchema>; verified: boolean;
   entityId: string | null; suggestedToken: string | null;
 }
-interface ReceiptDocument { documentId: string; findings: ReceiptFinding[] }
+interface ReceiptDocument { documentId: string; textLength: number; textSha256: string; findings: ReceiptFinding[] }
 
 // Mirrors `review._documents_of`: validate just enough of the receipt to build a
 // list, and refuse by name otherwise.  Everything a row copies is required here
@@ -273,7 +275,7 @@ function receiptDocuments(receipt: unknown): { documents: ReceiptDocument[]; con
   const record = receipt as Record<string, unknown>;
   if (record.resolutionVersion !== SENSITIVE_RESOLUTION_VERSION) throw new SensitiveReviewError();
   const documents = record.documents;
-  if (!Array.isArray(documents) || documents.length === 0) throw new SensitiveReviewError();
+  if (!Array.isArray(documents) || !sourceBindingsSchema.safeParse(documents.map(d => ({ documentId: d?.documentId, textLength: d?.textLength, textSha256: d?.textSha256 }))).success) throw new SensitiveReviewError();
   const conflicts = record.conflicts ?? [];
   if (!Array.isArray(conflicts)) throw new SensitiveReviewError();
   let total = 0;
@@ -367,6 +369,7 @@ export function buildSensitiveReviewList(receipt: unknown): SensitiveReviewList 
     reviewVersion: SENSITIVE_REVIEW_VERSION, resolutionVersion: SENSITIVE_RESOLUTION_VERSION,
     resolved: (receipt as Record<string, unknown>).resolved === true,
     rows,
+    documents: documents.map(({ documentId, textLength, textSha256 }) => ({ documentId, textLength, textSha256 })),
     stats: {
       rowCount: rows.length, documentCount: documents.length,
       pendingCount: rows.filter((row) => row.risk !== 'verified').length,

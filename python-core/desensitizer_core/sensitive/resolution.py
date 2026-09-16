@@ -82,6 +82,7 @@ Two boundaries are deliberate:
   imported.  The token *strings* are the sequential, reviewable form; replacing
   them with keyed pseudonyms is T05.5.
 """
+from .source_binding import binding, matches
 import sys
 sys.dont_write_bytecode = True
 
@@ -565,7 +566,7 @@ def resolve(documents, policy, decisions=()):
                              # it numbers by position inside one document, so two
                              # documents would print the same token for two people.
                              'suggestedToken': entity['token'] if entity else None})
-        documents_out.append({'documentId': document['documentId'],
+        documents_out.append({**binding(document),
                               'textLength': receipt['textLength'], 'findings': findings})
 
     groups_out = []
@@ -648,7 +649,7 @@ def redacted_case(documents, resolution):
     prepared = _documents(documents)
     texts = {document['documentId']: document['text'] for document in prepared}
     reported = resolution.get('documents')
-    if type(reported) is not list or len(reported) != len(prepared):
+    if not matches(prepared, reported):
         raise ResolutionError()
     output = []
     for entry in reported:
@@ -661,7 +662,8 @@ def redacted_case(documents, resolution):
             if (type(token) is not str or type(finding.get('start')) is not int
                     or type(finding.get('end')) is not int
                     or not 0 <= finding['start'] < finding['end'] <= len(text)
-                    or finding['start'] < cursor):
+                    or finding['start'] < cursor
+                    or text[finding['start']:finding['end']] != finding.get('text')):
                 raise ResolutionError()
             pieces.append(text[cursor:finding['start']])
             pieces.append(token)

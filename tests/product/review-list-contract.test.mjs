@@ -45,6 +45,7 @@ function listOf(rows) {
     reviewVersion: SENSITIVE_REVIEW_VERSION, resolutionVersion: 'sensitive-resolution-v1',
     resolved: rows.every((item) => item.risk !== 'pending-decision'),
     rows,
+    documents: [...new Set(rows.map(row => row.documentId))].map(documentId => ({ documentId, textLength: 100, textSha256: '0'.repeat(64) })),
     stats: {
       rowCount: rows.length,
       documentCount: new Set(rows.map((item) => item.documentId)).size,
@@ -207,12 +208,12 @@ test('a selector that could answer a different question is refused by name', () 
 test('the projection refuses a receipt it could not render honestly', () => {
   for (const receipt of [null, {}, { resolutionVersion: 'nope' },
     { resolutionVersion: 'sensitive-resolution-v1', documents: [] },
-    { resolutionVersion: 'sensitive-resolution-v1', documents: [{ documentId: 'd1', findings: [{}] }] }]) {
+    { resolutionVersion: 'sensitive-resolution-v1', documents: [{ documentId: 'd1', textLength: 26, textSha256: '0'.repeat(64), findings: [{}] }] }]) {
     assert.throws(() => buildSensitiveReviewList(receipt), (error) => error.code === 'SENSITIVE_REVIEW_INPUT_INVALID',
       JSON.stringify(receipt));
   }
   const torn = { resolutionVersion: 'sensitive-resolution-v1', resolved: true, conflicts: [],
-    documents: [{ documentId: 'd1', findings: [{ mentionId: 'd1:0', categoryId: 'bank_card',
+    documents: [{ documentId: 'd1', textLength: 26, textSha256: '0'.repeat(64), findings: [{ mentionId: 'd1:0', categoryId: 'bank_card',
       ruleId: 'bank_card:plain', variant: 'plain', start: 0, end: 4, text: '1234', confidencePermille: 700,
       evidence: {}, verified: true, entityId: 'bank_card-1', suggestedToken: null }] }] };
   assert.throws(() => buildSensitiveReviewList(torn), (error) => error.code === 'SENSITIVE_REVIEW_INPUT_INVALID');
@@ -221,14 +222,14 @@ test('the projection refuses a receipt it could not render honestly', () => {
 test('the projection builds one row per occurrence and derives every level', () => {
   const receipt = { resolutionVersion: 'sensitive-resolution-v1', resolved: false,
     conflicts: [{ conflictId: 'c1', mentionIds: ['d2:0'] }],
-    documents: [{ documentId: 'd1', findings: [
+    documents: [{ documentId: 'd1', textLength: 26, textSha256: '0'.repeat(64), findings: [
       { mentionId: 'd1:0', categoryId: 'id_card', ruleId: 'id_card:id18', variant: 'id18', start: 0, end: 6,
         text: '123456', confidencePermille: 970, verified: true, entityId: 'id_card-1',
         suggestedToken: '【身份证1】', evidence: evidenceOf('none') },
       { mentionId: 'd1:12', categoryId: 'bank_card', ruleId: 'bank_card:grouped', variant: 'grouped-unverified',
         start: 20, end: 26, text: '622200', confidencePermille: 500, verified: false, entityId: 'bank_card-1',
         suggestedToken: '【银行卡1】', evidence: { ...evidenceOf('none'), checksum: 'failed' } }] },
-    { documentId: 'd2', findings: [
+    { documentId: 'd2', textLength: 2, textSha256: '0'.repeat(64), findings: [
       { mentionId: 'd2:0', categoryId: 'name', ruleId: 'name:name-role', variant: 'name-role', start: 0, end: 2,
         text: '张三', confidencePermille: 880, verified: true, entityId: null, suggestedToken: null,
         evidence: evidenceOf('confirmed') }] }] };

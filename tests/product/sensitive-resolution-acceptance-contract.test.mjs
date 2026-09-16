@@ -124,7 +124,7 @@ test('the evidence is bound to the current engine sources and to the corpus it m
   // bound too: a rule change there moves what a name is anchored to.
   assert.ok(Object.keys(artifact.sourceSha256).length >= 24, 'every source the behaviour passes through must be bound');
   for (const [path, hash] of Object.entries(artifact.sourceSha256)) {
-    assert.match(path, /^(python-core\/desensitizer_core\/sensitive\/[a-z_/]+\.py|tools\/sensitive\/sensitive_harness\.py|python-core\/tests\/test_sensitive_resolution\.py)$/);
+    assert.match(path, /^(python-core\/desensitizer_core\/sensitive\/[a-z_/]+\.py|tools\/sensitive\/sensitive_harness\.py|python-core\/tests\/test_sensitive_(resolution|source_binding)\.py)$/);
     assert.equal(digest(await readFile(join(root, path), 'utf8')), hash, `stale evidence for ${path}`);
   }
   assert.ok('python-core/desensitizer_core/sensitive/resolution.py' in artifact.sourceSha256);

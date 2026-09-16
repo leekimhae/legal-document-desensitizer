@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T06.3",
-  "generatedAt": "2026-09-12T12:03:20.885Z",
+  "generatedAt": "2026-09-16T14:15:28.288Z",
   "decisionsVersion": "sensitive-decisions-v1",
   "resolutionVersion": "sensitive-resolution-v1",
   "productionReady": false,
@@ -480,18 +480,22 @@
       "restored": true
     }
   ],
-  "trailSha256": "f75816cea1375243fb994eb2a0e474418ee34261500654a791a14d43f52740d1",
+  "trailSha256": "23dadde555a482af4a80bc945183c4e910da89f1d82fec2d93b8b5dd6b9214e9",
   "unitSuites": [
     "python-core/tests/test_sensitive_decisions.py"
   ],
   "sourceSha256": {
-    "python-core/desensitizer_core/sensitive/decisions.py": "c981cd3eee1606657d44dabb8fba2e0f0ab3820b071d5658f2be15ef0c127270",
+    "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+    "python-core/tests/test_sensitive_source_binding.py": "7332c0a4ea889569f8f46b0ab57a785758fd6b54be5160aa9a9736065a9be723",
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+    "tests/product/source-binding.test.mjs": "00e3fe56b2f0cf21acb6a4dedf8548deda9bb5080acf68c25d994cadd4073c08",
+    "python-core/desensitizer_core/sensitive/decisions.py": "8017049a6d28790eeed5ceeb29e0f83a9b557865a9ba5909e758f314a2ed87a9",
     "python-core/tests/test_sensitive_decisions.py": "0703e1d4e449e1548833559d86a0a669b58072bf751f8f7718ee0b09bc53fbc8",
-    "desktop/shared/decision-contract.ts": "6983a6cdb42d32d5b406a2e7c54ed3a1c6e331a9fdbac81024d7ac9297155efe",
-    "desktop/electron/review/decision-journal.ts": "9747877d8acffbf26c702925a13c6c4d69f58a14c2612b3bf998e4cdeca61ab7",
+    "desktop/shared/decision-contract.ts": "effddf50d1381ced2b186cca8c8ce12034c445781dc8f1fa78e38a477d788b8b",
+    "desktop/electron/review/decision-journal.ts": "0be7ad4995cab042b10a0144827249cd30714c05805247813fdfaa6749df4c58",
     "desktop/electron/review/decision-journal-store.ts": "e1051fb9d8928a9d4b1acd70d527f9790371a3fad1faf52bf02558bc126823e0",
     "tools/review/decision_harness.py": "e5c3ae60ff1738b1affc1d1919c1f075b3b08139d1e72110231ad1a5a182a898",
-    "tools/review/run-decision-acceptance.mjs": "5bb458b451c038043ab4fa40e08364ead55299fac927e8744d2ace260f31db18",
+    "tools/review/run-decision-acceptance.mjs": "088c8e5a53030bc49315de92cbe81fe7b4284ea721e4a37c921e2458b2468001",
     "tools/review/export-decision-contracts.mjs": "e5e168008de4da83693678c60622dc1ad554f4a8158276986716ad155fc369c1",
     "contracts/review/decision-v1.json": "9d9309c79770783071995f7b08d240e2d095cbbb24f080401c9529f75c588d36",
     "contracts/review/decision-journal-v1.json": "59b9d8946ca86571586b53e5eadc7b0325d0ce67dde9e1d587cce8e0620ea358",

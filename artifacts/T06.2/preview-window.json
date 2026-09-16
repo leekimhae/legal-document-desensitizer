@@ -4,7 +4,7 @@
   "status": "passed",
   "syntheticOnly": true,
   "productionReady": false,
-  "capturedAt": "2026-09-16T13:44:41.142Z",
+  "capturedAt": "2026-09-16T14:14:01.973Z",
   "screenshot": "artifacts/T06.2/preview-ui/preview-selected.png",
   "sourcedScreenshot": "artifacts/T06.2/preview-ui/preview-focused.png",
   "blockedScreenshot": "artifacts/T06.2/preview-ui/preview-blocked.png",
@@ -1271,19 +1271,20 @@
     "窗口尺寸 1366×900、浅色主题：未做窄屏与深色主题的视觉验收。"
   ],
   "sourceSha256": {
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
     "desktop/renderer/src/PreviewPanel.tsx": "b609058216e888337fceb1380936c796e6a8d02e73f4eeabde9206b636f8b62d",
     "desktop/renderer/src/preview.css": "2a0b792259dbbdcb9204a77066b7382a337f9e4134217c4b2ea046ffa8e95d4c",
     "desktop/renderer/src/styles.css": "24cb920fde7e4de14f07b27fc83cdfcee63e16025157725deaeb4a5e53a72847",
-    "desktop/shared/preview-contract.ts": "0257aff7f8d9cd6e3e77e430b498e0502eb8d5e1325358ab213861dd506fe0ab",
-    "desktop/shared/review-contract.ts": "a478e63d8ab6cc046e6840c3da7c17f786b0e218e98db6288b5719e19412bbc5",
-    "desktop/shared/sensitive-contract.ts": "8ff2bc52ad07cea77e3e1e8a209e4f8c7265ebaef6d7de9483651e7f9a27dfb3",
-    "python-core/desensitizer_core/sensitive/preview.py": "4763b91b8235c0e6997b362f94805febf8e1601026b72dff509edb6099d0a4fb",
+    "desktop/shared/preview-contract.ts": "2020cb46aefe31781e013f6df5609f656b8a53a875ebf6525c9093c587ee30be",
+    "desktop/shared/review-contract.ts": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
+    "desktop/shared/sensitive-contract.ts": "2a2f55fa3def6fed2f69a005f8b1aba539ea48d61218f567a232434a5fdaa4ee",
+    "python-core/desensitizer_core/sensitive/preview.py": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
     "contracts/review/preview-v1.json": "81cc3f44459fbda3d37a7b3bcde631bb38e0fe7eb2920758036b3a2d46bc70be",
     "tests/product/fixtures/preview-browser.tsx": "b25324ef011bafedcaad99519db6fcc1a7100a395d124bfa092bffbe68f62d6d",
     "tests/product/fixtures/preview-case.mjs": "53b50575561c0fd47bced937f3f7b1cd789287dbf0424443a8df5ad39aa2c972",
-    "tests/product/fixtures/preview-cleared-receipt.json": "db2d76eed6b064f616a9d2c04e993f47802779c443454ff157f53b7509f646e3",
-    "tests/product/fixtures/preview-blocked-receipt.json": "f580ec6f6e48a7207f4e70744c9a97a4fecd866bad76d02fed9739c7400ec052",
+    "tests/product/fixtures/preview-cleared-receipt.json": "39b1447060e364a1fb219cf9b3978e98989a435f38bb6b3bf53f2983aecb5a06",
+    "tests/product/fixtures/preview-blocked-receipt.json": "04e76cd7384a481d3b6f390053adc5d8ca65ce6a7312653d6005c19af798163c",
     "tools/acceptance/preview-window.cjs": "78ca49d827f3eccbbdea6fdb32f1d3d5edb8dc885123d22a7b66916f383118bb",
-    "tools/acceptance/run-preview-window.mjs": "bb3bdf40b7dfd82049aff08060755a58f89c42e84ff9b610adb514a4cb8f6f38"
+    "tools/acceptance/run-preview-window.mjs": "e62bc22df4980d8e071ea875a5b5eb4ec9521421d49972b66ecf94601dbd8806"
   }
 }

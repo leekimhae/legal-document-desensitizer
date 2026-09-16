@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T06.1",
-  "generatedAt": "2026-09-16T13:42:43.914Z",
+  "generatedAt": "2026-09-16T14:15:20.593Z",
   "reviewVersion": "sensitive-review-v1",
   "resolutionVersion": "sensitive-resolution-v1",
   "productionReady": false,
@@ -299,17 +299,21 @@
     }
   ],
   "sourceSha256": {
-    "python-core/desensitizer_core/sensitive/review.py": "f24ca93b6cd29b3a8d3c2343b6febab5aac387f8119b3f2b14c9e4e3732971fa",
-    "python-core/desensitizer_core/sensitive/resolution.py": "58a15bf832d6f511cad1ee9854480a88e24264fad23c9d768dc8ab8e42d02d7e",
+    "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+    "python-core/tests/test_sensitive_source_binding.py": "7332c0a4ea889569f8f46b0ab57a785758fd6b54be5160aa9a9736065a9be723",
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+    "tests/product/source-binding.test.mjs": "00e3fe56b2f0cf21acb6a4dedf8548deda9bb5080acf68c25d994cadd4073c08",
+    "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
+    "python-core/desensitizer_core/sensitive/resolution.py": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
     "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
     "python-core/desensitizer_core/sensitive/folding.py": "7307eae1e1a38e2bd8cd01b31af0fe49094357a8cdb505c363dbb148d808947d",
-    "desktop/shared/review-contract.ts": "a478e63d8ab6cc046e6840c3da7c17f786b0e218e98db6288b5719e19412bbc5",
-    "desktop/shared/sensitive-contract.ts": "8ff2bc52ad07cea77e3e1e8a209e4f8c7265ebaef6d7de9483651e7f9a27dfb3",
+    "desktop/shared/review-contract.ts": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
+    "desktop/shared/sensitive-contract.ts": "2a2f55fa3def6fed2f69a005f8b1aba539ea48d61218f567a232434a5fdaa4ee",
     "contracts/review/findings-list-v1.json": "5dab0683a97d6b8945b7863709e3fc7f5f2639f2330f4b09eac6cb19f374a182",
     "tools/review/review_harness.py": "c5eee0ded44a61bc9b7bcd6c8373932e934ac87f55098a4cdb61b2d9032adfa4",
     "tools/review/export-contracts.mjs": "6f5c5690a21bcd156032edbfe7bae52f14e26c03f8280ebf0e1b0eead34c5736",
-    "tools/review/run-findings-acceptance.mjs": "bfff48ee0bc400f1300ef732169633c8e313ce07a1e5c68beedf2d83b32d7cce",
+    "tools/review/run-findings-acceptance.mjs": "1e321095b859b32b7de336c4d310596827f8f62cd265f0e06fa8ec04a3947a8c",
     "python-core/tests/test_sensitive_review.py": "5e11c967f4798a1378c2e2254ed4e469c2a8a7cbf9741069826b23220a165f99"
   },
   "checks": [

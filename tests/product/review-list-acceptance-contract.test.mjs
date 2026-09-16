@@ -154,7 +154,7 @@ test('the evidence is bound to the current engine, mirror, pin and harness', asy
   const artifact = await load();
   assert.ok(Object.keys(artifact.sourceSha256).length >= 10, '每份被测源码都要被绑定');
   for (const [path, hash] of Object.entries(artifact.sourceSha256)) {
-    assert.match(path, /^(python-core\/(desensitizer_core\/sensitive\/[a-z_]+\.py|tests\/test_sensitive_review\.py)|desktop\/shared\/(review|sensitive)-contract\.ts|contracts\/review\/findings-list-v1\.json|tools\/review\/[a-z_-]+\.(py|mjs))$/);
+    assert.match(path, /^(python-core\/(desensitizer_core\/sensitive\/[a-z_]+\.py|tests\/test_sensitive_(review|source_binding)\.py)|desktop\/shared\/(review|sensitive)-contract\.ts|contracts\/review\/findings-list-v1\.json|tools\/review\/[a-z_-]+\.(py|mjs)|desktop\/shared\/source-binding\.ts|tests\/product\/source-binding\.test\.mjs)$/);
     assert.equal(digest(await readFile(join(root, path), 'utf8')), hash, `stale evidence for ${path}`);
   }
   // The pin and both implementations are bound, so a hand-edit of the checked-in

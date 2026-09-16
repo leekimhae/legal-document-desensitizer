@@ -60,6 +60,10 @@ const artifactPath = join(root, 'artifacts/T06.2/preview-acceptance.json');
 // receipt, so the layers behind this one are bound too: a rule change in the
 // scanner moves what the Agent pane is allowed to show.
 const sources = [
+  'python-core/desensitizer_core/sensitive/source_binding.py',
+  'python-core/tests/test_sensitive_source_binding.py',
+  'desktop/shared/source-binding.ts',
+  'tests/product/source-binding.test.mjs',
   'python-core/desensitizer_core/sensitive/preview.py',
   'python-core/desensitizer_core/sensitive/review.py',
   'python-core/desensitizer_core/sensitive/resolution.py',

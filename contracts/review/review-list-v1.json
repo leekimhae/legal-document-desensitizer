@@ -13,6 +13,36 @@
     "resolved": {
       "type": "boolean"
     },
+    "documents": {
+      "minItems": 1,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "textLength": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "textSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "documentId",
+          "textLength",
+          "textSha256"
+        ],
+        "additionalProperties": false
+      }
+    },
     "rows": {
       "maxItems": 20000,
       "type": "array",
@@ -336,6 +366,7 @@
     "reviewVersion",
     "resolutionVersion",
     "resolved",
+    "documents",
     "rows",
     "stats"
   ],

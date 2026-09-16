@@ -40,7 +40,7 @@ function removeOwnedPath(path,{suffix,recursive=false}){
 const root=resolve('.'),dir=resolve('artifacts/T06.1/findings-ui'),screenshot=resolve(dir,'findings.png');
 const pinnedScreenshot=resolve(dir,'findings-pinned.png');
 const panelSource='desktop/renderer/src/FindingsPanel.tsx';
-const sources=[panelSource,'desktop/renderer/src/findings.css','desktop/renderer/src/styles.css',
+const sources=['desktop/shared/source-binding.ts', panelSource,'desktop/renderer/src/findings.css','desktop/renderer/src/styles.css',
  'desktop/shared/review-contract.ts','desktop/shared/sensitive-contract.ts',
  'python-core/desensitizer_core/sensitive/review.py','contracts/review/findings-list-v1.json',
  'tests/product/fixtures/findings-browser.tsx','tests/product/fixtures/findings-case.mjs',

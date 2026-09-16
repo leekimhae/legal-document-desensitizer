@@ -551,7 +551,7 @@ export const sensitiveResolutionConflictSchema = z.strictObject({ conflictId: z.
   });
 export type SensitiveResolutionConflict = z.infer<typeof sensitiveResolutionConflictSchema>;
 
-export const sensitiveResolutionDocumentSchema = z.strictObject({ documentId: z.string().min(1).max(64),
+export const sensitiveResolutionDocumentSchema = z.strictObject({ textSha256: z.string().regex(/^[a-f0-9]{64}$/), documentId: z.string().min(1).max(64),
   textLength: z.number().int().min(0).max(1_000_000),
   findings: z.array(sensitiveResolvedFindingSchema).max(5000) })
   .superRefine((document, ctx) => {

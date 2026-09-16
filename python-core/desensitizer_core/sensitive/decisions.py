@@ -50,6 +50,7 @@ journal on disk belongs to the host layer; replaying it belongs to this one.
 import sys
 sys.dont_write_bytecode = True
 
+from .source_binding import bindings_valid, matches
 import hashlib
 import json
 import re
@@ -245,6 +246,13 @@ def new_journal(resolution_version, salt):
             'saltFingerprint': salt_fingerprint(salt), 'records': []}
 
 
+def _bound_value_digest(salt, row, listing):
+    if not bindings_valid(listing.get('documents')):
+        raise DecisionError()
+    return _sha256((value_digest(salt, row['categoryId'], row['text']) + '\n' +
+                    _canonical(listing['documents'])).encode('utf-8'))
+
+
 def _rows_of(listing):
     """The rows of a findings list, checked to the depth this layer binds to.
 
@@ -254,6 +262,8 @@ def _rows_of(listing):
     other, and the two languages would disagree about the same case.
     """
     if type(listing) is not dict or listing.get('reviewVersion') != review.REVIEW_VERSION:
+        raise DecisionError()
+    if not bindings_valid(listing.get('documents')):
         raise DecisionError()
     rows, stats = listing.get('rows'), listing.get('stats')
     if type(rows) is not list or len(rows) > MAX_RECORDS:
@@ -442,7 +452,7 @@ def decide(journal, listing, salt, row_id, kind, actor, at, token=None, revokes=
     record = {'seq': seq, 'rowId': row_id, 'kind': kind, 'actor': actor, 'at': at,
               'token': token if kind == 'edit' else None,
               'revokes': revokes if kind == REVOKE_KIND else None,
-              'valueDigest': value_digest(salt, row['categoryId'], row['text']),
+              'valueDigest': _bound_value_digest(salt, row, listing),
               'previousDigest': current['records'][-1]['digest'] if current['records'] else None,
               'digest': None}
     record['digest'] = _record_digest(record)
@@ -473,7 +483,7 @@ def replay(journal, listing, salt):
         row = by_id.get(record['rowId'])
         if row is None:
             raise DecisionError('SENSITIVE_DECISION_ROW_UNKNOWN')
-        if value_digest(salt, row['categoryId'], row['text']) != record['valueDigest']:
+        if _bound_value_digest(salt, row, listing) != record['valueDigest']:
             raise DecisionError('SENSITIVE_DECISION_VALUE_MISMATCH')
     effective = _effective(current['records'])
     revoked, revisions = {}, {}
@@ -576,6 +586,8 @@ def apply_decisions(documents, listing, journal, salt):
             raise DecisionError('SENSITIVE_DECISION_ROW_UNKNOWN')
         grouped.setdefault(row['documentId'], []).append(row)
 
+    if not matches(prepared, listing.get('documents')):
+        raise DecisionError()
     planned, outcomes = {}, []
     for entry in prepared:
         document_id, text = entry['documentId'], entry['text']

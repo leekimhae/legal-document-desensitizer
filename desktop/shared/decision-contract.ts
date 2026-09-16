@@ -188,9 +188,9 @@ export const sensitiveDecisionViewSchema = z.strictObject({
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
   saltFingerprint: sensitiveDecisionDigestSchema,
   records: z.array(sensitiveDecisionRecordSchema),
-  entries: z.array(sensitiveDecisionEntrySchema).min(1),
+  entries: z.array(sensitiveDecisionEntrySchema),
   stats: z.strictObject({
-    rowCount: z.number().int().min(1).max(SENSITIVE_DECISION_MAX_RECORDS),
+    rowCount: z.number().int().min(0).max(SENSITIVE_DECISION_MAX_RECORDS),
     recordCount: z.number().int().min(0).max(SENSITIVE_DECISION_MAX_RECORDS),
     undecidedCount: z.number().int().min(0).max(SENSITIVE_DECISION_MAX_RECORDS),
     keptCount: z.number().int().min(0).max(SENSITIVE_DECISION_MAX_RECORDS),

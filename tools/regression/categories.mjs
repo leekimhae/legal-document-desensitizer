@@ -115,6 +115,7 @@ export const MEMBERSHIP = {
     'tests/product/decision-acceptance-contract.test.mjs',
     'tests/product/decision-contract.test.mjs',
     'tests/product/electron-window-contract.test.mjs',
+    'tests/product/environment-acceptance-contract.test.mjs',
     'tests/product/full-regression-acceptance-contract.test.mjs',
     'tests/product/import-acceptance-contract.test.mjs',
     'tests/product/ipc-acceptance-contract.test.mjs',

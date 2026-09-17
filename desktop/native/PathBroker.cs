@@ -25,6 +25,13 @@ public static class Broker {
     static readonly HashSet<string> OwnedAcls = new HashSet<string>();
     static readonly Dictionary<string, Mutex> Locks = new Dictionary<string, Mutex>();
     static readonly Dictionary<string, PathLease> LockPaths = new Dictionary<string, PathLease>();
+    // .NET Framework's managed path APIs enforce the legacy 260-character limit and
+    // reject the \\?\ namespace, which would cap a broker that deliberately accepts
+    // paths up to 1024. So no path string ever reaches System.IO: parents come from
+    // substring work, directory listings from FindFirstFileW, and ACLs from the
+    // named-security APIs, all against the same \\?\ namespace used elsewhere.
+    const int SeFileObject = 1, DaclSecurityInformation = 4;
+    const int FindDataSize = 592, FindNameOffset = 44;
     [StructLayout(LayoutKind.Sequential)] public struct FileInfo {
         public uint Attributes; public System.Runtime.InteropServices.ComTypes.FILETIME Created, Accessed, Written;
         public uint Volume, SizeHigh, SizeLow, Links, IndexHigh, IndexLow;
@@ -35,13 +42,44 @@ public static class Broker {
     [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)] static extern bool GetFileInformationByHandle(SafeFileHandle handle, out FileInfo info);
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern uint GetFinalPathNameByHandleW(SafeFileHandle handle, StringBuilder path, uint size, uint flags);
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern bool CreateDirectoryW(string path, IntPtr security);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern IntPtr FindFirstFileW(string pattern, IntPtr data);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern bool FindNextFileW(IntPtr find, IntPtr data);
+    [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)] static extern bool FindClose(IntPtr find);
+    [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)] static extern IntPtr LocalFree(IntPtr memory);
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true)] static extern uint GetDriveTypeW(string root);
+    [DllImport("advapi32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+    static extern uint GetNamedSecurityInfoW(string name, int type, uint info, out IntPtr owner, out IntPtr group, out IntPtr dacl, out IntPtr sacl, out IntPtr descriptor);
+    [DllImport("advapi32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+    static extern uint SetNamedSecurityInfoW(string name, int type, uint info, IntPtr owner, IntPtr group, IntPtr dacl, IntPtr sacl);
+    [DllImport("advapi32.dll", ExactSpelling=true, SetLastError=true)] static extern uint GetSecurityDescriptorLength(IntPtr descriptor);
     static void Fail(string code) { throw new PathFailure(code); }
     static string Identity(FileInfo info) { return info.Volume.ToString("x8") + ":" + info.IndexHigh.ToString("x8") + info.IndexLow.ToString("x8"); }
     static long Size(FileInfo info) { return ((long)info.SizeHigh << 32) | info.SizeLow; }
     static void NativeFailure() {
         int code = Marshal.GetLastWin32Error();
         Fail(code == 80 || code == 183 ? "PATH_COLLISION" : code == 32 || code == 33 ? "PATH_BUSY" : "PATH_IO");
+    }
+    static void NativeStatus(uint status) { Fail(status == 5 ? "PATH_DENIED" : "PATH_IO"); }
+    // Callers pass an already validated, backslash-normalised path, so the parent is a
+    // pure string cut. A drive root keeps its trailing separator.
+    static string Parent(string path) {
+        int cut = path.LastIndexOf('\\');
+        return cut <= 2 ? path.Substring(0, 3) : path.Substring(0, cut);
+    }
+    static List<string> Children(string path) {
+        var names = new List<string>(); IntPtr data = Marshal.AllocHGlobal(FindDataSize);
+        try {
+            IntPtr find = FindFirstFileW(@"\\?\" + path + @"\*", data);
+            if (find == new IntPtr(-1)) NativeFailure();
+            try {
+                do {
+                    string name = Marshal.PtrToStringUni(new IntPtr(data.ToInt64() + FindNameOffset));
+                    if (String.IsNullOrEmpty(name)) break;
+                    if (name != "." && name != "..") names.Add(name);
+                } while (FindNextFileW(find, data));
+            } finally { FindClose(find); }
+        } finally { Marshal.FreeHGlobal(data); }
+        return names;
     }
     public static string Validate(string path) {
         if (path == null || path.Length > 1024 || !Regex.IsMatch(path, @"^[A-Za-z]:[\\/]")) Fail("PATH_INVALID");
@@ -70,7 +108,7 @@ public static class Broker {
         try {
             string[] parts = path.Substring(3).Split('\\'); string current = path.Substring(0,3); bool anchored = anchor == null;
             for (int i = -1; i < parts.Length; i++) {
-                if (i >= 0) { if (parts[i].Length == 0) continue; current = System.IO.Path.Combine(current, parts[i]); }
+                if (i >= 0) { if (parts[i].Length == 0) continue; current = current.EndsWith("\\", StringComparison.Ordinal) ? current + parts[i] : current + "\\" + parts[i]; }
                 bool last = String.Equals(current, path, StringComparison.OrdinalIgnoreCase);
                 // Attribute-only handles do not participate in Windows share-access
                 // checks. Include READ_DATA/LIST_DIRECTORY so denying SHARE_DELETE
@@ -102,8 +140,34 @@ public static class Broker {
     static void Expected(PathLease lease, string identity) { if (identity != null && Identity(lease.Info) != identity) Fail("PATH_CHANGED"); }
     static Dictionary<string, object> Info(PathLease lease) { return new Dictionary<string, object> {
         {"identity", Identity(lease.Info)}, {"directory", (lease.Info.Attributes & 0x10) != 0}, {"readonly", (lease.Info.Attributes & 1) != 0}, {"bytes", Size(lease.Info)} }; }
-    static FileSystemSecurity Security(string path, bool directory) { return directory ? (FileSystemSecurity)Directory.GetAccessControl(path, AccessControlSections.Access) : File.GetAccessControl(path, AccessControlSections.Access); }
-    static void SaveSecurity(string path, bool directory, FileSystemSecurity security) { if (directory) Directory.SetAccessControl(path, (DirectorySecurity)security); else File.SetAccessControl(path, (FileSecurity)security); }
+    // Named-security APIs keep the ACL path in the same \\?\ namespace as every other
+    // handle, so granting on a deep tree no longer depends on the 260-character limit.
+    static FileSystemSecurity Security(string path, bool directory) {
+        IntPtr owner, group, dacl, sacl, descriptor;
+        uint status = GetNamedSecurityInfoW(@"\\?\" + path, SeFileObject, DaclSecurityInformation, out owner, out group, out dacl, out sacl, out descriptor);
+        if (status != 0) NativeStatus(status);
+        try {
+            FileSystemSecurity security = directory ? (FileSystemSecurity)new DirectorySecurity() : new FileSecurity();
+            byte[] bytes = new byte[GetSecurityDescriptorLength(descriptor)];
+            Marshal.Copy(descriptor, bytes, 0, bytes.Length);
+            security.SetSecurityDescriptorBinaryForm(bytes);
+            return security;
+        } finally { LocalFree(descriptor); }
+    }
+    static void SaveSecurity(string path, FileSystemSecurity security) {
+        RawSecurityDescriptor descriptor = new RawSecurityDescriptor(security.GetSecurityDescriptorBinaryForm(), 0);
+        // A null DACL grants everyone full control; silently reinterpreting it as an
+        // empty one would look like a successful revoke while widening access.
+        if (descriptor.DiscretionaryAcl == null) Fail("PATH_DENIED");
+        byte[] bytes = new byte[descriptor.DiscretionaryAcl.BinaryLength];
+        descriptor.DiscretionaryAcl.GetBinaryForm(bytes, 0);
+        IntPtr dacl = Marshal.AllocHGlobal(bytes.Length);
+        try {
+            Marshal.Copy(bytes, 0, dacl, bytes.Length);
+            uint status = SetNamedSecurityInfoW(@"\\?\" + path, SeFileObject, DaclSecurityInformation, IntPtr.Zero, IntPtr.Zero, dacl, IntPtr.Zero);
+            if (status != 0) NativeStatus(status);
+        } finally { Marshal.FreeHGlobal(dacl); }
+    }
     static object Acl(PathLease lease, Dictionary<string, object> input, bool revoke) {
         string sidText = Str(input, "sid"); if (!Regex.IsMatch(sidText, @"^S-1-15-2(?:-\d+){7}$")) Fail("PATH_DENIED");
         SecurityIdentifier sid = new SecurityIdentifier(sidText); bool directory = (lease.Info.Attributes & 0x10) != 0;
@@ -138,17 +202,18 @@ public static class Broker {
             }
         }
         if (!revoke) OwnedAcls.Add(ownerKey);
-        SaveSecurity(lease.Path, directory, security);
+        SaveSecurity(lease.Path, security);
         if (revoke) OwnedAcls.Remove(ownerKey);
         return new Dictionary<string, object> {{"applied", true}};
         } finally { foreach (PathLease item in descendants) item.Dispose(); }
     }
     static void ValidateTree(PathLease root, string path, int depth, List<PathLease> handles) {
         if (depth > 16) Fail("PATH_LIMIT");
-        foreach (string name in Directory.EnumerateFileSystemEntries(path)) {
+        foreach (string name in Children(path)) {
             if (handles.Count >= 1024) Fail("PATH_LIMIT");
-            PathLease item = Open(name, 0x80, 3, root.Path, Identity(root.Info)); handles.Add(item);
-            if ((item.Info.Attributes & 0x10) != 0) ValidateTree(root, name, depth + 1, handles);
+            string child = path + "\\" + name;
+            PathLease item = Open(child, 0x80, 3, root.Path, Identity(root.Info)); handles.Add(item);
+            if ((item.Info.Attributes & 0x10) != 0) ValidateTree(root, child, depth + 1, handles);
         }
     }
     static object Lock(PathLease lease, Dictionary<string, object> input) {
@@ -206,9 +271,9 @@ public static class Broker {
         if (op == "move-new") {
             string destination = Validate(Str(input,"destination"));
             // Only a same-parent insertion; never replace even an empty destination.
-            if (!String.Equals(System.IO.Path.GetDirectoryName(Validate(path)),System.IO.Path.GetDirectoryName(destination),StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
+            if (!String.Equals(Parent(Validate(path)),Parent(destination),StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
             using (PathLease source = Open(path,0x10080,3,anchor,anchorIdentity)) {
-                Expected(source,identity); byte[] name = Encoding.Unicode.GetBytes(destination);
+                Expected(source,identity); byte[] name = Encoding.Unicode.GetBytes(@"\\?\" + destination);
                 int offset = 2 * IntPtr.Size + 4; byte[] data = new byte[offset + name.Length + 2];
                 Array.Copy(BitConverter.GetBytes(name.Length),0,data,2*IntPtr.Size,4); Array.Copy(name,0,data,offset,name.Length);
                 if (!SetFileInformationByHandle(source.Handle,3,data,(uint)data.Length)) NativeFailure();
@@ -217,7 +282,7 @@ public static class Broker {
         }
         if (op == "mkdir") {
             path = Validate(path);
-            using (PathLease parent = Open(System.IO.Path.GetDirectoryName(path), 0x80, 3, anchor, anchorIdentity)) {
+            using (PathLease parent = Open(Parent(path), 0x80, 3, anchor, anchorIdentity)) {
                 if (!CreateDirectoryW(@"\\?\" + path, IntPtr.Zero)) NativeFailure();
                 using (PathLease created = Open(path, 0x80, 3, anchor, anchorIdentity)) return Info(created);
             }

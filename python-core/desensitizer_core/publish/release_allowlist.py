@@ -44,6 +44,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import sys
 import unicodedata
 
@@ -484,6 +485,28 @@ def _counts(copies, refused):
     }
 
 
+def _check_target_path(target):
+    """Reject redirected destinations, including missing children of junctions."""
+    current = os.path.abspath(target)
+    while True:
+        try:
+            info = os.lstat(current)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            raise ReleaseAllowlistError(CODE_TARGET_INVALID, '无法核实目标路径') from None
+        else:
+            if (stat.S_ISLNK(info.st_mode)
+                    or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                raise ReleaseAllowlistError(CODE_TARGET_INVALID, '目标路径包含链接或重解析点')
+        parent = os.path.dirname(current)
+        if parent == current:
+            break
+        current = parent
+    if _lands_elsewhere(target):
+        raise ReleaseAllowlistError(CODE_TARGET_INVALID, '目标路径发生重定向')
+
+
 def _checked_roots(source_root, target_root):
     if type(source_root) is not str or type(target_root) is not str \
             or not source_root or not target_root:
@@ -492,6 +515,7 @@ def _checked_roots(source_root, target_root):
     target = os.path.abspath(target_root)
     if not os.path.isdir(source):
         raise ReleaseAllowlistError(CODE_SOURCE_INVALID, '`%s` 不是目录' % source_root)
+    _check_target_path(target)
     if _fold_key(source) == _fold_key(target) or is_inside(source, target):
         # A target inside the source would be read back as material on the next
         # walk: the builder would be publishing its own output.
@@ -522,6 +546,7 @@ def plan(source_root, target_root):
 
 
 def _target_state(target):
+    _check_target_path(target)
     if not os.path.exists(target):
         return 'absent'
     if not os.path.isdir(target):
@@ -557,13 +582,17 @@ def build(source_root, target_root, plan_digest):
 
     directories = sorted({entry['path'].split('/')[0] for entry in fresh['copies']})
     os.makedirs(target, exist_ok=True)
+    _check_target_path(target)
     for directory in directories:
-        os.makedirs(os.path.join(target, directory), exist_ok=True)
+        destination_directory = os.path.join(target, directory)
+        _check_target_path(destination_directory)
+        os.makedirs(destination_directory, exist_ok=True)
     for entry in fresh['copies']:
         origin = os.path.join(source, *entry['path'].split('/'))
         destination = os.path.join(target, *entry['path'].split('/'))
         with open(origin, 'rb') as handle:
             data = handle.read()
+        _check_target_path(destination)
         with open(destination, 'wb') as handle:
             handle.write(data)
         with open(destination, 'rb') as handle:

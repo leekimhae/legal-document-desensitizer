@@ -99,6 +99,59 @@ class ReleaseTestCase(unittest.TestCase):
         return plan
 
 
+class TestTargetJunctions(ReleaseTestCase):
+    def check_junction(self, *, nested=False, occupied=False, dangling=False):
+        plan = ra.plan(str(self.source), str(self.target))
+        outside = BASE / 'outside'
+        outside.mkdir()
+        if occupied:
+            _write(outside, 'sentinel.txt', b'unchanged')
+        link = self.target
+        target = link / 'new' / 'release' if nested else link
+        _link(str(link), str(outside))
+        try:
+            if dangling:
+                outside.rmdir()
+            before = _snapshot(outside)
+            names = sorted(os.listdir(outside)) if outside.exists() else None
+            for operation in (lambda: ra.plan(str(self.source), str(target)),
+                              lambda: ra.build(str(self.source), str(target), plan['planDigest'])):
+                with self.subTest(operation=operation):
+                    with self.assertRaises(ra.ReleaseAllowlistError) as caught:
+                        operation()
+                    self.assertEqual(caught.exception.code, ra.CODE_TARGET_INVALID)
+                    self.assertEqual(_snapshot(outside), before)
+                    self.assertEqual(sorted(os.listdir(outside)) if outside.exists() else None, names)
+            self.assertEqual(_snapshot(self.source), self.source_before)
+        finally:
+            # Remove only the junction entry, never recursively delete its target.
+            os.rmdir(link)
+
+    def setUp(self):
+        super().setUp()
+        self.good()
+        self.source_before = _snapshot(self.source)
+
+    def test_empty_target_junction_is_refused(self):
+        self.check_junction()
+
+    def test_occupied_target_junction_is_invalid_not_merely_nonempty(self):
+        self.check_junction(occupied=True)
+
+    def test_absent_target_beneath_a_junction_is_refused(self):
+        self.check_junction(nested=True)
+
+    def test_dangling_target_junction_is_refused(self):
+        self.check_junction(dangling=True)
+
+    def test_ordinary_empty_target_remains_supported(self):
+        self.target.mkdir()
+        plan = ra.plan(str(self.source), str(self.target))
+        record = ra.build(str(self.source), str(self.target), plan['planDigest'])
+        self.assertEqual(record['targetEntryCount'], 3)
+        self.assertEqual(_snapshot(self.source), self.source_before)
+
+
 class TestTheTwoLevels(ReleaseTestCase):
     def test_the_five_exclusions_each_carry_their_own_code(self):
         """Every exclusion, in one tree, each on the entry that earns it."""

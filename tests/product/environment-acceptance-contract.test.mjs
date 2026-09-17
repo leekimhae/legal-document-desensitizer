@@ -172,3 +172,42 @@ test('every bound source is the file on disk, including the code that took the r
   assert.ok(bound.includes('tests/product/environment-acceptance-contract.test.mjs'),
     'the contract test that reads this artifact is not itself bound by it');
 });
+
+test('the mutation report shows the harness would have gone red, on a tree it put back', () => {
+  const path = join(root, 'artifacts/T09.2/offline-permission-mutations.json');
+  assert.ok(existsSync(path), 'missing artifacts/T09.2/offline-permission-mutations.json');
+  const report = JSON.parse(readFileSync(path, 'utf8'));
+  assert.equal(report.task, 'T09.2');
+  assert.equal(report.role, 'mutation-attribution-report');
+  // Four is the floor that covers the three mutating surfaces: product code, a
+  // guard, and the harness's own construction of the hostile condition.
+  assert.ok(report.mutations.length >= 4, `only ${report.mutations.length} mutations were attributed`);
+  const kinds = new Set(report.mutations.map((entry) => entry.kind));
+  for (const required of ['product', 'guard', 'harness']) {
+    assert.ok(kinds.has(required), `no mutation attacks the ${required} surface`);
+  }
+  // Both ends have to be green, otherwise a red inside a mutation run could be
+  // the tree rather than the mutation.
+  assert.deepEqual(report.control.failedChecksBeforeAnyMutation, [], 'the tree was already red before the first mutation');
+  assert.deepEqual(report.control.failedChecksAfterAllMutations, [], 'the tree was left red after the last mutation');
+  assert.equal(report.restored, true, 'the runner did not put back every file it touched');
+  assert.deepEqual(report.unrestored, [], 'files are named as unrestored');
+  assert.deepEqual(report.disagreements, [], 'a mutation did not land where it was declared');
+  assert.equal(report.status, 'passed');
+  for (const mutation of report.mutations) {
+    assert.ok(mutation.declared.length > 0, `${mutation.id}: declares no expected failure, so it proves nothing`);
+    assert.deepEqual([...mutation.observed].sort(), [...mutation.declared].sort(),
+      `${mutation.id}: the observed failure set is not the declared set`);
+    assert.deepEqual(mutation.unexpected, [], `${mutation.id}: a check nobody declared went red`);
+    assert.deepEqual(mutation.unreached, [], `${mutation.id}: a declared check stayed green`);
+    assert.equal(mutation.error, null, `${mutation.id}: ${mutation.error}`);
+    assert.ok(Object.keys(mutation.observedDetail).length > 0,
+      `${mutation.id}: no failing check explains itself, so the red is unattributable`);
+  }
+  // The mutations edit files that took the readings, so the report has to show
+  // they are back on disk.  A report is never allowed to be the last writer.
+  for (const [file, recorded] of Object.entries(report.sourceSha256)) {
+    assert.ok(existsSync(resolve(root, file)), `${file}: bound by the report but missing`);
+    assert.equal(digest(file), recorded, `${file}: the report's digest is not the file on disk`);
+  }
+});

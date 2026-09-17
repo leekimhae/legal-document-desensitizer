@@ -55,7 +55,8 @@ export const PROBES = [
     // be offline.  That matters in both directions: on an already-offline machine
     // the two probes below would be vacuous, and this reading is how the artifact
     // says which of the two situations a reader is looking at.
-    expects: [{ key: 'nameResolutionSucceeded', comparator: 'isTrue' }, { key: 'tcpConnectSucceeded', comparator: 'isTrue' }],
+    expects: [{ key: 'nameResolutionSucceeded', comparator: 'isTrue' }, { key: 'tcpConnectSucceeded', comparator: 'isTrue' },
+      { key: 'tcpConnectAttempts', comparator: 'atLeast', value: 1 }],
   },
   {
     id: 'offline-python-engine-completes-with-sockets-denied',

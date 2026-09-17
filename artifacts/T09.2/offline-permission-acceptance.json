@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.2",
   "status": "passed",
-  "generatedAt": "2026-09-17T00:38:40.644Z",
-  "elapsedMs": 4541,
+  "generatedAt": "2026-09-17T00:44:49.528Z",
+  "elapsedMs": 4567,
   "plan": {
     "scenarioCellFromTaskBook": "断网、普通用户权限、中文长路径、磁盘不足和杀毒拦截场景",
     "scenarioNamesFromTaskBook": [
@@ -100,9 +100,9 @@
     ],
     "comparatorsUsed": [
       "isTrue",
+      "atLeast",
       "equals",
-      "oneOf",
-      "atLeast"
+      "oneOf"
     ],
     "subset": false
   },
@@ -113,8 +113,8 @@
     "channel": "open",
     "integritySid": "S-1-16-8192",
     "longPathsEnabledInRegistry": 1,
-    "freeBytesOnScratchVolume": 228002635776,
-    "scratchRelative": ".runtime/tmp-t092/run-1789605516105"
+    "freeBytesOnScratchVolume": 227766542336,
+    "scratchRelative": ".runtime/tmp-t092/run-1789605884962"
   },
   "readings": [
     {
@@ -131,12 +131,19 @@
         {
           "key": "tcpConnectSucceeded",
           "comparator": "isTrue"
+        },
+        {
+          "key": "tcpConnectAttempts",
+          "comparator": "atLeast",
+          "value": 1
         }
       ],
       "observed": {
         "channel": "acceptance-process",
         "nameResolutionSucceeded": true,
-        "tcpConnectSucceeded": true
+        "tcpConnectAttempts": 1,
+        "tcpConnectSucceeded": true,
+        "tcpConnectRefusalCodes": []
       },
       "finished": true,
       "missingKeys": [],
@@ -564,7 +571,7 @@
         }
       ],
       "observed": {
-        "freeBytes": 228002635776,
+        "freeBytes": 227766542336,
         "blockSize": 4096
       },
       "finished": true,
@@ -829,7 +836,7 @@
       "observed": {
         "threwWhileHeld": true,
         "thrownCode": "EPERM",
-        "elapsedMs": 309,
+        "elapsedMs": 331,
         "retryLoopRanAtLeastFiveTimes": true,
         "temporaryFilesLeftBehind": 0,
         "targetBytesUnchangedAfterFailedAttempts": true,
@@ -900,7 +907,7 @@
     {
       "id": "every-declared-key-was-measured",
       "passed": true,
-      "detail": "声明的 67 条期望全部有对应的实测键"
+      "detail": "声明的 68 条期望全部有对应的实测键"
     },
     {
       "id": "the-declared-expectations-are-exactly-what-was-observed",
@@ -920,7 +927,7 @@
     {
       "id": "the-exclusive-handle-was-really-exclusive",
       "passed": true,
-      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 309 ms 后放弃并保留原字节，释放后同一打开成功"
+      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 331 ms 后放弃并保留原字节，释放后同一打开成功"
     },
     {
       "id": "the-process-holds-no-elevated-rights",
@@ -975,8 +982,8 @@
   ],
   "temporaryRemoved": true,
   "sourceSha256": {
-    "tools/environment/scenarios.mjs": "7206a5196777b1b5455c2c4c920450688b6c9730b07949e5c783bb6564cef2d6",
-    "tools/environment/run-environment-acceptance.mjs": "47062a3b6a553bd5a531a0b354895464a989fc06bddee91d0c305e5d3c78e6b8",
+    "tools/environment/scenarios.mjs": "560d7eb5dd2d9bc618bcaa8513639e1e5f171fa0fc4bdf98a376a9b56772c73e",
+    "tools/environment/run-environment-acceptance.mjs": "3136bc9b3cdfff3a1666a7449c91685facd98b1f35ecc90660485e08a9dbaa4c",
     "tools/environment/guards/net_guard.cjs": "2546571fb1232ec7405d06095618b433b3d6e6adce70402e9140eb761ae1a76c",
     "tools/environment/guards/fault_guard.py": "886e05b9af2e4e9ae8949745cf4603d2d76d7e6d3016c663b2e6331818351ace",
     "tools/environment/probes/node-work-probe.mjs": "603a5b0265c2bff4b69076fbd6d2edd021886a08975a67bb708870bd2a18767b",
@@ -986,6 +993,6 @@
     "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
     "desktop/electron/paths/native-broker.ts": "378e12d9d75e747947f2b56fd4d5824a2689689671c54c49c665d9321e072635",
     "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
-    "tests/product/environment-acceptance-contract.test.mjs": "7453218c5c37717e0d7af1a0f3326514380a0286676ff10f064380df98eb234e"
+    "tests/product/environment-acceptance-contract.test.mjs": "e45ef13808b5c1e3c5acee91d611908c9b5d186d78521de20abe75607c1f76be"
   }
 }

@@ -138,13 +138,27 @@ async function probeAmbient() {
   const observed = { channel: 'acceptance-process' };
   try { await dns.promises.lookup('example.com'); observed.nameResolutionSucceeded = true; }
   catch (error) { observed.nameResolutionSucceeded = false; observed.nameResolutionCode = failureCode(error); }
-  observed.tcpConnectSucceeded = await new Promise((done) => {
+  // Three attempts, and the reading is "any of them connected".  One shot at a
+  // single remote host makes a transient refusal indistinguishable from a
+  // machine that is genuinely offline - and the check downstream is exactly a
+  // question about which of those two worlds this run happened in.  Measured
+  // once: a single-attempt version of this probe went red inside a mutation run
+  // whose mutation touched no networking code at all.
+  const refusalCodes = [];
+  const connectOnce = () => new Promise((done) => {
     const socket = net.connect({ host: '1.1.1.1', port: 53 });
     const settle = (value) => { socket.destroy(); done(value); };
-    socket.setTimeout(6000, () => settle(false));
+    socket.setTimeout(6000, () => { refusalCodes.push('ETIMEDOUT'); settle(false); });
     socket.once('connect', () => settle(true));
-    socket.once('error', (error) => { observed.tcpConnectCode = failureCode(error); settle(false); });
+    socket.once('error', (error) => { refusalCodes.push(failureCode(error)); settle(false); });
   });
+  observed.tcpConnectAttempts = 0;
+  observed.tcpConnectSucceeded = false;
+  while (observed.tcpConnectAttempts < 3 && !observed.tcpConnectSucceeded) {
+    observed.tcpConnectAttempts += 1;
+    observed.tcpConnectSucceeded = await connectOnce();
+  }
+  observed.tcpConnectRefusalCodes = refusalCodes;
   return observed;
 }
 
@@ -710,7 +724,7 @@ async function run() {
   check('the-declared-expectations-are-exactly-what-was-observed', disagreed.length === 0,
     disagreed.length === 0
       ? `${readings.length} 条读数与运行前写下的期望逐键相同`
-      : `有 ${disagreed.length} 条读数与声明不一致（声明在前、实测在后）：${disagreed.map((entry) => `${entry.id}=${entry.disagreedKeys.join('、')}`).join('；')}`);
+      : `有 ${disagreed.length} 条读数与声明不是逐键相同（声明在前、实测在后）：${disagreed.map((entry) => `${entry.id}=${entry.disagreedKeys.join('、')}`).join('；')}`);
 
   const ambient = readingOf('offline-ambient-network-is-reachable').observed;
   const pythonOffline = readingOf('offline-python-engine-completes-with-sockets-denied').observed;

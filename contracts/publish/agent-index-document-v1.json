@@ -29,6 +29,7 @@
             "type": "string",
             "enum": [
               "document",
+              "table",
               "asset"
             ]
           },
@@ -79,8 +80,8 @@
       }
     },
     "boundaryDocuments": {
-      "minItems": 2,
-      "maxItems": 2,
+      "minItems": 1,
+      "maxItems": 1,
       "type": "array",
       "items": {
         "type": "object",
@@ -88,14 +89,12 @@
           "path": {
             "type": "string",
             "enum": [
-              "AGENT.md",
-              "index.json"
+              "案件材料索引.md"
             ]
           },
           "role": {
             "type": "string",
             "enum": [
-              "instructions",
               "index"
             ]
           }
@@ -148,6 +147,11 @@
           "minimum": 0,
           "maximum": 512
         },
+        "tableCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
         "assetCount": {
           "type": "integer",
           "minimum": 0,
@@ -182,6 +186,7 @@
       "required": [
         "entryCount",
         "documentCount",
+        "tableCount",
         "assetCount",
         "excludedCount",
         "byteCount",
@@ -200,7 +205,7 @@
       "properties": {
         "path": {
           "type": "string",
-          "const": "AGENT.md"
+          "const": "案件材料索引.md"
         },
         "digest": {
           "type": "string",

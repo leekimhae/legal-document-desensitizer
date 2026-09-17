@@ -67,6 +67,9 @@ const HARNESS = 'tools/review/agent_index_harness.py';
 // mentioned a URL would be a check a reader learns to ignore.
 const DRIVE_LIKE = /(?:^|[^A-Za-z0-9])[A-Za-z]:[\\/]/;
 const REPO_NAME = REPO.split(/[\\/]/).filter(Boolean).pop();
+// The one non-material document a version carries, named by the board that
+// writes it rather than spelled again here.
+const INDEX_NAME = agentIndexContract.boundaryFiles[0].path;
 const CHECKS = [];
 const MEASUREMENTS = {};
 
@@ -202,8 +205,8 @@ record('the-sweep-and-the-two-commands-read-the-same-release',
   Boolean(index && verdict)
   && verdict.indexDigest === index.indexDigest
   && index.indexDigest === sweep.measurements?.indexDigest
-  && built.written?.['AGENT.md']?.digest === sweep.measurements?.instructionsDigest,
-  index && verdict
+  && built.written?.index?.[INDEX_NAME]?.digest === sweep.measurements?.instructionsDigest,
+  index && verdict && sweep.measurements?.instructionsDigest
     ? `三次独立调用得到同一份清单摘要 ${index.indexDigest.slice(0, 16)}，说明摘要 ${sweep.measurements.instructionsDigest.slice(0, 16)}`
     : '（其中有一次调用没有给出结果）');
 
@@ -512,7 +515,8 @@ const knownLimitations = [
   '本产物是 T07.2 的交付证据：材料索引版本 ' + AGENT_INDEX_VERSION
   + '。走盘、对账、计数、排序与说明全部由 Python 引擎算出；TypeScript 侧只做词汇、形状、顺序与抱怨列表的校验，它不读盘。',
   '本层尚未接入 IPC，也还没有把发布目录交给任何人：它是 main 进程调用的库，'
-  + '`build_index` 读盘、`resolve_request` 回答"哪一份材料"，`write_release` 是它唯一的写入。'
+  + '`build_index` 读盘、`resolve_request` 回答"哪一份材料"，'
+  + '`write_version_documents` 是它唯一的写入（先写报告、再写索引，顺序就是这一步的意义）。'
   + '发布允许列表、原子版本发布与真实 Agent 读取属 P07 后续任务。',
   '说明里的每一个数字都在事实行里，正文不含任何数字——这条规则由 `verify_instructions` 在写盘前自查，'
   + '两语言各实现一遍并逐条比对抱怨列表；但**两语言都无法断言"读者一定照做"**，'

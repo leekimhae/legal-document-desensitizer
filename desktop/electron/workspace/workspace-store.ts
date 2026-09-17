@@ -5,6 +5,10 @@ import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { caseLabelSchema, workspaceSummarySchema, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { atomicWrite } from './atomic-file.ts';
+import {
+  PUBLISH_POINTER_NAME, PUBLISH_ROOT_INSTRUCTIONS_NAME, PUBLISH_ROOT_STRAYS,
+  PUBLISH_VERSIONS_DIRECTORY, publishPointerSchema,
+} from '../../shared/atomic-release-contract.ts';
 import { assertDisjoint, internalDirectories, invalid, plainDirectory, readPlainFile, WorkspaceError } from './layout.ts';
 import { cleanAtomicTemps, exclusively, exists, readRecord, recoveryFailed, removeOwned, writeRecord } from './recovery-io.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
@@ -239,11 +243,26 @@ export class WorkspaceStore {
     const manifest = decode(bytes, configurationManifestSchema);
     if (manifest.workspaceId !== id || manifest.revision !== pointer.revision) invalid();
     const publish = await plainDirectory(manifest.publishRoot); assertDisjoint(internal, publish);
-    const names = (await readdir(publish)).sort();
-    if (names.join('|') !== 'current.json|versions') invalid();
-    await plainDirectory(join(publish, 'versions'));
-    if ((await readdir(join(publish, 'versions'))).length !== 0) invalid();
-    decode(await readPlainFile(join(publish, 'current.json')), unpublishedPointerSchema);
+    // The Agent folder is the *publisher's* target, so what this layer can still
+    // ask of it is that everything in it is something the publish layer writes:
+    // the three names it declares and the two half-written strays a replace can
+    // leave behind.  It is deliberately not "a pristine folder" any more - a case
+    // that has been published holds a version, and one read that refused it would
+    // make every published case unopenable.
+    const allowed = new Set<string>([PUBLISH_POINTER_NAME, PUBLISH_VERSIONS_DIRECTORY,
+      PUBLISH_ROOT_INSTRUCTIONS_NAME, ...PUBLISH_ROOT_STRAYS]);
+    for (const name of await readdir(publish)) if (!allowed.has(name)) invalid();
+    await plainDirectory(join(publish, PUBLISH_VERSIONS_DIRECTORY));
+    // The pointer has two legal shapes, both declared by the contract that owns
+    // the publish area: published (a number and a digest) and unpublished (the
+    // same keys, both null, meaning nothing has been published here yet).  An
+    // absent pointer is the third way of saying the latter, and is why its
+    // absence is not tested for.  Whether the version the pointer names is whole
+    // is the publisher's question and is asked there, not here: this layer reads
+    // the folder, it does not adjudicate releases inside it.
+    if (await exists(join(publish, PUBLISH_POINTER_NAME))) {
+      decode(await readPlainFile(join(publish, PUBLISH_POINTER_NAME)), publishPointerSchema);
+    }
     return manifest;
   }
 

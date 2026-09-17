@@ -1,0 +1,40 @@
+start 21:39:46
+archive: tar status=0
+session first: status=4 signal=null ms=3900
+session restart: status=4 signal=null ms=2701
+  engine stderr: eback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\tools\portable\journey\engine_journey.py", line 437, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\tools\portable\journey\engine_journey.py", line 427, in main
+    engine = review_publish(args, sensitive, review_module, decisions_module,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\tools\portable\journey\engine_journey.py", line 89, in review_publish
+    resolution = sensitive.resolve(inputs, policy)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\AppData\Local\Temp\t094-acceptance-packaged\法律文书脱敏助手-便携版\python-core\desensitizer_core\sensitive\resolution.py", line 520, in resolve
+    prepared = _documents(documents)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\AppData\Local\Temp\t094-acceptance-packaged\法律文书脱敏助手-便携版\python-core\desensitizer_core\sensitive\resolution.py", line 185, in _documents
+    raise ResolutionError()
+desensitizer_core.sensitive.resolution.ResolutionError: SENSITIVE_RESOLUTION_INPUT_INVALID
+session restart: status=4 signal=null ms=2254
+failed: 4/21 checks
+  FAILED the-package-carries-the-engine-and-the-application-bundle-of-this-checkout: 与本工作树不同：引擎 0 份（无）；应用产物 16 份（main/acceptance.js、main/import-acceptance.js）（对照 26 份）——包比源码旧时，下面的读数说的是另一个程序
+  FAILED every-session-ran-to-its-own-conclusion: 三个应用会话 phase=failed/failed/failed，错误 1/1/1 条；引擎两段退出码 review-publish=1（应用 3900/2701/2254 ms）
+  FAILED the-window-was-created-and-the-renderer-was-observed-through-the-real-bridge: 窗口 1 个、渲染层 did-finish-load 后 496 ms 判定 settled，桥接面 undefined
+  FAILED every-modal-was-answered-by-a-scripted-rule-or-is-recorded-as-unmatched: 第 1 段 （没有模态）；两段的答案都来自数据，没有一条是自动取消的
+  FAILED step-1-the-material-was-imported-and-carries-the-digest-the-ocr-policy-allows: （没有导入任何材料）
+  FAILED step-2-the-ocr-ran-in-the-package-and-the-engine-that-did-it-is-named: （没有路由记录）
+  FAILED step-5-the-workspace-was-reopened-in-a-second-process-before-any-publish: （第二次进程没有打开工作区）
+  FAILED step-3-every-finding-was-decided-and-the-replay-stands-ready-to-publish: （复核段没有产出报告）
+  FAILED step-3-the-safe-document-was-re-cut-and-its-reasons-are-counted: （没有安全文本报告）
+  FAILED step-4-a-version-was-published-and-the-release-area-says-so-with-no-objection: （没有发布）
+  FAILED step-4-the-pointer-on-disk-is-the-three-key-shape-the-application-writes: （发布区根上没有指针）
+  FAILED step-4-the-version-relations-are-recorded-in-the-internal-area-and-not-in-the-agent-folder: 台账没有落在发布区上一层（在 全新案件目录 下找到 0 份）
+  FAILED step-4-the-version-carries-a-readable-index-and-the-safety-report: 版本目录 0 项里没有 案件材料索引.md（有 ）
+  FAILED step-6-the-agent-read-back-the-release-the-publisher-had-handed-over: （Agent 读取没有产出视图）
+  FAILED step-6-the-prohibited-marks-are-absent-from-every-material-and-the-required-ones-are-present: （没有读取读数）
+  FAILED step-6-four-requests-a-reader-would-make-were-refused-by-name: （没有拒绝读数）
+  FAILED the-application-can-still-open-the-case-the-publisher-has-published-into: （发布会话没有跑完，这条无从判断）
+EXIT=1 at 21:40:33

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T07.2",
-  "generatedAt": "2026-09-13T17:22:27.328Z",
+  "generatedAt": "2026-09-17T12:13:18.068Z",
   "agentIndexVersion": "agent-index-v1",
   "productionReady": false,
   "syntheticOnly": true,
@@ -15,12 +15,12 @@
     {
       "id": "the-index-and-this-files-own-walk-partition-the-release",
       "ok": true,
-      "detail": "8 份材料 + 5 条排除中的 2 个文件 + 2 份边界文件 = 12 个盘上文件，且 3 个没有被走进的目录恰好是清单排除掉的那 3 个（本文件按 listdir、commonpath 与文件标识独立枚举）"
+      "detail": "9 份材料 + 5 条排除中的 2 个文件 + 1 份边界文件 = 12 个盘上文件，且 3 个没有被走进的目录恰好是清单排除掉的那 3 个（本文件按 listdir、commonpath 与文件标识独立枚举）"
     },
     {
       "id": "the-order-of-the-entries-is-the-bytes-of-the-path",
       "ok": true,
-      "detail": "8 条材料与 5 条排除都按路径的 UTF-8 字节排列（本文件用自己的编码器重排后逐条相同）"
+      "detail": "9 条材料与 5 条排除都按路径的 UTF-8 字节排列（本文件用自己的编码器重排后逐条相同）"
     },
     {
       "id": "the-corpus-names-two-things-the-two-orders-disagree-about",
@@ -30,7 +30,7 @@
     {
       "id": "the-counts-are-the-sums-of-what-they-name",
       "ok": true,
-      "detail": "八项计数与同摘要组都由本文件从 8 份材料与 5 条排除重算一遍，逐项相同"
+      "detail": "九项计数与同摘要组都由本文件从 9 份材料与 5 条排除重算一遍，逐项相同"
     },
     {
       "id": "the-release-is-the-one-the-report-describes",
@@ -55,7 +55,7 @@
     {
       "id": "one-body-of-bytes-under-two-names-is-one-alias-group",
       "ok": true,
-      "detail": "一份硬链接使 8 份材料只有 7 个摘要，同摘要组列出 assets/b2c3d4e5-6666-4b66-8b66-666666666666.png、hard.md"
+      "detail": "一份硬链接使 9 份材料只有 8 个摘要，同摘要组列出 assets/b2c3d4e5-6666-4b66-8b66-666666666666.png、hard.md"
     },
     {
       "id": "two-spellings-of-one-name-are-both-excluded",
@@ -70,7 +70,7 @@
     {
       "id": "the-corpus-names-one-thing-in-a-case-that-can-be-asked-about",
       "ok": true,
-      "detail": "清单里 8 份材料中有 1 份的名字带大写字母（例如 `assets/鉴定意见-附表B.png`），所以\"大小写不敏感\"与\"答案取清单的写法\"这两条在这份语料上测得出真假"
+      "detail": "清单里 9 份材料中有 1 份的名字带大写字母（例如 `assets/鉴定意见-附表B.png`），所以\"大小写不敏感\"与\"答案取清单的写法\"这两条在这份语料上测得出真假"
     },
     {
       "id": "a-step-that-stays-inside-is-allowed-and-one-that-leaves-is-not",
@@ -93,9 +93,9 @@
       "detail": "9 条请求（空、盘符、UNC、绝对、空段、点段、尾随空格、目录而非文件、非字符串形状）都出具 SENSITIVE_AGENT_REQUEST_INVALID"
     },
     {
-      "id": "the-two-boundary-documents-are-readable",
+      "id": "the-document-beside-the-material-is-readable-and-not-a-material",
       "ok": true,
-      "detail": "`AGENT.md` 与 `index.json` 可读，且都不在 8 份材料里（否则清单会包含自己）"
+      "detail": "`案件材料索引.md` 可读、且不在 9 条条目里（清单不会包含自己）；`safety-report.json` 可读，它在本层是一份条目而不是说明的一部分"
     },
     {
       "id": "the-request-codes-the-note-lists-are-the-ones-these-requests-provoke",
@@ -120,7 +120,7 @@
     {
       "id": "the-note-the-engine-wrote-passes-the-rule-that-checks-it",
       "ok": true,
-      "detail": "说明的 29 条事实行与清单逐条相符，正文 450 字不含任何数字"
+      "detail": "说明的 38 条事实行与清单逐条相符，正文 715 字不含任何数字"
     },
     {
       "id": "the-note-names-every-exclusion-and-no-others",
@@ -135,7 +135,7 @@
     {
       "id": "the-note-is-bound-to-the-index-by-its-own-digest",
       "ok": true,
-      "detail": "说明摘要 e7c125d1d696b70c，清单自摘要 62e9d229799bdcca"
+      "detail": "说明摘要 e9e821a90a210aa7，清单自摘要 dd3031fdc2447ecf"
     },
     {
       "id": "neither-the-index-nor-the-note-carries-the-case-prose",
@@ -155,12 +155,12 @@
     {
       "id": "writing-the-note-and-rebuilding-gives-the-same-index",
       "ok": true,
-      "detail": "写盘后再走一遍盘，清单摘要仍是 62e9d229799bdcca、说明逐字节相同（边界文件按名字声明，故不被当成材料）"
+      "detail": "写盘后再走一遍盘，清单摘要仍是 dd3031fdc2447ecf、说明逐字节相同（边界文件按名字声明，故不被当成材料）"
     },
     {
       "id": "the-written-files-are-the-ones-the-index-binds",
       "ok": true,
-      "detail": "`AGENT.md` 2957 字节、摘要与清单绑定的一致；`index.json` 3069 字节"
+      "detail": "`案件材料索引.md` 4646 字节、摘要与清单绑定的一致；`safety-report.json` 16424 字节，两者都在盘上"
     },
     {
       "id": "no-well-formed-release-raises-a-guard",
@@ -190,7 +190,7 @@
     {
       "id": "every-index-the-engine-produced-is-one-the-renderer-would-draw",
       "ok": true,
-      "detail": "8 份材料、5 条排除、1 组同摘要通过的 TypeScript schema（含 superRefine：字节序、路径唯一、排除与材料不相交、边界文件固定两个、八项计数等于枚举、同摘要组逐组同构）"
+      "detail": "9 份材料、5 条排除、1 组同摘要通过的 TypeScript schema（含 superRefine：字节序、路径唯一、排除与材料不相交、边界文件固定两个、八项计数等于枚举、同摘要组逐组同构）"
     },
     {
       "id": "every-answer-the-engine-gave-is-one-the-renderer-accepts",
@@ -205,12 +205,12 @@
     {
       "id": "the-sweep-and-the-two-commands-read-the-same-release",
       "ok": true,
-      "detail": "三次独立调用得到同一份清单摘要 62e9d229799bdcca，说明摘要 e7c125d1d696b70c"
+      "detail": "三次独立调用得到同一份清单摘要 dd3031fdc2447ecf，说明摘要 e9e821a90a210aa7"
     },
     {
       "id": "the-note-the-engine-wrote-passes-the-renderers-own-rule",
       "ok": true,
-      "detail": "说明的 5 条排除与 8 份材料的计数逐条与清单相符，说明自身的记录（路径与摘要）通过 TypeScript schema；两语言都不抱怨（见下一条）"
+      "detail": "说明的 5 条排除与 9 份材料的计数逐条与清单相符，说明自身的记录（路径与摘要）通过 TypeScript schema；两语言都不抱怨（见下一条）"
     },
     {
       "id": "the-two-languages-complain-about-one-note-in-the-same-words",
@@ -296,7 +296,7 @@
   "measurements": {
     "engine": {
       "aliasGroupCount": 1,
-      "byteCount": 782,
+      "byteCount": 17206,
       "cases": [
         "release",
         "uncleaned",
@@ -339,12 +339,12 @@
         }
       ],
       "documentCount": 2,
-      "entryCount": 8,
+      "entryCount": 9,
       "excludedCount": 5,
       "guardsRaised": [],
-      "indexDigest": "62e9d229799bdcca343032591c635b9e3b0df63dc7969292c6c4636efce94e98",
-      "instructionsDigest": "e7c125d1d696b70c662a3e1769bb4f17ebf2d3470a3ba20a571a94aaa9794df6",
-      "noteByteSize": 2957,
+      "indexDigest": "dd3031fdc2447ecf548605f91349a4ac5f71433c74619da00f397355ec42d38a",
+      "instructionsDigest": "e9e821a90a210aa74b789a782bf010f6844dbceb3a588cd0248a6bcb7e2a2db6",
+      "noteByteSize": 4646,
       "noteProseDigitRuns": [],
       "reportLies": {
         "digest": "SENSITIVE_AGENT_REPORT_INVALID",
@@ -513,23 +513,23 @@
         },
         {
           "outcome": "ok",
-          "path": "AGENT.md",
-          "request": "AGENT.md",
+          "path": "案件材料索引.md",
+          "request": "案件材料索引.md",
           "shape": {
             "ok": true,
             "segments": [
-              "AGENT.md"
+              "案件材料索引.md"
             ]
           }
         },
         {
           "outcome": "ok",
-          "path": "index.json",
-          "request": "index.json",
+          "path": "safety-report.json",
+          "request": "safety-report.json",
           "shape": {
             "ok": true,
             "segments": [
-              "index.json"
+              "safety-report.json"
             ]
           }
         },
@@ -604,7 +604,8 @@
       "rootVariant": {
         "absent": "SENSITIVE_AGENT_RELEASE_INVALID",
         "parent": "SENSITIVE_AGENT_DOCUMENT_MISSING"
-      }
+      },
+      "tableCount": 0
     },
     "theNoteAsWritten": 0,
     "noteComparisons": [
@@ -648,10 +649,10 @@
         "why": "同一行说两遍时报 facts:repeated",
         "silent": false,
         "mine": [
-          "facts:repeated:entryCount: 8"
+          "facts:repeated:entryCount: 9"
         ],
         "theirs": [
-          "facts:repeated:entryCount: 8"
+          "facts:repeated:entryCount: 9"
         ],
         "same": true,
         "verdict": "same-list"
@@ -661,11 +662,11 @@
         "why": "不认识的键与随之缺失的那一行各报一次",
         "silent": false,
         "mine": [
-          "facts:missing:boundary: AGENT.md instructions",
+          "facts:missing:boundary: 案件材料索引.md index",
           "facts:unknown-key:boundaryy"
         ],
         "theirs": [
-          "facts:missing:boundary: AGENT.md instructions",
+          "facts:missing:boundary: 案件材料索引.md index",
           "facts:unknown-key:boundaryy"
         ],
         "same": true,
@@ -1328,23 +1329,23 @@
       "applied": true
     }
   ],
-  "contractSha256": "58fb1cf26084a3d37e0cf726dde865b7751048729f077db4879fcdb66e2b2252",
+  "contractSha256": "5624df65749162f518524cb522a27fdfe0352ea02892873e26c1bab077f2192d",
   "sourceSha256": {
-    "python-core/desensitizer_core/publish/agent_index.py": "14e55e1242879e15d1bdc8eeb39a235f00d89f3891a5962f1852e15890bb7c58",
+    "python-core/desensitizer_core/publish/agent_index.py": "6816371cd402740275c977994783cfe9530677e10eed810abceaca88d463d9d6",
     "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
-    "python-core/tests/test_agent_index.py": "a7356bfdcd840ae602baba010049139d92924215cd7909577b7be4c5e66fc2a8",
-    "desktop/shared/agent-index-contract.ts": "9a4279c4e53e15df85c0aed13ba7556f9b5ea984557d4685c2eae4dcb92f383b",
-    "tools/review/agent_index_harness.py": "daee9210de8c7ff04271ccdb340a103f3728327cf684dd53ccbe16700e839d98",
+    "python-core/tests/test_agent_index.py": "a1ace429e262b1092a0b0fd744b03a313ca48225a56595bd408da397057182c2",
+    "desktop/shared/agent-index-contract.ts": "010fa1e4f533f3481e4788d95d18f5fd9428a9900c190c2ea3037ed93ee82e93",
+    "tools/review/agent_index_harness.py": "14c9c545b31d07e32d11f64b51574d52617b1ae5f13e8ba20b6d72ba4bb4e110",
     "tools/review/export-agent-index-contracts.mjs": "5c71a0d4cf6a30da92d4f1b989f0621048189716e2a632a807af17d014a77c2a",
     "tools/review/make-agent-index-fixtures.mjs": "9c7d5c6a0c6bba335aed42a98bd5030c7539c6d5718c8d9ef56c327a61779fc6",
-    "contracts/publish/agent-index-v1.json": "10a1e2db27b05c75f5d6be8f681ac41e7f70c2cf2b1d1a318149c2e1cebddfbe",
-    "contracts/publish/agent-index-document-v1.json": "d0e911ee5b0d051cc38e523fde6acbeaffc0dfa74c53db69479c64059c6ea855",
+    "contracts/publish/agent-index-v1.json": "efc01554106f8e34650f8ab50e5cfd6e32147fa3cb8fbff179199ae8b85cb0d6",
+    "contracts/publish/agent-index-document-v1.json": "7894e5be152fa042e5c5740b4929b7a2891306878d343dbae4d58e2f5df9696a",
     "contracts/publish/agent-index-answer-v1.json": "d466b9d61e28eb114bfc4058f78172037c5b206aac648d35fef4dbaf8a38bb00",
     "tests/product/fixtures/agent-index-materials.json": "4f97def38d26cead927f15c1ce120d6eaa01249ee6e22690482db70d8a923c20"
   },
   "knownLimitations": [
     "本产物是 T07.2 的交付证据：材料索引版本 agent-index-v1。走盘、对账、计数、排序与说明全部由 Python 引擎算出；TypeScript 侧只做词汇、形状、顺序与抱怨列表的校验，它不读盘。",
-    "本层尚未接入 IPC，也还没有把发布目录交给任何人：它是 main 进程调用的库，`build_index` 读盘、`resolve_request` 回答\"哪一份材料\"，`write_release` 是它唯一的写入。发布允许列表、原子版本发布与真实 Agent 读取属 P07 后续任务。",
+    "本层尚未接入 IPC，也还没有把发布目录交给任何人：它是 main 进程调用的库，`build_index` 读盘、`resolve_request` 回答\"哪一份材料\"，`write_version_documents` 是它唯一的写入（先写报告、再写索引，顺序就是这一步的意义）。发布允许列表、原子版本发布与真实 Agent 读取属 P07 后续任务。",
     "说明里的每一个数字都在事实行里，正文不含任何数字——这条规则由 `verify_instructions` 在写盘前自查，两语言各实现一遍并逐条比对抱怨列表；但**两语言都无法断言\"读者一定照做\"**，本层只保证读者拿到的每一句话都可在清单里核对。",
     "路径顺序与大小写两条规则被印进 pin（`pathOrder` 为 `utf8-bytes`、`pathCase` 在本机为 `insensitive`），而不是留给库的默认行为：Python 按码位、JavaScript 按 UTF-16 单元，两者只在 BMP 边界之外分歧。语料里放了一对名字（一个高位 BMP、一个补充平面）让这条规则在这份语料上测得出真假，但**本机之外的文件系统大小写行为没有被测**——`pathCase` 是按平台打印的一个值，不是被测量的事实。",
     "同名而写法不同的两份材料（NFC 与 NFD）**都不收录**，只各记一条排除：屏幕上一样、文件系统里两个文件，本层说不出哪一份是正本。这不是\"只收一份\"的近似决定，而是拒绝决定。",

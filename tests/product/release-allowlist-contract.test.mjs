@@ -22,8 +22,8 @@ import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import {
-  RELEASE_ALLOWED_EXTENSIONS, RELEASE_ALLOWLIST_VERSION, RELEASE_EXCLUSION_CODES,
-  RELEASE_GUARD_CODES, RELEASE_STAGES, RELEASE_STOP_CODES,
+  RELEASE_ALLOWED_EXTENSIONS, RELEASE_ALLOWLIST_VERSION, RELEASE_ENTRY_KINDS,
+  RELEASE_EXCLUSION_CODES, RELEASE_GUARD_CODES, RELEASE_STAGES, RELEASE_STOP_CODES,
   foldReleaseName, releaseAllowlistContract, releaseExtensionOf, releaseMatchingMarkers,
   releaseNameVerdict, releasePlanSchema, releaseRecordSchema,
 } from '../../desktop/shared/release-allowlist-contract.ts';
@@ -86,9 +86,22 @@ test('the contract says which codes a caller can be refused at and which are gua
   // file belongs, so "materials are `.md`" would publish a `.md` in `assets`.
   assert.deepEqual(contract.layout, [
     { directory: 'documents', extensions: ['.md'] },
+    { directory: 'tables', extensions: ['.json'] },
     { directory: 'assets', extensions: ['.png'] },
   ]);
-  assert.deepEqual([...RELEASE_ALLOWED_EXTENSIONS], ['.md', '.png']);
+  // The union of the layout, in the order the engine sorts it.  Written out here
+  // as well, because "the two lists are equal" and "the list is the layout's
+  // union" are two claims and a list computed on both sides would only test the
+  // first.
+  assert.deepEqual([...RELEASE_ALLOWED_EXTENSIONS], ['.json', '.md', '.png']);
+  assert.deepEqual([...new Set(contract.layout.flatMap((entry) => entry.extensions))].sort(),
+    [...RELEASE_ALLOWED_EXTENSIONS], 'the allowed extensions are the layout\u2019s own');
+  // One kind per laid-out directory: a plan whose `kind` had gained a fourth
+  // spelling would fail to parse and be read as a malformed plan rather than as a
+  // vocabulary that grew.
+  assert.deepEqual([...RELEASE_ENTRY_KINDS], ['document', 'table', 'asset']);
+  assert.equal(RELEASE_ENTRY_KINDS.length, contract.layout.length,
+    'a kind per directory, so a layout that grew a directory has to say what it holds');
 });
 
 test('the fixture is what its generator produces and its battery covers the vocabulary', () => {

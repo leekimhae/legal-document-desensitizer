@@ -150,9 +150,15 @@ class ContractTest(unittest.TestCase):
             self.assertNotIn(guard, ai.AgentIndexError.REQUEST_CODES)
             self.assertNotIn(guard, ai.AgentIndexError.BUILD_CODES)
 
-    def test_the_boundary_files_are_two_and_are_named(self):
-        self.assertEqual([path for path, _role in ai.BOUNDARY_FILES], ['AGENT.md', 'index.json'])
-        self.assertEqual(ai.BOUNDARY_PATHS, {'AGENT.md', 'index.json'})
+    def test_the_boundary_file_is_the_index_and_is_named(self):
+        # One document, and it is the one a reader is meant to read: the
+        # machine-readable listing a program wants is the version's own
+        # `manifest.json`, which the release layer writes from the same tree.
+        self.assertEqual(list(ai.BOUNDARY_ROLES), ['index'])
+        self.assertEqual([path for path, _role in ai.BOUNDARY_FILES], ['案件材料索引.md'])
+        self.assertEqual(ai.BOUNDARY_PATHS, {'案件材料索引.md'})
+        self.assertEqual(ai.SAFETY_REPORT_NAME, 'safety-report.json')
+        self.assertNotIn(ai.SAFETY_REPORT_NAME, ai.BOUNDARY_PATHS)
 
     def test_the_prose_carries_no_digit(self):
         self.assertEqual(ai._digit_runs(ai.INSTRUCTIONS_PROSE), [])
@@ -242,8 +248,8 @@ class RequestTest(TreeTestCase):
         self.write('assets/extra.png', PNG)
         self.assertEqual(self.refusal('assets/extra.png'), 'SENSITIVE_AGENT_NOT_IN_INDEX')
 
-    def test_the_boundary_documents_are_readable(self):
-        for path in ('AGENT.md', 'index.json'):
+    def test_the_boundary_document_is_readable(self):
+        for path in (ai.BOUNDARY_FILES[0][0],):
             self.assertEqual(ai.resolve_request(self.root, self.index, path), path)
 
 
@@ -345,16 +351,16 @@ class WalkTest(TreeTestCase):
         self.assertEqual(index['aliasGroups'][0]['paths'], ['assets/%s.png' % ASSET_ID, 'hard.md'])
         self.assertEqual(index['counts']['distinctDigestCount'], 2)
 
-    def test_the_boundary_documents_are_declared_and_never_listed_as_materials(self):
+    def test_the_boundary_document_is_declared_and_never_listed_as_a_material(self):
         root, report = self.release('本院认为，原告【姓名1】。\n')
         index, text = ai.build_index(root, report)
-        self.assertEqual([document['path'] for document in index['boundaryDocuments']],
-                         ['AGENT.md', 'index.json'])
-        self.assertNotIn('AGENT.md', [entry['path'] for entry in index['entries']])
+        name = ai.BOUNDARY_FILES[0][0]
+        self.assertEqual([document['path'] for document in index['boundaryDocuments']], [name])
+        self.assertNotIn(name, [entry['path'] for entry in index['entries']])
         written = ai.write_release(root, index, text)
         again, again_text = ai.build_index(root, report)
-        self.assertEqual(written['AGENT.md']['byteSize'], len(text.encode('utf-8')))
-        self.assertEqual(written['AGENT.md']['digest'], index['instructions']['digest'])
+        self.assertEqual(written[name]['byteSize'], len(text.encode('utf-8')))
+        self.assertEqual(written[name]['digest'], index['instructions']['digest'])
         self.assertEqual(again['indexDigest'], index['indexDigest'])
         self.assertEqual(again_text, text)
 

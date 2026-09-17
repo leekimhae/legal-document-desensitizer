@@ -82,9 +82,8 @@ def fill_candidate(body=BODY, second=SECOND_BODY, release_id=RELEASE_ONE):
         report = sm.sanitize(review, release_id)
         plan = ra.plan(source, os.path.join(os.path.dirname(staging), 'no-such-target'))
         ra.build(source, staging, plan['planDigest'])
-        index, instructions = ai.build_index(staging, report)
-        ai.write_release(staging, index, instructions)
-        return index
+        documents = ai.write_version_documents(staging, report)
+        return documents['payload']
     return fill
 
 
@@ -117,12 +116,23 @@ class AgentAccessTest(unittest.TestCase):
         version = os.path.join(self.root, 'versions', RELEASE_ONE)
         link = os.path.join(version, 'assets')
         os.remove(os.path.join(link, 'a1.png'))
-        # Re-seal a legitimate version with an ordinary empty directory.
+        # Re-seal a legitimate version with an ordinary empty directory.  A version
+        # is only legitimate while its own index still describes it, so the note is
+        # re-rendered from the report the version already carries before the seal
+        # is renewed - the note and the manifest are one account of one directory,
+        # and a version whose assets were emptied underneath it is not sound.
+        with open(os.path.join(version, ai.SAFETY_REPORT_NAME), encoding='utf-8') as handle:
+            report = json.load(handle)
+        # In the order a publish uses: the note is rendered while no manifest
+        # exists - a listing cannot contain the manifest that describes it - and
+        # the version is sealed afterwards, from the tree the note now describes.
+        os.remove(os.path.join(version, ar.MANIFEST_NAME))
+        ai.write_version_documents(version, report)
         prepared = ar.prepare(version, RELEASE_ONE)
         pointer_path = os.path.join(self.root, 'current.json')
         with open(pointer_path, encoding='utf-8') as handle:
             pointer = json.load(handle)
-        pointer['manifestDigest'] = prepared['manifestDigest']
+        pointer['manifestSha256'] = prepared['manifestDigest']
         write(pointer_path, json.dumps(pointer).encode('utf-8'))
         aa.load_release(self.root)
         outside = os.path.join(self.base, 'external-empty')
@@ -143,21 +153,34 @@ class AgentAccessTest(unittest.TestCase):
             os.rmdir(link)
 
     # -- the reader's view -------------------------------------------------
+    def test_a_case_that_was_never_published_is_told_so_and_not_told_it_is_broken(self):
+        # The application leaves the unpublished pointer in the Agent folder it
+        # makes.  A reader must hear "nothing has been published here" - the same
+        # answer an absent pointer gives - rather than "this pointer is damage",
+        # which would describe a case nobody has published yet as a broken one.
+        write(os.path.join(self.root, ar.POINTER_NAME),
+              json.dumps(ar.POINTER_UNPUBLISHED).encode('utf-8'))
+        for call, why in ((lambda: aa.read_pointer(self.root), 'reading the pointer'),
+                          (lambda: aa.read_published(self.root), 'reading the release')):
+            with self.assertRaises(aa.AgentAccessError) as caught:
+                call()
+            self.assertEqual(caught.exception.code, aa.CODE_POINTER_ABSENT, why)
+
     def test_a_published_release_can_be_read_at_all(self):
         view = aa.read_published(self.root)
         self.assertEqual(view['releaseId'], RELEASE_ONE)
         self.assertEqual(len(view['documents']), 2)
         self.assertEqual(view['accessVersion'], aa.ACCESS_VERSION)
 
-    def test_the_entries_are_the_materials_and_the_two_boundary_documents(self):
+    def test_the_entries_are_the_materials_and_the_documents_beside_them(self):
         view = aa.read_published(self.root)
         paths = sorted(entry['path'] for entry in view['entries'])
         self.assertEqual(paths, sorted([
             'documents/%s.md' % DOCUMENT_ID,
             'documents/%s.md' % SECOND_ID,
-            'AGENT.md', 'index.json']))
+            ai.BOUNDARY_FILES[0][0], ai.SAFETY_REPORT_NAME]))
         roles = {entry['role'] for entry in view['entries']}
-        self.assertEqual(roles, {'material', 'instructions', 'index'})
+        self.assertEqual(roles, {'material', 'index', 'report'})
 
     def test_the_findings_are_the_whole_probe_battery(self):
         view = aa.read_published(self.root)
@@ -249,12 +272,14 @@ class AgentAccessTest(unittest.TestCase):
         lower = aa.read_material(self.root, 'documents/%s.md' % DOCUMENT_ID)
         self.assertEqual(upper['digest'], lower['digest'])
 
-    def test_a_boundary_document_and_a_material_are_told_apart(self):
+    def test_a_document_beside_the_material_and_a_material_are_told_apart(self):
+        for name in (ai.BOUNDARY_FILES[0][0], ai.SAFETY_REPORT_NAME):
+            with self.subTest(name=name):
+                with self.assertRaises(aa.AgentAccessError) as caught:
+                    aa.read_material(self.root, name)
+                self.assertEqual(caught.exception.code, aa.CODE_NOT_A_MATERIAL)
         with self.assertRaises(aa.AgentAccessError) as caught:
-            aa.read_material(self.root, 'AGENT.md')
-        self.assertEqual(caught.exception.code, aa.CODE_NOT_A_MATERIAL)
-        with self.assertRaises(aa.AgentAccessError) as caught:
-            aa.read_material(self.root, 'documents/AGENT.md')
+            aa.read_material(self.root, 'documents/%s' % ai.SAFETY_REPORT_NAME)
         self.assertEqual(caught.exception.code, aa.CODE_NOT_IN_RELEASE)
 
     def test_an_asset_is_not_readable_as_text(self):

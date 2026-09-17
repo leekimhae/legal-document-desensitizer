@@ -48,8 +48,12 @@ a reader is handed is worse than a refusal.  It follows that a recovery which
 refuses changes nothing at all, which is measured rather than asserted.
 
 Nothing here decides whether a case may be published, and nothing here reads a
-clock: the only ordering this board knows is the one written in its own journal,
-and an at-rest journal says nothing rather than saying when.
+clock.  It does keep a *history*: the ledger beside the root records which release
+each publish superseded, and both ends of each rollback, in the order they
+happened.  That ordering is the order of the ledger's own entries rather than a
+time - the ledger reads no clock either - and it lives outside the release root
+because the folder a reader is granted is read by an Agent held to a policy that
+lists exactly which names are in it.
 """
 import hashlib
 import json
@@ -78,15 +82,23 @@ CODE_ALREADY_CURRENT = 'SENSITIVE_PUBLISH_ALREADY_CURRENT'
 CODE_JOURNAL_INVALID = 'SENSITIVE_PUBLISH_JOURNAL_INVALID'
 CODE_POINTER_DANGLING = 'SENSITIVE_PUBLISH_POINTER_DANGLING'
 CODE_NO_VERSION = 'SENSITIVE_PUBLISH_NO_VERSION'
+CODE_LEDGER_INVALID = 'SENSITIVE_PUBLISH_LEDGER_INVALID'
 CODE_CANDIDATE_DRIFT = 'SENSITIVE_PUBLISH_CANDIDATE_DRIFT'
 CODE_POINTER_DRIFT = 'SENSITIVE_PUBLISH_POINTER_DRIFT'
 
-# The layout of one version.  Two directories carrying one kind of thing each,
-# and two documents that are not material: `AGENT.md` and `index.json` are what
-# T07.2 puts beside the material to tell a reader what may be read, and a version
-# without them is a directory of files rather than something to point at.
-ROOT_FILES = ('AGENT.md', 'index.json')
-LAYOUT = (('documents', ('.md',)), ('assets', ('.png',)))
+# The layout of one version.  Three directories carrying one kind of thing each,
+# and two documents that are not material: `案件材料索引.md` and
+# `safety-report.json` are what T07.2 puts beside the material - the first to tell
+# a reader what may be read, the second what was taken out to make it readable -
+# and a version without them is a directory of files rather than something to
+# point at.
+#
+# Both names come from the product specification rather than from this layer's
+# history, because the folder is read by an Agent held to a policy that already
+# lists them: a second spelling of one of them would be a second name for one
+# file, and the policy is what decides which spelling a reader is allowed.
+ROOT_FILES = ('案件材料索引.md', 'safety-report.json')
+LAYOUT = (('documents', ('.md',)), ('tables', ('.json',)), ('assets', ('.png',)))
 MANIFEST_NAME = 'manifest.json'
 
 POINTER_NAME = 'current.json'
@@ -95,6 +107,13 @@ ROOT_INSTRUCTIONS = 'AGENTS.md'
 VERSIONS_DIR = 'versions'
 STAGING_PREFIX = '.CaseRedactor.publish-staging-'
 JOURNAL_NAME = '.CaseRedactor.publish-state.json'
+# The release ledger: what was published when, and what each rollback moved
+# between.  Beside the root rather than inside it, because the folder a reader is
+# granted may be read by an Agent held to a policy that lists exactly which names
+# live in it - and a history is not one of them.  It is the *only* record of the
+# relations between versions, since the pointer, which used to carry them, is now
+# read by that same Agent and may carry nothing the policy does not list.
+LEDGER_NAME = '.CaseRedactor.release-ledger.json'
 
 MAX_ENTRIES = 512
 MAX_FILE_BYTES = 1_048_576
@@ -117,11 +136,14 @@ ROOT_INSTRUCTIONS_TEXT = """# 这份目录
 
 ## 怎么读
 
-1. 先读 `current.json`。它给出当前版本的编号、版本的相对路径，以及那份版本里
-   `manifest.json` 的 SHA-256。
-2. 只读它指向的 `versions/<编号>/`。同一个 `versions/` 里还有别的编号，那是旧版本，
-   不是当前版本。
-3. 进到版本里先读 `AGENT.md` 与 `index.json`——它们说明哪些材料可读、边界在哪里。
+1. 先读 `current.json`。它给出当前版本的编号，以及那份版本里 `manifest.json` 的
+   SHA-256。
+2. 编号与摘要**同时为 null 表示还没有发布过**：停下，告诉律师等待发布。两个值里
+   只有一个为 null，或者出现了别的字段，都不是本文件描述的形状——同样停下。
+3. 只读 `versions/<编号>/`——编号就是 `current.json` 里的那一个。同一个 `versions/`
+   里还有别的编号，那是旧版本，不是当前版本。
+4. 进到版本里先读 `案件材料索引.md` 与 `safety-report.json`——前者说明哪些材料可读、
+   边界在哪里，后者说明为了让它们可读，原文里的哪些东西被去掉了。
 
 ## 不要做的事
 
@@ -143,8 +165,27 @@ CHECKPOINTS = ('staging-created',
                'instructions-written',
                'done')
 
-POINTER_KEYS = ('schemaVersion', 'releaseVersion', 'releaseId', 'manifestDigest',
-                'versionPath', 'previousReleaseId')
+# The pointer, in the three keys the product specification gives it: which version
+# is current, and the SHA-256 of that version's manifest.  The number and the path
+# are one thing (`versions/<number>` is derivable), and `releaseVersion` and
+# `previousReleaseId` were this layer's own bookkeeping - the first says which
+# layer wrote the file, which the layer already knows by reading it, and the second
+# named the release that came before, which is a *relation between versions* and
+# therefore belongs in the ledger beside the root rather than in the one file the
+# Agent is allowed to read.
+POINTER_KEYS = ('schemaVersion', 'releaseId', 'manifestSha256')
+
+# The pointer *before* the first publish: the same three keys with nothing in
+# them.  This is a legal pointer rather than a damaged one, and the reason is
+# written down where a reader can find it - the note this layer leaves in the
+# release root (`ROOT_INSTRUCTIONS_TEXT`) tells an Agent that both values being
+# null means the case has not been published yet.  The application writes exactly
+# this document when it makes a case's Agent folder, so a publish that called it
+# damage would refuse every case the application ever made.  "Nothing is published
+# here yet" therefore has two spellings - this document, and no file at all - and
+# both mean the same thing to a reader.
+POINTER_UNPUBLISHED = {'schemaVersion': 1, 'releaseId': None, 'manifestSha256': None}
+
 MANIFEST_KEYS = ('schemaVersion', 'releaseVersion', 'releaseId', 'entries', 'counts',
                  'contentDigest', 'provenance')
 MANIFEST_ENTRY_KEYS = ('path', 'byteSize', 'digest')
@@ -152,6 +193,17 @@ MANIFEST_COUNT_KEYS = ('entryCount', 'byteCount')
 PROVENANCE_KEYS = ('sourcePlanDigest', 'indexDigest', 'reportDigest')
 JOURNAL_KEYS = ('schemaVersion', 'releaseVersion', 'state', 'releaseId', 'staging')
 JOURNAL_STATES = ('idle', 'staging', 'committed')
+
+# The ledger.  Append-only, and the only place a relation between two versions is
+# written down: `published` records which release a publish superseded, and
+# `rolled-back` records both ends of a rollback.  Neither is derivable after the
+# fact - the versions directory says which releases exist, not which one replaced
+# which - so a history that is not written here is not recorded anywhere.
+LEDGER_KEYS = ('schemaVersion', 'releaseVersion', 'entries')
+LEDGER_ENTRY_KEYS = ('kind', 'releaseId', 'previousReleaseId', 'manifestDigest')
+LEDGER_KINDS = ('published', 'rolled-back')
+LEDGER_KIND_PUBLISHED = 'published'
+LEDGER_KIND_ROLLED_BACK = 'rolled-back'
 
 # What a recovery leaves behind, and why.  One word per thing done, in the order
 # it was done, because a recovery that could only say "it is fine now" would be
@@ -169,6 +221,7 @@ ACTION_NOTHING_TO_DO = 'nothing-to-do'
 # can point at.
 ROOT_STRAYS = (POINTER_NAME + '.next', ROOT_INSTRUCTIONS + '.next')
 JOURNAL_STRAY = JOURNAL_NAME + '.next'
+LEDGER_STRAY = LEDGER_NAME + '.next'
 
 
 class AtomicReleaseError(Exception):
@@ -185,7 +238,8 @@ class AtomicReleaseError(Exception):
                   CODE_STAGING_INVALID,
                   CODE_CANDIDATE_INVALID,
                   CODE_ENTRY_TOO_LARGE,
-                  CODE_TOO_MANY_ENTRIES),
+                  CODE_TOO_MANY_ENTRIES,
+                  CODE_LEDGER_INVALID),
         'commit': (CODE_VERSION_EXISTS,),
         'switch': (CODE_POINTER_INVALID,
                    CODE_ALREADY_CURRENT),
@@ -203,6 +257,7 @@ class AtomicReleaseError(Exception):
                   CODE_CANDIDATE_INVALID,
                   CODE_ENTRY_TOO_LARGE,
                   CODE_TOO_MANY_ENTRIES,
+                  CODE_LEDGER_INVALID,
                   CODE_VERSION_EXISTS,
                   CODE_POINTER_INVALID,
                   CODE_ALREADY_CURRENT,
@@ -230,6 +285,7 @@ class AtomicReleaseError(Exception):
         CODE_JOURNAL_INVALID: '恢复日志不是本层认识的文档',
         CODE_POINTER_DANGLING: '指针指向的东西不是本层能背书的版本',
         CODE_NO_VERSION: '没有可以回退到的版本',
+        CODE_LEDGER_INVALID: '发布台账不是本层认识的文档',
         CODE_CANDIDATE_DRIFT: '校验过的候选与正在提交的候选不是同一棵树',
         CODE_POINTER_DRIFT: '写出去的指针与读回来的指针不是同一份',
     }
@@ -568,6 +624,17 @@ def _journal_path(root):
                         JOURNAL_NAME[:-5] + '-' + _root_key(root) + '.json')
 
 
+def _ledger_path(root):
+    """The ledger's name for one root: the same root-scoping the journal uses.
+
+    Scoped rather than shared, because two release roots that happen to share a
+    parent are two histories: a single ledger beside both of them would say that a
+    version of one replaced a version of the other.
+    """
+    return os.path.join(os.path.dirname(root),
+                        LEDGER_NAME[:-5] + '-' + _root_key(root) + '.json')
+
+
 # ---------------------------------------------------------------------------
 # The candidate
 # ---------------------------------------------------------------------------
@@ -805,6 +872,16 @@ def commit(agent_root, staging_dir, release_id, manifest_digest, checkpoint=None
             'byteCount': manifest['counts']['byteCount']}
 
 
+def pointer_is_unpublished(document):
+    """Whether a pointer document is the one that means `nothing published yet`.
+
+    Exact equality rather than "both fields are null": a pointer whose number is
+    missing while its manifest digest is not is a half-written document, and the
+    two must not become one state merely because one of them is the empty one.
+    """
+    return type(document) is dict and document == POINTER_UNPUBLISHED
+
+
 def _read_pointer(root):
     """The live pointer, or `None` when there is not one yet.
 
@@ -812,15 +889,24 @@ def _read_pointer(root):
     it is the only record of which release a reader is being handed, and a
     publish that overwrote it would destroy the answer to the question it is
     about to change.  Deleting it is the caller's decision, not this layer's.
+
+    The published pointer is not the only *legal* document here, though.  The
+    unpublished one - the same three keys with both values null - is what the
+    application leaves when it makes a case's Agent folder, and the note in the
+    release root tells a reader what it means.  It is read as `None`, exactly
+    like an absent pointer, because "this case has never been published" is one
+    state and not two.
     """
     path = os.path.join(root, POINTER_NAME)
     if not os.path.exists(path):
         return None
     document = _read_document(path)
+    if pointer_is_unpublished(document):
+        return None
     if type(document) is not dict or set(document) != set(POINTER_KEYS) \
             or type(document['releaseId']) is not str \
-            or (document['previousReleaseId'] is not None
-                and type(document['previousReleaseId']) is not str):
+            or type(document['manifestSha256']) is not str \
+            or len(document['manifestSha256']) != DIGEST_LENGTH:
         raise AtomicReleaseError(CODE_POINTER_INVALID, '`%s` 不是本层写的指针' % POINTER_NAME)
     return document
 
@@ -877,6 +963,12 @@ def switch(agent_root, release_id, checkpoint=None):
     of its version would be a reader sent to an empty directory.  No volume
     question is asked here: switching writes nothing outside the root, and only
     the rename that *creates* a version needs the two to be one device.
+
+    Which version this one replaced is a relation between two versions rather than
+    a fact about the pointer, so it is not written here: `publish` and `rollback`
+    record it in the ledger, since they are the two callers for whom it is history.
+    Recovery calls this too and records nothing, because putting a pointer back
+    where it already was is not a new relation.
     """
     root = _checked_root(agent_root)
     _checked_versions(root)
@@ -884,16 +976,12 @@ def switch(agent_root, release_id, checkpoint=None):
     version = _usable_version(root, release_id, CODE_NO_VERSION,
                               '`%s` 不是本层能背书的版本' % release_id)
     existing = _read_pointer(root)
-    previous = existing['releaseId'] if existing else None
-    if previous is not None and previous == release_id:
+    if existing is not None and existing['releaseId'] == release_id:
         raise AtomicReleaseError(CODE_ALREADY_CURRENT, '`%s` 就是当前版本' % release_id)
     pointer = {
         'schemaVersion': 1,
-        'releaseVersion': RELEASE_VERSION,
         'releaseId': release_id,
-        'manifestDigest': version['manifestDigest'],
-        'versionPath': version_path(release_id),
-        'previousReleaseId': previous,
+        'manifestSha256': version['manifestDigest'],
     }
     target = os.path.join(root, POINTER_NAME)
     _write_by_single_rename(target, _encode(pointer), checkpoint=checkpoint,
@@ -934,6 +1022,59 @@ def _write_journal(agent_root, fields):
                             _encode(document))
 
 
+def _read_ledger(root):
+    """The ledger as this layer reads it: a document, or `None`, or a refusal.
+
+    `None` means "nothing has ever been published here", which is a legitimate
+    state.  A ledger that is *present* and unreadable is a refusal rather than a
+    silence: it is the only record of which versions replaced which, so treating a
+    corrupt one as an absent one would erase the history rather than answer for it.
+    """
+    path = _ledger_path(root)
+    if not os.path.exists(path):
+        return None
+    document = _read_document(path)
+    if type(document) is not dict or set(document) != set(LEDGER_KEYS) \
+            or type(document.get('entries')) is not list:
+        raise AtomicReleaseError(CODE_LEDGER_INVALID, '`%s` 不是本层写的台账' % LEDGER_NAME)
+    for entry in document['entries']:
+        if type(entry) is not dict or set(entry) != set(LEDGER_ENTRY_KEYS) \
+                or entry.get('kind') not in LEDGER_KINDS \
+                or type(entry.get('releaseId')) is not str \
+                or (entry.get('previousReleaseId') is not None
+                    and type(entry['previousReleaseId']) is not str) \
+                or type(entry.get('manifestDigest')) is not str:
+            raise AtomicReleaseError(CODE_LEDGER_INVALID,
+                                     '`%s` 里有一条不是本层写的记录' % LEDGER_NAME)
+    return document
+
+
+def _append_ledger(root, kind, release_id, previous_release_id, manifest_digest):
+    """Add one relation between two versions, and return the ledger it leaves.
+
+    Append-only and replaced as a whole file rather than opened for writing: a
+    history a later write could shorten or truncate is not a history.  Both ends of
+    the relation are recorded because neither is derivable afterwards - the
+    versions directory says which releases exist, not which one replaced which.
+    """
+    existing = _read_ledger(root) or {'schemaVersion': 1,
+                                      'releaseVersion': RELEASE_VERSION,
+                                      'entries': []}
+    entry = {'kind': kind, 'releaseId': release_id,
+             'previousReleaseId': previous_release_id, 'manifestDigest': manifest_digest}
+    document = {'schemaVersion': 1, 'releaseVersion': RELEASE_VERSION,
+                'entries': existing['entries'] + [entry]}
+    _write_by_single_rename(_ledger_path(root), _encode(document))
+    return document
+
+
+def ledger(agent_root):
+    """The history of one release area, read and never written."""
+    document = _read_ledger(_checked_root(agent_root))
+    return document or {'schemaVersion': 1, 'releaseVersion': RELEASE_VERSION,
+                        'entries': []}
+
+
 def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
     """Build a candidate, validate it, make it a version, then point at it.
 
@@ -961,6 +1102,14 @@ def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
     """
     root = _checked_root(agent_root)
     _checked_release_id(release_id)
+    # The ledger and the pointer are both read before anything is written.  The
+    # ledger, so an unreadable history refuses the publish having created nothing
+    # rather than after a candidate was built and a pointer moved; the pointer,
+    # because the relation this publish is about to make *changes* it - reading it
+    # afterwards would answer "nothing came before".
+    _read_ledger(root)
+    existing = _read_pointer(root)
+    previous = existing['releaseId'] if existing else None
     started = begin(root, release_id, checkpoint=checkpoint)
     fill(started['stagingPath'])
     if checkpoint is not None:
@@ -976,6 +1125,12 @@ def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
     if checkpoint is not None:
         checkpoint('instructions-written')
     _write_journal(root, {'state': 'idle', 'releaseId': None, 'staging': None})
+    # History last, and before the run is declared done: a publish that reported
+    # success while the ledger still lacked the relation it just made would be a
+    # success whose *record* is missing, which is the one thing the ledger exists
+    # so that it cannot happen.
+    _append_ledger(root, LEDGER_KIND_PUBLISHED, release_id, previous,
+                   pointer['manifestSha256'])
     if checkpoint is not None:
         checkpoint('done')
     return {'schemaVersion': 1,
@@ -987,7 +1142,7 @@ def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
             'contentDigest': committed['contentDigest'],
             'entryCount': committed['entryCount'],
             'byteCount': committed['byteCount'],
-            'previousReleaseId': pointer['previousReleaseId'],
+            'previousReleaseId': previous,
             'wroteInstructions': wrote_instructions,
             'current': pointer}
 
@@ -1031,7 +1186,15 @@ def _journal_issues(document):
 
 
 def _list_versions(root):
-    """Every version on disk, with the digest of its manifest when it has one."""
+    """Every version on disk, with what a chooser needs to describe it.
+
+    The counts are read from each version's own manifest and deliberately *not*
+    re-derived here: this is the listing a screen offers ("版本 <编号>：N 份材料、
+    M 字节"), and a listing that walked every version would make looking at the
+    release area cost as much as rebuilding it.  What a caller may *act* on is
+    still decided by `_verify_version`, which does re-derive the content digest
+    from the bytes.
+    """
     found = []
     versions = os.path.join(root, VERSIONS_DIR)
     if not os.path.isdir(versions):
@@ -1041,9 +1204,18 @@ def _list_versions(root):
         if not os.path.isdir(directory):
             continue
         manifest_file = os.path.join(directory, MANIFEST_NAME)
-        digest = _digest_bytes(_read_bytes(manifest_file)) \
-            if os.path.isfile(manifest_file) else None
-        found.append({'releaseId': name, 'manifestDigest': digest})
+        digest, counts, content = None, None, None
+        if os.path.isfile(manifest_file):
+            raw = _read_bytes(manifest_file)
+            digest = _digest_bytes(raw)
+            manifest = _read_document(manifest_file)
+            if type(manifest) is dict:
+                counts = manifest.get('counts') if type(manifest.get('counts')) is dict else None
+                content = manifest.get('contentDigest')
+        found.append({'releaseId': name, 'manifestDigest': digest,
+                      'entryCount': (counts or {}).get('entryCount'),
+                      'byteCount': (counts or {}).get('byteCount'),
+                      'contentDigest': content})
     return found
 
 
@@ -1066,23 +1238,31 @@ def _state_of(root):
         issues.extend(_journal_issues(journal))
     except AtomicReleaseError:
         issues.append('journal:SENSITIVE_PUBLISH_JOURNAL_INVALID')
+    ledger = None
+    try:
+        ledger = _read_ledger(root)
+    except AtomicReleaseError:
+        issues.append('ledger:SENSITIVE_PUBLISH_LEDGER_INVALID')
     versions = _list_versions(root)
     for entry in versions:
         entry['current'] = bool(current and current['releaseId'] == entry['releaseId'])
     if current is not None:
         standing = [entry for entry in versions
                     if entry['releaseId'] == current['releaseId']
-                    and entry['manifestDigest'] == current['manifestDigest']]
+                    and entry['manifestDigest'] == current['manifestSha256']]
         if not standing:
             issues.append('pointer:SENSITIVE_PUBLISH_POINTER_DANGLING')
     staging = _staging_names(root)
     strays = [name for name in ROOT_STRAYS if os.path.exists(os.path.join(root, name))]
     journal_next = os.path.exists(_journal_path(root) + '.next')
+    ledger_next = os.path.exists(_ledger_path(root) + '.next')
     if staging:
         issues.append('staging:unpublished-candidate')
     issues.extend('stray:%s' % name for name in strays)
     if journal_next:
         issues.append('journal:%s' % JOURNAL_STRAY)
+    if ledger_next:
+        issues.append('ledger:%s' % LEDGER_STRAY)
     if journal is not None and journal['state'] != 'idle':
         issues.append('journal:in-flight')
     return {'schemaVersion': 1,
@@ -1093,6 +1273,8 @@ def _state_of(root):
             'strays': strays,
             'journalStray': journal_next,
             'journal': journal,
+            'ledgerStray': ledger_next,
+            'ledger': ledger,
             'issues': issues,
             'consistent': not issues}
 
@@ -1136,7 +1318,7 @@ def _repair_decision(root, current, versions):
                                         '盘上只有 `%s`，而它是 %s' % (only, reason))
     digest, reason = _verify_version(root, current['releaseId'])
     if reason is None:
-        if digest == current['manifestDigest']:
+        if digest == current['manifestSha256']:
             return current['releaseId'], None
         # Whole, but not the release the pointer named: the two documents that
         # together say what is published disagree, and neither is repaired by
@@ -1201,6 +1383,13 @@ def recover(agent_root, checkpoint=None):
     if os.path.exists(_journal_path(root) + '.next'):
         os.remove(_journal_path(root) + '.next')
         actions.append('%s:%s' % (ACTION_REMOVED_STRAY, JOURNAL_STRAY))
+    if os.path.exists(_ledger_path(root) + '.next'):
+        # Only the half-written *sibling*: the ledger itself is history, and a
+        # recovery that rewrote or truncated it would be erasing the record of the
+        # very interruption it is cleaning up after.  Nothing below reads or writes
+        # the ledger.
+        os.remove(_ledger_path(root) + '.next')
+        actions.append('%s:%s' % (ACTION_REMOVED_STRAY, LEDGER_STRAY))
     leftovers = os.listdir(parent) if os.path.isdir(parent) else []
     for name in sorted(leftovers, key=_sort_key):
         if name.startswith(_staging_prefix(root)) and name not in staging:
@@ -1231,31 +1420,42 @@ def recover(agent_root, checkpoint=None):
             'after': _state_of(root)}
 
 
-def rollback(agent_root, to=None, previous=False, checkpoint=None):
+def rollback(agent_root, to=None, checkpoint=None):
     """Point at a version that was published before, without touching either one.
 
     Rolling back and finishing an interrupted publish are the same operation: what
     a caller wants in both cases is that a version already on disk becomes the
     current one, and that is `switch` and nothing else.  Neither version is
-    written to, which is why the release being left behind stays available.
+    written to, which is why the release being left behind stays available - and
+    the safety check is `switch`'s own, so the version being returned to is re-read
+    from disk and refused unless its bytes still match its manifest.
+
+    The target is *named* rather than inferred.  There used to be a shortcut that
+    read "the previous release" out of the pointer; it is gone, because that
+    relation now lives in the ledger and because "the previous one" is a question
+    about history while switching is a question about a version.  Removing it
+    removes no history: every version stays on disk, and the ledger keeps both ends
+    of every move.
+
+    Choosing which version to go back to is the caller's.  A caller with a screen
+    is expected to *offer* the versions rather than ask for a number, which is what
+    `inspect` is for - it lists every version with its counts and marks the current
+    one.
     """
     root = _checked_root(agent_root)
-    if previous and to is not None:
-        raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '回退只说一个目标')
-    if previous:
-        current = _read_pointer(root)
-        if current is None or current['previousReleaseId'] is None:
-            raise AtomicReleaseError(CODE_NO_VERSION, '指针没有记上一个版本')
-        to = current['previousReleaseId']
-    elif to is None:
+    if to is None:
         raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '回退要说清回到哪个版本')
     _checked_release_id(to)
+    _read_ledger(root)
+    current = _read_pointer(root)
+    came_from = current['releaseId'] if current else None
     pointer = switch(root, to, checkpoint=checkpoint)
+    _append_ledger(root, LEDGER_KIND_ROLLED_BACK, to, came_from, pointer['manifestSha256'])
     return {'schemaVersion': 1,
             'releaseVersion': RELEASE_VERSION,
             'releaseId': to,
-            'versionPath': pointer['versionPath'],
-            'previousReleaseId': pointer['previousReleaseId'],
+            'versionPath': version_path(to),
+            'previousReleaseId': came_from,
             'current': pointer}
 
 
@@ -1279,14 +1479,20 @@ def contract():
         'stagingPrefix': STAGING_PREFIX,
         'journalName': JOURNAL_NAME,
         'journalStray': JOURNAL_STRAY,
+        'ledgerName': LEDGER_NAME,
+        'ledgerStray': LEDGER_STRAY,
         'checkpoints': list(CHECKPOINTS),
         'pointerKeys': list(POINTER_KEYS),
+        'pointerUnpublished': dict(POINTER_UNPUBLISHED),
         'manifestKeys': list(MANIFEST_KEYS),
         'manifestEntryKeys': list(MANIFEST_ENTRY_KEYS),
         'manifestCountKeys': list(MANIFEST_COUNT_KEYS),
         'provenanceKeys': list(PROVENANCE_KEYS),
         'journalKeys': list(JOURNAL_KEYS),
         'journalStates': list(JOURNAL_STATES),
+        'ledgerKeys': list(LEDGER_KEYS),
+        'ledgerEntryKeys': list(LEDGER_ENTRY_KEYS),
+        'ledgerKinds': list(LEDGER_KINDS),
         'stageCodes': {stage: list(AtomicReleaseError.STAGE_CODES[stage])
                        for stage in AtomicReleaseError.STAGES},
         'stopCodes': list(AtomicReleaseError.STOP_CODES),
@@ -1305,9 +1511,11 @@ def contract():
         'rootScopeRule': 'sha256-of-normcase-realpath-with-forward-slashes',
         'stagingNameRule': 'stagingPrefix-rootKey-uuid',
         'journalNameRule': 'insert-rootKey-before-json-extension',
+        'ledgerRule': 'append-only-beside-the-root-never-inside-it',
         'versionRule': 'one-rename-onto-a-name-that-does-not-exist',
         'pointerRule': 'single-file-replace-never-truncate',
         'recoveryRule': 'abstain-unless-exactly-one-candidate',
+        'rollbackRule': 'target-is-named-never-inferred',
         'contentDigestExcludes': [MANIFEST_NAME],
         'maxEntries': MAX_ENTRIES,
         'maxFileBytes': MAX_FILE_BYTES,

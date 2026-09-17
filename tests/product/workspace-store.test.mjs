@@ -42,6 +42,30 @@ test('creates the fixed separate trees, hashed manifest and honest empty publica
   assert.deepEqual(await new WorkspaceStore(internal, '0.1.0').open(result.workspaceId), result);
 });
 
+test('a case the publisher has published into can still be opened', async (t) => {
+  const { store, parent } = await fixture(t);
+  const a = await store.create(parent, 'A');
+  const publish = join(parent, '02_Agent脱敏材料');
+  // What the publish layer leaves behind: a version directory, the note at the
+  // root, and a pointer naming that version with the digest of its manifest.  The
+  // application writes none of this, and it has to be able to *read* it - a read
+  // that insisted on a pristine folder would make every case that gets published
+  // unopenable, and the folder is the publisher's target rather than this layer's.
+  const releaseId = '11111111-2222-4333-8444-555555555555';
+  const version = join(publish, 'versions', releaseId);
+  await mkdir(join(version, 'documents'), { recursive: true });
+  await writeFile(join(version, 'documents/x.md'), '# 合成材料\n');
+  await writeFile(join(version, 'manifest.json'), '{}\n');
+  await writeFile(join(publish, 'AGENTS.md'), '# 这份目录\n');
+  await writeFile(join(publish, 'current.json'),
+    JSON.stringify({ schemaVersion: 1, releaseId, manifestSha256: digest('synthetic manifest') }));
+  assert.equal((await store.open(a.workspaceId)).caseLabel, 'A');
+  // …and it is still a folder this layer refuses to be surprised by: a name the
+  // publish layer does not write is not made acceptable by having published.
+  await writeFile(join(publish, 'secret.txt'), 'synthetic');
+  await assert.rejects(store.open(a.workspaceId));
+});
+
 test('separate cases never reuse IDs or directories; existing publish root is untouched', async (t) => {
   const { store, parent, root, internal } = await fixture(t);
   const a = await store.create(parent, 'A');

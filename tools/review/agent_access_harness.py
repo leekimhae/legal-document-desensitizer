@@ -418,10 +418,9 @@ def publish_release(root, release, work):
 
     def fill(staging):
         holder['build'] = ra.build(context['source'], staging, plan['planDigest'])
-        index, instructions = ai.build_index(staging, context['report'])
-        ai.write_release(staging, index, instructions)
-        holder['index'] = index
-        provenance['indexDigest'] = index['indexDigest']
+        documents = ai.write_version_documents(staging, context['report'])
+        holder['index'] = documents['payload']
+        provenance['indexDigest'] = documents['payload']['indexDigest']
 
     outcome = ar.publish(root, release['releaseId'], fill, provenance)
     outcome['context'] = context
@@ -802,7 +801,7 @@ class Sweep(object):
         pointer = json.loads(pointer_text)
         self.record('the-version-the-reader-gets-is-the-one-the-pointer-names',
                     result['releaseId'] == pointer['releaseId']
-                    and result['releasePath'] == pointer['versionPath'],
+                    and result['releasePath'] == ar.version_path(pointer['releaseId']),
                     '指针说的是 `%s`，读者拿到的是 `%s`' % (pointer['releaseId'], result['releaseId']))
         # The text a reader can search must not be the unreviewed source text.
         source_text = _read_text(os.path.join(area['outcomes'][0]['context']['source'],
@@ -896,7 +895,17 @@ class Sweep(object):
             ('documents/%s.markdown' % area['outcomes'][0]['context']['documentId'], False),
             (ar.MANIFEST_NAME, False),
             (ar.VERSIONS_DIR.upper(), False),
-            ('AGENT.MD', True),
+            # The two boundary documents, by the names the release writes and by a
+            # spelling that folds onto one of them; and one of them written into
+            # `documents/`.  Three answers a reader must be given apart: this is the
+            # release's own bookkeeping, this is not a material, this name is not in
+            # this release at all.  The middle one is the one that matters - a layer
+            # that answered `NOT_IN_RELEASE` for the note would be teaching its
+            # reader that the note might be a material if it were listed.
+            (ai.BOUNDARY_FILES[0][0], True),
+            (ai.SAFETY_REPORT_NAME.upper(), True),
+            ('%s/%s' % (self.contract['documentsDirectory'], ai.BOUNDARY_FILES[0][0]), False),
+            ('%s/%s' % (self.contract['documentsDirectory'], ai.SAFETY_REPORT_NAME), False),
         ]
         answers = []
         for request, _expect in requests:
@@ -952,7 +961,7 @@ def own_search(area, needle):
     """
     root = area['root']
     pointer = json.loads(_read_text(os.path.join(root, ar.POINTER_NAME)))
-    version_dir = os.path.join(root, *pointer['versionPath'].split('/'))
+    version_dir = os.path.join(root, *ar.version_path(pointer['releaseId']).split('/'))
     out = []
     for material in own_materials(version_dir, aa.contract()):
         folded = needle.casefold()
@@ -988,7 +997,7 @@ def own_astral_column_pairs(area):
     """
     root = area['root']
     pointer = json.loads(_read_text(os.path.join(root, ar.POINTER_NAME)))
-    version_dir = os.path.join(root, *pointer['versionPath'].split('/'))
+    version_dir = os.path.join(root, *ar.version_path(pointer['releaseId']).split('/'))
     pairs = []
     for material in own_materials(version_dir, aa.contract()):
         sections = [material['heading']] if material['heading'] is not None else []

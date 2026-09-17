@@ -8,20 +8,22 @@
 //   node tools/review/export-atomic-release-contracts.mjs --check    # verify
 //
 // `atomic-release-v1.json` is a *value* pin: the names this layer writes, the
-// points a publish can be interrupted at, the twelve stops grouped by the stage
+// points a publish can be interrupted at, the thirteen stops grouped by the stage
 // they are answered at and the two guards that belong to no stage, the key tuples
-// each document is made of, and the six rules a language could get wrong quietly
-// (`nameRule`, `stagingRule`, `versionRule`, `pointerRule`, `recoveryRule`,
-// `contentDigestExcludes`) plus the bounds.  The engine, the renderer and the
-// checked-in document are all measured against it, key by key.
+// each document is made of, and the eight rules a language could get wrong quietly
+// (`nameRule`, `stagingRule`, `ledgerRule`, `versionRule`, `pointerRule`,
+// `recoveryRule`, `rollbackRule`, `contentDigestExcludes`) plus the bounds.  The
+// engine, the renderer and the checked-in document are all measured against it,
+// key by key.
 //
-// `release-pointer-v1.json`, `release-manifest-v1.json` and
-// `release-journal-v1.json` are schema pins, so a reader cannot be shown a pointer
-// this layer could not have written.  They matter more here than on any board
-// below, because these three documents are the *whole* of what a reader and a
-// recovery can see: a manifest whose counts are not what they count, a pointer
-// whose path is not the one its number implies, or a journal claiming to be idle
-// while naming a release would each be believed by everything downstream.
+// `release-pointer-v1.json`, `release-manifest-v1.json`,
+// `release-journal-v1.json` and `release-ledger-v1.json` are schema pins, so a
+// reader cannot be shown a pointer this layer could not have written.  They matter
+// more here than on any board below, because these four documents are the *whole*
+// of what a reader and a recovery can see: a manifest whose counts are not what
+// they count, a pointer naming a version number this layer would not create, a
+// journal claiming to be idle while naming a release, or a ledger entry saying a
+// version is its own predecessor would each be believed by everything downstream.
 //
 // Note for a reader of the schema files: `z.toJSONSchema` drops `superRefine`, and
 // this layer puts its whole point there.  The acceptance feeds each one a lie
@@ -31,7 +33,8 @@ import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import {
-  atomicReleaseContract, releaseJournalSchema, releaseManifestSchema, releasePointerSchema,
+  atomicReleaseContract, releaseJournalSchema, releaseLedgerSchema, releaseManifestSchema,
+  releasePointerSchema,
 } from '../../desktop/shared/atomic-release-contract.ts';
 
 const output = new URL('../../contracts/publish/', import.meta.url);
@@ -41,6 +44,7 @@ const documents = {
   'release-pointer-v1': z.toJSONSchema(releasePointerSchema),
   'release-manifest-v1': z.toJSONSchema(releaseManifestSchema),
   'release-journal-v1': z.toJSONSchema(releaseJournalSchema),
+  'release-ledger-v1': z.toJSONSchema(releaseLedgerSchema),
 };
 const check = process.argv.includes('--check');
 if (!check) await mkdir(output, { recursive: true });

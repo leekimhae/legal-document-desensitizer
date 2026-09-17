@@ -82,7 +82,11 @@ const nameBattery = [
   { name: `${DOCUMENT_A}.md`, directory: 'ＡＳＳＥＴＳ', why: '全角目录名：NFKC 之后是布局里的资产目录，所以是布局内错位而不是布局外' },
   { name: `${DOCUMENT_A}.png`, directory: 'documents', why: '资产扩展名出现在材料目录里' },
   { name: `${DOCUMENT_A}.md`, directory: 'assets', why: '文书扩展名出现在资产目录里' },
-  { name: `${DOCUMENT_A}.md`, directory: 'tables', why: '布局之外的目录' },
+  // `scratch` rather than `tables`: the spec's layout gained a `tables/`
+  // directory this round, and a battery that had named it as the outside would
+  // have gone on reporting "a directory outside the layout" while asking about
+  // one inside it.
+  { name: `${DOCUMENT_A}.md`, directory: 'scratch', why: '布局之外的目录' },
   { name: '附表.md', directory: 'assets', why: '普通中文名落在资产目录里：折叠不动它，是扩展名把它挡住' },
 ];
 

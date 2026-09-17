@@ -35,7 +35,7 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 import {
   AGENT_ACCESS_CODES, AGENT_ACCESS_GUARD_CODES,
-  AGENT_ACCESS_INDEX_NAME, AGENT_ACCESS_INSTRUCTIONS_NAME, AGENT_ACCESS_INTERNAL_NAMES,
+  AGENT_ACCESS_INDEX_NAME, AGENT_ACCESS_INTERNAL_NAMES, AGENT_ACCESS_REPORT_NAME,
   AGENT_ACCESS_INTERNAL_PREFIX, AGENT_ACCESS_MAX_QUERY_LENGTH, AGENT_ACCESS_PROBES,
   AGENT_ACCESS_ROLES, AGENT_ACCESS_STAGES, AGENT_ACCESS_STOP_CODES, AGENT_ACCESS_VERSION,
   caseFold, agentAccessAnswerSchema, agentAccessContract, agentAccessContractSchema,
@@ -422,11 +422,20 @@ test('the engine refuses nothing it accepts, reaches no guard, and rewrites no d
 
 test('a reader is told the boundary in words it can act on', () => {
   // The two boundary names are part of the vocabulary, because a caller has to be
-  // able to ask for them by name and be refused by name.
-  assert.equal(AGENT_ACCESS_INSTRUCTIONS_NAME, 'AGENT.md');
-  assert.equal(AGENT_ACCESS_INDEX_NAME, 'index.json');
+  // able to ask for them by name and be refused by name.  They are the names the
+  // *release* writes, spelled once: this layer reads them rather than re-spelling
+  // them, so a rename in the publisher shows up here as a changed constant rather
+  // than as a second name for one file.
+  assert.equal(AGENT_ACCESS_INDEX_NAME, '案件材料索引.md');
+  assert.equal(AGENT_ACCESS_REPORT_NAME, 'safety-report.json');
+  // Neither is bookkeeping: the difference a caller acts on is exactly that these
+  // two are readable while `versions/` and the publish state files are not.
+  for (const name of [AGENT_ACCESS_INDEX_NAME, AGENT_ACCESS_REPORT_NAME])
+    assert.ok(!AGENT_ACCESS_INTERNAL_NAMES.includes(name), `${name} is readable, not internal`);
   const engine = harness('contract');
   assert.deepEqual([...AGENT_ACCESS_ROLES].sort(), [...engine.roles].sort());
+  assert.deepEqual([...AGENT_ACCESS_ROLES].sort(), ['index', 'material', 'report'],
+    'two boundary roles and one material role, and the report is a role of its own');
   assert.equal(engine.grantRule, 'one-whole-version-and-nothing-beside-it');
   assert.equal(engine.boundaryRule, 'landing-compared-by-component-never-by-kind');
   assert.equal(engine.pathOrder, 'utf8-bytes');

@@ -1,0 +1,294 @@
+{
+  "session": "restart",
+  "identity": {
+    "declared": {
+      "name": "legal-document-desensitizer",
+      "version": "0.1.0",
+      "productName": "法律文书脱敏助手"
+    },
+    "package": {
+      "name": "legal-document-desensitizer",
+      "version": "0.1.0",
+      "productName": "法律文书脱敏助手"
+    }
+  },
+  "identityMatchesPackage": true,
+  "electron": {
+    "version": "44.1.1",
+    "node": "24.19.0",
+    "runAsNode": null
+  },
+  "app": {
+    "version": "0.1.0",
+    "name": "法律文书脱敏助手",
+    "appPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\portable\\journey",
+    "isPackaged": false,
+    "localAppData": "C:\\Users\\29628\\AppData\\Local\\Temp\\t094-acceptance-run\\localappdata"
+  },
+  "dialogs": [
+    {
+      "title": "选择已有的内部工作区（UUID 文件夹）",
+      "properties": [
+        "openDirectory",
+        "dontAddToRecent"
+      ],
+      "matched": true,
+      "when": "已有的内部工作区",
+      "answer": {
+        "canceled": false,
+        "filePaths": [
+          "C:\\Users\\29628\\AppData\\Local\\Temp\\t094-acceptance-run\\localappdata\\CaseRedactor\\workspaces\\60c5ae29-bc2c-44c8-8269-752f22fd4f63"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "identity-compared",
+      "matches": true
+    },
+    {
+      "step": "package-entry-imported",
+      "main": "./out/main/index.js"
+    },
+    {
+      "step": "app-ready",
+      "version": "0.1.0",
+      "name": "法律文书脱敏助手"
+    },
+    {
+      "step": "window-created",
+      "count": 1
+    },
+    {
+      "step": "renderer-observed",
+      "loaded": true,
+      "settled": true,
+      "url": "file:///C:/Users/29628/AppData/Local/Temp/t094-acceptance-packaged/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html",
+      "observedAfterMs": 57,
+      "lifecycle": [
+        "did-start-loading",
+        "did-finish-load",
+        "console 2 %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://"
+      ]
+    },
+    {
+      "step": "renderer-bridge-reachable",
+      "bridge": [
+        "request",
+        "getStatus",
+        "cancel"
+      ]
+    },
+    {
+      "step": "open",
+      "request": {
+        "action": "open"
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "7ec9ecfc-12a4-4340-a859-8e147e8e7d25",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "60c5ae29-bc2c-44c8-8269-752f22fd4f63",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished"
+        },
+        "cancelled": false
+      }
+    },
+    {
+      "step": "status",
+      "request": {
+        "action": "status"
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "b27f164c-4eb8-4dc9-8c4f-db312c111d99",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "60c5ae29-bc2c-44c8-8269-752f22fd4f63",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished"
+        },
+        "cancelled": false
+      }
+    },
+    {
+      "step": "list-imports",
+      "request": {
+        "action": "list-imports"
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "d015d909-4ddc-4efa-8786-b14b270ba997",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "60c5ae29-bc2c-44c8-8269-752f22fd4f63",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished"
+        },
+        "cancelled": false,
+        "imports": {
+          "documents": [
+            {
+              "materialId": "a0a5cbfa-4cc6-485b-98bc-af3ed23e3d24",
+              "name": "合成扫描件.pdf",
+              "bytes": 48533,
+              "sha256": "a31356d5a034ae732074a6e086319a4122213510d0e828f0631bd5995e0fb7b3",
+              "extension": ".pdf",
+              "importedAt": "2026-09-17T13:58:14.707Z"
+            }
+          ],
+          "lastBatch": {
+            "batchId": "71db9fdb-7255-4ead-b089-d1eb38e24a3a",
+            "importedAt": "2026-09-17T13:58:14.707Z",
+            "accepted": 1,
+            "rejected": []
+          }
+        }
+      }
+    },
+    {
+      "step": "list-routes",
+      "request": {
+        "action": "list-routes"
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "959fe7d3-4af1-4a03-ace7-faacae9b0630",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "60c5ae29-bc2c-44c8-8269-752f22fd4f63",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished"
+        },
+        "cancelled": false,
+        "routes": [
+          {
+            "schemaVersion": 1,
+            "policyVersion": "pdf-route-v1",
+            "workspaceId": "60c5ae29-bc2c-44c8-8269-752f22fd4f63",
+            "materialId": "a0a5cbfa-4cc6-485b-98bc-af3ed23e3d24",
+            "routeJobId": "115f6566-3a96-4e41-b11a-44425a2e7135",
+            "completedAt": "2026-09-17T14:02:16.823Z",
+            "durationMs": 241727,
+            "mode": "force-mineru",
+            "attempts": [
+              {
+                "engine": "mineru",
+                "engineVersion": "3.4.5",
+                "durationMs": 241536,
+                "status": "succeeded",
+                "jobId": "8edd29d1-4ebd-4ec2-b927-663efa389a3b"
+              }
+            ],
+            "status": "succeeded",
+            "finalEngine": "mineru",
+            "productionReady": false,
+            "sample": null,
+            "quality": {
+              "policyVersion": "ocr-quality-v1",
+              "pageCount": 2,
+              "totalChars": 70,
+              "totalBadChars": 0,
+              "blankRatePermille": 0,
+              "garbledRatePermille": 0,
+              "blankPages": [],
+              "lowConfidencePages": [],
+              "confidence": {
+                "available": true,
+                "tokenCount": 71,
+                "meanLogprobMilli": -9,
+                "minLogprobMilli": -350,
+                "perplexityMilli": 1009,
+                "scoredBlocks": 8,
+                "totalBlocks": 9,
+                "reason": null
+              },
+              "pages": [
+                {
+                  "page": 1,
+                  "chars": 35,
+                  "badChars": 0,
+                  "blank": false,
+                  "lowConfidence": false,
+                  "confidence": {
+                    "available": true,
+                    "tokenCount": 39,
+                    "meanLogprobMilli": -7,
+                    "minLogprobMilli": -267,
+                    "perplexityMilli": 1007,
+                    "scoredBlocks": 4,
+                    "totalBlocks": 4,
+                    "reason": null
+                  }
+                },
+                {
+                  "page": 2,
+                  "chars": 35,
+                  "badChars": 0,
+                  "blank": false,
+                  "lowConfidence": false,
+                  "confidence": {
+                    "available": true,
+                    "tokenCount": 32,
+                    "meanLogprobMilli": -11,
+                    "minLogprobMilli": -350,
+                    "perplexityMilli": 1011,
+                    "scoredBlocks": 4,
+                    "totalBlocks": 5,
+                    "reason": null
+                  }
+                }
+              ],
+              "sampleComparison": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": "restart-opened",
+      "selectedDirectoryIsTheWorkspacesOwn": true,
+      "workspaceRecovered": true,
+      "caseLabelRecovered": "T09.4 全新目录旅程",
+      "documentsRecovered": 1,
+      "routesRecovered": 1
+    }
+  ],
+  "errors": [],
+  "phase": "completed",
+  "packageMain": "./out/main/index.js",
+  "renderer": {
+    "loaded": true,
+    "settled": true,
+    "url": "file:///C:/Users/29628/AppData/Local/Temp/t094-acceptance-packaged/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html",
+    "observedAfterMs": 57,
+    "lifecycle": [
+      "did-start-loading",
+      "did-finish-load",
+      "console 2 %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://"
+    ],
+    "bridge": [
+      "request",
+      "getStatus",
+      "cancel"
+    ]
+  },
+  "restart": {
+    "selectedDirectoryIsTheWorkspacesOwn": true,
+    "workspaceRecovered": true,
+    "caseLabelRecovered": "T09.4 全新目录旅程",
+    "documentsRecovered": 1,
+    "routesRecovered": 1
+  }
+}

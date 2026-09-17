@@ -322,7 +322,7 @@ def look(root, contract):
     if type(pointer) is dict:
         for entry in versions:
             if entry['releaseId'] == pointer.get('releaseId') \
-                    and entry['manifestDigest'] == pointer.get('manifestDigest') \
+                    and entry['manifestDigest'] == pointer.get('manifestSha256') \
                     and entry['whole']:
                 standing.append(entry['releaseId'])
     prefix = contract['stagingPrefix'] + root_scope(root) + '-'
@@ -349,6 +349,14 @@ def look(root, contract):
         'journalStray': os.path.exists(scoped_journal(root, contract) + '.next'),
         'strays': [name for name in contract['rootStrays']
                    if os.path.exists(os.path.join(root, name))],
+        # The ledger is *beside* the root and never inside it, so it is read here
+        # as well as checked separately: a history that leaked into the folder the
+        # Agent is granted would be a name that folder's policy does not list.
+        'ledgerPresent': os.path.exists(scoped_ledger(root, contract)),
+        'ledger': read_json_or_none(scoped_ledger(root, contract)),
+        'ledgerStray': os.path.exists(scoped_ledger(root, contract) + '.next'),
+        'ledgerInsideRoot': [name for name in try_listdir(root)
+                             if name.startswith(contract['ledgerName'][:-5])],
     }
 
 
@@ -360,6 +368,18 @@ def root_scope(root):
 def scoped_journal(root, contract):
     return os.path.join(os.path.dirname(root),
                         contract['journalName'][:-5] + '-' + root_scope(root) + '.json')
+
+
+def scoped_ledger(root, contract):
+    """The ledger's name for one root, derived here rather than asked for.
+
+    Scoped by the root the same way the journal is, and read from beside the root:
+    the point of the ledger is that the folder a reader is granted does not contain
+    it, so a harness that looked for it *inside* the root would find nothing and
+    call that a pass.
+    """
+    return os.path.join(os.path.dirname(root),
+                        contract['ledgerName'][:-5] + '-' + root_scope(root) + '.json')
 
 
 def read_json_or_none(path):
@@ -457,6 +477,46 @@ def source_for(work, release, fixture):
                            'reportDigest': report['reportDigest']}}
 
 
+def _note_entry_paths(version):
+    """The paths the version's own note lists, taken from its `entry:` fact lines.
+
+    `None` when there is no note or it carries no facts block - which is a reading
+    of "this is not the document T07.2 writes", not a value to compare with.
+    """
+    raw = try_read_bytes(os.path.join(version, ai.BOUNDARY_FILES[0][0]))
+    if raw is None:
+        return None
+    try:
+        lines = raw.decode('utf-8').replace('\r\n', '\n').split('\n')
+    except UnicodeDecodeError:
+        return None
+    try:
+        start = lines.index(ai.FACTS_OPEN)
+        end = lines.index(ai.FACTS_CLOSE)
+    except ValueError:
+        return None
+    found = [line[len('entry: '):].split(' ')[0]
+             for line in lines[start + 1:end] if line.startswith('entry: ')]
+    return sorted(found)
+
+
+def _files_of_version(version):
+    """Every file of a published version, release-relative, in byte order."""
+    found = []
+    for name in sorted(os.listdir(version), key=_byte_key):
+        full = os.path.join(version, name)
+        if os.path.isdir(full):
+            found.extend('%s/%s' % (name, child)
+                         for child in sorted(os.listdir(full), key=_byte_key))
+        else:
+            found.append(name)
+    return found
+
+
+def _byte_key(text):
+    return text.encode('utf-8')
+
+
 def publish_release(root, release, work, hook=None):
     """One whole publish, with the candidate filled by the two boards below.
 
@@ -471,10 +531,11 @@ def publish_release(root, release, work, hook=None):
 
     def fill(staging):
         holder['build'] = ra.build(context['source'], staging, plan_digest)
-        index, instructions = ai.build_index(staging, context['report'])
-        ai.write_release(staging, index, instructions)
-        holder['index'] = index
-        provenance['indexDigest'] = index['indexDigest']
+        # The version's two non-material documents, written in the one order that
+        # works: the safety report is part of the tree the index describes.
+        documents = ai.write_version_documents(staging, context['report'])
+        holder['index'] = documents['payload']
+        provenance['indexDigest'] = documents['payload']['indexDigest']
 
     outcome = ar.publish(root, release['releaseId'], fill, provenance, checkpoint=hook)
     outcome['build'] = holder['build']
@@ -724,15 +785,18 @@ class Sweep(object):
         about: the index is built while the candidate is being filled, and the
         manifest is written after it, by the step that decides the candidate is a
         release.  The manifest is therefore a document *about* the version - the
-        same category as the two boundary documents - and the version's own index
-        lists the material and not its own record.  Measured rather than argued:
-        the difference between the index that ships and one rebuilt from the tree
-        has to be exactly that one file.
+        same category as the version's own note and its report - and the version's
+        note lists the material and not its own record.  Measured rather than
+        argued: the difference between the note that ships and one rebuilt from the
+        tree has to be exactly that one file.
+
+        The note is read as the note it is - Markdown with a facts block - and the
+        listing is taken from its `entry:` lines.  Reading it as JSON would be this
+        harness asserting the shape it was asked to stop asserting.
         """
         version = os.path.join(root, contract['versionsDirectory'], release['releaseId'])
-        # The index's own name, from the board that writes it rather than typed in.
-        index_name = next(path for path, _role in ai.BOUNDARY_FILES if path.endswith('.json'))
-        shipped = read_json_or_none(os.path.join(version, index_name))
+        # Both names from the boards that write them rather than typed in here.
+        note = _note_entry_paths(version)
         try:
             index, _instructions = ai.build_index(version, outcome['context']['report'])
         except ai.AgentIndexError as error:
@@ -741,36 +805,69 @@ class Sweep(object):
             return False
         carried = sorted(entry['path'] for entry in outcome['build']['copied'])
         rebuilt = sorted(entry['path'] for entry in index['entries'])
-        listed = sorted(entry['path'] for entry in (shipped or {}).get('entries', []))
-        extra = sorted(set(rebuilt) - set(listed))
-        ok = (listed == carried and carried == sorted(set(rebuilt) - {contract['manifestName']})
-              and extra == [contract['manifestName']])
+        on_disk = sorted(_files_of_version(version))
+        boundary = ai.BOUNDARY_FILES[0][0]
+        # A version is written in three moments, and "the index agrees with the
+        # tree" is three statements rather than one.  The index that ships lists
+        # the material and the report - the report first, because the index
+        # describes a directory the report is already standing in.  The manifest
+        # is added afterwards by the release layer, from its own walk, so a rebuild
+        # of the committed version lists exactly one more line.  And the boundary
+        # document is skipped by the walk by name, so no rebuild ever lists it and
+        # the shipped version holds exactly one file the index does not name.  A
+        # single equality would have said "something is off" without saying which
+        # moment was wrong.
+        shipped = sorted(set(carried) | {ai.SAFETY_REPORT_NAME})
+        after_commit = sorted(set(shipped) | {contract['manifestName']})
+        whole_version = sorted(set(after_commit) | {boundary})
+        ok = note is not None and note == shipped and rebuilt == after_commit \
+            and on_disk == whole_version
         self._reads_back_detail = \
-            ('上一板重读已发布的版本：索引出 %d 个条目，其中 %d 份材料与允许清单搬过去的逐条相同；'
-             '与版本自带的那份索引相比多出来的正是发布层自己写的 `%s`，因为索引先于它写好'
-             % (len(rebuilt), len(carried), contract['manifestName']))
+            ('上一板重读已发布的版本：说明书的 %d 条 entry 行与允许清单搬过去的 %d 份材料'
+             '加脱敏报告%s；提交后再走一遍，索引多出的恰好是发布层后写的 `%s`；'
+             '整份版本的 %d 个文件里，索引不列的只有按名字跳过的 `%s`'
+             % (len(note or []), len(carried), '逐条相同' if note == shipped else '对不上',
+                contract['manifestName'], len(on_disk), boundary))
         return ok
 
     def _shape_of(self, root, contract):
-        """The pointer, the manifest and the journal as documents with fixed keys."""
+        """The documents this layer writes, as documents with fixed keys.
+
+        The pointer is checked against the bytes on disk as well as against its key
+        tuple: `manifestSha256` is the one claim it makes about the release, so a
+        pointer that parses but names a digest no manifest on disk has is a document
+        this layer could not have written - which is what the schema pin refuses and
+        what a key-tuple check alone would believe.
+        """
         pointer = read_json_or_none(os.path.join(root, contract['pointerName']))
         journal = read_json_or_none(scoped_journal(root, contract))
+        ledger = read_json_or_none(scoped_ledger(root, contract))
         versions_dir = os.path.join(root, contract['versionsDirectory'])
         version = try_listdir(versions_dir)
-        manifest = read_json_or_none(os.path.join(versions_dir, version[0],
-                                                  contract['manifestName'])) if version else None
+        manifest_file = os.path.join(versions_dir, version[0], contract['manifestName']) \
+            if version else None
+        manifest = read_json_or_none(manifest_file) if manifest_file else None
         problems = []
         for name, document, keys in (('指针', pointer, contract['pointerKeys']),
                                      ('清单', manifest, contract['manifestKeys']),
                                      ('日志', journal, contract['journalKeys'])):
             if type(document) is not dict or set(document) != set(keys):
                 problems.append('%s的键不是 %d 个' % (name, len(keys)))
-        if type(pointer) is dict and pointer.get('versionPath') != ar.version_path(version[0]):
-            problems.append('指针里的版本路径不是本层算出来的那一条')
-        return not problems, ('指针 %d 个键、清单 %d 个键、日志 %d 个键（停在 %s），%s'
+        if ledger is not None and (type(ledger) is not dict
+                                   or set(ledger) != set(contract['ledgerKeys'])):
+            problems.append('台账的键不是 %d 个' % len(contract['ledgerKeys']))
+        if type(pointer) is dict and manifest_file is not None:
+            raw = try_read_bytes(manifest_file)
+            if raw is None or hashlib.sha256(raw).hexdigest() != pointer.get('manifestSha256'):
+                problems.append('指针里的清单摘要不是盘上那份清单的')
+        return not problems, ('指针 %d 个键、清单 %d 个键、日志 %d 个键（停在 %s）、台账 %s，%s'
                               % (len(contract['pointerKeys']), len(contract['manifestKeys']),
                                  len(contract['journalKeys']),
-                                 (journal or {}).get('state'), '；'.join(problems) or '逐条相符'))
+                                 (journal or {}).get('state'),
+                                 ('%d 条记录' % len(ledger['entries']))
+                                 if type(ledger) is dict and type(ledger.get('entries')) is list
+                                 else '（无）',
+                                 '；'.join(problems) or '逐条相符'))
 
     def _staging_name(self, seen, checkpoint):
         entry = seen.get(checkpoint)
@@ -801,11 +898,31 @@ class Sweep(object):
                     % (len(added),
                        len(touched), '、'.join('`%s`' % path for path in touched) or '（无）',
                        len(before) - 1))
-        self.record('the-pointer-remembers-where-it-came-from',
-                    outcome['previousReleaseId'] == first['releaseId'],
-                    '指针的上一版是 `%s`（盘上是 %d 个版本）'
-                    % (outcome['previousReleaseId'],
-                       len(look(root, contract)['versions'])))
+        # The relation between two versions moved off the pointer and into the
+        # ledger, so the claim is made in two places: the pointer must not carry it
+        # (it is the one file the Agent is allowed to read, and the policy lists
+        # exactly which names are in it), and the ledger - which is *not* in the
+        # folder the Agent is granted - must carry it exactly.
+        seen = look(root, contract)
+        pointer_now = read_json_or_none(os.path.join(root, contract['pointerName'])) or {}
+        self.record('the-pointer-carries-no-relation-between-versions',
+                    sorted(pointer_now) == sorted(contract['pointerKeys'])
+                    and 'previousReleaseId' not in pointer_now,
+                    '指针只有 %s 三个键，没有记「上一版」——那份关系在台账里'
+                    % '、'.join('`%s`' % key for key in sorted(pointer_now)))
+        entries = ((seen['ledger'] or {}).get('entries') or [])
+        last = entries[-1] if entries else {}
+        self.record('the-ledger-remembers-where-the-release-came-from',
+                    outcome['previousReleaseId'] == first['releaseId']
+                    and last.get('kind') == ar.LEDGER_KIND_PUBLISHED
+                    and last.get('releaseId') == second['releaseId']
+                    and last.get('previousReleaseId') == first['releaseId']
+                    and last.get('manifestDigest') == outcome['manifestDigest']
+                    and seen['ledgerInsideRoot'] == [],
+                    '台账新添的一条是 %s `%s`（上一版 `%s`），清单摘要与本次发布逐位相同；'
+                    '盘上 %d 个版本，被授予的目录里没有台账（%d 个同名文件）'
+                    % (last.get('kind'), last.get('releaseId'), last.get('previousReleaseId'),
+                       len(seen['versions']), len(seen['ledgerInsideRoot'])))
 
         # Publishing the same number twice, and the same number in another case.
         taken = self.catch('publish-twice',
@@ -1040,8 +1157,10 @@ class Sweep(object):
                            root, [first, second], work):
             return
         before = snapshot(root)
+        ledger_before = read_json_or_none(scoped_ledger(root, contract))
         outcome = self.catch('rollback', lambda: ar.rollback(root, to=first['releaseId']), {})
         after = snapshot(root)
+        ledger_after = read_json_or_none(scoped_ledger(root, contract))
         changed = sorted(path for path in set(before) | set(after)
                          if before.get(path) != after.get(path))
         self.record('going-back-changes-one-file-and-no-version',
@@ -1052,12 +1171,52 @@ class Sweep(object):
                     % (len(changed), '、'.join('`%s`' % path for path in changed) or '（无）',
                        len(before) - 1))
 
-        again = self.catch('rollback-previous', lambda: ar.rollback(root, previous=True), {})
+        # A rollback with no target is refused rather than guessed.  "The previous
+        # release" is a question about history, and a switch takes a version: an
+        # implementation that inferred one would be answering a question it was not
+        # asked, from a record it does not own.
+        notold = self.catch('rollback-no-target', lambda: ar.rollback(root), {})
+        self.record('going-back-without-naming-a-version-is-refused',
+                    notold.get('stop') == ar.CODE_RELEASE_ID_INVALID
+                    and snapshot(root) == after,
+                    '不点名版本的回退得到 %s，树%s'
+                    % (short(notold.get('stop') or notold.get('guard') or notold.get('crashed')
+                             or '没有拒绝'),
+                       '未变' if snapshot(root) == after else '被改动了'))
+
+        # Both ends of the move are recorded, and the ledger grew by exactly one
+        # entry.  One entry rather than "at least one" on purpose: a rollback that
+        # rewrote the ledger instead of appending to it would still pass every check
+        # about where the pointer points.
+        was = (ledger_before or {}).get('entries') or []
+        now = (ledger_after or {}).get('entries') or []
+        grew = now[len(was):]
+        self.record('going-back-appends-both-ends-to-the-ledger',
+                    len(now) == len(was) + 1 and len(grew) == 1
+                    and grew[0].get('kind') == ar.LEDGER_KIND_ROLLED_BACK
+                    and grew[0].get('releaseId') == first['releaseId']
+                    and grew[0].get('previousReleaseId') == second['releaseId'],
+                    '台账从 %d 条增到 %d 条，新的一条是 %s：`%s` ← `%s`'
+                    % (len(was), len(now), grew[0].get('kind') if grew else '（无）',
+                       grew[0].get('releaseId') if grew else '（无）',
+                       grew[0].get('previousReleaseId') if grew else '（无）'))
+
+        # The release left behind is still there and still whole - the *point* of
+        # never overwriting it.  Proved by naming it again rather than by reading a
+        # field back: if that version had been deleted or damaged, this second move
+        # could not complete, and "the field says it is fine" would not notice.
+        again = self.catch('rollback-forward',
+                           lambda: ar.rollback(root, to=second['releaseId']), {})
+        still_there = look(root, contract)
         self.record('the-release-left-behind-is-still-available-to-go-back-to',
                     again.get('releaseId') == second['releaseId']
-                    and again.get('previousReleaseId') == first['releaseId'],
-                    '从 `%s` 用「上一个版本」回到 `%s`'
-                    % (first['releaseId'], again.get('releaseId')))
+                    and again.get('previousReleaseId') == first['releaseId']
+                    and sorted(still_there['wholeVersions'])
+                    == sorted([first['releaseId'], second['releaseId']]),
+                    '从 `%s` 再点名回到 `%s`；盘上 %d 个版本都仍然完整（%s）'
+                    % (first['releaseId'], again.get('releaseId'),
+                       len(still_there['wholeVersions']),
+                       '、'.join('`%s`' % name for name in sorted(still_there['wholeVersions']))))
 
         before = snapshot(root)
         absent = self.catch('rollback-absent', lambda: ar.rollback(root, to='9f3a-absent'), {})
@@ -1169,9 +1328,8 @@ class Sweep(object):
             context = source_for(work, release, self.fixture)
             staged = ar.begin(root, release['releaseId'])
             ra.build(context['source'], staged['stagingPath'], context['plan']['planDigest'])
-            index, instructions = ai.build_index(staged['stagingPath'], context['report'])
-            ai.write_release(staged['stagingPath'], index, instructions)
-            context['provenance']['indexDigest'] = index['indexDigest']
+            documents = ai.write_version_documents(staged['stagingPath'], context['report'])
+            context['provenance']['indexDigest'] = documents['payload']['indexDigest']
             prepared = ar.prepare(staged['stagingPath'], release['releaseId'],
                                   context['provenance'])
             if tamper:

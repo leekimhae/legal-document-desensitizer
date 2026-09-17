@@ -3,6 +3,7 @@
   "indexVersion": "agent-index-v1",
   "entryKinds": [
     "document",
+    "table",
     "asset"
   ],
   "excludedCodes": [
@@ -12,16 +13,11 @@
   ],
   "boundaryFiles": [
     {
-      "path": "AGENT.md",
-      "role": "instructions"
-    },
-    {
-      "path": "index.json",
+      "path": "案件材料索引.md",
       "role": "index"
     }
   ],
   "boundaryRoles": [
-    "instructions",
     "index"
   ],
   "entryKeys": [
@@ -49,6 +45,7 @@
   "countKeys": [
     "entryCount",
     "documentCount",
+    "tableCount",
     "assetCount",
     "excludedCount",
     "byteCount",
@@ -73,6 +70,7 @@
     "releaseId",
     "entryCount",
     "documentCount",
+    "tableCount",
     "assetCount",
     "excludedCount",
     "byteCount",
@@ -82,6 +80,7 @@
     "sourceReportDigest"
   ],
   "factListKeys": [
+    "entry",
     "excluded",
     "boundary",
     "code"

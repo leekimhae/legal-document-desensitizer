@@ -84,10 +84,15 @@ const MESSAGES: Record<string, string> = {
 
 export const RELEASE_LAYOUT = [
   { directory: 'documents', extensions: ['.md'] },
+  { directory: 'tables', extensions: ['.json'] },
   { directory: 'assets', extensions: ['.png'] },
 ] as const;
 
-export const RELEASE_ALLOWED_EXTENSIONS = ['.md', '.png'] as const;
+// The union of the layout's extensions, sorted - which is how the engine derives
+// the same list (`tuple(sorted({...}))` over its own layout).  Written out rather
+// than computed, and compared with the engine's in the pin, because a list derived
+// on both sides from two layouts could agree while both layouts were wrong.
+export const RELEASE_ALLOWED_EXTENSIONS = ['.json', '.md', '.png'] as const;
 
 export const RELEASE_PRIVATE_TOKENS = [
   'backup', 'confidential', 'draft', 'internal', 'original', 'private', 'raw',
@@ -108,7 +113,7 @@ export const RELEASE_PLAN_KEYS = [
 export const RELEASE_COPY_KEYS = ['path', 'kind', 'byteSize', 'digest'] as const;
 export const RELEASE_REFUSED_KEYS = ['path', 'code'] as const;
 export const RELEASE_COUNT_KEYS = [
-  'copyCount', 'documentCount', 'assetCount', 'refusedCount', 'byteCount',
+  'copyCount', 'documentCount', 'tableCount', 'assetCount', 'refusedCount', 'byteCount',
 ] as const;
 export const RELEASE_RECORD_KEYS = [
   'schemaVersion', 'allowlistVersion', 'planDigest', 'copied', 'refused', 'counts',
@@ -253,9 +258,15 @@ const releasePath = z.string().superRefine((value, context) => {
   }
 });
 
+// One kind per laid-out directory, in the order the engine states them: the
+// layout and the kinds are one vocabulary, and a kind no directory produces is a
+// name nothing can have.  A row of a version is a `table` rather than a second
+// kind of document, because a reader asks for it by a different name.
+export const RELEASE_ENTRY_KINDS = ['document', 'table', 'asset'] as const;
+
 const copySchema = z.strictObject({
   path: releasePath,
-  kind: z.enum(['document', 'asset']),
+  kind: z.enum(RELEASE_ENTRY_KINDS),
   byteSize: z.int().nonnegative().max(RELEASE_MAX_FILE_BYTES),
   digest: SHA256_HEX,
 });
@@ -272,6 +283,7 @@ const refusedSchema = z.strictObject({
 const countsSchema = z.strictObject({
   copyCount: z.int().nonnegative(),
   documentCount: z.int().nonnegative(),
+  tableCount: z.int().nonnegative(),
   assetCount: z.int().nonnegative(),
   refusedCount: z.int().nonnegative(),
   byteCount: z.int().nonnegative(),
@@ -307,6 +319,7 @@ export const releasePlanSchema = z.strictObject({
   if (counts.copyCount !== plan.copies.length
     || counts.refusedCount !== plan.refused.length
     || counts.documentCount !== plan.copies.filter(entry => entry.kind === 'document').length
+    || counts.tableCount !== plan.copies.filter(entry => entry.kind === 'table').length
     || counts.assetCount !== plan.copies.filter(entry => entry.kind === 'asset').length
     || counts.byteCount !== plan.copies.reduce((total, entry) => total + entry.byteSize, 0)) {
     context.addIssue({ code: 'custom', message: 'the counts are not what they count' });

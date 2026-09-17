@@ -101,10 +101,14 @@ test('each clause of the task has a check that measurably fails when it is broke
   assert.ok(checkOf(artifact, 'no-interruption-changes-the-release-that-was-current').ok);
   assert.ok(checkOf(artifact, 'recovery-after-every-interruption-leaves-one-whole-version-current').ok);
   // "Go back without overwriting the release that was safe": a rollback changes one
-  // file, and both versions stay available.
-  assert.ok(byId('the-pointer-does-not-remember-the-previous-release').caughtBy
-    .includes('the-release-left-behind-is-still-available-to-go-back-to'));
+  // file, and both versions stay available.  The relation a rollback reads used to
+  // live in the pointer and now lives in the ledger - the pointer carries no
+  // relation between versions at all - so the mutation that blanks it is aimed at
+  // the ledger and has to be caught by the ledger's own check.
+  assert.ok(byId('the-ledger-does-not-remember-where-the-release-came-from').caughtBy
+    .includes('the-ledger-remembers-where-the-release-came-from'));
   assert.ok(checkOf(artifact, 'going-back-changes-one-file-and-no-version').ok);
+  assert.ok(checkOf(artifact, 'the-release-left-behind-is-still-available-to-go-back-to').ok);
 });
 
 test('the interruption is a killed process, and the pointer is one of two byte strings', async () => {

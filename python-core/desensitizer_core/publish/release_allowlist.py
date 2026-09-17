@@ -37,8 +37,8 @@ it is.  The size limit is asked only along the path that would copy the file:
 how large a file is that was never going to cross is not this layer's business.
 
 Nothing here decides whether a case may be published, and nothing here writes
-the reader's files: `AGENT.md` and `index.json` belong to T07.2, which reads the
-tree this layer builds.
+the reader's files: `案件材料索引.md` and `safety-report.json` belong to T07.2,
+which reads the tree this layer builds.
 """
 import hashlib
 import json
@@ -75,9 +75,20 @@ CODE_RECORD_DRIFT = 'SENSITIVE_RELEASE_RECORD_DRIFT'
 # The layout as pairs of (directory, the extensions it may hold).  The extension
 # alone does not say where a file belongs, so the pair is the unit, and each
 # directory holds exactly one kind of thing.
-LAYOUT = (('documents', ('.md',)), ('assets', ('.png',)))
+LAYOUT = (('documents', ('.md',)), ('tables', ('.json',)), ('assets', ('.png',)))
 ENTRY_KIND_DOCUMENT = 'document'
+ENTRY_KIND_TABLE = 'table'
 ENTRY_KIND_ASSET = 'asset'
+ENTRY_KINDS = (ENTRY_KIND_DOCUMENT, ENTRY_KIND_TABLE, ENTRY_KIND_ASSET)
+# Which kind a laid-out directory holds.  A table rather than a test at the copy
+# site, because the layout and the kinds are one vocabulary: a directory that may
+# hold something has to say what it holds, and a kind no directory produces is a
+# name nothing can have.
+KIND_OF_DIRECTORY = {
+    'documents': ENTRY_KIND_DOCUMENT,
+    'tables': ENTRY_KIND_TABLE,
+    'assets': ENTRY_KIND_ASSET,
+}
 
 MAX_ENTRIES = 512
 MAX_FILE_BYTES = 1_048_576
@@ -106,7 +117,8 @@ PRIVATE_SUFFIXES = ('.bak', '.lnk', '.lock', '.orig', '.swp', '.tmp')
 PLAN_KEYS = ('schemaVersion', 'allowlistVersion', 'planDigest', 'copies', 'refused', 'counts')
 COPY_KEYS = ('path', 'kind', 'byteSize', 'digest')
 REFUSED_KEYS = ('path', 'code')
-COUNT_KEYS = ('copyCount', 'documentCount', 'assetCount', 'refusedCount', 'byteCount')
+COUNT_KEYS = ('copyCount', 'documentCount', 'tableCount', 'assetCount', 'refusedCount',
+              'byteCount')
 RECORD_KEYS = ('schemaVersion', 'allowlistVersion', 'planDigest', 'copied', 'refused',
                'counts', 'targetEntryCount', 'targetDigest')
 
@@ -435,7 +447,7 @@ def _inspect_file(full, relative, directory, extensions, collector):
         # between the stat and the read is refused rather than quietly truncated.
         raise ReleaseAllowlistError(CODE_ENTRY_TOO_LARGE,
                                     '`%s` 读到的字节超过上限 %d' % (relative, MAX_FILE_BYTES))
-    kind = ENTRY_KIND_DOCUMENT if directory == 'documents' else ENTRY_KIND_ASSET
+    kind = KIND_OF_DIRECTORY[directory]
     collector.add_copy({'path': relative, 'kind': kind, 'byteSize': len(data),
                         'digest': _digest_bytes(data)})
 
@@ -476,13 +488,19 @@ def _walk_source(source):
 
 
 def _counts(copies, refused):
-    return {
-        'copyCount': len(copies),
-        'documentCount': sum(1 for entry in copies if entry['kind'] == ENTRY_KIND_DOCUMENT),
-        'assetCount': sum(1 for entry in copies if entry['kind'] == ENTRY_KIND_ASSET),
-        'refusedCount': len(refused),
-        'byteCount': sum(entry['byteSize'] for entry in copies),
-    }
+    """The tallies a plan carries: one per kind, plus the two totals.
+
+    Counted from the copies rather than accumulated while walking, because a
+    tally kept beside a list is a second answer to a question the list already
+    answers - and the two are only ever compared after they have drifted.
+    """
+    counts = {'copyCount': len(copies),
+              'byteCount': sum(entry['byteSize'] for entry in copies),
+              'refusedCount': len(refused)}
+    counts.update(('%sCount' % kind,
+                   sum(1 for entry in copies if entry['kind'] == kind))
+                  for kind in ENTRY_KINDS)
+    return {key: counts[key] for key in COUNT_KEYS}
 
 
 def _check_target_path(target):

@@ -69,18 +69,38 @@ CODE_WALK_UNSTABLE = 'SENSITIVE_AGENT_WALK_UNSTABLE'
 
 
 ENTRY_KIND_DOCUMENT = 'document'
+ENTRY_KIND_TABLE = 'table'
 ENTRY_KIND_ASSET = 'asset'
-ENTRY_KINDS = (ENTRY_KIND_DOCUMENT, ENTRY_KIND_ASSET)
+ENTRY_KINDS = (ENTRY_KIND_DOCUMENT, ENTRY_KIND_TABLE, ENTRY_KIND_ASSET)
 DOCUMENTS_PREFIX = 'documents/'
 DOCUMENT_SUFFIX = '.md'
 
-ROLE_INSTRUCTIONS = 'instructions'
+# The one non-material document this layer writes, under the name the product
+# specification gives it.  It is a *document* and not a data file: a reader is
+# meant to read it, so its claims are prose and fact lines rather than JSON, and
+# the machine-readable listing a program wants is the version's own
+# `manifest.json` - written by T07.4 from the same tree, so the two cannot be
+# two different accounts of it.
 ROLE_INDEX = 'index'
-BOUNDARY_ROLES = (ROLE_INSTRUCTIONS, ROLE_INDEX)
-# Written as a tuple of pairs and read in this order: the boundary files are a
-# fixed, closed set, so "what is not a material" has one answer rather than two.
-BOUNDARY_FILES = (('AGENT.md', ROLE_INSTRUCTIONS), ('index.json', ROLE_INDEX))
+BOUNDARY_ROLES = (ROLE_INDEX,)
+BOUNDARY_FILES = (('案件材料索引.md', ROLE_INDEX),)
 BOUNDARY_PATHS = frozenset(path for path, _role in BOUNDARY_FILES)
+
+# The second document a version carries beside its material, and the reason it is
+# named here rather than in the note: the note *describes* it, so the walk has to
+# know it is not material.  Spelled once, and the T07.2 board checks that this
+# name and the index name are the release layout's own pair rather than a second
+# list that happens to agree today.
+SAFETY_REPORT_NAME = 'safety-report.json'
+
+# Which laid-out directory holds which kind, stated once.  Anything else - a file
+# at the version root that is not the boundary document, which is how the
+# version's own `safety-report.json` is described - is an asset.  The answer is
+# total on purpose: an entry with no kind is an entry a reader cannot act on and
+# a count that does not add up.
+KIND_OF_PREFIX = ((DOCUMENTS_PREFIX, ENTRY_KIND_DOCUMENT),
+                  ('tables/', ENTRY_KIND_TABLE),
+                  ('assets/', ENTRY_KIND_ASSET))
 
 EXCLUDED_LINK_ESCAPES = CODE_LINK_ESCAPES_RELEASE
 EXCLUDED_ALREADY_WALKED = CODE_DIRECTORY_ALREADY_WALKED
@@ -92,8 +112,8 @@ EXCLUDED_KEYS = ('path', 'code')
 BOUNDARY_KEYS = ('path', 'role')
 ALIAS_KEYS = ('digest', 'paths')
 INSTRUCTIONS_KEYS = ('path', 'digest')
-COUNT_KEYS = ('entryCount', 'documentCount', 'assetCount', 'excludedCount', 'byteCount',
-              'distinctDigestCount', 'aliasGroupCount', 'longestPathLength')
+COUNT_KEYS = ('entryCount', 'documentCount', 'tableCount', 'assetCount', 'excludedCount',
+              'byteCount', 'distinctDigestCount', 'aliasGroupCount', 'longestPathLength')
 INDEX_KEYS = ('schemaVersion', 'indexVersion', 'releaseId', 'entries', 'excluded',
               'boundaryDocuments', 'aliasGroups', 'counts', 'sourceReportDigest',
               'instructions', 'indexDigest')
@@ -102,10 +122,14 @@ INDEX_KEYS = ('schemaVersion', 'indexVersion', 'releaseId', 'entries', 'excluded
 # `list` keys appear once per item as `<key>: <name> <rest>`.  A key in neither
 # table is not a fact, so the instructions cannot smuggle in a claim that
 # `verify_instructions` would not be looking at.
-FACT_VALUE_KEYS = ('releaseId', 'entryCount', 'documentCount', 'assetCount', 'excludedCount',
-                   'byteCount', 'distinctDigestCount', 'aliasGroupCount',
+FACT_VALUE_KEYS = ('releaseId', 'entryCount', 'documentCount', 'tableCount', 'assetCount',
+                   'excludedCount', 'byteCount', 'distinctDigestCount', 'aliasGroupCount',
                    'longestPathLength', 'sourceReportDigest')
-FACT_LIST_KEYS = ('excluded', 'boundary', 'code')
+# `entry` is the readable index itself: one line per material, in the order the
+# index lists them.  It is a fact rather than prose because every field of it can
+# be recomputed from the disk, and a listing that a reader can check is the whole
+# difference between an index and a table of contents somebody typed.
+FACT_LIST_KEYS = ('entry', 'excluded', 'boundary', 'code')
 FACT_KEYS = FACT_VALUE_KEYS + FACT_LIST_KEYS
 FACTS_OPEN = '--- facts ---'
 FACTS_CLOSE = '--- end facts ---'
@@ -224,6 +248,22 @@ def _sort_key(path):
     UTF-8 bytes makes it one rule both can keep.
     """
     return path.encode('utf-8')
+
+
+def _kind_of(path):
+    """Which kind a release-relative path is, by the directory it sits in.
+
+    One level inside a laid-out directory is a material of that directory's kind;
+    everything else is an asset, which is where the version's own
+    `safety-report.json` lands.  Read off the prefix rather than off the
+    extension: the extension is already the layout's question, and asking it a
+    second time is how the two answers begin to differ.
+    """
+    for prefix, kind in KIND_OF_PREFIX:
+        if path.startswith(prefix) and path[len(prefix):] not in ('',) \
+                and '/' not in path[len(prefix):]:
+            return kind
+    return ENTRY_KIND_ASSET
 
 
 def _digest_bytes(data):
@@ -407,9 +447,7 @@ def _walk(root):
         if entry['path'] in collided:
             excluded.append({'path': entry['path'], 'code': EXCLUDED_NAME_COLLISION})
             continue
-        entry['kind'] = (ENTRY_KIND_DOCUMENT if entry['path'].startswith(DOCUMENTS_PREFIX)
-                         and entry['path'].count('/') == 1
-                         and entry['path'].endswith(DOCUMENT_SUFFIX) else ENTRY_KIND_ASSET)
+        entry['kind'] = _kind_of(entry['path'])
         kept.append(entry)
     kept.sort(key=lambda entry: _sort_key(entry['path']))
     excluded.sort(key=lambda item: (_sort_key(item['path']), item['code']))
@@ -424,15 +462,16 @@ def _counts(entries, excluded):
                for digest, paths in sorted(digests.items()) if len(paths) > 1]
     counts = {
         'entryCount': len(entries),
-        'documentCount': sum(1 for entry in entries if entry['kind'] == ENTRY_KIND_DOCUMENT),
-        'assetCount': sum(1 for entry in entries if entry['kind'] == ENTRY_KIND_ASSET),
         'excludedCount': len(excluded),
         'byteCount': sum(entry['byteSize'] for entry in entries),
         'distinctDigestCount': len(digests),
         'aliasGroupCount': len(aliases),
         'longestPathLength': max([len(entry['path']) for entry in entries] or [0]),
     }
-    return counts, aliases
+    counts.update(('%sCount' % kind,
+                   sum(1 for entry in entries if entry['kind'] == kind))
+                  for kind in ENTRY_KINDS)
+    return {key: counts[key] for key in COUNT_KEYS}, aliases
 
 
 def _check_report(report):
@@ -543,27 +582,94 @@ def build_index(root, report):
             raise AgentIndexError(CODE_WALK_UNSTABLE,
                                   '`%s` 解析成了 `%s`' % (entry['path'], resolved))
     instructions = render_instructions(payload)
-    payload['instructions'] = {'path': 'AGENT.md', 'digest': digest_of_instructions(instructions)}
+    payload['instructions'] = {'path': BOUNDARY_FILES[0][0],
+                               'digest': digest_of_instructions(instructions)}
     payload['indexDigest'] = digest_of_index(payload)
     return payload, instructions
 
 
-def write_release(root, index, instructions):
-    """Put the two boundary documents in place, byte for byte, and say where.
+def _encode_document(document):
+    """The one way this project writes a JSON document: sorted keys, indent two,
+    LF, and a single trailing newline.
 
-    LF and no byte-order mark, because the digest the index carries is over the
-    text and a rewritten newline is a different file.  This is the only writing
-    this layer does, and it writes only the two names it declares.
+    Stated here because the digest a reader checks is over these bytes rather than
+    over the document: a second spelling of the same value would hash to a second
+    digest, and nothing downstream could say which of the two was the release.
     """
-    written = {}
-    for path, data in (('AGENT.md', instructions.encode('utf-8')),
-                       ('index.json', (json.dumps(index, ensure_ascii=False, indent=2,
-                                                  sort_keys=True) + '\n').encode('utf-8'))):
-        target = os.path.join(root, path)
-        with open(target, 'wb') as handle:
-            handle.write(data)
-        written[path] = {'byteSize': len(data), 'digest': _digest_bytes(data)}
-    return written
+    return (json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True)
+            + '\n').encode('utf-8')
+
+
+def write_report(root, report):
+    """Write the version's safety report, and say where - its size and digest.
+
+    The first of the two documents a version carries beside its material: the
+    report says what was taken out, the index says what is left.  It is written
+    *before* the index is built, because the index describes the directory the
+    report is already in - a report added afterwards would be a file the index
+    does not list and therefore a name a reader cannot ask for.
+
+    Either document without the other is a redaction nobody can check, and the
+    pair cannot be published half-written: the release layer refuses to prepare a
+    candidate that is missing one of them.
+    """
+    if type(root) is not str or not os.path.isdir(root):
+        raise AgentIndexError(CODE_RELEASE_INVALID, '`%s` 不是目录' % root)
+    if type(report) is not dict or report_digest(report) != report.get('reportDigest'):
+        raise AgentIndexError(CODE_REPORT_INVALID, '报告与它自己的摘要不符')
+    data = _encode_document(report)
+    with open(os.path.join(root, SAFETY_REPORT_NAME), 'wb') as handle:
+        handle.write(data)
+    return {SAFETY_REPORT_NAME: {'byteSize': len(data), 'digest': _digest_bytes(data)}}
+
+
+def write_release(root, index, instructions):
+    """Write the version's index, and say where - its size and digest.
+
+    The second of the pair `write_report` begins, and the only file this layer
+    writes.  LF and no byte-order mark, because the digest the index carries is
+    over this text and a rewritten newline is a different file.
+
+    The index *payload* is deliberately not written.  A reader checking the note
+    recomputes those facts from the disk rather than being handed a second copy to
+    trust, and the machine-readable listing a program wants is the version's
+    `manifest.json`, which T07.4 writes from its own walk of this directory.
+    """
+    if type(root) is not str or not os.path.isdir(root):
+        raise AgentIndexError(CODE_RELEASE_INVALID, '`%s` 不是目录' % root)
+    name = BOUNDARY_FILES[0][0]
+    data = instructions.encode('utf-8')
+    digest = _digest_bytes(data)
+    if digest != index['instructions']['digest']:
+        # The note and the index it was rendered from are one document in two
+        # places.  A guard rather than a refusal: no release produces it, and the
+        # failure it describes - a reader handed a note about a directory other
+        # than the one they are standing in - is what the facts block exists to
+        # make impossible.
+        raise AgentIndexError(CODE_INSTRUCTION_DRIFT, '要写的说明与索引记的不是同一份')
+    with open(os.path.join(root, name), 'wb') as handle:
+        handle.write(data)
+    return {name: {'byteSize': len(data), 'digest': digest}}
+
+
+def write_version_documents(root, report):
+    """Write both documents a version carries beside its material, in order.
+
+    The order is the whole point and it is the reason this exists as one call: the
+    report is written *first*, because the index describes the directory the report
+    is already standing in.  A caller that wrote the index and then the report
+    would produce a version whose own index does not list one of its files - a name
+    a reader cannot ask for - and nothing downstream would say so.
+
+    Returns `{'report': ..., 'index': ..., 'payload': ..., 'instructions': ...}`:
+    the two write results keyed by their own names, and the index payload and note
+    for a caller that wants to bind or inspect them.
+    """
+    written_report = write_report(root, report)
+    payload, instructions = build_index(root, report)
+    written_index = write_release(root, payload, instructions)
+    return {'report': written_report, 'index': written_index,
+            'payload': payload, 'instructions': instructions}
 
 
 # ---------------------------------------------------------------------------
@@ -575,6 +681,12 @@ def _fact_lines(index):
     lines = ['releaseId: %s' % index['releaseId']]
     lines.extend('%s: %s' % (key, counts[key]) for key in COUNT_KEYS)
     lines.append('sourceReportDigest: %s' % index['sourceReportDigest'])
+    # The index proper.  One line per entry, in the order the index lists them -
+    # which is the order of the bytes of their paths, so the listing is a
+    # document a reader can diff rather than a set that happens to be printed.
+    lines.extend('entry: %s %s %s %s' % (entry['path'], entry['kind'], entry['byteSize'],
+                                         entry['digest'])
+                 for entry in index['entries'])
     lines.extend('excluded: %s %s' % (item['path'], item['code']) for item in index['excluded'])
     lines.extend('boundary: %s %s' % (document['path'], document['role'])
                  for document in index['boundaryDocuments'])
@@ -584,9 +696,20 @@ def _fact_lines(index):
     return lines
 
 
-INSTRUCTIONS_PROSE = """# 这份目录
+INSTRUCTIONS_PROSE = """# 案件材料索引
 
 这是一份已复核材料的只读副本。你可以在这里阅读、检索和引用；你读不到这里没有的东西。
+
+## 这份目录里有什么
+
+材料按类别分放在三个目录里，各自只装一类东西：
+
+- `documents/` 里的文书是主体，也是唯一可以当作材料引用的一类；
+- `tables/` 里的数据表与文书同源，供你读取结构化内容；
+- `assets/` 里的图片是文书引用到的附件。
+
+另外两份文档不是材料，而是关于这批材料的说明：本文件，以及 `safety-report.json`。前者说明
+哪些材料可读、边界在哪里；后者说明为了让它们可读，原文里被去掉的是什么。
 
 ## 边界
 
@@ -597,15 +720,14 @@ INSTRUCTIONS_PROSE = """# 这份目录
 清单只列文件，不列目录；目录由条目路径自己说出来。同名而写法不同的两份文件（在屏幕上一样、
 在文件系统里不一样）**两份都不收录**，因为本层说不出哪一份才是正本。
 
-## 事实行
+## 怎么用下面的事实行
 
-两行标记之间是本说明里唯一可核对的部分。正文不含任何数字：凡数字都在事实行里。
-正文里的每一句话都可以不成立，事实行里的每一条都可以被重算——所以本层把话说在那里。
+两份标记之间是这份索引里唯一可核对的部分，也是材料清单本身：每个条目一行，记的是它的
+相对路径、类别、字节数和一个覆盖它字节的摘要。正文不含任何数字，凡数字都在那里——正文里的
+每一句话都可以不成立，事实行里的每一条都可以被重算，所以本层把话说在那儿。
 
-## 材料
-
-每个条目记的是它的路径、类别、字节数和一个覆盖它字节的摘要。摘要按盘上的字节原样计算，
-文书的字节必须与上游报告给出的安全文本逐字节相同，否则本层拒绝生成清单。
+摘要按盘上的字节原样计算。文书的字节必须与脱敏报告给出的安全文本逐字节相同，否则本层拒绝
+生成这份索引——这也是它值得你相信的原因。
 """
 
 
@@ -651,10 +773,18 @@ def verify_instructions(index, text):
     if facts is None:
         return ['marker:missing']
     complaints = []
+    # The lines the note must carry are stated *here* rather than asked of the
+    # renderer, and that is the whole reason this rule can catch anything: a
+    # single source for both halves would agree with itself on the day it was
+    # wrong, and the note a reader was handed would disagree with the index in
+    # the same way its own verifier did.
     counts = index['counts']
     wanted = {'releaseId: %s' % index['releaseId']}
     wanted.update('%s: %s' % (key, counts[key]) for key in COUNT_KEYS)
     wanted.add('sourceReportDigest: %s' % index['sourceReportDigest'])
+    wanted.update('entry: %s %s %s %s' % (entry['path'], entry['kind'], entry['byteSize'],
+                                          entry['digest'])
+                  for entry in index['entries'])
     wanted.update('excluded: %s %s' % (item['path'], item['code']) for item in index['excluded'])
     wanted.update('boundary: %s %s' % (document['path'], document['role'])
                   for document in index['boundaryDocuments'])

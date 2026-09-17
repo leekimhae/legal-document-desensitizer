@@ -67,9 +67,28 @@ const CHECKS = [];
 const MEASUREMENTS = {};
 
 const record = (id, ok, detail = '') => CHECKS.push({ id, ok: Boolean(ok), detail: String(detail).slice(0, 400) });
+// A phase line per step, on the clock, written *before* the step rather than
+// after it.  The table is printed once at the very end, so without these a run
+// that is merely slow and a run that is wedged are the same thing from outside:
+// a log that stopped growing.  stderr, because stdout belongs to the table.
+//
+// Local wall-clock on purpose.  A reader uses these lines *while the run is
+// live*, by comparing them with their own clock; a bare UTC stamp reads as
+// eight hours stale in +08:00, which is the one reading that would make a
+// healthy long run look like a log left over from last night.
+const stage = (what) => process.stderr.write('[' + new Date().toTimeString().slice(0, 8) + '] ' + what + '\n');
+// A child that overruns its budget is killed by spawnSync itself, which returns
+// control to the mutation loop and therefore to the write-back that puts the
+// engine back.  That is the whole point of the number: it is a restore guarantee,
+// not a verdict about the product - an overrun is recorded as a missing
+// measurement, never as a pass.  Sized from this machine rather than guessed:
+// one sweep measured well under a minute here, so these leave two orders of
+// magnitude of room for a loaded machine and still bound the run.
+const HARNESS_BUDGET_MS = 15 * 60 * 1000;
+const UNIT_BUDGET_MS = 5 * 60 * 1000;
 const harness = (command, input, args = []) => spawnSync(PYTHON,
   ['-B', HARNESS, command, ...args],
-  { cwd: REPO, encoding: 'utf8', input, maxBuffer: 256 * 1024 * 1024 });
+  { cwd: REPO, encoding: 'utf8', input, maxBuffer: 256 * 1024 * 1024, timeout: HARNESS_BUDGET_MS });
 const lastLine = (result) => (result.stderr || result.stdout).split('\n')
   .filter(Boolean).slice(-1).join(' ').replace(/[A-Za-z]:[\\/][^\s"')]*/g, '<path>');
 const digestOf = async (path) => createHash('sha256')
@@ -92,13 +111,15 @@ const canonical = (value) => {
 // --- the engine's own unit suite and sweep ---------------------------------
 // The unit suite is run from `python-core` with its own discover path, because
 // two of the tests it holds can only be written against a real filesystem.
+stage('the engine unit suite (test_release_allowlist.py)');
 const unit = spawnSync(PYTHON, ['-B', '-m', 'unittest', 'discover', '-s', 'tests',
-  '-p', 'test_release_allowlist.py'], { cwd: join(REPO, 'python-core'), encoding: 'utf8' });
+  '-p', 'test_release_allowlist.py'], { cwd: join(REPO, 'python-core'), encoding: 'utf8', timeout: UNIT_BUDGET_MS });
 record('the-engine-unit-suite-passes', unit.status === 0, lastLine(unit));
 
 // `--json` because this board reads the table rather than printing it, and a
 // human-formatted sweep parsed as JSON fails with a syntax error that says
 // nothing about what went wrong.
+stage('the sweep, on the unrestored engine');
 const sweepRun = harness('sweep', undefined, ['--json']);
 if (sweepRun.status !== 0) record('the-sweep-runs', false, lastLine(sweepRun));
 const sweep = sweepRun.status === 0 ? JSON.parse(sweepRun.stdout) : { checks: [], measurements: {} };
@@ -109,11 +130,12 @@ record('the-sweep-ran-every-check', (sweep.checks?.length ?? 0) >= 35, `${sweep.
 // The fixture and the checked-in contracts are bound: the corpus the sweep grades
 // has to be what its generator produces, and the pin the callers read has to be
 // what its generator produces, so a file edited by hand cannot pass as evidence.
+stage('the fixture and the contract pins, asked of their own generators');
 const fixtureRun = spawnSync(process.execPath, ['tools/review/make-release-allowlist-fixtures.mjs', '--check'],
-  { cwd: REPO, encoding: 'utf8' });
+  { cwd: REPO, encoding: 'utf8', timeout: UNIT_BUDGET_MS });
 record('the-fixture-is-what-its-generator-produces', fixtureRun.status === 0, lastLine(fixtureRun));
 const pinRun = spawnSync(process.execPath, ['tools/review/export-release-allowlist-contracts.mjs', '--check'],
-  { cwd: REPO, encoding: 'utf8' });
+  { cwd: REPO, encoding: 'utf8', timeout: UNIT_BUDGET_MS });
 record('the-checked-in-contracts-are-what-their-generator-produces', pinRun.status === 0, lastLine(pinRun));
 
 const fixture = JSON.parse(await readFile(join(REPO, 'tests/product/fixtures/release-allowlist-materials.json'), 'utf8'));
@@ -326,7 +348,8 @@ const restoreAll = () => {
 process.on('exit', restoreAll);
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'])
   process.on(signal, () => { restoreAll(); process.exit(130); });
-for (const mutation of MUTATIONS) {
+for (const [mutationIndex, mutation] of MUTATIONS.entries()) {
+  stage('mutation ' + (mutationIndex + 1) + '/' + MUTATIONS.length + ' ' + mutation.id + ': applying');
   const path = join(REPO, ENGINE);
   const before = await readFile(path);
   // The engine is checked in with LF endings, and a multi-line anchor written
@@ -349,16 +372,19 @@ for (const mutation of MUTATIONS) {
   for (const edit of edits) mutated = mutated.replace(edit.find, edit.replace);
   PRISTINE.set(path, before);
   await writeFile(path, ending === '\n' ? mutated : mutated.replaceAll('\n', '\r\n'));
+  stage('mutation ' + (mutationIndex + 1) + ': engine written, sweeping under it');
   const run = harness('sweep', undefined, ['--json']);
   // The engine's own unit suite runs under the mutation too, and its result is
   // reported under the same check id it carries everywhere else.  Run here rather
   // than once at the top because a mutation that breaks a decision is also a claim
   // about the unit tests that decision is written down in - and a claim about a
   // test suite nobody re-ran is prose.
+  stage('mutation ' + (mutationIndex + 1) + ': unit suite under the mutation');
   const unitUnder = spawnSync(PYTHON, ['-B', '-m', 'unittest', 'discover', '-s', 'tests',
-    '-p', 'test_release_allowlist.py'], { cwd: join(REPO, 'python-core'), encoding: 'utf8' });
+    '-p', 'test_release_allowlist.py'], { cwd: join(REPO, 'python-core'), encoding: 'utf8', timeout: UNIT_BUDGET_MS });
   await writeFile(path, before);
   PRISTINE.delete(path);
+  stage('mutation ' + (mutationIndex + 1) + ': restored');
   const document = run.status === 0 ? JSON.parse(run.stdout) : null;
   const failed = document ? document.checks.filter((check) => !check.ok).map((check) => check.id)
     : ['harness-crash'];
@@ -544,6 +570,7 @@ record('every-check-explains-itself-in-one-line',
 
 // `status` is written last and is nothing but the aggregate of the checks; a
 // conclusion that could be typed in is a conclusion that can outlive its checks.
+stage('the table');
 const failed = CHECKS.filter((check) => !check.ok);
 const status = failed.length ? 'failed' : 'passed';
 await mkdir(ARTIFACTS, { recursive: true });

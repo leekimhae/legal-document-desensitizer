@@ -16,10 +16,10 @@
 // the corpus carries a pair of names the two rules disagree about, and this file
 // asks instead of assuming - a sorted list looks sorted either way.
 //
-// The three schemas are asked for a *lie* each rather than trusted: every rule
-// they carry is in a `superRefine`, `z.toJSONSchema` drops refinements, so an
-// honest document that parsed is not evidence about the clause that makes it
-// honest.
+// The four schemas are asked for a *lie* each rather than trusted: every rule
+// they carry is in a `superRefine` or a `strictObject`, `z.toJSONSchema` drops
+// refinements, so an honest document that parsed is not evidence about the clause
+// that makes it honest.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -27,10 +27,10 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 import {
   ATOMIC_RELEASE_VERSION, PUBLISH_CHECKPOINTS, PUBLISH_CODES, PUBLISH_GUARD_CODES,
-  PUBLISH_MANIFEST_NAME, PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, PUBLISH_STAGES,
-  PUBLISH_STOP_CODES, atomicReleaseContract, publishExtensionOf, publishPlacement,
-  publishReleaseIdRefusal, publishVersionPath, releaseJournalSchema, releaseManifestSchema,
-  releasePointerSchema,
+  PUBLISH_MANIFEST_NAME, PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, PUBLISH_POINTER_KEYS,
+  PUBLISH_STAGES, PUBLISH_STOP_CODES, atomicReleaseContract, publishExtensionOf, publishPlacement,
+  publishReleaseIdRefusal, publishVersionPath, releaseJournalSchema, releaseLedgerSchema,
+  releaseManifestSchema, releasePointerSchema,
 } from '../../desktop/shared/atomic-release-contract.ts';
 
 const root = resolve('.');
@@ -141,40 +141,64 @@ test('the two order rules disagree about a name the corpus carries', () => {
 });
 
 test('the three shapes refuse the lies they are written against', () => {
+  // The pointer, in the three keys the product specification gives it.  Both
+  // names this layer used to write here are lies below rather than history: a
+  // `versionPath` is a path the number already implies, and a `previousReleaseId`
+  // is a relation between two versions that belongs in the ledger beside the root
+  // rather than in the one file the reader is handed.
   const pointer = {
-    schemaVersion: 1, releaseVersion: ATOMIC_RELEASE_VERSION,
-    releaseId: fixture.releases[0].releaseId, manifestDigest: 'a'.repeat(64),
-    versionPath: publishVersionPath(fixture.releases[0].releaseId), previousReleaseId: null,
+    schemaVersion: 1, releaseId: fixture.releases[0].releaseId,
+    manifestSha256: 'a'.repeat(64),
   };
   // Written by hand rather than read off a release, and written in the order the
-  // contract prints: `AGENT.md` before `documents/x.md` before `index.json` is
-  // what comparing the paths byte by byte gives, and it is *not* what a sort of
-  // the same three names gives (`AGENT.md` < `index.json` < `documents/x.md`).
-  // A hand-written document that only looked sorted would fail this file's own
-  // first assertion, which is how the ordering clause gets a witness.
+  // contract prints: `assets/z.png` before `documents/x.md` before
+  // `safety-report.json` before `案件材料索引.md` is what comparing the paths byte
+  // by byte gives.  A hand-written document that only looked sorted would fail
+  // this file's own first assertion, which is how the ordering clause gets a
+  // witness.  The names are ASCII because this clause is about *a* rule being
+  // applied, not about which of two orders it is: the corpus that can tell the
+  // bytes order from the UTF-16 order is T07.2's, and no list of names this side
+  // of the astral plane can do that job.
   const manifest = {
     schemaVersion: 1, releaseVersion: ATOMIC_RELEASE_VERSION,
     releaseId: fixture.releases[0].releaseId,
-    entries: [{ path: 'AGENT.md', byteSize: 1, digest: 'c'.repeat(64) },
+    entries: [{ path: 'assets/z.png', byteSize: 1, digest: 'c'.repeat(64) },
       { path: 'documents/x.md', byteSize: 1, digest: 'b'.repeat(64) },
-      { path: 'index.json', byteSize: 1, digest: 'a'.repeat(64) }],
-    counts: { entryCount: 3, byteCount: 3 },
+      { path: 'safety-report.json', byteSize: 1, digest: 'a'.repeat(64) },
+      { path: '案件材料索引.md', byteSize: 1, digest: 'f'.repeat(64) }],
+    counts: { entryCount: 4, byteCount: 4 },
     contentDigest: 'd'.repeat(64),
     provenance: { sourcePlanDigest: null, indexDigest: null, reportDigest: null },
   };
   const journal = { schemaVersion: 1, releaseVersion: ATOMIC_RELEASE_VERSION,
     state: 'idle', releaseId: null, staging: null };
+  // The ledger is where the two relations that used to live in the pointer now
+  // are, and it is the only document of the four that the Agent cannot read - so
+  // the two versions it names have to be a real pair, in both directions of
+  // record.
+  const ledger = { schemaVersion: 1, releaseVersion: ATOMIC_RELEASE_VERSION,
+    entries: [
+      { kind: 'published', releaseId: fixture.releases[1].releaseId,
+        previousReleaseId: fixture.releases[0].releaseId, manifestDigest: 'a'.repeat(64) },
+      { kind: 'rolled-back', releaseId: fixture.releases[0].releaseId,
+        previousReleaseId: fixture.releases[1].releaseId, manifestDigest: 'b'.repeat(64) },
+    ] };
   // The honest documents parse: a shape nobody can satisfy is not a shape.
   assert.ok(releasePointerSchema.safeParse(pointer).success);
   assert.ok(releaseManifestSchema.safeParse(manifest).success);
   assert.ok(releaseJournalSchema.safeParse(journal).success);
+  assert.ok(releaseLedgerSchema.safeParse(ledger).success);
   const lies = [
-    ['the version path is not the one the number implies',
-      releasePointerSchema, { ...pointer, versionPath: 'versions/somebody-else' }],
-    ['a release is its own predecessor',
-      releasePointerSchema, { ...pointer, previousReleaseId: pointer.releaseId }],
+    ['a pointer that carries a path of its own',
+      releasePointerSchema, { ...pointer, versionPath: publishVersionPath(pointer.releaseId) }],
+    ['a pointer that names its predecessor',
+      releasePointerSchema, { ...pointer, previousReleaseId: null }],
+    ['a pointer whose digest is not a digest',
+      releasePointerSchema, { ...pointer, manifestSha256: 'a'.repeat(63) }],
+    ['a pointer whose number is one this layer would not create',
+      releasePointerSchema, { ...pointer, releaseId: 'CON' }],
     ['the counts are not what they count',
-      releaseManifestSchema, { ...manifest, counts: { entryCount: 3, byteCount: 2 } }],
+      releaseManifestSchema, { ...manifest, counts: { entryCount: 4, byteCount: 3 } }],
     ['the entries are not in bytes order',
       releaseManifestSchema, { ...manifest, entries: [...manifest.entries].reverse() }],
     // Two rules refuse this one and either would do: a name outside the layout is
@@ -194,10 +218,24 @@ test('the three shapes refuse the lies they are written against', () => {
       releaseJournalSchema, { ...journal, state: 'committed', releaseId: null }],
     ['a staging journal has no staging name',
       releaseJournalSchema, { ...journal, state: 'staging', releaseId: null, staging: 'x' }],
+    // The relation that left the pointer has to be a rule somewhere, or deleting
+    // it from the pointer would have deleted the only thing that could refuse a
+    // version claiming to be its own ancestor.
+    ['a release that is its own predecessor',
+      releaseLedgerSchema, { ...ledger,
+        entries: [{ ...ledger.entries[0], previousReleaseId: ledger.entries[0].releaseId }] }],
+    ['a kind of record this layer never writes',
+      releaseLedgerSchema, { ...ledger,
+        entries: [{ ...ledger.entries[0], kind: 'reverted' }] }],
   ];
   for (const [why, schema, document] of lies) {
     assert.equal(schema.safeParse(document).success, false, why);
   }
+  // The two fields this round deleted are asserted *absent* rather than left to
+  // the strict object, because "the shape refuses an extra key" and "the shape
+  // does not carry this key" are two different claims and only the second is what
+  // the product specification says.
+  assert.deepEqual([...PUBLISH_POINTER_KEYS], ['schemaVersion', 'releaseId', 'manifestSha256']);
   // The two bounds are policy constants, printed so that a caller reading the pin
   // knows what this layer will refuse rather than discovering it by trying.
   assert.equal(pin.maxEntries, PUBLISH_MAX_ENTRIES);

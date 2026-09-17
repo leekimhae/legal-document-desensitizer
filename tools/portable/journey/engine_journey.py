@@ -246,10 +246,12 @@ def review_publish(args, sensitive, review_module, decisions_module, safe_markdo
 
     def fill(staging):
         holder['build'] = release_allowlist.build(source_root, staging, plan['planDigest'])
-        index, instructions = agent_index.build_index(staging, report)
-        agent_index.write_release(staging, index, instructions)
-        holder['index'] = index
-        provenance['indexDigest'] = index['indexDigest']
+        # One call, because the order matters: the safety report is part of the
+        # version the index describes, so an index built before the report would
+        # be an index that does not list it.
+        documents = agent_index.write_version_documents(staging, report)
+        holder['index'] = documents['payload']
+        provenance['indexDigest'] = documents['payload']['indexDigest']
 
     outcome = atomic_release.publish(args.grant, release_id, fill, provenance)
     engine['release'] = {
@@ -355,12 +357,16 @@ def agent_read(args, agent_access):
     # Four requests that must not be answered, asked in the vocabulary a reader
     # would use: this release's own bookkeeping, the internal directory the
     # versions live in, a name no release declares, and a climb out of the grant.
+    # Asked through `read_material` rather than `resolve`, because those are two
+    # different questions - `resolve` answers "is this path one a release could
+    # name at all" and a well-formed path for a document nobody published passes
+    # it - and only the second one is "the reader was refused".
     refusals = []
     for request in ('current.json', 'versions',
                     'documents/00000000-0000-4000-8000-000000000000.md',
                     '../../outside.txt'):
         try:
-            agent_access.resolve(grant, request)
+            agent_access.read_material(grant, request)
             refusals.append({'request': request, 'code': None})
         except agent_access.AgentAccessError as error:
             refusals.append({'request': request, 'code': error.code})

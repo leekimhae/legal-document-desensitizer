@@ -178,7 +178,12 @@ test('the index schema is a rule and not a description of itself', () => {
     ['a path that is both a material and an exclusion', 'not both',
       (copy) => { copy.excluded[0] = { path: copy.entries[0].path, code: copy.excluded[0].code }; }],
     ['a boundary document that is also a material', 'not listed as a material',
-      (copy) => { copy.entries.push({ path: 'AGENT.md', kind: 'asset', byteSize: 1, digest: 'a'.repeat(64) }); }],
+      // The name is read off the contract rather than typed out, because a lie
+      // about a name no longer in the contract would be refused for being
+      // *unknown* rather than for being the boundary - and those are two different
+      // clauses, only one of which this line is here to witness.
+      (copy) => { copy.entries.push({ path: AGENT_INDEX_BOUNDARY_FILES[0].path, kind: 'asset',
+        byteSize: 1, digest: 'a'.repeat(64) }); }],
     ['a count that is not the entries counted', 'entry count is the entries counted',
       (copy) => { copy.counts.entryCount += 1; }],
     ['a byte count that is not the sizes added up', 'byte count is the sizes added up',
@@ -227,9 +232,15 @@ test('the note rule is a rule and not a description of itself', () => {
   }
   assert.deepEqual(complaints(2026), ['text:not-a-string'], 'a note that is not text is refused by kind');
   // The note is bound to the index twice over: by the digest it carries and by the
-  // digest the index carries of it.
-  assert.equal(built.written['AGENT.md'].digest, index.instructions.digest);
-  assert.equal(index.instructions.path, 'AGENT.md');
+  // digest the index carries of it.  And the note is written *beside* the report
+  // rather than into it, so the write result is keyed by which document was
+  // written - a writer that put both under one name would lose one of them and
+  // still answer a dictionary.
+  const boundaryName = AGENT_INDEX_BOUNDARY_FILES[0].path;
+  assert.equal(built.written.index[boundaryName].digest, index.instructions.digest);
+  assert.deepEqual(Object.keys(built.written.report), ['safety-report.json'],
+    'the report is written under the name the specification gives it');
+  assert.equal(index.instructions.path, boundaryName);
 });
 
 test('the engine refuses nothing it accepts and reaches no guard', () => {

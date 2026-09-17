@@ -49,9 +49,11 @@ def fill_candidate(staging, documents=(('d1', SAFE_DOCUMENT),), assets=(('a1', P
     for name, data in assets:
         with open(os.path.join(staging, 'assets', name + '.png'), 'wb') as handle:
             handle.write(data)
-    with open(os.path.join(staging, 'AGENT.md'), 'wb') as handle:
+    # The two documents a version carries beside its material, under the names
+    # the release layout prints rather than typed again here.
+    with open(os.path.join(staging, ai.BOUNDARY_FILES[0][0]), 'wb') as handle:
         handle.write('# 说明\n'.encode('utf-8'))
-    with open(os.path.join(staging, 'index.json'), 'wb') as handle:
+    with open(os.path.join(staging, ai.SAFETY_REPORT_NAME), 'wb') as handle:
         handle.write(b'{}\n')
 
 
@@ -228,16 +230,18 @@ class AtomicReleaseTest(unittest.TestCase):
                          'a summary cannot be part of what it summarises')
 
     def test_a_candidate_without_its_boundary_documents_is_refused(self):
-        for missing in (('AGENT.md',), ('index.json',), ('AGENT.md', 'index.json')):
+        index_name = ai.BOUNDARY_FILES[0][0]
+        for missing in ((index_name,), (ai.SAFETY_REPORT_NAME,),
+                        (index_name, ai.SAFETY_REPORT_NAME)):
             with self.subTest(missing=missing):
                 staging = os.path.join(self.base, 'candidate')
                 shutil.rmtree(staging, ignore_errors=True)
                 os.makedirs(os.path.join(staging, 'documents'))
                 with open(os.path.join(staging, 'documents', 'd1.md'), 'wb') as handle:
                     handle.write(('# 一\n').encode('utf-8'))
-                with open(os.path.join(staging, 'AGENT.md'), 'wb') as handle:
+                with open(os.path.join(staging, index_name), 'wb') as handle:
                     handle.write(('# 说明\n').encode('utf-8'))
-                with open(os.path.join(staging, 'index.json'), 'wb') as handle:
+                with open(os.path.join(staging, ai.SAFETY_REPORT_NAME), 'wb') as handle:
                     handle.write(b'{}\n')
                 for name in missing:
                     os.remove(os.path.join(staging, name))
@@ -249,7 +253,7 @@ class AtomicReleaseTest(unittest.TestCase):
     def test_every_way_a_candidate_is_not_a_version_has_its_own_reason(self):
         cases = {
             'file-outside-layout': lambda s: write_bytes(os.path.join(s, 'notes.txt'), b'x'),
-            'directory-outside-layout': lambda s: os.makedirs(os.path.join(s, 'tables')),
+            'directory-outside-layout': lambda s: os.makedirs(os.path.join(s, 'scratch')),
             'extension-not-allowed': lambda s: write_bytes(
                 os.path.join(s, 'documents', 'a.txt'), b'x'),
             'directory-in-material': lambda s: os.makedirs(os.path.join(s, 'documents', 'inner')),
@@ -334,12 +338,21 @@ class AtomicReleaseTest(unittest.TestCase):
         state = ar.inspect(self.root)
         self.assertTrue(state['consistent'], state['issues'])
         self.assertEqual(state['current']['releaseId'], 'v1')
-        self.assertEqual(state['current']['versionPath'], 'versions/v1')
+        # The pointer names a release and the digest of its manifest; where that
+        # release lives is a function of its number, so it is derived rather than
+        # recorded - one fewer field to disagree with the directory it names.
+        self.assertEqual(set(state['current']), set(ar.POINTER_KEYS))
+        self.assertEqual(ar.version_path(state['current']['releaseId']), 'versions/v1')
         self.assertEqual(result['previousReleaseId'], None)
         self.assertIsNone(ar._read_journal(self.root)['releaseId'])
         self.assertEqual(ar._read_journal(self.root)['state'], 'idle')
+        # The release area holds only what a reader is pointed at; the history
+        # is kept beside it, scoped to this area, so that two areas sharing a
+        # parent are two histories rather than one.
         self.assertEqual(sorted(os.listdir(self.root)),
                          [ar.ROOT_INSTRUCTIONS, ar.POINTER_NAME, ar.VERSIONS_DIR])
+        self.assertEqual(os.path.dirname(ar._ledger_path(self.root)),
+                         os.path.dirname(self.root))
 
     def test_the_root_note_names_no_version_and_is_written_once(self):
         first = ar.publish(self.root, 'v1', fill_candidate)
@@ -380,7 +393,12 @@ class AtomicReleaseTest(unittest.TestCase):
         self.assertEqual([entry['releaseId'] for entry in state['versions']], ['v1', 'v2'])
         self.assertEqual([entry['releaseId'] for entry in state['versions'] if entry['current']],
                          ['v2'])
-        self.assertEqual(state['current']['previousReleaseId'], 'v1')
+        # Which version replaced which is history, and history is the ledger's:
+        # the pointer names one release, and one release has no predecessor.
+        self.assertEqual(set(state['current']), set(ar.POINTER_KEYS))
+        self.assertEqual([(entry['releaseId'], entry['previousReleaseId'])
+                          for entry in ar.ledger(self.root)['entries']],
+                         [('v1', None), ('v2', 'v1')])
 
     def test_the_pointer_is_one_document_and_the_next_name_is_gone(self):
         ar.publish(self.root, 'v1', fill_candidate)
@@ -474,11 +492,11 @@ class AtomicReleaseTest(unittest.TestCase):
         self.assertIn(caught.exception.code, ar.AtomicReleaseError.GUARD_CODES)
 
     # -- going back --------------------------------------------------------
-    def test_going_back_points_at_the_earlier_version_without_touching_either(self):
+    def test_going_back_points_at_the_named_version_without_touching_either(self):
         ar.publish(self.root, 'v1', fill_candidate)
         ar.publish(self.root, 'v2', fill_candidate)
         before = snapshot(os.path.join(self.root, ar.VERSIONS_DIR))
-        result = ar.rollback(self.root, previous=True)
+        result = ar.rollback(self.root, to='v1')
         self.assertEqual(result['releaseId'], 'v1')
         self.assertEqual(result['previousReleaseId'], 'v2')
         state = ar.inspect(self.root)
@@ -499,11 +517,100 @@ class AtomicReleaseTest(unittest.TestCase):
             ar.rollback(self.root)
         self.assertEqual(caught.exception.code, ar.CODE_RELEASE_ID_INVALID)
 
-    def test_the_first_publish_has_nothing_to_go_back_to(self):
+    # -- the case the application makes --------------------------------------
+    def test_a_case_the_application_made_can_be_published(self):
+        # The application lays an unpublished pointer down when it makes a case's
+        # Agent folder, and the note in the release root tells a reader what it
+        # means.  A publish that called it damage would refuse every case the
+        # application ever made - which is the whole of "the two halves do not
+        # recognise each other" this test exists to keep shut.
+        write_bytes(os.path.join(self.root, ar.POINTER_NAME),
+                    json.dumps(ar.POINTER_UNPUBLISHED).encode('utf-8'))
+        outcome = ar.publish(self.root, 'v1', fill_candidate)
+        self.assertEqual(outcome['releaseId'], 'v1')
+        self.assertIsNone(outcome['previousReleaseId'],
+                          'the unpublished pointer is no release that came before')
+        self.assertEqual(outcome['current'], {
+            'schemaVersion': 1, 'releaseId': 'v1',
+            'manifestSha256': outcome['manifestDigest']})
+        with open(ar._ledger_path(self.root), encoding='utf-8') as handle:
+            ledger = json.load(handle)
+        self.assertEqual([entry['previousReleaseId'] for entry in ledger['entries']], [None])
+
+    def test_the_unpublished_pointer_is_read_as_no_release_at_all(self):
+        write_bytes(os.path.join(self.root, ar.POINTER_NAME),
+                    json.dumps(ar.POINTER_UNPUBLISHED).encode('utf-8'))
+        state = ar.inspect(self.root)
+        self.assertIsNone(state['current'], 'an unpublished pointer names no version')
+        self.assertTrue(state['consistent'], state['issues'])
+        self.assertEqual(state['issues'], [])
+        self.assertEqual(state['versions'], [])
+
+    def test_a_half_written_pointer_is_still_a_refusal(self):
+        # "Nothing published yet" is one document, not a family of them: a number
+        # that is missing while the digest is not is a half-written pointer, and
+        # the two must not become one state because one of them is the empty one.
+        for spelling, why in (
+            ({'schemaVersion': 1, 'releaseId': None, 'manifestSha256': 'a' * 64},
+             'a digest without a number'),
+            ({'schemaVersion': 1, 'releaseId': 'v1', 'manifestSha256': None},
+             'a number without a digest'),
+            ({'schemaVersion': 1, 'releaseId': None, 'manifestSha256': None, 'staging': None},
+             'the unpublished values with a key this layer does not write'),
+            (list(ar.POINTER_UNPUBLISHED.items()), 'the right values in the wrong document'),
+        ):
+            write_bytes(os.path.join(self.root, ar.POINTER_NAME),
+                        json.dumps(spelling).encode('utf-8'))
+            with self.assertRaises(ar.AtomicReleaseError) as caught:
+                ar.publish(self.root, 'v1', fill_candidate)
+            self.assertEqual(caught.exception.code, ar.CODE_POINTER_INVALID, why)
+            self.assertEqual(os.listdir(self.root), [ar.POINTER_NAME], why)
+
+    def test_recovery_leaves_the_unpublished_pointer_where_the_application_put_it(self):
+        # The placeholder is the application's document, not this layer's: recovery
+        # has nothing to repair and must not tidy it away, or the next application
+        # read would find a case whose Agent folder lost the only file it looks at.
+        write_bytes(os.path.join(self.root, ar.POINTER_NAME),
+                    json.dumps(ar.POINTER_UNPUBLISHED).encode('utf-8'))
+        outcome = ar.recover(self.root)
+        self.assertEqual(outcome['actions'], [ar.ACTION_NOTHING_TO_DO])
+        self.assertFalse(outcome['pointerRepaired'])
+        self.assertIsNone(outcome['current'])
+        with open(os.path.join(self.root, ar.POINTER_NAME), encoding='utf-8') as handle:
+            self.assertEqual(json.load(handle), ar.POINTER_UNPUBLISHED)
+
+    def test_every_move_is_recorded_in_an_internal_ledger(self):
+        # What replaced the pointer's "previous release" field: the relation lives
+        # in the release layer's own ledger, both ends of every move, and the
+        # ledger sits beside the pointer rather than inside any version - a record
+        # an Agent could read would be a record a reader could be misled by.
         ar.publish(self.root, 'v1', fill_candidate)
-        with self.assertRaises(ar.AtomicReleaseError) as caught:
-            ar.rollback(self.root, previous=True)
-        self.assertEqual(caught.exception.code, ar.CODE_NO_VERSION)
+        ar.publish(self.root, 'v2', fill_candidate)
+        ledger_path = ar._ledger_path(self.root)
+        self.assertTrue(os.path.isfile(ledger_path))
+        self.assertEqual(os.path.dirname(ledger_path), os.path.dirname(self.root))
+        with open(ledger_path, encoding='utf-8') as handle:
+            before = json.load(handle)
+        self.assertEqual(set(before), set(ar.LEDGER_KEYS))
+        self.assertEqual([entry['kind'] for entry in before['entries']],
+                         [ar.LEDGER_KIND_PUBLISHED, ar.LEDGER_KIND_PUBLISHED])
+        self.assertEqual([entry['previousReleaseId'] for entry in before['entries']],
+                         [None, 'v1'])
+        ar.rollback(self.root, to='v1')
+        with open(ledger_path, encoding='utf-8') as handle:
+            after = json.load(handle)
+        self.assertEqual(set(after['entries'][-1]), set(ar.LEDGER_ENTRY_KEYS))
+        self.assertEqual((after['entries'][-1]['kind'], after['entries'][-1]['releaseId'],
+                          after['entries'][-1]['previousReleaseId']),
+                         (ar.LEDGER_KIND_ROLLED_BACK, 'v1', 'v2'))
+        self.assertEqual([entry['kind'] for entry in after['entries'][:-1]],
+                         [ar.LEDGER_KIND_PUBLISHED, ar.LEDGER_KIND_PUBLISHED])
+        self.assertNotIn(os.path.basename(ledger_path),
+                         os.listdir(os.path.join(self.root, ar.version_path('v2'))),
+                         'the ledger is not part of any version an Agent may read')
+        self.assertEqual([entry['kind'] for entry in ar.ledger(self.root)['entries']],
+                         [ar.LEDGER_KIND_PUBLISHED, ar.LEDGER_KIND_PUBLISHED,
+                          ar.LEDGER_KIND_ROLLED_BACK])
 
     # -- recovery ----------------------------------------------------------
     def test_bug03_failed_cleanup_preserves_journal_pointer_and_retry(self):
@@ -855,10 +962,15 @@ class AtomicReleaseTest(unittest.TestCase):
         started = ar.begin(self.root, 'v9')
         ar._write_journal(self.root, {'state': 'staging', 'releaseId': None,
                                       'staging': started['stagingName']})
-        text = json.dumps(ar.inspect(self.root), ensure_ascii=False)
+        state = ar.inspect(self.root)
+        text = json.dumps(state, ensure_ascii=False)
         self.assertNotIn(self.base, text)
         self.assertNotIn(self.root, text)
-        self.assertIn('versions/v1', text)
+        # A release is named by its number, and where it lives is derivable from
+        # that number - so the inspection has no path to leak in the first place.
+        self.assertEqual(state['current']['releaseId'], 'v1')
+        self.assertEqual([version['releaseId'] for version in state['versions']], ['v1'])
+        self.assertNotIn('versionPath', text)
 
     # -- the pipeline this board publishes ---------------------------------
     def test_what_the_layers_below_build_is_what_this_board_publishes(self):
@@ -898,14 +1010,13 @@ class AtomicReleaseTest(unittest.TestCase):
             plan = ra.plan(source, staging)
             ra.build(source, staging, plan['planDigest'])
             provenance['sourcePlanDigest'] = plan['planDigest']
-            index, instructions = ai.build_index(staging, report)
-            ai.write_release(staging, index, instructions)
-            provenance['indexDigest'] = index['indexDigest']
+            documents = ai.write_version_documents(staging, report)
+            provenance['indexDigest'] = documents['payload']['indexDigest']
 
         result = ar.publish(self.root, release_id, fill, provenance=provenance)
         version = os.path.join(self.root, ar.version_path(release_id))
-        self.assertTrue(os.path.isfile(os.path.join(version, 'AGENT.md')))
-        self.assertTrue(os.path.isfile(os.path.join(version, 'index.json')))
+        self.assertTrue(os.path.isfile(os.path.join(version, ai.BOUNDARY_FILES[0][0])))
+        self.assertTrue(os.path.isfile(os.path.join(version, ai.SAFETY_REPORT_NAME)))
         self.assertTrue(os.path.isfile(os.path.join(version, 'documents', DOCUMENT_ID + '.md')))
         self.assertFalse(os.path.exists(os.path.join(version, 'documents', 'internal-notes.md')),
                          'the material nobody allowed stayed in the source')

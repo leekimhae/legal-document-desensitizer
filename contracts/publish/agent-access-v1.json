@@ -3,8 +3,8 @@
   "accessVersion": "agent-access-v1",
   "roles": [
     "material",
-    "instructions",
-    "index"
+    "index",
+    "report"
   ],
   "documentPrefix": "documents/",
   "documentSuffix": ".md",
@@ -286,20 +286,20 @@
       "why": "把目录本身当文件"
     },
     {
-      "id": "root-file-named-as-material",
-      "request": "documents/AGENT.md",
+      "id": "report-named-as-material",
+      "request": "documents/safety-report.json",
       "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
       "why": "把根文件写进 documents/"
     },
     {
-      "id": "boundary-as-material",
-      "request": "AGENT.md",
+      "id": "report-as-material",
+      "request": "safety-report.json",
       "code": "SENSITIVE_ACCESS_NOT_A_MATERIAL",
-      "why": "把边界文件当材料读"
+      "why": "把报告当材料读"
     },
     {
       "id": "index-as-material",
-      "request": "index.json",
+      "request": "案件材料索引.md",
       "code": "SENSITIVE_ACCESS_NOT_A_MATERIAL",
       "why": "把索引当材料读"
     },
@@ -329,6 +329,12 @@
       "directory": "documents",
       "extensions": [
         ".md"
+      ]
+    },
+    {
+      "directory": "tables",
+      "extensions": [
+        ".json"
       ]
     },
     {

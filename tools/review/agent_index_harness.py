@@ -84,8 +84,8 @@ REQUESTS = (
     'loop/documents/{one}.md',
     'hard.md',
     '{shadow}',
-    'AGENT.md',
-    'index.json',
+    '{indexName}',
+    '{reportName}',
     'assets/not-listed.png',
     '',
     'C:/windows/win.ini',
@@ -268,7 +268,7 @@ def build(case_id, root_variant='release', lie=None):
     if root_variant == 'absent':
         root = SCRATCH / case_id / 'no-such-release'
     try:
-        index, instructions = ai.build_index(str(root), report)
+        documents = ai.write_version_documents(str(root), report)
     except ai.AgentIndexError as error:
         if error.code in ai.AgentIndexError.GUARD_CODES:
             # A guard says this module contradicts itself.  Swallowing it into a
@@ -279,9 +279,9 @@ def build(case_id, root_variant='release', lie=None):
             raise
         return {'caseId': case_id, 'rootVariant': root_variant, 'refused': error.code,
                 'message': str(error), 'guard': False}
-    written = ai.write_release(str(root), index, instructions)
     return {'caseId': case_id, 'rootVariant': root_variant, 'root': _rel(root),
-            'index': index, 'instructions': instructions, 'written': written}
+            'index': documents['payload'], 'instructions': documents['instructions'],
+            'written': documents}
 
 
 # ---------------------------------------------------------------------------
@@ -406,6 +406,8 @@ def _measure(checks):
         'shadow': _case('release')['shadowNames'][0]['paths'][0],
         'cased': fixture['assetIds']['cased'],
         'casedlower': fixture['assetIds']['cased'].lower(),
+        'indexName': ai.BOUNDARY_FILES[0][0],
+        'reportName': ai.SAFETY_REPORT_NAME,
     }
     requests = [request.format(**identifiers) for request in REQUESTS]
     built = _provoke(CASE_MAIN)
@@ -487,6 +489,7 @@ def _measure(checks):
     recomputed = {
         'entryCount': len(listed),
         'documentCount': sum(1 for entry in index['entries'] if entry['kind'] == 'document'),
+        'tableCount': sum(1 for entry in index['entries'] if entry['kind'] == 'table'),
         'assetCount': sum(1 for entry in index['entries'] if entry['kind'] == 'asset'),
         'excludedCount': len(excluded),
         'byteCount': sum(entry['byteSize'] for entry in index['entries']),
@@ -496,7 +499,7 @@ def _measure(checks):
     }
     record('the-counts-are-the-sums-of-what-they-name',
            index['counts'] == recomputed and index['aliasGroups'] == independent_groups,
-           '八项计数与同摘要组都由本文件从 %d 份材料与 %d 条排除重算一遍，逐项相同'
+           '九项计数与同摘要组都由本文件从 %d 份材料与 %d 条排除重算一遍，逐项相同'
            % (len(listed), len(excluded))
            if index['counts'] == recomputed else
            '对不上：清单写 %s，重算得 %s'
@@ -624,11 +627,13 @@ def _measure(checks):
            len(shapes) == 9,
            '9 条请求（空、盘符、UNC、绝对、空段、点段、尾随空格、目录而非文件、非字符串形状）'
            '都出具 %s' % ai.CODE_REQUEST_INVALID)
-    record('the-two-boundary-documents-are-readable',
-           all(outcome_of(path) == 'ok' for path in ('AGENT.md', 'index.json'))
-           and not any(path in listed for path in ('AGENT.md', 'index.json')),
-           '`AGENT.md` 与 `index.json` 可读，且都不在 %d 份材料里（否则清单会包含自己）'
-           % len(listed))
+    record('the-document-beside-the-material-is-readable-and-not-a-material',
+           outcome_of(identifiers['indexName']) == 'ok'
+           and identifiers['indexName'] not in listed
+           and outcome_of(identifiers['reportName']) == 'ok',
+           '`%s` 可读、且不在 %d 条条目里（清单不会包含自己）；`%s` 可读，'
+           '它在本层是一份条目而不是说明的一部分'
+           % (identifiers['indexName'], len(listed), identifiers['reportName']))
     record('the-request-codes-the-note-lists-are-the-ones-these-requests-provoke',
            sorted({answer['outcome'] for answer in answers if answer['outcome'] != 'ok'})
            == sorted(ai.AgentIndexError.REQUEST_CODES),
@@ -693,7 +698,7 @@ def _measure(checks):
            % (len(ai.AgentIndexError.CODES), len(ai.AgentIndexError.REQUEST_CODES),
               len(ai.AgentIndexError.BUILD_CODES)))
     record('the-note-is-bound-to-the-index-by-its-own-digest',
-           index['instructions'] == {'path': 'AGENT.md',
+           index['instructions'] == {'path': ai.BOUNDARY_FILES[0][0],
                                      'digest': ai.digest_of_instructions(note)}
            and index['indexDigest'] == ai.digest_of_index(index),
            '说明摘要 %s，清单自摘要 %s'
@@ -732,12 +737,17 @@ def _measure(checks):
            and built['written'] == again['written'],
            '写盘后再走一遍盘，清单摘要仍是 %s、说明逐字节相同（边界文件按名字声明，故不被当成材料）'
            % index['indexDigest'][:16])
+    index_name = ai.BOUNDARY_FILES[0][0]
+    written_index = built['written']['index'][index_name]
+    written_report = built['written']['report'][ai.SAFETY_REPORT_NAME]
     record('the-written-files-are-the-ones-the-index-binds',
-           built['written']['AGENT.md']['digest'] == index['instructions']['digest']
-           and (root / 'AGENT.md').read_text(encoding='utf-8') == note
-           and built['written']['index.json']['byteSize'] > 0,
-           '`AGENT.md` %d 字节、摘要与清单绑定的一致；`index.json` %d 字节'
-           % (built['written']['AGENT.md']['byteSize'], built['written']['index.json']['byteSize']))
+           written_index['digest'] == index['instructions']['digest']
+           and (root / index_name).read_text(encoding='utf-8') == note
+           and written_report['byteSize'] > 0
+           and (root / ai.SAFETY_REPORT_NAME).is_file(),
+           '`%s` %d 字节、摘要与清单绑定的一致；`%s` %d 字节，两者都在盘上'
+           % (index_name, written_index['byteSize'], ai.SAFETY_REPORT_NAME,
+              written_report['byteSize']))
     record('no-well-formed-release-raises-a-guard',
            _guard_codes() == [],
            '良构语料上没有任何守卫码响起（%d 案各走一遍）' % len(fixture['cases']))
@@ -748,6 +758,7 @@ def _measure(checks):
         'excludedCount': index['counts']['excludedCount'],
         'aliasGroupCount': index['counts']['aliasGroupCount'],
         'documentCount': index['counts']['documentCount'],
+        'tableCount': index['counts']['tableCount'],
         'byteCount': index['counts']['byteCount'],
         'indexDigest': index['indexDigest'],
         'instructionsDigest': index['instructions']['digest'],
@@ -859,7 +870,7 @@ def verify(text, case_id=CASE_MAIN):
     look like agreement.
     """
     root, report = materialize(case_id)
-    index, _instructions = ai.build_index(str(root), report)
+    index = ai.write_version_documents(str(root), report)['payload']
     return {'caseId': case_id, 'indexDigest': index['indexDigest'],
             'complaints': ai.verify_instructions(index, text)}
 

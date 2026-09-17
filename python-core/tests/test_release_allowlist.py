@@ -335,10 +335,16 @@ class TestTheNameRules(ReleaseTestCase):
     def test_placement_is_a_directory_and_its_extensions_together(self):
         self.assertEqual(ra.placement('documents'), ('documents', ('.md',)))
         self.assertEqual(ra.placement('ASSETS'), ('assets', ('.png',)))
+        self.assertEqual(ra.placement('TABLES'), ('tables', ('.json',)))
         self.assertEqual(ra.placement('drafts'), (None, ()))
         self.assertEqual(ra.contract()['layout'],
                          [{'directory': 'documents', 'extensions': ['.md']},
+                          {'directory': 'tables', 'extensions': ['.json']},
                           {'directory': 'assets', 'extensions': ['.png']}])
+        # One kind per directory: a directory that may hold something has to say
+        # what it holds, or `tables/` would be walked and filed as documents.
+        self.assertEqual(sorted(ra.KIND_OF_DIRECTORY), sorted(d for d, _e in ra.LAYOUT))
+        self.assertEqual(sorted(set(ra.KIND_OF_DIRECTORY.values())), sorted(ra.ENTRY_KINDS))
 
 
 class TestThePlanAndTheBuild(ReleaseTestCase):
@@ -369,6 +375,28 @@ class TestThePlanAndTheBuild(ReleaseTestCase):
         self.assertEqual(record['counts']['assetCount'], 1)
         self.assertEqual(record['counts']['byteCount'],
                          sum(entry['byteSize'] for entry in record['copied']))
+
+    def test_a_table_is_filed_as_a_table_and_not_as_a_second_document(self):
+        """The middle directory, measured by kind and by count.
+
+        A row in `tables/` is the same material as its document and a different
+        kind of entry, so a layer that walked the directory and filed what it
+        found as a document would publish the right *files* with the wrong
+        *vocabulary* - and every count a reader checks would still add up.
+        """
+        self.good()
+        _write(self.source, 'tables/a1b2c3d4-1111-4a11-8a11-111111111111.json',
+               '{"rows": []}')
+        plan = ra.plan(str(self.source), str(self.target))
+        kinds = {entry['path']: entry['kind'] for entry in plan['copies']}
+        self.assertEqual(kinds.get('tables/a1b2c3d4-1111-4a11-8a11-111111111111.json'),
+                         'table')
+        self.assertEqual(plan['counts']['tableCount'], 1)
+        self.assertEqual(plan['counts']['documentCount'], 2)
+        self.assertEqual(plan['counts']['copyCount'], 4)
+        record = ra.build(str(self.source), str(self.target), plan['planDigest'])
+        self.assertEqual(record['counts'], plan['counts'],
+                         '计划里数出来的与建成之后回读出来的不是同一组数')
 
     def test_the_target_holds_the_copies_and_nothing_else(self):
         self.good()

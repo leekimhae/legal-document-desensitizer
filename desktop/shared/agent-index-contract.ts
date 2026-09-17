@@ -24,7 +24,7 @@
 // there: that the entries are ordered by the bytes of their paths and named once
 // each, that the counts are the entries counted rather than numbers beside them,
 // that the alias groups are exactly the digests with more than one name, that the
-// boundary documents are the two fixed names and never materials, that a path is
+// boundary document is the one fixed name and never a material, that a path is
 // release-relative with no empty, dotted or padded segment, and that a refusal is
 // refused for one of the reasons a request can actually meet.  Those are
 // JSON-Schema-inexpressible and are enforced at parse time on both sides.  The
@@ -34,7 +34,7 @@ import { z } from 'zod';
 
 export const AGENT_INDEX_VERSION = 'agent-index-v1';
 
-export const AGENT_INDEX_ENTRY_KINDS = ['document', 'asset'] as const;
+export const AGENT_INDEX_ENTRY_KINDS = ['document', 'table', 'asset'] as const;
 export type AgentIndexEntryKind = (typeof AGENT_INDEX_ENTRY_KINDS)[number];
 
 export const AGENT_INDEX_EXCLUDED_CODES = [
@@ -44,11 +44,14 @@ export const AGENT_INDEX_EXCLUDED_CODES = [
 ] as const;
 export type AgentIndexExcludedCode = (typeof AGENT_INDEX_EXCLUDED_CODES)[number];
 
+// The one non-material document a version carries, and the boundary a reader is
+// held to.  It is a *document* rather than a data file: a reader is meant to read
+// it, so its claims are prose and fact lines, and the machine-readable listing a
+// program wants is the version's own `manifest.json`.
 export const AGENT_INDEX_BOUNDARY_FILES = [
-  { path: 'AGENT.md', role: 'instructions' },
-  { path: 'index.json', role: 'index' },
+  { path: '案件材料索引.md', role: 'index' },
 ] as const;
-export const AGENT_INDEX_BOUNDARY_ROLES = ['instructions', 'index'] as const;
+export const AGENT_INDEX_BOUNDARY_ROLES = ['index'] as const;
 export type AgentIndexBoundaryRole = (typeof AGENT_INDEX_BOUNDARY_ROLES)[number];
 
 export const AGENT_INDEX_CODE_REQUEST_INVALID = 'SENSITIVE_AGENT_REQUEST_INVALID';
@@ -112,13 +115,20 @@ export const AGENT_INDEX_MESSAGES: Readonly<Record<string, string>> = Object.fre
 });
 
 export const AGENT_INDEX_DOCUMENTS_PREFIX = 'documents/';
+export const AGENT_INDEX_TABLES_PREFIX = 'tables/';
+export const AGENT_INDEX_ASSETS_PREFIX = 'assets/';
 export const AGENT_INDEX_DOCUMENT_SUFFIX = '.md';
 
 export const AGENT_INDEX_FACT_VALUE_KEYS = [
-  'releaseId', 'entryCount', 'documentCount', 'assetCount', 'excludedCount', 'byteCount',
-  'distinctDigestCount', 'aliasGroupCount', 'longestPathLength', 'sourceReportDigest',
+  'releaseId', 'entryCount', 'documentCount', 'tableCount', 'assetCount', 'excludedCount',
+  'byteCount', 'distinctDigestCount', 'aliasGroupCount', 'longestPathLength',
+  'sourceReportDigest',
 ] as const;
-export const AGENT_INDEX_FACT_LIST_KEYS = ['excluded', 'boundary', 'code'] as const;
+// `entry` is the readable index itself: one line per material, in the order the
+// index lists them.  It is a fact rather than prose because every field of it can
+// be recomputed from the disk, and a listing a reader can check is the whole
+// difference between an index and a table of contents somebody typed.
+export const AGENT_INDEX_FACT_LIST_KEYS = ['entry', 'excluded', 'boundary', 'code'] as const;
 export const AGENT_INDEX_FACT_KEYS = [
   ...AGENT_INDEX_FACT_VALUE_KEYS, ...AGENT_INDEX_FACT_LIST_KEYS,
 ] as const;
@@ -222,7 +232,10 @@ const excludedShape = { path: releasePath, code: z.enum(AGENT_INDEX_EXCLUDED_COD
 export const AGENT_INDEX_EXCLUDED_KEYS = Object.keys(excludedShape) as readonly string[];
 export const agentIndexExcludedSchema = z.strictObject(excludedShape);
 
-const boundaryShape = { path: z.enum(['AGENT.md', 'index.json']), role: z.enum(AGENT_INDEX_BOUNDARY_ROLES) };
+const boundaryShape = {
+  path: z.enum(AGENT_INDEX_BOUNDARY_FILES.map((item) => item.path) as [string, ...string[]]),
+  role: z.enum(AGENT_INDEX_BOUNDARY_ROLES),
+};
 export const AGENT_INDEX_BOUNDARY_KEYS = Object.keys(boundaryShape) as readonly string[];
 export const agentIndexBoundarySchema = z.strictObject(boundaryShape);
 
@@ -233,13 +246,16 @@ const aliasShape = {
 export const AGENT_INDEX_ALIAS_KEYS = Object.keys(aliasShape) as readonly string[];
 export const agentIndexAliasSchema = z.strictObject(aliasShape);
 
-const instructionsShape = { path: z.literal('AGENT.md'), digest: shas };
+const instructionsShape = {
+  path: z.literal(AGENT_INDEX_BOUNDARY_FILES[0].path), digest: shas,
+};
 export const AGENT_INDEX_INSTRUCTIONS_KEYS = Object.keys(instructionsShape) as readonly string[];
 export const agentIndexInstructionsSchema = z.strictObject(instructionsShape);
 
 const countsShape = {
   entryCount: z.number().int().min(0).max(AGENT_INDEX_MAX_ENTRIES),
   documentCount: z.number().int().min(0).max(AGENT_INDEX_MAX_ENTRIES),
+  tableCount: z.number().int().min(0).max(AGENT_INDEX_MAX_ENTRIES),
   assetCount: z.number().int().min(0).max(AGENT_INDEX_MAX_ENTRIES),
   excludedCount: z.number().int().min(0).max(AGENT_INDEX_MAX_ENTRIES),
   byteCount: z.number().int().min(0).max(AGENT_INDEX_MAX_ENTRIES * AGENT_INDEX_MAX_FILE_BYTES),
@@ -281,7 +297,7 @@ export const agentIndexSchema = z.strictObject(indexShape).superRefine((index, c
     invalid('A path is either a material or an exclusion, not both');
   const boundaryPaths = index.boundaryDocuments.map((document) => document.path);
   if (JSON.stringify(boundaryPaths) !== JSON.stringify(AGENT_INDEX_BOUNDARY_FILES.map((item) => item.path)))
-    invalid('The boundary documents are the two fixed names, and they are never materials');
+    invalid('The boundary document is the one fixed name, and it is never a material');
   if (index.boundaryDocuments.some((document) => paths.includes(document.path)))
     invalid('A boundary document is not listed as a material');
   const counts = index.counts;
@@ -289,10 +305,12 @@ export const agentIndexSchema = z.strictObject(indexShape).superRefine((index, c
     invalid('The entry count is the entries counted');
   if (counts.documentCount !== index.entries.filter((entry) => entry.kind === 'document').length)
     invalid('The document count is the documents counted');
+  if (counts.tableCount !== index.entries.filter((entry) => entry.kind === 'table').length)
+    invalid('The table count is the tables counted');
   if (counts.assetCount !== index.entries.filter((entry) => entry.kind === 'asset').length)
     invalid('The asset count is the assets counted');
-  if (counts.assetCount + counts.documentCount !== counts.entryCount)
-    invalid('Every material is a document or an asset');
+  if (counts.documentCount + counts.tableCount + counts.assetCount !== counts.entryCount)
+    invalid('Every material is a document, a table or an asset');
   if (counts.excludedCount !== index.excluded.length)
     invalid('The exclusion count is the exclusions counted');
   if (counts.byteCount !== index.entries.reduce((total, entry) => total + entry.byteSize, 0))
@@ -350,6 +368,8 @@ export function verifyAgentInstructions(index: AgentIndex, text: unknown): strin
   for (const key of AGENT_INDEX_COUNT_KEYS)
     wanted.add(`${key}: ${(index.counts as Record<string, number>)[key]}`);
   wanted.add(`sourceReportDigest: ${index.sourceReportDigest}`);
+  for (const entry of index.entries)
+    wanted.add(`entry: ${entry.path} ${entry.kind} ${entry.byteSize} ${entry.digest}`);
   for (const item of index.excluded)
     wanted.add(`excluded: ${item.path} ${item.code}`);
   for (const document of index.boundaryDocuments)

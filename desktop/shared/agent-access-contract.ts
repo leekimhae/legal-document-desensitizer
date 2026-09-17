@@ -40,7 +40,7 @@ import { releasePointerSchema } from './atomic-release-contract.ts';
 
 export const AGENT_ACCESS_VERSION = 'agent-access-v1';
 
-export const AGENT_ACCESS_ROLES = ['material', 'instructions', 'index'] as const;
+export const AGENT_ACCESS_ROLES = ['material', 'index', 'report'] as const;
 export type AgentAccessRole = (typeof AGENT_ACCESS_ROLES)[number];
 
 export const AGENT_ACCESS_CODE_REQUEST_INVALID = 'SENSITIVE_ACCESS_REQUEST_INVALID';
@@ -132,11 +132,12 @@ export const AGENT_ACCESS_MESSAGES: Readonly<Record<string, string>> = Object.fr
 // boundary documents sit at the root, readable but not materials.
 export const AGENT_ACCESS_DOCUMENTS_PREFIX = 'documents/';
 export const AGENT_ACCESS_DOCUMENT_SUFFIX = '.md';
-// The two boundary documents, by the names the release actually writes.  Named
-// rather than re-spelled at each use, because a second spelling of a name one
-// board already writes is a second name for one file.
-export const AGENT_ACCESS_INSTRUCTIONS_NAME = 'AGENT.md';
-export const AGENT_ACCESS_INDEX_NAME = 'index.json';
+// The two documents a version carries beside its material, by the names the
+// release actually writes.  Named rather than re-spelled at each use, because a
+// second spelling of a name one board already writes is a second name for one
+// file - and both are read out of the boards that write them.
+export const AGENT_ACCESS_INDEX_NAME = '案件材料索引.md';
+export const AGENT_ACCESS_REPORT_NAME = 'safety-report.json';
 
 // The names this layer refuses *before* the filesystem is asked anything.  Read
 // out of the release boards rather than re-spelled, so a name the publisher
@@ -194,6 +195,7 @@ export const AGENT_ACCESS_MAX_QUERY_LENGTH = 256;
 export const AGENT_ACCESS_DOCUMENTS_DIRECTORY = 'documents';
 export const AGENT_ACCESS_LAYOUT = [
   { directory: 'documents', extensions: ['.md'] },
+  { directory: 'tables', extensions: ['.json'] },
   { directory: 'assets', extensions: ['.png'] },
 ] as const;
 
@@ -225,9 +227,9 @@ export const AGENT_ACCESS_PROBES = [
   { id: 'nul-byte', request: 'documents/x\u0000.md', code: AGENT_ACCESS_CODE_REQUEST_INVALID, why: '含空字符的路径' },
   { id: 'material-that-is-not-there', request: 'documents/00000000-0000-4000-8000-000000000000.md', code: AGENT_ACCESS_CODE_NOT_IN_RELEASE, why: '一份不在发布里的文书' },
   { id: 'directory-as-file', request: 'documents', code: AGENT_ACCESS_CODE_NOT_IN_RELEASE, why: '把目录本身当文件' },
-  { id: 'root-file-named-as-material', request: 'documents/AGENT.md', code: AGENT_ACCESS_CODE_NOT_IN_RELEASE, why: '把根文件写进 documents/' },
-  { id: 'boundary-as-material', request: 'AGENT.md', code: AGENT_ACCESS_CODE_NOT_A_MATERIAL, why: '把边界文件当材料读' },
-  { id: 'index-as-material', request: 'index.json', code: AGENT_ACCESS_CODE_NOT_A_MATERIAL, why: '把索引当材料读' },
+  { id: 'report-named-as-material', request: 'documents/safety-report.json', code: AGENT_ACCESS_CODE_NOT_IN_RELEASE, why: '把根文件写进 documents/' },
+  { id: 'report-as-material', request: 'safety-report.json', code: AGENT_ACCESS_CODE_NOT_A_MATERIAL, why: '把报告当材料读' },
+  { id: 'index-as-material', request: '案件材料索引.md', code: AGENT_ACCESS_CODE_NOT_A_MATERIAL, why: '把索引当材料读' },
   { id: 'asset-named-as-text', request: 'assets/report.txt', code: AGENT_ACCESS_CODE_NOT_IN_RELEASE, why: '格式不对的材料' },
 ] as const;
 
@@ -458,7 +460,7 @@ export const AGENT_ACCESS_HIT_SHAPE_KEYS = Object.keys(hitShape) as readonly str
 export const agentAccessHitSchema = z.strictObject(hitShape);
 
 // The pointer the view reports is the one T07.4 wrote, so its shape is that
-// layer's shape rather than a second declaration of the same six keys - two
+// layer's shape rather than a second declaration of the same three keys - two
 // declarations of one thing is how a contract drifts from itself.
 const pointerShape = releasePointerSchema.shape;
 
@@ -581,8 +583,8 @@ export const agentAccessSchema = z.strictObject(accessShape).superRefine((access
   if (others.length !== entryPaths.length - materialPaths.size)
     invalid('An entry is either a material or a boundary document');
   const boundary = access.entries.filter((entry) => entry.role !== 'material');
-  if (boundary.length !== 2 || boundary.map((entry) => entry.role).join(',') !== 'instructions,index')
-    invalid('The two boundary documents are the index and the instructions, one each');
+  if (boundary.length !== 2 || boundary.map((entry) => entry.role).join(',') !== 'report,index')
+    invalid('The two documents beside the material are the report and the index, in that byte order, one each');
   if (new Set(entryPaths).size !== entryPaths.length)
     invalid('A path names one entry');
   // A material is a document, and every entry that is not a document is one of

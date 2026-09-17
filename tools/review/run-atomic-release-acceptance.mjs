@@ -78,8 +78,28 @@ const CHECKS = [];
 const MEASUREMENTS = {};
 
 const record = (id, ok, detail = '') => CHECKS.push({ id, ok: Boolean(ok), detail: String(detail).slice(0, 400) });
+// A phase line per step, on the clock, written *before* the step rather than
+// after it.  The table is printed once at the very end, so without these a run
+// that is merely slow and a run that is wedged are the same thing from outside:
+// a log that stopped growing.  `stderr`, because `stdout` belongs to the table.
+//
+// Local wall-clock on purpose.  A reader uses these lines *while the run is
+// live*, by comparing them with their own clock; a bare UTC stamp reads as
+// eight hours stale in +08:00, which is the one reading that would make a
+// healthy long run look like a log left over from last night.
+const stage = (what) => process.stderr.write(`[${new Date().toTimeString().slice(0, 8)}] ${what}\n`);
+// A child that overruns its budget is killed by `spawnSync` itself, which returns
+// control to the mutation loop and therefore to the write-back that puts the
+// engine back.  That is the whole point of the number: it is a restore guarantee,
+// not a verdict about the product - an overrun is recorded as a missing
+// measurement, never as a pass.  Sized from this machine rather than guessed: one
+// sweep measured 39s and the engine's own suite 4s, so these leave two orders of
+// magnitude of room for a loaded machine and still bound the run.
+const HARNESS_BUDGET_MS = 15 * 60 * 1000;
+const UNIT_BUDGET_MS = 5 * 60 * 1000;
 const harness = (command, args = [], env = {}) => spawnSync(PYTHON, ['-B', HARNESS, command, ...args],
-  { cwd: REPO, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, ...env } });
+  { cwd: REPO, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: HARNESS_BUDGET_MS,
+    env: { ...process.env, ...env } });
 const lastLine = (result) => (result.stderr || result.stdout).split('\n')
   .filter(Boolean).slice(-1).join(' ').replace(/[A-Za-z]:[\\/][^\s"')]*/g, '<path>');
 const parsed = (result) => { try { return JSON.parse(result.stdout); } catch { return null; } };
@@ -104,8 +124,10 @@ const byBytes = (left, right) => Buffer.compare(Buffer.from(left, 'utf8'), Buffe
 // --- the engine's own unit suite and sweep ---------------------------------
 // Run from `python-core` with its own discover path, because most of what the
 // suite holds can only be written against a real filesystem.
+stage('the engine unit suite (test_atomic_release.py)');
 const unit = spawnSync(PYTHON, ['-B', '-m', 'unittest', 'discover', '-s', 'tests',
-  '-p', 'test_atomic_release.py'], { cwd: join(REPO, 'python-core'), encoding: 'utf8' });
+  '-p', 'test_atomic_release.py'],
+  { cwd: join(REPO, 'python-core'), encoding: 'utf8', timeout: UNIT_BUDGET_MS });
 // The runner's verdict is one word ("OK"), and a word is not a measurement: the
 // count it prints for itself is what tells a reader the suite was not empty.  Read
 // from its output rather than written here, so a suite that lost its cases cannot
@@ -116,6 +138,7 @@ const ranLine = unitLines.find((line) => /^Ran \d+ tests? in /.test(line));
 record('the-engine-unit-suite-passes', unit.status === 0,
   `${ranLine ?? '未报出用例数'}；判定 ${unitLines.slice(-1).join(' ') || '无输出'}`);
 
+stage('the sweep, on the unrestored engine');
 const sweepRun = harness('sweep', ['--json']);
 if (sweepRun.status !== 0) record('the-sweep-runs', false, lastLine(sweepRun));
 const sweep = sweepRun.status === 0 ? JSON.parse(sweepRun.stdout) : { checks: [], measurements: {}, guards: [] };
@@ -126,11 +149,12 @@ record('the-sweep-tripped-over-no-guard-of-its-own-accord', (sweep.guards ?? [])
   `一次干净扫描里本层没有自相矛盾（未预料的守卫 ${(sweep.guards ?? []).length} 个）`);
 
 const fixture = JSON.parse(await readFile(join(REPO, FIXTURE), 'utf8'));
+stage('the fixture and the contract pins, asked of their own generators');
 const fixtureRun = spawnSync(process.execPath, ['tools/review/make-atomic-release-fixtures.mjs', '--check'],
-  { cwd: REPO, encoding: 'utf8' });
+  { cwd: REPO, encoding: 'utf8', timeout: UNIT_BUDGET_MS });
 record('the-fixture-is-what-its-generator-produces', fixtureRun.status === 0, lastLine(fixtureRun));
 const pinRun = spawnSync(process.execPath, ['tools/review/export-atomic-release-contracts.mjs', '--check'],
-  { cwd: REPO, encoding: 'utf8' });
+  { cwd: REPO, encoding: 'utf8', timeout: UNIT_BUDGET_MS });
 record('the-checked-in-contracts-are-what-their-generator-produces', pinRun.status === 0, lastLine(pinRun));
 
 // The published area, captured now and read from memory afterwards.  `s1` is the
@@ -307,6 +331,7 @@ record('every-lie-the-shapes-are-written-against-is-actually-refused',
       + '而 `toJSONSchema` 会把它丢掉，所以只能喂它一条谎来问）');
 
 // --- (D) the interruption, killed from here -------------------------------
+stage('(D) eight interrupted publishes, each killed at one checkpoint');
 const seed = async (area, releaseIds) => {
   await mkdir(join(area, 'agent'), { recursive: true });
   const root = join(area, 'agent');
@@ -323,6 +348,7 @@ const pointerAfterTwo = reference.ok ? readFileSync(join(reference.root, atomicR
 const crashes = [];
 for (const checkpoint of PUBLISH_CHECKPOINTS) {
   const area = join(ACCEPT, checkpoint);
+  stage('(D) checkpoint ' + checkpoint);
   const seeded = await seed(area, [RELEASE_A]);
   if (!seeded.ok) { crashes.push({ checkpoint, seeded: false, why: seeded.why }); continue; }
   const before = parsed(harness('state', ['--root', seeded.root]));
@@ -445,13 +471,10 @@ const MUTATIONS = [
     replace: '        if False:',
     expect: ['recovery-refuses-to-guess-between-two-candidates',
       'the-engine-unit-suite-passes'] },
-  { id: 'the-pointer-does-not-remember-the-previous-release',
+  { id: 'the-ledger-does-not-remember-where-the-release-came-from',
     find: "        'previousReleaseId': previous,",
     replace: "        'previousReleaseId': None,",
-    expect: ['the-pointer-remembers-where-it-came-from',
-      'going-back-changes-one-file-and-no-version',
-      'the-release-left-behind-is-still-available-to-go-back-to',
-      'the-engine-unit-suite-passes'] },
+    expect: ['the-ledger-remembers-where-the-release-came-from'] },
   { id: 'a-sentence-of-a-docstring-is-rewritten-and-nothing-else',
     find: 'Nothing here decides whether a case may be published',
     replace: 'Nothing here decides whether a case may be released',
@@ -487,10 +510,15 @@ const MUTATION_INTENTS = {
   'recovery-picks-a-version-when-there-is-more-than-one':
     '指针不在而盘上有两个版本时，"哪一个是当前版本"是猜的，而把猜出来的版本交给阅读者'
     + '比拒绝更糟。替掉这条弃权规则，恢复会挑第一个——并且**一个字节都不改**这条也随之作废。',
-  'the-pointer-does-not-remember-the-previous-release':
-    '指针里的"上一版"是回退唯一的路标：`rollback(previous=True)` 就是读它。'
-    + '把它写成空，回退就没有了可回之处，而**没有任何东西会损坏**——'
-    + '所有版本都还在、都完整，只是回不去。这正是"不覆盖上一安全版本"的另一半。',
+  'the-ledger-does-not-remember-where-the-release-came-from':
+    '版本之间的来源关系从指针里搬进了台账（D3-A：记录留在内部区，不进 Agent 发布目录），'
+    + '于是这条变异攻击的对象也跟着搬了家——名字改掉，是因为它现在真的不再碰指针。'
+    + '把台账里的"上一版"写成空：所有版本都还在、都完整、指针也仍然只有一个当前版本，'
+    + '**没有任何东西会损坏**，只是"这一版是从哪一版来的"这句话没了着落。'
+    + '实测的失败集只有 `the-ledger-remembers-where-the-release-came-from` 一条，'
+    + '**引擎的单元套件保持全绿**——也就是说，版本关系这件事目前只有本台在守，'
+    + '单元测试没有一处断言它（这是实测边界，不是设计意图）。'
+    + '点名回退（`rollback(target)`）仍可用，因为那条路要的是目标版本号而不是来源路标。',
   'a-sentence-of-a-docstring-is-rewritten-and-nothing-else': '对照组：只改一句文档字符串，扫描必须保持全绿',
 };
 const mutations = [];
@@ -510,7 +538,8 @@ const restoreAll = () => {
 process.on('exit', restoreAll);
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'])
   process.on(signal, () => { restoreAll(); process.exit(130); });
-for (const mutation of MUTATIONS) {
+for (const [index, mutation] of MUTATIONS.entries()) {
+  stage('mutation ' + (index + 1) + '/' + MUTATIONS.length + ' ' + mutation.id + ': applying');
   const path = join(REPO, ENGINE);
   const before = await readFile(path);
   // The engine is checked in with LF endings, and a multi-line anchor written with
@@ -531,6 +560,7 @@ for (const mutation of MUTATIONS) {
   }
   let mutated = text;
   for (const edit of edits) mutated = mutated.replace(edit.find, edit.replace);
+  stage('mutation ' + (index + 1) + ': engine written, sweeping under it');
   PRISTINE.set(path, before);
   await writeFile(path, ending === '\n' ? mutated : mutated.replaceAll('\n', '\r\n'));
   const run = harness('sweep', ['--json']);
@@ -538,10 +568,13 @@ for (const mutation of MUTATIONS) {
   // id it carries everywhere else: a claim about a decision is a claim about the
   // tests that decision is written down in, and a claim about a test suite nobody
   // re-ran is prose.
+  stage('mutation ' + (index + 1) + ': unit suite under the mutation');
   const unitUnder = spawnSync(PYTHON, ['-B', '-m', 'unittest', 'discover', '-s', 'tests',
-    '-p', 'test_atomic_release.py'], { cwd: join(REPO, 'python-core'), encoding: 'utf8' });
+    '-p', 'test_atomic_release.py'],
+    { cwd: join(REPO, 'python-core'), encoding: 'utf8', timeout: UNIT_BUDGET_MS });
   await writeFile(path, before);
   PRISTINE.delete(path);
+  stage('mutation ' + (index + 1) + ': restored');
   const document = run.status === 0 ? JSON.parse(run.stdout) : null;
   const failed = document ? document.checks.filter((check) => !check.ok).map((check) => check.id)
     : ['harness-crash'];
@@ -736,6 +769,7 @@ record('no-two-checks-in-this-table-share-a-name', repeated.length === 0,
 
 // `status` is written last and is nothing but the aggregate of the checks; a
 // conclusion that could be typed in is a conclusion that can outlive its checks.
+stage('the table');
 const failed = CHECKS.filter((check) => !check.ok);
 const status = failed.length ? 'failed' : 'passed';
 await mkdir(ARTIFACTS, { recursive: true });

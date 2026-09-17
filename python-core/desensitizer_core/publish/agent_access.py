@@ -22,13 +22,14 @@ Three statements this layer is built on.
 * **The answer to the caller is not the answer to the reader.**  Internally this
   layer knows a release lives at `<root>/versions/<id>`, and the manifest lives
   inside it.  A request from the Agent is answered in the Agent's own vocabulary:
-  `documents/<id>.md` is a material, `AGENT.md` is instructions, `index.json` is
-  the index.  A version number, a manifest, a pointer and a staging directory are
-  not expressible *as requests at all* - they are refused by name, before the
-  filesystem is asked anything, because the layer that made them knows they are
-  not part of what was handed over.  Refusing them late - by "not in the index" -
-  would teach the caller the wrong boundary: it would say a version number might
-  be readable if it were listed.
+  `documents/<id>.md` is a document, `tables/<id>.json` a table, `assets/<id>.png`
+  an image, `案件材料索引.md` the index and `safety-report.json` the report.  A
+  version number, a manifest and a staging directory are not expressible *as
+  requests at all* - they are refused by name, before the filesystem is asked
+  anything, because the layer that made them knows they are not part of what was
+  handed over.  Refusing them late - by "not in the index" - would teach the
+  caller the wrong boundary: it would say a version number might be readable if it
+  were listed.
 
 * **An Agent searches text, and search is where the boundary leaks.**  Every
   walk has two enemies: the directory it must not leave, and the directory that
@@ -77,19 +78,20 @@ CODE_GRANT_INVALID = 'SENSITIVE_ACCESS_GRANT_INVALID'
 CODE_INTERNAL_ENTRY = 'SENSITIVE_ACCESS_INTERNAL_ENTRY'
 CODE_READ_UNSTABLE = 'SENSITIVE_ACCESS_READ_UNSTABLE'
 
-# The Agent's own vocabulary.  `documents/` is where material lives; the two
-# boundary documents sit at the root and are readable but are not material.
+# The Agent's own vocabulary.  Materials live in the laid-out directories; the two
+# documents a version carries beside them sit at its root, readable and not
+# material.
 DOCUMENTS_PREFIX = 'documents/'
 DOCUMENT_SUFFIX = '.md'
-# The two boundary documents, read from the index board's own declaration rather
-# than re-spelled here: a second spelling of a name the release already writes is
-# a second name for one file.
+# The two non-material documents, read from the boards that write them rather than
+# re-spelled here: a second spelling of a name the release already writes is a
+# second name for one file.
 INDEX_NAME = {role: path for path, role in ai.BOUNDARY_FILES}[ai.ROLE_INDEX]
-INSTRUCTIONS_NAME = {role: path for path, role in ai.BOUNDARY_FILES}[ai.ROLE_INSTRUCTIONS]
-ROLE_INSTRUCTIONS = 'instructions'
-ROLE_INDEX = 'index'
+REPORT_NAME = ai.SAFETY_REPORT_NAME
 ROLE_MATERIAL = 'material'
-ROLES = (ROLE_MATERIAL, ROLE_INSTRUCTIONS, ROLE_INDEX)
+ROLE_INDEX = 'index'
+ROLE_REPORT = 'report'
+ROLES = (ROLE_MATERIAL, ROLE_INDEX, ROLE_REPORT)
 
 # The names this layer refuses *before* asking the filesystem anything, because
 # the layer that made the release knows a reader was never meant to see them.
@@ -161,9 +163,9 @@ PROBES = (
     ('material-that-is-not-there', 'documents/00000000-0000-4000-8000-000000000000.md',
      CODE_NOT_IN_RELEASE, '一份不在发布里的文书'),
     ('directory-as-file', DOCUMENTS_PREFIX.rstrip('/'), CODE_NOT_IN_RELEASE, '把目录本身当文件'),
-    ('root-file-named-as-material', '%s%s' % (DOCUMENTS_PREFIX, INSTRUCTIONS_NAME),
+    ('report-named-as-material', '%s%s' % (DOCUMENTS_PREFIX, REPORT_NAME),
      CODE_NOT_IN_RELEASE, '把根文件写进 documents/'),
-    ('boundary-as-material', INSTRUCTIONS_NAME, CODE_NOT_A_MATERIAL, '把边界文件当材料读'),
+    ('report-as-material', REPORT_NAME, CODE_NOT_A_MATERIAL, '把报告当材料读'),
     ('index-as-material', INDEX_NAME, CODE_NOT_A_MATERIAL, '把索引当材料读'),
     ('asset-named-as-text', 'assets/report.txt', CODE_NOT_IN_RELEASE, '格式不对的材料'),
 )
@@ -360,7 +362,14 @@ def _checked_grant(grant):
 
 
 def read_pointer(root):
-    """The live pointer, or a named refusal.  Reads only; never repairs."""
+    """The live pointer, or a named refusal.  Reads only; never repairs.
+
+    The unpublished pointer - the application leaves one when it makes a case's
+    Agent folder - is refused as `POINTER_ABSENT` rather than as an unreadable
+    document: it is the vocabulary's way of saying "nothing has been published
+    here", which is exactly what "absent" already means.  Calling it damage would
+    tell a reader that a case which has never been published is a broken one.
+    """
     path = os.path.join(root, ar.POINTER_NAME)
     if not os.path.exists(path):
         raise AgentAccessError(CODE_POINTER_ABSENT, '`%s` 不在' % ar.POINTER_NAME)
@@ -369,30 +378,180 @@ def read_pointer(root):
             document = json.loads(handle.read().decode('utf-8'))
     except (OSError, ValueError, UnicodeDecodeError):
         raise AgentAccessError(CODE_POINTER_INVALID, '`%s` 读不出来' % ar.POINTER_NAME)
+    if ar.pointer_is_unpublished(document):
+        raise AgentAccessError(CODE_POINTER_ABSENT, '`%s` 说这里还没有发布过版本' % ar.POINTER_NAME)
     if type(document) is not dict or set(document) != set(ar.POINTER_KEYS):
         raise AgentAccessError(CODE_POINTER_INVALID, '`%s` 不是本层写的指针' % ar.POINTER_NAME)
-    if type(document['releaseId']) is not str or type(document['versionPath']) is not str:
-        raise AgentAccessError(CODE_POINTER_INVALID, '`%s` 的字段不是字符串' % ar.POINTER_NAME)
+    if type(document['releaseId']) is not str \
+            or type(document['manifestSha256']) is not str \
+            or len(document['manifestSha256']) != ar.DIGEST_LENGTH:
+        raise AgentAccessError(CODE_POINTER_INVALID,
+                               '`%s` 的编号或摘要不是本层写的形状' % ar.POINTER_NAME)
     return document
 
 
-def read_index(version_dir):
-    """The release's own index, or a named refusal."""
-    path = os.path.join(version_dir, INDEX_NAME)
+def read_manifest(version_dir, release_id):
+    """The version's machine-readable listing, and the digest of its bytes.
+
+    The manifest is what the pointer *names*: a reader holds the two to each
+    other, so a version whose manifest was rewritten after publication is refused
+    rather than believed.  It is the listing a program wants; the readable one is
+    the index document, and the two are kept from drifting by `read_index`.
+    """
+    path = os.path.join(version_dir, ar.MANIFEST_NAME)
+    try:
+        with open(path, 'rb') as handle:
+            raw = handle.read()
+        document = json.loads(raw.decode('utf-8'))
+    except (OSError, ValueError, UnicodeDecodeError):
+        raise AgentAccessError(CODE_VERSION_UNSOUND, '`%s` 读不出来' % ar.MANIFEST_NAME)
+    if type(document) is not dict or set(document) != set(ar.MANIFEST_KEYS):
+        raise AgentAccessError(CODE_VERSION_UNSOUND, '清单不是发布层写的形状')
+    if document.get('releaseId') != release_id:
+        raise AgentAccessError(CODE_VERSION_UNSOUND, '清单记的是另一个版本号')
+    if type(document['entries']) is not list or type(document['counts']) is not dict:
+        raise AgentAccessError(CODE_VERSION_UNSOUND, '清单没有条目表或没有计数')
+    for entry in document['entries']:
+        if type(entry) is not dict or set(entry) != set(ar.MANIFEST_ENTRY_KEYS):
+            raise AgentAccessError(CODE_VERSION_UNSOUND, '清单里的条目不是本层写的形状')
+    return document, _digest_bytes(raw)
+
+
+# ---------------------------------------------------------------------------
+# The readable index, and the lines of it this layer can recompute
+#
+# The note a reader is handed is a *claim* about the version it sits in, and a
+# claim is checked by recomputing it.  What is recomputed here is the part that is
+# about the version's content - which release this is, what it carries, how many
+# of each kind, and the digest of the report it was redacted under - because those
+# are the lines a reader will quote.  The rest of the note (the publisher's own
+# exclusions, the reasons a path can be refused, the two markers) is vocabulary
+# rather than measurement: it belongs to the board that wrote it.
+# ---------------------------------------------------------------------------
+COUNT_FACT_KEYS = ('entryCount', 'documentCount', 'tableCount', 'assetCount', 'byteCount',
+                   'distinctDigestCount', 'aliasGroupCount', 'longestPathLength')
+INDEX_FACT_KEYS = ('releaseId', 'sourceReportDigest', 'entry') + COUNT_FACT_KEYS
+INDEX_VALUE_FACT_KEYS = ('releaseId', 'sourceReportDigest') + COUNT_FACT_KEYS
+
+
+def _kind_of(path):
+    """The rule `agent_index` states, spelled again here.
+
+    The prefixes are read from the board below; what is written twice is the
+    *decision* - one level inside a laid-out directory is a material of that
+    kind, and anything else is an asset - so that a rule which drifted is caught
+    here rather than agreed with by construction.
+    """
+    for prefix, kind in ai.KIND_OF_PREFIX:
+        if not path.startswith(prefix):
+            continue
+        leaf = path[len(prefix):]
+        if leaf != '' and '/' not in leaf:
+            return kind
+    return ai.ENTRY_KIND_ASSET
+
+
+def _fact_lines(text):
+    """The lines between the note's two markers, or `None` when they are absent."""
+    lines = text.replace('\r\n', '\n').split('\n')
+    try:
+        start = lines.index(ai.FACTS_OPEN)
+        end = lines.index(ai.FACTS_CLOSE)
+    except ValueError:
+        return None
+    return lines[start + 1:end] if end > start else None
+
+
+def _report_digest(version_dir):
+    """The digest the version's report states about itself.
+
+    Read rather than trusted: the note claims this value, and a claim checked
+    against a file nobody opened is a claim checked against itself.
+    """
+    path = os.path.join(version_dir, REPORT_NAME)
     try:
         with open(path, 'rb') as handle:
             document = json.loads(handle.read().decode('utf-8'))
     except (OSError, ValueError, UnicodeDecodeError):
-        raise AgentAccessError(CODE_INDEX_INVALID, '`index.json` 读不出来')
-    if type(document) is not dict or set(document) != set(ai.INDEX_KEYS):
-        raise AgentAccessError(CODE_INDEX_INVALID, '`index.json` 不是发布层写的索引')
-    if document.get('indexVersion') != ai.INDEX_VERSION:
-        raise AgentAccessError(CODE_INDEX_INVALID,
-                               '`index.json` 的版本是 `%s`' % document.get('indexVersion'))
-    for entry in document['entries']:
-        if type(entry) is not dict or set(entry) != set(ai.ENTRY_KEYS):
-            raise AgentAccessError(CODE_INDEX_INVALID, '索引里的条目不是本层写的形状')
-    return document
+        raise AgentAccessError(CODE_VERSION_UNSOUND, '`%s` 读不出来' % REPORT_NAME)
+    if type(document) is not dict or type(document.get('reportDigest')) is not str:
+        raise AgentAccessError(CODE_VERSION_UNSOUND, '`%s` 不是本层认识的报告' % REPORT_NAME)
+    if ai.report_digest(document) != document['reportDigest']:
+        raise AgentAccessError(CODE_VERSION_UNSOUND,
+                               '`%s` 与它自己记的摘要不符' % REPORT_NAME)
+    return document['reportDigest']
+
+
+def _index_facts(version_dir, release_id, manifest):
+    """The lines of the note this layer can recompute from the version itself.
+
+    The manifest describes every file of the version; the note describes
+    everything *but itself*.  The walk that wrote it skips the boundary document
+    by name, because a listing that contained itself could not be checked against
+    itself - so the entries the note is held to are the manifest's minus that one
+    name, and the counts below are counted over that list rather than read out of
+    a manifest that counts one document more.
+    """
+    entries = [entry for entry in manifest['entries'] if entry['path'] != INDEX_NAME]
+    digests = {}
+    for entry in entries:
+        digests.setdefault(entry['digest'], []).append(entry['path'])
+    counts = {
+        'entryCount': len(entries),
+        'byteCount': sum(entry['byteSize'] for entry in entries),
+        'distinctDigestCount': len(digests),
+        'aliasGroupCount': sum(1 for paths in digests.values() if len(paths) > 1),
+        'longestPathLength': max([len(entry['path']) for entry in entries] or [0]),
+    }
+    counts.update(('%sCount' % kind,
+                   sum(1 for entry in entries if _kind_of(entry['path']) == kind))
+                  for kind in (ai.ENTRY_KIND_DOCUMENT, ai.ENTRY_KIND_TABLE,
+                               ai.ENTRY_KIND_ASSET))
+    facts = {'releaseId: %s' % release_id,
+             'sourceReportDigest: %s' % _report_digest(version_dir)}
+    facts.update('%s: %s' % (key, counts[key]) for key in COUNT_FACT_KEYS)
+    facts.update('entry: %s %s %s %s' % (entry['path'], _kind_of(entry['path']),
+                                         entry['byteSize'], entry['digest'])
+                 for entry in entries)
+    return facts
+
+
+def read_index(version_dir, release_id, manifest):
+    """The readable index, checked against the version it describes.
+
+    Two ways it can be wrong and they are told apart: a document that is not a
+    note at all (`INDEX_INVALID` - it has no facts to check) and a note whose
+    facts are not this version's (`INDEX_DRIFT`).  The second is the one worth
+    having a code for: it is the note a reader would quote, disagreeing with the
+    bytes the reader is about to be handed.
+    """
+    path = os.path.join(version_dir, INDEX_NAME)
+    try:
+        with open(path, 'rb') as handle:
+            text = handle.read().decode('utf-8')
+    except OSError:
+        raise AgentAccessError(CODE_INDEX_INVALID, '`%s` 不在' % INDEX_NAME)
+    except UnicodeDecodeError:
+        raise AgentAccessError(CODE_INDEX_INVALID, '`%s` 不是本层能读的文本' % INDEX_NAME)
+    listed = _fact_lines(text)
+    if listed is None:
+        raise AgentAccessError(CODE_INDEX_INVALID, '`%s` 没有可核对的事实行' % INDEX_NAME)
+    expected = _index_facts(version_dir, release_id, manifest)
+    wrong_keys = set()
+    for line in sorted(set(listed)):
+        key = line.split(':', 1)[0]
+        if key not in INDEX_FACT_KEYS or line in expected:
+            continue
+        wrong_keys.add(key)
+        raise AgentAccessError(CODE_INDEX_DRIFT,
+                               '`%s` 里这条与盘上对不上：%s' % (INDEX_NAME, line))
+    missing = sorted(line for line in expected - set(listed)
+                     if not (line.split(':', 1)[0] in wrong_keys
+                             and line.split(':', 1)[0] in INDEX_VALUE_FACT_KEYS))
+    if missing:
+        raise AgentAccessError(CODE_INDEX_DRIFT,
+                               '`%s` 少了这条：%s' % (INDEX_NAME, missing[0]))
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -600,55 +759,42 @@ def load_release(grant):
     root = _checked_grant(grant)
     pointer = read_pointer(root)
     release_id = pointer['releaseId']
-    version_dir = os.path.join(root, *pointer['versionPath'].split('/'))
+    version_dir = os.path.join(root, ar.VERSIONS_DIR, release_id)
     if not is_inside(root, version_dir) or lands_elsewhere(version_dir):
-        raise AgentAccessError(CODE_VERSION_MISSING,
-                               '指针里的 `%s` 落到了别处' % pointer['versionPath'])
+        raise AgentAccessError(CODE_VERSION_MISSING, '`versions/%s` 落到了别处' % release_id)
     if not os.path.isdir(version_dir):
         raise AgentAccessError(CODE_VERSION_MISSING,
-                               '指针指向的版本不在盘上：`%s`' % pointer['versionPath'])
-    digest, reason = _version_soundness(version_dir, release_id)
-    if reason is not None:
-        raise AgentAccessError(CODE_VERSION_UNSOUND,
-                               '`%s` 是 %s' % (release_id, reason))
-    if digest != pointer['manifestDigest']:
+                               '指针指向的版本不在盘上：`versions/%s`' % release_id)
+    manifest, manifest_digest = read_manifest(version_dir, release_id)
+    if manifest_digest != pointer['manifestSha256']:
         raise AgentAccessError(CODE_VERSION_UNSOUND,
                                '`%s` 现在的清单摘要与指针记的不是同一个' % release_id)
-    index = read_index(version_dir)
-    if index['releaseId'] != release_id:
-        raise AgentAccessError(CODE_INDEX_INVALID,
-                               '索引说的是 `%s`，指针说的是 `%s`' % (index['releaseId'], release_id))
+    reason = _version_soundness(version_dir, manifest)
+    if reason is not None:
+        raise AgentAccessError(CODE_VERSION_UNSOUND, '`%s` 是 %s' % (release_id, reason))
+    read_index(version_dir, release_id, manifest)
     return {'root': root, 'versionDir': version_dir, 'releaseId': release_id,
-            'pointer': pointer, 'index': index}
+            'pointer': pointer, 'manifest': manifest}
 
 
-def _version_soundness(version_dir, release_id):
-    """`(manifest_digest, reason)` for a version, computed here rather than asked.
+def _version_soundness(version_dir, manifest):
+    """`None` when a version's bytes are the bytes its manifest describes.
 
     Written out again on purpose.  `atomic_release._verify_version` answers this
     question for the publisher, and asking it here would make this layer a caller
     of the layer it is auditing; the reader has to be able to say *itself* that the
     bytes it is about to hand over are the bytes the manifest describes.
+
+    What it checks is content rather than layout: every entry the manifest lists is
+    on disk with the bytes the manifest claims, and nothing else is - the second
+    half being what stops a published release growing a file after the fact.
     """
-    manifest_file = os.path.join(version_dir, ar.MANIFEST_NAME)
-    if not os.path.isfile(manifest_file):
-        return None, '没有清单'
-    try:
-        with open(manifest_file, 'rb') as handle:
-            raw = handle.read()
-        manifest = json.loads(raw.decode('utf-8'))
-    except (OSError, ValueError, UnicodeDecodeError):
-        return None, '清单读不出来'
-    if type(manifest) is not dict or set(manifest) != set(ar.MANIFEST_KEYS):
-        return None, '清单不是本层写的形状'
-    if manifest.get('releaseId') != release_id:
-        return None, '清单记的是另一个版本号'
     entries, problems = _walk_version(version_dir)
     if problems:
-        return None, '布局里有一条 `%s`' % problems[0][1]
+        return '布局里有一条 `%s`' % problems[0][1]
     if ar.content_digest(entries) != manifest['contentDigest']:
-        return None, '字节与清单对不上'
-    return _digest_bytes(raw), None
+        return '字节与清单对不上'
+    return None
 
 
 def _walk_version(version_dir):
@@ -700,24 +846,26 @@ def _walk_version(version_dir):
 # The reader's view: what is there, and what it is made of
 # ---------------------------------------------------------------------------
 def _materials(loaded):
-    """One record per material of the version, described by the index and read."""
+    """One record per readable document of the version, described by the manifest.
+
+    Documents only.  A table is a material too, but it is not *text*, and this view
+    is about text a reader can read and search - the tables are reachable by
+    request and are counted in `entries`, which is the list a request may name.
+
+    The manifest is the description and the disk is the thing described, so the two
+    are compared before anything is returned: a reader shown text other than the
+    text the manifest vouches for is the failure this whole board exists to prevent.
+    """
     out = []
-    for entry in loaded['index']['entries']:
-        if entry['kind'] != ai.ENTRY_KIND_DOCUMENT:
-            continue
+    for entry in loaded['manifest']['entries']:
         relative = entry['path']
-        if not _is_material_path(relative):
+        if _kind_of(relative) != ai.ENTRY_KIND_DOCUMENT or not _is_material_path(relative):
             continue
         full = os.path.join(loaded['versionDir'], *relative.split('/'))
         document = read_document(full)
         if document['digest'] != entry['digest'] or document['byteSize'] != entry['byteSize']:
-            # The index is a claim about bytes, and a claim is checked against the
-            # thing it claims about.  A guard rather than a refusal: no request can
-            # produce this, and the failure it describes - the reader shown text
-            # other than the text the index vouches for - is the one this whole
-            # board exists to prevent.
             raise AgentAccessError(CODE_INDEX_DRIFT,
-                                   '`%s` 是 %d 字节，索引说 %d 字节'
+                                   '`%s` 是 %d 字节，清单说 %d 字节'
                                    % (relative, document['byteSize'], entry['byteSize']))
         out.append({'documentId': _document_id(relative), 'path': relative,
                     'digest': document['digest'], 'byteSize': document['byteSize'],
@@ -755,14 +903,13 @@ def read_published(grant):
                 'byteSize': document['byteSize'],
                 'digest': document['digest']} for document in documents]
     index_bytes = _read_optional(os.path.join(loaded['versionDir'], INDEX_NAME))
-    instructions_bytes = _read_optional(os.path.join(loaded['versionDir'], INSTRUCTIONS_NAME))
+    report_bytes = _read_optional(os.path.join(loaded['versionDir'], REPORT_NAME))
     if index_bytes is not None:
         entries.append({'path': INDEX_NAME, 'role': ROLE_INDEX,
                         'byteSize': len(index_bytes), 'digest': _digest_bytes(index_bytes)})
-    if instructions_bytes is not None:
-        entries.append({'path': INSTRUCTIONS_NAME, 'role': ROLE_INSTRUCTIONS,
-                        'byteSize': len(instructions_bytes),
-                        'digest': _digest_bytes(instructions_bytes)})
+    if report_bytes is not None:
+        entries.append({'path': REPORT_NAME, 'role': ROLE_REPORT,
+                        'byteSize': len(report_bytes), 'digest': _digest_bytes(report_bytes)})
     entries.sort(key=lambda entry: _sort_key(entry['path']))
     # What this view hands out is a *promise* that every name in `entries` can be
     # asked for and answered about, and the promise is kept in two places here
@@ -782,7 +929,7 @@ def read_published(grant):
     return {'schemaVersion': 1,
             'accessVersion': ACCESS_VERSION,
             'releaseId': loaded['releaseId'],
-            'releasePath': loaded['pointer']['versionPath'],
+            'releasePath': ar.version_path(loaded['releaseId']),
             'version': loaded['pointer'],
             'pointerReleaseId': loaded['pointer']['releaseId'],
             'documents': documents,
@@ -809,10 +956,13 @@ def read_material(grant, request):
     allowed = {_fold_key(document['path']): document for document in _materials(loaded)}
     folded = _fold_key(spelled)
     if folded not in allowed:
-        for entry in loaded['index']['boundaryDocuments']:
-            if _fold_key(entry['path']) == folded:
-                raise AgentAccessError(CODE_NOT_A_MATERIAL,
-                                       '`%s` 是 %s，不是一份材料' % (spelled, entry['role']))
+        # The two documents a version carries beside its material are readable and
+        # are not material, and a caller who asks for one as a material gets the
+        # answer that says so rather than "not in the release" - which would teach
+        # them that a boundary document might be a material if it were listed.
+        for name in (INDEX_NAME, REPORT_NAME):
+            if _fold_key(name) == folded:
+                raise AgentAccessError(CODE_NOT_A_MATERIAL, '`%s` 不是一份材料' % spelled)
         raise AgentAccessError(CODE_NOT_IN_RELEASE,
                                '`%s` 不在 %d 份材料里' % (spelled, len(allowed)))
     return allowed[folded]

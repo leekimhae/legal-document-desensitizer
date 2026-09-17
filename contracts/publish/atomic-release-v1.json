@@ -9,6 +9,12 @@
       ]
     },
     {
+      "directory": "tables",
+      "extensions": [
+        ".json"
+      ]
+    },
+    {
       "directory": "assets",
       "extensions": [
         ".png"
@@ -16,8 +22,8 @@
     }
   ],
   "rootFiles": [
-    "AGENT.md",
-    "index.json"
+    "案件材料索引.md",
+    "safety-report.json"
   ],
   "manifestName": "manifest.json",
   "pointerName": "current.json",
@@ -31,6 +37,8 @@
   "stagingPrefix": ".CaseRedactor.publish-staging-",
   "journalName": ".CaseRedactor.publish-state.json",
   "journalStray": ".CaseRedactor.publish-state.json.next",
+  "ledgerName": ".CaseRedactor.release-ledger.json",
+  "ledgerStray": ".CaseRedactor.release-ledger.json.next",
   "checkpoints": [
     "staging-created",
     "candidate-filled",
@@ -43,12 +51,14 @@
   ],
   "pointerKeys": [
     "schemaVersion",
-    "releaseVersion",
     "releaseId",
-    "manifestDigest",
-    "versionPath",
-    "previousReleaseId"
+    "manifestSha256"
   ],
+  "pointerUnpublished": {
+    "schemaVersion": 1,
+    "releaseId": null,
+    "manifestSha256": null
+  },
   "manifestKeys": [
     "schemaVersion",
     "releaseVersion",
@@ -84,6 +94,21 @@
     "staging",
     "committed"
   ],
+  "ledgerKeys": [
+    "schemaVersion",
+    "releaseVersion",
+    "entries"
+  ],
+  "ledgerEntryKeys": [
+    "kind",
+    "releaseId",
+    "previousReleaseId",
+    "manifestDigest"
+  ],
+  "ledgerKinds": [
+    "published",
+    "rolled-back"
+  ],
   "stageCodes": {
     "stage": [
       "SENSITIVE_PUBLISH_ROOT_INVALID",
@@ -91,7 +116,8 @@
       "SENSITIVE_PUBLISH_STAGING_INVALID",
       "SENSITIVE_PUBLISH_CANDIDATE_INVALID",
       "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE",
-      "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES"
+      "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES",
+      "SENSITIVE_PUBLISH_LEDGER_INVALID"
     ],
     "commit": [
       "SENSITIVE_PUBLISH_VERSION_EXISTS"
@@ -113,6 +139,7 @@
     "SENSITIVE_PUBLISH_CANDIDATE_INVALID",
     "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE",
     "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES",
+    "SENSITIVE_PUBLISH_LEDGER_INVALID",
     "SENSITIVE_PUBLISH_VERSION_EXISTS",
     "SENSITIVE_PUBLISH_POINTER_INVALID",
     "SENSITIVE_PUBLISH_ALREADY_CURRENT",
@@ -131,6 +158,7 @@
     "SENSITIVE_PUBLISH_CANDIDATE_INVALID",
     "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE",
     "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES",
+    "SENSITIVE_PUBLISH_LEDGER_INVALID",
     "SENSITIVE_PUBLISH_VERSION_EXISTS",
     "SENSITIVE_PUBLISH_POINTER_INVALID",
     "SENSITIVE_PUBLISH_ALREADY_CURRENT",
@@ -153,6 +181,7 @@
     "SENSITIVE_PUBLISH_CANDIDATE_INVALID": "候选不是一份本层能交出去的版本",
     "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE": "单份文件超过字节上限",
     "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES": "条目数超过上限",
+    "SENSITIVE_PUBLISH_LEDGER_INVALID": "发布台账不是本层认识的文档",
     "SENSITIVE_PUBLISH_VERSION_EXISTS": "这个版本号已经发布过了，本层不覆盖它",
     "SENSITIVE_PUBLISH_POINTER_INVALID": "当前的指针不是本层认识的文档",
     "SENSITIVE_PUBLISH_ALREADY_CURRENT": "这个版本就是当前版本，没有可切换的东西",
@@ -170,9 +199,11 @@
   "rootScopeRule": "sha256-of-normcase-realpath-with-forward-slashes",
   "stagingNameRule": "stagingPrefix-rootKey-uuid",
   "journalNameRule": "insert-rootKey-before-json-extension",
+  "ledgerRule": "append-only-beside-the-root-never-inside-it",
   "versionRule": "one-rename-onto-a-name-that-does-not-exist",
   "pointerRule": "single-file-replace-never-truncate",
   "recoveryRule": "abstain-unless-exactly-one-candidate",
+  "rollbackRule": "target-is-named-never-inferred",
   "contentDigestExcludes": [
     "manifest.json"
   ],

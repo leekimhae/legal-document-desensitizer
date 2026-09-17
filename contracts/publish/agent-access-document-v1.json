@@ -30,14 +30,9 @@
         "releaseId": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 128
+          "maxLength": 64
         },
-        "versionPath": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 240
-        },
-        "manifestDigest": {
+        "manifestSha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
         }
@@ -45,8 +40,7 @@
       "required": [
         "schemaVersion",
         "releaseId",
-        "versionPath",
-        "manifestDigest"
+        "manifestSha256"
       ],
       "additionalProperties": false
     },
@@ -119,8 +113,8 @@
             "type": "string",
             "enum": [
               "material",
-              "instructions",
-              "index"
+              "index",
+              "report"
             ]
           },
           "byteSize": {

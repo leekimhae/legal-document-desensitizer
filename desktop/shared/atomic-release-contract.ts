@@ -35,6 +35,7 @@ export const PUBLISH_STAGE_STAGING_INVALID = 'SENSITIVE_PUBLISH_STAGING_INVALID'
 export const PUBLISH_STAGE_CANDIDATE_INVALID = 'SENSITIVE_PUBLISH_CANDIDATE_INVALID';
 export const PUBLISH_STAGE_ENTRY_TOO_LARGE = 'SENSITIVE_PUBLISH_ENTRY_TOO_LARGE';
 export const PUBLISH_STAGE_TOO_MANY_ENTRIES = 'SENSITIVE_PUBLISH_TOO_MANY_ENTRIES';
+export const PUBLISH_STAGE_LEDGER_INVALID = 'SENSITIVE_PUBLISH_LEDGER_INVALID';
 export const PUBLISH_COMMIT_VERSION_EXISTS = 'SENSITIVE_PUBLISH_VERSION_EXISTS';
 export const PUBLISH_SWITCH_POINTER_INVALID = 'SENSITIVE_PUBLISH_POINTER_INVALID';
 export const PUBLISH_SWITCH_ALREADY_CURRENT = 'SENSITIVE_PUBLISH_ALREADY_CURRENT';
@@ -56,6 +57,7 @@ export const PUBLISH_STAGE_CODES = {
     PUBLISH_STAGE_CANDIDATE_INVALID,
     PUBLISH_STAGE_ENTRY_TOO_LARGE,
     PUBLISH_STAGE_TOO_MANY_ENTRIES,
+    PUBLISH_STAGE_LEDGER_INVALID,
   ],
   commit: [PUBLISH_COMMIT_VERSION_EXISTS],
   switch: [PUBLISH_SWITCH_POINTER_INVALID, PUBLISH_SWITCH_ALREADY_CURRENT],
@@ -73,6 +75,7 @@ export const PUBLISH_STOP_CODES = [
   PUBLISH_STAGE_CANDIDATE_INVALID,
   PUBLISH_STAGE_ENTRY_TOO_LARGE,
   PUBLISH_STAGE_TOO_MANY_ENTRIES,
+  PUBLISH_STAGE_LEDGER_INVALID,
   PUBLISH_COMMIT_VERSION_EXISTS,
   PUBLISH_SWITCH_POINTER_INVALID,
   PUBLISH_SWITCH_ALREADY_CURRENT,
@@ -107,6 +110,7 @@ const MESSAGES: Record<string, string> = {
   SENSITIVE_PUBLISH_JOURNAL_INVALID: '恢复日志不是本层认识的文档',
   SENSITIVE_PUBLISH_POINTER_DANGLING: '指针指向的东西不是本层能背书的版本',
   SENSITIVE_PUBLISH_NO_VERSION: '没有可以回退到的版本',
+  SENSITIVE_PUBLISH_LEDGER_INVALID: '发布台账不是本层认识的文档',
   SENSITIVE_PUBLISH_CANDIDATE_DRIFT: '校验过的候选与正在提交的候选不是同一棵树',
   SENSITIVE_PUBLISH_POINTER_DRIFT: '写出去的指针与读回来的指针不是同一份',
 };
@@ -114,7 +118,12 @@ const MESSAGES: Record<string, string> = {
 // ---------------------------------------------------------------------------
 // The names this layer writes
 // ---------------------------------------------------------------------------
-export const PUBLISH_ROOT_FILES = ['AGENT.md', 'index.json'] as const;
+// The two documents a version carries beside its material, and the three
+// directories it may hold.  Both names come from the product specification rather
+// than from this layer's history, because the folder is read by an Agent held to a
+// policy that already lists them: a second spelling of one of them would be a
+// second name for one file.
+export const PUBLISH_ROOT_FILES = ['案件材料索引.md', 'safety-report.json'] as const;
 export const PUBLISH_MANIFEST_NAME = 'manifest.json';
 export const PUBLISH_POINTER_NAME = 'current.json';
 export const PUBLISH_POINTER_NEXT_NAME = 'current.json.next';
@@ -123,10 +132,13 @@ export const PUBLISH_VERSIONS_DIRECTORY = 'versions';
 export const PUBLISH_STAGING_PREFIX = '.CaseRedactor.publish-staging-';
 export const PUBLISH_JOURNAL_NAME = '.CaseRedactor.publish-state.json';
 export const PUBLISH_JOURNAL_STRAY = '.CaseRedactor.publish-state.json.next';
+export const PUBLISH_LEDGER_NAME = '.CaseRedactor.release-ledger.json';
+export const PUBLISH_LEDGER_STRAY = '.CaseRedactor.release-ledger.json.next';
 export const PUBLISH_ROOT_STRAYS = ['current.json.next', 'AGENTS.md.next'] as const;
 
 export const PUBLISH_LAYOUT = [
   { directory: 'documents', extensions: ['.md'] },
+  { directory: 'tables', extensions: ['.json'] },
   { directory: 'assets', extensions: ['.png'] },
 ] as const;
 
@@ -145,10 +157,23 @@ export const PUBLISH_CHECKPOINTS = [
   'done',
 ] as const;
 
-export const PUBLISH_POINTER_KEYS = [
-  'schemaVersion', 'releaseVersion', 'releaseId', 'manifestDigest', 'versionPath',
-  'previousReleaseId',
-] as const;
+// The pointer, in the three keys the product specification gives it: which version
+// is current, and the SHA-256 of that version's manifest.  `releaseVersion` and
+// `previousReleaseId` were this layer's own bookkeeping - the first says which
+// layer wrote the file, which a reader already knows by reading it, and the second
+// named the release that came before, which is a relation *between* versions and
+// therefore belongs in the ledger beside the root rather than in the one file the
+// Agent is allowed to read.
+export const PUBLISH_POINTER_KEYS = ['schemaVersion', 'releaseId', 'manifestSha256'] as const;
+// The pointer *before* the first publish: the same three keys with nothing in
+// them.  A legal pointer rather than a damaged one - the note this layer leaves in
+// the release root tells an Agent that both values being null means the case has
+// not been published yet, and the application writes exactly this document when it
+// makes a case's Agent folder.  "Nothing is published here yet" therefore has two
+// spellings, this document and no file at all, and they mean the same thing.
+export const PUBLISH_POINTER_UNPUBLISHED = Object.freeze({
+  schemaVersion: 1, releaseId: null, manifestSha256: null,
+});
 export const PUBLISH_MANIFEST_KEYS = [
   'schemaVersion', 'releaseVersion', 'releaseId', 'entries', 'counts', 'contentDigest',
   'provenance',
@@ -160,6 +185,17 @@ export const PUBLISH_JOURNAL_KEYS = [
   'schemaVersion', 'releaseVersion', 'state', 'releaseId', 'staging',
 ] as const;
 export const PUBLISH_JOURNAL_STATES = ['idle', 'staging', 'committed'] as const;
+
+// The ledger: the history of one release area, and the only place a relation
+// between two versions is written down.  `published` records which release a
+// publish superseded and `rolled-back` records both ends of a rollback; neither is
+// derivable afterwards, because `versions/` says which releases exist and not which
+// one replaced which.
+export const PUBLISH_LEDGER_KEYS = ['schemaVersion', 'releaseVersion', 'entries'] as const;
+export const PUBLISH_LEDGER_ENTRY_KEYS = [
+  'kind', 'releaseId', 'previousReleaseId', 'manifestDigest',
+] as const;
+export const PUBLISH_LEDGER_KINDS = ['published', 'rolled-back'] as const;
 
 export const PUBLISH_MAX_ENTRIES = 512;
 export const PUBLISH_MAX_FILE_BYTES = 1_048_576;
@@ -324,23 +360,50 @@ export const releaseManifestSchema = z.strictObject({
 
 export const releasePointerSchema = z.strictObject({
   schemaVersion: z.literal(1),
-  releaseVersion: z.literal(ATOMIC_RELEASE_VERSION),
   releaseId,
-  manifestDigest: SHA256_HEX,
-  versionPath: z.string(),
-  previousReleaseId: releaseId.nullable(),
+  manifestSha256: SHA256_HEX,
 }).superRefine((pointer, context) => {
-  if (pointer.versionPath !== publishVersionPath(pointer.releaseId)) {
-    // The path is derivable from the number, so a pointer carrying any other path
-    // is one this layer did not write - and a reader that trusted it would be
-    // handed a directory nobody published.
-    context.addIssue({ code: 'custom', message: 'the version path is not the one the number implies' });
-  }
+  // The number becomes a directory name inside the release root, so a pointer
+  // naming something this layer would not create is one it did not write - and a
+  // reader that trusted it would be handed a directory nobody published.
   if (publishReleaseIdRefusal(pointer.releaseId) !== null) {
     context.addIssue({ code: 'custom', message: 'the release number is not one this layer would create' });
   }
-  if (pointer.previousReleaseId === pointer.releaseId) {
-    context.addIssue({ code: 'custom', message: 'the release is its own predecessor' });
+});
+
+// The pointer before the first publish, as a shape rather than a value: the same
+// three keys with nothing in them.  Both halves of the product have to read this
+// document - the application leaves it when it makes a case's Agent folder, and
+// the publisher finds it there - so the shape is declared once, by the contract
+// that owns the publish area, and the engine reads the same values from
+// `atomicReleaseContract.pointerUnpublished`.
+export const releasePointerUnpublishedSchema = z.strictObject({
+  schemaVersion: z.literal(PUBLISH_POINTER_UNPUBLISHED.schemaVersion),
+  releaseId: z.null(),
+  manifestSha256: z.null(),
+});
+
+// Either shape, in that order: a reader of the publish area has to accept a case
+// that has been published and one that has not, and "nothing here yet" is one
+// state with two spellings (this document, or no document at all).
+export const publishPointerSchema = z.union([releasePointerUnpublishedSchema, releasePointerSchema]);
+
+export const releaseLedgerSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  releaseVersion: z.literal(ATOMIC_RELEASE_VERSION),
+  entries: z.array(z.strictObject({
+    kind: z.enum(PUBLISH_LEDGER_KINDS),
+    releaseId,
+    previousReleaseId: releaseId.nullable(),
+    manifestDigest: SHA256_HEX,
+  })),
+}).superRefine((ledger, context) => {
+  // A version is not its own predecessor, in either direction of record: a ledger
+  // entry saying so describes a relation this layer could not have written.
+  for (const entry of ledger.entries) {
+    if (entry.previousReleaseId === entry.releaseId) {
+      context.addIssue({ code: 'custom', message: 'the release is its own predecessor' });
+    }
   }
 });
 
@@ -361,14 +424,20 @@ export const atomicReleaseContract = {
   stagingPrefix: PUBLISH_STAGING_PREFIX,
   journalName: PUBLISH_JOURNAL_NAME,
   journalStray: PUBLISH_JOURNAL_STRAY,
+  ledgerName: PUBLISH_LEDGER_NAME,
+  ledgerStray: PUBLISH_LEDGER_STRAY,
   checkpoints: [...PUBLISH_CHECKPOINTS],
   pointerKeys: [...PUBLISH_POINTER_KEYS],
+  pointerUnpublished: { ...PUBLISH_POINTER_UNPUBLISHED },
   manifestKeys: [...PUBLISH_MANIFEST_KEYS],
   manifestEntryKeys: [...PUBLISH_MANIFEST_ENTRY_KEYS],
   manifestCountKeys: [...PUBLISH_MANIFEST_COUNT_KEYS],
   provenanceKeys: [...PUBLISH_PROVENANCE_KEYS],
   journalKeys: [...PUBLISH_JOURNAL_KEYS],
   journalStates: [...PUBLISH_JOURNAL_STATES],
+  ledgerKeys: [...PUBLISH_LEDGER_KEYS],
+  ledgerEntryKeys: [...PUBLISH_LEDGER_ENTRY_KEYS],
+  ledgerKinds: [...PUBLISH_LEDGER_KINDS],
   // Spelled out rather than mapped, so that a stage whose codes were forgotten
   // shows up as a missing key in the three-way comparison instead of appearing as
   // an empty list that agrees with itself.
@@ -391,9 +460,11 @@ export const atomicReleaseContract = {
   rootScopeRule: 'sha256-of-normcase-realpath-with-forward-slashes',
   stagingNameRule: 'stagingPrefix-rootKey-uuid',
   journalNameRule: 'insert-rootKey-before-json-extension',
+  ledgerRule: 'append-only-beside-the-root-never-inside-it',
   versionRule: 'one-rename-onto-a-name-that-does-not-exist',
   pointerRule: 'single-file-replace-never-truncate',
   recoveryRule: 'abstain-unless-exactly-one-candidate',
+  rollbackRule: 'target-is-named-never-inferred',
   contentDigestExcludes: [PUBLISH_MANIFEST_NAME],
   maxEntries: PUBLISH_MAX_ENTRIES,
   maxFileBytes: PUBLISH_MAX_FILE_BYTES,

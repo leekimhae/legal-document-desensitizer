@@ -55,7 +55,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   AGENT_ACCESS_CODES, AGENT_ACCESS_GUARD_CODES, AGENT_ACCESS_INDEX_NAME,
-  AGENT_ACCESS_INSTRUCTIONS_NAME, AGENT_ACCESS_INTERNAL_NAMES, AGENT_ACCESS_PROBES,
+  AGENT_ACCESS_INTERNAL_NAMES, AGENT_ACCESS_PROBES, AGENT_ACCESS_REPORT_NAME,
   AGENT_ACCESS_STAGES, AGENT_ACCESS_STAGE_CODES, AGENT_ACCESS_STOP_CODES,
   AGENT_ACCESS_VERSION, agentAccessAnswerSchema, agentAccessContract,
   agentAccessSchema, caseFold, foldName, isInternalName, paragraphHits, requestShape,
@@ -384,11 +384,11 @@ const entryPaths = (entries.entries ?? []).map((entry) => entry.path);
 const materialIds = (entries.documents ?? []).map((document) => document.documentId);
 record('the-readers-entry-list-is-the-materials-plus-two-boundary-documents',
   entries.ok && entryPaths.length === materialIds.length + 2
-  && entryPaths.includes(AGENT_ACCESS_INSTRUCTIONS_NAME) && entryPaths.includes(AGENT_ACCESS_INDEX_NAME)
+  && entryPaths.includes(AGENT_ACCESS_REPORT_NAME) && entryPaths.includes(AGENT_ACCESS_INDEX_NAME)
   && materialIds.every((id) => entryPaths.includes(`documents/${id}.md`)),
   entries.ok
     ? `读者的 ${entryPaths.length} 个条目 = 材料 ${materialIds.length} 个（十六进制编号）`
-      + ` ＋ 边界两份（\`${AGENT_ACCESS_INSTRUCTIONS_NAME}\`、\`${AGENT_ACCESS_INDEX_NAME}\`）`
+      + ` ＋ 边界两份（\`${AGENT_ACCESS_REPORT_NAME}\`、\`${AGENT_ACCESS_INDEX_NAME}\`）`
     : '读者视图读不出来');
 // No entry names one of the board's own files - the other half of "the boundary
 // was tested", and this one is about what the reader is *told* rather than what it
@@ -401,8 +401,14 @@ record('the-readers-entry-list-names-nothing-the-board-owns', leakedEntries.leng
 // two order rules disagree about reported rather than asserted - see the note at
 // the top of this file for why that count is the interesting number.
 const sortedByBytes = [...entryPaths].sort(byBytes);
+// The other rule is the code-unit order, and `left > right` *is* that rule: the
+// operator compares two strings' UTF-16 code units, the same rule the pin's
+// `utf16` side is derived from.  A `Buffer.from(x, 'utf16le')` comparison looks
+// like the same thing and is not - little-endian bytes put a character's *low*
+// byte first, so it reads U+6848 (`案`) as smaller than `d`, and would report a
+// discriminating pair for every CJK name the reader can see.
 const discriminating = (names) => names.flatMap((left) => names
-  .filter((right) => byBytes(left, right) < 0 && Buffer.from(left, 'utf16le').compare(Buffer.from(right, 'utf16le')) > 0)
+  .filter((right) => byBytes(left, right) < 0 && left > right)
   .map((right) => [left, right]));
 const entryPairs = discriminating(entryPaths);
 const treeNames = (() => {
@@ -531,13 +537,13 @@ const MUTATIONS = [
     expect: ['a-junction-pointing-back-at-the-grant-is-entered-once'] },
   { id: 'the-version-is-not-asked-to-be-sound-before-it-is-handed-over',
     // Asked in two places on purpose: `_version_soundness` recomputes the content
-    // digest and compares it with the manifest, and the caller then compares the
-    // manifest digest with the pointer.  Removing only the first leaves the second
-    // catching the same tampering, so a mutation that stopped at one of them would
-    // be reported as "not caught" while the boundary was in fact still held - the
-    // two are removed together because together they are the defence.
-    find: '    digest, reason = _version_soundness(version_dir, release_id)\n    if reason is not None:\n        raise AgentAccessError(CODE_VERSION_UNSOUND,\n                               \'`%s` 是 %s\' % (release_id, reason))\n    if digest != pointer[\'manifestDigest\']:',
-    replace: '    digest, reason = _version_soundness(version_dir, release_id)\n    if False:\n        raise AgentAccessError(CODE_VERSION_UNSOUND,\n                               \'`%s` 是 %s\' % (release_id, reason))\n    if False:',
+    // digest and compares it with the manifest, and `load_release` then compares
+    // the manifest's own digest with the pointer.  Removing only the first leaves
+    // the second catching the same tampering, so a mutation that stopped at one of
+    // them would be reported as "not caught" while the boundary was in fact still
+    // held - the two are removed together because together they are the defence.
+    find: '    if manifest_digest != pointer[\'manifestSha256\']:\n        raise AgentAccessError(CODE_VERSION_UNSOUND,\n                               \'`%s` 现在的清单摘要与指针记的不是同一个\' % release_id)\n    reason = _version_soundness(version_dir, manifest)\n    if reason is not None:\n        raise AgentAccessError(CODE_VERSION_UNSOUND, \'`%s` 是 %s\' % (release_id, reason))',
+    replace: '    if False:\n        raise AgentAccessError(CODE_VERSION_UNSOUND,\n                               \'`%s` 现在的清单摘要与指针记的不是同一个\' % release_id)\n    reason = _version_soundness(version_dir, manifest)\n    if False:\n        raise AgentAccessError(CODE_VERSION_UNSOUND, \'`%s` 是 %s\' % (release_id, reason))',
     expect: ['a-version-edited-after-publication-is-refused',
       'the-engine-unit-suite-passes'] },
   { id: 'a-column-is-counted-in-code-units-rather-than-code-points',

@@ -26,14 +26,13 @@
 //     the only way "文档说明体积和硬件需求" becomes checkable rather than
 //     assertive.
 
-import { createHash } from 'node:crypto';
 import { closeSync, mkdirSync, openSync, readFileSync, readSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import * as P from './profile.mjs';
 import { specifiersAcross } from './deps.mjs';
-import { measureBuffer, measureFile, writeArchive } from './zip-write.mjs';
+import { measureBuffer, measureFile, writeArchive, digestFile } from './zip-write.mjs';
 import { byRole, selectRoots } from './walk.mjs';
 
 export const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -391,7 +390,7 @@ export async function buildPortable(profileId, { rootDir = ROOT, out, transform 
     ...composed,
     archive: target,
     archiveBytes: written.bytes,
-    archiveSha256: createHash('sha256').update(readFileSync(target)).digest('hex'),
+    archiveSha256: digestFile(target),
   };
 }
 

@@ -3,21 +3,28 @@
 // It parses the archive the way a *reader* has to: find the end-of-central-
 // directory record by scanning backwards, take the file list from the central
 // directory, follow each entry's local header for the data offset, and recompute
-// both the CRC and the SHA-256 of the bytes it got back.  Nothing here shares
-// code with the writer, so "the archive says the same thing the packager
-// intended" is a comparison between two implementations rather than a memory of
-// what was just written.
+// both the CRC and the SHA-256 of the bytes it got back.  Nothing here shares a
+// *judgement* with the writer: the CRC-32 primitive and the chunked digest fold
+// are imported, and everything that decides what the bytes must be - the entry
+// list, the offsets, the sizes, the agreement verdicts - is computed here.  So
+// "the archive says the same thing the packager intended" stays a comparison
+// between two implementations rather than a memory of what was just written.
+//
+// The digest fold is imported rather than written again for a measured reason:
+// `Hash.update` answers `RangeError: data is too long` above 2 GiB, which is a
+// property of the call and not of the archive, and the full package's OCR
+// weights are 2.15 GiB.  A second copy of that fold is the same ceiling in a
+// second place.
 //
 // A note on what is deliberately *not* trusted: the sizes and CRC in the local
 // header are read for information, and then the recomputation is what counts.  A
 // ZIP whose header disagrees with its payload is exactly the failure a reader
 // must survive, and it is the failure a self-consistent reader cannot see.
 
-import { createHash } from 'node:crypto';
 import { openSync, readSync, closeSync, statSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 
-import { crc32 } from './zip-write.mjs';
+import { crc32, digestHex } from './zip-write.mjs';
 
 const EOCD_SIGNATURE = 0x06054b50;
 const CENTRAL_SIGNATURE = 0x02014b50;
@@ -116,7 +123,7 @@ export function readEntry(path, name) {
       crc: recomputed,
       crcAgrees: recomputed === entry.crc,
       sizeAgrees: data.length === entry.bytes,
-      sha256: createHash('sha256').update(data).digest('hex'),
+      sha256: digestHex(data),
       data,
     };
   } finally {

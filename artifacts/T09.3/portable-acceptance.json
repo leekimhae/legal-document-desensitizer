@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.3",
   "status": "passed",
-  "generatedAt": "2026-09-17T05:03:51.254Z",
-  "elapsedMs": 64252,
+  "generatedAt": "2026-09-17T05:48:03.830Z",
+  "elapsedMs": 65607,
   "plan": {
     "taskCellFromTaskBook": "应用与固定运行时封装，解压即可启动，文档说明体积和硬件需求",
     "deliverablesFromTaskBook": [
@@ -867,7 +867,7 @@
         "why": "missing"
       }
     ],
-    "archiveMtimeMs": 1789621379273.6042
+    "archiveMtimeMs": 1789624030522.9907
   },
   "launcher": {
     "source": "tools/portable/portable-start.mjs",
@@ -953,7 +953,7 @@
           ],
           "enabledCount": 1,
           "disabledCount": 11,
-          "elapsedMs": 0.115
+          "elapsedMs": 0.104
         },
         "stderrBytes": 0,
         "stderrTail": "",
@@ -1086,7 +1086,7 @@
     {
       "id": "the-packaged-engine-completes-a-real-scrubbing-job",
       "passed": true,
-      "detail": "包内解释器 + 包内引擎跑完一次真实扫描：命中 1 处、类别 email、规则集 sensitive-rules-v4、目录 12 类（用时 0.115 ms）"
+      "detail": "包内解释器 + 包内引擎跑完一次真实扫描：命中 1 处、类别 email、规则集 sensitive-rules-v4、目录 12 类（用时 0.104 ms）"
     },
     {
       "id": "the-extracted-package-starts-the-application",
@@ -1179,9 +1179,9 @@
     "tools/portable/profile.mjs": "681e777ea7a02a1c3df85baefe346fe52b4d03f7a146f94f454bfe3636b309f9",
     "tools/portable/walk.mjs": "5b020480177cd10394f93837f8575ae27b9cec80b37285a6f9df7586ac5e9886",
     "tools/portable/deps.mjs": "e3bf623f516918af2f46249627a3a070a9b256e05480aa74420b30fd0fad7721",
-    "tools/portable/zip-write.mjs": "b5fd26d892b90f2059657108fa186c1b8863be761b3983f41f75c12491173400",
-    "tools/portable/zip-read.mjs": "8e9870e1834611fccdb2da6d9a4996560629c3603502dd07672bcff9935d28e9",
-    "tools/portable/build-portable.mjs": "e59efbcab328daecf2a56fd51b3000011974da1173391cfd9be1bdae33eb906a",
+    "tools/portable/zip-write.mjs": "e2c5162ddc88af3828b0a053d035894cd1bd088cb51978108e6a9b0111fd3c36",
+    "tools/portable/zip-read.mjs": "4c6aed36508f50f206e8498fed71808b5042af706754a2a727f2c904d50f8eea",
+    "tools/portable/build-portable.mjs": "81e76b378fb240fde55672c35c600277c51be92eff3b27872d5c7b31c1b56422",
     "tools/portable/portable-start.mjs": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
     "tools/portable/run-portable-acceptance.mjs": "afb019b41af38d881c0776f6eb94bffb005cb1d7e08ed045b392c90c69de079f",
     "tests/product/portable-package-contract.test.mjs": "4c130a5f3099cfcccf06477e07450678da24baa8091ddab741fc51af3c3f5ae1"

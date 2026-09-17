@@ -175,6 +175,22 @@ const FULL_ONLY_ROOTS = [
   { role: 'runtime', from: '.runtime/markitdown-0.1.7', to: '.runtime/markitdown-0.1.7' },
   { role: 'runtime', from: '.runtime/mineru-3.4.5-cpu', to: '.runtime/mineru-3.4.5-cpu' },
   { role: 'basis', from: 'references/mineru', to: 'references/mineru' },
+  // The OCR channel's two integrity inputs.  They are `basis` and not
+  // documentation for the same reason the two locks above are: `MineruHost.exe`
+  // carries their SHA-256 in the table `build-mineru-host.mjs` compiles into it
+  // and refuses to prepare a job when a path it names is missing, while the
+  // packaged `mineru_adapter.py` loads both through `importlib` by absolute path.
+  // Neither the host table nor the adapter can see the tree they used to sit in,
+  // so the archive has to carry them at the same relative spelling.
+  //
+  // They belong to `full` and not to `APP_ROOTS`: the MarkItDown host's table
+  // does not name them, and a light archive ships no OCR runtime for them to
+  // verify.  The rest of `tools/mineru/` stays out because it is acquisition and
+  // maintenance tooling - `acquire.py` reaches the network and `install.ps1`
+  // writes into the runtime - and shipping either would be a bigger promise than
+  // this archive makes.
+  { role: 'basis', from: 'tools/mineru/integrity.py', to: 'tools/mineru/integrity.py' },
+  { role: 'basis', from: 'tools/mineru/model_policy.py', to: 'tools/mineru/model_policy.py' },
 ];
 
 export const PROFILES = [

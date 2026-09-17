@@ -662,6 +662,11 @@ def _walk_version(version_dir):
     entries, problems = [], []
     for name in sorted(os.listdir(version_dir), key=_sort_key):
         full = os.path.join(version_dir, name)
+        # Check the entry itself before enumeration: an empty junction has no
+        # files whose landing could expose the redirected directory.
+        if lands_elsewhere(full):
+            problems.append((name, 'lands-elsewhere'))
+            continue
         if os.path.isdir(full):
             directory, extensions = _placement(name)
             if directory is None:

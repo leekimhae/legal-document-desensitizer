@@ -514,12 +514,10 @@ const MUTATIONS = [
   { id: 'the-landing-is-judged-by-kind-rather-than-by-component',
     find: 'def lands_elsewhere(full):\n    """Whether this path is not where its bytes are - asked by landing, not kind."""\n    landed = os.path.realpath(full)\n    return os.path.normcase(landed) != os.path.normcase(os.path.abspath(full))',
     replace: 'def lands_elsewhere(full):\n    """Whether this path is not where its bytes are - asked by landing, not kind."""\n    return os.path.islink(full)',
-    // One named failure, and that is the finding rather than a thin result: the
-    // unit suite stays *green* under this mutation, because a junction's `islink`
-    // answer is `False` on this platform and a unit test that built its own
-    // junction from the same wrong premise would agree with it.  Only the scan
-    // check that hands the junction to the layer as a grant notices.
-    expect: ['a-junction-inside-the-grant-is-judged-by-where-it-lands'] },
+    // BUG-10 adds a real empty-junction regression: both the independent scan
+    // and the unit suite must now catch replacing the landing check with islink.
+    expect: ['a-junction-inside-the-grant-is-judged-by-where-it-lands',
+      'the-engine-unit-suite-passes'] },
   { id: 'the-walk-forgets-which-directories-it-has-entered',
     find: '        identity = directory_identity(directory)\n        if identity in visited:\n            children[:] = []\n            continue',
     replace: '        identity = directory_identity(directory)\n        if False:\n            children[:] = []\n            continue',

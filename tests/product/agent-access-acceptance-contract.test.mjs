@@ -216,15 +216,12 @@ test('the mutation table is an attribution and not a list of things that broke',
   assert.equal(control[0].verdict, 'clean-control');
   assert.ok(checkOf(artifact, 'every-mutation-was-caught-by-the-check-that-named-it').ok);
   assert.ok(checkOf(artifact, 'the-sweep-is-green-once-the-engine-is-restored').ok);
-  // Two of these rows exist because a unit test alone would have agreed with the
-  // broken engine: the landing rule and the walk's memory.  Both are declared to be
-  // caught by a scan check *and* the unit suite is declared green, which is the
-  // whole finding written into the evidence rather than left to the report.
+  // BUG-10's real empty-junction unit regression independently catches a
+  // kind-only landing check; retain the exact failure-set assertion.
   const byId = (id) => artifact.mutations.find((mutation) => mutation.id === id);
   const landing = byId('the-landing-is-judged-by-kind-rather-than-by-component');
-  assert.deepEqual(landing.caughtBy, ['a-junction-inside-the-grant-is-judged-by-where-it-lands']);
-  assert.ok(!landing.caughtBy.includes('the-engine-unit-suite-passes'),
-    'the unit suite stays green under the landing mutation, and that is the point');
+  assert.deepEqual(landing.caughtBy, ['a-junction-inside-the-grant-is-judged-by-where-it-lands',
+    'the-engine-unit-suite-passes']);
   const walk = byId('the-walk-forgets-which-directories-it-has-entered');
   assert.deepEqual(walk.caughtBy, ['a-junction-pointing-back-at-the-grant-is-entered-once']);
   assert.ok(!walk.caughtBy.includes('the-engine-unit-suite-passes'));

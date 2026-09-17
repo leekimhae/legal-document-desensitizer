@@ -103,6 +103,30 @@ class AtomicReleaseTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.base, ignore_errors=True)
         self.root = make_root(self.base)
 
+    def test_empty_external_junction_is_refused_before_prepare_and_commit(self):
+        for stage in ('prepare', 'commit'):
+            with self.subTest(stage=stage):
+                staging = ar.begin(self.root, stage)['stagingPath']
+                fill_candidate(staging, assets=())
+                prepared = ar.prepare(staging, stage)
+                outside = os.path.join(self.base, 'outside-' + stage)
+                os.mkdir(outside)
+                link = os.path.join(staging, 'assets')
+                os.rmdir(link)
+                junction(link, outside)
+                try:
+                    with self.assertRaises(ar.AtomicReleaseError) as caught:
+                        if stage == 'prepare':
+                            ar.prepare(staging, stage)
+                        else:
+                            ar.commit(self.root, staging, stage, prepared['manifestDigest'])
+                    self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+                    self.assertFalse(os.path.exists(os.path.join(self.root, 'versions', stage)))
+                    self.assertEqual(os.listdir(outside), [])
+                finally:
+                    if os.path.lexists(link):
+                        os.rmdir(link)
+
     # -- the shape of the release area -------------------------------------
     def test_a_root_that_is_not_a_directory_is_refused(self):
         target = os.path.join(self.base, 'nothing-here')

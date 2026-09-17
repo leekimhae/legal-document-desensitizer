@@ -113,6 +113,35 @@ class AgentAccessTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.base, ignore_errors=True)
         self.root = published(self.base)
 
+    def test_empty_external_junction_is_refused_before_and_after_external_write(self):
+        version = os.path.join(self.root, 'versions', RELEASE_ONE)
+        link = os.path.join(version, 'assets')
+        os.remove(os.path.join(link, 'a1.png'))
+        # Re-seal a legitimate version with an ordinary empty directory.
+        prepared = ar.prepare(version, RELEASE_ONE)
+        pointer_path = os.path.join(self.root, 'current.json')
+        with open(pointer_path, encoding='utf-8') as handle:
+            pointer = json.load(handle)
+        pointer['manifestDigest'] = prepared['manifestDigest']
+        write(pointer_path, json.dumps(pointer).encode('utf-8'))
+        aa.load_release(self.root)
+        outside = os.path.join(self.base, 'external-empty')
+        os.mkdir(outside)
+        os.rmdir(link)
+        junction(link, outside)
+        try:
+            for populated in (False, True):
+                with self.subTest(populated=populated):
+                    if populated:
+                        write(os.path.join(outside, 'late.png'), b'external secret')
+                    with self.assertRaises(aa.AgentAccessError) as caught:
+                        aa.load_release(self.root)
+                    self.assertEqual(caught.exception.code, aa.CODE_VERSION_UNSOUND)
+            with open(os.path.join(outside, 'late.png'), 'rb') as handle:
+                self.assertEqual(handle.read(), b'external secret')
+        finally:
+            os.rmdir(link)
+
     # -- the reader's view -------------------------------------------------
     def test_a_published_release_can_be_read_at_all(self):
         view = aa.read_published(self.root)

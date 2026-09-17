@@ -602,6 +602,11 @@ def _scan_candidate(directory):
     entries, problems = [], []
     for name in sorted(os.listdir(directory), key=_sort_key):
         full = os.path.join(directory, name)
+        # Check the entry itself before enumeration: an empty junction has no
+        # files whose landing could expose the redirected directory.
+        if _lands_elsewhere(full):
+            problems.append((name, 'lands-elsewhere'))
+            continue
         if os.path.isdir(full):
             directory_name, extensions = _placement(name)
             if directory_name is None:

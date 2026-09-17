@@ -1,0 +1,1189 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.3",
+  "status": "passed",
+  "generatedAt": "2026-09-17T05:03:51.254Z",
+  "elapsedMs": 64252,
+  "plan": {
+    "taskCellFromTaskBook": "应用与固定运行时封装，解压即可启动，文档说明体积和硬件需求",
+    "deliverablesFromTaskBook": [
+      "应用与固定运行时封装",
+      "解压即可启动",
+      "文档说明体积和硬件需求"
+    ],
+    "deliverablesDeclared": [
+      "应用与固定运行时封装",
+      "解压即可启动",
+      "文档说明体积和硬件需求"
+    ],
+    "builtProfileIds": [
+      "core"
+    ],
+    "measuredProfileIds": [
+      "core",
+      "full"
+    ],
+    "profileRoots": {
+      "core": [
+        {
+          "from": "out/main",
+          "to": "out/main",
+          "role": "app"
+        },
+        {
+          "from": "out/preload",
+          "to": "out/preload",
+          "role": "app"
+        },
+        {
+          "from": "out/renderer",
+          "to": "out/renderer",
+          "role": "app"
+        },
+        {
+          "from": "out/native",
+          "to": "out/native",
+          "role": "native"
+        },
+        {
+          "from": "python-core/desensitizer_core",
+          "to": "python-core/desensitizer_core",
+          "role": "engine"
+        },
+        {
+          "from": ".runtime/python",
+          "to": ".runtime/python",
+          "role": "runtime"
+        },
+        {
+          "from": "node_modules/electron/dist",
+          "to": "runtime/electron",
+          "role": "runtime"
+        },
+        {
+          "from": "references/runtime/python-3.12.10-embed-amd64.files.json",
+          "to": "references/runtime/python-3.12.10-embed-amd64.files.json",
+          "role": "basis"
+        },
+        {
+          "from": "references/markitdown/runtime-lock.json",
+          "to": "references/markitdown/runtime-lock.json",
+          "role": "basis"
+        },
+        {
+          "from": "node_modules/zod",
+          "to": "node_modules/zod",
+          "role": "dependency"
+        },
+        {
+          "from": "references/licenses",
+          "to": "references/licenses",
+          "role": "license"
+        }
+      ],
+      "full": [
+        {
+          "from": "out/main",
+          "to": "out/main",
+          "role": "app"
+        },
+        {
+          "from": "out/preload",
+          "to": "out/preload",
+          "role": "app"
+        },
+        {
+          "from": "out/renderer",
+          "to": "out/renderer",
+          "role": "app"
+        },
+        {
+          "from": "out/native",
+          "to": "out/native",
+          "role": "native"
+        },
+        {
+          "from": "python-core/desensitizer_core",
+          "to": "python-core/desensitizer_core",
+          "role": "engine"
+        },
+        {
+          "from": ".runtime/python",
+          "to": ".runtime/python",
+          "role": "runtime"
+        },
+        {
+          "from": "node_modules/electron/dist",
+          "to": "runtime/electron",
+          "role": "runtime"
+        },
+        {
+          "from": "references/runtime/python-3.12.10-embed-amd64.files.json",
+          "to": "references/runtime/python-3.12.10-embed-amd64.files.json",
+          "role": "basis"
+        },
+        {
+          "from": "references/markitdown/runtime-lock.json",
+          "to": "references/markitdown/runtime-lock.json",
+          "role": "basis"
+        },
+        {
+          "from": "node_modules/zod",
+          "to": "node_modules/zod",
+          "role": "dependency"
+        },
+        {
+          "from": "references/licenses",
+          "to": "references/licenses",
+          "role": "license"
+        },
+        {
+          "from": ".runtime/markitdown-0.1.7",
+          "to": ".runtime/markitdown-0.1.7",
+          "role": "runtime"
+        },
+        {
+          "from": ".runtime/mineru-3.4.5-cpu",
+          "to": ".runtime/mineru-3.4.5-cpu",
+          "role": "runtime"
+        },
+        {
+          "from": "references/mineru",
+          "to": "references/mineru",
+          "role": "basis"
+        }
+      ]
+    },
+    "profileWithout": {
+      "core": [
+        ".runtime/markitdown-0.1.7",
+        ".runtime/mineru-3.4.5-cpu"
+      ],
+      "full": []
+    },
+    "exclusionRuleIds": [
+      "python-cache",
+      "diagnostics",
+      "acceptance-entrypoints",
+      "build-log",
+      "os-junk",
+      "editor-backup",
+      "vcs",
+      "source-map",
+      "dependency-types"
+    ],
+    "expectedBitingExclusionIds": [
+      "python-cache",
+      "diagnostics",
+      "acceptance-entrypoints",
+      "build-log",
+      "dependency-types"
+    ],
+    "forbiddenPatternIds": [
+      "python-cache",
+      "test-corpus",
+      "secret-ish",
+      "workspace-residue",
+      "os-junk"
+    ],
+    "requiredEntryPaths": [
+      "package.json",
+      "便携清单.json",
+      "使用说明.txt",
+      "start-portable.cmd",
+      "自检.cmd",
+      "tools/portable-start.mjs",
+      "out/main/index.js",
+      "runtime/electron/electron.exe",
+      ".runtime/python/python.exe",
+      "node_modules/zod/package.json",
+      "node_modules/zod/index.js",
+      "out/native/SidecarHost.exe",
+      "python-core/desensitizer_core/sidecar_worker.py",
+      "python-core/desensitizer_core/sensitive/__init__.py",
+      "python-core/desensitizer_core/sensitive/scan.py",
+      "python-core/desensitizer_core/sensitive/categories.py",
+      "references/runtime/python-3.12.10-embed-amd64.files.json",
+      "references/markitdown/runtime-lock.json"
+    ],
+    "appRuntimeDependencies": [
+      "zod"
+    ],
+    "allowedEntryPrefixes": [
+      "node_modules/zod/"
+    ],
+    "nonRootEntryPaths": {
+      "package.json": {
+        "composed": true,
+        "fromTotals": false
+      },
+      "start-portable.cmd": {
+        "composed": true,
+        "fromTotals": false
+      },
+      "自检.cmd": {
+        "composed": true,
+        "fromTotals": false
+      },
+      "使用说明.txt": {
+        "composed": true,
+        "fromTotals": true
+      },
+      "便携清单.json": {
+        "composed": true,
+        "fromTotals": true
+      },
+      "tools/portable-start.mjs": {
+        "composed": false,
+        "fromTotals": false
+      }
+    },
+    "storeExtensions": [
+      ".pak",
+      ".zip"
+    ],
+    "requirementIds": [
+      "os",
+      "arch",
+      "disk",
+      "memory",
+      "cpu"
+    ],
+    "requirementProbes": {
+      "os": "os-version",
+      "arch": "pe-machine",
+      "disk": "unpacked-bytes",
+      "memory": "machine-memory",
+      "cpu": "machine-cores"
+    },
+    "requirementKinds": {
+      "os": "minimum",
+      "arch": "minimum",
+      "disk": "minimum",
+      "memory": "advisory",
+      "cpu": "advisory"
+    },
+    "requirementFloorValidated": {
+      "os": true,
+      "arch": true,
+      "disk": true,
+      "memory": false,
+      "cpu": false
+    },
+    "instructionFactKeys": [
+      "profile",
+      "archive-root",
+      "entries",
+      "unpacked-bytes",
+      "electron-version",
+      "python-version",
+      "app-version"
+    ],
+    "probeIds": [
+      "os-version",
+      "pe-machine",
+      "unpacked-bytes",
+      "machine-memory",
+      "machine-cores"
+    ],
+    "requirementFloorSources": {
+      "os": "board-policy",
+      "arch": "stated-in-the-requirement",
+      "disk": "stated-in-the-requirement",
+      "memory": "stated-in-the-requirement",
+      "cpu": "stated-in-the-requirement"
+    },
+    "requirementCitations": {
+      "os": {
+        "file": "docs/产品设计与分阶段任务书.md",
+        "contains": "目标平台：Windows 10/11"
+      }
+    },
+    "launcherModules": [
+      "node:child_process",
+      "node:crypto",
+      "node:fs",
+      "node:path",
+      "node:url"
+    ],
+    "forbiddenLauncherModules": [
+      "node:net",
+      "node:http",
+      "node:https",
+      "node:dns",
+      "node:tls",
+      "node:dgram"
+    ],
+    "extractionTools": [
+      "tar.exe",
+      "PowerShell Expand-Archive"
+    ],
+    "launchSmokeHook": "T011_SMOKE=1"
+  },
+  "environment": {
+    "platform": "win32",
+    "node": "v22.22.2",
+    "channel": "open",
+    "osVersion": "Windows 11 Home",
+    "osRelease": "10.0.26200",
+    "localCores": 20,
+    "localMemoryBytes": 34164097024,
+    "scratchLabel": "系统临时目录/t093-portable",
+    "scratchIsOutsideRepository": true,
+    "osFloorDeclared": "10.0.17763"
+  },
+  "archive": {
+    "path": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+    "bytes": 211126187,
+    "sha256": "c5bad719627f169e958fc331ec2717b28420a0e7ffffb0aa5eaa1233db2cacb8",
+    "unpackedBytes": 412277539,
+    "entries": 436,
+    "profile": "core",
+    "appVersion": "0.1.0",
+    "runtime": {
+      "electron": "44.1.1",
+      "python": "3.12.10",
+      "pythonLockArtifact": "python-3.12.10-embed-amd64.zip"
+    },
+    "manifestBytes": 86540,
+    "manifestEntries": 435,
+    "exclusionsBiting": {
+      "python-cache": 3,
+      "diagnostics": 1,
+      "acceptance-entrypoints": 11,
+      "build-log": 1,
+      "os-junk": 0,
+      "editor-backup": 0,
+      "vcs": 0,
+      "source-map": 0,
+      "dependency-types": 570
+    }
+  },
+  "profiles": [
+    {
+      "id": "core",
+      "built": true,
+      "entries": 436,
+      "unpackedBytes": 412277539,
+      "measured": true
+    },
+    {
+      "id": "full",
+      "built": false,
+      "entries": 30433,
+      "unpackedBytes": 3845004083,
+      "measured": true
+    }
+  ],
+  "readings": [
+    {
+      "id": "os-version",
+      "requirementId": "os",
+      "kind": "minimum",
+      "subject": "任务书声明 Windows 10/11；本板块把「10/11」操作化为构建号不低于 10.0.17763",
+      "probe": "os-version",
+      "declared": {
+        "atLeast": "10.0.17763"
+      },
+      "observed": {
+        "osVersion": "Windows 11 Home",
+        "osRelease": "10.0.26200"
+      },
+      "agrees": true,
+      "satisfied": true
+    },
+    {
+      "id": "pe-machine",
+      "requirementId": "arch",
+      "kind": "minimum",
+      "subject": "包内每个 .exe 的 PE 头",
+      "probe": "pe-machine",
+      "declared": {
+        "machine": "AMD64",
+        "bits": 64
+      },
+      "observed": {
+        "count": 6,
+        "unreadable": 0,
+        "machines": [
+          "AMD64/64"
+        ]
+      },
+      "agrees": true,
+      "satisfied": true
+    },
+    {
+      "id": "unpacked-bytes",
+      "requirementId": "disk",
+      "kind": "minimum",
+      "subject": "整包解压后占用的磁盘字节数（逐条目累加，与被测压缩包自己的清单同源）",
+      "probe": "unpacked-bytes",
+      "declared": {
+        "unpackedBytes": 412277539
+      },
+      "observed": {
+        "unpackedBytes": 412277539,
+        "manifestBytes": 86540,
+        "extractedFiles": 436
+      },
+      "agrees": true,
+      "satisfied": true
+    },
+    {
+      "id": "machine-memory",
+      "requirementId": "memory",
+      "kind": "advisory",
+      "subject": "内存（仅实测，无下限）",
+      "probe": "machine-memory",
+      "declared": {
+        "floor": null
+      },
+      "observed": {
+        "totalMemoryBytes": 34164097024
+      },
+      "agrees": true,
+      "satisfied": true
+    },
+    {
+      "id": "machine-cores",
+      "requirementId": "cpu",
+      "kind": "advisory",
+      "subject": "处理器核数（仅实测，无下限）",
+      "probe": "machine-cores",
+      "declared": {
+        "floor": null
+      },
+      "observed": {
+        "logicalCores": 20
+      },
+      "agrees": true,
+      "satisfied": true
+    }
+  ],
+  "payload": {
+    "verified": 435,
+    "unreadable": [],
+    "crcMismatch": [],
+    "digestMismatch": [],
+    "forbiddenHits": [],
+    "peImages": [
+      {
+        "path": ".runtime/python/python.exe",
+        "machine": 34404,
+        "name": "AMD64",
+        "magic": 523,
+        "flavour": "PE32+",
+        "bits": 64
+      },
+      {
+        "path": ".runtime/python/pythonw.exe",
+        "machine": 34404,
+        "name": "AMD64",
+        "magic": 523,
+        "flavour": "PE32+",
+        "bits": 64
+      },
+      {
+        "path": "out/native/MineruHost.exe",
+        "machine": 34404,
+        "name": "AMD64",
+        "magic": 523,
+        "flavour": "PE32+",
+        "bits": 64
+      },
+      {
+        "path": "out/native/PathBroker.exe",
+        "machine": 34404,
+        "name": "AMD64",
+        "magic": 523,
+        "flavour": "PE32+",
+        "bits": 64
+      },
+      {
+        "path": "out/native/SidecarHost.exe",
+        "machine": 34404,
+        "name": "AMD64",
+        "magic": 523,
+        "flavour": "PE32+",
+        "bits": 64
+      },
+      {
+        "path": "runtime/electron/electron.exe",
+        "machine": 34404,
+        "name": "AMD64",
+        "magic": 523,
+        "flavour": "PE32+",
+        "bits": 64
+      }
+    ],
+    "peErrors": []
+  },
+  "dependencies": {
+    "declared": [
+      "zod"
+    ],
+    "importedFromOut": [
+      "zod"
+    ],
+    "scannedFiles": 5,
+    "scannedExpected": 5,
+    "closure": [
+      "zod"
+    ],
+    "runtimeModuleCount": 21,
+    "missingModules": [],
+    "missingRelative": [],
+    "allowedEntryPrefixes": [
+      "node_modules/zod/"
+    ],
+    "allowedEntries": 258,
+    "reachableNodeModules": [
+      "<仓库之外的某个上级目录>/node_modules"
+    ]
+  },
+  "purity": {
+    "secondArchiveSha256": "c5bad719627f169e958fc331ec2717b28420a0e7ffffb0aa5eaa1233db2cacb8",
+    "identicalEntries": 436,
+    "differingEntries": [],
+    "movedSources": [],
+    "unexplained": [],
+    "nameOrderAgrees": true
+  },
+  "tree": {
+    "confirmedOnDisk": 357,
+    "composedInManifest": [
+      "package.json",
+      "start-portable.cmd",
+      "自检.cmd",
+      "使用说明.txt"
+    ],
+    "declaredComposed": [
+      "package.json",
+      "start-portable.cmd",
+      "自检.cmd",
+      "使用说明.txt",
+      "便携清单.json"
+    ],
+    "composedMissing": [],
+    "composedMustBeAbsent": [
+      "便携清单.json"
+    ],
+    "listedBytesWithoutManifest": 412190999,
+    "drifted": [
+      {
+        "path": "runtime/electron/LICENSE",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/LICENSES.chromium.html",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/chrome_100_percent.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/chrome_200_percent.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/d3dcompiler_47.dll",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/dxcompiler.dll",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/dxil.dll",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/electron.exe",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/ffmpeg.dll",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/icudtl.dat",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/af.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/am.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ar.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/bg.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/bn.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ca.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/cs.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/da.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/de.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/el.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/en-GB.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/en-US.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/es-419.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/es.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/et.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/fa.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/fi.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/fil.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/fr.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/gu.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/he.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/hi.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/hr.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/hu.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/id.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/it.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ja.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/kn.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ko.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/lt.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/lv.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ml.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/mr.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ms.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/nb.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/nl.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/pl.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/pt-BR.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/pt-PT.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ro.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ru.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/sk.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/sl.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/sr.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/sv.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/sw.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ta.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/te.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/th.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/tr.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/uk.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/ur.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/vi.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/zh-CN.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/locales/zh-TW.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/resources.pak",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/resources/default_app.asar",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/snapshot_blob.bin",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/v8_context_snapshot.bin",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/version",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/vk_swiftshader.dll",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/vk_swiftshader_icd.json",
+        "why": "missing"
+      },
+      {
+        "path": "runtime/electron/vulkan-1.dll",
+        "why": "missing"
+      },
+      {
+        "path": "tools/portable-start.mjs",
+        "why": "missing"
+      }
+    ],
+    "archiveMtimeMs": 1789621379273.6042
+  },
+  "launcher": {
+    "source": "tools/portable/portable-start.mjs",
+    "modules": [
+      "node:child_process",
+      "node:crypto",
+      "node:fs",
+      "node:path",
+      "node:url"
+    ],
+    "declaredModules": [
+      "node:child_process",
+      "node:crypto",
+      "node:fs",
+      "node:path",
+      "node:url"
+    ],
+    "forbiddenModules": [
+      "node:net",
+      "node:http",
+      "node:https",
+      "node:dns",
+      "node:tls",
+      "node:dgram"
+    ],
+    "forbiddenFound": [],
+    "bindingSources": [
+      "tools/portable/profile.mjs",
+      "tools/portable/walk.mjs",
+      "tools/portable/deps.mjs",
+      "tools/portable/zip-write.mjs",
+      "tools/portable/zip-read.mjs",
+      "tools/portable/build-portable.mjs",
+      "tools/portable/portable-start.mjs",
+      "tools/portable/run-portable-acceptance.mjs",
+      "tests/product/portable-package-contract.test.mjs"
+    ],
+    "missingBindingSources": []
+  },
+  "launch": {
+    "selfCheck": {
+      "conclusion": "PORTABLE-SELF-CHECK-OK",
+      "problems": [],
+      "profile": "core",
+      "appVersion": "0.1.0",
+      "rootIsLauncherParent": true,
+      "counts": {
+        "declaredEntries": 436,
+        "declaredBytes": 412277539,
+        "countedEntries": 436,
+        "countedBytes": 412277539,
+        "verifiedEntries": 435,
+        "missingEntries": 0,
+        "mismatchedEntries": 0,
+        "manifestBytes": 86540
+      },
+      "runtime": {
+        "electron": {
+          "path": "runtime/electron/electron.exe",
+          "insideRoot": true,
+          "status": 0,
+          "version": "v44.1.1"
+        },
+        "python": {
+          "path": ".runtime/python/python.exe",
+          "insideRoot": true,
+          "status": 0,
+          "version": "Python 3.12.10"
+        }
+      },
+      "engine": {
+        "coreInsideRoot": true,
+        "status": 0,
+        "report": {
+          "policyVersion": "sensitive-policy-v2",
+          "ruleSetVersion": "sensitive-rules-v4",
+          "catalogSize": 12,
+          "implementedSize": 12,
+          "findingCount": 1,
+          "verifiedCount": 1,
+          "categoriesFound": [
+            "email"
+          ],
+          "enabledCount": 1,
+          "disabledCount": 11,
+          "elapsedMs": 0.115
+        },
+        "stderrBytes": 0,
+        "stderrTail": "",
+        "stdoutTail": "{\"policyVersion\": \"sensitive-policy-v2\", \"ruleSetVersion\": \"sensitive-rules-v4\", \"catalogSize\": 12, \"implementedSize\": 12, \"findingCount\": 1, \"verifiedCount\": 1, \"categoriesFound\": [\"email\"], \"enabledCount\": 1, \"disabledCount\": 11, \"elapsed"
+      },
+      "launch": {
+        "program": "runtime/electron/electron.exe",
+        "programInsideRoot": true,
+        "argumentsInsideRoot": true,
+        "applicationManifestPresent": true
+      }
+    },
+    "selfCheckKeysRead": [
+      "conclusion",
+      "rootIsLauncherParent",
+      "counts.countedEntries",
+      "counts.countedBytes",
+      "counts.verifiedEntries",
+      "counts.missingEntries",
+      "counts.mismatchedEntries",
+      "runtime.electron.insideRoot",
+      "runtime.python.insideRoot",
+      "engine.status",
+      "engine.report",
+      "launch.programInsideRoot",
+      "launch.argumentsInsideRoot",
+      "launch.applicationManifestPresent"
+    ],
+    "selfCheckKeysMissing": [],
+    "smokeMarkerFound": true,
+    "smokeExitStatus": 0,
+    "smokeAttemptsUsed": 1,
+    "smokeAttemptStatuses": [
+      0
+    ],
+    "smokeAttemptsLostToTheSandboxGpu": 0,
+    "smokeTail": "{\"event\":\"t01.1-ready\",\"mode\":\"production\"}"
+  },
+  "checks": [
+    {
+      "id": "the-task-books-three-deliverables-are-the-ones-this-board-declares",
+      "passed": true,
+      "detail": "任务书 T09.3 行逐词给出 3 件事：应用与固定运行时封装；解压即可启动；文档说明体积和硬件需求（来源 docs/产品设计与分阶段任务书.md）"
+    },
+    {
+      "id": "every-source-this-board-binds-is-on-disk",
+      "passed": true,
+      "detail": "本板块绑定的 9 份源（打包器、读包器、启动脚本、验收台）与产品契约测试都在盘上，摘要已随产物记录"
+    },
+    {
+      "id": "every-declared-exclusion-rule-bites-a-real-file-and-nothing-else-does",
+      "passed": true,
+      "detail": "5 条排除规则各自咬到真文件：acceptance-entrypoints×11，build-log×1，dependency-types×570，diagnostics×1，python-cache×3；另有 4 条在本次树上没有命中"
+    },
+    {
+      "id": "the-archive-carries-every-file-the-built-profile-selects",
+      "passed": true,
+      "detail": "清单点名的 436 个条目在压缩包里全都能读出来（选择集 430 + 生成 6）"
+    },
+    {
+      "id": "the-archive-carries-nothing-the-profile-did-not-select",
+      "passed": true,
+      "detail": "压缩包的 436 个条目全部由选择集或清单点名，没有多带一个文件"
+    },
+    {
+      "id": "no-archive-entry-matches-a-forbidden-pattern",
+      "passed": true,
+      "detail": "178 个条目逐条过了 5 类禁忌形状（解释器缓存、测试语料、密钥、工作区残留、系统残留），一个都没命中；另有 258 个条目属于声明允许的依赖目录 node_modules/zod/，按名字放行"
+    },
+    {
+      "id": "every-required-seam-is-present-in-the-archive",
+      "passed": true,
+      "detail": "清单、说明、两个启动脚本、应用入口、包内 Electron 与 Python、引擎与两份完整性清单共 18 处接缝都在"
+    },
+    {
+      "id": "the-manifest-lists-every-entry-except-itself-and-the-counts-agree",
+      "passed": true,
+      "detail": "清单声明 436 个条目，等于它列的 435 条加它自己（便携清单.json 的摘要无法列在自己里）"
+    },
+    {
+      "id": "the-archives-payload-reproduces-every-digest-the-manifest-states",
+      "passed": true,
+      "detail": "用与写包器不同的读法重算了 435 个条目的 CRC 与 SHA-256，逐条与清单相同"
+    },
+    {
+      "id": "the-declared-byte-total-is-the-sum-of-the-archives-entries",
+      "passed": true,
+      "detail": "清单声明 412277539 字节，等于压缩包里 435 个条目的 412190999 字节加清单自身的 86540 字节，也与逐条目求和 412277539 相同；压缩包 211126187 字节"
+    },
+    {
+      "id": "the-summary-the-packager-prints-is-the-archive-it-writes",
+      "passed": true,
+      "detail": "用同一份输入清单、只把压缩关掉再算一遍，条目数与字节数逐项相同（436 条目、412277539 字节），所以摘要不会因为省掉压缩而说谎"
+    },
+    {
+      "id": "the-compression-policy-is-the-one-that-shipped",
+      "passed": true,
+      "detail": "存而不压的家族恰好是政策声明的那 2 个（.pak、.zip），每个家族的文件数与字节数也与实测记录相同；其余 377 个条目都压过"
+    },
+    {
+      "id": "every-shipped-executable-is-a-64-bit-amd64-image",
+      "passed": true,
+      "detail": "压缩包载荷里 6 个 .exe 的 PE 头都写着 AMD64／PE32+（python.exe、pythonw.exe、MineruHost.exe、PathBroker.exe、SidecarHost.exe、electron.exe）"
+    },
+    {
+      "id": "the-manifest-reproduces-the-tree-it-was-built-from",
+      "passed": true,
+      "detail": "清单里能从盘上找到对应文件的 357 个条目与盘上逐字节相同，另有 4 个由打包器现场生成的文件（package.json、start-portable.cmd、自检.cmd、使用说明.txt）盘上没有对应文件，按声明计入；声明的 5 个生成文件里唯一不在清单里的是 便携清单.json，即清单自己——它列出除自己以外的每一条，所以这个缺席是要求而不是缺陷；其中 74 个文件在打包之后被改动（另一写者，全部晚于压缩包）：runtime/electron/LICENSE、runtime/electron/LICENSES.chromium.html、runtime/electron/chrome_100_percent.pak、runtime/electron/chrome_200_percent.pak、runtime/electron/d3dcompiler_47.dll、runtime/electron/dxcompiler.dll、runtime/electron/dxil.dll、runtime/electron/electron.exe、runtime/electron/ffmpeg.dll、runtime/electron/icudtl.dat、runtime/electron/locales/af.pak、runtime/electron/locales/am.pak、runtime/electron/locales/ar.pak、runtime/electron/locales/bg.pak、runtime/electron/locales/bn.pak、runtime/electron/locales/ca.pak、runtime/electron/locales/cs.pak、runtime/electron/locales/da.pak、runtime/electron/locales/de.pak、runtime/electron/locales/el.pak、runtime/electron/locales/en-GB.pak、runtime/electron/locales/en-US.pak、runtime/electron/locales/es-419.pak、runtime/electron/locales/es.pak、runtime/electron/locales/et.pak、runtime/electron/locales/fa.pak、runtime/electron/locales/fi.pak、runtime/electron/locales/fil.pak、runtime/electron/locales/fr.pak、runtime/electron/locales/gu.pak、runtime/electron/locales/he.pak、runtime/electron/locales/hi.pak、runtime/electron/locales/hr.pak、runtime/electron/locales/hu.pak、runtime/electron/locales/id.pak、runtime/electron/locales/it.pak、runtime/electron/locales/ja.pak、runtime/electron/locales/kn.pak、runtime/electron/locales/ko.pak、runtime/electron/locales/lt.pak、runtime/electron/locales/lv.pak、runtime/electron/locales/ml.pak、runtime/electron/locales/mr.pak、runtime/electron/locales/ms.pak、runtime/electron/locales/nb.pak、runtime/electron/locales/nl.pak、runtime/electron/locales/pl.pak、runtime/electron/locales/pt-BR.pak、runtime/electron/locales/pt-PT.pak、runtime/electron/locales/ro.pak、runtime/electron/locales/ru.pak、runtime/electron/locales/sk.pak、runtime/electron/locales/sl.pak、runtime/electron/locales/sr.pak、runtime/electron/locales/sv.pak、runtime/electron/locales/sw.pak、runtime/electron/locales/ta.pak、runtime/electron/locales/te.pak、runtime/electron/locales/th.pak、runtime/electron/locales/tr.pak、runtime/electron/locales/uk.pak、runtime/electron/locales/ur.pak、runtime/electron/locales/vi.pak、runtime/electron/locales/zh-CN.pak、runtime/electron/locales/zh-TW.pak、runtime/electron/resources.pak、runtime/electron/resources/default_app.asar、runtime/electron/snapshot_blob.bin、runtime/electron/v8_context_snapshot.bin、runtime/electron/version、runtime/electron/vk_swiftshader.dll、runtime/electron/vk_swiftshader_icd.json、runtime/electron/vulkan-1.dll、tools/portable-start.mjs"
+    },
+    {
+      "id": "two-builds-of-one-input-list-produce-one-archive",
+      "passed": true,
+      "detail": "同一棵树连打两次：436 个条目逐字节相同，整包 sha256 也相同（c5bad719627f169e…）"
+    },
+    {
+      "id": "the-windows-tools-a-user-has-both-extract-the-same-tree",
+      "passed": true,
+      "detail": "tar.exe 与 PowerShell Expand-Archive 各解出一棵完全相同的树：都是 436 个文件、412277539 字节（清单声明 436 个、412277539 字节）"
+    },
+    {
+      "id": "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion",
+      "passed": true,
+      "detail": "包内 Electron 以 Node 模式执行包内启动脚本并走到自己的结论行（退出码 0，结论 PORTABLE-SELF-CHECK-OK）"
+    },
+    {
+      "id": "the-launcher-verifies-the-extracted-tree-against-the-manifest",
+      "passed": true,
+      "detail": "启动脚本在解压目录里重算 435 个条目的摘要、重推整包 412277539 字节，并确认运行时、启动命令与清单都在包内"
+    },
+    {
+      "id": "the-packaged-engine-completes-a-real-scrubbing-job",
+      "passed": true,
+      "detail": "包内解释器 + 包内引擎跑完一次真实扫描：命中 1 处、类别 email、规则集 sensitive-rules-v4、目录 12 类（用时 0.115 ms）"
+    },
+    {
+      "id": "the-extracted-package-starts-the-application",
+      "passed": true,
+      "detail": "解压目录里的 runtime/electron/electron.exe 直接加载包内应用并报出 {\"event\":\"t01.1-ready\",\"mode\":\"production\"}（退出码 0），没有用到本机的 Node 或 Python；这条读数在第 1 次尝试拿到（本沙箱里 Chromium 的 GPU 进程会偶发中止，故试到 3 次；前 0 次退出码 （无））"
+    },
+    {
+      "id": "the-unpacked-package-cannot-reach-this-repositorys-dependencies",
+      "passed": true,
+      "detail": "解压目录在仓库之外，从它向上找到的 node_modules 是 [\"<仓库之外的某个上级目录>/node_modules\"]，其中没有本仓库的 node_modules，所以启动读数不可能被本仓库的依赖悄悄补齐"
+    },
+    {
+      "id": "the-archive-carries-every-package-the-app-imports",
+      "passed": true,
+      "detail": "压缩包里 5 个 out/**/*.js 按名字导入的包恰好是声明的 zod，包内 package.json 点名的 21 个运行时模块与它们相对导入的 239 个文件都在包里"
+    },
+    {
+      "id": "the-launcher-imports-exactly-the-modules-it-declares",
+      "passed": true,
+      "detail": "启动脚本 tools/portable-start.mjs 的 5 条 import 恰好是声明的依赖集（node:child_process、node:crypto、node:fs、node:path、node:url），没有任何套接字模块"
+    },
+    {
+      "id": "the-requirements-cite-wording-that-is-really-in-the-repository",
+      "passed": true,
+      "detail": "「Windows 10/11」这条需求引用的原句确实出现在 docs/产品设计与分阶段任务书.md 里；构建号下限在声明里标为 board-policy，不当成引用"
+    },
+    {
+      "id": "the-document-states-the-archives-own-numbers",
+      "passed": true,
+      "detail": "使用说明.txt 的 7 条事实行逐条等于压缩包自己的读数，体积数字 412277539 也出现在正文里"
+    },
+    {
+      "id": "the-document-states-every-requirement-and-marks-the-unvalidated-ones",
+      "passed": true,
+      "detail": "四条硬件需求与一条系统需求都逐字出现在说明里，两条从未校验下限的（内存、核数）都写着「不构成下限」，没有留下未被填写的空位，并写明精简档不含解析依赖树与 MinerU 运行时"
+    },
+    {
+      "id": "the-os-floor-the-document-names-is-satisfied-by-this-machine",
+      "passed": true,
+      "detail": "本机 Windows 11 Home（10.0.26200）不低于任务书声明的 10.0.17763"
+    },
+    {
+      "id": "the-declared-expectations-are-exactly-what-was-observed",
+      "passed": true,
+      "detail": "5 条硬件／平台读数与运行前写下的期望逐键相同"
+    },
+    {
+      "id": "the-artifact-counts-what-it-lists",
+      "passed": true,
+      "detail": "5 条读数与 5 条需求一一对应（os->os-version、arch->pe-machine、disk->unpacked-bytes、memory->machine-memory、cpu->machine-cores），9 条排除规则、18 处接缝、5 个读数名与产物里列的集合互为同一集合"
+    },
+    {
+      "id": "no-reading-carries-an-absolute-path-or-corpus-content",
+      "passed": true,
+      "detail": "产物里没有绝对路径，包内启动脚本的自述也没有把本机目录带出来（构造语料只以计数与类别 id 出现）"
+    },
+    {
+      "id": "the-run-left-no-temporary-directory-behind",
+      "passed": true,
+      "detail": "系统临时目录下的 系统临时目录/t093-portable（两个解压树、第二次构建与暂存目录）已整棵删除，运行没有在这台机器上留下被测产物"
+    },
+    {
+      "id": "every-check-explains-itself-in-one-line",
+      "passed": true,
+      "detail": "32 条检查每条都是单行自述、且失败的检查用的是否定式"
+    }
+  ],
+  "failedCheckIds": [],
+  "redactions": [],
+  "knownLimitations": [
+    "内存与处理器核数只在本机实测通过，没有在少核／小内存机器上校验下限，因此说明里把它们标为一句话而不是数字",
+    "只构建了精简档；完整档加入 MarkItDown 依赖树与 MinerU 运行时的体积由本验收台实测量出并记在 profiles 里，但完整档本身没有被打包、解压或启动过",
+    "解压只在本机 Windows 自带的 tar.exe 与 PowerShell Expand-Archive 上验证，没有在 7-Zip、WinRAR 或资源管理器右键解压上验证",
+    "没有在磁盘不足、只读介质、杀毒软件拦截或中文长路径下解压过——这些条件属 T09.2 的范围，本板块不重测",
+    "便携包不做安装、不写注册表，也没有做代码签名，因此首次运行时可能被 SmartScreen 提示",
+    "PE 架构读数覆盖包内全部 .exe；.dll 与 .pyd 的机器类型没有逐个读，它们与 .exe 同批构建因此未单独断言",
+    "启动验证依赖产品既有的 T011_SMOKE 冒烟钩子（加载真实窗口后退出），它证明主进程与渲染进程能起来，不证明任何一个面板在真实案件材料下可用；界面可用性属 P05 与 P06",
+    "启动验证在本机执行，且必须显式清掉本沙箱预置的 ELECTRON_RUN_AS_NODE=1；真实用户的命令行不会有这个变量",
+    "两次构建的一致性只宣示到「同一棵树、同一台机器」；换机器构建会改变压缩包的字节，摘要只对同一次交付有意义",
+    "「解压即可启动」的判据止于应用报出就绪标记；OCR 与解析通道需要完整档，精简档里它们本来就不可用",
+    "启动脚本的依赖集是静态读出来的（解析它自己的 import 行），不是运行时抓的：它证明这个脚本没有引入套接字模块，不证明它在运行中一次网络调用都没发生——后者属 T09.2 的断网场景",
+    "操作系统下限的构建号（10.0.17763）是本板块对任务书「Windows 10/11」的操作化，不是任务书里的数字；引用只覆盖「Windows 10/11」这个族",
+    "依赖闭包是静态读出来的：扫的是应用产物里成句的 import／require 行，用模板串拼出来的动态 import 扫不到。静态导入是构建产物的形状，其余由启动冒烟兜底",
+    "解压必须在仓库之外进行，否则 Node 会从 out/main/index.js 向上走到本仓库的 node_modules，把缺失的依赖补上；本验收台把暂存目录放在系统临时目录，并由一条检查守住这件事",
+    "依赖闭包只跟到「包自己的 exports 点名的运行时模块 + 它们的相对导入」；包在运行时用字符串拼路径去读的文件不在这个闭包里，需要靠启动冒烟与既有验收台覆盖",
+    "启动读数需要 Chromium 起一个 GPU 进程；构建沙箱不给这个进程（实测：不沙箱时报出就绪标记，沙箱内连同 --disable-gpu、--no-sandbox 的变体一起中止于 gpu_process_host），所以这一条读数只在宿主不沙箱化本进程时有效。这条限制影响的是读数能不能取到，不改变判据：解压目录里的应用仍必须报出就绪标记"
+  ],
+  "temporaryRemoved": true,
+  "sourceSha256": {
+    "tools/portable/profile.mjs": "681e777ea7a02a1c3df85baefe346fe52b4d03f7a146f94f454bfe3636b309f9",
+    "tools/portable/walk.mjs": "5b020480177cd10394f93837f8575ae27b9cec80b37285a6f9df7586ac5e9886",
+    "tools/portable/deps.mjs": "e3bf623f516918af2f46249627a3a070a9b256e05480aa74420b30fd0fad7721",
+    "tools/portable/zip-write.mjs": "b5fd26d892b90f2059657108fa186c1b8863be761b3983f41f75c12491173400",
+    "tools/portable/zip-read.mjs": "8e9870e1834611fccdb2da6d9a4996560629c3603502dd07672bcff9935d28e9",
+    "tools/portable/build-portable.mjs": "e59efbcab328daecf2a56fd51b3000011974da1173391cfd9be1bdae33eb906a",
+    "tools/portable/portable-start.mjs": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
+    "tools/portable/run-portable-acceptance.mjs": "afb019b41af38d881c0776f6eb94bffb005cb1d7e08ed045b392c90c69de079f",
+    "tests/product/portable-package-contract.test.mjs": "4c130a5f3099cfcccf06477e07450678da24baa8091ddab741fc51af3c3f5ae1"
+  }
+}

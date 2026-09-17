@@ -125,6 +125,7 @@ export const MEMBERSHIP = {
     'tests/product/ocr-quality-acceptance-contract.test.mjs',
     'tests/product/office-acceptance-contract.test.mjs',
     'tests/product/path-grants-acceptance-contract.test.mjs',
+    'tests/product/portable-package-contract.test.mjs',
     'tests/product/preview-acceptance-contract.test.mjs',
     'tests/product/preview-contract.test.mjs',
     'tests/product/python-runtime-contract.test.mjs',

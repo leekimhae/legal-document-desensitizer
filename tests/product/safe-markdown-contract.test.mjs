@@ -221,3 +221,30 @@ test('the engine refuses the one thing it must and never reaches a guard', () =>
       `${check.id} must explain itself in one line`);
   }
 });
+
+
+test('BUG-11 CSS removals preserve reviewed text and round-trip through the desktop schema', () => {
+  const source = '𠮷<span style="background:url(file:///private.png)" '
+    + 'style="cursor:url(&#104;ttps://outside.example/pixel)" title="已复核">正文</span>';
+  const { documentId, path } = fixture.cases[0].documents[0];
+  const document = { documentId, path, markdown: source };
+  const request = { releaseId, documents: [document] };
+  const result = spawnSync(python, ['-B', '-c',
+    'import json,sys,os; sys.path.insert(0,os.getcwd()); '
+    + 'from desensitizer_core.publish import safe_markdown as sm; '
+    + 'r=json.load(sys.stdin); print(json.dumps(sm.sanitize(r["documents"],r["releaseId"])))'],
+  { cwd: join(root, 'python-core'), encoding: 'utf8', input: JSON.stringify(request),
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  assert.equal(result.status, 0, result.stderr);
+  const report = safeMarkdownReportSchema.parse(JSON.parse(result.stdout));
+  let safe = source;
+  for (const round of report.documents[0].roundDetails) {
+    const removals = report.documents[0].findings.filter((item) => item.round === round.round)
+      .flatMap((item) => item.removals);
+    safe = applyRemovals(safe, removals);
+    assert.equal(sha256(safe), round.outputDigest);
+  }
+  assert.equal(safe, '𠮷<span   title="已复核">正文</span>');
+  assert.equal(report.stats.refusedReferenceCount, 2);
+  assert.doesNotMatch(JSON.stringify(report), /private|outside/);
+});

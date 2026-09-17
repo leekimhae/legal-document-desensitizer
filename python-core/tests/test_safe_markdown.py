@@ -731,5 +731,69 @@ class AllowedLinkLabels(unittest.TestCase):
             self.assertEqual(safe_of(source)[0], 'prefix[visible')
 
 
+class CssResources(unittest.TestCase):
+    def test_resource_styles_are_removed_without_losing_reviewed_words(self):
+        styles = [
+            'background:url(https://outside.example/pixel)',
+            'background-image:URL(//outside.example/pixel)',
+            "cursor:url('file:///C:/private.png'),auto",
+            'list-style:url(%68%74%74%70%73://outside.example/pixel)',
+            'background:url(&#104;ttps://outside.example/pixel)',
+            r'background:u\72l(\68 ttps://outside.example/pixel)',
+            r'background:\75\72\6c(file:///C:/private.png)',
+            'background:image-set("https://outside.example/pixel" 1x)',
+            'background:-webkit-image-set("file:///C:/private.png" 1x)',
+            'background: url(data:image/png;base64,SECRET)',
+            'background:url(../assets/local.png)',
+            'background:u/**/rl(https://outside.example/pixel)',
+            'background:url("https://outside.example/pixel)',
+            'background:url(&quot;https://outside.example/pixel&quot;)',
+            'background:var(--resource)',
+        ]
+        for style in styles:
+            with self.subTest(style=style):
+                quote = "'" if '"' in style else '"'
+                source = '𠮷前<span style=' + quote + style + quote + '>已复核文字</span>后'
+                safe, report = safe_of(source)
+                self.assertEqual(safe, '𠮷前<span >已复核文字</span>后')
+                self.assertGreater(report['stats']['refusedReferenceCount'], 0)
+                self.assertNotIn('outside.example', json.dumps(report))
+                self.assertEqual(safe_of(safe)[0], safe)
+
+    def test_style_spans_include_duplicates_and_do_not_consume_other_attributes(self):
+        for attrs in ['style="background:url(file:///a)" style="color:red"',
+                      'style="color:red" STYLE="background:url(file:///a)"',
+                      'style=background:url(file:///a)',
+                      'style="background:url(file:///a)" style="cursor:url(file:///b)"']:
+            source = '<span title="已核实" ' + attrs + '>文字</span>'
+            safe, _ = safe_of(source)
+            self.assertIn('title="已核实"', safe)
+            self.assertIn('>文字</span>', safe)
+            self.assertNotIn('file:', safe)
+
+    def test_simple_styles_and_local_markdown_references_stay_unchanged(self):
+        for source in ['<span style="color:red; font-size:12px; margin:0 2px">字</span>',
+                       '<span style="background-color:#fff; opacity:1">字</span>',
+                       '<span title="style=background:url(file:///example)">字</span>',
+                       '[文字](next.md)', '![图](../assets/a.png)']:
+            self.assertEqual(safe_of(source)[0], source)
+
+    def test_hidden_body_is_never_exposed_by_removing_its_style(self):
+        for style in ['display:none;background:url(file:///private)',
+                      r'display:\6e one;background:url(file:///private)',
+                      'display:&#110;one;background:url(file:///private)',
+                      'display:/**/none;background:url(file:///private)']:
+            safe, _ = safe_of('前<span style="' + style + '">secret</span>后')
+            self.assertEqual(safe, '前后')
+
+    def test_nested_payloads_and_local_link_labels_are_still_scanned(self):
+        for source in ['<span style="background:url(file:///a)">ok<script>secret</script></span>',
+                       '[<span style="background:url(file:///a)">ok</span>](next.md)']:
+            safe, _ = safe_of(source)
+            self.assertIn('ok', safe)
+            self.assertNotIn('file:', safe)
+            self.assertNotIn('secret', safe)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

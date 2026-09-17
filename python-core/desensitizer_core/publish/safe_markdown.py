@@ -390,6 +390,48 @@ def _attributes(text):
     return found
 
 
+def _style_attributes(text):
+    # Keep every occurrence: HTML uses the first duplicate, whereas the generic
+    # attribute dictionary keeps the last. Coordinates stay in the raw HTML.
+    for match in ATTRIBUTE_RE.finditer(text):
+        if match.group(1).lower() == 'style':
+            yield match, next((value for value in match.groups()[1:] if value is not None), '')
+
+
+def _simple_style(value):
+    """A small resource-free CSS subset, not an attempted general CSS parser.
+
+    Functions, strings, comments, escapes and at-rules are deliberately absent.
+    Even local CSS resources must use an explicit Markdown/HTML reference instead
+    so they go through the ordinary release-path classifier.
+    """
+    for declaration in value.split(';'):
+        if not declaration.strip():
+            continue
+        name, colon, body = declaration.partition(':')
+        if not colon or re.fullmatch(r'[-a-zA-Z][a-zA-Z0-9-]*', name.strip()) is None:
+            return False
+        if re.fullmatch(r'[a-zA-Z0-9#.,%+! _\t\n-]+', body.strip()) is None:
+            return False
+    return True
+
+
+def _visible_css(value):
+    """Decode CSS only to avoid exposing an encoded hidden body on removal."""
+    text = html.unescape(value)
+    text = re.sub(r'/\*.*?(?:\*/|$)', '', text, flags=re.DOTALL)
+    text = re.sub(r'\\(?:\r\n|[\r\n\f])', '', text)
+
+    def unescape(match):
+        token = match.group(1)
+        if re.fullmatch(r'[0-9a-fA-F]{1,6}[ \t\r\n\f]?', token):
+            codepoint = int(token.strip(), 16)
+            return chr(codepoint) if 0 < codepoint <= 0x10ffff else '\ufffd'
+        return token
+
+    return re.sub(r'\\([0-9a-fA-F]{1,6}[ \t\r\n\f]?|[^\r\n\f])', unescape, text)
+
+
 def _has_bare_attribute(text, name):
     return re.search(r'(?<![-\w])' + name + r'(?![-\w=])', text, re.IGNORECASE) is not None
 
@@ -406,8 +448,8 @@ def _hides_its_body(name, attributes, attr_text, include_events=True):
         return True
     if include_events and EVENT_ATTRIBUTE.search(attr_text):
         return True
-    style = attributes.get('style', '')
-    return bool(style) and HIDING_STYLE.search(style) is not None
+    return any(HIDING_STYLE.search(_visible_css(value)) is not None
+               for _match, value in _style_attributes(attr_text))
 
 
 def _destinations(attributes):
@@ -658,6 +700,18 @@ def _scan_round(source, document_path, round_number, document_id):
                     cut(index, end, kind, [(index, end)], scheme=scheme, disguises=disguises,
                         element=name, unterminated=unterminated)
                     index = end
+                    continue
+                # Preserve reviewed body text and other attributes. Process the
+                # full opening tag as one span so embedded attribute-like text
+                # cannot be reparsed as another HTML attribute in this round.
+                removals = [(tag.start('attrs') + match.start(),
+                             tag.start('attrs') + match.end())
+                            for match, value in _style_attributes(tag.group('attrs'))
+                            if not _simple_style(value)]
+                if removals:
+                    cut(index, tag.end(), KIND_DANGEROUS_URI, removals, element=name)
+                    tally['refused'] += len(removals)
+                    index = tag.end()
                     continue
             index += 1
             continue

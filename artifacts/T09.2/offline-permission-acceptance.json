@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.2",
   "status": "passed",
-  "generatedAt": "2026-09-17T00:44:49.528Z",
-  "elapsedMs": 4567,
+  "generatedAt": "2026-09-17T00:57:17.133Z",
+  "elapsedMs": 4965,
   "plan": {
     "scenarioCellFromTaskBook": "断网、普通用户权限、中文长路径、磁盘不足和杀毒拦截场景",
     "scenarioNamesFromTaskBook": [
@@ -113,8 +113,8 @@
     "channel": "open",
     "integritySid": "S-1-16-8192",
     "longPathsEnabledInRegistry": 1,
-    "freeBytesOnScratchVolume": 227766542336,
-    "scratchRelative": ".runtime/tmp-t092/run-1789605884962"
+    "freeBytesOnScratchVolume": 229962584064,
+    "scratchRelative": ".runtime/tmp-t092/run-1789606632170"
   },
   "readings": [
     {
@@ -172,7 +172,11 @@
           "value": 1
         },
         {
-          "key": "guardDeniedTheControlAttempt",
+          "key": "controlAttemptWasRefused",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "guardCountedTheControlAttempt",
           "comparator": "isTrue"
         }
       ],
@@ -182,9 +186,10 @@
         "appendedLines": 1,
         "connectionAttemptsAfterControl": 1,
         "connectionAttemptsDuringWork": 0,
+        "controlAttemptWasRefused": true,
         "faultMode": "net",
         "findings": 4,
-        "guardDeniedTheControlAttempt": true,
+        "guardCountedTheControlAttempt": true,
         "guardSeams": [
           "socket.getaddrinfo"
         ],
@@ -222,7 +227,11 @@
           "value": 1
         },
         {
-          "key": "guardDeniedTheControlAttempt",
+          "key": "controlAttemptWasRefused",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "guardCountedTheControlAttempt",
           "comparator": "isTrue"
         }
       ],
@@ -235,8 +244,9 @@
         "atomicCreateAndReplace": true,
         "workspaceUnderWorkDirectory": true,
         "connectionAttemptsDuringWork": 0,
-        "guardDeniedTheControlAttempt": true,
         "connectionAttemptsAfterControl": 1,
+        "controlAttemptWasRefused": true,
+        "guardCountedTheControlAttempt": true,
         "guardLoaded": true,
         "guardSeams": [
           "net.connect"
@@ -571,7 +581,7 @@
         }
       ],
       "observed": {
-        "freeBytes": 227766542336,
+        "freeBytes": 229962584064,
         "blockSize": 4096
       },
       "finished": true,
@@ -816,8 +826,9 @@
           ]
         },
         {
-          "key": "retryLoopRanAtLeastFiveTimes",
-          "comparator": "isTrue"
+          "key": "renameAttempts",
+          "comparator": "atLeast",
+          "value": 6
         },
         {
           "key": "targetBytesUnchangedAfterFailedAttempts",
@@ -836,8 +847,8 @@
       "observed": {
         "threwWhileHeld": true,
         "thrownCode": "EPERM",
-        "elapsedMs": 331,
-        "retryLoopRanAtLeastFiveTimes": true,
+        "elapsedMs": 291,
+        "renameAttempts": 6,
         "temporaryFilesLeftBehind": 0,
         "targetBytesUnchangedAfterFailedAttempts": true,
         "sameWriteSucceededAfterRelease": true
@@ -907,7 +918,7 @@
     {
       "id": "every-declared-key-was-measured",
       "passed": true,
-      "detail": "声明的 68 条期望全部有对应的实测键"
+      "detail": "声明的 70 条期望全部有对应的实测键"
     },
     {
       "id": "the-declared-expectations-are-exactly-what-was-observed",
@@ -917,7 +928,7 @@
     {
       "id": "the-offline-condition-was-imposed-rather-than-assumed",
       "passed": true,
-      "detail": "本机对外网络当前可用（DNS 与 TCP 均通），两个子进程在 socket 被拒后仍完成工作：工作期间连接尝试 0／0 次，对照尝试各被判拒并计数到 1／1"
+      "detail": "本机对外网络当前可用（DNS 与 TCP 均通），两个子进程在 socket 被拒后仍完成工作：工作期间连接尝试 0／0 次，对照尝试被守卫拒并计数到 1／1"
     },
     {
       "id": "the-long-path-is-actually-longer-than-the-legacy-limit",
@@ -927,7 +938,7 @@
     {
       "id": "the-exclusive-handle-was-really-exclusive",
       "passed": true,
-      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 331 ms 后放弃并保留原字节，释放后同一打开成功"
+      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 291 ms 后放弃并保留原字节，释放后同一打开成功"
     },
     {
       "id": "the-process-holds-no-elevated-rights",
@@ -982,12 +993,12 @@
   ],
   "temporaryRemoved": true,
   "sourceSha256": {
-    "tools/environment/scenarios.mjs": "560d7eb5dd2d9bc618bcaa8513639e1e5f171fa0fc4bdf98a376a9b56772c73e",
-    "tools/environment/run-environment-acceptance.mjs": "3136bc9b3cdfff3a1666a7449c91685facd98b1f35ecc90660485e08a9dbaa4c",
+    "tools/environment/scenarios.mjs": "42ece4023ff762e3dc389b47129b67f8edeee8d8ebbf5a3553c289223a380fa0",
+    "tools/environment/run-environment-acceptance.mjs": "fe4171b85021c4de6475c08dae3aa256a59b9bec4dabdc6b241ecb3305423c04",
     "tools/environment/guards/net_guard.cjs": "2546571fb1232ec7405d06095618b433b3d6e6adce70402e9140eb761ae1a76c",
     "tools/environment/guards/fault_guard.py": "886e05b9af2e4e9ae8949745cf4603d2d76d7e6d3016c663b2e6331818351ace",
-    "tools/environment/probes/node-work-probe.mjs": "603a5b0265c2bff4b69076fbd6d2edd021886a08975a67bb708870bd2a18767b",
-    "tools/environment/probes/python_work_probe.py": "650af147816e76eb528f9699630cffb3389663dd8764f22c7ccb62f0c704b123",
+    "tools/environment/probes/node-work-probe.mjs": "12d53847d0ca7386463063d4a8a10d32021975572b5ba52a35ea6e7ddc4f162b",
+    "tools/environment/probes/python_work_probe.py": "5d858f0d231bf5f3f5ce77136c4c5627f2121b387b9d66cdd4cb4d53b8f37dcd",
     "tools/environment/probes/hold-exclusive.ps1": "b5ef2c93fb3c6fa101c789de841abfa4222d67993037d52d36e8d63b5168941c",
     "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
     "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",

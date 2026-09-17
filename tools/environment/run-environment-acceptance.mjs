@@ -25,12 +25,12 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { closeSync, existsSync, openSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readFileSync } from 'node:fs';
 import { chmod, mkdir, readdir, readFile, rm, stat, statfs, writeFile } from 'node:fs/promises';
 import dns from 'node:dns';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { syncBuiltinESMExports } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -56,7 +56,6 @@ const checks = [];
 const redactions = [];
 
 const check = (id, passed, detail) => { checks.push({ id, passed: Boolean(passed), detail }); };
-const sha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
 /** Line-ending normalised, the same digest rule the rest of the project binds
  *  evidence with: a checkout that flips CRLF must not be able to look like a
  *  changed source. */
@@ -482,6 +481,18 @@ async function probeAntivirus(scratch, broker, atomicWrite) {
     brokerReading.inspectCode = info.failure ?? 'PATH_OK';
     brokerReading.hashCode = await broker.hash(target, { maxBytes: 4096 })
       .then(() => 'PATH_OK', (error) => failureCode(error));
+    // Count the product's rename attempts instead of timing the call.  The
+    // elapsed time of a replace also contains its real handle.sync() flush, so
+    // "elapsed >= 150 ms" was satisfied by a slow flush with no retry loop at
+    // all: the reading claimed the loop ran on a machine where it had not, and a
+    // mutation that narrows the retried codes could then leave the harness
+    // green.  A count of the calls the product actually made cannot be
+    // contaminated by how long the disk took.
+    const fsp = (await import('node:fs/promises')).default;
+    const realRename = fsp.rename;
+    let renameAttempts = 0;
+    fsp.rename = async (...args) => { renameAttempts += 1; return realRename(...args); };
+    syncBuiltinESMExports();
     const started = Date.now();
     try {
       await atomicWrite(target, '{"version":2}', 'replace');
@@ -489,9 +500,12 @@ async function probeAntivirus(scratch, broker, atomicWrite) {
     } catch (error) {
       replacing.threwWhileHeld = true;
       replacing.thrownCode = failureCode(error);
+    } finally {
+      fsp.rename = realRename;
+      syncBuiltinESMExports();
     }
     replacing.elapsedMs = Date.now() - started;
-    replacing.retryLoopRanAtLeastFiveTimes = replacing.elapsedMs >= 150;
+    replacing.renameAttempts = renameAttempts;
     replacing.temporaryFilesLeftBehind = (await readdir(directory)).filter((name) => name.endsWith('.tmp')).length;
   } finally {
     await writeFile(release, 'release', 'utf8');
@@ -731,14 +745,19 @@ async function run() {
   const nodeOffline = readingOf('offline-node-workspace-completes-with-sockets-denied').observed;
   const imposed = ambient.nameResolutionSucceeded === true && ambient.tcpConnectSucceeded === true
     && pythonOffline.connectionAttemptsDuringWork === 0 && nodeOffline.connectionAttemptsDuringWork === 0
-    && pythonOffline.guardDeniedTheControlAttempt === true && nodeOffline.guardDeniedTheControlAttempt === true
+    // The guard counted the control attempt.  "The attempt was refused" is not
+    // enough: a machine with no route to the control address refuses it too, so
+    // a reading of "refused" is satisfied by a process with no guard in it at
+    // all.  Only the counter can distinguish a live guard from an absent one.
+    && pythonOffline.guardCountedTheControlAttempt === true && nodeOffline.guardCountedTheControlAttempt === true
     && pythonOffline.countsAgree === true && nodeOffline.countsAgree === true;
   check('the-offline-condition-was-imposed-rather-than-assumed', imposed,
     imposed
-      ? `本机对外网络当前可用（DNS 与 TCP 均通），两个子进程在 socket 被拒后仍完成工作：工作期间连接尝试 ${pythonOffline.connectionAttemptsDuringWork}／${nodeOffline.connectionAttemptsDuringWork} 次，对照尝试各被判拒并计数到 ${pythonOffline.connectionAttemptsAfterControl}／${nodeOffline.connectionAttemptsAfterControl}`
+      ? `本机对外网络当前可用（DNS 与 TCP 均通），两个子进程在 socket 被拒后仍完成工作：工作期间连接尝试 ${pythonOffline.connectionAttemptsDuringWork}／${nodeOffline.connectionAttemptsDuringWork} 次，对照尝试被守卫拒并计数到 ${pythonOffline.connectionAttemptsAfterControl}／${nodeOffline.connectionAttemptsAfterControl}`
       : `断网这一条件的成立与否没有全部落实：本机连通（DNS=${ambient.nameResolutionSucceeded}，TCP=${ambient.tcpConnectSucceeded}），`
         + `工作期间尝试 ${pythonOffline.connectionAttemptsDuringWork}／${nodeOffline.connectionAttemptsDuringWork}，`
-        + `对照被拒 ${pythonOffline.guardDeniedTheControlAttempt}／${nodeOffline.guardDeniedTheControlAttempt}`);
+        + `守卫计数到对照尝试 ${pythonOffline.guardCountedTheControlAttempt}／${nodeOffline.guardCountedTheControlAttempt}`
+        + `（连接被拒本身不算数，那在没有守卫的进程里也成立：${pythonOffline.controlAttemptWasRefused}／${nodeOffline.controlAttemptWasRefused}）`);
 
   const longCondition = readingOf('longpath-condition-exceeds-the-legacy-limit').observed;
   const longIsReal = typeof longCondition.pathLength === 'number' && longCondition.pathLength > 260

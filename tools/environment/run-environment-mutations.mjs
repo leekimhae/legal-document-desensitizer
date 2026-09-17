@@ -88,11 +88,18 @@ const MUTATIONS = [
       from: `  attempts.push({ seam, detail: String(detail).slice(0, 80) });`,
       to: `  void detail;`,
     }],
-    // Measured, not assumed: the guard still *denies* the control attempt, so the
-    // condition check stays green.  What the mutation destroys is the count, and
-    // the count is declared, so the declared-versus-observed check is the one
-    // that has to be the witness.
-    declared: [AGREEMENT],
+    // Measured, not assumed.  The guard still *denies* the control attempt, so a
+    // reading of "the attempt was refused" stays true; what the mutation
+    // destroys is the count.  Exactly two checks lean on that count, and both do
+    // so by name: the declared-versus-observed check, because
+    // ``connectionAttemptsAfterControl`` and ``guardCountedTheControlAttempt``
+    // are declared for the node reading, and the offline condition check, which
+    // requires the guard to have counted the control attempt rather than merely
+    // requiring the connection to have failed.  Before that check was tightened
+    // this mutation was caught only by the declared-versus-observed check, which
+    // is the weaker of the two: it reports that a number moved, not that the
+    // condition the scenario claims to impose was actually in place.
+    declared: [AGREEMENT, OFFLINE],
   },
   {
     id: 'M5-long-path-condition-falls-below-the-limit',
@@ -134,7 +141,6 @@ function runHarness() {
 
 const failedChecksOf = (artifact) => (artifact?.failedCheckIds ?? []).slice().sort();
 
-const pending = [];
 const mutations = [];
 const originals = new Map();
 

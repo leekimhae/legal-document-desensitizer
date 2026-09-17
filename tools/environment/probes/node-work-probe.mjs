@@ -67,8 +67,12 @@ try {
   // indistinguishable from a guard that was never loaded.
   net.connect({ host: '1.1.1.1', port: 80 });
 } catch { denied = true; }
-document.guardDeniedTheControlAttempt = denied;
-document.connectionAttemptsAfterControl = attempts();
+const afterControl = attempts();
+document.connectionAttemptsAfterControl = afterControl;
+// Kept apart on purpose: "refused" is a fact about the network, and only
+// "the guard counted it" can tell a live guard from an absent one.
+document.controlAttemptWasRefused = denied;
+document.guardCountedTheControlAttempt = afterControl - document.connectionAttemptsDuringWork === 1;
 document.guardLoaded = Boolean(guard);
 document.guardSeams = guard ? guard.reading().seams : [];
 document.guardPatches = guard ? guard.reading().patches.length : 0;

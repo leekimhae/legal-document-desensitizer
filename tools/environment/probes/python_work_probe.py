@@ -98,6 +98,7 @@ def run_offline(work):
         socket.create_connection(('1.1.1.1', 80), timeout=2)
     except OSError:
         denied = True
+    after_control = fault_guard.faults['reading']()['attempts']
     return {
         'mode': 'offline',
         'workCompleted': bool(findings) and appended == 1 and len(rounds) == 1,
@@ -105,8 +106,16 @@ def run_offline(work):
         'appendedLines': appended,
         'linesReadBack': len(rounds),
         'connectionAttemptsDuringWork': during_work,
-        'connectionAttemptsAfterControl': fault_guard.faults['reading']()['attempts'],
-        'guardDeniedTheControlAttempt': denied,
+        'connectionAttemptsAfterControl': after_control,
+        # Two different claims, kept apart on purpose.  "Refused" is what the
+        # network layer did, and an unreachable target produces it with no guard
+        # anywhere in the process; only "the guard counted it" can tell a live
+        # guard from an absent one.  Conflating them made this reading true on a
+        # machine whose route to the control address happens to be blocked, which
+        # is how a mutation that removes the guard could leave the condition
+        # check green.
+        'controlAttemptWasRefused': denied,
+        'guardCountedTheControlAttempt': after_control - during_work == 1,
         'guardSeams': fault_guard.faults['reading']()['seams'],
     }
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "task": "T02.3",
   "status": "passed",
-  "capturedAt": "2026-09-11T12:52:01.862Z",
+  "capturedAt": "2026-09-17T00:45:30.981Z",
   "checks": {
     "module": {
       "sourceRead": true,
@@ -94,7 +94,7 @@
   },
   "journalRemoved": true,
   "sourceSha256": {
-    "desktop/native/PathBroker.cs": "54259d2e8f741a9125f55a4b5289a3164d4afe6cedb86b9b354f4f0686377318",
+    "desktop/native/PathBroker.cs": "81f0276a36be583a7baa64093010026f2db6f00f778f76717749810a1fe4d4c9",
     "desktop/electron/paths/native-broker.ts": "378e12d9d75e747947f2b56fd4d5824a2689689671c54c49c665d9321e072635",
     "desktop/electron/paths/path-grant-service.ts": "e11e64f0e4a98f5bd87fc23a60fafafccddb21a63ea84760eb7452df8a4adbd7",
     "desktop/electron/import/import-store.ts": "09df55dabf20cfd18bedf1ed9316999f587517d24a0e5a69546e0280f58d507f",
@@ -107,7 +107,7 @@
     "python-core/tests/path_grants_probe.py": "dca58e5d23942293cefd0919fb51eefc6b0ec0f2f70808e3e0946dd210c9762d",
     "tools/acceptance/run-path-grants.mjs": "b7332f99def09b43b7d777cf7a1eb97cf7ca7c136b70ffd98efad69f077211b5"
   },
-  "nativeBinarySha256": "3ecd6a04a41b4ed2602bdea1b7f04af58bad26da6e2da64226192b946d6fbebc",
+  "nativeBinarySha256": "189cf8f8d2454a8b440143500f1b4b13914e6fe682f859e9fd7f2c7bb3aca96b",
   "scope": "Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.",
   "temporaryRemoved": true
 }

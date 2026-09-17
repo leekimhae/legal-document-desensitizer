@@ -68,7 +68,8 @@ export const PROBES = [
       { key: 'workCompleted', comparator: 'isTrue' },
       { key: 'connectionAttemptsDuringWork', comparator: 'equals', value: 0 },
       { key: 'connectionAttemptsAfterControl', comparator: 'equals', value: 1 },
-      { key: 'guardDeniedTheControlAttempt', comparator: 'isTrue' },
+      { key: 'controlAttemptWasRefused', comparator: 'isTrue' },
+      { key: 'guardCountedTheControlAttempt', comparator: 'isTrue' },
     ],
   },
   {
@@ -81,7 +82,8 @@ export const PROBES = [
       { key: 'workCompleted', comparator: 'isTrue' },
       { key: 'connectionAttemptsDuringWork', comparator: 'equals', value: 0 },
       { key: 'connectionAttemptsAfterControl', comparator: 'equals', value: 1 },
-      { key: 'guardDeniedTheControlAttempt', comparator: 'isTrue' },
+      { key: 'controlAttemptWasRefused', comparator: 'isTrue' },
+      { key: 'guardCountedTheControlAttempt', comparator: 'isTrue' },
     ],
   },
 
@@ -302,7 +304,7 @@ export const PROBES = [
     expects: [
       { key: 'threwWhileHeld', comparator: 'isTrue' },
       { key: 'thrownCode', comparator: 'oneOf', value: ['EPERM', 'EACCES', 'EBUSY'] },
-      { key: 'retryLoopRanAtLeastFiveTimes', comparator: 'isTrue' },
+      { key: 'renameAttempts', comparator: 'atLeast', value: 6 },
       { key: 'targetBytesUnchangedAfterFailedAttempts', comparator: 'isTrue' },
       { key: 'temporaryFilesLeftBehind', comparator: 'equals', value: 0 },
       { key: 'sameWriteSucceededAfterRelease', comparator: 'isTrue' },

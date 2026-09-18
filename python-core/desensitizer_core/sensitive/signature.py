@@ -67,6 +67,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import sys
 
 from . import audit, categories, vault
@@ -721,6 +722,42 @@ def read_records(path):
         return [json.loads(line) for line in handle if line.strip()]
 
 
+def _checked_ledger_path(target, publish_root):
+    """Reject redirected ancestors and shared files before ledger I/O.
+
+    classify_target is the portable lexical contract; filesystem checks belong
+    here so a Windows junction cannot inherit permission from its visible name.
+    """
+    try:
+        path = _as_path(target)
+        if path is None:
+            raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN')
+        absolute = os.path.abspath(path)
+        classify_target(absolute, publish_root)
+        if _lands_elsewhere(absolute):
+            raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN')
+        current = absolute
+        while True:
+            try:
+                info = os.lstat(current)
+            except FileNotFoundError:
+                if current != absolute:
+                    raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN') from None
+            else:
+                if stat.S_ISLNK(info.st_mode) or \
+                        getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                    raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN')
+                if current == absolute and stat.S_ISREG(info.st_mode) and info.st_nlink != 1:
+                    raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN')
+            parent = os.path.dirname(current)
+            if parent == current:
+                break
+            current = parent
+        return absolute
+    except (OSError, ValueError, TypeError):
+        raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN') from None
+
+
 def seal(records, target, publish_root=vault.PUBLISH_ROOT_NAME):
     """Append signatures as whole lines, one version signed once.
 
@@ -745,6 +782,7 @@ def seal(records, target, publish_root=vault.PUBLISH_ROOT_NAME):
     if len(set(incoming)) != len(incoming):
         raise SignatureError('SENSITIVE_SIGN_ALREADY_SIGNED')
     classify_target(target, publish_root)
+    target = _checked_ledger_path(target, publish_root)
     directory = os.path.dirname(str(target))
     if not directory or not os.path.isdir(directory):
         raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN')
@@ -770,6 +808,7 @@ def seal(records, target, publish_root=vault.PUBLISH_ROOT_NAME):
         raise SignatureError('SENSITIVE_SIGN_ALREADY_SIGNED')
     lines = ''.join(json.dumps(payload, ensure_ascii=False, sort_keys=True) + '\n'
                     for payload in payloads)
+    _checked_ledger_path(target, publish_root)
     try:
         with open(target, 'a', encoding='utf-8', newline='\n') as handle:
             handle.write(lines)

@@ -1,0 +1,46 @@
+FFF.F
+======================================================================
+FAIL: test_ancestor_junction_to_non_publish_directory_is_also_refused (__main__.JunctionSealTests.test_ancestor_junction_to_non_publish_directory_is_also_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 792, in test_ancestor_junction_to_non_publish_directory_is_also_refused
+    with self.assertRaises(signature.SignatureError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_hardlinked_ledger_is_refused_without_touching_other_name (__main__.JunctionSealTests.test_hardlinked_ledger_is_refused_without_touching_other_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 807, in test_hardlinked_ledger_is_refused_without_touching_other_name
+    with self.assertRaises(signature.SignatureError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_nested_junction_is_refused_before_reading_or_appending_existing_ledger (__main__.JunctionSealTests.test_nested_junction_is_refused_before_reading_or_appending_existing_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 783, in test_nested_junction_is_refused_before_reading_or_appending_existing_ledger
+    signature.seal([self.document()], link / signature.SIGNATURE_NAME)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\signature.py", line 762, in seal
+    existing = [entry['releaseId'] for entry in read_records(target)]
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "unittest\mock.py", line 1139, in __call__
+  File "unittest\mock.py", line 1143, in _mock_call
+  File "unittest\mock.py", line 1198, in _execute_mock_call
+AssertionError: must not read
+
+======================================================================
+FAIL: test_section_junction_is_refused_before_creating_a_published_ledger (__main__.JunctionSealTests.test_section_junction_is_refused_before_creating_a_published_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 767, in test_section_junction_is_refused_before_creating_a_published_ledger
+    with self.assertRaises(signature.SignatureError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.128s
+
+FAILED (failures=4)

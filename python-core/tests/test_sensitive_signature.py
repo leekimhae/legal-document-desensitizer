@@ -39,6 +39,7 @@ import hashlib
 import inspect
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -747,6 +748,101 @@ class SealTests(_Base):
         raw = self.ledger.read_bytes()
         self.assertNotIn(b'\r\n', raw)
         self.assertEqual(len(signature.read_records(self.ledger)), 1)
+
+
+@unittest.skipUnless(os.name == 'nt', 'real Windows junction boundary')
+class JunctionSealTests(_Base):
+    def junction(self, link, destination):
+        made = subprocess.run(['cmd.exe', '/d', '/c', 'mklink', '/J',
+                               str(link), str(destination)], capture_output=True)
+        self.assertEqual(made.returncode, 0, 'junction setup failed: ' + repr(made.stderr))
+        self.addCleanup(os.rmdir, link)
+        self.assertEqual(link.resolve(), destination.resolve())
+
+    def test_section_junction_is_refused_before_creating_a_published_ledger(self):
+        publish = self.scratch / vault.PUBLISH_ROOT_NAME
+        publish.mkdir()
+        section = self.scratch / signature.SIGNATURE_SECTION
+        self.junction(section, publish)
+        with self.assertRaises(signature.SignatureError) as caught:
+            signature.seal([self.document()], section / signature.SIGNATURE_NAME)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
+        self.assertEqual(list(publish.iterdir()), [])
+
+    def test_nested_junction_is_refused_before_reading_or_appending_existing_ledger(self):
+        publish = self.scratch / vault.PUBLISH_ROOT_NAME
+        publish.mkdir()
+        stored = publish / signature.SIGNATURE_NAME
+        stored.write_bytes(b'protected sentinel\n')
+        section = self.scratch / signature.SIGNATURE_SECTION
+        section.mkdir()
+        link = section / 'nested'
+        self.junction(link, publish)
+        with patch.object(signature, 'read_records', side_effect=AssertionError('must not read')):
+            with self.assertRaises(signature.SignatureError) as caught:
+                signature.seal([self.document()], link / signature.SIGNATURE_NAME)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
+        self.assertEqual(stored.read_bytes(), b'protected sentinel\n')
+
+    def test_ancestor_junction_to_non_publish_directory_is_also_refused(self):
+        outside = self.scratch / 'outside'
+        (outside / signature.SIGNATURE_SECTION).mkdir(parents=True)
+        link = self.scratch / 'case-alias'
+        self.junction(link, outside)
+        with self.assertRaises(signature.SignatureError) as caught:
+            signature.seal([self.document()], link / signature.SIGNATURE_SECTION / signature.SIGNATURE_NAME)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
+        self.assertEqual(list((outside / signature.SIGNATURE_SECTION).iterdir()), [])
+
+    def test_hardlinked_ledger_is_refused_without_touching_other_name(self):
+        section = self.scratch / signature.SIGNATURE_SECTION
+        section.mkdir()
+        publish = self.scratch / vault.PUBLISH_ROOT_NAME
+        publish.mkdir()
+        other = publish / 'shared.jsonl'
+        other.write_bytes(b'')
+        target = section / signature.SIGNATURE_NAME
+        os.link(other, target)
+        self.assertGreater(target.stat().st_nlink, 1)
+        with self.assertRaises(signature.SignatureError) as caught:
+            signature.seal([self.document()], target)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
+        self.assertEqual(other.read_bytes(), b'')
+
+    def test_ordinary_nested_directory_still_supports_new_and_existing_ledger(self):
+        section = self.scratch / signature.SIGNATURE_SECTION / 'nested'
+        section.mkdir(parents=True)
+        target = section / signature.SIGNATURE_NAME
+        first = self.document()
+        second = {**first, 'releaseId': DOCUMENT}
+        second['recordDigest'] = signature.digest(
+            {key: value for key, value in second.items() if key != 'recordDigest'})
+        self.assertEqual(signature.seal([first], target), 1)
+        self.assertEqual(signature.seal([second], target), 1)
+        self.assertEqual(signature.read_records(target), [first, second])
+
+    def test_directory_redirected_after_ledger_read_is_rechecked_before_append(self):
+        section = self.scratch / signature.SIGNATURE_SECTION
+        section.mkdir()
+        target = section / signature.SIGNATURE_NAME
+        target.write_bytes(b'')
+        publish = self.scratch / vault.PUBLISH_ROOT_NAME
+        publish.mkdir()
+        saved = self.scratch / 'original-audit-directory'
+        original_read = signature.read_records
+
+        def redirect_after_read(path):
+            records = original_read(path)
+            section.rename(saved)
+            self.junction(section, publish)
+            return records
+
+        with patch.object(signature, 'read_records', side_effect=redirect_after_read):
+            with self.assertRaises(signature.SignatureError) as caught:
+                signature.seal([self.document()], target)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
+        self.assertEqual(list(publish.iterdir()), [])
+        self.assertEqual((saved / signature.SIGNATURE_NAME).read_bytes(), b'')
 
 
 class ContractTests(unittest.TestCase):

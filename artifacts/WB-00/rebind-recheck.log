@@ -1,0 +1,400 @@
+# WB-00 补核：本轮（2026-09-18）只读复算原始读数
+# 命令: .runtime/python/python.exe -B .runtime/tmp-wb00-rebind/rebind-probe.py
+# 注：复算脚本正文附于本文件末尾（脚本未纳入版本库）。
+# 口径：摘要=行尾归一化(CRLF->LF) sha256；整包 sha256 为原始字节。
+# 只读：不写仓库任何文件（本日志除外），不改产品代码/证据/契约。
+WB-00 补核只读复算
+脚本 sha256（行尾归一化）: ac284b562e6bbe233454574aad77af4b3a05295adec3827594fcb50e7797331a
+cwd: C:\Users\29628\Desktop\2026案件脱敏软件
+python: 3.12.10
+git 可执行: C:\Users\29628\.workbuddy\binaries\PortableGit\versions\1.2.0\cmd\git.exe
+
+========================================================================
+[1] 提交与祖先关系（只读）
+========================================================================
+37e7ca6 的父提交: 7b20d72a317d07c8bacd51b4de448663820e0c61
+HEAD: aacb0b21c40fb71ba0d087f561af94985e516a23
+dfccf14 是 37e7ca6 的祖先: 是祖先
+dfccf14 是 HEAD 的祖先: 是祖先
+3a963c8 是 37e7ca6 的祖先: 是祖先
+3a963c8 是 HEAD 的祖先: 是祖先
+7b20d72 是 37e7ca6 的祖先: 是祖先
+7b20d72 是 HEAD 的祖先: 是祖先
+
+========================================================================
+[2] 归档整包摘要（原始字节，未归一化）
+========================================================================
+core: legal-redactor-portable-core-0.1.0.zip
+  字节   211138764
+  sha256 a4dad56784fb198ab038563b27721cca56207393a230f3b41e527c43f62d2079
+full: legal-redactor-portable-full-0.1.0.zip
+  字节   2385798184
+  sha256 ba983dfc8e5728026e0ef5655a36e90ae501828e081793bb315fbaad396e7d24
+
+========================================================================
+[3] 归档内 python-core/ 逐份比对（行尾归一化 sha256，口径同 gap-probe.py）
+========================================================================
+core: 包内 python-core 条目 51 份；工作树有同名 51 份
+  相同 50；不同 1：['desensitizer_core/sensitive/signature.py']
+  工作树无同名（未比对）：0 
+full: 包内 python-core 条目 51 份；工作树有同名 51 份
+  相同 50；不同 1：['desensitizer_core/sensitive/signature.py']
+  工作树无同名（未比对）：0 
+
+========================================================================
+[4] 归档内 out/ 逐份比对（仅 core；行尾归一化 sha256）
+========================================================================
+包内 out/ 条目 10 份；与工作树相同 10；不同 0：无
+工作树 out/ 无同名：0 
+适用范围：仅 core 包的 out/ 目录，未比对 full 包，也未比对包内 tools/、references/、package.json。
+
+========================================================================
+[5] 归档条目结构（core / full 顶层计数）
+========================================================================
+core: 非目录条目共 436
+      258  node_modules
+       73  runtime
+       51  python-core
+       35  .runtime
+       10  out
+        3  references
+        1  package.json
+        1  start-portable.cmd
+        1  tools
+        1  使用说明.txt
+full: 非目录条目共 30435
+    30010  .runtime
+      258  node_modules
+       73  runtime
+       51  python-core
+       25  references
+       10  out
+        3  tools
+        1  package.json
+        1  start-portable.cmd
+        1  使用说明.txt
+
+========================================================================
+[6] sensitive/signature.py 各版本摘要（行尾归一化）
+========================================================================
+dfccf14^   3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0
+dfccf14    bf700066b696118ad72a73aadc2880da1b3a1c305502d7901c21f7c8c7e486b2
+3a963c8    28c6ba198e918ed7fed2e42c4360078b81fa50f725225f57fe8ba6cf9662419c
+7b20d72    51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e
+HEAD       51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e
+worktree   51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e
+core zip   3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0  (法律文书脱敏助手-便携版/python-core/desensitizer_core/sensitive/signature.py)
+
+========================================================================
+[7] T03.2 证据绑定 vs 磁盘（行尾归一化 sha256）
+========================================================================
+不一致  desktop/native/SidecarHost.cs
+    产物 412a44394ef63d486f1fd3b2ec4bbdb623245f7add5e76ac3843ca0c21024afa
+    磁盘 4a575399b5f56eee357d23c5395b3164519c567a2b06d3345ffab2518222e812
+一致  tools/acceptance/run-sidecar-native-tree.mjs
+    产物 6a356568ba2cf3409384611e51d3fee7af1ad721bde8eb1145d6f88dd663833e
+    磁盘 6a356568ba2cf3409384611e51d3fee7af1ad721bde8eb1145d6f88dd663833e
+一致  tests/product/sidecar-native-acceptance-contract.test.mjs
+    产物 0b7bfade50be24637c700c13ac42ad8f37ef07c021cfe5dc1ea48d7bbe43ad39
+    磁盘 0b7bfade50be24637c700c13ac42ad8f37ef07c021cfe5dc1ea48d7bbe43ad39
+
+========================================================================
+[8] T09.1 已知红登记
+========================================================================
+generatedAt: 2026-09-18T01:31:02.659Z
+status: passed
+条目数: 2
+  - tests/product/sidecar-native-acceptance-contract.test.mjs（契约）
+  - tests/product/markitdown-adapter.test.mjs（集成）
+
+========================================================================
+[9] 文档计数（本轮修订后）
+========================================================================
+任务书内『下一任务』出现次数: 1
+任务书内『productionReady=false』出现次数: 23
+任务书内『正式案件门禁保持关闭』出现次数: 18
+收口附件内『下一任务』出现次数: 2
+
+========================================================================
+[10] 矩阵读数复算
+========================================================================
+生产请求信道: 2 ["'case-redactor:cancel:v1'", "'case-redactor:request:v1'"]
+工作区动作（口径同 gap-probe.py：literal + enum 分组）: 8 ['create', 'import-files', 'import-folder', 'list-imports', 'list-routes', 'open', 'route-material', 'status']
+preload 暴露全局: 2 ['caseRedactor', 'caseWorkspace']
+盘上面板: 8；App.tsx 实际渲染: 4 ['ImportPanel', 'RecognitionPanel', 'StatusPanel', 'WorkspacePanel']
+tests/product/*.test.mjs 盘上 108 份；categories.mjs 登记 108 份
+盘上未登记: 无
+登记但盘上无: 无
+categories.mjs 引用的非 product 测试: ['demo/tests/architecture-decisions.test.mjs', 'demo/tests/demo-contract.test.mjs', 'demo/tests/license-baseline.test.mjs', 'demo/tests/manual-redaction.test.mjs', 'demo/tests/offline-demo.test.mjs', 'demo/tests/security-baseline.test.mjs', 'demo/tests/t01-1-design-contract.test.mjs', 'demo/tests/t01-1-plan-contract.test.mjs', 'demo/tests/test-baseline.test.mjs', 'demo/tests/upstream-lock.test.mjs', 'demo/tests/worktree-ignore.test.mjs']
+
+附：复算脚本全文（.runtime/tmp-wb00-rebind/rebind-probe.py，运行后可删除）
+"""WB-00 补核：只读复算。
+
+用途：为 WB-00 验收文档本轮修订提供可复算的原始读数。
+只读：不写任何仓库内文件（除 stdout）；不修改产品代码、证据、契约。
+运行：.runtime/python/python.exe -B .runtime/tmp-wb00-rebind/rebind-probe.py
+
+口径：
+- 摘要：行尾归一化（CRLF -> LF）后 sha256；整包摘要为未归一化的原始字节。
+- 「引擎文件」沿用 tools/wb00/gap-probe.py 的口径：归档内路径含 ``/python-core/``
+  且非目录条目，与工作树同名文件比对；工作树无同名文件则计入 absent。
+"""
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT_DIR = ROOT / "artifacts" / "WB-00"
+
+GIT = None
+for candidate in (
+    Path.home() / ".workbuddy/binaries/PortableGit/versions/1.2.0/cmd/git.exe",
+    Path("C:/Program Files/Git/cmd/git.exe"),
+):
+    if candidate.exists():
+        GIT = str(candidate)
+        break
+
+
+def say(text=""):
+    sys.stdout.write(text + "\n")
+
+
+def pin_newlines():
+    """Keep the log LF-only: the repository is LF throughout, so is its evidence."""
+    try:
+        sys.stdout.reconfigure(newline="\n")
+    except (AttributeError, ValueError):
+        pass
+
+
+def sha_bytes(data):
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def sha_raw(path, chunk=1 << 22):
+    h = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(chunk), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def script_digest():
+    own = Path(__file__).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(own).hexdigest()
+
+
+def git(*args):
+    if GIT is None:
+        return None
+    result = subprocess.run([GIT, *args], cwd=str(ROOT), capture_output=True)
+    if result.returncode != 0:
+        return None
+    return result.stdout
+
+
+def section(title):
+    say()
+    say("=" * 72)
+    say(title)
+    say("=" * 72)
+
+
+def main():
+    pin_newlines()
+    say("WB-00 补核只读复算")
+    say(f"脚本 sha256（行尾归一化）: {script_digest()}")
+    say(f"cwd: {ROOT}")
+    say(f"python: {sys.version.split()[0]}")
+    say(f"git 可执行: {GIT or '未找到'}")
+
+    # ---------------------------------------------------------------- git
+    section("[1] 提交与祖先关系（只读）")
+    for label, spec in (
+        ("37e7ca6 的父提交", ["rev-parse", "37e7ca6^"]),
+        ("HEAD", ["rev-parse", "HEAD"]),
+    ):
+        out = git(*spec)
+        say(f"{label}: {out.decode().strip() if out else '未验证（git 不可用）'}")
+    for rev in ("dfccf14", "3a963c8", "7b20d72"):
+        for base in ("37e7ca6", "HEAD"):
+            result = subprocess.run(
+                [GIT, "merge-base", "--is-ancestor", rev, base],
+                cwd=str(ROOT), capture_output=True,
+            ) if GIT else None
+            verdict = "未验证" if result is None else ("是祖先" if result.returncode == 0 else "不是祖先")
+            say(f"{rev} 是 {base} 的祖先: {verdict}")
+
+    # ------------------------------------------------------------ packages
+    archives = {
+        "core": ROOT / "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+        "full": ROOT / "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+    }
+
+    section("[2] 归档整包摘要（原始字节，未归一化）")
+    for label, path in archives.items():
+        if not path.exists():
+            say(f"{label}: 归档不在盘上")
+            continue
+        say(f"{label}: {path.name}")
+        say(f"  字节   {path.stat().st_size}")
+        say(f"  sha256 {sha_raw(path)}")
+
+    section("[3] 归档内 python-core/ 逐份比对（行尾归一化 sha256，口径同 gap-probe.py）")
+    for label, path in archives.items():
+        if not path.exists():
+            say(f"{label}: 归档不在盘上")
+            continue
+        entries = same = 0
+        differ, absent = [], []
+        with zipfile.ZipFile(path) as zf:
+            for name in zf.namelist():
+                if "/python-core/" not in name or name.endswith("/"):
+                    continue
+                entries += 1
+                rel = name.split("/python-core/", 1)[1]
+                local = ROOT / "python-core" / rel
+                if not local.exists():
+                    absent.append(rel)
+                    continue
+                if sha_bytes(zf.read(name)) == sha_bytes(local.read_bytes()):
+                    same += 1
+                else:
+                    differ.append(rel)
+        say(f"{label}: 包内 python-core 条目 {entries} 份；工作树有同名 {same + len(differ)} 份")
+        say(f"  相同 {same}；不同 {len(differ)}：{differ or '无'}")
+        say(f"  工作树无同名（未比对）：{len(absent)} {absent or ''}")
+
+    section("[4] 归档内 out/ 逐份比对（仅 core；行尾归一化 sha256）")
+    path = archives["core"]
+    if path.exists():
+        entries = same = 0
+        differ, absent = [], []
+        root_prefix = None
+        with zipfile.ZipFile(path) as zf:
+            names = zf.namelist()
+            for name in names:
+                marker = "/out/"
+                if marker not in name or name.endswith("/"):
+                    continue
+                prefix = name.split(marker, 1)[0] + "/"
+                if root_prefix is None:
+                    root_prefix = prefix
+                if prefix != root_prefix:
+                    continue
+                entries += 1
+                rel = name.split(marker, 1)[1]
+                local = ROOT / "out" / rel
+                if not local.exists():
+                    absent.append(rel)
+                    continue
+                if sha_bytes(zf.read(name)) == sha_bytes(local.read_bytes()):
+                    same += 1
+                else:
+                    differ.append(rel)
+        say(f"包内 out/ 条目 {entries} 份；与工作树相同 {same}；不同 {len(differ)}：{differ or '无'}")
+        say(f"工作树 out/ 无同名：{len(absent)} {absent or ''}")
+        say("适用范围：仅 core 包的 out/ 目录，未比对 full 包，也未比对包内 tools/、references/、package.json。")
+
+    section("[5] 归档条目结构（core / full 顶层计数）")
+    for label, path in archives.items():
+        if not path.exists():
+            continue
+        buckets = {}
+        with zipfile.ZipFile(path) as zf:
+            total = 0
+            for name in zf.namelist():
+                if name.endswith("/"):
+                    continue
+                total += 1
+                parts = name.split("/")
+                key = "/".join(parts[1:2]) or parts[0]
+                buckets[key] = buckets.get(key, 0) + 1
+        say(f"{label}: 非目录条目共 {total}")
+        for key in sorted(buckets, key=lambda k: -buckets[k])[:10]:
+            say(f"  {buckets[key]:7d}  {key}")
+
+    # --------------------------------------------------------- signature.py
+    section("[6] sensitive/signature.py 各版本摘要（行尾归一化）")
+    rel = "python-core/desensitizer_core/sensitive/signature.py"
+    for label in ("dfccf14^", "dfccf14", "3a963c8", "7b20d72", "HEAD"):
+        out = git("show", f"{label}:{rel}")
+        say(f"{label:10s} {sha_bytes(out) if out else '未验证（git 不可用）'}")
+    on_disk = (ROOT / rel).read_bytes()
+    say(f"{'worktree':10s} {sha_bytes(on_disk)}")
+    with zipfile.ZipFile(archives["core"]) as zf:
+        member = [n for n in zf.namelist() if n.endswith("sensitive/signature.py")][0]
+        say(f"{'core zip':10s} {sha_bytes(zf.read(member))}  ({member})")
+
+    # ---------------------------------------------------------------- T03.2
+    section("[7] T03.2 证据绑定 vs 磁盘（行尾归一化 sha256）")
+    evidence = json.loads((OUT_DIR.parent / "T03.2/native-tree-acceptance.json").read_text(encoding="utf-8"))
+    for rel, recorded in evidence.get("sourceSha256", {}).items():
+        local = ROOT / rel
+        disk = sha_bytes(local.read_bytes()) if local.exists() else "文件不在盘上"
+        say(f"{'一致' if disk == recorded else '不一致'}  {rel}")
+        say(f"    产物 {recorded}")
+        say(f"    磁盘 {disk}")
+
+    # ----------------------------------------------------------------- T09.1
+    section("[8] T09.1 已知红登记")
+    t091 = json.loads((OUT_DIR.parent / "T09.1/full-regression-acceptance.json").read_text(encoding="utf-8"))
+    register = t091.get("knownRedRegister")
+    say(f"generatedAt: {t091.get('generatedAt')}")
+    say(f"status: {t091.get('status')}")
+    if isinstance(register, list):
+        say(f"条目数: {len(register)}")
+        for item in register:
+            if isinstance(item, dict):
+                say(f"  - {item.get('file')}（{item.get('category')}）")
+            else:
+                say(f"  - {item}")
+    else:
+        say(f"knownRedRegister: {register}")
+
+    # ----------------------------------------------------------- documents
+    section("[9] 文档计数（本轮修订后）")
+    roadmap = (ROOT / "docs/产品设计与分阶段任务书.md").read_text(encoding="utf-8")
+    say(f"任务书内『下一任务』出现次数: {roadmap.count('下一任务')}")
+    say(f"任务书内『productionReady=false』出现次数: {roadmap.count('productionReady=false')}")
+    say(f"任务书内『正式案件门禁保持关闭』出现次数: {roadmap.count('正式案件门禁保持关闭')}")
+    hb = (ROOT / "docs/WorkBuddy交付收口任务书.md").read_text(encoding="utf-8")
+    say(f"收口附件内『下一任务』出现次数: {hb.count('下一任务')}")
+
+    # ------------------------------------------------------------- matrix
+    section("[10] 矩阵读数复算")
+    ipc = (ROOT / "desktop/shared/ipc-contract.ts").read_text(encoding="utf-8")
+    channels = sorted(set(re.findall(r"'case-redactor:[a-z-]+:v\d+'", ipc)))
+    say(f"生产请求信道: {len(channels)} {channels}")
+    ws = (ROOT / "desktop/shared/workspace-contract.ts").read_text(encoding="utf-8")
+    many = re.findall(r"action:\s*z\.enum\(\[([^\]]+)\]\)", ws, re.S)
+    grouped = re.findall(r"'([a-z][a-z0-9-]*)'", many[0]) if many else []
+    single = re.findall(r"action:\s*z\.literal\('([^']+)'\)", ws)
+    ws_actions = sorted(set(single) | set(grouped))
+    say(f"工作区动作（口径同 gap-probe.py：literal + enum 分组）: {len(ws_actions)} {ws_actions}")
+    preload = (ROOT / "desktop/electron/preload.ts").read_text(encoding="utf-8")
+    globals_ = re.findall(r"exposeInMainWorld\(\s*'([^']+)'", preload)
+    say(f"preload 暴露全局: {len(globals_)} {globals_}")
+    panels = sorted(p.stem for p in (ROOT / "desktop/renderer/src").glob("*Panel.tsx"))
+    app = (ROOT / "desktop/renderer/src/App.tsx").read_text(encoding="utf-8")
+    mounted = [p for p in panels if f"<{p}" in app]
+    say(f"盘上面板: {len(panels)}；App.tsx 实际渲染: {len(mounted)} {mounted}")
+    tests = sorted(p.name for p in (ROOT / "tests/product").glob("*.test.mjs"))
+    cats = (ROOT / "tools/regression/categories.mjs").read_text(encoding="utf-8")
+    registered = set(re.findall(r"'([^']*\.test\.mjs)'", cats))
+    prod_registered = {t for t in registered if t.startswith("tests/product/")}
+    disk = {"tests/product/" + name for name in tests}
+    say(f"tests/product/*.test.mjs 盘上 {len(disk)} 份；categories.mjs 登记 {len(prod_registered)} 份")
+    say(f"盘上未登记: {sorted(disk - prod_registered) or '无'}")
+    say(f"登记但盘上无: {sorted(prod_registered - disk) or '无'}")
+    say(f"categories.mjs 引用的非 product 测试: {sorted(registered - prod_registered) or '无'}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,7 @@
 import { app } from 'electron';
 import { join } from 'node:path';
 import { createMainWindow } from './window';
+import { nativeSecretPrompt } from './case/secret-prompt';
 
 const windowAssets = {
   preloadPath: join(__dirname, '../preload/index.js'),
@@ -8,7 +9,12 @@ const windowAssets = {
 };
 
 app.whenReady().then(() => {
-  const mainWindow = createMainWindow(windowAssets);
+  // The passphrase collector is wired here rather than left to a caller: without
+  // one, `vault.seal` can only ever refuse, so "no collector" would be the app's
+  // answer to every seal instead of a state after a cancelled dialog.  The
+  // native prompt is spawned per seal - it holds no key between seals - and what
+  // it hands back is a `Buffer` the controller zeroes when the call returns.
+  const mainWindow = createMainWindow({ ...windowAssets, collectSecret: nativeSecretPrompt });
 
   if (process.env.T011_SMOKE === '1') {
     mainWindow.webContents.once('did-finish-load', () => {

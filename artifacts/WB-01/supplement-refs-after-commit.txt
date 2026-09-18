@@ -1,0 +1,67 @@
+# 提交后取证：git commit 返回 0 但分支引用未落盘 2026-09-18 12:02:23 +0800
+# 只读采集。**未做任何引用写入、未重试、未修复。**
+
+## 1) 提交结果
+  命令：git commit … （rc=0，git 未报错）
+  新提交哈希（从 .git/logs/HEAD 第 57 行读出）：6b2e06d24e11a079a6956c6f1a86615f23fe9b87
+    git cat-file -t      = commit
+    父提交               = aacb0b21c40fb71ba0d087f561af94985e516a23
+    文件数               = 34
+    作者/时间            = leekimhae <296287089@qq.com> 2026-09-18 12:01:20
+  ⇒ **提交对象存在且完好；缺的只是引用。**
+
+## 2) 后果：HEAD 与 5 个分支的现状
+  .git/HEAD 文件内容   = ref: refs/heads/codex/progress-bug-audit-20260918
+  HEAD 能否解析        = 不可解析
+  git log -1           = fatal: your current branch 'codex/progress-bug-audit-20260918' does not have any commits yet
+  show-ref --heads     = 1 条（提交前为 5 条）
+    1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a refs/heads/t04-4-auto-routing-fallback
+  .git/refs/heads 下现存文件：
+    .git/refs/heads/t04-4-auto-routing-fallback
+  逐个 verify：
+    refs/heads/codex/progress-bug-audit-20260918   (不可解析)
+    refs/heads/codex/p00-p07-audit                 (不可解析)
+    refs/heads/codex/p00-p07-audit-round2          (不可解析)
+    refs/heads/codex/p00-p08-audit-round3          (不可解析)
+    refs/heads/t04-4-auto-routing-fallback         1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a
+
+## 3) 全部历史提交仍在对象层（未丢）
+  6b2e06d24 type=commit
+  aacb0b21c type=commit
+  a9844db20 type=commit
+  ba9e562cb type=commit
+  1e990d165 type=commit
+  1ee6f72a1 type=commit
+
+## 4) .git/logs/HEAD 末 3 行（写 reflog 这一半是成功的）
+  行数 = 57
+  0000000000000000000000000000000000000000 aacb0b21c40fb71ba0d087f561af94985e516a23 leekimhae <296287089@qq.com> 1789700743 +0800	WB-01 受控恢复（沙箱外 + git 事务 create）
+  0000000000000000000000000000000000000000 aacb0b21c40fb71ba0d087f561af94985e516a23 leekimhae <296287089@qq.com> 1789700773 +0800	WB-01 受控恢复：git 事务 create（预建目录 + 沙箱豁免）
+  aacb0b21c40fb71ba0d087f561af94985e516a23 6b2e06d24e11a079a6956c6f1a86615f23fe9b87 leekimhae <296287089@qq.com> 1789704080 +0800	commit: docs(WB-01): 设计补充与收口——七项检查意见落地、夹具修复核验、最终版本读数
+
+## 5) 形态与本项目既有记录的一致性
+  与已记录形态完全一致：**返回 0、写 reflog、不产生引用**（见 WB-01 引用恢复报告 §4）。
+  差异：本次外，4 个 codex/** 引用在提交后**整批不可解析**（提交前 5 个全部可解析）。
+  扁平引用 t04-4-auto-routing-fallback **未受影响**（与既有记录一致）。
+
+## 6) 索引与工作区
+  .git/index sha256 = bf20f064c0408fcbacae44746e34c26529f5b5b1e59ea81feb759afb508a551c
+  （提交前基线 51d0a4c05ed9757a09013dfb49b39c276afa7e92e6e8e4800711d3e0d9771dfb —— 本次已因 git add 合法改写，非异常）
+  index.lock = 不存在
+  git status 条目数 = 1413（HEAD 不可解析，故全树被列为 A/??，**不代表文件丢失**）
+
+## 7) 工作区与新提交的差异（判据：git diff --stat <新提交>）
+   .../WB-00-\351\252\214\346\224\266.md"             | 157 +++++++++++++++++----
+   ...256\265\344\273\273\345\212\241\344\271\246.md" |   2 +-
+   2 files changed, 130 insertions(+), 29 deletions(-)
+  ⇒ 只剩 WB-00 窗口**已获授权**的 2 处文档修订；其余工作区内容与新提交一致。
+
+## 8) 恢复所需（**未执行，须用户批准**）
+  仅需令以下引用指向 6b2e06d24e11a079a6956c6f1a86615f23fe9b87：
+    refs/heads/codex/progress-bug-audit-20260918
+  以及三个 worktree 分支（值见 artifacts/WB-01/supplement-refs-before-commit.txt）：
+    refs/heads/codex/p00-p07-audit          = a9844db20875caba875d126fc82f03daf5ae6f84
+    refs/heads/codex/p00-p07-audit-round2   = ba9e562cb9bcd63c2b00e26ca1fc9e3cf8f2d67e
+    refs/heads/codex/p00-p08-audit-round3   = 1e990d16578ff002b3eef4b293562c68bafcf84e
+  本机 git 无法写入名字含 `/` 的 refs/heads/* 引用 —— 这正是失败原因，故**不重试**。
+  三个 worktree 的目录与索引均在盘上、未被改动；其 HEAD 分支引用待恢复后即可解析。

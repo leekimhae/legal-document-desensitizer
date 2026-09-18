@@ -1,0 +1,194 @@
+# WB-00 补核轮（2026-09-18）治理检查 —— 当前工作区，包含未提交修改
+# 命令: node --test tests/product/project-navigation.test.mjs tests/product/checkout-line-endings.test.mjs tests/product/source-binding.test.mjs tests/product/config-contract.test.mjs demo/tests/demo-contract.test.mjs
+# 说明: 本轮改动未提交，且工作区另有其他窗口的未提交改动；结论不能归到 HEAD 提交本身。
+# 本次是在全部文档修订完成后重跑（覆盖同一日志）。
+TAP version 13
+# Subtest: demo contains the four agreed workflow stages and parser choices
+ok 1 - demo contains the four agreed workflow stages and parser choices
+  ---
+  duration_ms: 0.7321
+  type: 'test'
+  ...
+# Subtest: Agent release gate excludes private artifacts
+ok 2 - Agent release gate excludes private artifacts
+  ---
+  duration_ms: 0.1636
+  type: 'test'
+  ...
+# Subtest: task book is numbered, testable, committed per task and never pushed without consent
+ok 3 - task book is numbered, testable, committed per task and never pushed without consent
+  ---
+  duration_ms: 0.1898
+  type: 'test'
+  ...
+# Subtest: task book records the completed P01 engineering foundation
+ok 4 - task book records the completed P01 engineering foundation
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: task book records synthetic T04.5 completion and advances to T05.1
+ok 5 - task book records synthetic T04.5 completion and advances to T05.1
+  ---
+  duration_ms: 2.2523
+  type: 'test'
+  ...
+# Subtest: task book roadmap contract rejects stale P03 status and premature P04 completion
+ok 6 - task book roadmap contract rejects stale P03 status and premature P04 completion
+  ---
+  duration_ms: 4.1104
+  type: 'test'
+  ...
+# Subtest: WebMCP stage tool validates input and supports all four stages
+ok 7 - WebMCP stage tool validates input and supports all four stages
+  ---
+  duration_ms: 0.1347
+  type: 'test'
+  ...
+# Subtest: review UI exposes category choice, manual selection, scope and undo controls
+ok 8 - review UI exposes category choice, manual selection, scope and undo controls
+  ---
+  duration_ms: 0.2762
+  type: 'test'
+  ...
+# Subtest: task book includes configurable categories and forward manual redaction
+ok 9 - task book includes configurable categories and forward manual redaction
+  ---
+  duration_ms: 0.4547
+  type: 'test'
+  ...
+# Subtest: fresh LF checkout passes tools/verify-license-baseline.mjs
+ok 10 - fresh LF checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 154.5216
+  type: 'test'
+  ...
+# Subtest: fresh LF checkout passes tools/verify-security-baseline.mjs
+ok 11 - fresh LF checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 134.14
+  type: 'test'
+  ...
+# Subtest: fresh LF checkout passes tests/product/project-navigation.test.mjs
+ok 12 - fresh LF checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 136.2167
+  type: 'test'
+  ...
+# Subtest: fresh CRLF checkout passes tools/verify-license-baseline.mjs
+ok 13 - fresh CRLF checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 120.0372
+  type: 'test'
+  ...
+# Subtest: fresh CRLF checkout passes tools/verify-security-baseline.mjs
+ok 14 - fresh CRLF checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 123.7173
+  type: 'test'
+  ...
+# Subtest: fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+ok 15 - fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 134.9147
+  type: 'test'
+  ...
+# Subtest: fresh mixed checkout passes tools/verify-license-baseline.mjs
+ok 16 - fresh mixed checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 114.4895
+  type: 'test'
+  ...
+# Subtest: fresh mixed checkout passes tools/verify-security-baseline.mjs
+ok 17 - fresh mixed checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 115.1536
+  type: 'test'
+  ...
+# Subtest: fresh mixed checkout passes tests/product/project-navigation.test.mjs
+ok 18 - fresh mixed checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 128.9321
+  type: 'test'
+  ...
+# Subtest: CRLF normalization still rejects content edits and genuine reading-budget overflow
+ok 19 - CRLF normalization still rejects content edits and genuine reading-budget overflow
+  ---
+  duration_ms: 416.2842
+  type: 'test'
+  ...
+# Subtest: root product package pins the approved stack and exposes one command per acceptance path
+ok 20 - root product package pins the approved stack and exposes one command per acceptance path
+  ---
+  duration_ms: 2.5245
+  type: 'test'
+  ...
+# Subtest: product workspace excludes the concept demo and generated runtime paths
+ok 21 - product workspace excludes the concept demo and generated runtime paths
+  ---
+  duration_ms: 56.8022
+  type: 'test'
+  ...
+# Subtest: minimal Electron entrypoints exist before product build is enabled
+ok 22 - minimal Electron entrypoints exist before product build is enabled
+  ---
+  duration_ms: 1.0591
+  type: 'test'
+  ...
+# Subtest: preload build keeps the fixed CommonJS output consumed through an entry-owned path
+ok 23 - preload build keeps the fixed CommonJS output consumed through an entry-owned path
+  ---
+  duration_ms: 1.1567
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 24 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 15.2479
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 25 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.3404
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 26 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.1382
+  type: 'test'
+  ...
+# Subtest: browser SHA-256 agrees with native SHA-256 across UTF-8 and block boundaries
+ok 27 - browser SHA-256 agrees with native SHA-256 across UTF-8 and block boundaries
+  ---
+  duration_ms: 25.0354
+  type: 'test'
+  ...
+# Subtest: Python and desktop bind identical snapshots and decisions, including documents with zero findings
+ok 28 - Python and desktop bind identical snapshots and decisions, including documents with zero findings
+  ---
+  duration_ms: 16.6366
+  type: 'test'
+  ...
+# Subtest: changed contents and file sets never produce publishable previews or ready drafts
+ok 29 - changed contents and file sets never produce publishable previews or ready drafts
+  ---
+  duration_ms: 3.5819
+  type: 'test'
+  ...
+# Subtest: legacy results are refused and old decisions cannot authorize a freshly scanned snapshot
+ok 30 - legacy results are refused and old decisions cannot authorize a freshly scanned snapshot
+  ---
+  duration_ms: 1.5057
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1722.283

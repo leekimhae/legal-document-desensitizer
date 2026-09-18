@@ -38,6 +38,17 @@ public static class Broker {
     }
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
     static extern SafeFileHandle CreateFileW(string path, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
+    // WB-02.  The append path writes through the handle it validated instead of
+    // going through System.IO, so "the object I checked" and "the object I wrote
+    // to" are one handle rather than two path resolutions that happen to agree.
+    [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)]
+    static extern bool ReadFile(SafeFileHandle handle, byte[] buffer, uint count, out uint read, IntPtr overlapped);
+    [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)]
+    static extern bool WriteFile(SafeFileHandle handle, byte[] buffer, uint count, out uint written, IntPtr overlapped);
+    [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)]
+    static extern bool FlushFileBuffers(SafeFileHandle handle);
+    [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)]
+    static extern bool SetFilePointerEx(SafeFileHandle handle, long distance, IntPtr position, uint method);
     [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)] static extern bool SetFileInformationByHandle(SafeFileHandle handle, int kind, byte[] data, uint size);
     [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)] static extern bool GetFileInformationByHandle(SafeFileHandle handle, out FileInfo info);
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)] static extern uint GetFinalPathNameByHandleW(SafeFileHandle handle, StringBuilder path, uint size, uint flags);
@@ -138,6 +149,56 @@ public static class Broker {
         int value = (int)raw; if (value < 1 || value > maximum) Fail("PATH_LIMIT"); return value;
     }
     static void Expected(PathLease lease, string identity) { if (identity != null && Identity(lease.Info) != identity) Fail("PATH_CHANGED"); }
+    static long Long(Dictionary<string, object> input, string name) {
+        object raw; if (!input.TryGetValue(name, out raw) || !(raw is int)) { Fail("PATH_PROTOCOL"); return 0; }
+        long value = (int)raw; if (value < 0 || value > 1073741824L) Fail("PATH_LIMIT"); return value;
+    }
+    // WB-02.  Append writes at EOF and cannot create: first creation is the
+    // existing `write` op, so the two paths stay separately atomic instead of one
+    // operation meaning two different things.  CAS is the second of the two
+    // mechanisms §5.4.1 requires - identity binding alone cannot notice that the
+    // content was appended to by somebody else, because appending in place does
+    // not change the file index.  The expected digest is the line-ending-normalised
+    // one, paired with the raw byte length: an editor that rewrites LF as CRLF
+    // changes the length even where the normalised digest would not.
+    static object Append(PathLease lease, Dictionary<string, object> input) {
+        byte[] payload = Convert.FromBase64String(Str(input,"data"));
+        if (payload.Length > 1048576) Fail("PATH_LIMIT");
+        if ((lease.Info.Attributes & 0x10) != 0) Fail("PATH_DENIED");
+        long expectedBytes = Long(input, "expectedBytes");
+        string expectedDigest = Str(input, "expectedDigest");
+        if (!Regex.IsMatch(expectedDigest, "^[a-f0-9]{64}$")) Fail("PATH_PROTOCOL");
+        long actual = Size(lease.Info);
+        if (actual != expectedBytes) Fail("PATH_CHANGED");
+        using (SHA256 hash = SHA256.Create()) {
+            if (!SetFilePointerEx(lease.Handle, 0L, IntPtr.Zero, 0)) NativeFailure();
+            byte[] chunk = new byte[65536]; long remaining = actual; int pendingCr = -1;
+            while (remaining > 0) {
+                uint want = (uint)Math.Min((long)chunk.Length, remaining); uint got;
+                if (!ReadFile(lease.Handle, chunk, want, out got, IntPtr.Zero)) NativeFailure();
+                if (got == 0) Fail("PATH_CHANGED");
+                // \r\n and a lone \r both become \n, matching the Python and
+                // TypeScript normalisation exactly.
+                byte[] normalised = new byte[got + 1]; int n = 0;
+                for (uint i = 0; i < got; i++) {
+                    byte b = chunk[i];
+                    if (pendingCr >= 0) { if (b != 0x0a) normalised[n++] = 0x0a; pendingCr = -1; }
+                    if (b == 0x0d) pendingCr = 1; else normalised[n++] = b;
+                }
+                if (n > 0) hash.TransformBlock(normalised, 0, n, null, 0);
+                remaining -= got;
+            }
+            if (pendingCr >= 0) hash.TransformBlock(new byte[] { 0x0a }, 0, 1, null, 0);
+            hash.TransformFinalBlock(new byte[0], 0, 0);
+            string digest = BitConverter.ToString(hash.Hash).Replace("-","").ToLowerInvariant();
+            if (digest != expectedDigest) Fail("PATH_CHANGED");
+        }
+        uint written;
+        if (!WriteFile(lease.Handle, payload, (uint)payload.Length, out written, IntPtr.Zero)) NativeFailure();
+        if (written != payload.Length) Fail("PATH_IO");
+        if (!FlushFileBuffers(lease.Handle)) NativeFailure();
+        return new Dictionary<string, object> {{"bytes", payload.Length}, {"identity", Identity(lease.Info)}};
+    }
     static Dictionary<string, object> Info(PathLease lease) { return new Dictionary<string, object> {
         {"identity", Identity(lease.Info)}, {"directory", (lease.Info.Attributes & 0x10) != 0}, {"readonly", (lease.Info.Attributes & 1) != 0}, {"bytes", Size(lease.Info)} }; }
     // Named-security APIs keep the ACL path in the same \\?\ namespace as every other
@@ -262,7 +323,7 @@ public static class Broker {
         return new Dictionary<string, object> {{"applied",true}};
     }
     static object Execute(Dictionary<string, object> input) {
-        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","data","sid","access","destination"};
+        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","data","sid","access","destination","expectedBytes","expectedDigest"};
         foreach (string key in input.Keys) if (!allowed.Contains(key)) Fail("PATH_PROTOCOL");
         string op = Str(input,"op"), path = Str(input,"path"), anchor = Str(input,"anchor",true), anchorIdentity = Str(input,"anchorIdentity",true);
         string identity = Str(input,"identity",true);
@@ -287,13 +348,20 @@ public static class Broker {
                 using (PathLease created = Open(path, 0x80, 3, anchor, anchorIdentity)) return Info(created);
             }
         }
-        if (op != "inspect" && op != "read" && op != "hash" && op != "write" && op != "acl-grant" && op != "acl-revoke" && op != "acl-recover" && op != "acl-check" && op != "lock" && op != "unlock") Fail("PATH_PROTOCOL");
+        if (op != "inspect" && op != "read" && op != "hash" && op != "write" && op != "append" && op != "acl-grant" && op != "acl-revoke" && op != "acl-recover" && op != "acl-check" && op != "lock" && op != "unlock") Fail("PATH_PROTOCOL");
         byte[] writeBytes = null;
         if (op == "write") { writeBytes = Convert.FromBase64String(Str(input,"data")); if (writeBytes.Length > 1048576) Fail("PATH_LIMIT"); }
-        uint rights = op == "read" || op == "hash" ? 0x80000000u : op == "write" ? 0x40000000u : 0x80u;
+        // Append needs to both read the file (for CAS) and write it (at EOF), so
+        // the single handle carries FILE_READ_DATA | FILE_APPEND_DATA rather than
+        // the append bit alone; a second open for the read would be a second path
+        // resolution and the window this op exists to close.  It keeps
+        // OPEN_EXISTING: `write` owns first creation, so "append" can never mean
+        // "start a new file and call it the same ledger".
+        uint rights = op == "read" || op == "hash" ? 0x80000000u : op == "write" ? 0x40000000u : op == "append" ? 0x80000004u : 0x80u;
         using (PathLease lease = Open(path, rights, op == "write" ? 1u : 3u, anchor, anchorIdentity)) {
             Expected(lease, identity);
             if (op == "inspect") return Info(lease);
+            if (op == "append") return Append(lease, input);
             if (op == "lock" || op == "unlock") return Lock(lease,input);
             if (op == "acl-grant" || op == "acl-revoke" || op == "acl-recover" || op == "acl-check") return Acl(lease, input, op != "acl-grant");
             if ((lease.Info.Attributes & 0x10) != 0) Fail("PATH_DENIED");

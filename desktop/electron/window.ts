@@ -1,10 +1,14 @@
-import { BrowserWindow } from 'electron';
+import { app, BrowserWindow } from 'electron';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { installWindowIpc } from './ipc/register.ts';
 import type { StatusHandler } from './ipc/dispatcher.ts';
 import { installWindowSecurity } from './security';
-import { installWorkspaceIpc } from './workspace/register.ts';
+import { installWorkspaceIpc, nativeWorkspaceController } from './workspace/register.ts';
 import type { WorkspaceController } from './workspace/workspace-controller.ts';
+import { WorkspaceStore } from './workspace/workspace-store.ts';
+import { installCaseIpc, nativeCaseChannel, type CaseChannel } from './case/register.ts';
+import type { CaseChannelOptions } from './case/case-controller.ts';
 
 export interface MainWindowOptions {
   preloadPath: string;
@@ -15,6 +19,26 @@ export interface MainWindowOptions {
   useContentSize?: boolean;
   statusProvider?: StatusHandler;
   workspaceController?: WorkspaceController;
+  /** Supplied by the acceptance harnesses, which drive both channels without a
+   *  real user profile.  Absent in production, where the store and the session are
+   *  built here so that both channels resolve the same case roots. */
+  caseChannel?: CaseChannel;
+  /** The engine-facing dependencies of the case channel, used only when
+   *  `caseChannel` is absent.  They are a required group rather than optional
+   *  fields because a channel built without an `installRoot` would answer the read
+   *  actions normally and refuse the three write actions - a whole half of the
+   *  surface silently missing is the failure mode this shape rules out.  Tests that
+   *  need the reads only pass `caseChannel` and skip this. */
+  caseOptions?: CaseChannelOptions;
+  /** Overridden by tests that need a throwaway engine tree; production leaves it
+   *  unset and the profile directory is used. */
+  caseRootBase?: string;
+  /** Overrides for the parts of the options group a caller wants to set without
+   *  spelling out the roots.  Only read by `caseOptions`. */
+  scanTimeoutMs?: number;
+  collectSecret?: CaseChannelOptions['collectSecret'];
+  sendSecret?: CaseChannelOptions['sendSecret'];
+  workspaceStore?: WorkspaceStore;
 }
 
 export function createMainWindow(options: MainWindowOptions): BrowserWindow {
@@ -40,8 +64,15 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
   installWindowSecurity(window.webContents);
 
   const developmentUrl = process.env.ELECTRON_RENDERER_URL;
-  installWindowIpc(window.webContents, developmentUrl || pathToFileURL(options.rendererPath).href, options.statusProvider);
-  installWorkspaceIpc(window, developmentUrl || pathToFileURL(options.rendererPath).href, options.workspaceController);
+  const trustedUrl = developmentUrl || pathToFileURL(options.rendererPath).href;
+  // One store, one session, two channels: a second store would be a second answer
+  // to "which case is open".
+  const store = options.workspaceStore ?? defaultStore();
+  const channel = options.caseChannel ?? nativeCaseChannel(store, caseOptions(options));
+  const workspace = options.workspaceController ?? nativeWorkspaceController(window, store);
+  installWindowIpc(window.webContents, trustedUrl, options.statusProvider);
+  installWorkspaceIpc(window, trustedUrl, workspace, channel.session);
+  installCaseIpc(window, trustedUrl, channel);
   if (developmentUrl) {
     void window.loadURL(developmentUrl);
   } else {
@@ -49,4 +80,27 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
   }
 
   return window;
+}
+
+function defaultStore(): WorkspaceStore {
+  const local = process.env.LOCALAPPDATA;
+  // No profile directory means no case can be resolved; the store still has to
+  // exist because both channel installers take one, and every action that needs a
+  // case root refuses with a workspace error rather than opening something else.
+  return new WorkspaceStore(join(local ?? '.', 'CaseRedactor', 'workspaces'), app.getVersion());
+}
+
+/** The engine roots, taken from the profile rather than from the working
+ *  directory: the packaged app has no meaningful cwd, and a sidecar resolved
+ *  relative to whatever directory the process happened to start in is the kind of
+ *  path that works in development and not after installation. */
+function caseOptions(options: MainWindowOptions): CaseChannelOptions {
+  const base = options.caseRootBase ?? join(app.getPath('userData'), 'engine');
+  return {
+    installRoot: join(base, 'install'),
+    recoveryRoot: join(base, 'recovery'),
+    scanTimeoutMs: options.scanTimeoutMs ?? 60_000,
+    collectSecret: options.collectSecret,
+    sendSecret: options.sendSecret,
+  };
 }

@@ -1,9 +1,10 @@
 import { EventEmitter } from 'node:events';
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
-import { MAX_FRAME_BYTES, sidecarMessageSchema } from '../../shared/sidecar-contract.ts';
+import { MAX_FRAME_BYTES, SECRET_LABEL, sidecarMessageSchema } from '../../shared/sidecar-contract.ts';
 import { strictJson } from '../ipc/strict-json.ts';
 
 const identity={protocolVersion:z.literal(1),type:z.literal('host'),jobId:uuidSchema};
@@ -38,9 +39,10 @@ export class HostFrameDecoder {
   }
   end():void {if(this.closed||this.body||this.headerLength)throw Error('PROTOCOL_ERROR');this.closed=true;}
 }
-export interface HostTransport extends EventEmitter {send(message:unknown):void;close():void;terminate():void;}
+export interface HostTransport extends EventEmitter {send(message:unknown):void;sendSecret(secret:Buffer):void;close():void;terminate():void;}
 export class NativeHostTransport extends EventEmitter implements HostTransport {
   private readonly child:ChildProcessWithoutNullStreams;private readonly decoder=new HostFrameDecoder();private failed=false;
+  private readonly secretSalt=randomBytes(8);private secretSequence=0;
   constructor(installRoot:string,engine:'markitdown'|'mineru'='markitdown') {
     super();
     this.child=spawn(join(installRoot,engine==='mineru'?'out/native/MineruHost.exe':'out/native/SidecarHost.exe'),[],{windowsHide:true,stdio:'pipe',
@@ -55,6 +57,25 @@ export class NativeHostTransport extends EventEmitter implements HostTransport {
   send(message:unknown):void {
     if(this.child.stdin.destroyed||this.child.stdin.writableLength>2*MAX_FRAME_BYTES)throw Error('TRANSPORT_ERROR');
     this.child.stdin.write(hostFrame(message));
+  }
+  // A secret frame is the same 4-byte-length framing as every other frame, and it
+  // travels on the same stdin pipe.  It deliberately does not go through
+  // `hostFrame`: that function serialises an object, and an object is exactly
+  // what a secret must not become - JSON escapes, logs and error paths all assume
+  // strings.  The frame body is a raw byte string, and the host reads it as one.
+  //
+  // Composition is `SEAL1` + 8 random bytes + 4-byte big-endian length + the
+  // secret, so the host can tell a secret frame from a JSON frame without a
+  // discriminator field, and so two secrets in one job cannot be reordered into
+  // one another.  The label is checked at both ends; a mismatch is a protocol
+  // error rather than a guess.
+  sendSecret(secret:Buffer):void {
+    if(!Buffer.isBuffer(secret)||secret.length<1||secret.length>4096)throw Error('TRANSPORT_ERROR');
+    if(this.child.stdin.destroyed||this.child.stdin.writableLength>2*MAX_FRAME_BYTES)throw Error('TRANSPORT_ERROR');
+    const salt=Buffer.alloc(8);this.secretSalt.copy(salt);salt.writeUInt32BE(this.secretSequence++>>>0,4);
+    const body=Buffer.concat([SECRET_LABEL,salt,Buffer.from([0,0,0,secret.length]),secret]);
+    const header=Buffer.alloc(4);header.writeUInt32BE(body.length);
+    try {this.child.stdin.write(Buffer.concat([header,body]));} finally {secret.fill(0);}
   }
   close():void {this.child.stdin.end();}
   terminate():void {this.child.kill();}

@@ -87,7 +87,7 @@ import sys
 REPO = Path(__file__).absolute().parents[2]
 sys.path.insert(0, str(REPO / 'python-core'))
 from desensitizer_core import sensitive  # noqa: E402
-from desensitizer_core.sensitive import audit, recovery, resolution, signature, vault, verify  # noqa: E402
+from desensitizer_core.sensitive import audit, container, recovery, resolution, signature, vault, verify  # noqa: E402
 
 ALL = list(sensitive.IMPLEMENTED_IDS)
 CORPUS = REPO / 'python-core/tests/fixtures/sensitive-corpus-v3.json'
@@ -1096,6 +1096,17 @@ VAULT_LOG_INNOCENT = ('vault sealed for case %s', 'envelope %s recorded in the m
 VAULT_LOG_SECRETS = ('master=%s', 'salt=%s nonce=%s', 'value=%s', 'ciphertext=%s')
 
 
+def _operation_id_for(case_id, seed_hex):
+    """A uuid v4-shaped operation id derived from the seal itself.
+
+    Deterministic on purpose: the acceptance re-runs the same request and
+    compares two runs, so a random id would make two identical requests differ
+    in a field that is supposed to describe the operation and not the run.
+    """
+    digest = hashlib.sha256(('%s|%s' % (case_id, seed_hex)).encode('utf-8')).hexdigest()
+    return '%s-%s-4%s-8%s-%s' % (digest[0:8], digest[8:12], digest[13:16], digest[17:20], digest[20:32])
+
+
 def _vault_workspace(request):
     """A real internal area, a real publish area, a real log file.
 
@@ -1124,7 +1135,27 @@ def _vault_workspace(request):
     receipt = vault.envelope_receipt(envelope)
     mapping_path = mapping_dir / 'mapping.json'
     section = vault.assert_mapping_target(str(mapping_path))
-    mapping_path.write_text(json.dumps(envelope, ensure_ascii=False), 'utf-8')
+    # §4.7.4.4 (i): the file on disk is a commit container whose `payload` is the
+    # envelope, verbatim.  The envelope itself is untouched - its 12 fields and
+    # its `kdfVersion` are pinned across languages - and `vault.open` never sees
+    # the wrapper, because every consumer of an envelope is handed the object
+    # rather than a path.  This is the only place in the repository that writes
+    # an envelope to disk, which is why containerising it costs this one line.
+    mapping = container.build(
+        action='vault.seal',
+        # `operationId` is a uuid v4 by contract, so the fallback for a caller
+        # that did not supply one is a deterministic uuid-shaped value rather
+        # than an arbitrary label: a plain string would be refused by `check`,
+        # and loosening the validator to admit it would drop the shape the
+        # ledger binds on.
+        operation_id=request.get('operationId', _operation_id_for(case_id, receipt['envelopeSha256'])),
+        request_digest=request.get('requestDigest', receipt['envelopeSha256']),
+        input_digest=request.get('inputDigest', receipt['envelopeSha256']),
+        pre_state_digest=request.get('preStateDigest'),
+        result_payload=receipt,
+        stable_digest=request.get('stableDigest', receipt['envelopeSha256']),
+        payload=envelope)
+    mapping_path.write_bytes(container.container_bytes(mapping))
 
     refusals = {'publish': None, 'rawSection': None}
     publish_target = publish_dir / 'mapping.json'

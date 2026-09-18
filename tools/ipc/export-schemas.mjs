@@ -6,6 +6,8 @@ import { sidecarMessageSchema } from '../../desktop/shared/sidecar-contract.ts';
 import { workspaceRequestSchema, workspaceResponseSchema } from '../../desktop/shared/workspace-contract.ts';
 import { configurationManifestSchema, configurationPointerSchema, unpublishedPointerSchema } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importReceiptSchema } from '../../desktop/shared/import-contract.ts';
+import { caseRequestSchema, caseResponseSchema } from '../../desktop/shared/case-contract.ts';
+import { releaseRequestSchema, releaseResponseSchema } from '../../desktop/shared/release-contract.ts';
 
 const output = new URL('../../contracts/ipc/', import.meta.url);
 const schemas = {
@@ -20,6 +22,10 @@ const schemas = {
   'workspace-pointer-v1': configurationPointerSchema,
   'unpublished-pointer-v1': unpublishedPointerSchema,
   'import-receipt-v1': importReceiptSchema,
+  'case-request-v1': caseRequestSchema,
+  'case-response-v1': caseResponseSchema,
+  'release-request-v1': releaseRequestSchema,
+  'release-response-v1': releaseResponseSchema,
 };
 const check = process.argv.includes('--check');
 if (!check) await mkdir(output, { recursive: true });

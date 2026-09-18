@@ -83,9 +83,9 @@ class WorkerTests(unittest.TestCase):
                                         format="txt", sourceSha256=hashlib.sha256(self.source.read_bytes()).hexdigest()),
                             timeoutMs=30000)
 
-    def start(self, extra=(), command=None):
+    def start(self, extra=(), command=None, cwd=None):
         process = subprocess.Popen(command or [sys.executable, "-I", "-B", str(WORKER), *extra],
-                                   cwd=self.work, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                                   cwd=cwd or self.work, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         def cleanup():
             if process.poll() is None:
                 process.kill()
@@ -476,6 +476,203 @@ class WorkerTests(unittest.TestCase):
         stdout, stderr = process.communicate(timeout=5)
         self.assertNotEqual(process.returncode, 0)
         self.assertEqual((stdout, stderr), (b"", b""))
+
+    # ---- The secret frame -------------------------------------------------
+    # A passphrase travels on the same stdin the JSON frames use, in a shape
+    # that is not JSON, and its sender is told only what it must not do (no
+    # argument list, no environment, no temporary file) - never that it has to
+    # wait for the request to be written first.  So both orders are legal, and
+    # the tests below are the two of them plus the ways a delivery can be
+    # wrong.  What they are *not* allowed to do is pass because the reader was
+    # loosened: each refusal is asserted by its own code.
+
+    PASSPHRASE = b"synthetic-passphrase-not-a-real-one"
+
+    def secret_frame(self, secret=None, salt=bytes(8), label=b"SEN1", declared=None):
+        body = secret if secret is not None else self.PASSPHRASE
+        inner = struct.pack(">I", len(body) if declared is None else declared)
+        return frame(label + salt + inner + body)
+
+    def seal_request(self, case_root, output, envelope_salt_hex, timeout=30000):
+        """A `vault-seal` request the worker can accept on shape alone.
+
+        The record is a synthetic one in an implemented category: an empty
+        record list is refused by the vault itself, and a test about frame order
+        must fail for frame-order reasons or not at all.
+        """
+        from desensitizer_core.sensitive import vault
+        return dict(protocolVersion=1, type="request", requestId=str(uuid.uuid4()),
+                    jobId=self.job_id, caseId=self.case_id, method="sensitive.vault-seal",
+                    params=dict(inputPath=str(case_root), outputPath=str(output),
+                                inputIdentity=native_identity(case_root),
+                                outputDirectoryIdentity=native_identity(output),
+                                format="txt", sourceSha256=hashlib.sha256(b"{}").hexdigest(),
+                                input={"records": [{"token": "[电话#1]",
+                                                    "categoryId": vault.LINKED_CATEGORIES[0],
+                                                    "values": ["13800138000"]}],
+                                       "envelopeSaltHex": envelope_salt_hex}),
+                    timeoutMs=timeout)
+
+    def seal_case(self):
+        """A case root with its own output directory, and a salt record on disk.
+
+        The record is written because a seal without one is refused before the
+        passphrase is ever looked at, and these tests are about the passphrase.
+        """
+        from desensitizer_core.sensitive import passphrase
+        root = Path(self.temp.name) / ("seal-" + str(uuid.uuid4()))
+        output = root / "02_解析中间产物" / str(uuid.uuid4())
+        output.mkdir(parents=True)
+        (root / "03_实体与映射").mkdir(parents=True, exist_ok=True)
+        envelope_salt_hex = "ab" * 16
+        record = passphrase.salt_record(bytes.fromhex("cd" * 16))
+        (root / passphrase.salt_file_relative()).write_bytes(passphrase.salt_file_bytes(record))
+        return root, output, envelope_salt_hex
+
+    def run_seal(self, request, frames, close_after=None, timeout=30):
+        """Drive a seal and stop at its terminal frame.
+
+        The stream is left open while the job runs, which is what the host does:
+        closing it is itself an event the worker is entitled to read - it means
+        "no further frame is coming", which for a seal is an answer about the
+        passphrase.  `close_after` is for the tests that mean to send that
+        event, and it is the number of frames to write before doing so; without
+        it the stream is closed only once the worker has answered, so that the
+        answer under test is the one the frames produced.
+        """
+        process = self.start(cwd=request["params"]["outputPath"])
+        for raw in frames:
+            process.stdin.write(raw)
+            process.stdin.flush()
+            time.sleep(0.05)
+        if close_after is not None and close_after <= len(frames):
+            process.stdin.close()
+            close_after = None
+        pending = bytearray()
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if pending:
+                seen = messages(bytes(pending))
+                if seen and seen[-1]["type"] in ("result", "error"):
+                    break
+            chunk = process.stdout.read1(65536)
+            if not chunk:
+                time.sleep(0.01)
+                continue
+            pending.extend(chunk)
+        process.stdin.close()
+        process.wait(timeout=timeout)
+        stderr = process.stderr.read()
+        return process.returncode, messages(bytes(pending) + process.stdout.read()), stderr
+
+    def test_a_secret_sent_before_the_request_is_read_in_that_order(self):
+        root, output, salt = self.seal_case()
+        request = self.seal_request(root, output, salt)
+        # The sender decided the order; the worker must not decide it back.
+        code, events, stderr = self.run_seal(request, [self.secret_frame(), frame(request)])
+        self.assertEqual(stderr, b"")
+        self.assertEqual(code, 0)
+        self.assertEqual(events[-1]["type"], "result")
+        self.assertEqual(events[-1]["result"]["state"], "complete")
+        self.assertTrue((root / "03_实体与映射" / "mapping.json").is_file())
+        self.assertFalse((output / "mapping.json").exists())
+
+    def test_a_secret_sent_after_the_request_is_read_in_that_order(self):
+        root, output, salt = self.seal_case()
+        request = self.seal_request(root, output, salt)
+        code, events, stderr = self.run_seal(request, [frame(request), self.secret_frame()])
+        self.assertEqual(stderr, b"")
+        self.assertEqual(code, 0)
+        self.assertEqual(events[-1]["type"], "result")
+
+    def test_a_second_secret_frame_for_one_vault_is_refused(self):
+        """Two passphrases for one vault is a refusal, and it is coded.
+
+        The request is written first so that the job *has* an identity: only
+        then can the worker name the job it is refusing.  Two secrets with no
+        request at all would be refused earlier, where naming is impossible -
+        that case is its own test above.
+        """
+        root, output, salt = self.seal_case()
+        request = self.seal_request(root, output, salt)
+        code, events, stderr = self.run_seal(
+            request, [frame(request), self.secret_frame(),
+                      self.secret_frame(secret=b"another-passphrase")])
+        self.assertEqual(stderr, b"")
+        self.assertNotEqual(code, 0)
+        self.assertEqual(events[-1]["error"]["code"], "PROTOCOL_ERROR")
+        self.assertFalse((root / "03_实体与映射" / "mapping.json").exists())
+
+    def test_two_secrets_with_no_request_at_all_are_refused_silently(self):
+        """The staging holds one early secret; a second is not a job either."""
+        root, output, salt = self.seal_case()
+        request = self.seal_request(root, output, salt)
+        code, events, stderr = self.run_seal(
+            request, [self.secret_frame(), self.secret_frame(secret=b"another-passphrase")])
+        self.assertNotEqual(code, 0)
+        self.assertEqual(events, [])
+        self.assertEqual(stderr, b"")
+        self.assertFalse((root / "03_实体与映射" / "mapping.json").exists())
+
+    def test_a_stream_that_ends_without_a_secret_names_the_key_not_the_deadline(self):
+        root, output, salt = self.seal_case()
+        # A deadline that cannot possibly have been reached in the test's own
+        # runtime: `TIMEOUT` here would be the clock talking, not the truth.
+        request = self.seal_request(root, output, salt, timeout=60000)
+        started = time.monotonic()
+        # One frame in, then the stream ends: the passphrase is not coming.
+        code, events, stderr = self.run_seal(request, [frame(request)], close_after=1)
+        elapsed = time.monotonic() - started
+        self.assertEqual(stderr, b"")
+        self.assertNotEqual(code, 0)
+        self.assertEqual(events[-1]["error"]["code"], "SENSITIVE_VAULT_KEY_UNAVAILABLE")
+        self.assertLess(elapsed, 20, "the refusal had to be immediate, not a deadline")
+        self.assertFalse((root / "03_实体与映射" / "mapping.json").exists())
+
+    def test_a_secret_frame_whose_two_lengths_disagree_is_refused(self):
+        """Both lengths have to agree, and disagreement is silent.
+
+        The outer length is the transport's, the inner one is the sender's; a
+        frame that disagrees with itself is not one to guess about.  It is also
+        a frame that arrives *before* the request, so there is no identity to
+        answer with yet: the refusal is the silent non-zero exit that
+        `test_real_invalid_frames_and_extra_arguments_are_silent_failures`
+        already fixes for parse-stage failures.  Asserting a coded `error` frame
+        here would be asking the worker to name a job it has not read.
+        """
+        root, output, salt = self.seal_case()
+        request = self.seal_request(root, output, salt)
+        code, events, stderr = self.run_seal(
+            request, [self.secret_frame(declared=len(self.PASSPHRASE) + 1), frame(request)])
+        self.assertNotEqual(code, 0)
+        self.assertEqual(events, [])
+        self.assertEqual(stderr, b"")
+        self.assertFalse((root / "03_实体与映射" / "mapping.json").exists())
+
+    def test_no_passphrase_bytes_reach_any_frame_or_output(self):
+        root, output, salt = self.seal_case()
+        request = self.seal_request(root, output, salt)
+        code, events, stderr = self.run_seal(request, [self.secret_frame(), frame(request)])
+        wire = json.dumps(events, ensure_ascii=False).encode("utf-8")
+        self.assertNotIn(self.PASSPHRASE, wire)
+        self.assertNotIn(self.PASSPHRASE, stderr)
+        written = (root / "03_实体与映射" / "mapping.json").read_bytes()
+        self.assertNotIn(self.PASSPHRASE, written)
+
+    def test_the_worker_acks_nothing_before_the_request_arrives(self):
+        """A secret on its own is not a job; silence is the correct answer.
+
+        This is the guard rail the staging must not break: holding an early
+        secret is not the same as starting to answer frames for a request that
+        has not been read.
+        """
+        process = self.start(cwd=self.work)
+        process.stdin.write(self.secret_frame())
+        process.stdin.flush()
+        time.sleep(0.3)
+        self.assertIsNone(process.poll(), "the worker answered a request it had not read")
+        process.kill()
+        process.wait(timeout=5)
 
 
 def read_wire(stream):

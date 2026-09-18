@@ -3,11 +3,20 @@
 Main authorizes the material and pins its ancestry; the worker independently checks
 the granted file handle, immutable source digest and fixed internal output layout.
 No raw document, pathname, library log or exception enters the protocol channel.
+
+Three of the methods on this channel are the *case* methods - `sensitive.scan`,
+`sensitive.resolve` and `sensitive.vault-seal`.  They differ from the document
+methods in exactly one respect that matters here: one of them takes a secret, and
+that secret arrives on a second frame shape that is not JSON.  Everything about
+that shape is decided in `read_secret` below, and nothing about it is decided
+anywhere else.
 """
 import sys
 sys.dont_write_bytecode = True
 
 import hashlib
+import hmac
+import importlib
 import json
 import os
 from pathlib import Path
@@ -17,6 +26,7 @@ import stat
 import struct
 import threading
 import time
+import traceback
 
 # Isolated embedded Python excludes the script directory and ignores PYTHONPATH.
 # Only this fixed installation package root is added, never cwd or caller paths.
@@ -26,6 +36,7 @@ if _CORE_ROOT not in sys.path:
 MAX_INPUT_BYTES = 16 * 1024 * 1024
 MAX_OUTPUT_BYTES = 32 * 1024 * 1024
 MAX_FRAME_BYTES = 1048576
+MAX_SECRET_BYTES = 4096
 _UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
 _HASH = re.compile(r"[0-9a-f]{64}\Z")
 _NATIVE_ID = re.compile(r"[0-9a-f]{8}:[0-9a-f]{16}\Z")
@@ -37,6 +48,19 @@ _ERRORS = {"PROTOCOL_ERROR": "通信协议校验失败。", "INTERNAL_ERROR": "�
            "MARKITDOWN_RUNTIME_INTEGRITY": "MarkItDown 运行环境完整性校验失败。"}
 _SAMPLE_ERRORS = frozenset(("PDF_ENCRYPTED", "INVALID_PDF", "DOCUMENT_LIMIT_EXCEEDED",
                             "MARKITDOWN_RUNTIME_INTEGRITY"))
+# An engine code travels with its own name and no catalogue entry of ours: the
+# message a user sees for `SENSITIVE_VAULT_*` belongs to the layer that raised
+# it (§4.3.1), and inventing a second message here would be a second reading of
+# one refusal.  This is the placeholder for the frame only.
+_ENGINE_MESSAGE = "操作未能完成。"
+# The case methods share one param shape: a case root to read from, one job
+# output directory to write to, both pinned by identity, and an opaque `input`
+# carrying the stage's own vocabulary.  The host checks the two identities and
+# the two paths; what `input` may contain is this module's business.
+_CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal")
+_CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
+                          "format", "sourceSha256", "input"))
+_SECRET_LABEL = b"SEN1"
 
 
 def convert_document(data, format):
@@ -65,6 +89,25 @@ class ProtocolError(Exception):
 class WorkerError(Exception):
     def __init__(self, code="INTERNAL_ERROR"):
         self.code = code if code in _ERRORS else "INTERNAL_ERROR"
+        super().__init__(self.code)
+
+
+class EngineError(Exception):
+    """An engine's own code, carried to Main unchanged.
+
+    §4.3.1 splits the two tables on purpose: the IPC set above is this worker's
+    vocabulary, while `SENSITIVE_VAULT_*`, `SENSITIVE_POLICY_*` and their
+    siblings belong to the engine and are *passed through* by Main.  Folding an
+    engine code into `WorkerError` would silently rewrite it to
+    `INTERNAL_ERROR` - the refusal would still happen, and the lawyer would be
+    told the wrong reason - so the two are separate classes and the wire
+    distinguishes them by which of the two a caller raised.
+    """
+
+    def __init__(self, code):
+        if type(code) is not str or not re.fullmatch(r"[A-Z][A-Z0-9_]*", code):
+            raise WorkerError("INTERNAL_ERROR")
+        self.code = code
         super().__init__(self.code)
 
 
@@ -108,6 +151,16 @@ def _validate(value):
         if value["method"] == "core.status":
             if params:
                 raise ProtocolError()
+        elif value["method"] in _CASE_METHODS:
+            if (set(params) != _CASE_PARAMS
+                    or params["format"] != "txt"
+                    or type(params["sourceSha256"]) is not str or not _HASH.fullmatch(params["sourceSha256"])
+                    or any(type(params[key]) is not str or not _NATIVE_ID.fullmatch(params[key])
+                           for key in ("inputIdentity", "outputDirectoryIdentity"))
+                    or any(type(params[key]) is not str or not 1 <= len(params[key]) <= 32767
+                           or "\0" in params[key] for key in ("inputPath", "outputPath"))
+                    or type(params["input"]) is not dict):
+                raise ProtocolError()
         elif value["method"] in ("document.convert", "document.pdf-sample"):
             if (set(params) != {"inputPath", "outputPath", "format", "sourceSha256", "inputIdentity", "outputDirectoryIdentity"}
                     or params["format"] not in ("txt", "html", "docx", "pdf")
@@ -138,6 +191,83 @@ def read_message(stream):
         return _validate(json.loads(body, object_pairs_hook=_object, parse_constant=invalid_constant))
     except (ValueError, TypeError, KeyError, UnicodeError, RecursionError, OSError):
         raise ProtocolError() from None
+
+
+class SecretFrame:
+    """The passphrase, as it arrived, and the ability to forget it.
+
+    A `bytes` would have been simpler and would also have been copyable into a
+    log line by accident.  Wrapping it in an object with one reader and one
+    `wipe` makes "the secret was dropped when the job ended" a thing a caller
+    can do rather than a thing a reviewer has to believe.
+    """
+
+    __slots__ = ("_body",)
+
+    def __init__(self, body):
+        self._body = bytearray(body)
+
+    def take(self):
+        return bytes(self._body)
+
+    def wipe(self):
+        for index in range(len(self._body)):
+            self._body[index] = 0
+        self._body = bytearray()
+
+
+def read_frame(stream):
+    """Read one frame off the wire and say which of the two shapes it is.
+
+    A secret frame is `SEN1` + 8 bytes of salt + a 4-byte big-endian length + the
+    body, and it is *not* JSON.  Running it through the JSON reader first would
+    mean the bytes went through a deserialiser - and possibly into an error
+    message - before anyone had decided they were a secret, so the label is
+    tested first and exactly.
+
+    Returns `("message", value)`, `("secret", SecretFrame)`, or `None` at end of
+    stream.
+    """
+    header = _read_exact_or_none(stream, 4)
+    if header is None:
+        return None
+    length = struct.unpack(">I", header)[0]
+    if not 1 <= length <= MAX_FRAME_BYTES:
+        raise ProtocolError()
+    body = _read_exact(stream, length)
+    if len(body) >= 16 and body[:4] == _SECRET_LABEL:
+        declared = struct.unpack(">I", body[12:16])[0]
+        # Both lengths have to agree: the outer one is what the transport framed,
+        # the inner one is what the sender said it was sending, and a frame whose
+        # two accounts of its own size disagree is not a frame to guess about.
+        if declared != len(body) - 16 or not 1 <= declared <= MAX_SECRET_BYTES:
+            raise ProtocolError()
+        return "secret", SecretFrame(body[16:])
+    def invalid_constant(_):
+        raise ProtocolError()
+    try:
+        text = body.decode("utf-8", errors="strict")
+        return "message", _validate(json.loads(text, object_pairs_hook=_object,
+                                               parse_constant=invalid_constant))
+    except (ValueError, TypeError, KeyError, UnicodeError, RecursionError, OSError):
+        raise ProtocolError() from None
+
+
+def _read_exact_or_none(stream, length):
+    """`_read_exact`, but a clean end-of-stream is `None` rather than an error.
+
+    A partial header is not end-of-stream: the peer promised a length and then
+    went away, and that is a protocol failure like any other.
+    """
+    data = bytearray()
+    while len(data) < length:
+        chunk = stream.read(length - len(data))
+        if not chunk:
+            if not data:
+                return None
+            raise ProtocolError()
+        data.extend(chunk)
+    return bytes(data)
 
 
 def _path(raw):
@@ -262,42 +392,405 @@ def prepare_conversion(request, cwd):
         raise WorkerError() from None
 
 
+# --------------------------------------------------------------------------
+# The three case methods.  Their job is to *decide* and to *write one file*;
+# the ledger, the idempotency token and the container's four-element binding
+# belong to Main, which is the only party that can see two requests at once.
+# What arrives here is one already-decided request, and what leaves is the
+# result payload that request's own ledger row will carry.
+# --------------------------------------------------------------------------
+def _case_inputs(request, cwd):
+    """Open the case root and the job's output directory, and read the input.
+
+    The two identities and the two paths are re-checked here against the shape
+    §4.2.3 pins, and the case root is opened read-only through the granted
+    handle: the worker must not be able to reach a directory the grant did not
+    cover merely because it was handed a path.
+    """
+    params = request["params"]
+    work = _path(str(cwd))
+    root = _path(params["inputPath"])
+    if not _same_path(work, _path(params["outputPath"])):
+        raise WorkerError()
+    directory = _open_verified(work, params["outputDirectoryIdentity"], True)
+    os.close(directory)
+    descriptor = _open_verified(root, params["inputIdentity"], True)
+    os.close(descriptor)
+    return root, work
+
+
+def _case_documents(payload):
+    """The documents a case method was handed, in the order it was handed them.
+
+    The order is the caller's and is not re-sorted: two runs over the same case
+    have to produce the same `inputDigest`, and a reader that re-ordered them
+    would make a replay look like a different intent.
+    """
+    documents = payload.get("documents")
+    if not isinstance(documents, list) or not documents:
+        raise WorkerError()
+    checked = []
+    for entry in documents:
+        if (not isinstance(entry, dict) or set(entry) != {"documentId", "text"}
+                or not isinstance(entry["documentId"], str) or not entry["documentId"]
+                or type(entry["text"]) is not str):
+            raise WorkerError()
+        checked.append({"documentId": entry["documentId"], "text": entry["text"]})
+    return checked
+
+
+def case_scan(request, cwd):
+    """`sensitive.scan`: one receipt for each of the case's documents."""
+    # `desensitizer_core.sensitive.__init__` re-exports the *function* `scan`,
+    # so `from ...sensitive import scan` binds the function and not the module
+    # that owns it.  `importlib` names the module unambiguously.
+    scan_module = importlib.import_module("desensitizer_core.sensitive.scan")
+    categories_module = importlib.import_module("desensitizer_core.sensitive.categories")
+    _case_inputs(request, cwd)
+    payload = request["params"]["input"]
+    policy = payload.get("policy")
+    documents = _case_documents(payload)
+    receipts = []
+    try:
+        for document in documents:
+            receipt = scan_module.scan(document["text"], policy)
+            receipts.append({
+                "documentId": document["documentId"],
+                "textLength": receipt["textLength"],
+                "textSha256": hashlib.sha256(document["text"].encode("utf-8")).hexdigest(),
+                "findings": receipt["findings"],
+                "stats": receipt["stats"],
+            })
+    except scan_module.ScanError as error:
+        raise EngineError(error.code) from None
+    except categories_module.CategoryError as error:
+        raise EngineError(error.code) from None
+    return {"engine": "sensitive", "state": "complete", "productionReady": False,
+            "receipt": {"documents": receipts}}
+
+
+def case_resolve(request, cwd):
+    """`sensitive.resolve`: one case-wide resolution over the same documents."""
+    # Same shadowing hazard as `case_scan`: `sensitive/__init__` names the
+    # `resolution` package's members, so the module is reached via `importlib`.
+    resolution_module = importlib.import_module("desensitizer_core.sensitive.resolution")
+    categories_module = importlib.import_module("desensitizer_core.sensitive.categories")
+    _case_inputs(request, cwd)
+    payload = request["params"]["input"]
+    policy = payload.get("policy")
+    documents = _case_documents(payload)
+    decisions = payload.get("decisions") or ()
+    if not isinstance(decisions, (list, tuple)):
+        raise WorkerError()
+    try:
+        resolved = resolution_module.resolve(
+            [{"documentId": document["documentId"], "text": document["text"]} for document in documents],
+            policy, decisions)
+    except resolution_module.ResolutionError as error:
+        raise EngineError(error.code) from None
+    except categories_module.CategoryError as error:
+        raise EngineError(error.code) from None
+    return {"engine": "sensitive", "state": "complete", "productionReady": False,
+            "receipt": resolved}
+
+
+def case_vault_seal(request, cwd, secret):
+    """`sensitive.vault-seal`: derive the case key, seal the mapping, write it.
+
+    Two derivations happen here and they are not interchangeable.  The
+    passphrase is low-entropy, so it goes through a passphrase KDF
+    (`derive_master`) with the salt named by `03_实体与映射/vault-passphrase.json`;
+    only the 32-byte result is the `master` that `vault.py` expects, and HKDF is
+    applied to that.  Feeding the passphrase straight to HKDF would skip the
+    expensive step the whole design rests on, and the salt file exists precisely
+    so the second run of the same case re-derives the same master.
+
+    The three readings a `vault.seal` result is made of - count, digest and key
+    fingerprint - are all non-secret, and they are produced here rather than by
+    the caller because the caller must never hold the key.
+
+    The seal product does not go in the job's output directory, and that is the
+    one thing that separates this action's layout from `scan`/`resolve`.  The
+    design puts it at `03_实体与映射/mapping.json` - a fixed path inside the case
+    root (§4.9.4) - because it is the case's mapping, not a per-job product: the
+    next seal has to find and replace the previous one, and a reader looking for
+    "this case's mapping" must not have to guess which job wrote it.  `cwd` is
+    still the output directory the host started the worker in; the seal writes
+    back into the case root by its granted handle.
+    """
+    container_module = importlib.import_module("desensitizer_core.sensitive.container")
+    vault_module = importlib.import_module("desensitizer_core.sensitive.vault")
+    passphrase_module = importlib.import_module("desensitizer_core.sensitive.passphrase")
+    if not secret:
+        raise EngineError("SENSITIVE_VAULT_KEY_UNAVAILABLE")
+    root, _work = _case_inputs(request, cwd)
+    payload = request["params"]["input"]
+    case_id = request["caseId"]
+    records = payload.get("records")
+    envelope_salt_hex = payload.get("envelopeSaltHex")
+    if not isinstance(envelope_salt_hex, str) or not re.fullmatch(r"[0-9a-f]{32}", envelope_salt_hex):
+        raise EngineError("SENSITIVE_VAULT_INPUT_INVALID")
+    salt = bytes.fromhex(envelope_salt_hex)
+    # The passphrase record has to be on disk before a seal can happen: it is
+    # what makes the master reproducible after a restart, and inventing a salt
+    # here would seal the case under a key nothing but this process can find
+    # again.  A missing record is therefore its own named refusal rather than a
+    # fresh salt.
+    record_path = root / passphrase_module.salt_file_relative()
+    try:
+        record = passphrase_module.parse_record(record_path.read_bytes())
+    except FileNotFoundError:
+        raise EngineError("SENSITIVE_VAULT_PASSPHRASE_RECORD_MISSING") from None
+    except passphrase_module.PassphraseError as error:
+        raise EngineError(error.code) from None
+    try:
+        passphrase_module.assert_domain_separated(record, envelope_salt_hex)
+    except passphrase_module.PassphraseError as error:
+        raise EngineError(error.code) from None
+    # The salt file holds the passphrase KDF's parameters; a vault built from
+    # them and the passphrase is the only thing that can re-derive this case's
+    # key, so any refusal here is a refusal to seal rather than a fresh start.
+    master = passphrase_module.derive_master(
+        bytes(secret), bytes.fromhex(record["saltHex"]), record["kdf"], record["params"])
+    try:
+        vault = vault_module.CaseVault(case_id, master, salt)
+        try:
+            envelope = vault.seal(records)
+            receipt = vault_module.envelope_receipt(envelope)
+            # The fingerprint lets Main write "this case is sealed under this key"
+            # into its ledger without ever holding the key: it is a hash of the
+            # derived key, which is one-way, and it is not in the envelope.
+            key_fingerprint = hashlib.sha256(
+                vault_module.derive_case_key(master, case_id, salt)).hexdigest()
+        finally:
+            vault.close()
+    except vault_module.VaultError as error:
+        raise EngineError(error.code) from None
+    finally:
+        # The master is the only secret this function makes, and nothing outside
+        # the two calls above needs it.
+        master = None
+    return {"engine": "sensitive", "state": "complete", "productionReady": False,
+            "receipt": {**receipt, "keyFingerprint": key_fingerprint},
+            # The envelope travels as the product body, and Main wraps it in the
+            # commit container on its own side.  That split is not an accident of
+            # who runs first: the container carries `operationId`, `requestDigest`
+            # and the ledger's `preStateDigest`, all of which Main owns - it is
+            # Main that writes the ledger row and knows the predecessor - so a
+            # container assembled here would be this process guessing at values
+            # only its caller holds.  What the worker knows and Main cannot is the
+            # ciphertext, which is what it sends.
+            "_container": envelope, "_target": "case:mapping"}
+
+
+def _dispatch_case(request, cwd, control):
+    """Route one case method to its implementation.
+
+    `control` is passed through rather than a pre-taken secret: only the seal
+    needs one, and asking for it here keeps "a secret was requested" and "a
+    secret was used" on the same code path.
+    """
+    method = request["method"]
+    if method == "sensitive.scan":
+        return case_scan(request, cwd)
+    if method == "sensitive.resolve":
+        return case_resolve(request, cwd)
+    secret = control.take_secret()
+    try:
+        return case_vault_seal(request, cwd, secret)
+    finally:
+        # The derived key is what this job produced; the passphrase is what it
+        # was given, and it is dropped as soon as the key exists.
+        for index in range(len(secret)):
+            secret[index] = 0
+
+
 class _Control:
-    def __init__(self, request):
+    """The job's stdin, read by exactly one thread and routed by frame shape.
+
+    Two kinds of frame arrive on this stream while a job runs: cancels, and - for
+    `vault.seal` only - the passphrase.  They cannot be read by two threads,
+    because whichever thread wins the race takes the other's frame, and the one
+    that loses reports it as a protocol error.  So there is one reader, and it
+    puts each frame where it belongs.
+
+    A secret is handed over through `take_secret`, which blocks until one has
+    arrived.  That ordering is the point: `vault.seal` must not begin deriving a
+    key from a secret it has not been given yet, and it must not proceed with an
+    empty one either - it waits, and the job's own deadline ends the wait.
+    """
+
+    def __init__(self, request, early=None):
         self.request = request
         self.deadline = time.monotonic() + request["timeoutMs"] / 1000
         self.lock = threading.Lock()
         self.cancel_event = threading.Event()
         self.reason = None
         self.terminal = False
+        self.secret = None
+        self.secret_event = threading.Event()
+        # A passphrase that arrived before the request did, staged by
+        # `run_worker`.  It is adopted rather than re-read, because it has
+        # already been taken off the stream and there is no second copy of it.
+        self.early = early
+        # Set when the control stream has ended.  It separates "no passphrase
+        # has arrived yet" from "no passphrase is coming", which are two
+        # different refusals: one ends in `TIMEOUT`, the other in
+        # `SENSITIVE_VAULT_KEY_UNAVAILABLE`.
+        self.closed = threading.Event()
+        # Set only when the stream ended cleanly between frames.  `closed` also
+        # fires when the reader dies mid-frame, and the two are not the same
+        # answer to a seal: one is "no passphrase was supplied", the other is
+        # "the sender was cut off".
+        self.ended = threading.Event()
+
+    def _adopt_early(self):
+        """Put a pre-request passphrase where the reader thread would have put it.
+
+        Called once, under the lock, from the reader thread before it blocks -
+        so the frame is still owned by exactly one thread and `take_secret`
+        cannot miss a secret that the sender had already delivered.
+        """
+        value = self.early
+        self.early = None
+        if value is None:
+            return
+        self.secret = value
+        self.secret_event.set()
 
     def check(self):
+        if self.reason:
+            raise WorkerError(self.reason)
+        # A stream that ended between frames is a control channel that went away
+        # without the closing frame a job is supposed to end with.  It is a
+        # protocol failure, and it is raised from here rather than recorded by
+        # the reader because the reader must not decide it: for a seal the same
+        # event is not an error at all, it is the answer to "is a passphrase
+        # coming" (`take_secret` checks `ended` first), and a reader that set
+        # `reason` would race that answer and win.
+        if self.ended.is_set():
+            raise WorkerError("PROTOCOL_ERROR")
+        if time.monotonic() >= self.deadline:
+            raise WorkerError("TIMEOUT")
+
+    def check_running(self):
+        """`check` without the end-of-stream verdict.
+
+        The case methods spawn a worker thread that is the only thing entitled
+        to say what the job's outcome is - a seal that finds no passphrase
+        answers `SENSITIVE_VAULT_KEY_UNAVAILABLE`, and a selector loop that
+        reported `PROTOCOL_ERROR` for the same stream would be answering a
+        question it was not asked.  Cancels and the deadline still apply here;
+        only the stream's ending is left to the thread that knows what it means.
+        """
         if self.reason:
             raise WorkerError(self.reason)
         if time.monotonic() >= self.deadline:
             raise WorkerError("TIMEOUT")
 
+    def take_secret(self):
+        """Block until the passphrase has arrived, or the job has run out of time.
+
+        Returning `None` would be indistinguishable from "a secret of nothing
+        was sent", and a vault opened on an empty secret is a vault that seals
+        under a key anyone can derive - so a missing secret is a named refusal,
+        never a default.
+
+        The stream ending is not the same event as the deadline expiring.  A
+        closed stdin that never carried a secret means the passphrase is not
+        coming at all, so the refusal is immediate and named; waiting for the
+        deadline would report `TIMEOUT` for a job that failed instantly, and the
+        lawyer would read "it hung" instead of "no passphrase was supplied".
+
+        That is why the stream check comes *before* `check()` and not after it.
+        A stream that ends without the passphrase sets two things at once - the
+        control reader records it as the protocol failure it is for a document
+        method, and this event fires - and for a seal the second one is the
+        truthful answer.  Letting `check()` run first would report
+        `PROTOCOL_ERROR` for a job that was refused, correctly and entirely, for
+        want of a passphrase.
+        """
+        while not self.secret_event.is_set():
+            if self.ended.is_set() and not self.secret_event.is_set():
+                raise EngineError("SENSITIVE_VAULT_KEY_UNAVAILABLE")
+            self.check()
+            if self.secret_event.wait(0.01):
+                break
+        with self.lock:
+            secret = self.secret
+            self.secret = None
+        if secret is None:
+            raise EngineError("SENSITIVE_VAULT_KEY_UNAVAILABLE")
+        # A `bytearray`, not `bytes`: bytes are immutable, so a copy of the
+        # passphrase could be left behind by any caller that touched it and no
+        # later step could clear it.
+        return bytearray(secret.take())
+
+    def drop_secret(self):
+        with self.lock:
+            if isinstance(self.secret, SecretFrame):
+                self.secret.wipe()
+            self.secret = None
+
     def read_controls(self, stream):
         cancelled = False
         try:
+            with self.lock:
+                self._adopt_early()
             while True:
-                message = read_message(stream)
+                frame = read_frame(stream)
+                if frame is None:
+                    # The stream ended between frames.  What that means is not
+                    # decided here: `check()` reports it as the protocol failure
+                    # it is for a job that was still running, and `take_secret`
+                    # reads the same event as "no passphrase is coming".  A
+                    # reader that set `reason` would answer both questions with
+                    # one word and race the seal's answer to lose.
+                    #
+                    # `ended` also separates this from a stream that died
+                    # mid-frame: both are protocol failures for the frames
+                    # already read, but only the first one means "no passphrase
+                    # was supplied" - the second means the sender was cut off,
+                    # and calling that a missing passphrase names the wrong
+                    # remedy.
+                    self.ended.set()
+                    return
+                kind, value = frame
                 with self.lock:
                     if self.terminal:
+                        if kind == "secret":
+                            value.wipe()
                         return
-                    if (message["type"] != "cancel" or cancelled
-                            or any(message[key] != self.request[key] for key in _IDENTITY)):
+                    if kind == "secret":
+                        # Exactly one, and only before the job has one: a second
+                        # secret frame means two passphrases are in flight for one
+                        # vault, and choosing between them would be a guess.
+                        if cancelled or self.secret_event.is_set():
+                            value.wipe()
+                            self.reason = "PROTOCOL_ERROR"
+                            self.cancel_event.set()
+                            return
+                        self.secret = value
+                        self.secret_event.set()
+                        continue
+                    if (value["type"] != "cancel" or cancelled
+                            or any(value[key] != self.request[key] for key in _IDENTITY)):
                         self.reason = "PROTOCOL_ERROR"
                         self.cancel_event.set()
                         return
                     cancelled = True
-                    self.reason = message["reason"]
+                    self.reason = value["reason"]
                     self.cancel_event.set()
         except BaseException:
             with self.lock:
                 if not self.terminal and self.reason is None:
                     self.reason = "PROTOCOL_ERROR"
                     self.cancel_event.set()
+        finally:
+            # Announced on every exit path, including the protocol-error ones:
+            # once this thread is gone nothing else can arrive on the stream, so
+            # a waiter that has not been served should stop waiting.
+            self.closed.set()
 
 
 def _commit(data, cwd, control, filename='document.md'):
@@ -333,11 +826,41 @@ def _commit(data, cwd, control, filename='document.md'):
 
 
 def run_worker(input_stream, output_stream, cwd):
+    # The request opens the job, but it is not guaranteed to be the first frame
+    # on the wire.  The passphrase travels on this same stream and its sender is
+    # told only what it cannot do - it must not go by argument list, environment
+    # or a temporary file - never that it has to wait for the request to be
+    # written first.  So a `secret` frame that arrives ahead of the request is a
+    # legal frame in a legal order, and treating it as a protocol error would
+    # refuse exactly the delivery the design asks for.
+    #
+    # Nothing is decided here beyond the label: the early secret is held until
+    # the reader thread exists and then handed to it, so that "the stream is
+    # read by exactly one thread" still holds - it is that thread that owns the
+    # frame, this is only staging.
+    early = None
     try:
-        request = read_message(input_stream)
-        if request["type"] != "request":
-            raise ProtocolError()
+        while True:
+            frame = read_frame(input_stream)
+            if frame is None:
+                raise ProtocolError()
+            kind, value = frame
+            if kind == "secret":
+                # Exactly one early secret: a second one means two passphrases
+                # are in flight for one vault, which is the same guess the
+                # reader thread refuses.
+                if early is not None:
+                    value.wipe()
+                    raise ProtocolError()
+                early = value
+                continue
+            if value["type"] != "request":
+                raise ProtocolError()
+            request = value
+            break
     except BaseException:
+        if early is not None:
+            early.wipe()
         return 2
     sequence = 0
     def emit(kind, **payload):
@@ -347,12 +870,27 @@ def run_worker(input_stream, output_stream, cwd):
                            "sequence": sequence, **payload}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         output_stream.write(struct.pack(">I", len(body)) + body)
         output_stream.flush()
-    control = _Control(request)
+    control = _Control(request, early)
+    # `_Control` owns `early` from here on: the reader thread adopts it, and the
+    # worker no longer holds a second reference to a live passphrase.
+    early = None
     threading.Thread(target=control.read_controls, args=(input_stream,), daemon=True).start()
     try:
         emit("progress", stage="starting", percent=0)
-        control.check()
+        # `check_running`, not `check`: at this point the method is known but its
+        # branch has not been entered, and end-of-stream does not mean the same
+        # thing in every branch.  For a document method a stream that ends
+        # between frames is a protocol failure; for a seal it is the answer to
+        # "is a passphrase coming" and must be reported as a missing key.  The
+        # stream can already have ended by the time the interpreter finishes
+        # importing - the sender writes its frame and closes - so deciding the
+        # verdict here would let a seal report `PROTOCOL_ERROR` for a refusal
+        # that is entirely about the passphrase.  `run_case` checks `ended`
+        # itself, and the non-case branches below still use `check()`.
+        control.check_running()
         emit("progress", stage="checking", percent=10)
+        if request["method"] in _CASE_METHODS:
+            return run_case(request, cwd, control, emit)
         if request["method"] == "core.status":
             with control.lock:
                 control.check()
@@ -415,12 +953,166 @@ def run_worker(input_stream, output_stream, cwd):
     except BaseException as error:
         with control.lock:
             control.terminal = True
-            code = error.code if isinstance(error, WorkerError) else "INTERNAL_ERROR"
+            if isinstance(error, WorkerError) or isinstance(error, EngineError):
+                code = error.code
+            else:
+                code = "INTERNAL_ERROR"
         try:
-            emit("error", error={"code": code, "message": _ERRORS[code]})
+            emit("error", error={"code": code, "message": _ERRORS.get(code, _ENGINE_MESSAGE)})
+            # The refusal has to reach the host's stdout, not just this pipe.
+            # `emit` returns as soon as the bytes are written, and `os._exit`
+            # discards whatever the OS has not delivered yet - so a process that
+            # returned here would occasionally die with its own refusal still in
+            # the pipe buffer, and the host would report a bare exit code where a
+            # named error was sent.  That is the one reading this file cannot
+            # tolerate: "no passphrase was supplied" and "the worker vanished"
+            # would be the same measurement.  Flushing does not make delivery
+            # certain - nothing above a blocking read can - which is why the host
+            # also still reports the exit code.
+            output_stream.flush()
         except BaseException:
             pass
         return 2
+    finally:
+        # On every exit path, including the ones that never took a secret (where
+        # it is a no-op).  A wipe that only ran on the success path would leave
+        # the passphrase alive in exactly the run where something went wrong -
+        # which is the run most likely to carry a stray copy into a report.
+        control.drop_secret()
+
+
+def run_case(request, cwd, control, emit):
+    """The case branch of `run_worker`.
+
+    A `vault.seal` needs the passphrase before it can do anything, and the
+    passphrase arrives as a second frame shape on the same stream the cancels
+    use.  The reader thread owns that stream and routes the frame; the seal asks
+    for the secret when it needs it, and that request blocks until the frame
+    arrives or the job's deadline passes.
+    """
+    completed = queue.Queue(maxsize=1)
+
+    def work():
+        try:
+            result = _dispatch_case(request, cwd, control)
+            completed.put(("result", result))
+        except EngineError as error:
+            # An engine code crosses the boundary as itself (§4.3.1).  It is not
+            # offered to `WorkerError`, whose job is to keep this worker's own
+            # vocabulary closed - asking it to carry an engine code is what
+            # turned a named refusal into `INTERNAL_ERROR` before.
+            completed.put(("error", error.code))
+        except BaseException as error:
+            try:
+                candidate = getattr(error, "code", None)
+            except BaseException:
+                candidate = None
+            completed.put(("error", candidate if type(candidate) is str else "INTERNAL_ERROR"))
+
+    threading.Thread(target=work, daemon=True).start()
+    while True:
+        control.check_running()
+        try:
+            kind, value = completed.get(timeout=0.01)
+        except queue.Empty:
+            continue
+        control.check_running()
+        if kind == "error":
+            # The queue carries a bare code, so which class it belonged to has
+            # to be decided here.  `WorkerError` first: it is the narrower set,
+            # and a name in it means this worker spoke; anything else that
+            # matches the code shape is the engine speaking.
+            if value in _ERRORS:
+                raise WorkerError(value)
+            raise EngineError(value)
+        control.terminal = True
+        # The worker decides the answer's *contents*; Main decides where the
+        # answer goes.  `_container` is the one part of the result that is not
+        # the answer - it is the wrapper the caller asked for - so it is lifted
+        # out here and the result sent over the wire is the engine's own shape.
+        result = dict(value)
+        container = result.pop("_container", None)
+        target = result.pop("_target", None)
+        if container is not None:
+            _commit_case(container, Path(cwd), request, control, target)
+        emit("result", result=result)
+        return 0
+
+
+# The path inside the case root each action's container is committed to.
+# `scan` and `resolve` land in the job's own output directory (they carry its
+# `outputDirectoryIdentity`); `vault.seal` lands on the case's fixed mapping
+# path, which is why it is named here and not derived from the job.
+#
+# Each entry is the *directory* and the *file name* as separate parts, so that
+# the last part is never mistaken for a directory: the seal's design fixes the
+# file at `03_实体与映射/mapping.json`, one file, not a `mapping.json` folder.
+_CASE_TARGETS = {"case:mapping": ("03_实体与映射", "mapping.json")}
+
+
+def _commit_case(product, cwd, request, control, target=None):
+    """Write the action's product out, once.
+
+    `target` names a path inside the case root, and it is reached through
+    the *input* identity: that is the grant the case root holds, and a write
+    which opened the case root with the output identity would be writing through
+    a handle that was only ever supposed to describe the output directory.  The
+    output directory stays the default.
+
+    What is written is the action's own body, not a container: the container is
+    Main's, assembled around this body with the operation identity and the
+    ledger's predecessor digest that only Main holds.
+    """
+    from desensitizer_core.sensitive import container as container_module
+    if target is None:
+        directory = _open_verified(cwd, request["params"]["outputDirectoryIdentity"], True)
+        os.close(directory)
+        destination = cwd
+        published = destination / "mapping.json"
+        body = container_module.container_bytes(product)
+    else:
+        folder, name = _CASE_TARGETS[target]
+        root = _path(request["params"]["inputPath"])
+        directory = _open_verified(root, request["params"]["inputIdentity"], True)
+        os.close(directory)
+        # The directory the file goes in, and the file name itself, stay two
+        # separate values all the way to the rename below.  Folding them into
+        # one path first is what once produced `mapping.json/mapping.json`.
+        destination = root / folder
+        # Created here rather than demanded: `02_解析中间产物` and `03_实体与映射`
+        # are part of the case layout the store makes, but a case assembled by a
+        # hand-run seal may not have them, and "the directory was missing" is a
+        # worse refusal than the one the caller can act on.
+        destination.mkdir(parents=True, exist_ok=True)
+        # The seal's product is the bare 12-field envelope, written as one
+        # canonical line.  Main replaces that file with the container form when
+        # it commits, so this write is the engine's half of §4.7.4.4's (i): the
+        # path never moves, the content is swapped by the layer that owns the
+        # wrapper.
+        published = destination / name
+        body = json.dumps(product, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":")).encode("utf-8")
+    temporary = destination / ("." + request["requestId"] + ".tmp")
+    created = False
+    try:
+        with temporary.open("xb") as stream:
+            created = True
+            stream.write(body)
+            stream.flush()
+            os.fsync(stream.fileno())
+        with control.lock:
+            control.check()
+            if os.name == "nt":
+                os.rename(temporary, published)
+            else:
+                os.link(temporary, published)
+                temporary.unlink()
+    finally:
+        if created:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass
 
 
 def main():

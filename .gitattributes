@@ -28,3 +28,10 @@ python-core/desensitizer_core/mineru_*.py -text whitespace=cr-at-eol
 artifacts/T04.2/** -text -whitespace
 artifacts/T04.3/** -text -whitespace
 tests/fixtures/T04.3/** -text -whitespace
+# WB-02.  Three files touched by the append/CAS work were previously unspecified,
+# so the repository's core.autocrlf=true would have rewritten them as CRLF on the
+# next commit.  sensitive_harness.py matters most: T08.3 binds its SHA-256, and a
+# line-ending change would move the digest on any fresh clone.  Pin all three.
+python-core/tests/test_sidecar_worker.py text eol=lf
+tools/regression/categories.mjs text eol=lf
+tools/sensitive/sensitive_harness.py text eol=lf

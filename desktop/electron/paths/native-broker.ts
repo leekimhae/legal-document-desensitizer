@@ -9,6 +9,13 @@ export class PathError extends Error { readonly code: typeof pathCodes[number]; 
 export const nativeInfoSchema = z.strictObject({ identity: z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/), directory: z.boolean(), readonly: z.boolean(), bytes: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER) });
 export type NativeInfo = z.infer<typeof nativeInfoSchema>;
 export interface PathCheck { identity?: string; anchor?: string; anchorIdentity?: string; maxBytes?: number }
+// WB-02.  Appending needs the two readings taken when the file was read, because
+// identity binding answers "is this still the object I opened", never "did its
+// content change while I was deciding" - an in-place append leaves the file index
+// alone.  `expectedDigest` is the line-ending-normalised SHA-256 the Python and
+// C# sides both define; `expectedBytes` is the raw length, which is what notices
+// an editor that rewrote LF as CRLF.
+export interface AppendCheck extends PathCheck { expectedBytes: number; expectedDigest: string }
 const replySchema = z.discriminatedUnion('ok', [z.strictObject({ id: z.uuid(), ok: z.literal(true), result: z.unknown() }), z.strictObject({ id: z.uuid(), ok: z.literal(false), code: z.enum(pathCodes) })]);
 function binaryPath(): string {
   const here = dirname(fileURLToPath(import.meta.url));
@@ -52,6 +59,16 @@ export class NativePathBroker {
   async hash(path: string, check: PathCheck = {}): Promise<string> { return z.strictObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/) }).parse(await this.request('hash', path, { maxBytes: 33554432, ...check })).sha256; }
   async writeNew(path: string, bytes: Buffer, check: PathCheck = {}): Promise<void> {
     if (bytes.length > 1048576) throw new PathError('PATH_LIMIT'); z.strictObject({ bytes: z.literal(bytes.length) }).parse(await this.request('write', path, { ...check, data: bytes.toString('base64') }));
+  }
+  /** Appends through the handle that was validated, after the two CAS readings
+   *  agree.  Returns the identity so a caller can keep using it without a second
+   *  inspect - and so the value it holds is one the broker observed. */
+  async append(path: string, bytes: Buffer, check: AppendCheck): Promise<NativeInfo> {
+    if (bytes.length > 1048576) throw new PathError('PATH_LIMIT');
+    const result = z.strictObject({ bytes: z.literal(bytes.length),
+      identity: z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/) }).parse(await this.request('append', path,
+      { ...check, data: bytes.toString('base64') }));
+    return { identity: result.identity, directory: false, readonly: false, bytes: check.expectedBytes + bytes.length };
   }
   async mkdir(path: string, check: PathCheck = {}): Promise<NativeInfo> { return nativeInfoSchema.parse(await this.request('mkdir', path, { ...check })); }
   async acl(path: string, sid: string, access: 'read' | 'output', revoke: boolean, check: PathCheck): Promise<void> {

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "requestId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ok": {
+      "type": "boolean",
+      "const": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "INVALID_REQUEST",
+                "UNSUPPORTED_VERSION",
+                "UNKNOWN_METHOD",
+                "FORBIDDEN",
+                "INVALID_RESPONSE",
+                "INTERNAL_ERROR",
+                "CANCELLED",
+                "TIMEOUT",
+                "DUPLICATE_REQUEST",
+                "RESOURCE_LIMIT",
+                "ISOLATION_REQUIRED",
+                "WORKSPACE_CONFLICT",
+                "WORKSPACE_INVALID",
+                "SENSITIVE_POLICY_INVALID",
+                "SENSITIVE_POLICY_EMPTY",
+                "SENSITIVE_CATEGORY_UNKNOWN",
+                "SENSITIVE_CATEGORY_NOT_IMPLEMENTED",
+                "SENSITIVE_RESOLUTION_INPUT_INVALID",
+                "SENSITIVE_RESOLUTION_LIMIT_EXCEEDED",
+                "SENSITIVE_RESOLUTION_DECISION_INVALID",
+                "SENSITIVE_RESOLUTION_DECISION_UNKNOWN",
+                "SENSITIVE_RESOLUTION_DECISION_CONFLICT",
+                "SENSITIVE_RESOLUTION_INCOMPLETE",
+                "SENSITIVE_VAULT_INPUT_INVALID",
+                "SENSITIVE_VAULT_KEY_MISSING",
+                "SENSITIVE_VAULT_NONCE_REUSED",
+                "SENSITIVE_VAULT_AUTH_FAILED",
+                "SENSITIVE_VAULT_REALM_MISMATCH",
+                "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+                "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+                "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+                "SENSITIVE_VAULT_SECRET_IN_LOG",
+                "SENSITIVE_POLICY_STALE",
+                "SENSITIVE_SCAN_STALE",
+                "SENSITIVE_RESOLUTION_STALE",
+                "SENSITIVE_VAULT_KEY_UNAVAILABLE",
+                "SENSITIVE_DECISION_STALE",
+                "SENSITIVE_MANUAL_RULE_UNKNOWN",
+                "SENSITIVE_REGION_STALE",
+                "DUPLICATE_IN_FLIGHT",
+                "IDEMPOTENCY_TOKEN_REUSED",
+                "IDEMPOTENCY_DIVERGENCE",
+                "IDEMPOTENCY_ABANDONED",
+                "IDEMPOTENCY_INDETERMINATE",
+                "IDEMPOTENCY_RESULT_UNAVAILABLE",
+                "IDEMPOTENCY_LIMIT",
+                "IDEMPOTENCY_LEDGER_INVALID",
+                "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+                "WORKSPACE_DRAINING"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_TEXT_INVALID",
+                    "SENSITIVE_SCAN_LIMIT_EXCEEDED"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_POLICY_INVALID",
+                    "SENSITIVE_POLICY_EMPTY",
+                    "SENSITIVE_CATEGORY_UNKNOWN",
+                    "SENSITIVE_CATEGORY_NOT_IMPLEMENTED"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_RESOLUTION_INPUT_INVALID",
+                    "SENSITIVE_RESOLUTION_LIMIT_EXCEEDED",
+                    "SENSITIVE_RESOLUTION_DECISION_INVALID",
+                    "SENSITIVE_RESOLUTION_DECISION_UNKNOWN",
+                    "SENSITIVE_RESOLUTION_DECISION_CONFLICT",
+                    "SENSITIVE_RESOLUTION_INCOMPLETE"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_VAULT_INPUT_INVALID",
+                    "SENSITIVE_VAULT_KEY_MISSING",
+                    "SENSITIVE_VAULT_NONCE_REUSED",
+                    "SENSITIVE_VAULT_AUTH_FAILED",
+                    "SENSITIVE_VAULT_REALM_MISMATCH",
+                    "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+                    "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+                    "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+                    "SENSITIVE_VAULT_SECRET_IN_LOG"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "requestId",
+    "ok",
+    "error"
+  ],
+  "additionalProperties": false
+}

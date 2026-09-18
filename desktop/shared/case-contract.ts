@@ -1,0 +1,219 @@
+import { z } from 'zod';
+import { ERROR_MESSAGES, uuidSchema } from './ipc-contract.ts';
+import { workspaceMessages } from './workspace-contract.ts';
+import {
+  sensitiveCategoryCatalogSchema, sensitivePolicyCodeSchema, sensitivePolicyMessages, sensitivePolicySchema,
+  sensitiveResolutionCodeSchema, sensitiveResolutionMessages, sensitiveResolutionReceiptSchema,
+  sensitiveScanCodeSchema, sensitiveScanReceiptSchema, sensitiveVaultCodeSchema, sensitiveVaultMessages,
+  sensitiveVaultReceiptSchema,
+} from './sensitive-contract.ts';
+
+// WB-02.  The two new channels exist because P05/P06 share one "case as it now
+// stands" and one set of staleness rules, while P07/P08 share one version
+// identity: splitting either group across channels would scatter the digest
+// comparisons that decide whether a preview is stale, and "is this stale" has to
+// have exactly one answer.  The existing two channels are untouched.
+export const caseChannel = 'case-redactor:case:v1';
+export const releaseChannel = 'case-redactor:release:v1';
+
+// ---- 动作闭集（§4.2.1 / §4.2.2 的表，逐行抄写） ---------------------------
+// The channel tables are the design's, not this file's: `case:v1` carries the 22
+// names below, `release:v1` the 14.  WB-02 wires the eight of them that §4.2.3
+// specifies field by field; the rest are declared here so "the channel is the
+// table" is a checkable statement rather than a comment, and so the task record's
+// `action` cannot name something no channel offers.  They have no request schema
+// yet on purpose - a shape invented before its own design step is a contract the
+// later step would have to argue with.
+export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
+  'scan.receipt', 'resolve.run', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
+  'review.preview', 'review.decide', 'decisions.state', 'batch.plan', 'batch.apply', 'manual.plan',
+  'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.render', 'task.status'] as const;
+export type CaseChannelAction = typeof CASE_CHANNEL_ACTIONS[number];
+export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
+
+/** The eight actions this step actually answers.  `caseRequestSchema` is the
+ *  union over these; an unwired name is refused as `INVALID_REQUEST`, exactly as
+ *  the workspace channel already refuses a method it does not carry. */
+export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
+  'scan.receipt', 'resolve.run', 'vault.seal', 'task.status'] as const;
+/** The four of those eight that write, and therefore owe a `clientToken` and the
+ *  digest of what they read (§4.7.1). */
+export const CASE_WRITE_ACTIONS = ['policy.set', 'scan.run', 'resolve.run', 'vault.seal'] as const;
+
+// ---- 信封字段 --------------------------------------------------------------
+export const clientTokenSchema = uuidSchema;
+export const digestSchema = z.string().regex(/^[0-9a-f]{64}$/);
+// §4.2.3 keeps the identifier alphabet rather than the UUID one: the session
+// registry compares this against the active workspace, and a reader should be
+// able to see that this is an identifier, not necessarily a case folder name.
+export const caseWorkspaceIdSchema = z.string().min(1).max(64).regex(/^[A-Za-z0-9_.-]+$/);
+
+// ---- 错误码 ----------------------------------------------------------------
+// §4.3.1: the 17 new codes live in the new contracts only; they do not join the
+// workspace table.  The count is the design's and is asserted, not maintained by
+// hand: `tests/product/case-ipc-contract.test.mjs` compares this table against
+// the §4.3.1 list name by name.
+export const CASE_NEW_ERROR_MESSAGES = Object.freeze({
+  SENSITIVE_POLICY_STALE: '脱敏类别设置已被改动，请重新读取后再提交。',
+  SENSITIVE_SCAN_STALE: '扫描回执与提交时读到的不一致，请重新扫描后再提交。',
+  SENSITIVE_RESOLUTION_STALE: '跨文件解析回执已被改动，请重新解析后再提交。',
+  SENSITIVE_VAULT_KEY_UNAVAILABLE: '案件主秘密当前在应用内不可得，未封存映射——这是具名拒绝，不是空回执。',
+  SENSITIVE_DECISION_STALE: '复核决定已被改动，请重新读取后再提交。',
+  SENSITIVE_MANUAL_RULE_UNKNOWN: '要撤销的人工规则不在生效列表中。',
+  SENSITIVE_REGION_STALE: '图片区域计划已被改动，请重新生成计划后再出图。',
+  DUPLICATE_IN_FLIGHT: '同一次确认正在处理中，请等待它结束而不是重新提交。',
+  IDEMPOTENCY_TOKEN_REUSED: '此确认标识已用于另一次内容不同的操作，请重新发起一次新的确认。',
+  IDEMPOTENCY_DIVERGENCE: '保存的处理结果与它的摘要不一致，已停止返回结果。',
+  IDEMPOTENCY_ABANDONED: '上一次受理并未施加到案件上，可以用同一次确认重新提交。',
+  IDEMPOTENCY_INDETERMINATE: '上一次受理是否已经施加无法判定，已阻止此操作的后续请求，需人工确认后处理。',
+  IDEMPOTENCY_RESULT_UNAVAILABLE: '此次确认已判定为已施加，但保存的结果不可用，不能按当前产物重算后顶替。',
+  IDEMPOTENCY_LIMIT: '本案的确认记录已达上限，需人工处理后才能继续提交写操作。',
+  IDEMPOTENCY_LEDGER_INVALID: '确认台账不可解析或最后一行不完整，已停止此操作的读写，不做自动截断。',
+  SENSITIVE_SIGN_LEDGER_TRUNCATED: '签署台账最后一行不完整（崩溃留下的半行），需先按恢复流程处置。',
+  WORKSPACE_DRAINING: '正在切换案件，暂不接受新的写请求。',
+});
+export const CASE_NEW_ERROR_CODES = Object.freeze(Object.keys(CASE_NEW_ERROR_MESSAGES));
+
+// Reused rather than re-declared (§4.3.1): these already have an owner, and a
+// second table for the same code is how two readings of one measurement start.
+const REUSED_FROM_IPC = ['INVALID_REQUEST', 'UNSUPPORTED_VERSION', 'UNKNOWN_METHOD', 'FORBIDDEN',
+  'INVALID_RESPONSE', 'INTERNAL_ERROR', 'CANCELLED', 'TIMEOUT', 'DUPLICATE_REQUEST', 'RESOURCE_LIMIT',
+  'ISOLATION_REQUIRED'] as const;
+
+// Codes whose user-facing text is already fixed somewhere else in the repository.
+// The pin below is a shape, not the text: a case-channel failure carries the code
+// the layer that refused produced, and the message that layer owns.  The product
+// test does the equality the JSON Schema cannot (`.refine()` is dropped by
+// `z.toJSONSchema`, an existing and documented limit here).
+export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze({
+  ...Object.fromEntries(REUSED_FROM_IPC.map((code) => [code, ERROR_MESSAGES[code]])),
+  WORKSPACE_CONFLICT: workspaceMessages.WORKSPACE_CONFLICT,
+  WORKSPACE_INVALID: workspaceMessages.WORKSPACE_INVALID,
+  ...sensitivePolicyMessages,
+  ...sensitiveResolutionMessages,
+  ...sensitiveVaultMessages,
+  ...CASE_NEW_ERROR_MESSAGES,
+});
+/** Codes a case-channel action can raise from the case layer itself. */
+export const caseOwnedCodeSchema = z.enum(Object.keys(caseErrorMessages) as [string, ...string[]]);
+/** Codes the engine raises and Main passes through unchanged: the code is part of
+ *  a vocabulary this repository already pins, the text is the engine's. */
+export const casePassthroughCodeSchema = z.union([sensitiveScanCodeSchema, sensitivePolicyCodeSchema,
+  sensitiveResolutionCodeSchema, sensitiveVaultCodeSchema]);
+export const caseErrorCodeSchema = z.union([caseOwnedCodeSchema, casePassthroughCodeSchema]);
+export type CaseErrorCode = z.infer<typeof caseErrorCodeSchema>;
+export const caseErrorSchema = z.strictObject({ code: caseErrorCodeSchema, message: z.string().min(1).max(200) });
+
+// ---- 任务记录（§4.4）-------------------------------------------------------
+// `task.status` is the only producer of `unknown`, and it is the only place a
+// task record is read.  `workspaceId` travels with the record for the renderer's
+// cross-check; the decision is Main's (§4.11).
+export const caseTaskStateSchema = z.enum(['queued', 'running', 'succeeded', 'failed', 'cancelled', 'unknown']);
+// The closed stage vocabulary is the sidecar host's existing `progress.stage`
+// list, not a second one: the design reuses that mechanism rather than inventing
+// a per-action table nothing can check.
+export const caseTaskStageSchema = z.enum(['starting', 'checking', 'converting', 'sampling',
+  'loading-model', 'ready', 'rendering', 'recognizing', 'writing', 'complete']);
+export const caseTaskRecordSchema = z.strictObject({
+  requestId: uuidSchema, action: z.string().min(1).max(64), workspaceId: caseWorkspaceIdSchema.nullable(),
+  state: caseTaskStateSchema, stage: caseTaskStageSchema.nullable(),
+  percent: z.number().int().min(0).max(100),
+  startedAt: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+  endedAt: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).nullable(),
+  code: z.string().min(1).max(64).nullable(),
+});
+export type CaseTaskRecord = z.infer<typeof caseTaskRecordSchema>;
+/** A polling frequency guard, not a promise about the engine: the container is
+ *  allowed at most four reads a second, and `task.status` never occupies a long
+ *  execution slot. */
+export const CASE_TASK_POLL_INTERVAL_MS = 250;
+/** Records kept per `(workspaceId, action)`.  Bounded so a long session cannot
+ *  grow the map without limit; the oldest is evicted, which is why a refresh can
+ *  read the task that just ended rather than an empty answer. */
+export const CASE_TASK_RETENTION = 4;
+/** Upper bound for `scan.run`.  The design fixes one per action in the contract
+ *  rather than exposing a setting: 1800000 matches what the sidecar host already
+ *  allows an ordinary engine job. */
+export const CASE_SCAN_TIMEOUT_MAX_MS = 1_800_000;
+
+// ---- 请求 ------------------------------------------------------------------
+const base = { protocolVersion: z.literal(1), requestId: uuidSchema };
+export const caseRequestSchema = z.discriminatedUnion('action', [
+  // 1. policy.catalog - no workspaceId: the catalogue is static.
+  z.strictObject({ ...base, action: z.literal('policy.catalog') }),
+  // 2. policy.get
+  z.strictObject({ ...base, action: z.literal('policy.get'), workspaceId: caseWorkspaceIdSchema }),
+  // 3. policy.set - writes, so it carries what it read and its intent token.
+  z.strictObject({ ...base, action: z.literal('policy.set'), workspaceId: caseWorkspaceIdSchema,
+    policy: sensitivePolicySchema, expectedPolicyDigest: digestSchema, clientToken: clientTokenSchema }),
+  // 4. scan.run
+  z.strictObject({ ...base, action: z.literal('scan.run'), workspaceId: caseWorkspaceIdSchema,
+    policyDigest: digestSchema, materialIds: z.array(uuidSchema).min(1).max(10_000).optional(),
+    timeoutMs: z.number().int().min(1).max(CASE_SCAN_TIMEOUT_MAX_MS), clientToken: clientTokenSchema }),
+  // 5. scan.receipt - "not scanned yet" is not an error, so no failure branch.
+  z.strictObject({ ...base, action: z.literal('scan.receipt'), workspaceId: caseWorkspaceIdSchema }),
+  // 6. resolve.run
+  z.strictObject({ ...base, action: z.literal('resolve.run'), workspaceId: caseWorkspaceIdSchema,
+    scanReceiptDigest: digestSchema, clientToken: clientTokenSchema }),
+  // 7. vault.seal
+  z.strictObject({ ...base, action: z.literal('vault.seal'), workspaceId: caseWorkspaceIdSchema,
+    resolutionDigest: digestSchema, clientToken: clientTokenSchema }),
+  // 8. task.status - the queried action's id is `targetRequestId`.  The envelope's
+  //    `requestId` is this query's own id; the two must not share a name, or
+  //    "poll a task" and "replay a request" become indistinguishable.
+  z.strictObject({ ...base, action: z.literal('task.status'),
+    workspaceId: caseWorkspaceIdSchema.nullable(), targetRequestId: uuidSchema }),
+]);
+export type CaseRequest = z.infer<typeof caseRequestSchema>;
+
+// ---- 响应 ------------------------------------------------------------------
+// §4.2.3: no response payload is rewritten.  The `result` member of each wired
+// action is the existing shape, imported rather than restated, and the envelope
+// is the existing one (`{protocolVersion, requestId, ok, result}`).
+export const casePolicyViewSchema = z.strictObject({ policy: sensitivePolicySchema,
+  revision: z.number().int().min(1).max(99_999_999), policyDigest: digestSchema });
+export const casePolicyWriteSchema = z.strictObject({ revision: z.number().int().min(1).max(99_999_999),
+  policyDigest: digestSchema });
+export const caseScanReceiptViewSchema = z.strictObject({ receipt: sensitiveScanReceiptSchema.nullable(),
+  stale: z.boolean() });
+export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePolicyViewSchema,
+  casePolicyWriteSchema, sensitiveScanReceiptSchema, caseScanReceiptViewSchema,
+  sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema, caseTaskRecordSchema]);
+export const caseResponseSchema = z.discriminatedUnion('ok', [
+  z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
+  z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
+    error: caseErrorSchema }),
+]);
+export type CaseResponse = z.infer<typeof caseResponseSchema>;
+
+/** The pairing check.  A response whose `requestId` is not the request's, or
+ *  whose payload belongs to another action, is refused in both directions - the
+ *  workspace channel already proves both directions are reachable. */
+export function matchesCaseResponse(input: CaseRequest, response: CaseResponse): boolean {
+  if (response.requestId !== input.requestId) return false;
+  if (!response.ok) return true;
+  const result = response.result;
+  switch (input.action) {
+    case 'policy.catalog': return sensitiveCategoryCatalogSchema.safeParse(result).success;
+    case 'policy.get': return casePolicyViewSchema.safeParse(result).success;
+    case 'policy.set': return casePolicyWriteSchema.safeParse(result).success;
+    case 'scan.run': return sensitiveScanReceiptSchema.safeParse(result).success;
+    case 'scan.receipt': return caseScanReceiptViewSchema.safeParse(result).success;
+    case 'resolve.run': return sensitiveResolutionReceiptSchema.safeParse(result).success;
+    case 'vault.seal': return sensitiveVaultReceiptSchema.safeParse(result).success;
+    case 'task.status': {
+      const record = caseTaskRecordSchema.safeParse(result);
+      if (!record.success) return false;
+      // Main decides (§4.11); this only pins the two comparisons a reader can
+      // make without the session: the queried id, and the workspace it claimed.
+      return record.data.requestId === input.targetRequestId &&
+        (input.workspaceId === null || record.data.workspaceId === input.workspaceId);
+    }
+  }
+}
+
+export interface CaseBridge { request(input: CaseRequest): Promise<CaseResponse> }
+export function caseFailure(requestId: string | null, code: CaseErrorCode, message?: string): CaseResponse {
+  return { protocolVersion: 1, requestId, ok: false,
+    error: { code, message: message ?? caseErrorMessages[code] ?? code } };
+}

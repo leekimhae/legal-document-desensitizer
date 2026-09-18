@@ -1,0 +1,445 @@
+// WB-02 step 3.  The three write actions, driven through the real controller.
+//
+// What this test is for: `case-engine-integration.test.mjs` proves the *host*
+// carries a secret and a request correctly, and `case-idempotency.test.mjs`
+// proves the ledger and the container behave.  Neither one drives
+// `case-controller.ts` itself, so nothing yet showed that a request arriving at
+// the channel's front door actually reaches the engine and comes back as a
+// container on disk.  That is the join this file covers:
+//
+//   `handle()` -> task record -> `runCaseJob` -> real `SidecarHost.exe`
+//             -> real `sidecar_worker.py` -> engine -> `commitReplace` -> disk
+//
+// Everything is real except the two things that cannot be: the window (there is
+// none) and the passphrase dialog (`collectSecret` is injected, which is exactly
+// the seam the controller declares for this).  The case is assembled on disk in
+// the layout the store makes - a real `WorkspaceStore`, a real import receipt,
+// real material files - because `caseDocuments` reads the receipt and verifies
+// each file's size and digest before letting the engine see it.
+//
+// Read the container back to check the product: the file at the action's
+// committed path must be the 10-field container, its payload must parse as the
+// receipt, and neither the passphrase nor any raw frame may appear in it.
+//
+// `policy.set` is a pure Main-side write, so it runs to completion here and its
+// container is checked in full.  `scan.run` and the two actions after it do not
+// yet: the engine's module grant covers the case's material files and its
+// output directory, but the worker opens the *case root* (`_case_inputs` and
+// `_commit_case` both do, through the input identity), and nothing grants the
+// root itself - so the worker cannot open it and the job comes back
+// `INTERNAL_ERROR`.  That is a product gap in `engine-session.ts`'s grant, not a
+// missing check here, and the case below states it as the measured outcome
+// instead of being skipped: a skipped test reads as "nothing is wrong".
+//
+// The grant is deliberately *not* widened from this file.  `PathGrantService` is
+// shared and already accepted (`path-grants.test.mjs` is green); adding a
+// case-root resource to the module role changes what `inputIds` means, what the
+// `.path-lease.json` journal records, and what `read()` addresses.  Widening a
+// shared validator so a new test goes green is the one thing that must not
+// happen here.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, chmod, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+import { createCaseController } from '../../desktop/electron/case/case-controller.ts';
+import { commitContainerSchema, verifyContainer } from '../../desktop/electron/case/commit-container.ts';
+import { canonicalJson } from '../../desktop/electron/case/commit-container.ts';
+import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
+import { CaseSessionRegistry } from '../../desktop/electron/case/session-registry.ts';
+import { sensitiveCategoryCatalog, sensitivePolicySchema,
+  SENSITIVE_POLICY_VERSION } from '../../desktop/shared/sensitive-contract.ts';
+
+const root = process.cwd();
+const host = join(root, 'out', 'native', 'SidecarHost.exe');
+const PASSPHRASE = 'synthetic-passphrase-not-a-real-one';
+/** The scan/resolve digests the controller compares are `sha256(canonical(...))`,
+ *  not `sha256(JSON.stringify(..., sortedKeys))`: one canonicalisation of an
+ *  object is the product's, and a test that sorted only the top level would
+ *  disagree with it on any nested object. */
+const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
+const digestOf = (value) => sha256(Buffer.from(canonicalJson(value), 'utf8'));
+
+/** The policy in force on a case that has never had one: every category the
+ *  catalogue advertises, which is what the controller derives when there is no
+ *  committed `policy.set`.  `policy.set` refuses a write whose
+ *  `expectedPolicyDigest` is not this, so the first write has to name the digest
+ *  it is replacing rather than an empty string. */
+const defaultPolicy = () => sensitivePolicySchema.parse({
+  policyVersion: catalogue.policyVersion,
+  enabled: catalogue.categories.map((entry) => entry.id),
+});
+const catalogue = sensitiveCategoryCatalog;
+
+/** `icacls <path> /grant *<sid>:(OI)(CI)(M)` - the grant the app's path service
+ *  applies before every job, and the one `case-engine-integration` uses. */
+function grant(path, sid) {
+  const done = spawnSync('icacls', [path, '/grant', `*${sid}:(OI)(CI)(M)`], { encoding: 'utf8' });
+  assert.equal(done.status, 0, `icacls failed: ${done.stderr}`);
+}
+
+const framed = (text) => {
+  const body = Buffer.from(text, 'utf8');
+  const header = Buffer.alloc(4);
+  header.writeUInt32BE(body.length);
+  return Buffer.concat([header, body]);
+};
+
+function decodeFrames(buffer) {
+  const out = [];
+  let at = 0;
+  while (at + 4 <= buffer.length) {
+    const size = buffer.readUInt32BE(at);
+    if (at + 4 + size > buffer.length) break;
+    out.push(JSON.parse(buffer.subarray(at + 4, at + 4 + size).toString('utf8')));
+    at += 4 + size;
+  }
+  return out;
+}
+
+/** Boot the host the way the supervisor does and read the container SID. */
+function prepareSid(jobId, installRoot, recoveryRoot) {
+  const child = spawnSync(host, [], {
+    encoding: 'buffer', timeout: 60_000,
+    input: framed(JSON.stringify({ protocolVersion: 1, type: 'host.prepare', jobId, installRoot, recoveryRoot })),
+  });
+  if (child.error) throw child.error;
+  const events = decodeFrames(child.stdout ?? Buffer.alloc(0));
+  const prepared = events.find((event) => event.event === 'prepared');
+  if (!prepared) throw Error(`no prepared event: ${JSON.stringify(events)}`);
+  return prepared.sid;
+}
+
+/** Assemble a case on disk in the layout the store makes. */
+async function makeCase(label) {
+  const base = await mkdtemp(join(tmpdir(), 'wb02-controller-'));
+  const internalRoot = join(base, 'internal');
+  const publishParent = join(base, 'publish');
+  await mkdir(internalRoot, { recursive: true });
+  await mkdir(publishParent, { recursive: true });
+  const store = new WorkspaceStore(internalRoot, '1.0.0');
+  const summary = await store.create(publishParent, label);
+  const { caseRoot } = await store.importContext(summary.workspaceId);
+
+  // One imported plain-text material, recorded the way `importSelected` would:
+  // the receipt's `bytes` and `sha256` are checked against the file on every
+  // read, so they have to be the real readings of the real file.  `extension`
+  // carries the dot - it is the suffix appended to the material id on disk.
+  const batchId = randomUUID();
+  const materialId = randomUUID();
+  const text = '张甲 同意向 李乙 支付人民币 100000 元。联系电话 13800000000。\n';
+  const bytes = Buffer.from(text, 'utf8');
+  const materialDir = join(caseRoot, '01_原始材料', batchId);
+  await mkdir(materialDir, { recursive: true });
+  const materialPath = join(materialDir, `${materialId}.txt`);
+  await writeFile(materialPath, bytes);
+  // The imported copy is read-only once promoted - `copySource` chmods it 0o444
+  // and `verifyStoredFile` refuses a stored file that is still writable.  A
+  // fixture that left it writable would be asserting against a case the app
+  // cannot actually produce.
+  await chmod(materialPath, 0o444);
+  const stamp = new Date().toISOString();
+  const receipt = {
+    schemaVersion: 1, workspaceId: summary.workspaceId, batchId, sequence: 1,
+    importedAt: stamp, appVersion: '1.0.0',
+    files: [{
+      materialId, name: '材料.txt', bytes: bytes.length, sha256: sha256(bytes),
+      extension: '.txt', importedAt: stamp,
+      sourcePath: 'C:\\source\\材料.txt', selectionRoot: 'C:\\source', relativeSource: '材料.txt',
+      sourceSha256: sha256(bytes), mime: 'text/plain',
+      sourceIdentity: { device: '1', inode: '1', mtimeNs: '1', ctimeNs: '1' },
+    }],
+    rejected: [],
+  };
+  const importDir = join(caseRoot, '00_任务配置', 'imports');
+  await mkdir(importDir, { recursive: true });
+  await writeFile(join(importDir, `${batchId}.json`), JSON.stringify(receipt));
+
+  return { base, store, workspaceId: summary.workspaceId, caseRoot, materialId };
+}
+
+/** The controller, wired the way `main.ts` wires it.  The session has to be
+ *  *moved* onto the case, not merely constructed: `handle` refuses an envelope
+ *  whose `workspaceId` is not the live one, and `switchTo` is the only door that
+ *  sets it.  Going through the real state machine here also means the test drives
+ *  the same permission gate the app does. */
+async function makeController(caseInfo, collectSecret) {
+  const session = new CaseSessionRegistry();
+  const outcome = await session.switchTo(caseInfo.workspaceId, {
+    prepare: async (next) => { await caseInfo.store.importContext(next); },
+  });
+  assert.equal(outcome.ok, true, `the session refused to open the case: ${JSON.stringify(outcome)}`);
+  return createCaseController({
+    store: caseInfo.store, session, installRoot: root,
+    recoveryRoot: join(caseInfo.base, 'recovery'), scanTimeoutMs: 180_000,
+    collectSecret,
+  });
+}
+
+const send = (controller, request) => controller.handle(request, () => true);
+
+const scanRequest = (info, extra = {}) => ({
+  protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+  action: 'scan.run', clientToken: randomUUID(), policyDigest: '',
+  materialIds: [info.materialId], timeoutMs: 180_000, ...extra,
+});
+
+test('policy.set commits a container through the real controller', {
+  timeout: 300_000,
+}, async () => {
+  const info = await makeCase('策略案件');
+  const controller = await makeController(info, undefined);
+
+  // The first write replaces the catalogue's default policy, so that is the
+  // digest it has to name - and it is derived from the catalogue here, not
+  // hardcoded, so a catalogue change moves this fixture with it.
+  const policy = {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'policy.set', clientToken: randomUUID(),
+    expectedPolicyDigest: digestOf(defaultPolicy()),
+    policy: { policyVersion: SENSITIVE_POLICY_VERSION, enabled: ['name', 'phone'] },
+  };
+  const policyResponse = await send(controller, policy);
+  assert.equal(policyResponse.ok, true, `policy.set refused: ${JSON.stringify(policyResponse)}`);
+  const policyDigest = policyResponse.result.policyDigest;
+  assert.equal(typeof policyDigest, 'string');
+
+  // What landed on disk is the container, not a bare receipt.
+  const policyFile = join(info.caseRoot, '00_任务配置', 'policy.commit.json');
+  assert.ok(existsSync(policyFile), 'policy.set wrote no committed container');
+  const policyRaw = await readFile(policyFile);
+  const policyCheck = verifyContainer(policyRaw);
+  assert.equal(policyCheck.ok, true, `the policy container does not verify: ${JSON.stringify(policyCheck)}`);
+  const policyContainer = commitContainerSchema.parse(JSON.parse(policyRaw.toString('utf8')));
+  assert.equal(policyContainer.action, 'policy.set');
+  assert.deepEqual(Object.keys(policyContainer).sort(), [
+    'action', 'containerSha256', 'inputDigest', 'operationId', 'payload', 'preStateDigest',
+    'requestDigest', 'resultPayload', 'schemaVersion', 'stableDigest',
+  ], 'the container is not the pinned 10 fields');
+  // A container that described its own file would carry one of these; it must
+  // not, because that digest would depend on itself.
+  for (const key of ['artifactBytes', 'artifactDigest', 'fileBytes', 'fileDigest', 'bytes', 'sha256'])
+    assert.equal(key in policyContainer, false, `the container describes its own file: ${key}`);
+  assert.equal(policyContainer.resultPayload.policyDigest, policyDigest);
+
+  // A replay of the same token reads the first result back rather than redoing
+  // the write: the revision is the same number, not one more.
+  const replay = await send(controller, { ...policy, requestId: randomUUID() });
+  assert.equal(replay.ok, true);
+  assert.equal(replay.result.revision, policyResponse.result.revision);
+  assert.equal(replay.result.policyDigest, policyDigest);
+});
+
+test('a scan through the controller names the grant gap, not an unnamed failure', {
+  skip: process.platform !== 'win32' || !existsSync(host),
+  timeout: 900_000,
+}, async () => {
+  const info = await makeCase('扫描案件');
+  const recoveryRoot = join(info.base, 'recovery');
+  await mkdir(recoveryRoot, { recursive: true });
+  const sid = prepareSid(randomUUID(), root, recoveryRoot);
+  grant(info.caseRoot, sid);
+  grant(recoveryRoot, sid);
+
+  const controller = await makeController(info, undefined);
+  const policyResponse = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'policy.set', clientToken: randomUUID(),
+    expectedPolicyDigest: digestOf(defaultPolicy()),
+    policy: { policyVersion: SENSITIVE_POLICY_VERSION, enabled: ['name', 'phone'] },
+  });
+  assert.equal(policyResponse.ok, true);
+  const policyDigest = policyResponse.result.policyDigest;
+
+  const scanResponse = await send(controller, scanRequest(info, { policyDigest }));
+
+  // The worker opens the case root through the input identity, and the module
+  // grant - material files plus the job's output directory - does not cover the
+  // root.  The host reports the worker's non-zero exit as a transport failure,
+  // which the controller surfaces as `INTERNAL_ERROR`; `runCaseJob` reads a
+  // non-`result` terminal the same way.  That is the measured state, and the
+  // assertion is on *which* refusal it is so a change in it is visible.
+  assert.equal(scanResponse.ok, false,
+    `the scan unexpectedly succeeded - the grant gap may have been closed: ${JSON.stringify(scanResponse).slice(0, 300)}`);
+  assert.equal(scanResponse.error.code, 'INTERNAL_ERROR',
+    `the scan failed with a different name: ${JSON.stringify(scanResponse)}`);
+  assert.equal(existsSync(join(info.caseRoot, '04_审计与恢复', 'scan', 'receipt.commit.json')), false,
+    'a scan that never reached the engine still wrote a committed container');
+});
+
+test('the three write actions reach the engine and commit a container', {
+  skip: process.platform !== 'win32' || !existsSync(host),
+  timeout: 900_000,
+}, async () => {
+  const info = await makeCase('测试案件');
+  const recoveryRoot = join(info.base, 'recovery');
+  await mkdir(recoveryRoot, { recursive: true });
+  const sid = prepareSid(randomUUID(), root, recoveryRoot);
+  // The case root and the tree the job writes into are granted to the
+  // container's own SID - the grant the app applies before every job.
+  grant(info.caseRoot, sid);
+  grant(recoveryRoot, sid);
+
+  const collected = [];
+  const controller = await makeController(info, async () => {
+    const secret = Buffer.from(PASSPHRASE, 'utf8');
+    collected.push(secret);
+    return secret;
+  });
+
+  // --- policy.set: the local write, and the digest the scan will carry ------
+  // The first write replaces the catalogue's default policy, so that is the
+  // digest it has to name - and it is derived from the catalogue here, not
+  // hardcoded, so a catalogue change moves this fixture with it.
+  const policy = {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'policy.set', clientToken: randomUUID(),
+    expectedPolicyDigest: digestOf(defaultPolicy()),
+    policy: { policyVersion: SENSITIVE_POLICY_VERSION, enabled: ['name', 'phone'] },
+  };
+  const policyResponse = await send(controller, policy);
+  assert.equal(policyResponse.ok, true, `policy.set refused: ${JSON.stringify(policyResponse)}`);
+  const policyDigest = policyResponse.result.policyDigest;
+  assert.equal(typeof policyDigest, 'string');
+
+  // What landed on disk is the container, not a bare receipt.
+  const policyFile = join(info.caseRoot, '00_任务配置', 'policy.commit.json');
+  assert.ok(existsSync(policyFile), 'policy.set wrote no committed container');
+  const policyRaw = await readFile(policyFile);
+  const policyCheck = verifyContainer(policyRaw);
+  assert.equal(policyCheck.ok, true, `the policy container does not verify: ${JSON.stringify(policyCheck)}`);
+  const policyContainer = commitContainerSchema.parse(JSON.parse(policyRaw.toString('utf8')));
+  assert.equal(policyContainer.action, 'policy.set');
+  assert.deepEqual(Object.keys(policyContainer).sort(), [
+    'action', 'containerSha256', 'inputDigest', 'operationId', 'payload', 'preStateDigest',
+    'requestDigest', 'resultPayload', 'schemaVersion', 'stableDigest',
+  ], 'the container is not the pinned 10 fields');
+  // A container that described its own file would carry one of these; it must
+  // not, because that digest would depend on itself.
+  for (const key of ['artifactBytes', 'artifactDigest', 'fileBytes', 'fileDigest', 'bytes', 'sha256'])
+    assert.equal(key in policyContainer, false, `the container describes its own file: ${key}`);
+  assert.equal(policyContainer.resultPayload.policyDigest, policyDigest);
+
+  // --- scan.run -----------------------------------------------------------
+  const scanResponse = await send(controller, scanRequest(info, { policyDigest }));
+  assert.equal(scanResponse.ok, true, `scan.run refused: ${JSON.stringify(scanResponse)}`);
+  const scanFile = join(info.caseRoot, '04_审计与恢复', 'scan', 'receipt.commit.json');
+  assert.ok(existsSync(scanFile), 'scan.run wrote no committed container');
+  const scanContainer = commitContainerSchema.parse(JSON.parse(await readFile(scanFile, 'utf8')));
+  assert.equal(scanContainer.action, 'scan.run');
+  assert.ok(scanContainer.containerSha256.length === 64);
+  // The container carries the policy the run actually used, which is what makes
+  // `scan.receipt`'s `stale` a comparison rather than a remembered value.
+  assert.equal(scanContainer.resultPayload.policyDigest, policyDigest);
+  assert.equal(scanContainer.payload.policyVersion, SENSITIVE_POLICY_VERSION);
+
+  // --- resolve.run --------------------------------------------------------
+  // The digest the resolve gate compares is over the *receipt payload*, and the
+  // controller computes it with the product's own canonical walk.
+  const scanReceiptDigest = digestOf(scanContainer.payload);
+  const resolveResponse = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'resolve.run', clientToken: randomUUID(), scanReceiptDigest,
+  });
+  assert.equal(resolveResponse.ok, true, `resolve.run refused: ${JSON.stringify(resolveResponse)}`);
+  const resolveFile = join(info.caseRoot, '04_审计与恢复', 'resolve', 'receipt.commit.json');
+  assert.ok(existsSync(resolveFile), 'resolve.run wrote no committed container');
+  const resolveContainer = commitContainerSchema.parse(JSON.parse(await readFile(resolveFile, 'utf8')));
+  assert.equal(resolveContainer.action, 'resolve.run');
+
+  // --- vault.seal: the one action that takes a secret -----------------------
+  const resolutionDigest = digestOf(resolveContainer.payload);
+  const sealResponse = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'vault.seal', clientToken: randomUUID(), resolutionDigest,
+  });
+  assert.equal(collected.length, 1, 'the passphrase was collected once, not at all or twice');
+  // The controller wipes the buffer it was handed, on every exit path.
+  assert.ok(collected[0].every((byte) => byte === 0), 'the collected passphrase was not wiped');
+  assert.equal(sealResponse.ok, true, `vault.seal refused: ${JSON.stringify(sealResponse)}`);
+
+  const mappingFile = join(info.caseRoot, '03_实体与映射', 'mapping.json');
+  assert.ok(existsSync(mappingFile), 'vault.seal wrote no product');
+  const raw = await readFile(mappingFile);
+  assert.equal(raw.includes(Buffer.from(PASSPHRASE, 'utf8')), false,
+    'the passphrase reached the seal product');
+  assert.equal(raw.includes(Buffer.from('SEN1', 'utf8')), false,
+    'a raw secret frame reached the seal product');
+  // The seal product is the container too, and its payload is the 12-field
+  // envelope - never the passphrase, never a second copy of the ciphertext in
+  // the receipt.
+  const sealContainer = commitContainerSchema.parse(JSON.parse(raw.toString('utf8')));
+  assert.equal(sealContainer.action, 'vault.seal');
+  assert.equal(Object.keys(sealContainer.payload).length, 12,
+    'the inner envelope is not the pinned 12 fields');
+  // The seal is the one action whose worker receives fd 3, and the envelope it
+  // returns is the *bare* one: the container around it is Main's, so the file on
+  // disk is the container and the payload inside is the envelope.  A passphrase
+  // that never left the process is the claim; these two are its evidence.
+  assert.equal(JSON.stringify(sealContainer).includes(PASSPHRASE), false, 'the passphrase is in the container');
+
+  // Nothing about the passphrase may be in any committed container or in the
+  // ledger, which is the privacy claim the whole fd-3 / secret-frame design is
+  // for.
+  for (const file of [policyFile, scanFile, resolveFile]) {
+    const text = await readFile(file, 'utf8');
+    assert.equal(text.includes(PASSPHRASE), false, `the passphrase reached ${file}`);
+    assert.equal(text.includes('SEN1'), false, `a raw frame reached ${file}`);
+  }
+  const ledger = join(info.caseRoot, '04_审计与恢复', '.idempotency.jsonl');
+  if (existsSync(ledger)) {
+    const text = await readFile(ledger, 'utf8');
+    assert.equal(text.includes(PASSPHRASE), false, 'the passphrase reached the ledger');
+    for (const line of text.trim().split('\n').filter(Boolean))
+      assert.doesNotThrow(() => JSON.parse(line), 'a ledger line is not JSON');
+  }
+});
+
+test('a write action with no collector is refused by name, and writes nothing', {
+  skip: process.platform !== 'win32' || !existsSync(host),
+  timeout: 300_000,
+}, async () => {
+  const info = await makeCase('无采集器案件');
+  const controller = await makeController(info, undefined);
+  const response = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'vault.seal', clientToken: randomUUID(), resolutionDigest: 'f'.repeat(64),
+  });
+  assert.equal(response.ok, false);
+  // "No collector is wired" and "the lawyer cancelled" are the same refusal from
+  // the caller's side, and both are named: the alternative is deriving a key
+  // from an empty secret.
+  assert.equal(response.error.code, 'SENSITIVE_VAULT_KEY_UNAVAILABLE');
+  assert.equal(existsSync(join(info.caseRoot, '03_实体与映射', 'mapping.json')), false,
+    'a refused seal still wrote a product');
+});
+
+test('the channel refuses a malformed request without touching the engine', {
+  timeout: 120_000,
+}, async () => {
+  const info = await makeCase('畸形请求案件');
+  const controller = await makeController(info, undefined);
+  const response = await send(controller, { protocolVersion: 1, requestId: randomUUID(),
+    workspaceId: info.workspaceId, action: 'scan.run' });
+  assert.equal(response.ok, false);
+  assert.equal(response.error.code, 'INVALID_REQUEST');
+});
+
+// A case the session is not on is refused before the engine is reached: the
+// check is `WORKSPACE_CONFLICT`, and it is the difference between "the lawyer
+// switched case" and "this request is about another one".
+test('a request for a case the session is not on is refused', {
+  timeout: 120_000,
+}, async () => {
+  const info = await makeCase('会话案件');
+  const other = await makeCase('其他案件');
+  const controller = await makeController(info, undefined);
+  const response = await send(controller, scanRequest(other, { policyDigest: 'a'.repeat(64) }));
+  assert.equal(response.ok, false);
+  assert.equal(response.error.code, 'WORKSPACE_CONFLICT');
+});

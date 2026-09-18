@@ -7,11 +7,14 @@ import { WorkspaceStore } from './workspace-store.ts';
 import { createWorkspaceController, withStartupRecovery, type WorkspaceController } from './workspace-controller.ts';
 import { DocumentRoutingService } from '../sidecar/document-routing-service.ts';
 import { bindSidecarLifetime } from '../sidecar/lifetime.ts';
+import type { CaseSessionRegistry } from '../case/session-registry.ts';
 
-export function nativeWorkspaceController(window: BrowserWindow): WorkspaceController {
+export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?: WorkspaceStore): WorkspaceController {
   const local = process.env.LOCALAPPDATA;
   if (!local) return { cancelActive() {}, handle: async (raw) => workspaceFailure(correlationId(raw), 'WORKSPACE_IO') };
-  const store = new WorkspaceStore(join(local, 'CaseRedactor', 'workspaces'), app.getVersion());
+  // The store is injectable because the case channel has to resolve the same case
+  // roots; two stores would mean two readings of "the case currently open".
+  const store = suppliedStore ?? new WorkspaceStore(join(local, 'CaseRedactor', 'workspaces'), app.getVersion());
   const router=new DocumentRoutingService(store);
   bindSidecarLifetime(app,window,router);
   const controller=createWorkspaceController(store, async (kind) => {
@@ -33,7 +36,13 @@ export function nativeWorkspaceController(window: BrowserWindow): WorkspaceContr
   }, router);
   return withStartupRecovery(store,controller,()=>router.recover());
 }
-export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, supplied?: WorkspaceController): void {
+/** `session` is optional so the existing callers and tests keep working; when it
+ *  is supplied, opening or creating a case runs the §4.11 switch sequence around
+ *  the workspace action.  The navigation `generation` is untouched - it answers a
+ *  different question ("did the page reload") and merging the two numbers would
+ *  make "reload" and "another case" indistinguishable in Main. */
+export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, supplied?: WorkspaceController,
+  session?: CaseSessionRegistry): void {
   const controller = supplied ?? nativeWorkspaceController(window);
   const contents = window.webContents;
   let generation = 0;
@@ -45,6 +54,20 @@ export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, s
   contents.ipc.handle(workspaceChannel, async (event, raw: unknown) => {
     if (!isTrustedSender(event, contents, trustedUrl)) return workspaceFailure(correlationId(raw), 'FORBIDDEN');
     const start = generation;
-    return await controller.handle(raw, () => !contents.isDestroyed() && generation === start);
+    const alive = () => !contents.isDestroyed() && generation === start;
+    const action = (raw as { action?: unknown } | null)?.action;
+    if (!session || (action !== 'create' && action !== 'open')) return await controller.handle(raw, alive);
+    // Step 0 before anything else: refuse new writes while the old case is being
+    // taken apart.  Then cancel and wait for the reclaim verdict, then let the
+    // workspace action run inside the closed window, and only then move the id.
+    // A second switch that arrives while this one is in flight is refused with the
+    // workspace channel's own `BUSY`: `WORKSPACE_DRAINING` belongs to the case
+    // channel, which is the channel whose writes are being refused.
+    if (!session.beginDraining()) return workspaceFailure(correlationId(raw), 'BUSY');
+    if (!(await session.reclaimAll())) return workspaceFailure(correlationId(raw), 'ISOLATION_REQUIRED');
+    const response = await controller.handle(raw, alive);
+    if (!response.ok || !response.workspace) { session.abort(); return response; }
+    await session.settle(response.workspace.workspaceId);
+    return response;
   });
 }

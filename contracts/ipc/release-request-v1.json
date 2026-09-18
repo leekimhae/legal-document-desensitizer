@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "requestId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "release.plan",
+        "release.publish",
+        "release.status",
+        "release.rollback",
+        "release.sign",
+        "release.recover",
+        "access.grant",
+        "access.read",
+        "access.revoke",
+        "recovery.warning",
+        "recovery.confirm",
+        "recovery.run",
+        "audit.read",
+        "audit.verify"
+      ]
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "requestId",
+    "action"
+  ],
+  "additionalProperties": false
+}

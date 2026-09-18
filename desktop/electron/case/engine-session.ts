@@ -1,0 +1,220 @@
+// The real Main-to-engine call for the case channel.  Three write actions need
+// the Python engine, and all three reach it the same way: the sidecar host is
+// spawned, the job runs inside its AppContainer, and the answer comes back as a
+// terminal frame.  What differs between the actions is the *request* the worker
+// receives and the *shape* the answer has to parse as - not the transport.
+//
+// Three boundaries, stated because a reader would otherwise have to infer them:
+//
+//   * no mock and no stub.  `runCaseJob` spawns `SidecarHost.exe` and hands it a
+//     real frame; the only thing this module decides is what goes in the frame.
+//     A test that replaces this module is not testing this module.
+//   * no secret is written down.  The passphrase reaches the worker as a frame
+//     body and is never logged, never echoed into an error, and never placed in
+//     the container.  `scrub` exists so that a caught engine error - which may
+//     quote its own input - can be reduced to its code before it becomes a
+//     message.
+//   * the host validates the frame shape before the worker ever sees it, and the
+//     worker's answer is re-validated here.  The contract is therefore enforced
+//     at the boundary rather than trusted on one side of it.
+
+import { randomUUID } from 'node:crypto';
+import { join } from 'node:path';
+import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
+import { importedInputs } from '../import/import-store.ts';
+import { NativePathBroker } from '../paths/native-broker.ts';
+import { PathGrantService } from '../paths/path-grant-service.ts';
+import type { WorkspaceStore } from '../workspace/workspace-store.ts';
+import { NativeHostTransport } from '../sidecar/host-transport.ts';
+import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
+import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
+
+/** The engine methods this phase calls.  Each one is a `sidecar_worker` op that
+ *  already existed; none was added for WB-02. */
+export const CASE_ENGINE_METHODS = Object.freeze({
+  'scan.run': 'sensitive.scan',
+  'resolve.run': 'sensitive.resolve',
+  'vault.seal': 'sensitive.vault-seal',
+} as const);
+
+export type CaseEngineAction = keyof typeof CASE_ENGINE_METHODS;
+
+/** A refusal that came from the engine, already reduced to its named code.  The
+ *  message is deliberately the code: an engine error string can quote the
+ *  document it was scanning, and a document is exactly what must not travel. */
+export class EngineRefusal extends Error {
+  readonly code: string;
+  constructor(code: string) { super(code); this.code = code; }
+}
+
+/** The engine names its refusals `SENSITIVE_*`; anything else is a transport
+ *  failure wearing an error's clothes.  Named rather than pattern-matched on
+ *  `Error`, because "the worker said no" and "the worker died" are different
+ *  outcomes and the caller has to tell them apart. */
+const ENGINE_CODE = /^[A-Z][A-Z0-9_]{2,63}$/u;
+
+export function classifyEngineError(error: unknown): EngineRefusal | null {
+  if (!(error instanceof SidecarError)) return null;
+  const code = String(error.code ?? '');
+  if (code === 'CANCELLED' || code === 'TIMEOUT') return new EngineRefusal(code);
+  // The supervisor normalises a worker's own `error` frame into a SidecarError
+  // whose code is the worker's code, so the naming test is the discriminator.
+  return ENGINE_CODE.test(code) && code.startsWith('SENSITIVE_') ? new EngineRefusal(code) : null;
+}
+
+export interface CaseEngineDeps {
+  store: WorkspaceStore;
+  installRoot: string;
+  /** Overridden only by the acceptance that has to run against a synthetic root. */
+  recoveryRoot: string;
+  /** The engine's own timeout budget, supplied by the action. */
+  timeoutMs: number;
+  /** The secret-carrying transport.  Injected rather than constructed here so a
+   *  test can drive the same job against a host that records what it was sent -
+   *  and so "the secret went out on the secret channel" is a checkable claim
+   *  rather than a reading of this function's source. */
+  sendSecret?: SecretSender;
+}
+
+/** The narrow slice of `NativeHostTransport` a secret needs: one call, a Buffer,
+ *  and no return value.  `NativeHostTransport` satisfies it structurally. */
+export interface SecretSender { sendSecret(secret: Buffer): void }
+
+export interface CaseEngineResult {
+  /** The worker's `result` object, unmodified.  Parsing it is the caller's job:
+   *  a scan receipt and a vault receipt share a transport and nothing else. */
+  raw: Record<string, unknown>;
+  /** The non-secret readings the worker reported about its own run.  Carried so
+   *  the caller can put them in the container's `resultPayload` without ever
+   *  reaching back into `raw` for a field it did not expect. */
+  receipt: Record<string, unknown>;
+}
+
+/** Run one case job inside the sandbox and return the worker's answer.
+ *
+ *  The shape of the call is the sidecar service's, because the isolation it buys
+ *  is the reason the case channel is allowed to touch files at all: a fresh
+ *  AppContainer per job, an explicit path grant for the case root, and a
+ *  whole-tree reclaim that has to confirm before the job counts as finished. */
+export async function runCaseJob(deps: CaseEngineDeps, request: {
+  action: CaseEngineAction;
+  caseRoot: string;
+  caseId: string;
+  input: Record<string, unknown>;
+  /** The material digest the engine's own param schema requires.  It is the
+   *  frame's `sourceSha256`, and it has to describe something real: a value made
+   *  up for the envelope would be a parameter the host validates and the worker
+   *  then ignores, which is worse than not sending it. */
+  sourceSha256: string;
+  /** The passphrase, already collected natively (C3) and already validated for
+   *  shape by the caller.  `null` for actions that need no secret. */
+  secret: Buffer | null;
+  signal?: AbortSignal;
+  onProgress?: (stage: string, percent: number) => void;
+}): Promise<CaseEngineResult> {
+  const broker = new NativePathBroker();
+  const grants = new PathGrantService(deps.store);
+  const jobId = randomUUID();
+  // `owner` is a binding *identity*, and `bindingSchema` pins it to a uuid: it is
+  // there to be compared for equality, not read.  An earlier version put
+  // `case:<action>` here, which compiles and then fails at the first grant with
+  // `PATH_INVALID` - the action name belongs in the binding's meaning, not in a
+  // field whose only job is to be an unguessable id.  It is fresh per job so that
+  // a lease from a dead job can never be renewed by a live one.
+  const binding = { owner: randomUUID(), workspaceId: request.caseId, jobId };
+  let grantId: string | undefined;
+  let cleaned = false;
+  try {
+    // The grant is the module role: it covers the case's imported inputs and one
+    // output directory, which is exactly the reach this job needs.  `issue`
+    // creates that output directory as `<caseRoot>/02_解析中间产物/<jobId>`, so
+    // the path is derived from the grant rather than chosen a second time.
+    //
+    // The input ids are the case's own materials, and `issue` refuses an empty
+    // list: a module grant with no inputs is a grant to reach the whole case
+    // root, which is the one thing this role exists to avoid.  They are read
+    // from the same receipt the engine's documents came from, so "granted" and
+    // "scanned" name the same set.  Only the ids are taken here - the grant
+    // verifies each file's size and digest itself, and reading the text twice
+    // would be a second reader of a file the first one already vouched for.
+    const materialIds = (await importedInputs(deps.store, request.caseId)).map((record) => record.materialId);
+    const grant = await grants.grantModule(binding, materialIds, Math.max(60_000, deps.timeoutMs + 60_000));
+    grantId = grant.id;
+    const outputDirectory = join(request.caseRoot, '02_解析中间产物', jobId);
+    const outputInfo = await broker.inspect(outputDirectory);
+    const caseIdentity = await broker.inspect(request.caseRoot);
+
+    const frame = sidecarRequestSchema.parse({
+      protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId, caseId: request.caseId,
+      method: CASE_ENGINE_METHODS[request.action],
+      // The action's own input travels as `params.input`, a nested record, not as
+      // extra keys beside the routing ones: `caseInput` is a strict object, and a
+      // spread here would put `policy` and `documents` where the frame only
+      // expects to find the ids and paths it routes on.
+      params: { inputPath: request.caseRoot, outputPath: outputDirectory,
+        inputIdentity: caseIdentity.identity, outputDirectoryIdentity: outputInfo.identity,
+        format: 'txt', sourceSha256: request.sourceSha256, input: request.input },
+      timeoutMs: deps.timeoutMs,
+    });
+
+    await broker.inspect(deps.recoveryRoot);
+    const host = new NativeHostTransport(deps.installRoot);
+    // The supervisor requires a signal; the caller's is optional because most
+    // callers cancel through the session rather than through this function.  A
+    // job either has a caller-provided signal or its own, never neither.
+    const controller = new AbortController();
+    const signal = request.signal ?? controller.signal;
+    const resultPromise = superviseConversation(host, frame, {
+      workingDirectory: outputDirectory, signal, onProgress: request.onProgress,
+      cleanupTimeoutMs: SHARED_ACL_CLEANUP_TIMEOUT_MS,
+      onPrepared: async (sid) => { await grants.applyAcl(grant.id, binding, sid); },
+      onExited: async () => { await grants.revoke(grant.id, binding); },
+    });
+    try {
+      host.send({ protocolVersion: 1, type: 'host.prepare', jobId, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot });
+      // The secret travels after the job exists and before the worker is asked
+      // for anything, and it travels on the transport's own secret channel - not
+      // as a frame field, which is what keeps it out of any transcript of the
+      // conversation.
+      if (request.secret) (deps.sendSecret ?? host).sendSecret(request.secret);
+    } catch { host.terminate(); }
+    const terminal = await resultPromise;
+    cleaned = true;
+    if (terminal.type !== 'result') throw new EngineRefusal('INTERNAL_ERROR');
+    const result = terminal.result as Record<string, unknown>;
+    const receipt = result.receipt as Record<string, unknown> | undefined;
+    if (!receipt || typeof receipt !== 'object') throw new EngineRefusal('INVALID_RESPONSE');
+    return { raw: result, receipt };
+  } finally {
+    try { if (grantId) await grants.revoke(grantId, binding); await grants.close(); }
+    // Cleanup failure is not swallowed: a job whose tree was not reclaimed has
+    // not finished, whatever its answer said.
+    catch { throw new EngineRefusal('ISOLATION_REQUIRED'); }
+    finally { await broker.close(); }
+  }
+}
+
+/** Read the case's imported materials as the engine's scan input.
+ *
+ *  The engine reads text, not paths, so Main has to hand it the documents.  The
+ *  order is fixed by `materialId` so that two runs over the same case produce the
+ *  same `inputDigest` - an unordered read would make a replay look like a
+ *  different intent. */
+export async function caseDocuments(store: WorkspaceStore, workspaceId: string,
+  materialIds?: readonly string[]): Promise<Array<{ documentId: string; text: string }>> {
+  const records = await importedInputs(store, workspaceId);
+  const wanted = materialIds ? new Set(materialIds) : null;
+  const selected = records
+    .filter((record) => !wanted || wanted.has(record.materialId))
+    .sort((left, right) => (left.materialId < right.materialId ? -1 : left.materialId > right.materialId ? 1 : 0));
+  const broker = new NativePathBroker();
+  try {
+    const documents: Array<{ documentId: string; text: string }> = [];
+    for (const record of selected) {
+      const info = await broker.inspect(record.path);
+      const bytes = await broker.read(record.path, { anchor: record.path, anchorIdentity: info.identity, identity: info.identity });
+      documents.push({ documentId: record.materialId, text: bytes.toString('utf8') });
+    }
+    return documents;
+  } finally { await broker.close(); }
+}

@@ -19,6 +19,15 @@ public static class SidecarHost {
     const int Maximum = 1048576;
     static readonly bool IsMineru = SidecarIntegrity.Engine == "mineru";
     static readonly string[] RuntimeRoots = IsMineru ? new[]{".runtime/mineru-3.4.5-cpu"} : new[]{".runtime/python",".runtime/markitdown-0.1.7"};
+    // The worker is one file, but it imports its own package: `desensitizer_core`
+    // has no `__init__.py`, so the interpreter has to *enumerate* the package
+    // directory to find `sensitive/`, and `sensitive/__init__.py` then pulls in
+    // the rest of the tree.  Granting only the hashed worker file left that whole
+    // tree unreadable inside the container, which surfaced as a named refusal
+    // (`ModuleNotFoundError`) rather than as a missing file.  The package is code,
+    // not user data: it is granted read-only and is not part of the digest set,
+    // which is why it is enumerated here rather than verified.
+    static readonly string[] CodeRoots = new[]{"python-core"};
     static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
     static readonly object OutputLock = new object(), TreeLock = new object();
     static readonly Stream Output = Console.OpenStandardOutput();
@@ -33,10 +42,16 @@ public static class SidecarHost {
     static FileStream WorkerInput, WorkerOutput, WorkerError;
     static Thread Monitor, Reader, ErrorReader, Writer;
     static volatile bool Prepared, Started, Exited, Failed;
+    static volatile bool SecretDelivered;
     static long StderrBytes;
     static int FailureSent;
     static string RequestId, CaseId, Method;
     static int Sequence, ProgressIndex = -1;
+    // Frames this host has forwarded from the worker, counted by the single
+    // reader thread.  Zero at the moment that thread saw a read fail is what
+    // separates "the worker died before answering" from "the worker answered
+    // something this layer could not parse".
+    static int WorkerFrames;
     [StructLayout(LayoutKind.Sequential)] struct SA { public int Length; public IntPtr Descriptor; [MarshalAs(UnmanagedType.Bool)] public bool Inherit; }
     [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)] struct SI {
         public int cb; public string reserved, desktop, title; public int x,y,xSize,ySize,xCount,yCount,fill;
@@ -158,7 +173,7 @@ public static class SidecarHost {
         IntPtr sid=IntPtr.Zero;try{if(CreateAppContainerProfile(Profile,Profile,"Isolated document conversion",IntPtr.Zero,0,out sid)<0)Fail("HOST_PROFILE");Sid=new SecurityIdentifier(sid);}finally{if(sid!=IntPtr.Zero)FreeSid(sid);}
         IntPtr folder=IntPtr.Zero;try{if(GetAppContainerFolderPath(Sid.Value,out folder)<0)Fail("HOST_PROFILE");ProfileDirectory=Canonical(Marshal.PtrToStringUni(folder));}finally{if(folder!=IntPtr.Zero)Marshal.FreeCoTaskMem(folder);}
         try{PinDirectories(ProfileDirectory);Directory.CreateDirectory(Path.Combine(ProfileDirectory,"Temp"));}catch{Fail("HOST_PROFILE_PATH");}
-        VerifyRuntime();RuntimeAcl(false);Prepared=true;Event("prepared","jobId",JobId,"sid",Sid.Value);
+        VerifyRuntime();GrantCodeRoots();RuntimeAcl(false);Prepared=true;Event("prepared","jobId",JobId,"sid",Sid.Value);
     }
     static void SetJobInfo(int kind,object value) {int size=Marshal.SizeOf(value);IntPtr mem=Marshal.AllocHGlobal(size);try{Marshal.StructureToPtr(value,mem,false);Check(SetInformationJobObject(Job,kind,mem,(uint)size));}finally{Marshal.FreeHGlobal(mem);} }
     static void Close(ref IntPtr h) {if(h!=IntPtr.Zero){CloseHandle(h);h=IntPtr.Zero;} }
@@ -257,6 +272,26 @@ public static class SidecarHost {
         if(Text(r,"output")!="pdf-sample.json"||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
         Integer(r,"bytes",1,1048576);
     }
+    // The three case-channel engine methods share one param shape: a case root to
+    // read from, a job output directory to write to, both pinned by file identity,
+    // and an opaque `input` carrying the stage's own vocabulary.  The host checks
+    // the two identities and the two paths, because those are the part that
+    // decides whether the worker can reach outside its grant; it checks that
+    // `input` is an object and leaves its contents to the worker, because a second
+    // copy of that rule here would be the copy that drifts.
+    static void ValidateCaseParams(Dictionary<string,object> p){
+        Keys(p,"inputPath","outputPath","inputIdentity","outputDirectoryIdentity","format","sourceSha256","input");
+        if(Text(p,"format")!="txt"||!Regex.IsMatch(Text(p,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"inputIdentity","outputDirectoryIdentity"})if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{8}:[a-f0-9]{16}$"))Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
+        if(!(p["input"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
+    }
+    static bool IsCaseMethod(string method){return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal";}
+    // The stages a case job may report, in order.  `checking` is where the worker
+    // validates its input and, for the seal, where the secret frame has to have
+    // arrived; `converting` is the work itself.  Neither name is new: they are the
+    // document engine's, because the job's shape is the same one.
+    static readonly string[] CaseStages={"starting","checking","converting","complete"};
     static void ValidateRequest(Dictionary<string,object>d){
         Keys(d,"protocolVersion","type","jobId","requestId","caseId","method","params","timeoutMs");
         string method=Text(d,"method");Integer(d,"timeoutMs",1,IsMineru?840000:1800000);
@@ -265,22 +300,135 @@ public static class SidecarHost {
         else if(method=="core.status"){if(p.Count!=0)Fail("HOST_PROTOCOL");}
         else if(method=="document.convert")ValidateDocumentParams(p,false);
         else if(method=="document.pdf-sample")ValidateDocumentParams(p,true);
+        else if(IsCaseMethod(method))ValidateCaseParams(p);
         else Fail("HOST_PROTOCOL");
+    }
+    // The engine's answer, checked for the parts this layer can check: it is the
+    // engine's own result shape, it declares the engine that produced it, it is
+    // not claiming to be production-ready, and the receipt is an object.  The
+    // receipt's *contents* are the action's schema on the Main side; duplicating
+    // them here would make the contract a thing three languages have to agree on
+    // instead of two.
+    static void ValidateCaseResult(Dictionary<string,object> r){
+        Keys(r,"engine","state","receipt","productionReady");object approved;
+        if(Text(r,"engine")!="sensitive"||Text(r,"state")!="complete"||!r.TryGetValue("productionReady",out approved)||!(approved is bool)||(bool)approved)Fail("HOST_PROTOCOL");
+        if(!(r["receipt"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
     }
     static void WorkerFrame(Dictionary<string,object>d){
         string type=Text(d,"type");if(Text(d,"jobId")!=JobId||Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");if(Integer(d,"sequence",1,1000000)!=++Sequence)Fail("HOST_PROTOCOL");
-        if(type=="progress"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","stage","percent");string stage=Text(d,"stage");string[] stages=IsMineru?(Method=="mineru.ocr"?new[]{"starting","checking","loading-model","rendering","recognizing","writing","complete"}:new[]{"starting","checking","loading-model","ready"}):(Method=="document.pdf-sample"?new[]{"starting","checking","sampling","writing"}:Method=="document.convert"?new[]{"starting","checking","converting"}:new[]{"starting","checking"});int index=Array.IndexOf(stages,stage);if(index<0||index<ProgressIndex)Fail("HOST_PROTOCOL");ProgressIndex=index;Integer(d,"percent",0,100);}
+        if(type=="progress"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","stage","percent");string stage=Text(d,"stage");string[] stages=IsMineru?(Method=="mineru.ocr"?new[]{"starting","checking","loading-model","rendering","recognizing","writing","complete"}:new[]{"starting","checking","loading-model","ready"}):(IsCaseMethod(Method)?CaseStages:(Method=="document.pdf-sample"?new[]{"starting","checking","sampling","writing"}:Method=="document.convert"?new[]{"starting","checking","converting"}:new[]{"starting","checking"}));int index=Array.IndexOf(stages,stage);if(index<0||index<ProgressIndex)Fail("HOST_PROTOCOL");ProgressIndex=index;Integer(d,"percent",0,100);}
         else if(type=="result"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","result");var r=d["result"]as Dictionary<string,object>;if(r==null)Fail("HOST_PROTOCOL");
-            if(IsMineru&&Method=="mineru.ocr"){ValidateOcrResult(r);}else if(IsMineru){Keys(r,"engine","state","device","modelRevision","productionReady");object approved;if(Text(r,"engine")!="mineru"||Text(r,"state")!="ready"||Text(r,"device")!="cpu"||Text(r,"modelRevision")!="bff20d4ae2bf202df9f45284b4d43681555a97ed"||!r.TryGetValue("productionReady",out approved)||!(approved is bool)||(bool)approved)Fail("HOST_PROTOCOL");}
+            if(IsCaseMethod(Method)){ValidateCaseResult(r);}
+            else if(IsMineru&&Method=="mineru.ocr"){ValidateOcrResult(r);}else if(IsMineru){Keys(r,"engine","state","device","modelRevision","productionReady");object approved;if(Text(r,"engine")!="mineru"||Text(r,"state")!="ready"||Text(r,"device")!="cpu"||Text(r,"modelRevision")!="bff20d4ae2bf202df9f45284b4d43681555a97ed"||!r.TryGetValue("productionReady",out approved)||!(approved is bool)||(bool)approved)Fail("HOST_PROTOCOL");}
             else if(r.ContainsKey("core")){Keys(r,"core");if(Method=="document.convert"||Method=="document.pdf-sample"||Text(r,"core")!="ready")Fail("HOST_PROTOCOL");}else if(Method=="document.pdf-sample")ValidateSampleResult(r);else{Keys(r,"output","sha256","sourceSha256","bytes");if(Method=="core.status"||(Text(r,"output")!="document.md"&&Text(r,"output")!="mineru-request.json")||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");Integer(r,"bytes",0,33554432);}}
-        else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，无法读取。"},{"INVALID_PDF","PDF 文件无效或已损坏。"},{"DOCUMENT_LIMIT_EXCEEDED","文档超出处理限制。"},{"MARKITDOWN_RUNTIME_INTEGRITY","MarkItDown 运行环境完整性校验失败。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="document.pdf-sample"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","MARKITDOWN_RUNTIME_INTEGRITY"},code)>=0)Fail("HOST_PROTOCOL");string expected;if(!messages.TryGetValue(code,out expected)||Text(e,"message")!=expected)Fail("HOST_PROTOCOL");}
+        else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，无法读取。"},{"INVALID_PDF","PDF 文件无效或已损坏。"},{"DOCUMENT_LIMIT_EXCEEDED","文档超出处理限制。"},{"MARKITDOWN_RUNTIME_INTEGRITY","MarkItDown 运行环境完整性校验失败。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="document.pdf-sample"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","MARKITDOWN_RUNTIME_INTEGRITY"},code)>=0)Fail("HOST_PROTOCOL");
+            // The case methods answer with the *engine's* codes, not this layer's
+            // (§4.3.1): `SENSITIVE_VAULT_*` and its siblings are named by the
+            // layer that raised them, and Main passes them through unchanged.  A
+            // table lookup that knew only this host's own vocabulary would refuse
+            // every engine refusal as a protocol error - which is exactly what
+            // `KEY_UNAVAILABLE` looked like before: the worker said what was
+            // wrong and the host killed the job for saying it in a name it did not
+            // have on file.  The shape is still pinned - a closed prefix, upper
+            // case, and a non-empty code - but the *name* is the engine's to
+            // choose, so the two layers do not have to agree on a list.
+            if(IsCaseMethod(Method)){if(!Regex.IsMatch(code,"^[A-Z][A-Z0-9_]{2,63}$")||Text(e,"message")!=_ENGINE_MESSAGE)Fail("HOST_PROTOCOL");}
+            else {string expected;if(!messages.TryGetValue(code,out expected)||Text(e,"message")!=expected)Fail("HOST_PROTOCOL");}}
         else Fail("HOST_PROTOCOL");
     }
-    static void ReadWorker() {try{byte[] bytes;while((bytes=Read(WorkerOutput))!=null){var d=Decode(bytes);WorkerFrame(d);Write(Output,bytes,true);}}catch{Failure("HOST_PROTOCOL");} }
+    // ---- The secret channel -------------------------------------------------
+    // A secret frame is not JSON: `SEN1` + 8 bytes of salt + 4-byte big-endian
+    // length + that many bytes.  It is read here, on the same stdin the JSON
+    // frames use, and it is never echoed to stdout, never named in an event, and
+    // zeroed as soon as it has been handed to the worker's pipe.
+    //
+    // The secret is *queued*, not written straight to the worker's pipe, because
+    // both kinds of frame share one stream and the order on it has to be the
+    // caller's.  The caller is the one that decides when the passphrase is sent;
+    // a direct write here would put the secret ahead of a request that is still
+    // waiting on this queue, and the order would be the host's rather than the
+    // sender's.  Queueing makes both frames travel the same path, so whichever
+    // was handed over first is the one the worker reads first.
+    //
+    // It has to be told apart from a JSON frame before either is parsed.  The
+    // test is the label, and the label is checked exactly: a frame whose first
+    // four bytes are anything else is offered to `Decode`, which will refuse it
+    // as malformed JSON - so a mislabelled secret cannot be read as a message and
+    // a malformed message cannot be read as a secret.
+    static readonly byte[] SecretLabel = new byte[]{0x53,0x45,0x4e,0x31}; // "SEN1"
+    static bool IsSecret(byte[] bytes) {
+        if(bytes.Length<16)return false;
+        for(int i=0;i<4;i++)if(bytes[i]!=SecretLabel[i])return false;
+        return true;
+    }
+    static void DeliverSecret(byte[] bytes) {
+        if(!Prepared||!Started||Exited||Failed)Fail("HOST_STATE");
+        if(SecretDelivered)Fail("HOST_PROTOCOL");       // one secret per job, and only one
+        int length=((int)bytes[12]<<24)|((int)bytes[13]<<16)|((int)bytes[14]<<8)|bytes[15];
+        if(length<1||length>Maximum-16||bytes.Length!=16+length)Fail("HOST_PROTOCOL");
+        // The frame is forwarded whole, label and salt included.  The worker's
+        // reader tells the two shapes apart by that label *before* either is
+        // parsed - a `SEN1` frame must not be offered to a JSON deserialiser,
+        // and a JSON frame must not be offered to the secret reader.  Stripping
+        // the header here would leave the worker no way to make that
+        // distinction: it would see the passphrase as a length-prefixed body
+        // that starts with neither `SEN1` nor `{`, and refuse the job as
+        // malformed.  The host does not interpret the salt or the passphrase -
+        // it only checks the outer framing, which is the one thing it can check
+        // without a second copy of the KDF layer's rules.
+        byte[] frame=(byte[])bytes.Clone();
+        // The queue holds this reference and `WriteWorker` clears it after the
+        // bytes have left for the worker; clearing it here would blank a frame
+        // that has not been written yet.
+        try {if(!Requests.TryAdd(frame))Fail("HOST_PIPE");SecretDelivered=true;}
+        catch{if(!Exited)Fail("HOST_PIPE");}
+    }
+    // A worker that died before its first frame is not a protocol error, and
+    // saying so sends the reader after a frame shape that was never sent.  The
+    // two causes are told apart by the exit code: a code the worker's own `main`
+    // can return means it left on purpose - and the refusal it emitted, if any,
+    // reached this loop as a frame rather than as a read error - while any other
+    // code is the job being killed from outside (the job object's termination
+    // code is 125).  The distinction is worth a separate name because the two
+    // readings call for different work: one is a refused request, the other is a
+    // process that never got to answer.
+    const string WorkerExit = "HOST_WORKER_EXIT";
+    // The placeholder message an engine code travels with.  §4.3.1 puts the
+    // user-facing wording for `SENSITIVE_VAULT_*` with the layer that raised it,
+    // so the frame carries the code and this one stand-in; the host checks the
+    // stand-in is the one the worker is required to send, and does not try to
+    // write a message per code it does not own.
+    const string _ENGINE_MESSAGE = "操作未能完成。";
+    static void ReadWorker() {try{byte[] bytes;while((bytes=Read(WorkerOutput))!=null){WorkerFrames++;var d=Decode(bytes);WorkerFrame(d);Write(Output,bytes,true);}}catch{if(WorkerFrames==0&&Exited)Failure(WorkerDead());else Failure("HOST_PROTOCOL");} }
+    static string WorkerDead(){uint code;try{Check(GetExitCodeProcess(Process,out code));}catch{return WorkerExit;}return unchecked((int)code)==0||unchecked((int)code)==2?WorkerExit:"HOST_REAP";}
     static void DiscardErrors() {try{byte[] b=new byte[8192];int n;while((n=WorkerError.Read(b,0,b.Length))>0)Interlocked.Add(ref StderrBytes,n);}catch{} }
-    static void WriteWorker() {try{foreach(byte[] b in Requests.GetConsumingEnumerable())Write(WorkerInput,b,false);}catch{if(!Exited)Failure("HOST_PIPE");} }
+    static void WriteWorker() {try{foreach(byte[] b in Requests.GetConsumingEnumerable()){Write(WorkerInput,b,false);
+        // The zeroing belongs here and not at the enqueue site.  `TryAdd` stores
+        // the *reference*, so a sender that cleared its own array right after
+        // queueing it would be clearing the very bytes this thread has not
+        // written yet - the worker would receive a frame of the right length
+        // filled with zeros, which reads as malformed JSON rather than as a
+        // lost passphrase.  `Write` flushes before returning, so when this line
+        // runs the bytes are already the kernel's.
+        Array.Clear(b,0,b.Length);}}catch{if(!Exited)Failure("HOST_PIPE");} }
     static bool Reap() {lock(TreeLock){if(Job==IntPtr.Zero)return Process==IntPtr.Zero;Check(TerminateJobObject(Job,125));for(int i=0;i<500;i++){Accounting a;Check(QueryInformationJobObject(Job,1,out a,(uint)Marshal.SizeOf(typeof(Accounting)),IntPtr.Zero));if(a.active==0)return true;Thread.Sleep(10);}return false;} }
     static void WatchProcess() {try{Check(WaitForSingleObject(Process,0xffffffff)==0);uint code;Check(GetExitCodeProcess(Process,out code));bool empty=Reap();if(!empty)Fail("HOST_REAP");Requests.CompleteAdding();if(Reader!=null)Reader.Join(5000);if(ErrorReader!=null)ErrorReader.Join(5000);Exited=true;Event("exited","jobId",JobId,"exitCode",unchecked((int)code),"stderrBytes",Interlocked.Read(ref StderrBytes),"treeReaped",true);}catch{Failure("HOST_REAP");} }
+    // Waiting for the monitor thread is waiting for the worker, and it is
+    // bounded: a worker that never exits is a worker to reap, not one to block
+    // on.  The monitor already reports `exited` and reaps the tree, so nothing
+    // here has to repeat the OS calls - the only thing this adds is giving a
+    // worker that *can* answer the chance to answer before `Main`'s `finally`
+    // kills the job.
+    static void CloseWorkerInput() {
+        // `WorkerInput` is a `FileStream` over an owned handle, so `Dispose` is
+        // what actually closes the write end; the `ref`-based `Close` helper is
+        // for the raw handles and would not compile here.
+        try{WorkerInput.Dispose();}catch{}WorkerInput=null;
+    }
+    static void WaitForWorker() {
+        if(Monitor==null||Exited)return;
+        if(!Monitor.Join(30000))Failure("HOST_REAP");
+    }
     static void Failure(string code) {Failed=true;try{Reap();}catch{}if(Interlocked.Exchange(ref FailureSent,1)==0)try{Event("failed","code",code);}catch{} }
     static void ReleasePins() {for(int i=Pins.Count-1;i>=0;i--)Pins[i].Dispose();Pins.Clear();Pinned.Clear();}
     static void RemoveRuntime() {RuntimeAcl(true);}
@@ -288,6 +436,15 @@ public static class SidecarHost {
         int result=DeleteAppContainerProfile(Profile);if(result<0&&result!=unchecked((int)0x80070002))Fail("HOST_CLEANUP");
     }
     static void Cleanup() {if(JobId==null||Started&&!Exited)Fail("HOST_STATE");RemoveRuntime();ReleasePins();DeleteProfile();if(Journal!=null){Journal.Dispose();Journal=null;}File.Delete(Record);Event("cleaned","jobId",JobId,"runtimeAclRemoved",true,"profileDeleted",true);}
+    static void GrantCodeRoots() {
+        foreach(string name in CodeRoots){string root=Path.Combine(Install,name.Replace('/','\\'));
+            if(!Directory.Exists(root))continue;
+            PinDirectories(root);Target(root);var todo=new Stack<string>();todo.Push(root);int count=0;
+            while(todo.Count>0){foreach(string p in Directory.EnumerateFileSystemEntries(todo.Pop())){
+                if(++count>(IsMineru?200000:20000))Fail("HOST_INTEGRITY");
+                if((File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0)Fail("HOST_PATH");
+                if(Directory.Exists(p)){PinDirectories(p);todo.Push(p);}else PinFile(p);Target(p);}}}
+    }
     static void RecoveryTargets() {
         foreach(string relative in SidecarIntegrity.Hashes.Keys){string p=Path.Combine(Install,relative.Replace('/','\\'));if(File.Exists(p)){PinFile(p);Target(p);}}
         // Recovery removes only this engine's fixed ACLs, even if a runtime file
@@ -295,6 +452,9 @@ public static class SidecarHost {
         foreach(string name in RuntimeRoots){string root=Path.Combine(Install,name.Replace('/','\\'));
             if(!Directory.Exists(root)){string parent=Path.GetDirectoryName(root);while(parent!=null&&parent.StartsWith(Install+"\\",StringComparison.OrdinalIgnoreCase)&&!Directory.Exists(parent))parent=Path.GetDirectoryName(parent);if(parent!=null&&Directory.Exists(parent)){PinDirectories(parent);Target(parent);}continue;}
             PinDirectories(root);Target(root);var todo=new Stack<string>();todo.Push(root);int count=0;while(todo.Count>0){foreach(string p in Directory.EnumerateFileSystemEntries(todo.Pop())){if(++count>(IsMineru?200000:20000))Fail("HOST_CLEANUP");if((File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0)Fail("HOST_PATH");if(Directory.Exists(p)){PinDirectories(p);todo.Push(p);}else PinFile(p);Target(p);}}}
+        // The code roots carry an ACL from `GrantCodeRoots`, so a recovery pass
+        // that did not target them would leave every job's grant behind.
+        GrantCodeRoots();
     }
     static string ProfileName(string id){return (IsMineru?"CaseRedactor.Mineru.Job.":"CaseRedactor.Job.")+id;}
     static bool RecoveryEngine(Dictionary<string,object> data){
@@ -310,12 +470,29 @@ public static class SidecarHost {
         Event("recovered","jobs",jobs);
     }
     public static int Main() {
-        try {Stream input=Console.OpenStandardInput();byte[] bytes;while((bytes=Read(input))!=null){var d=Decode(bytes);string type=Text(d,"type");
+        try {Stream input=Console.OpenStandardInput();byte[] bytes;while((bytes=Read(input))!=null){
+            // The secret channel is tested before anything is parsed: a secret
+            // frame is not JSON, and running it through `Decode` first would mean
+            // the bytes went through a deserialiser - and possibly into an error
+            // - before anyone decided they were a secret.
+            if(IsSecret(bytes)){DeliverSecret(bytes);Array.Clear(bytes,0,bytes.Length);continue;}
+            var d=Decode(bytes);string type=Text(d,"type");
             if(type=="host.prepare")Prepare(d);else if(type=="host.recover"){Recover(d);return 0;}else if(type=="host.run")Run(d);
             else if(type=="host.terminate"){Keys(d,"protocolVersion","type","jobId");if(JobId==null)Fail("HOST_STATE");if(!Reap())Fail("HOST_REAP");}
             else if(type=="host.cleanup"){Keys(d,"protocolVersion","type","jobId");Cleanup();return 0;}
             else if(type=="request"||type=="cancel"){if(!Started||Exited||Failed)Fail("HOST_STATE");if(Text(d,"jobId")!=JobId)Fail("HOST_PROTOCOL");if(type=="request"){if(RequestId!=null)Fail("HOST_PROTOCOL");ValidateRequest(d);Method=Text(d,"method");RequestId=Uuid(Text(d,"requestId"));CaseId=Uuid(Text(d,"caseId"));}else if(Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");if(!Requests.TryAdd(bytes))Fail("HOST_PROTOCOL");}
             else Fail("HOST_PROTOCOL");}
+            // End of our input is a fact about the stream that the worker is
+            // entitled to: it is waiting for a passphrase that will now never
+            // arrive, and "the stream ended" and "the deadline has not been
+            // reached yet" are two different answers.  Without this the worker
+            // would sit out its whole deadline waiting for a frame nobody can
+            // send, and the caller would read "it hung" where the truth is "no
+            // passphrase was supplied".  Closing the write end lets the worker's
+            // reader see EOF and answer immediately; the monitor thread then
+            // reports the worker's own exit code rather than a kill.
+            CloseWorkerInput();
+            WaitForWorker();
             return 0;
         }catch(HostFailure e){Failure(e.Message);return 2;}catch{Failure("HOST_IO");return 2;}
         finally {try{Reap();}catch{}if(Monitor!=null)Monitor.Join(6000);Close(ref Job);Close(ref Process);ReleasePins();if(Journal!=null)Journal.Dispose();}

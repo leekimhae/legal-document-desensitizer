@@ -585,6 +585,75 @@ class TargetTests(_Base):
 
 
 class SealTests(_Base):
+    def test_seal_rejects_every_missing_field_and_non_record_without_writing(self):
+        document = self.document()
+        candidates = [None, [], 'record', 7]
+        candidates += [{key: value for key, value in document.items() if key != field}
+                       for field in document]
+        for candidate in candidates:
+            with self.subTest(candidate=candidate):
+                with self.assertRaises(signature.SignatureError):
+                    signature.seal([candidate], self.ledger)
+                self.assertFalse(self.ledger.exists())
+
+    def test_seal_rejects_changed_fields_even_with_a_recomputed_digest(self):
+        document = self.document()
+        invalid = {
+            'recordVersion': ['other'], 'releaseId': ['bad', RELEASE + '\n'],
+            'manifestDigest': ['z' * 64, '0' * 64 + '\n'],
+            'reviewer': ['private@example.test', '13800138000', 'lawyer-001\n'],
+            'ruleSetVersion': ['other'], 'policyVersion': ['other'],
+            'reportDigest': ['bad'], 'reportDocumentCount': [-1, True, 1.5, '1'],
+            'reportRefusedCount': [1, False], 'materialCount': [0, True, 4097],
+            'materialRoot': ['bad'], 'signedAt': ['today', SIGNED_AT + '\n'],
+            'correlationId': ['private@example.test', '13800138000', 'run-7\n', 'x' * 65],
+        }
+        for field, values in invalid.items():
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    candidate = {**document, field: value}
+                    candidate['recordDigest'] = signature.digest(
+                        {key: item for key, item in candidate.items() if key != 'recordDigest'})
+                    with self.assertRaises(signature.SignatureError):
+                        signature.seal([candidate], self.ledger)
+                    self.assertFalse(self.ledger.exists())
+
+    def test_seal_rejects_stale_digest_and_mixed_batch_without_appending(self):
+        document = self.document()
+        signature.seal([document], self.ledger)
+        before = self.ledger.read_bytes()
+        next_record = {**document, 'releaseId': DOCUMENT}
+        next_record['recordDigest'] = signature.digest(
+            {key: value for key, value in next_record.items() if key != 'recordDigest'})
+        for changed in ({**next_record, 'reviewer': 'lawyer-002'},
+                        {**next_record, 'recordDigest': '0' * 32}):
+            with self.assertRaises(signature.SignatureError):
+                signature.seal([changed], self.ledger)
+            self.assertEqual(self.ledger.read_bytes(), before)
+        with self.assertRaises(signature.SignatureError):
+            signature.seal([next_record, {'releaseId': '33333333-3333-4333-8333-333333333333'}],
+                           self.ledger)
+        self.assertEqual(self.ledger.read_bytes(), before)
+
+    def test_seal_writes_the_validated_snapshot_even_if_caller_changes_the_record(self):
+        document = self.document()
+        expected = dict(document)
+        original = signature.classify_target
+
+        def mutate_at_io_boundary(*args):
+            document['reviewer'] = 'private@example.test'
+            return original(*args)
+
+        with patch.object(signature, 'classify_target', side_effect=mutate_at_io_boundary):
+            self.assertEqual(signature.seal([document], self.ledger), 1)
+        self.assertEqual(signature.read_records(self.ledger), [expected])
+
+    def test_seal_accepts_constructor_scrubbed_correlation(self):
+        document = self.document(correlation_id='run-13800138000')
+        self.assertIn(audit.REDACTION, document['correlationId'])
+        self.assertEqual(signature.seal([document], self.ledger), 1)
+        self.assertEqual(signature.read_records(self.ledger), [document])
+
     """The write: one version signed once, and two unusable ledgers named apart."""
 
     def setUp(self):

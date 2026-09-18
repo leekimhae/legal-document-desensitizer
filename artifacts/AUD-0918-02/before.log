@@ -1,0 +1,377 @@
+EEEFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+ERROR: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 596, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    signature.seal([candidate], self.ledger)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\signature.py", line 701, in seal
+    assert_known_fields(document)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\signature.py", line 649, in assert_known_fields
+    unknown = sorted(set(document) - known)
+                     ^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+
+======================================================================
+ERROR: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 596, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    signature.seal([candidate], self.ledger)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\signature.py", line 703, in seal
+    incoming = [document['releaseId'] for document in payloads]
+                ~~~~~~~~^^^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+
+======================================================================
+ERROR: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 596, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    signature.seal([candidate], self.ledger)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\signature.py", line 701, in seal
+    assert_known_fields(document)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\signature.py", line 649, in assert_known_fields
+    unknown = sorted(set(document) - known)
+                     ^^^^^^^^^^^^^
+TypeError: 'int' object is not iterable
+
+======================================================================
+ERROR: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 596, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    signature.seal([candidate], self.ledger)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\signature.py", line 703, in seal
+    incoming = [document['releaseId'] for document in payloads]
+                ~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'releaseId'
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 595, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    with self.assertRaises(signature.SignatureError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'correlationId': 'run-7', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'recordDigest': '742ea8829e728ea6b29e7e395b1363ca'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_every_missing_field_and_non_record_without_writing (__main__.SealTests.test_seal_rejects_every_missing_field_and_non_record_without_writing) (candidate={'recordVersion': 'release-signature-v1', 'releaseId': '94c448ee-a165-42e9-a449-268ace3c0520', 'manifestDigest': 'cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a', 'reviewer': 'lawyer-001', 'ruleSetVersion': 'sensitive-rules-v4', 'policyVersion': 'sensitive-policy-v2', 'reportDigest': 'da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659', 'reportDocumentCount': 1, 'reportRefusedCount': 0, 'materialCount': 3, 'materialRoot': 'cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3', 'signedAt': '2026-09-16T12:00:00Z', 'correlationId': 'run-7'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 597, in test_seal_rejects_every_missing_field_and_non_record_without_writing
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='recordVersion', value='other')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 617, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    with self.assertRaises(signature.SignatureError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='releaseId', value='bad')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 617, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    with self.assertRaises(signature.SignatureError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='releaseId', value='94c448ee-a165-42e9-a449-268ace3c0520\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 617, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    with self.assertRaises(signature.SignatureError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='manifestDigest', value='zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='manifestDigest', value='0000000000000000000000000000000000000000000000000000000000000000\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reviewer', value='private@example.test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reviewer', value='13800138000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reviewer', value='lawyer-001\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='ruleSetVersion', value='other')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='policyVersion', value='other')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reportDigest', value='bad')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reportDocumentCount', value=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reportDocumentCount', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reportDocumentCount', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reportDocumentCount', value='1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reportRefusedCount', value=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='reportRefusedCount', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='materialCount', value=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='materialCount', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='materialCount', value=4097)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='materialRoot', value='bad')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='signedAt', value='today')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='signedAt', value='2026-09-16T12:00:00Z\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='correlationId', value='private@example.test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='correlationId', value='13800138000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='correlationId', value='run-7\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_seal_rejects_changed_fields_even_with_a_recomputed_digest (__main__.SealTests.test_seal_rejects_changed_fields_even_with_a_recomputed_digest) (field='correlationId', value='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_sensitive_signature.py", line 619, in test_seal_rejects_changed_fields_even_with_a_recomputed_digest
+    self.assertFalse(self.ledger.exists())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.033s
+
+FAILED (failures=40, errors=4)

@@ -645,11 +645,53 @@ def assert_known_fields(document):
     case text to a signature gets a named refusal rather than a record with an
     extra key every downstream reader would have to remember to ignore.
     """
+    if not isinstance(document, dict):
+        raise SignatureError()
     known = {name for name, _ in RECORD_FIELDS} | {'recordDigest'}
-    unknown = sorted(set(document) - known)
+    unknown = set(document) - known
     if unknown:
         raise SignatureError('SENSITIVE_SIGN_FIELD_UNKNOWN')
     return document
+
+
+def _checked_record(document):
+    """Revalidate a caller-owned record and detach the scalar values before I/O."""
+    assert_known_fields(document)
+    if set(document) != set(RECORD_KEYS) | {'recordDigest'}:
+        raise SignatureError()
+    snapshot = dict(document)
+    counts = {'reportDocumentCount', 'reportRefusedCount', 'materialCount'}
+    for field, value in snapshot.items():
+        if field in counts:
+            if type(value) is not int or value < 0:
+                raise SignatureError()
+        elif type(value) is not str:
+            raise SignatureError()
+    if snapshot['recordVersion'] != RECORD_VERSION \
+            or snapshot['ruleSetVersion'] != categories.RULE_SET_VERSION \
+            or snapshot['policyVersion'] != categories.POLICY_VERSION \
+            or not RELEASE_ID_PATTERN.fullmatch(snapshot['releaseId']) \
+            or snapshot['reportRefusedCount'] != 0 \
+            or not 1 <= snapshot['materialCount'] <= MAX_MATERIALS:
+        raise SignatureError()
+    for field in ('manifestDigest', 'reportDigest', 'materialRoot'):
+        if not DIGEST_PATTERN.fullmatch(snapshot[field]):
+            raise SignatureError()
+    if not REVIEWER_PATTERN.fullmatch(snapshot['reviewer']):
+        raise SignatureError('SENSITIVE_SIGN_REVIEWER_INVALID')
+    _checked_reviewer(snapshot['reviewer'])
+    if not SIGNED_AT_PATTERN.fullmatch(snapshot['signedAt']):
+        raise SignatureError('SENSITIVE_SIGN_TIME_INVALID')
+    correlation = snapshot['correlationId']
+    # record() may have replaced protected spans. Preserve those markers, but
+    # reject new protected text rather than silently rewriting an attestation.
+    if not audit.CORRELATION_PATTERN.fullmatch(correlation.replace(audit.REDACTION, 'x')) \
+            or audit.scrub(correlation).changed:
+        raise SignatureError('SENSITIVE_SIGN_CORRELATION_INVALID')
+    values = {key: value for key, value in snapshot.items() if key != 'recordDigest'}
+    if snapshot['recordDigest'] != digest(values):
+        raise SignatureError()
+    return snapshot
 
 
 def classify_target(path, publish_root=vault.PUBLISH_ROOT_NAME, section=SIGNATURE_SECTION,
@@ -698,8 +740,7 @@ def seal(records, target, publish_root=vault.PUBLISH_ROOT_NAME):
         raise SignatureError()
     payloads = []
     for document in records:
-        assert_known_fields(document)
-        payloads.append(document)
+        payloads.append(_checked_record(document))
     incoming = [document['releaseId'] for document in payloads]
     if len(set(incoming)) != len(incoming):
         raise SignatureError('SENSITIVE_SIGN_ALREADY_SIGNED')

@@ -1,0 +1,21 @@
+# 隔离仓库实验（第 2 组） 2026-09-18 11:08:47 +0800
+
+## 实验6：update-ref -d 一个（并不存在的）嵌套引用，兄弟 reflog 是否被连带删除
+  删除前 logs: .git/logs/refs/heads/codex/one .git/logs/refs/heads/codex/two .git/logs/refs/heads/flat-one .git/logs/refs/heads/master 
+  update-ref -d rc=0
+  删除后 logs: .git/logs/refs/heads/flat-one .git/logs/refs/heads/master 
+  codex 日志目录是否还在: **已消失** 
+
+## 实验7：文件补写嵌套引用 → 能否被 git 解析 → 切换 → 提交后是否存活
+  补写后解析: d451addccb84671e38ba03a9ebf705b7b5d5d09f
+  switch rc=0 当前分支=codex/three
+warning: in the working copy of 'a.txt', LF will be replaced by CRLF the next time Git touches it
+  commit rc=0
+  提交后 refs 盘上: .git/refs/heads/flat-one .git/refs/heads/master 
+  提交后解析 HEAD: fatal: Needed a single revision
+  提交后解析 codex/three: **缺失**
+
+## 实验8：把嵌套分支改名为扁平名（评估持久修复可行性）
+  -m rc=0
+  flat-three 解析: 缺失
+  盘上 refs: .git/refs/heads/flat-one .git/refs/heads/master 

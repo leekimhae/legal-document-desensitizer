@@ -1,0 +1,16 @@
+# 恢复执行记录 2026-09-18 11:07:20 +0800
+
+=== 步骤 A：前置校验（任一不满足即整体停止，不做任何写入）===
+tail: cannot open '.git/logs/refs/heads/codex/progress-bug-audit-20260918' for reading: No such file or directory
+  停止: codex/progress-bug-audit-20260918 reflog 末端漂移 
+  codex/progress-bug-audit-20260918          对象有效 / 引用不存在 / reflog末端一致
+tail: cannot open '.git/logs/refs/heads/codex/p00-p07-audit' for reading: No such file or directory
+  停止: codex/p00-p07-audit reflog 末端漂移 
+  codex/p00-p07-audit                        对象有效 / 引用不存在 / reflog末端一致
+tail: cannot open '.git/logs/refs/heads/codex/p00-p07-audit-round2' for reading: No such file or directory
+  停止: codex/p00-p07-audit-round2 reflog 末端漂移 
+  codex/p00-p07-audit-round2                 对象有效 / 引用不存在 / reflog末端一致
+tail: cannot open '.git/logs/refs/heads/codex/p00-p08-audit-round3' for reading: No such file or directory
+  停止: codex/p00-p08-audit-round3 reflog 末端漂移 
+  codex/p00-p08-audit-round3                 对象有效 / 引用不存在 / reflog末端一致
+!! 前置校验未通过，未写入任何内容

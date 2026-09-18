@@ -1,0 +1,79 @@
+# 现场固定 2026-09-18 11:07:44 +0800  只读
+
+=== 1) .git/logs 与 .git/refs 当前树 ===
+.git/logs/HEAD
+.git/logs/refs/heads/t04-4-auto-routing-fallback
+-- refs --
+.git/refs/codex/turn-diffs/checkpoints/1facefefd13a8f7db82f8e416ca62a21711a409abe6722561ebb1fae3acd9adb/eb9b0a442a0f7834cf0670d9d6a4b0782384e0500f15347a5771b43d91229516/1789648866024/8ba3f7fd-4b48-4c33-9292-1cacdeb38052
+.git/refs/codex/turn-diffs/checkpoints/602bb1072e26c66ea26213e1ac7f090c2e499eb92cf236dd1f4f4e5ef578d7b7/b309e6c43286bd51863cafb4647635760ee38718d54e0c07ab6816023c5eed28/1789654220069/8ba5f6ba-5d93-457e-81f3-ff276cda3803
+.git/refs/codex/turn-diffs/checkpoints/9c47eee8b1c3c00c16eb6dbbbadb18fc89fe552aa9132b5baf2e5891de6c4187/c39ca6def307bcb0c625f80e9f0dac4aa7f6c13e7b2a8c4fd8e48070241530aa/1789568391054/7f4d1b69-a674-4561-a858-f8adef9d1cd3
+.git/refs/codex/turn-diffs/checkpoints/a34c22901259020a493bd8bff33c75ab/6422518020bd3ec8826038e4907c8eae/1789698317113/3a314736-476c-4aa4-95f1-5cff448cff18
+.git/refs/codex/turn-diffs/checkpoints/d74fad79978fb5b102731f88967a6cd5e47c9462b0e5afab88b3d76f05ccd774/f8d95e8679ea2844288650be1f458f0c1a736905888aa9074609d9a8d44a1127/1789626412796/1058337b-9dec-4c05-96aa-fd763ace4f6c
+.git/refs/codex/turn-diffs/checkpoints/e50dfd5e33d22e3546709105e934f33f/2596fccf889138ba752cf7a30d7fa56a/1789700128652/0b9f9af2-8319-4f50-8b51-3c9ab882c992
+.git/refs/heads/t04-4-auto-routing-fallback
+
+=== 2) logs/HEAD 是否存活、末 2 行 ===
+  行数=56 字节=11204
+    0000000000000000000000000000000000000000 aacb0b21c40fb71ba0d087f561af94985e516a23 leekimha
+    0000000000000000000000000000000000000000 aacb0b21c40fb71ba0d087f561af94985e516a23 leekimha
+
+=== 3) 目录属性（谁被重建/删除）===
+  .git/logs/refs/heads              birth=2026-09-16T11:52:49.070Z mtime=2026-09-18T03:06:43.022Z
+  .git/logs/refs/heads/codex        (不存在)
+  .git/refs                         birth=2026-09-16T11:44:44.452Z mtime=2026-09-16T11:52:05.842Z
+  .git/refs/heads                   birth=2026-09-16T11:44:44.453Z mtime=2026-09-18T03:06:51.242Z
+  .git/refs/codex                   birth=2026-09-16T11:52:05.842Z mtime=2026-09-16T12:09:34.011Z
+  .git                              birth=2026-09-02T11:32:13.859Z mtime=2026-09-18T03:06:43.106Z
+
+=== 4) git 解析状态 ===
+  rev-parse HEAD : fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+  show-ref --heads: 1 条
+  index 字节/sha : 160538 51d0a4c05ed9757a
+
+=== 5) 我的证据文件是否完好 ===
+  total 253
+  -rw-r--r-- 1 29628 197609 38983 Sep 18 10:33 checkout-line-endings.log
+  -rw-r--r-- 1 29628 197609 39171 Sep 18 10:45 cmp-A.log
+  -rw-r--r-- 1 29628 197609  2124 Sep 18 10:45 cmp-B.log
+  -rw-r--r-- 1 29628 197609 39159 Sep 18 10:45 cmp-H.log
+  -rw-r--r-- 1 29628 197609  1011 Sep 18 10:33 config-contract.log
+  -rw-r--r-- 1 29628 197609 17274 Sep 18 10:25 design-probe.json
+  -rw-r--r-- 1 29628 197609 17274 Sep 18 10:25 design-probe.log
+  -rw-r--r-- 1 29628 197609     0 Sep 18 10:25 design-probe.stderr
+  -rw-r--r-- 1 29628 197609  2443 Sep 18 10:52 git-refs-snapshot-post-commit.txt
+  -rw-r--r-- 1 29628 197609  2433 Sep 18 10:51 git-refs-snapshot-pre-commit.txt
+  -rw-r--r-- 1 29628 197609  1686 Sep 18 10:47 git-refs-snapshot-pre-report-commit.txt
+  -rw-r--r-- 1 29628 197609   816 Sep 18 10:33 project-navigation.log
+  -rw-r--r-- 1 29628 197609  1233 Sep 18 11:07 refs-recovery-execution.txt
+  -rw-r--r-- 1 29628 197609 13980 Sep 18 10:59 refs-recovery-post.txt
+  -rw-r--r-- 1 29628 197609 13439 Sep 18 10:57 refs-recovery-pre.txt
+  -rw-r--r-- 1 29628 197609  2501 Sep 18 11:07 refs-state-after-reflog-loss.txt
+  -rw-r--r-- 1 29628 197609   862 Sep 18 11:05 refs-write-path-diagnosis.txt
+  -rw-r--r-- 1 29628 197609 17274 Sep 18 10:34 repro.log
+  -rw-r--r-- 1 29628 197609     0 Sep 18 10:34 repro.stderr
+  -rw-r--r-- 1 29628 197609    93 Sep 18 10:34 schema-check.log
+  -rw-r--r-- 1 29628 197609  1077 Sep 18 10:33 source-binding.log
+
+=== 6) 记录在案的四个目标提交（对象层仍可达）===
+  aacb0b21c  type=commit  docs(WB-01): 收口——批准记录落盘、验证
+  a9844db20  type=commit  docs(P00-P07): record independent audit findings and
+  ba9e562cb  type=commit  docs(P00-P07): record second audit and verify prior 
+  1e990d165  type=commit  docs(P00-P08): record six new recovery audit and sig
+
+=== 7) worktree 四行 ===
+  worktree C:/Users/29628/Desktop/2026案件脱敏软件
+  HEAD 0000000000000000000000000000000000000000
+  branch refs/heads/codex/progress-bug-audit-20260918
+  
+  worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p07-audit
+  HEAD 0000000000000000000000000000000000000000
+  branch refs/heads/codex/p00-p07-audit
+  
+  worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p07-audit-round2
+  HEAD 0000000000000000000000000000000000000000
+  branch refs/heads/codex/p00-p07-audit-round2
+  
+  worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p08-audit-round3
+  HEAD 0000000000000000000000000000000000000000
+  branch refs/heads/codex/p00-p08-audit-round3
+  

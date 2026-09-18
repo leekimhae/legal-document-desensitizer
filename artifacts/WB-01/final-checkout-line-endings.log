@@ -1,0 +1,299 @@
+TAP version 13
+# Subtest: fresh LF checkout passes tools/verify-license-baseline.mjs
+ok 1 - fresh LF checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 583.8827
+  type: 'test'
+  ...
+# Subtest: fresh LF checkout passes tools/verify-security-baseline.mjs
+ok 2 - fresh LF checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 584.1128
+  type: 'test'
+  ...
+# Subtest: fresh LF checkout passes tests/product/project-navigation.test.mjs
+not ok 3 - fresh LF checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 585.1453
+  type: 'test'
+  location: 'c:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\checkout-line-endings.test.mjs:52:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    tests/product/project-navigation.test.mjs: 
+    ��o"type"test:enqueue"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"type"test"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"type"test"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{��o"type"test:enqueue"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"type"test"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{��o"type"test:enqueue"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"type"test"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{�
+    �o"type"test:complete"datao"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"nestingI"
+    testNumberI"detailso"duration_msN*:���@"type"test"error\
+    ��o"constructor"Error"
+    propertieso"nameo"value"Error"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�Error [ERR_TEST_FAILURE]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md{"codeo"value"ERR_TEST_FAILURE"writableT"
+    enumerableT"configurableT{"failureTypeo"value"testCodeFailure"writableT"
+    enumerableT"configurableT{"causeo"value\
+    ��o"constructor"Error"
+    propertieso"nameo"value"AssertionError"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�AssertionError [ERR_ASSERTION]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md
+        at TestContext.<anonymous> (file:///C:/Users/29628/AppData/Local/Temp/checkout-newlines-5ANHjY/tests/product/project-navigation.test.mjs:13:12)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Test.start (node:internal/test_runner/test:944:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17){"generatedMessageo"valueF"writableT"
+    enumerableT"configurableT{"codeo"value"ERR_ASSERTION"writableT"
+    enumerableT"configurableT{"actualo"valueF"writableT"
+    enumerableT"configurableT{"expectedo"valueT"writableT"
+    enumerableT"configurableT{"operatoro"value"=="writableT"
+    enumerableT"configurableT{"diffo"value"simple"writableT"
+    enumerableT"configurableT{{	{"writableT"
+    enumerableT"configurableT{{{"passedF{"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{��o"type"
+    test:start"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{�
+    �o"type"	test:fail"datao"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"nestingI"
+    testNumberI"detailso"duration_msN*:���@"type"test"error\
+    ��o"constructor"Error"
+    propertieso"nameo"value"Error"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�Error [ERR_TEST_FAILURE]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md{"codeo"value"ERR_TEST_FAILURE"writableT"
+    enumerableT"configurableT{"failureTypeo"value"testCodeFailure"writableT"
+    enumerableT"configurableT{"causeo"value\
+    ��o"constructor"Error"
+    propertieso"nameo"value"AssertionError"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�AssertionError [ERR_ASSERTION]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md
+        at TestContext.<anonymous> (file:///C:/Users/29628/AppData/Local/Temp/checkout-newlines-5ANHjY/tests/product/project-navigation.test.mjs:13:12)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Test.start (node:internal/test_runner/test:944:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17){"generatedMessageo"valueF"writableT"
+    enumerableT"configurableT{"codeo"value"ERR_ASSERTION"writableT"
+    enumerableT"configurableT{"actualo"valueF"writableT"
+    enumerableT"configurableT{"expectedo"valueT"writableT"
+    enumerableT"configurableT{"operatoro"value"=="writableT"
+    enumerableT"configurableT{"diffo"value"simple"writableT"
+    enumerableT"configurableT{{	{"writableT"
+    enumerableT"configurableT{{{{"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"type"test"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{�O�o"type"test:complete"datao"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"nestingI"
+    testNumberI"detailso"duration_msN���	�?"type"test"passedT{"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{��o"type"
+    test:start"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{�B�o"type"	test:pass"datao"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"nestingI"
+    testNumberI"detailso"duration_msN���	�?"type"test{"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"type"test"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{�B�o"type"test:complete"datao"name"Iinitial project guidance remains bounded as historical records accumulate"nestingI"
+    testNumberI"detailso"duration_msN+����?"type"test"passedT{"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"
+    test:start"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{�5�o"type"	test:pass"datao"name"Iinitial project guidance remains bounded as historical records accumulate"nestingI"
+    testNumberI"detailso"duration_msN+����?"type"test{"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"	test:plan"datao"nestingI"countI"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"tests 3"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"suites 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"pass 2"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"fail 1"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"cancelled 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"	skipped 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"todo 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"duration_ms 9.2368"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{��o"type"test:summary"datao"successF"countso"testsI"failedI"passedI"	cancelledI"skippedI"todoI"topLevelI"suitesI{"duration_msN�b�=y"@"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-5ANHjY\tests\product\project-navigation.test.mjs{{
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///c:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/checkout-line-endings.test.mjs:55:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fresh CRLF checkout passes tools/verify-license-baseline.mjs
+ok 4 - fresh CRLF checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 588.3144
+  type: 'test'
+  ...
+# Subtest: fresh CRLF checkout passes tools/verify-security-baseline.mjs
+ok 5 - fresh CRLF checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 578.0462
+  type: 'test'
+  ...
+# Subtest: fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+not ok 6 - fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 583.7213
+  type: 'test'
+  location: 'c:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\checkout-line-endings.test.mjs:52:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    tests/product/project-navigation.test.mjs: 
+    ��o"type"test:enqueue"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"type"test"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"type"test"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{��o"type"test:enqueue"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"type"test"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{��o"type"test:enqueue"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"type"test"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{�
+    �o"type"test:complete"datao"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"nestingI"
+    testNumberI"detailso"duration_msN�t��@"type"test"error\
+    ��o"constructor"Error"
+    propertieso"nameo"value"Error"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�Error [ERR_TEST_FAILURE]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md{"codeo"value"ERR_TEST_FAILURE"writableT"
+    enumerableT"configurableT{"failureTypeo"value"testCodeFailure"writableT"
+    enumerableT"configurableT{"causeo"value\
+    ��o"constructor"Error"
+    propertieso"nameo"value"AssertionError"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�AssertionError [ERR_ASSERTION]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md
+        at TestContext.<anonymous> (file:///C:/Users/29628/AppData/Local/Temp/checkout-newlines-cu2Ymq/tests/product/project-navigation.test.mjs:13:12)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Test.start (node:internal/test_runner/test:944:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17){"generatedMessageo"valueF"writableT"
+    enumerableT"configurableT{"codeo"value"ERR_ASSERTION"writableT"
+    enumerableT"configurableT{"actualo"valueF"writableT"
+    enumerableT"configurableT{"expectedo"valueT"writableT"
+    enumerableT"configurableT{"operatoro"value"=="writableT"
+    enumerableT"configurableT{"diffo"value"simple"writableT"
+    enumerableT"configurableT{{	{"writableT"
+    enumerableT"configurableT{{{"passedF{"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{��o"type"
+    test:start"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{�
+    �o"type"	test:fail"datao"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"nestingI"
+    testNumberI"detailso"duration_msN�t��@"type"test"error\
+    ��o"constructor"Error"
+    propertieso"nameo"value"Error"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�Error [ERR_TEST_FAILURE]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md{"codeo"value"ERR_TEST_FAILURE"writableT"
+    enumerableT"configurableT{"failureTypeo"value"testCodeFailure"writableT"
+    enumerableT"configurableT{"causeo"value\
+    ��o"constructor"Error"
+    propertieso"nameo"value"AssertionError"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�AssertionError [ERR_ASSERTION]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md
+        at TestContext.<anonymous> (file:///C:/Users/29628/AppData/Local/Temp/checkout-newlines-cu2Ymq/tests/product/project-navigation.test.mjs:13:12)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Test.start (node:internal/test_runner/test:944:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17){"generatedMessageo"valueF"writableT"
+    enumerableT"configurableT{"codeo"value"ERR_ASSERTION"writableT"
+    enumerableT"configurableT{"actualo"valueF"writableT"
+    enumerableT"configurableT{"expectedo"valueT"writableT"
+    enumerableT"configurableT{"operatoro"value"=="writableT"
+    enumerableT"configurableT{"diffo"value"simple"writableT"
+    enumerableT"configurableT{{	{"writableT"
+    enumerableT"configurableT{{{{"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"type"test"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{�O�o"type"test:complete"datao"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"nestingI"
+    testNumberI"detailso"duration_msN�c�]K��?"type"test"passedT{"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{��o"type"
+    test:start"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{�B�o"type"	test:pass"datao"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"nestingI"
+    testNumberI"detailso"duration_msN�c�]K��?"type"test{"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"type"test"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{�B�o"type"test:complete"datao"name"Iinitial project guidance remains bounded as historical records accumulate"nestingI"
+    testNumberI"detailso"duration_msN c�ZB>�?"type"test"passedT{"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"
+    test:start"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{�5�o"type"	test:pass"datao"name"Iinitial project guidance remains bounded as historical records accumulate"nestingI"
+    testNumberI"detailso"duration_msN c�ZB>�?"type"test{"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"	test:plan"datao"nestingI"countI"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"tests 3"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"suites 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"pass 2"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"fail 1"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"cancelled 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"	skipped 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"todo 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"duration_ms 10.0516"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{��o"type"test:summary"datao"successF"countso"testsI"failedI"passedI"	cancelledI"skippedI"todoI"topLevelI"suitesI{"duration_msN|�Pk$@"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-cu2Ymq\tests\product\project-navigation.test.mjs{{
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///c:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/checkout-line-endings.test.mjs:55:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: fresh mixed checkout passes tools/verify-license-baseline.mjs
+ok 7 - fresh mixed checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 576.8239
+  type: 'test'
+  ...
+# Subtest: fresh mixed checkout passes tools/verify-security-baseline.mjs
+ok 8 - fresh mixed checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 567.9919
+  type: 'test'
+  ...
+# Subtest: fresh mixed checkout passes tests/product/project-navigation.test.mjs
+not ok 9 - fresh mixed checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 574.1023
+  type: 'test'
+  location: 'c:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\checkout-line-endings.test.mjs:52:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    tests/product/project-navigation.test.mjs: 
+    ��o"type"test:enqueue"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"type"test"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"type"test"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{��o"type"test:enqueue"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"type"test"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{��o"type"test:enqueue"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"type"test"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{�
+    �o"type"test:complete"datao"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"nestingI"
+    testNumberI"detailso"duration_msN��m4�7@"type"test"error\
+    ��o"constructor"Error"
+    propertieso"nameo"value"Error"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�Error [ERR_TEST_FAILURE]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md{"codeo"value"ERR_TEST_FAILURE"writableT"
+    enumerableT"configurableT{"failureTypeo"value"testCodeFailure"writableT"
+    enumerableT"configurableT{"causeo"value\
+    ��o"constructor"Error"
+    propertieso"nameo"value"AssertionError"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�AssertionError [ERR_ASSERTION]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md
+        at TestContext.<anonymous> (file:///C:/Users/29628/AppData/Local/Temp/checkout-newlines-g2SjF2/tests/product/project-navigation.test.mjs:13:12)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Test.start (node:internal/test_runner/test:944:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17){"generatedMessageo"valueF"writableT"
+    enumerableT"configurableT{"codeo"value"ERR_ASSERTION"writableT"
+    enumerableT"configurableT{"actualo"valueF"writableT"
+    enumerableT"configurableT{"expectedo"valueT"writableT"
+    enumerableT"configurableT{"operatoro"value"=="writableT"
+    enumerableT"configurableT{"diffo"value"simple"writableT"
+    enumerableT"configurableT{{	{"writableT"
+    enumerableT"configurableT{{{"passedF{"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{��o"type"
+    test:start"datao"nestingI"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{�
+    �o"type"	test:fail"datao"name"Wproject entry links resolve inside this checkout without requiring local runtime assets"nestingI"
+    testNumberI"detailso"duration_msN��m4�7@"type"test"error\
+    ��o"constructor"Error"
+    propertieso"nameo"value"Error"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�Error [ERR_TEST_FAILURE]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md{"codeo"value"ERR_TEST_FAILURE"writableT"
+    enumerableT"configurableT{"failureTypeo"value"testCodeFailure"writableT"
+    enumerableT"configurableT{"causeo"value\
+    ��o"constructor"Error"
+    propertieso"nameo"value"AssertionError"writableT"
+    enumerableF"configurableT{"messageo"valuecNMissing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md"writableT"
+    enumerableF"configurableT{"stacko"
+    enumerableF"configurableT"valuec�AssertionError [ERR_ASSERTION]: Missing entry: docs/WorkBuddy�N�N6e�S�N�RfN.md
+        at TestContext.<anonymous> (file:///C:/Users/29628/AppData/Local/Temp/checkout-newlines-g2SjF2/tests/product/project-navigation.test.mjs:13:12)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1047:25)
+        at Test.start (node:internal/test_runner/test:944:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17){"generatedMessageo"valueF"writableT"
+    enumerableT"configurableT{"codeo"value"ERR_ASSERTION"writableT"
+    enumerableT"configurableT{"actualo"valueF"writableT"
+    enumerableT"configurableT{"expectedo"valueT"writableT"
+    enumerableT"configurableT{"operatoro"value"=="writableT"
+    enumerableT"configurableT{"diffo"value"simple"writableT"
+    enumerableT"configurableT{{	{"writableT"
+    enumerableT"configurableT{{{{"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"type"test"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{�O�o"type"test:complete"datao"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"nestingI"
+    testNumberI"detailso"duration_msNQ�|a�?"type"test"passedT{"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{��o"type"
+    test:start"datao"nestingI"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{�B�o"type"	test:pass"datao"name"VREADME current stage matches the authoritative roadmap instead of a historical handoff"nestingI"
+    testNumberI"detailso"duration_msNQ�|a�?"type"test{"lineI8"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{��o"type"test:dequeue"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"type"test"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{�B�o"type"test:complete"datao"name"Iinitial project guidance remains bounded as historical records accumulate"nestingI"
+    testNumberI"detailso"duration_msN=�U����?"type"test"passedT{"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"
+    test:start"datao"nestingI"name"Iinitial project guidance remains bounded as historical records accumulate"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{�5�o"type"	test:pass"datao"name"Iinitial project guidance remains bounded as historical records accumulate"nestingI"
+    testNumberI"detailso"duration_msN=�U����?"type"test{"lineIF"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"	test:plan"datao"nestingI"countI"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"tests 3"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"suites 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"pass 2"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"fail 1"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"cancelled 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"	skipped 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"todo 0"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{���o"type"test:diagnostic"datao"nestingI"message"duration_ms 9.645"level"info"lineI"columnI"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{��o"type"test:summary"datao"successF"countso"testsI"failedI"passedI"	cancelledI"skippedI"todoI"topLevelI"suitesI{"duration_msN
+    ףp=J#@"file"dC:\Users\29628\AppData\Local\Temp\checkout-newlines-g2SjF2\tests\product\project-navigation.test.mjs{{
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///c:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/checkout-line-endings.test.mjs:55:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: CRLF normalization still rejects content edits and genuine reading-budget overflow
+ok 10 - CRLF normalization still rejects content edits and genuine reading-budget overflow
+  ---
+  duration_ms: 1126.262
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 7
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6926.7213

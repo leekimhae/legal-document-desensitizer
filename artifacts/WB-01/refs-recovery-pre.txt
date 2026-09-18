@@ -1,0 +1,236 @@
+# 采集时刻: 2026-09-18 10:56:07 +0800
+# 阶段: 受控恢复之前（严格只读，未做任何写操作）
+
+=== 1) .git/HEAD 内容 ===
+ref: refs/heads/codex/progress-bug-audit-20260918
+=== 2) git rev-parse HEAD ===
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+HEAD
+rc=128
+=== 3) git symbolic-ref -q HEAD ===
+refs/heads/codex/progress-bug-audit-20260918
+rc=0
+=== 4) git show-ref（全部，含 packed）===
+703ef8436d7e47e34afaac2b0c3a4acad8503598 refs/codex/turn-diffs/checkpoints/1facefefd13a8f7db82f8e416ca62a21711a409abe6722561ebb1fae3acd9adb/eb9b0a442a0f7834cf0670d9d6a4b0782384e0500f15347a5771b43d91229516/1789648866024/8ba3f7fd-4b48-4c33-9292-1cacdeb38052
+01030e2ba3b4a83d357e930ba8cf5f027611e53b refs/codex/turn-diffs/checkpoints/602bb1072e26c66ea26213e1ac7f090c2e499eb92cf236dd1f4f4e5ef578d7b7/b309e6c43286bd51863cafb4647635760ee38718d54e0c07ab6816023c5eed28/1789654220069/8ba5f6ba-5d93-457e-81f3-ff276cda3803
+83a48b7a9cc78b16e210125c8f17d52a832a9c7a refs/codex/turn-diffs/checkpoints/9c47eee8b1c3c00c16eb6dbbbadb18fc89fe552aa9132b5baf2e5891de6c4187/c39ca6def307bcb0c625f80e9f0dac4aa7f6c13e7b2a8c4fd8e48070241530aa/1789568391054/7f4d1b69-a674-4561-a858-f8adef9d1cd3
+c0bb1dc6c70c77339de407371d58d78c68da09dd refs/codex/turn-diffs/checkpoints/a34c22901259020a493bd8bff33c75ab/6422518020bd3ec8826038e4907c8eae/1789698317113/3a314736-476c-4aa4-95f1-5cff448cff18
+af1cff799a173b1c7328f87a0b3de19b44e5b8f0 refs/codex/turn-diffs/checkpoints/d74fad79978fb5b102731f88967a6cd5e47c9462b0e5afab88b3d76f05ccd774/f8d95e8679ea2844288650be1f458f0c1a736905888aa9074609d9a8d44a1127/1789626412796/1058337b-9dec-4c05-96aa-fd763ace4f6c
+c4b680313d209afa45bc839ebd2f70dde2411de8 refs/codex/turn-diffs/checkpoints/e50dfd5e33d22e3546709105e934f33f/2596fccf889138ba752cf7a30d7fa56a/1789700128652/0b9f9af2-8319-4f50-8b51-3c9ab882c992
+1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a refs/heads/t04-4-auto-routing-fallback
+rc=0
+=== 5) git show-ref --heads ===
+1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a refs/heads/t04-4-auto-routing-fallback
+rc=0
+=== 6) packed-refs ===
+ls: cannot access '.git/packed-refs': No such file or directory
+=== 7) 磁盘上的 loose ref 文件 ===
+.git/refs/codex/turn-diffs/checkpoints/1facefefd13a8f7db82f8e416ca62a21711a409abe6722561ebb1fae3acd9adb/eb9b0a442a0f7834cf0670d9d6a4b0782384e0500f15347a5771b43d91229516/1789648866024/8ba3f7fd-4b48-4c33-9292-1cacdeb38052
+.git/refs/codex/turn-diffs/checkpoints/602bb1072e26c66ea26213e1ac7f090c2e499eb92cf236dd1f4f4e5ef578d7b7/b309e6c43286bd51863cafb4647635760ee38718d54e0c07ab6816023c5eed28/1789654220069/8ba5f6ba-5d93-457e-81f3-ff276cda3803
+.git/refs/codex/turn-diffs/checkpoints/9c47eee8b1c3c00c16eb6dbbbadb18fc89fe552aa9132b5baf2e5891de6c4187/c39ca6def307bcb0c625f80e9f0dac4aa7f6c13e7b2a8c4fd8e48070241530aa/1789568391054/7f4d1b69-a674-4561-a858-f8adef9d1cd3
+.git/refs/codex/turn-diffs/checkpoints/a34c22901259020a493bd8bff33c75ab/6422518020bd3ec8826038e4907c8eae/1789698317113/3a314736-476c-4aa4-95f1-5cff448cff18
+.git/refs/codex/turn-diffs/checkpoints/d74fad79978fb5b102731f88967a6cd5e47c9462b0e5afab88b3d76f05ccd774/f8d95e8679ea2844288650be1f458f0c1a736905888aa9074609d9a8d44a1127/1789626412796/1058337b-9dec-4c05-96aa-fd763ace4f6c
+.git/refs/codex/turn-diffs/checkpoints/e50dfd5e33d22e3546709105e934f33f/2596fccf889138ba752cf7a30d7fa56a/1789700128652/0b9f9af2-8319-4f50-8b51-3c9ab882c992
+.git/refs/heads/t04-4-auto-routing-fallback
+=== 8) 磁盘上的 reflog 文件 ===
+.git/logs/HEAD
+.git/logs/refs/heads/codex/p00-p07-audit
+.git/logs/refs/heads/codex/p00-p07-audit-round2
+.git/logs/refs/heads/codex/p00-p08-audit-round3
+.git/logs/refs/heads/codex/progress-bug-audit-20260918
+.git/logs/refs/heads/t04-4-auto-routing-fallback
+=== 9) 各 reflog 末端与行数 ===
+refs/heads/codex/p00-p07-audit                       tip=a9844db20875caba875d126fc82f03daf5ae6f84 lines=3
+refs/heads/codex/p00-p07-audit-round2                tip=ba9e562cb9bcd63c2b00e26ca1fc9e3cf8f2d67e lines=3
+refs/heads/codex/p00-p08-audit-round3                tip=1e990d16578ff002b3eef4b293562c68bafcf84e lines=3
+refs/heads/codex/progress-bug-audit-20260918         tip=aacb0b21c40fb71ba0d087f561af94985e516a23 lines=14
+refs/heads/t04-4-auto-routing-fallback               tip=1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a lines=36
+=== 10) git worktree list --porcelain ===
+worktree C:/Users/29628/Desktop/2026案件脱敏软件
+HEAD 0000000000000000000000000000000000000000
+branch refs/heads/codex/progress-bug-audit-20260918
+
+worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p07-audit
+HEAD 0000000000000000000000000000000000000000
+branch refs/heads/codex/p00-p07-audit
+
+worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p07-audit-round2
+HEAD 0000000000000000000000000000000000000000
+branch refs/heads/codex/p00-p07-audit-round2
+
+worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p08-audit-round3
+HEAD 0000000000000000000000000000000000000000
+branch refs/heads/codex/p00-p08-audit-round3
+
+
+=== 11) 待恢复引用的目标哈希（完整）与对象类型 ===
+refs/heads/codex/progress-bug-audit-20260918       
+   target=aacb0b21c40fb71ba0d087f561af94985e516a23
+   type=commit parent=99a7eca
+   subject=docs(WB-01): 收口——批准记录落盘、验证口径改为基线对照、Git 只读诊断
+refs/heads/codex/p00-p07-audit                     
+   target=a9844db20875caba875d126fc82f03daf5ae6f84
+   type=commit parent=2423c56
+   subject=docs(P00-P07): record independent audit findings and reproductions
+refs/heads/codex/p00-p07-audit-round2              
+   target=ba9e562cb9bcd63c2b00e26ca1fc9e3cf8f2d67e
+   type=commit parent=0aea7bb
+   subject=docs(P00-P07): record second audit and verify prior fixes
+refs/heads/codex/p00-p08-audit-round3              
+   target=1e990d16578ff002b3eef4b293562c68bafcf84e
+   type=commit parent=c4eb1b6
+   subject=docs(P00-P08): record six new recovery audit and signing defects
+
+=== 12) 恢复前这些引用是否可解析（应全部失败）===
+refs/heads/codex/progress-bug-audit-20260918        rc=1 out=[]
+refs/heads/codex/p00-p07-audit                      rc=1 out=[]
+refs/heads/codex/p00-p07-audit-round2               rc=1 out=[]
+refs/heads/codex/p00-p08-audit-round3               rc=1 out=[]
+
+=== 13) .git/worktrees/*/HEAD 与 gitdir ===
+p00-p07-audit-round2           HEAD=ref: refs/heads/codex/p00-p07-audit-round2
+                               gitdir=C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p07-audit-round2/.git
+                               locked=否
+p00-p07-audit                  HEAD=ref: refs/heads/codex/p00-p07-audit
+                               gitdir=C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p07-audit/.git
+                               locked=否
+p00-p08-audit-round3           HEAD=ref: refs/heads/codex/p00-p08-audit-round3
+                               gitdir=C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p08-audit-round3/.git
+                               locked=否
+=== 14) .worktrees 目录内容 ===
+total 52
+drwxr-xr-x 1 29628 197609 0 Sep 17 14:20 .
+drwxr-xr-x 1 29628 197609 0 Sep 18 09:56 ..
+drwxr-xr-x 1 29628 197609 0 Sep 16 20:02 p00-p07-audit
+drwxr-xr-x 1 29628 197609 0 Sep 16 21:40 p00-p07-audit-round2
+drwxr-xr-x 1 29628 197609 0 Sep 17 14:21 p00-p08-audit-round3
+=== 15) 四个 worktree 目录是否存在 ===
+p00-p07-audit              存在
+p00-p07-audit-round2       存在
+p00-p08-audit-round3       存在
+
+=== 16) 提交链（对象层，不依赖引用）===
+aacb0b2 docs(WB-01): 收口——批准记录落盘、验证口径改为基线对照、Git 只读诊断
+99a7eca docs(WB-01): 记录分支引用丢失已在提交前二次复现
+14e2a02 docs(WB-01): 回填提交哈希 7d108bb，并记录分支引用再次丢失与恢复
+7d108bb docs(WB-01): 接线与权限设计、设计探针与验收台账
+06a3d5b docs(WB-00): 回填提交哈希 1d94391，并记录分支引用丢失与恢复
+1d94391 feat(WB-00): 核清现有能力与交付差距——差距矩阵、基线与阻塞清单
+
+=== 17) 计算 aacb0b21c 是否含当前工作区全部源改动 ===
+
+=== 18) 索引与 reflog 的 sha256（恢复后须逐字节相同）===
+.git/index                                                len=160538    sha256=51d0a4c05ed9757a09013dfb49b39c276afa7e92e6e8e4800711d3e0d9771dfb
+.git/logs/HEAD                                            len=10104     sha256=b6766c18c5a4a5634d0046b211c2238307c18e7b49b976e1614a6a0a92ee263c
+.git/logs/refs/heads/t04-4-auto-routing-fallback          len=7260      sha256=716da44b14e6bcf489cdb8363c32ef79b6470de2f8913fdb2261f91174d7f33c
+.git/worktrees/p00-p07-audit/index                        len=146748    sha256=3d4c7ebaed24f88d9bb67875de891efc0c57678bc1a29a992ab7f6be8a4282a8
+.git/worktrees/p00-p07-audit/HEAD                         len=36        sha256=4bb688f507b37bbd4b96a9628ded38d10c49182184dc196a43875db4a4ff2e5a
+.git/worktrees/p00-p07-audit-round2/index                 len=147961    sha256=92b0374bc1aeb64466859fab53562ecf2eb2d0521868ce613a3fa75997e0346f
+.git/worktrees/p00-p07-audit-round2/HEAD                  len=43        sha256=fccb2640648b3fb4db2e0277592679af65f139e8c5c6355d961a29749366e42d
+.git/worktrees/p00-p08-audit-round3/index                 len=154960    sha256=05f0b80e21becad0df8d3519a6e3851f64aac482ea0f9338575a0bfd2f8c5344
+.git/worktrees/p00-p08-audit-round3/HEAD                  len=43        sha256=e3a417babde1239267c2cd25493199622c5e1e0d30ec65437e421ec53f0fa642
+.git/logs/refs/heads/codex/p00-p07-audit                  len=485       sha256=f64b0a188a4ef0254bdf9605a6676d437134e333992ded3a0754dcfc696e268e
+.git/logs/refs/heads/codex/p00-p07-audit-round2           len=479       sha256=192990945e6dd8ab72beb04a70443070f146b5e8d8f02048f9fe4f356d482a1a
+.git/logs/refs/heads/codex/p00-p08-audit-round3           len=483       sha256=82452d2d08620b29dce9277a3f33c762aa2b471ee2e33edf37a08c6ba4702bc3
+.git/logs/refs/heads/codex/progress-bug-audit-20260918    len=2783      sha256=474a773dc8faf7dff9ca95bbcd266946488b6c231a1c031ab64a40b3b0456020
+
+=== 19) .git/refs/heads 磁盘现状与目录属性 ===
+total 1
+drwxr-xr-x 1 29628 197609  0 Sep 18 10:51 .
+drwxr-xr-x 1 29628 197609  0 Sep 16 19:52 ..
+-rw-r--r-- 1 29628 197609 41 Sep 18 09:32 t04-4-auto-routing-fallback
+.git/refs                 birth=2026-09-16T11:44:44.452Z mtime=2026-09-16T11:52:05.842Z
+.git/refs/heads           birth=2026-09-16T11:44:44.453Z mtime=2026-09-18T02:51:47.393Z
+.git/refs/heads/codex     (不存在)
+.git/objects              birth=2026-09-02T11:32:14.025Z mtime=2026-09-18T02:54:56.705Z
+.git                      birth=2026-09-02T11:32:13.859Z mtime=2026-09-18T02:55:28.880Z
+
+=== 20) 主工作区 status（不取锁）===
+A  .gitattributes
+A  .gitignore
+A  .npmrc
+A  README.md
+A  THIRD_PARTY_NOTICES.DRAFT.md
+A  agents.md
+A  artifacts/AUD-0918-01/aud0918-fixed-probe.log
+A  artifacts/AUD-0918-01/aud0918-lint.log
+A  artifacts/AUD-0918-01/aud0918-schema.log
+A  artifacts/AUD-0918-01/aud0918-signature-acceptance.log
+A  artifacts/AUD-0918-01/aud0918-signature-contract.log
+A  artifacts/AUD-0918-01/aud0918-signature-mutations.log
+A  artifacts/AUD-0918-01/aud0918-signature-tests.log
+A  artifacts/AUD-0918-01/aud0918-typecheck.log
+A  artifacts/AUD-0918-01/demo.log
+A  artifacts/AUD-0918-01/final-targeted.log
+A  artifacts/AUD-0918-01/full-test.log
+A  artifacts/AUD-0918-01/mutation-observations.json
+A  artifacts/AUD-0918-02/acceptance.log
+A  artifacts/AUD-0918-02/before.log
+-- status 摘要 --
+On branch codex/progress-bug-audit-20260918
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   .gitattributes
+	new file:   .gitignore
+
+=== 21) 三个 worktree 的 status 与索引（不取锁）===
+--- p00-p07-audit
+A  .gitattributes
+A  .gitignore
+A  .npmrc
+A  README.md
+A  THIRD_PARTY_NOTICES.DRAFT.md
+A  agents.md
+On branch codex/p00-p07-audit
+
+No commits yet
+--- p00-p07-audit-round2
+A  .gitattributes
+A  .gitignore
+A  .npmrc
+A  README.md
+A  THIRD_PARTY_NOTICES.DRAFT.md
+A  agents.md
+On branch codex/p00-p07-audit-round2
+
+No commits yet
+--- p00-p08-audit-round3
+A  .gitattributes
+A  .gitignore
+A  .npmrc
+A  README.md
+A  THIRD_PARTY_NOTICES.DRAFT.md
+A  agents.md
+On branch codex/p00-p08-audit-round3
+
+No commits yet
+
+=== 22) 对象库连通性（只读，不写 lost-found）===
+dangling blob 2bc0305610ced5bb4333401a4900646383117a93
+dangling tree ed006790a00f7e2ccf19cf5e6f9f41a2ae5849c7
+dangling blob 3d22edde2622e293ca3fa7d10b0d466bde8e042b
+dangling tree b6c22ad7c26afb71a6416f3261ea99711a1f4ad6
+dangling tree 21a3b43cf10a77340037f93024c7271996fd2ed8
+dangling tree d4030273d4be7559761f887f56cdc1c03374be4c
+dangling tree c00476e23c576f1de5fc8570740a8774e0bdecfc
+dangling blob cd8785d741720d237fc7bd90903dd0c200e646e3
+dangling tree ea27e0324cf2c4715490d3707e1c34a35ef3a675
+dangling tree f2670ab0ac3503751199f7e9d14da88ec3c26377
+rc=0
+=== 23) count-objects -v ===
+warning: no corresponding .pack: .git/objects/pack/pack-0cb4c1c04fee6a5a5d1e6c0c42bf35ce701dfd53.idx
+warning: no corresponding .pack: .git/objects/pack/pack-899f8953b98db04556dbe1bb8dc933d50e188fa4.idx
+warning: no corresponding .pack: .git/objects/pack/pack-b94194962d02a2f9ea1fe31e2468e916e141658a.idx
+count: 4
+size: 3
+in-pack: 2667
+packs: 4
+size-pack: 13565
+prune-packable: 0
+garbage: 3
+size-garbage: 100

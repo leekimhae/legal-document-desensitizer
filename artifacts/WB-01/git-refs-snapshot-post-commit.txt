@@ -1,0 +1,42 @@
+# 记录时刻: 2026-09-18 10:52:15 +0800
+# 阶段: 收口提交之后，且【未做任何写回】——未污染观察
+# .git/HEAD 内容: ref: refs/heads/codex/progress-bug-audit-20260918
+# git rev-parse HEAD: fatal: Needed a single revision
+# git status 首行: A  .gitattributes
+
+## 磁盘真相：.git/refs/heads 下实际存在的文件（node 通道）
+.git/refs/heads/t04-4-auto-routing-fallback
+
+## 目录级属性（创建时间是否被重建）
+.git/refs/heads               birth=2026-09-16T11:44:44.453Z mtime=2026-09-18T02:51:47.393Z
+.git/refs/heads/codex         (不存在)
+
+## reflog 层（应完好）
+.git/logs/refs/heads/:
+codex
+t04-4-auto-routing-fallback
+
+.git/logs/refs/heads/codex/:
+p00-p07-audit
+p00-p07-audit-round2
+p00-p08-audit-round3
+progress-bug-audit-20260918
+-- 各分支 reflog 末端 --
+t04-4-auto-routing-fallback                    tip=1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a
+codex/p00-p07-audit                            tip=a9844db20875caba875d126fc82f03daf5ae6f84
+codex/p00-p07-audit-round2                     tip=ba9e562cb9bcd63c2b00e26ca1fc9e3cf8f2d67e
+codex/p00-p08-audit-round3                     tip=1e990d16578ff002b3eef4b293562c68bafcf84e
+codex/progress-bug-audit-20260918              tip=aacb0b21c40fb71ba0d087f561af94985e516a23
+
+## 提交对象可达性（对象是否还在）
+1ee6f72a1 -> commit | docs(T09.5): 操作日志回填提交哈希 4593488
+a9844db20 -> commit | docs(P00-P07): record independent audit findings and reprodu
+ba9e562cb -> commit | docs(P00-P07): record second audit and verify prior fixes
+1e990d165 -> commit | docs(P00-P08): record six new recovery audit and signing def
+aacb0b21c -> commit | docs(WB-01): 收口——批准记录落盘、验证口径�
+
+## git worktree list
+"C:/Users/29628/Desktop/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266"                                 0000000 [codex/progress-bug-audit-20260918]
+"C:/Users/29628/Desktop/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/.worktrees/p00-p07-audit"        0000000 [codex/p00-p07-audit]
+"C:/Users/29628/Desktop/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/.worktrees/p00-p07-audit-round2" 0000000 [codex/p00-p07-audit-round2]
+"C:/Users/29628/Desktop/2026\346\241\210\344\273\266\350\204\261\346\225\217\350\275\257\344\273\266/.worktrees/p00-p08-audit-round3" 0000000 [codex/p00-p08-audit-round3]

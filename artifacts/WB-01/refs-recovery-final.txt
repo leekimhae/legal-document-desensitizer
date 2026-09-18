@@ -1,0 +1,69 @@
+# 恢复与全量核验 2026-09-18 11:10:40 +0800
+
+=== 1) 恢复（create-only，目标值取自恢复前证据文件；任一已存在即整体停止）===
+  停止: codex/progress-bug-audit-20260918 已存在，不覆盖
+  停止: codex/p00-p07-audit 已存在，不覆盖
+  停止: codex/p00-p07-audit-round2 已存在，不覆盖
+  停止: codex/p00-p08-audit-round3 已存在，不覆盖
+  !! 未写入任何内容
+
+=== 2) 分支目标核验（以 Git 解析为准）===
+  refs/heads/codex/progress-bug-audit-20260918          一致
+  refs/heads/codex/p00-p07-audit                        一致
+  refs/heads/codex/p00-p07-audit-round2                 一致
+  refs/heads/codex/p00-p08-audit-round3                 一致
+  refs/heads/t04-4-auto-routing-fallback                一致
+  HEAD                        = aacb0b21c40fb71ba0d087f561af94985e516a23
+  show-ref --heads 条数       = 5
+
+=== 3) 各分支末端与提交历史 ===
+  codex/progress-bug-audit-20260918          aacb0b21c40fb71ba0d087f561af94985e516a23
+      aacb0b2 2026-09-18 10:51:47 +0800 docs(WB-01): 收口——批准记录落盘、验证口径改为基线对照、Git 只读诊断
+  codex/p00-p07-audit                        a9844db20875caba875d126fc82f03daf5ae6f84
+      a9844db 2026-09-16 20:09:16 +0800 docs(P00-P07): record independent audit findings and reproductions
+  codex/p00-p07-audit-round2                 ba9e562cb9bcd63c2b00e26ca1fc9e3cf8f2d67e
+      ba9e562 2026-09-16 21:50:14 +0800 docs(P00-P07): record second audit and verify prior fixes
+  codex/p00-p08-audit-round3                 1e990d16578ff002b3eef4b293562c68bafcf84e
+      1e990d1 2026-09-17 14:26:35 +0800 docs(P00-P08): record six new recovery audit and signing defects
+  t04-4-auto-routing-fallback                1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a
+      1ee6f72 2026-09-18 09:32:20 +0800 docs(T09.5): 操作日志回填提交哈希 4593488
+  --- 当前分支链 ---
+      aacb0b2 docs(WB-01): 收口——批准记录落盘、验证口径改为基线对照、Git 只读诊断
+      99a7eca docs(WB-01): 记录分支引用丢失已在提交前二次复现
+      14e2a02 docs(WB-01): 回填提交哈希 7d108bb，并记录分支引用再次丢失与恢复
+      7d108bb docs(WB-01): 接线与权限设计、设计探针与验收台账
+
+=== 4) 索引与工作区（与恢复前基线对比）===
+  .git/index 字节/sha256 = 160538 51d0a4c05ed9757a09013dfb49b39c276afa7e92e6e8e4800711d3e0d9771dfb
+  基线(恢复前)           = 160538 51d0a4c05ed9757a09013dfb49b39c276afa7e92e6e8e4800711d3e0d9771dfb
+  主工作区 status 行数   = 9
+  未跟踪文件:
+      ?? artifacts/WB-01/git-refs-snapshot-post-commit.txt
+      ?? artifacts/WB-01/isolated-repo-ref-experiment-2.txt
+      ?? artifacts/WB-01/isolated-repo-ref-experiment.txt
+      ?? artifacts/WB-01/refs-recovery-execution.txt
+      ?? artifacts/WB-01/refs-recovery-final.txt
+      ?? artifacts/WB-01/refs-recovery-post.txt
+      ?? artifacts/WB-01/refs-recovery-pre.txt
+      ?? artifacts/WB-01/refs-state-after-reflog-loss.txt
+
+=== 5) worktree 核验 ===
+  注册 worktree 数 = 4
+  --- p00-p07-audit
+      .git/worktrees HEAD 文件 sha256 = 4bb688f507b37bbd4b96a9628ded38d10c49182184dc196a43875db4a4ff2e5a
+      index sha256 = 3d4c7ebaed24f88d9bb67875de891efc0c57678bc1a29a992ab7f6be8a4282a8 (基线 3d4c7ebaed24f88d9bb67875de891efc0c57678bc1a29a992ab7f6be8a4282a8)
+      rev-parse HEAD = a9844db20875caba875d126fc82f03daf5ae6f84
+      status 行数 = 0
+  --- p00-p07-audit-round2
+      .git/worktrees HEAD 文件 sha256 = fccb2640648b3fb4db2e0277592679af65f139e8c5c6355d961a29749366e42d
+      index sha256 = 92b0374bc1aeb64466859fab53562ecf2eb2d0521868ce613a3fa75997e0346f (基线 92b0374bc1aeb64466859fab53562ecf2eb2d0521868ce613a3fa75997e0346f)
+      rev-parse HEAD = ba9e562cb9bcd63c2b00e26ca1fc9e3cf8f2d67e
+      status 行数 = 0
+  --- p00-p08-audit-round3
+      .git/worktrees HEAD 文件 sha256 = e3a417babde1239267c2cd25493199622c5e1e0d30ec65437e421ec53f0fa642
+      index sha256 = 05f0b80e21becad0df8d3519a6e3851f64aac482ea0f9338575a0bfd2f8c5344 (基线 05f0b80e21becad0df8d3519a6e3851f64aac482ea0f9338575a0bfd2f8c5344)
+      rev-parse HEAD = 1e990d16578ff002b3eef4b293562c68bafcf84e
+      status 行数 = 0
+
+=== 6) 对象库 ===
+  dangling 条数=39

@@ -1,0 +1,20 @@
+# 采集时刻: 2026-09-18 11:04:56 +0800
+=== 判别 G/H/I：目录已存在下，create / update / delete 三条路径 ===
+  G create rc=0 -> 缺失
+  H update rc=0 -> 缺失
+  I delete rc=0 -> 已删除
+  delete 后 codex 目录: 被清掉
+
+=== 正式恢复：预建目录（仅空目录，不含任何 ref 内容）→ git 事务 create ===
+mkdir rc=0
+update-ref rc=0
+
+=== 同刻核验（逐引用）===
+  refs/heads/codex/progress-bug-audit-20260918          rc=1 **不一致**
+  refs/heads/codex/p00-p07-audit                        rc=1 **不一致**
+  refs/heads/codex/p00-p07-audit-round2                 rc=1 **不一致**
+  refs/heads/codex/p00-p08-audit-round3                 rc=1 **不一致**
+  HEAD = fatal: Needed a single revision
+  show-ref --heads:
+    1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a refs/heads/t04-4-auto-routing-fallback
+  磁盘:

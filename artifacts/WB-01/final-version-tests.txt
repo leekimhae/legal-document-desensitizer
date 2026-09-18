@@ -1,0 +1,55 @@
+# 最终版本（HEAD=aacb0b21c）治理测试读数 2026-09-18 11:11:19 +0800
+
+=== 1) 版本确认 ===
+  HEAD       = aacb0b21c40fb71ba0d087f561af94985e516a23
+  HEAD 摘要  = docs(WB-01): 收口——批准记录落盘、验证口径改为基线对照、Git 只读诊断
+  工作树是否干净（跟踪文件）= 0 处改动
+
+=== 2) 四个治理测试 ===
+  project-navigation       tests=3   pass=3   fail=0   skip=0  
+C:\Users\29628\.workbuddy\binaries\PortableGit\versions\1.2.0\bin\bash.exe: line 15: warning: command substitution: ignored null byte in input
+  checkout-line-endings    tests=10  pass=7   fail=3   skip=0  
+      not ok 3 - fresh LF checkout passes tests/product/project-navigation.test.mjs
+      not ok 6 - fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+      not ok 9 - fresh mixed checkout passes tests/product/project-navigation.test.mjs
+  source-binding           tests=4   pass=4   fail=0   skip=0  
+  config-contract          tests=4   pass=4   fail=0   skip=0  
+
+=== 3) 门禁 ===
+  schema:check rc=0
+
+=== 4) 引入点的直接证据（谁把任务书列进夹具、谁登记了 programs）===
+  -- checkout-line-endings.test.mjs 的提交历史 --
+    0aea7bb fix(validation): tolerate CRLF in reviewed text checks
+  -- 首次引入 'WorkBuddy交付收口任务书' 的提交（-S 追踪）--
+    37e7ca6 docs: define WorkBuddy delivery closeout and independent acceptance
+  -- 该提交是否同时改动了 checkout-line-endings.test.mjs --
+    提交 37e7ca6813950f0b4d663907e78a4c6395339ab9 的文件清单:
+          37e7ca6 2026-09-18 10:02:31 +0800 docs: define WorkBuddy delivery closeout and independent acceptance
+    
+     ...217\243\344\273\273\345\212\241\344\271\246.md" | 166 +++++++++++++++++++++
+     ...256\265\344\273\273\345\212\241\344\271\246.md" |   2 +
+     ...223\215\344\275\234\346\227\245\345\277\227.md" |   6 +
+     tests/product/project-navigation.test.mjs          |   2 +-
+     4 files changed, 175 insertions(+), 1 deletion(-)
+    该提交是否触碰 checkout-line-endings.test.mjs: 0
+
+=== 5) 夹具补齐后复跑（2026-09-18 11:12:19 +0800）===
+  checkout-line-endings tests=10 pass=10 fail=0
+
+=== 6) 四文件合计（最终版本 + 夹具补齐）===
+  project-navigation       tests=3 pass=3 fail=0
+  checkout-line-endings    tests=10 pass=10 fail=0
+  source-binding           tests=4 pass=4 fail=0
+  config-contract          tests=4 pass=4 fail=0
+  合计 tests=21 pass=21 fail=0
+
+=== 7) 该修复是否只动测试夹具 ===
+   M tests/product/checkout-line-endings.test.mjs
+  diff 行数: warning: in the working copy of 'tests/product/checkout-line-endings.test.mjs', LF will be replaced by CRLF the next time Git touches it
+4	0	tests/product/checkout-line-endings.test.mjs
+  行尾 CR 计数: 0
+
+=== 8) 引用现状复核 ===
+  rev-parse HEAD = aacb0b2
+  show-ref --heads = 5 条

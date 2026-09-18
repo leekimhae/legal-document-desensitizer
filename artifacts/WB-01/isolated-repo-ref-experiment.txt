@@ -1,0 +1,31 @@
+# 隔离实验：全新一次性仓库 2026-09-18 11:08:16 +0800
+## 初始化
+  init rc=0
+  首次提交 rc=0 HEAD=d451add
+
+## 实验1：能否创建嵌套引用（codex/one）
+  branch rc=0
+  解析: 缺失
+  盘上 refs: .git/refs/heads/master 
+  盘上 logs: .git/logs/refs/heads/codex/one .git/logs/refs/heads/master 
+
+## 实验2：再建一个同目录兄弟引用（codex/two）
+  branch rc=0
+  盘上 refs: .git/refs/heads/master 
+  盘上 logs: .git/logs/refs/heads/codex/one .git/logs/refs/heads/codex/two .git/logs/refs/heads/master 
+
+## 实验3：删除其中一个嵌套引用，看兄弟与其 reflog 是否受牵连
+error: branch 'codex/one' not found
+  delete rc=1
+  盘上 refs: .git/refs/heads/master 
+  盘上 logs: .git/logs/refs/heads/codex/one .git/logs/refs/heads/codex/two .git/logs/refs/heads/master 
+  codex/two 是否还在: 缺失
+
+## 实验4：扁平引用对照
+  解析: d451addccb84671e38ba03a9ebf705b7b5d5d09f
+
+## 实验5：把嵌套分支改名成扁平名（评估'持久修复'可行性）
+fatal: no branch named 'codex/two'
+  -m rc=128
+  flat-two 解析: 缺失
+  盘上 refs: .git/refs/heads/flat-one .git/refs/heads/master 

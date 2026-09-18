@@ -38,6 +38,10 @@ async function checkout(t, convert) {
   await put(directory, 'README.md', convert('> 当前阶段：P00\n[nav](docs/项目导航.md)\n'));
   await put(directory, 'docs/项目导航.md', convert('[rules](../agents.md)\n'));
   await put(directory, 'docs/产品设计与分阶段任务书.md', convert('> 当前阶段：P00\n'));
+  // project-navigation.test.mjs:9 lists every project entry file and requires its links to
+  // resolve, so a new entry must be laid out here too; otherwise this checkout cannot run it.
+  await put(directory, 'docs/WorkBuddy交付收口任务书.md',
+    convert('[roadmap](产品设计与分阶段任务书.md)\n'));
   return directory;
 }
 

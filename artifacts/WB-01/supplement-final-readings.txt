@@ -1,0 +1,45 @@
+# WB-01 设计补充轮：最终工作区测试与门禁读数
+采集时刻：2026-09-18 11:56:38 +0800
+node：v22.22.2　平台：MINGW64_NT-10.0-26200
+工作区 HEAD：aacb0b21c40fb71ba0d087f561af94985e516a23
+工作区未提交条目：37（7 改 ＋ 30 未跟踪）
+
+## A. 最终工作区（HEAD ＋ 未提交修改：夹具修复 ＋ 设计/验收/收口/对照表 文档补充）
+   对象写法：基于 aacb0b21c 的工作区，包含未提交夹具修复与文档补充
+
+  node --test tests/product/project-navigation.test.mjs
+    rc=0  tests=3  pass=3  fail=0  skipped=0
+  node --test tests/product/checkout-line-endings.test.mjs
+    rc=0  tests=10  pass=10  fail=0  skipped=0
+  node --test tests/product/source-binding.test.mjs
+    rc=0  tests=4  pass=4  fail=0  skipped=0
+  node --test tests/product/config-contract.test.mjs
+    rc=0  tests=4  pass=4  fail=0  skipped=0
+  合计：tests=21  pass=21  fail=0  skipped=0
+
+## B. 提交版本 aacb0b21c 的夹具（不含修复）——单变量对照，同一仓库/同一 Node/同一时段
+   取数方式：git show HEAD:tests/product/checkout-line-endings.test.mjs > 临时副本，运行后立即删除（工作区无残留）
+
+  node --test <临时副本>
+    rc=1  tests=10  pass=7  fail=3  skipped=0
+  失败集（3 条，逐用例名）：
+    not ok 3 - fresh LF checkout passes tests/product/project-navigation.test.mjs
+    not ok 6 - fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+    not ok 9 - fresh mixed checkout passes tests/product/project-navigation.test.mjs
+
+## C. 差值归因
+  A 与 B 的唯一自变量＝夹具 inputs 是否登记 docs/WorkBuddy交付收口任务书.md（+4/−0）。
+  修复前：project-navigation.test.mjs 列该文件为必须存在，合成 checkout 里缺它 ⇒ Missing entry。
+  修复后：该 3 条转绿，其余 7 条仍绿，无新增失败。
+
+## D. schema 门禁
+  node tools/ipc/export-schemas.mjs --check
+    rc=0  IPC JSON Schemas verified: 11 (C:\Users\29628\Desktop\2026案件脱敏软件\contracts\ipc\)
+
+## E. 排除的对照（受污染，不作为读数）
+  曾用 git archive HEAD 解到仓库外临时目录跑同一组测试：project-navigation 3/3 绿，
+  但 source-binding 1/1 红、config-contract 3/4 红。
+  原因：git archive 不含 .git，而这两个测试需要仓库元数据 ⇒ 解压点本身是自变量。
+  该次读数作废，不用于任何结论。
+  原始日志保留为 artifacts/WB-01/supplement-head-*.log（4 份），
+  标注【作废·不得单独引用】——保留是为了留下"探针失败过"的证据，不是证据本身。

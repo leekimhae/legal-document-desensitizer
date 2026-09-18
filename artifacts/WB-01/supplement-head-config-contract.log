@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: root product package pins the approved stack and exposes one command per acceptance path
+ok 1 - root product package pins the approved stack and exposes one command per acceptance path
+  ---
+  duration_ms: 1.4373
+  type: 'test'
+  ...
+# Subtest: product workspace excludes the concept demo and generated runtime paths
+not ok 2 - product workspace excludes the concept demo and generated runtime paths
+  ---
+  duration_ms: 945.7117
+  type: 'test'
+  location: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb01-head-tree-904\\tests\\product\\config-contract.test.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    fatal: not a git repository (or any of the parent directories): .git
+    
+    
+    128 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 128
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/AppData/Local/Temp/wb01-head-tree-904/tests/product/config-contract.test.mjs:77:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: minimal Electron entrypoints exist before product build is enabled
+ok 3 - minimal Electron entrypoints exist before product build is enabled
+  ---
+  duration_ms: 0.8829
+  type: 'test'
+  ...
+# Subtest: preload build keeps the fixed CommonJS output consumed through an entry-owned path
+ok 4 - preload build keeps the fixed CommonJS output consumed through an entry-owned path
+  ---
+  duration_ms: 0.6129
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1498.0499

@@ -1,0 +1,239 @@
+# 采集时刻: 2026-09-18 10:57:49 +0800
+# 阶段: 受控恢复之后（git update-ref --stdin，rc=0）
+
+=== A) git rev-parse HEAD ===
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+HEAD
+rc=128
+=== B) git show-ref --heads ===
+1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a refs/heads/t04-4-auto-routing-fallback
+rc=0
+=== C) 逐引用解析（期望值在左）===
+refs/heads/codex/progress-bug-audit-20260918          rc=1 不一致  got=<空>
+refs/heads/codex/p00-p07-audit                        rc=1 不一致  got=<空>
+refs/heads/codex/p00-p07-audit-round2                 rc=1 不一致  got=<空>
+refs/heads/codex/p00-p08-audit-round3                 rc=1 不一致  got=<空>
+refs/heads/t04-4-auto-routing-fallback                rc=0 一致  got=1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a
+
+=== D) 各分支提交历史（前 3 条）===
+--- refs/heads/codex/progress-bug-audit-20260918  -> fatal: ambiguous argument 'refs/heads/codex/progress-bug-audit-20260918': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+refs/heads/codex/progress-bug-audit-20260918
+    fatal: ambiguous argument 'refs/heads/codex/progress-bug-audit-20260918': unknown revision or path not in the working tree.
+    Use '--' to separate paths from revisions, like this:
+    'git <command> [<revision>...] -- [<file>...]'
+--- refs/heads/codex/p00-p07-audit  -> fatal: ambiguous argument 'refs/heads/codex/p00-p07-audit': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+refs/heads/codex/p00-p07-audit
+    fatal: ambiguous argument 'refs/heads/codex/p00-p07-audit': unknown revision or path not in the working tree.
+    Use '--' to separate paths from revisions, like this:
+    'git <command> [<revision>...] -- [<file>...]'
+--- refs/heads/codex/p00-p07-audit-round2  -> fatal: ambiguous argument 'refs/heads/codex/p00-p07-audit-round2': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+refs/heads/codex/p00-p07-audit-round2
+    fatal: ambiguous argument 'refs/heads/codex/p00-p07-audit-round2': unknown revision or path not in the working tree.
+    Use '--' to separate paths from revisions, like this:
+    'git <command> [<revision>...] -- [<file>...]'
+--- refs/heads/codex/p00-p08-audit-round3  -> fatal: ambiguous argument 'refs/heads/codex/p00-p08-audit-round3': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+refs/heads/codex/p00-p08-audit-round3
+    fatal: ambiguous argument 'refs/heads/codex/p00-p08-audit-round3': unknown revision or path not in the working tree.
+    Use '--' to separate paths from revisions, like this:
+    'git <command> [<revision>...] -- [<file>...]'
+--- refs/heads/t04-4-auto-routing-fallback  -> 1ee6f72a1b885d1fc8d430e3984eaf8fe32e9e0a
+    1ee6f72 docs(T09.5): 操作日志回填提交哈希 4593488
+    4593488 feat(T09.5): 发布清单与 NOTICE——三件交付、66 条检查、5 条变异；并全量回归定稿
+    9f27797 docs(T09.4): 操作日志回填提交哈希 9d82f35
+
+=== E) worktree 四行（HEAD 应不再是 0000）===
+worktree C:/Users/29628/Desktop/2026案件脱敏软件
+HEAD 0000000000000000000000000000000000000000
+branch refs/heads/codex/progress-bug-audit-20260918
+
+worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p07-audit
+HEAD 0000000000000000000000000000000000000000
+branch refs/heads/codex/p00-p07-audit
+
+worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p07-audit-round2
+HEAD 0000000000000000000000000000000000000000
+branch refs/heads/codex/p00-p07-audit-round2
+
+worktree C:/Users/29628/Desktop/2026案件脱敏软件/.worktrees/p00-p08-audit-round3
+HEAD 0000000000000000000000000000000000000000
+branch refs/heads/codex/p00-p08-audit-round3
+
+
+=== F) 主工作区状态 ===
+On branch codex/progress-bug-audit-20260918
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+-- porcelain 计数 --
+1384
+-- porcelain 内容 --
+A  .gitattributes
+A  .gitignore
+A  .npmrc
+A  README.md
+A  THIRD_PARTY_NOTICES.DRAFT.md
+A  agents.md
+A  artifacts/AUD-0918-01/aud0918-fixed-probe.log
+A  artifacts/AUD-0918-01/aud0918-lint.log
+A  artifacts/AUD-0918-01/aud0918-schema.log
+A  artifacts/AUD-0918-01/aud0918-signature-acceptance.log
+A  artifacts/AUD-0918-01/aud0918-signature-contract.log
+A  artifacts/AUD-0918-01/aud0918-signature-mutations.log
+A  artifacts/AUD-0918-01/aud0918-signature-tests.log
+A  artifacts/AUD-0918-01/aud0918-typecheck.log
+A  artifacts/AUD-0918-01/demo.log
+A  artifacts/AUD-0918-01/final-targeted.log
+A  artifacts/AUD-0918-01/full-test.log
+A  artifacts/AUD-0918-01/mutation-observations.json
+A  artifacts/AUD-0918-02/acceptance.log
+A  artifacts/AUD-0918-02/before.log
+
+=== G) 三个 worktree 状态 ===
+C:\Users\29628\.workbuddy\binaries\PortableGit\versions\1.2.0\bin\bash.exe: line 36: printf: --: invalid option
+printf: usage: printf [-v var] format [arguments]
+fatal: Needed a single revision
+      On branch codex/p00-p07-audit
+      
+      No commits yet
+      porcelain 行数=1254
+C:\Users\29628\.workbuddy\binaries\PortableGit\versions\1.2.0\bin\bash.exe: line 36: printf: --: invalid option
+printf: usage: printf [-v var] format [arguments]
+fatal: Needed a single revision
+      On branch codex/p00-p07-audit-round2
+      
+      No commits yet
+      porcelain 行数=1263
+C:\Users\29628\.workbuddy\binaries\PortableGit\versions\1.2.0\bin\bash.exe: line 36: printf: --: invalid option
+printf: usage: printf [-v var] format [arguments]
+fatal: Needed a single revision
+      On branch codex/p00-p08-audit-round3
+      
+      No commits yet
+      porcelain 行数=1323
+
+=== H) update-ref 之后：.git/refs/heads 磁盘现状（是否曾创建）===
+total 1
+drwxr-xr-x 1 29628 197609  0 Sep 18 10:57 .
+drwxr-xr-x 1 29628 197609  0 Sep 16 19:52 ..
+-rw-r--r-- 1 29628 197609 41 Sep 18 09:32 t04-4-auto-routing-fallback
+ls: cannot access '.git/refs/heads/codex/': No such file or directory
+
+=== I) 目录属性：mtime 是否被 update-ref 触碰 ===
+.git/refs                     birth=2026-09-16T11:44:44.452Z mtime=2026-09-16T11:52:05.842Z
+.git/refs/heads               birth=2026-09-16T11:44:44.453Z mtime=2026-09-18T02:57:42.867Z
+.git/refs/heads/codex         (不存在)
+.git/logs/refs/heads/codex    birth=2026-09-16T11:52:49.070Z mtime=2026-09-18T01:43:11.605Z
+.git                          birth=2026-09-02T11:32:13.859Z mtime=2026-09-18T02:57:42.895Z
+
+=== J) reflog 是否被写入（尺寸/哈希对比恢复前）===
+.git/logs/refs/heads/codex/p00-p07-audit                  pre=485 now=685 **已变** sha256=039718f11ba781bb
+.git/logs/refs/heads/codex/p00-p07-audit-round2           pre=479 now=679 **已变** sha256=b4b74b9a9dc05dca
+.git/logs/refs/heads/codex/p00-p08-audit-round3           pre=483 now=683 **已变** sha256=a7b30224f2f52654
+.git/logs/refs/heads/codex/progress-bug-audit-20260918    pre=2783 now=2983 **已变** sha256=b079311fa860b9f7
+.git/index                                                pre=160538 now=160538 未变 sha256=51d0a4c05ed9757a
+
+=== K) .git 下是否有残留 lock 文件 ===
+(以上为空则无残留)
+
+=== L) 其它 ref 命名空间是否同样不可写：refs/codex/turn-diffs 是否存在 ===
+total 20
+drwxr-xr-x 1 29628 197609 0 Sep 18 10:43 .
+drwxr-xr-x 1 29628 197609 0 Sep 18 10:55 ..
+drwxr-xr-x 1 29628 197609 0 Sep 17 20:41 1facefefd13a8f7db82f8e416ca62a21711a409abe6722561ebb1fae3acd9adb
+drwxr-xr-x 1 29628 197609 0 Sep 17 22:10 602bb1072e26c66ea26213e1ac7f090c2e499eb92cf236dd1f4f4e5ef578d7b7
+=== M) 配置：refStorage / 相关扩展 ===
+file:.git/config	core.repositoryformatversion=0
+=== N) git 版本与能力 ===
+git version 2.55.0.windows.3
+usage: git update-ref [<options>] -d <refname> [<old-oid>]
+   or: git update-ref [<options>]    <refname> <new-oid> [<old-oid>]
+   or: git update-ref [<options>] --stdin [-z] [--batch-updates]
+
+    -m <reason>           reason of the update
+
+=== O) 完整 .git/config ===
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[user]
+	name = leekimhae
+	email = 296287089@qq.com
+
+=== P) .git/hooks 非 sample ===
+total 57
+drwxr-xr-x 1 29628 197609    0 Sep  2 19:32 .
+drwxr-xr-x 1 29628 197609    0 Sep 18 10:57 ..
+core.hooksPath = []
+
+=== Q) reflog 里是否有非本会话写者（logs/HEAD 末 6 行）===
+1d943919fee0862598bd78628927fe36cf11db1f 06a3d5ba984ddf61979af3bc3ae1024ec155481a leekimhae <296287089@qq.com> 1789697757 +0800	commit: docs(WB-00): 回填提交哈希 1d94391，并记录分支引用丢失与恢复
+06a3d5ba984ddf61979af3bc3ae1024ec155481a 7d108bb1f4c22ce7da1b30bbfae742a2b40d94cf leekimhae <296287089@qq.com> 1789698966 +0800	commit: docs(WB-01): 接线与权限设计、设计探针与验收台账
+7d108bb1f4c22ce7da1b30bbfae742a2b40d94cf 14e2a0279b303f03190641564a444a839a6a62cc leekimhae <296287089@qq.com> 1789699058 +0800	commit: docs(WB-01): 回填提交哈希 7d108bb，并记录分支引用再次丢失与恢复
+14e2a0279b303f03190641564a444a839a6a62cc 99a7eca3d6b5cc45bc85a3a8541dbdb59f0b87db leekimhae <296287089@qq.com> 1789699100 +0800	commit: docs(WB-01): 记录分支引用丢失已在提交前二次复现
+99a7eca3d6b5cc45bc85a3a8541dbdb59f0b87db aacb0b21c40fb71ba0d087f561af94985e516a23 leekimhae <296287089@qq.com> 1789699907 +0800	commit: docs(WB-01): 收口——批准记录落盘、验证口径改为基线对照、Git 只读诊断
+0000000000000000000000000000000000000000 aacb0b21c40fb71ba0d087f561af94985e516a23 leekimhae <296287089@qq.com> 1789700262 +0800	WB-01 受控恢复：从各分支自身 reflog 末端重建嵌套引用
+
+=== R) refs/codex 命名空间活跃度（mtime 排序）===
+总条目=26
+mtime=2026-09-18T02:55:28.880Z birth=2026-09-18T02:43:03.178Z dir  .git/refs/codex/turn-diffs/checkpoints/e50dfd5e33d22e3546709105e934f33f
+mtime=2026-09-18T02:55:28.727Z birth=2026-09-18T02:55:28.723Z dir  .git/refs/codex/turn-diffs/checkpoints/e50dfd5e33d22e3546709105e934f33f/2596fccf889138ba752cf7a30d7fa56a/1789700128652
+mtime=2026-09-18T02:55:28.726Z birth=2026-09-18T02:55:28.724Z file .git/refs/codex/turn-diffs/checkpoints/e50dfd5e33d22e3546709105e934f33f/2596fccf889138ba752cf7a30d7fa56a/1789700128652/0b9f9af2-8319-4f50-8b51-3c9ab882c992
+mtime=2026-09-18T02:55:28.723Z birth=2026-09-18T02:55:28.723Z dir  .git/refs/codex/turn-diffs/checkpoints/e50dfd5e33d22e3546709105e934f33f/2596fccf889138ba752cf7a30d7fa56a
+mtime=2026-09-18T02:55:28.646Z birth=2026-09-16T12:09:34.011Z dir  .git/refs/codex/turn-diffs
+mtime=2026-09-18T02:43:03.178Z birth=2026-09-16T12:09:34.012Z dir  .git/refs/codex/turn-diffs/checkpoints
+mtime=2026-09-18T02:25:17.406Z birth=2026-09-18T01:44:12.111Z dir  .git/refs/codex/turn-diffs/checkpoints/a34c22901259020a493bd8bff33c75ab
+mtime=2026-09-18T02:25:17.258Z birth=2026-09-18T02:25:17.256Z file .git/refs/codex/turn-diffs/checkpoints/a34c22901259020a493bd8bff33c75ab/6422518020bd3ec8826038e4907c8eae/1789698317113/3a314736-476c-4aa4-95f1-5cff448cff18
+mtime=2026-09-18T02:25:17.258Z birth=2026-09-18T02:25:17.256Z dir  .git/refs/codex/turn-diffs/checkpoints/a34c22901259020a493bd8bff33c75ab/6422518020bd3ec8826038e4907c8eae/1789698317113
+mtime=2026-09-18T02:25:17.256Z birth=2026-09-18T02:25:17.255Z dir  .git/refs/codex/turn-diffs/checkpoints/a34c22901259020a493bd8bff33c75ab/6422518020bd3ec8826038e4907c8eae
+mtime=2026-09-17T14:10:20.270Z birth=2026-09-16T16:18:30.814Z dir  .git/refs/codex/turn-diffs/checkpoints/602bb1072e26c66ea26213e1ac7f090c2e499eb92cf236dd1f4f4e5ef578d7b7
+mtime=2026-09-17T14:10:20.135Z birth=2026-09-17T14:10:20.132Z dir  .git/refs/codex/turn-diffs/checkpoints/602bb1072e26c66ea26213e1ac7f090c2e499eb92cf236dd1f4f4e5ef578d7b7/b309e6c43286bd51863cafb4647635760ee38718d54e0c07ab6816023c5eed28/1789654220069
+mtime=2026-09-17T14:10:20.134Z birth=2026-09-17T14:10:20.133Z file .git/refs/codex/turn-diffs/checkpoints/602bb1072e26c66ea26213e1ac7f090c2e499eb92cf236dd1f4f4e5ef578d7b7/b309e6c43286bd51863cafb4647635760ee38718d54e0c07ab6816023c5eed28/1789654220069/8ba5f6ba-5d93-457e-81f3-ff276cda3803
+mtime=2026-09-17T14:10:20.132Z birth=2026-09-17T14:10:20.132Z dir  .git/refs/codex/turn-diffs/checkpoints/602bb1072e26c66ea26213e1ac7f090c2e499eb92cf236dd1f4f4e5ef578d7b7/b309e6c43286bd51863cafb4647635760ee38718d54e0c07ab6816023c5eed28
+
+=== S) .git/logs 下是否存在 refs/codex 的 reflog ===
+.git/logs
+.git/logs/refs
+.git/logs/refs/heads
+.git/logs/refs/heads/codex
+total 0
+drwxr-xr-x 1 29628 197609 0 Sep 16 19:52 .
+drwxr-xr-x 1 29628 197609 0 Sep 16 20:55 ..
+drwxr-xr-x 1 29628 197609 0 Sep 16 20:55 heads
+
+=== T) 进程快照（非 bash 通道）===
+"codex-windows-sandbox-service.exe","19736","Services","0","14,644 K"
+"codex.exe","28628","Console","2","235,460 K"
+"codex-computer-use-swift.exe","6304","Console","2","58,780 K"
+"node.exe","11748","Console","2","40,572 K"
+"node.exe","23216","Console","2","38,460 K"
+"node_repl.exe","10872","Console","2","11,796 K"
+"node_repl.exe","18028","Console","2","11,600 K"
+"node.exe","11796","Console","2","49,208 K"
+"codex-code-mode-host.exe","24148","Console","2","23,940 K"
+"node.exe","15184","Console","2","64,136 K"
+"node.exe","14452","Console","2","78,540 K"
+"node.exe","29584","Console","2","49,540 K"
+"node.exe","20856","Console","2","42,224 K"
+"node.exe","25536","Console","2","41,108 K"
+"node_repl.exe","30188","Console","2","11,688 K"
+"node_repl.exe","3944","Console","2","11,632 K"
+"node.exe","5252","Console","2","49,576 K"
+"node.exe","19980","Console","2","42,160 K"
+"node_repl.exe","7552","Console","2","11,492 K"
+"node.exe","20072","Console","2","41,072 K"

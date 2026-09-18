@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-01",
+  "generatedAt": "2026-09-18T02:34:07.970Z",
+  "syntheticOnly": true,
+  "environment": {
+    "platform": "win32",
+    "node": "v22.22.2",
+    "cwdHasSpaces": false
+  },
+  "counts": {
+    "checks": 10,
+    "sourcesRead": 10
+  },
+  "checks": [
+    {
+      "id": "renderer-request-surface",
+      "subject": "desktop/shared/ipc-contract.ts",
+      "detail": "请求信道 case-redactor:request:v1；错误码 20 个；唯一被接受的方法 app.status",
+      "measured": {
+        "channels": {
+          "request": "case-redactor:request:v1",
+          "cancel": "case-redactor:cancel:v1"
+        },
+        "errorCodeCount": 20,
+        "errorCodes": [
+          "INVALID_REQUEST",
+          "UNSUPPORTED_VERSION",
+          "UNKNOWN_METHOD",
+          "FORBIDDEN",
+          "INVALID_RESPONSE",
+          "INTERNAL_ERROR",
+          "CANCELLED",
+          "TIMEOUT",
+          "DUPLICATE_REQUEST",
+          "RESOURCE_LIMIT",
+          "TRANSPORT_ERROR",
+          "PROTOCOL_ERROR",
+          "RUNTIME_INTEGRITY",
+          "MODEL_LOAD_FAILED",
+          "ISOLATION_REQUIRED",
+          "MEMORY_LIMIT",
+          "PDF_ENCRYPTED",
+          "INVALID_PDF",
+          "DOCUMENT_LIMIT_EXCEEDED",
+          "MARKITDOWN_RUNTIME_INTEGRITY"
+        ],
+        "admitted": [
+          {
+            "method": "app.status",
+            "admitted": true
+          },
+          {
+            "method": "workspace.open",
+            "admitted": false
+          },
+          {
+            "method": "case.scan",
+            "admitted": false
+          },
+          {
+            "method": "release.publish",
+            "admitted": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "workspace-surface",
+      "subject": "desktop/shared/workspace-contract.ts",
+      "detail": "信道 case-redactor:workspace:v1；动作 8 个（候选 8 个）；工作区错误码 38 个；跨动作应答被拒 true",
+      "measured": {
+        "channel": "case-redactor:workspace:v1",
+        "admitted": [
+          {
+            "action": "create",
+            "admitted": true
+          },
+          {
+            "action": "open",
+            "admitted": true
+          },
+          {
+            "action": "status",
+            "admitted": true
+          },
+          {
+            "action": "import-files",
+            "admitted": true
+          },
+          {
+            "action": "import-folder",
+            "admitted": true
+          },
+          {
+            "action": "list-imports",
+            "admitted": true
+          },
+          {
+            "action": "list-routes",
+            "admitted": true
+          },
+          {
+            "action": "route-material",
+            "admitted": true
+          }
+        ],
+        "workspaceCodeCount": 38,
+        "crossTalk": {
+          "routesAnsweringRouteMaterial": false,
+          "routeAnsweringListRoutes": false
+        }
+      }
+    },
+    {
+      "id": "preload-surface",
+      "subject": "desktop/electron/preload.ts",
+      "detail": "渲染进程可见的全局对象 2 个（caseRedactor、caseWorkspace）；invoke 调用点 2 处，由 Bridge、WorkspaceBridge 各自封住自己的信道名（本文件不出现信道字面量）",
+      "measured": {
+        "globals": [
+          "caseRedactor",
+          "caseWorkspace"
+        ],
+        "invokeSites": 2,
+        "factories": [
+          "Bridge",
+          "WorkspaceBridge"
+        ],
+        "bytes": 439
+      }
+    },
+    {
+      "id": "panel-mount",
+      "subject": "desktop/renderer/src/App.tsx",
+      "detail": "面板组件 8 个，App.tsx 渲染 4 个；未渲染 4 个，其生产侧引用点 13 个",
+      "measured": {
+        "panelFiles": [
+          "FindingsPanel.tsx",
+          "ImageRegionPanel.tsx",
+          "ImportPanel.tsx",
+          "ManualRulePanel.tsx",
+          "PreviewPanel.tsx",
+          "RecognitionPanel.tsx",
+          "StatusPanel.tsx",
+          "WorkspacePanel.tsx"
+        ],
+        "mounted": [
+          "ImportPanel.tsx",
+          "RecognitionPanel.tsx",
+          "StatusPanel.tsx",
+          "WorkspacePanel.tsx"
+        ],
+        "unmounted": [
+          "FindingsPanel.tsx",
+          "ImageRegionPanel.tsx",
+          "ManualRulePanel.tsx",
+          "PreviewPanel.tsx"
+        ],
+        "productionReach": {
+          "FindingsPanel": [
+            "desktop/shared/review-contract.ts",
+            "tests/product/findings-list-window.test.mjs",
+            "tests/product/fixtures/findings-browser.tsx",
+            "tools/acceptance/run-findings-window.mjs"
+          ],
+          "ImageRegionPanel": [
+            "tests/product/region-acceptance-contract.test.mjs",
+            "tests/product/region-panel.test.mjs",
+            "tools/review/run-region-acceptance.mjs"
+          ],
+          "ManualRulePanel": [
+            "tests/product/manual-acceptance-contract.test.mjs",
+            "tests/product/manual-panel.test.mjs",
+            "tools/review/run-manual-acceptance.mjs"
+          ],
+          "PreviewPanel": [
+            "tests/product/fixtures/preview-browser.tsx",
+            "tests/product/preview-window.test.mjs",
+            "tools/acceptance/run-preview-window.mjs"
+          ]
+        }
+      }
+    },
+    {
+      "id": "engine-inventory",
+      "subject": "python-core/desensitizer_core/{sensitive,publish}",
+      "detail": "设计覆盖的引擎模块 20 个，其中 19 个带可读版本常量",
+      "measured": {
+        "categories": {
+          "path": "python-core/desensitizer_core/sensitive/categories.py",
+          "versions": [
+            "POLICY_VERSION=sensitive-policy-v2",
+            "RULE_SET_VERSION=sensitive-rules-v4"
+          ]
+        },
+        "scan": {
+          "path": "python-core/desensitizer_core/sensitive/scan.py",
+          "versions": []
+        },
+        "folding": {
+          "path": "python-core/desensitizer_core/sensitive/folding.py",
+          "versions": [
+            "FOLDING_VERSION=sensitive-folding-v1"
+          ]
+        },
+        "resolution": {
+          "path": "python-core/desensitizer_core/sensitive/resolution.py",
+          "versions": [
+            "RESOLUTION_VERSION=sensitive-resolution-v1",
+            "NORMALIZATION_VERSION=resolution-normalization-v1"
+          ]
+        },
+        "vault": {
+          "path": "python-core/desensitizer_core/sensitive/vault.py",
+          "versions": [
+            "VAULT_VERSION=sensitive-vault-v1",
+            "KDF_VERSION=vault-kdf-v1",
+            "CIPHER_VERSION=vault-cipher-v1"
+          ]
+        },
+        "review": {
+          "path": "python-core/desensitizer_core/sensitive/review.py",
+          "versions": [
+            "REVIEW_VERSION=sensitive-review-v1"
+          ]
+        },
+        "decisions": {
+          "path": "python-core/desensitizer_core/sensitive/decisions.py",
+          "versions": [
+            "DECISIONS_VERSION=sensitive-decisions-v1"
+          ]
+        },
+        "batch": {
+          "path": "python-core/desensitizer_core/sensitive/batch.py",
+          "versions": [
+            "BATCH_VERSION=sensitive-batch-v1"
+          ]
+        },
+        "preview": {
+          "path": "python-core/desensitizer_core/sensitive/preview.py",
+          "versions": [
+            "PREVIEW_VERSION=sensitive-preview-v1"
+          ]
+        },
+        "manual": {
+          "path": "python-core/desensitizer_core/sensitive/manual.py",
+          "versions": [
+            "MANUAL_VERSION=sensitive-manual-v1"
+          ]
+        },
+        "regions": {
+          "path": "python-core/desensitizer_core/sensitive/regions.py",
+          "versions": [
+            "REGIONS_VERSION=sensitive-regions-v1"
+          ]
+        },
+        "signature": {
+          "path": "python-core/desensitizer_core/sensitive/signature.py",
+          "versions": [
+            "SIGN_VERSION=sensitive-signature-v1",
+            "RECORD_VERSION=release-signature-v1"
+          ]
+        },
+        "recovery": {
+          "path": "python-core/desensitizer_core/sensitive/recovery.py",
+          "versions": [
+            "RECOVERY_VERSION=sensitive-recovery-v1",
+            "WARNING_VERSION=recovery-warning-v1",
+            "GRANT_VERSION=recovery-grant-v1",
+            "RECEIPT_VERSION=recovery-receipt-v1"
+          ]
+        },
+        "audit": {
+          "path": "python-core/desensitizer_core/sensitive/audit.py",
+          "versions": [
+            "AUDIT_VERSION=sensitive-audit-v1",
+            "ENTRY_VERSION=audit-entry-v1"
+          ]
+        },
+        "verify": {
+          "path": "python-core/desensitizer_core/sensitive/verify.py",
+          "versions": [
+            "INTEGRITY_VERSION=sensitive-integrity-v1",
+            "TOKEN_UNIQUENESS_VERSION=token-uniqueness-v1",
+            "ENVELOPE_INTEGRITY_VERSION=envelope-integrity-v1",
+            "CASE_BINDING_VERSION=case-binding-v1"
+          ]
+        },
+        "safe_markdown": {
+          "path": "python-core/desensitizer_core/publish/safe_markdown.py",
+          "versions": [
+            "PUBLISH_VERSION=safe-markdown-v1"
+          ]
+        },
+        "agent_index": {
+          "path": "python-core/desensitizer_core/publish/agent_index.py",
+          "versions": [
+            "INDEX_VERSION=agent-index-v1"
+          ]
+        },
+        "release_allowlist": {
+          "path": "python-core/desensitizer_core/publish/release_allowlist.py",
+          "versions": [
+            "ALLOWLIST_VERSION=release-allowlist-v1"
+          ]
+        },
+        "atomic_release": {
+          "path": "python-core/desensitizer_core/publish/atomic_release.py",
+          "versions": [
+            "RELEASE_VERSION=atomic-release-v1"
+          ]
+        },
+        "agent_access": {
+          "path": "python-core/desensitizer_core/publish/agent_access.py",
+          "versions": [
+            "ACCESS_VERSION=agent-access-v1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-contract-versions",
+      "subject": "desktop/shared/*.ts",
+      "detail": "共享契约 12 份，导出 32 个版本常量",
+      "measured": {
+        "sensitive-contract": [
+          "SENSITIVE_POLICY_VERSION=sensitive-policy-v2",
+          "SENSITIVE_RULE_SET_VERSION=sensitive-rules-v4",
+          "SENSITIVE_FOLDING_VERSION=sensitive-folding-v1",
+          "SENSITIVE_RESOLUTION_VERSION=sensitive-resolution-v1",
+          "SENSITIVE_NORMALIZATION_VERSION=resolution-normalization-v1",
+          "SENSITIVE_VAULT_VERSION=sensitive-vault-v1",
+          "SENSITIVE_VAULT_KDF_VERSION=vault-kdf-v1",
+          "SENSITIVE_VAULT_CIPHER_VERSION=vault-cipher-v1",
+          "SENSITIVE_INTEGRITY_VERSION=sensitive-integrity-v1",
+          "SENSITIVE_TOKEN_UNIQUENESS_VERSION=token-uniqueness-v1",
+          "SENSITIVE_ENVELOPE_INTEGRITY_VERSION=envelope-integrity-v1",
+          "SENSITIVE_CASE_BINDING_VERSION=case-binding-v1",
+          "SENSITIVE_RECOVERY_VERSION=sensitive-recovery-v1",
+          "SENSITIVE_RECOVERY_WARNING_VERSION=recovery-warning-v1",
+          "SENSITIVE_RECOVERY_GRANT_VERSION=recovery-grant-v1",
+          "SENSITIVE_RECOVERY_RECEIPT_VERSION=recovery-receipt-v1",
+          "SENSITIVE_AUDIT_VERSION=sensitive-audit-v1",
+          "SENSITIVE_AUDIT_ENTRY_VERSION=audit-entry-v1",
+          "SENSITIVE_SIGN_VERSION=sensitive-signature-v1",
+          "SENSITIVE_SIGN_RECORD_VERSION=release-signature-v1"
+        ],
+        "review-contract": [
+          "SENSITIVE_REVIEW_VERSION=sensitive-review-v1"
+        ],
+        "decision-contract": [
+          "SENSITIVE_DECISIONS_VERSION=sensitive-decisions-v1"
+        ],
+        "batch-contract": [
+          "SENSITIVE_BATCH_VERSION=sensitive-batch-v1"
+        ],
+        "preview-contract": [
+          "SENSITIVE_PREVIEW_VERSION=sensitive-preview-v1"
+        ],
+        "manual-contract": [
+          "SENSITIVE_MANUAL_VERSION=sensitive-manual-v1"
+        ],
+        "region-contract": [
+          "SENSITIVE_REGIONS_VERSION=sensitive-regions-v1"
+        ],
+        "safe-markdown-contract": [
+          "SAFE_MARKDOWN_VERSION=safe-markdown-v1"
+        ],
+        "agent-index-contract": [
+          "AGENT_INDEX_VERSION=agent-index-v1"
+        ],
+        "release-allowlist-contract": [
+          "RELEASE_ALLOWLIST_VERSION=release-allowlist-v1"
+        ],
+        "atomic-release-contract": [
+          "ATOMIC_RELEASE_VERSION=atomic-release-v1",
+          "PUBLISH_RECOVER_NO_VERSION=SENSITIVE_PUBLISH_NO_VERSION"
+        ],
+        "agent-access-contract": [
+          "AGENT_ACCESS_VERSION=agent-access-v1"
+        ]
+      }
+    },
+    {
+      "id": "native-broker-ops",
+      "subject": "desktop/electron/paths/native-broker.ts + desktop/native/PathBroker.cs",
+      "detail": "TypeScript 客户端方法 12 个；原生可执行 op 14 项（acl-check、acl-grant、acl-recover、acl-revoke、hash、inspect、lock、mkdir、move-new、read、remove、remove-empty、unlock、write）；输入键允许表 11 项；「追加」这一操作存在 false",
+      "measured": {
+        "methods": [
+          "request",
+          "inspect",
+          "read",
+          "hash",
+          "writeNew",
+          "mkdir",
+          "acl",
+          "lock",
+          "moveNew",
+          "remove",
+          "recoverAcl",
+          "checkAclAbsent"
+        ],
+        "requestOps": [
+          "acl-check",
+          "acl-recover",
+          "hash",
+          "inspect",
+          "mkdir",
+          "move-new",
+          "read",
+          "write"
+        ],
+        "opNames": [
+          "acl-check",
+          "acl-grant",
+          "acl-recover",
+          "acl-revoke",
+          "hash",
+          "inspect",
+          "lock",
+          "mkdir",
+          "move-new",
+          "read",
+          "remove",
+          "remove-empty",
+          "unlock",
+          "write"
+        ],
+        "inputKeys": [
+          "id",
+          "op",
+          "path",
+          "identity",
+          "anchor",
+          "anchorIdentity",
+          "maxBytes",
+          "data",
+          "sid",
+          "access",
+          "destination"
+        ],
+        "hasAppend": false
+      }
+    },
+    {
+      "id": "ledger-check-open-window",
+      "subject": "python-core/desensitizer_core/sensitive/signature.py",
+      "detail": "seal() 第 761–821 行；检查调用 2 次（行 785、811，其中 1 次是重新绑定返回值）；打开在第 813 行，与最后一次检查相隔 2 行；写盘走原生句柄 false",
+      "measured": {
+        "sealStart": 761,
+        "sealEnd": 821,
+        "checks": [
+          {
+            "line": 785,
+            "text": "target = _checked_ledger_path(target, publish_root)"
+          },
+          {
+            "line": 811,
+            "text": "_checked_ledger_path(target, publish_root)"
+          }
+        ],
+        "openLine": 813,
+        "hasAtomicHandle": false
+      }
+    },
+    {
+      "id": "schema-export-registry",
+      "subject": "tools/ipc/export-schemas.mjs + contracts/ipc/",
+      "detail": "登记 11 项、pin 11 份；登记无 pin 0 项、pin 未登记 0 项",
+      "measured": {
+        "registered": [
+          "import-receipt-v1",
+          "renderer-cancel-response-v1",
+          "renderer-cancel-v1",
+          "renderer-request-v1",
+          "renderer-response-v1",
+          "sidecar-message-v1",
+          "unpublished-pointer-v1",
+          "workspace-manifest-v1",
+          "workspace-pointer-v1",
+          "workspace-request-v1",
+          "workspace-response-v1"
+        ],
+        "pins": [
+          "import-receipt-v1",
+          "renderer-cancel-response-v1",
+          "renderer-cancel-v1",
+          "renderer-request-v1",
+          "renderer-response-v1",
+          "sidecar-message-v1",
+          "unpublished-pointer-v1",
+          "workspace-manifest-v1",
+          "workspace-pointer-v1",
+          "workspace-request-v1",
+          "workspace-response-v1"
+        ],
+        "registeredWithoutPin": [],
+        "pinsWithoutRegistration": []
+      }
+    },
+    {
+      "id": "boundary-constants",
+      "subject": "desktop/electron/workspace/layout.ts + desktop/shared/agent-policy.ts",
+      "detail": "内部区 6 个分节；Agent 根 02_Agent脱敏材料，默认判定 deny，禁止数据 9 类，白名单规则 9 条",
+      "measured": {
+        "internalSections": [
+          "00_任务配置",
+          "01_原始材料",
+          "02_解析中间产物",
+          "03_实体与映射",
+          "04_审计与恢复",
+          "05_发布暂存"
+        ],
+        "agentRoot": "02_Agent脱敏材料",
+        "defaultDecision": "deny",
+        "access": "read-only",
+        "forbiddenData": [
+          "original-documents",
+          "raw-ocr",
+          "reversible-mapping",
+          "internal-configuration",
+          "database",
+          "cache",
+          "logs",
+          "keys",
+          "credentials"
+        ],
+        "ruleIds": [
+          "instructions",
+          "pointer",
+          "manifest",
+          "safety-report",
+          "index",
+          "document",
+          "table",
+          "png",
+          "jpeg"
+        ],
+        "requiredChecks": {
+          "review": "approved",
+          "sensitiveScan": "passed",
+          "metadataScan": "passed",
+          "linkScan": "passed",
+          "linkType": "none"
+        }
+      }
+    }
+  ]
+}

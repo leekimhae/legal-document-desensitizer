@@ -1,0 +1,46 @@
+test_control_valid_signature_can_be_persisted (__main__.SignatureBoundaryProbes.test_control_valid_signature_can_be_persisted) ... ok
+test_disk_manifest_must_match_validated_manifest (__main__.SignatureBoundaryProbes.test_disk_manifest_must_match_validated_manifest) ... FAIL
+test_junction_must_not_redirect_ledger_into_publish_directory (__main__.SignatureBoundaryProbes.test_junction_must_not_redirect_ledger_into_publish_directory) ... FAIL
+test_missing_required_fields_must_not_be_persisted (__main__.SignatureBoundaryProbes.test_missing_required_fields_must_not_be_persisted) ... FAIL
+test_modified_reviewer_must_not_be_persisted (__main__.SignatureBoundaryProbes.test_modified_reviewer_must_not_be_persisted) ... FAIL
+
+======================================================================
+FAIL: test_disk_manifest_must_match_validated_manifest (__main__.SignatureBoundaryProbes.test_disk_manifest_must_match_validated_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\audit-20260918\signature-boundary-probes.py", line 40, in test_disk_manifest_must_match_validated_manifest
+    with self.assertRaises(signature.SignatureError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_junction_must_not_redirect_ledger_into_publish_directory (__main__.SignatureBoundaryProbes.test_junction_must_not_redirect_ledger_into_publish_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\audit-20260918\signature-boundary-probes.py", line 52, in test_junction_must_not_redirect_ledger_into_publish_directory
+    with self.assertRaises(signature.SignatureError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_missing_required_fields_must_not_be_persisted (__main__.SignatureBoundaryProbes.test_missing_required_fields_must_not_be_persisted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\audit-20260918\signature-boundary-probes.py", line 33, in test_missing_required_fields_must_not_be_persisted
+    with self.assertRaises(signature.SignatureError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+======================================================================
+FAIL: test_modified_reviewer_must_not_be_persisted (__main__.SignatureBoundaryProbes.test_modified_reviewer_must_not_be_persisted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\audit-20260918\signature-boundary-probes.py", line 27, in test_modified_reviewer_must_not_be_persisted
+    with self.assertRaises(signature.SignatureError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignatureError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.087s
+
+FAILED (failures=4)

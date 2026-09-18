@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-00",
+  "generatedAt": "2026-09-18T10:12:31+08:00",
+  "syntheticOnly": true,
+  "environment": {
+    "python": "3.12.10",
+    "stdoutEncoding": "utf-8",
+    "filesystemEncoding": "utf-8",
+    "platform": "win32",
+    "cwd": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件"
+  },
+  "counts": {
+    "ipcChannels": 2,
+    "workspaceActions": 8,
+    "preloadGlobals": 2,
+    "panelsOnDisk": 8,
+    "panelsUnmounted": 4
+  },
+  "packageEngineDrift": {
+    "core": {
+      "present": true,
+      "bytes": 211138764,
+      "engineFilesCompared": 51,
+      "identical": 50,
+      "differ": [
+        "desensitizer_core/sensitive/signature.py"
+      ],
+      "differingDigests": {
+        "desensitizer_core/sensitive/signature.py": "3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0"
+      },
+      "absentFromWorktree": []
+    },
+    "full": {
+      "present": true,
+      "bytes": 2385798184,
+      "engineFilesCompared": 51,
+      "identical": 50,
+      "differ": [
+        "desensitizer_core/sensitive/signature.py"
+      ],
+      "differingDigests": {
+        "desensitizer_core/sensitive/signature.py": "3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0"
+      },
+      "absentFromWorktree": []
+    }
+  },
+  "checks": [
+    {
+      "id": "ipc-channels",
+      "subject": "desktop/shared/ipc-contract.ts",
+      "detail": "生产请求信道上限：2 条（case-redactor:request:v1, case-redactor:cancel:v1）",
+      "measured": {
+        "channels": [
+          {
+            "name": "request",
+            "value": "case-redactor:request:v1"
+          },
+          {
+            "name": "cancel",
+            "value": "case-redactor:cancel:v1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "workspace-actions",
+      "subject": "desktop/shared/workspace-contract.ts",
+      "detail": "工作区信道 case-redactor:workspace:v1 接受 8 个动作：create, import-files, import-folder, list-imports, list-routes, open, route-material, status",
+      "measured": {
+        "channel": "case-redactor:workspace:v1",
+        "actions": [
+          "create",
+          "import-files",
+          "import-folder",
+          "list-imports",
+          "list-routes",
+          "open",
+          "route-material",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "preload-surface",
+      "subject": "desktop/electron/preload.ts",
+      "detail": "生产 preload 只向渲染进程暴露 2 个全局对象：caseRedactor, caseWorkspace",
+      "measured": {
+        "exposed": [
+          "caseRedactor",
+          "caseWorkspace"
+        ]
+      }
+    },
+    {
+      "id": "mounted-panels",
+      "subject": "desktop/renderer/src/App.tsx",
+      "detail": "盘上 8 个面板，App.tsx 只渲染 4 个：ImportPanel, RecognitionPanel, StatusPanel, WorkspacePanel；未渲染 4 个：FindingsPanel, ImageRegionPanel, ManualRulePanel, PreviewPanel",
+      "measured": {
+        "onDisk": [
+          "FindingsPanel.tsx",
+          "ImageRegionPanel.tsx",
+          "ImportPanel.tsx",
+          "ManualRulePanel.tsx",
+          "PreviewPanel.tsx",
+          "RecognitionPanel.tsx",
+          "StatusPanel.tsx",
+          "WorkspacePanel.tsx"
+        ],
+        "mounted": [
+          "ImportPanel",
+          "RecognitionPanel",
+          "StatusPanel",
+          "WorkspacePanel"
+        ],
+        "unmounted": [
+          "FindingsPanel",
+          "ImageRegionPanel",
+          "ManualRulePanel",
+          "PreviewPanel"
+        ]
+      }
+    },
+    {
+      "id": "unmounted-panel-reach",
+      "subject": "desktop/renderer/src + tests + tools",
+      "detail": "未渲染面板的引用点全部落在测试夹具与验收台；生产代码中没有调用点",
+      "measured": {
+        "FindingsPanel": [
+          "desktop/shared/review-contract.ts",
+          "tests/product/findings-list-window.test.mjs",
+          "tests/product/fixtures/findings-browser.tsx",
+          "tools/acceptance/run-findings-window.mjs"
+        ],
+        "ImageRegionPanel": [
+          "tests/product/region-acceptance-contract.test.mjs",
+          "tests/product/region-panel.test.mjs",
+          "tools/review/run-region-acceptance.mjs"
+        ],
+        "ManualRulePanel": [
+          "tests/product/manual-acceptance-contract.test.mjs",
+          "tests/product/manual-panel.test.mjs",
+          "tools/review/run-manual-acceptance.mjs"
+        ],
+        "PreviewPanel": [
+          "tests/product/fixtures/preview-browser.tsx",
+          "tests/product/preview-window.test.mjs",
+          "tools/acceptance/run-preview-window.mjs"
+        ]
+      }
+    },
+    {
+      "id": "main-entry",
+      "subject": "desktop/electron/main.ts",
+      "detail": "main.ts 创建窗口时不传入 statusProvider／workspaceController（出现 0 次）；两个 install* 函数只在 window.ts 被调用，而 main.ts 是唯一的生产入口",
+      "measured": {
+        "mainPassesOptions": [],
+        "windowCallsInstallWindowIpc": true,
+        "windowCallsInstallWorkspaceIpc": true,
+        "ipcRegisterDefaultStatus": true,
+        "wsRegisterSuppliesRouter": true
+      }
+    },
+    {
+      "id": "status-channel-is-constant",
+      "subject": "desktop/electron/ipc/register.ts",
+      "detail": "app.status 的处理器是常量而非探测：application: 'case-redactor', ipcVersion: 1, core: 'not-connected',",
+      "measured": {
+        "handler": "application: 'case-redactor', ipcVersion: 1, core: 'not-connected',"
+      }
+    },
+    {
+      "id": "journal-store-importers",
+      "subject": "desktop/electron/review/decision-journal-store.ts",
+      "detail": "决定留痕存储有 4 个引用点，全部在测试与验收台下，Main 侧没有调用点",
+      "measured": {
+        "importers": [
+          "tests/product/decision-acceptance-contract.test.mjs",
+          "tests/product/decision-journal-store.test.mjs",
+          "tools/regression/categories.mjs",
+          "tools/review/run-decision-acceptance.mjs"
+        ]
+      }
+    },
+    {
+      "id": "package-engine-core",
+      "subject": "releases\\portable\\legal-redactor-portable-core-0.1.0.zip",
+      "detail": "包内 51 份引擎文件里 1 份与工作树不同：desensitizer_core/sensitive/signature.py",
+      "measured": {
+        "present": true,
+        "bytes": 211138764,
+        "engineFilesCompared": 51,
+        "identical": 50,
+        "differ": [
+          "desensitizer_core/sensitive/signature.py"
+        ],
+        "differingDigests": {
+          "desensitizer_core/sensitive/signature.py": "3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0"
+        },
+        "absentFromWorktree": []
+      }
+    },
+    {
+      "id": "package-engine-full",
+      "subject": "releases\\portable\\legal-redactor-portable-full-0.1.0.zip",
+      "detail": "包内 51 份引擎文件里 1 份与工作树不同：desensitizer_core/sensitive/signature.py",
+      "measured": {
+        "present": true,
+        "bytes": 2385798184,
+        "engineFilesCompared": 51,
+        "identical": 50,
+        "differ": [
+          "desensitizer_core/sensitive/signature.py"
+        ],
+        "differingDigests": {
+          "desensitizer_core/sensitive/signature.py": "3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0"
+        },
+        "absentFromWorktree": []
+      }
+    },
+    {
+      "id": "aud-fix-commits",
+      "subject": "python-core/desensitizer_core/sensitive/signature.py",
+      "detail": "三个修复提交及其前一版的 signature.py 摘要已读出（git 不在 PATH 时记为未验证，不记为通过）",
+      "measured": {
+        "rows": [
+          {
+            "label": "before-AUD-0918-01",
+            "revision": "dfccf14^",
+            "state": "read",
+            "sha256": "3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0"
+          },
+          {
+            "label": "AUD-0918-01",
+            "revision": "dfccf14",
+            "state": "read",
+            "sha256": "bf700066b696118ad72a73aadc2880da1b3a1c305502d7901c21f7c8c7e486b2"
+          },
+          {
+            "label": "AUD-0918-02",
+            "revision": "3a963c8",
+            "state": "read",
+            "sha256": "28c6ba198e918ed7fed2e42c4360078b81fa50f725225f57fe8ba6cf9662419c"
+          },
+          {
+            "label": "AUD-0918-03",
+            "revision": "7b20d72",
+            "state": "read",
+            "sha256": "51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e"
+          },
+          {
+            "label": "HEAD",
+            "revision": "HEAD",
+            "state": "read",
+            "sha256": "51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "package-carries-pre-fix-engine",
+      "subject": "releases/portable/*.zip",
+      "detail": "包内与工作树不同的引擎文件对应到哪一版源码：core 的 desensitizer_core/sensitive/signature.py 等于 before-AUD-0918-01；full 的 desensitizer_core/sensitive/signature.py 等于 before-AUD-0918-01",
+      "measured": {
+        "rows": [
+          {
+            "archive": "core",
+            "file": "desensitizer_core/sensitive/signature.py",
+            "packageDigest": "3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0",
+            "matchesRevision": "before-AUD-0918-01"
+          },
+          {
+            "archive": "full",
+            "file": "desensitizer_core/sensitive/signature.py",
+            "packageDigest": "3e203703fbf75c15aa4d7a0e5ea5abf301f8e7819ce4edd243af293401352cf0",
+            "matchesRevision": "before-AUD-0918-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t032-evidence-vs-source",
+      "subject": "artifacts/T03.2/native-tree-acceptance.json",
+      "detail": "证据绑定的 3 份源码里有 1 份与磁盘不一致：desktop/native/SidecarHost.cs",
+      "measured": {
+        "rows": [
+          {
+            "file": "desktop/native/SidecarHost.cs",
+            "recorded": "412a44394ef63d486f1fd3b2ec4bbdb623245f7add5e76ac3843ca0c21024afa",
+            "onDisk": "4a575399b5f56eee357d23c5395b3164519c567a2b06d3345ffab2518222e812",
+            "agrees": false
+          },
+          {
+            "file": "tools/acceptance/run-sidecar-native-tree.mjs",
+            "recorded": "6a356568ba2cf3409384611e51d3fee7af1ad721bde8eb1145d6f88dd663833e",
+            "onDisk": "6a356568ba2cf3409384611e51d3fee7af1ad721bde8eb1145d6f88dd663833e",
+            "agrees": true
+          },
+          {
+            "file": "tests/product/sidecar-native-acceptance-contract.test.mjs",
+            "recorded": "0b7bfade50be24637c700c13ac42ad8f37ef07c021cfe5dc1ea48d7bbe43ad39",
+            "onDisk": "0b7bfade50be24637c700c13ac42ad8f37ef07c021cfe5dc1ea48d7bbe43ad39",
+            "agrees": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "t091-known-red",
+      "subject": "artifacts/T09.1/full-regression-acceptance.json",
+      "detail": "T09.1 登记 2 条已知红：tests/product/sidecar-native-acceptance-contract.test.mjs；tests/product/markitdown-adapter.test.mjs",
+      "measured": {
+        "entries": [
+          {
+            "file": "tests/product/sidecar-native-acceptance-contract.test.mjs",
+            "category": "契约",
+            "reasonChars": 142,
+            "clearingChars": 91
+          },
+          {
+            "file": "tests/product/markitdown-adapter.test.mjs",
+            "category": "集成",
+            "reasonChars": 270,
+            "clearingChars": 121
+          }
+        ],
+        "generatedAt": "2026-09-18T01:31:02.659Z",
+        "status": "passed",
+        "measuredThisRun": [
+          "端到端"
+        ],
+        "carriedFromPrevious": [
+          "单元",
+          "契约",
+          "集成",
+          "端到端",
+          "隐私",
+          "恶意文件"
+        ],
+        "scalars": {
+          "uniqueTestFiles": 163,
+          "casesRead": 1987,
+          "casesPassed": 1985,
+          "casesFailed": 2,
+          "filesMeasured": 164,
+          "filesPending": 0,
+          "crashes": 0
+        }
+      }
+    }
+  ]
+}

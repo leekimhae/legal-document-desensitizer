@@ -1,0 +1,38 @@
+WB-00 §3.6 — the checkout-line-endings red pre-dates WB-00.
+Each revision was exported to a clean temporary directory with `git archive`
+and the same test file was run there. The working tree was not touched.
+
+        37e7ca6^   exit 0   # tests 10  # pass 10  # fail 0
+        37e7ca6    exit 1   # tests 10  # pass 7   # fail 3
+        HEAD       exit 1   # tests 10  # pass 7   # fail 3
+
+    entries @ 37e7ca6^ : const entries = ['agents.md', 'README.md', 'docs/项目导航.md'];
+    entries @ 37e7ca6  : const entries = ['agents.md', 'README.md', 'docs/项目导航.md', 'docs/WorkBuddy交付收口任务书.md'];
+    entries @ HEAD     : const entries = ['agents.md', 'README.md', 'docs/项目导航.md', 'docs/WorkBuddy交付收口任务书.md'];
+
+Failing subtests (LF, CRLF and mixed checkouts each run
+tests/product/project-navigation.test.mjs):
+
+    not ok 3 - fresh LF checkout passes tests/product/project-navigation.test.mjs
+    not ok 6 - fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+    not ok 9 - fresh mixed checkout passes tests/product/project-navigation.test.mjs
+
+Mechanism: tests/product/checkout-line-endings.test.mjs:32 builds a synthetic
+mini checkout from a fixed list of inputs and programs. tests/product/
+project-navigation.test.mjs:9 lists the files it treats as project entries, and
+37e7ca6 added docs/WorkBuddy交付收口任务书.md to that list without adding it to
+the synthetic checkout, so the nested run reports:
+
+    Missing entry: docs/WorkBuddy交付收口任务书.md
+
+In the working tree the same test passes 3/3, because there the file exists.
+
+Consequence: artifacts/T09.1/full-regression-acceptance.json was generated at
+2026-09-18T01:31Z, before 37e7ca6, and registers two known reds. The baseline
+now has three. T09.1 grades "the red set is exactly the declared set", so a
+rerun on this baseline fails on the unregistered red rather than on the code.
+
+Recorded, not repaired: WB-00 is a read-only survey. Fixing this belongs to
+WB-06. Both candidate fixes (add the document to the synthetic checkout's
+inputs, or keep `entries` to navigation entries only) are named in
+docs/verification/WB-00-验收.md §3.6.

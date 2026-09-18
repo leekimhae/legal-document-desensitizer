@@ -1,0 +1,16 @@
+[ipc-channels] 生产请求信道上限：2 条（case-redactor:request:v1, case-redactor:cancel:v1）
+[workspace-actions] 工作区信道 case-redactor:workspace:v1 接受 8 个动作：create, import-files, import-folder, list-imports, list-routes, open, route-material, status
+[preload-surface] 生产 preload 只向渲染进程暴露 2 个全局对象：caseRedactor, caseWorkspace
+[mounted-panels] 盘上 8 个面板，App.tsx 只渲染 4 个：ImportPanel, RecognitionPanel, StatusPanel, WorkspacePanel；未渲染 4 个：FindingsPanel, ImageRegionPanel, ManualRulePanel, PreviewPanel
+[unmounted-panel-reach] 未渲染面板的引用点全部落在测试夹具与验收台；生产代码中没有调用点
+[main-entry] main.ts 创建窗口时不传入 statusProvider／workspaceController（出现 0 次）；两个 install* 函数只在 window.ts 被调用，而 main.ts 是唯一的生产入口
+[status-channel-is-constant] app.status 的处理器是常量而非探测：application: 'case-redactor', ipcVersion: 1, core: 'not-connected',
+[journal-store-importers] 决定留痕存储有 4 个引用点，全部在测试与验收台下，Main 侧没有调用点
+[package-engine-core] 包内 51 份引擎文件里 1 份与工作树不同：desensitizer_core/sensitive/signature.py
+[package-engine-full] 包内 51 份引擎文件里 1 份与工作树不同：desensitizer_core/sensitive/signature.py
+[aud-fix-commits] 三个修复提交及其前一版的 signature.py 摘要已读出（git 不在 PATH 时记为未验证，不记为通过）
+[package-carries-pre-fix-engine] 包内与工作树不同的引擎文件对应到哪一版源码：core 的 desensitizer_core/sensitive/signature.py 等于 before-AUD-0918-01；full 的 desensitizer_core/sensitive/signature.py 等于 before-AUD-0918-01
+[t032-evidence-vs-source] 证据绑定的 3 份源码里有 1 份与磁盘不一致：desktop/native/SidecarHost.cs
+[t091-known-red] T09.1 登记 2 条已知红：tests/product/sidecar-native-acceptance-contract.test.mjs；tests/product/markitdown-adapter.test.mjs
+
+wrote artifacts\WB-00\gap-probe.json (14 checks)

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.3",
   "status": "passed",
-  "generatedAt": "2026-09-17T06:11:44.775Z",
-  "elapsedMs": 64513,
+  "generatedAt": "2026-09-18T00:29:12.981Z",
+  "elapsedMs": 64053,
   "plan": {
     "taskCellFromTaskBook": "应用与固定运行时封装，解压即可启动，文档说明体积和硬件需求",
     "deliverablesFromTaskBook": [
@@ -150,6 +150,16 @@
         {
           "from": "references/mineru",
           "to": "references/mineru",
+          "role": "basis"
+        },
+        {
+          "from": "tools/mineru/integrity.py",
+          "to": "tools/mineru/integrity.py",
+          "role": "basis"
+        },
+        {
+          "from": "tools/mineru/model_policy.py",
+          "to": "tools/mineru/model_policy.py",
           "role": "basis"
         }
       ]
@@ -334,9 +344,9 @@
   },
   "archive": {
     "path": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
-    "bytes": 211126187,
-    "sha256": "c5bad719627f169e958fc331ec2717b28420a0e7ffffb0aa5eaa1233db2cacb8",
-    "unpackedBytes": 412277539,
+    "bytes": 211138764,
+    "sha256": "a4dad56784fb198ab038563b27721cca56207393a230f3b41e527c43f62d2079",
+    "unpackedBytes": 412322836,
     "entries": 436,
     "profile": "core",
     "appVersion": "0.1.0",
@@ -364,14 +374,14 @@
       "id": "core",
       "built": true,
       "entries": 436,
-      "unpackedBytes": 412277539,
+      "unpackedBytes": 412322836,
       "measured": true
     },
     {
       "id": "full",
       "built": false,
-      "entries": 30433,
-      "unpackedBytes": 3845004083,
+      "entries": 30435,
+      "unpackedBytes": 3845064487,
       "measured": true
     }
   ],
@@ -419,10 +429,10 @@
       "subject": "整包解压后占用的磁盘字节数（逐条目累加，与被测压缩包自己的清单同源）",
       "probe": "unpacked-bytes",
       "declared": {
-        "unpackedBytes": 412277539
+        "unpackedBytes": 412322836
       },
       "observed": {
-        "unpackedBytes": 412277539,
+        "unpackedBytes": 412322836,
         "manifestBytes": 86540,
         "extractedFiles": 436
       },
@@ -542,7 +552,7 @@
     ]
   },
   "purity": {
-    "secondArchiveSha256": "c5bad719627f169e958fc331ec2717b28420a0e7ffffb0aa5eaa1233db2cacb8",
+    "secondArchiveSha256": "a4dad56784fb198ab038563b27721cca56207393a230f3b41e527c43f62d2079",
     "identicalEntries": 436,
     "differingEntries": [],
     "movedSources": [],
@@ -568,7 +578,7 @@
     "composedMustBeAbsent": [
       "便携清单.json"
     ],
-    "listedBytesWithoutManifest": 412190999,
+    "listedBytesWithoutManifest": 412236296,
     "drifted": [
       {
         "path": "runtime/electron/LICENSE",
@@ -867,7 +877,7 @@
         "why": "missing"
       }
     ],
-    "archiveMtimeMs": 1789625452914.2554
+    "archiveMtimeMs": 1789691301093.5613
   },
   "launcher": {
     "source": "tools/portable/portable-start.mjs",
@@ -916,9 +926,9 @@
       "rootIsLauncherParent": true,
       "counts": {
         "declaredEntries": 436,
-        "declaredBytes": 412277539,
+        "declaredBytes": 412322836,
         "countedEntries": 436,
-        "countedBytes": 412277539,
+        "countedBytes": 412322836,
         "verifiedEntries": 435,
         "missingEntries": 0,
         "mismatchedEntries": 0,
@@ -953,7 +963,7 @@
           ],
           "enabledCount": 1,
           "disabledCount": 11,
-          "elapsedMs": 0.107
+          "elapsedMs": 0.102
         },
         "stderrBytes": 0,
         "stderrTail": "",
@@ -1041,12 +1051,12 @@
     {
       "id": "the-declared-byte-total-is-the-sum-of-the-archives-entries",
       "passed": true,
-      "detail": "清单声明 412277539 字节，等于压缩包里 435 个条目的 412190999 字节加清单自身的 86540 字节，也与逐条目求和 412277539 相同；压缩包 211126187 字节"
+      "detail": "清单声明 412322836 字节，等于压缩包里 435 个条目的 412236296 字节加清单自身的 86540 字节，也与逐条目求和 412322836 相同；压缩包 211138764 字节"
     },
     {
       "id": "the-summary-the-packager-prints-is-the-archive-it-writes",
       "passed": true,
-      "detail": "用同一份输入清单、只把压缩关掉再算一遍，条目数与字节数逐项相同（436 条目、412277539 字节），所以摘要不会因为省掉压缩而说谎"
+      "detail": "用同一份输入清单、只把压缩关掉再算一遍，条目数与字节数逐项相同（436 条目、412322836 字节），所以摘要不会因为省掉压缩而说谎"
     },
     {
       "id": "the-compression-policy-is-the-one-that-shipped",
@@ -1066,12 +1076,12 @@
     {
       "id": "two-builds-of-one-input-list-produce-one-archive",
       "passed": true,
-      "detail": "同一棵树连打两次：436 个条目逐字节相同，整包 sha256 也相同（c5bad719627f169e…）"
+      "detail": "同一棵树连打两次：436 个条目逐字节相同，整包 sha256 也相同（a4dad56784fb198a…）"
     },
     {
       "id": "the-windows-tools-a-user-has-both-extract-the-same-tree",
       "passed": true,
-      "detail": "tar.exe 与 PowerShell Expand-Archive 各解出一棵完全相同的树：都是 436 个文件、412277539 字节（清单声明 436 个、412277539 字节）"
+      "detail": "tar.exe 与 PowerShell Expand-Archive 各解出一棵完全相同的树：都是 436 个文件、412322836 字节（清单声明 436 个、412322836 字节）"
     },
     {
       "id": "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion",
@@ -1081,12 +1091,12 @@
     {
       "id": "the-launcher-verifies-the-extracted-tree-against-the-manifest",
       "passed": true,
-      "detail": "启动脚本在解压目录里重算 435 个条目的摘要、重推整包 412277539 字节，并确认运行时、启动命令与清单都在包内"
+      "detail": "启动脚本在解压目录里重算 435 个条目的摘要、重推整包 412322836 字节，并确认运行时、启动命令与清单都在包内"
     },
     {
       "id": "the-packaged-engine-completes-a-real-scrubbing-job",
       "passed": true,
-      "detail": "包内解释器 + 包内引擎跑完一次真实扫描：命中 1 处、类别 email、规则集 sensitive-rules-v4、目录 12 类（用时 0.107 ms）"
+      "detail": "包内解释器 + 包内引擎跑完一次真实扫描：命中 1 处、类别 email、规则集 sensitive-rules-v4、目录 12 类（用时 0.102 ms）"
     },
     {
       "id": "the-extracted-package-starts-the-application",
@@ -1116,7 +1126,7 @@
     {
       "id": "the-document-states-the-archives-own-numbers",
       "passed": true,
-      "detail": "使用说明.txt 的 7 条事实行逐条等于压缩包自己的读数，体积数字 412277539 也出现在正文里"
+      "detail": "使用说明.txt 的 7 条事实行逐条等于压缩包自己的读数，体积数字 412322836 也出现在正文里"
     },
     {
       "id": "the-document-states-every-requirement-and-marks-the-unvalidated-ones",
@@ -1176,7 +1186,7 @@
   ],
   "temporaryRemoved": true,
   "sourceSha256": {
-    "tools/portable/profile.mjs": "681e777ea7a02a1c3df85baefe346fe52b4d03f7a146f94f454bfe3636b309f9",
+    "tools/portable/profile.mjs": "bf4ab6064fbb1a7e4a4d1b7f4d5c15798c6c0e391b985d2b372ceff88c3e3cc5",
     "tools/portable/walk.mjs": "5b020480177cd10394f93837f8575ae27b9cec80b37285a6f9df7586ac5e9886",
     "tools/portable/deps.mjs": "e3bf623f516918af2f46249627a3a070a9b256e05480aa74420b30fd0fad7721",
     "tools/portable/zip-write.mjs": "e2c5162ddc88af3828b0a053d035894cd1bd088cb51978108e6a9b0111fd3c36",

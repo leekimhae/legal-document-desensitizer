@@ -110,7 +110,14 @@ test('the boundary is by name before it is by landing, and the battery asks both
   const byRequest = new Map(engine.nameAnswers.map((answer) => [answer.request, answer]));
   assert.equal(byRequest.get('manifest.json')?.code, 'SENSITIVE_ACCESS_INTERNAL_ENTRY');
   assert.equal(byRequest.get('VERSIONS')?.code, 'SENSITIVE_ACCESS_INTERNAL_ENTRY');
-  assert.equal(byRequest.get('AGENT.MD')?.code, 'SENSITIVE_ACCESS_NOT_A_MATERIAL');
+  // The two boundary documents a version carries, by the names the release now
+  // writes them under.  These were `AGENT.MD` and `index.json` until the release
+  // shape was settled; the probe battery was renamed with them and this line was
+  // not, so it went on asking for a name that no longer exists and read `undefined`
+  // as a failure.  The names are spelled out here rather than imported from the
+  // contract, because a rename is exactly what this check exists to notice.
+  assert.equal(byRequest.get('案件材料索引.md')?.code, 'SENSITIVE_ACCESS_NOT_A_MATERIAL');
+  assert.equal(byRequest.get('SAFETY-REPORT.JSON')?.code, 'SENSITIVE_ACCESS_NOT_A_MATERIAL');
   assert.equal(byRequest.get('manifest.json')?.read, false);
   assert.ok(checkOf(artifact, 'a-name-that-reads-the-same-is-the-same-name').ok);
   assert.ok(checkOf(artifact, 'a-material-and-its-boundary-are-told-apart').ok);

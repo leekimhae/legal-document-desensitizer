@@ -42,6 +42,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -440,6 +441,47 @@ class MaterialTests(_Base):
                     signature.record(broken, report, self.scratch / 'release',
                                      'lawyer-001', SIGNED_AT, 'run-7')
                 self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_MANIFEST_INVALID')
+
+    def test_disk_manifest_drift_and_invalid_json_are_refused(self):
+        directory, manifest, report = self.fixture()
+        variants = [b'{', b'\xff', b'[]',
+                    _canonical({**manifest, 'releaseId': DOCUMENT}),
+                    _canonical({**manifest, 'schemaVersion': True}),
+                    _canonical({**manifest, 'counts': {'entryCount': 999, 'byteCount': 0}}),
+                    _canonical({**manifest, 'provenance': {**manifest['provenance'],
+                                                         'reportDigest': '0' * 64}}),
+                    b'{"releaseId":"duplicate",' + _canonical(manifest)[1:]]
+        for raw in variants:
+            with self.subTest(raw=raw[:32]):
+                (directory / signature.MANIFEST_NAME).write_bytes(raw)
+                with self.assertRaises(signature.SignatureError) as caught:
+                    signature.record(manifest, report, directory, 'lawyer-001', SIGNED_AT, 'run-7')
+                self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_MANIFEST_INVALID')
+        (directory / signature.MANIFEST_NAME).unlink()
+        with self.assertRaises(signature.SignatureError) as caught:
+            signature.record(manifest, report, directory, 'lawyer-001', SIGNED_AT, 'run-7')
+        self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_MANIFEST_INVALID')
+
+    def test_manifest_snapshot_accepts_formatting_and_hashes_only_validated_bytes(self):
+        directory, manifest, report = self.fixture()
+        path = directory / signature.MANIFEST_NAME
+        raw = json.dumps(manifest, ensure_ascii=False, indent=2).encode('utf-8') + b'\n'
+        path.write_bytes(raw)
+        original_read = signature._read_bytes
+        reads = []
+
+        def replace_after_read(candidate):
+            data = original_read(candidate)
+            if Path(candidate) == path:
+                reads.append(data)
+                path.write_bytes(b'{"changedAfterRead":true}')
+            return data
+
+        with patch.object(signature, '_read_bytes', side_effect=replace_after_read):
+            document, _ = signature.record(manifest, report, directory,
+                                           'lawyer-001', SIGNED_AT, 'run-7')
+        self.assertEqual(reads, [raw])
+        self.assertEqual(document['manifestDigest'], hashlib.sha256(raw).hexdigest())
 
 
 class FieldTests(_Base):

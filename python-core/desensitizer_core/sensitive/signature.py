@@ -533,6 +533,27 @@ def manifest_digest(release_directory):
     return hashlib.sha256(_read_bytes(os.path.join(release_directory, MANIFEST_NAME))).hexdigest()
 
 
+def _checked_manifest_snapshot(manifest, release_directory):
+    """Validate and hash one disk read; never hash a second, unchecked read."""
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('duplicate manifest key')
+            result[key] = value
+        return result
+
+    try:
+        raw = _read_bytes(os.path.join(release_directory, MANIFEST_NAME))
+        snapshot = _checked_manifest(json.loads(raw.decode('utf-8'),
+                                                object_pairs_hook=unique_object))
+        if _canonical(snapshot) != _canonical(manifest):
+            raise SignatureError('SENSITIVE_SIGN_MANIFEST_INVALID')
+    except (OSError, ValueError, TypeError, RecursionError):
+        raise SignatureError('SENSITIVE_SIGN_MANIFEST_INVALID') from None
+    return snapshot, hashlib.sha256(raw).hexdigest()
+
+
 # ---------------------------------------------------------------------------
 # The record
 # ---------------------------------------------------------------------------
@@ -603,9 +624,10 @@ def record(manifest, report, release_directory, reviewer, signed_at, correlation
 
     # Clause four: 材料哈希.
     root, material_count = _checked_materials(manifest, release_directory)
+    manifest, manifest_sha = _checked_manifest_snapshot(manifest, release_directory)
 
     values = {'recordVersion': RECORD_VERSION, 'releaseId': manifest['releaseId'],
-              'manifestDigest': manifest_digest(release_directory),
+              'manifestDigest': manifest_sha,
               'reviewer': cleaned_reviewer, 'ruleSetVersion': rule_set_version,
               'policyVersion': policy_version, 'reportDigest': report_sha,
               'reportDocumentCount': report_documents,

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: fresh LF checkout passes tools/verify-license-baseline.mjs
+ok 1 - fresh LF checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 585.6916
+  type: 'test'
+  ...
+# Subtest: fresh LF checkout passes tools/verify-security-baseline.mjs
+ok 2 - fresh LF checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 572.7224
+  type: 'test'
+  ...
+# Subtest: fresh LF checkout passes tests/product/project-navigation.test.mjs
+ok 3 - fresh LF checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 635.4204
+  type: 'test'
+  ...
+# Subtest: fresh CRLF checkout passes tools/verify-license-baseline.mjs
+ok 4 - fresh CRLF checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 576.0597
+  type: 'test'
+  ...
+# Subtest: fresh CRLF checkout passes tools/verify-security-baseline.mjs
+ok 5 - fresh CRLF checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 577.9943
+  type: 'test'
+  ...
+# Subtest: fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+ok 6 - fresh CRLF checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 585.5631
+  type: 'test'
+  ...
+# Subtest: fresh mixed checkout passes tools/verify-license-baseline.mjs
+ok 7 - fresh mixed checkout passes tools/verify-license-baseline.mjs
+  ---
+  duration_ms: 578.3064
+  type: 'test'
+  ...
+# Subtest: fresh mixed checkout passes tools/verify-security-baseline.mjs
+ok 8 - fresh mixed checkout passes tools/verify-security-baseline.mjs
+  ---
+  duration_ms: 570.387
+  type: 'test'
+  ...
+# Subtest: fresh mixed checkout passes tests/product/project-navigation.test.mjs
+ok 9 - fresh mixed checkout passes tests/product/project-navigation.test.mjs
+  ---
+  duration_ms: 586.2991
+  type: 'test'
+  ...
+# Subtest: CRLF normalization still rejects content edits and genuine reading-budget overflow
+ok 10 - CRLF normalization still rejects content edits and genuine reading-budget overflow
+  ---
+  duration_ms: 1132.3161
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6976.2223

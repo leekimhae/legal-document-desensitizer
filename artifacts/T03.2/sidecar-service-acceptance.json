@@ -3,7 +3,7 @@
   "task": "T03.2",
   "status": "passed",
   "syntheticOnly": true,
-  "capturedAt": "2026-09-17T00:45:48.215Z",
+  "capturedAt": "2026-09-19T14:27:48.232Z",
   "formats": {
     "txt": {
       "metadataOnly": true,
@@ -100,7 +100,7 @@
   "cancellation": {
     "code": "CANCELLED",
     "noOutput": true,
-    "elapsedMs": 43296,
+    "elapsedMs": 86806,
     "cleanup": {
       "caseJournalAbsent": true,
       "nativeJournalAbsent": true,
@@ -111,7 +111,7 @@
   "timeout": {
     "code": "TIMEOUT",
     "noOutput": true,
-    "elapsedMs": 45021,
+    "elapsedMs": 93605,
     "cleanup": {
       "caseJournalAbsent": true,
       "nativeJournalAbsent": true,
@@ -131,8 +131,8 @@
     "pendingEngine": "mineru",
     "state": "pending-runtime",
     "restartPreserved": true,
-    "jobId": "9f4c3eda-fb9b-4f8d-b82b-2d5ff8443293",
-    "requestHash": "6a8acbcaa21987abbb110d89754d3969c7c398af3b3ac27b3f974c6b3a784a37",
+    "jobId": "0d64e747-4c4a-45a8-92c6-1e52a6fb426b",
+    "requestHash": "2aabeed6466021db55b0e127595f842630c2d1590c93bb57524eda0e08713c91",
     "cleanup": {
       "caseJournalAbsent": true,
       "nativeJournalAbsent": true,
@@ -145,24 +145,24 @@
     "desktop/electron/import/file-kind.ts": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
     "desktop/electron/import/source-copy.ts": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
     "desktop/electron/sidecar/service.ts": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
-    "desktop/electron/sidecar/supervisor.ts": "f7d084f52c84c7e503678f737dd756724a2c632c49716097d2d9325cee15e313",
-    "desktop/electron/sidecar/host-transport.ts": "80817f4be30dd8aeb993427e22a213bcf6e8b45d275be647b3dc9497c708a668",
+    "desktop/electron/sidecar/supervisor.ts": "66e7bee0e8a59ae695da0469a766ec0ce1decb433f547cb44acdc5d8a0d1ae28",
+    "desktop/electron/sidecar/host-transport.ts": "5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4",
     "desktop/electron/ipc/sidecar-codec.ts": "012099aac14f122bd3aa46962db0aabb8dedb77453fa721703cded23dda1dfee",
     "desktop/electron/ipc/strict-json.ts": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
-    "desktop/shared/sidecar-contract.ts": "3fe93a5ca7cc001903ab5729ba8983291f831bc13496462e2c5f4e22d2cb0b7e",
-    "desktop/native/SidecarHost.cs": "4a575399b5f56eee357d23c5395b3164519c567a2b06d3345ffab2518222e812",
-    "desktop/electron/paths/path-grant-service.ts": "e11e64f0e4a98f5bd87fc23a60fafafccddb21a63ea84760eb7452df8a4adbd7",
-    "desktop/electron/paths/native-broker.ts": "378e12d9d75e747947f2b56fd4d5824a2689689671c54c49c665d9321e072635",
-    "desktop/native/PathBroker.cs": "81f0276a36be583a7baa64093010026f2db6f00f778f76717749810a1fe4d4c9",
-    "python-core/desensitizer_core/sidecar_worker.py": "486002bb567766177c3c7d4958b7736c1380c9b24717f85071be5f8019e9a8fa",
+    "desktop/shared/sidecar-contract.ts": "5008b872d264e9b88935fe0fbdc574b971efa9c05b9abf8d51f063a414c9f384",
+    "desktop/native/SidecarHost.cs": "a830e2a43211a8b4bebacf92253318d1c9d4650492af4cd5aae598a8c7a8a93c",
+    "desktop/electron/paths/path-grant-service.ts": "a3acba8bafba9e644cd9cc33dcac513a2067ccc2e90608fb0eaff8ab83c81e86",
+    "desktop/electron/paths/native-broker.ts": "429b034d5d3d4777e53bd72d70ff1c1d1e96ac5c5adb1bf1b17bfdfd85abb111",
+    "desktop/native/PathBroker.cs": "9acd1497961a30275c444ff091d5f0b75396ef780c5ee01a4a94fd79b1e3d4ad",
+    "python-core/desensitizer_core/sidecar_worker.py": "ba2965adca1c6485eb857d1d2b677effe5b1a3bd8fcf5103c2de039f2456fa4e",
     "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
     "python-core/desensitizer_core/markitdown_runtime.py": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
-    "tools/windows/build-sidecar-host.mjs": "83968dd5e4ed961118340f058e99ad0f460ee91a3c1658010c67d2df25addcdf",
+    "tools/windows/build-sidecar-host.mjs": "61501bec5a39b7b0f064b6f7f798ab259a9cf18e6dab1a60d492ffb29dd5bb14",
     "tools/acceptance/run-sidecar-service.mjs": "932caaecccca360ae91bcc293594ad4484801b39d87971c5d5369f70c6c2146c"
   },
   "nativeBinarySha256": {
-    "SidecarHost.exe": "5c75e8fa184c87724a77cec162bfcbb6be49fa8b83ddf1b5e092487b69c30c4a",
-    "PathBroker.exe": "189cf8f8d2454a8b440143500f1b4b13914e6fe682f859e9fd7f2c7bb3aca96b"
+    "SidecarHost.exe": "cfaaae953472686a8c3354b272da7f51b1cfe04c898b0a7ef77f2d6b4d6ea092",
+    "PathBroker.exe": "67d5de0dc7a2f37281bb5f0f9d91280218b2978a70fbbd3b50a4cc1bbe9a7125"
   },
   "corpusSha256": {
     "cases.json": "263508023f9f0fa5b23bd38a7d8d4ec833d0399b4b0ad0ec2fbf4f5fae45afdf",

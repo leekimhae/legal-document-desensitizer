@@ -4,7 +4,7 @@
   "syntheticOnly": true,
   "productionReady": false,
   "policyVersion": "pdf-route-v1",
-  "capturedAt": "2026-09-17T00:58:26.104Z",
+  "capturedAt": "2026-09-19T14:57:14.410Z",
   "sourceSha256": {
     "desktop/shared/routing-contract.ts": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
     "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
@@ -16,20 +16,20 @@
     "desktop/electron/sidecar/mineru-ocr-service.ts": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
     "desktop/electron/sidecar/mineru-handoff.ts": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
     "desktop/electron/workspace/workspace-controller.ts": "c7fa5b0f4c8698195d4c74734977311b0e5049cabb0b72b3ac59d635875fcc5a",
-    "desktop/electron/workspace/register.ts": "f7957cf1be4be248f9f859e52450858fd62c120a23c3bc1c63aff5222c22ef6a",
+    "desktop/electron/workspace/register.ts": "24fe8f60c6461a8c17632d5123141458889bd2a41295255ba77b9896b28882fc",
     "desktop/renderer/src/RecognitionPanel.tsx": "56c7783d09eae7b5cc36916264734d49ecfc03bd6ed6861ba88b9c50ff882d53",
     "desktop/renderer/src/shell-model.ts": "b36fb6d058b6cfc38b262a35e922a14acdb35462e40c5febc18fc64ccc745627",
-    "desktop/electron/preload.ts": "e2d907d5e7d6e8609c67812080dc989011895ad4cba735cf499be6129ef47738",
-    "desktop/native/SidecarHost.cs": "4a575399b5f56eee357d23c5395b3164519c567a2b06d3345ffab2518222e812",
+    "desktop/electron/preload.ts": "a60bffef56da8427f5f774aa0c7b95a9beb93675ca799b804eccb79c329f2239",
+    "desktop/native/SidecarHost.cs": "a830e2a43211a8b4bebacf92253318d1c9d4650492af4cd5aae598a8c7a8a93c",
     "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
-    "python-core/desensitizer_core/sidecar_worker.py": "486002bb567766177c3c7d4958b7736c1380c9b24717f85071be5f8019e9a8fa",
+    "python-core/desensitizer_core/sidecar_worker.py": "ba2965adca1c6485eb857d1d2b677effe5b1a3bd8fcf5103c2de039f2456fa4e",
     "references/mineru/ocr-policy.json": "d18f5dc2f32aa87e6c81eeddd32a3f705865db7126a446916fd3a7417a768a00",
     "tools/acceptance/run-document-routing.mjs": "787e160e0c9c07efbceb3c2c4255510cdb29172e2dc54264df9a636d3222d983"
   },
   "nativeBinarySha256": {
-    "out/native/SidecarHost.exe": "5c75e8fa184c87724a77cec162bfcbb6be49fa8b83ddf1b5e092487b69c30c4a",
-    "out/native/PathBroker.exe": "189cf8f8d2454a8b440143500f1b4b13914e6fe682f859e9fd7f2c7bb3aca96b",
-    "out/native/MineruHost.exe": "dd289f7425ae83e08f20353bd372a39f479314b7f8227a1184a7ca64b1b74654"
+    "out/native/SidecarHost.exe": "cfaaae953472686a8c3354b272da7f51b1cfe04c898b0a7ef77f2d6b4d6ea092",
+    "out/native/PathBroker.exe": "67d5de0dc7a2f37281bb5f0f9d91280218b2978a70fbbd3b50a4cc1bbe9a7125",
+    "out/native/MineruHost.exe": "49e73977d60b5e412fa09d398bb7056e35905e68f0972cd7ad228ed66dff6de6"
   },
   "runtimeSha256": {
     ".runtime/python/python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
@@ -53,19 +53,19 @@
         null
       ],
       "attemptJobIds": [
-        "79485daa-d880-4ee0-b844-af0bed733378"
+        "0ae04981-5d3d-4db3-806a-d90817436dac"
       ],
       "attemptVersions": [
         "0.1.7"
       ],
-      "routeJobId": "c898a22f-700a-4859-88d9-1454c48231c2",
-      "routeSha256": "983b53104ea4644ad3d03ae9f97c20df4946c7191a42e4d625f161412d978cfe",
+      "routeJobId": "0bce4edc-10cd-464c-a341-8b99459158f2",
+      "routeSha256": "85bb0153ccca372daa0d1356792509d6d9b232940d196a5ad4ea3aeb029e91a3",
       "samplePages": [
         1
       ],
       "reasons": [],
       "productionReady": false,
-      "durationMs": 93284,
+      "durationMs": 154405,
       "artifact": {
         "name": "document.md",
         "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
@@ -89,13 +89,13 @@
         null
       ],
       "attemptJobIds": [
-        "e83259a1-cbf3-4087-8c1d-f0d6ebe829e3"
+        "72d36224-f962-4e2e-804a-0c6d11a4cd2c"
       ],
       "attemptVersions": [
         "3.4.5"
       ],
-      "routeJobId": "67c34d43-854f-4709-afa8-15b3f7c132f4",
-      "routeSha256": "4c4563a26e8987de70e2e61e7599eba7038c754d27fb4a874e5f293530779036",
+      "routeJobId": "68715a0c-99ae-4eb2-bb7c-c129bdfb3610",
+      "routeSha256": "78b5b686eb157a588c38d18b9dc91c321828005b411bf82c528a496bcac2089d",
       "samplePages": [
         1,
         2
@@ -105,7 +105,7 @@
         "NO_TEXT_LAYER"
       ],
       "productionReady": false,
-      "durationMs": 379259,
+      "durationMs": 344730,
       "artifact": {
         "name": "ocr.json",
         "sha256": "4227e3042e70f515637450f639e7809c123836579621a04b96a9f1719f2e0d8d",
@@ -129,17 +129,17 @@
         null
       ],
       "attemptJobIds": [
-        "f2afe643-52cd-462b-9840-56a155c9ca68"
+        "a7b3d7cc-95a7-49a2-8533-422afff83e02"
       ],
       "attemptVersions": [
         "0.1.7"
       ],
-      "routeJobId": "68fcebb3-6c4a-422d-bc69-9152deed5eba",
-      "routeSha256": "d51feeefdbf8c0340004627f9c4468c6b2fc69bcf0048afaa045faa975f255b3",
+      "routeJobId": "09ea2e64-a3a4-41cc-9528-8f8b49054860",
+      "routeSha256": "f60b4dc71831fa33d56a5dc3c3962de2de0a70f66c4fd53536df863df02fe502",
       "samplePages": null,
       "reasons": null,
       "productionReady": false,
-      "durationMs": 41595,
+      "durationMs": 82248,
       "artifact": {
         "name": "document.md",
         "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
@@ -163,17 +163,17 @@
         null
       ],
       "attemptJobIds": [
-        "2c292891-6287-46c1-a820-0d48af6731da"
+        "edfbf043-8e24-4f5d-93d0-571e768a9f02"
       ],
       "attemptVersions": [
         "3.4.5"
       ],
-      "routeJobId": "c11d862f-ff7d-4655-9424-40347b5a6590",
-      "routeSha256": "977cf71d05a23c0f5a9bfd595321784d06396fffdb367e17d74fe87464bb0649",
+      "routeJobId": "f84bc573-dbcc-48cc-b58a-df62fbadabcb",
+      "routeSha256": "d16db9d42c325cd8e9136290864f6bc484d46c87f0f9b166a5d2b8e069f0337d",
       "samplePages": null,
       "reasons": null,
       "productionReady": false,
-      "durationMs": 280663,
+      "durationMs": 302119,
       "artifact": {
         "name": "ocr.json",
         "sha256": "4227e3042e70f515637450f639e7809c123836579621a04b96a9f1719f2e0d8d",
@@ -197,19 +197,19 @@
         null
       ],
       "attemptJobIds": [
-        "0c0eee87-7814-42bc-bd35-72fd6a0cd2e4"
+        "eeffd646-3e96-4772-8bf2-152dcb1e52e1"
       ],
       "attemptVersions": [
         "0.1.7"
       ],
-      "routeJobId": "bf6ef7e8-df2a-4ced-a37c-e1b6009ea87c",
-      "routeSha256": "b42e6747990168275520b401ab0e63ed4fa9a5668b71c8f3795aedeb9aea6551",
+      "routeJobId": "5c326024-4ed1-4aed-8adf-27a8fe66f242",
+      "routeSha256": "93c64b5d0d2e96a41f11fa3dfe8046aad2675d28863a3bcf6b64514f0fb6271b",
       "samplePages": [
         1
       ],
       "reasons": [],
       "productionReady": false,
-      "durationMs": 97282,
+      "durationMs": 167529,
       "artifact": {
         "name": "document.md",
         "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
@@ -238,14 +238,14 @@
       ],
       "attemptJobIds": [
         null,
-        "48ad63c9-8a33-448e-a9cc-555ac58d7e93"
+        "d9358a80-93eb-4a52-8c34-5a7c091827f2"
       ],
       "attemptVersions": [
         "3.4.5",
         "0.1.7"
       ],
-      "routeJobId": "92e65da4-dc97-42d8-908d-ab34ce736ac4",
-      "routeSha256": "786e0b425e05931a27d2163f8cd76a0829501f049c8b0deef6ac5afd71485922",
+      "routeJobId": "a4f124f7-59ee-462b-b0ee-38f506a851b1",
+      "routeSha256": "e843e2b39a0ca357248a53e213dd1039f5b927b3316a7117c5eb21b1cd6511d3",
       "samplePages": [
         1,
         2
@@ -255,7 +255,7 @@
         "NO_TEXT_LAYER"
       ],
       "productionReady": false,
-      "durationMs": 94840,
+      "durationMs": 161464,
       "artifact": null,
       "childDirectoriesCreated": 2,
       "fallbackCode": "INTERNAL_ERROR",
@@ -265,10 +265,10 @@
   },
   "startupRecoveryIdempotent": true,
   "retry": {
-    "firstRouteJobId": "c898a22f-700a-4859-88d9-1454c48231c2",
-    "secondRouteJobId": "bf6ef7e8-df2a-4ced-a37c-e1b6009ea87c",
+    "firstRouteJobId": "0bce4edc-10cd-464c-a341-8b99459158f2",
+    "secondRouteJobId": "5c326024-4ed1-4aed-8adf-27a8fe66f242",
     "distinctRouteJobIds": true,
-    "previousRouteSha256": "983b53104ea4644ad3d03ae9f97c20df4946c7191a42e4d625f161412d978cfe",
+    "previousRouteSha256": "85bb0153ccca372daa0d1356792509d6d9b232940d196a5ad4ea3aeb029e91a3",
     "previousRouteBytesUnchanged": true,
     "listedCount": 5
   },
@@ -314,16 +314,12 @@
       "jobs": 0
     },
     {
-      "event": "recovered",
-      "jobs": 0
-    },
-    {
       "event": "prepared",
-      "sid": "S-1-15-2-4258768573-1187485361-709024581-1340789925-64697805-2182057726-1211417751"
+      "sid": "S-1-15-2-2528356643-540252781-2903799983-3451384587-2074110746-3346090019-3866156470"
     },
     {
       "event": "started",
-      "pid": 8508
+      "pid": 20660
     },
     {
       "event": "exited",
@@ -338,11 +334,11 @@
     },
     {
       "event": "prepared",
-      "sid": "S-1-15-2-765552152-54479584-65725875-572985230-2096264853-3732335251-1590567085"
+      "sid": "S-1-15-2-1983892849-1361473301-3010701560-3248854077-201374427-1902542592-2821354508"
     },
     {
       "event": "started",
-      "pid": 9344
+      "pid": 34004
     },
     {
       "event": "exited",
@@ -357,53 +353,11 @@
     },
     {
       "event": "prepared",
-      "sid": "S-1-15-2-2740398787-3102321784-178632340-3199825560-3171222261-1338722562-2605737921"
+      "sid": "S-1-15-2-3650982439-657820881-3986116313-3923454179-787580187-2130217359-3766058984"
     },
     {
       "event": "started",
-      "pid": 1828
-    },
-    {
-      "event": "exited",
-      "exitCode": 0,
-      "stderrBytes": 0,
-      "treeReaped": true
-    },
-    {
-      "event": "cleaned",
-      "runtimeAclRemoved": true,
-      "profileDeleted": true
-    },
-    {
-      "event": "recovered",
-      "jobs": 0
-    },
-    {
-      "event": "prepared",
-      "sid": "S-1-15-2-1038416296-288749266-3883160991-2914083756-1325748179-529684728-1983509082"
-    },
-    {
-      "event": "started",
-      "pid": 10504
-    },
-    {
-      "event": "exited",
-      "exitCode": 0,
-      "stderrBytes": 0,
-      "treeReaped": true
-    },
-    {
-      "event": "cleaned",
-      "runtimeAclRemoved": true,
-      "profileDeleted": true
-    },
-    {
-      "event": "prepared",
-      "sid": "S-1-15-2-1935623388-2683016269-1009579186-2709825406-360517556-700406343-2163664871"
-    },
-    {
-      "event": "started",
-      "pid": 15624
+      "pid": 7136
     },
     {
       "event": "exited",
@@ -422,11 +376,11 @@
     },
     {
       "event": "prepared",
-      "sid": "S-1-15-2-3512267233-1724698372-935756348-3283196532-617599894-3318331572-2213804969"
+      "sid": "S-1-15-2-359521992-377859562-4244855220-3246372247-3332725483-818115290-3757209581"
     },
     {
       "event": "started",
-      "pid": 1532
+      "pid": 33572
     },
     {
       "event": "exited",
@@ -441,49 +395,11 @@
     },
     {
       "event": "prepared",
-      "sid": "S-1-15-2-1409993604-3388420453-4105336728-3371278960-420881520-1164764876-3986071794"
+      "sid": "S-1-15-2-2436960600-2274925919-659004271-3471990137-615576145-1751947671-2479344266"
     },
     {
       "event": "started",
-      "pid": 16308
-    },
-    {
-      "event": "exited",
-      "exitCode": 0,
-      "stderrBytes": 0,
-      "treeReaped": true
-    },
-    {
-      "event": "cleaned",
-      "runtimeAclRemoved": true,
-      "profileDeleted": true
-    },
-    {
-      "event": "prepared",
-      "sid": "S-1-15-2-3918632567-2564744650-2994775245-398901966-1453813011-3434878164-2064406857"
-    },
-    {
-      "event": "started",
-      "pid": 9456
-    },
-    {
-      "event": "exited",
-      "exitCode": 0,
-      "stderrBytes": 0,
-      "treeReaped": true
-    },
-    {
-      "event": "cleaned",
-      "runtimeAclRemoved": true,
-      "profileDeleted": true
-    },
-    {
-      "event": "prepared",
-      "sid": "S-1-15-2-3674940999-3211916312-1630407070-1923397659-3739382321-3079715160-1958650395"
-    },
-    {
-      "event": "started",
-      "pid": 24948
+      "pid": 24236
     },
     {
       "event": "exited",
@@ -502,11 +418,91 @@
     },
     {
       "event": "prepared",
-      "sid": "S-1-15-2-1952871189-1722169509-2864338404-2046842646-1898205517-1422013823-117559720"
+      "sid": "S-1-15-2-1022015573-1049024111-2580432861-556562553-825732633-3271249371-2248451088"
     },
     {
       "event": "started",
-      "pid": 5368
+      "pid": 11900
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-1512732967-3347755819-3707748883-538897428-3162201645-66081600-2317989020"
+    },
+    {
+      "event": "started",
+      "pid": 8432
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-1676748036-1863135728-558206722-3376876985-1294546497-2758515759-790527813"
+    },
+    {
+      "event": "started",
+      "pid": 6636
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-2703945840-232955270-2096608571-3076266367-3306854664-2023939941-1834090164"
+    },
+    {
+      "event": "started",
+      "pid": 35532
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-3892497924-356301523-3243045292-54747080-476367800-1279181876-3576773713"
+    },
+    {
+      "event": "started",
+      "pid": 5724
     },
     {
       "event": "exited",

@@ -41,7 +41,7 @@ public static class Program {
     const int WM_COMMAND = 0x0111, WM_CLOSE = 0x0010, WM_DESTROY = 0x0002;
     const int WM_SETFOCUS = 0x0007, WM_CTLCOLORSTATIC = 0x0138, WM_CTLCOLOREDIT = 0x0133;
     const int DM_SETDEFID = 0x0401, EM_SETSEL = 0x00B1, EM_LIMITTEXT = 0x00C5;
-    const int IDOK = 1, IDCANCEL = 2;
+    const int IDOK = 1, IDCANCEL = 2, IdField = 1001;
     const int GWL_STYLE = -16, GWL_EXSTYLE = -20;
     const uint SW_SHOW = 5, SW_NORMAL = 1;
 
@@ -152,7 +152,7 @@ public static class Program {
             WS_CHILD | WS_VISIBLE | SS_LEFT, Pad, Pad + 40, Width - 2 * Pad, 20, window, IntPtr.Zero, instance, IntPtr.Zero);
         edit = CreateWindowExW(0, "EDIT", "", WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_BORDER
             | ES_PASSWORD | ES_AUTOHSCROLL, Pad, Pad + 74, Width - 2 * Pad, 26,
-            window, new IntPtr(1), instance, IntPtr.Zero);
+            window, new IntPtr(IdField), instance, IntPtr.Zero);
         okButton = CreateWindowExW(0, "BUTTON", "确定", WS_CHILD | WS_VISIBLE | WS_TABSTOP,
             Width - 2 * Pad - 190, Pad + 116, 90, 30, window, new IntPtr(IDOK), instance, IntPtr.Zero);
         cancelButton = CreateWindowExW(0, "BUTTON", "取消", WS_CHILD | WS_VISIBLE | WS_TABSTOP,
@@ -185,7 +185,21 @@ public static class Program {
     static IntPtr WindowProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam) {
         switch (msg) {
             case WM_COMMAND:
+                // The notification code lives in the high word of `wParam`, and
+                // the two kinds of child that speak here report differently: a
+                // button reports `BN_CLICKED` (0), an edit reports `EN_*`
+                // (0x0100 and up).  Masking the code off would make every
+                // notification read as a click on whichever control carries the
+                // same low word.  That is not hypothetical: the field used to be
+                // created with id 1, so `SetFocus` on it - the last thing this
+                // function does before the message loop - reported
+                // `EN_SETFOCUS` (`wParam` 0x00010001), which read as a click on
+                // the OK button, and the dialog answered "OK" with an empty
+                // passphrase before a character could be typed.  The field is
+                // given its own id below, and the code is checked here, because
+                // either one alone would leave the same shape reachable.
                 int id = wParam.ToInt32() & 0xFFFF;
+                if (((wParam.ToInt32() >> 16) & 0xFFFF) != 0) break;
                 if (id == IDOK) { ReadAnswer(); accepted = true; PostMessageW(hwnd, WM_CLOSE, IntPtr.Zero, IntPtr.Zero); return IntPtr.Zero; }
                 if (id == IDCANCEL) { accepted = false; PostMessageW(hwnd, WM_CLOSE, IntPtr.Zero, IntPtr.Zero); return IntPtr.Zero; }
                 break;
@@ -253,20 +267,37 @@ public static class Program {
     static void Write(IntPtr handle, byte[] bytes) {
         int offset = 0;
         while (offset < bytes.Length) {
+            // `WriteFile` takes *a buffer and a count*, and a short write has to be
+            // followed by the remainder - which is a slice, and a slice is not
+            // something this marshal can express: the array is passed by its base
+            // address.  The remainder is therefore copied, and only when a write
+            // came up short, so the passphrase is duplicated at most once and only
+            // on the path that needs it.  The copy is cleared before it goes out
+            // of scope for the same reason `Emit` clears its own buffer.
+            byte[] window = bytes;
+            if (offset != 0) {
+                window = new byte[bytes.Length - offset];
+                Buffer.BlockCopy(bytes, offset, window, 0, window.Length);
+            }
             int written;
-            // `WriteFile` on a pipe may accept fewer bytes than it was given; a
-            // short write that was treated as success would truncate the passphrase
-            // and the case would seal under a key nobody can reproduce.
-            if (!WriteFile(handle, bytes, offset, bytes.Length - offset, out written))
-                throw new IOException("SECRET_CHANNEL_WRITE");
+            bool ok = WriteFile(handle, window, window.Length, out written, IntPtr.Zero);
+            if (!ReferenceEquals(window, bytes)) Array.Clear(window, 0, window.Length);
+            if (!ok) throw new IOException("SECRET_CHANNEL_WRITE");
             if (written <= 0) throw new IOException("SECRET_CHANNEL_WRITE");
             offset += written;
         }
     }
 
-    [DllImport("kernel32.dll", SetLastError=true)] static extern IntPtr _get_osfhandle(int descriptor);
+    [DllImport("msvcrt.dll", SetLastError=true)] static extern IntPtr _get_osfhandle(int descriptor);
+    // `WriteFile(HANDLE, LPCVOID, DWORD count, LPDWORD written, LPOVERLAPPED)`.  The
+    // fifth argument is a pointer and the third is the *count*: a declaration that
+    // put an offset third and the count fourth would tell the kernel to write the
+    // wrong number of bytes and to store the count at that number read as an
+    // address.  That is a fault inside the process, which `Main` reports as
+    // `PROMPT_UNAVAILABLE` - so a misdeclaration here reads as "the prompt could
+    // not start" rather than as "the secret never left".
     [DllImport("kernel32.dll", SetLastError=true)]
-    static extern bool WriteFile(IntPtr handle, byte[] buffer, int offset, int count, out int written);
+    static extern bool WriteFile(IntPtr handle, byte[] buffer, int count, out int written, IntPtr overlapped);
 
     [DllImport("user32.dll")] static extern IntPtr LoadCursor(IntPtr instance, int name);
     [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr hwnd, uint cmd);

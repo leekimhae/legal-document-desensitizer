@@ -47,34 +47,67 @@ function promptPath(): string {
  *
  *  The frame is 4 bytes of big-endian length followed by that many bytes, which
  *  is the shape the prompt writes and the shape the host's own secret channel
- *  uses.  It is read to completion before the caller sees anything: a partial
- *  read that was treated as the whole passphrase would seal the case under a key
- *  that cannot be reproduced from what the lawyer typed. */
-function readSecret(stream: NodeJS.ReadableStream, expected: number): Promise<Buffer> {
+ *  uses.  The body is what this returns; the header is consumed and checked
+ *  against it.
+ *
+ *  Two things here are load-bearing.
+ *
+ *  The header is stripped rather than counted.  Reading a total of `N` bytes -
+ *  the length the prompt declared on its JSON line - would look correct, and
+ *  the length check would even pass, because the header is part of what
+ *  arrived.  What it hands back is four header bytes in place of the
+ *  passphrase's first four characters.  Nothing downstream could tell: the key
+ *  would derive, the case would seal, and the bytes that reproduce it would be
+ *  gone.  So the header is parsed, and the count it declares is the count the
+ *  caller's `bytes` has to agree with.
+ *
+ *  The read starts when the pipe is created, not when the process has exited.
+ *  A stream that still holds an unread frame cannot end, and a child whose
+ *  stdout has closed is not reported as `close` until every pipe is done - so
+ *  waiting for the exit before reading is waiting for a read that never starts.
+ *  This is why the caller attaches the reader up front and only interprets it
+ *  after the exit code is known.
+ *
+ *  It is read to completion before the caller sees anything: a partial read that
+ *  was treated as the whole passphrase would seal the case under a key that
+ *  cannot be reproduced from what the lawyer typed.
+ *
+ *  Exported so the frame boundary can be measured with a synthetic stream.  The
+ *  three properties above are the ones that went wrong, and none of them is
+ *  reachable through `nativeSecretPrompt()` alone: the prompt always writes a
+ *  well-formed frame, so only a doctored stream can show that a truncated or
+ *  over-long one is refused rather than accepted. */
+export function readSecret(stream: NodeJS.ReadableStream, limit: number): Promise<Buffer> {
+  const HEAD = 4;
   return new Promise((accept, reject) => {
     const chunks: Buffer[] = [];
     let total = 0;
-    const finish = (error?: Error) => {
-      stream.removeListener('data', onData);
-      stream.removeListener('end', onEnd);
-      stream.removeListener('error', onError);
-      if (error) { for (const chunk of chunks) chunk.fill(0); reject(error); return; }
-      const body = Buffer.concat(chunks);
-      for (const chunk of chunks) chunk.fill(0);
-      if (body.length !== expected) { body.fill(0); reject(Error('SECRET_CHANNEL_TRUNCATED')); return; }
-      accept(body);
-    };
+    let finished = false;
     const onData = (chunk: Buffer) => {
+      // Consumed even after the outcome is decided: a tail left unread would
+      // hold the stream open and stall the caller's `close` the same way an
+      // unread frame does.
+      if (finished) return;
       chunks.push(chunk);
       total += chunk.length;
-      // The count is checked as the bytes arrive, not only at the end: an
-      // unbounded accumulator would let a prompt that never stopped talking
-      // grow this process's heap, and the expected size is known up front.
-      if (total > expected) { finish(Error('SECRET_CHANNEL_OVERRUN')); return; }
-      if (total === expected) finish();
+      // Checked as the bytes arrive, not only at the end: the frame is bounded,
+      // and an unbounded accumulator would let a prompt that never stopped
+      // talking grow this process's heap.
+      if (total > limit) { finished = true; for (const held of chunks) held.fill(0); reject(Error('SECRET_CHANNEL_OVERRUN')); }
     };
-    const onEnd = () => finish(Error('SECRET_CHANNEL_TRUNCATED'));
-    const onError = (error: Error) => finish(error);
+    const onEnd = () => {
+      if (finished) return;
+      finished = true;
+      const body = Buffer.concat(chunks);
+      for (const chunk of chunks) chunk.fill(0);
+      if (body.length < HEAD) { body.fill(0); reject(Error('SECRET_CHANNEL_TRUNCATED')); return; }
+      const declared = body.readUInt32BE(0);
+      if (body.length !== HEAD + declared) { body.fill(0); reject(Error('SECRET_CHANNEL_TRUNCATED')); return; }
+      const secret = Buffer.from(body.subarray(HEAD));
+      body.fill(0);
+      accept(secret);
+    };
+    const onError = (error: Error) => { if (finished) return; finished = true; reject(error); };
     stream.on('data', onData);
     stream.on('end', onEnd);
     stream.on('error', onError);
@@ -113,6 +146,14 @@ export async function nativeSecretPrompt(): Promise<Buffer | null> {
   // The prompt writes nothing to stderr by design; draining it keeps a stray
   // write from filling the pipe and blocking the child.
   child.stderr.resume();
+  // The secret channel is drained from here, before the exit is awaited.  The
+  // frame is self-describing, so the read needs nothing from the reply line to
+  // begin - and it has to begin now: a pipe that still holds an unread frame
+  // cannot end, and `close` is only reported once every pipe is done.
+  const frame = readSecret(secretStream, 4 + 4096);
+  // A refusal never writes one, and those paths do not await it; without this
+  // the rejection would surface as an unhandled one.
+  frame.catch(() => undefined);
 
   const exit = new Promise<number>((accept) => child.on('close', (code) => accept(code ?? 2)));
   const code = await exit;
@@ -123,7 +164,10 @@ export async function nativeSecretPrompt(): Promise<Buffer | null> {
   try { reply = replySchema.parse(JSON.parse(out.trim())); }
   catch { throw Error('SECRET_PROMPT_PROTOCOL'); }
   if (!reply.ok) throw Error(reply.code);
-  // The bytes are read only once the prompt has said how many there are, and
-  // the count it declared is the count this side insists on.
-  return await readSecret(secretStream, reply.bytes);
+  // The count the prompt declared on the line is the count the frame must
+  // actually carry; the two are written by the same code path and a mismatch
+  // means one of them is not what it says it is.
+  const secret = await frame;
+  if (secret.length !== reply.bytes) { secret.fill(0); throw Error('SECRET_CHANNEL_LENGTH'); }
+  return secret;
 }

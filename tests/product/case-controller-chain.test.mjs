@@ -498,6 +498,25 @@ test('the three write actions reach the engine and commit a container', {
   assert.equal(scanContainer.resultPayload.policyDigest, policyDigest);
   assert.equal(scanContainer.payload.policyVersion, SENSITIVE_POLICY_VERSION);
 
+  // --- resolve.run: the read-before-write gate ------------------------------
+  // The sibling of the policy staleness probe above, and until now the one
+  // reachable refusal of the eight actions with **no test at all**:
+  // `handleResolveRun` refuses a resolve assembled against a scan that is not the
+  // committed one, because the two products would then disagree about the same
+  // case with nothing saying which is which.  The digest is well-formed but not
+  // the committed one - a malformed digest would be refused by the request schema
+  // and this would pass for the wrong reason.
+  const resolveFileProbe = join(info.caseRoot, '04_审计与恢复', 'resolve', 'receipt.commit.json');
+  assert.equal(existsSync(resolveFileProbe), false, 'this probe is not the first resolve');
+  const staleResolve = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'resolve.run', clientToken: randomUUID(), scanReceiptDigest: `${'0'.repeat(63)}1`,
+  });
+  assert.equal(staleResolve.ok, false,
+    `a resolve against a scan that is not the committed one was accepted: ${JSON.stringify(staleResolve)}`);
+  assert.equal(staleResolve.error.code, 'SENSITIVE_SCAN_STALE');
+  assert.equal(existsSync(resolveFileProbe), false, 'the stale refusal wrote a product');
+
   // --- resolve.run --------------------------------------------------------
   // The digest the resolve gate compares is over the *receipt payload*, and the
   // controller computes it with the product's own canonical walk.

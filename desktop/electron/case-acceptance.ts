@@ -16,42 +16,54 @@
 //
 // What is real: the production window options, preload, IPC registration and
 // controller; the real engine and its AppContainer grants; and - for the seal -
-// the real native passphrase dialog, answered by
+// the real native passphrase dialog, driven by
 // `tools/acceptance/answer-secret-prompt.py` pressing its actual buttons.
 //
 // What is not: the native folder picker, whose selection is substituted with a
 // synthetic path exactly as the T02.1 harness does.  No case-channel action reads
 // it, and the case is opened by the session before the window exists.
 //
-// The passphrase is *not* injected.  `collectSecret` is `nativeSecretPrompt`, so
-// the bytes the seal derives its key from are the bytes a person typed into the
-// dialog.  A harness that replaced the collector would be asserting that the seal
-// works when the passphrase is handed to it, which is not the thing that broke.
+// How the passphrase reaches the seal, spelled out because the difference is easy
+// to blur.  `collectSecret` is `nativeSecretPrompt` - the production collector - so
+// nothing hands the seal a passphrase directly: the bytes it derives its key from
+// are the bytes that travelled through `SecretPrompt.exe` and its fd-3 frame.
+// What fills the dialog, though, is *automation*: the driver writes a synthetic
+// string into the real EDIT control and posts `WM_COMMAND`/`BN_CLICKED` to the
+// real parent - the same Windows message path a person's click takes, with a robot
+// at the keyboard.  So this measures "the collection chain delivers what the
+// control received, and a cancellation is a cancellation", and it does **not**
+// measure "a human typed it".  The synthetic string is in this file; saying "the
+// passphrase never touches the test code" would be false.  A harness that replaced
+// the collector would assert something weaker still: that the seal works when a
+// passphrase is handed to it.
 
 import { app, type BrowserWindow } from 'electron';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createMainWindow } from './window';
 import { nativeSecretPrompt } from './case/secret-prompt.ts';
+import { SALT_FILE_RELATIVE } from './case/passphrase-record.ts';
 import { CaseSessionRegistry } from './case/session-registry.ts';
 import { nativeCaseChannel } from './case/register.ts';
 import { canonicalJson } from './case/commit-container.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
-import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema }
-  from '../shared/sensitive-contract.ts';
+import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
+  SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 
 const root = resolve(__dirname, '../..');
 const artifacts = join(root, 'artifacts/WB-02');
 const python = join(root, '.runtime', 'python', 'python.exe');
 const driver = join(root, 'tools', 'acceptance', 'answer-secret-prompt.py');
 
-/** Clearly not a real passphrase.  It is typed into the real dialog, so it is
- *  also the string whose absence from disk is checked below. */
+/** A synthetic string, not a passphrase anyone uses.  The driver writes it into
+ *  the dialog's real EDIT control, and it is also the string whose absence from
+ *  disk is checked below - both readings are about these same bytes. */
 const PASSPHRASE = 'synthetic-passphrase-not-a-real-one';
 
 const sources = ['desktop/electron/case/case-controller.ts', 'desktop/electron/case/engine-session.ts',
@@ -317,12 +329,42 @@ async function run(): Promise<void> {
     assert.ok(Array.isArray(resolve.result?.entities), 'the resolution receipt carries no entity list');
     checks.resolveThroughTheRealEngine = true;
 
-    // ---- 7. vault.seal, with a passphrase somebody really typed ------------
-    // The dialog is answered by pressing its buttons from another process.  This
-    // is the point of the action: the key is derived from collected bytes, not
-    // from a value this file made up.
+    // The resolve's own receipt is what `vault.seal` binds to, and both attempts
+    // below name the same digest: the cancel must not consume it.
     const resolutionReceipt = sensitiveResolutionReceiptSchema.parse(resolve.result);
     const resolutionDigest = digestOf(resolutionReceipt);
+
+    // ---- 7a. vault.seal with the dialog cancelled --------------------------
+    // Cancelling is the other half of "the passphrase comes from the dialog", and
+    // it is measured first so that the success below is a *second* attempt on the
+    // same case: a cancel that left a salt record behind, or that burned the
+    // action's identity, would make the success fail for the wrong reason.
+    //
+    // Both halves drive the real Win32 control - `answer` presses 确定, `cancel`
+    // presses 取消 - and the assertions are about what Main did with each.
+    const saltPath = join(info.caseRoot, ...SALT_FILE_RELATIVE.split('/'));
+    const cancelDriver = startDriver('cancel');
+    const cancelledSeal = await ask(window, write('vault.seal', { resolutionDigest }));
+    await cancelDriver.done;
+    const cancelReport = cancelDriver.report();
+    assert.equal(cancelReport.code, 'CLICKED_CANCEL',
+      `the cancel button was never pressed: ${JSON.stringify(cancelReport)}`);
+    assert.equal(cancelledSeal.ok, false, 'a cancelled dialog still produced a seal');
+    // `handleVaultSeal`: "no collector is wired" and "the lawyer cancelled" are the
+    // same refusal from the caller's side, and both are named.
+    assert.equal(cancelledSeal.error?.code, 'SENSITIVE_VAULT_KEY_UNAVAILABLE',
+      `expected the named key refusal, saw ${cancelledSeal.error?.code}`);
+    // The salt record is written *after* a passphrase exists, so a cancel must not
+    // have created one - and the mapping must not exist either.
+    assert.equal(existsSync(join(info.caseRoot, '03_实体与映射', 'mapping.json')), false,
+      'a cancelled seal committed a container');
+    assert.equal(existsSync(saltPath), false, 'a cancelled seal left a passphrase record behind');
+    checks.cancelLeavesTheCaseUnsealed = true;
+
+    // ---- 7b. the same action, answered ------------------------------------
+    // The dialog is driven from another process again, this time pressing 确定.
+    // This is the point of the action: the key is derived from bytes that went
+    // through the production collector, not from a value handed to it.
     const answerDriver = startDriver('answer', PASSPHRASE);
     const seal = await ask(window, write('vault.seal', { resolutionDigest }));
     await answerDriver.done;
@@ -332,10 +374,22 @@ async function run(): Promise<void> {
     const mappingPath = join(info.caseRoot, '03_实体与映射', 'mapping.json');
     const container = JSON.parse(await readFile(mappingPath, 'utf8')) as { cargo?: unknown; payload?: unknown };
     assert.ok(container && typeof container === 'object', 'the seal committed no container');
+    assert.equal(existsSync(saltPath), true, 'the seal committed without a passphrase record');
     readings.sealContainerFields = Object.keys(container).sort();
+    // The container's `payload` is the sealed envelope, and §3.4.2.1's "the twelve
+    // inner fields are untouched" is a statement about *this* object.  The names
+    // are taken from the product's own list - `SENSITIVE_VAULT_ENVELOPE_FIELDS`,
+    // which the checked-in pin is compared against - rather than retyped here, so
+    // this cannot become a second copy that drifts.
+    const envelopeFields = Object.keys((container as { payload?: Record<string, unknown> }).payload ?? {}).sort();
+    assert.deepEqual(envelopeFields, [...SENSITIVE_VAULT_ENVELOPE_FIELDS].sort(),
+      'the sealed container does not carry exactly the envelope\'s twelve fields');
+    readings.sealEnvelopeFields = envelopeFields;
     // The receipt that travelled on the wire is the one the container carries:
     // 16 fields, and the wire answer added none.
     readings.sealReceiptFields = Object.keys(seal.result ?? {}).length;
+    assert.equal(readings.sealReceiptFields, 16,
+      'the seal receipt is not `envelope_receipt`\'s own sixteen fields');
     checks.sealOnCollectedPassphrase = true;
 
     // ---- 8. the passphrase is on no disk -----------------------------------
@@ -430,9 +484,13 @@ async function run(): Promise<void> {
         'resolve.run', 'vault.seal', 'task.status'],
       boundaries: 'Renderer -> preload contextBridge -> ipcRenderer.invoke -> contents.ipc.handle '
         + '(sender check, navigation generation) -> controller.handle -> real runCaseJob -> real '
-        + 'SidecarHost.exe + sidecar_worker.py. The native passphrase dialog is answered by '
-        + 'tools/acceptance/answer-secret-prompt.py pressing its buttons; no secret is injected, and '
-        + 'the folder picker is the one substituted seam.',
+        + 'SidecarHost.exe + sidecar_worker.py. The native passphrase dialog is driven by '
+        + 'tools/acceptance/answer-secret-prompt.py pressing its real controls - automation into '
+        + 'the actual EDIT/OK/Cancel controls, with the synthetic passphrase supplied on that '
+        + 'driver\'s command line; collectSecret remains the production collector, so no passphrase '
+        + 'is handed to the seal directly. The folder picker is the one substituted seam.',
+      hardwareAcceleration: 'disabled by `--disable-gpu` (see tools/acceptance/case-index.js); this '
+        + 'reading covers the software-rendering condition only and says nothing about default GPU mode',
     }, null, 2) + '\n');
     console.log(JSON.stringify({ task: 'WB-02', status: 'passed', checks }));
   } finally {

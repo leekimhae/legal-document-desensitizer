@@ -23,6 +23,10 @@ __pycache__/
 /.t03.2-smoke-*/
 /.t03.2-service-smoke-*/
 /.t03.3-import-*/
+# WB-02 case-window acceptance: the harness makes one throwaway case tree per
+# run, and the run's own removal is refused in restricted environments (see
+# `tools/acceptance/run-case-window.mjs`), so they accumulate.
+/.wb02-case-window-*/
 
 # Local isolated worktrees
 .worktrees/

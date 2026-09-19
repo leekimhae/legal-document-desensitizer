@@ -19,6 +19,7 @@
 //     at the boundary rather than trusted on one side of it.
 
 import { randomUUID } from 'node:crypto';
+import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { importedInputs } from '../import/import-store.ts';
@@ -207,6 +208,20 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
       timeoutMs: deps.timeoutMs,
     });
 
+    // The recovery root is created before it is inspected, and it has to be: the
+    // broker resolves a path that exists, and the production root
+    // (`<userData>/engine/recovery`) is named by `caseOptions` but never made.  So
+    // the first job of a fresh profile failed at the `inspect` below and reached
+    // the lawyer as `INTERNAL_ERROR` - measured by the window acceptance, which
+    // passes a root that does not exist yet because that is what production
+    // passes.  `sidecar/service.ts` and `mineru-service.ts` create their recovery
+    // roots the same way before inspecting them; this is the same three lines
+    // rather than a fourth idea about how to make a directory.
+    //
+    // EEXIST is tolerated rather than tested for: `mkdir` is the check, and a
+    // `exists` call in front of it would only add a window between the two.
+    await mkdir(deps.recoveryRoot, { recursive: true })
+      .catch((error: NodeJS.ErrnoException) => { if (error.code !== 'EEXIST') throw error; });
     await broker.inspect(deps.recoveryRoot);
     const host = new NativeHostTransport(deps.installRoot);
     // The supervisor requires a signal; the caller's is optional because most
@@ -268,9 +283,9 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
  *  The translation is a *filter*, not a widening: `classifyEngineError` accepts a
  *  code only when it is shaped like the engine's naming convention and starts with
  *  `SENSITIVE_`.  The codes the three case ops can reach were measured against the
- *  channel's closed set, and all 30 of them are already admitted there - so this
- *  wrapper introduces no new public code and changes no approved meaning.  An
- *  unmatched transport failure keeps travelling unchanged and is still reported as
+ *  channel's closed set, and none of them falls outside it - so this wrapper
+ *  introduces no new public code and changes no approved meaning.  An unmatched
+ *  transport failure keeps travelling unchanged and is still reported as
  *  `INTERNAL_ERROR`, which is what it is.
  *
  *  `ISOLATION_REQUIRED` is not weakened by the wrap: the `finally` above raises it

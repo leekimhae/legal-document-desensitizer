@@ -542,10 +542,12 @@ export function createCaseController(deps: CaseControllerDeps) {
         // resolution is incomplete" - reached the lawyer as `INTERNAL_ERROR`.
         //
         // The code is re-checked against the channel's own closed set before it
-        // is sent.  It does not need to reject anything today: the three case ops
-        // were measured against that set and all 30 of their codes are admitted
-        // (`tests/product/case-engine-refusal.test.mjs` pins the measurement).  It
-        // is here so that a code the engine grows *later* degrades into
+        // is sent.  It does not need to reject anything today: the three case ops'
+        // reachable codes were measured against that set and every one of them is
+        // admitted (`tests/product/case-engine-refusal-contract.test.mjs` pins the
+        // measurement by set equality rather than by a count, because the count is
+        // a property of the engine's word lists and moves when they do).  It is
+        // here so that a code the engine grows *later* degrades into
         // `INTERNAL_ERROR` - which is honest - instead of travelling as a public
         // code no client schema accepts, which is not.
         if (error instanceof EngineRefusal && caseErrorCodeSchema.safeParse(error.code).success) {

@@ -1,0 +1,73 @@
+// WB-02.  Runs the case-channel window acceptance in its own Electron process.
+//
+// The harness drives five real engine jobs (two scans, a resolve and a seal, plus
+// the one it cancels) and one real native dialog, so it needs minutes rather than
+// seconds and a profile of its own.  `--user-data-dir` is a throwaway: without it
+// the run would write into the developer's real profile, and the second run would
+// find the first one's engine roots.
+//
+// The temporary directory is created under `.gitignore`d paths and removed in a
+// `finally`.  Its name is checked against the pattern the other runners use, so a
+// bug that pointed this at the repository root would be refused rather than
+// having `rm -rf` pointed at the source tree.
+
+import { spawn } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import electron from 'electron';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const temporary = await mkdtemp(join(root, '.wb02-case-window-'));
+const childPath = relative(root, resolve(temporary));
+if (isAbsolute(childPath) || !/^\.wb02-case-window-[a-zA-Z0-9]+$/.test(childPath)) throw Error('Unsafe temporary path');
+
+try {
+  const env = { ...process.env };
+  delete env.ELECTRON_RENDERER_URL;
+  delete env.ELECTRON_RUN_AS_NODE;
+  await new Promise((done, fail) => {
+    const child = spawn(electron, [join(root, 'tools/acceptance/case-index.js'),
+      `--user-data-dir=${join(temporary, 'profile')}`,
+      // Software compositing.  Without it Chromium's GPU process exits 1 on every
+      // retry and the app aborts before `app.whenReady()` - see `case-index.js`
+      // for the measurement.  The harness records whether the switch arrived in
+      // the artifact's `runtime.hardwareAcceleration`, so the reading says which
+      // condition it was taken under.
+      '--disable-gpu'],
+    { cwd: root, env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    let output = '';
+    let timedOut = false;
+    child.stdout.on('data', (data) => { output += data; });
+    child.stderr.on('data', (data) => { output += data; });
+    const timer = setTimeout(() => { timedOut = true; child.kill(); }, 600_000);
+    child.once('error', (error) => { clearTimeout(timer); fail(error); });
+    child.once('close', (code) => {
+      clearTimeout(timer);
+      // The harness's own verdict line is required before the exit code is
+      // believed, and the exit code is not used as a substitute for it: a process
+      // that dies before printing anything exits non-zero too, and the two
+      // readings are the same shape.
+      if (!/# tests|"status":"passed"/u.test(output)) return fail(Error(`Case acceptance produced no verdict: ${output}`));
+      if (code !== 0 || timedOut) return fail(Error(`Case acceptance failed: ${output}`));
+      done();
+    });
+  });
+  const result = JSON.parse(await readFile(join(root, 'artifacts/WB-02/case-window.json'), 'utf8'));
+  if (result.status !== 'passed' || Object.values(result.checks).some((passed) => passed !== true))
+    throw Error('Incomplete acceptance');
+  console.log(JSON.stringify({ task: result.task, status: result.status, checks: result.checks }));
+} finally {
+  // The profile holds several hundred files, so the host's bulk-delete guard can
+  // refuse this removal.  That is a fact about housekeeping, not about the
+  // acceptance: the child's verdict line and the artifact were already taken
+  // above, and the path is pinned by the pattern check, so the worst outcome is a
+  // `.gitignore`d directory left behind.  Throwing here would turn a run whose
+  // checks all passed into a failure - the guard does exactly that to
+  // `run-workspace-window.mjs`, which is why its `.t02.1-smoke-*` directories
+  // accumulate.
+  try { await rm(temporary, { recursive: true, force: true }); }
+  catch (error) {
+    console.warn(`clean-up left ${childPath}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}

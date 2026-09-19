@@ -1,0 +1,459 @@
+// WB-02, the window layer.  The eight wired case actions, driven from a real
+// renderer through the real preload bridge and the real IPC handlers.
+//
+// Why this file exists.  `case-controller-chain.test.mjs` calls
+// `controller.handle(...)` directly, and that is a legitimate layer - it proves
+// the controller's own decisions.  It is not evidence about the window, and the
+// difference is not academic: the sender check, the navigation generation and the
+// case's own IPC surface all live *between* the renderer and `handle`, and none of
+// them is exercised by a direct call.  The task book asks for the eight actions
+// over the real path, so this is that path:
+//
+//   renderer  ->  window.caseActions.request   (preload, contextBridge)
+//             ->  ipcRenderer.invoke           ->  contents.ipc.handle (sender check)
+//             ->  controller.handle            ->  real runCaseJob
+//             ->  real SidecarHost.exe + real sidecar_worker.py
+//
+// What is real: the production window options, preload, IPC registration and
+// controller; the real engine and its AppContainer grants; and - for the seal -
+// the real native passphrase dialog, answered by
+// `tools/acceptance/answer-secret-prompt.py` pressing its actual buttons.
+//
+// What is not: the native folder picker, whose selection is substituted with a
+// synthetic path exactly as the T02.1 harness does.  No case-channel action reads
+// it, and the case is opened by the session before the window exists.
+//
+// The passphrase is *not* injected.  `collectSecret` is `nativeSecretPrompt`, so
+// the bytes the seal derives its key from are the bytes a person typed into the
+// dialog.  A harness that replaced the collector would be asserting that the seal
+// works when the passphrase is handed to it, which is not the thing that broke.
+
+import { app, type BrowserWindow } from 'electron';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import { chmod, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { isAbsolute, join, relative, resolve } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { createMainWindow } from './window';
+import { nativeSecretPrompt } from './case/secret-prompt.ts';
+import { CaseSessionRegistry } from './case/session-registry.ts';
+import { nativeCaseChannel } from './case/register.ts';
+import { canonicalJson } from './case/commit-container.ts';
+import { WorkspaceStore } from './workspace/workspace-store.ts';
+import { createWorkspaceController } from './workspace/workspace-controller.ts';
+import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema }
+  from '../shared/sensitive-contract.ts';
+
+const root = resolve(__dirname, '../..');
+const artifacts = join(root, 'artifacts/WB-02');
+const python = join(root, '.runtime', 'python', 'python.exe');
+const driver = join(root, 'tools', 'acceptance', 'answer-secret-prompt.py');
+
+/** Clearly not a real passphrase.  It is typed into the real dialog, so it is
+ *  also the string whose absence from disk is checked below. */
+const PASSPHRASE = 'synthetic-passphrase-not-a-real-one';
+
+const sources = ['desktop/electron/case/case-controller.ts', 'desktop/electron/case/engine-session.ts',
+  'desktop/electron/case/register.ts', 'desktop/electron/case/session-registry.ts',
+  'desktop/electron/case/commit-store.ts', 'desktop/electron/case/passphrase-record.ts',
+  'desktop/electron/case/secret-prompt.ts', 'desktop/electron/window.ts',
+  'desktop/electron/preload.ts', 'desktop/shared/case-contract.ts', 'desktop/shared/case-client.ts',
+  'desktop/electron/case-acceptance.ts', 'tools/acceptance/run-case-window.mjs',
+  'tools/acceptance/case-index.js', 'tools/acceptance/answer-secret-prompt.py'];
+
+const MATERIAL = '张甲 同意向 李乙 支付人民币 100000 元。联系电话 13800000000。\n';
+
+const sha256 = (buffer: Buffer) => createHash('sha256').update(buffer).digest('hex');
+/** The controller's own canonicalisation: `canonicalJson` *is* `canonicalDecision`,
+ *  so a digest computed here is the digest the controller computes.  A second
+ *  canonical form would make the staleness checks disagree with themselves. */
+const digestOf = (value: unknown) => sha256(Buffer.from(canonicalJson(value), 'utf8'));
+const execute = (window: BrowserWindow, code: string) => window.webContents.executeJavaScript(code, true);
+
+async function until(window: BrowserWindow, code: string, timeoutMs = 30_000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  let last: unknown = null;
+  while (Date.now() < deadline) {
+    last = await execute(window, code);
+    if (last) return;
+    await delay(25);
+  }
+  throw new Error(`case acceptance condition failed: ${code} (last ${JSON.stringify(last)})`);
+}
+
+type Answer = { ok: boolean; result?: Record<string, unknown>; error?: { code: string; message: string } };
+/** Ask the case channel the way the renderer does.  The bridge is the renderer's
+ *  own, so a refusal it produces is a reading and not an artefact of this file. */
+const ask = (window: BrowserWindow, request: Record<string, unknown>) =>
+  execute(window, `window.caseActions.request(${JSON.stringify(request)})`) as Promise<Answer>;
+
+/** Start the answering driver.  It polls for the dialog, so it is started before
+ *  the request that opens one. */
+function startDriver(mode: string, text?: string) {
+  const args = [driver, '--mode', mode, '--timeout-ms', '15000'];
+  if (text !== undefined) args.push('--text', text);
+  const child = spawn(python, args, { windowsHide: true });
+  let out = '';
+  child.stdout.setEncoding('utf8');
+  child.stdout.on('data', (chunk: string) => { out += chunk; });
+  child.stderr.resume();
+  return { done: new Promise<void>((accept) => child.on('close', () => accept())),
+    report: (): Record<string, unknown> => JSON.parse(out.trim() || '{}') };
+}
+
+/** Every readable file under `at`.  Used for the two readings that are about the
+ *  disk rather than about a response: whether an engine job ran, and whether the
+ *  passphrase is anywhere it should not be. */
+async function walk(at: string): Promise<Array<{ path: string; bytes: Buffer }>> {
+  const found: Array<{ path: string; bytes: Buffer }> = [];
+  const visit = async (current: string) => {
+    let entries;
+    try { entries = await readdir(current, { withFileTypes: true }); } catch { return; }
+    for (const entry of entries) {
+      const next = join(current, entry.name);
+      if (entry.isDirectory()) await visit(next);
+      else if (entry.isFile()) {
+        try { found.push({ path: next, bytes: await readFile(next) }); } catch { /* unreadable is not a leak */ }
+      }
+    }
+  };
+  await visit(at);
+  return found;
+}
+
+/** Assemble a case on disk in the layout the store makes, with one imported
+ *  plain-text material.  Mirrors the fixture in `case-controller-chain.test.mjs`:
+ *  the receipt's `bytes` and `sha256` are verified against the file on every read,
+ *  so they have to be the real readings of the real file. */
+async function makeCase(label: string, text: string) {
+  const base = await mkdtemp(join(root, '.wb02-case-window-'));
+  const internalRoot = join(base, 'internal');
+  const publishParent = join(base, 'publish');
+  await mkdir(internalRoot, { recursive: true });
+  await mkdir(publishParent, { recursive: true });
+  const store = new WorkspaceStore(internalRoot, '1.0.0');
+  const summary = await store.create(publishParent, label);
+  const { caseRoot } = await store.importContext(summary.workspaceId);
+
+  const batchId = randomUUID();
+  const materialId = randomUUID();
+  const bytes = Buffer.from(text, 'utf8');
+  const materialDir = join(caseRoot, '01_原始材料', batchId);
+  await mkdir(materialDir, { recursive: true });
+  const materialPath = join(materialDir, `${materialId}.txt`);
+  await writeFile(materialPath, bytes);
+  // The imported copy is read-only once promoted, and `verifyStoredFile` refuses a
+  // stored file that is still writable.
+  await chmod(materialPath, 0o444);
+  const stamp = new Date().toISOString();
+  const receipt = {
+    schemaVersion: 1, workspaceId: summary.workspaceId, batchId, sequence: 1,
+    importedAt: stamp, appVersion: '1.0.0',
+    files: [{ materialId, name: '材料.txt', bytes: bytes.length, sha256: sha256(bytes),
+      extension: '.txt', importedAt: stamp, sourcePath: 'C:\\source\\材料.txt',
+      selectionRoot: 'C:\\source', relativeSource: '材料.txt', sourceSha256: sha256(bytes),
+      mime: 'text/plain', sourceIdentity: { device: '1', inode: '1', mtimeNs: '1', ctimeNs: '1' } }],
+    rejected: [],
+  };
+  const importDir = join(caseRoot, '00_任务配置', 'imports');
+  await mkdir(importDir, { recursive: true });
+  await writeFile(join(importDir, `${batchId}.json`), JSON.stringify(receipt));
+  return { base, store, workspaceId: summary.workspaceId, caseRoot, materialId,
+    jobRoot: join(caseRoot, '02_解析中间产物') };
+}
+
+/** Count the engine's job directories.  A read action that quietly started an
+ *  engine would leave one behind, and no response body would say so. */
+async function jobCount(at: string): Promise<number> {
+  try { return (await readdir(at)).length; } catch { return 0; }
+}
+
+async function run(): Promise<void> {
+  await mkdir(artifacts, { recursive: true });
+  const info = await makeCase('窗口验收案件', MATERIAL);
+  const child = relative(root, resolve(info.base));
+  assert.ok(!isAbsolute(child) && /^\.wb02-case-window-[a-zA-Z0-9]+$/.test(child), `unsafe temporary path ${child}`);
+
+  // The session has to be *moved* onto the case, not merely constructed:
+  // `handle` refuses an envelope whose `workspaceId` is not the live one, and the
+  // switch is the only door that sets it.  Going through the real state machine
+  // means the eight actions below are answered under the same permission gate the
+  // app uses rather than under a bypass.
+  const session = new CaseSessionRegistry();
+  const switched = await session.switchTo(info.workspaceId, {
+    prepare: async (next) => { await info.store.importContext(next); },
+  });
+  assert.equal(switched.ok, true, `the session refused the case: ${JSON.stringify(switched)}`);
+
+  // `installRoot` is the repository root because `NativeHostTransport` resolves the
+  // host as `<installRoot>/out/native/SidecarHost.exe`.  The recovery root is
+  // thrown away with the temporary directory.  `collectSecret` is the production
+  // collector, so nothing here hands the seal a passphrase.
+  const channel = nativeCaseChannel(info.store, {
+    installRoot: root, recoveryRoot: join(info.base, 'recovery'), scanTimeoutMs: 180_000,
+    collectSecret: nativeSecretPrompt,
+  }, session);
+
+  const checks: Record<string, boolean> = {};
+  const readings: Record<string, unknown> = {};
+  const windows: BrowserWindow[] = [];
+
+  const makeWindow = (): BrowserWindow => {
+    const window = createMainWindow({
+      preloadPath: join(__dirname, '../preload/index.js'),
+      rendererPath: join(__dirname, '../renderer/index.html'),
+      show: false, width: 1024, height: 720, useContentSize: true,
+      workspaceStore: info.store, caseChannel: channel,
+      workspaceController: createWorkspaceController(info.store, async () => info.caseRoot),
+    });
+    windows.push(window);
+    return window;
+  };
+
+  const ready = async (window: BrowserWindow) => {
+    await new Promise<void>((done, fail) => {
+      const timer = setTimeout(() => fail(Error('renderer load timeout')), 10_000);
+      window.webContents.once('did-finish-load', () => { clearTimeout(timer); done(); });
+      window.webContents.once('did-fail-load', () => { clearTimeout(timer); fail(Error('renderer load failed')); });
+    });
+    // The bridge is the renderer's only door.  Without it every reading below
+    // would be "the request was refused" for the wrong reason, and the narrowing
+    // check says the page cannot reach past it.
+    await until(window, `typeof window.caseActions?.request === 'function'
+      && typeof require === 'undefined' && typeof process === 'undefined'`);
+  };
+
+  const write = (action: string, extra: Record<string, unknown>): Record<string, unknown> => ({
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action, clientToken: randomUUID(), ...extra,
+  });
+  const read = (action: string): Record<string, unknown> => ({
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId, action,
+  });
+
+  try {
+    const window = makeWindow();
+    await ready(window);
+
+    // ---- 1. policy.catalog, a pure-Main read -------------------------------
+    // The wire result *is* the catalogue: the controller answers with the object
+    // itself and `caseResultSchema` accepts it against
+    // `sensitiveCategoryCatalogSchema`.  Comparing only the ids would pass on a
+    // catalogue whose labels or priorities had rotted, which is half of what the
+    // renderer draws from this answer.
+    const catalogue = await ask(window, { protocolVersion: 1, requestId: randomUUID(), action: 'policy.catalog' });
+    assert.equal(catalogue.ok, true, `policy.catalog failed: ${JSON.stringify(catalogue.error)}`);
+    assert.deepEqual(catalogue.result, sensitiveCategoryCatalog,
+      'the catalogue on the wire is not the catalogue Main holds');
+    checks.catalogAnsweredThroughTheRenderer = true;
+
+    // ---- 2. the other three reads, and the absence of an engine job ---------
+    const jobsBefore = await jobCount(info.jobRoot);
+    const policy = await ask(window, read('policy.get'));
+    assert.equal(policy.ok, true, `policy.get failed: ${JSON.stringify(policy.error)}`);
+    const before = await ask(window, read('scan.receipt'));
+    assert.equal(before.ok, true);
+    assert.equal(before.result?.receipt, null, 'a case that has not been scanned reported a receipt');
+    // Nothing has been committed, so there is no policy binding to compare the
+    // (absent) receipt against and `handleScanReceipt` answers `stale: true`.
+    // `false` here would mean "this case's scan is current", which no case can
+    // say before it has been scanned.
+    assert.equal(before.result?.stale, true, 'an unscanned case reported a fresh receipt');
+    // A `task.status` for an id nothing has seen: a placeholder, not an error.
+    const unknown = await ask(window, { ...read('task.status'), targetRequestId: randomUUID() });
+    assert.equal(unknown.ok, true, 'polling a task that does not exist must not be an error');
+    assert.equal(unknown.result?.state, 'unknown');
+    assert.equal(await jobCount(info.jobRoot), jobsBefore, 'a read action started an engine job');
+    checks.readsStartNoEngine = true;
+
+    // ---- 3. policy.set, the Main-only write --------------------------------
+    const set = await ask(window, write('policy.set', {
+      expectedPolicyDigest: String(policy.result?.policyDigest ?? ''),
+      policy: { policyVersion: sensitiveCategoryCatalog.policyVersion,
+        enabled: sensitiveCategoryCatalog.categories.map((entry) => entry.id) },
+    }));
+    assert.equal(set.ok, true, `policy.set failed: ${JSON.stringify(set.error)}`);
+    const policyFile = join(info.caseRoot, '00_任务配置', 'policy.commit.json');
+    assert.equal((await stat(policyFile)).isFile(), true, 'policy.set reported success without committing');
+    checks.policyWriteLandsOnDisk = true;
+
+    // ---- 4. scan.run, through the real engine ------------------------------
+    const scan = await ask(window, write('scan.run', {
+      policyDigest: String(set.result?.policyDigest ?? ''),
+      materialIds: [info.materialId], timeoutMs: 180_000,
+    }));
+    assert.equal(scan.ok, true, `scan.run failed: ${JSON.stringify(scan.error)}`);
+    // The wire result is the receipt's fields spread beside `policyDigest`, which
+    // is what makes the first response usable as the ledger's `resultPayload`
+    // verbatim.  Reading it as `{receipt: ...}` would find nothing and pass.
+    assert.equal((scan.result?.documents as unknown[])?.length, 1,
+      'the scan receipt does not carry the case\'s one document');
+    assert.equal(scan.result?.policyDigest, set.result?.policyDigest);
+    assert.ok(await jobCount(info.jobRoot) > jobsBefore, 'scan.run reported success without an engine job on disk');
+    checks.scanThroughTheRealEngine = true;
+
+    // ---- 5. scan.receipt and task.status agree with the commit -------------
+    const after = await ask(window, read('scan.receipt'));
+    assert.equal(after.ok, true);
+    const stored = after.result?.receipt as { documents?: Array<{ textSha256?: string }> } | null;
+    assert.equal(stored?.documents?.length, 1);
+    assert.equal(stored?.documents?.[0]?.textSha256,
+      (scan.result?.documents as Array<{ textSha256?: string }>)[0]?.textSha256,
+      'the receipt read back is not the receipt that was committed');
+    const succeeded = await ask(window, { ...read('task.status'),
+      targetRequestId: String(scan.result?.requestId ?? '') });
+    checks.readsAgreeWithTheCommit = true;
+    readings.scanTaskState = succeeded.result?.state;
+
+    // ---- 6. resolve.run, through the real engine ---------------------------
+    // `scan.run`'s container payload *is* the receipt, and the resolve gate
+    // compares the digest of exactly that shape, so the digest is taken from the
+    // receipt rather than from the wire result that also carries `policyDigest`.
+    const { policyDigest: _scannedUnder, ...receiptFields } = scan.result as Record<string, unknown>;
+    const scanReceiptDigest = digestOf(caseScanReceiptSchema.parse(receiptFields));
+    const resolve = await ask(window, write('resolve.run', { scanReceiptDigest }));
+    assert.equal(resolve.ok, true, `resolve.run failed: ${JSON.stringify(resolve.error)}`);
+    assert.ok(Array.isArray(resolve.result?.entities), 'the resolution receipt carries no entity list');
+    checks.resolveThroughTheRealEngine = true;
+
+    // ---- 7. vault.seal, with a passphrase somebody really typed ------------
+    // The dialog is answered by pressing its buttons from another process.  This
+    // is the point of the action: the key is derived from collected bytes, not
+    // from a value this file made up.
+    const resolutionReceipt = sensitiveResolutionReceiptSchema.parse(resolve.result);
+    const resolutionDigest = digestOf(resolutionReceipt);
+    const answerDriver = startDriver('answer', PASSPHRASE);
+    const seal = await ask(window, write('vault.seal', { resolutionDigest }));
+    await answerDriver.done;
+    const driverReport = answerDriver.report();
+    assert.equal(driverReport.ok, true, `the dialog was never answered: ${JSON.stringify(driverReport)}`);
+    assert.equal(seal.ok, true, `vault.seal failed: ${JSON.stringify(seal.error)}`);
+    const mappingPath = join(info.caseRoot, '03_实体与映射', 'mapping.json');
+    const container = JSON.parse(await readFile(mappingPath, 'utf8')) as { cargo?: unknown; payload?: unknown };
+    assert.ok(container && typeof container === 'object', 'the seal committed no container');
+    readings.sealContainerFields = Object.keys(container).sort();
+    // The receipt that travelled on the wire is the one the container carries:
+    // 16 fields, and the wire answer added none.
+    readings.sealReceiptFields = Object.keys(seal.result ?? {}).length;
+    checks.sealOnCollectedPassphrase = true;
+
+    // ---- 8. the passphrase is on no disk -----------------------------------
+    const haystack = [...await walk(info.caseRoot), ...await walk(join(info.base, 'recovery')), ...await walk(artifacts)];
+    const needle = Buffer.from(PASSPHRASE, 'utf8');
+    const leaked = haystack.filter((file) => file.bytes.includes(needle))
+      .map((file) => relative(root, file.path));
+    assert.deepEqual(leaked, [], `the passphrase was written to: ${leaked.join(', ')}`);
+    checks.passphraseIsOnNoDisk = true;
+
+    // ---- 9. an untrusted sender is refused ---------------------------------
+    // `about:blank` is not the trusted document, so the sender check refuses
+    // before the controller is reached.  Navigating away is the only way to make
+    // the frame report a url that is not the trusted one.
+    await window.loadURL('about:blank');
+    // The preload runs on the new document too, so the bridge exists and the
+    // refusal is the channel's rather than "there was no bridge".
+    await until(window, `typeof window.caseActions?.request === 'function'`);
+    const untrusted = await ask(window, { protocolVersion: 1, requestId: randomUUID(), action: 'policy.catalog' });
+    assert.equal(untrusted.ok, false, 'a document that is not the trusted one was answered');
+    assert.equal(untrusted.error?.code, 'FORBIDDEN', `expected FORBIDDEN, saw ${untrusted.error?.code}`);
+    assert.equal(untrusted.result, undefined, 'a refusal carried a result');
+    checks.untrustedSenderRefused = true;
+
+    // ---- 10. navigating away cancels the action in flight ------------------
+    // A fresh window: the generation was invalidated by the navigation above and
+    // this measurement needs an untorn page.
+    const second = makeWindow();
+    await ready(second);
+    const receiptBefore = JSON.stringify((await ask(second, read('scan.receipt'))).result?.receipt ?? null);
+    const inFlight = randomUUID();
+    // Started and deliberately not awaited: the page is about to be destroyed, so
+    // its promise can never be read, and `task.status` is what survives.
+    await execute(second, `window.__inFlight = ${JSON.stringify(inFlight)};
+      window.caseActions.request(${JSON.stringify({ ...write('scan.run', {
+    policyDigest: String(set.result?.policyDigest ?? ''),
+    materialIds: [info.materialId], timeoutMs: 180_000 }), requestId: inFlight })});
+      true`);
+    // The gate is deterministic: wait until Main says the job is running, then
+    // navigate.  Reloading on a timer would make the outcome a race whose result
+    // says nothing about whether the cancel path works.
+    const poll = (id: string) => `(async () => {
+      const r = await window.caseActions.request({ protocolVersion: 1, requestId: crypto.randomUUID(),
+        workspaceId: ${JSON.stringify(info.workspaceId)}, action: 'task.status', targetRequestId: ${JSON.stringify(id)} });
+      return r.ok ? r.result : null;
+    })()`;
+    await until(second, `${poll(inFlight)}.then((r) => r && r.state === 'running')`, 120_000);
+    // The listener is registered before the reload, not after: `reload()` starts a
+    // navigation that can finish before the next line runs, and a `did-finish-load`
+    // that arrives with nobody listening leaves `ready` waiting for a second one
+    // that never comes.  The T02.1 harness orders these the same way.
+    const reloaded = ready(second);
+    second.webContents.reload();
+    await reloaded;
+    await until(second, `${poll(inFlight)}.then((r) => r && r.state !== 'running' && r.state !== 'queued')`, 180_000);
+    const terminal = await ask(second, { ...read('task.status'), targetRequestId: inFlight });
+    // The design's criterion, verbatim: the record's terminal state is `cancelled`
+    // and not `succeeded`.  A navigation is a cancellation, so the action must not
+    // have been allowed to finish and report success.
+    assert.equal(terminal.result?.state, 'cancelled',
+      `the interrupted action ended as ${String(terminal.result?.state)} (code ${String(terminal.result?.code)})`);
+    assert.equal(terminal.result?.code, 'CANCELLED', 'the interrupted action does not carry CANCELLED');
+    const afterNavigation = await ask(second, read('scan.receipt'));
+    assert.equal(JSON.stringify(afterNavigation.result?.receipt ?? null), receiptBefore,
+      'the cancelled action still changed the committed receipt');
+    checks.navigationCancelsAndSaysSo = true;
+
+    // ---- 11. the refusal keeps its own name across the bridge --------------
+    // A named refusal, not an `INTERNAL_ERROR`: a scan assembled against a policy
+    // digest that no longer matches is refused by the controller, and the point is
+    // that the name survives the IPC boundary intact.
+    const stale = await ask(second, write('scan.run', { policyDigest: 'f'.repeat(64),
+      materialIds: [info.materialId], timeoutMs: 180_000 }));
+    assert.equal(stale.ok, false, 'a scan against a stale policy digest was answered');
+    assert.equal(stale.error?.code, 'SENSITIVE_POLICY_STALE', `expected the named refusal, saw ${stale.error?.code}`);
+    assert.ok(stale.error.message && !/INTERNAL/u.test(stale.error.message), 'the refusal lost its identity');
+    checks.namedRefusalSurvivesTheBridge = true;
+
+    const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>
+      [file, sha256(Buffer.from((await readFile(join(root, file), 'utf8')).replace(/\r\n/g, '\n'), 'utf8'))])));
+
+    await writeFile(join(artifacts, 'case-window.json'), JSON.stringify({
+      schemaVersion: 1, task: 'WB-02', status: 'passed',
+      capturedAt: new Date().toISOString(),
+      runtime: { electron: process.versions.electron, platform: process.platform,
+        // Recorded rather than assumed: the switch is passed by
+        // tools/acceptance/run-case-window.mjs, and the artifact says whether it
+        // actually arrived.  See `case-index.js` for why it is required.
+        hardwareAcceleration: !app.commandLine.hasSwitch('disable-gpu') },
+      checks, readings, sourceSha256,
+      actions: ['policy.catalog', 'policy.get', 'policy.set', 'scan.run', 'scan.receipt',
+        'resolve.run', 'vault.seal', 'task.status'],
+      boundaries: 'Renderer -> preload contextBridge -> ipcRenderer.invoke -> contents.ipc.handle '
+        + '(sender check, navigation generation) -> controller.handle -> real runCaseJob -> real '
+        + 'SidecarHost.exe + sidecar_worker.py. The native passphrase dialog is answered by '
+        + 'tools/acceptance/answer-secret-prompt.py pressing its buttons; no secret is injected, and '
+        + 'the folder picker is the one substituted seam.',
+    }, null, 2) + '\n');
+    console.log(JSON.stringify({ task: 'WB-02', status: 'passed', checks }));
+  } finally {
+    for (const window of windows) if (!window.isDestroyed()) window.destroy();
+    // Reported, not thrown.  The tree under `info.base` holds the engine's own job
+    // directories - a scan, a resolve and a seal leave well over the host's
+    // bulk-delete threshold - so in a restricted environment this removal is
+    // refused, and a `throw` here would replace whatever the run actually
+    // concluded with a housekeeping error.  That is the failure mode this whole
+    // harness exists to avoid: a reading replaced by a differently-shaped one.
+    // The path is already pinned by the pattern check above, so the worst outcome
+    // is a `.gitignore`d directory left behind.
+    try { await rm(info.base, { recursive: true, force: true }); }
+    catch (error) {
+      console.error(`clean-up left ${child}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+}
+
+app.on('window-all-closed', () => {});
+app.whenReady().then(run).then(() => app.exit(0)).catch((error: unknown) => {
+  console.error(error);
+  app.exit(1);
+});

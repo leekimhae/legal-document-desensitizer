@@ -24,6 +24,7 @@
     "acceptance:shell": "pnpm build && node tools/acceptance/run-shell-window.mjs",
     "acceptance:workspace": "pnpm build && node tools/acceptance/run-workspace-window.mjs",
     "acceptance:import": "pnpm build && node tools/acceptance/run-import-window.mjs",
+    "acceptance:case": "pnpm build && node tools/acceptance/run-case-window.mjs",
     "acceptance:paths": "node tools/windows/build-path-broker.mjs && node tools/acceptance/run-path-grants.mjs",
     "schema:export": "node tools/ipc/export-schemas.mjs",
     "schema:check": "node tools/ipc/export-schemas.mjs --check"

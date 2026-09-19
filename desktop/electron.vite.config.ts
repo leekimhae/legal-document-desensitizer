@@ -25,6 +25,7 @@ export default defineConfig({
           'workspace-acceptance': resolve(desktopRoot, 'electron/workspace-acceptance.ts'),
           'import-acceptance': resolve(desktopRoot, 'electron/import-acceptance.ts'),
           'recovery-acceptance': resolve(desktopRoot, 'electron/recovery-acceptance.ts'),
+          'case-acceptance': resolve(desktopRoot, 'electron/case-acceptance.ts'),
         },
       },
     },

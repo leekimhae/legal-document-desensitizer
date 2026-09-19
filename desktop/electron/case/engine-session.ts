@@ -218,15 +218,22 @@ export async function runCaseJob(deps: CaseEngineDeps, request: {
       workingDirectory: outputDirectory, signal, onProgress: request.onProgress,
       cleanupTimeoutMs: SHARED_ACL_CLEANUP_TIMEOUT_MS,
       onPrepared: async (sid) => { await grants.applyAcl(grant.id, binding, sid); },
+      // The secret travels after the job exists and before the worker is asked
+      // for anything, and it travels on the transport's own secret channel - not
+      // as a frame field, which is what keeps it out of any transcript of the
+      // conversation.  "The job exists" is the host's `started` event, not the
+      // earlier `host.prepare` acknowledgement: the host refuses a secret that
+      // arrives before the worker process is running - `DeliverSecret` opens
+      // with `if(!Prepared||!Started||Exited||Failed)Fail("HOST_STATE")` - because
+      // the queue the secret is written into is created alongside that process.
+      // Sending it any earlier aborts the job before the worker's first frame,
+      // and the abort reaches this layer as a transport failure far from its
+      // cause, which is how it read until the timing was measured.
+      onStarted: () => { if (request.secret) (deps.sendSecret ?? host).sendSecret(request.secret); },
       onExited: async () => { await grants.revoke(grant.id, binding); },
     });
     try {
       host.send({ protocolVersion: 1, type: 'host.prepare', jobId, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot });
-      // The secret travels after the job exists and before the worker is asked
-      // for anything, and it travels on the transport's own secret channel - not
-      // as a frame field, which is what keeps it out of any transcript of the
-      // conversation.
-      if (request.secret) (deps.sendSecret ?? host).sendSecret(request.secret);
     } catch { host.terminate(); }
     const terminal = await resultPromise;
     cleaned = true;

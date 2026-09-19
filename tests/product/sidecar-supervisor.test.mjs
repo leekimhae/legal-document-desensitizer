@@ -41,6 +41,32 @@ test('cleanup failure overrides cancellation and keeps native recovery intent',a
 test('host loss during cancellation is a cleanup failure, not successful cancellation',async()=>{
   const s=await running();s.abort.abort();s.host.terminate();await assert.rejects(s.result,{code:'ISOLATION_REQUIRED'});
 });
+test('a secret is offered after the worker exists and before its request frame',async()=>{
+  const host=new ControlledHost(),input={...request(),method:'core.status',params:{},timeoutMs:5000},abort=new AbortController();
+  const at=[];
+  const result=superviseConversation(host,input,{onPrepared:async()=>{},onStarted:()=>{at.push(host.sent.at(-1)?.type??null,host.sent.some(m=>m.type==='request'));},onExited:async()=>{},workingDirectory:'C:\\private',signal:abort.signal});
+  result.catch(()=>{});
+  host.emit('message',{protocolVersion:1,type:'host',event:'prepared',jobId:input.jobId,sid:'S-1-15-2-1-2-3-4-5-6-7'});await tick();
+  // Not at `prepared`: the host refuses a secret that arrives before the worker
+  // process exists - `DeliverSecret` opens with
+  // `if(!Prepared||!Started||Exited||Failed)Fail("HOST_STATE")` - because the
+  // queue the secret is written into is created together with that process.
+  assert.deepEqual(at,[],'the secret was offered before the worker existed');
+  host.emit('message',{protocolVersion:1,type:'host',event:'started',jobId:input.jobId,pid:100});await tick();
+  // At `started`: the run control frame is out and the request is not.  That
+  // window is the only one the host accepts a secret in, and it is also the one
+  // the worker needs, because its reader takes the secret before the request it
+  // belongs to.
+  assert.deepEqual(at,['host.run',false],'the secret was not offered between the run frame and the request');
+  assert.equal(host.sent.at(-1).type,'request');
+  host.emit('message',{protocolVersion:1,type:'result',requestId:input.requestId,jobId:input.jobId,caseId:input.caseId,sequence:1,result:{core:'ready'}});
+  await new Promise(r=>setImmediate(r));
+  host.emit('message',{protocolVersion:1,type:'host',event:'exited',jobId:input.jobId,exitCode:0,stderrBytes:0,treeReaped:true});
+  await new Promise(r=>setImmediate(r));
+  host.emit('message',{protocolVersion:1,type:'host',event:'cleaned',jobId:input.jobId,runtimeAclRemoved:true,profileDeleted:true});
+  host.close();
+  assert.equal((await result).result.core,'ready');
+});
 test('a burst exceeding the bounded pending-event queue terminates the Job',async()=>{
   const s=await running();for(let sequence=1;sequence<=130;sequence++)s.host.emit('message',{
     protocolVersion:1,type:'progress',requestId:s.input.requestId,jobId:s.input.jobId,caseId:s.input.caseId,sequence,stage:'checking',percent:0});

@@ -111,7 +111,7 @@ async function nativeIdentity(path) {
  *  `request` -> terminal frame -> `cleanup`.  Ending the input stream instead
  *  would leave the job tree unreclaimed, and a job whose tree was not reclaimed
  *  has not finished, so the cleanup frame is part of the measurement. */
-async function conversation({ caseRoot, output, method, input, secret, closeAfterRequest = false, timeoutMs = 120_000 }) {
+async function conversation({ caseRoot, output, method, input, secret, closeAfterRequest = false, secretBeforeStarted = false, timeoutMs = 120_000 }) {
   const jobId = randomUUID();
   const child = spawn(exe, [], { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
   let pending = Buffer.alloc(0);
@@ -160,6 +160,20 @@ async function conversation({ caseRoot, output, method, input, secret, closeAfte
   const sid = prepared.sid;
   await grant(caseRoot, sid);
   const identity = { input: await nativeIdentity(caseRoot), output: await nativeIdentity(output) };
+  // A secret delivered before the worker process exists is refused by name
+  // rather than queued: the host's `DeliverSecret` opens with
+  // `if(!Prepared||!Started||Exited||Failed)Fail("HOST_STATE")`, because the queue
+  // a secret is written into is created together with that process.  The product
+  // therefore has to deliver the secret between `host.run` and the request frame,
+  // and this fixture can produce the other order on purpose, so that the window is
+  // a checkable claim rather than a comment.
+  if (secret && secretBeforeStarted) {
+    child.stdin.write(secretFrame(secret));
+    const failure = await wait('failed');
+    const code = await done;
+    await revoke(caseRoot, sid);
+    return { events, stderr, code, leftover: pending.length, failure };
+  }
   send({ protocolVersion: 1, type: 'host.run', jobId, workingDirectory: output });
   await wait('started');
   if (secret) child.stdin.write(secretFrame(secret));
@@ -241,6 +255,22 @@ test('a scan reaches the engine and answers with a receipt', { skip }, async () 
   assert.equal(answer.result.engine, 'sensitive');
   assert.equal(answer.result.state, 'complete');
   assert.equal(answer.result.receipt.documents[0].findings.length > 0, true);
+});
+
+test('a secret sent before the worker exists is refused by name, not queued', { skip }, async () => {
+  const { root: casePath, output } = caseRoot();
+  const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
+    input: { records: [{ token: '【姓名1】', categoryId: 'name', values: ['甲'] }],
+      envelopeSaltHex: 'ab'.repeat(16) },
+    secret: Buffer.from(PASSPHRASE, 'utf8'), secretBeforeStarted: true });
+  // The host's own name for it, not a transport failure: `HOST_STATE` is what the
+  // worker's absence is, and a caller that delivered its secret at the wrong
+  // moment has to be able to read that from the answer rather than infer it.
+  assert.equal(run.failure.event, 'failed');
+  assert.equal(run.failure.code, 'HOST_STATE', 'the host did not name the early secret');
+  assert.equal(JSON.stringify(run.events).includes(PASSPHRASE), false,
+    'the refused secret appeared in the host output');
+  assert.equal(run.stderr.includes(PASSPHRASE), false, 'the refused secret appeared in stderr');
 });
 
 test('a seal reads the delivered secret, and no passphrase reaches any output', { skip }, async () => {

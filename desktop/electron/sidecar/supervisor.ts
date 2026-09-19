@@ -14,6 +14,11 @@ export function normalizeChildError(error:unknown,jobId:string|undefined,fallbac
 type Terminal=Extract<SidecarMessage,{type:'result'|'error'}>;
 interface Hooks {
   onPrepared:(sid:string)=>Promise<void>;onExited:(terminal:Terminal|null)=>Promise<void>;
+  /** Called once the worker process exists and before its first frame is sent.
+   *  A secret is the one thing that has to travel at exactly this moment: the
+   *  host refuses one that arrives before the worker can receive it, and the
+   *  worker's reader has to see the secret before the request it belongs to. */
+  onStarted?:()=>void;
   workingDirectory?:string;signal:AbortSignal;onProgress?:(stage:string,percent:number)=>void;
   prepareTimeoutMs?:number;cleanupTimeoutMs?:number;
 }
@@ -53,6 +58,7 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
           phase='starting';send({...control('host.run'),...(hooks.workingDirectory?{workingDirectory:hooks.workingDirectory}:{})});
         } else if(message.event==='started') {
           if(phase!=='starting')throw Error();phase='running';conversation=new SidecarConversation(input);deadline=Infinity;
+          hooks.onStarted?.();
           send(input);if(reason==='CANCELLED'||reason==='TIMEOUT')cancel(reason);
         } else if(message.event==='exited') {
           if(exited||!['running','starting'].includes(phase))throw Error();exited=true;phase='exited';

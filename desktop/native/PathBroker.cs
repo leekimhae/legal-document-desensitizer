@@ -240,21 +240,35 @@ public static class Broker {
         bool recovery = Str(input,"op") == "acl-recover";
         if (recovery && (Str(input,"identity",true) == null || Str(input,"anchor",true) == null || Locks.Count == 0)) Fail("PATH_DENIED");
         if (revoke && !recovery && !OwnedAcls.Contains(ownerKey)) return new Dictionary<string, object> {{"applied", true}};
+        // `anchor` is the third access level: the directory itself, and nothing
+        // under it.  It is read here rather than inside the else-branch because
+        // it also decides whether the tree walk below happens at all.
+        string access = revoke ? null : Str(input, "access");
+        if (!revoke && access != "read" && access != "output" && access != "anchor") Fail("PATH_DENIED");
+        if (!revoke && access != "read" && !directory) Fail("PATH_DENIED");
         // Granting requires a small, locked, link-free tree. Revocation must still remove
         // our root ACE after untrusted output grows; Windows propagates inherited ACE
         // removal without following junction targets.
         List<PathLease> descendants = new List<PathLease>();
         try {
-        if (directory && !revoke) ValidateTree(lease, lease.Path, 0, descendants);
+        // An anchor grants no descendant, so the shape of the tree cannot change what
+        // it grants; walking it would only risk PATH_LIMIT on a case root that holds
+        // materials and intermediate products.
+        if (directory && !revoke && access != "anchor") ValidateTree(lease, lease.Path, 0, descendants);
         FileSystemSecurity security = Security(lease.Path, directory);
         if (revoke) security.PurgeAccessRules(sid);
         else {
-            string access = Str(input, "access"); if (access != "read" && access != "output") Fail("PATH_DENIED");
-            if (access == "output" && !directory) Fail("PATH_DENIED");
             foreach (FileSystemAccessRule rule in security.GetAccessRules(true, true, typeof(SecurityIdentifier))) if (rule.IdentityReference.Equals(sid)) Fail("PATH_COLLISION");
             FileSystemRights fileRights = FileSystemRights.Read | FileSystemRights.Synchronize;
             if (access == "output") fileRights |= FileSystemRights.Write | FileSystemRights.Delete;
-            if (!directory) security.AddAccessRule(new FileSystemAccessRule(sid, fileRights, AccessControlType.Allow));
+            if (access == "anchor")
+                // No inheritable rule is added: reach stops at this directory. The
+                // rights stop short of ReadData and ListDirectory, so the holder can
+                // pass through and read attributes, but cannot list or read anything.
+                security.AddAccessRule(new FileSystemAccessRule(sid,
+                    FileSystemRights.ReadAttributes | FileSystemRights.Synchronize | FileSystemRights.Traverse,
+                    AccessControlType.Allow));
+            else if (!directory) security.AddAccessRule(new FileSystemAccessRule(sid, fileRights, AccessControlType.Allow));
             else {
                 FileSystemRights directoryRights = fileRights | FileSystemRights.Traverse;
                 security.AddAccessRule(new FileSystemAccessRule(sid, directoryRights & ~FileSystemRights.Delete, AccessControlType.Allow));

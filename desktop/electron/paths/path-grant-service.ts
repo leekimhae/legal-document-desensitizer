@@ -16,9 +16,21 @@ const bindingSchema = z.strictObject({ owner: uuidSchema, workspaceId: uuidSchem
 export type GrantBinding = z.infer<typeof bindingSchema>;
 export interface GrantSummary { id: string; role: 'module' | 'agent'; inputIds: string[]; ttlMs: number }
 interface Resource { path: string; identity: string; anchor: string; anchorIdentity: string; sha256?: string }
+/** The levels an ACL target can be granted at.  `anchor` is the directory itself
+ *  and nothing under it: `read` on a directory adds inheritable rules and so
+ *  reaches the whole subtree, which is the reach a module job must not have. */
+type GrantAccess = 'read' | 'output' | 'anchor';
 interface Grant { id: string; binding: GrantBinding; role: 'module' | 'agent'; expires: number; caseRoot: string;
   inputs: Map<string, Resource>; output?: Resource; publication?: Resource; revoked: boolean; pending: Set<Promise<unknown>>;
-  timer?: NodeJS.Timeout; aclReserved?: boolean; cleanupFailed?: boolean; cleanup?: Promise<void>; acl?: { sid: string; journal: string; targets: Array<{ resource: Resource; access: 'read' | 'output' }> }; }
+  /** The case root, granted `anchor` so a job can open it and pass through it to
+   *  reach what it was separately granted. Module roles only: the agent role
+   *  reaches a publication root and never the case. */
+  caseAnchor?: Resource;
+  /** Files a job must read that are not imported materials - today only the
+   *  passphrase record, and only for a seal. Kept out of `inputs` because those
+   *  are keyed by materialId and are what `read()` serves to the app layer. */
+  extraReads: Resource[];
+  timer?: NodeJS.Timeout; aclReserved?: boolean; cleanupFailed?: boolean; cleanup?: Promise<void>; acl?: { sid: string; journal: string; targets: Array<{ resource: Resource; access: GrantAccess }> }; }
 function deny(code: ConstructorParameters<typeof PathError>[0] = 'PATH_DENIED'): never { throw new PathError(code); }
 function parseBinding(raw: GrantBinding): GrantBinding { const value = bindingSchema.safeParse(raw); if (!value.success) deny('PATH_INVALID'); return value.data; }
 function child(root: string, relative: string): string {
@@ -43,16 +55,17 @@ export class PathGrantService {
     if (await exists(journal) && ![...this.grants.values()].some((grant) => grant.acl?.journal === journal && !grant.revoked && !grant.cleanupFailed)) deny('PATH_RECOVERY');
     return { ...roots, caseIdentity: internal.identity, publishIdentity: publication.identity };
   }
-  private async issue(binding: GrantBinding, ttlMs: number, role: 'agent' | 'module', materialIds: string[]): Promise<GrantSummary> {
+  private async issue(binding: GrantBinding, ttlMs: number, role: 'agent' | 'module', materialIds: string[], extraReadPaths: string[] = []): Promise<GrantSummary> {
     binding = parseBinding(binding);
     if (this.closed || this.grants.size + this.creating >= 4096 || [...this.grants.values()].filter((g) => !g.revoked).length + this.creating >= 64) deny('PATH_LIMIT');
     if (!Number.isInteger(ttlMs) || ttlMs < 1 || ttlMs > 900000) deny('PATH_LIMIT');
     if ((role === 'module') !== !!binding.jobId) deny('PATH_INVALID');
     if (role === 'module' && (!materialIds.length || materialIds.length > 64 || new Set(materialIds).size !== materialIds.length || materialIds.some((id) => !uuidSchema.safeParse(id).success))) deny('PATH_INVALID');
+    if (role !== 'module' && extraReadPaths.length) deny('PATH_INVALID');
     this.creating++;
     try {
       const context = await this.context(binding.workspaceId); const inputs = new Map<string,Resource>();
-      const grant: Grant = { id: randomUUID(), binding, role, expires: this.now() + ttlMs, caseRoot: context.caseRoot, inputs, revoked: false, pending: new Set() };
+      const grant: Grant = { id: randomUUID(), binding, role, expires: this.now() + ttlMs, caseRoot: context.caseRoot, inputs, extraReads: [], revoked: false, pending: new Set() };
       if (role === 'module') {
         const records = await importedInputs(this.store, binding.workspaceId);
         for (const id of materialIds) {
@@ -64,6 +77,15 @@ export class PathGrantService {
         const path = join(context.caseRoot,'02_解析中间产物',binding.jobId!);
         const info = await this.broker.mkdir(path, { anchor: context.caseRoot, anchorIdentity: context.caseIdentity });
         grant.output = { path, identity: info.identity, anchor: path, anchorIdentity: info.identity };
+        // The job opens the case root and passes through it to reach what it was
+        // granted by name. It gets `anchor`, not `read`: `read` on the root would
+        // add inheritable rules and hand the job the entire tree.
+        grant.caseAnchor = { path: context.caseRoot, identity: context.caseIdentity, anchor: context.caseRoot, anchorIdentity: context.caseIdentity };
+        for (const extra of extraReadPaths) {
+          const extraInfo = await this.broker.inspect(extra, { anchor: context.caseRoot, anchorIdentity: context.caseIdentity });
+          if (extraInfo.directory) deny('PATH_INVALID');
+          grant.extraReads.push({ path: extra, identity: extraInfo.identity, anchor: context.caseRoot, anchorIdentity: context.caseIdentity });
+        }
       } else grant.publication = { path: context.publishRoot, identity: context.publishIdentity, anchor: context.publishRoot, anchorIdentity: context.publishIdentity };
       if (this.closed) deny('PATH_REVOKED'); grant.expires = this.now() + ttlMs; this.grants.set(grant.id,grant);
       grant.timer = setTimeout(() => { void this.revoke(grant.id,grant.binding).catch(() => { grant.cleanupFailed = true; }); }, ttlMs);
@@ -71,7 +93,7 @@ export class PathGrantService {
       return { id: grant.id, role, inputIds: [...inputs.keys()], ttlMs };
     } finally { this.creating--; }
   }
-  grantModule(binding: GrantBinding, materialIds: string[], ttlMs = 300000): Promise<GrantSummary> { return this.issue(binding,ttlMs,'module',materialIds); }
+  grantModule(binding: GrantBinding, materialIds: string[], ttlMs = 300000, extraReadPaths: string[] = []): Promise<GrantSummary> { return this.issue(binding,ttlMs,'module',materialIds,extraReadPaths); }
   renewModule(id: string, binding: GrantBinding, ttlMs: number): GrantSummary {
     if (!Number.isInteger(ttlMs) || ttlMs < 1 || ttlMs > 900000) deny('PATH_LIMIT');
     const grant = this.find(id,binding); if (grant.role !== 'module') deny();
@@ -140,7 +162,12 @@ export class PathGrantService {
     // Reserve synchronously before any filesystem await. Failed or revoked leases
     // never recycle a process SID; Main must create a fresh AppContainer identity.
     this.sids.add(sid); grant.aclReserved = true;
-    const targets: NonNullable<Grant['acl']>['targets'] = [...grant.inputs.values()].map((resource) => ({ resource, access: 'read' }));
+    // Order matters only through `removeAcl`, which walks this list in reverse:
+    // the case root is granted first so that it is the last reach taken away.
+    const targets: NonNullable<Grant['acl']>['targets'] = [];
+    if (grant.caseAnchor) targets.push({ resource: grant.caseAnchor, access: 'anchor' });
+    for (const resource of grant.inputs.values()) targets.push({ resource, access: 'read' });
+    for (const resource of grant.extraReads) targets.push({ resource, access: 'read' });
     if (grant.output) targets.push({ resource: grant.output, access: 'output' });
     if (grant.publication) targets.push({ resource: grant.publication, access: 'read' });
     const journal = join(grant.caseRoot,'04_审计与恢复/.path-lease.json');

@@ -24,6 +24,7 @@ import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { importedInputs } from '../import/import-store.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { PathGrantService } from '../paths/path-grant-service.ts';
+import { SALT_FILE_RELATIVE } from './passphrase-record.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { NativeHostTransport } from '../sidecar/host-transport.ts';
 import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
@@ -181,7 +182,13 @@ export async function runCaseJob(deps: CaseEngineDeps, request: {
     // verifies each file's size and digest itself, and reading the text twice
     // would be a second reader of a file the first one already vouched for.
     const materialIds = (await importedInputs(deps.store, request.caseId)).map((record) => record.materialId);
-    const grant = await grants.grantModule(binding, materialIds, Math.max(60_000, deps.timeoutMs + 60_000));
+    // A seal is the only action that reads the passphrase record - it needs the
+    // salt to reproduce the case key, and that file is where the salt lives.  scan
+    // and resolve never open it, so they are not granted it: the reach a job has is
+    // the reach its action needs, not the union of what any action might need.
+    const extraReads = request.action === 'vault.seal'
+      ? [join(request.caseRoot, ...SALT_FILE_RELATIVE.split('/'))] : [];
+    const grant = await grants.grantModule(binding, materialIds, Math.max(60_000, deps.timeoutMs + 60_000), extraReads);
     grantId = grant.id;
     const outputDirectory = join(request.caseRoot, '02_解析中间产物', jobId);
     const outputInfo = await broker.inspect(outputDirectory);

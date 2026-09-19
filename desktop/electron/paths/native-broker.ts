@@ -71,7 +71,12 @@ export class NativePathBroker {
     return { identity: result.identity, directory: false, readonly: false, bytes: check.expectedBytes + bytes.length };
   }
   async mkdir(path: string, check: PathCheck = {}): Promise<NativeInfo> { return nativeInfoSchema.parse(await this.request('mkdir', path, { ...check })); }
-  async acl(path: string, sid: string, access: 'read' | 'output', revoke: boolean, check: PathCheck): Promise<void> {
+  /** `anchor` is the third level: the directory itself (read attributes, traverse),
+   *  and deliberately nothing under it. It is what a job is given on the case root
+   *  so it can be opened and passed through without the whole tree becoming
+   *  readable - which is what `read` would do, since `read` on a directory adds
+   *  inheritable rules. */
+  async acl(path: string, sid: string, access: 'read' | 'output' | 'anchor', revoke: boolean, check: PathCheck): Promise<void> {
     z.strictObject({ applied: z.literal(true) }).parse(await this.request(revoke ? 'acl-revoke' : 'acl-grant', path, { ...check, sid, access }));
   }
   async lock(path: string, scope: 'workspace' | 'creation' | 'acl', release = false): Promise<void> {

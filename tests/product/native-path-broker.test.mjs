@@ -1,9 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, link, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+
+/** The DACL entries `icacls` reports that name this SID.  Read back from the file
+ *  system: the question an anchor answers is what the disk says, not what the call
+ *  asked for. */
+function aclEntries(path, sid) {
+  const done = spawnSync('icacls', [path], { encoding: 'utf8' });
+  assert.equal(done.status, 0, `icacls failed: ${done.stderr}`);
+  return done.stdout.split(/\r?\n/).filter((line) => line.includes(sid));
+}
 
 test('native path broker locks identity and rejects traversal, links and collisions', async (t) => {
   const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
@@ -59,4 +69,42 @@ test('ACL revocation works for large untrusted output and does not touch junctio
   await assert.rejects(other.acl(outside,sid,'read',false,{identity:b.identity}),{code:'PATH_COLLISION'});
   await rm(join(output,'escape'));for(let i=0;i<1025;i++)await rm(join(output,`${i}.txt`));
   await other.acl(output,sid,'output',false,{identity:a.identity});await other.acl(output,sid,'output',true,{identity:a.identity});
+});
+
+// The case root is granted `anchor` so a job can open it and pass through it to
+// reach the files it was granted by name.  The claim that makes this a *minimum*
+// is not "it works" but "it reaches nothing else", and the DACL is where that is
+// decided - so this reads the DACL back rather than trusting the call.
+test('an anchor grant is the directory itself and reaches nothing under it', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const root = await mkdtemp(join(tmpdir(), 't023-anchor-acl-')); const broker = new NativePathBroker();
+  const caseRoot = join(root, '案件根'), section = join(caseRoot, '01_原始材料'), file = join(section, 'a.txt');
+  await mkdir(section, { recursive: true }); await writeFile(file, '合成内容');
+  const sid = 'S-1-15-2-102-202-302-402-502-602-702';
+  const anchor = await broker.inspect(caseRoot);
+  t.after(async () => { await broker.acl(caseRoot, sid, 'anchor', true, { identity: anchor.identity }); await broker.close(); await rm(root, { recursive: true, force: true }); });
+
+  // A file has nothing to be passed through to, so the level does not apply to it.
+  await assert.rejects(broker.acl(file, sid, 'anchor', false, { identity: (await broker.inspect(file)).identity }), { code: 'PATH_DENIED' });
+
+  await broker.acl(caseRoot, sid, 'anchor', false, { identity: anchor.identity });
+  const entries = aclEntries(caseRoot, sid);
+  assert.equal(entries.length, 1, `expected exactly one entry for the container, got: ${entries.join(' | ')}`);
+  const entry = entries[0];
+  // Not inheritable: an inheritable anchor would be a recursive grant under a
+  // smaller name.
+  assert.equal(/\(OI\)|\(CI\)|\(IO\)/.test(entry), false, `the anchor is inheritable: ${entry}`);
+  assert.match(entry, /(^|[(,])RA([,)]|$)/, `the anchor does not grant read attributes: ${entry}`);
+  assert.match(entry, /(^|[(,])X([,)]|$)/, `the anchor does not grant traverse: ${entry}`);
+  // Reads and writes are the reaches that must not be here.
+  for (const wider of ['F', 'M', 'W', 'D', 'RD'])
+    assert.equal(new RegExp(`\\(${wider}[,)]`).test(entry), false, `the anchor grants ${wider}: ${entry}`);
+
+  // "And nothing under it" is a statement about the disk, not about the flag.
+  assert.deepEqual(aclEntries(section, sid), [], 'a subdirectory of the case root carries the container');
+  assert.deepEqual(aclEntries(file, sid), [], 'a file under the case root carries the container');
+
+  // Revocation takes back exactly what was given - no more, and no less.
+  await broker.acl(caseRoot, sid, 'anchor', true, { identity: anchor.identity });
+  assert.deepEqual(aclEntries(caseRoot, sid), [], 'revocation left the container on the case root');
 });

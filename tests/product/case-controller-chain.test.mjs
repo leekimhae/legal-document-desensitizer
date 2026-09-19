@@ -80,11 +80,27 @@ const defaultPolicy = () => sensitivePolicySchema.parse({
 });
 const catalogue = sensitiveCategoryCatalog;
 
-/** `icacls <path> /grant *<sid>:(OI)(CI)(M)` - the grant the app's path service
- *  applies before every job, and the one `case-engine-integration` uses. */
-function grant(path, sid) {
+/** `icacls <path> /grant *<sid>:(OI)(CI)(M)` - a recursive Modify.
+ *
+ *  This is deliberately *not* what the app's path service applies, and the name
+ *  says so.  The service grants each material a file-level `read`, the job's own
+ *  output directory, and the case root an `anchor` that reaches nothing under it
+ *  (design §5.3.1).  Pointing this at a case root would hand the job the whole
+ *  tree and make a passing test say nothing about the grants the product issues.
+ *  It is kept for the one path the product does not grant at all: the recovery
+ *  root, which the host itself needs. */
+function grantRecoveryRoot(path, sid) {
   const done = spawnSync('icacls', [path, '/grant', `*${sid}:(OI)(CI)(M)`], { encoding: 'utf8' });
   assert.equal(done.status, 0, `icacls failed: ${done.stderr}`);
+}
+
+/** The DACL entries `icacls` reports that name this container SID, one per line.
+ *  Read back from the file system rather than remembered from what we asked for:
+ *  the question "did the grant go away" is about the disk, not about the call. */
+function aclEntries(path, sid) {
+  const done = spawnSync('icacls', [path], { encoding: 'utf8' });
+  assert.equal(done.status, 0, `icacls failed: ${done.stderr}`);
+  return done.stdout.split(/\r?\n/).filter((line) => line.includes(sid));
 }
 
 const framed = (text) => {
@@ -374,7 +390,7 @@ test('two overlapping deliveries of one token leave one attempt on disk', {
     'the settling replay appended to the ledger');
 });
 
-test('a scan through the controller names the grant gap, not an unnamed failure', {
+test('a scan reaches the engine on the grants the product issues, and the lease leaves nothing behind', {
   skip: process.platform !== 'win32' || !existsSync(host),
   timeout: 900_000,
 }, async () => {
@@ -382,8 +398,7 @@ test('a scan through the controller names the grant gap, not an unnamed failure'
   const recoveryRoot = join(info.base, 'recovery');
   await mkdir(recoveryRoot, { recursive: true });
   const sid = prepareSid(randomUUID(), root, recoveryRoot);
-  grant(info.caseRoot, sid);
-  grant(recoveryRoot, sid);
+  grantRecoveryRoot(recoveryRoot, sid);
 
   const controller = await makeController(info, undefined);
   const policyResponse = await send(controller, {
@@ -395,20 +410,23 @@ test('a scan through the controller names the grant gap, not an unnamed failure'
   assert.equal(policyResponse.ok, true);
   const policyDigest = policyResponse.result.policyDigest;
 
+  // This cell used to record the gap: the worker opens the case root through the
+  // input identity, the module grant covered only the materials and the job's
+  // output directory, and the host turned the worker's non-zero exit into
+  // `INTERNAL_ERROR`.  The grant now names the case root - as an `anchor`, which
+  // reaches nothing under it (design §5.3.1) - so reaching the engine is the
+  // reading.  Nothing here grants the case root by hand: if the product's own
+  // grant stops covering it, this fails instead of passing on a fixture's work.
   const scanResponse = await send(controller, scanRequest(info, { policyDigest }));
+  assert.equal(scanResponse.ok, true, `scan.run refused: ${JSON.stringify(scanResponse)}`);
+  assert.ok(existsSync(join(info.caseRoot, '04_审计与恢复', 'scan', 'receipt.commit.json')),
+    'scan.run reached the engine but wrote no committed container');
 
-  // The worker opens the case root through the input identity, and the module
-  // grant - material files plus the job's output directory - does not cover the
-  // root.  The host reports the worker's non-zero exit as a transport failure,
-  // which the controller surfaces as `INTERNAL_ERROR`; `runCaseJob` reads a
-  // non-`result` terminal the same way.  That is the measured state, and the
-  // assertion is on *which* refusal it is so a change in it is visible.
-  assert.equal(scanResponse.ok, false,
-    `the scan unexpectedly succeeded - the grant gap may have been closed: ${JSON.stringify(scanResponse).slice(0, 300)}`);
-  assert.equal(scanResponse.error.code, 'INTERNAL_ERROR',
-    `the scan failed with a different name: ${JSON.stringify(scanResponse)}`);
-  assert.equal(existsSync(join(info.caseRoot, '04_审计与恢复', 'scan', 'receipt.commit.json')), false,
-    'a scan that never reached the engine still wrote a committed container');
+  // And the reach goes away with the job.  A container SID left on the case root
+  // after the work is a grant outliving the reason it was issued, and the next job
+  // would meet it as a pre-existing ACE.
+  assert.deepEqual(aclEntries(info.caseRoot, sid), [],
+    'the case root still carries the container SID after the job ended');
 });
 
 test('the three write actions reach the engine and commit a container', {
@@ -419,10 +437,13 @@ test('the three write actions reach the engine and commit a container', {
   const recoveryRoot = join(info.base, 'recovery');
   await mkdir(recoveryRoot, { recursive: true });
   const sid = prepareSid(randomUUID(), root, recoveryRoot);
-  // The case root and the tree the job writes into are granted to the
-  // container's own SID - the grant the app applies before every job.
-  grant(info.caseRoot, sid);
-  grant(recoveryRoot, sid);
+  // The recovery root is the one path the host needs and the grant service never
+  // issues, so it is granted here.  The case root is deliberately *not* granted:
+  // if this test hands the job the case tree, a success says nothing about the
+  // grants the product issues.  Before this was true, the recursive Modify here
+  // also made `applyAcl` fail on the first material, because a file that has
+  // inherited the SID is a file that already carries the SID's ACE.
+  grantRecoveryRoot(recoveryRoot, sid);
 
   const collected = [];
   const controller = await makeController(info, async () => {

@@ -18,6 +18,11 @@ import { caseDocuments, runCaseJob, type CaseEngineDeps, type SecretSender } fro
 import type { CaseSessionRegistry } from './session-registry.ts';
 
 const sha256 = (text: string): string => createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex');
+/** The same digest over bytes that already *are* the bytes.  The engine's
+ *  `envelopeSha256` is taken over the envelope's own serialised form, so a reader
+ *  that decoded and re-encoded before hashing would be comparing two different
+ *  definitions of "the envelope's bytes" and calling a match a mismatch. */
+const sha256Bytes = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 const canonical = (value: unknown): string => canonicalDecision(value as never);
 
 /** `requestId` and `protocolVersion` are per-delivery, and `timeoutMs` is a
@@ -343,10 +348,29 @@ export function createCaseController(deps: CaseControllerDeps) {
             sourceSha256, secret,
           });
           const receipt = sensitiveVaultReceiptSchema.parse(engine.receipt);
+          // The engine does not write the case's mapping: that path holds the
+          // container, and the container carries `operationId`, `requestDigest`
+          // and the ledger's `preStateDigest`, none of which the engine has
+          // (§4.7.4.4 的 (i)).  It leaves the envelope on the job's own write
+          // surface instead, and this is the reading point.
+          //
+          // The body is the byte string the engine hashed into `envelopeSha256`,
+          // so one comparison ties the container's payload to the receipt that
+          // travelled on the host-validated frame - and it is a *byte* comparison,
+          // so neither side has to canonicalise again to make it agree.  A body
+          // that fails this is not this run's envelope, whatever it says it is.
+          const body = engine.product;
+          if (body === null || sha256Bytes(body) !== receipt.envelopeSha256)
+            throw new CaseRefusal('SENSITIVE_VAULT_INPUT_INVALID');
+          const envelope = JSON.parse(body.toString('utf8')) as Record<string, unknown>;
           return {
             inputDigest, stableDigest: sha256(canonical(receipt)),
             resultPayload: { ...receipt, resolutionDigest },
-            payload: receipt as unknown as Record<string, unknown>,
+            // §4.9.4 / §4.7.4.4 的 (i)：容器的 `payload` 是内层信封逐字（12 字段），
+            // `resultPayload` 才是 `envelope_receipt` 的 16 字段读数。两者互换不会
+            // 报任何错——两份都是合法的 JSON 对象，形状也都过 schema——所以这一行
+            // 由集成验收按字段数（12）与字段名 pin 把关，而不是靠类型。
+            payload: envelope,
           };
         } finally {
           // The buffer is wiped on every exit path, including the refusal ones: a

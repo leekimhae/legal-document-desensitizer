@@ -80,6 +80,44 @@ export interface CaseEngineDeps {
  *  and no return value.  `NativeHostTransport` satisfies it structurally. */
 export interface SecretSender { sendSecret(secret: Buffer): void }
 
+/** The name the seal's envelope travels under, inside the job's own output
+ *  directory.  It is `sidecar_worker.ENVELOPE_PRODUCT_NAME`, spelled again here
+ *  because the two processes cannot share a constant and Main has to know what to
+ *  look for; `tests/product/case-controller-chain.test.mjs` asserts the two
+ *  spellings agree, so the coupling is checked rather than assumed.
+ *
+ *  The engine may not write the case's artefacts - the container is Main's - so
+ *  the envelope is left on the one surface the job's grant covers, and this
+ *  constant names the one reading point WB-02 adds. */
+export const ENVELOPE_PRODUCT_NAME = 'mapping.envelope.json';
+
+/** The transport answers a `read` inside a 1 MiB reply budget, and this is that
+ *  budget rather than a second one invented here.  It is orders of magnitude
+ *  above a case's mapping and far below the engine's own 4 MiB plaintext ceiling,
+ *  so an envelope that exceeds it is refused below rather than truncated: a short
+ *  read would produce a container whose payload no longer hashes to the
+ *  `envelopeSha256` carried by the same answer. */
+const MAX_PRODUCT_BYTES = 1024 * 1024;
+
+/** Read the product body the engine left for Main, or `null` when the action has
+ *  none - for `scan.run` and `resolve.run` the answer *is* the product, and only
+ *  the seal produces something that has to be wrapped.
+ *
+ *  Read through the broker and not with `node:fs`: the job's directory is a case
+ *  path like any other, and "which file was opened" has to be answered by the
+ *  thing that pins identities, not by a path string that could have been swapped
+ *  underneath. */
+async function readProductBody(broker: NativePathBroker, outputDirectory: string,
+  outputIdentity: string, action: CaseEngineAction): Promise<Buffer | null> {
+  if (action !== 'vault.seal') return null;
+  const fence = { anchor: outputDirectory, anchorIdentity: outputIdentity };
+  const path = join(outputDirectory, ENVELOPE_PRODUCT_NAME);
+  const info = await broker.inspect(path, fence);
+  if (info.directory || info.bytes === 0 || info.bytes > MAX_PRODUCT_BYTES)
+    throw new EngineRefusal('INVALID_RESPONSE');
+  return await broker.read(path, { ...fence, identity: info.identity, maxBytes: MAX_PRODUCT_BYTES });
+}
+
 export interface CaseEngineResult {
   /** The worker's `result` object, unmodified.  Parsing it is the caller's job:
    *  a scan receipt and a vault receipt share a transport and nothing else. */
@@ -88,6 +126,11 @@ export interface CaseEngineResult {
    *  the caller can put them in the container's `resultPayload` without ever
    *  reaching back into `raw` for a field it did not expect. */
   receipt: Record<string, unknown>;
+  /** The product body, when the action produced one off the wire.  The envelope
+   *  travels this way rather than as a frame field because the answer's shape is
+   *  the receipt's and only the receipt's (§4.7.4.4 的 (i)：无线回报仍 ＝
+   *  `envelope_receipt` 的既有 16 字段). */
+  product: Buffer | null;
 }
 
 /** Run one case job inside the sandbox and return the worker's answer.
@@ -184,7 +227,10 @@ export async function runCaseJob(deps: CaseEngineDeps, request: {
     const result = terminal.result as Record<string, unknown>;
     const receipt = result.receipt as Record<string, unknown> | undefined;
     if (!receipt || typeof receipt !== 'object') throw new EngineRefusal('INVALID_RESPONSE');
-    return { raw: result, receipt };
+    // Read before the `finally` reclaims the grant: the body is the job's own
+    // output, and a job whose tree has been reclaimed has nothing left to read.
+    const product = await readProductBody(broker, outputDirectory, outputInfo.identity, request.action);
+    return { raw: result, receipt, product };
   } finally {
     try { if (grantId) await grants.revoke(grantId, binding); await grants.close(); }
     // Cleanup failure is not swallowed: a job whose tree was not reclaimed has

@@ -509,14 +509,17 @@ def case_vault_seal(request, cwd, secret):
     fingerprint - are all non-secret, and they are produced here rather than by
     the caller because the caller must never hold the key.
 
-    The seal product does not go in the job's output directory, and that is the
-    one thing that separates this action's layout from `scan`/`resolve`.  The
-    design puts it at `03_实体与映射/mapping.json` - a fixed path inside the case
-    root (§4.9.4) - because it is the case's mapping, not a per-job product: the
-    next seal has to find and replace the previous one, and a reader looking for
-    "this case's mapping" must not have to guess which job wrote it.  `cwd` is
-    still the output directory the host started the worker in; the seal writes
-    back into the case root by its granted handle.
+    The seal product does not go in the job's output directory *as a product*, and
+    that is the one thing that separates this action's layout from `scan`/`resolve`.
+    The design puts the case's mapping at `03_实体与映射/mapping.json` - a fixed
+    path inside the case root (§4.9.4) - because it is the case's mapping, not a
+    per-job product: the next seal has to find and replace the previous one, and a
+    reader looking for "this case's mapping" must not have to guess which job wrote
+    it.  But that path holds the *container*, and the container is Main's, so this
+    worker does not write there: it hands the bare envelope back and Main wraps it.
+    What lands in the job's own output directory is that envelope as a transport
+    file, which is the only write surface this job's grant covers - see
+    `_commit_case`.
     """
     container_module = importlib.import_module("desensitizer_core.sensitive.container")
     vault_module = importlib.import_module("desensitizer_core.sensitive.vault")
@@ -557,11 +560,6 @@ def case_vault_seal(request, cwd, secret):
         try:
             envelope = vault.seal(records)
             receipt = vault_module.envelope_receipt(envelope)
-            # The fingerprint lets Main write "this case is sealed under this key"
-            # into its ledger without ever holding the key: it is a hash of the
-            # derived key, which is one-way, and it is not in the envelope.
-            key_fingerprint = hashlib.sha256(
-                vault_module.derive_case_key(master, case_id, salt)).hexdigest()
         finally:
             vault.close()
     except vault_module.VaultError as error:
@@ -570,8 +568,19 @@ def case_vault_seal(request, cwd, secret):
         # The master is the only secret this function makes, and nothing outside
         # the two calls above needs it.
         master = None
+    # `receipt` is returned exactly as `envelope_receipt` produced it, and nothing
+    # is added to it: the wire answer is that function's 16 fields and no others.
+    # `sensitiveVaultReceiptSchema` is a `strictObject`, so a seventeenth key is
+    # not a harmless superset - it is a parse failure that Main can only report as
+    # an unnamed error.  A `keyFingerprint` was derived and attached here for a
+    # while; nothing in the repository ever read it (not Main, not the ledger, not
+    # the schema), and the design authorises precisely the 16 readings
+    # (`resultPayload` ＝ `envelope_receipt` 的非秘密读数, §4.9.4).  It is
+    # therefore not derived and not attached.  Recording "this case is sealed
+    # under this key" is a legitimate want, but it needs a designed home rather
+    # than a seventeenth field on a closed shape.
     return {"engine": "sensitive", "state": "complete", "productionReady": False,
-            "receipt": {**receipt, "keyFingerprint": key_fingerprint},
+            "receipt": receipt,
             # The envelope travels as the product body, and Main wraps it in the
             # commit container on its own side.  That split is not an accident of
             # who runs first: the container carries `operationId`, `requestDigest`
@@ -579,8 +588,10 @@ def case_vault_seal(request, cwd, secret):
             # Main that writes the ledger row and knows the predecessor - so a
             # container assembled here would be this process guessing at values
             # only its caller holds.  What the worker knows and Main cannot is the
-            # ciphertext, which is what it sends.
-            "_container": envelope, "_target": "case:mapping"}
+            # ciphertext, and it reaches Main as this job's own output file rather
+            # than as a wire field: the answer sent back stays the 16 non-secret
+            # readings, which is what §4.7.4.4's (i) requires of it.
+            "_container": envelope}
 
 
 def _dispatch_case(request, cwd, control):
@@ -1027,71 +1038,58 @@ def run_case(request, cwd, control, emit):
             raise EngineError(value)
         control.terminal = True
         # The worker decides the answer's *contents*; Main decides where the
-        # answer goes.  `_container` is the one part of the result that is not
-        # the answer - it is the wrapper the caller asked for - so it is lifted
-        # out here and the result sent over the wire is the engine's own shape.
+        # answer goes.  `_container` is the product body, not part of the answer,
+        # so it is lifted out here: what goes over the wire is the engine's own
+        # shape, and the body is left on the job's own write surface for Main to
+        # pick up and wrap.
         result = dict(value)
         container = result.pop("_container", None)
-        target = result.pop("_target", None)
         if container is not None:
-            _commit_case(container, Path(cwd), request, control, target)
+            _commit_case(container, Path(cwd), request, control)
         emit("result", result=result)
         return 0
 
 
-# The path inside the case root each action's container is committed to.
-# `scan` and `resolve` land in the job's own output directory (they carry its
-# `outputDirectoryIdentity`); `vault.seal` lands on the case's fixed mapping
-# path, which is why it is named here and not derived from the job.
+# The name the seal's envelope travels under, inside the job's own output
+# directory.  Main reads it from there and wraps it in the commit container that
+# becomes `03_实体与映射/mapping.json`; the envelope itself never lands on the
+# case's mapping path, because that path holds the container and nothing else
+# (§4.7.4.4 的 (i)：`mapping.json`「要么不写，要么就是容器」).
 #
-# Each entry is the *directory* and the *file name* as separate parts, so that
-# the last part is never mistaken for a directory: the seal's design fixes the
-# file at `03_实体与映射/mapping.json`, one file, not a `mapping.json` folder.
-_CASE_TARGETS = {"case:mapping": ("03_实体与映射", "mapping.json")}
+# The name is deliberately not `mapping.json`: this file is a transport body, not
+# the case's mapping, and the two must not be mistakable for one another at a
+# glance - conflating them is the shape of the defect this arrangement fixes.
+ENVELOPE_PRODUCT_NAME = "mapping.envelope.json"
 
 
-def _commit_case(product, cwd, request, control, target=None):
-    """Write the action's product out, once.
+def _commit_case(product, cwd, request, control):
+    """Write the action's product onto the job's own write surface, once.
 
-    `target` names a path inside the case root, and it is reached through
-    the *input* identity: that is the grant the case root holds, and a write
-    which opened the case root with the output identity would be writing through
-    a handle that was only ever supposed to describe the output directory.  The
-    output directory stays the default.
+    The destination is not a parameter, and that is the point.  It is `cwd` - the
+    directory the host started this worker in, which the grant issued as
+    `02_解析中间产物/<jobId>` - so the only thing this function can reach is the
+    one place the job was granted.  An earlier revision took a target and, for the
+    seal, aimed it at the case root: reaching there needed a second grant (the
+    root itself), and the write it performed put the *bare* envelope on
+    `03_实体与映射/mapping.json`, the path the design reserves for the container.
+    Removing the parameter removes the reachable surface rather than merely
+    correcting the path used on it.
 
-    What is written is the action's own body, not a container: the container is
+    What is written is the envelope verbatim, not a container: the container is
     Main's, assembled around this body with the operation identity and the
     ledger's predecessor digest that only Main holds.
+
+    The bytes are `canonical(envelope)` - no trailing newline, because that is the
+    exact byte string `envelope_receipt` hashed into `envelopeSha256`, so Main can
+    check the body it read against the reading it was told, without either side
+    having to canonicalise again.
     """
-    from desensitizer_core.sensitive import container as container_module
-    if target is None:
-        directory = _open_verified(cwd, request["params"]["outputDirectoryIdentity"], True)
-        os.close(directory)
-        destination = cwd
-        published = destination / "mapping.json"
-        body = container_module.container_bytes(product)
-    else:
-        folder, name = _CASE_TARGETS[target]
-        root = _path(request["params"]["inputPath"])
-        directory = _open_verified(root, request["params"]["inputIdentity"], True)
-        os.close(directory)
-        # The directory the file goes in, and the file name itself, stay two
-        # separate values all the way to the rename below.  Folding them into
-        # one path first is what once produced `mapping.json/mapping.json`.
-        destination = root / folder
-        # Created here rather than demanded: `02_解析中间产物` and `03_实体与映射`
-        # are part of the case layout the store makes, but a case assembled by a
-        # hand-run seal may not have them, and "the directory was missing" is a
-        # worse refusal than the one the caller can act on.
-        destination.mkdir(parents=True, exist_ok=True)
-        # The seal's product is the bare 12-field envelope, written as one
-        # canonical line.  Main replaces that file with the container form when
-        # it commits, so this write is the engine's half of §4.7.4.4's (i): the
-        # path never moves, the content is swapped by the layer that owns the
-        # wrapper.
-        published = destination / name
-        body = json.dumps(product, ensure_ascii=False, sort_keys=True,
-                          separators=(",", ":")).encode("utf-8")
+    directory = _open_verified(cwd, request["params"]["outputDirectoryIdentity"], True)
+    os.close(directory)
+    destination = _path(str(cwd))
+    published = destination / ENVELOPE_PRODUCT_NAME
+    body = json.dumps(product, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":")).encode("utf-8")
     temporary = destination / ("." + request["requestId"] + ".tmp")
     created = False
     try:

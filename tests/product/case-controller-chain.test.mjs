@@ -18,18 +18,22 @@
 // each file's size and digest before letting the engine see it.
 //
 // Read the container back to check the product: the file at the action's
-// committed path must be the 10-field container, its payload must parse as the
-// receipt, and neither the passphrase nor any raw frame may appear in it.
+// committed path must be the 10-field container, its payload must be the
+// action's own shape - the receipt for `scan.run` and `resolve.run`, the
+// 12-field envelope for the seal - and neither the passphrase nor any raw frame
+// may appear in it.
 //
 // `policy.set` is a pure Main-side write, so it runs to completion here and its
 // container is checked in full.  `scan.run` and the two actions after it do not
 // yet: the engine's module grant covers the case's material files and its
-// output directory, but the worker opens the *case root* (`_case_inputs` and
-// `_commit_case` both do, through the input identity), and nothing grants the
-// root itself - so the worker cannot open it and the job comes back
-// `INTERNAL_ERROR`.  That is a product gap in `engine-session.ts`'s grant, not a
-// missing check here, and the case below states it as the measured outcome
-// instead of being skipped: a skipped test reads as "nothing is wrong".
+// output directory, but `_case_inputs` opens the *case root* through the input
+// identity, and nothing grants the root itself - so the worker cannot open it
+// and the job comes back `INTERNAL_ERROR`.  That is a product gap in
+// `engine-session.ts`'s grant, not a missing check here, and the case below
+// states it as the measured outcome instead of being skipped: a skipped test
+// reads as "nothing is wrong".  Writing is no longer a reason to open the root:
+// the worker publishes onto the job's own output surface, and the container at
+// `03_实体与映射/mapping.json` is Main's.
 //
 // The grant is deliberately *not* widened from this file.  `PathGrantService` is
 // shared and already accepted (`path-grants.test.mjs` is green); adding a

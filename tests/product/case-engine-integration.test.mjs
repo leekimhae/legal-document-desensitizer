@@ -26,9 +26,16 @@
 // executable is a skip, not a pass.
 //
 // The run happens inside an AppContainer, so the case root has to be granted to
-// the container's own SID before the job starts - the same grant the app's
-// `PathGrantService` applies.  That is done here with `icacls`, because this test
-// drives the host directly rather than through Main.
+// the container's own SID before the job starts.  That grant is applied here with
+// `icacls` because this test drives the host directly rather than through Main -
+// and it is deliberately *wider* than anything the product applies: the app's
+// `PathGrantService` grants a `read` template (`Read | Synchronize`, inheriting)
+// for inputs and an `output` template (that plus `Write | Delete`) for one job
+// directory, never `(OI)(CI)(M)` over a whole tree.  So this file is a transport
+// and protocol test resting on a controlled fixture, and it does **not** check the
+// production authorisation chain: with the fixture already providing the access,
+// it cannot tell whether the product owes its own.  That question is
+// `case-controller-chain.test.mjs`'s, and it is asked there with no grant at all.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -38,6 +45,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
+import { ENVELOPE_PRODUCT_NAME } from '../../desktop/electron/case/engine-session.ts';
 
 const root = resolve('.');
 const exe = resolve('out/native/SidecarHost.exe');
@@ -185,8 +193,11 @@ async function conversation({ caseRoot, output, method, input, secret, closeAfte
   return { events, stderr, code, leftover: pending.length };
 }
 
-/** `icacls <path> /grant *<sid>:(OI)(CI)(M)` - the same call the app's path
- *  service makes, so the ACL under test is the ACL production applies. */
+/** `icacls <path> /grant *<sid>:(OI)(CI)(M)`.  A controlled fixture for a test
+ *  that drives the host itself - not the grant production applies, and not
+ *  evidence about it: the product's own templates are narrower (`read` adds no
+ *  `Write`/`Delete`; `output` adds them for one job directory only), and the
+ *  chain that exercises them is `case-controller-chain.test.mjs`. */
 function icacls(path, args) {
   return new Promise((accept, reject) => {
     const child = spawn('icacls.exe', [path, ...args], { windowsHide: true, stdio: 'ignore' });
@@ -197,12 +208,11 @@ function icacls(path, args) {
 const grant = (path, sid) => icacls(path, ['/grant', `*${sid}:(OI)(CI)(M)`]);
 const revoke = (path, sid) => icacls(path, ['/remove:g', `*${sid}`]);
 
-/** A throwaway case root with one module output directory beside it.
+/** A throwaway case root with one module output directory inside it.
  *
- *  The output directory is outside the case root, as the module grant defines
- *  it: `<caseRoot>/02_解析中间产物/<jobId>` is created by the grant service, and
- *  a test that placed it elsewhere would be measuring a layout the app never
- *  produces. */
+ *  The output directory sits at `<caseRoot>/02_解析中间产物/<jobId>`, which is
+ *  where the grant service creates it; a test that placed it elsewhere would be
+ *  measuring a layout the app never produces. */
 function caseRoot() {
   const base = mkdtempSync(join(tmpdir(), 'case-engine-'));
   const root = join(base, 'case');
@@ -256,7 +266,15 @@ test('a seal reads the delivered secret, and no passphrase reaches any output', 
   assert.equal(JSON.stringify(run.events).includes(PASSPHRASE), false,
     'the passphrase appeared in the host output');
   assert.equal(run.stderr.includes(PASSPHRASE), false, 'the passphrase appeared in stderr');
-  const written = join(output, 'mapping.json');
+  // The envelope belongs on the job's own write surface, and the case's mapping
+  // path belongs to Main.  This fixture has no passphrase record, so the seal is
+  // refused and neither is produced - the paths are named rather than left
+  // implicit so that a run which wrote the wrong one could not pass by absence.
+  assert.equal(existsSync(join(casePath, '03_实体与映射', 'mapping.json')), false,
+    'the engine wrote the case mapping path, which holds the container, not the envelope');
+  const written = join(output, ENVELOPE_PRODUCT_NAME);
+  if (answer?.result?.state === 'complete')
+    assert.ok(existsSync(written), 'a completed seal left no envelope for Main to wrap');
   if (existsSync(written)) {
     assert.equal(readFileSync(written).includes(Buffer.from(PASSPHRASE, 'utf8')), false,
       'the passphrase reached the seal product');
@@ -276,7 +294,7 @@ test('the same seal without a secret frame is refused by the key, not by the tim
   // of "no passphrase was supplied" - and `INTERNAL_ERROR` would mean the
   // refusal was swallowed on the way out.
   assert.equal(refused.error.code, 'SENSITIVE_VAULT_KEY_UNAVAILABLE');
-  assert.equal(existsSync(join(output, 'mapping.json')), false, 'a refused seal still wrote a product');
+  assert.equal(existsSync(join(output, ENVELOPE_PRODUCT_NAME)), false, 'a refused seal still wrote a product');
 });
 
 test('the host refuses a case request before the job is prepared', { skip }, async () => {

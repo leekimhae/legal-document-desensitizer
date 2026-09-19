@@ -21,6 +21,14 @@ sys.path.insert(0, str(REPO / "python-core"))
 WORKER = REPO / "python-core/desensitizer_core/sidecar_worker.py"
 SENTINEL = "SYNTHETIC_PRIVATE_SENTINEL_不要公开"
 
+# The name the seal's envelope travels under is the worker's to define, and this
+# file imports it rather than spelling it a second time: a rename that left the
+# test asserting a path nothing writes would be a red test about a name, not
+# about the product.
+from desensitizer_core.sidecar_worker import ENVELOPE_PRODUCT_NAME  # noqa: E402
+
+MAPPING_PATH = ("03_实体与映射", "mapping.json")
+
 
 def native_identity(path):
     if os.name != "nt":
@@ -574,8 +582,13 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(events[-1]["type"], "result")
         self.assertEqual(events[-1]["result"]["state"], "complete")
-        self.assertTrue((root / "03_实体与映射" / "mapping.json").is_file())
-        self.assertFalse((output / "mapping.json").exists())
+        # The envelope lands on the job's own write surface, and the case's
+        # mapping path is left alone.  Both halves are the claim: the first says
+        # the body was produced, the second says the engine did not write the
+        # case's artefact - that path holds the container, which Main assembles,
+        # and a bare envelope there is a product shaped by the wrong layer.
+        self.assertTrue((output / ENVELOPE_PRODUCT_NAME).is_file())
+        self.assertFalse((root / "03_实体与映射" / "mapping.json").exists())
 
     def test_a_secret_sent_after_the_request_is_read_in_that_order(self):
         root, output, salt = self.seal_case()
@@ -648,6 +661,7 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(events, [])
         self.assertEqual(stderr, b"")
         self.assertFalse((root / "03_实体与映射" / "mapping.json").exists())
+        self.assertFalse((output / ENVELOPE_PRODUCT_NAME).exists())
 
     def test_no_passphrase_bytes_reach_any_frame_or_output(self):
         root, output, salt = self.seal_case()
@@ -656,8 +670,43 @@ class WorkerTests(unittest.TestCase):
         wire = json.dumps(events, ensure_ascii=False).encode("utf-8")
         self.assertNotIn(self.PASSPHRASE, wire)
         self.assertNotIn(self.PASSPHRASE, stderr)
-        written = (root / "03_实体与映射" / "mapping.json").read_bytes()
+        written = (output / ENVELOPE_PRODUCT_NAME).read_bytes()
         self.assertNotIn(self.PASSPHRASE, written)
+
+    def test_the_envelope_lands_on_the_job_surface_and_never_on_the_mapping_path(self):
+        """The engine's half of §4.7.4.4 的 (i), stated as four readings.
+
+        The body has to exist, has to be the 12-field envelope `vault.py` pins
+        (not a container, which is Main's shape), has to be the byte string the
+        receipt's `envelopeSha256` describes, and the case's mapping path has to
+        be untouched - because that path holds the container, and the engine has
+        neither the `operationId` nor the ledger's predecessor digest to build
+        one.  A test that asserted only "the file exists" would pass for all four
+        of the wrong shapes above.
+        """
+        root, output, salt = self.seal_case()
+        request = self.seal_request(root, output, salt)
+        code, events, stderr = self.run_seal(request, [self.secret_frame(), frame(request)])
+        self.assertEqual(code, 0)
+        self.assertEqual(stderr, b"")
+        result = events[-1]["result"]
+        self.assertEqual(result["state"], "complete")
+
+        written = (output / ENVELOPE_PRODUCT_NAME).read_bytes()
+        envelope = json.loads(written.decode("utf-8"))
+        # 12 fields and no thirteenth: `_checked_envelope` compares the set
+        # exactly, so an extra key is a refusal rather than a superset.
+        self.assertEqual(len(envelope), 12)
+        # Byte-for-byte the string the receipt describes, which is what makes the
+        # reading of the file checkable without either side canonicalising again.
+        self.assertEqual(hashlib.sha256(written).hexdigest(),
+                         result["receipt"]["envelopeSha256"])
+        # And the answer is `envelope_receipt`'s own 16 fields: a seventeenth key
+        # is not a harmless extra - `sensitiveVaultReceiptSchema` is a
+        # `strictObject`, so it is a parse failure on the far side.
+        self.assertEqual(len(result["receipt"]), 16)
+        self.assertNotIn("keyFingerprint", result["receipt"])
+        self.assertFalse((root / "03_实体与映射" / "mapping.json").exists())
 
     def test_the_worker_acks_nothing_before_the_request_arrives(self):
         """A secret on its own is not a job; silence is the correct answer.

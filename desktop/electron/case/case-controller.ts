@@ -2,11 +2,12 @@ import { createHash, randomBytes } from 'node:crypto';
 import { correlationId } from '../../shared/ipc-contract.ts';
 import {
   CASE_TASK_RETENTION, CASE_WRITE_ACTIONS, caseFailure, casePolicyWriteSchema, caseRequestSchema,
-  caseResponseSchema, type CaseErrorCode, type CaseRequest, type CaseResponse, type CaseTaskRecord,
+  caseResponseSchema, caseScanRunResultSchema, type CaseErrorCode, type CaseRequest, type CaseResponse,
+  type CaseTaskRecord,
 } from '../../shared/case-contract.ts';
 import {
-  decideSensitivePolicy, sensitiveCategoryCatalog, sensitivePolicySchema, sensitiveResolutionReceiptSchema,
-  sensitiveScanReceiptSchema, sensitiveVaultReceiptSchema,
+  caseScanReceiptSchema, decideSensitivePolicy, sensitiveCategoryCatalog, sensitivePolicySchema,
+  sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema,
   type SensitiveCategoryCatalog,
 } from '../../shared/sensitive-contract.ts';
 import { canonicalDecision } from '../review/decision-journal.ts';
@@ -199,7 +200,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       // The container is a wrapper, not a licence: its `payload` still has to be a
       // receipt, and a container whose payload does not parse is refused rather
       // than handed on as "the receipt, whatever it says".
-      const receipt = sensitiveScanReceiptSchema.parse(stored.container.payload);
+      const receipt = caseScanReceiptSchema.parse(stored.container.payload);
       // `stale` answers "was this receipt produced under the policy in force
       // now", which is a comparison against the policy product, not against a
       // remembered value.
@@ -236,17 +237,29 @@ export function createCaseController(deps: CaseControllerDeps) {
           action: 'scan.run', caseRoot, caseId: input.workspaceId, input: payload,
           sourceSha256, secret: null,
         });
-        const receipt = sensitiveScanReceiptSchema.parse(engine.receipt);
+        // The engine's `sensitive.scan` answers for the whole case - one entry
+        // per document - so the receipt that comes back here is case-level.
+        // `sensitiveScanReceiptSchema` describes one scanned text and is the
+        // shape the offline harnesses use; parsing this one with it was the
+        // §5.3.2 defect, and it is not a looser check that replaced it: the
+        // case-level schema carries the same per-text checks for every entry.
+        const receipt = caseScanReceiptSchema.parse(engine.receipt);
+        // §666: `resultPayload` is the first response's closed set *verbatim* and
+        // `stableDigest` is its canonical digest, so the two are computed from one
+        // object.  The digest used to be taken over `receipt` while the reply was
+        // `{...receipt, policyDigest}`, which made the ledger's own recomputation
+        // (`payloadRecomputes`) disagree with the row - the row would have been
+        // read as diverged on the first retry.
+        const resultPayload = { ...receipt, policyDigest: input.policyDigest };
         return {
-          inputDigest, stableDigest: sha256(canonical(receipt)),
-          resultPayload: { ...receipt, policyDigest: input.policyDigest },
+          inputDigest, stableDigest: sha256(canonical(resultPayload)), resultPayload,
           payload: receipt as unknown as Record<string, unknown>,
         };
       },
     }));
     const outcome = await attempt();
     if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
-    return sensitiveScanReceiptSchema.parse(outcome.payload);
+    return caseScanRunResultSchema.parse(outcome.payload);
   }
 
   async function handleResolveRun(input: Extract<CaseRequest, { action: 'resolve.run' }>) {
@@ -267,11 +280,11 @@ export function createCaseController(deps: CaseControllerDeps) {
         // already has, not claiming a scan it never saw.
         const scanned = await readCommitted(broker, caseRoot, 'scan.run');
         if (scanned.kind === 'refused') throw new CaseRefusal(scanned.code);
-        // `sensitiveScanReceiptSchema` carries no `scanReceiptDigest` of its own,
+        // `caseScanReceiptSchema` carries no `scanReceiptDigest` of its own,
         // so the staleness comparison is made here, on the request side, against
         // the digest of the receipt the scan actually produced.
         const onDisk = scanned.kind === 'none' ? null
-          : sha256(canonical(sensitiveScanReceiptSchema.parse(scanned.container.payload)));
+          : sha256(canonical(caseScanReceiptSchema.parse(scanned.container.payload)));
         if (onDisk !== input.scanReceiptDigest) throw new CaseRefusal('SENSITIVE_SCAN_STALE');
         const policy = await readPolicyInLock(broker, caseRoot, null);
         const payload = { policy, documents, decisions: [] };
@@ -282,9 +295,15 @@ export function createCaseController(deps: CaseControllerDeps) {
           sourceSha256, secret: null,
         });
         const receipt = sensitiveResolutionReceiptSchema.parse(engine.receipt);
+        // §666/§667: `resultPayload` is the first response's closed set verbatim
+        // and `stableDigest` is *its* digest, so the two must be one object.  The
+        // request's `scanReceiptDigest` used to be copied in here, which put the
+        // digest one field away from what it described, made the ledger's own
+        // recomputation disagree with the row, and left the reply a shape the
+        // resolution receipt contract does not have (§4.7.2: that digest is a
+        // request-side precondition and is not a product-side reading).
         return {
-          inputDigest, stableDigest: sha256(canonical(receipt)),
-          resultPayload: { ...receipt, scanReceiptDigest: input.scanReceiptDigest },
+          inputDigest, stableDigest: sha256(canonical(receipt)), resultPayload: receipt,
           payload: receipt as unknown as Record<string, unknown>,
         };
       },
@@ -379,7 +398,18 @@ export function createCaseController(deps: CaseControllerDeps) {
           const envelope = JSON.parse(body.toString('utf8')) as Record<string, unknown>;
           return {
             inputDigest, stableDigest: sha256(canonical(receipt)),
-            resultPayload: { ...receipt, resolutionDigest },
+            // §666/§667: `resultPayload` is the first response's closed set
+            // verbatim and `stableDigest` is *its* digest, so the two have to be
+            // one object.  The request's `resolutionDigest` used to be copied in
+            // here, which put the digest one field away from what it described,
+            // made the ledger's own recomputation disagree with the row the first
+            // time the seal was retried, and left the reply a shape the vault
+            // receipt contract does not have - `case-contract.ts` pins this
+            // action's answer to the 16-field `envelope_receipt` (§4.9.4 / §959),
+            // and the outbound check refused the seventeenth key.  That digest is
+            // a request-side precondition; the container already carries the
+            // request it was assembled against as `requestDigest`.
+            resultPayload: receipt,
             // §4.9.4 / §4.7.4.4 的 (i)：容器的 `payload` 是内层信封逐字（12 字段），
             // `resultPayload` 才是 `envelope_receipt` 的 16 字段读数。两者互换不会
             // 报任何错——两份都是合法的 JSON 对象，形状也都过 schema——所以这一行

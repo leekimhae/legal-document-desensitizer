@@ -255,12 +255,10 @@ export const sensitiveFindingSchema = z.strictObject({
   .superRefine(findingChecks);
 export type SensitiveFinding = z.infer<typeof sensitiveFindingSchema>;
 
-export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: z.literal(SENSITIVE_RULE_SET_VERSION),
-  policyVersion: z.literal(SENSITIVE_POLICY_VERSION), foldingVersion: z.literal(SENSITIVE_FOLDING_VERSION),
-  textLength: z.number().int().min(0).max(1_000_000),
-  enabled: z.array(sensitiveCategoryIdSchema).min(1), disabled: z.array(sensitiveCategoryIdSchema),
-  findings: z.array(sensitiveFindingSchema).max(5000),
-  stats: z.strictObject({ findingCount: z.number().int().min(0).max(5000),
+/** The per-text statistics block.  Extracted rather than restated so that the
+ *  case-level receipt below can require the same block for every document it
+ *  reports: two copies of a counter are two counters that can drift apart. */
+const sensitiveScanStatsSchema = z.strictObject({ findingCount: z.number().int().min(0).max(5000),
     verifiedCount: z.number().int().min(0).max(5000), unverifiedCount: z.number().int().min(0).max(5000),
     supersededCount: z.number().int().min(0).max(100_000),
     supersededByCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(100_000)),
@@ -275,7 +273,21 @@ export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: z.lit
     nestedCandidates: z.array(z.strictObject({ categoryId: sensitiveCategoryIdSchema,
       start: z.number().int().min(0).max(1_000_000), end: z.number().int().min(1).max(1_000_000),
       claimedByCategoryId: sensitiveCategoryIdSchema })).max(5000),
-    byCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(5000)) }) }).superRefine((receipt, ctx) => {
+    byCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(5000)) });
+export type SensitiveScanStats = z.infer<typeof sensitiveScanStatsSchema>;
+
+/** The checks that hold for one scanned text, whatever text it is: the counters
+ *  agree with the list they count, the nesting account closes, and every span
+ *  lies inside the text that was scanned.  Shared by the single-text receipt and
+ *  by each document of the case-level receipt, because both carry the same
+ *  `findings`/`stats`/`textLength` triple and a check applied to one of them
+ *  only would be a check the other can walk past.
+ *
+ *  The enabled/disabled identity is deliberately *not* here: which categories
+ *  were on is a property of the run, not of the text, so only the receipt that
+ *  reports the split can check it. */
+function scanTextChecks(receipt: { findings: SensitiveFinding[]; stats: SensitiveScanStats;
+  textLength: number }, ctx: z.RefinementCtx): void {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
   if (receipt.findings.length !== receipt.stats.findingCount) invalid('Finding count disagrees with the list');
   const verified = receipt.findings.filter((finding) => finding.verified).length;
@@ -301,9 +313,6 @@ export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: z.lit
       break;
     }
   }
-  const all = [...receipt.enabled, ...receipt.disabled];
-  if (new Set(all).size !== all.length) invalid('A category is both enabled and disabled');
-  if (all.length !== sensitiveCategoryIdSchema.options.length) invalid('Every category must be enabled or disabled');
   let cursor = -1;
   for (const finding of receipt.findings) {
     if (finding.start <= cursor) { invalid('Findings overlap or are out of order'); break; }
@@ -317,8 +326,77 @@ export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: z.lit
   const reported = receipt.stats.byCategory as Record<string, number | undefined>;
   const keys = [...new Set([...Object.keys(counted), ...Object.keys(reported)])].sort();
   if (keys.some((key) => counted[key] !== (reported[key] ?? 0))) invalid('Per-category counts disagree with the list');
+}
+
+/** Which categories were on is a property of the *run*, not of the text, so only
+ *  a receipt that reports the split can check it: every category is on exactly
+ *  one side of it.  Shared by the single-text receipt and the case-level one,
+ *  which reports the split once for the whole run. */
+function scanCategorySplitChecks(receipt: { enabled: SensitiveCategoryId[]; disabled: SensitiveCategoryId[] },
+  ctx: z.RefinementCtx): void {
+  const all = [...receipt.enabled, ...receipt.disabled];
+  if (new Set(all).size !== all.length) ctx.addIssue({ code: 'custom', message: 'A category is both enabled and disabled' });
+  if (all.length !== sensitiveCategoryIdSchema.options.length)
+    ctx.addIssue({ code: 'custom', message: 'Every category must be enabled or disabled' });
+}
+
+export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: z.literal(SENSITIVE_RULE_SET_VERSION),
+  policyVersion: z.literal(SENSITIVE_POLICY_VERSION), foldingVersion: z.literal(SENSITIVE_FOLDING_VERSION),
+  textLength: z.number().int().min(0).max(1_000_000),
+  enabled: z.array(sensitiveCategoryIdSchema).min(1), disabled: z.array(sensitiveCategoryIdSchema),
+  findings: z.array(sensitiveFindingSchema).max(5000),
+  stats: sensitiveScanStatsSchema }).superRefine((receipt, ctx) => {
+  scanTextChecks(receipt, ctx);
+  scanCategorySplitChecks(receipt, ctx);
 });
 export type SensitiveScanReceipt = z.infer<typeof sensitiveScanReceiptSchema>;
+
+/** One document as the *case* receipt reports it: the five fields
+ *  `sidecar_worker.case_scan` projects out of the engine's own single-text
+ *  receipt for that document - which document it is, how long its text was, a
+ *  digest of that text, its findings, and their counters.
+ *
+ *  The ruleset/policy/folding versions and the enabled/disabled split are
+ *  deliberately absent, because they are properties of the *run* rather than of
+ *  the text: the container binds them through `requestDigest` and
+ *  `resultPayload.policyDigest` (§4.7.2), so repeating them once per document
+ *  would be a second copy that can disagree with the first. */
+export const caseScanDocumentReceiptSchema = z.strictObject({ documentId: z.string().min(1).max(64),
+  textLength: z.number().int().min(0).max(1_000_000), textSha256: z.string().regex(/^[0-9a-f]{64}$/),
+  findings: z.array(sensitiveFindingSchema).max(5000), stats: sensitiveScanStatsSchema })
+  .superRefine(scanTextChecks);
+export type CaseScanDocumentReceipt = z.infer<typeof caseScanDocumentReceiptSchema>;
+
+/** §5.3.2: `scan.run` scans the case's documents, so its receipt is a
+ *  case-level object and **not** `sensitiveScanReceiptSchema` - that one
+ *  describes a single scanned text and is what
+ *  `contracts/sensitive/sensitive-scan-receipt-v1.json` pins, and the offline
+ *  acceptance harnesses keep reading it as such.
+ *
+ *  The split into two layers is the whole point: what is true of one text
+ *  (`textLength`, its own `findings` and counters) stays inside `documents[]`,
+ *  and what is true of the run (`ruleSetVersion`, `policyVersion`,
+ *  `foldingVersion`, the enabled/disabled split) is said once, beside the list.
+ *  A receipt that carried the run's identity only inside every entry would say it
+ *  N times and could disagree with itself; one that omitted it could not be read
+ *  after the rule set moved.
+ *
+ *  `min(1)` because a scan without a document is not a scan: the engine refuses
+ *  an empty document list (`_case_documents`), so an empty `documents` array is
+ *  a receipt no run can produce and is refused here rather than stored.
+ *
+ *  Exported as fields rather than only as a schema so the action's response -
+ *  the same object plus the binding readings (§4.7.4.2: `resultPayload`) - can be
+ *  built without restating a single one of them. */
+export const caseScanReceiptFields = {
+  ruleSetVersion: z.literal(SENSITIVE_RULE_SET_VERSION),
+  policyVersion: z.literal(SENSITIVE_POLICY_VERSION),
+  foldingVersion: z.literal(SENSITIVE_FOLDING_VERSION),
+  enabled: z.array(sensitiveCategoryIdSchema).min(1), disabled: z.array(sensitiveCategoryIdSchema),
+  documents: z.array(caseScanDocumentReceiptSchema).min(1),
+};
+export const caseScanReceiptSchema = z.strictObject(caseScanReceiptFields).superRefine(scanCategorySplitChecks);
+export type CaseScanReceipt = z.infer<typeof caseScanReceiptSchema>;
 
 export type SensitivePolicyDecision = { ok: true; enabled: SensitiveCategoryId[]; disabled: SensitiveCategoryId[] }
   | { ok: false; code: SensitivePolicyCode };

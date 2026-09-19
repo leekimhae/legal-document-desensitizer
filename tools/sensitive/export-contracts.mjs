@@ -14,8 +14,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { sensitiveCategoryCatalog, sensitivePolicySchema, sensitiveResolutionContract,
-  sensitiveResolutionReceiptSchema, sensitiveRuleVariants,
+import { caseScanReceiptSchema, sensitiveCategoryCatalog, sensitivePolicySchema,
+  sensitiveResolutionContract, sensitiveResolutionReceiptSchema, sensitiveRuleVariants,
   sensitiveScanReceiptSchema, sensitiveVaultContract,
   sensitiveVaultReceiptSchema } from '../../desktop/shared/sensitive-contract.ts';
 
@@ -25,6 +25,12 @@ const documents = {
   'rule-variants-v1': sensitiveRuleVariants,
   'sensitive-policy-v1': z.toJSONSchema(sensitivePolicySchema),
   'sensitive-scan-receipt-v1': z.toJSONSchema(sensitiveScanReceiptSchema),
+  // §5.3.2.  `sensitive-scan-receipt-v1` pins one scanned text; this pins what a
+  // *case* scan reports, which is one entry per document.  The two are separate
+  // documents on purpose: the case-level receipt has no ruleset/policy/folding
+  // version fields (the container binds those through `requestDigest`), so a
+  // reader cannot mistake one for the other, in either direction.
+  'case-scan-receipt-v1': z.toJSONSchema(caseScanReceiptSchema),
   // T05.4.  The receipt is a schema pin like the scan receipt; `entity-resolution-v1`
   // is a *value* pin like the catalogue and the variant table - the printed
   // vocabulary that the Python engine and this package are both measured against.

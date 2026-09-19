@@ -61,6 +61,11 @@ _CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
 _SECRET_LABEL = b"SEN1"
+# The readings a case-level scan receipt carries about the *run* rather than about
+# any one document.  Taken from the engine's own per-text receipt rather than
+# retyped from the policy, so "which rules produced these findings" is evidence
+# the scanner produced and not a second opinion this module holds.
+_CASE_SCAN_PROVENANCE = ("ruleSetVersion", "policyVersion", "foldingVersion", "enabled", "disabled")
 
 
 def convert_document(data, format):
@@ -440,7 +445,8 @@ def _case_documents(payload):
 
 
 def case_scan(request, cwd):
-    """`sensitive.scan`: one receipt for each of the case's documents."""
+    """`sensitive.scan`: one receipt for each of the case's documents, under the
+    provenance of the run that produced them."""
     # `desensitizer_core.sensitive.__init__` re-exports the *function* `scan`,
     # so `from ...sensitive import scan` binds the function and not the module
     # that owns it.  `importlib` names the module unambiguously.
@@ -451,9 +457,17 @@ def case_scan(request, cwd):
     policy = payload.get("policy")
     documents = _case_documents(payload)
     receipts = []
+    provenance = {}
     try:
         for document in documents:
             receipt = scan_module.scan(document["text"], policy)
+            if not receipts:
+                # These five are properties of the *run*, not of the document, so
+                # they travel once beside the list instead of being repeated in
+                # every entry.  They cannot be dropped either: a stored receipt
+                # that does not say which rule set, policy and fold produced its
+                # findings cannot be read back once any of the three moves.
+                provenance = {key: receipt[key] for key in _CASE_SCAN_PROVENANCE}
             receipts.append({
                 "documentId": document["documentId"],
                 "textLength": receipt["textLength"],
@@ -466,7 +480,7 @@ def case_scan(request, cwd):
     except categories_module.CategoryError as error:
         raise EngineError(error.code) from None
     return {"engine": "sensitive", "state": "complete", "productionReady": False,
-            "receipt": {"documents": receipts}}
+            "receipt": {**provenance, "documents": receipts}}
 
 
 def case_resolve(request, cwd):

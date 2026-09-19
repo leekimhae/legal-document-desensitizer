@@ -192,11 +192,6 @@
                   "type": "string",
                   "const": "sensitive-folding-v1"
                 },
-                "textLength": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 1000000
-                },
                 "enabled": {
                   "minItems": 1,
                   "type": "array",
@@ -238,377 +233,411 @@
                     ]
                   }
                 },
-                "findings": {
-                  "maxItems": 5000,
+                "documents": {
+                  "minItems": 1,
                   "type": "array",
                   "items": {
                     "type": "object",
                     "properties": {
-                      "categoryId": {
-                        "type": "string",
-                        "enum": [
-                          "id_card",
-                          "credit_code",
-                          "bank_card",
-                          "plate",
-                          "phone",
-                          "email",
-                          "name",
-                          "organization",
-                          "court",
-                          "case_number",
-                          "address",
-                          "account"
-                        ]
-                      },
-                      "ruleId": {
-                        "type": "string",
-                        "minLength": 3,
-                        "maxLength": 64,
-                        "pattern": "^[a-z_]+:[a-z0-9-]+$"
-                      },
-                      "variant": {
+                      "documentId": {
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 32
+                        "maxLength": 64
                       },
-                      "start": {
+                      "textLength": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 1000000
                       },
-                      "end": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 1000000
-                      },
-                      "length": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 1000000
-                      },
-                      "text": {
+                      "textSha256": {
                         "type": "string",
-                        "minLength": 1,
-                        "maxLength": 1000000
+                        "pattern": "^[0-9a-f]{64}$"
                       },
-                      "contextBefore": {
-                        "type": "string",
-                        "maxLength": 24
+                      "findings": {
+                        "maxItems": 5000,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "categoryId": {
+                              "type": "string",
+                              "enum": [
+                                "id_card",
+                                "credit_code",
+                                "bank_card",
+                                "plate",
+                                "phone",
+                                "email",
+                                "name",
+                                "organization",
+                                "court",
+                                "case_number",
+                                "address",
+                                "account"
+                              ]
+                            },
+                            "ruleId": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 64,
+                              "pattern": "^[a-z_]+:[a-z0-9-]+$"
+                            },
+                            "variant": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 32
+                            },
+                            "start": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "end": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1000000
+                            },
+                            "length": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1000000
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1000000
+                            },
+                            "contextBefore": {
+                              "type": "string",
+                              "maxLength": 24
+                            },
+                            "contextAfter": {
+                              "type": "string",
+                              "maxLength": 24
+                            },
+                            "suggestedToken": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 40,
+                              "pattern": "^【[^【】\\n]{1,20}\\d{1,6}】$"
+                            },
+                            "confidencePermille": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 1000
+                            },
+                            "evidence": {
+                              "type": "object",
+                              "properties": {
+                                "checksum": {
+                                  "type": "string",
+                                  "enum": [
+                                    "valid",
+                                    "failed",
+                                    "not-applicable"
+                                  ]
+                                },
+                                "date": {
+                                  "type": "string",
+                                  "enum": [
+                                    "valid",
+                                    "failed",
+                                    "not-applicable"
+                                  ]
+                                },
+                                "plan": {
+                                  "type": "string",
+                                  "enum": [
+                                    "valid",
+                                    "failed",
+                                    "not-applicable"
+                                  ]
+                                },
+                                "lexicon": {
+                                  "type": "string",
+                                  "enum": [
+                                    "valid",
+                                    "failed",
+                                    "not-applicable"
+                                  ]
+                                },
+                                "structure": {
+                                  "type": "string",
+                                  "enum": [
+                                    "valid",
+                                    "failed",
+                                    "not-applicable"
+                                  ]
+                                },
+                                "context": {
+                                  "type": "string",
+                                  "enum": [
+                                    "confirmed",
+                                    "none",
+                                    "vetoed"
+                                  ]
+                                },
+                                "fold": {
+                                  "type": "string",
+                                  "enum": [
+                                    "none",
+                                    "space",
+                                    "newline",
+                                    "ocr",
+                                    "traditional"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "checksum",
+                                "date",
+                                "plan",
+                                "lexicon",
+                                "structure",
+                                "context",
+                                "fold"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "verified": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "categoryId",
+                            "ruleId",
+                            "variant",
+                            "start",
+                            "end",
+                            "length",
+                            "text",
+                            "contextBefore",
+                            "contextAfter",
+                            "suggestedToken",
+                            "confidencePermille",
+                            "evidence",
+                            "verified"
+                          ],
+                          "additionalProperties": false
+                        }
                       },
-                      "contextAfter": {
-                        "type": "string",
-                        "maxLength": 24
-                      },
-                      "suggestedToken": {
-                        "type": "string",
-                        "minLength": 3,
-                        "maxLength": 40,
-                        "pattern": "^【[^【】\\n]{1,20}\\d{1,6}】$"
-                      },
-                      "confidencePermille": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 1000
-                      },
-                      "evidence": {
+                      "stats": {
                         "type": "object",
                         "properties": {
-                          "checksum": {
-                            "type": "string",
-                            "enum": [
-                              "valid",
-                              "failed",
-                              "not-applicable"
-                            ]
+                          "findingCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 5000
                           },
-                          "date": {
-                            "type": "string",
-                            "enum": [
-                              "valid",
-                              "failed",
-                              "not-applicable"
-                            ]
+                          "verifiedCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 5000
                           },
-                          "plan": {
-                            "type": "string",
-                            "enum": [
-                              "valid",
-                              "failed",
-                              "not-applicable"
-                            ]
+                          "unverifiedCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 5000
                           },
-                          "lexicon": {
-                            "type": "string",
-                            "enum": [
-                              "valid",
-                              "failed",
-                              "not-applicable"
-                            ]
+                          "supersededCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000
                           },
-                          "structure": {
-                            "type": "string",
-                            "enum": [
-                              "valid",
-                              "failed",
-                              "not-applicable"
-                            ]
+                          "supersededByCategory": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string",
+                              "enum": [
+                                "id_card",
+                                "credit_code",
+                                "bank_card",
+                                "plate",
+                                "phone",
+                                "email",
+                                "name",
+                                "organization",
+                                "court",
+                                "case_number",
+                                "address",
+                                "account"
+                              ]
+                            },
+                            "additionalProperties": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100000
+                            }
                           },
-                          "context": {
-                            "type": "string",
-                            "enum": [
-                              "confirmed",
-                              "none",
-                              "vetoed"
-                            ]
+                          "vetoedCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000
                           },
-                          "fold": {
-                            "type": "string",
-                            "enum": [
-                              "none",
-                              "space",
-                              "newline",
-                              "ocr",
-                              "traditional"
-                            ]
+                          "vetoedByCategory": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string",
+                              "enum": [
+                                "id_card",
+                                "credit_code",
+                                "bank_card",
+                                "plate",
+                                "phone",
+                                "email",
+                                "name",
+                                "organization",
+                                "court",
+                                "case_number",
+                                "address",
+                                "account"
+                              ]
+                            },
+                            "additionalProperties": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100000
+                            }
+                          },
+                          "nestedCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 5000
+                          },
+                          "nestedTruncated": {
+                            "type": "boolean"
+                          },
+                          "overlapCount": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000
+                          },
+                          "nestedCandidates": {
+                            "maxItems": 5000,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "categoryId": {
+                                  "type": "string",
+                                  "enum": [
+                                    "id_card",
+                                    "credit_code",
+                                    "bank_card",
+                                    "plate",
+                                    "phone",
+                                    "email",
+                                    "name",
+                                    "organization",
+                                    "court",
+                                    "case_number",
+                                    "address",
+                                    "account"
+                                  ]
+                                },
+                                "start": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 1000000
+                                },
+                                "end": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 1000000
+                                },
+                                "claimedByCategoryId": {
+                                  "type": "string",
+                                  "enum": [
+                                    "id_card",
+                                    "credit_code",
+                                    "bank_card",
+                                    "plate",
+                                    "phone",
+                                    "email",
+                                    "name",
+                                    "organization",
+                                    "court",
+                                    "case_number",
+                                    "address",
+                                    "account"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "categoryId",
+                                "start",
+                                "end",
+                                "claimedByCategoryId"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "byCategory": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string",
+                              "enum": [
+                                "id_card",
+                                "credit_code",
+                                "bank_card",
+                                "plate",
+                                "phone",
+                                "email",
+                                "name",
+                                "organization",
+                                "court",
+                                "case_number",
+                                "address",
+                                "account"
+                              ]
+                            },
+                            "additionalProperties": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 5000
+                            }
                           }
                         },
                         "required": [
-                          "checksum",
-                          "date",
-                          "plan",
-                          "lexicon",
-                          "structure",
-                          "context",
-                          "fold"
+                          "findingCount",
+                          "verifiedCount",
+                          "unverifiedCount",
+                          "supersededCount",
+                          "supersededByCategory",
+                          "vetoedCount",
+                          "vetoedByCategory",
+                          "nestedCount",
+                          "nestedTruncated",
+                          "overlapCount",
+                          "nestedCandidates",
+                          "byCategory"
                         ],
                         "additionalProperties": false
-                      },
-                      "verified": {
-                        "type": "boolean"
                       }
                     },
                     "required": [
-                      "categoryId",
-                      "ruleId",
-                      "variant",
-                      "start",
-                      "end",
-                      "length",
-                      "text",
-                      "contextBefore",
-                      "contextAfter",
-                      "suggestedToken",
-                      "confidencePermille",
-                      "evidence",
-                      "verified"
+                      "documentId",
+                      "textLength",
+                      "textSha256",
+                      "findings",
+                      "stats"
                     ],
                     "additionalProperties": false
                   }
                 },
-                "stats": {
-                  "type": "object",
-                  "properties": {
-                    "findingCount": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 5000
-                    },
-                    "verifiedCount": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 5000
-                    },
-                    "unverifiedCount": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 5000
-                    },
-                    "supersededCount": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 100000
-                    },
-                    "supersededByCategory": {
-                      "type": "object",
-                      "propertyNames": {
-                        "type": "string",
-                        "enum": [
-                          "id_card",
-                          "credit_code",
-                          "bank_card",
-                          "plate",
-                          "phone",
-                          "email",
-                          "name",
-                          "organization",
-                          "court",
-                          "case_number",
-                          "address",
-                          "account"
-                        ]
-                      },
-                      "additionalProperties": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 100000
-                      }
-                    },
-                    "vetoedCount": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 100000
-                    },
-                    "vetoedByCategory": {
-                      "type": "object",
-                      "propertyNames": {
-                        "type": "string",
-                        "enum": [
-                          "id_card",
-                          "credit_code",
-                          "bank_card",
-                          "plate",
-                          "phone",
-                          "email",
-                          "name",
-                          "organization",
-                          "court",
-                          "case_number",
-                          "address",
-                          "account"
-                        ]
-                      },
-                      "additionalProperties": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 100000
-                      }
-                    },
-                    "nestedCount": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 5000
-                    },
-                    "nestedTruncated": {
-                      "type": "boolean"
-                    },
-                    "overlapCount": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 100000
-                    },
-                    "nestedCandidates": {
-                      "maxItems": 5000,
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "categoryId": {
-                            "type": "string",
-                            "enum": [
-                              "id_card",
-                              "credit_code",
-                              "bank_card",
-                              "plate",
-                              "phone",
-                              "email",
-                              "name",
-                              "organization",
-                              "court",
-                              "case_number",
-                              "address",
-                              "account"
-                            ]
-                          },
-                          "start": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 1000000
-                          },
-                          "end": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 1000000
-                          },
-                          "claimedByCategoryId": {
-                            "type": "string",
-                            "enum": [
-                              "id_card",
-                              "credit_code",
-                              "bank_card",
-                              "plate",
-                              "phone",
-                              "email",
-                              "name",
-                              "organization",
-                              "court",
-                              "case_number",
-                              "address",
-                              "account"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "categoryId",
-                          "start",
-                          "end",
-                          "claimedByCategoryId"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "byCategory": {
-                      "type": "object",
-                      "propertyNames": {
-                        "type": "string",
-                        "enum": [
-                          "id_card",
-                          "credit_code",
-                          "bank_card",
-                          "plate",
-                          "phone",
-                          "email",
-                          "name",
-                          "organization",
-                          "court",
-                          "case_number",
-                          "address",
-                          "account"
-                        ]
-                      },
-                      "additionalProperties": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 5000
-                      }
-                    }
-                  },
-                  "required": [
-                    "findingCount",
-                    "verifiedCount",
-                    "unverifiedCount",
-                    "supersededCount",
-                    "supersededByCategory",
-                    "vetoedCount",
-                    "vetoedByCategory",
-                    "nestedCount",
-                    "nestedTruncated",
-                    "overlapCount",
-                    "nestedCandidates",
-                    "byCategory"
-                  ],
-                  "additionalProperties": false
+                "policyDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
                 }
               },
               "required": [
                 "ruleSetVersion",
                 "policyVersion",
                 "foldingVersion",
-                "textLength",
                 "enabled",
                 "disabled",
-                "findings",
-                "stats"
+                "documents",
+                "policyDigest"
               ],
               "additionalProperties": false
             },
@@ -631,11 +660,6 @@
                         "foldingVersion": {
                           "type": "string",
                           "const": "sensitive-folding-v1"
-                        },
-                        "textLength": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 1000000
                         },
                         "enabled": {
                           "minItems": 1,
@@ -678,377 +702,406 @@
                             ]
                           }
                         },
-                        "findings": {
-                          "maxItems": 5000,
+                        "documents": {
+                          "minItems": 1,
                           "type": "array",
                           "items": {
                             "type": "object",
                             "properties": {
-                              "categoryId": {
-                                "type": "string",
-                                "enum": [
-                                  "id_card",
-                                  "credit_code",
-                                  "bank_card",
-                                  "plate",
-                                  "phone",
-                                  "email",
-                                  "name",
-                                  "organization",
-                                  "court",
-                                  "case_number",
-                                  "address",
-                                  "account"
-                                ]
-                              },
-                              "ruleId": {
-                                "type": "string",
-                                "minLength": 3,
-                                "maxLength": 64,
-                                "pattern": "^[a-z_]+:[a-z0-9-]+$"
-                              },
-                              "variant": {
+                              "documentId": {
                                 "type": "string",
                                 "minLength": 1,
-                                "maxLength": 32
+                                "maxLength": 64
                               },
-                              "start": {
+                              "textLength": {
                                 "type": "integer",
                                 "minimum": 0,
                                 "maximum": 1000000
                               },
-                              "end": {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 1000000
-                              },
-                              "length": {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 1000000
-                              },
-                              "text": {
+                              "textSha256": {
                                 "type": "string",
-                                "minLength": 1,
-                                "maxLength": 1000000
+                                "pattern": "^[0-9a-f]{64}$"
                               },
-                              "contextBefore": {
-                                "type": "string",
-                                "maxLength": 24
+                              "findings": {
+                                "maxItems": 5000,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "categoryId": {
+                                      "type": "string",
+                                      "enum": [
+                                        "id_card",
+                                        "credit_code",
+                                        "bank_card",
+                                        "plate",
+                                        "phone",
+                                        "email",
+                                        "name",
+                                        "organization",
+                                        "court",
+                                        "case_number",
+                                        "address",
+                                        "account"
+                                      ]
+                                    },
+                                    "ruleId": {
+                                      "type": "string",
+                                      "minLength": 3,
+                                      "maxLength": 64,
+                                      "pattern": "^[a-z_]+:[a-z0-9-]+$"
+                                    },
+                                    "variant": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 32
+                                    },
+                                    "start": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 1000000
+                                    },
+                                    "end": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 1000000
+                                    },
+                                    "length": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 1000000
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 1000000
+                                    },
+                                    "contextBefore": {
+                                      "type": "string",
+                                      "maxLength": 24
+                                    },
+                                    "contextAfter": {
+                                      "type": "string",
+                                      "maxLength": 24
+                                    },
+                                    "suggestedToken": {
+                                      "type": "string",
+                                      "minLength": 3,
+                                      "maxLength": 40,
+                                      "pattern": "^【[^【】\\n]{1,20}\\d{1,6}】$"
+                                    },
+                                    "confidencePermille": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 1000
+                                    },
+                                    "evidence": {
+                                      "type": "object",
+                                      "properties": {
+                                        "checksum": {
+                                          "type": "string",
+                                          "enum": [
+                                            "valid",
+                                            "failed",
+                                            "not-applicable"
+                                          ]
+                                        },
+                                        "date": {
+                                          "type": "string",
+                                          "enum": [
+                                            "valid",
+                                            "failed",
+                                            "not-applicable"
+                                          ]
+                                        },
+                                        "plan": {
+                                          "type": "string",
+                                          "enum": [
+                                            "valid",
+                                            "failed",
+                                            "not-applicable"
+                                          ]
+                                        },
+                                        "lexicon": {
+                                          "type": "string",
+                                          "enum": [
+                                            "valid",
+                                            "failed",
+                                            "not-applicable"
+                                          ]
+                                        },
+                                        "structure": {
+                                          "type": "string",
+                                          "enum": [
+                                            "valid",
+                                            "failed",
+                                            "not-applicable"
+                                          ]
+                                        },
+                                        "context": {
+                                          "type": "string",
+                                          "enum": [
+                                            "confirmed",
+                                            "none",
+                                            "vetoed"
+                                          ]
+                                        },
+                                        "fold": {
+                                          "type": "string",
+                                          "enum": [
+                                            "none",
+                                            "space",
+                                            "newline",
+                                            "ocr",
+                                            "traditional"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "checksum",
+                                        "date",
+                                        "plan",
+                                        "lexicon",
+                                        "structure",
+                                        "context",
+                                        "fold"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "verified": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "categoryId",
+                                    "ruleId",
+                                    "variant",
+                                    "start",
+                                    "end",
+                                    "length",
+                                    "text",
+                                    "contextBefore",
+                                    "contextAfter",
+                                    "suggestedToken",
+                                    "confidencePermille",
+                                    "evidence",
+                                    "verified"
+                                  ],
+                                  "additionalProperties": false
+                                }
                               },
-                              "contextAfter": {
-                                "type": "string",
-                                "maxLength": 24
-                              },
-                              "suggestedToken": {
-                                "type": "string",
-                                "minLength": 3,
-                                "maxLength": 40,
-                                "pattern": "^【[^【】\\n]{1,20}\\d{1,6}】$"
-                              },
-                              "confidencePermille": {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 1000
-                              },
-                              "evidence": {
+                              "stats": {
                                 "type": "object",
                                 "properties": {
-                                  "checksum": {
-                                    "type": "string",
-                                    "enum": [
-                                      "valid",
-                                      "failed",
-                                      "not-applicable"
-                                    ]
+                                  "findingCount": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 5000
                                   },
-                                  "date": {
-                                    "type": "string",
-                                    "enum": [
-                                      "valid",
-                                      "failed",
-                                      "not-applicable"
-                                    ]
+                                  "verifiedCount": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 5000
                                   },
-                                  "plan": {
-                                    "type": "string",
-                                    "enum": [
-                                      "valid",
-                                      "failed",
-                                      "not-applicable"
-                                    ]
+                                  "unverifiedCount": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 5000
                                   },
-                                  "lexicon": {
-                                    "type": "string",
-                                    "enum": [
-                                      "valid",
-                                      "failed",
-                                      "not-applicable"
-                                    ]
+                                  "supersededCount": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000
                                   },
-                                  "structure": {
-                                    "type": "string",
-                                    "enum": [
-                                      "valid",
-                                      "failed",
-                                      "not-applicable"
-                                    ]
+                                  "supersededByCategory": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string",
+                                      "enum": [
+                                        "id_card",
+                                        "credit_code",
+                                        "bank_card",
+                                        "plate",
+                                        "phone",
+                                        "email",
+                                        "name",
+                                        "organization",
+                                        "court",
+                                        "case_number",
+                                        "address",
+                                        "account"
+                                      ]
+                                    },
+                                    "additionalProperties": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 100000
+                                    }
                                   },
-                                  "context": {
-                                    "type": "string",
-                                    "enum": [
-                                      "confirmed",
-                                      "none",
-                                      "vetoed"
-                                    ]
+                                  "vetoedCount": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000
                                   },
-                                  "fold": {
-                                    "type": "string",
-                                    "enum": [
-                                      "none",
-                                      "space",
-                                      "newline",
-                                      "ocr",
-                                      "traditional"
-                                    ]
+                                  "vetoedByCategory": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string",
+                                      "enum": [
+                                        "id_card",
+                                        "credit_code",
+                                        "bank_card",
+                                        "plate",
+                                        "phone",
+                                        "email",
+                                        "name",
+                                        "organization",
+                                        "court",
+                                        "case_number",
+                                        "address",
+                                        "account"
+                                      ]
+                                    },
+                                    "additionalProperties": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 100000
+                                    }
+                                  },
+                                  "nestedCount": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 5000
+                                  },
+                                  "nestedTruncated": {
+                                    "type": "boolean"
+                                  },
+                                  "overlapCount": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  },
+                                  "nestedCandidates": {
+                                    "maxItems": 5000,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "categoryId": {
+                                          "type": "string",
+                                          "enum": [
+                                            "id_card",
+                                            "credit_code",
+                                            "bank_card",
+                                            "plate",
+                                            "phone",
+                                            "email",
+                                            "name",
+                                            "organization",
+                                            "court",
+                                            "case_number",
+                                            "address",
+                                            "account"
+                                          ]
+                                        },
+                                        "start": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 1000000
+                                        },
+                                        "end": {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 1000000
+                                        },
+                                        "claimedByCategoryId": {
+                                          "type": "string",
+                                          "enum": [
+                                            "id_card",
+                                            "credit_code",
+                                            "bank_card",
+                                            "plate",
+                                            "phone",
+                                            "email",
+                                            "name",
+                                            "organization",
+                                            "court",
+                                            "case_number",
+                                            "address",
+                                            "account"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "categoryId",
+                                        "start",
+                                        "end",
+                                        "claimedByCategoryId"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "byCategory": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string",
+                                      "enum": [
+                                        "id_card",
+                                        "credit_code",
+                                        "bank_card",
+                                        "plate",
+                                        "phone",
+                                        "email",
+                                        "name",
+                                        "organization",
+                                        "court",
+                                        "case_number",
+                                        "address",
+                                        "account"
+                                      ]
+                                    },
+                                    "additionalProperties": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 5000
+                                    }
                                   }
                                 },
                                 "required": [
-                                  "checksum",
-                                  "date",
-                                  "plan",
-                                  "lexicon",
-                                  "structure",
-                                  "context",
-                                  "fold"
+                                  "findingCount",
+                                  "verifiedCount",
+                                  "unverifiedCount",
+                                  "supersededCount",
+                                  "supersededByCategory",
+                                  "vetoedCount",
+                                  "vetoedByCategory",
+                                  "nestedCount",
+                                  "nestedTruncated",
+                                  "overlapCount",
+                                  "nestedCandidates",
+                                  "byCategory"
                                 ],
                                 "additionalProperties": false
-                              },
-                              "verified": {
-                                "type": "boolean"
                               }
                             },
                             "required": [
-                              "categoryId",
-                              "ruleId",
-                              "variant",
-                              "start",
-                              "end",
-                              "length",
-                              "text",
-                              "contextBefore",
-                              "contextAfter",
-                              "suggestedToken",
-                              "confidencePermille",
-                              "evidence",
-                              "verified"
+                              "documentId",
+                              "textLength",
+                              "textSha256",
+                              "findings",
+                              "stats"
                             ],
                             "additionalProperties": false
                           }
-                        },
-                        "stats": {
-                          "type": "object",
-                          "properties": {
-                            "findingCount": {
-                              "type": "integer",
-                              "minimum": 0,
-                              "maximum": 5000
-                            },
-                            "verifiedCount": {
-                              "type": "integer",
-                              "minimum": 0,
-                              "maximum": 5000
-                            },
-                            "unverifiedCount": {
-                              "type": "integer",
-                              "minimum": 0,
-                              "maximum": 5000
-                            },
-                            "supersededCount": {
-                              "type": "integer",
-                              "minimum": 0,
-                              "maximum": 100000
-                            },
-                            "supersededByCategory": {
-                              "type": "object",
-                              "propertyNames": {
-                                "type": "string",
-                                "enum": [
-                                  "id_card",
-                                  "credit_code",
-                                  "bank_card",
-                                  "plate",
-                                  "phone",
-                                  "email",
-                                  "name",
-                                  "organization",
-                                  "court",
-                                  "case_number",
-                                  "address",
-                                  "account"
-                                ]
-                              },
-                              "additionalProperties": {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 100000
-                              }
-                            },
-                            "vetoedCount": {
-                              "type": "integer",
-                              "minimum": 0,
-                              "maximum": 100000
-                            },
-                            "vetoedByCategory": {
-                              "type": "object",
-                              "propertyNames": {
-                                "type": "string",
-                                "enum": [
-                                  "id_card",
-                                  "credit_code",
-                                  "bank_card",
-                                  "plate",
-                                  "phone",
-                                  "email",
-                                  "name",
-                                  "organization",
-                                  "court",
-                                  "case_number",
-                                  "address",
-                                  "account"
-                                ]
-                              },
-                              "additionalProperties": {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 100000
-                              }
-                            },
-                            "nestedCount": {
-                              "type": "integer",
-                              "minimum": 0,
-                              "maximum": 5000
-                            },
-                            "nestedTruncated": {
-                              "type": "boolean"
-                            },
-                            "overlapCount": {
-                              "type": "integer",
-                              "minimum": 0,
-                              "maximum": 100000
-                            },
-                            "nestedCandidates": {
-                              "maxItems": 5000,
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "categoryId": {
-                                    "type": "string",
-                                    "enum": [
-                                      "id_card",
-                                      "credit_code",
-                                      "bank_card",
-                                      "plate",
-                                      "phone",
-                                      "email",
-                                      "name",
-                                      "organization",
-                                      "court",
-                                      "case_number",
-                                      "address",
-                                      "account"
-                                    ]
-                                  },
-                                  "start": {
-                                    "type": "integer",
-                                    "minimum": 0,
-                                    "maximum": 1000000
-                                  },
-                                  "end": {
-                                    "type": "integer",
-                                    "minimum": 1,
-                                    "maximum": 1000000
-                                  },
-                                  "claimedByCategoryId": {
-                                    "type": "string",
-                                    "enum": [
-                                      "id_card",
-                                      "credit_code",
-                                      "bank_card",
-                                      "plate",
-                                      "phone",
-                                      "email",
-                                      "name",
-                                      "organization",
-                                      "court",
-                                      "case_number",
-                                      "address",
-                                      "account"
-                                    ]
-                                  }
-                                },
-                                "required": [
-                                  "categoryId",
-                                  "start",
-                                  "end",
-                                  "claimedByCategoryId"
-                                ],
-                                "additionalProperties": false
-                              }
-                            },
-                            "byCategory": {
-                              "type": "object",
-                              "propertyNames": {
-                                "type": "string",
-                                "enum": [
-                                  "id_card",
-                                  "credit_code",
-                                  "bank_card",
-                                  "plate",
-                                  "phone",
-                                  "email",
-                                  "name",
-                                  "organization",
-                                  "court",
-                                  "case_number",
-                                  "address",
-                                  "account"
-                                ]
-                              },
-                              "additionalProperties": {
-                                "type": "integer",
-                                "minimum": 1,
-                                "maximum": 5000
-                              }
-                            }
-                          },
-                          "required": [
-                            "findingCount",
-                            "verifiedCount",
-                            "unverifiedCount",
-                            "supersededCount",
-                            "supersededByCategory",
-                            "vetoedCount",
-                            "vetoedByCategory",
-                            "nestedCount",
-                            "nestedTruncated",
-                            "overlapCount",
-                            "nestedCandidates",
-                            "byCategory"
-                          ],
-                          "additionalProperties": false
                         }
                       },
                       "required": [
                         "ruleSetVersion",
                         "policyVersion",
                         "foldingVersion",
-                        "textLength",
                         "enabled",
                         "disabled",
-                        "findings",
-                        "stats"
+                        "documents"
                       ],
                       "additionalProperties": false
                     },

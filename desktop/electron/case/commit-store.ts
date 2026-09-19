@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { atomicWrite } from '../workspace/atomic-file.ts';
 import { exists } from '../workspace/recovery-io.ts';
-import { WorkspaceError } from '../workspace/layout.ts';
+import { plainDirectory, WorkspaceError } from '../workspace/layout.ts';
 import { NativePathBroker, PathError } from '../paths/native-broker.ts';
 import type { CaseErrorCode } from '../../shared/case-contract.ts';
 import { bytesDigest, buildContainer, containerBytes, verifyContainer, type CommitContainer } from './commit-container.ts';
@@ -271,6 +271,24 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
     artifactBytes: null, artifactDigest: null, resultPayload: {}, stableDigest: null,
     requestId: request.requestId, startedAt: new Date().toISOString(), settledAt: null,
   })));
+
+  // §4.9.4 puts the two receipts in `<04_审计与恢复>/scan/` and `/resolve/`, one
+  // level below a pinned section - and the layout only creates the six sections,
+  // so nothing ever made this directory (`policy.set`'s container sits directly
+  // in `00_任务配置` and so never met the gap).  Without it the atomic write below
+  // dies in its own temp file: `atomicWrite` writes `.<name>.<uuid>.tmp` in the
+  // target's directory, and an ENOENT there arrives as an anonymous `Error`, which
+  // the controller can only report as `INTERNAL_ERROR` - a missing directory
+  // masquerading as an engine fault.
+  //
+  // Creating it here rather than inside `atomicWrite` keeps "make this path" off
+  // that helper's other five callers, whose directories belong to the layout and
+  // where creating one would paper over a damaged tree.  The path is not invented
+  // here either: it is `dirname` of a member of the pinned `CASE_ARTIFACTS` table.
+  // `plainDirectory(..., true)` validates while it creates - a component that is a
+  // symlink, or that carries a `:` or a trailing dot, is refused rather than
+  // followed - so this cannot quietly materialise a second tree.
+  await plainDirectory(dirname(target), true);
 
   // `create` for the first write and `replace` afterwards, chosen from the same
   // fact the pre-state was read from - a `create` against an existing target is

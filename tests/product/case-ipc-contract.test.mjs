@@ -103,6 +103,62 @@ test('a response that belongs to another action is refused in both directions', 
   assert.equal(contract.matchesCaseResponse(request, contract.caseFailure('7f3a1d2c-3b4e-4a5f-8c7d-9e0f1a2b3c4e', 'FORBIDDEN')), false);
 });
 
+test('scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2)', async () => {
+  const contract = await import('../../desktop/shared/case-contract.ts');
+  const sensitive = await import('../../desktop/shared/sensitive-contract.ts');
+  const id = '0f9a1d2c-3b4e-4a5f-8c7d-9e0f1a2b3c4d';
+  const envelope = { protocolVersion: 1, requestId: id, ok: true };
+  const scanRequest = contract.caseRequestSchema.parse({ protocolVersion: 1, requestId: id, action: 'scan.run',
+    workspaceId: 'case-1', policyDigest: 'a'.repeat(64), timeoutMs: 1_000, clientToken: id });
+  const stats = { findingCount: 0, verifiedCount: 0, unverifiedCount: 0, supersededCount: 0, supersededByCategory: {},
+    vetoedCount: 0, vetoedByCategory: {}, nestedCount: 0, nestedTruncated: false, overlapCount: 0,
+    nestedCandidates: [], byCategory: {} };
+  // The five fields `sidecar_worker.case_scan` projects for one document, in the
+  // wrapper it returns them in.
+  // The case-level receipt: what is true of the run said once (`ruleSetVersion`,
+  // `policyVersion`, `foldingVersion`, the split), what is true of one document
+  // said per document.  `sidecar_worker.case_scan` produces exactly this.
+  const caseLevel = { ruleSetVersion: sensitive.SENSITIVE_RULE_SET_VERSION,
+    policyVersion: sensitive.SENSITIVE_POLICY_VERSION, foldingVersion: sensitive.SENSITIVE_FOLDING_VERSION,
+    enabled: [...sensitive.sensitiveCategoryIdSchema.options], disabled: [],
+    documents: [{ documentId: '3f3a1d2c-3b4e-4a5f-8c7d-9e0f1a2b3c4d', textLength: 0,
+      textSha256: 'b'.repeat(64), findings: [], stats }] };
+  // §666: the reply is the `resultPayload` - the product (the case-level receipt,
+  // which is also what the container stores as `payload`) plus the readings the
+  // run was made under.  The digest is therefore *required* in the reply and
+  // *refused* in the product, so the two cannot be confused for one another.
+  assert.equal(contract.matchesCaseResponse(scanRequest, { ...envelope, result: caseLevel }), false,
+    'the bare product is not the reply: the binding readings are part of it');
+  assert.equal(contract.matchesCaseResponse(scanRequest,
+    { ...envelope, result: { ...caseLevel, policyDigest: 'a'.repeat(64) } }), true);
+  assert.equal(contract.matchesCaseResponse(scanRequest,
+    { ...envelope, result: { ...caseLevel, policyDigest: 'A'.repeat(64) } }), false, 'uppercase hex is not a digest');
+  // The single-text receipt is the shape the offline harnesses use, and the
+  // fixture below is a *valid* one - so its refusal is a disagreement about which
+  // shape `scan.run` answers with, not a malformed object.
+  const singleText = { ruleSetVersion: sensitive.SENSITIVE_RULE_SET_VERSION,
+    policyVersion: sensitive.SENSITIVE_POLICY_VERSION, foldingVersion: sensitive.SENSITIVE_FOLDING_VERSION,
+    textLength: 0, enabled: [...sensitive.sensitiveCategoryIdSchema.options], disabled: [], findings: [], stats };
+  assert.equal(sensitive.sensitiveScanReceiptSchema.safeParse(singleText).success, true);
+  assert.equal(contract.matchesCaseResponse(scanRequest,
+    { ...envelope, result: { ...singleText, policyDigest: 'a'.repeat(64) } }), false,
+    'the single-text receipt must not answer scan.run');
+  // Neither shape may be read as the other, so the difference is a key that is
+  // checked rather than two names for one object.
+  assert.equal(sensitive.sensitiveScanReceiptSchema.safeParse(caseLevel).success, false);
+  assert.equal(sensitive.caseScanReceiptSchema.safeParse(singleText).success, false);
+  assert.equal(sensitive.caseScanReceiptSchema.safeParse({ documents: [] }).success, false,
+    'a scan without a document is not a scan');
+  // `scan.receipt` carries the same shape as the container's `payload`, so "the
+  // receipt on the disk" and "the receipt in the reply" cannot be two different
+  // things.
+  const receiptRequest = contract.caseRequestSchema.parse({ protocolVersion: 1, requestId: id,
+    action: 'scan.receipt', workspaceId: 'case-1' });
+  assert.equal(contract.matchesCaseResponse(receiptRequest, { ...envelope, result: { receipt: caseLevel, stale: false } }), true);
+  assert.equal(contract.matchesCaseResponse(receiptRequest, { ...envelope, result: { receipt: singleText, stale: false } }), false);
+  assert.equal(contract.matchesCaseResponse(receiptRequest, { ...envelope, result: { receipt: null, stale: true } }), true);
+});
+
 test('the case and release contracts are pinned, and the pin set is closed in both directions', async () => {
   const files = (await readdir(join(ROOT, 'contracts/ipc'))).filter((name) => name.endsWith('.json')).sort();
   for (const name of ['case-request-v1.json', 'case-response-v1.json', 'release-request-v1.json', 'release-response-v1.json']) {

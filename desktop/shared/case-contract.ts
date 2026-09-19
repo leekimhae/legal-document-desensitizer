@@ -2,9 +2,10 @@ import { z } from 'zod';
 import { ERROR_MESSAGES, uuidSchema } from './ipc-contract.ts';
 import { workspaceMessages } from './workspace-contract.ts';
 import {
+  caseScanReceiptFields, caseScanReceiptSchema,
   sensitiveCategoryCatalogSchema, sensitivePassphraseMessages, sensitivePolicyCodeSchema, sensitivePolicyMessages, sensitivePolicySchema,
   sensitiveResolutionCodeSchema, sensitiveResolutionMessages, sensitiveResolutionReceiptSchema,
-  sensitiveScanCodeSchema, sensitiveScanReceiptSchema, sensitiveVaultCodeSchema, sensitiveVaultMessages,
+  sensitiveScanCodeSchema, sensitiveVaultCodeSchema, sensitiveVaultMessages,
   sensitiveVaultReceiptSchema,
 } from './sensitive-contract.ts';
 
@@ -175,15 +176,32 @@ export type CaseRequest = z.infer<typeof caseRequestSchema>;
 // ---- 响应 ------------------------------------------------------------------
 // §4.2.3: no response payload is rewritten.  The `result` member of each wired
 // action is the existing shape, imported rather than restated, and the envelope
-// is the existing one (`{protocolVersion, requestId, ok, result}`).
+// is the existing one (`{protocolVersion, requestId, ok, result}`).  `scan.run`
+// is the one name whose schema is spelled here rather than imported, and the
+// shape's own difference is the reason: what `scan.run` answers with is a
+// `resultPayload` - a product plus its binding readings - while the imported
+// `sensitiveScanReceiptSchema` describes exactly one scanned text.  The
+// case-level part of it is still imported; only the binding is added.
 export const casePolicyViewSchema = z.strictObject({ policy: sensitivePolicySchema,
   revision: z.number().int().min(1).max(99_999_999), policyDigest: digestSchema });
 export const casePolicyWriteSchema = z.strictObject({ revision: z.number().int().min(1).max(99_999_999),
   policyDigest: digestSchema });
-export const caseScanReceiptViewSchema = z.strictObject({ receipt: sensitiveScanReceiptSchema.nullable(),
+// §4.7.4.2 / §666: `resultPayload` is "the first response's stable-field closed
+// set, **verbatim**", and R1 answers a retry out of the committed row's
+// `resultPayload` alone - which is only possible if the first response *is* that
+// object.  So a `replace` action's wire result is its product **plus** the
+// binding readings the run was made under:
+//   policy.set   -> {revision, policyDigest}                  (its whole payload)
+//   vault.seal   -> the 16-field `envelope_receipt`           (§4.7.4.4 / §959)
+//   scan.run     -> the case-level receipt + `policyDigest`
+// The last line is why this schema exists: the container's `payload` stays the
+// receipt alone (§4.7.4.4 - that is the product `scan.receipt` hands back), and
+// the digest of the policy the scan was made under travels beside it.
+export const caseScanRunResultSchema = z.strictObject({ ...caseScanReceiptFields, policyDigest: digestSchema });
+export const caseScanReceiptViewSchema = z.strictObject({ receipt: caseScanReceiptSchema.nullable(),
   stale: z.boolean() });
 export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePolicyViewSchema,
-  casePolicyWriteSchema, sensitiveScanReceiptSchema, caseScanReceiptViewSchema,
+  casePolicyWriteSchema, caseScanRunResultSchema, caseScanReceiptViewSchema,
   sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema, caseTaskRecordSchema]);
 export const caseResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
@@ -203,7 +221,7 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'policy.catalog': return sensitiveCategoryCatalogSchema.safeParse(result).success;
     case 'policy.get': return casePolicyViewSchema.safeParse(result).success;
     case 'policy.set': return casePolicyWriteSchema.safeParse(result).success;
-    case 'scan.run': return sensitiveScanReceiptSchema.safeParse(result).success;
+    case 'scan.run': return caseScanRunResultSchema.safeParse(result).success;
     case 'scan.receipt': return caseScanReceiptViewSchema.safeParse(result).success;
     case 'resolve.run': return sensitiveResolutionReceiptSchema.safeParse(result).success;
     case 'vault.seal': return sensitiveVaultReceiptSchema.safeParse(result).success;

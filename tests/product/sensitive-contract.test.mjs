@@ -24,10 +24,11 @@ test('the checked-in sensitive contracts are regenerated from the contract, not 
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   // Four when this task's generator was created, six after T05.4 added the
   // resolution receipt schema and the resolution contract, eight after T05.5
-  // added the vault contract and the vault receipt schema.  The count is asserted
+  // added the vault contract and the vault receipt schema, nine after WB-02
+  // §5.3.2 added the case-level scan receipt.  The count is asserted
   // rather than merely parsed so a document silently dropped from the generator
   // cannot pass by exporting fewer files.
-  assert.match(result.stdout, /verified: 8/);
+  assert.match(result.stdout, /verified: 9/);
 });
 
 // A verified email find, with the T05.2/T05.3 evidence record and the counts

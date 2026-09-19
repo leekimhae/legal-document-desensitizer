@@ -168,6 +168,7 @@ export const MEMBERSHIP = {
     'tests/product/sensitive-vault-contract.test.mjs',
     'tests/product/secret-prompt-contract.test.mjs',
     'tests/product/shell-acceptance-contract.test.mjs',
+    'tests/product/sidecar-integrity.test.mjs',
     'tests/product/sidecar-native-acceptance-contract.test.mjs',
     'tests/product/sidecar-service-acceptance-contract.test.mjs',
     'tests/product/workspace-acceptance-contract.test.mjs',

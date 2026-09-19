@@ -118,6 +118,7 @@ export const MEMBERSHIP = {
     'tests/product/batch-acceptance-contract.test.mjs',
     'tests/product/batch-contract.test.mjs',
     'tests/product/case-ipc-contract.test.mjs',
+    'tests/product/case-engine-refusal-contract.test.mjs',
     'tests/product/config-contract.test.mjs',
     'tests/product/decision-acceptance-contract.test.mjs',
     'tests/product/decision-contract.test.mjs',

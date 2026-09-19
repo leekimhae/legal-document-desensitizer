@@ -1,9 +1,9 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { correlationId } from '../../shared/ipc-contract.ts';
 import {
-  CASE_TASK_RETENTION, CASE_WRITE_ACTIONS, caseFailure, casePolicyWriteSchema, caseRequestSchema,
-  caseResponseSchema, caseScanRunResultSchema, type CaseErrorCode, type CaseRequest, type CaseResponse,
-  type CaseTaskRecord,
+  CASE_TASK_RETENTION, CASE_WRITE_ACTIONS, caseErrorCodeSchema, caseFailure, casePolicyWriteSchema,
+  caseRequestSchema, caseResponseSchema, caseScanRunResultSchema, type CaseErrorCode, type CaseRequest,
+  type CaseResponse, type CaseTaskRecord,
 } from '../../shared/case-contract.ts';
 import {
   caseScanReceiptSchema, decideSensitivePolicy, sensitiveCategoryCatalog, sensitivePolicySchema,
@@ -15,7 +15,7 @@ import type { NativePathBroker } from '../paths/native-broker.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { commitReplace, readCommitted, withCaseLock } from './commit-store.ts';
-import { caseDocuments, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
+import { caseDocuments, EngineRefusal, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
 import { ensureSaltRecord } from './passphrase-record.ts';
 import type { CaseSessionRegistry } from './session-registry.ts';
 
@@ -535,6 +535,23 @@ export function createCaseController(deps: CaseControllerDeps) {
         const response = caseResponseSchema.safeParse({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
         return response.success ? response.data : caseFailure(input.requestId, 'INVALID_RESPONSE');
       } catch (error) {
+        // An engine refusal is a named answer the engine already gave, not an
+        // internal fault, and the whole point of translating it at the engine
+        // boundary is that it survives to here.  Without this branch every
+        // `SENSITIVE_*` refusal - "this category is not implemented", "the
+        // resolution is incomplete" - reached the lawyer as `INTERNAL_ERROR`.
+        //
+        // The code is re-checked against the channel's own closed set before it
+        // is sent.  It does not need to reject anything today: the three case ops
+        // were measured against that set and all 30 of their codes are admitted
+        // (`tests/product/case-engine-refusal.test.mjs` pins the measurement).  It
+        // is here so that a code the engine grows *later* degrades into
+        // `INTERNAL_ERROR` - which is honest - instead of travelling as a public
+        // code no client schema accepts, which is not.
+        if (error instanceof EngineRefusal && caseErrorCodeSchema.safeParse(error.code).success) {
+          if (task) finishTask(task, refusalTaskState(error.code), error.code as CaseErrorCode);
+          return caseFailure(input.requestId, error.code as CaseErrorCode);
+        }
         if (task) finishTask(task, 'failed', error instanceof CaseRefusal || error instanceof WorkspaceError ? error.code : 'INTERNAL_ERROR');
         if (error instanceof CaseRefusal) return caseFailure(input.requestId, error.code);
         if (error instanceof WorkspaceError) return caseFailure(input.requestId, error.code);
@@ -557,6 +574,21 @@ export function createCaseController(deps: CaseControllerDeps) {
 export class CaseRefusal extends Error {
   readonly code: CaseErrorCode;
   constructor(code: CaseErrorCode) { super(code); this.code = code; }
+}
+
+/** Which terminal state an engine refusal leaves on the task record.
+ *
+ *  §598 fixes the timeout reading: an interrupted action is `failed` with
+ *  `TIMEOUT`, not `cancelled`, because something may have happened and the
+ *  action's on-disk effects are exactly what has to be checked afterwards.  A
+ *  cancellation is the one case where nothing was asked for and the caller knows
+ *  it, so it keeps the `cancelled` state the session-switch path already uses.
+ *
+ *  Named rather than inlined because it is a rule, not a condition: two call
+ *  sites disagreeing about whether a timeout is a failure is the kind of drift
+ *  that reads as a UI bug for a long time before anyone looks here. */
+export function refusalTaskState(code: string): 'failed' | 'cancelled' {
+  return code === 'CANCELLED' ? 'cancelled' : 'failed';
 }
 
 export type CaseController = ReturnType<typeof createCaseController>;

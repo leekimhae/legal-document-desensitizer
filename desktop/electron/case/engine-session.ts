@@ -140,7 +140,7 @@ export interface CaseEngineResult {
  *  is the reason the case channel is allowed to touch files at all: a fresh
  *  AppContainer per job, an explicit path grant for the case root, and a
  *  whole-tree reclaim that has to confirm before the job counts as finished. */
-export async function runCaseJob(deps: CaseEngineDeps, request: {
+async function runCaseJobOnce(deps: CaseEngineDeps, request: {
   action: CaseEngineAction;
   caseRoot: string;
   caseId: string;
@@ -251,6 +251,37 @@ export async function runCaseJob(deps: CaseEngineDeps, request: {
     // not finished, whatever its answer said.
     catch { throw new EngineRefusal('ISOLATION_REQUIRED'); }
     finally { await broker.close(); }
+  }
+}
+
+/** Run one case job inside the sandbox and return the worker's answer.
+ *
+ *  This is the boundary where the engine's own vocabulary is translated into the
+ *  case channel's.  `superviseConversation` reports a worker's named refusal as a
+ *  `SidecarError` carrying the worker's code, and it reports a transport failure
+ *  as a `SidecarError` carrying one of its own; until this wrapper existed,
+ *  nothing told the two apart and the caller's `catch` - which recognises only
+ *  `CaseRefusal` and `WorkspaceError` - answered every one of them with
+ *  `INTERNAL_ERROR`.  A lawyer who selected a category the engine has no rule for
+ *  therefore read "内部错误" instead of "该脱敏类别尚未实现".
+ *
+ *  The translation is a *filter*, not a widening: `classifyEngineError` accepts a
+ *  code only when it is shaped like the engine's naming convention and starts with
+ *  `SENSITIVE_`.  The codes the three case ops can reach were measured against the
+ *  channel's closed set, and all 30 of them are already admitted there - so this
+ *  wrapper introduces no new public code and changes no approved meaning.  An
+ *  unmatched transport failure keeps travelling unchanged and is still reported as
+ *  `INTERNAL_ERROR`, which is what it is.
+ *
+ *  `ISOLATION_REQUIRED` is not weakened by the wrap: the `finally` above raises it
+ *  in place of whatever else was in flight, and `classifyEngineError` returns
+ *  `null` for it (it is an `EngineRefusal`, not a `SidecarError`), so the cleanup
+ *  failure still reaches the caller ahead of the business error it replaced. */
+export async function runCaseJob(deps: CaseEngineDeps, request: Parameters<typeof runCaseJobOnce>[1]): Promise<CaseEngineResult> {
+  try {
+    return await runCaseJobOnce(deps, request);
+  } catch (error) {
+    throw classifyEngineError(error) ?? error;
   }
 }
 

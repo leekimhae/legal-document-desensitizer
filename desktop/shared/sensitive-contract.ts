@@ -858,6 +858,27 @@ export const sensitiveVaultMessages = Object.freeze({
 export type SensitiveVaultCode = keyof typeof sensitiveVaultMessages;
 export const sensitiveVaultCodeSchema = z.enum(Object.keys(sensitiveVaultMessages) as [SensitiveVaultCode, ...SensitiveVaultCode[]]);
 
+// The passphrase record's own refusal vocabulary, mirroring the `codes` array of
+// `contracts/sensitive/passphrase-kdf-v1.json`.  It is a *separate* set from
+// `sensitiveVaultMessages` because it belongs to a separate contract: the vault
+// pin's `codes` is closed too, and its `superRefine` fails if a name is added
+// there, so folding these six into it would make two contracts disagree about one
+// file.  Both sides can raise them - Main, which owns the record (§3.4.2.1 of the
+// design), and the engine, which reads one - so the case channel's code union has
+// to admit them; that is done by putting this table into `caseErrorMessages`
+// (`case-contract.ts`), whose keys *are* the owned set.
+export const sensitivePassphraseMessages = Object.freeze({
+  SENSITIVE_VAULT_PASSPHRASE_INPUT_INVALID: '口令不是可派生的输入（为空、超过上限或不是字节），拒绝派生主秘密。',
+  SENSITIVE_VAULT_PASSPHRASE_PARAMS_INVALID: '口令派生参数不在允许范围内，拒绝派生主秘密。',
+  SENSITIVE_VAULT_PASSPHRASE_RECORD_INVALID: '本案的口令盐记录不合法（字段集、盐或盐摘要对不上），拒绝派生——不会改用默认参数继续。',
+  SENSITIVE_VAULT_PASSPHRASE_RECORD_MISSING: '本案缺少口令盐记录，拒绝封存：已经封印过的案子不会另造一把盐把损坏掩盖成第一次。',
+  SENSITIVE_VAULT_PASSPHRASE_KDF_UNSUPPORTED: '口令盐记录声明的派生算法不受本版本支持，拒绝派生（这是"该升级"，不是"文件坏了"）。',
+  SENSITIVE_VAULT_PASSPHRASE_SALT_REUSED: '口令盐与信封盐相同，域分离被破坏，拒绝派生。',
+});
+export type SensitivePassphraseCode = keyof typeof sensitivePassphraseMessages;
+export const sensitivePassphraseCodeSchema = z.enum(Object.keys(sensitivePassphraseMessages) as
+  [SensitivePassphraseCode, ...SensitivePassphraseCode[]]);
+
 export type SensitiveVaultTarget = { ok: true; section: typeof SENSITIVE_MAPPING_SECTION }
   | { ok: false; code: SensitiveVaultCode };
 

@@ -539,6 +539,25 @@ test('the three write actions reach the engine and commit a container', {
   }
 });
 
+test('a seal refused before the salt step writes no record', {
+  timeout: 120_000,
+}, async () => {
+  const info = await makeCase('无解析案件');
+  const controller = await makeController(info, async () => Buffer.from(PASSPHRASE, 'utf8'));
+  // The seal's first gate is the resolution it is sealing, and there is none.  The
+  // salt file is created *after* that gate and after the passphrase exists, so a
+  // refusal here must leave the case exactly as it found it: no salt for a seal
+  // that never happened, and no prompt for a passphrase nobody is going to use.
+  const response = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'vault.seal', clientToken: randomUUID(), resolutionDigest: 'f'.repeat(64),
+  });
+  assert.equal(response.ok, false);
+  assert.equal(response.error.code, 'SENSITIVE_RESOLUTION_STALE');
+  assert.equal(existsSync(join(info.caseRoot, '03_实体与映射', 'vault-passphrase.json')), false,
+    'a refused seal created the salt record');
+});
+
 test('a write action with no collector is refused by name, and writes nothing', {
   skip: process.platform !== 'win32' || !existsSync(host),
   timeout: 300_000,
@@ -556,6 +575,8 @@ test('a write action with no collector is refused by name, and writes nothing', 
   assert.equal(response.error.code, 'SENSITIVE_VAULT_KEY_UNAVAILABLE');
   assert.equal(existsSync(join(info.caseRoot, '03_实体与映射', 'mapping.json')), false,
     'a refused seal still wrote a product');
+  assert.equal(existsSync(join(info.caseRoot, '03_实体与映射', 'vault-passphrase.json')), false,
+    'a refused seal still wrote the salt record it would have derived from');
 });
 
 test('the channel refuses a malformed request without touching the engine', {

@@ -15,6 +15,7 @@ import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { commitReplace, readCommitted, withCaseLock } from './commit-store.ts';
 import { caseDocuments, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
+import { ensureSaltRecord } from './passphrase-record.ts';
 import type { CaseSessionRegistry } from './session-registry.ts';
 
 const sha256 = (text: string): string => createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex');
@@ -343,6 +344,19 @@ export function createCaseController(deps: CaseControllerDeps) {
           const payload = { records, envelopeSaltHex, decisions: [] };
           const inputDigest = intentDigest('vault.seal', { resolutionDigest, records });
           const sourceSha256 = sha256(canonical({ payload }));
+          // The salt file is Main's, and Main is its only writer (§3.4.2.1).  It is
+          // created *here* - after the passphrase exists and before the engine
+          // starts - for two reasons: cancelling the native prompt then leaves no
+          // file behind, and the engine's very first act is to read this record, so
+          // it has to be on disk by the time the job is handed its frame.  Doing it
+          // inside `body` also means a replay of a committed seal never rewrites it.
+          const sealedBefore = await readCommitted(broker, caseRoot, 'vault.seal');
+          if (sealedBefore.kind === 'refused') throw new CaseRefusal(sealedBefore.code);
+          // A mapping that is *there but unreadable* counts as sealed: the one thing
+          // that must not happen is generating a fresh salt under a case that
+          // already has a seal, because that would report a lost salt as a first run.
+          const salt = await ensureSaltRecord(caseRoot, { sealed: sealedBefore.kind === 'ok' });
+          if (salt.kind === 'refused') throw new CaseRefusal(salt.code);
           const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
             action: 'vault.seal', caseRoot, caseId: input.workspaceId, input: payload,
             sourceSha256, secret,

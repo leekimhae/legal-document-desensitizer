@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { ERROR_MESSAGES, uuidSchema } from './ipc-contract.ts';
 import { workspaceMessages } from './workspace-contract.ts';
 import {
-  sensitiveCategoryCatalogSchema, sensitivePolicyCodeSchema, sensitivePolicyMessages, sensitivePolicySchema,
+  sensitiveCategoryCatalogSchema, sensitivePassphraseMessages, sensitivePolicyCodeSchema, sensitivePolicyMessages, sensitivePolicySchema,
   sensitiveResolutionCodeSchema, sensitiveResolutionMessages, sensitiveResolutionReceiptSchema,
   sensitiveScanCodeSchema, sensitiveScanReceiptSchema, sensitiveVaultCodeSchema, sensitiveVaultMessages,
   sensitiveVaultReceiptSchema,
@@ -92,6 +92,12 @@ export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze
   ...sensitivePolicyMessages,
   ...sensitiveResolutionMessages,
   ...sensitiveVaultMessages,
+  // The passphrase record's six names.  They are here rather than in
+  // `casePassthroughCodeSchema` because in this step Main is the party that owns
+  // the record (§3.4.2.1), so "the record is missing", "the record is unsupported"
+  // and "the record is damaged" are refusals this channel raises itself - and a
+  // refusal with no message would reach the lawyer as a bare identifier.
+  ...sensitivePassphraseMessages,
   ...CASE_NEW_ERROR_MESSAGES,
 });
 /** Codes a case-channel action can raise from the case layer itself. */

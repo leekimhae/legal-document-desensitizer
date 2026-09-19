@@ -36,8 +36,7 @@ function parsePe(bytes) {
 // The MVID is metadata heap entry 1, so it is the first 16 bytes of the #GUID stream. A
 // single-module csc assembly has no other GUIDs; if that ever changes this must be
 // revisited rather than patched blind, so the heap size is asserted instead of assumed.
-function guidHeapOffset(bytes, { offset, dataDirectories }) {
-  const cli = offset(bytes.readUInt32LE(dataDirectories + 14 * 8));
+function guidHeapOffset(bytes, { offset, dataDirectories }) {  const cli = offset(bytes.readUInt32LE(dataDirectories + 14 * 8));
   const metadata = offset(bytes.readUInt32LE(cli + 8));
   const versionLength = bytes.readUInt32LE(metadata + 12);
   let cursor = metadata + 16 + versionLength + 2;
@@ -59,6 +58,36 @@ function guidHeapOffset(bytes, { offset, dataDirectories }) {
   return guid.at;
 }
 
+// The compiler's own helper type carries a fresh GUID on every compile.
+//
+// Whenever csc needs a static data blob it names the generated type
+// `<PrivateImplementationDetails>{8-4-4-4-12}` and draws that GUID from the clock, so
+// two compiles of identical sources still differ - measured here as thirty bytes in six
+// runs spanning that 36-character name, with the COFF timestamp already zero and the
+// MVID already pinned.  Nothing validates the value: it is a compiler-internal type
+// name, not a handle, not a signature and not a hash.  Overwriting it with a name
+// derived from the same seed keeps every offset in the image where it was, which is why
+// the replacement is the same length rather than a removal.
+const PRIVATE_IMPLEMENTATION_MARK = '<PrivateImplementationDetails>{';
+const PRIVATE_IMPLEMENTATION_NAME = /^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/;
+function pinPrivateImplementationGuid(bytes, seed) {
+  const at = bytes.indexOf(PRIVATE_IMPLEMENTATION_MARK, 0, 'latin1');
+  // A compile that needs no static data blob emits no such type, and that is not a
+  // failure: the hosts that have none are reproducible already.
+  if (at < 0) return;
+  const start = at + PRIVATE_IMPLEMENTATION_MARK.length;
+  const end = bytes.indexOf('}', start, 'latin1');
+  const name = end < 0 ? '' : bytes.toString('latin1', start, end);
+  // Asserted rather than patched blind, for the same reason the #GUID heap size is:
+  // a name that is not the shape this code knows about means the compiler changed, and
+  // guessing at it would silently produce an unreproducible binary again.
+  if (!PRIVATE_IMPLEMENTATION_NAME.test(name))
+    throw Error(`native private implementation name is not a GUID: ${JSON.stringify(name.slice(0, 64))}`);
+  const replacement = createHash('sha256').update(seed).digest('hex').slice(0, 32).toUpperCase()
+    .replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, '$1-$2-$3-$4-$5');
+  bytes.write(replacement, start, 'latin1');
+}
+
 export function pinVolatilePeFields(executable, inputs) {
   const bytes = readFileSync(executable);
   const { pe, ...layout } = parsePe(bytes);
@@ -70,7 +99,9 @@ export function pinVolatilePeFields(executable, inputs) {
   }
   // Raw digest bytes rather than a reordered identifier: the value only has to be stable
   // and traceable to the inputs, not to read back as a canonical UUID string.
-  seed.digest().subarray(0, 16).copy(bytes, guidHeapOffset(bytes, layout));
+  const seedBytes = seed.digest();
+  seedBytes.subarray(0, 16).copy(bytes, guidHeapOffset(bytes, layout));
+  pinPrivateImplementationGuid(bytes, seedBytes);
   bytes.writeUInt32LE(PINNED_TIME_DATE_STAMP, pe + 8);
   writeFileSync(executable, bytes);
 }

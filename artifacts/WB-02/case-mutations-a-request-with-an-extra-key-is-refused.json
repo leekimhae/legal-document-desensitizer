@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "recordedAt": "2026-09-19T13:42:34.734Z",
+  "mutants": [
+    {
+      "id": "a-request-with-an-extra-key-is-refused",
+      "requirement": "条件 1 · 未知字段全拒",
+      "why": "Strictness is what makes an unknown key a refusal instead of something the schema silently ignores, and one action losing it is exactly the shape that case is written to catch.",
+      "declaredFirst": [
+        "every request is strict, bounded, and refuses an action name it does not carry",
+        "the case and release contracts are pinned, and the pin set is closed in both directions"
+      ],
+      "revision": "the first declaration was wrong in two ways: the probe reads strictness through `policy.catalog`, not `vault.seal`, so the first attempt changed a schema that case does not touch; and the pin case did not move when it did, so the exported pin is not regenerated from this schema by that file. The corrected mutant is aimed at the named action, and its declaration is the one case that reads it.",
+      "declared": [
+        "every request is strict, bounded, and refuses an action name it does not carry"
+      ],
+      "observed": [
+        "every request is strict, bounded, and refuses an action name it does not carry"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 7,
+        "pass": 6,
+        "fail": 1
+      },
+      "status": 1
+    }
+  ],
+  "control": [
+    {
+      "command": "--test tests/product/case-ipc-contract.test.mjs",
+      "failing": [],
+      "status": 0
+    }
+  ],
+  "judgement": "the observed failure set must equal the set declared before the mutation was applied",
+  "restoration": "every touched file is compared by sha256 against the digest taken before the mutation"
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "recordedAt": "2026-09-19T13:42:33.274Z",
+  "mutants": [
+    {
+      "id": "the-sender-check-is-the-check",
+      "requirement": "条件 1 · 伪造调用方",
+      "why": "Accepting every sender is the forged caller the check exists to refuse.",
+      "declaredFirst": [
+        "sender authorization rejects foreign windows, child frames, absent frames and different documents"
+      ],
+      "revision": "the first declaration named one case; the reading showed two. The second case is where the drive-letter comparison is asserted, and it asserts a refusal as well as an acceptance, so a sender check that accepts everything fails it.",
+      "declared": [
+        "sender authorization compares the document, not the drive-letter case of a file URL",
+        "sender authorization rejects foreign windows, child frames, absent frames and different documents"
+      ],
+      "observed": [
+        "sender authorization compares the document, not the drive-letter case of a file URL",
+        "sender authorization rejects foreign windows, child frames, absent frames and different documents"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2
+      },
+      "status": 1
+    }
+  ],
+  "control": [
+    {
+      "command": "--test tests/product/ipc-sender.test.mjs",
+      "failing": [],
+      "status": 0
+    }
+  ],
+  "judgement": "the observed failure set must equal the set declared before the mutation was applied",
+  "restoration": "every touched file is compared by sha256 against the digest taken before the mutation"
+}

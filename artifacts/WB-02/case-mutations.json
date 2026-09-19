@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "recordedAt": "2026-09-19T13:41:01.270Z",
+  "mutants": [
+    {
+      "id": "resolve-names-the-stale-scan",
+      "requirement": "条件 1 · resolve.run 的具名拒绝",
+      "why": "The code is replaced by another name from the same closed set, so the gate still refuses and only its name is wrong: the chain board is the one that asserts the name.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "the three write actions reach the engine and commit a container"
+      ],
+      "observed": [
+        "the three write actions reach the engine and commit a container"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 1
+      },
+      "status": 1
+    },
+    {
+      "id": "the-envelope-fields-are-the-pinned-twelve",
+      "requirement": "条件 5 · 内层 12 字段",
+      "why": "The TypeScript copy of the envelope field list is what the checked-in pin is compared against, so one extra name is the disagreement those checks exist to find.",
+      "declaredFirst": [
+        "the vault contract agrees across all three languages and passes its own schema"
+      ],
+      "revision": "the first declaration was too narrow: one extra envelope field name moves the pin comparison, the regenerated-contract check and the receipt description together, so the mutant is a superset of what was declared",
+      "declared": [
+        "the checked-in vault contracts are regenerated from the contract, not hand-edited",
+        "the receipt the engine emits is the receipt this schema describes",
+        "the vault contract agrees across all three languages and passes its own schema"
+      ],
+      "observed": [
+        "the checked-in vault contracts are regenerated from the contract, not hand-edited",
+        "the receipt the engine emits is the receipt this schema describes",
+        "the vault contract agrees across all three languages and passes its own schema"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 9,
+        "pass": 6,
+        "fail": 3
+      },
+      "status": 1
+    },
+    {
+      "id": "the-epoch-is-a-condition",
+      "requirement": "条件 1 · 会话代（越权标识）",
+      "why": "Dropping the epoch half leaves the identity half intact, so a case that went away and came back would read as the same request - which is exactly the separation that test names.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "the epoch and the case identity are separate conditions, and both are checked"
+      ],
+      "observed": [
+        "the epoch and the case identity are separate conditions, and both are checked"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 6,
+        "pass": 5,
+        "fail": 1
+      },
+      "status": 1
+    },
+    {
+      "id": "accepted-frames-reach-the-worker",
+      "requirement": "条件 3 · 宿主帧交付（本轮修复）",
+      "why": "This is the defect the fix removed: ending the stream before the writer drains makes a transport failure replace the worker's own answer.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "the frames already accepted reach the worker before the stream ends"
+      ],
+      "observed": [
+        "the frames already accepted reach the worker before the stream ends"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "status": 1
+    },
+    {
+      "id": "the-drain-is-actually-allowed-to-finish",
+      "requirement": "条件 3 · 排空窗口（本次修复的 5 秒界）",
+      "why": "The ordering fix is only half the repair: with no waiting at all the writer is still holding a frame the stream cannot carry yet, so the same transport failure returns. This is the mutation that shows the bound is load-bearing rather than decorative, and it is narrower than the ordering mutant above because the queue is still closed before the stream ends.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "the frames already accepted reach the worker before the stream ends"
+      ],
+      "observed": [
+        "the frames already accepted reach the worker before the stream ends"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "status": 1
+    },
+    {
+      "id": "the-sender-check-is-the-check",
+      "requirement": "条件 1 · 伪造调用方",
+      "why": "Accepting every sender is the forged caller the check exists to refuse. The drive-letter case beside it asserts an *acceptance* and keeps passing, which is how the naming stays honest: the mutant removes a refusal, not a comparison.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "sender authorization rejects foreign windows, child frames, absent frames and different documents"
+      ],
+      "observed": [
+        "sender authorization compares the document, not the drive-letter case of a file URL",
+        "sender authorization rejects foreign windows, child frames, absent frames and different documents"
+      ],
+      "agree": false,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2
+      },
+      "status": 1
+    },
+    {
+      "id": "a-request-with-an-extra-key-is-refused",
+      "requirement": "条件 1 · 未知字段全拒",
+      "why": "One action stops refusing keys it does not carry. The contract is also exported as a JSON schema for the pin set, and `strictObject` is what puts `additionalProperties: false` in it, so the pin moves with the same edit - both are declared here rather than discovered after the run.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "every request is strict, bounded, and refuses an action name it does not carry",
+        "the case and release contracts are pinned, and the pin set is closed in both directions"
+      ],
+      "observed": [],
+      "agree": false,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0
+      },
+      "status": 0
+    },
+    {
+      "id": "a-ledger-row-with-an-extra-key-is-refused",
+      "requirement": "条件 2 · 账本行的键集（A–P 注入点）",
+      "why": "Dropping the length comparison is a mutation in both directions at once: a row carrying an extra key passes, and a row that is missing one does too, because every key it does carry is a known name. The case named after both directions is the one that has to catch it.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "G2: a row missing a key, or carrying an extra one, is refused"
+      ],
+      "observed": [],
+      "agree": false,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0
+      },
+      "status": 0
+    },
+    {
+      "id": "the-seal-receipt-is-the-pinned-sixteen",
+      "requirement": "条件 5 · 信封回执 16 字段",
+      "why": "The receipt is a strict object on the wire, so relaxing it changes the exported schema the pin set holds - the pinned-contract case is the one that reads it.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "the case and release contracts are pinned, and the pin set is closed in both directions"
+      ],
+      "observed": [],
+      "agree": false,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0
+      },
+      "status": 0
+    }
+  ],
+  "control": [
+    {
+      "command": "--test tests/product/case-controller-chain.test.mjs",
+      "failing": [],
+      "status": 0
+    },
+    {
+      "command": "--test tests/product/sensitive-vault-contract.test.mjs",
+      "failing": [],
+      "status": 0
+    },
+    {
+      "command": "--test tests/product/case-session-epoch.test.mjs",
+      "failing": [],
+      "status": 0
+    },
+    {
+      "command": "--test --test-name-pattern=frames already accepted tests/product/case-engine-integration.test.mjs",
+      "failing": [],
+      "status": 0
+    },
+    {
+      "command": "--test tests/product/ipc-sender.test.mjs",
+      "failing": [],
+      "status": 0
+    },
+    {
+      "command": "--test tests/product/case-ipc-contract.test.mjs",
+      "failing": [],
+      "status": 0
+    },
+    {
+      "command": "--test tests/product/case-idempotency.test.mjs",
+      "failing": [],
+      "status": 0
+    }
+  ],
+  "judgement": "the observed failure set must equal the set declared before the mutation was applied",
+  "restoration": "every touched file is compared by sha256 against the digest taken before the mutation"
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "recordedAt": "2026-09-19T14:01:05.487Z",
+  "mutants": [
+    {
+      "id": "a-cancel-answer-keeps-its-own-wording",
+      "requirement": "条件 3 · 取消回答的传递（本轮修复的第二个缺陷）",
+      "why": "The defect this restores: with only the engine placeholder admitted, the worker's own wording for CANCELLED - which is the shared IPC table's wording in `ipc-contract.ts` - is refused as a protocol error and the job is reaped, so the caller never sees the cancellation it asked for.",
+      "declaredFirst": null,
+      "revision": null,
+      "declared": [
+        "a cancel reaches the worker while the job is still running"
+      ],
+      "observed": [
+        "a cancel reaches the worker while the job is still running"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "status": 1
+    }
+  ],
+  "control": [
+    {
+      "command": "--test --test-name-pattern=a cancel reaches the worker tests/product/case-engine-integration.test.mjs",
+      "failing": [],
+      "status": 0
+    }
+  ],
+  "judgement": "the observed failure set must equal the set declared before the mutation was applied",
+  "restoration": "every touched file is compared by sha256 against the digest taken before the mutation"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "recordedAt": "2026-09-19T13:57:59.207Z",
+  "mutants": [
+    {
+      "id": "the-seal-receipt-is-the-pinned-sixteen",
+      "requirement": "条件 5 · 信封回执 16 字段",
+      "why": "The receipt is the shape Main accepts from the engine, and a schema that has lost one of its fields still has to refuse the receipt the engine sends - which is what makes the field set a contract rather than a description.",
+      "declaredFirst": [
+        "the case and release contracts are pinned, and the pin set is closed in both directions"
+      ],
+      "revision": "the first declaration was refuted: relaxing the receipt to a non-strict object was invisible to that case, because the engine still sent exactly the 16 fields it sends, and nothing in the file the run used re-derives the exported pin from this schema. The corrected mutant drops one of those fields from the schema, which turns the engine's receipt into an unknown key rather than a missing one.",
+      "declared": [
+        "the three write actions reach the engine and commit a container"
+      ],
+      "observed": [
+        "the three write actions reach the engine and commit a container"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 1
+      },
+      "status": 1
+    }
+  ],
+  "control": [
+    {
+      "command": "--test tests/product/case-controller-chain.test.mjs",
+      "failing": [],
+      "status": 0
+    }
+  ],
+  "judgement": "the observed failure set must equal the set declared before the mutation was applied",
+  "restoration": "every touched file is compared by sha256 against the digest taken before the mutation"
+}

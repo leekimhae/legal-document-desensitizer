@@ -332,7 +332,23 @@ public static class SidecarHost {
             // have on file.  The shape is still pinned - a closed prefix, upper
             // case, and a non-empty code - but the *name* is the engine's to
             // choose, so the two layers do not have to agree on a list.
-            if(IsCaseMethod(Method)){if(!Regex.IsMatch(code,"^[A-Z][A-Z0-9_]{2,63}$")||Text(e,"message")!=_ENGINE_MESSAGE)Fail("HOST_PROTOCOL");}
+            //
+            // The *wording* has two lawful sources, and requiring only one of them
+            // refused a cancel.  An engine code travels with the placeholder,
+            // because the wording a lawyer sees for `SENSITIVE_VAULT_*` belongs to
+            // the layer that raised it and this host must not invent a second
+            // reading of it.  A code from the shared IPC table - `CANCELLED`,
+            // `TIMEOUT`, `PROTOCOL_ERROR` and the rest of `ipc-contract.ts`, which
+            // is the table both this layer and the worker copy - travels with that
+            // table's own wording, and the worker is right to send it: a
+            // cancellation is not "操作未能完成。".  Accepting either keeps the
+            // message closed to the two tables instead of widening it, and it is
+            // what stops a cancel of a running case job from being answered
+            // `HOST_PROTOCOL` and having the job reaped for saying "操作已取消。".
+            if(IsCaseMethod(Method)){string declared;string message=Text(e,"message");
+                if(!Regex.IsMatch(code,"^[A-Z][A-Z0-9_]{2,63}$")
+                   ||(message!=_ENGINE_MESSAGE&&(!messages.TryGetValue(code,out declared)||message!=declared)))
+                    Fail("HOST_PROTOCOL");}
             else {string expected;if(!messages.TryGetValue(code,out expected)||Text(e,"message")!=expected)Fail("HOST_PROTOCOL");}}
         else Fail("HOST_PROTOCOL");
     }

@@ -39,7 +39,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -111,7 +111,7 @@ async function nativeIdentity(path) {
  *  `request` -> terminal frame -> `cleanup`.  Ending the input stream instead
  *  would leave the job tree unreclaimed, and a job whose tree was not reclaimed
  *  has not finished, so the cleanup frame is part of the measurement. */
-async function conversation({ caseRoot, output, method, input, secret, closeAfterRequest = false, secretBeforeStarted = false, timeoutMs = 120_000 }) {
+async function conversation({ caseRoot, output, method, input, secret, closeAfterRequest = false, secretBeforeStarted = false, timeoutMs = 120_000, cancelWithRequest = false, cancelAfterWorkerIsUp = false, killWorker = false }) {
   const jobId = randomUUID();
   const child = spawn(exe, [], { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
   let pending = Buffer.alloc(0);
@@ -143,7 +143,27 @@ async function conversation({ caseRoot, output, method, input, secret, closeAfte
       clearTimeout(timer);
       waiters.splice(waiters.indexOf(check), 1);
       if (found?.event === name) accept(found);
-      else reject(Error(`expected ${name}, saw ${JSON.stringify(events)}`));
+      // A rejected wait has to end the host as well: after a `failed` event the
+      // host keeps reading its own stdin, so a fixture that only threw would
+      // leave an orphan holding the job's handles and `node --test` would sit
+      // there waiting for a child nobody is driving.
+      else { child.kill(); reject(Error(`expected ${name}, saw ${JSON.stringify(events)}`)); }
+    };
+    waiters.push(check); check();
+  });
+  // The same waiter, for a frame the host does not name: the worker's own
+  // progress frame is the only signal that its reader thread is up, and that is
+  // the sync point the boundary cases below need.  A test that guessed with a
+  // sleep would be measuring the machine instead.
+  const waitFor = (predicate, label) => new Promise((accept, reject) => {
+    const timer = setTimeout(() => { child.kill(); reject(Error(`timed out waiting for ${label}: ${JSON.stringify(events)}`)); }, timeoutMs);
+    const check = () => {
+      const found = events.find(predicate);
+      const failed = events.find((event) => event.event === 'failed');
+      if (!found && !failed && !closed) return;
+      clearTimeout(timer);
+      waiters.splice(waiters.indexOf(check), 1);
+      if (found) accept(found); else reject(Error(`expected ${label}, saw ${JSON.stringify(events)}`));
     };
     waiters.push(check); check();
   });
@@ -175,10 +195,11 @@ async function conversation({ caseRoot, output, method, input, secret, closeAfte
     return { events, stderr, code, leftover: pending.length, failure };
   }
   send({ protocolVersion: 1, type: 'host.run', jobId, workingDirectory: output });
-  await wait('started');
+  const started = await wait('started');
   if (secret) child.stdin.write(secretFrame(secret));
+  const requestId = randomUUID();
   send({
-    protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId, caseId: jobId, method,
+    protocolVersion: 1, type: 'request', requestId, jobId, caseId: jobId, method,
     params: {
       inputPath: caseRoot, outputPath: output, inputIdentity: identity.input,
       outputDirectoryIdentity: identity.output, format: 'txt',
@@ -186,6 +207,45 @@ async function conversation({ caseRoot, output, method, input, secret, closeAfte
     },
     timeoutMs: 60_000,
   });
+  // A cancel names the request it cancels: the worker refuses one whose identity
+  // does not match, so the frame's identity is built from the request's own
+  // values rather than composed again.
+  const cancel = { protocolVersion: 1, type: 'cancel', requestId, jobId, caseId: jobId, reason: 'CANCELLED' };
+  if (cancelWithRequest) {
+    // The one burst the drain exists for: a second frame is accepted by `Main`,
+    // and the stream ends before the writer thread is guaranteed to have put
+    // either on the wire.  For the host to answer with the worker's name, both
+    // frames have to survive that ordering.
+    send(cancel);
+    child.stdin.end();
+    const code = await done;
+    await revoke(caseRoot, sid);
+    return { events, stderr, code, leftover: pending.length, workerPid: started.pid };
+  }
+  if (cancelAfterWorkerIsUp) {
+    // The worker's own progress frame is the sync point: it is emitted once its
+    // control reader thread exists, so the cancel that follows cannot be lost to
+    // a reader that has not started.  Without this the round would be a race
+    // between the reader thread and the frame, which is what `cancelWithRequest`
+    // above measures on purpose and what this case must not depend on.
+    await waitFor((event) => event.type === 'progress', "the worker's first progress frame");
+    send(cancel);
+  }
+  if (killWorker) {
+    // The worker is stopped from outside the host while its stream is still
+    // open.  That is "the worker exits early" as a fact rather than as a race:
+    // the sync point is the same progress frame, so the process being killed is
+    // known to have reached its reader loop.
+    await waitFor((event) => event.type === 'progress', "the worker's first progress frame");
+    spawnSync('taskkill', ['/PID', String(started.pid), '/F'], { windowsHide: true });
+    await wait('exited');
+    // The stream is ended by the caller *after* the worker is gone, which is the
+    // ordering a drain has to survive without inventing a transport failure.
+    child.stdin.end();
+    const code = await done;
+    await revoke(caseRoot, sid);
+    return { events, stderr, code, leftover: pending.length, workerPid: started.pid };
+  }
   // `take_secret` refuses immediately only when the stream has *ended* without a
   // secret; an open stream means the passphrase may still be coming, and the job
   // deadline is the right thing to report.  Ending the stream here - after the
@@ -197,14 +257,14 @@ async function conversation({ caseRoot, output, method, input, secret, closeAfte
     child.stdin.end();
     const code = await done;
     await revoke(caseRoot, sid);
-    return { events, stderr, code, leftover: pending.length };
+    return { events, stderr, code, leftover: pending.length, workerPid: started.pid };
   }
   await wait('exited');
   send({ protocolVersion: 1, type: 'host.cleanup', jobId });
   await wait('cleaned');
   const code = await done;
   await revoke(caseRoot, sid);
-  return { events, stderr, code, leftover: pending.length };
+  return { events, stderr, code, leftover: pending.length, workerPid: started.pid };
 }
 
 /** `icacls <path> /grant *<sid>:(OI)(CI)(M)`.  A controlled fixture for a test
@@ -348,6 +408,22 @@ test('the same seal without a secret frame is refused by the key, not by the tim
 // is a failure of the criterion, not a missing measurement.
 const ROUNDS = 8;
 test('the frames already accepted reach the worker before the stream ends', { skip }, async () => {
+  // The frame is made larger than any pipe buffer the OS will hand out (the
+  // host's own `CreatePipe` asks for the default, and neither a 4 KiB nor a
+  // 64 KiB buffer can hold this), so the write cannot complete into the kernel
+  // and return: the writer thread is provably still holding the frame when the
+  // stream ends.  That is what makes this a measurement of the drain rather
+  // than of a queue that happened to be empty - the earlier rounds of this case
+  // used a 200 000-byte body, which was already over the buffer but left the
+  // reason implicit.
+  const FILLER = 'x'.repeat(900_000);
+  const frames = {
+    method: 'sensitive.vault-seal',
+    input: { records: [], envelopeSaltHex: 'ab'.repeat(16), filler: FILLER },
+  };
+  const body = Buffer.byteLength(JSON.stringify(frames), 'utf8');
+  assert.ok(body > 512 * 1024, `the frame is too small to block a write: ${body} bytes`);
+  assert.ok(body < 1024 * 1024, `the frame exceeds the protocol's own limit: ${body} bytes`);
   const answers = [];
   for (let round = 0; round < ROUNDS; round += 1) {
     const { root: casePath, output } = caseRoot();
@@ -355,9 +431,8 @@ test('the frames already accepted reach the worker before the stream ends', { sk
     // the worker has no reason to accept: the point is that it is *delivered*
     // whole, so whatever the worker says about it is its own name rather than the
     // transport's.
-    const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
-      input: { records: [], envelopeSaltHex: 'ab'.repeat(16), filler: 'x'.repeat(200_000) },
-      secret: null, closeAfterRequest: true });
+    const run = await conversation({ caseRoot: casePath, output, method: frames.method,
+      input: frames.input, secret: null, closeAfterRequest: true });
     const refused = run.events.find((event) => event.type === 'error');
     const failed = run.events.find((event) => event.event === 'failed');
     const exited = run.events.find((event) => event.event === 'exited');
@@ -398,4 +473,133 @@ test('the host refuses a case request before the job is prepared', { skip }, asy
   await closed;
   assert.deepEqual(JSON.parse(out.subarray(4, 4 + out.readUInt32BE()).toString('utf8')),
     { protocolVersion: 1, type: 'host', event: 'failed', code: 'HOST_STATE' });
+});
+
+// ---------------------------------------------------------------------------
+// The drain, at its boundaries.
+//
+// `FinishWriting` ends the worker's input in one order: stop accepting, let the
+// writer thread put out what it already holds, and only then close the stream.
+// The case above measures the middle step on the normal path.  These measure
+// what the new bound and the new ordering do at the edges - a cancel queued
+// behind the request, a cancel the worker has to read while it is running, a
+// worker that is gone before the stream ends, and what "the caller ended the
+// stream" does and does not claim about cleanup.  None of them asserts that the
+// host still works; each names a reading that the old order could not produce.
+// ---------------------------------------------------------------------------
+
+/** The pids the machine is running, so "the worker is gone" is a PID lookup
+ *  rather than an inference from the host's own report. */
+function runningPids() {
+  const listed = spawnSync('tasklist', ['/NH', '/FO', 'CSV'], { encoding: 'utf8', windowsHide: true });
+  return (listed.stdout ?? '').split('\n').map((line) => line.split(',')[1])
+    .filter(Boolean).map((field) => field.replace(/"/g, '').trim());
+}
+
+test('a cancel queued behind the request is delivered before the stream ends', { skip }, async () => {
+  // Both frames are accepted by `Main` and the stream ends in the same burst, so
+  // neither is guaranteed to have reached the worker when the write end would
+  // have been closed by the old order.  Five rounds: the number is declared here
+  // rather than grown until a green appears, and every round is reported.
+  const ROUNDS = 5;
+  const rounds = [];
+  for (let round = 0; round < ROUNDS; round += 1) {
+    const { root: casePath, output } = caseRoot();
+    const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
+      input: { records: [], envelopeSaltHex: 'ab'.repeat(16) }, secret: null, cancelWithRequest: true });
+    const refused = run.events.find((event) => event.type === 'error');
+    const failed = run.events.find((event) => event.event === 'failed');
+    rounds.push({ round, code: refused?.error?.code ?? null, failed: failed?.code ?? null,
+      stderr: run.stderr, leftover: run.leftover,
+      // The frames, named rather than counted: a round that produced no worker
+      // answer and a round whose answer the host refused look identical in
+      // `code` alone, and the difference is which side spoke.
+      frames: run.events.map((event) => event.event ?? `${event.type}:${event.error?.code ?? ''}`) });
+  }
+  // The cancel and the end of the stream both mean "stop", and which of the two
+  // the worker sees first is genuinely unordered now that both frames arrive -
+  // so either of its own names is a pass, and the transport's is not.  What is
+  // being measured is that both frames survived the burst at all: a lost cancel
+  // leaves `SENSITIVE_VAULT_KEY_UNAVAILABLE` indistinguishable, but a frame lost
+  // to the closed write end produces `HOST_PIPE` and a reaped job instead.
+  const codes = rounds.map((round) => round.code);
+  assert.deepEqual(rounds.filter((round) => round.failed !== null), [],
+    `a round reported a host failure: ${JSON.stringify(rounds)}`);
+  assert.deepEqual(rounds.filter((round) => /^HOST_/.test(round.code ?? '')), [],
+    `a transport failure replaced the worker's answer: ${JSON.stringify(rounds)}`);
+  assert.deepEqual(rounds.filter((round) => round.stderr !== ''), [],
+    `the host wrote to stderr: ${JSON.stringify(rounds)}`);
+  for (const code of codes) {
+    assert.ok(['CANCELLED', 'SENSITIVE_VAULT_KEY_UNAVAILABLE'].includes(code),
+      `the worker did not answer with one of its own names: ${JSON.stringify(rounds)}`);
+  }
+});
+
+test('a cancel reaches the worker while the job is still running', { skip }, async () => {
+  // The sync point is the worker's first progress frame: it is emitted once the
+  // control reader thread exists, so the cancel that follows is read by a thread
+  // that is already running and no EOF competes with it.  The stream stays open,
+  // which makes the answer the cancel's alone.
+  const { root: casePath, output } = caseRoot();
+  const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
+    input: { records: [], envelopeSaltHex: 'ab'.repeat(16) }, secret: null, cancelAfterWorkerIsUp: true });
+  assert.equal(run.stderr, '', 'the host wrote to stderr');
+  const refused = run.events.find((event) => event.type === 'error');
+  const failed = run.events.find((event) => event.event === 'failed');
+  assert.equal(failed, undefined, `the host reported a failure: ${JSON.stringify(run.events)}`);
+  assert.equal(refused?.error?.code, 'CANCELLED',
+    `the cancel was not the answer: ${JSON.stringify(run.events)}`);
+  // Cancelled is a state the caller asked for, not a failure of the job: the
+  // engine ends on its own and the host reports that end rather than reaping.
+  const exited = run.events.find((event) => event.event === 'exited');
+  assert.equal(exited?.treeReaped, true, `the job tree was not reclaimed: ${JSON.stringify(run.events)}`);
+  assert.equal(run.code, 0, `the host exited ${run.code}`);
+  assert.ok(run.events.some((event) => event.event === 'cleaned'),
+    `a completed conversation did not report cleanup: ${JSON.stringify(run.events)}`);
+});
+
+test('a worker that is gone before the stream ends is the worker\'s own end', { skip }, async () => {
+  // "The worker exits early" made deterministic: it is stopped from outside the
+  // host after its reader loop is up, and only then does the caller end the
+  // stream.  The drain therefore runs with a dead reader on the other end of the
+  // pipe, which is the case that decides whether the new bound waits out a write
+  // that can no longer succeed.
+  const { root: casePath, output } = caseRoot();
+  const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
+    input: { records: [], envelopeSaltHex: 'ab'.repeat(16) }, secret: null, killWorker: true });
+  const failed = run.events.find((event) => event.event === 'failed');
+  const exited = run.events.find((event) => event.event === 'exited');
+  assert.equal(failed, undefined,
+    `the host blamed the transport for a worker it watched die: ${JSON.stringify(run.events)}`);
+  assert.equal(exited?.treeReaped, true, `the job tree was not reclaimed: ${JSON.stringify(run.events)}`);
+  assert.notEqual(exited?.exitCode, undefined, 'the host reported no exit code for the worker');
+  assert.equal(run.stderr, '', 'the host wrote to stderr');
+  assert.equal(run.code, 0, `the host exited ${run.code}`);
+  assert.equal(runningPids().includes(String(run.workerPid)), false,
+    `the worker survived its own kill: ${run.workerPid}`);
+});
+
+test('the caller ending the stream is not a claim that cleanup happened', { skip }, async () => {
+  // The stream can end without `host.cleanup`, and the host must not report a
+  // cleanup it did not perform: the supervisor turns exactly that absence into
+  // `ISOLATION_REQUIRED`.  The same conversation with the cleanup frame is run
+  // beside it, so the reading is a difference between two runs rather than an
+  // assumption about what `cleaned` means.
+  const cancelled = caseRoot();
+  const closed = await conversation({ caseRoot: cancelled.root, output: cancelled.output,
+    method: 'sensitive.vault-seal', input: { records: [], envelopeSaltHex: 'ab'.repeat(16) },
+    secret: null, cancelWithRequest: true });
+  assert.equal(closed.events.some((event) => event.event === 'cleaned'), false,
+    `a stream that ended mid-job reported cleanup: ${JSON.stringify(closed.events)}`);
+  assert.equal(runningPids().includes(String(closed.workerPid)), false,
+    `the worker outlived the job: ${closed.workerPid}`);
+
+  const finished = caseRoot();
+  const clean = await conversation({ caseRoot: finished.root, output: finished.output,
+    method: 'sensitive.scan', input: { policy: POLICY, documents: [{ documentId: 'm-1', text: DOCUMENT }] },
+    secret: null });
+  assert.equal(clean.events.some((event) => event.event === 'cleaned'), true,
+    `a conversation that asked for cleanup did not report it: ${JSON.stringify(clean.events)}`);
+  assert.equal(runningPids().includes(String(clean.workerPid)), false,
+    `the worker outlived a clean job: ${clean.workerPid}`);
 });

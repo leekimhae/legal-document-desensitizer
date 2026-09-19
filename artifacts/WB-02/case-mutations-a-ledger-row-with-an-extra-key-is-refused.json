@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "recordedAt": "2026-09-19T13:58:19.597Z",
+  "mutants": [
+    {
+      "id": "a-ledger-row-with-an-extra-key-is-refused",
+      "requirement": "条件 2 · 账本行的可读性（A–P 注入点）",
+      "why": "A ledger row is a self-describing record: it carries the digest of its own contents so that an edited row cannot be read as a record.  Removing that check is the difference between a ledger and a list of claims.",
+      "declaredFirst": [
+        "G2: a row missing a key, or carrying an extra one, is refused"
+      ],
+      "revision": "two attempts at the key-set form of this mutant produced empty failure sets and the reason is the product's: the key set is refused by three independent layers, so weakening any subset changes no behaviour.  The requirement's observable owner is the row digest, and the mutant is re-aimed there.",
+      "declared": [
+        "K2: a row whose self-digest does not recompute is unreadable, not skipped"
+      ],
+      "observed": [
+        "K2: a row whose self-digest does not recompute is unreadable, not skipped"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {
+        "tests": 20,
+        "pass": 19,
+        "fail": 1
+      },
+      "status": 1
+    }
+  ],
+  "control": [
+    {
+      "command": "--test tests/product/case-idempotency.test.mjs",
+      "failing": [],
+      "status": 0
+    }
+  ],
+  "judgement": "the observed failure set must equal the set declared before the mutation was applied",
+  "restoration": "every touched file is compared by sha256 against the digest taken before the mutation"
+}

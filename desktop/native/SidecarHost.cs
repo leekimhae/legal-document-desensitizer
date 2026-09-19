@@ -425,6 +425,38 @@ public static class SidecarHost {
         // for the raw handles and would not compile here.
         try{WorkerInput.Dispose();}catch{}WorkerInput=null;
     }
+    // Ending the worker's input, in the one order that cannot lose a frame this
+    // host has already accepted.
+    //
+    // A caller's `request` frame is queued by `Main` and put on the wire by the
+    // `Writer` thread, but "our own input ended" is known to `Main` at once.
+    // Closing the write end first therefore races that thread.  A frame still in
+    // the queue, or half written, when the handle is disposed makes `WriteWorker`
+    // raise `HOST_PIPE` - and `Failure` reaps the job immediately, so the worker
+    // that was about to answer is killed and the caller reads a transport failure
+    // where the worker had a named refusal ready.  This is not hypothetical: it is
+    // exactly the shape the whole-file integration run produced for the
+    // seal-without-a-secret case (`prepared`, `started`, `failed HOST_PIPE`,
+    // `exited exitCode 125`, no worker frame at all), while the same case run on
+    // its own answered `SENSITIVE_VAULT_KEY_UNAVAILABLE`.
+    //
+    // So the queue is closed first, the writer is given the chance to drain what
+    // it has, and only then is the stream ended.  `CompleteAdding` is idempotent
+    // and already called by `WatchProcess` when the worker exits, so the two
+    // threads cannot disagree about it.
+    //
+    // The drain is bounded rather than indefinite: a worker that is not reading
+    // its input can hold the last write for as long as it likes, and "the caller
+    // ended its stream" has to end the stream.  When the bound expires the write
+    // end is closed anyway - and there `HOST_PIPE` is a true statement, because
+    // that frame really was not delivered.  The bound is not a sleep and nothing
+    // depends on its expiry: for a frame that fits the pipe, `Write` has already
+    // returned and the join is immediate.
+    static void FinishWriting() {
+        try{Requests.CompleteAdding();}catch{}
+        if(Writer!=null)Writer.Join(5000);
+        CloseWorkerInput();
+    }
     static void WaitForWorker() {
         if(Monitor==null||Exited)return;
         if(!Monitor.Join(30000))Failure("HOST_REAP");
@@ -488,10 +520,10 @@ public static class SidecarHost {
             // reached yet" are two different answers.  Without this the worker
             // would sit out its whole deadline waiting for a frame nobody can
             // send, and the caller would read "it hung" where the truth is "no
-            // passphrase was supplied".  Closing the write end lets the worker's
-            // reader see EOF and answer immediately; the monitor thread then
-            // reports the worker's own exit code rather than a kill.
-            CloseWorkerInput();
+            // passphrase was supplied".  `FinishWriting` ends the stream only
+            // after the frames already accepted have gone out; the monitor thread
+            // then reports the worker's own exit code rather than a kill.
+            FinishWriting();
             WaitForWorker();
             return 0;
         }catch(HostFailure e){Failure(e.Message);return 2;}catch{Failure("HOST_IO");return 2;}

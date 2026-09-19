@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-18T08:57:09.520Z",
-  "mode": "full",
+  "generatedAt": "2026-09-19T12:14:23.633Z",
+  "mode": "partial",
   "measuredThisRun": [
     "单元",
     "契约",
@@ -26,16 +26,16 @@
     "reserveMs": 20000,
     "stoppedEarly": false,
     "redo": false,
-    "elapsedMs": 1378318,
-    "plannedFiles": 168,
-    "attemptedFiles": 168,
+    "elapsedMs": 2367904,
+    "plannedFiles": 178,
+    "attemptedFiles": 178,
     "channels": [
       "open"
     ]
   },
   "plan": {
-    "discoveredTestFiles": 167,
-    "claimedTestFiles": 167,
+    "discoveredTestFiles": 176,
+    "claimedTestFiles": 176,
     "roots": [
       "tests/product",
       "python-core/tests",
@@ -47,7 +47,8 @@
     "unknownCategories": [],
     "overlapped": [
       "python-core/tests/test_pdf_quality.py",
-      "tests/product/crash-recovery.test.mjs"
+      "tests/product/crash-recovery.test.mjs",
+      "tests/product/secret-prompt-contract.test.mjs"
     ],
     "categoryNamesFromTaskBook": [
       "单元",
@@ -83,26 +84,26 @@
     ]
   },
   "measurements": {
-    "uniqueTestFiles": 167,
-    "casesRead": 2056,
-    "casesPassed": 2038,
-    "casesFailed": 18,
-    "filesMeasured": 168,
-    "filesPending": 0,
+    "uniqueTestFiles": 176,
+    "casesRead": 2134,
+    "casesPassed": 2101,
+    "casesFailed": 33,
+    "filesMeasured": 177,
+    "filesPending": 1,
     "crashes": 0,
     "byCategory": [
       {
         "readingVersion": 3,
         "name": "单元",
-        "members": 38,
-        "tests": 730,
-        "pass": 730,
-        "fail": 0,
+        "members": 41,
+        "tests": 759,
+        "pass": 758,
+        "fail": 1,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 90176,
-        "measuredAt": "2026-09-18T08:35:42.354Z",
-        "verdict": "passed",
+        "durationMs": 114762,
+        "measuredAt": "2026-09-19T11:36:51.548Z",
+        "verdict": "failed",
         "targets": [
           {
             "file": "python-core/tests/test_atomic_release.py",
@@ -110,7 +111,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:21.505Z",
+            "measuredAt": "2026-09-19T11:35:04.553Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -120,7 +121,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 3689,
+            "durationMs": 3438,
             "red": []
           },
           {
@@ -129,7 +130,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:21.720Z",
+            "measuredAt": "2026-09-19T11:35:04.770Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -139,7 +140,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 197,
+            "durationMs": 198,
             "red": []
           },
           {
@@ -148,7 +149,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:26.395Z",
+            "measuredAt": "2026-09-19T11:35:06.890Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -158,7 +159,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 4655,
+            "durationMs": 2100,
             "red": []
           },
           {
@@ -167,7 +168,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:27.310Z",
+            "measuredAt": "2026-09-19T11:35:07.432Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -177,7 +178,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 896,
+            "durationMs": 523,
             "red": []
           },
           {
@@ -186,7 +187,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:11.901Z",
+            "measuredAt": "2026-09-19T11:34:56.031Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -196,7 +197,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 689,
+            "durationMs": 292,
             "red": []
           },
           {
@@ -205,7 +206,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:12.560Z",
+            "measuredAt": "2026-09-19T11:34:56.311Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -215,7 +216,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 636,
+            "durationMs": 259,
             "red": []
           },
           {
@@ -224,7 +225,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:12.836Z",
+            "measuredAt": "2026-09-19T11:34:56.571Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -234,7 +235,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 256,
+            "durationMs": 240,
             "red": []
           },
           {
@@ -243,7 +244,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:13.111Z",
+            "measuredAt": "2026-09-19T11:34:56.840Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -253,7 +254,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 255,
+            "durationMs": 247,
             "red": []
           },
           {
@@ -262,7 +263,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:13.427Z",
+            "measuredAt": "2026-09-19T11:34:57.134Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -272,7 +273,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 295,
+            "durationMs": 273,
             "red": []
           },
           {
@@ -281,7 +282,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:13.704Z",
+            "measuredAt": "2026-09-19T11:34:57.392Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -291,7 +292,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 258,
+            "durationMs": 237,
             "red": []
           },
           {
@@ -300,7 +301,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:14.082Z",
+            "measuredAt": "2026-09-19T11:34:57.747Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -310,7 +311,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 358,
+            "durationMs": 335,
             "red": []
           },
           {
@@ -319,7 +320,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:14.403Z",
+            "measuredAt": "2026-09-19T11:34:58.058Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -329,7 +330,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 301,
+            "durationMs": 291,
             "red": []
           },
           {
@@ -338,7 +339,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:14.693Z",
+            "measuredAt": "2026-09-19T11:34:58.345Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -348,7 +349,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 271,
+            "durationMs": 267,
             "red": []
           },
           {
@@ -357,7 +358,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:15.156Z",
+            "measuredAt": "2026-09-19T11:34:58.791Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -367,7 +368,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 443,
+            "durationMs": 425,
             "red": []
           },
           {
@@ -376,7 +377,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:15.824Z",
+            "measuredAt": "2026-09-19T11:34:59.133Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -386,7 +387,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 648,
+            "durationMs": 322,
             "red": []
           },
           {
@@ -395,7 +396,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:16.144Z",
+            "measuredAt": "2026-09-19T11:34:59.412Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -405,7 +406,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 300,
+            "durationMs": 258,
             "red": []
           },
           {
@@ -414,7 +415,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:16.442Z",
+            "measuredAt": "2026-09-19T11:34:59.691Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -424,7 +425,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 278,
+            "durationMs": 259,
             "red": []
           },
           {
@@ -433,7 +434,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:16.840Z",
+            "measuredAt": "2026-09-19T11:35:00.097Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -443,7 +444,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 378,
+            "durationMs": 385,
             "red": []
           },
           {
@@ -452,7 +453,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:17.119Z",
+            "measuredAt": "2026-09-19T11:35:00.392Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -462,7 +463,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 258,
+            "durationMs": 275,
             "red": []
           },
           {
@@ -471,7 +472,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:17.796Z",
+            "measuredAt": "2026-09-19T11:35:01.095Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -481,7 +482,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 656,
+            "durationMs": 683,
             "red": []
           },
           {
@@ -490,17 +491,17 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:34:29.377Z",
+            "measuredAt": "2026-09-19T11:35:09.522Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
             "budgetMs": 480000,
-            "tests": 41,
-            "pass": 41,
+            "tests": 43,
+            "pass": 43,
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2034,
+            "durationMs": 2057,
             "red": []
           },
           {
@@ -509,7 +510,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:32.646Z",
+            "measuredAt": "2026-09-19T11:35:12.110Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -519,7 +520,26 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 3247,
+            "durationMs": 2568,
+            "red": []
+          },
+          {
+            "file": "tests/product/case-idempotency.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:35:18.045Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 20,
+            "pass": 20,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 5903,
             "red": []
           },
           {
@@ -528,7 +548,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:33.448Z",
+            "measuredAt": "2026-09-19T11:35:18.464Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -538,7 +558,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 773,
+            "durationMs": 388,
             "red": []
           },
           {
@@ -547,7 +567,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:40.609Z",
+            "measuredAt": "2026-09-19T11:35:21.484Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -557,7 +577,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 7129,
+            "durationMs": 2988,
             "red": []
           },
           {
@@ -566,7 +586,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:41.634Z",
+            "measuredAt": "2026-09-19T11:35:22.096Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -576,7 +596,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 988,
+            "durationMs": 574,
             "red": []
           },
           {
@@ -585,7 +605,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:49.673Z",
+            "measuredAt": "2026-09-19T11:35:26.359Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -595,7 +615,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 8007,
+            "durationMs": 4232,
             "red": []
           },
           {
@@ -604,7 +624,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:51.643Z",
+            "measuredAt": "2026-09-19T11:35:27.981Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -614,7 +634,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1940,
+            "durationMs": 1593,
             "red": []
           },
           {
@@ -623,7 +643,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:52.427Z",
+            "measuredAt": "2026-09-19T11:35:28.406Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -633,16 +653,16 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 748,
+            "durationMs": 394,
             "red": []
           },
           {
-            "file": "tests/product/ledger-cas.test.mjs",
+            "file": "tests/product/ledger-append-race.test.mjs",
             "root": "product",
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:55.009Z",
+            "measuredAt": "2026-09-19T11:35:30.405Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -652,7 +672,45 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2551,
+            "durationMs": 1967,
+            "red": []
+          },
+          {
+            "file": "tests/product/ledger-cas.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:35:31.475Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 3,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 1041,
+            "red": []
+          },
+          {
+            "file": "tests/product/ledger-lock.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:35:33.493Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 3,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 1986,
             "red": []
           },
           {
@@ -661,7 +719,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:55.899Z",
+            "measuredAt": "2026-09-19T11:35:34.025Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -671,7 +729,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 859,
+            "durationMs": 501,
             "red": []
           },
           {
@@ -680,7 +738,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:56.771Z",
+            "measuredAt": "2026-09-19T11:35:34.528Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -690,7 +748,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 840,
+            "durationMs": 471,
             "red": []
           },
           {
@@ -699,7 +757,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:34:57.541Z",
+            "measuredAt": "2026-09-19T11:35:34.960Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -709,7 +767,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 739,
+            "durationMs": 400,
             "red": []
           },
           {
@@ -718,7 +776,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:01.798Z",
+            "measuredAt": "2026-09-19T11:35:37.965Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -728,7 +786,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 4225,
+            "durationMs": 2973,
             "red": []
           },
           {
@@ -737,7 +795,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:02.690Z",
+            "measuredAt": "2026-09-19T11:35:38.476Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -747,7 +805,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 861,
+            "durationMs": 479,
             "red": []
           },
           {
@@ -756,17 +814,17 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:05.649Z",
+            "measuredAt": "2026-09-19T11:35:41.072Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
             "budgetMs": 480000,
-            "tests": 10,
-            "pass": 10,
+            "tests": 11,
+            "pass": 11,
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2928,
+            "durationMs": 2565,
             "red": []
           },
           {
@@ -775,18 +833,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:26.953Z",
+            "measuredAt": "2026-09-19T11:36:41.481Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 1,
-            "pass": 1,
-            "fail": 0,
+            "pass": 0,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 21273,
-            "red": []
+            "durationMs": 60377,
+            "red": [
+              "tests/product/sidecar-worker.test.mjs"
+            ]
           },
           {
             "file": "tests/product/workspace-ipc.test.mjs",
@@ -794,7 +854,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:30.588Z",
+            "measuredAt": "2026-09-19T11:36:43.324Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -804,7 +864,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 3581,
+            "durationMs": 1806,
             "red": []
           },
           {
@@ -813,7 +873,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:42.354Z",
+            "measuredAt": "2026-09-19T11:36:51.548Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -823,24 +883,26 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 11736,
+            "durationMs": 8192,
             "red": []
           }
         ],
         "pending": [],
-        "red": []
+        "red": [
+          "tests/product/sidecar-worker.test.mjs"
+        ]
       },
       {
         "readingVersion": 3,
         "name": "契约",
-        "members": 72,
-        "tests": 488,
-        "pass": 477,
-        "fail": 11,
+        "members": 76,
+        "tests": 511,
+        "pass": 492,
+        "fail": 19,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 202915,
-        "measuredAt": "2026-09-18T08:39:07.649Z",
+        "durationMs": 204799,
+        "measuredAt": "2026-09-19T11:40:18.881Z",
         "verdict": "failed",
         "targets": [
           {
@@ -849,7 +911,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:38:45.151Z",
+            "measuredAt": "2026-09-19T11:40:05.124Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -859,7 +921,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 11252,
+            "durationMs": 9941,
             "red": []
           },
           {
@@ -868,7 +930,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:38:45.932Z",
+            "measuredAt": "2026-09-19T11:40:05.531Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -878,7 +940,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 738,
+            "durationMs": 366,
             "red": []
           },
           {
@@ -887,7 +949,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:38:50.224Z",
+            "measuredAt": "2026-09-19T11:40:08.289Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -897,7 +959,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 4259,
+            "durationMs": 2726,
             "red": []
           },
           {
@@ -906,7 +968,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:38:55.868Z",
+            "measuredAt": "2026-09-19T11:40:12.180Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -916,7 +978,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 5603,
+            "durationMs": 3851,
             "red": []
           },
           {
@@ -925,7 +987,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:38:56.629Z",
+            "measuredAt": "2026-09-19T11:40:12.577Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -935,7 +997,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 717,
+            "durationMs": 358,
             "red": []
           },
           {
@@ -944,7 +1006,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:38:57.381Z",
+            "measuredAt": "2026-09-19T11:40:12.969Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -954,7 +1016,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 719,
+            "durationMs": 359,
             "red": []
           },
           {
@@ -963,7 +1025,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:39:02.085Z",
+            "measuredAt": "2026-09-19T11:40:15.812Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -973,7 +1035,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 4673,
+            "durationMs": 2810,
             "red": []
           },
           {
@@ -982,7 +1044,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:39:05.925Z",
+            "measuredAt": "2026-09-19T11:40:18.264Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -992,7 +1054,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 3797,
+            "durationMs": 2411,
             "red": []
           },
           {
@@ -1001,7 +1063,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:39:07.649Z",
+            "measuredAt": "2026-09-19T11:40:18.881Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1011,7 +1073,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1681,
+            "durationMs": 575,
             "red": []
           },
           {
@@ -1020,7 +1082,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:43.151Z",
+            "measuredAt": "2026-09-19T11:36:51.973Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1030,7 +1092,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 767,
+            "durationMs": 394,
             "red": []
           },
           {
@@ -1039,7 +1101,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:44.115Z",
+            "measuredAt": "2026-09-19T11:36:52.509Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1049,7 +1111,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 932,
+            "durationMs": 504,
             "red": []
           },
           {
@@ -1058,7 +1120,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:53.168Z",
+            "measuredAt": "2026-09-19T11:36:59.040Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1068,7 +1130,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 9022,
+            "durationMs": 6500,
             "red": []
           },
           {
@@ -1077,7 +1139,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:35:54.090Z",
+            "measuredAt": "2026-09-19T11:36:59.538Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1087,7 +1149,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 884,
+            "durationMs": 460,
             "red": []
           },
           {
@@ -1096,7 +1158,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:12.138Z",
+            "measuredAt": "2026-09-19T11:38:09.000Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1106,7 +1168,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 78016,
+            "durationMs": 69430,
             "red": []
           },
           {
@@ -1115,18 +1177,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:12.939Z",
+            "measuredAt": "2026-09-19T11:38:09.398Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 1,
-            "pass": 1,
-            "fail": 0,
+            "pass": 0,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 762,
-            "red": []
+            "durationMs": 355,
+            "red": [
+              "tests/product/agent-policy-acceptance-contract.test.mjs"
+            ]
           },
           {
             "file": "tests/product/appcontainer-contract.test.mjs",
@@ -1134,7 +1198,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:13.732Z",
+            "measuredAt": "2026-09-19T11:38:09.793Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1144,7 +1208,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 766,
+            "durationMs": 363,
             "red": []
           },
           {
@@ -1153,7 +1217,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:14.638Z",
+            "measuredAt": "2026-09-19T11:38:10.294Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1163,7 +1227,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 874,
+            "durationMs": 468,
             "red": []
           },
           {
@@ -1172,7 +1236,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:17.302Z",
+            "measuredAt": "2026-09-19T11:38:11.782Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1182,7 +1246,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2631,
+            "durationMs": 1456,
             "red": []
           },
           {
@@ -1191,7 +1255,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:18.295Z",
+            "measuredAt": "2026-09-19T11:38:12.364Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1201,7 +1265,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 954,
+            "durationMs": 543,
             "red": []
           },
           {
@@ -1210,7 +1274,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:19.291Z",
+            "measuredAt": "2026-09-19T11:38:12.967Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1220,7 +1284,26 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 965,
+            "durationMs": 571,
+            "red": []
+          },
+          {
+            "file": "tests/product/case-engine-refusal-contract.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:38:14.525Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 5,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 967,
             "red": []
           },
           {
@@ -1229,64 +1312,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:20.259Z",
-            "timedOut": false,
-            "status": 0,
-            "crash": false,
-            "budgetMs": 480000,
-            "tests": 6,
-            "pass": 6,
-            "fail": 0,
-            "cancelled": 0,
-            "skipped": 0,
-            "durationMs": 936,
-            "red": []
-          },
-          {
-            "file": "tests/product/config-contract.test.mjs",
-            "root": "product",
-            "channel": "open",
-            "kind": "node-test",
-            "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:22.055Z",
-            "timedOut": false,
-            "status": 0,
-            "crash": false,
-            "budgetMs": 480000,
-            "tests": 4,
-            "pass": 4,
-            "fail": 0,
-            "cancelled": 0,
-            "skipped": 0,
-            "durationMs": 1765,
-            "red": []
-          },
-          {
-            "file": "tests/product/decision-acceptance-contract.test.mjs",
-            "root": "product",
-            "channel": "open",
-            "kind": "node-test",
-            "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:23.013Z",
-            "timedOut": false,
-            "status": 0,
-            "crash": false,
-            "budgetMs": 480000,
-            "tests": 6,
-            "pass": 6,
-            "fail": 0,
-            "cancelled": 0,
-            "skipped": 0,
-            "durationMs": 897,
-            "red": []
-          },
-          {
-            "file": "tests/product/decision-contract.test.mjs",
-            "root": "product",
-            "channel": "open",
-            "kind": "node-test",
-            "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:24.031Z",
+            "measuredAt": "2026-09-19T11:38:13.528Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1296,7 +1322,64 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 984,
+            "durationMs": 531,
+            "red": []
+          },
+          {
+            "file": "tests/product/config-contract.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:38:15.176Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 4,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 618,
+            "red": []
+          },
+          {
+            "file": "tests/product/decision-acceptance-contract.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:38:15.756Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 6,
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 519,
+            "red": []
+          },
+          {
+            "file": "tests/product/decision-contract.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:38:16.323Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 7,
+            "pass": 7,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 536,
             "red": []
           },
           {
@@ -1305,7 +1388,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:24.820Z",
+            "measuredAt": "2026-09-19T11:38:16.730Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1315,7 +1398,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 758,
+            "durationMs": 376,
             "red": []
           },
           {
@@ -1324,7 +1407,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:25.604Z",
+            "measuredAt": "2026-09-19T11:38:17.176Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -1334,7 +1417,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 751,
+            "durationMs": 414,
             "red": [
               "tests/product/environment-acceptance-contract.test.mjs"
             ]
@@ -1345,7 +1428,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:26.362Z",
+            "measuredAt": "2026-09-19T11:38:17.571Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -1355,7 +1438,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 727,
+            "durationMs": 364,
             "red": [
               "tests/product/import-acceptance-contract.test.mjs"
             ]
@@ -1366,7 +1449,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:27.853Z",
+            "measuredAt": "2026-09-19T11:38:18.348Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -1376,7 +1459,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1460,
+            "durationMs": 745,
             "red": [
               "tests/product/ipc-acceptance-contract.test.mjs"
             ]
@@ -1387,7 +1470,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:28.968Z",
+            "measuredAt": "2026-09-19T11:38:19.095Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1397,7 +1480,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1073,
+            "durationMs": 704,
             "red": []
           },
           {
@@ -1406,7 +1489,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:29.733Z",
+            "measuredAt": "2026-09-19T11:38:19.518Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1416,7 +1499,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 735,
+            "durationMs": 391,
             "red": []
           },
           {
@@ -1425,7 +1508,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:30.647Z",
+            "measuredAt": "2026-09-19T11:38:20.040Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1435,7 +1518,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 882,
+            "durationMs": 491,
             "red": []
           },
           {
@@ -1444,7 +1527,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:33.662Z",
+            "measuredAt": "2026-09-19T11:38:21.359Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1454,7 +1537,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2985,
+            "durationMs": 1288,
             "red": []
           },
           {
@@ -1463,18 +1546,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:35.465Z",
+            "measuredAt": "2026-09-19T11:38:22.230Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 2,
-            "pass": 2,
-            "fail": 0,
+            "pass": 1,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1770,
-            "red": []
+            "durationMs": 834,
+            "red": [
+              "tests/product/ocr-quality-acceptance-contract.test.mjs"
+            ]
           },
           {
             "file": "tests/product/office-acceptance-contract.test.mjs",
@@ -1482,7 +1567,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:36.275Z",
+            "measuredAt": "2026-09-19T11:38:22.631Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -1492,10 +1577,29 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 778,
+            "durationMs": 370,
             "red": [
               "tests/product/office-acceptance-contract.test.mjs"
             ]
+          },
+          {
+            "file": "tests/product/passphrase-record.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:38:29.643Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 8,
+            "pass": 8,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 6981,
+            "red": []
           },
           {
             "file": "tests/product/path-grants-acceptance-contract.test.mjs",
@@ -1503,7 +1607,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:37.104Z",
+            "measuredAt": "2026-09-19T11:38:30.047Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -1513,7 +1617,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 799,
+            "durationMs": 368,
             "red": [
               "tests/product/path-grants-acceptance-contract.test.mjs"
             ]
@@ -1524,7 +1628,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:38.285Z",
+            "measuredAt": "2026-09-19T11:38:30.808Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1534,7 +1638,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1150,
+            "durationMs": 729,
             "red": []
           },
           {
@@ -1543,18 +1647,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:39.231Z",
+            "measuredAt": "2026-09-19T11:38:31.367Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 6,
-            "pass": 6,
-            "fail": 0,
+            "pass": 5,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 914,
-            "red": []
+            "durationMs": 532,
+            "red": [
+              "tests/product/preview-acceptance-contract.test.mjs"
+            ]
           },
           {
             "file": "tests/product/preview-contract.test.mjs",
@@ -1562,7 +1668,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:41.645Z",
+            "measuredAt": "2026-09-19T11:38:32.424Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1572,7 +1678,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2387,
+            "durationMs": 1025,
             "red": []
           },
           {
@@ -1581,7 +1687,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:42.408Z",
+            "measuredAt": "2026-09-19T11:38:32.821Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1591,7 +1697,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 731,
+            "durationMs": 366,
             "red": []
           },
           {
@@ -1600,7 +1706,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:43.203Z",
+            "measuredAt": "2026-09-19T11:38:33.207Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -1610,7 +1716,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 763,
+            "durationMs": 354,
             "red": [
               "tests/product/recovery-acceptance-contract.test.mjs"
             ]
@@ -1621,7 +1727,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:44.262Z",
+            "measuredAt": "2026-09-19T11:38:33.733Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1631,7 +1737,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1027,
+            "durationMs": 495,
             "red": []
           },
           {
@@ -1640,7 +1746,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:46.695Z",
+            "measuredAt": "2026-09-19T11:38:34.761Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1650,7 +1756,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2401,
+            "durationMs": 997,
             "red": []
           },
           {
@@ -1659,7 +1765,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:47.620Z",
+            "measuredAt": "2026-09-19T11:38:35.271Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1669,7 +1775,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 894,
+            "durationMs": 477,
             "red": []
           },
           {
@@ -1678,7 +1784,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:54.766Z",
+            "measuredAt": "2026-09-19T11:38:40.202Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1688,7 +1794,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 7114,
+            "durationMs": 4899,
             "red": []
           },
           {
@@ -1697,7 +1803,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:57.446Z",
+            "measuredAt": "2026-09-19T11:38:42.426Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1707,7 +1813,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2649,
+            "durationMs": 2194,
             "red": []
           },
           {
@@ -1716,18 +1822,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:58.388Z",
+            "measuredAt": "2026-09-19T11:38:42.955Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 6,
-            "pass": 6,
-            "fail": 0,
+            "pass": 5,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 910,
-            "red": []
+            "durationMs": 497,
+            "red": [
+              "tests/product/review-list-acceptance-contract.test.mjs"
+            ]
           },
           {
             "file": "tests/product/review-list-contract.test.mjs",
@@ -1735,7 +1843,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:37:59.334Z",
+            "measuredAt": "2026-09-19T11:38:43.488Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1745,7 +1853,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 914,
+            "durationMs": 500,
             "red": []
           },
           {
@@ -1754,7 +1862,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:00.258Z",
+            "measuredAt": "2026-09-19T11:38:43.998Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1764,7 +1872,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 892,
+            "durationMs": 478,
             "red": []
           },
           {
@@ -1773,7 +1881,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:03.393Z",
+            "measuredAt": "2026-09-19T11:38:45.390Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1783,7 +1891,26 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 3104,
+            "durationMs": 1361,
+            "red": []
+          },
+          {
+            "file": "tests/product/secret-prompt-contract.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:39:06.790Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 7,
+            "pass": 7,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 5454,
             "red": []
           },
           {
@@ -1792,7 +1919,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:04.179Z",
+            "measuredAt": "2026-09-19T11:38:45.794Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -1802,7 +1929,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 746,
+            "durationMs": 363,
             "red": [
               "tests/product/security-acceptance-contract.test.mjs"
             ]
@@ -1813,7 +1940,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:05.082Z",
+            "measuredAt": "2026-09-19T11:38:46.299Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1823,7 +1950,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 871,
+            "durationMs": 473,
             "red": []
           },
           {
@@ -1832,18 +1959,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:06.036Z",
+            "measuredAt": "2026-09-19T11:38:46.811Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 10,
-            "pass": 10,
-            "fail": 0,
+            "pass": 9,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 922,
-            "red": []
+            "durationMs": 481,
+            "red": [
+              "tests/product/sensitive-audit-acceptance-contract.test.mjs"
+            ]
           },
           {
             "file": "tests/product/sensitive-audit-contract.test.mjs",
@@ -1851,7 +1980,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:07.573Z",
+            "measuredAt": "2026-09-19T11:38:47.579Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1861,7 +1990,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1506,
+            "durationMs": 736,
             "red": []
           },
           {
@@ -1870,7 +1999,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:09.832Z",
+            "measuredAt": "2026-09-19T11:38:48.624Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1880,7 +2009,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2229,
+            "durationMs": 1014,
             "red": []
           },
           {
@@ -1889,7 +2018,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:10.776Z",
+            "measuredAt": "2026-09-19T11:38:49.145Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1899,7 +2028,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 903,
+            "durationMs": 480,
             "red": []
           },
           {
@@ -1908,18 +2037,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:11.746Z",
+            "measuredAt": "2026-09-19T11:38:49.662Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 9,
-            "pass": 9,
-            "fail": 0,
+            "pass": 8,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 940,
-            "red": []
+            "durationMs": 484,
+            "red": [
+              "tests/product/sensitive-integrity-acceptance-contract.test.mjs"
+            ]
           },
           {
             "file": "tests/product/sensitive-integrity-contract.test.mjs",
@@ -1927,7 +2058,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:12.622Z",
+            "measuredAt": "2026-09-19T11:38:50.192Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1937,7 +2068,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 846,
+            "durationMs": 498,
             "red": []
           },
           {
@@ -1946,18 +2077,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:13.521Z",
+            "measuredAt": "2026-09-19T11:38:50.708Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 9,
-            "pass": 9,
-            "fail": 0,
+            "pass": 8,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 866,
-            "red": []
+            "durationMs": 484,
+            "red": [
+              "tests/product/sensitive-recovery-acceptance-contract.test.mjs"
+            ]
           },
           {
             "file": "tests/product/sensitive-recovery-contract.test.mjs",
@@ -1965,7 +2098,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:15.023Z",
+            "measuredAt": "2026-09-19T11:38:51.497Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1975,7 +2108,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1471,
+            "durationMs": 758,
             "red": []
           },
           {
@@ -1984,7 +2117,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:15.917Z",
+            "measuredAt": "2026-09-19T11:38:52.015Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1994,7 +2127,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 862,
+            "durationMs": 487,
             "red": []
           },
           {
@@ -2003,7 +2136,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:16.809Z",
+            "measuredAt": "2026-09-19T11:38:52.521Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2013,7 +2146,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 859,
+            "durationMs": 473,
             "red": []
           },
           {
@@ -2022,7 +2155,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:21.532Z",
+            "measuredAt": "2026-09-19T11:38:55.533Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2032,7 +2165,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 4691,
+            "durationMs": 2981,
             "red": []
           },
           {
@@ -2041,7 +2174,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:22.410Z",
+            "measuredAt": "2026-09-19T11:38:56.048Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2051,7 +2184,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 841,
+            "durationMs": 475,
             "red": []
           },
           {
@@ -2060,18 +2193,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:23.344Z",
+            "measuredAt": "2026-09-19T11:38:56.570Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 12,
-            "pass": 12,
-            "fail": 0,
+            "pass": 11,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 902,
-            "red": []
+            "durationMs": 490,
+            "red": [
+              "tests/product/sensitive-signature-acceptance-contract.test.mjs"
+            ]
           },
           {
             "file": "tests/product/sensitive-signature-contract.test.mjs",
@@ -2079,7 +2214,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:25.691Z",
+            "measuredAt": "2026-09-19T11:38:57.774Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2089,7 +2224,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2316,
+            "durationMs": 1172,
             "red": []
           },
           {
@@ -2098,7 +2233,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:26.598Z",
+            "measuredAt": "2026-09-19T11:38:58.318Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2108,7 +2243,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 869,
+            "durationMs": 507,
             "red": []
           },
           {
@@ -2117,7 +2252,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:30.748Z",
+            "measuredAt": "2026-09-19T11:39:01.294Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2127,7 +2262,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 4119,
+            "durationMs": 2944,
             "red": []
           },
           {
@@ -2136,7 +2271,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:31.534Z",
+            "measuredAt": "2026-09-19T11:39:07.194Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -2146,10 +2281,29 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 745,
+            "durationMs": 373,
             "red": [
               "tests/product/shell-acceptance-contract.test.mjs"
             ]
+          },
+          {
+            "file": "tests/product/sidecar-integrity.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:39:54.004Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 2,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 46779,
+            "red": []
           },
           {
             "file": "tests/product/sidecar-native-acceptance-contract.test.mjs",
@@ -2157,7 +2311,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:32.332Z",
+            "measuredAt": "2026-09-19T11:39:54.384Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -2167,7 +2321,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 767,
+            "durationMs": 349,
             "red": [
               "tests/product/sidecar-native-acceptance-contract.test.mjs"
             ]
@@ -2178,7 +2332,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:33.091Z",
+            "measuredAt": "2026-09-19T11:39:54.766Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -2188,7 +2342,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 737,
+            "durationMs": 349,
             "red": [
               "tests/product/sidecar-service-acceptance-contract.test.mjs"
             ]
@@ -2199,7 +2353,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:38:33.868Z",
+            "measuredAt": "2026-09-19T11:39:55.152Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -2209,7 +2363,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 745,
+            "durationMs": 353,
             "red": [
               "tests/product/workspace-acceptance-contract.test.mjs"
             ]
@@ -2217,13 +2371,21 @@
         ],
         "pending": [],
         "red": [
+          "tests/product/agent-policy-acceptance-contract.test.mjs",
           "tests/product/environment-acceptance-contract.test.mjs",
           "tests/product/import-acceptance-contract.test.mjs",
           "tests/product/ipc-acceptance-contract.test.mjs",
+          "tests/product/ocr-quality-acceptance-contract.test.mjs",
           "tests/product/office-acceptance-contract.test.mjs",
           "tests/product/path-grants-acceptance-contract.test.mjs",
+          "tests/product/preview-acceptance-contract.test.mjs",
           "tests/product/recovery-acceptance-contract.test.mjs",
+          "tests/product/review-list-acceptance-contract.test.mjs",
           "tests/product/security-acceptance-contract.test.mjs",
+          "tests/product/sensitive-audit-acceptance-contract.test.mjs",
+          "tests/product/sensitive-integrity-acceptance-contract.test.mjs",
+          "tests/product/sensitive-recovery-acceptance-contract.test.mjs",
+          "tests/product/sensitive-signature-acceptance-contract.test.mjs",
           "tests/product/shell-acceptance-contract.test.mjs",
           "tests/product/sidecar-native-acceptance-contract.test.mjs",
           "tests/product/sidecar-service-acceptance-contract.test.mjs",
@@ -2233,15 +2395,15 @@
       {
         "readingVersion": 3,
         "name": "集成",
-        "members": 32,
-        "tests": 257,
-        "pass": 255,
-        "fail": 2,
+        "members": 34,
+        "tests": 275,
+        "pass": 269,
+        "fail": 6,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 755613,
-        "measuredAt": "2026-09-18T08:51:44.106Z",
-        "verdict": "failed",
+        "durationMs": 1756350,
+        "measuredAt": null,
+        "verdict": "not-run",
         "targets": [
           {
             "file": "python-core/tests/test_markitdown_adapter.py",
@@ -2249,7 +2411,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:39:10.125Z",
+            "measuredAt": "2026-09-19T11:40:20.910Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2259,7 +2421,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2415,
+            "durationMs": 1966,
             "red": []
           },
           {
@@ -2268,7 +2430,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:39:10.679Z",
+            "measuredAt": "2026-09-19T11:40:21.436Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2278,7 +2440,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 536,
+            "durationMs": 508,
             "red": []
           },
           {
@@ -2287,7 +2449,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:39:11.202Z",
+            "measuredAt": "2026-09-19T11:40:21.915Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2297,7 +2459,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 502,
+            "durationMs": 458,
             "red": []
           },
           {
@@ -2306,7 +2468,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:45:38.429Z",
+            "measuredAt": "2026-09-19T11:47:48.798Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2316,7 +2478,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 387209,
+            "durationMs": 446865,
             "red": []
           },
           {
@@ -2325,7 +2487,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:45:39.056Z",
+            "measuredAt": "2026-09-19T11:47:49.515Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2335,7 +2497,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 609,
+            "durationMs": 700,
             "red": []
           },
           {
@@ -2344,7 +2506,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:45:41.039Z",
+            "measuredAt": "2026-09-19T11:47:51.081Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2354,7 +2516,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1964,
+            "durationMs": 1547,
             "red": []
           },
           {
@@ -2363,7 +2525,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:45:41.613Z",
+            "measuredAt": "2026-09-19T11:47:51.506Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2373,7 +2535,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 555,
+            "durationMs": 405,
             "red": []
           },
           {
@@ -2382,7 +2544,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:45:43.418Z",
+            "measuredAt": "2026-09-19T11:47:52.778Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2392,7 +2554,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1785,
+            "durationMs": 1252,
             "red": []
           },
           {
@@ -2401,7 +2563,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:45:44.090Z",
+            "measuredAt": "2026-09-19T11:47:53.367Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2411,7 +2573,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 652,
+            "durationMs": 568,
             "red": []
           },
           {
@@ -2420,7 +2582,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:46:14.057Z",
+            "measuredAt": "2026-09-19T11:48:04.579Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2430,7 +2592,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 29946,
+            "durationMs": 11192,
             "red": []
           },
           {
@@ -2439,7 +2601,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:46:14.271Z",
+            "measuredAt": "2026-09-19T11:48:04.789Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2449,7 +2611,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 207,
+            "durationMs": 199,
             "red": []
           },
           {
@@ -2458,7 +2620,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:46:17.635Z",
+            "measuredAt": "2026-09-19T11:48:08.129Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2468,7 +2630,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 3344,
+            "durationMs": 3319,
             "red": []
           },
           {
@@ -2477,7 +2639,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:46:17.894Z",
+            "measuredAt": "2026-09-19T11:48:08.381Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2487,7 +2649,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 249,
+            "durationMs": 241,
             "red": []
           },
           {
@@ -2496,7 +2658,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:46:24.352Z",
+            "measuredAt": "2026-09-19T11:48:14.401Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2506,7 +2668,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 6439,
+            "durationMs": 5998,
             "red": []
           },
           {
@@ -2515,7 +2677,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:46:48.241Z",
+            "measuredAt": "2026-09-19T11:49:35.452Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2525,7 +2687,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2492,
+            "durationMs": 2060,
             "red": []
           },
           {
@@ -2534,17 +2696,55 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:46:45.724Z",
+            "measuredAt": "2026-09-19T11:49:33.370Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
             "budgetMs": 480000,
-            "tests": 24,
-            "pass": 24,
+            "tests": 33,
+            "pass": 33,
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 21349,
+            "durationMs": 78947,
+            "red": []
+          },
+          {
+            "file": "tests/product/case-controller-chain.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T11:57:24.573Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 9,
+            "pass": 9,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 469103,
+            "red": []
+          },
+          {
+            "file": "tests/product/case-engine-integration.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": null,
+            "timedOut": true,
+            "status": null,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 0,
+            "pass": 0,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 480016,
             "red": []
           },
           {
@@ -2553,7 +2753,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:48:31.117Z",
+            "measuredAt": "2026-09-19T12:06:43.692Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2563,7 +2763,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 102857,
+            "durationMs": 79035,
             "red": []
           },
           {
@@ -2572,7 +2772,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:49:54.774Z",
+            "measuredAt": "2026-09-19T12:08:06.419Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -2582,7 +2782,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 83624,
+            "durationMs": 82699,
             "red": [
               "tests/product/markitdown-adapter.test.mjs"
             ]
@@ -2593,18 +2793,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:03.172Z",
+            "measuredAt": "2026-09-19T12:08:14.235Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 3,
-            "pass": 3,
-            "fail": 0,
+            "pass": 1,
+            "fail": 2,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 8366,
-            "red": []
+            "durationMs": 7784,
+            "red": [
+              "tests/product/mineru-adapter.test.mjs"
+            ]
           },
           {
             "file": "tests/product/mineru-management.test.mjs",
@@ -2612,7 +2814,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:09.557Z",
+            "measuredAt": "2026-09-19T12:08:18.550Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2622,7 +2824,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 6351,
+            "durationMs": 4283,
             "red": []
           },
           {
@@ -2631,7 +2833,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:23.567Z",
+            "measuredAt": "2026-09-19T12:08:29.767Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2641,7 +2843,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 13978,
+            "durationMs": 11183,
             "red": []
           },
           {
@@ -2650,18 +2852,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:25.028Z",
+            "measuredAt": "2026-09-19T12:08:30.458Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 2,
-            "pass": 2,
-            "fail": 0,
+            "pass": 1,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1429,
-            "red": []
+            "durationMs": 662,
+            "red": [
+              "tests/product/mineru-ocr-evidence.test.mjs"
+            ]
           },
           {
             "file": "tests/product/mineru-ocr.test.mjs",
@@ -2669,7 +2873,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:39.043Z",
+            "measuredAt": "2026-09-19T12:08:44.183Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2679,7 +2883,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 13984,
+            "durationMs": 13692,
             "red": []
           },
           {
@@ -2688,7 +2892,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:40.986Z",
+            "measuredAt": "2026-09-19T12:08:45.364Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2698,7 +2902,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1911,
+            "durationMs": 1148,
             "red": []
           },
           {
@@ -2707,18 +2911,20 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:47.623Z",
+            "measuredAt": "2026-09-19T12:08:47.367Z",
             "timedOut": false,
-            "status": 0,
+            "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 1,
-            "pass": 1,
-            "fail": 0,
+            "pass": 0,
+            "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 6607,
-            "red": []
+            "durationMs": 1975,
+            "red": [
+              "tests/product/native-build-reproducibility.test.mjs"
+            ]
           },
           {
             "file": "tests/product/office-import.test.mjs",
@@ -2726,7 +2932,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:49.414Z",
+            "measuredAt": "2026-09-19T12:08:48.415Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2736,7 +2942,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1759,
+            "durationMs": 999,
             "red": []
           },
           {
@@ -2745,7 +2951,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:54.372Z",
+            "measuredAt": "2026-09-19T12:08:51.133Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2755,7 +2961,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 4929,
+            "durationMs": 2688,
             "red": []
           },
           {
@@ -2764,7 +2970,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:50:58.205Z",
+            "measuredAt": "2026-09-19T12:08:54.004Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -2774,7 +2980,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 3790,
+            "durationMs": 2832,
             "red": [
               "tests/product/pdf-routing.test.mjs"
             ]
@@ -2785,7 +2991,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:51:36.217Z",
+            "measuredAt": "2026-09-19T12:09:31.158Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2795,7 +3001,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 37982,
+            "durationMs": 37123,
             "red": []
           },
           {
@@ -2804,7 +3010,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:51:37.132Z",
+            "measuredAt": "2026-09-19T12:09:31.736Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2814,7 +3020,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 884,
+            "durationMs": 548,
             "red": []
           },
           {
@@ -2823,7 +3029,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:51:43.190Z",
+            "measuredAt": "2026-09-19T12:09:35.576Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2833,7 +3039,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 6026,
+            "durationMs": 3809,
             "red": []
           },
           {
@@ -2842,7 +3048,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:51:44.106Z",
+            "measuredAt": "2026-09-19T12:09:36.151Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2852,13 +3058,21 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 883,
+            "durationMs": 546,
             "red": []
           }
         ],
-        "pending": [],
+        "pending": [
+          {
+            "file": "tests/product/case-engine-integration.test.mjs",
+            "root": "product"
+          }
+        ],
         "red": [
           "tests/product/markitdown-adapter.test.mjs",
+          "tests/product/mineru-adapter.test.mjs",
+          "tests/product/mineru-ocr-evidence.test.mjs",
+          "tests/product/native-build-reproducibility.test.mjs",
           "tests/product/pdf-routing.test.mjs"
         ]
       },
@@ -2867,12 +3081,12 @@
         "name": "端到端",
         "members": 8,
         "tests": 58,
-        "pass": 53,
-        "fail": 5,
+        "pass": 51,
+        "fail": 7,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 28133,
-        "measuredAt": "2026-09-18T08:52:12.527Z",
+        "durationMs": 19485,
+        "measuredAt": "2026-09-19T12:09:55.918Z",
         "verdict": "failed",
         "targets": [
           {
@@ -2881,7 +3095,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:52:11.747Z",
+            "measuredAt": "2026-09-19T12:09:55.513Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2891,7 +3105,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 726,
+            "durationMs": 395,
             "red": []
           },
           {
@@ -2900,7 +3114,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "demo/tests",
-            "measuredAt": "2026-09-18T08:52:12.527Z",
+            "measuredAt": "2026-09-19T12:09:55.918Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2910,7 +3124,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 749,
+            "durationMs": 373,
             "red": []
           },
           {
@@ -2919,7 +3133,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:51:45.657Z",
+            "measuredAt": "2026-09-19T12:09:37.027Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -2929,7 +3143,7 @@
             "fail": 2,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1519,
+            "durationMs": 844,
             "red": [
               "tests/product/document-routing-acceptance.test.mjs"
             ]
@@ -2940,17 +3154,17 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:51:53.831Z",
+            "measuredAt": "2026-09-19T12:09:42.124Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 7,
-            "pass": 6,
-            "fail": 1,
+            "pass": 5,
+            "fail": 2,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 8141,
+            "durationMs": 5066,
             "red": [
               "tests/product/findings-list-window.test.mjs"
             ]
@@ -2961,7 +3175,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:51:56.695Z",
+            "measuredAt": "2026-09-19T12:09:43.903Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2971,7 +3185,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2829,
+            "durationMs": 1751,
             "red": []
           },
           {
@@ -2980,17 +3194,17 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:52:03.054Z",
+            "measuredAt": "2026-09-19T12:09:49.006Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
             "budgetMs": 480000,
             "tests": 8,
-            "pass": 7,
-            "fail": 1,
+            "pass": 6,
+            "fail": 2,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 6315,
+            "durationMs": 5059,
             "red": [
               "tests/product/preview-window.test.mjs"
             ]
@@ -3001,7 +3215,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:52:05.922Z",
+            "measuredAt": "2026-09-19T12:09:50.388Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3011,7 +3225,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2835,
+            "durationMs": 1352,
             "red": []
           },
           {
@@ -3020,7 +3234,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:52:10.987Z",
+            "measuredAt": "2026-09-19T12:09:55.078Z",
             "timedOut": false,
             "status": 1,
             "crash": false,
@@ -3030,7 +3244,7 @@
             "fail": 1,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 5019,
+            "durationMs": 4645,
             "red": [
               "tests/product/renderer-shell.test.mjs"
             ]
@@ -3047,14 +3261,14 @@
       {
         "readingVersion": 3,
         "name": "隐私",
-        "members": 12,
-        "tests": 399,
-        "pass": 399,
+        "members": 13,
+        "tests": 406,
+        "pass": 406,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 235365,
-        "measuredAt": "2026-09-18T08:56:08.178Z",
+        "durationMs": 217360,
+        "measuredAt": "2026-09-19T12:13:33.602Z",
         "verdict": "passed",
         "targets": [
           {
@@ -3063,7 +3277,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:52:17.692Z",
+            "measuredAt": "2026-09-19T12:09:59.177Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3073,7 +3287,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 5133,
+            "durationMs": 3228,
             "red": []
           },
           {
@@ -3082,7 +3296,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:53:06.825Z",
+            "measuredAt": "2026-09-19T12:10:54.134Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3092,7 +3306,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 49113,
+            "durationMs": 54937,
             "red": []
           },
           {
@@ -3101,7 +3315,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:53:52.712Z",
+            "measuredAt": "2026-09-19T12:11:46.350Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3111,7 +3325,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 45869,
+            "durationMs": 52198,
             "red": []
           },
           {
@@ -3120,7 +3334,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:53:53.016Z",
+            "measuredAt": "2026-09-19T12:11:46.652Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3139,7 +3353,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:53:53.503Z",
+            "measuredAt": "2026-09-19T12:11:47.126Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3149,7 +3363,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 466,
+            "durationMs": 454,
             "red": []
           },
           {
@@ -3158,7 +3372,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:53:55.003Z",
+            "measuredAt": "2026-09-19T12:11:48.514Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3168,7 +3382,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1479,
+            "durationMs": 1368,
             "red": []
           },
           {
@@ -3177,7 +3391,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:53:55.341Z",
+            "measuredAt": "2026-09-19T12:11:48.861Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3187,7 +3401,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 317,
+            "durationMs": 328,
             "red": []
           },
           {
@@ -3196,7 +3410,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:53:58.927Z",
+            "measuredAt": "2026-09-19T12:11:51.081Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3206,7 +3420,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2614,
+            "durationMs": 1611,
             "red": []
           },
           {
@@ -3215,7 +3429,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:53:56.282Z",
+            "measuredAt": "2026-09-19T12:11:49.441Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3225,7 +3439,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 920,
+            "durationMs": 560,
             "red": []
           },
           {
@@ -3234,7 +3448,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:55:43.949Z",
+            "measuredAt": "2026-09-19T12:13:08.499Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3244,7 +3458,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 105002,
+            "durationMs": 77378,
             "red": []
           },
           {
@@ -3253,7 +3467,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:56:06.594Z",
+            "measuredAt": "2026-09-19T12:13:27.196Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3263,7 +3477,26 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 22613,
+            "durationMs": 18668,
+            "red": []
+          },
+          {
+            "file": "tests/product/secret-prompt-contract.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-19T12:13:32.759Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 480000,
+            "tests": 7,
+            "pass": 7,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 5533,
             "red": []
           },
           {
@@ -3272,7 +3505,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:56:08.178Z",
+            "measuredAt": "2026-09-19T12:13:33.602Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3282,7 +3515,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1554,
+            "durationMs": 812,
             "red": []
           }
         ],
@@ -3293,13 +3526,13 @@
         "readingVersion": 3,
         "name": "恶意文件",
         "members": 7,
-        "tests": 124,
-        "pass": 124,
+        "tests": 125,
+        "pass": 125,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 60354,
-        "measuredAt": "2026-09-18T08:57:08.733Z",
+        "durationMs": 49794,
+        "measuredAt": "2026-09-19T12:14:23.592Z",
         "verdict": "passed",
         "targets": [
           {
@@ -3308,7 +3541,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:56:10.887Z",
+            "measuredAt": "2026-09-19T12:13:36.000Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3318,7 +3551,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 2677,
+            "durationMs": 2367,
             "red": []
           },
           {
@@ -3327,7 +3560,7 @@
             "channel": "open",
             "kind": "python-unittest",
             "target": "python-core/tests",
-            "measuredAt": "2026-09-18T08:56:11.272Z",
+            "measuredAt": "2026-09-19T12:13:36.378Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3337,7 +3570,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 367,
+            "durationMs": 359,
             "red": []
           },
           {
@@ -3346,7 +3579,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:56:12.139Z",
+            "measuredAt": "2026-09-19T12:13:36.906Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3356,7 +3589,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 846,
+            "durationMs": 508,
             "red": []
           },
           {
@@ -3365,17 +3598,17 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:56:15.952Z",
+            "measuredAt": "2026-09-19T12:13:39.589Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
             "budgetMs": 480000,
-            "tests": 4,
-            "pass": 4,
+            "tests": 5,
+            "pass": 5,
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 3779,
+            "durationMs": 2649,
             "red": []
           },
           {
@@ -3384,7 +3617,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:56:36.400Z",
+            "measuredAt": "2026-09-19T12:13:56.004Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3394,7 +3627,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 20416,
+            "durationMs": 16383,
             "red": []
           },
           {
@@ -3403,7 +3636,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:57:07.963Z",
+            "measuredAt": "2026-09-19T12:14:23.166Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3413,7 +3646,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 31531,
+            "durationMs": 27131,
             "red": []
           },
           {
@@ -3422,7 +3655,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-18T08:57:08.733Z",
+            "measuredAt": "2026-09-19T12:14:23.592Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3432,7 +3665,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 738,
+            "durationMs": 397,
             "red": []
           }
         ],
@@ -3441,22 +3674,34 @@
       }
     ],
     "observedRed": [
+      "tests/product/agent-policy-acceptance-contract.test.mjs",
       "tests/product/document-routing-acceptance.test.mjs",
       "tests/product/environment-acceptance-contract.test.mjs",
       "tests/product/findings-list-window.test.mjs",
       "tests/product/import-acceptance-contract.test.mjs",
       "tests/product/ipc-acceptance-contract.test.mjs",
       "tests/product/markitdown-adapter.test.mjs",
+      "tests/product/mineru-adapter.test.mjs",
+      "tests/product/mineru-ocr-evidence.test.mjs",
+      "tests/product/native-build-reproducibility.test.mjs",
+      "tests/product/ocr-quality-acceptance-contract.test.mjs",
       "tests/product/office-acceptance-contract.test.mjs",
       "tests/product/path-grants-acceptance-contract.test.mjs",
       "tests/product/pdf-routing.test.mjs",
+      "tests/product/preview-acceptance-contract.test.mjs",
       "tests/product/preview-window.test.mjs",
       "tests/product/recovery-acceptance-contract.test.mjs",
       "tests/product/renderer-shell.test.mjs",
+      "tests/product/review-list-acceptance-contract.test.mjs",
       "tests/product/security-acceptance-contract.test.mjs",
+      "tests/product/sensitive-audit-acceptance-contract.test.mjs",
+      "tests/product/sensitive-integrity-acceptance-contract.test.mjs",
+      "tests/product/sensitive-recovery-acceptance-contract.test.mjs",
+      "tests/product/sensitive-signature-acceptance-contract.test.mjs",
       "tests/product/shell-acceptance-contract.test.mjs",
       "tests/product/sidecar-native-acceptance-contract.test.mjs",
       "tests/product/sidecar-service-acceptance-contract.test.mjs",
+      "tests/product/sidecar-worker.test.mjs",
       "tests/product/workspace-acceptance-contract.test.mjs"
     ],
     "declaredRed": [
@@ -3464,24 +3709,38 @@
       "tests/product/sidecar-native-acceptance-contract.test.mjs"
     ],
     "extraRed": [
+      "tests/product/agent-policy-acceptance-contract.test.mjs",
       "tests/product/document-routing-acceptance.test.mjs",
       "tests/product/environment-acceptance-contract.test.mjs",
       "tests/product/findings-list-window.test.mjs",
       "tests/product/import-acceptance-contract.test.mjs",
       "tests/product/ipc-acceptance-contract.test.mjs",
+      "tests/product/mineru-adapter.test.mjs",
+      "tests/product/mineru-ocr-evidence.test.mjs",
+      "tests/product/native-build-reproducibility.test.mjs",
+      "tests/product/ocr-quality-acceptance-contract.test.mjs",
       "tests/product/office-acceptance-contract.test.mjs",
       "tests/product/path-grants-acceptance-contract.test.mjs",
       "tests/product/pdf-routing.test.mjs",
+      "tests/product/preview-acceptance-contract.test.mjs",
       "tests/product/preview-window.test.mjs",
       "tests/product/recovery-acceptance-contract.test.mjs",
       "tests/product/renderer-shell.test.mjs",
+      "tests/product/review-list-acceptance-contract.test.mjs",
       "tests/product/security-acceptance-contract.test.mjs",
+      "tests/product/sensitive-audit-acceptance-contract.test.mjs",
+      "tests/product/sensitive-integrity-acceptance-contract.test.mjs",
+      "tests/product/sensitive-recovery-acceptance-contract.test.mjs",
+      "tests/product/sensitive-signature-acceptance-contract.test.mjs",
       "tests/product/shell-acceptance-contract.test.mjs",
       "tests/product/sidecar-service-acceptance-contract.test.mjs",
+      "tests/product/sidecar-worker.test.mjs",
       "tests/product/workspace-acceptance-contract.test.mjs"
     ],
     "missingRed": [],
-    "pendingRed": []
+    "pendingRed": [
+      "tests/product/markitdown-adapter.test.mjs"
+    ]
   },
   "knownRedRegister": [
     {
@@ -3498,7 +3757,7 @@
     }
   ],
   "sourceSha256": {
-    "tools/regression/categories.mjs": "bdd476f94922bd8e2b8dc45f9806a418c05184dfc8f30386e18ff9bfb7b994b2",
+    "tools/regression/categories.mjs": "0866a987b37efdfd827d55ecb77f1b25f0d50c76060901d449e67d2ceadf0949",
     "tools/regression/run-full-regression.mjs": "c36ff03e1ccab6661d4c82b75fcaebf70b44518763fe8dfb5e17effa735ccce0",
     "tests/product/full-regression-acceptance-contract.test.mjs": "c3905211fff8f7e9040605183227cba8fde58e28dfb984d1bf29617b5a88ffa8",
     "docs/产品设计与分阶段任务书.md": "8269ee9403aa5cf662e07dc62f9419291becb5222cc638ab7b6641d8a1f9a4e7"
@@ -3512,12 +3771,12 @@
     {
       "id": "every-test-file-on-disk-is-claimed-by-a-category",
       "ok": true,
-      "detail": "盘上 167 份测试文件全部被至少一个类别认领（未认领 0 份）"
+      "detail": "盘上 176 份测试文件全部被至少一个类别认领（未认领 0 份）"
     },
     {
       "id": "every-claimed-test-file-exists-on-disk",
       "ok": true,
-      "detail": "类别声明的 167 份文件全部存在于盘上"
+      "detail": "类别声明的 176 份文件全部存在于盘上"
     },
     {
       "id": "no-category-is-an-empty-bin",
@@ -3532,7 +3791,7 @@
     {
       "id": "the-overlap-between-categories-is-declared-and-small",
       "ok": true,
-      "detail": "2 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_pdf_quality.py、tests/product/crash-recovery.test.mjs"
+      "detail": "3 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_pdf_quality.py、tests/product/crash-recovery.test.mjs、tests/product/secret-prompt-contract.test.mjs"
     },
     {
       "id": "the-requested-subset-names-real-categories",
@@ -3541,13 +3800,13 @@
     },
     {
       "id": "every-category-has-a-reading",
-      "ok": true,
-      "detail": "6 个类别各有一份完整读数（每份文件都测过，共 168 份文件）"
+      "ok": false,
+      "detail": "还有 1 个类别没有读完：集成(缺 1 份)"
     },
     {
       "id": "the-red-set-is-exactly-the-declared-set",
       "ok": false,
-      "detail": "未声明的红 15 份：tests/product/document-routing-acceptance.test.mjs、tests/product/environment-acceptance-contract.test.mjs、tests/product/findings-list-window.test.mjs；已声明却转绿 0 份"
+      "detail": "未声明的红 27 份：tests/product/agent-policy-acceptance-contract.test.mjs、tests/product/document-routing-acceptance.test.mjs、tests/product/environment-acceptance-contract.test.mjs；已声明却转绿 0 份"
     },
     {
       "id": "every-declared-red-names-the-command-that-clears-it",
@@ -3562,12 +3821,12 @@
     {
       "id": "every-category-reported-a-non-zero-reading",
       "ok": true,
-      "detail": "6 个类别共实测 2056 项用例读数，逐类：单元 730/730、契约 477/488、集成 255/257、端到端 53/58、隐私 399/399、恶意文件 124/124"
+      "detail": "6 个类别共实测 2134 项用例读数，逐类：单元 758/759、契约 492/511、集成 269/275、端到端 51/58、隐私 406/406、恶意文件 125/125"
     },
     {
       "id": "every-executed-command-read-at-least-one-case",
       "ok": true,
-      "detail": "168 份文件各是一次独立命令，每一份都真的读到了用例"
+      "detail": "177 份文件各是一次独立命令，每一份都真的读到了用例"
     },
     {
       "id": "no-suite-was-cancelled-or-skipped-into-a-green",
@@ -3586,13 +3845,8 @@
     },
     {
       "id": "a-file-that-ran-out-of-budget-took-no-reading-and-is-recorded-as-pending",
-      "ok": true,
-      "detail": "168 份已完成文件都给出了读数，没有以超时收场的测量"
-    },
-    {
-      "id": "the-artifact-satisfies-its-own-contract-test",
       "ok": false,
-      "detail": "产物契约测试未能通过：退出码 1，失败 1 项，首条失败为 the red set is exactly the declared register, and the register stays small"
+      "detail": "1 份文件以超时收场，按约定不产生读数、只在 pending 里等下一次补齐：tests/product/case-engine-integration.test.mjs"
     },
     {
       "id": "the-artifact-records-no-corpus-content-and-no-absolute-path",
@@ -3602,11 +3856,11 @@
     {
       "id": "every-check-explains-itself-in-one-line",
       "ok": true,
-      "detail": "本轮 19 条检查逐条自述为单行（不超过 400 字）且含实测值"
+      "detail": "本轮 18 条检查逐条自述为单行（不超过 400 字）且含实测值"
     }
   ],
   "knownLimitations": [
-    "本产物是 T09.1 的交付证据：六个类别名逐词引用 docs/产品设计与分阶段任务书.md 的 T09.1 行，成员表在 tools/regression/categories.mjs。它证明「盘上 167 份测试文件全部被跑到，六类 2056 项用例读数的结果为通过或已登记的红」，不证明这些用例断言的东西本身是对的——那是各板块验收台的职责。",
+    "本产物是 T09.1 的交付证据：六个类别名逐词引用 docs/产品设计与分阶段任务书.md 的 T09.1 行，成员表在 tools/regression/categories.mjs。它证明「盘上 176 份测试文件全部被跑到，六类 2134 项用例读数的结果为通过或已登记的红」，不证明这些用例断言的东西本身是对的——那是各板块验收台的职责。",
     "本板块只跑测试，不重跑各板块的验收台（tools/**/run-*-acceptance.mjs）。那些运行器会重写 artifacts/ 下各自产物的 generatedAt，整批重跑属 T09.4「打包应用真实旅程」。因此本产物的绿不等于 artifacts/ 全面新鲜，两者是分开的两件事。",
     "度量单位是一份测试文件，合并单位也是：每份文件各是一次独立命令，测完立刻写入本产物，因此中断最多损失一份文件，而不是一个类别。这个粒度是实测逼出来的——python-core/tests/test_markitdown_runtime.py 会做两次 MarkItDown 离线重建，同一份检出上观测到 27.6 秒到 600 秒以上，而单条前台命令的时间窗上限是 600 秒；任何比「一份文件」更粗的单位都会把整个类别赔进去。",
     "执行环境是读数而不是判据，逐份文件记录在 `targets[].channel` 上。受限通道里 Electron 窗口的 GPU 子进程起不来（ERR_FAILED(-2)），MarkItDown 离线重建会被拖长，于是实测红集会多于登记表，由「红集恰好等于声明集」直接报出。两个通道的判据相同，没有第二个开关可以把它调绿；把不同通道的读数混在一起时，本字段是唯一的线索。",

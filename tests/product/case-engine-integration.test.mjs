@@ -327,6 +327,55 @@ test('the same seal without a secret frame is refused by the key, not by the tim
   assert.equal(existsSync(join(output, ENVELOPE_PRODUCT_NAME)), false, 'a refused seal still wrote a product');
 });
 
+// The queue and the end of the stream are ordered by the host, not by luck.
+//
+// `Main` accepts a `request` into the queue and the `Writer` thread puts it on the
+// wire, while "our own input ended" is known to `Main` immediately.  If the write
+// end is closed first, a frame that is still queued - or half written - makes the
+// writer raise `HOST_PIPE`, and `Failure` reaps the job at once: the worker that
+// was about to answer is killed and the caller reads a transport failure where a
+// named refusal was ready.  The window is not hypothetical, and it is not
+// permanent either: the host's own trace of the old order shows the queue still
+// holding the request at the moment the stream ended (`eof queued=1`).
+//
+// The interleaving is arranged as tightly as the protocol allows - the request and
+// the end of the stream in one burst, with a frame large enough that its write
+// cannot be assumed finished - and repeated, because the two orderings differ by a
+// thread hand-off rather than by an observable state.  The criterion is fixed
+// before the run, and it is conjunctive: every round must answer with the engine's
+// own name, no round may report a host failure, no round may end reaped, and the
+// answer must be the same in every round.  A round that produced no answer at all
+// is a failure of the criterion, not a missing measurement.
+const ROUNDS = 8;
+test('the frames already accepted reach the worker before the stream ends', { skip }, async () => {
+  const answers = [];
+  for (let round = 0; round < ROUNDS; round += 1) {
+    const { root: casePath, output } = caseRoot();
+    // A payload big enough to keep the frame out of a single small write, and one
+    // the worker has no reason to accept: the point is that it is *delivered*
+    // whole, so whatever the worker says about it is its own name rather than the
+    // transport's.
+    const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
+      input: { records: [], envelopeSaltHex: 'ab'.repeat(16), filler: 'x'.repeat(200_000) },
+      secret: null, closeAfterRequest: true });
+    const refused = run.events.find((event) => event.type === 'error');
+    const failed = run.events.find((event) => event.event === 'failed');
+    const exited = run.events.find((event) => event.event === 'exited');
+    answers.push({ round, code: refused?.error?.code ?? null, failed: failed?.code ?? null,
+      exitCode: exited?.exitCode ?? null, frames: run.events.length });
+  }
+  assert.deepEqual(answers.filter((answer) => answer.code === null), [],
+    `a round produced no engine answer: ${JSON.stringify(answers)}`);
+  assert.deepEqual(answers.filter((answer) => /^HOST_/.test(answer.code ?? '')), [],
+    `a transport failure replaced the worker's answer: ${JSON.stringify(answers)}`);
+  assert.deepEqual(answers.filter((answer) => answer.failed !== null), [],
+    `a round reported a host failure: ${JSON.stringify(answers)}`);
+  assert.deepEqual(answers.filter((answer) => answer.exitCode === 125), [],
+    `a round was reaped instead of exiting on its own: ${JSON.stringify(answers)}`);
+  assert.deepEqual([...new Set(answers.map((answer) => answer.code))], ['SENSITIVE_VAULT_KEY_UNAVAILABLE'],
+    `the rounds did not all answer by the key: ${JSON.stringify(answers)}`);
+});
+
 test('the host refuses a case request before the job is prepared', { skip }, async () => {
   // The guard rail stated as a test: a request frame on its own does not reach
   // the worker.  This is also why the other cases here drive a whole

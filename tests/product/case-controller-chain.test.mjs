@@ -235,6 +235,141 @@ test('policy.set commits a container through the real controller', {
   assert.equal(replay.result.policyDigest, policyDigest);
 });
 
+test('a replayed policy.set returns the first result, and the gates around it still hold', {
+  timeout: 180_000,
+}, async () => {
+  const info = await makeCase('重放案件');
+  const controller = await makeController(info, undefined);
+  const policyFile = join(info.caseRoot, '00_任务配置', 'policy.commit.json');
+  const ledgerFile = join(info.caseRoot, '04_审计与恢复', '.idempotency.jsonl');
+  const ledgerLines = async () => (await readFile(ledgerFile, 'utf8')).trim().split('\n').filter(Boolean).length;
+
+  const token = randomUUID();
+  const first = {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'policy.set', clientToken: token,
+    expectedPolicyDigest: digestOf(defaultPolicy()),
+    policy: { policyVersion: SENSITIVE_POLICY_VERSION, enabled: ['name', 'phone'] },
+  };
+  const written = await send(controller, first);
+  assert.equal(written.ok, true, `policy.set refused: ${JSON.stringify(written)}`);
+  const bytesAfterFirst = await readFile(policyFile);
+  const linesAfterFirst = await ledgerLines();
+
+  // (1) The same token with a fresh `requestId`: `requestId` is a per-delivery
+  //     field, not part of the intent, so this is the same request arriving
+  //     twice rather than a second one.  R1/R6 say it gets the first result.
+  const replayed = await send(controller, { ...first, requestId: randomUUID() });
+  assert.equal(replayed.ok, true, `the replay was refused: ${JSON.stringify(replayed)}`);
+  // Read back rather than recomputed: a second application would have made this
+  // revision 2.  The number is the reading that separates the two.
+  assert.equal(replayed.result.revision, written.result.revision);
+  assert.equal(replayed.result.policyDigest, written.result.policyDigest);
+  // And nothing was written for it - not the product, not one ledger line.  "The
+  // retry came back" and "the retry did nothing" are different claims and both
+  // are made here.
+  assert.equal(Buffer.compare(await readFile(policyFile), bytesAfterFirst), 0,
+    'the replay rewrote the product');
+  assert.equal(await ledgerLines(), linesAfterFirst, 'the replay appended to the ledger');
+
+  // (2) The same token carrying a *different* business request.  One token is one
+  //     intent; a second intent behind it is refused rather than answered with
+  //     the first intent's result.
+  const reused = await send(controller, { ...first, requestId: randomUUID(),
+    policy: { policyVersion: SENSITIVE_POLICY_VERSION, enabled: ['name'] } });
+  assert.equal(reused.ok, false,
+    `the same token was allowed a different request: ${JSON.stringify(reused)}`);
+  assert.equal(reused.error.code, 'IDEMPOTENCY_TOKEN_REUSED');
+
+  // (3) A *new* token naming a policy that has since moved on.  This is the
+  //     comparison the fix moved: it guards a new intent and must still refuse
+  //     one - the replay in (1) passes it only because a replay never reaches it.
+  const stale = await send(controller, { ...first, requestId: randomUUID(), clientToken: randomUUID() });
+  assert.equal(stale.ok, false,
+    `a new intent with a stale digest was accepted: ${JSON.stringify(stale)}`);
+  assert.equal(stale.error.code, 'SENSITIVE_POLICY_STALE');
+  // A refusal that wrote nothing: no second pending line for an attempt that was
+  // never made, and the product of the first write left where it was.
+  assert.equal(Buffer.compare(await readFile(policyFile), bytesAfterFirst), 0,
+    'the stale refusal rewrote the product');
+  assert.equal(await ledgerLines(), linesAfterFirst, 'the stale refusal appended to the ledger');
+
+  // (4) A new intent naming the policy now in force is admitted.  Without this,
+  //     (3) would also pass for an implementation that refused every new write.
+  const fresh = await send(controller, { ...first, requestId: randomUUID(), clientToken: randomUUID(),
+    expectedPolicyDigest: written.result.policyDigest });
+  assert.equal(fresh.ok, true, `the next revision was refused: ${JSON.stringify(fresh)}`);
+  assert.equal(fresh.result.revision, written.result.revision + 1);
+
+  // (5) The identity and session gates stand in front of the replay, not behind
+  //     it: a dead channel cannot borrow a token to read a result out, and an
+  //     envelope naming another case is refused before the token is even read.
+  const deadChannel = await controller.handle({ ...first, requestId: randomUUID() }, () => false);
+  assert.equal(deadChannel.ok, false);
+  assert.equal(deadChannel.error.code, 'FORBIDDEN');
+  const otherCase = await send(controller, { ...first, requestId: randomUUID(),
+    workspaceId: `${info.workspaceId}-other` });
+  assert.equal(otherCase.ok, false);
+  assert.equal(otherCase.error.code, 'WORKSPACE_CONFLICT');
+});
+
+// The concurrency half of the same claim, at the controller rather than at the
+// ledger: two deliveries of one token that overlap in time must still produce one
+// write.  `requestId` differs so the dispatcher's `seen` set cannot be what makes
+// this pass; the case lock and the ledger have to be.
+//
+// The lock is a refusal, not a queue - the loser of the race comes back `BUSY`,
+// named, rather than waiting to be answered from the ledger.  So the assertion is
+// on the invariant that holds under either ordering: whichever delivery reaches
+// the lock second writes nothing, and the case ends up with one attempt on disk.
+test('two overlapping deliveries of one token leave one attempt on disk', {
+  timeout: 180_000,
+}, async () => {
+  const info = await makeCase('并发重放案件');
+  const controller = await makeController(info, undefined);
+  const policyFile = join(info.caseRoot, '00_任务配置', 'policy.commit.json');
+  const ledgerFile = join(info.caseRoot, '04_审计与恢复', '.idempotency.jsonl');
+
+  const token = randomUUID();
+  const envelope = {
+    protocolVersion: 1, workspaceId: info.workspaceId, action: 'policy.set', clientToken: token,
+    expectedPolicyDigest: digestOf(defaultPolicy()),
+    policy: { policyVersion: SENSITIVE_POLICY_VERSION, enabled: ['name', 'phone'] },
+  };
+  const outcomes = await Promise.all([
+    send(controller, { ...envelope, requestId: randomUUID() }),
+    send(controller, { ...envelope, requestId: randomUUID() }),
+  ]);
+  const accepted = outcomes.filter((outcome) => outcome.ok);
+  assert.ok(accepted.length >= 1, `both deliveries were refused: ${JSON.stringify(outcomes)}`);
+  // A delivery that did not get through is refused by name, and only by these two
+  // names: "the case is being written" or "this token's attempt is not settled".
+  // A bare failure here would be the outcome the lock exists to prevent.
+  for (const refusal of outcomes.filter((outcome) => !outcome.ok))
+    assert.ok(['BUSY', 'DUPLICATE_IN_FLIGHT'].includes(refusal.error.code),
+      `a delivery lost the race for another reason: ${JSON.stringify(refusal)}`);
+  for (const outcome of accepted) {
+    assert.equal(outcome.result.revision, 1, 'an overlapping delivery advanced the revision');
+    assert.equal(outcome.result.policyDigest, accepted[0].result.policyDigest);
+  }
+  // One attempt on disk: a `pending` and the `committed` that settled it, sharing
+  // one `operationId`.  Two attempts would show as four lines, or as two pairs.
+  const lines = (await readFile(ledgerFile, 'utf8')).trim().split('\n').filter(Boolean).map((line) => JSON.parse(line));
+  assert.deepEqual(lines.map((row) => row.state), ['pending', 'committed'],
+    'the overlapping pair left more than one attempt in the ledger');
+  assert.equal(lines[0].operationId, lines[1].operationId);
+  const container = commitContainerSchema.parse(JSON.parse(await readFile(policyFile, 'utf8')));
+  assert.equal(container.resultPayload.revision, 1);
+
+  // And the same token, delivered once more now that nothing is running, is a
+  // replay: it gets the attempt that was written rather than adding a second.
+  const after = await send(controller, { ...envelope, requestId: randomUUID() });
+  assert.equal(after.ok, true, `the settling replay was refused: ${JSON.stringify(after)}`);
+  assert.equal(after.result.revision, 1);
+  assert.equal((await readFile(ledgerFile, 'utf8')).trim().split('\n').filter(Boolean).length, 2,
+    'the settling replay appended to the ledger');
+});
+
 test('a scan through the controller names the grant gap, not an unnamed failure', {
   skip: process.platform !== 'win32' || !existsSync(host),
   timeout: 900_000,

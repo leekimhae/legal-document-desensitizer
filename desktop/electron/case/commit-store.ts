@@ -51,6 +51,24 @@ export const ledgerPath = (caseRoot: string): string => join(caseRoot, IDEMPOTEN
 export const normalizedDigest = (bytes: Buffer): string =>
   createHash('sha256').update(bytes.toString('utf8').replace(/\r\n?/g, '\n'), 'utf8').digest('hex');
 
+/** The readings a first run produces: everything the container and the ledger
+ *  row need that cannot be known until the run is known to be a *first* one.
+ *
+ *  Two different reasons put a reading here rather than at the call site.
+ *  `policy.set`'s report names the next revision, which is read off the product
+ *  the write is admitted against (§4.7.4.4) - and that state does not exist
+ *  until the admission has passed.  The other three carry the engine's own
+ *  answer, and running the engine is first-run work: a replay must not scan or
+ *  seal a second time, because the ledger already holds the answer it is about
+ *  to hand back, and for `vault.seal` a second run means asking the lawyer for
+ *  a passphrase that the first run already used. */
+export interface CommitBody {
+  inputDigest: string;
+  stableDigest: string;
+  resultPayload: Record<string, unknown>;
+  payload: Record<string, unknown>;
+}
+
 export interface CommitRequest {
   caseRoot: string;
   action: keyof typeof CASE_ARTIFACTS;
@@ -58,10 +76,42 @@ export interface CommitRequest {
   token: string;
   requestId: string;
   requestDigest: string;
-  inputDigest: string;
-  stableDigest: string;
-  resultPayload: Record<string, unknown>;
-  payload: Record<string, unknown>;
+  /** Runs only when the ledger says this is a first run - the admission came
+   *  back `proceed`, so the line about to be appended is this attempt's own
+   *  `pending` line.  It is not called for a replay, a refusal, or an unsettled
+   *  gate, and that is the whole point of the field: answering a replay is only
+   *  possible if nothing in front of the answer needed a reading a replay cannot
+   *  supply.
+   *
+   *  A *domain* precondition belongs in here, not at the call site.  `policy.set`
+   *  compares `expectedPolicyDigest` with the policy on disk, and that comparison
+   *  means something different depending on which arrival it guards: for a new
+   *  intent it is "you are editing a policy you have not seen", but for a retry
+   *  of an intent that already committed it is only "the policy moved" - which
+   *  is true of every retry of a successful write, because the write is what
+   *  moved it.  Evaluated before the admission, as it was, it refuses the very
+   *  retry R1/R6 exist to answer. */
+  body?: () => Promise<CommitBody>;
+  /** The same four readings, given directly, for callers that already hold
+   *  them.  The failure-injection tests drive the ledger this way: there the
+   *  subject is the ledger, and how a reading was produced is not.  Exactly one
+   *  of `body` and this group must be present. */
+  inputDigest?: string;
+  stableDigest?: string;
+  resultPayload?: Record<string, unknown>;
+  payload?: Record<string, unknown>;
+}
+
+/** The direct form, with a missing field named rather than allowed to reach the
+ *  container as `undefined` - `buildContainer` would reject it, but as a schema
+ *  failure whose message says nothing about which of the two request shapes the
+ *  caller was trying to use. */
+function directReadings(request: CommitRequest): CommitBody {
+  const { inputDigest, stableDigest, resultPayload, payload } = request;
+  if (inputDigest === undefined || stableDigest === undefined
+    || resultPayload === undefined || payload === undefined)
+    throw new Error('commit-store: a CommitRequest needs either `body` or all four readings');
+  return { inputDigest, stableDigest, resultPayload, payload };
 }
 
 export type CommitOutcome =
@@ -189,6 +239,15 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
     return refuse(ADMISSION_CODES[admission.kind]);
   }
 
+  // Resolved here rather than at the call site, because this is the first point
+  // at which "this really is a first run" is known and the last point at which
+  // nothing has been written.  Every earlier return answered from the ledger, so
+  // a replay reaches none of the work below: not the engine, not the
+  // precondition, not the `pending` line.  A body that refuses - `policy.set`'s
+  // stale digest, for one - therefore leaves the ledger exactly as it found it,
+  // which is why the refusal can be re-sent against the same token.
+  const readings = request.body ? await request.body() : directReadings(request);
+
   const before = await readArtifact(broker, target, request.caseRoot);
   if (before.kind === 'unreadable') return refuse('IDEMPOTENCY_LEDGER_INVALID');
   const preStateDigest = before.kind === 'bytes' ? bytesDigest(before.bytes) : null;
@@ -196,8 +255,8 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
 
   const operationId = randomUUID();
   const container: CommitContainer = buildContainer({
-    action: request.action, operationId, requestDigest: request.requestDigest, inputDigest: request.inputDigest,
-    preStateDigest, resultPayload: request.resultPayload, stableDigest: request.stableDigest, payload: request.payload,
+    action: request.action, operationId, requestDigest: request.requestDigest, inputDigest: readings.inputDigest,
+    preStateDigest, resultPayload: readings.resultPayload, stableDigest: readings.stableDigest, payload: readings.payload,
   });
   // The bytes are assembled once.  What the `pending` line promises and what the
   // rename publishes are the same Buffer, which is what makes V3 checkable.
@@ -206,7 +265,7 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
   await appendLine(broker, request.caseRoot, serializeRow(buildRow({
     schemaVersion: IDEMPOTENCY_SCHEMA_VERSION,
     seq: nextSeq(rows), token: request.token, workspaceId: request.workspaceId, action: request.action,
-    operationId, requestDigest: request.requestDigest, inputDigest: request.inputDigest, preStateDigest,
+    operationId, requestDigest: request.requestDigest, inputDigest: readings.inputDigest, preStateDigest,
     preStateBytes, commitKind: 'replace', intendedWriteBytes: intended.length,
     intendedWriteDigest: bytesDigest(intended), acceptedResult: {}, state: 'pending',
     artifactBytes: null, artifactDigest: null, resultPayload: {}, stableDigest: null,
@@ -226,7 +285,7 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
   await appendLine(broker, request.caseRoot, serializeRow(settleRow(current.rows[current.rows.length - 1],
     'committed', nextSeq(current.rows), { kind: 'bytes', bytes: written.bytes })));
 
-  return { kind: 'committed', payload: request.resultPayload, replay: false };
+  return { kind: 'committed', payload: readings.resultPayload, replay: false };
 }
 
 /** Reconciliation for one unsettled row: read what is on disk, decide whether the

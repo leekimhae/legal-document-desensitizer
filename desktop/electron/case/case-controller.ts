@@ -140,31 +140,42 @@ export function createCaseController(deps: CaseControllerDeps) {
   }
 
   async function handlePolicySet(input: Extract<CaseRequest, { action: 'policy.set' }>) {
+    // What the policy *is* is decided before the lock: it is a statement about
+    // the request, and no reading of the case can change it.
     const decision = decideSensitivePolicy(input.policy, catalogue);
     if (!decision.ok) throw new CaseRefusal(decision.code);
     const policy = sensitivePolicySchema.parse({ policyVersion: catalogue.policyVersion, enabled: decision.enabled });
     const policyDigest = sha256(canonical(policy));
     const caseRoot = await caseRootOf(input.workspaceId);
-    const attempt = async () => await withCaseLock(caseRoot, async (broker) => {
-      const current = await readCommitted(broker, caseRoot, 'policy.set');
-      if (current.kind === 'refused') throw new CaseRefusal(current.code);
-      const onDisk = current.kind === 'none'
-        ? sha256(canonical(sensitivePolicySchema.parse({ policyVersion: catalogue.policyVersion,
-          enabled: catalogue.categories.map((entry) => entry.id) })))
-        : current.container.resultPayload.policyDigest as string;
-      if (onDisk !== input.expectedPolicyDigest) throw new CaseRefusal('SENSITIVE_POLICY_STALE');
-      const revision = (current.kind === 'none' ? 0 : current.container.resultPayload.revision as number) + 1;
-      const report = { revision, policyDigest };
-      return await commitReplace(broker, {
-        caseRoot, action: 'policy.set', workspaceId: input.workspaceId, token: input.clientToken,
-        requestId: input.requestId,
-        requestDigest: requestDigest('policy.set', { policyDigest, expectedPolicyDigest: input.expectedPolicyDigest,
-          workspaceId: input.workspaceId }, { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
-        inputDigest: intentDigest('policy.set', { expectedPolicyDigest: input.expectedPolicyDigest, policyDigest }),
-        stableDigest: sha256(canonical(report)),
-        resultPayload: report, payload: policy as unknown as Record<string, unknown>,
-      });
-    });
+    const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
+      caseRoot, action: 'policy.set', workspaceId: input.workspaceId, token: input.clientToken,
+      requestId: input.requestId,
+      requestDigest: requestDigest('policy.set', { policyDigest, expectedPolicyDigest: input.expectedPolicyDigest,
+        workspaceId: input.workspaceId }, { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
+      // §4.7.4.2 step 1's digest comparison is a statement about the product, so
+      // it belongs to the first-run body rather than in front of the admission.
+      // In front, it also ran on a *replay*, where it reads as "the policy moved"
+      // - which is true of every retry of a successful write, because the write
+      // is what moved it - and refused the retry that R1/R6 exist to answer.  The
+      // revision is read here for the same reason: "the next revision" is a
+      // reading of the state the write is admitted against.
+      body: async () => {
+        const current = await readCommitted(broker, caseRoot, 'policy.set');
+        if (current.kind === 'refused') throw new CaseRefusal(current.code);
+        const onDisk = current.kind === 'none'
+          ? sha256(canonical(sensitivePolicySchema.parse({ policyVersion: catalogue.policyVersion,
+            enabled: catalogue.categories.map((entry) => entry.id) })))
+          : current.container.resultPayload.policyDigest as string;
+        if (onDisk !== input.expectedPolicyDigest) throw new CaseRefusal('SENSITIVE_POLICY_STALE');
+        const revision = (current.kind === 'none' ? 0 : current.container.resultPayload.revision as number) + 1;
+        const report = { revision, policyDigest };
+        return {
+          inputDigest: intentDigest('policy.set', { expectedPolicyDigest: input.expectedPolicyDigest, policyDigest }),
+          stableDigest: sha256(canonical(report)), resultPayload: report,
+          payload: policy as unknown as Record<string, unknown>,
+        };
+      },
+    }));
     const outcome = await attempt();
     if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
     // The first result comes back from the ledger on a replay and from the caller
@@ -197,31 +208,36 @@ export function createCaseController(deps: CaseControllerDeps) {
     const caseRoot = await caseRootOf(input.workspaceId);
     const documents = await caseDocuments(deps.store, input.workspaceId, input.materialIds);
     if (!documents.length) throw new CaseRefusal('INVALID_REQUEST');
-    const payload = { policy: null as unknown, documents };
-    const attempt = async () => await withCaseLock(caseRoot, async (broker) => {
-      // The policy is read inside the lock, not before it: the lock is a named
-      // mutex and is not reentrant, so reading it through a second `withCaseLock`
-      // would either deadlock or, worse, read a policy that a concurrent write
-      // replaced between the check and the job.
-      payload.policy = await readPolicyInLock(broker, caseRoot, input.policyDigest);
-      const inputDigest = intentDigest('scan.run', { payload });
-      const sourceSha256 = sha256(canonical({ payload }));
-      const engine = await runCaseJob(engineDeps(input.timeoutMs), {
-        action: 'scan.run', caseRoot, caseId: input.workspaceId, input: payload,
-        sourceSha256, secret: null,
-      });
-      const receipt = sensitiveScanReceiptSchema.parse(engine.receipt);
-      return await commitReplace(broker, {
-        caseRoot, action: 'scan.run', workspaceId: input.workspaceId, token: input.clientToken,
-        requestId: input.requestId,
-        requestDigest: requestDigest('scan.run', { policyDigest: input.policyDigest,
-          materialIds: input.materialIds ?? null, workspaceId: input.workspaceId },
-          { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
-        inputDigest, stableDigest: sha256(canonical(receipt)),
-        resultPayload: { ...receipt, policyDigest: input.policyDigest },
-        payload: receipt as unknown as Record<string, unknown>,
-      });
-    });
+    const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
+      caseRoot, action: 'scan.run', workspaceId: input.workspaceId, token: input.clientToken,
+      requestId: input.requestId,
+      requestDigest: requestDigest('scan.run', { policyDigest: input.policyDigest,
+        materialIds: input.materialIds ?? null, workspaceId: input.workspaceId },
+        { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
+      body: async () => {
+        // The policy is read inside the lock, not before it: the lock is a named
+        // mutex and is not reentrant, so reading it through a second `withCaseLock`
+        // would either deadlock or, worse, read a policy that a concurrent write
+        // replaced between the check and the job.
+        const policy = await readPolicyInLock(broker, caseRoot, input.policyDigest);
+        const payload = { policy, documents };
+        const inputDigest = intentDigest('scan.run', { payload });
+        const sourceSha256 = sha256(canonical({ payload }));
+        // Running the engine is first-run work, so it lives here rather than in
+        // front of the admission: a replay is answered from the ledger and must
+        // not scan a second time.
+        const engine = await runCaseJob(engineDeps(input.timeoutMs), {
+          action: 'scan.run', caseRoot, caseId: input.workspaceId, input: payload,
+          sourceSha256, secret: null,
+        });
+        const receipt = sensitiveScanReceiptSchema.parse(engine.receipt);
+        return {
+          inputDigest, stableDigest: sha256(canonical(receipt)),
+          resultPayload: { ...receipt, policyDigest: input.policyDigest },
+          payload: receipt as unknown as Record<string, unknown>,
+        };
+      },
+    }));
     const outcome = await attempt();
     if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
     return sensitiveScanReceiptSchema.parse(outcome.payload);
@@ -230,38 +246,43 @@ export function createCaseController(deps: CaseControllerDeps) {
   async function handleResolveRun(input: Extract<CaseRequest, { action: 'resolve.run' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
     const documents = await caseDocuments(deps.store, input.workspaceId);
-    const attempt = async () => await withCaseLock(caseRoot, async (broker) => {
-      // The read-before-write gate: a resolve that was assembled against a
-      // different scan is refused rather than applied, because the two products
-      // would then disagree about the same case with nothing saying which is which.
-      const scanned = await readCommitted(broker, caseRoot, 'scan.run');
-      if (scanned.kind === 'refused') throw new CaseRefusal(scanned.code);
-      // `sensitiveScanReceiptSchema` carries no `scanReceiptDigest` of its own,
-      // so the staleness comparison is made here, on the request side, against
-      // the digest of the receipt the scan actually produced.
-      const onDisk = scanned.kind === 'none' ? null
-        : sha256(canonical(sensitiveScanReceiptSchema.parse(scanned.container.payload)));
-      if (onDisk !== input.scanReceiptDigest) throw new CaseRefusal('SENSITIVE_SCAN_STALE');
-      const policy = await readPolicyInLock(broker, caseRoot, null);
-      const payload = { policy, documents, decisions: [] };
-      const inputDigest = intentDigest('resolve.run', { payload, scanReceiptDigest: input.scanReceiptDigest });
-      const sourceSha256 = sha256(canonical({ payload }));
-      const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
-        action: 'resolve.run', caseRoot, caseId: input.workspaceId, input: payload,
-        sourceSha256, secret: null,
-      });
-      const receipt = sensitiveResolutionReceiptSchema.parse(engine.receipt);
-      return await commitReplace(broker, {
-        caseRoot, action: 'resolve.run', workspaceId: input.workspaceId, token: input.clientToken,
-        requestId: input.requestId,
-        requestDigest: requestDigest('resolve.run', { scanReceiptDigest: input.scanReceiptDigest,
-          workspaceId: input.workspaceId },
-          { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
-        inputDigest, stableDigest: sha256(canonical(receipt)),
-        resultPayload: { ...receipt, scanReceiptDigest: input.scanReceiptDigest },
-        payload: receipt as unknown as Record<string, unknown>,
-      });
-    });
+    const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
+      caseRoot, action: 'resolve.run', workspaceId: input.workspaceId, token: input.clientToken,
+      requestId: input.requestId,
+      requestDigest: requestDigest('resolve.run', { scanReceiptDigest: input.scanReceiptDigest,
+        workspaceId: input.workspaceId },
+        { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
+      body: async () => {
+        // The read-before-write gate: a resolve that was assembled against a
+        // different scan is refused rather than applied, because the two products
+        // would then disagree about the same case with nothing saying which is which.
+        // It sits in the first-run body for the same reason `policy.set`'s does:
+        // a retry of a resolve that already committed is asking for the result it
+        // already has, not claiming a scan it never saw.
+        const scanned = await readCommitted(broker, caseRoot, 'scan.run');
+        if (scanned.kind === 'refused') throw new CaseRefusal(scanned.code);
+        // `sensitiveScanReceiptSchema` carries no `scanReceiptDigest` of its own,
+        // so the staleness comparison is made here, on the request side, against
+        // the digest of the receipt the scan actually produced.
+        const onDisk = scanned.kind === 'none' ? null
+          : sha256(canonical(sensitiveScanReceiptSchema.parse(scanned.container.payload)));
+        if (onDisk !== input.scanReceiptDigest) throw new CaseRefusal('SENSITIVE_SCAN_STALE');
+        const policy = await readPolicyInLock(broker, caseRoot, null);
+        const payload = { policy, documents, decisions: [] };
+        const inputDigest = intentDigest('resolve.run', { payload, scanReceiptDigest: input.scanReceiptDigest });
+        const sourceSha256 = sha256(canonical({ payload }));
+        const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+          action: 'resolve.run', caseRoot, caseId: input.workspaceId, input: payload,
+          sourceSha256, secret: null,
+        });
+        const receipt = sensitiveResolutionReceiptSchema.parse(engine.receipt);
+        return {
+          inputDigest, stableDigest: sha256(canonical(receipt)),
+          resultPayload: { ...receipt, scanReceiptDigest: input.scanReceiptDigest },
+          payload: receipt as unknown as Record<string, unknown>,
+        };
+      },
+    }));
     const outcome = await attempt();
     if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
     return sensitiveResolutionReceiptSchema.parse(outcome.payload);
@@ -269,65 +290,75 @@ export function createCaseController(deps: CaseControllerDeps) {
 
   async function handleVaultSeal(input: Extract<CaseRequest, { action: 'vault.seal' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
-    // The passphrase is collected here, once, and lives only as long as this
-    // call: it is not a field of the request, not a field of any stored shape,
-    // and `collectSecret` is the only thing that can produce one.  Without a
-    // collector wired in the action refuses by name instead of sealing under a
-    // key derived from nothing.
+    // The passphrase lives only as long as one first run: it is not a field of
+    // the request, not a field of any stored shape, and `collectSecret` is the
+    // only thing that can produce one.  Without a collector wired in the action
+    // refuses by name instead of sealing under a key derived from nothing.
     if (!deps.collectSecret) throw new CaseRefusal('SENSITIVE_VAULT_KEY_UNAVAILABLE');
-    const collected = await deps.collectSecret();
-    // No collector is wired and the lawyer cancelling the native prompt are the
-    // same refusal from here on: there is no second way to obtain a passphrase,
-    // so an absent one means this case cannot be sealed right now.
-    if (!collected?.length) throw new CaseRefusal('SENSITIVE_VAULT_KEY_UNAVAILABLE');
-    const secret: Buffer = collected;
-    try {
-      const attempt = async () => await withCaseLock(caseRoot, async (broker) => {
+    const collectSecret = deps.collectSecret;
+    const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
+      caseRoot, action: 'vault.seal', workspaceId: input.workspaceId, token: input.clientToken,
+      requestId: input.requestId,
+      requestDigest: requestDigest('vault.seal', { resolutionDigest: input.resolutionDigest,
+        workspaceId: input.workspaceId },
+        { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
+      // Collecting the passphrase is first-run work, and deliberately so: a
+      // replay of a seal that already committed is answered from the ledger
+      // above, without reaching this body, so the lawyer is not asked to type
+      // the passphrase again for a seal that has already happened.  The cost is
+      // that the case lock is held across the native prompt - the same cost the
+      // seal itself already pays while the engine runs, and the prompt is
+      // modal, so there is no concurrent action for the lock to be holding up.
+      body: async () => {
         const sealed = await readCommitted(broker, caseRoot, 'resolve.run');
         if (sealed.kind === 'refused') throw new CaseRefusal(sealed.code);
         const resolvedPayload = sealed.kind === 'none' ? null : sealed.container.payload;
         const resolutionDigest = resolvedPayload === null ? null : sha256(canonical(resolvedPayload));
         if (resolutionDigest !== input.resolutionDigest) throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
         const resolved = sensitiveResolutionReceiptSchema.parse(resolvedPayload);
-        // `vault._checked_records` takes `{token, categoryId, values}`, and the
-        // resolution receipt's entities carry exactly those three readings plus
-        // provenance this layer does not seal.  The mapping restores *values*,
-        // so `surfaceForms` is what goes in - not `mentionIds`, which would
-        // restore positions rather than text.
-        const records = resolved.entities.map((entity) => ({ token: entity.token,
-          categoryId: entity.categoryId, values: entity.surfaceForms }));
-        // A fresh salt per seal: the salt is not a secret, but reusing one would
-        // make a single disclosure worth more than it should be, and the key is
-        // derived from it.  The passphrase's own salt is a different value and
-        // lives in `vault-passphrase.json`.
-        const envelopeSaltHex = randomBytes(16).toString('hex');
-        const payload = { records, envelopeSaltHex, decisions: [] };
-        const inputDigest = intentDigest('vault.seal', { resolutionDigest, records });
-        const sourceSha256 = sha256(canonical({ payload }));
-        const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
-          action: 'vault.seal', caseRoot, caseId: input.workspaceId, input: payload,
-          sourceSha256, secret,
-        });
-        const receipt = sensitiveVaultReceiptSchema.parse(engine.receipt);
-        return await commitReplace(broker, {
-          caseRoot, action: 'vault.seal', workspaceId: input.workspaceId, token: input.clientToken,
-          requestId: input.requestId,
-          requestDigest: requestDigest('vault.seal', { resolutionDigest, workspaceId: input.workspaceId },
-            { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
-          inputDigest, stableDigest: sha256(canonical(receipt)),
-          resultPayload: { ...receipt, resolutionDigest },
-          payload: receipt as unknown as Record<string, unknown>,
-        });
-      });
-      const outcome = await attempt();
-      if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
-      return sensitiveVaultReceiptSchema.parse(outcome.payload);
-    } finally {
-      // The buffer is wiped on every exit path, including the refusal ones: a
-      // passphrase left alive in exactly the run that failed is the one most
-      // likely to end up quoted in a report.
-      secret.fill(0);
-    }
+        // No collector is wired and the lawyer cancelling the native prompt are
+        // the same refusal from here on: there is no second way to obtain a
+        // passphrase, so an absent one means this case cannot be sealed now.
+        const collected = await collectSecret();
+        if (!collected?.length) throw new CaseRefusal('SENSITIVE_VAULT_KEY_UNAVAILABLE');
+        const secret: Buffer = collected;
+        try {
+          // `vault._checked_records` takes `{token, categoryId, values}`, and the
+          // resolution receipt's entities carry exactly those three readings plus
+          // provenance this layer does not seal.  The mapping restores *values*,
+          // so `surfaceForms` is what goes in - not `mentionIds`, which would
+          // restore positions rather than text.
+          const records = resolved.entities.map((entity) => ({ token: entity.token,
+            categoryId: entity.categoryId, values: entity.surfaceForms }));
+          // A fresh salt per seal: the salt is not a secret, but reusing one would
+          // make a single disclosure worth more than it should be, and the key is
+          // derived from it.  The passphrase's own salt is a different value and
+          // lives in `vault-passphrase.json`.
+          const envelopeSaltHex = randomBytes(16).toString('hex');
+          const payload = { records, envelopeSaltHex, decisions: [] };
+          const inputDigest = intentDigest('vault.seal', { resolutionDigest, records });
+          const sourceSha256 = sha256(canonical({ payload }));
+          const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+            action: 'vault.seal', caseRoot, caseId: input.workspaceId, input: payload,
+            sourceSha256, secret,
+          });
+          const receipt = sensitiveVaultReceiptSchema.parse(engine.receipt);
+          return {
+            inputDigest, stableDigest: sha256(canonical(receipt)),
+            resultPayload: { ...receipt, resolutionDigest },
+            payload: receipt as unknown as Record<string, unknown>,
+          };
+        } finally {
+          // The buffer is wiped on every exit path, including the refusal ones: a
+          // passphrase left alive in exactly the run that failed is the one most
+          // likely to end up quoted in a report.
+          secret.fill(0);
+        }
+      },
+    }));
+    const outcome = await attempt();
+    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    return sensitiveVaultReceiptSchema.parse(outcome.payload);
   }
 
   /** The policy in force, read while the caller already holds the case lock.

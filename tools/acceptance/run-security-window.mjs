@@ -17,6 +17,14 @@ function runElectron() {
     const childEnvironment = { ...process.env };
     childEnvironment.LOCALAPPDATA = join(smokeRoot,'local-app-data');
     delete childEnvironment.ELECTRON_RENDERER_URL;
+    // Electron must be Electron.  When `ELECTRON_RUN_AS_NODE` is set - it is in
+    // some shells, including the one this acceptance has been run from - the
+    // launched binary behaves as plain node, which resolves `electron` as a
+    // CommonJS package and dies with `does not provide an export named
+    // 'BrowserWindow'` before any window exists.  That reads as a product failure
+    // and is not one, so the variable is dropped for this child only: the parent
+    // environment is left exactly as it was found.
+    delete childEnvironment.ELECTRON_RUN_AS_NODE;
     const child = spawn(
       electronPath,
       [acceptanceEntry, `--user-data-dir=${join(smokeRoot, 'user-data')}`],

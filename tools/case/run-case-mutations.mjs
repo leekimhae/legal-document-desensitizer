@@ -176,8 +176,7 @@ const MUTANTS = [
     why: 'The receipt is the shape Main accepts from the engine, and a schema that has lost one of its fields still has to refuse the receipt the engine sends - which is what makes the field set a contract rather than a description.',
   },
   {
-    id: 'a-cancel-answer-keeps-its-own-wording',
-    requirement: '条件 3 · 取消回答的传递（本轮修复的第二个缺陷）',
+    id: 'a-cancel-answer-keeps-its-own-wording',    requirement: '条件 3 · 取消回答的传递（本轮修复的第二个缺陷）',
     file: 'desktop/native/SidecarHost.cs',
     anchor: '||(message!=_ENGINE_MESSAGE&&(!messages.TryGetValue(code,out declared)||message!=declared)))',
     replace: '||message!=_ENGINE_MESSAGE)',
@@ -186,6 +185,59 @@ const MUTANTS = [
     build: ['tools/windows/build-sidecar-host.mjs'],
     expect: ['a cancel reaches the worker while the job is still running'],
     why: 'The defect this restores: with only the engine placeholder admitted, the worker\'s own wording for CANCELLED - which is the shared IPC table\'s wording in `ipc-contract.ts` - is refused as a protocol error and the job is reaped, so the caller never sees the cancellation it asked for.',
+  },
+  {
+    id: 'the-publish-area-is-refused',
+    requirement: '条件 5 · 路径拒绝表（Agent 发布区不得写入）',
+    // The predicate is the single owner of this refusal: one function answers
+    // "is this path inside the publish area", the mapping guard calls it first,
+    // and the agreement table compares it against its TypeScript twin.  Making it
+    // answer "no" is therefore both the leak and the disagreement, and both are
+    // declared here rather than discovered.
+    file: 'python-core/desensitizer_core/sensitive/vault.py',
+    anchor: '    return any(part == publish_root.lower() for part in parts)',
+    replace: '    return False',
+    command: ['tools/sensitive/run-vault-acceptance.mjs'],
+    detector: 'acceptance',
+    // Declared first as the two named checks this mutant is about.  The run
+    // refuted that: five more checks read the same predicate - the reachability
+    // pair, the both-ways comparison, the artifact's absolute-path record, and the
+    // vault's own unit tests.  The narrow declaration and its reading are kept,
+    // and the corrected one lists all six.
+    declaredFirst: ['the-publish-guard-agrees-with-its-typescript-twin',
+      'the-publish-area-is-refused-and-stays-empty'],
+    expect: ['a-path-wrong-in-both-ways-reports-the-leaking-one',
+      'both-guard-outcomes-are-reachable',
+      'the-artifact-records-no-secret-and-no-absolute-path',
+      'the-publish-area-is-refused-and-stays-empty',
+      'the-publish-guard-agrees-with-its-typescript-twin',
+      'unit-test_sensitive_vault'],
+    revision: 'one predicate answers "is this path in the publish area" for the mapping guard, for the agreement table, for the reachability pair and for the unit tests, so making it constant is refused by all of them: the corrected declaration is those six check ids, enumerated.',
+    why: 'Writing a vault into the Agent publish area is the one mistake that cannot be undone by moving a file back, which is why it is refused first and by its own code. A predicate that never recognises the area is that mistake, made by the layer whose only job is to prevent it.',
+  },
+  {
+    id: 'the-log-keeps-no-key-material',
+    requirement: '条件 5 · 容器与日志里不出现口令／master／派生键',
+    // The redactor's whole job is to decide which records are dropped.  Emptying
+    // the set of forms it looks for is the leak the acceptance scans a real log
+    // file for: nothing is scrubbed, so the log keeps whatever was written.
+    file: 'python-core/desensitizer_core/sensitive/vault.py',
+    anchor: '        for form, label in self._forms.items():',
+    replace: '        for form, label in {}.items():',
+    command: ['tools/sensitive/run-vault-acceptance.mjs'],
+    detector: 'acceptance',
+    // Same correction as the publish predicate: the declared pair was the two
+    // checks the leak is named after, and the reading added the whole-disk scan
+    // and the vault's own unit tests.  Old declaration and reading kept; the
+    // corrected one lists all four.
+    declaredFirst: ['the-filter-dropped-the-records-that-carried-secrets',
+      'the-log-holds-no-key-material'],
+    expect: ['no-plain-value-no-master-and-no-key-anywhere-on-disk',
+      'the-filter-dropped-the-records-that-carried-secrets',
+      'the-log-holds-no-key-material',
+      'unit-test_sensitive_vault'],
+    revision: 'a filter that matches nothing does not only fail to drop the records: the disk-wide scan finds the key material and the unit tests fail with it, so the corrected declaration is those four check ids, enumerated.',
+    why: 'The filter is what stands between a careless logger and a key on disk, and a filter that matches nothing reports clean while keeping everything.',
   },
 ];
 
@@ -230,18 +282,43 @@ function preflight() {
 // making progress".
 const RUN_TIMEOUT_MS = 10 * 60 * 1000;
 
-function run(command) {
-  const result = spawnSync(process.execPath, command,
+// A probe is not always a TAP file.  The vault acceptance states its verdict as
+// `<task> acceptance: passed|failed (n/N checks)` and then one `FAILED <id>: …`
+// line per failing check, while the board-shaped runners print one JSON line per
+// check (`{"task":…,"check":…,"status":"failed"}`).  Both name the requirement in
+// the vocabulary of the board that owns it, which is what a failure set has to be
+// in - a TAP-shaped proxy would not state the container assertions at all.
+//
+// This was got wrong once, and the reading was an empty set that looked like "the
+// mutant was invisible": the detector matched a shape the runner never prints.
+// `ran` below is the guard that separates the two, and a run with no verdict is
+// reported as "未完成" rather than as an empty failure set.
+const DETECTORS = {
+  tap: (output) => [...output.matchAll(/^not ok \d+ - (.+)$/gmu)].map((match) => match[1].trim()),
+  acceptance: (output) => [
+    ...output.matchAll(/^ {2}FAILED ([^:]+):/gmu),
+    ...output.matchAll(/\{"task":"[^"]*","check":"([^"]+)","status":"failed"\}/gu),
+  ].map((match) => match[1].trim()),
+};
+const VERDICT = {
+  tap: (output) => /^# tests \d+$/mu.test(output),
+  acceptance: (output) => /acceptance: (?:passed|failed) \(\d+\/\d+ checks\)/u.test(output)
+    || /"check":/u.test(output),
+};
+
+function run(mutant) {
+  const kind = mutant.detector ?? 'tap';
+  const result = spawnSync(process.execPath, mutant.command,
     { cwd: ROOT, encoding: 'utf8', windowsHide: true, timeout: RUN_TIMEOUT_MS });
   const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
-  const failing = [...output.matchAll(/^not ok \d+ - (.+)$/gmu)].map((match) => match[1].trim());
+  const failing = DETECTORS[kind](output);
   // A killed runner is reported as such rather than as a status: `null` status
   // and the file-level TAP lines are exactly what a truncated run produces, and
   // reading them as "the declared set did not turn red" would blame the test.
   const timedOut = result.error?.code === 'ETIMEDOUT' || result.signal !== null;
   const summary = /^# (tests|pass|fail) (\d+)$/gmu;
   const counts = Object.fromEntries([...output.matchAll(summary)].map((match) => [match[1], Number(match[2])]));
-  return { status: result.status, failing, output, timedOut, counts };
+  return { status: result.status, failing, output, timedOut, counts, ran: VERDICT[kind](output) };
 }
 
 function apply(mutant) {
@@ -273,7 +350,7 @@ for (const mutant of SELECTED) {
   const original = read(mutant.file);
   const before = digest(mutant.file);
   apply(mutant);
-  const observed = run(mutant.command);
+  const observed = run(mutant);
   restore(mutant, original);
   const after = digest(mutant.file);
   const declared = [...mutant.expect].sort();
@@ -281,7 +358,7 @@ for (const mutant of SELECTED) {
   results.push({ id: mutant.id, requirement: mutant.requirement, why: mutant.why,
     declaredFirst: mutant.declaredFirst ?? null, revision: mutant.revision ?? null,
     declared, observed: seen, agree: JSON.stringify(declared) === JSON.stringify(seen),
-    restored: before === after, ranToCompletion: !observed.timedOut && observed.counts.tests !== undefined,
+    restored: before === after, ranToCompletion: !observed.timedOut && observed.ran,
     timedOut: observed.timedOut, counts: observed.counts, status: observed.status });
   console.log(`${results.at(-1).agree ? 'AGREE   ' : 'DISAGREE'} ${mutant.id} declared=${JSON.stringify(declared)} observed=${JSON.stringify(seen)} restored=${before === after} timedOut=${observed.timedOut} counts=${JSON.stringify(observed.counts)}`);
 }
@@ -295,13 +372,13 @@ for (const mutant of SELECTED) {
 // that measures something nobody declared.
 const control = [];
 const seen = new Set();
-for (const { command } of SELECTED) {
-  const key = command.join('\u0000');
+for (const one of SELECTED) {
+  const key = one.command.join('\u0000');
   if (seen.has(key)) continue;
   seen.add(key);
-  const observed = run(command);
-  control.push({ command: command.join(' '), failing: [...new Set(observed.failing)].sort(), status: observed.status });
-  console.log(`CONTROL ${observed.failing.length === 0 ? 'GREEN' : 'RED'} ${command.join(' ')} ${JSON.stringify([...new Set(observed.failing)].sort())}`);
+  const observed = run(one);
+  control.push({ command: one.command.join(' '), failing: [...new Set(observed.failing)].sort(), status: observed.status });
+  console.log(`CONTROL ${observed.failing.length === 0 ? 'GREEN' : 'RED'} ${one.command.join(' ')} ${JSON.stringify([...new Set(observed.failing)].sort())}`);
 }
 
 mkdirSync(dirname(REPORT), { recursive: true });

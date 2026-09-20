@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "recordedAt": "2026-09-20T01:03:31.709Z",
+  "mutants": [
+    {
+      "id": "the-publish-area-is-refused",
+      "requirement": "条件 5 · 路径拒绝表（Agent 发布区不得写入）",
+      "why": "Writing a vault into the Agent publish area is the one mistake that cannot be undone by moving a file back, which is why it is refused first and by its own code. A predicate that never recognises the area is that mistake, made by the layer whose only job is to prevent it.",
+      "declaredFirst": [
+        "the-publish-guard-agrees-with-its-typescript-twin",
+        "the-publish-area-is-refused-and-stays-empty"
+      ],
+      "revision": "one predicate answers \"is this path in the publish area\" for the mapping guard, for the agreement table, for the reachability pair and for the unit tests, so making it constant is refused by all of them: the corrected declaration is those six check ids, enumerated.",
+      "declared": [
+        "a-path-wrong-in-both-ways-reports-the-leaking-one",
+        "both-guard-outcomes-are-reachable",
+        "the-artifact-records-no-secret-and-no-absolute-path",
+        "the-publish-area-is-refused-and-stays-empty",
+        "the-publish-guard-agrees-with-its-typescript-twin",
+        "unit-test_sensitive_vault"
+      ],
+      "observed": [
+        "a-path-wrong-in-both-ways-reports-the-leaking-one",
+        "both-guard-outcomes-are-reachable",
+        "the-artifact-records-no-secret-and-no-absolute-path",
+        "the-publish-area-is-refused-and-stays-empty",
+        "the-publish-guard-agrees-with-its-typescript-twin",
+        "unit-test_sensitive_vault"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {},
+      "status": 1
+    }
+  ],
+  "control": [
+    {
+      "command": "tools/sensitive/run-vault-acceptance.mjs",
+      "failing": [],
+      "status": 0
+    }
+  ],
+  "judgement": "the observed failure set must equal the set declared before the mutation was applied",
+  "restoration": "every touched file is compared by sha256 against the digest taken before the mutation"
+}

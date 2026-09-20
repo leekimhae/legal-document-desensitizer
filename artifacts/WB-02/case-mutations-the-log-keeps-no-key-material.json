@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "recordedAt": "2026-09-20T01:03:44.648Z",
+  "mutants": [
+    {
+      "id": "the-log-keeps-no-key-material",
+      "requirement": "条件 5 · 容器与日志里不出现口令／master／派生键",
+      "why": "The filter is what stands between a careless logger and a key on disk, and a filter that matches nothing reports clean while keeping everything.",
+      "declaredFirst": [
+        "the-filter-dropped-the-records-that-carried-secrets",
+        "the-log-holds-no-key-material"
+      ],
+      "revision": "a filter that matches nothing does not only fail to drop the records: the disk-wide scan finds the key material and the unit tests fail with it, so the corrected declaration is those four check ids, enumerated.",
+      "declared": [
+        "no-plain-value-no-master-and-no-key-anywhere-on-disk",
+        "the-filter-dropped-the-records-that-carried-secrets",
+        "the-log-holds-no-key-material",
+        "unit-test_sensitive_vault"
+      ],
+      "observed": [
+        "no-plain-value-no-master-and-no-key-anywhere-on-disk",
+        "the-filter-dropped-the-records-that-carried-secrets",
+        "the-log-holds-no-key-material",
+        "unit-test_sensitive_vault"
+      ],
+      "agree": true,
+      "restored": true,
+      "ranToCompletion": true,
+      "timedOut": false,
+      "counts": {},
+      "status": 1
+    }
+  ],
+  "control": [
+    {
+      "command": "tools/sensitive/run-vault-acceptance.mjs",
+      "failing": [],
+      "status": 0
+    }
+  ],
+  "judgement": "the observed failure set must equal the set declared before the mutation was applied",
+  "restoration": "every touched file is compared by sha256 against the digest taken before the mutation"
+}

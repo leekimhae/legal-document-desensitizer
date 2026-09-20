@@ -94,6 +94,7 @@ export const MEMBERSHIP = {
     'tests/product/mineru-protocol.test.mjs',
     'tests/product/ocr-quality.test.mjs',
     'tests/product/project-navigation.test.mjs',
+    'tests/product/refresh-runner.test.mjs',
     'tests/product/sensitive-engine.test.mjs',
     'tests/product/sidecar-protocol.test.mjs',
     'tests/product/sidecar-supervisor.test.mjs',

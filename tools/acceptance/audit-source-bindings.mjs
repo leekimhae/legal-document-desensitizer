@@ -64,13 +64,26 @@ function walkArtifacts(directory, out = []) {
 }
 
 /** The tool that writes this artifact, so the refresh list names an entry point. */
+const AGGREGATORS = new Set(['run-refresh-remaining.mjs']);
 function owningRunner(artifactPath) {
   const relativeArtifact = relative(ROOT, artifactPath).replace(/\\/g, '/');
+  // The meta-runner names artifacts in its plan without writing any of them, so
+  // it is skipped here: naming it would hide the board whose reading went stale,
+  // which is the thing a reader of this list has to decide about.
   const runners = readdirSync(join(ROOT, 'tools/acceptance'))
-    .filter((name) => name.endsWith('.mjs'));
-  for (const name of runners) {
+    .filter((name) => name.endsWith('.mjs') && !AGGREGATORS.has(name));
+  for (let name of runners) {
     const text = readFileSync(join(ROOT, 'tools/acceptance', name), 'utf8');
     if (text.includes(relativeArtifact)) return `tools/acceptance/${name}`;
+  }
+  // Second pass: a board that builds its artifact path from a variable never
+  // mentions it, and the meta-runner's plan does.  That plan is then the honest
+  // answer - it is the entry point that re-takes the reading - so it is the
+  // fallback rather than the first match, which would bury the boards above.
+  for (const name of AGGREGATORS) {
+    if (readFileSync(join(ROOT, 'tools/acceptance', name), 'utf8').includes(relativeArtifact)) {
+      return `tools/acceptance/${name}`;
+    }
   }
   const scripts = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts ?? {};
   for (const [name, command] of Object.entries(scripts)) {

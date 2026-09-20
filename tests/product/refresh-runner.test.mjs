@@ -13,10 +13,12 @@
 // product surface it touches is the plan the tool ships with, and only through
 // `--list`, which reads the declarations rather than running them.
 //
-// What it does not cover: the guard-blocked and checks-passed/incomplete
-// verdicts, which need a board that fails *after* writing a passed artifact.
-// Those are read off the real runs in `docs/操作日志.md` instead, because
-// reproducing them means reproducing the host's deletion policy.
+// What it does not cover: the *rate* at which those verdicts are read off real
+// runs.  The verdict classification itself is synthesised here - a fixture that
+// names the guard and a fixture that writes a passed reading and then fails are
+// enough to produce `guard-blocked` and `checks-passed/incomplete` - but a real
+// board reaching them depends on the host's deletion policy, so the readings
+// that matter for the product are still the ones in `docs/操作日志.md`.
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -266,6 +268,65 @@ test('a recorded run that did not finish is never reused, even when its artifact
       `the re-run did not say why it was taken again:\n${second.output}`);
     assert.equal(second.state.items.blocked.verdict, 'guard-blocked');
     assert.equal(second.state.items.half.verdict, 'checks-passed/incomplete');
+  } finally {
+    keepClean(dir);
+    keepClean(where.root);
+  }
+});
+
+test('the finishing plan stops the chain when an item did not fully pass', () => {
+  // `guard-blocked` and `checks-passed/incomplete` are not passes.  An
+  // exploratory sweep may walk past them; the finishing plan may not, because
+  // the next item there is `--fresh`, the mutation attribution or a verifier -
+  // and each of those reads the evidence the unfinished item was supposed to
+  // write.  Running them anyway returns a number that looks like a reading of
+  // the finished work.
+  const where = scratch('chain-stop');
+  const dir = join(ROOT, '.runtime/refresh-runner-test/chain-stop');
+  try {
+    mkdirSync(dir, { recursive: true });
+    const blocked = '.runtime/refresh-runner-test/chain-stop/blocked.json';
+    const half = '.runtime/refresh-runner-test/chain-stop/half.json';
+    for (const path of [blocked, half]) writeFileSync(join(ROOT, path), '{"status":"passed"}\n');
+    // Backdated, so "this run rewrote it" stays a real reading rather than the
+    // two-second slack the runner allows for clock skew.
+    const longAgo = new Date(Date.now() - 60_000);
+    for (const path of [blocked, half]) utimesSync(join(ROOT, path), longAgo, longAgo);
+
+    // Fixture scripts rather than `-e`, as in the reuse test: "refused before
+    // writing anything" and "wrote its reading, then failed" should not depend
+    // on shell quoting.
+    const blockedScript = join(where.root, 'chain-blocked.mjs');
+    const halfScript = join(where.root, 'chain-half.mjs');
+    writeFileSync(blockedScript, 'process.stderr.write("[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {}\\n");\n'
+      + 'process.exit(2);\n');
+    writeFileSync(halfScript, 'import { writeFileSync } from "node:fs";\n'
+      + `writeFileSync(${JSON.stringify(join(ROOT, half))}, '{"status":"passed"}\\n');\n`
+      + 'process.exit(3);\n');
+    const tail = (name) => ({ name, cmd: NODE, args: ['-e', 'process.exit(0)'], takes: [] });
+
+    // Same shape three times; only the plan's rule differs.  `--plan <file>`
+    // supplies the items either way, and `--resume-final` is what makes the
+    // sequence a chain.
+    const blockedItems = [{ name: 'blocked', cmd: NODE, args: [blockedScript], takes: { [blocked]: null } }];
+
+    const chained = runRunner(where, [...blockedItems, tail('tailA')], ['--force', '--resume-final']);
+    assert.match(chained.output, /blocked\s+guard-blocked/, `not classified as guard-blocked:\n${chained.output}`);
+    assert.match(chained.output, /stopped at blocked/, `the chain did not stop:\n${chained.output}`);
+    assert.ok(!/tailA\s+passed/.test(chained.output), `an item behind a guard-blocked one still ran:\n${chained.output}`);
+    assert.equal(chained.status, 1, `a stopped chain must not exit zero:\n${chained.output}`);
+
+    const swept = runRunner(where, [...blockedItems, tail('tailB')], ['--force']);
+    assert.match(swept.output, /tailB\s+passed/, `the sweep stopped where it should not:\n${swept.output}`);
+    assert.doesNotMatch(swept.output, /stopped at/, `the sweep reported a stop:\n${swept.output}`);
+
+    const unfinished = runRunner(where, [
+      { name: 'half', cmd: NODE, args: [halfScript], takes: { [half]: null } },
+      tail('tailC'),
+    ], ['--force', '--resume-final']);
+    assert.match(unfinished.output, /half\s+checks-passed\/incomplete/, `not classified as unfinished:\n${unfinished.output}`);
+    assert.match(unfinished.output, /stopped at half/, `the chain did not stop at an unfinished item:\n${unfinished.output}`);
+    assert.ok(!/tailC\s+passed/.test(unfinished.output), `an item behind an unfinished one still ran:\n${unfinished.output}`);
   } finally {
     keepClean(dir);
     keepClean(where.root);

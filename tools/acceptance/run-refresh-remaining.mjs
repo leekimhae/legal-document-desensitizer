@@ -52,9 +52,11 @@
 //    signal, its elapsed time, the spawn error code when there was one, the
 //    artifacts it was expected to take and whether this run rewrote them.  A hard
 //    failure (crash, timeout, launch failure, missing reading) stops the sequence,
-//    because the resources those boards share may still be held; a guard
-//    rejection or an unfinished cleanup does not, because it leaves nothing behind
-//    but its own scratch tree - it is reported as not passed and the rest go on.
+//    because the resources those boards share may still be held; in the
+//    exploratory plans a guard rejection or an unfinished cleanup does not,
+//    because it leaves nothing behind but its own scratch tree - it is reported
+//    as not passed and the rest go on.  A *chained* plan (`CHAIN_PLANS`) stops on
+//    those too: see that constant for why.
 //
 // Environment.  Each child gets the caller's environment minus
 // `ELECTRON_RUN_AS_NODE` (electron would otherwise run as node and the board would
@@ -235,6 +237,20 @@ const RESUME_PLAN = [
 ];
 
 const PLANS = { final: FINAL_PLAN, boards: BOARD_PLAN, resume: RESUME_PLAN };
+
+/**
+ * The plans whose items are a *chain*: each item reads what the one before it
+ * wrote, so a predecessor that did not fully pass has to stop the sequence.
+ *
+ * `guard-blocked` and `checks-passed/incomplete` are not passes.  In an
+ * exploratory sweep they are still safe to walk past, because all they leave
+ * behind is their own scratch tree - but in a chain the next item is `--fresh`,
+ * the mutation attribution or a verifier, all of which read the evidence the
+ * unfinished item was supposed to write.  Running them anyway measures a tree
+ * that is missing exactly that evidence, and returns a number that looks like a
+ * reading of the finished work.
+ */
+const CHAIN_PLANS = new Set(['resume']);
 
 // ---------------------------------------------------------------------------
 // arguments
@@ -473,6 +489,10 @@ const options = parseArgs(process.argv.slice(2));
 const items = normalizeItems(options.planFile
   ? JSON.parse(readFileSync(options.planFile, 'utf8')).items
   : PLANS[options.plan]);
+// The plan the items came from decides how strict the sequence is, and it does
+// not come from the file: `--plan <file>` supplies the items, `--resume-final`
+// still says which plan's rule applies.
+const chained = CHAIN_PLANS.has(options.plan);
 
 mkdirSync(options.logs, { recursive: true });
 const previous = existsSync(options.state) ? JSON.parse(readFileSync(options.state, 'utf8')) : { items: {} };
@@ -590,10 +610,14 @@ for (const item of selected) {
     continue;
   }
   // A guard rejection or an unfinished cleanup leaves nothing behind but its own
-  // scratch tree, so the remaining items are still safe to run.  A crash, a
-  // timeout, a spawn failure or a board that left no reading can leave a renderer
-  // or a native helper holding the workspace, so the sequence stops there.
-  if (verdict === 'guard-blocked' || verdict === 'checks-passed/incomplete') continue;
+  // scratch tree, so in an exploratory sweep the remaining items are still safe
+  // to run.  A crash, a timeout, a spawn failure or a board that left no reading
+  // can leave a renderer or a native helper holding the workspace, so the
+  // sequence stops there.
+  //
+  // A chained plan is stricter on purpose: neither verdict is a pass, and the
+  // next item in a chain reads what this one was supposed to write.
+  if (!chained && (verdict === 'guard-blocked' || verdict === 'checks-passed/incomplete')) continue;
   stopped = item.name;
   break;
 }

@@ -20,7 +20,7 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -188,6 +188,78 @@ test('the deduplicated plan still takes every artifact the board plan takes', as
   assert.ok(boards.size > 0 && final.size > 0, 'one of the plans declared no artifacts at all');
   const dropped = [...boards].filter((path) => !final.has(path));
   assert.deepEqual(dropped, [], `the default plan drops artifacts the board plan takes: ${dropped.join(', ')}`);
+});
+
+test('a recorded run that did not finish is never reused, even when its artifact looks current', async () => {
+  // The failure this pins is a reading that gets promoted: `guard-blocked`
+  // rewrites no artifact, so the older one is still on disk with
+  // `status: passed`; `checks-passed/incomplete` writes its artifact as passed
+  // and only then fails.  Reading either as "current, so skip" would turn a run
+  // that did not finish into a pass.
+  const where = scratch('unfinished');
+  const dir = join(ROOT, '.runtime/refresh-runner-test/unfinished');
+  try {
+    mkdirSync(dir, { recursive: true });
+    const blocked = '.runtime/refresh-runner-test/unfinished/blocked.json';
+    const half = '.runtime/refresh-runner-test/unfinished/half.json';
+    for (const path of [blocked, half]) writeFileSync(join(ROOT, path), '{"status":"passed"}\n');
+    // Backdated, so "this run rewrote it" is a real reading rather than the
+    // two-second slack the runner allows for clock skew.
+    const longAgo = new Date(Date.now() - 60_000);
+    for (const path of [blocked, half]) utimesSync(join(ROOT, path), longAgo, longAgo);
+
+    // Fixture scripts rather than `-e`: the two things these stand in for are
+    // "refused before writing anything" and "wrote its reading, then failed",
+    // and neither should depend on shell quoting.
+    const blockedScript = join(where.root, 'blocked.mjs');
+    const halfScript = join(where.root, 'half.mjs');
+    writeFileSync(blockedScript, 'process.stderr.write("[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {}\\n");\n'
+      + 'process.exit(2);\n');
+    writeFileSync(halfScript, 'import { writeFileSync } from "node:fs";\n'
+      + `writeFileSync(${JSON.stringify(join(ROOT, half))}, '{"status":"passed"}\\n');\n`
+      + 'process.exit(3);\n');
+
+    const items = [
+      { name: 'blocked', cmd: NODE, args: [blockedScript], takes: { [blocked]: null } },
+      { name: 'half', cmd: NODE, args: [halfScript], takes: { [half]: null } },
+    ];
+    // `--force` on the first pass on purpose: without it the pre-made artifacts
+    // would be reused as `already-current` and nothing would ever run, which is
+    // the second half of what this test is about.
+    const first = runRunner(where, items, ['--force']);
+    assert.equal(first.status, 1, `nothing here passes:\n${first.output}`);
+    assert.equal(first.state.items.blocked.verdict, 'guard-blocked', first.output);
+    assert.equal(first.state.items.half.verdict, 'checks-passed/incomplete', first.output);
+
+    const second = runRunner(where, items);
+    assert.doesNotMatch(second.output, /skip\s+blocked/, 'a guard-blocked item was reused as a success');
+    assert.doesNotMatch(second.output, /skip\s+half/, 'an unfinished item was reused as a success');
+    assert.match(second.output, /the last run was recorded as guard-blocked/,
+      `the re-run did not say why it was taken again:\n${second.output}`);
+    assert.equal(second.state.items.blocked.verdict, 'guard-blocked');
+    assert.equal(second.state.items.half.verdict, 'checks-passed/incomplete');
+  } finally {
+    keepClean(dir);
+    keepClean(where.root);
+  }
+});
+
+test('a single board can be asked for by name even when the default plan covers it', async () => {
+  // The one-board trial is `--only run-path-grants`, and that board is covered by
+  // `verify-recovery` in the default plan.  If the lookup did not fall through to
+  // the other plan the trial entry point would answer "no such item" - which is
+  // exactly what it did before this was pinned.
+  const run = spawnSync(NODE, [RUNNER, '--only', 'run-path-grants', '--dry-run'],
+    { cwd: ROOT, encoding: 'utf8', windowsHide: true });
+  const output = `${run.stdout ?? ''}${run.stderr ?? ''}`;
+  assert.equal(run.status, 0, `the trial entry point refused a real board:\n${output}`);
+  assert.match(output, /plan: boards \(only run-path-grants\)/, `the plan that answered was not named:\n${output}`);
+  assert.match(output, /run\s+run-path-grants - would take artifacts\/T02.3\/path-grants-acceptance\.json/,
+    `the item was not the one asked for:\n${output}`);
+  const missing = spawnSync(NODE, [RUNNER, '--only', 'no-such-board', '--dry-run'],
+    { cwd: ROOT, encoding: 'utf8', windowsHide: true });
+  assert.notEqual(missing.status, 0, 'an unknown name was accepted');
+  assert.match(`${missing.stdout ?? ''}${missing.stderr ?? ''}`, /no such item in either plan: no-such-board/);
 });
 
 test('a command line the runner does not understand fails before anything is run', async () => {

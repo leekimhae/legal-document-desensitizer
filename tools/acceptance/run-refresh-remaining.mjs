@@ -23,7 +23,11 @@
 //    recorded run of it passed and every artifact it takes is still bound to the
 //    current sources (`recorded-passed`), or when the artifacts on disk are
 //    themselves current and passed (`already-current`).  A digest that moved
-//    re-runs the item.  `--force` re-runs regardless.
+//    re-runs the item.  A recorded run that did *not* finish -
+//    `checks-passed/incomplete`, `guard-blocked`, `failed`, `no-evidence` -
+//    blocks both rules: an artifact whose own `status` is `passed` does not say
+//    that the item finished, only that a board got as far as writing it.
+//    `--force` re-runs regardless.
 //
 //  * A verdict per item, not a shrug.  The vocabulary is closed:
 //      passed                     exit 0 and every artifact it takes exists with
@@ -156,7 +160,6 @@ const BOARD_PLAN = [
   board('run-workspace-window', { 'artifacts/T02.1/workspace-acceptance.json': null }),
   board('run-import-window', { 'artifacts/T02.2/import-acceptance.json': null }),
   board('run-recovery-window', { 'artifacts/T02.5/recovery-window.json': null }),
-  board('run-sidecar-native-tree', { 'artifacts/T03.2/native-tree-acceptance.json': null }),
   board('run-sidecar-service', {
     'artifacts/T03.2/sidecar-service-acceptance.json': null,
     'artifacts/T03.3/office-service-acceptance.json': null,
@@ -165,6 +168,13 @@ const BOARD_PLAN = [
   board('run-mineru-native-tree', { 'artifacts/T04.2/native-tree.json': null }),
   board('run-document-routing', { 'artifacts/T04.4/routing-acceptance.json': null }),
   environmentItem,
+  // Last, and deliberately: this board copies two runtime trees (35 files and
+  // 4211 files) with a recursive `cpSync`, and in a channel that refuses that
+  // call the process is killed before it writes anything - a `failed` item that
+  // stops the sequence.  Putting it here means the call it cannot make does not
+  // hide the five items behind it.  It is not exempt: it reports `failed` and
+  // the run exits non-zero.
+  board('run-sidecar-native-tree', { 'artifacts/T03.2/native-tree-acceptance.json': null }),
 ];
 
 const PLANS = { final: FINAL_PLAN, boards: BOARD_PLAN };
@@ -418,10 +428,23 @@ if (options.list) {
 let selected = items;
 if (options.only) {
   selected = items.filter((item) => item.name === options.only);
-  if (selected.length === 0) { console.error(`no such item in the ${options.plan} plan: ${options.only}`); process.exit(1); }
+  if (selected.length === 0) {
+    // A single board is a legitimate thing to ask for even when the default plan
+    // covers it inside a verifier - that is the whole point of `--only`, and of
+    // the one-board trial.  So the name is looked up in the other plan too, and
+    // which plan answered is said out loud.
+    const fallback = options.plan === 'final' ? 'boards' : 'final';
+    selected = PLANS[fallback].filter((item) => item.name === options.only);
+    if (selected.length === 0) {
+      console.error(`no such item in either plan: ${options.only}`);
+      process.exit(1);
+    }
+    options.resolvedFrom = fallback;
+  }
 }
 if (options.from) {
-  const at = selected.findIndex((item) => item.name === options.from);
+  const own = selected.findIndex((item) => item.name === options.from);
+  const at = own >= 0 ? own : items.findIndex((item) => item.name === options.from);
   if (at < 0) { console.error(`no such item in the ${options.plan} plan: ${options.from}`); process.exit(1); }
   selected = selected.slice(at);
 }
@@ -430,9 +453,10 @@ const needsAudit = selected.some((item) => Object.keys(item.takes).length > 0);
 const stale = needsAudit ? staleArtifacts() : new Set();
 
 console.log(`repository: ${ROOT}`);
-console.log(`plan: ${options.planFile ? `file ${options.planFile}` : options.plan}`
+console.log(`plan: ${options.planFile ? `file ${options.planFile}` : options.resolvedFrom ?? options.plan}`
   + `${options.only ? ` (only ${options.only})` : ''}${options.from ? ` (from ${options.from})` : ''}`
-  + `${options.force ? ' (force)' : ''}`);
+  + `${options.force ? ' (force)' : ''}`
+  + `${options.resolvedFrom ? ` — ${options.only} is covered by the ${options.plan} plan, so it is taken directly` : ''}`);
 if (needsAudit) console.log(`stale artifacts on disk: ${stale.size}`);
 console.log('');
 
@@ -453,6 +477,16 @@ for (const item of selected) {
   }
 
   const recorded = state.items[item.name];
+  // A recorded run that did not finish wins over an artifact that merely looks
+  // current.  `checks-passed/incomplete` means the board wrote its artifact as
+  // `passed` and then could not clean up, and `guard-blocked` means nothing was
+  // taken at all while an older artifact is still sitting there with
+  // `status: passed` - in both cases the artifact on disk cannot stand in for
+  // "the item finished", so neither may be read as a successful run.  The record
+  // blocks reuse outright; `--force` is the operator saying "take it again
+  // anyway".  Only an item whose last run was `passed` may be reused on the
+  // strength of its artifacts.
+  const unfinished = recorded && recorded.verdict !== 'passed';
   if (!options.force) {
     if (recorded && recorded.verdict === 'passed' && recorded.fingerprint === fingerprint(item)
       && (paths.length === 0 || takesAreCurrent(item, stale))) {
@@ -461,7 +495,10 @@ for (const item of selected) {
       for (const path of paths) { covered.set(path, item.name); coveringStep.set(path, item.takes[path]); }
       continue;
     }
-    if (paths.length > 0 && takesAreCurrent(item, stale)) {
+    if (unfinished) {
+      console.log(`run    ${item.name} - the last run was recorded as ${recorded.verdict},`
+        + ' so its artifacts do not show it finished; taking it again');
+    } else if (paths.length > 0 && takesAreCurrent(item, stale)) {
       console.log(`skip   ${item.name} - already-current: ${paths.length} artifact(s) passed and are bound to the current sources`);
       results.push({ name: item.name, verdict: 'reused', detail: 'already-current' });
       for (const path of paths) { covered.set(path, item.name); coveringStep.set(path, item.takes[path]); }

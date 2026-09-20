@@ -105,6 +105,9 @@ async function run(): Promise<void> {
     window.webContents.focus();
     await key('Tab'); await key('Tab'); await key('Tab'); await key('Enter');
     await route(window, 'recognize');
+    // The stage DOM commits before App's focus effect. Observe that effect
+    // within the existing bounded wait rather than racing it from Main.
+    await until(window, `document.activeElement?.tagName === 'H1'`);
     assert.equal(await execute(window, `document.activeElement?.tagName === 'H1'`), true);
     checks.keyboardSkipAndNavigation = true;
 

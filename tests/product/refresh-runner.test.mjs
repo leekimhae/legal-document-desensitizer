@@ -249,17 +249,23 @@ test('a single board can be asked for by name even when the default plan covers 
   // `verify-recovery` in the default plan.  If the lookup did not fall through to
   // the other plan the trial entry point would answer "no such item" - which is
   // exactly what it did before this was pinned.
-  const run = spawnSync(NODE, [RUNNER, '--only', 'run-path-grants', '--dry-run'],
-    { cwd: ROOT, encoding: 'utf8', windowsHide: true });
+  // `--force` and a private state file, because this is a reading about the
+  // *entry point* and not about reuse: without them the board's own up-to-date
+  // reading (or a recorded run) would legitimately skip it and the `run` line
+  // this asserts on would never be printed.
+  const where = scratch('only');
+  const run = spawnSync(NODE, [RUNNER, '--only', 'run-path-grants', '--force', '--dry-run',
+    '--logs', where.logs, '--state', where.state], { cwd: ROOT, encoding: 'utf8', windowsHide: true });
   const output = `${run.stdout ?? ''}${run.stderr ?? ''}`;
   assert.equal(run.status, 0, `the trial entry point refused a real board:\n${output}`);
   assert.match(output, /plan: boards \(only run-path-grants\)/, `the plan that answered was not named:\n${output}`);
-  assert.match(output, /run\s+run-path-grants - would take artifacts\/T02.3\/path-grants-acceptance\.json/,
+  assert.match(output, /run\s+run-path-grants - would take artifacts\/T02\.3\/path-grants-acceptance\.json/,
     `the item was not the one asked for:\n${output}`);
-  const missing = spawnSync(NODE, [RUNNER, '--only', 'no-such-board', '--dry-run'],
-    { cwd: ROOT, encoding: 'utf8', windowsHide: true });
+  const missing = spawnSync(NODE, [RUNNER, '--only', 'no-such-board', '--dry-run',
+    '--logs', where.logs, '--state', where.state], { cwd: ROOT, encoding: 'utf8', windowsHide: true });
   assert.notEqual(missing.status, 0, 'an unknown name was accepted');
   assert.match(`${missing.stdout ?? ''}${missing.stderr ?? ''}`, /no such item in either plan: no-such-board/);
+  keepClean(where.root);
 });
 
 test('a command line the runner does not understand fails before anything is run', async () => {

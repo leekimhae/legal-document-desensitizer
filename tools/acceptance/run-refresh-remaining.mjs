@@ -80,6 +80,11 @@
 //   node tools/acceptance/run-refresh-remaining.mjs --boards
 //   node tools/acceptance/run-refresh-remaining.mjs --from verify-t042
 //   node tools/acceptance/run-refresh-remaining.mjs --force --only run-path-grants
+//   node tools/acceptance/run-refresh-remaining.mjs --resume-final
+//
+// `--resume-final` is the one entry point that finishes the task: boards,
+// `--fresh`, the mutation attribution, then the verifiers, stopping at the first
+// item that does not fully pass.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';

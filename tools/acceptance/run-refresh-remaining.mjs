@@ -202,7 +202,39 @@ const BOARD_PLAN = [
   board('run-sidecar-native-tree', { 'artifacts/T03.2/native-tree-acceptance.json': null }),
 ];
 
-const PLANS = { final: FINAL_PLAN, boards: BOARD_PLAN };
+/**
+ * The finishing plan: everything that is still outstanding, in the order the
+ * dependencies actually run, as one entry point.
+ *
+ *   boards -> regression -> mutation attribution -> verifiers
+ *
+ * The boards come first because they write the artifacts the regression reads.
+ * The regression comes before the mutation run because that run refuses unless
+ * the acceptance record it is about to mutate already binds `categories.mjs`
+ * (`run-full-regression-mutations.mjs`: it exits 2 when the record is stale).
+ * The verifiers come last because their closing check wants a passed T09.1.
+ * `--fresh` produces `full-regression-acceptance.json` only - the mutation
+ * artifact is the separate run below, never a side effect of the regression.
+ *
+ * `run-document-routing` appears both here and inside FINAL_PLAN, on purpose:
+ * the first copy is what makes T04.4 current *before* the regression reads it,
+ * and the second is skipped as already covered.  Items already recorded as
+ * `passed` are reused, so running this more than once is safe.
+ */
+const RESUME_PLAN = [
+  board('run-security-window', { 'artifacts/T01.2/security-acceptance.json': null }),
+  board('run-ipc-window', { 'artifacts/T01.3/ipc-acceptance.json': null }),
+  board('run-shell-window', { 'artifacts/T01.4/shell-acceptance.json': null }),
+  board('run-sidecar-native-tree', { 'artifacts/T03.2/native-tree-acceptance.json': null }),
+  board('run-document-routing', { 'artifacts/T04.4/routing-acceptance.json': null }),
+  { name: 'run-full-regression', cmd: NODE, args: ['tools/regression/run-full-regression.mjs', '--fresh'],
+    takes: { 'artifacts/T09.1/full-regression-acceptance.json': null }, timeoutMs: 120 * 60 * 1000 },
+  { name: 'run-full-regression-mutations', cmd: NODE, args: ['tools/regression/run-full-regression-mutations.mjs'],
+    takes: { 'artifacts/T09.1/full-regression-mutations.json': null }, timeoutMs: 120 * 60 * 1000 },
+  ...FINAL_PLAN,
+];
+
+const PLANS = { final: FINAL_PLAN, boards: BOARD_PLAN, resume: RESUME_PLAN };
 
 // ---------------------------------------------------------------------------
 // arguments
@@ -224,6 +256,7 @@ function parseArgs(argv) {
     else if (arg === '--list') options.list = true;
     else if (arg === '--dry-run') options.dryRun = true;
     else if (arg === '--boards') options.plan = 'boards';
+    else if (arg === '--resume-final') options.plan = 'resume';
     else throw Error(`unknown argument: ${arg}`);
   }
   if (options.timeoutMs !== null && !(Number.isFinite(options.timeoutMs) && options.timeoutMs > 0)) {

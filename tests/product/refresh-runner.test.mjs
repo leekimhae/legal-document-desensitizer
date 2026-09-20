@@ -190,6 +190,34 @@ test('the deduplicated plan still takes every artifact the board plan takes', as
   assert.deepEqual(dropped, [], `the default plan drops artifacts the board plan takes: ${dropped.join(', ')}`);
 });
 
+test('the resume plan takes everything the other two plans take, plus both T09.1 records', () => {
+  // The finishing plan is the one entry point an operator runs to close the
+  // task, so anything reachable from the other plans must be reachable from it.
+  // The two T09.1 records are the part no other plan takes at all: `--fresh`
+  // writes the acceptance record only, and the mutation attribution is a
+  // separate run that reads what the regression wrote.
+  const listing = (extra) => {
+    const result = spawnSync(NODE, [RUNNER, ...extra, '--list'], { cwd: ROOT, encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, `--list failed:\n${result.stdout}${result.stderr}`);
+    const paths = new Set();
+    for (const line of (result.stdout ?? '').split('\n')) {
+      const arrow = line.indexOf('->');
+      if (arrow < 0) continue;
+      for (const path of line.slice(arrow + 2).split(',').map((part) => part.trim())) if (path) paths.add(path);
+    }
+    return paths;
+  };
+  const resume = listing(['--resume-final']);
+  for (const plan of [['--boards'], []]) {
+    const missing = [...listing(plan)].filter((path) => !resume.has(path));
+    assert.deepEqual(missing, [], `the resume plan drops artifacts another plan takes: ${missing.join(', ')}`);
+  }
+  assert.ok(resume.has('artifacts/T09.1/full-regression-acceptance.json'),
+    'the resume plan does not take the regression record');
+  assert.ok(resume.has('artifacts/T09.1/full-regression-mutations.json'),
+    'the resume plan does not take the mutation record');
+});
+
 test('a recorded run that did not finish is never reused, even when its artifact looks current', async () => {
   // The failure this pins is a reading that gets promoted: `guard-blocked`
   // rewrites no artifact, so the older one is still on disk with

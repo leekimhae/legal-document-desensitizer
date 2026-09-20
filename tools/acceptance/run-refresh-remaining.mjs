@@ -109,6 +109,26 @@ const environmentItem = { name: 'run-environment', cmd: NODE,
   takes: { 'artifacts/T09.2/offline-permission-acceptance.json': null } };
 
 /**
+ * The findings and preview boards are *pairs*, and no verifier runs either of
+ * them: the window board writes `*-window.json`, and
+ * `tools/review/run-*-acceptance.mjs` writes the `*-acceptance.json` record.
+ * Declaring the board as the owner of the acceptance record made the verdict
+ * say `passed` while the record that had gone stale was never rewritten.
+ *
+ * They are declared once and spread into both plans on purpose: an artifact that
+ * only one plan takes is either never refreshed by the other, or gets
+ * deduplicated away - which is the exact failure the plan test guards against.
+ */
+const REVIEW_ITEMS = [
+  board('run-findings-window', { 'artifacts/T06.1/findings-window.json': null }),
+  { name: 'run-findings-acceptance', cmd: NODE, args: ['tools/review/run-findings-acceptance.mjs'],
+    takes: { 'artifacts/T06.1/findings-list-acceptance.json': null } },
+  board('run-preview-window', { 'artifacts/T06.2/preview-window.json': null }),
+  { name: 'run-preview-acceptance', cmd: NODE, args: ['tools/review/run-preview-acceptance.mjs'],
+    takes: { 'artifacts/T06.2/preview-acceptance.json': null } },
+];
+
+/**
  * The default plan: five entry points, each artifact taken exactly once.  The
  * `takes` keys are the artifacts, the values the step name *inside the verifier*
  * that produces them - printed when a covered board is skipped.
@@ -146,6 +166,10 @@ const FINAL_PLAN = [
       ...WINDOW_ARTIFACTS,
     },
   },
+  // Before the routing board, which is the one that can time out and stop the
+  // sequence: these four take seconds, and losing them to a later hang would be
+  // losing them for no reason.
+  ...REVIEW_ITEMS,
   board('run-document-routing', { 'artifacts/T04.4/routing-acceptance.json': null }),
   environmentItem,
 ];
@@ -166,17 +190,7 @@ const BOARD_PLAN = [
     'artifacts/T03.4/pdf-routing-acceptance.json': null,
   }),
   board('run-mineru-native-tree', { 'artifacts/T04.2/native-tree.json': null }),
-  // The board and the acceptance record are *not* the same entry point here: the
-  // window board writes `*-window.json`, and `tools/review/run-*-acceptance.mjs`
-  // writes `*-acceptance.json`.  Declaring the board as the owner of the
-  // acceptance record made the verdict say `passed` while the record that had
-  // gone stale was never rewritten.
-  board('run-findings-window', { 'artifacts/T06.1/findings-window.json': null }),
-  { name: 'run-findings-acceptance', cmd: NODE, args: ['tools/review/run-findings-acceptance.mjs'],
-    takes: { 'artifacts/T06.1/findings-list-acceptance.json': null } },
-  board('run-preview-window', { 'artifacts/T06.2/preview-window.json': null }),
-  { name: 'run-preview-acceptance', cmd: NODE, args: ['tools/review/run-preview-acceptance.mjs'],
-    takes: { 'artifacts/T06.2/preview-acceptance.json': null } },
+  ...REVIEW_ITEMS,
   board('run-document-routing', { 'artifacts/T04.4/routing-acceptance.json': null }),
   environmentItem,
   // Last, and deliberately: this board copies two runtime trees (35 files and

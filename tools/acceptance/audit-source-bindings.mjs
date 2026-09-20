@@ -69,12 +69,17 @@ function owningRunner(artifactPath) {
   const relativeArtifact = relative(ROOT, artifactPath).replace(/\\/g, '/');
   // The meta-runner names artifacts in its plan without writing any of them, so
   // it is skipped here: naming it would hide the board whose reading went stale,
-  // which is the thing a reader of this list has to decide about.
-  const runners = readdirSync(join(ROOT, 'tools/acceptance'))
-    .filter((name) => name.endsWith('.mjs') && !AGGREGATORS.has(name));
+  // which is the thing a reader of this list has to decide about.  The search
+  // covers `tools/review` and `tools/environment` too - the T06 review records
+  // are written there, and looking only in `tools/acceptance` is what made this
+  // column name a window board that had merely *mentioned* them in prose.
+  const directories = ['tools/acceptance', 'tools/review', 'tools/environment'];
+  const runners = directories.flatMap((directory) => readdirSync(join(ROOT, directory))
+    .filter((name) => name.endsWith('.mjs') && !AGGREGATORS.has(name))
+    .map((name) => `${directory}/${name}`));
   for (let name of runners) {
-    const text = readFileSync(join(ROOT, 'tools/acceptance', name), 'utf8');
-    if (text.includes(relativeArtifact)) return `tools/acceptance/${name}`;
+    const text = readFileSync(join(ROOT, name), 'utf8');
+    if (text.includes(relativeArtifact)) return name;
   }
   // Second pass: a board that builds its artifact path from a variable never
   // mentions it, and the meta-runner's plan does.  That plan is then the honest

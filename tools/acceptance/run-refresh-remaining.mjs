@@ -166,6 +166,17 @@ const BOARD_PLAN = [
     'artifacts/T03.4/pdf-routing-acceptance.json': null,
   }),
   board('run-mineru-native-tree', { 'artifacts/T04.2/native-tree.json': null }),
+  // The board and the acceptance record are *not* the same entry point here: the
+  // window board writes `*-window.json`, and `tools/review/run-*-acceptance.mjs`
+  // writes `*-acceptance.json`.  Declaring the board as the owner of the
+  // acceptance record made the verdict say `passed` while the record that had
+  // gone stale was never rewritten.
+  board('run-findings-window', { 'artifacts/T06.1/findings-window.json': null }),
+  { name: 'run-findings-acceptance', cmd: NODE, args: ['tools/review/run-findings-acceptance.mjs'],
+    takes: { 'artifacts/T06.1/findings-list-acceptance.json': null } },
+  board('run-preview-window', { 'artifacts/T06.2/preview-window.json': null }),
+  { name: 'run-preview-acceptance', cmd: NODE, args: ['tools/review/run-preview-acceptance.mjs'],
+    takes: { 'artifacts/T06.2/preview-acceptance.json': null } },
   board('run-document-routing', { 'artifacts/T04.4/routing-acceptance.json': null }),
   environmentItem,
   // Last, and deliberately: this board copies two runtime trees (35 files and

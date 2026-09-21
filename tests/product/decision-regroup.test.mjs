@@ -245,3 +245,73 @@ test('a decision does not survive a regrouping: the runtime reading', {
   assert.equal(seal.error.code, 'SENSITIVE_RESOLUTION_STALE');
   assert.equal(collected.length, 0, 'the stale seal asked for a passphrase it was never going to use');
 });
+
+// The business rule's own clause, as ruled: a `revoke` keeps its effect, and **nothing
+// about a regrouping may bring a withdrawn decision back**.  It is written as its own
+// test because the failure mode is a *fix* rather than the current code: an
+// implementation that dropped records failing their binding and then recomputed the
+// effective set would drop the revoked record and let an earlier one stand again.  So
+// this is the guard a rebinding change has to keep passing.
+test('a regrouping does not bring a withdrawn decision back', {
+  skip: process.platform !== 'win32' || !existsSync(host),
+  timeout: 900_000,
+}, async () => {
+  const info = await makeCase('撤销不复活', { text: MATERIAL });
+  const recoveryRoot = join(info.base, 'recovery');
+  await mkdir(recoveryRoot, { recursive: true });
+  grantRecoveryRoot(recoveryRoot, prepareSid(randomUUID(), root, recoveryRoot));
+  const controller = await makeController(info, undefined);
+
+  const policy = await send(controller, request(info, 'policy.set', {
+    clientToken: randomUUID(), expectedPolicyDigest: digestOf(defaultPolicy()),
+    policy: { policyVersion: SENSITIVE_POLICY_VERSION, enabled: ['name'] } }));
+  assert.equal(policy.ok, true, `policy.set refused: ${JSON.stringify(policy)}`);
+  const scan = await send(controller, scanRequest(info, { policyDigest: policy.result.policyDigest }));
+  assert.equal(scan.ok, true, `scan.run refused: ${JSON.stringify(scan)}`);
+  const scanContainer = commitContainerSchema.parse(
+    JSON.parse(await readFile(join(info.caseRoot, AUDIT, 'scan', 'receipt.commit.json'), 'utf8')));
+  const resolved = await send(controller, request(info, 'resolve.run', {
+    clientToken: randomUUID(), scanReceiptDigest: digestOf(scanContainer.payload) }));
+  assert.equal(resolved.ok, true, `resolve.run refused: ${JSON.stringify(resolved)}`);
+  const resolveFile = join(info.caseRoot, AUDIT, 'resolve', 'receipt.commit.json');
+  const containerBefore = commitContainerSchema.parse(JSON.parse(await readFile(resolveFile, 'utf8')));
+  const resolutionDigestBefore = digestOf(containerBefore.payload);
+
+  const names = namesIn(await listOf(controller, info));
+  assert.equal(names.length, 2, `the case must start with two name rows: ${JSON.stringify(names)}`);
+  const target = names[1];
+
+  // One decision, then its withdrawal.  The row must be undecided before the regrouping
+  // as well - otherwise "still undecided after" would prove nothing about the revoke.
+  const decided = await send(controller, request(info, 'review.decide', {
+    clientToken: randomUUID(), kind: 'confirm', rowId: target.rowId, actor: '刘律师',
+    expectedDecisionDigest: decisionTrailDigest({ records: [] }) }));
+  assert.equal(decided.ok, true, `review.decide refused: ${JSON.stringify(decided)}`);
+  const revoked = await send(controller, request(info, 'review.decide', {
+    clientToken: randomUUID(), kind: 'revoke', rowId: target.rowId, revokes: 1, actor: '刘律师',
+    expectedDecisionDigest: decisionTrailDigest(decided.result) }));
+  assert.equal(revoked.ok, true, `the revoke was refused: ${JSON.stringify(revoked)}`);
+  const beforeMerge = revoked.result;
+  const entryBefore = beforeMerge.entries.find((entry) => entry.rowId === target.rowId);
+  assert.equal(entryBefore.state, 'undecided', 'the withdrawal must have taken effect before the regrouping');
+  assert.equal(entryBefore.seq, null, 'and nothing stands in its place yet');
+  assert.equal(entryBefore.revokedSeq, 2, 'the withdrawal that is in force is the second record');
+  assert.equal(beforeMerge.records.length, 2, 'both records are kept: the decision and its withdrawal');
+
+  const regrouped = await send(controller, request(info, 'resolve.decide', {
+    clientToken: randomUUID(),
+    decisions: [{ kind: 'partition', clusters: [names.map((row) => row.mentionId)] }],
+    expectedResolutionDigest: resolutionDigestBefore }));
+  assert.equal(regrouped.ok, true, `resolve.decide refused: ${JSON.stringify(regrouped)}`);
+
+  // PREDICTION: accepted, still undecided, and the withdrawal still named.  A withdrawn
+  // decision is not a candidate to be restored by anything the regrouping does.
+  const afterMerge = await stateOf(controller, info);
+  const entryAfter = afterMerge.entries.find((entry) => entry.rowId === target.rowId);
+  assert.equal(entryAfter.state, 'undecided',
+    'PREDICTION MISSED if this reads `confirm`: that is the withdrawn decision coming back');
+  assert.equal(entryAfter.seq, null, 'and it is not standing again under another number');
+  assert.equal(entryAfter.revokedSeq, 2, 'the withdrawal in force is the same record as before the regrouping');
+  assert.deepEqual(afterMerge.records, beforeMerge.records,
+    'and both records are still there, in the same order, summing to the same trail');
+});

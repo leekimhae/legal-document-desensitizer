@@ -114,7 +114,11 @@ for (const artifactPath of walkArtifacts(ARTIFACTS)) {
       let current = null;
       let note = null;
       try {
-        current = /\.(exe|dll)$/i.test(name) ? binaryDigest(absolute) : textDigest(absolute);
+        // Runtime locks are measured as bytes by their acceptance writer, even
+        // when their extension is JSON. Source tables alone normalize CRLF.
+        const byteExact = /(?:^|\.)(?:runtimeSha256|nativeBinarySha256)$/.test(table.table)
+          || /\.(exe|dll)$/i.test(name);
+        current = byteExact ? binaryDigest(absolute) : textDigest(absolute);
       } catch (error) {
         note = error.code === 'ENOENT' ? 'missing' : String(error.code ?? error);
       }

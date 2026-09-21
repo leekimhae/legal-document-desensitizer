@@ -21,16 +21,44 @@
 // that matter for the product are still the ones in `docs/操作日志.md`.
 
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const RUNNER = join(ROOT, 'tools/acceptance/run-refresh-remaining.mjs');
 const NODE = process.execPath;
+
+test('binding audit distinguishes normalized source from byte-exact runtime locks', () => {
+  const fixture = mkdtempSync(join(ROOT, 'artifacts', '.binding-audit-'));
+  const source = join(fixture, 'source.ts');
+  const runtime = join(fixture, 'runtime.json');
+  const evidence = join(fixture, 'evidence.json');
+  const name = (path) => relative(ROOT, path).replaceAll('\\', '/');
+  const digest = (text) => createHash('sha256').update(text).digest('hex');
+  const audit = () => {
+    const run = spawnSync(NODE, [join(ROOT, 'tools/acceptance/audit-source-bindings.mjs'), '--json'],
+      { cwd: ROOT, encoding: 'utf8', windowsHide: true });
+    assert.ok(run.status === 0 || run.status === 1, run.stderr);
+    return JSON.parse(run.stdout).needingRefresh.find((row) => row.artifact === name(evidence));
+  };
+  try {
+    writeFileSync(source, 'export {};\r\n');
+    writeFileSync(runtime, '{}\r\n');
+    writeFileSync(evidence, JSON.stringify({ status: 'passed',
+      sourceSha256: { [name(source)]: digest('export {};\n') },
+      runtimeSha256: { [name(runtime)]: digest('{}\r\n') } }));
+    assert.equal(audit(), undefined, 'current byte-exact runtime lock must not trigger an expensive refresh');
+    writeFileSync(source, 'export {};\n');
+    writeFileSync(runtime, '{}\n');
+    assert.deepEqual(audit().stale.map((entry) => entry.name), [name(runtime)],
+      'runtime byte changes must be caught even when the normalized text is unchanged');
+  } finally { rmSync(fixture, { recursive: true, force: true }); }
+});
 
 function scratch(label) {
   const root = mkdtempSync(join(tmpdir(), `wb02-refresh-${label}-`));

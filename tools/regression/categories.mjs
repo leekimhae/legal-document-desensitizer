@@ -280,23 +280,7 @@ export const MEMBERSHIP = {
  *  an extra red means something new broke and this register must not absorb it,
  *  a missing red means the register is stale and must be emptied.  A register
  *  that is never emptied is how a project learns to stop reading its own CI. */
-export const KNOWN_RED_REGISTER = [
-  {
-    file: 'tests/product/sidecar-native-acceptance-contract.test.mjs',
-    category: '契约',
-    reason: '产物 artifacts/T03.2/native-tree-acceptance.json 记录的是 desktop/native/SidecarHost.cs 改动之前的摘要，'
-      + '磁盘上的宿主源码自提交 8f9d190 起已不同，证据因此陈旧。该证据只能用真实进程重跑，不能手改哈希。',
-    clearing: 'node tools/acceptance/run-sidecar-native-tree.mjs（需要 Windows 原生 C# 编译与 ACL/AppContainer 权限）',
-  },
-  {
-    file: 'tests/product/markitdown-adapter.test.mjs',
-    category: '集成',
-    reason: '该用例在自己的进程里逐个跑 4 个 markitdown 测试，每个都写死 spawnSync timeout 80 秒；'
-      + '其中 test_markitdown_runtime.py 会做两次 MarkItDown 离线重建，T09.1 实测单独跑需 611.1 秒，'
-      + '超出那条硬边界约 7.6 倍。它不是在绿红之间摆动的间歇：T05.1、T05.3、T07.1、T07.3 等六份历史全量日志里'
-      + '这条用例每次都是 not ok，本轮实测耗时 83.8 秒、失败在 Python 侧。判据本身没有错，'
-      + '错的是它给出的 80 秒不足以容纳本机的重建。',
-    clearing: '在重建能收进 80 秒的机器/会话上重跑（python-core/tests/test_markitdown_runtime.py 曾观测到 27.6 秒，'
-      + '即同一份代码可以在预算内完成）；提高该用例自身的内层超时属于产品决策，不由本板块代做。',
-  },
-];
+// Both historical entries were re-tested successfully on 2026-09-20:
+// native-tree acceptance and its contract, and the unchanged MarkItDown suite.
+// The final regression must now contain no failures; no known-red exemption.
+export const KNOWN_RED_REGISTER = [];

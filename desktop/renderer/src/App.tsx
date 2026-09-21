@@ -4,6 +4,7 @@ import { StatusPanel } from './StatusPanel';
 import { WorkspacePanel } from './WorkspacePanel';
 import { ImportPanel } from './ImportPanel';
 import { RecognitionPanel } from './RecognitionPanel';
+import { ReviewPanel } from './ReviewPanel';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
 
 function subscribeRoute(listener: () => void): () => void {
@@ -27,6 +28,7 @@ export function App(): React.JSX.Element {
   const [workspaceBusy, setWorkspaceBusy] = useState(true);
   const [importBusy, setImportBusy] = useState(false);
   const [recognitionBusy, setRecognitionBusy] = useState(false);
+  const [reviewBusy, setReviewBusy] = useState(false);
   const stage = useSyncExternalStore(subscribeRoute, routeSnapshot);
   const network = useSyncExternalStore(subscribeNetwork, networkSnapshot);
   const index = stages.indexOf(stage);
@@ -81,10 +83,12 @@ export function App(): React.JSX.Element {
           </div>
           <p className="runtime-status" role="status"><span aria-hidden="true" />核心运行时：尚未连接</p>
         </div>
-        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={importBusy || recognitionBusy} />
+        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={importBusy || recognitionBusy || reviewBusy} />
         {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy} hidden={false} /> : null}
         {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy} /> : null}
-        {stage.id !== 'import' && stage.id !== 'recognize' ? <section className="import-card" aria-labelledby="stage-title" data-stage={stage.id}>
+        {/* 复核这一步只读：写入入口不在这里，原因写在面板上（见 ReviewPanel 的说明）。 */}
+        {stage.id === 'review' && !workspaceBusy ? <ReviewPanel workspace={workspace} onBusyChange={setReviewBusy} disabled={importBusy || recognitionBusy} /> : null}
+        {stage.id !== 'import' && stage.id !== 'recognize' && stage.id !== 'review' ? <section className="import-card" aria-labelledby="stage-title" data-stage={stage.id}>
           <div className="import-card-copy">
             <p className="card-kicker">步骤 {String(index + 1).padStart(2, '0')}</p>
             <h2 id="stage-title">{stage.title}</h2><p>{stage.detail}</p>

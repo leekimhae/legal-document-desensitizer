@@ -262,6 +262,7 @@ export const MEMBERSHIP = {
     'tests/product/crash-recovery.test.mjs',
     'tests/product/decision-journal-store.test.mjs',
     'tests/product/decision-regroup.test.mjs',
+    'tests/product/review-panel.test.mjs',
     'tests/product/review-salt.test.mjs',
     'tests/product/review-salt-boundary.test.mjs',
     'tests/product/secret-prompt-contract.test.mjs',

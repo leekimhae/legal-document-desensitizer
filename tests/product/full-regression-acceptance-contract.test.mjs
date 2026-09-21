@@ -266,6 +266,7 @@ test('the artefact is bound to the partition, the runner and the task book that 
     assert.equal(onDisk, digest, `${path}: changed since the regression ran — re-run it rather than editing the digest`);
   }
   for (const path of ['tools/regression/categories.mjs', 'tools/regression/run-full-regression.mjs',
+    'tools/regression/test-process.mjs',
     'tests/product/full-regression-acceptance-contract.test.mjs', 'docs/产品设计与分阶段任务书.md'])
     assert.ok(Object.keys(artifact.sourceSha256).includes(path), `${path}: must be bound`);
   assert.ok(statSync(artifactPath).size > 0);

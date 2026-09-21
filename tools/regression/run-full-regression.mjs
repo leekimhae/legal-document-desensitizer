@@ -66,6 +66,7 @@ import { cpus } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { nodeTestArguments, testEnvironment } from './test-process.mjs';
 import {
   CATEGORY_NAMES, CLOSING_CHECK, KNOWN_RED_REGISTER, MALICIOUS_KINDS, MEMBERSHIP, TEST_ROOTS,
 } from './categories.mjs';
@@ -149,6 +150,7 @@ const unknownOnly = only.filter((spec) => !CATEGORY_NAMES.includes(spec.name)
 const sources = [
   'tools/regression/categories.mjs',
   'tools/regression/run-full-regression.mjs',
+  'tools/regression/test-process.mjs',
   contractTestPath,
   taskBookPath,
 ];
@@ -195,6 +197,7 @@ const runCommand = (file, args, cwd, timeoutMs) => {
   const started = Date.now();
   const result = spawnSync(file, args, {
     cwd, encoding: 'utf8', windowsHide: true, timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024,
+    env: testEnvironment(),
   });
   const timedOut = result.error?.code === 'ETIMEDOUT';
   return { status: timedOut ? null : result.status, stdout: result.stdout ?? '',
@@ -216,7 +219,7 @@ const measureFile = (file, timeoutMs) => {
 
   const run = rootKey === 'python'
     ? runCommand(python, ['-B', file], root, timeoutMs)
-    : runCommand(node, ['--test', ...(rootKey === 'demo' ? [file.replace('demo/', '')] : [file])],
+    : runCommand(node, nodeTestArguments(rootKey === 'demo' ? [file.replace('demo/', '')] : [file]),
       ROOT_CWD[rootKey], timeoutMs);
 
   target.durationMs = run.durationMs;
@@ -828,7 +831,7 @@ if (allComplete) {
   // and not inside 契约 because it cannot pass before its own input exists; see
   // CLOSING_CHECK.
   await persist();
-  const closing = runCommand(node, ['--test', CLOSING_CHECK], root, targetTimeoutMs);
+  const closing = runCommand(node, nodeTestArguments([CLOSING_CHECK]), root, targetTimeoutMs);
   const counts = tapCounts(closing.stdout);
   const failures = tapFailures(closing.stdout);
   const artifact = await persist({

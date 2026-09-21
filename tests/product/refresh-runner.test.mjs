@@ -28,10 +28,31 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { nodeTestArguments, testEnvironment } from '../../tools/regression/test-process.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const RUNNER = join(ROOT, 'tools/acceptance/run-refresh-remaining.mjs');
 const NODE = process.execPath;
+
+test('regression subprocess output has countable failures and lossless Unicode', () => {
+  const where = scratch('output');
+  try {
+    const file = join(where.root, 'sample.test.mjs');
+    writeFileSync(file, "import test from 'node:test';import assert from 'node:assert/strict';"
+      + "test('passed',()=>{});test('failed',()=>assert.fail('expected failure'));\n");
+    const result = spawnSync(NODE, nodeTestArguments([file]),
+      { encoding: 'utf8', windowsHide: true, env: testEnvironment() });
+    assert.equal(result.status, 1, `${result.stdout}\n${result.stderr}`);
+    for (const line of ['# tests 2', '# pass 1', '# fail 1']) assert.ok(result.stdout.includes(line), result.stdout);
+    assert.match(result.stdout, /not ok 2 - failed/);
+    const parent = { ...process.env, PYTHONUTF8: '0', PYTHONIOENCODING: 'gbk' };
+    const unicode = spawnSync(join(ROOT, '.runtime/python/python.exe'), ['-c', "print(chr(0x20bb7))"],
+      { encoding: 'utf8', windowsHide: true, env: testEnvironment(parent) });
+    assert.equal(unicode.status, 0, unicode.stderr);
+    assert.equal(unicode.stdout.trim(), String.fromCodePoint(0x20bb7));
+    assert.equal(parent.PYTHONIOENCODING, 'gbk', 'parent environment is not modified');
+  } finally { keepClean(where.root); }
+});
 
 test('binding audit distinguishes normalized source from byte-exact runtime locks', () => {
   const fixture = mkdtempSync(join(ROOT, 'artifacts', '.binding-audit-'));

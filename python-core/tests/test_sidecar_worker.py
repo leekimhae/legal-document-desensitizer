@@ -565,8 +565,7 @@ class WorkerTests(unittest.TestCase):
                     break
             chunk = process.stdout.read1(65536)
             if not chunk:
-                time.sleep(0.01)
-                continue
+                break
             pending.extend(chunk)
         process.stdin.close()
         process.wait(timeout=timeout)
@@ -620,8 +619,10 @@ class WorkerTests(unittest.TestCase):
         """The staging holds one early secret; a second is not a job either."""
         root, output, salt = self.seal_case()
         request = self.seal_request(root, output, salt)
+        started = time.monotonic()
         code, events, stderr = self.run_seal(
             request, [self.secret_frame(), self.secret_frame(secret=b"another-passphrase")])
+        self.assertLess(time.monotonic() - started, 5, "EOF must not consume the frame deadline")
         self.assertNotEqual(code, 0)
         self.assertEqual(events, [])
         self.assertEqual(stderr, b"")

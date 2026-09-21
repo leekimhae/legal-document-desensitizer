@@ -29,6 +29,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nodeTestArguments, testEnvironment } from './test-process.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const node = process.execPath;
@@ -51,7 +52,7 @@ const now = () => new Date().toISOString();
 const artifactText = read(artifactPath);
 const artifact = JSON.parse(artifactText);
 const bound = artifact.sourceSha256 ?? {};
-const stale = [partitionPath, runnerPath, contractTestPath]
+const stale = [partitionPath, runnerPath, contractTestPath, 'tools/regression/test-process.mjs']
   .filter((path) => bound[path] !== sha256(read(path)));
 
 if (stale.length > 0 && !allowDirty) {
@@ -162,8 +163,8 @@ const planFailures = (extraArgs = []) => {
 };
 
 const contractFailures = () => {
-  const result = spawnSync(node, ['--test', contractTestPath],
-    { cwd: root, encoding: 'utf8', timeout: 300_000, windowsHide: true });
+  const result = spawnSync(node, nodeTestArguments([contractTestPath]),
+    { cwd: root, encoding: 'utf8', timeout: 300_000, windowsHide: true, env: testEnvironment() });
   const out = ranToTheEnd('产物契约测试', result, '# tests ');
   keepRaw('contract', out);
   // TAP puts the assertion message in the YAML block *after* the case name, and
@@ -396,7 +397,7 @@ const writeReport = (status) => {
     mutations: results,
     disagreements: results.filter((row) => !row.agrees).map((row) => row.id),
     restored: status === 'running' ? null : restoredOk,
-    sourceSha256: Object.fromEntries([partitionPath, runnerPath, contractTestPath]
+    sourceSha256: Object.fromEntries([partitionPath, runnerPath, contractTestPath, 'tools/regression/test-process.mjs']
       .map((path) => [path, sha256(read(path))])),
     status,
   };

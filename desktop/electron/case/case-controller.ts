@@ -659,14 +659,10 @@ export function createCaseController(deps: CaseControllerDeps) {
     const caseRoot = await caseRootOf(input.workspaceId);
     const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
     const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
-    // Main stamps the record's time: a timestamp is part of the record's own chain
-    // digest, and one clock that owns every record is easier to hold to than a
-    // time each caller supplies.
-    const at = new Date().toISOString();
     let journal: unknown = null;
     const outcome = await commitAppendFiles({
       caseRoot, action: 'review.decide', trail: DECISION_TRAIL, workspaceId: input.workspaceId,
-      resumableFromPartial: true,
+      completableFromPartial: true,
       token: input.clientToken, requestId: input.requestId,
       requestDigest: requestDigest('review.decide', { kind: input.kind, rowId: input.rowId,
         token: input.token ?? null, revokes: input.revokes ?? null,
@@ -677,7 +673,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         if (journal === null) throw new Error('review.decide: the trail was never assembled');
         await journals.commit(input.workspaceId, journal);
       },
-      body: async (broker) => {
+      body: async (broker, act) => {
         const listing = await reviewListInLock(broker, caseRoot);
         const base = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
         try {
@@ -688,15 +684,23 @@ export function createCaseController(deps: CaseControllerDeps) {
           const current = replayDecisions(base, listing, salt);
           if (decisionTrailDigest(current) !== input.expectedDecisionDigest)
             throw new CaseRefusal('SENSITIVE_DECISION_STALE');
+          // The record's time is the **act's** time, taken from the ledger, not the
+          // clock: the record's digest covers it, so a wall-clock reading would make
+          // the same act produce different bytes on every retry - and then a
+          // half-written act could never be proved to be this act's.
           journal = appendDecision(base, listing, salt, {
-            rowId: input.rowId, kind: input.kind, actor: input.actor, at,
+            rowId: input.rowId, kind: input.kind, actor: input.actor, at: act.startedAt,
             token: input.token ?? null, revokes: input.revokes ?? null,
           });
           const view = replayDecisions(journal, listing, salt);
           return {
+            // `inputDigest` is what this act actually read, so the listing travels in
+            // it: a moved resolution must disqualify a later recomputation from
+            // standing in for this act (see `provesOriginalIntent`).
             inputDigest: intentDigest('review.decide', { rowId: input.rowId, kind: input.kind,
               token: input.token ?? null, revokes: input.revokes ?? null,
-              expectedDecisionDigest: input.expectedDecisionDigest }),
+              expectedDecisionDigest: input.expectedDecisionDigest,
+              listing: sha256(canonical(listing.documents)) }),
             stableDigest: sha256(canonical(view)), resultPayload: view as unknown as Record<string, unknown>,
             files: decisionTrailFiles(journal),
           };
@@ -738,12 +742,11 @@ export function createCaseController(deps: CaseControllerDeps) {
     const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
     const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
     const batches = await loadBatches(input.workspaceId, 'SENSITIVE_BATCH_JOURNAL_TAMPERED');
-    const at = new Date().toISOString();
     let nextDecisions: unknown = null;
     let nextBatches: unknown = null;
     const outcome = await commitAppendFiles({
       caseRoot, action: 'batch.apply', trail: BATCH_TRAIL, workspaceId: input.workspaceId,
-      resumableFromPartial: false,
+      completableFromPartial: false,
       token: input.clientToken, requestId: input.requestId,
       requestDigest: requestDigest('batch.apply', { kind: input.kind, method: input.method,
         axis: input.axis, values: input.values, token: input.token ?? null,
@@ -760,7 +763,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         await journals.commit(input.workspaceId, nextDecisions);
         await batchJournals.commit(input.workspaceId, nextBatches);
       },
-      body: async (broker) => {
+      body: async (broker, act) => {
         const listing = await reviewListInLock(broker, caseRoot);
         const decisions = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
         const ledger = batches ?? newBatchJournal(listing.resolutionVersion, salt);
@@ -768,17 +771,20 @@ export function createCaseController(deps: CaseControllerDeps) {
           const current = replayDecisions(decisions, listing, salt);
           if (decisionTrailDigest(current) !== input.expectedDecisionDigest)
             throw new CaseRefusal('SENSITIVE_DECISION_STALE');
+          // Same reason as `review.decide`: the records this act writes carry the
+          // act's time, and the act's time comes from the ledger so that the same
+          // act is the same bytes however long after the crash it is resumed.
           const applied = confirmBatch(listing, decisions, ledger, {
             kind: input.kind, method: input.method, axis: input.axis, values: input.values,
             token: input.token ?? null,
-          }, input.scopeDigest, { actor: input.actor, at }, salt);
+          }, input.scopeDigest, { actor: input.actor, at: act.startedAt }, salt);
           nextDecisions = applied.decisions;
           nextBatches = applied.batches;
           const view = replayDecisions(applied.decisions, listing, salt);
           return {
             inputDigest: intentDigest('batch.apply', { kind: input.kind, method: input.method,
               axis: input.axis, values: input.values, token: input.token ?? null,
-              scopeDigest: input.scopeDigest }),
+              scopeDigest: input.scopeDigest, listing: sha256(canonical(listing.documents)) }),
             stableDigest: sha256(canonical(view)), resultPayload: view as unknown as Record<string, unknown>,
             files: [...decisionTrailFiles(applied.decisions), ...batchTrailFiles(applied.batches)],
           };

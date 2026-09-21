@@ -124,6 +124,15 @@ async function readTree(broker: NativePathBroker, caseRoot: string, trail: Appen
   return { kind: 'tree', ...treeOf(files), files };
 }
 
+/** What the body may know about the act it is building.  One field, and it is here
+ *  because a decision's record carries a time: the record's own digest covers it, so
+ *  an act whose timestamp came from the wall clock could never be reproduced - and
+ *  "reproduced exactly" is the whole basis on which a half-written act may be
+ *  completed rather than blocked.  The value is the act's **own** acceptance time,
+ *  taken from the ledger row that accepted it (the earliest one for this token), so a
+ *  retry hours later rebuilds the same bytes. */
+export interface AppendAct { startedAt: string }
+
 export interface AppendBody {
   inputDigest: string;
   stableDigest: string;
@@ -146,24 +155,21 @@ export interface AppendRequest {
    *  handed the case lock's broker because everything a write action's precondition
    *  reads has to be read under that lock, and it must not reach for a workspace
    *  transaction of its own. */
-  body: (broker: NativePathBroker) => Promise<AppendBody>;
+  body: (broker: NativePathBroker, act: AppendAct) => Promise<AppendBody>;
   /** Writes whatever part of the trail the directory does not have.  It is the
    *  journal store's own `commit`, so the prefix rule has one implementation. */
   writeTrail: () => Promise<void>;
-  /** Whether an act that was **partially** written can be re-run to completion.
+  /** Whether an act that was **partially** written can be *completed in place*.
    *
-   *  `review.decide` appends one record whose content is a deterministic function of
-   *  the request (the listing, the salt and the act itself), so a half-written act
-   *  is safely finished by settling it `abandoned` and letting the same token arrive
-   *  again: the store's prefix rule writes exactly the missing record and nothing
-   *  else.  `batch.apply` cannot be treated that way - its records are derived from a
-   *  plan that is recomputed against the trail, and against a partially advanced
-   *  trail the recomputed plan is *smaller*, so re-running would fail on its own
-   *  `scopeDigest` (or on `BATCH_NO_EFFECT`) rather than finish the act.  A false
-   *  here therefore means "a partial state blocks", which is the honest answer: the
-   *  case holds decisions that no batch ledger records, and whether to keep them is
-   *  not something this layer may guess. */
-  resumableFromPartial: boolean;
+   *  Not "re-run": re-running would build a second intent, and a partly applied act
+   *  may not be settled by a fresh one.  Completing means writing the files the
+   *  original act still owes - possible only when the intent can be **reproduced
+   *  exactly**, which is what `resumableProof` checks and why the timestamp the body
+   *  needs comes from the ledger rather than from the clock.  `batch.apply` cannot be
+   *  completed this way: its records come from a plan recomputed against the trail,
+   *  and against a partly advanced trail that plan is smaller, so the original files
+   *  cannot be reproduced at all.  A false here means "a partial state blocks". */
+  completableFromPartial: boolean;
   /** The name this action's trail failures are reported under.  A store refuses a
    *  directory it cannot reconcile by throwing `SidecarError('INVALID_RESPONSE')`,
    *  which is a transport word for a business condition: the caller says which of
@@ -177,27 +183,34 @@ export type AppendOutcome =
 
 const refuse = (code: CaseErrorCode): AppendOutcome => ({ kind: 'refused', code });
 
-/** Whether the tree on disk is a **proper** part of what this act intended: every
- *  file in it is one of the intended files with identical bytes, and at least one is
- *  missing.  That is exactly the state a crash between two files leaves, and it is
- *  *not* exotic - `batch.apply` commits the decision trail and the batch ledger in
- *  two steps, so the window between them produces it, and so does any interruption
- *  while records are written one at a time.
+/** Whether the files on disk are a proper part of **the intent this row recorded**.
  *
- *  The intent has to be recomputed to answer this, which is why the body runs here
- *  and not only on `proceed`.  The ledger's rule - "a body runs only when nothing
- *  needs a reading a replay cannot supply" - is about replays; reconciliation is a
- *  third situation, and for an act that is resumable the intent *is* the reading
- *  that decides what to do.  A body that refuses (a scope that no longer matches,
- *  for one) means the intent cannot be rebuilt, and the answer is then "cannot
- *  safely resume" rather than a guess. */
-async function isPartialOfIntent(broker: NativePathBroker, request: AppendRequest,
-  observed: { digest: string; files: { name: string; text: string }[] }, row: LedgerRow): Promise<boolean> {
-  // The empty tree is the pre-state rather than a partial, and a tree equal to the
-  // intent is already settled by the adjudicator; neither is this function's case.
+ *  The distinction that matters, and that the first version of this got wrong: it is
+ *  not enough that the files belong to something the *current request* would produce.
+ *  A recomputation from today's request is a fresh intent, and settling an old
+ *  operation with a fresh one is precisely the confusion this whole path exists to
+ *  prevent.  So the proof is against the row:
+ *
+ *    * `inputDigest` - what the original act actually read - must be reproduced
+ *      exactly, so a listing, a resolution or a decision state that has moved
+ *      since disqualifies the recomputation;
+ *    * the tree the recomputation would produce must digest to the row's
+ *      `intendedWriteDigest`, byte for byte;
+ *    * and every file already present must be one of those files, with the same
+ *      bytes, with at least one still missing.
+ *
+ *  Anything else is not provable, and the answer is then to **keep the evidence and
+ *  block** rather than to guess.  `operationId` and `requestDigest` are not compared
+ *  here because they are already conditions of reaching this function: the row was
+ *  selected by token, and a same-token arrival with a different request digest is
+ *  refused as `IDEMPOTENCY_TOKEN_REUSED` before reconciliation runs. */
+async function provesOriginalIntent(broker: NativePathBroker, request: AppendRequest,
+  observed: TreeReading & { kind: 'tree' }, row: LedgerRow): Promise<boolean> {
   if (observed.files.length === 0 || observed.digest === row.intendedWriteDigest) return false;
   let body: AppendBody;
-  try { body = await request.body(broker); } catch { return false; }
+  try { body = await request.body(broker, { startedAt: row.startedAt }); } catch { return false; }
+  if (body.inputDigest !== row.inputDigest) return false;
+  if (treeOf(body.files).digest !== row.intendedWriteDigest) return false;
   const intended = new Map(body.files.map((file) => [file.name, file.text]));
   if (intended.size !== body.files.length) return false;
   for (const file of observed.files)
@@ -206,25 +219,46 @@ async function isPartialOfIntent(broker: NativePathBroker, request: AppendReques
 }
 
 /** Reconciliation for one unsettled `append-files` row.  Returns the new row list
- *  when the gate opened, or `null` when it stays closed. */
+ *  when the gate opened, or `null` when it stays closed.
+ *
+ *  Three outcomes and no fourth.  The product is what the row *found*: the attempt
+ *  never applied, and `abandoned` is exactly the word for it.  The product is what
+ *  the row *meant*: the attempt applied, and the terminal line it never wrote is
+ *  backfilled with readings taken from the disk.  The product is a provable **proper
+ *  part** of the row's intent: the write stopped in the middle, so it is *finished*
+ *  here - the missing files written through the same store - and only then settled
+ *  `committed`.  A part that cannot be proven to be this row's is left exactly as it
+ *  is: unsettled, the gate closed, nothing written, nothing deleted.  A partly
+ *  applied act is not something a later reader may be told did not happen, and it is
+ *  not something a guess may complete. */
 async function reconcile(broker: NativePathBroker, request: AppendRequest,
   row: LedgerRow, fold: ReturnType<typeof foldLedger>): Promise<{ rows: LedgerRow[] } | null> {
   const observed = await readTree(broker, request.caseRoot, request.trail);
   if (observed.kind === 'unreadable') return null;
   const verdict = adjudicate(row, fold, observed as ArtifactObservation);
   let settle = verdict.settle;
-  if (settle === null && request.resumableFromPartial
-    && await isPartialOfIntent(broker, request, observed, row)) settle = 'abandoned';
+  if (settle === null && request.completableFromPartial
+    && await provesOriginalIntent(broker, request, observed, row)) {
+    try { await request.writeTrail(); }
+    catch { return null; }
+    const completed = await readTree(broker, request.caseRoot, request.trail);
+    // The completion has to produce *the* intended tree, or nothing is settled: an
+    // act that is only partly applied may not be recorded as done by the code that
+    // failed to finish it either.
+    if (completed.kind !== 'tree' || completed.digest !== row.intendedWriteDigest) return null;
+    settle = 'committed';
+  }
   if (settle === null) return null;
-  // No `operationId` guard here, and that is not a weakening: the container path
-  // needs one because a later intent can lawfully put *its own* container in the
-  // same position and the two files are unrelated.  A tree is cumulative and its
-  // digest covers every file's name, size and content, so "this tree is that
-  // operation's product" is a statement this reading can make directly.
+  // The terminal row carries the reading taken now, and the verdict decides what
+  // that reading *means*: `abandoned` is reserved for a product equal to the
+  // pre-state - the attempt really did not apply - and using it for a partly applied
+  // act would tell a later reader that nothing happened.
+  const finished = await readTree(broker, request.caseRoot, request.trail);
+  if (finished.kind !== 'tree') return null;
   const parsed = await readLedger(broker, request.caseRoot);
   if (!parsed.ok) return null;
   await appendLine(broker, request.caseRoot,
-    serializeRow(settleRow(row, settle, nextSeq(parsed.rows), observed as ArtifactObservation)));
+    serializeRow(settleRow(row, settle, nextSeq(parsed.rows), finished as ArtifactObservation)));
   const next = await readLedger(broker, request.caseRoot);
   return next.ok ? { rows: next.rows } : null;
 }
@@ -259,7 +293,15 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
     // The first-run work: the intent is computed, and refused, before anything is
     // written.  A body that refuses therefore leaves the ledger exactly as it found
     // it, which is why its refusal can be re-sent against the same token.
-    const body = await request.body(broker);
+    // The act's **own** acceptance time, and it is not decoration: a decision's
+    // record carries a time and its digest covers it, so an act whose timestamp came
+    // from the clock could never be reproduced - and "reproduced exactly" is the only
+    // basis on which a half-written act may be completed instead of blocked.  The
+    // earliest line for this token is that time, so a retry hours later rebuilds the
+    // same bytes, and the ledger is where it is recovered from.
+    const own = (fold.byToken.get(request.token) ?? []).map((row) => row.startedAt).sort();
+    const act = { startedAt: own.length ? own[0] : new Date().toISOString() };
+    const body = await request.body(broker, act);
     const before = await readTree(broker, request.caseRoot, request.trail);
     if (before.kind === 'unreadable') return refuse('IDEMPOTENCY_LEDGER_INVALID');
     const intended = treeOf(body.files);
@@ -276,7 +318,7 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
       // crash between the two steps to recover it from.
       acceptedResult: body.resultPayload, state: 'pending', artifactBytes: null, artifactDigest: null,
       resultPayload: {}, stableDigest: null, requestId: request.requestId,
-      startedAt: new Date().toISOString(), settledAt: null,
+      startedAt: act.startedAt, settledAt: null,
     })));
 
     try {

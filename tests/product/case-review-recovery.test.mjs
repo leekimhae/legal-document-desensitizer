@@ -1,29 +1,25 @@
-// WB-03.  Interrupting the real write and starting again.
+// WB-03.  **Crash-state reconstruction**: what the case is left holding when a write
+// is interrupted, rebuilt from a real act rather than injected into the product.
 //
-// `case-review-writes.test.mjs` shows the commit behaves; this file shows what the
-// case is left holding when the process stops *inside* it, and what the next
-// arrival may therefore do.  Three points are injected, and all three are real
-// windows rather than invented ones:
+// The method, and its limit, stated first because the two are easy to confuse.  Each
+// case here runs a *real* act to completion and then removes what an interruption
+// would not have written - a record file, a terminal ledger line, the batch ledger.
+// What that produces is the state an interruption leaves, byte for byte, because the
+// files removed are files the product wrote and nothing else is touched.  What it
+// does **not** produce is evidence that the *write path* stops correctly: that needs
+// an interruption at the boundary itself, and `case-review-crash-boundary.test.mjs`
+// is where those readings live.
 //
-//   * **a part of the records written** - the store writes one file per record, so
-//     an interruption leaves a legal, readable trail that is a proper part of the
-//     act's intent.  It is *not* exotic and it is *not* the pre-state: the seal
-//     alone is already such a state, because the seal is written before the first
-//     record.
-//   * **the decisions written but the batch ledger not** - `batch.apply` commits two
-//     trails in two steps, so the window between them produces exactly this.
-//   * **the product written but the terminal ledger line not** - the crash the
-//     design names as the one that must not be re-applied.
+// The states below are the ones the earlier version of this file claimed did not
+// exist, and the claim is withdrawn in `docs/WB-01-接线与权限设计.md` Section 4.9.6:
+// `batch.apply` commits two trails in two steps, so the window between them produces
+// a readable tree that is neither what the act found nor what it meant; and records
+// are written one file at a time, so any interruption leaves a prefix of the intended
+// set.  That is exactly the state a crash leaves, and it is not exotic.
 //
-// The states are produced by taking a *real* act apart: run it, then remove what
-// the interruption would not have written yet.  A fabricated ledger row would prove
-// nothing about the product, because the row's readings are the product's.
-//
-// The consistency reading is the same in every case: the ledger's own chain -
-// each append-files row's `preStateDigest` is the tree the last **committed** row
-// produced - and, when nothing is left over, the last committed tree is the trail
-// on disk.  Where those two disagree, the case holds records no committed act
-// accounts for, and that disagreement is the signal an operator acts on.
+// The consistency reading is the same in every case: with nothing unsettled, the
+// trail on disk is the last committed act's product; with an act unsettled, the
+// unsettled row's own readings are what a recovery rule is written from.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -141,7 +137,9 @@ test('a half-written act that can be re-run is finished, with no second copy of 
   const names = await ownedNames(info, DECISION_TRAIL.prefixes);
   assert.equal(names.length, 2, `a seal and one record: ${names.join(', ')}`);
   assert.equal(names.filter((name) => name.startsWith('decision-000001')).length, 1);
-  assert.equal((await appendRows(info)).map((row) => row.state).join(','), 'pending,abandoned,pending,committed');
+  // Completed *in place*: no `abandoned` line, because the act did partly apply and
+  // `abandoned` means "the product equals the pre-state, so it did not".
+  assert.equal((await appendRows(info)).map((row) => row.state).join(','), 'pending,committed');
   const settled = await assertLedgerMatchesTrail(info);
   assert.equal(settled.rows.filter((row) => row.state === 'committed').length, 1);
 });

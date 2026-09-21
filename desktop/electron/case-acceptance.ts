@@ -176,6 +176,30 @@ async function makeCase(label: string, text: string) {
     jobRoot: join(caseRoot, '02_解析中间产物') };
 }
 
+/** 为一个**已存在**的 workspaceId 准备材料：材料落盘、置为只读、写导入收据。
+ *  与 `makeCase` 第 152-174 行同一套，只是案件改由**界面**创建。 */
+async function prepareMaterial(caseRoot: string, workspaceId: string, text: string) {
+  const batchId = randomUUID();
+  const materialId = randomUUID();
+  const bytes = Buffer.from(text, 'utf8');
+  const materialDir = join(caseRoot, '01_原始材料', batchId);
+  await mkdir(materialDir, { recursive: true });
+  const materialPath = join(materialDir, `${materialId}.txt`);
+  await writeFile(materialPath, bytes);
+  await chmod(materialPath, 0o444);
+  const stamp = new Date().toISOString();
+  await mkdir(join(caseRoot, '00_任务配置', 'imports'), { recursive: true });
+  await writeFile(join(caseRoot, '00_任务配置', 'imports', `${batchId}.json`), JSON.stringify({
+    schemaVersion: 1, workspaceId, batchId, sequence: 1, importedAt: stamp, appVersion: '1.0.0',
+    files: [{ materialId, name: '材料.txt', bytes: bytes.length, sha256: sha256(bytes),
+      extension: '.txt', importedAt: stamp, sourcePath: 'C:////source////材料.txt',
+      selectionRoot: 'C:////source', relativeSource: '材料.txt', sourceSha256: sha256(bytes),
+      mime: 'text/plain', sourceIdentity: { device: '1', inode: '1', mtimeNs: '1', ctimeNs: '1' } }],
+    rejected: [],
+  }) + '\n');
+  return materialId;
+}
+
 /** Count the engine's job directories.  A read action that quietly started an
  *  engine would leave one behind, and no response body would say so. */
 async function jobCount(at: string): Promise<number> {
@@ -469,53 +493,107 @@ async function run(): Promise<void> {
     assert.ok(stale.error.message && !/INTERNAL/u.test(stale.error.message), 'the refusal lost its identity');
     checks.namedRefusalSurvivesTheBridge = true;
 
-    // ---- 12. WB-03 的复核步：真实窗口里挂载、导航、断言页面内容、截图 ----
-    // 这一节用的是**真实应用页面**：真窗口、真 preload 桥、真 IPC。截图从这个窗口抓。
-    //
-    // **本轮的实测阻断（新的失败，如实记录）**：面板只有在渲染层的 `workspace` 非空时才读取，
-    // 而渲染层的工作区通道**只由它自己的 `create` 动作**变 active（工作区契约里**没有 `open`**）——
-    // 本台是通过**会话**（Main 侧）打开案件的，渲染层看不到它。⇒ 页面显示"尚未打开案件"，
-    // **`review.snapshot` 这一次调用根本没有发出**。要让复核页真的读到数据，台子必须
-    // **经界面创建案件**（并让该案件有解析回执）。这一节因此只断言窗口里确实成立的事。
+    // ---- 12. WB-03 的复核步：真实界面创建 → 同一工作区准备材料 → 真实处理路径 → 真快照 ----
+    // 这一段用**真实应用页面**：真窗口、真 preload 桥、真 IPC、真控制器、真引擎。
+    // 关键事实：渲染层的工作区通道**只由它自己的 `create`** 变 active（契约里没有 `open`），
+    // 所以案件必须**经界面创建**，否则面板读不到案件、`review.snapshot` 根本不会发出。
     const reviewDir = join(artifacts, 'WB-03');
     await mkdir(reviewDir, { recursive: true });
     const review = makeWindow();
     await ready(review);
-    review.show();
+    // **不**把它显示出来：台子跑在 `--disable-gpu` 下，多一个可见窗口会把 GPU 进程压死
+    //（`GPU process isn't usable. Goodbye.`，见 case-index.js 的说明），那是台子的环境问题。
+    // 页面文字取 `textContent`（不依赖布局），截图用 `capturePage()`（对未显示的窗口同样抓真实渲染）。
     await execute(review, `location.hash = '#workspace'`);
-    await delay(50);
-    await execute(review, `location.hash = '#review'`);
-    await until(review, `document.querySelector('[data-panel="review"]') !== null`, 20_000);
-    await delay(200);
-    const shown = String(await execute(review,
-      `document.querySelector('[data-panel="review"]').textContent`));
+
+    const createRequest = { protocolVersion: 1, requestId: randomUUID(), action: 'create',
+      caseLabel: '窗口验收复核案件' };
+    const created = await execute(review,
+      `window.caseWorkspace.request(${JSON.stringify(createRequest)})`) as Answer;
+    assert.equal(created.ok, true, `the interface refused to create a case: ${JSON.stringify(created)}`);
+    const uiWorkspaceId = String(created.result?.workspaceId ?? '');
+    assert.ok(uiWorkspaceId, 'the interface created a case without an id');
+    readings.reviewStepWorkspaceId = uiWorkspaceId;
+
+    // 材料对**同一个 workspaceId** 准备（同一个 store）。
+    const { caseRoot: uiCaseRoot } = await info.store.importContext(uiWorkspaceId);
+    const uiMaterialId = await prepareMaterial(uiCaseRoot, uiWorkspaceId, MATERIAL);
+
+    // 重载窗口：工作区面板挂载时会取 `status`，此时通道已 active，页面才拿得到案件。
+    const reviewReloaded = ready(review);
+    review.webContents.reload();
+    await reviewReloaded;
+
+    // 真实处理路径，全部经**同一个桥**，scan 与 resolve 走真引擎。
+    const uiPolicy = await ask(review, read('policy.get'));
+    assert.equal(uiPolicy.ok, true, `policy.get on the new case failed: ${JSON.stringify(uiPolicy.error)}`);
+    const uiSet = await ask(review, write('policy.set', {
+      expectedPolicyDigest: String(uiPolicy.result?.policyDigest ?? ''),
+      policy: { policyVersion: sensitiveCategoryCatalog.policyVersion,
+        enabled: sensitiveCategoryCatalog.categories.map((entry) => entry.id) },
+    }));
+    assert.equal(uiSet.ok, true, `policy.set on the new case failed: ${JSON.stringify(uiSet.error)}`);
+    const uiScan = await ask(review, write('scan.run', {
+      policyDigest: String(uiSet.result?.policyDigest ?? ''), materialIds: [uiMaterialId],
+      timeoutMs: 180_000,
+    }));
+    assert.equal(uiScan.ok, true, `scan.run on the new case failed: ${JSON.stringify(uiScan.error)}`);
+    const { policyDigest: _uiPolicyDigest, ...uiReceiptFields } = uiScan.result as Record<string, unknown>;
+    const uiResolve = await ask(review, write('resolve.run', {
+      scanReceiptDigest: digestOf(caseScanReceiptSchema.parse(uiReceiptFields)),
+    }));
+    assert.equal(uiResolve.ok, true, `resolve.run on the new case failed: ${JSON.stringify(uiResolve.error)}`);
+    checks.reviewStepCaseIsPreparedThroughTheProduct = true;
+
+    // 复核页：切走再回来，让它重新挂载并真的发出 `review.snapshot`。
+    const atReview = async () => {
+      await execute(review, `location.hash = '#workspace'`);
+      await delay(50);
+      await execute(review, `location.hash = '#review'`);
+      await until(review, `document.querySelector('[data-panel="review"]') !== null`, 20_000);
+      await until(review,
+        `!String(document.querySelector('[data-panel="review"]')?.textContent).includes('正在读取')`, 30_000);
+      return String(await execute(review, `document.querySelector('[data-panel="review"]').textContent`));
+    };
+    const shown = await atReview();
     assert.match(shown, /复核有效性校验尚未完成/, 'the review page does not state its viewing limit');
     assert.match(shown, /暂不能据此发布/, 'the review page does not state its publication limit');
-    checks.reviewStepMountsInTheWindow = true;
-    checks.reviewStepStatesItsLimits = true;
-    readings.reviewStepPanelText = shown.slice(0, 200);
-    readings.reviewStepRead = /尚未打开案件/.test(shown) ? 'blocked-no-active-workspace'
-      : /读不出结果/.test(shown) ? 'refused' : /data-row/.test(shown) ? 'read' : 'unknown';
-    // 截图：从**实际页面**抓，并存下来、检查它真有内容（尺寸合理、不是单一色）。
-    const image = await review.webContents.capturePage();
-    const { width, height } = image.getSize();
-    const bitmap = image.toBitmap();
-    const distinct = new Set<number>();
-    for (let at = 0; at + 4 <= bitmap.length; at += 4) distinct.add(bitmap.readUInt32LE(at));
-    assert.ok(width > 200 && height > 200, `the capture is ${width}x${height}`);
-    assert.ok(distinct.size > 16, `only ${distinct.size} distinct pixels, so the frame is blank`);
-    // Windows 上首帧可能全黑：等一帧再抓一次，两者取像素多的那张。
-    await delay(300);
-    const retry = await review.webContents.capturePage();
-    const retryBitmap = retry.toBitmap();
-    const retryDistinct = new Set<number>();
-    for (let at = 0; at + 4 <= retryBitmap.length; at += 4) retryDistinct.add(retryBitmap.readUInt32LE(at));
-    const best = retryDistinct.size >= distinct.size ? retry : image;
-    const bestPixels = Math.max(distinct.size, retryDistinct.size);
-    await writeFile(join(reviewDir, 'review-step.png'), best.toPNG());
-    readings.reviewStepScreenshot = relative(root, join(reviewDir, 'review-step.png'));
-    readings.reviewStepDistinctPixels = bestPixels;
-    checks.reviewStepScreenshotHasContent = bestPixels > 16;
+    // 页面必须出现**该案件自己的**行：行号只有快照答得回来。
+    const expectedRows = await ask(review, { ...read('review.list') });
+    assert.equal(expectedRows.ok, true, `review.list failed: ${JSON.stringify(expectedRows.error)}`);
+    const wanted = (expectedRows.result?.rows as Array<{ rowId: string }>).map((row) => row.rowId);
+    assert.ok(wanted.length > 0, 'the prepared case has no rows, so there is nothing to show');
+    const rendered = String(await execute(review,
+      `Array.from(document.querySelectorAll('[data-panel="review"] [data-row]')).map((node) => node.getAttribute('data-row')).join(',')`));
+    for (const rowId of wanted)
+      assert.ok(rendered.split(',').includes(rowId),
+        `the page does not show ${rowId}; it shows "${rendered}" (page text: ${shown.slice(0, 200)})`);
+    checks.reviewStepReadsThroughTheRenderer = true;
+    readings.reviewStepRows = rendered;
+
+    // 截图：从**实际页面**抓；两帧取像素多的一帧（Windows 首帧可能偏黑），并检查不是空图。
+    const capture = async (name: string) => {
+      const first = await review.webContents.capturePage();
+      await delay(300);
+      const retryFrame = await review.webContents.capturePage();
+      const score = (image: Electron.NativeImage) => {
+        const bitmap = image.toBitmap();
+        const distinct = new Set<number>();
+        for (let at = 0; at + 4 <= bitmap.length; at += 4) distinct.add(bitmap.readUInt32LE(at));
+        return distinct.size;
+      };
+      const best = score(retryFrame) >= score(first) ? retryFrame : first;
+      const { width, height } = best.getSize();
+      assert.ok(width > 200 && height > 200, `${name}: the capture is ${width}x${height}`);
+      assert.ok(score(best) > 16, `${name}: only ${score(best)} distinct pixels, so the frame is blank`);
+      const file = join(reviewDir, `${name}.png`);
+      await writeFile(file, best.toPNG());
+      readings[`${name}Screenshot`] = relative(root, file);
+      readings[`${name}DistinctPixels`] = score(best);
+      return relative(root, file);
+    };
+    await capture('review-normal');
+    checks.reviewStepScreenshotCaptured = true;
 
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>
       [file, sha256(Buffer.from((await readFile(join(root, file), 'utf8')).replace(/\r\n/g, '\n'), 'utf8'))])));

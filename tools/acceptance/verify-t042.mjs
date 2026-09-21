@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
-import { verificationBudget } from './verification-budget.mjs';
+import { verificationBudget, verificationTestArguments } from './verification-budget.mjs';
 const root=resolve('.'),dir=join(root,'artifacts/T04.2');mkdirSync(dir,{recursive:true});
 const steps=[
  ['typecheck-main',['node_modules/typescript/bin/tsc','--noEmit','-p','desktop/tsconfig.node.json','--composite','false']],
@@ -14,7 +14,7 @@ const steps=[
  ['ordinary-native-tree',['tools/acceptance/run-sidecar-native-tree.mjs']],
  ['ordinary-document-service',['tools/acceptance/run-sidecar-service.mjs']],
  ...['security','ipc','shell','workspace','import','recovery'].map(name=>[`${name}-window`,[`tools/acceptance/run-${name}-window.mjs`]]),
- ['product-demo-tests',['--test','--test-reporter=tap','tests/product/*.test.mjs','demo/tests/*.test.mjs']],
+ ['product-demo-tests',verificationTestArguments(['tests/product/*.test.mjs','demo/tests/*.test.mjs'])],
 ];
 const record=join(dir,'verification.json'),preflight=process.argv.includes('--preflight');
 let evidence={task:'T04.2',status:'running',capturedAt:new Date().toISOString(),steps:[]};

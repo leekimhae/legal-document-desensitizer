@@ -2,7 +2,7 @@ import {spawnSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
-import {verificationBudget} from './verification-budget.mjs';
+import {verificationBudget,verificationTestArguments} from './verification-budget.mjs';
 if(process.argv.includes('--resume'))throw Error('Resume is disabled: previous passing checks must not be attributed to changed source.');
 const root=resolve('.'),directory=join(root,'artifacts/T04.3');mkdirSync(directory,{recursive:true});
 const record=join(directory,'verification.json');
@@ -17,7 +17,7 @@ const steps=[
  ['mineru-native',['tools/acceptance/run-mineru-native-tree.mjs']],
  ['ordinary-service',['tools/acceptance/run-sidecar-service.mjs']],
  ...['security','ipc','shell','workspace','import','recovery'].map(name=>[`${name}-window`,[`tools/acceptance/run-${name}-window.mjs`]]),
- ['product-demo',['--test','--test-reporter=tap','tests/product/*.test.mjs','demo/tests/*.test.mjs']],
+ ['product-demo',verificationTestArguments(['tests/product/*.test.mjs','demo/tests/*.test.mjs'])],
 ];
 const evidence={task:'T04.3',status:'running',capturedAt:new Date().toISOString(),steps:[]};
 const preflight=process.argv.includes('--preflight'),limit=process.argv.includes('--static-only')?6:preflight?steps.length-1:steps.length;

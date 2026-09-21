@@ -41,6 +41,24 @@ test('aggregate verification permits the measured engine suite without relaxing 
   assert.ok(verificationBudget(['--test']) < 45 * 60_000);
 });
 
+test('aggregate verification isolates files that share a native resource', async () => {
+  const { verificationTestArguments } = await import('../../tools/acceptance/verification-budget.mjs');
+  const where = scratch('native-resource');
+  try {
+    const lock = join(where.root, 'exclusive.lock');
+    const files = ['first', 'second'].map((name) => {
+      const path = join(where.root, `${name}.test.mjs`);
+      writeFileSync(path, "import test from 'node:test';import {openSync,closeSync,unlinkSync} from 'node:fs';"
+        + `test('${name}',()=>{const lock=${JSON.stringify(lock)};const fd=openSync(lock,'wx');`
+        + "try{Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,500);}finally{closeSync(fd);unlinkSync(lock);}});");
+      return path;
+    });
+    const result = spawnSync(NODE, verificationTestArguments(files), { env: testEnvironment(), encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.match(result.stdout, /# pass 2\b/);
+  } finally { rmSync(where.root, { recursive: true, force: true }); }
+});
+
 test('regression subprocess output has countable failures and lossless Unicode', () => {
   const where = scratch('output');
   try {

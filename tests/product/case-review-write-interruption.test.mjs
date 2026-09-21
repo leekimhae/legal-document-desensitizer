@@ -1,6 +1,7 @@
-// WB-03.  The boundary, and what a **new instance** makes of what it left behind.
+// WB-03.  **Fault injection between the real file writes, and recovery on a new
+// instance** (实际文件写入之间的故障注入与新实例恢复).
 //
-// Two readings, and neither of them is a reconstruction:
+// Four readings, one per test:
 //
 //   * a trail the store cannot reconcile is refused **before the act contributes
 //     anything** - no record, and not even an accepted line, because the trail is read
@@ -10,15 +11,25 @@
 //     means; and once the obstruction is gone the same act goes through, writing a
 //     record whose time comes from the accepted line rather than from the clock.
 //   * a batch that stopped part-way is **blocked**, and stays blocked for a new token.
+//   * **the real writer is stopped after N files**, at the line where it would call the
+//     broker, by a counter the caller arms (`faultInjection.trailWriteFailureAfter`).
+//     The seam is off unless armed and production never arms it; serialisation, the file
+//     writes and the recovery judgement are the product's throughout - only the *number
+//     of files written* is cut short.  The count is what makes this reachable; the file
+//     names not being predictable from outside is irrelevant to it, and is not offered
+//     as a reason the window cannot be reached.  What is left on disk is then read by a
+//     **new store and a new controller**: a single-record act stopped after its seal is
+//     completed in place (the missing file written, no second copy of anything, the
+//     record's time out of the accepted line); a multi-file act stopped part-way is kept
+//     as evidence and blocks, for the same token and for a fresh one.
 //
-// **Not injected here, and therefore not claimed**: a filesystem failure *inside* the
-// store's write, where the first file lands and a later one cannot be created.  Every
-// reachable trail problem is caught by the read that precedes the write, and the
-// write's own file names are not predictable enough from outside to block one of them
-// selectively - so that window is currently covered by argument and by the
-// `writeTrail` seam (which `commitAppendFiles` exposes and the commit's own tests can
-// drive), not by a reading taken from the product.  Named here rather than left for a
-// reader to assume otherwise.
+// **What this is not, and therefore does not claim**: a process crash or a power loss.
+// Nothing here kills a process, unmounts a disk, or interrupts a write in flight - the
+// interruption is a count at the write call site, and the process that stops writing is
+// still alive and still answering.  These are readings about what a stopped write leaves
+// and what the product makes of it, not an acceptance that the process survives dying.
+// Nor is a failure *inside* a single file's write reached: the store writes whole files,
+// so what is interrupted is the sequence of files, never one file's bytes.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -47,8 +58,6 @@ const trailNames = async (info) => {
   return (await readdir(join(info.caseRoot, AUDIT)))
     .filter((name) => DECISION_TRAIL.prefixes.some((prefix) => name.startsWith(prefix))).sort();
 };
-const decide = (info, controller, extra) => call(info, controller, 'review.decide',
-  { kind: 'keep', actor: '刘律师', ...extra });
 
 async function prepared(label) {
   const info = await makeReviewCase(label);
@@ -56,44 +65,6 @@ async function prepared(label) {
   const listed = await call(info, controller, 'review.list');
   assert.equal(listed.ok, true, JSON.stringify(listed));
   return { info, controller, view: listed.result };
-}
-
-/** The commit, driven directly, so that a test can interrupt *the write* rather than
- *  reconstruct what an interruption would have left.  The body mirrors what the
- *  controller's own body does - build the act's journal from the case's salt and
- *  listing, with the act's own time - because the subject here is the commit's proof,
- *  not the controller's plumbing; `drift` reports an `inputDigest` that is not the
- *  row's, which is how a recomputation that is *not* the original act is simulated. */
-async function harness(info, view) {
-  // The salt is created the way the first write creates it - the harness takes the
-  // product's own route rather than making a file up.
-  const ensured = await ensureReviewSalt(info.caseRoot, { hasTrail: false });
-  assert.equal(ensured.kind, 'ok');
-  const salt = reviewSaltValue(ensured.record);
-  const listing = buildSensitiveReviewList(info.receipt);
-  const { DecisionJournalStore } = await import('../../desktop/electron/review/decision-journal-store.ts');
-  const store = new DecisionJournalStore(new WorkspaceStore(info.store.internalRoot, '1.0.0'));
-  const build = (act, drift) => {
-    const journal = appendDecision(newDecisionJournal(listing.resolutionVersion, salt), listing, salt,
-      { rowId: view.rows[0].rowId, kind: 'keep', actor: '刘律师', at: act.startedAt });
-    return { inputDigest: drift ? 'f'.repeat(64) : 'e'.repeat(64), stableDigest: 'd'.repeat(64),
-      resultPayload: { records: [] }, files: decisionTrailFiles(journal) };
-  };
-  return {
-    store, listing, salt, build,
-    request: {
-      caseRoot: info.caseRoot, action: 'review.decide', trail: DECISION_TRAIL,
-      workspaceId: info.workspaceId, token: randomUUID(), requestId: randomUUID(),
-      requestDigest: 'c'.repeat(64), completableFromPartial: true,
-      trailProblemCode: 'SENSITIVE_DECISION_JOURNAL_TAMPERED',
-      body: async (_broker, act) => build(act, false),
-      writeTrail: async () => {
-        await store.commit(info.workspaceId, appendDecision(newDecisionJournal(listing.resolutionVersion, salt),
-          listing, salt, { rowId: view.rows[0].rowId, kind: 'keep', actor: '刘律师',
-            at: (await appendRows(info))[0].startedAt }));
-      },
-    },
-  };
 }
 
 test('a trail the boundary cannot accept refuses the act before it writes anything', async () => {

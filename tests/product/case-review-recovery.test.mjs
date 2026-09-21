@@ -7,7 +7,7 @@
 // What that produces is the state an interruption leaves, byte for byte, because the
 // files removed are files the product wrote and nothing else is touched.  What it
 // does **not** produce is evidence that the *write path* stops correctly: that needs
-// an interruption at the boundary itself, and `case-review-crash-boundary.test.mjs`
+// an interruption at the boundary itself, and `case-review-write-interruption.test.mjs`
 // is where those readings live.
 //
 // The states below are the ones the earlier version of this file claimed did not
@@ -101,9 +101,6 @@ async function prepared(label) {
   assert.equal(listed.ok, true, JSON.stringify(listed));
   return { info, controller, view: listed.result };
 }
-
-const decide = (info, controller, extra) => call(info, controller, 'review.decide',
-  { kind: 'keep', actor: '刘律师', ...extra });
 
 test('a half-written act that can be re-run is finished, with no second copy of anything', async () => {
   // The one partial state a single-record act can leave: the seal landed and the

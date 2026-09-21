@@ -516,22 +516,34 @@ export function createCaseController(deps: CaseControllerDeps) {
 
   async function handleReviewPreview(input: Extract<CaseRequest, { action: 'review.preview' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
-    // The text comes from the case's own imported copies, exactly as the scan's
-    // input did, because `buildSensitivePreview` re-derives every occurrence's
-    // span from the text and refuses when the text and the receipt disagree
-    // (`sourcesMatch`).  A preview built from anything else could highlight a
-    // word nobody reported.
-    const documents = await caseDocuments(deps.store, input.workspaceId,
-      input.documentId === undefined ? undefined : [input.documentId]);
-    if (!documents.length) throw new CaseRefusal('SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN');
+    // The receipt is read *first*, because the documents have to be handed to the
+    // projection in the order the receipt bound them.  `sourcesMatch` compares the
+    // two lists index by index - the binding is about identity and content, but it
+    // is expressed positionally - so a caller that sorted its own way would make a
+    // correct case look like a case whose text had changed.  Reading the receipt
+    // first also means "which documents" is the receipt's answer rather than a
+    // second list assembled here.
     const receipt = await withCaseLock(caseRoot, async (broker) => {
       const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
       if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
       if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REVIEW_INPUT_INVALID');
       return sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
     });
+    // The text comes from the case's own imported copies, exactly as the scan's
+    // input did, because `buildSensitivePreview` re-derives every occurrence's
+    // span from the text and refuses when the text and the receipt disagree.  A
+    // preview built from anything else could highlight a word nobody reported.
+    const documents = await caseDocuments(deps.store, input.workspaceId);
+    const byId = new Map(documents.map((document) => [document.documentId, document]));
+    const ordered = receipt.documents
+      .map((bound) => byId.get(bound.documentId))
+      .filter((document): document is { documentId: string; text: string } => document !== undefined);
+    // A receipt naming a material this case no longer has is refused by the name
+    // the preview contract already has for it, rather than answered with the
+    // documents that happen to remain: "the files we still have" is not this case.
+    if (ordered.length !== receipt.documents.length) throw new CaseRefusal('SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN');
     try {
-      return buildSensitivePreview(documents, receipt, input.layout);
+      return buildSensitivePreview(ordered, receipt, input.layout);
     } catch (error) {
       if (error instanceof SensitivePreviewError) throw new CaseRefusal(error.code);
       throw error;
@@ -553,16 +565,32 @@ export function createCaseController(deps: CaseControllerDeps) {
     const trail = await journals.load(workspaceId);
     let salt: string;
     let journal: unknown;
+    // The order of these four branches is the rule, not an implementation detail.
+    // A *damaged* record is refused **before** the empty case is considered:
+    // "there is nothing to read" and "what is there cannot be trusted" are
+    // different answers, and only the first is a state a lawyer may act on.
+    // Reading a damaged salt as "no decisions yet" would report a case whose
+    // trail cannot be verified as a case with nothing to verify - and the next
+    // write would then create a salt whose fingerprint matches none of the
+    // records already on disk.  Its own test is `case-review-channel.test.mjs`.
+    if (saltRead.kind === 'damaged') {
+      // The decision contract's own name for this, reused rather than a new code:
+      // the salt record is an input to the trail's integrity, so a salt that
+      // cannot be read leaves every value digest in the case unverifiable - which
+      // is what `SENSITIVE_DECISION_JOURNAL_TAMPERED` says.  A dedicated name
+      // would be a sixteenth code for the same condition.
+      throw new CaseRefusal('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    }
     if (saltRead.kind === 'ok') {
       salt = reviewSaltValue(saltRead.record);
       journal = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
     } else if (trail === null) {
-      // A case nobody has decided anything in has no salt, and that is the normal
-      // state of a case rather than a fault: the salt is created by the first
-      // decision, not by a read (§4.7.3 - a read writes nothing).  The empty
-      // state is still folded through `replayDecisions`, under a named
-      // placeholder, so that "nothing decided yet" is not a second construction
-      // of the view that could drift from the one a decided case gets.
+      // An *absent* record with no trail is the normal state of a case nobody has
+      // decided anything in: the salt is created by the first decision, not by a
+      // read (§4.7.3 - a read writes nothing).  The empty state is still folded
+      // through `replayDecisions`, under a named placeholder, so that "nothing
+      // decided yet" is not a second construction of the view that could drift
+      // from the one a decided case gets.
       salt = NO_DECISION_SALT;
       journal = newDecisionJournal(listing.resolutionVersion, salt);
     } else {

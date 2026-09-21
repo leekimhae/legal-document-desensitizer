@@ -222,11 +222,20 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   //    second one stated here.
   z.strictObject({ ...base, action: z.literal('review.list'), workspaceId: caseWorkspaceIdSchema,
     selector: sensitiveReviewSelectorSchema.optional() }),
-  // 10. review.preview - the two-pane (or three-pane) comparison of a document's
-  //     own text against the receipt's occurrences.  `documentId` is optional so
-  //     the whole case can be previewed; the layout's default is the contract's.
+  // 10. review.preview - the two-pane (or three-pane) comparison of the case's
+  //     own text against the receipt's occurrences.
+  //
+  //     The request carries no `documentId`, and that is a correction rather than
+  //     an omission: §4.2.1's row for this action lists one, and the projection
+  //     cannot honour it.  `buildSensitivePreview` refuses when *any* row's
+  //     document is missing from the documents it is handed, so narrowing the
+  //     list would refuse every case that has more than one document - and
+  //     §4.2.4's premise is that no response shape is rewritten for a request's
+  //     convenience.  Accepting the field and answering about the whole case would
+  //     be worse than refusing it: the lawyer would have asked about one document
+  //     and been shown another.  Which document a reader is looking at is a
+  //     renderer concern, and the response carries them all.
   z.strictObject({ ...base, action: z.literal('review.preview'), workspaceId: caseWorkspaceIdSchema,
-    documentId: z.string().min(1).max(64).optional(),
     layout: sensitivePreviewLayoutSchema.default(SENSITIVE_PREVIEW_DEFAULT_LAYOUT) }),
   // 11. decisions.state - the trail folded into a state.  No arguments: the
   //     response carries `readyToPublish`, which is the reading that makes

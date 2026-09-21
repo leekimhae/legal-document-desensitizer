@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
+import { verificationBudget } from './verification-budget.mjs';
 const root=resolve('.'),dir=join(root,'artifacts/T04.2');mkdirSync(dir,{recursive:true});
 const steps=[
  ['typecheck-main',['node_modules/typescript/bin/tsc','--noEmit','-p','desktop/tsconfig.node.json','--composite','false']],
@@ -37,14 +38,14 @@ if(process.argv.includes('--resume')&&!preflight){
 for(const [name,args] of steps.slice(evidence.steps.length,limit)){
  console.log(`Starting ${name}`);const start=Date.now();
  if(existsSync(join(dir,`${name}.log`)))writeFileSync(join(dir,`${name}.previous.log`),readFileSync(join(dir,`${name}.log`)));
- const result=spawnSync(process.execPath,args,{cwd:root,windowsHide:true,encoding:'utf8',maxBuffer:12*1024**2,timeout:900000});
+ const result=spawnSync(process.execPath,args,{cwd:root,windowsHide:true,encoding:'utf8',maxBuffer:12*1024**2,timeout:verificationBudget(args)});
  writeFileSync(join(dir,`${name}.log`),(result.stdout??'')+(result.stderr??''));
  const passed=result.status===0&&!result.error;evidence.steps.push({name,passed,exitCode:result.status,durationMs:Date.now()-start,log:`${name}.log`});
  evidence.status=passed?'running':'failed';writeFileSync(record,JSON.stringify(evidence,null,2)+'\n');console.log(`${name}: ${passed?'passed':'failed'}`);
  if(!passed)break;
 }
 if(evidence.steps.length===limit&&evidence.steps.every(s=>s.passed))evidence.status=preflight?'awaiting-final-regressions':'passed';
-const sources=['desktop/native/SidecarHost.cs','desktop/electron/sidecar/mineru-service.ts','desktop/electron/sidecar/supervisor.ts',
+const sources=['tools/acceptance/verify-t042.mjs','tools/acceptance/verification-budget.mjs','desktop/native/SidecarHost.cs','desktop/electron/sidecar/mineru-service.ts','desktop/electron/sidecar/supervisor.ts',
  'desktop/electron/sidecar/service.ts',
  'desktop/electron/ipc/sidecar-codec.ts','desktop/shared/sidecar-contract.ts','desktop/shared/ipc-contract.ts',
  'python-core/desensitizer_core/mineru_adapter.py','python-core/desensitizer_core/mineru_worker.py'];

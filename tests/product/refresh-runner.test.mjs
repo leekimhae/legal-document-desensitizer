@@ -34,6 +34,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const RUNNER = join(ROOT, 'tools/acceptance/run-refresh-remaining.mjs');
 const NODE = process.execPath;
 
+test('aggregate verification permits the measured engine suite without relaxing board limits', async () => {
+  const { verificationBudget } = await import('../../tools/acceptance/verification-budget.mjs');
+  assert.ok(verificationBudget(['--test', 'tests/product/*.test.mjs']) > 934_000);
+  assert.equal(verificationBudget(['tools/acceptance/run-sidecar-native-tree.mjs']), 900_000);
+  assert.ok(verificationBudget(['--test']) < 45 * 60_000);
+});
+
 test('regression subprocess output has countable failures and lossless Unicode', () => {
   const where = scratch('output');
   try {

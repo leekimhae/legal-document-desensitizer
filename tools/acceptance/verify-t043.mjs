@@ -2,6 +2,7 @@ import {spawnSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {verificationBudget} from './verification-budget.mjs';
 if(process.argv.includes('--resume'))throw Error('Resume is disabled: previous passing checks must not be attributed to changed source.');
 const root=resolve('.'),directory=join(root,'artifacts/T04.3');mkdirSync(directory,{recursive:true});
 const record=join(directory,'verification.json');
@@ -25,12 +26,12 @@ if(!preflight)for(const file of ['artifacts/T04.3/ocr-acceptance.json','artifact
 }
 const selected=process.argv.includes('--final-only')?[...steps.slice(0,6),steps.at(-1)]:steps.slice(0,limit);
 evidence.scope=process.argv.includes('--final-only')?'fresh-static-build-and-full-regression; native/window evidence remains in preflight-verification.json':'selected-checks';
-const sources=['desktop/native/SidecarHost.cs','desktop/shared/ocr-contract.ts','desktop/electron/sidecar/mineru-ocr-service.ts',
+const sources=['tools/acceptance/verify-t043.mjs','tools/acceptance/verification-budget.mjs','desktop/native/SidecarHost.cs','desktop/shared/ocr-contract.ts','desktop/electron/sidecar/mineru-ocr-service.ts',
  'desktop/electron/paths/path-grant-service.ts','python-core/desensitizer_core/mineru_ocr.py','python-core/desensitizer_core/mineru_worker.py'];
 const hashes=()=>Object.fromEntries(sources.map(file=>[file,createHash('sha256').update(readFileSync(file,'utf8').replace(/\r\n/g,'\n')).digest('hex')]));
 evidence.sourceSha256=hashes();
 for(const [name,args] of selected){
- console.log('Starting',name);const start=Date.now(),result=spawnSync(process.execPath,args,{cwd:root,windowsHide:true,encoding:'utf8',maxBuffer:16*1024**2,timeout:900000});
+ console.log('Starting',name);const start=Date.now(),result=spawnSync(process.execPath,args,{cwd:root,windowsHide:true,encoding:'utf8',maxBuffer:16*1024**2,timeout:verificationBudget(args)});
  writeFileSync(join(directory,`${name}.log`),(result.stdout??'')+(result.stderr??''));
  const passed=result.status===0&&!result.error;evidence.steps.push({name,passed,exitCode:result.status,durationMs:Date.now()-start});
  evidence.status=passed?'running':'failed';writeFileSync(record,JSON.stringify(evidence,null,2)+'\n');console.log(name,passed?'passed':'failed');if(!passed)break;

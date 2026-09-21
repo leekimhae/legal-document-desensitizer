@@ -59,8 +59,11 @@ test('every request is strict, bounded, and refuses an action name it does not c
   const id = '0f9a1d2c-3b4e-4a5f-8c7d-9e0f1a2b3c4d';
   const ok = contract.caseRequestSchema.safeParse({ protocolVersion: 1, requestId: id, action: 'policy.catalog' });
   assert.equal(ok.success, true);
-  // An unwired name is not a request this channel answers.
-  assert.equal(contract.caseRequestSchema.safeParse({ protocolVersion: 1, requestId: id, action: 'review.list' }).success, false);
+  // An unwired name is not a request this channel answers.  `review.decide` is
+  // the probe rather than `review.list`, which WB-03 wired: the name is in the
+  // channel's table, so only the absence of a request shape can refuse it.
+  assert.equal(contract.caseRequestSchema.safeParse({ protocolVersion: 1, requestId: id, action: 'review.decide' }).success, false);
+  assert.equal(contract.caseRequestSchema.safeParse({ protocolVersion: 1, requestId: id, action: 'manual.plan', workspaceId: 'case-1' }).success, false);
   // Extra keys are refused rather than ignored.
   assert.equal(contract.caseRequestSchema.safeParse({ protocolVersion: 1, requestId: id, action: 'policy.catalog', workspaceId: 'x' }).success, false);
   for (const workspaceId of ['', 'a'.repeat(65), 'has space', 'has/slash', '中文']) {

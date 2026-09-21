@@ -8,6 +8,20 @@ import {
   sensitiveScanCodeSchema, sensitiveVaultCodeSchema, sensitiveVaultMessages,
   sensitiveVaultReceiptSchema,
 } from './sensitive-contract.ts';
+// WB-03.  The review family's three codes travel on this channel now, and they
+// are *imported* rather than restated: each one already has an owner, a message
+// and a pin in its own contract, and a second copy here is how two readings of
+// one refusal start.
+import { sensitiveBatchCodeSchema, sensitiveBatchMessages } from './batch-contract.ts';
+import { sensitiveDecisionCodeSchema, sensitiveDecisionMessages, sensitiveDecisionViewSchema } from './decision-contract.ts';
+import {
+  sensitivePreviewCodeSchema, sensitivePreviewLayoutSchema, sensitivePreviewMessages, sensitivePreviewSchema,
+  SENSITIVE_PREVIEW_DEFAULT_LAYOUT,
+} from './preview-contract.ts';
+import {
+  sensitiveReviewCodeSchema, sensitiveReviewMessages, sensitiveReviewSelectorSchema,
+  sensitiveReviewViewSchema,
+} from './review-contract.ts';
 
 // WB-02.  The two new channels exist because P05/P06 share one "case as it now
 // stands" and one set of staleness rules, while P07/P08 share one version
@@ -32,11 +46,22 @@ export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set
 export type CaseChannelAction = typeof CASE_CHANNEL_ACTIONS[number];
 export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
 
-/** The eight actions this step actually answers.  `caseRequestSchema` is the
- *  union over these; an unwired name is refused as `INVALID_REQUEST`, exactly as
- *  the workspace channel already refuses a method it does not carry. */
+/** The actions this step already answers.  `caseRequestSchema` is the union over
+ *  these; an unwired name is refused as `INVALID_REQUEST`, exactly as the
+ *  workspace channel already refuses a method it does not carry.
+ *
+ *  WB-03 extends the list rather than replacing it: the eight below are WB-02's,
+ *  the three after them are the review family's *reads*, and the set is asserted
+ *  against the request union dynamically (`tests/product/case-ipc-contract.test.mjs`
+ *  compares the two sorted lists) so adding a name here without adding a request
+ *  shape fails rather than describes.  The review family's two *writes* are
+ *  deliberately absent for now: they append to an immutable-per-record trail
+ *  rather than replacing one artifact, which needs a third `commitKind`, and a
+ *  name listed before its own design step is a contract the later step has to
+ *  argue with. */
 export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
-  'scan.receipt', 'resolve.run', 'vault.seal', 'task.status'] as const;
+  'scan.receipt', 'resolve.run', 'vault.seal', 'task.status',
+  'review.list', 'review.preview', 'decisions.state'] as const;
 /** The four of those eight that write, and therefore owe a `clientToken` and the
  *  digest of what they read (§4.7.1). */
 export const CASE_WRITE_ACTIONS = ['policy.set', 'scan.run', 'resolve.run', 'vault.seal'] as const;
@@ -100,13 +125,33 @@ export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze
   // refusal with no message would reach the lawyer as a bare identifier.
   ...sensitivePassphraseMessages,
   ...CASE_NEW_ERROR_MESSAGES,
+  // WB-03's three domains.  The codes are in `casePassthroughCodeSchema`
+  // (they are not new), but this table is what turns a code into the sentence a
+  // lawyer reads, and a refusal with no message reaches them as a bare
+  // identifier.  Listing them here does not make them "new": this map is
+  // `Object.keys`-derived and its own set is not the thing §4.3.1 pins.
+  ...sensitiveReviewMessages,
+  ...sensitivePreviewMessages,
+  ...sensitiveDecisionMessages,
+  ...sensitiveBatchMessages,
 });
 /** Codes a case-channel action can raise from the case layer itself. */
 export const caseOwnedCodeSchema = z.enum(Object.keys(caseErrorMessages) as [string, ...string[]]);
-/** Codes the engine raises and Main passes through unchanged: the code is part of
- *  a vocabulary this repository already pins, the text is the engine's. */
+/** Codes whose text and shape belong to a vocabulary this repository already
+ *  pins.  Three of the four were the engine's, and Main only passed them on.
+ *
+ *  WB-03 adds three domains whose codes Main *raises itself* - the review, the
+ *  decision and the batch contract each own their refusals, and the layer that
+ *  computes the answer is the layer that declines to give one.  They join this
+ *  arm rather than `CASE_NEW_ERROR_MESSAGES` on purpose: §4.3.1's table is a
+ *  closed set of seventeen codes that WB-02 asserted, and six codes that already
+ *  exist with their own owners are not new codes.  Putting them here keeps that
+ *  table's set equality true, which is the assertion that makes the table worth
+ *  having. */
 export const casePassthroughCodeSchema = z.union([sensitiveScanCodeSchema, sensitivePolicyCodeSchema,
-  sensitiveResolutionCodeSchema, sensitiveVaultCodeSchema]);
+  sensitiveResolutionCodeSchema, sensitiveVaultCodeSchema,
+  sensitiveReviewCodeSchema, sensitivePreviewCodeSchema, sensitiveDecisionCodeSchema,
+  sensitiveBatchCodeSchema]);
 export const caseErrorCodeSchema = z.union([caseOwnedCodeSchema, casePassthroughCodeSchema]);
 export type CaseErrorCode = z.infer<typeof caseErrorCodeSchema>;
 export const caseErrorSchema = z.strictObject({ code: caseErrorCodeSchema, message: z.string().min(1).max(200) });
@@ -170,6 +215,23 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   //    "poll a task" and "replay a request" become indistinguishable.
   z.strictObject({ ...base, action: z.literal('task.status'),
     workspaceId: caseWorkspaceIdSchema.nullable(), targetRequestId: uuidSchema }),
+  // ---- WB-03: the review family's reads -------------------------------------
+  // 9. review.list - the filtered occurrence list.  The selector is absent or
+  //    present; an absent axis means unconstrained and a present one must name at
+  //    least one value, which is the selector contract's own rule rather than a
+  //    second one stated here.
+  z.strictObject({ ...base, action: z.literal('review.list'), workspaceId: caseWorkspaceIdSchema,
+    selector: sensitiveReviewSelectorSchema.optional() }),
+  // 10. review.preview - the two-pane (or three-pane) comparison of a document's
+  //     own text against the receipt's occurrences.  `documentId` is optional so
+  //     the whole case can be previewed; the layout's default is the contract's.
+  z.strictObject({ ...base, action: z.literal('review.preview'), workspaceId: caseWorkspaceIdSchema,
+    documentId: z.string().min(1).max(64).optional(),
+    layout: sensitivePreviewLayoutSchema.default(SENSITIVE_PREVIEW_DEFAULT_LAYOUT) }),
+  // 11. decisions.state - the trail folded into a state.  No arguments: the
+  //     response carries `readyToPublish`, which is the reading that makes
+  //     "unresolved conflicts block publication" checkable without a second rule.
+  z.strictObject({ ...base, action: z.literal('decisions.state'), workspaceId: caseWorkspaceIdSchema }),
 ]);
 export type CaseRequest = z.infer<typeof caseRequestSchema>;
 
@@ -202,7 +264,11 @@ export const caseScanReceiptViewSchema = z.strictObject({ receipt: caseScanRecei
   stale: z.boolean() });
 export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePolicyViewSchema,
   casePolicyWriteSchema, caseScanRunResultSchema, caseScanReceiptViewSchema,
-  sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema, caseTaskRecordSchema]);
+  sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema, caseTaskRecordSchema,
+  // WB-03 adds no shape: each of these three is the review family's own contract,
+  // imported and handed on unchanged (§4.2.4 - "do not rewrite any response
+  // shape" is this design's premise, not a preference).
+  sensitiveReviewViewSchema, sensitivePreviewSchema, sensitiveDecisionViewSchema]);
 export const caseResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
   z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
@@ -233,6 +299,12 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
       return record.data.requestId === input.targetRequestId &&
         (input.workspaceId === null || record.data.workspaceId === input.workspaceId);
     }
+    // WB-03.  The same one-line rule as the rest: the payload has to be the
+    // shape *this* action answers with, so a decision view arriving for a
+    // `review.list` is refused in both directions.
+    case 'review.list': return sensitiveReviewViewSchema.safeParse(result).success;
+    case 'review.preview': return sensitivePreviewSchema.safeParse(result).success;
+    case 'decisions.state': return sensitiveDecisionViewSchema.safeParse(result).success;
   }
 }
 

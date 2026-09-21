@@ -10,7 +10,12 @@ import {
   sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema,
   type SensitiveCategoryCatalog,
 } from '../../shared/sensitive-contract.ts';
-import { canonicalDecision } from '../review/decision-journal.ts';
+import { canonicalDecision, newDecisionJournal, replayDecisions } from '../review/decision-journal.ts';
+import { DecisionJournalStore } from '../review/decision-journal-store.ts';
+import { SensitiveReviewError, applySensitiveReviewFilter, buildSensitiveReviewList } from '../../shared/review-contract.ts';
+import { SensitivePreviewError, buildSensitivePreview } from '../../shared/preview-contract.ts';
+import { SensitiveDecisionError } from '../../shared/decision-contract.ts';
+import { readReviewSalt, reviewSaltValue } from './review-salt.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -26,6 +31,16 @@ const sha256 = (text: string): string => createHash('sha256').update(Buffer.from
  *  definitions of "the envelope's bytes" and calling a match a mismatch. */
 const sha256Bytes = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 const canonical = (value: unknown): string => canonicalDecision(value as never);
+
+/** The salt a case's trail is folded under before the case has one.
+ *
+ *  It is named rather than inlined because a reader who finds it in a
+ *  `saltFingerprint` has to be told what it is: it is *not* the fingerprint of the
+ *  salt this case will get, and a case reporting it is saying "nothing has been
+ *  decided here", which is exactly what an empty trail means.  The alternative -
+ *  creating the salt during a read - would make `decisions.state` a write, and
+ *  §4.7.3 says a read writes nothing. */
+const NO_DECISION_SALT = 'no-review-salt-yet';
 
 /** `requestId` and `protocolVersion` are per-delivery, and `timeoutMs` is a
  *  patience setting rather than part of the intent, so none of them belongs in a
@@ -76,6 +91,9 @@ export function createCaseController(deps: CaseControllerDeps) {
   // long session cannot grow the map without limit.
   const tasks = new Map<string, Map<string, CaseTaskRecord>>();
   const running = new Set<AbortController>();
+  // The decision trail's own store, built once: it reads and appends the same
+  // directory, and two instances would only be two objects over one layout.
+  const journals = new DecisionJournalStore(deps.store);
 
   const taskKey = (workspaceId: string | null, action: string): string => `${workspaceId ?? '\u0000'}\u0000${action}`;
 
@@ -451,6 +469,116 @@ export function createCaseController(deps: CaseControllerDeps) {
     return policy;
   }
 
+  // ---- WB-03: the review family's reads -------------------------------------
+  //
+  // The list is the projection of the committed resolution receipt, and every
+  // review read starts from it.  A read that built its own list would be a second
+  // answer to "what did the engine find", and the two would then disagree about
+  // the same case with nothing saying which is which - the same reason
+  // `resolve.run` reads the scan receipt under the lock rather than trusting a
+  // remembered digest.
+  //
+  // "Not resolved yet" is a named refusal and not an empty list: the design's own
+  // vocabulary for this action is `SENSITIVE_REVIEW_*`, and answering "your case
+  // has no occurrences" for a case nobody has resolved would be a false answer
+  // about the case rather than a refusal to answer.
+  async function reviewListInLock(broker: NativePathBroker, caseRoot: string) {
+    const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
+    if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
+    if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REVIEW_INPUT_INVALID');
+    try {
+      return buildSensitiveReviewList(sensitiveResolutionReceiptSchema.parse(resolved.container.payload));
+    } catch (error) {
+      // The review contract's own code, not a wrapper: `buildSensitiveReviewList`
+      // names which of its conditions failed and that name is the one the
+      // vocabulary already has for it.
+      if (error instanceof SensitiveReviewError) throw new CaseRefusal(error.code);
+      throw error;
+    }
+  }
+
+  async function handleReviewList(input: Extract<CaseRequest, { action: 'review.list' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) => {
+      const list = await reviewListInLock(broker, caseRoot);
+      try {
+        // The selector travels as it arrived; `applySensitiveReviewFilter`
+        // validates it and refuses a filter that would hide a pending item - the
+        // identity `pendingHiddenCount === 0` is the contract's, not this
+        // function's, and re-stating it here is how two readings of it start.
+        return applySensitiveReviewFilter(list, input.selector);
+      } catch (error) {
+        if (error instanceof SensitiveReviewError) throw new CaseRefusal(error.code);
+        throw error;
+      }
+    });
+  }
+
+  async function handleReviewPreview(input: Extract<CaseRequest, { action: 'review.preview' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    // The text comes from the case's own imported copies, exactly as the scan's
+    // input did, because `buildSensitivePreview` re-derives every occurrence's
+    // span from the text and refuses when the text and the receipt disagree
+    // (`sourcesMatch`).  A preview built from anything else could highlight a
+    // word nobody reported.
+    const documents = await caseDocuments(deps.store, input.workspaceId,
+      input.documentId === undefined ? undefined : [input.documentId]);
+    if (!documents.length) throw new CaseRefusal('SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN');
+    const receipt = await withCaseLock(caseRoot, async (broker) => {
+      const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
+      if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
+      if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REVIEW_INPUT_INVALID');
+      return sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
+    });
+    try {
+      return buildSensitivePreview(documents, receipt, input.layout);
+    } catch (error) {
+      if (error instanceof SensitivePreviewError) throw new CaseRefusal(error.code);
+      throw error;
+    }
+  }
+
+  /** `decisions.state` reads the trail as a state.  Three readings decide which
+   *  of the three states a case is in, and all three are about *what exists*:
+   *  the salt file, which the first decision creates; the trail directory; and
+   *  the review list the trail's records are checked against. */
+  async function handleDecisionsState(workspaceId: string) {
+    const caseRoot = await caseRootOf(workspaceId);
+    // The list first, under the lock, so "the rows the trail is checked against"
+    // is one reading.  The trail is read after the lock is released: the store
+    // opens its own transaction, and nesting one inside the case lock would be a
+    // second lock on the same case in one request.
+    const listing = await withCaseLock(caseRoot, async (broker) => await reviewListInLock(broker, caseRoot));
+    const saltRead = await readReviewSalt(caseRoot);
+    const trail = await journals.load(workspaceId);
+    let salt: string;
+    let journal: unknown;
+    if (saltRead.kind === 'ok') {
+      salt = reviewSaltValue(saltRead.record);
+      journal = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
+    } else if (trail === null) {
+      // A case nobody has decided anything in has no salt, and that is the normal
+      // state of a case rather than a fault: the salt is created by the first
+      // decision, not by a read (§4.7.3 - a read writes nothing).  The empty
+      // state is still folded through `replayDecisions`, under a named
+      // placeholder, so that "nothing decided yet" is not a second construction
+      // of the view that could drift from the one a decided case gets.
+      salt = NO_DECISION_SALT;
+      journal = newDecisionJournal(listing.resolutionVersion, salt);
+    } else {
+      // A trail with no salt: the salt was lost, and every value digest in that
+      // trail was taken under it.  Reading it anyway would report decisions whose
+      // binding cannot be checked as if it had been.
+      throw new CaseRefusal('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    }
+    try {
+      return replayDecisions(journal, listing, salt);
+    } catch (error) {
+      if (error instanceof SensitiveDecisionError) throw new CaseRefusal(error.code);
+      throw error;
+    }
+  }
+
   function engineDeps(timeoutMs: number): CaseEngineDeps {
     return { store: deps.store, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot,
       timeoutMs, sendSecret: deps.sendSecret };
@@ -479,7 +607,10 @@ export function createCaseController(deps: CaseControllerDeps) {
       seen.add(input.requestId);
 
       const envelopeWorkspace = 'workspaceId' in input ? input.workspaceId : undefined;
-      const writes = ['policy.set', 'scan.run', 'resolve.run', 'vault.seal'].includes(input.action);
+      // The contract's own list, not a second copy of it: the same four names
+      // appear below when the task record is opened, and two spellings of "which
+      // actions write" is how a newly wired write action ends up not being gated.
+      const writes = CASE_WRITE_ACTIONS.includes(input.action as never);
       // Step 0's gate comes first: "a switch is under way" outranks "the identity
       // does not match", because during a switch neither answer is about the case
       // the lawyer thinks they are acting on.
@@ -509,6 +640,9 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'scan.run': result = await handleScanRun(input); break;
           case 'resolve.run': result = await handleResolveRun(input); break;
           case 'vault.seal': result = await handleVaultSeal(input); break;
+          case 'review.list': result = await handleReviewList(input); break;
+          case 'review.preview': result = await handleReviewPreview(input); break;
+          case 'decisions.state': result = await handleDecisionsState(input.workspaceId); break;
           default:
             // The channel table declares more actions than this step answers, and
             // the contract says which: `CASE_WIRED_ACTIONS`.  A name outside it is

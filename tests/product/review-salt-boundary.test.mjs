@@ -22,6 +22,11 @@
 //     a trail without its salt is refused and creates nothing, a salt without a
 //     trail is a case nobody has decided in, and the first write **keeps** that
 //     salt rather than drawing a new one.
+//   * the salt is in **no grant** a job is given, while the mapping passphrase record
+//     is the one extra read a seal may be granted.  This one is a **source reading** -
+//     the code that builds the grant - and its runtime equivalent (a real job's lease
+//     journal, or the ACL on the case root) is **not taken**.  The test says so itself,
+//     because "the source says so" and "the disk says so" are two readings.
 //
 // Every "cannot be seen" reading has a control beside it.  A probe that walks a
 // tree and reports no needle has to show that it *can* find one, or "not there"
@@ -282,6 +287,39 @@ test('a restored trail without its salt is refused, and nothing is created to co
   assert.equal(await exists(saltFile(info)), false, 'no fresh salt was drawn to make the trail readable again');
   const trail = (await readdir(join(info.caseRoot, AUDIT))).filter((name) => name.startsWith('decision-')).sort();
   assert.equal(trail.length, 2, `the evidence stays where it was: ${trail.join(', ')}`);
+});
+
+test('the review salt is in no grant a job is given, and the passphrase record is', async () => {
+  // **A source reading, and labelled as one.**  There is no enumerable per-action
+  // grant table to query at runtime, so what is read here is the code that *builds*
+  // the grant (`engine-session.ts`'s `grantModule` call) and the two path services
+  // that would have to name a resource for it to be reachable.  The runtime
+  // equivalent - the lease journal of a real job, or the ACL applied to the case root
+  // - is **not taken**, and it needs a real job to take: named here rather than
+  // implied, because "the source says so" and "the disk says so" are two readings.
+  const engineSession = await readFile(join(repoRoot, 'desktop', 'electron', 'case', 'engine-session.ts'), 'utf8');
+  const pathServices = await Promise.all(['path-grant-service.ts', 'path-recovery.ts']
+    .map(async (name) => await readFile(join(repoRoot, 'desktop', 'electron', 'paths', name), 'utf8')));
+
+  // The control first: the file must be the one where grants are built from a named
+  // record path, or "the review salt is not there" would be a statement about a file
+  // that names nothing at all.
+  assert.match(engineSession, /SALT_FILE_RELATIVE/,
+    'the grant construction must be reachable in this file: it is where a record path is named');
+  assert.match(engineSession, /const extraReads = request\.action === 'vault\.seal'/,
+    'and the one extra read a job may be granted is gated on the seal action');
+
+  // What a module grant covers, from the code: the case's imported material ids (read
+  // from the same receipt the engine's documents come from) and one output directory
+  // under `02_解析中间产物`.  Neither is the configuration section the review salt
+  // lives in, and the only named extra read is the *passphrase* record.
+  assert.equal(engineSession.includes('REVIEW_SALT'), false,
+    'the review salt is not named anywhere in the engine session');
+  assert.equal(engineSession.includes('review-salt'), false,
+    'nor by its file name: `SALT_FILE_RELATIVE` is the mapping passphrase record, a different record');
+  for (const source of pathServices)
+    assert.equal(source.includes('review-salt') || source.includes('REVIEW_SALT'), false,
+      'and neither path service can name a resource the grant does not');
 });
 
 test('a salt without a trail is a case nobody decided in, and the first write keeps that salt', async () => {

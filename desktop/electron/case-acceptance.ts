@@ -521,7 +521,10 @@ async function run(): Promise<void> {
       [file, sha256(Buffer.from((await readFile(join(root, file), 'utf8')).replace(/\r\n/g, '\n'), 'utf8'))])));
 
     await writeFile(join(artifacts, 'case-window.json'), JSON.stringify({
-      schemaVersion: 1, task: 'WB-02', status: 'passed',
+      schemaVersion: 1, task: 'WB-02',
+      // **不硬编码** `passed`：状态由这次真的通过的检查聚合而来。一项没通过就是 `failed`，
+      // 那样"复核步没有通过"不会被一个写死的 `passed` 盖过去（2026-09-21 用户裁定）。
+      status: Object.values(checks).every(Boolean) ? 'passed' : 'failed',
       capturedAt: new Date().toISOString(),
       runtime: { electron: process.versions.electron, platform: process.platform,
         // Recorded rather than assumed: the switch is passed by
@@ -543,7 +546,8 @@ async function run(): Promise<void> {
       hardwareAcceleration: 'disabled by `--disable-gpu` (see tools/acceptance/case-index.js); this '
         + 'reading covers the software-rendering condition only and says nothing about default GPU mode',
     }, null, 2) + '\n');
-    console.log(JSON.stringify({ task: 'WB-02', status: 'passed', checks }));
+    console.log(JSON.stringify({ task: 'WB-02',
+      status: Object.values(checks).every(Boolean) ? 'passed' : 'failed', checks }));
   } finally {
     for (const window of windows) if (!window.isDestroyed()) window.destroy();
     // Reported, not thrown.  The tree under `info.base` holds the engine's own job

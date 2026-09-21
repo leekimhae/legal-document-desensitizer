@@ -87,6 +87,7 @@
 // item that does not fully pass.
 
 import { spawn, spawnSync } from 'node:child_process';
+import { testEnvironment } from '../regression/test-process.mjs';
 import { createHash } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -151,7 +152,7 @@ const FINAL_PLAN = [
     },
   },
   {
-    name: 'verify-t042', cmd: NODE, args: ['tools/acceptance/verify-t042.mjs'],
+    name: 'verify-t042', cmd: NODE, args: ['tools/acceptance/verify-t042.mjs'], timeoutMs: 60 * 60 * 1000,
     takes: {
       'artifacts/T04.2/verification.json': 'verification.json',
       'artifacts/T03.2/native-tree-acceptance.json': 'ordinary-native-tree',
@@ -162,7 +163,7 @@ const FINAL_PLAN = [
     },
   },
   {
-    name: 'verify-t043', cmd: NODE, args: ['tools/acceptance/verify-t043.mjs'],
+    name: 'verify-t043', cmd: NODE, args: ['tools/acceptance/verify-t043.mjs'], timeoutMs: 60 * 60 * 1000,
     takes: {
       'artifacts/T04.3/verification.json': 'verification.json',
       'artifacts/T03.2/native-tree-acceptance.json': 'ordinary-native',
@@ -369,7 +370,7 @@ function killTree(child) {
 async function runItem(item, options, logPath) {
   const started = Date.now();
   const timeoutMs = item.timeoutMs ?? options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-  const env = { ...process.env };
+  const env = testEnvironment();
   // Each child, not this process: electron must not be started as node, and a
   // stale renderer URL must not point a board at another run's dev server.
   delete env.ELECTRON_RUN_AS_NODE;

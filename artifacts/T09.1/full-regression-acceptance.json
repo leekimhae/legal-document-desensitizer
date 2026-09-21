@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-21T04:59:12.235Z",
+  "generatedAt": "2026-09-21T05:33:00.166Z",
   "mode": "full",
   "measuredThisRun": [
     "单元:tests/product/refresh-runner.test.mjs"
@@ -28,7 +28,7 @@
     "reserveMs": 20000,
     "stoppedEarly": false,
     "redo": true,
-    "elapsedMs": 15127,
+    "elapsedMs": 15199,
     "plannedFiles": 1,
     "attemptedFiles": 1,
     "channels": [
@@ -87,8 +87,8 @@
   },
   "measurements": {
     "uniqueTestFiles": 177,
-    "casesRead": 2161,
-    "casesPassed": 2161,
+    "casesRead": 2162,
+    "casesPassed": 2162,
     "casesFailed": 0,
     "filesMeasured": 179,
     "filesPending": 0,
@@ -98,13 +98,13 @@
         "readingVersion": 3,
         "name": "单元",
         "members": 42,
-        "tests": 775,
-        "pass": 775,
+        "tests": 776,
+        "pass": 776,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 64384,
-        "measuredAt": "2026-09-21T04:59:12.033Z",
+        "durationMs": 64447,
+        "measuredAt": "2026-09-21T05:32:59.957Z",
         "verdict": "passed",
         "targets": [
           {
@@ -778,17 +778,17 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-21T04:59:12.033Z",
+            "measuredAt": "2026-09-21T05:32:59.957Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
             "budgetMs": 480000,
-            "tests": 16,
-            "pass": 16,
+            "tests": 17,
+            "pass": 17,
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 14917,
+            "durationMs": 14980,
             "red": []
           },
           {
@@ -3671,7 +3671,7 @@
     {
       "id": "every-category-reported-a-non-zero-reading",
       "ok": true,
-      "detail": "6 个类别共实测 2161 项用例读数，逐类：单元 775/775、契约 511/511、集成 286/286、端到端 58/58、隐私 406/406、恶意文件 125/125"
+      "detail": "6 个类别共实测 2162 项用例读数，逐类：单元 776/776、契约 511/511、集成 286/286、端到端 58/58、隐私 406/406、恶意文件 125/125"
     },
     {
       "id": "every-executed-command-read-at-least-one-case",
@@ -3715,7 +3715,7 @@
     }
   ],
   "knownLimitations": [
-    "本产物是 T09.1 的交付证据：六个类别名逐词引用 docs/产品设计与分阶段任务书.md 的 T09.1 行，成员表在 tools/regression/categories.mjs。它证明「盘上 177 份测试文件全部被跑到，六类 2161 项用例读数的结果为通过或已登记的红」，不证明这些用例断言的东西本身是对的——那是各板块验收台的职责。",
+    "本产物是 T09.1 的交付证据：六个类别名逐词引用 docs/产品设计与分阶段任务书.md 的 T09.1 行，成员表在 tools/regression/categories.mjs。它证明「盘上 177 份测试文件全部被跑到，六类 2162 项用例读数的结果为通过或已登记的红」，不证明这些用例断言的东西本身是对的——那是各板块验收台的职责。",
     "本板块只跑测试，不重跑各板块的验收台（tools/**/run-*-acceptance.mjs）。那些运行器会重写 artifacts/ 下各自产物的 generatedAt，整批重跑属 T09.4「打包应用真实旅程」。因此本产物的绿不等于 artifacts/ 全面新鲜，两者是分开的两件事。",
     "度量单位是一份测试文件，合并单位也是：每份文件各是一次独立命令，测完立刻写入本产物，因此中断最多损失一份文件，而不是一个类别。这个粒度是实测逼出来的——python-core/tests/test_markitdown_runtime.py 会做两次 MarkItDown 离线重建，同一份检出上观测到 27.6 秒到 600 秒以上，而单条前台命令的时间窗上限是 600 秒；任何比「一份文件」更粗的单位都会把整个类别赔进去。",
     "执行环境是读数而不是判据，逐份文件记录在 `targets[].channel` 上。受限通道里 Electron 窗口的 GPU 子进程起不来（ERR_FAILED(-2)），MarkItDown 离线重建会被拖长，于是实测红集会多于登记表，由「红集恰好等于声明集」直接报出。两个通道的判据相同，没有第二个开关可以把它调绿；把不同通道的读数混在一起时，本字段是唯一的线索。",

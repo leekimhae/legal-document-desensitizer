@@ -36,7 +36,7 @@ const NODE = process.execPath;
 
 test('aggregate verification permits the measured engine suite without relaxing board limits', async () => {
   const { verificationBudget } = await import('../../tools/acceptance/verification-budget.mjs');
-  assert.ok(verificationBudget(['--test', 'tests/product/*.test.mjs']) > 934_000);
+  assert.ok(verificationBudget(['--test', 'tests/product/*.test.mjs']) > 1_800_000);
   assert.equal(verificationBudget(['tools/acceptance/run-sidecar-native-tree.mjs']), 900_000);
   assert.ok(verificationBudget(['--test']) < 45 * 60_000);
 });
@@ -126,6 +126,24 @@ function runRunner(where, items, extra = []) {
 }
 
 const exitsWith = (code) => ({ name: `exit${code}`, cmd: NODE, args: ['-e', `process.exit(${code})`], takes: [] });
+
+test('the finishing entry point supplies UTF-8 even from a legacy-codepage shell', () => {
+  const where = scratch('utf8-entry');
+  const before = { PYTHONUTF8: process.env.PYTHONUTF8, PYTHONIOENCODING: process.env.PYTHONIOENCODING };
+  try {
+    process.env.PYTHONUTF8 = '0';
+    process.env.PYTHONIOENCODING = 'gbk';
+    const item = { name: 'utf8', cmd: NODE, args: ['-e',
+      "const assert=require('node:assert/strict');assert.equal(process.env.PYTHONUTF8,'1');assert.equal(process.env.PYTHONIOENCODING,'utf-8');"], takes: [] };
+    const result = runRunner(where, [item]);
+    assert.equal(result.status, 0, result.output);
+  } finally {
+    for (const [key, value] of Object.entries(before)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+    keepClean(where.root);
+  }
+});
 
 test('a run of items that all succeed exits zero and logs each one', async () => {
   const where = scratch('ok');

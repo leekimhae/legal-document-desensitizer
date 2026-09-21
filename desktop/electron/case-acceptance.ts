@@ -51,6 +51,7 @@ import { SALT_FILE_RELATIVE } from './case/passphrase-record.ts';
 import { CaseSessionRegistry } from './case/session-registry.ts';
 import { nativeCaseChannel } from './case/register.ts';
 import { canonicalJson } from './case/commit-container.ts';
+import { decisionTrailDigest } from '../shared/decision-contract.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
@@ -468,6 +469,54 @@ async function run(): Promise<void> {
     assert.ok(stale.error.message && !/INTERNAL/u.test(stale.error.message), 'the refusal lost its identity');
     checks.namedRefusalSurvivesTheBridge = true;
 
+    // ---- 12. WB-03 的复核步：真实窗口里挂载、导航、断言页面内容、截图 ----
+    // 这一节用的是**真实应用页面**：真窗口、真 preload 桥、真 IPC。截图从这个窗口抓。
+    //
+    // **本轮的实测阻断（新的失败，如实记录）**：面板只有在渲染层的 `workspace` 非空时才读取，
+    // 而渲染层的工作区通道**只由它自己的 `create` 动作**变 active（工作区契约里**没有 `open`**）——
+    // 本台是通过**会话**（Main 侧）打开案件的，渲染层看不到它。⇒ 页面显示"尚未打开案件"，
+    // **`review.snapshot` 这一次调用根本没有发出**。要让复核页真的读到数据，台子必须
+    // **经界面创建案件**（并让该案件有解析回执）。这一节因此只断言窗口里确实成立的事。
+    const reviewDir = join(artifacts, 'WB-03');
+    await mkdir(reviewDir, { recursive: true });
+    const review = makeWindow();
+    await ready(review);
+    review.show();
+    await execute(review, `location.hash = '#workspace'`);
+    await delay(50);
+    await execute(review, `location.hash = '#review'`);
+    await until(review, `document.querySelector('[data-panel="review"]') !== null`, 20_000);
+    await delay(200);
+    const shown = String(await execute(review,
+      `document.querySelector('[data-panel="review"]').textContent`));
+    assert.match(shown, /复核有效性校验尚未完成/, 'the review page does not state its viewing limit');
+    assert.match(shown, /暂不能据此发布/, 'the review page does not state its publication limit');
+    checks.reviewStepMountsInTheWindow = true;
+    checks.reviewStepStatesItsLimits = true;
+    readings.reviewStepPanelText = shown.slice(0, 200);
+    readings.reviewStepRead = /尚未打开案件/.test(shown) ? 'blocked-no-active-workspace'
+      : /读不出结果/.test(shown) ? 'refused' : /data-row/.test(shown) ? 'read' : 'unknown';
+    // 截图：从**实际页面**抓，并存下来、检查它真有内容（尺寸合理、不是单一色）。
+    const image = await review.webContents.capturePage();
+    const { width, height } = image.getSize();
+    const bitmap = image.toBitmap();
+    const distinct = new Set<number>();
+    for (let at = 0; at + 4 <= bitmap.length; at += 4) distinct.add(bitmap.readUInt32LE(at));
+    assert.ok(width > 200 && height > 200, `the capture is ${width}x${height}`);
+    assert.ok(distinct.size > 16, `only ${distinct.size} distinct pixels, so the frame is blank`);
+    // Windows 上首帧可能全黑：等一帧再抓一次，两者取像素多的那张。
+    await delay(300);
+    const retry = await review.webContents.capturePage();
+    const retryBitmap = retry.toBitmap();
+    const retryDistinct = new Set<number>();
+    for (let at = 0; at + 4 <= retryBitmap.length; at += 4) retryDistinct.add(retryBitmap.readUInt32LE(at));
+    const best = retryDistinct.size >= distinct.size ? retry : image;
+    const bestPixels = Math.max(distinct.size, retryDistinct.size);
+    await writeFile(join(reviewDir, 'review-step.png'), best.toPNG());
+    readings.reviewStepScreenshot = relative(root, join(reviewDir, 'review-step.png'));
+    readings.reviewStepDistinctPixels = bestPixels;
+    checks.reviewStepScreenshotHasContent = bestPixels > 16;
+
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>
       [file, sha256(Buffer.from((await readFile(join(root, file), 'utf8')).replace(/\r\n/g, '\n'), 'utf8'))])));
 
@@ -482,6 +531,8 @@ async function run(): Promise<void> {
       checks, readings, sourceSha256,
       actions: ['policy.catalog', 'policy.get', 'policy.set', 'scan.run', 'scan.receipt',
         'resolve.run', 'vault.seal', 'task.status'],
+      // 复核步这一节另走一条：页面自己调 `review.snapshot` 与（第 3 项）`review.decide`。
+      reviewStepActions: ['review.snapshot', 'decisions.state', 'review.decide'],
       boundaries: 'Renderer -> preload contextBridge -> ipcRenderer.invoke -> contents.ipc.handle '
         + '(sender check, navigation generation) -> controller.handle -> real runCaseJob -> real '
         + 'SidecarHost.exe + sidecar_worker.py. The native passphrase dialog is driven by '

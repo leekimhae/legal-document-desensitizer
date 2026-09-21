@@ -1,19 +1,19 @@
 {
   "task": "T04.3",
   "status": "passed",
-  "capturedAt": "2026-09-09T15:58:16.883Z",
+  "capturedAt": "2026-09-21T07:06:38.695Z",
   "steps": [
     {
       "name": "typecheck-main",
       "passed": true,
       "exitCode": 0,
-      "durationMs": 1391
+      "durationMs": 1928
     },
     {
       "name": "typecheck-renderer",
       "passed": true,
       "exitCode": 0,
-      "durationMs": 995
+      "durationMs": 1634
     },
     {
       "name": "lint",
@@ -25,66 +25,91 @@
       "name": "ipc-schema",
       "passed": true,
       "exitCode": 0,
-      "durationMs": 200
+      "durationMs": 230
     },
     {
       "name": "agent-policy",
       "passed": true,
       "exitCode": 0,
-      "durationMs": 171
+      "durationMs": 162
     },
     {
       "name": "build",
       "passed": true,
       "exitCode": 0,
-      "durationMs": 2523
+      "durationMs": 2710
+    },
+    {
+      "name": "ordinary-native",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 65465
+    },
+    {
+      "name": "mineru-native",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 34023
+    },
+    {
+      "name": "ordinary-service",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 327548
+    },
+    {
+      "name": "security-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1651
+    },
+    {
+      "name": "ipc-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1533
+    },
+    {
+      "name": "shell-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 17844
+    },
+    {
+      "name": "workspace-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 6141
+    },
+    {
+      "name": "import-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 8726
+    },
+    {
+      "name": "recovery-window",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 4552
     },
     {
       "name": "product-demo",
-      "passed": false,
-      "exitCode": 1,
-      "durationMs": 59236
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 1500805
     }
   ],
-  "scope": "fresh-static-build-and-full-regression; native/window evidence remains in preflight-verification.json",
+  "scope": "selected-checks",
   "sourceSha256": {
-    "desktop/native/SidecarHost.cs": "3bf35874392892a16b688e779b2cd16a681e63031939f4f3b16e6fd1b30acad7",
-    "desktop/shared/ocr-contract.ts": "3067fdeb44715814afe733276a854c95e5f091a069d503e2bbbc130fd0a0aa69",
-    "desktop/electron/sidecar/mineru-ocr-service.ts": "b9c99c174b1ced3168950ff3f802de8a0e01c3a30c555127f04b5dd1b55bfa39",
-    "desktop/electron/paths/path-grant-service.ts": "e11e64f0e4a98f5bd87fc23a60fafafccddb21a63ea84760eb7452df8a4adbd7",
-    "python-core/desensitizer_core/mineru_ocr.py": "0730d825a8ed79070402cde468b3b84edc4e47f0d4c17a11a5a55f98594f5b75",
-    "python-core/desensitizer_core/mineru_worker.py": "2fc61fb7519bd10f4e3be190f5922362e3ede82246f426196f1a104f9fcbd64d"
+    "tools/acceptance/verify-t043.mjs": "95f76e537f78e256c7cc95eb5eb9a1c91010b918678e238212e81b6496a017b3",
+    "tools/acceptance/verification-budget.mjs": "9bacfddf75b928d3f576db907eb78e519a08c35a59904d6fac9c1d4022422840",
+    "desktop/native/SidecarHost.cs": "a830e2a43211a8b4bebacf92253318d1c9d4650492af4cd5aae598a8c7a8a93c",
+    "desktop/shared/ocr-contract.ts": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+    "desktop/electron/sidecar/mineru-ocr-service.ts": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+    "desktop/electron/paths/path-grant-service.ts": "a3acba8bafba9e644cd9cc33dcac513a2067ccc2e90608fb0eaff8ab83c81e86",
+    "python-core/desensitizer_core/mineru_ocr.py": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+    "python-core/desensitizer_core/mineru_worker.py": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70"
   },
-  "completedAt": "2026-09-09T15:59:21.521Z",
-  "targetedRetests": [
-    {
-      "name": "path-grants-and-agent-policy-evidence",
-      "passed": true,
-      "tests": 2,
-      "log": "refreshed-evidence-tests.log",
-      "reason": "refreshed real acceptance after path-grant source change"
-    },
-    {
-      "name": "roadmap-and-navigation",
-      "passed": true,
-      "tests": 12,
-      "log": "roadmap-green.log",
-      "reason": "User saved and closed task book; roadmap and README updated to T04.4",
-      "logSha256": "40ed1bf6b39d76e61073cbc47bb3179f62440e652b6c639b90de4165309fffef",
-      "sourceSha256": {
-        "docs/产品设计与分阶段任务书.md": "6ca1c1c587bb10073da870080ea48715a8b243873652194dbab4aa74b4b95377",
-        "README.md": "e7a8b847c169892d82d6f52f5602d10de7918987c7c77fd67a1290df75e22e67",
-        "docs/项目导航.md": "f22eb97b7df20f4da19ceb990d6f26e193bbd37b2c5dc2c155e9c74c934dd35c",
-        "demo/tests/demo-contract.test.mjs": "3453dda45f24bcd55f9fa781cae68f2143b990a6c348c9610e91842cf08119ec",
-        "tests/product/project-navigation.test.mjs": "3adaa396d88dd2dcd11031c7dc319671e70d4f8a678e41ea621da3b1e6260901"
-      }
-    }
-  ],
-  "effectiveTests": {
-    "total": 308,
-    "passed": 308,
-    "unresolved": 0
-  },
-  "resolution": "Initial full run retained unchanged (305 passed, 3 failed). All three failures resolved by refreshed real acceptance and targeted retests; no business source changed afterward.",
-  "finalizedAt": "2026-09-09T16:13:14.961Z"
+  "completedAt": "2026-09-21T07:39:33.771Z"
 }

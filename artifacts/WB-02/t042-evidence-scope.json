@@ -1,0 +1,15 @@
+{
+  "task": "WB-02",
+  "role": "scope clarification for retained T04.2 success evidence",
+  "evidence": "artifacts/T04.2/verification.json",
+  "evidenceSha256": "8bcf643ec0314fdbc9ad6090ddbc09eb7d003fc7d642fcd906f7706281b82026",
+  "status": "passed",
+  "stepsPassed": 15,
+  "nodeTestsPassed": 900,
+  "testedIntegrationTest": {
+    "commit": "51618ee",
+    "path": "tests/product/case-engine-integration.test.mjs",
+    "sha256LF": "947fbad0dd39fd033aef6c269b849bc4efd039bb72b161e16bf926eab03dba04"
+  },
+  "scope": "This T04.2 run passed before the case-engine test gained per-invocation recovery directories and an after-hook. It does not validate the pending cleanup-fixture modification. The original report and logs are retained unchanged; later targeted tests and T04.3 must cover the modified test version."
+}

@@ -37,7 +37,8 @@
 // it cannot tell whether the product owes its own.  That question is
 // `case-controller-chain.test.mjs`'s, and it is asked there with no grant at all.
 
-import test from 'node:test';
+import test, { after } from 'node:test';
+import { recoverCaseEngineTestJobs } from './fixtures/case-engine-recovery.mjs';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
@@ -52,8 +53,13 @@ const exe = resolve('out/native/SidecarHost.exe');
 /** The host pins its recovery targets under a root of its own; keeping it out of
  *  the case root matters here, because the case root is exactly what the module
  *  grant covers and a recovery path inside it would be covered too. */
-const recoveryRoot = join(root, '.runtime', 'case-engine-recovery');
+// Give this invocation its own journal directory: a filtered or concurrent run
+// must never recover another invocation's still-active jobs.
+const recoveryRoot = join(root, '.runtime', 'case-engine-recovery', randomUUID());
 const skip = existsSync(exe) ? false : 'out/native/SidecarHost.exe has not been built';
+after(() => {
+  if (!skip) console.log(`case-engine recovery: ${recoverCaseEngineTestJobs(root, recoveryRoot)} test jobs reclaimed`);
+}, { timeout: 610_000 });
 
 // A distinctive ASCII sentence: a match in any output is unambiguous, which a
 // short or common string would not give.

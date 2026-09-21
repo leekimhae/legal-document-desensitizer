@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "capturedAt": "2026-09-21T06:36:12.126Z",
+  "scope": "one-off test residue cleanup, not product acceptance",
+  "fixture": {
+    "passed": true,
+    "root": ".runtime/wb02-bulk-recovery/fixture-7904f2b0-fcf1-4def-a1b5-cd650ba2a4c1",
+    "checks": 8
+  },
+  "jobs": 233,
+  "remaining": 0,
+  "exitCode": 0,
+  "error": null,
+  "stderrBytes": 0,
+  "durationMs": 42204,
+  "samples": [
+    {
+      "pathAsCaptured": "C:\\Users\\29628\\Desktop\\2026������������",
+      "before": 349,
+      "after": 123,
+      "unrelatedRulesPreserved": true
+    },
+    {
+      "pathAsCaptured": "C:\\Users\\29628\\Desktop\\2026������������\\.runtime\\python\\python.exe",
+      "before": 347,
+      "after": 124,
+      "unrelatedRulesPreserved": true
+    },
+    {
+      "pathAsCaptured": "C:\\Users\\29628\\Desktop\\2026������������\\python-core\\desensitizer_core\\sidecar_worker.py",
+      "before": 346,
+      "after": 123,
+      "unrelatedRulesPreserved": true
+    }
+  ],
+  "limitations": [
+    "Permission preservation checked on isolated fixture and three actual targets; not a full-filesystem ACL comparison.",
+    "C# console used the system code page, so captured Chinese sample labels are damaged; before/after keys match exactly and SID/access-rule fields are ASCII.",
+    "Initial postcheck failed on sample-key decoding, then on array order. Saved snapshots were independently compared as exact Allow-rule multisets; cleanup was not rerun."
+  ],
+  "evidenceHashes": {
+    "build.mjs": "ae43311128a1d01b56b859a6c70e975b07288040d0801969a522608b4212fc81",
+    "test.mjs": "30c29d1b9d24d964d5c8942650228eb9574fc8de66ebe3f97169d629bcc009f3",
+    "run-real.mjs": "f83bebf3cec9ee71bb6855705ccf5afa507fcf54aa56ea8c5e1615db925b200d",
+    "AclSnapshot.cs": "97dd697f13f823228cab16886bff3f3393823b7751e364d54b555e1b2405fb3a",
+    "acl-before.json": "bdd0b6a551015ceae99205f8dc214937fd5fe003640be49cdcadbefb5f912498",
+    "acl-after.json": "b8089f5ecb29ba2b4284b8ce7e577d34e247e083cb0516a8a8c613e6649b66c2",
+    "real-ids.json": "2861c2c9467ff5459bf0e451d1bd5e2c93629e3cd2d496335d5380862162910a"
+  }
+}

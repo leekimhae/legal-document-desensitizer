@@ -1,0 +1,240 @@
+{
+ "root": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件",
+ "artifacts": 57,
+ "clean": 54,
+ "needingRefresh": [
+  {
+   "artifact": "artifacts/T04.2/mineru-service-before-audit-review.json",
+   "status": "passed",
+   "capturedAt": "2026-09-09T13:43:55.323Z",
+   "mtime": "2026-09-09T13:50:05.045Z",
+   "runner": null,
+   "bound": 11,
+   "staleCount": 9,
+   "stale": [
+    {
+     "table": "sourceSha256",
+     "name": "desktop/electron/sidecar/supervisor.ts",
+     "recorded": "1ff48256497fe0d168d0c75d62331574e928a564e7c95c7e9e0a95c4176a24f5",
+     "current": "66e7bee0e8a59ae695da0469a766ec0ce1decb433f547cb44acdc5d8a0d1ae28",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/electron/sidecar/host-transport.ts",
+     "recorded": "80817f4be30dd8aeb993427e22a213bcf6e8b45d275be647b3dc9497c708a668",
+     "current": "5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/electron/ipc/sidecar-codec.ts",
+     "recorded": "6755af04705b81a0326797842175c984d0994e58441cca83c25781ed8fa9fe9f",
+     "current": "012099aac14f122bd3aa46962db0aabb8dedb77453fa721703cded23dda1dfee",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/shared/sidecar-contract.ts",
+     "recorded": "e561aaedd3a80a804edc6fcd9d06fbde77a0ad760aeaf91c516c0304990d0abc",
+     "current": "5008b872d264e9b88935fe0fbdc574b971efa9c05b9abf8d51f063a414c9f384",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/shared/ipc-contract.ts",
+     "recorded": "0b7af6415e0d8849b6281ad35a867401c900737e182e65902afc58d3ca3eb06c",
+     "current": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/native/SidecarHost.cs",
+     "recorded": "8b758f4096890e5c2122e3faee04e6f60b9f6cecc9fc5b568eb1c76ec0136b22",
+     "current": "a830e2a43211a8b4bebacf92253318d1c9d4650492af4cd5aae598a8c7a8a93c",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "python-core/desensitizer_core/mineru_adapter.py",
+     "recorded": "85612147b63521fd73d15b79ed5d2547d8790bffa6ced7a38ff3e44cf31a9e29",
+     "current": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "python-core/desensitizer_core/mineru_worker.py",
+     "recorded": "72736ef39534685b3c28b7bef0f6fc7ac861e13f80529d484601ebd785ec8e04",
+     "current": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "tools/windows/build-mineru-host.mjs",
+     "recorded": "cf771812179470b53f9a4179d8320934375eb5ac9ebd63a66f9a03a3ba5ab0c0",
+     "current": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+     "note": null,
+     "matches": false
+    }
+   ]
+  },
+  {
+   "artifact": "artifacts/T04.3/ocr-728-quality-failure.json",
+   "status": "failed",
+   "capturedAt": "2026-09-09T15:29:21.174Z",
+   "mtime": "2026-09-09T15:37:54.829Z",
+   "runner": null,
+   "bound": 11,
+   "staleCount": 8,
+   "stale": [
+    {
+     "table": "sourceSha256",
+     "name": "desktop/shared/ocr-contract.ts",
+     "recorded": "3067fdeb44715814afe733276a854c95e5f091a069d503e2bbbc130fd0a0aa69",
+     "current": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/shared/sidecar-contract.ts",
+     "recorded": "831763530499d26023bc2e7c11fe0bcbf58f40c210e8ec053fc0e45a3cb14feb",
+     "current": "5008b872d264e9b88935fe0fbdc574b971efa9c05b9abf8d51f063a414c9f384",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/electron/ipc/sidecar-codec.ts",
+     "recorded": "f522e24d09090aac353fe06f76446c8f82e3e610d1586ef0704c15d5da3769cb",
+     "current": "012099aac14f122bd3aa46962db0aabb8dedb77453fa721703cded23dda1dfee",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/electron/sidecar/mineru-ocr-service.ts",
+     "recorded": "b9c99c174b1ced3168950ff3f802de8a0e01c3a30c555127f04b5dd1b55bfa39",
+     "current": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/native/SidecarHost.cs",
+     "recorded": "3bf35874392892a16b688e779b2cd16a681e63031939f4f3b16e6fd1b30acad7",
+     "current": "a830e2a43211a8b4bebacf92253318d1c9d4650492af4cd5aae598a8c7a8a93c",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "tools/windows/build-mineru-host.mjs",
+     "recorded": "71e0465750cc9a4c37fac0c3cc498b4f1d49b1ce473e935a90c106c84a1e2ad3",
+     "current": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "python-core/desensitizer_core/mineru_ocr.py",
+     "recorded": "34ec8c1b2f17a8cff819c206f0bf11939a96a21b2ac62198320126e6c7467436",
+     "current": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "python-core/desensitizer_core/mineru_worker.py",
+     "recorded": "2fc61fb7519bd10f4e3be190f5922362e3ede82246f426196f1a104f9fcbd64d",
+     "current": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+     "note": null,
+     "matches": false
+    }
+   ]
+  },
+  {
+   "artifact": "artifacts/T04.3/ocr-first-failure.json",
+   "status": "failed",
+   "capturedAt": "2026-09-09T15:05:49.598Z",
+   "mtime": "2026-09-09T15:08:43.920Z",
+   "runner": null,
+   "bound": 11,
+   "staleCount": 8,
+   "stale": [
+    {
+     "table": "sourceSha256",
+     "name": "desktop/shared/ocr-contract.ts",
+     "recorded": "3067fdeb44715814afe733276a854c95e5f091a069d503e2bbbc130fd0a0aa69",
+     "current": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/shared/sidecar-contract.ts",
+     "recorded": "831763530499d26023bc2e7c11fe0bcbf58f40c210e8ec053fc0e45a3cb14feb",
+     "current": "5008b872d264e9b88935fe0fbdc574b971efa9c05b9abf8d51f063a414c9f384",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/electron/ipc/sidecar-codec.ts",
+     "recorded": "f522e24d09090aac353fe06f76446c8f82e3e610d1586ef0704c15d5da3769cb",
+     "current": "012099aac14f122bd3aa46962db0aabb8dedb77453fa721703cded23dda1dfee",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/electron/sidecar/mineru-ocr-service.ts",
+     "recorded": "535786282751c96e01e3259cbeb23a23a5165dd8f7dc37855038d703738fa6e5",
+     "current": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "desktop/native/SidecarHost.cs",
+     "recorded": "3bf35874392892a16b688e779b2cd16a681e63031939f4f3b16e6fd1b30acad7",
+     "current": "a830e2a43211a8b4bebacf92253318d1c9d4650492af4cd5aae598a8c7a8a93c",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "tools/windows/build-mineru-host.mjs",
+     "recorded": "71e0465750cc9a4c37fac0c3cc498b4f1d49b1ce473e935a90c106c84a1e2ad3",
+     "current": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "python-core/desensitizer_core/mineru_ocr.py",
+     "recorded": "7fc1aba29f78f7670a8fb77fe154fc5c23c6ae30baeae13528c7af83f4660c8b",
+     "current": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+     "note": null,
+     "matches": false
+    },
+    {
+     "table": "sourceSha256",
+     "name": "python-core/desensitizer_core/mineru_worker.py",
+     "recorded": "2fc61fb7519bd10f4e3be190f5922362e3ede82246f426196f1a104f9fcbd64d",
+     "current": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+     "note": null,
+     "matches": false
+    }
+   ]
+  }
+ ]
+}

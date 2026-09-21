@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-21T05:33:00.166Z",
+  "generatedAt": "2026-09-21T07:43:29.801Z",
   "mode": "full",
   "measuredThisRun": [
-    "单元:tests/product/refresh-runner.test.mjs"
+    "单元:tests/product/project-navigation.test.mjs"
   ],
   "carriedFromPrevious": [
     "单元",
@@ -28,7 +28,7 @@
     "reserveMs": 20000,
     "stoppedEarly": false,
     "redo": true,
-    "elapsedMs": 15199,
+    "elapsedMs": 399,
     "plannedFiles": 1,
     "attemptedFiles": 1,
     "channels": [
@@ -103,8 +103,8 @@
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 64447,
-        "measuredAt": "2026-09-21T05:32:59.957Z",
+        "durationMs": 64459,
+        "measuredAt": "2026-09-21T07:43:29.588Z",
         "verdict": "passed",
         "targets": [
           {
@@ -759,7 +759,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-21T03:46:10.500Z",
+            "measuredAt": "2026-09-21T07:43:29.588Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -769,7 +769,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 164,
+            "durationMs": 176,
             "red": []
           },
           {
@@ -2360,8 +2360,8 @@
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 1468942,
-        "measuredAt": "2026-09-21T04:23:43.603Z",
+        "durationMs": 1508174,
+        "measuredAt": "2026-09-21T07:05:37.727Z",
         "verdict": "passed",
         "targets": [
           {
@@ -2693,7 +2693,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-21T04:23:43.603Z",
+            "measuredAt": "2026-09-21T07:05:37.727Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -2703,7 +2703,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 934018,
+            "durationMs": 973250,
             "red": []
           },
           {
@@ -3610,7 +3610,7 @@
     "tools/regression/run-full-regression.mjs": "6179d1680637f24dab3dd699f959b047a820be0393966f2d06cca2cbf902e576",
     "tools/regression/test-process.mjs": "d36a26f8915ed0c5973de74a2b1be9cbed9f759d07963f9f2e860f1ba4a347fb",
     "tests/product/full-regression-acceptance-contract.test.mjs": "7f4482d18499b7d7e9292ec0f9bd5339d00fed5bffb79076dab12c2cbfef0447",
-    "docs/产品设计与分阶段任务书.md": "8269ee9403aa5cf662e07dc62f9419291becb5222cc638ab7b6641d8a1f9a4e7"
+    "docs/产品设计与分阶段任务书.md": "ad42d26afd06ada1022a788554bd7eebf47cd98ea403d380b272d70d961b42fc"
   },
   "checks": [
     {
@@ -3646,7 +3646,7 @@
     {
       "id": "the-requested-subset-names-real-categories",
       "ok": true,
-      "detail": "本轮测量 1 段：单元:tests/product/refresh-runner.test.mjs"
+      "detail": "本轮测量 1 段：单元:tests/product/project-navigation.test.mjs"
     },
     {
       "id": "every-category-has-a-reading",

@@ -32,10 +32,13 @@ import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
 import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
 
 /** The engine methods this phase calls.  Each one is a `sidecar_worker` op that
- *  already existed; none was added for WB-02. */
+ *  already existed; none was added for WB-02, and `resolve.decide` adds none
+ *  either - it is `sensitive.resolve` with the lawyer's `decisions` filled in,
+ *  which that op has accepted since it was written. */
 export const CASE_ENGINE_METHODS = Object.freeze({
   'scan.run': 'sensitive.scan',
   'resolve.run': 'sensitive.resolve',
+  'resolve.decide': 'sensitive.resolve',
   'vault.seal': 'sensitive.vault-seal',
 } as const);
 

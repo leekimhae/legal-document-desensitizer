@@ -6,8 +6,8 @@ import {
   type CaseResponse, type CaseTaskRecord,
 } from '../../shared/case-contract.ts';
 import {
-  caseScanReceiptSchema, decideSensitivePolicy, sensitiveCategoryCatalog, sensitivePolicySchema,
-  sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema,
+  caseScanReceiptSchema, decideSensitiveDecisions, decideSensitivePolicy, sensitiveCategoryCatalog,
+  sensitivePolicySchema, sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema,
   type SensitiveCategoryCatalog,
 } from '../../shared/sensitive-contract.ts';
 import { canonicalDecision, appendDecision, newDecisionJournal, replayDecisions } from '../review/decision-journal.ts';
@@ -335,6 +335,66 @@ export function createCaseController(deps: CaseControllerDeps) {
           inputDigest, stableDigest: sha256(canonical(receipt)), resultPayload: receipt,
           payload: receipt as unknown as Record<string, unknown>,
         };
+      },
+    }));
+    const outcome = await attempt();
+    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    return sensitiveResolutionReceiptSchema.parse(outcome.payload);
+  }
+
+  /** `resolve.decide`: the same engine op as `resolve.run`, with the lawyer's own
+   *  partition in `payload.decisions`, committed into the same slot (§4.9.1 - a
+   *  re-grouping changes the resolution the case is under, so there is one).  Four
+   *  readings separate it from a plain run, and each is a refusal that would
+   *  otherwise be silent:
+   *
+   *    * the **gate** is `expectedResolutionDigest`, compared against the receipt
+   *      on disk.  A decision assembled against a superseded grouping would be
+   *      placed on rows that no longer hold what the lawyer saw.
+   *    * the **decisions are validated here**, in this language, before the round
+   *      trip: `decideSensitiveDecisions` mirrors the engine's own `_decisions`, so
+   *      an unknown mention, a mention of a second category, a duplicate, a second
+   *      decision for one category and a decision about an identity category are
+   *      named refusals rather than a partly applied run.
+   *    * the decisions go to the engine **as the caller wrote them**.  The
+   *      validated form (`partitions`, keyed by category) is the *engine's* shape,
+   *      not the wire's, and reconstructing the caller's array from it would change
+   *      the bytes the engine hashes into the receipt's own decision echo.
+   *    * what comes back is parsed as a resolution receipt, so a run that answered
+   *      with anything else is refused here rather than stored.
+   */
+  async function handleResolveDecide(input: Extract<CaseRequest, { action: 'resolve.decide' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    const documents = await caseDocuments(deps.store, input.workspaceId);
+    const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
+      caseRoot, action: 'resolve.decide', workspaceId: input.workspaceId, token: input.clientToken,
+      requestId: input.requestId,
+      requestDigest: requestDigest('resolve.decide', { expectedResolutionDigest: input.expectedResolutionDigest,
+        decisions: input.decisions, workspaceId: input.workspaceId },
+        { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
+      body: async () => {
+        const committed = await readCommitted(broker, caseRoot, 'resolve.run');
+        if (committed.kind === 'refused') throw new CaseRefusal(committed.code);
+        if (committed.kind === 'none') throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
+        const current = sensitiveResolutionReceiptSchema.parse(committed.container.payload);
+        if (sha256(canonical(current)) !== input.expectedResolutionDigest)
+          throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
+        const mentions = current.documents.flatMap((document) => document.findings)
+          .map((finding) => ({ mentionId: finding.mentionId, categoryId: finding.categoryId }));
+        const decided = decideSensitiveDecisions(input.decisions, mentions);
+        if (!decided.ok) throw new CaseRefusal(decided.code);
+        const policy = await readPolicyInLock(broker, caseRoot, null);
+        const payload = { policy, documents, decisions: input.decisions };
+        const inputDigest = intentDigest('resolve.decide', { payload,
+          expectedResolutionDigest: input.expectedResolutionDigest });
+        const sourceSha256 = sha256(canonical({ payload }));
+        const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+          action: 'resolve.decide', caseRoot, caseId: input.workspaceId, input: payload,
+          sourceSha256, secret: null,
+        });
+        const receipt = sensitiveResolutionReceiptSchema.parse(engine.receipt);
+        return { inputDigest, stableDigest: sha256(canonical(receipt)), resultPayload: receipt,
+          payload: receipt as unknown as Record<string, unknown> };
       },
     }));
     const outcome = await attempt();
@@ -864,6 +924,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'scan.receipt': result = await handleScanReceipt(input.workspaceId); break;
           case 'scan.run': result = await handleScanRun(input); break;
           case 'resolve.run': result = await handleResolveRun(input); break;
+          case 'resolve.decide': result = await handleResolveDecide(input); break;
           case 'vault.seal': result = await handleVaultSeal(input); break;
           case 'review.list': result = await handleReviewList(input); break;
           case 'review.preview': result = await handleReviewPreview(input); break;

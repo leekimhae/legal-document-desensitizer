@@ -24,16 +24,13 @@
 // may appear in it.
 //
 // `policy.set` is a pure Main-side write, so it runs to completion here and its
-// container is checked in full.  `scan.run` and the two actions after it do not
-// yet: the engine's module grant covers the case's material files and its
-// output directory, but `_case_inputs` opens the *case root* through the input
-// identity, and nothing grants the root itself - so the worker cannot open it
-// and the job comes back `INTERNAL_ERROR`.  That is a product gap in
-// `engine-session.ts`'s grant, not a missing check here, and the case below
-// states it as the measured outcome instead of being skipped: a skipped test
-// reads as "nothing is wrong".  Writing is no longer a reason to open the root:
-// the worker publishes onto the job's own output surface, and the container at
-// `03_实体与映射/mapping.json` is Main's.
+// container is checked in full.  `scan.run` and the actions after it do too.  The
+// paragraph that used to stand here said they did not - that the engine's module
+// grant covered the material files and the output directory but nothing granted
+// the *case root* the worker opens, so the job came back `INTERNAL_ERROR`.  That
+// stopped being true and the claim is retired rather than left standing: the tests
+// below assert `ok: true` and a committed container, and a green run of them is
+// the reading that retired it.  Nothing here widens a grant to get there.
 //
 // The grant is deliberately *not* widened from this file.  `PathGrantService` is
 // shared and already accepted (`path-grants.test.mjs` is green); adding a
@@ -44,170 +41,29 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, chmod, readFile, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { spawnSync } from 'node:child_process';
 
-import { createCaseController } from '../../desktop/electron/case/case-controller.ts';
 import { commitContainerSchema, verifyContainer } from '../../desktop/electron/case/commit-container.ts';
-import { canonicalJson } from '../../desktop/electron/case/commit-container.ts';
-import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
-import { CaseSessionRegistry } from '../../desktop/electron/case/session-registry.ts';
-import { sensitiveCategoryCatalog, sensitivePolicySchema,
-  SENSITIVE_POLICY_VERSION } from '../../desktop/shared/sensitive-contract.ts';
+import { SENSITIVE_POLICY_VERSION } from '../../desktop/shared/sensitive-contract.ts';
+// The harness - a real case, a real controller, the real host - is shared with
+// `decision-regroup.test.mjs`.  It lives in the fixture because a second copy of
+// "how a case is built" is a second answer to what a case is.
+import { PASSPHRASE, aclEntries, defaultPolicy, digestOf, grantRecoveryRoot, host,
+  makeCase, makeController, prepareSid, root, scanRequest, send } from './fixtures/case-engine-chain.mjs';
 
-const root = process.cwd();
-const host = join(root, 'out', 'native', 'SidecarHost.exe');
-const PASSPHRASE = 'synthetic-passphrase-not-a-real-one';
-/** The scan/resolve digests the controller compares are `sha256(canonical(...))`,
- *  not `sha256(JSON.stringify(..., sortedKeys))`: one canonicalisation of an
- *  object is the product's, and a test that sorted only the top level would
- *  disagree with it on any nested object. */
-const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
-const digestOf = (value) => sha256(Buffer.from(canonicalJson(value), 'utf8'));
+// ---- the harness is imported ----------------------------------------------
+// Everything from here to the first test used to live in this file.  It moved to
+// `fixtures/case-engine-chain.mjs` when `decision-regroup.test.mjs` needed the
+// same case, controller and host: the fixture states what is real (the host, the
+// worker, the engine, the store, the locks) and what cannot be (the window, and
+// the passphrase dialog, which is the `collectSecret` seam the controller
+// declares).  Nothing about it changed in the move.
 
-/** The policy in force on a case that has never had one: every category the
- *  catalogue advertises, which is what the controller derives when there is no
- *  committed `policy.set`.  `policy.set` refuses a write whose
- *  `expectedPolicyDigest` is not this, so the first write has to name the digest
- *  it is replacing rather than an empty string. */
-const defaultPolicy = () => sensitivePolicySchema.parse({
-  policyVersion: catalogue.policyVersion,
-  enabled: catalogue.categories.map((entry) => entry.id),
-});
-const catalogue = sensitiveCategoryCatalog;
 
-/** `icacls <path> /grant *<sid>:(OI)(CI)(M)` - a recursive Modify.
- *
- *  This is deliberately *not* what the app's path service applies, and the name
- *  says so.  The service grants each material a file-level `read`, the job's own
- *  output directory, and the case root an `anchor` that reaches nothing under it
- *  (design §5.3.1).  Pointing this at a case root would hand the job the whole
- *  tree and make a passing test say nothing about the grants the product issues.
- *  It is kept for the one path the product does not grant at all: the recovery
- *  root, which the host itself needs. */
-function grantRecoveryRoot(path, sid) {
-  const done = spawnSync('icacls', [path, '/grant', `*${sid}:(OI)(CI)(M)`], { encoding: 'utf8' });
-  assert.equal(done.status, 0, `icacls failed: ${done.stderr}`);
-}
-
-/** The DACL entries `icacls` reports that name this container SID, one per line.
- *  Read back from the file system rather than remembered from what we asked for:
- *  the question "did the grant go away" is about the disk, not about the call. */
-function aclEntries(path, sid) {
-  const done = spawnSync('icacls', [path], { encoding: 'utf8' });
-  assert.equal(done.status, 0, `icacls failed: ${done.stderr}`);
-  return done.stdout.split(/\r?\n/).filter((line) => line.includes(sid));
-}
-
-const framed = (text) => {
-  const body = Buffer.from(text, 'utf8');
-  const header = Buffer.alloc(4);
-  header.writeUInt32BE(body.length);
-  return Buffer.concat([header, body]);
-};
-
-function decodeFrames(buffer) {
-  const out = [];
-  let at = 0;
-  while (at + 4 <= buffer.length) {
-    const size = buffer.readUInt32BE(at);
-    if (at + 4 + size > buffer.length) break;
-    out.push(JSON.parse(buffer.subarray(at + 4, at + 4 + size).toString('utf8')));
-    at += 4 + size;
-  }
-  return out;
-}
-
-/** Boot the host the way the supervisor does and read the container SID. */
-function prepareSid(jobId, installRoot, recoveryRoot) {
-  const child = spawnSync(host, [], {
-    encoding: 'buffer', timeout: 60_000,
-    input: framed(JSON.stringify({ protocolVersion: 1, type: 'host.prepare', jobId, installRoot, recoveryRoot })),
-  });
-  if (child.error) throw child.error;
-  const events = decodeFrames(child.stdout ?? Buffer.alloc(0));
-  const prepared = events.find((event) => event.event === 'prepared');
-  if (!prepared) throw Error(`no prepared event: ${JSON.stringify(events)}`);
-  return prepared.sid;
-}
-
-/** Assemble a case on disk in the layout the store makes. */
-async function makeCase(label) {
-  const base = await mkdtemp(join(tmpdir(), 'wb02-controller-'));
-  const internalRoot = join(base, 'internal');
-  const publishParent = join(base, 'publish');
-  await mkdir(internalRoot, { recursive: true });
-  await mkdir(publishParent, { recursive: true });
-  const store = new WorkspaceStore(internalRoot, '1.0.0');
-  const summary = await store.create(publishParent, label);
-  const { caseRoot } = await store.importContext(summary.workspaceId);
-
-  // One imported plain-text material, recorded the way `importSelected` would:
-  // the receipt's `bytes` and `sha256` are checked against the file on every
-  // read, so they have to be the real readings of the real file.  `extension`
-  // carries the dot - it is the suffix appended to the material id on disk.
-  const batchId = randomUUID();
-  const materialId = randomUUID();
-  const text = '张甲 同意向 李乙 支付人民币 100000 元。联系电话 13800000000。\n';
-  const bytes = Buffer.from(text, 'utf8');
-  const materialDir = join(caseRoot, '01_原始材料', batchId);
-  await mkdir(materialDir, { recursive: true });
-  const materialPath = join(materialDir, `${materialId}.txt`);
-  await writeFile(materialPath, bytes);
-  // The imported copy is read-only once promoted - `copySource` chmods it 0o444
-  // and `verifyStoredFile` refuses a stored file that is still writable.  A
-  // fixture that left it writable would be asserting against a case the app
-  // cannot actually produce.
-  await chmod(materialPath, 0o444);
-  const stamp = new Date().toISOString();
-  const receipt = {
-    schemaVersion: 1, workspaceId: summary.workspaceId, batchId, sequence: 1,
-    importedAt: stamp, appVersion: '1.0.0',
-    files: [{
-      materialId, name: '材料.txt', bytes: bytes.length, sha256: sha256(bytes),
-      extension: '.txt', importedAt: stamp,
-      sourcePath: 'C:\\source\\材料.txt', selectionRoot: 'C:\\source', relativeSource: '材料.txt',
-      sourceSha256: sha256(bytes), mime: 'text/plain',
-      sourceIdentity: { device: '1', inode: '1', mtimeNs: '1', ctimeNs: '1' },
-    }],
-    rejected: [],
-  };
-  const importDir = join(caseRoot, '00_任务配置', 'imports');
-  await mkdir(importDir, { recursive: true });
-  await writeFile(join(importDir, `${batchId}.json`), JSON.stringify(receipt));
-
-  return { base, store, workspaceId: summary.workspaceId, caseRoot, materialId };
-}
-
-/** The controller, wired the way `main.ts` wires it.  The session has to be
- *  *moved* onto the case, not merely constructed: `handle` refuses an envelope
- *  whose `workspaceId` is not the live one, and `switchTo` is the only door that
- *  sets it.  Going through the real state machine here also means the test drives
- *  the same permission gate the app does. */
-async function makeController(caseInfo, collectSecret) {
-  const session = new CaseSessionRegistry();
-  const outcome = await session.switchTo(caseInfo.workspaceId, {
-    prepare: async (next) => { await caseInfo.store.importContext(next); },
-  });
-  assert.equal(outcome.ok, true, `the session refused to open the case: ${JSON.stringify(outcome)}`);
-  return createCaseController({
-    store: caseInfo.store, session, installRoot: root,
-    recoveryRoot: join(caseInfo.base, 'recovery'), scanTimeoutMs: 180_000,
-    collectSecret,
-  });
-}
-
-const send = (controller, request) => controller.handle(request, () => true);
-
-const scanRequest = (info, extra = {}) => ({
-  protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
-  action: 'scan.run', clientToken: randomUUID(), policyDigest: '',
-  materialIds: [info.materialId], timeoutMs: 180_000, ...extra,
-});
+// ---- end of the imported harness ------------------------------------------
 
 test('policy.set commits a container through the real controller', {
   timeout: 300_000,
@@ -577,6 +433,128 @@ test('the three write actions reach the engine and commit a container', {
     for (const line of text.trim().split('\n').filter(Boolean))
       assert.doesNotThrow(() => JSON.parse(line), 'a ledger line is not JSON');
   }
+});
+
+// WB-03.  `resolve.decide`: the lawyer's own partition, run through the engine and
+// committed as the case's resolution.  The same slot as `resolve.run` (§4.9.1 - a
+// re-grouping changes the resolution the case is under, so there is one), a
+// different action in the ledger, and two refusals that only exist on this path.
+test('resolve.decide reaches the engine with the lawyer’s own partition', {
+  skip: process.platform !== 'win32' || !existsSync(host),
+  timeout: 900_000,
+}, async () => {
+  // Material the engine actually reports two *names* in.  Anchored names, because
+  // an unanchored Chinese name is not a finding at all: the probe over the
+  // engine's own resolution layer (`.runtime/probe/wb03-name-mentions.py`) reads
+  // the default fixture text as one phone mention and no names, so a case built
+  // on it could not have a `name` grouping to decide about.
+  const info = await makeCase('重分组案件', { text: '原告张三，到庭。被告李四，到庭。\n' });
+  const recoveryRoot = join(info.base, 'recovery');
+  await mkdir(recoveryRoot, { recursive: true });
+  const sid = prepareSid(randomUUID(), root, recoveryRoot);
+  grantRecoveryRoot(recoveryRoot, sid);
+  // A collector is wired because `vault.seal` refuses `SENSITIVE_VAULT_KEY_UNAVAILABLE`
+  // *before* its body when there is none - so without one the last reading in this
+  // test would be about the missing prompt rather than about the staleness gate.  The
+  // assertion at the end is that the prompt was never reached: that gate sits inside
+  // the body, ahead of `collectSecret()`.
+  const collected = [];
+  const controller = await makeController(info, async () => {
+    const secret = Buffer.from(PASSPHRASE, 'utf8');
+    collected.push(secret);
+    return secret;
+  });
+
+  // `name` is the case's one *ambiguous* category (the engine's own list), and the
+  // material carries two names - so this case can express a re-grouping at all.
+  const policy = { protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'policy.set', clientToken: randomUUID(),
+    expectedPolicyDigest: digestOf(defaultPolicy()),
+    policy: { policyVersion: SENSITIVE_POLICY_VERSION, enabled: ['name', 'phone'] } };
+  const policyResponse = await send(controller, policy);
+  assert.equal(policyResponse.ok, true, `policy.set refused: ${JSON.stringify(policyResponse)}`);
+
+  const scan = await send(controller, scanRequest(info, { policyDigest: policyResponse.result.policyDigest }));
+  assert.equal(scan.ok, true, `scan.run refused: ${JSON.stringify(scan)}`);
+  const scanContainer = commitContainerSchema.parse(
+    JSON.parse(await readFile(join(info.caseRoot, '04_审计与恢复', 'scan', 'receipt.commit.json'), 'utf8')));
+
+  const resolveFile = join(info.caseRoot, '04_审计与恢复', 'resolve', 'receipt.commit.json');
+  assert.equal(existsSync(resolveFile), false, 'this case has not resolved yet');
+  const resolved = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'resolve.run', clientToken: randomUUID(), scanReceiptDigest: digestOf(scanContainer.payload),
+  });
+  assert.equal(resolved.ok, true, `resolve.run refused: ${JSON.stringify(resolved)}`);
+  const before = resolved.result;
+  const beforeContainer = commitContainerSchema.parse(JSON.parse(await readFile(resolveFile, 'utf8')));
+  assert.equal(beforeContainer.action, 'resolve.run');
+  const beforeDigest = digestOf(beforeContainer.payload);
+
+  // The mentions the decision will be about, read off the receipt the engine just
+  // produced rather than composed here: an id this fixture invented would be
+  // refused by `decideSensitiveDecisions`, and the test would report its own
+  // mistake as a product refusal.
+  const names = before.documents.flatMap((document) => document.findings)
+    .filter((finding) => finding.categoryId === 'name');
+  assert.ok(names.length >= 2, `the case must have two names to re-group, saw ${JSON.stringify(names)}`);
+
+  // A decision naming a mention this case does not have is refused **before the
+  // engine** - the digest is the current one, so the refusal cannot be the
+  // staleness gate, and the resolution on disk is untouched.
+  const ghost = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'resolve.decide', clientToken: randomUUID(),
+    decisions: [{ kind: 'partition', clusters: [['ghost:999999']] }],
+    expectedResolutionDigest: beforeDigest,
+  });
+  assert.equal(ghost.ok, false, `a decision naming a stranger was accepted: ${JSON.stringify(ghost)}`);
+  assert.equal(ghost.error.code, 'SENSITIVE_RESOLUTION_DECISION_UNKNOWN');
+  assert.equal(commitContainerSchema.parse(JSON.parse(await readFile(resolveFile, 'utf8'))).action, 'resolve.run',
+    'the refused decide overwrote the resolution it was refused against');
+
+  // The decision: the same two names, merged into one entity.  A merge rather
+  // than a split because the engine's own default already separates them, so only
+  // the merge can show that the decision was followed rather than echoed.
+  const decided = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'resolve.decide', clientToken: randomUUID(),
+    decisions: [{ kind: 'partition', clusters: [names.map((finding) => finding.mentionId)] }],
+    expectedResolutionDigest: beforeDigest,
+  });
+  assert.equal(decided.ok, true, `resolve.decide refused: ${JSON.stringify(decided)}`);
+  const after = decided.result;
+  const afterContainer = commitContainerSchema.parse(JSON.parse(await readFile(resolveFile, 'utf8')));
+  // The same slot, and the container says which of the two actions wrote it.
+  assert.equal(afterContainer.action, 'resolve.decide');
+  assert.notEqual(digestOf(afterContainer.payload), beforeDigest,
+    'the case is supposed to be under a different resolution now');
+
+  const entityOf = (receipt, mentionId) => receipt.documents.flatMap((document) => document.findings)
+    .find((finding) => finding.mentionId === mentionId).entityId;
+  const [first, second] = names;
+  assert.notEqual(entityOf(before, first.mentionId), entityOf(before, second.mentionId),
+    'the fixture did not start from two entities, so a merge would prove nothing');
+  assert.equal(entityOf(after, first.mentionId), entityOf(after, second.mentionId),
+    'the decision was accepted but the grouping did not follow it');
+  // The receipt echoes the decision it honoured, so what was asked and what came
+  // of it cannot disagree.
+  assert.deepEqual(after.decisions.map((echo) => echo.categoryId), ['name']);
+  assert.deepEqual([...after.decisions[0].mentionIds].sort(),
+    names.map((finding) => finding.mentionId).sort(), 'the echo names the mentions it was given');
+
+  // §4.9.1's third reading, on the real path: the superseded resolution no longer
+  // seals anything.  The refusal is the staleness gate and not the missing collector
+  // (one is wired), and the prompt is never reached - which is the second reading.
+  const seal = await send(controller, {
+    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
+    action: 'vault.seal', clientToken: randomUUID(), resolutionDigest: beforeDigest,
+  });
+  assert.equal(seal.ok, false, `a seal against the superseded resolution was accepted: ${JSON.stringify(seal)}`);
+  assert.equal(seal.error.code, 'SENSITIVE_RESOLUTION_STALE');
+  assert.equal(collected.length, 0, 'a stale seal asked the lawyer for a passphrase it was never going to use');
+  assert.equal(existsSync(join(info.caseRoot, '03_实体与映射', 'mapping.json')), false,
+    'the stale refusal still wrote a seal product');
 });
 
 test('a seal refused before the salt step writes no record', {

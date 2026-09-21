@@ -36,6 +36,15 @@ export const CASE_ARTIFACTS = Object.freeze({
   'policy.set': '00_任务配置/policy.commit.json',
   'scan.run': `${IDEMPOTENCY_SECTION}/scan/receipt.commit.json`,
   'resolve.run': `${IDEMPOTENCY_SECTION}/resolve/receipt.commit.json`,
+  // `resolve.decide` writes the **same slot**, and that is the design rather than
+  // an economy: §4.9.1 says a re-grouping changes the resolution receipt the case
+  // is governed by, so there is one resolution and not one per action.  A reader
+  // that wants "the resolution this case is under" reads the slot; the ledger and
+  // its idempotency rows stay per action, so an in-flight decision can never be
+  // mistaken for an in-flight run.  Two action names pointing at one path is
+  // therefore the arrangement, and the container's own `action` still says which
+  // of the two wrote the container that is there now.
+  'resolve.decide': `${IDEMPOTENCY_SECTION}/resolve/receipt.commit.json`,
   // The mapping travels through the same commit machinery as the three receipts
   // and differs only in what its container wraps: a ciphertext envelope rather
   // than a receipt.  Leaving it out would mean a second write path for one

@@ -4,7 +4,8 @@ import { workspaceMessages } from './workspace-contract.ts';
 import {
   caseScanReceiptFields, caseScanReceiptSchema,
   sensitiveCategoryCatalogSchema, sensitivePassphraseMessages, sensitivePolicyCodeSchema, sensitivePolicyMessages, sensitivePolicySchema,
-  sensitiveResolutionCodeSchema, sensitiveResolutionMessages, sensitiveResolutionReceiptSchema,
+  sensitiveResolutionCodeSchema, sensitiveResolutionDecisionSchema, sensitiveResolutionMessages,
+  sensitiveResolutionReceiptSchema,
   sensitiveScanCodeSchema, sensitiveVaultCodeSchema, sensitiveVaultMessages,
   sensitiveVaultReceiptSchema,
 } from './sensitive-contract.ts';
@@ -63,7 +64,7 @@ export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
  *  name listed before its own design step is a contract the later step has to
  *  argue with. */
 export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
-  'scan.receipt', 'resolve.run', 'vault.seal', 'task.status',
+  'scan.receipt', 'resolve.run', 'resolve.decide', 'vault.seal', 'task.status',
   'review.list', 'review.preview', 'decisions.state',
   // WB-03's write pair, plus the read that has to precede one of them: a batch is
   // applied against the `scopeDigest` a plan produced, so `batch.plan` is not
@@ -73,7 +74,7 @@ export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set',
  *  what they read (§4.7.1).  `review.decide` and `batch.apply` write an
  *  *append-files* product rather than replacing one artifact; the requirement is
  *  the same and so is the code that enforces it. */
-export const CASE_WRITE_ACTIONS = ['policy.set', 'scan.run', 'resolve.run', 'vault.seal',
+export const CASE_WRITE_ACTIONS = ['policy.set', 'scan.run', 'resolve.run', 'resolve.decide', 'vault.seal',
   'review.decide', 'batch.apply'] as const;
 
 // ---- 信封字段 --------------------------------------------------------------
@@ -280,6 +281,24 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   z.strictObject({ ...base, action: z.literal('batch.apply'), workspaceId: caseWorkspaceIdSchema,
     ...sensitiveBatchRequestSchema.shape, scopeDigest: digestSchema, actor: sensitiveDecisionActorSchema,
     expectedDecisionDigest: digestSchema, clientToken: clientTokenSchema }),
+  // 15. resolve.decide - the lawyer's own partition, run through the engine and
+  //     committed as the case's new resolution receipt.
+  //
+  //     §4.2.1's row describes the request as "one `partition` per category", and
+  //     the field is an *array* of them: the category is not named here because
+  //     `decideSensitiveDecisions` derives it from the mentions a cluster lists,
+  //     and a request that also named it could name a category its own clusters do
+  //     not belong to - two answers to one question, with nothing to say which was
+  //     meant.  The decision shape is the resolution contract's own, imported
+  //     rather than restated for the same reason every other shape is.
+  //
+  //     `expectedResolutionDigest` is the grouping this re-groups.  It is not
+  //     decoration: a decision placed against a superseded receipt would land on
+  //     rows that no longer hold what the lawyer saw, which is exactly what §4.9.1
+  //     forbids.
+  z.strictObject({ ...base, action: z.literal('resolve.decide'), workspaceId: caseWorkspaceIdSchema,
+    decisions: z.array(sensitiveResolutionDecisionSchema).max(512),
+    expectedResolutionDigest: digestSchema, clientToken: clientTokenSchema }),
 ]);
 export type CaseRequest = z.infer<typeof caseRequestSchema>;
 
@@ -342,6 +361,7 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'scan.run': return caseScanRunResultSchema.safeParse(result).success;
     case 'scan.receipt': return caseScanReceiptViewSchema.safeParse(result).success;
     case 'resolve.run': return sensitiveResolutionReceiptSchema.safeParse(result).success;
+    case 'resolve.decide': return sensitiveResolutionReceiptSchema.safeParse(result).success;
     case 'vault.seal': return sensitiveVaultReceiptSchema.safeParse(result).success;
     case 'task.status': {
       const record = caseTaskRecordSchema.safeParse(result);

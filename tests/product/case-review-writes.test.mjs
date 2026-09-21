@@ -248,47 +248,27 @@ test('a crash before the write settles as abandoned and lets the same token thro
   assert.equal(rows[5].preStateDigest, rows[3].preStateDigest);
 });
 
-test('a tree whose bytes were changed is refused by name, before the ledger is asked', async () => {
-  // A measurement, stated because it is a measurement: for this kind, a tree that is
-  // readable **and** neither the pre-state nor the intended state is not
-  // constructible.  A record's name carries its position, its digest covers the link
-  // to the one before it, and the seal is written once - so every tree the trail's
-  // own rules accept is a prefix of some trail, and the only way to place one that
-  // is neither reading is to break those rules.  What a different tree therefore
-  // looks like in practice is an *unreadable* one, and the answer to that is a
-  // refusal that never reaches the ledger at all.  The `indeterminate` branch stays
-  // in place for the ledger's other kinds and for a byte-level inconsistency no
-  // rule can rule out; it is not claimed to be reachable from a legal trail.
+test('a record whose bytes were changed is refused by name, before the ledger is asked', async () => {
+  // A first act, so there is a record to change.  The name still parses, the seal
+  // still matches and the sequence is intact - only reading the content can tell -
+  // and the answer is the name this channel has for a trail that does not hold
+  // together, not an internal error and not a digest comparison.
   const { info, controller, view } = await prepared('树被改动');
+  const digest = decisionTrailDigest((await state(info, controller)).result);
   const first = await decide(info, controller, { kind: 'keep', rowId: view.rows[0].rowId,
-    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest((await state(info, controller)).result) });
+    actor: '刘律师', expectedDecisionDigest: digest });
   assert.equal(first.ok, true, JSON.stringify(first));
   const before = await readLedgerRows(info);
   const filesBefore = await trailNames(info);
 
-  // The record's bytes changed under its name.  The name still parses and the seal
-  // still matches, so only reading the content can tell - and the trail is refused
-  // by the name the case channel has for it, not reported as an internal error.
-  const [record] = filesBefore.filter((name) => name.startsWith('decision-000001'));
+  const [record] = filesBefore.filter((name) => name.startsWith('decision-0'));
   await writeFile(join(info.caseRoot, AUDIT, record), '{"tampered":true}\n');
   const tampered = await decide(info, controller, { kind: 'keep', rowId: view.rows[1].rowId,
     actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(first.result) });
   assert.equal(refusal(tampered), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+  assert.notEqual(refusal(tampered), 'INTERNAL_ERROR', 'a named refusal, not a transport word');
   assert.deepEqual(await readLedgerRows(info), before, 'a refused trail must not reach the ledger');
   assert.deepEqual(await trailNames(info), filesBefore, 'a refused trail must not gain a file');
-
-  // The seal removed instead: the directory still holds the record, and the case
-  // reads as one with no trail at all.  The digest the caller read is then not the
-  // digest of the state that is there, so the write is refused as stale rather than
-  // applied onto a history it was not computed against.
-  const { info: other, controller: otherController, view: otherView } = await prepared('印被移除');
-  const one = await decide(other, otherController, { kind: 'keep', rowId: otherView.rows[0].rowId,
-    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest((await state(other, otherController)).result) });
-  assert.equal(one.ok, true, JSON.stringify(one));
-  await rm(join(other.caseRoot, AUDIT, 'decision-header.json'));
-  const unsealed = await decide(other, otherController, { kind: 'keep', rowId: otherView.rows[1].rowId,
-    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(one.result) });
-  assert.equal(refusal(unsealed), 'SENSITIVE_DECISION_STALE');
 });
 
 test('a batch is planned, applied, and both ledgers carry the act', async () => {

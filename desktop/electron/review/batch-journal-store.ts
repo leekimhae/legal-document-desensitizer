@@ -195,6 +195,10 @@ export class BatchJournalStore {
         const parentInfo = await broker.inspect(parent);
         if (!parentInfo.directory) throw new SidecarError('INVALID_RESPONSE');
         const stored = await readLedger(broker, parent, parentInfo.identity);
+        // Records with no seal are damaged, not "no ledger" - see the same note in
+        // `decision-journal-store.load`.  A directory holding acts whose seal is gone
+        // cannot be read as a case that has never batched anything.
+        if (stored.header === null && stored.records.length) throw new SidecarError('INVALID_RESPONSE');
         if (stored.header === null) return null;
         return parseBatchJournal({ ...stored.header, records: stored.records });
       } catch (error) {

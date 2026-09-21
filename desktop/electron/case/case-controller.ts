@@ -666,6 +666,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     let journal: unknown = null;
     const outcome = await commitAppendFiles({
       caseRoot, action: 'review.decide', trail: DECISION_TRAIL, workspaceId: input.workspaceId,
+      resumableFromPartial: true,
       token: input.clientToken, requestId: input.requestId,
       requestDigest: requestDigest('review.decide', { kind: input.kind, rowId: input.rowId,
         token: input.token ?? null, revokes: input.revokes ?? null,
@@ -742,6 +743,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     let nextBatches: unknown = null;
     const outcome = await commitAppendFiles({
       caseRoot, action: 'batch.apply', trail: BATCH_TRAIL, workspaceId: input.workspaceId,
+      resumableFromPartial: false,
       token: input.clientToken, requestId: input.requestId,
       requestDigest: requestDigest('batch.apply', { kind: input.kind, method: input.method,
         axis: input.axis, values: input.values, token: input.token ?? null,

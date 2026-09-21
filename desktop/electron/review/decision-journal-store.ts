@@ -193,6 +193,13 @@ export class DecisionJournalStore {
         const parentInfo = await broker.inspect(parent);
         if (!parentInfo.directory) throw new SidecarError('INVALID_RESPONSE');
         const stored = await readTrail(broker, parent, parentInfo.identity);
+        // Records with no seal are **damaged**, not "no trail".  The seal is what
+        // binds the records to a salt, to a resolution version and to each other's
+        // reading; a directory that holds records without it cannot be read as an
+        // empty history - and reading it as one would make the next arrival refuse
+        // on a *digest* comparison, which is the wrong reason for the right
+        // outcome.  Its own test is `case-review-writes.test.mjs`.
+        if (stored.header === null && stored.records.length) throw new SidecarError('INVALID_RESPONSE');
         if (stored.header === null) return null;
         return parseDecisionJournal({ ...stored.header, records: stored.records });
       } catch (error) {

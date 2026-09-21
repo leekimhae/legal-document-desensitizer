@@ -76,7 +76,7 @@ export interface AppendTrail {
   prefixes: readonly string[];
 }
 
-export type TreeReading = { kind: 'tree'; digest: string; bytes: number }
+export type TreeReading = { kind: 'tree'; digest: string; bytes: number; files: { name: string; text: string }[] }
   | { kind: 'unreadable'; reason: string };
 
 /** The digest of a set of files: name, size and content of each, sorted by name.
@@ -109,7 +109,7 @@ async function readTree(broker: NativePathBroker, caseRoot: string, trail: Appen
   let names: string[];
   try { names = (await readdir(directory)).filter((name) => belongsTo(trail, name)); }
   catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { kind: 'tree', ...EMPTY_TREE };
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { kind: 'tree', ...EMPTY_TREE, files: [] };
     return { kind: 'unreadable', reason: 'readdir' };
   }
   const root = await broker.inspect(caseRoot);
@@ -121,7 +121,7 @@ async function readTree(broker: NativePathBroker, caseRoot: string, trail: Appen
       files.push({ name, text: bytes.toString('utf8') });
     } catch { return { kind: 'unreadable', reason: 'read' }; }
   }
-  return { kind: 'tree', ...treeOf(files) };
+  return { kind: 'tree', ...treeOf(files), files };
 }
 
 export interface AppendBody {
@@ -150,6 +150,20 @@ export interface AppendRequest {
   /** Writes whatever part of the trail the directory does not have.  It is the
    *  journal store's own `commit`, so the prefix rule has one implementation. */
   writeTrail: () => Promise<void>;
+  /** Whether an act that was **partially** written can be re-run to completion.
+   *
+   *  `review.decide` appends one record whose content is a deterministic function of
+   *  the request (the listing, the salt and the act itself), so a half-written act
+   *  is safely finished by settling it `abandoned` and letting the same token arrive
+   *  again: the store's prefix rule writes exactly the missing record and nothing
+   *  else.  `batch.apply` cannot be treated that way - its records are derived from a
+   *  plan that is recomputed against the trail, and against a partially advanced
+   *  trail the recomputed plan is *smaller*, so re-running would fail on its own
+   *  `scopeDigest` (or on `BATCH_NO_EFFECT`) rather than finish the act.  A false
+   *  here therefore means "a partial state blocks", which is the honest answer: the
+   *  case holds decisions that no batch ledger records, and whether to keep them is
+   *  not something this layer may guess. */
+  resumableFromPartial: boolean;
   /** The name this action's trail failures are reported under.  A store refuses a
    *  directory it cannot reconcile by throwing `SidecarError('INVALID_RESPONSE')`,
    *  which is a transport word for a business condition: the caller says which of
@@ -163,6 +177,34 @@ export type AppendOutcome =
 
 const refuse = (code: CaseErrorCode): AppendOutcome => ({ kind: 'refused', code });
 
+/** Whether the tree on disk is a **proper** part of what this act intended: every
+ *  file in it is one of the intended files with identical bytes, and at least one is
+ *  missing.  That is exactly the state a crash between two files leaves, and it is
+ *  *not* exotic - `batch.apply` commits the decision trail and the batch ledger in
+ *  two steps, so the window between them produces it, and so does any interruption
+ *  while records are written one at a time.
+ *
+ *  The intent has to be recomputed to answer this, which is why the body runs here
+ *  and not only on `proceed`.  The ledger's rule - "a body runs only when nothing
+ *  needs a reading a replay cannot supply" - is about replays; reconciliation is a
+ *  third situation, and for an act that is resumable the intent *is* the reading
+ *  that decides what to do.  A body that refuses (a scope that no longer matches,
+ *  for one) means the intent cannot be rebuilt, and the answer is then "cannot
+ *  safely resume" rather than a guess. */
+async function isPartialOfIntent(broker: NativePathBroker, request: AppendRequest,
+  observed: { digest: string; files: { name: string; text: string }[] }, row: LedgerRow): Promise<boolean> {
+  // The empty tree is the pre-state rather than a partial, and a tree equal to the
+  // intent is already settled by the adjudicator; neither is this function's case.
+  if (observed.files.length === 0 || observed.digest === row.intendedWriteDigest) return false;
+  let body: AppendBody;
+  try { body = await request.body(broker); } catch { return false; }
+  const intended = new Map(body.files.map((file) => [file.name, file.text]));
+  if (intended.size !== body.files.length) return false;
+  for (const file of observed.files)
+    if (intended.get(file.name) !== file.text) return false;
+  return observed.files.length < intended.size;
+}
+
 /** Reconciliation for one unsettled `append-files` row.  Returns the new row list
  *  when the gate opened, or `null` when it stays closed. */
 async function reconcile(broker: NativePathBroker, request: AppendRequest,
@@ -170,7 +212,10 @@ async function reconcile(broker: NativePathBroker, request: AppendRequest,
   const observed = await readTree(broker, request.caseRoot, request.trail);
   if (observed.kind === 'unreadable') return null;
   const verdict = adjudicate(row, fold, observed as ArtifactObservation);
-  if (verdict.settle === null) return null;
+  let settle = verdict.settle;
+  if (settle === null && request.resumableFromPartial
+    && await isPartialOfIntent(broker, request, observed, row)) settle = 'abandoned';
+  if (settle === null) return null;
   // No `operationId` guard here, and that is not a weakening: the container path
   // needs one because a later intent can lawfully put *its own* container in the
   // same position and the two files are unrelated.  A tree is cumulative and its
@@ -179,8 +224,7 @@ async function reconcile(broker: NativePathBroker, request: AppendRequest,
   const parsed = await readLedger(broker, request.caseRoot);
   if (!parsed.ok) return null;
   await appendLine(broker, request.caseRoot,
-    serializeRow(settleRow(row, verdict.settle, nextSeq(parsed.rows),
-      await readTree(broker, request.caseRoot, request.trail))));
+    serializeRow(settleRow(row, settle, nextSeq(parsed.rows), observed as ArtifactObservation)));
   const next = await readLedger(broker, request.caseRoot);
   return next.ok ? { rows: next.rows } : null;
 }
@@ -247,6 +291,13 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
 
     const after = await readTree(broker, request.caseRoot, request.trail);
     if (after.kind === 'unreadable') return refuse('IDEMPOTENCY_RESULT_UNAVAILABLE');
+    // The product has to be the product this act intended.  "The store's write
+    // returned" is not the same statement as "the trail is now what was intended",
+    // and reporting success on a tree that is only part of it would be the single
+    // error this path exists to prevent.  A mismatch is left **unsettled**: the
+    // `pending` row stays, the gate stays closed for other tokens, and reconciliation
+    // has to resolve it.
+    if (after.digest !== intended.digest) return refuse('IDEMPOTENCY_INDETERMINATE');
     const current = await readLedger(broker, request.caseRoot);
     if (!current.ok || !current.rows.length) return refuse('IDEMPOTENCY_LEDGER_INVALID');
     await appendLine(broker, request.caseRoot, serializeRow(settleRow(current.rows[current.rows.length - 1],

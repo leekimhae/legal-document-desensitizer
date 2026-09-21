@@ -487,6 +487,279 @@
         "workspaceId"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "action": {
+          "type": "string",
+          "const": "review.decide"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "confirm",
+            "keep",
+            "edit",
+            "revoke"
+          ]
+        },
+        "rowId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
+        },
+        "token": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 40,
+              "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revokes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+        },
+        "expectedDecisionDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "clientToken": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "action",
+        "workspaceId",
+        "kind",
+        "rowId",
+        "actor",
+        "expectedDecisionDigest",
+        "clientToken"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "action": {
+          "type": "string",
+          "const": "batch.plan"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "merge",
+            "replace"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "confirm",
+            "token"
+          ]
+        },
+        "axis": {
+          "type": "string",
+          "enum": [
+            "entity",
+            "category",
+            "document",
+            "row",
+            "risk"
+          ]
+        },
+        "values": {
+          "minItems": 1,
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "token": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 40,
+              "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "action",
+        "workspaceId",
+        "kind",
+        "method",
+        "axis",
+        "values",
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "action": {
+          "type": "string",
+          "const": "batch.apply"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "merge",
+            "replace"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "confirm",
+            "token"
+          ]
+        },
+        "axis": {
+          "type": "string",
+          "enum": [
+            "entity",
+            "category",
+            "document",
+            "row",
+            "risk"
+          ]
+        },
+        "values": {
+          "minItems": 1,
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "token": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 40,
+              "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scopeDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+        },
+        "expectedDecisionDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "clientToken": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "action",
+        "workspaceId",
+        "kind",
+        "method",
+        "axis",
+        "values",
+        "token",
+        "scopeDigest",
+        "actor",
+        "expectedDecisionDigest",
+        "clientToken"
+      ],
+      "additionalProperties": false
     }
   ]
 }

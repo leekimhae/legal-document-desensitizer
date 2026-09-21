@@ -10,12 +10,17 @@ import {
   sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema,
   type SensitiveCategoryCatalog,
 } from '../../shared/sensitive-contract.ts';
-import { canonicalDecision, newDecisionJournal, replayDecisions } from '../review/decision-journal.ts';
-import { DecisionJournalStore } from '../review/decision-journal-store.ts';
+import { canonicalDecision, appendDecision, newDecisionJournal, replayDecisions } from '../review/decision-journal.ts';
+import { BATCH_TRAIL, BatchJournalStore, batchTrailFiles } from '../review/batch-journal-store.ts';
+import { DECISION_TRAIL, DecisionJournalStore, decisionTrailFiles } from '../review/decision-journal-store.ts';
+import { confirmBatch, newBatchJournal, planBatch } from '../review/batch-journal.ts';
+import { commitAppendFiles } from './append-store.ts';
+import { SensitiveBatchError, sensitiveBatchPlanSchema } from '../../shared/batch-contract.ts';
+import { SensitiveDecisionError, decisionTrailDigest, sensitiveDecisionViewSchema } from '../../shared/decision-contract.ts';
 import { SensitiveReviewError, applySensitiveReviewFilter, buildSensitiveReviewList } from '../../shared/review-contract.ts';
 import { SensitivePreviewError, buildSensitivePreview } from '../../shared/preview-contract.ts';
-import { SensitiveDecisionError } from '../../shared/decision-contract.ts';
-import { readReviewSalt, reviewSaltValue } from './review-salt.ts';
+import { ensureReviewSalt, readReviewSalt, reviewSaltValue } from './review-salt.ts';
+import { SidecarError } from '../sidecar/supervisor.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -94,6 +99,7 @@ export function createCaseController(deps: CaseControllerDeps) {
   // The decision trail's own store, built once: it reads and appends the same
   // directory, and two instances would only be two objects over one layout.
   const journals = new DecisionJournalStore(deps.store);
+  const batchJournals = new BatchJournalStore(deps.store);
 
   const taskKey = (workspaceId: string | null, action: string): string => `${workspaceId ?? '\u0000'}\u0000${action}`;
 
@@ -562,7 +568,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     // second lock on the same case in one request.
     const listing = await withCaseLock(caseRoot, async (broker) => await reviewListInLock(broker, caseRoot));
     const saltRead = await readReviewSalt(caseRoot);
-    const trail = await journals.load(workspaceId);
+    const trail = await loadTrail(workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
     let salt: string;
     let journal: unknown;
     // The order of these four branches is the rule, not an implementation detail.
@@ -605,6 +611,184 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (error instanceof SensitiveDecisionError) throw new CaseRefusal(error.code);
       throw error;
     }
+  }
+
+  // ---- WB-03: the review family's writes ------------------------------------
+  //
+  // Both of these append to a trail rather than replacing an artifact, so both go
+  // through `commitAppendFiles`.  Three readings are shared by the two and are
+  // taken the same way:
+  //
+  //   * the **salt**, which the first write creates and no read does.  A damaged
+  //     record, or a trail with no record, is refused by name before anything is
+  //     written - the same two branches `decisions.state` answers with, for the
+  //     same reason: a salt nobody can read leaves every value digest in the case
+  //     unverifiable.
+  //   * the **trail**, read through its store and therefore *outside* the case
+  //     lock (the store takes its own, on the workspace root rather than the case
+  //     root - two different names, so nothing nests inside itself here).
+  //   * the **listing**, read *inside* the lock by the body, because that is what
+  //     the read-before-write gate compares and it has to be the list the write is
+  //     admitted against.
+  //
+  // A store that cannot reconcile a trail says so by throwing `SidecarError`, which
+  // is a transport word for a business condition: "the trail does not hold
+  // together".  Letting it travel would reach the lawyer as 内部错误, which names
+  // neither the trail nor the case, so it is translated here - once, for every
+  // reader of a trail.
+  async function loadTrail(workspaceId: string, code: CaseErrorCode): Promise<unknown> {
+    try { return await journals.load(workspaceId); }
+    catch (error) { if (error instanceof SidecarError) throw new CaseRefusal(code); throw error; }
+  }
+
+  async function loadBatches(workspaceId: string, code: CaseErrorCode): Promise<unknown> {
+    try { return await batchJournals.load(workspaceId); }
+    catch (error) { if (error instanceof SidecarError) throw new CaseRefusal(code); throw error; }
+  }
+
+  async function reviewSaltFor(workspaceId: string, caseRoot: string, trail: unknown): Promise<string> {
+    const record = await readReviewSalt(caseRoot);
+    if (record.kind === 'damaged') throw new CaseRefusal('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    if (record.kind === 'absent' && trail !== null) throw new CaseRefusal('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    const ensured = await ensureReviewSalt(caseRoot, { hasTrail: trail !== null });
+    if (ensured.kind === 'refused') throw new CaseRefusal('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    return reviewSaltValue(ensured.record);
+  }
+
+  async function handleReviewDecide(input: Extract<CaseRequest, { action: 'review.decide' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
+    // Main stamps the record's time: a timestamp is part of the record's own chain
+    // digest, and one clock that owns every record is easier to hold to than a
+    // time each caller supplies.
+    const at = new Date().toISOString();
+    let journal: unknown = null;
+    const outcome = await commitAppendFiles({
+      caseRoot, action: 'review.decide', trail: DECISION_TRAIL, workspaceId: input.workspaceId,
+      token: input.clientToken, requestId: input.requestId,
+      requestDigest: requestDigest('review.decide', { kind: input.kind, rowId: input.rowId,
+        token: input.token ?? null, revokes: input.revokes ?? null,
+        expectedDecisionDigest: input.expectedDecisionDigest, actor: input.actor },
+        { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
+      trailProblemCode: 'SENSITIVE_DECISION_JOURNAL_TAMPERED',
+      writeTrail: async () => {
+        if (journal === null) throw new Error('review.decide: the trail was never assembled');
+        await journals.commit(input.workspaceId, journal);
+      },
+      body: async (broker) => {
+        const listing = await reviewListInLock(broker, caseRoot);
+        const base = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
+        try {
+          // Read-before-write, in the order the design fixes: the state the caller
+          // says it read is compared against the state that is there *now*, and
+          // then the act is appended.  A mismatch is a stale click, not a conflict
+          // to reconcile.
+          const current = replayDecisions(base, listing, salt);
+          if (decisionTrailDigest(current) !== input.expectedDecisionDigest)
+            throw new CaseRefusal('SENSITIVE_DECISION_STALE');
+          journal = appendDecision(base, listing, salt, {
+            rowId: input.rowId, kind: input.kind, actor: input.actor, at,
+            token: input.token ?? null, revokes: input.revokes ?? null,
+          });
+          const view = replayDecisions(journal, listing, salt);
+          return {
+            inputDigest: intentDigest('review.decide', { rowId: input.rowId, kind: input.kind,
+              token: input.token ?? null, revokes: input.revokes ?? null,
+              expectedDecisionDigest: input.expectedDecisionDigest }),
+            stableDigest: sha256(canonical(view)), resultPayload: view as unknown as Record<string, unknown>,
+            files: decisionTrailFiles(journal),
+          };
+        } catch (error) {
+          if (error instanceof SensitiveDecisionError) throw new CaseRefusal(error.code);
+          throw error;
+        }
+      },
+    });
+    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    return sensitiveDecisionViewSchema.parse(outcome.payload);
+  }
+
+  async function handleBatchPlan(input: Extract<CaseRequest, { action: 'batch.plan' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
+    const batches = await loadBatches(input.workspaceId, 'SENSITIVE_BATCH_JOURNAL_TAMPERED');
+    const listing = await withCaseLock(caseRoot, async (broker) => await reviewListInLock(broker, caseRoot));
+    // A plan writes nothing, so it is a read with a bigger answer: the same listing
+    // the write would be admitted against, and both trails.  `planBatch` refuses a
+    // selection that names nothing, which is why a plan can be used as a probe
+    // without the case having to be decided first.
+    const decisions = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
+    const ledger = batches ?? newBatchJournal(listing.resolutionVersion, salt);
+    try {
+      return sensitiveBatchPlanSchema.parse(planBatch(listing, decisions, ledger, {
+        kind: input.kind, method: input.method, axis: input.axis, values: input.values,
+        token: input.token ?? null,
+      }, salt));
+    } catch (error) {
+      if (error instanceof SensitiveBatchError) throw new CaseRefusal(error.code);
+      throw error;
+    }
+  }
+
+  async function handleBatchApply(input: Extract<CaseRequest, { action: 'batch.apply' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    const trail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    const salt = await reviewSaltFor(input.workspaceId, caseRoot, trail);
+    const batches = await loadBatches(input.workspaceId, 'SENSITIVE_BATCH_JOURNAL_TAMPERED');
+    const at = new Date().toISOString();
+    let nextDecisions: unknown = null;
+    let nextBatches: unknown = null;
+    const outcome = await commitAppendFiles({
+      caseRoot, action: 'batch.apply', trail: BATCH_TRAIL, workspaceId: input.workspaceId,
+      token: input.clientToken, requestId: input.requestId,
+      requestDigest: requestDigest('batch.apply', { kind: input.kind, method: input.method,
+        axis: input.axis, values: input.values, token: input.token ?? null,
+        scopeDigest: input.scopeDigest, expectedDecisionDigest: input.expectedDecisionDigest,
+        actor: input.actor },
+        { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
+      trailProblemCode: 'SENSITIVE_BATCH_JOURNAL_TAMPERED',
+      writeTrail: async () => {
+        if (nextDecisions === null || nextBatches === null)
+          throw new Error('batch.apply: the trails were never assembled');
+        // The decisions first, then the batch record that claims them: the batch's
+        // window names the decision records it drove, and a batch written first
+        // would name records the directory does not have yet.
+        await journals.commit(input.workspaceId, nextDecisions);
+        await batchJournals.commit(input.workspaceId, nextBatches);
+      },
+      body: async (broker) => {
+        const listing = await reviewListInLock(broker, caseRoot);
+        const decisions = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
+        const ledger = batches ?? newBatchJournal(listing.resolutionVersion, salt);
+        try {
+          const current = replayDecisions(decisions, listing, salt);
+          if (decisionTrailDigest(current) !== input.expectedDecisionDigest)
+            throw new CaseRefusal('SENSITIVE_DECISION_STALE');
+          const applied = confirmBatch(listing, decisions, ledger, {
+            kind: input.kind, method: input.method, axis: input.axis, values: input.values,
+            token: input.token ?? null,
+          }, input.scopeDigest, { actor: input.actor, at }, salt);
+          nextDecisions = applied.decisions;
+          nextBatches = applied.batches;
+          const view = replayDecisions(applied.decisions, listing, salt);
+          return {
+            inputDigest: intentDigest('batch.apply', { kind: input.kind, method: input.method,
+              axis: input.axis, values: input.values, token: input.token ?? null,
+              scopeDigest: input.scopeDigest }),
+            stableDigest: sha256(canonical(view)), resultPayload: view as unknown as Record<string, unknown>,
+            files: [...decisionTrailFiles(applied.decisions), ...batchTrailFiles(applied.batches)],
+          };
+        } catch (error) {
+          if (error instanceof SensitiveDecisionError) throw new CaseRefusal(error.code);
+          if (error instanceof SensitiveBatchError) throw new CaseRefusal(error.code);
+          throw error;
+        }
+      },
+    });
+    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    return sensitiveDecisionViewSchema.parse(outcome.payload);
   }
 
   function engineDeps(timeoutMs: number): CaseEngineDeps {
@@ -671,6 +855,9 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'review.list': result = await handleReviewList(input); break;
           case 'review.preview': result = await handleReviewPreview(input); break;
           case 'decisions.state': result = await handleDecisionsState(input.workspaceId); break;
+          case 'review.decide': result = await handleReviewDecide(input); break;
+          case 'batch.plan': result = await handleBatchPlan(input); break;
+          case 'batch.apply': result = await handleBatchApply(input); break;
           default:
             // The channel table declares more actions than this step answers, and
             // the contract says which: `CASE_WIRED_ACTIONS`.  A name outside it is

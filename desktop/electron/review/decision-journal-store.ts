@@ -44,6 +44,32 @@ const HEADER_NAME = 'decision-header.json';
 const RECORD_PATTERN = /^decision-(\d{6})-([a-f0-9]{16})\.json$/;
 const MAX_FILES = 20_008;
 
+/** What this trail is, in the terms the commit machinery needs: where it lives,
+ *  which name is the seal, and which prefix marks its records.  Exported because
+ *  `append-store.ts` has to be able to say "the files belonging to *this* action"
+ *  over a directory two ledgers share - and a second spelling of that rule is how
+ *  the reader and the writer would come to disagree about which files are whose. */
+export const DECISION_TRAIL = Object.freeze({
+  directory: '04_审计与恢复', prefixes: Object.freeze([HEADER_NAME, 'decision-']),
+});
+
+/** The complete trail as the files it should be, header first.  This is the one
+ *  place the naming rule and the byte spelling are written down, and both the
+ *  writer here and the append commit build their files from it: a name that said
+ *  `<seq>` in one place and zero-padded it in the other would make the directory
+ *  hold a record nobody could look up by name. */
+export function decisionTrailFiles(journal: unknown): { name: string; text: string }[] {
+  const parsed = parseDecisionJournal(journal);
+  return [
+    { name: HEADER_NAME, text: `${canonicalDecision({ decisionsVersion: parsed.decisionsVersion,
+      resolutionVersion: parsed.resolutionVersion, saltFingerprint: parsed.saltFingerprint })}\n` },
+    ...(parsed.records as unknown as { seq: number; digest: string }[]).map((record) => ({
+      name: `decision-${String(record.seq).padStart(6, '0')}-${record.digest.slice(0, 16)}.json`,
+      text: `${canonicalDecision(record)}\n`,
+    })),
+  ];
+}
+
 const headerSchema = z.strictObject({
   decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
   resolutionVersion: z.string().min(1).max(64),
@@ -132,8 +158,12 @@ export class DecisionJournalStore {
         const stored = await readTrail(broker, parent, parentInfo.identity);
         const seal = { decisionsVersion: parsed.decisionsVersion, resolutionVersion: parsed.resolutionVersion,
           saltFingerprint: parsed.saltFingerprint };
+        // Built once, by the function that owns the naming rule; the seal is its
+        // first entry, so neither the header write nor the record loop below spells
+        // a name or a byte pattern a second time.
+        const files = decisionTrailFiles(parsed);
         if (stored.header === null) {
-          await broker.writeNew(join(parent, HEADER_NAME), Buffer.from(`${canonicalDecision(seal)}\n`, 'utf8'), check);
+          await broker.writeNew(join(parent, HEADER_NAME), Buffer.from(files[0].text, 'utf8'), check);
         } else if (canonicalDecision(stored.header) !== canonicalDecision(seal)) {
           throw new SidecarError('INVALID_RESPONSE');
         }
@@ -141,11 +171,9 @@ export class DecisionJournalStore {
         for (let index = 0; index < stored.records.length; index += 1)
           if (canonicalDecision(stored.records[index]) !== canonicalDecision(parsed.records[index]))
             throw new SidecarError('INVALID_RESPONSE');
-        const appended = parsed.records.slice(stored.records.length);
-        for (const record of appended) {
-          const name = `decision-${String(record.seq).padStart(6, '0')}-${record.digest.slice(0, 16)}.json`;
-          await broker.writeNew(join(parent, name), Buffer.from(`${canonicalDecision(record)}\n`, 'utf8'), check);
-        }
+        const appended = files.slice(1 + stored.records.length);
+        for (const file of appended)
+          await broker.writeNew(join(parent, file.name), Buffer.from(file.text, 'utf8'), check);
         return { recordCount: parsed.records.length, appendedCount: appended.length,
           headDigest: parsed.records.length ? parsed.records[parsed.records.length - 1].digest : null };
       } finally {

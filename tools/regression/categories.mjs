@@ -208,6 +208,7 @@ export const MEMBERSHIP = {
     'tests/product/case-controller-chain.test.mjs',
     'tests/product/case-engine-integration.test.mjs',
     'tests/product/case-review-channel.test.mjs',
+    'tests/product/case-review-writes.test.mjs',
     'tests/product/crash-recovery.test.mjs',
     'tests/product/markitdown-adapter.test.mjs',
     'tests/product/mineru-adapter.test.mjs',

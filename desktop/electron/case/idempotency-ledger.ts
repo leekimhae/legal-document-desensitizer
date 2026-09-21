@@ -24,7 +24,15 @@ export const IDEMPOTENCY_ROW_KEYS = ['schemaVersion', 'seq', 'token', 'workspace
  *  its 4096-entry `seen` set on purpose - losing one entry there is harmless,
  *  losing one here means the outcome becomes undecidable. */
 export const IDEMPOTENCY_MAX_ROWS = 4096;
-export const COMMIT_KINDS = ['replace', 'append'] as const;
+// `append-files` is WB-03's third kind, and it is not a synonym for `append`:
+// `append` is one file growing (the signing ledger, the audit log - it has a
+// half-line window and `preStateBytes` is how the segment is cut out of it),
+// while `append-files` is a *directory* of immutable files whose integrity rule
+// is that what is on disk is a prefix of what is being committed.  That rule has
+// no half-line window at all - a file is either wholly there or not there - which
+// is why the decision trail and the batch ledger use it (§4.7.5's left column,
+// WB-03's second decision).
+export const COMMIT_KINDS = ['replace', 'append', 'append-files'] as const;
 export const LEDGER_STATES = ['pending', 'committed', 'abandoned'] as const;
 
 const digest = z.string().regex(/^[0-9a-f]{64}$/);
@@ -177,12 +185,27 @@ export function admit(fold: LedgerFold, input: AdmissionInput): Admission {
 export type ArtifactObservation =
   | { kind: 'absent' }
   | { kind: 'unreadable'; reason: string }
-  | { kind: 'bytes'; bytes: Buffer };
+  | { kind: 'bytes'; bytes: Buffer }
+  /** The product of an `append-files` action is a directory, and what can be
+   *  measured about it is a digest and a size rather than bytes: the files are
+   *  individually canonical and their own names carry their sequence number and
+   *  digest, so the reading that matters is over the set, not over any one file.
+   *  `digest` is `sha256(canonical([{name, bytes, sha256}...]))` over the files
+   *  this action owns, sorted by name - computed by the same module that reads the
+   *  trail, so "what the tree is" has one definition.  */
+  | { kind: 'tree'; digest: string; bytes: number };
 
 export type ApplyJudgement = 'committed' | 'not-applied' | 'indeterminate';
 export type RetrievalJudgement = 'from-artifact' | 'from-ledger' | 'unavailable';
 export type Usability =
   | { state: 'usable'; container: CommitContainer }
+  /** An `append-files` product that is this operation's own.  It carries no
+   *  container, so it cannot answer "here is the first result" - the caller
+   *  recomputes the result from the product, and the contract says so per action
+   *  (§4.7.2's `resultPayload` note).  Kept as its own state rather than folded
+   *  into `usable` precisely so that no caller can reach for a `container` that is
+   *  not there. */
+  | { state: 'usable-tree'; digest: string }
   | { state: 'foreign' }
   | { state: 'absent' }
   | { state: 'unusable'; reason: 'tampered' | 'digest-mismatch' | 'incomplete' | 'unreadable' }
@@ -218,6 +241,20 @@ function payloadRecomputes(row: LedgerRow, payload: Record<string, unknown>): bo
 function usabilityOf(row: LedgerRow, settled: LedgerRow | undefined, artifact: ArtifactObservation): Usability {
   if (artifact.kind === 'absent') return { state: 'absent' };
   if (artifact.kind === 'unreadable') return { state: 'unusable', reason: 'unreadable' };
+  if (artifact.kind === 'tree') {
+    // Only an `append-files` row can have a tree product.  A tree read against a
+    // row of another kind is a mismatched observation, and calling it usable would
+    // let one kind's product answer for another kind's operation.
+    if (row.commitKind !== 'append-files') return { state: 'unusable', reason: 'tampered' };
+    // A tree carries no `operationId`, so "is this position still mine" is
+    // answered by the row's own recorded reading.  A tree that is not the one this
+    // row produced is reported as a digest mismatch, which is the same word the
+    // container path uses for the same statement: the product on disk disagrees
+    // with the ledger.
+    if (settled && settled.artifactDigest !== artifact.digest)
+      return { state: 'unusable', reason: 'digest-mismatch' };
+    return { state: 'usable-tree', digest: artifact.digest };
+  }
   const verified = verifyContainer(artifact.bytes);
   // V1 first and on its own: a container that does not hold together is not a
   // product, so it may not be unwrapped, used as a `preState`, or cited as proof
@@ -256,19 +293,31 @@ function rowAgreesWithItself(row: LedgerRow): boolean {
  *  altered in place after the fact, or the backfill was stamped with bytes that
  *  were never this operation's.  Reported as `digest-mismatch`, the only V-word
  *  there is for "the file disagrees with the ledger". */
-const artifactMatchesLedger = (row: LedgerRow, artifact: ArtifactObservation): boolean =>
-  artifact.kind === 'bytes' && bytesDigest(artifact.bytes) === row.artifactDigest
+const artifactMatchesLedger = (row: LedgerRow, artifact: ArtifactObservation): boolean => {
+  if (artifact.kind === 'tree')
+    return artifact.digest === row.artifactDigest && artifact.bytes === row.artifactBytes;
+  return artifact.kind === 'bytes' && bytesDigest(artifact.bytes) === row.artifactDigest
   && artifact.bytes.length === row.artifactBytes;
+};
 
 const artifactIsPreState = (row: LedgerRow, artifact: ArtifactObservation): boolean => {
+  // A tree's pre-state is always a reading rather than an absence: "the trail
+  // before this operation" is the empty trail when nothing was there, and the
+  // empty trail has a digest like any other.  `preStateDigest` is therefore never
+  // null for an `append-files` row, which is why the two branches do not overlap.
+  if (artifact.kind === 'tree') return artifact.digest === row.preStateDigest;
   if (row.preStateDigest === null) return artifact.kind === 'absent';
   return artifact.kind === 'bytes' && bytesDigest(artifact.bytes) === row.preStateDigest;
 };
 
-const artifactIsIntended = (row: LedgerRow, artifact: ArtifactObservation, usability: Usability): boolean =>
-  usability.state === 'usable' && artifact.kind === 'bytes'
+const artifactIsIntended = (row: LedgerRow, artifact: ArtifactObservation, usability: Usability): boolean => {
+  if (artifact.kind === 'tree')
+    return usability.state === 'usable-tree' && artifact.bytes === row.intendedWriteBytes
+      && artifact.digest === row.intendedWriteDigest;
+  return usability.state === 'usable' && artifact.kind === 'bytes'
   && artifact.bytes.length === row.intendedWriteBytes && usability.container.operationId === row.operationId
   && bytesDigest(artifact.bytes) === row.intendedWriteDigest;
+};
 
 /** The three judgements, kept orthogonal on purpose.  "Return the result that was
  *  already produced" and "the file on disk can still be used" are different
@@ -338,9 +387,24 @@ export function settleRow(row: LedgerRow, state: 'committed' | 'abandoned', seq:
   artifact: ArtifactObservation): LedgerRow {
   const observed = state === 'committed' && artifact.kind === 'bytes' ? verifyContainer(artifact.bytes) : null;
   const container = observed?.ok ? observed.container : null;
+  const mine = container !== null && container.operationId === row.operationId;
+  // An `append-files` product has no container to hold the first result, so for
+  // that kind the result can only come from the one place §4.7.2 provides for it:
+  // `acceptedResult`, written with the `pending` line precisely so that a crash
+  // before the terminal line does not lose it.  Promoting it here is not inventing
+  // a result - it is the same object the acceptance recorded, and the digest is
+  // recomputed from it rather than carried, because `stableDigest` is defined as
+  // the canonical digest of the payload and computing it is what makes the two
+  // agree by construction.
+  const accepted = state === 'committed' && artifact.kind === 'tree'
+    && row.acceptedResult && Object.keys(row.acceptedResult).length > 0
+    ? row.acceptedResult as Record<string, unknown> : null;
+  const settled = state === 'committed';
+  const asBytes = settled && artifact.kind === 'bytes';
+  const asTree = settled && artifact.kind === 'tree';
   return buildRow({ ...rowToInput(row), seq, state,
-    artifactBytes: state === 'committed' && artifact.kind === 'bytes' ? artifact.bytes.length : row.artifactBytes,
-    artifactDigest: state === 'committed' && artifact.kind === 'bytes' ? bytesDigest(artifact.bytes) : row.artifactDigest,
+    artifactBytes: asBytes ? artifact.bytes.length : asTree ? artifact.bytes : row.artifactBytes,
+    artifactDigest: asBytes ? bytesDigest(artifact.bytes) : asTree ? artifact.digest : row.artifactDigest,
     // A `committed` settlement is only ever produced for a product that is this
     // operation's own container, so the container's payload is the result.  When
     // that does not hold - a caller settling `committed` over something else - the
@@ -348,10 +412,9 @@ export function settleRow(row: LedgerRow, state: 'committed' | 'abandoned', seq:
     // result is worse than a missing one, because `adjudicate` reports the missing
     // one as `IDEMPOTENCY_RESULT_UNAVAILABLE` and reports an invented one as the
     // answer.
-    resultPayload: container !== null && container.operationId === row.operationId
-      ? container.resultPayload : row.resultPayload,
-    stableDigest: container !== null && container.operationId === row.operationId
-      ? container.stableDigest : row.stableDigest,
+    resultPayload: mine ? container.resultPayload : (accepted ?? row.resultPayload),
+    stableDigest: mine ? container.stableDigest
+      : (accepted ? sha256Hex(canonicalJson(accepted)) : row.stableDigest),
     settledAt: new Date().toISOString() });
 }
 

@@ -25,114 +25,17 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash, randomUUID } from 'node:crypto';
-import { chmod, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { randomUUID } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { createCaseController } from '../../desktop/electron/case/case-controller.ts';
-import { commitReplace, withCaseLock } from '../../desktop/electron/case/commit-store.ts';
-import { REVIEW_SALT_RELATIVE, newReviewSaltRecord, reviewSaltText } from '../../desktop/electron/case/review-salt.ts';
+import { newReviewSaltRecord, reviewSaltText } from '../../desktop/electron/case/review-salt.ts';
 import { decisionSaltFingerprint } from '../../desktop/electron/review/decision-journal.ts';
-import { CaseSessionRegistry } from '../../desktop/electron/case/session-registry.ts';
-import { canonicalJson } from '../../desktop/electron/case/commit-container.ts';
-import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { buildSensitiveReviewList } from '../../desktop/shared/review-contract.ts';
 import { SENSITIVE_PREVIEW_LAYOUT_NAMES } from '../../desktop/shared/preview-contract.ts';
-
-const root = process.cwd();
-const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
-const digestOf = (value) => sha256(Buffer.from(canonicalJson(value), 'utf8'));
-const readFixture = async (name) => JSON.parse(await readFile(join(root, 'tests', 'product', 'fixtures', name), 'utf8'));
-
-/** Rewrite the fixture's own document ids to this case's material ids, everywhere
- *  they appear - as a whole value and as the prefix of a `document#mention` id.
- *  One mapping applied once over the whole receipt, so the bindings, the findings
- *  and the entity groups cannot end up naming different documents. */
-function renameDocuments(value, mapping) {
-  if (Array.isArray(value)) return value.map((entry) => renameDocuments(entry, mapping));
-  if (value !== null && typeof value === 'object')
-    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, renameDocuments(entry, mapping)]));
-  if (typeof value !== 'string') return value;
-  if (mapping[value] !== undefined) return mapping[value];
-  const at = value.indexOf(':');
-  if (at > 0 && mapping[value.slice(0, at)] !== undefined)
-    return `${mapping[value.slice(0, at)]}${value.slice(at)}`;
-  return value;
-}
-
-/** Assemble a case on disk and commit the engine's resolution receipt for it.
- *  `resolution: false` leaves the case resolved by nobody, which is the state a
- *  fresh case is in. */
-async function makeCase(label, { resolution = true } = {}) {
-  const base = await mkdtemp(join(tmpdir(), 'wb03-review-channel-'));
-  const internalRoot = join(base, 'internal');
-  const publishParent = join(base, 'publish');
-  await mkdir(internalRoot, { recursive: true });
-  await mkdir(publishParent, { recursive: true });
-  const store = new WorkspaceStore(internalRoot, '1.0.0');
-  const summary = await store.create(publishParent, label);
-  const { caseRoot } = await store.importContext(summary.workspaceId);
-
-  const documents = await readFixture('decision-documents.json');
-  const source = await readFixture('preview-cleared-receipt.json');
-  const mapping = Object.fromEntries(documents.map((document) => [document.documentId, randomUUID()]));
-  const receipt = renameDocuments(source, mapping);
-
-  const batchId = randomUUID();
-  const stamp = new Date().toISOString();
-  const materialDir = join(caseRoot, '01_原始材料', batchId);
-  await mkdir(materialDir, { recursive: true });
-  const files = [];
-  for (const document of documents) {
-    const materialId = mapping[document.documentId];
-    const bytes = Buffer.from(document.text, 'utf8');
-    const path = join(materialDir, `${materialId}.txt`);
-    await writeFile(path, bytes);
-    // The imported copy is read-only once promoted, and `verifyStoredFile`
-    // refuses a stored file that is still writable - a fixture that left it
-    // writable would be asserting against a case the app cannot produce.
-    await chmod(path, 0o444);
-    files.push({ materialId, name: `${document.documentId}.txt`, bytes: bytes.length, sha256: sha256(bytes),
-      extension: '.txt', importedAt: stamp,
-      sourcePath: `C:\\source\\${document.documentId}.txt`, selectionRoot: 'C:\\source',
-      relativeSource: `${document.documentId}.txt`, sourceSha256: sha256(bytes), mime: 'text/plain',
-      sourceIdentity: { device: '1', inode: '1', mtimeNs: '1', ctimeNs: '1' } });
-  }
-  const importDir = join(caseRoot, '00_任务配置', 'imports');
-  await mkdir(importDir, { recursive: true });
-  await writeFile(join(importDir, `${batchId}.json`), JSON.stringify({
-    schemaVersion: 1, workspaceId: summary.workspaceId, batchId, sequence: 1,
-    importedAt: stamp, appVersion: '1.0.0', files, rejected: [],
-  }));
-
-  if (resolution) {
-    await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
-      caseRoot, action: 'resolve.run', workspaceId: summary.workspaceId,
-      token: randomUUID(), requestId: randomUUID(),
-      requestDigest: 'a'.repeat(64), inputDigest: 'b'.repeat(64),
-      stableDigest: digestOf(receipt), resultPayload: receipt, payload: receipt,
-    }));
-  }
-  return { base, store, workspaceId: summary.workspaceId, caseRoot, mapping, documents, receipt };
-}
-
-async function makeController(info) {
-  const session = new CaseSessionRegistry();
-  const outcome = await session.switchTo(info.workspaceId, {
-    prepare: async (next) => { await info.store.importContext(next); },
-  });
-  assert.equal(outcome.ok, true, `the session refused to open the case: ${JSON.stringify(outcome)}`);
-  return createCaseController({ store: info.store, session, installRoot: root,
-    recoveryRoot: join(info.base, 'recovery'), scanTimeoutMs: 180_000 });
-}
-
-const send = (controller, request) => controller.handle(request, () => true);
-const call = (info, controller, action, extra = {}) => send(controller,
-  { protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId, action, ...extra });
-const refusal = (response) => response.ok ? null : response.error.code;
-const saltFile = (info) => join(info.caseRoot, ...REVIEW_SALT_RELATIVE.split('/'));
-const exists = async (path) => readFile(path).then(() => true, () => false);
+import {
+  call, exists, makeReviewCase as makeCase, makeReviewController as makeController, refusal, saltFile,
+} from './fixtures/review-channel-case.mjs';
 
 test('a case nobody has resolved refuses by name, and the reads write nothing', async () => {
   const info = await makeCase('未解析案件', { resolution: false });

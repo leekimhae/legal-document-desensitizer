@@ -8,7 +8,7 @@ import type { CaseErrorCode } from '../../shared/case-contract.ts';
 import { bytesDigest, buildContainer, containerBytes, verifyContainer, type CommitContainer } from './commit-container.ts';
 import {
   IDEMPOTENCY_NAME, IDEMPOTENCY_SCHEMA_VERSION, IDEMPOTENCY_SECTION, admit, adjudicate, buildRow,
-  foldLedger, nextSeq, parseLedger, serializeRow, settleRow, type ArtifactObservation, type LedgerRow,
+  foldLedger, nextSeq, parseLedger, serializeRow, settleRow, type LedgerRow,
 } from './idempotency-ledger.ts';
 import { SENSITIVE_MAPPING_SECTION } from '../../shared/sensitive-contract.ts';
 
@@ -121,7 +121,11 @@ export type CommitOutcome =
 
 const refuse = (code: CaseErrorCode): CommitOutcome => ({ kind: 'refused', code });
 
-const ADMISSION_CODES: Record<string, CaseErrorCode> = {
+/** The ledger's admission verdicts, as the codes the channel reports them with.
+ *  Exported because `append-store.ts` runs the same gate for the `append-files`
+ *  kind, and two tables mapping one verdict to one code is how the two kinds would
+ *  come to answer the same condition differently. */
+export const ADMISSION_CODES: Record<string, CaseErrorCode> = {
   limit: 'IDEMPOTENCY_LIMIT',
   'ledger-invalid': 'IDEMPOTENCY_LEDGER_INVALID',
   blocked: 'IDEMPOTENCY_INDETERMINATE',
@@ -134,7 +138,13 @@ const ADMISSION_CODES: Record<string, CaseErrorCode> = {
 // hold a read-only reference - `settleRow` inside a ledger fold, for one - where
 // widening the parameter here would force those callers to claim a mutability
 // they do not have.
-async function readArtifact(broker: Readonly<NativePathBroker>, path: string, caseRoot: string): Promise<ArtifactObservation> {
+/** The three readings a *single file* can give.  Narrower than
+ *  `ArtifactObservation` on purpose: this reader can never produce a tree, and
+ *  saying so is what keeps `verifyContainer` below from being handed a byte count
+ *  where it expects bytes. */
+type FileObservation = { kind: 'absent' } | { kind: 'unreadable'; reason: string } | { kind: 'bytes'; bytes: Buffer };
+
+async function readArtifact(broker: Readonly<NativePathBroker>, path: string, caseRoot: string): Promise<FileObservation> {
   // Existence is probed with the filesystem for the same reason
   // `workspace-store.ts` does it: the broker's failure vocabulary has no "missing"
   // code, so catching its `PATH_IO` here would read "unreadable" as "absent" and
@@ -168,7 +178,11 @@ export async function readLedger(broker: NativePathBroker, caseRoot: string): Pr
   return parsed.ok ? { ok: true, rows: parsed.rows } : { ok: false, code: 'IDEMPOTENCY_LEDGER_INVALID', detail: parsed.reason };
 }
 
-async function appendLine(broker: NativePathBroker, caseRoot: string, line: string): Promise<void> {
+/** Append one ledger line, creating the file when it is the first.  Exported for
+ *  the same reason `ADMISSION_CODES` is: the `append-files` commit writes ledger
+ *  lines too, and it must write them the same way - one CAS-guarded append with
+ *  the readings the broker itself just reported. */
+export async function appendLine(broker: NativePathBroker, caseRoot: string, line: string): Promise<void> {
   const path = ledgerPath(caseRoot);
   const bytes = Buffer.from(line, 'utf8');
   const root = await broker.inspect(caseRoot);

@@ -3076,6 +3076,392 @@
                 "stats"
               ],
               "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "batchVersion": {
+                  "type": "string",
+                  "const": "sensitive-batch-v1"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "merge",
+                    "replace"
+                  ]
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "confirm",
+                    "token"
+                  ]
+                },
+                "axis": {
+                  "type": "string",
+                  "enum": [
+                    "entity",
+                    "category",
+                    "document",
+                    "row",
+                    "risk"
+                  ]
+                },
+                "values": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "token": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 40,
+                      "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "merges": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "affected": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rowId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "documentId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "categoryId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "entityId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "risk": {
+                        "type": "string",
+                        "enum": [
+                          "pending-decision",
+                          "unverified",
+                          "verified"
+                        ]
+                      },
+                      "start": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "end": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "stateBefore": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "tokenBefore": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 3,
+                            "maxLength": 40,
+                            "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "nextKind": {
+                        "type": "string",
+                        "enum": [
+                          "confirm",
+                          "edit"
+                        ]
+                      },
+                      "nextToken": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 40,
+                        "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                      },
+                      "valueDigest": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "required": [
+                      "rowId",
+                      "documentId",
+                      "categoryId",
+                      "entityId",
+                      "risk",
+                      "start",
+                      "end",
+                      "stateBefore",
+                      "tokenBefore",
+                      "nextKind",
+                      "nextToken",
+                      "valueDigest"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "unchanged": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "rowId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "documentId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "categoryId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "entityId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "risk": {
+                        "type": "string",
+                        "enum": [
+                          "pending-decision",
+                          "unverified",
+                          "verified"
+                        ]
+                      },
+                      "start": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "end": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "stateBefore": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "tokenBefore": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 3,
+                            "maxLength": 40,
+                            "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "nextKind": {
+                        "type": "string",
+                        "enum": [
+                          "confirm",
+                          "edit"
+                        ]
+                      },
+                      "nextToken": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 40,
+                        "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                      },
+                      "valueDigest": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "reason": {
+                        "type": "string",
+                        "const": "already-in-force"
+                      }
+                    },
+                    "required": [
+                      "rowId",
+                      "documentId",
+                      "categoryId",
+                      "entityId",
+                      "risk",
+                      "start",
+                      "end",
+                      "stateBefore",
+                      "tokenBefore",
+                      "nextKind",
+                      "nextToken",
+                      "valueDigest",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "scopeDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "affectedCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                },
+                "unchangedCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                },
+                "selectedCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20000
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "entities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "spans": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                },
+                "stateBefore": {
+                  "type": "string",
+                  "enum": [
+                    "ready",
+                    "blocked"
+                  ]
+                },
+                "readyAfter": {
+                  "type": "boolean"
+                },
+                "undecidedBefore": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                },
+                "undecidedAfter": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                }
+              },
+              "required": [
+                "batchVersion",
+                "kind",
+                "method",
+                "axis",
+                "values",
+                "token",
+                "merges",
+                "affected",
+                "unchanged",
+                "scopeDigest",
+                "affectedCount",
+                "unchangedCount",
+                "selectedCount",
+                "documents",
+                "categories",
+                "entities",
+                "spans",
+                "stateBefore",
+                "readyAfter",
+                "undecidedBefore",
+                "undecidedAfter"
+              ],
+              "additionalProperties": false
             }
           ]
         }

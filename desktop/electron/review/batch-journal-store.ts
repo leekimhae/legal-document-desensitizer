@@ -51,6 +51,34 @@ const HEADER_NAME = 'batch-header.json';
 const RECORD_PATTERN = /^batch-(\d{6})-([a-f0-9]{16})\.json$/;
 const MAX_FILES = 20_008;
 
+/** What this ledger is, in the terms the commit machinery needs.  See
+ *  `DECISION_TRAIL` in `decision-journal-store.ts` for why it is exported rather
+ *  than kept private: two ledgers share one directory, and "which files are this
+ *  action's" has to be one rule. */
+/** A batch's product is *both* trails: confirming an act appends the batch record
+ *  and the decision records that act drove, so the set of files this action owns
+ *  includes the decision trail.  Saying so here is what makes the batch commit's
+ *  pre-state, intended state and measurement describe the same product. */
+export const BATCH_TRAIL = Object.freeze({
+  directory: '04_审计与恢复',
+  prefixes: Object.freeze(['decision-header.json', 'decision-', HEADER_NAME, 'batch-']),
+});
+
+/** The complete ledger as the files it should be, seal first.  The one place this
+ *  ledger's naming rule and byte spelling are written down. */
+export function batchTrailFiles(ledger: unknown): { name: string; text: string }[] {
+  const parsed = parseBatchJournal(ledger);
+  return [
+    { name: HEADER_NAME, text: `${canonicalBatch({ batchVersion: parsed.batchVersion,
+      decisionsVersion: parsed.decisionsVersion, resolutionVersion: parsed.resolutionVersion,
+      saltFingerprint: parsed.saltFingerprint })}\n` },
+    ...(parsed.records as unknown as { seq: number; digest: string }[]).map((record) => ({
+      name: `batch-${String(record.seq).padStart(6, '0')}-${String(record.digest).slice(0, 16)}.json`,
+      text: `${canonicalBatch(record)}\n`,
+    })),
+  ];
+}
+
 const headerSchema = z.strictObject({
   batchVersion: z.literal(SENSITIVE_BATCH_VERSION),
   decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
@@ -135,8 +163,9 @@ export class BatchJournalStore {
         const stored = await readLedger(broker, parent, parentInfo.identity);
         const seal = { batchVersion: parsed.batchVersion, decisionsVersion: parsed.decisionsVersion,
           resolutionVersion: parsed.resolutionVersion, saltFingerprint: parsed.saltFingerprint };
+        const files = batchTrailFiles(parsed);
         if (stored.header === null) {
-          await broker.writeNew(join(parent, HEADER_NAME), Buffer.from(`${canonicalBatch(seal)}\n`, 'utf8'), check);
+          await broker.writeNew(join(parent, HEADER_NAME), Buffer.from(files[0].text, 'utf8'), check);
         } else if (canonicalBatch(stored.header) !== canonicalBatch(seal)) {
           throw new SidecarError('INVALID_RESPONSE');
         }
@@ -144,11 +173,9 @@ export class BatchJournalStore {
         for (let index = 0; index < stored.records.length; index += 1)
           if (canonicalBatch(stored.records[index]) !== canonicalBatch(parsed.records[index]))
             throw new SidecarError('INVALID_RESPONSE');
-        const appended = parsed.records.slice(stored.records.length);
-        for (const record of appended) {
-          const name = `batch-${String(record.seq).padStart(6, '0')}-${String(record.digest).slice(0, 16)}.json`;
-          await broker.writeNew(join(parent, name), Buffer.from(`${canonicalBatch(record)}\n`, 'utf8'), check);
-        }
+        const appended = files.slice(1 + stored.records.length);
+        for (const file of appended)
+          await broker.writeNew(join(parent, file.name), Buffer.from(file.text, 'utf8'), check);
         return { recordCount: parsed.records.length, appendedCount: appended.length,
           headDigest: parsed.records.length ? String(parsed.records[parsed.records.length - 1].digest) : null };
       } finally {

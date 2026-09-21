@@ -12,8 +12,11 @@ import {
 // are *imported* rather than restated: each one already has an owner, a message
 // and a pin in its own contract, and a second copy here is how two readings of
 // one refusal start.
-import { sensitiveBatchCodeSchema, sensitiveBatchMessages } from './batch-contract.ts';
-import { sensitiveDecisionCodeSchema, sensitiveDecisionMessages, sensitiveDecisionViewSchema } from './decision-contract.ts';
+import { sensitiveBatchCodeSchema, sensitiveBatchMessages, sensitiveBatchPlanSchema,
+  sensitiveBatchRequestSchema } from './batch-contract.ts';
+import { sensitiveDecisionActorSchema, sensitiveDecisionCodeSchema,
+  sensitiveDecisionMessages, sensitiveDecisionRowIdSchema, sensitiveDecisionTokenSchema,
+  sensitiveDecisionViewSchema, SENSITIVE_DECISION_KINDS } from './decision-contract.ts';
 import {
   sensitivePreviewCodeSchema, sensitivePreviewLayoutSchema, sensitivePreviewMessages, sensitivePreviewSchema,
   SENSITIVE_PREVIEW_DEFAULT_LAYOUT,
@@ -61,10 +64,17 @@ export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
  *  argue with. */
 export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
   'scan.receipt', 'resolve.run', 'vault.seal', 'task.status',
-  'review.list', 'review.preview', 'decisions.state'] as const;
-/** The four of those eight that write, and therefore owe a `clientToken` and the
- *  digest of what they read (§4.7.1). */
-export const CASE_WRITE_ACTIONS = ['policy.set', 'scan.run', 'resolve.run', 'vault.seal'] as const;
+  'review.list', 'review.preview', 'decisions.state',
+  // WB-03's write pair, plus the read that has to precede one of them: a batch is
+  // applied against the `scopeDigest` a plan produced, so `batch.plan` is not
+  // optional decoration - without it `batch.apply` has nothing to name.
+  'review.decide', 'batch.plan', 'batch.apply'] as const;
+/** The actions that write, and therefore owe a `clientToken` and the digest of
+ *  what they read (§4.7.1).  `review.decide` and `batch.apply` write an
+ *  *append-files* product rather than replacing one artifact; the requirement is
+ *  the same and so is the code that enforces it. */
+export const CASE_WRITE_ACTIONS = ['policy.set', 'scan.run', 'resolve.run', 'vault.seal',
+  'review.decide', 'batch.apply'] as const;
 
 // ---- 信封字段 --------------------------------------------------------------
 export const clientTokenSchema = uuidSchema;
@@ -241,6 +251,35 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   //     response carries `readyToPublish`, which is the reading that makes
   //     "unresolved conflicts block publication" checkable without a second rule.
   z.strictObject({ ...base, action: z.literal('decisions.state'), workspaceId: caseWorkspaceIdSchema }),
+  // 12. review.decide - one act on one occurrence.
+  //
+  //     Two of §4.2.1's request fields are not here, and both omissions are
+  //     corrections with a reason rather than trimming:
+  //       * `valueDigest` is a reading the case's salt produces, and the salt may
+  //         not enter the renderer (D8) - so the only legitimate caller could not
+  //         fill it.  The binding it was meant to give is already enforced where
+  //         it can be: every record carries the value digest Main computed, and
+  //         `replayDecisions` re-derives it from the row on every read.
+  //       * `revokes` *is* here, and §4.2.1's row omits it: `appendDecision`
+  //         requires the sequence number a revoke withdraws, and a revoke that
+  //         could not name it would be unexpressible rather than merely unchecked.
+  //     `actor` is here too: it is the one thing about a decision this layer cannot
+  //     derive, and the trail records who made it.  `at` is not, because Main owns
+  //     the clock that stamps the record.
+  z.strictObject({ ...base, action: z.literal('review.decide'), workspaceId: caseWorkspaceIdSchema,
+    kind: z.enum(SENSITIVE_DECISION_KINDS), rowId: sensitiveDecisionRowIdSchema,
+    token: sensitiveDecisionTokenSchema.nullable().optional(),
+    revokes: z.number().int().min(1).max(20_000).nullable().optional(),
+    actor: sensitiveDecisionActorSchema, expectedDecisionDigest: digestSchema, clientToken: clientTokenSchema }),
+  // 13. batch.plan - what the act would change, enumerated, writing nothing.  Its
+  //     request is the batch contract's own, spread rather than restated.
+  z.strictObject({ ...base, action: z.literal('batch.plan'), workspaceId: caseWorkspaceIdSchema,
+    ...sensitiveBatchRequestSchema.shape }),
+  // 14. batch.apply - the same act, confirmed against the digest of the plan that
+  //     was read.
+  z.strictObject({ ...base, action: z.literal('batch.apply'), workspaceId: caseWorkspaceIdSchema,
+    ...sensitiveBatchRequestSchema.shape, scopeDigest: digestSchema, actor: sensitiveDecisionActorSchema,
+    expectedDecisionDigest: digestSchema, clientToken: clientTokenSchema }),
 ]);
 export type CaseRequest = z.infer<typeof caseRequestSchema>;
 
@@ -277,7 +316,11 @@ export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePol
   // WB-03 adds no shape: each of these three is the review family's own contract,
   // imported and handed on unchanged (§4.2.4 - "do not rewrite any response
   // shape" is this design's premise, not a preference).
-  sensitiveReviewViewSchema, sensitivePreviewSchema, sensitiveDecisionViewSchema]);
+  sensitiveReviewViewSchema, sensitivePreviewSchema, sensitiveDecisionViewSchema,
+  // The write pair answers with the folded state and, for a plan, the plan's own
+  // shape.  `batch.plan` writes nothing, so its answer is the plan the caller will
+  // hand back to `batch.apply` - including the `scopeDigest` that names it.
+  sensitiveBatchPlanSchema]);
 export const caseResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
   z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
@@ -314,6 +357,9 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'review.list': return sensitiveReviewViewSchema.safeParse(result).success;
     case 'review.preview': return sensitivePreviewSchema.safeParse(result).success;
     case 'decisions.state': return sensitiveDecisionViewSchema.safeParse(result).success;
+    case 'review.decide': return sensitiveDecisionViewSchema.safeParse(result).success;
+    case 'batch.plan': return sensitiveBatchPlanSchema.safeParse(result).success;
+    case 'batch.apply': return sensitiveDecisionViewSchema.safeParse(result).success;
   }
 }
 

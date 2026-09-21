@@ -231,6 +231,39 @@ export const sensitiveDecisionViewSchema = z.strictObject({
 });
 export type SensitiveDecisionView = z.infer<typeof sensitiveDecisionViewSchema>;
 
+/** The digest of a trail that has no records.
+ *
+ *  It is a **constant**, and that is the point rather than a shortcut: the salt is
+ *  created by the first *write*, so a digest that folded the salt in would report
+ *  one value on the read that precedes the first decision and a different one
+ *  inside that decision - and the caller's perfectly honest "this is the trail I
+ *  read" would be refused as stale, once per case, and then forever if the salt
+ *  ever moved.  There is nothing to be stale about on an empty trail, so one value
+ *  says it.
+ *
+ *  It is written as the all-zero digest rather than as a hash of some label, and
+ *  that keeps this file's own boundary intact: this module holds the vocabulary and
+ *  the shape and computes no digest (see the note at the top), so the one place
+ *  that would have needed a hash is the one place that can do without one.  A real
+ *  record's digest is never this value. */
+export const SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST: string = '0'.repeat(64);
+
+/** The digest a caller hands back to say "this is the trail I read".
+ *
+ *  It is the *head* of the trail - the digest of its last record, which the record
+ *  already carries - or the constant above on a case with no records.  Both are
+ *  readings the renderer can produce from the response it was just handed, which is
+ *  the point: the value a write action gives back has to be one the renderer can
+ *  form without holding anything it may not hold, and the salt itself may not cross
+ *  into the renderer (D8).  A renderer that hashed on its own would be a second
+ *  definition of "the trail I read"; this is the first one, and it lives here so
+ *  both sides read the same sentence. */
+export function decisionTrailDigest(view: {
+  readonly records: readonly { readonly digest: string }[];
+}): string {
+  return view.records.length ? view.records[view.records.length - 1].digest : SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST;
+}
+
 export const sensitiveDecisionContractSchema = z.strictObject({
   schemaVersion: z.literal(1), decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),

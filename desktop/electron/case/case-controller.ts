@@ -86,6 +86,10 @@ export interface CaseChannelOptions {
   collectSecret?: () => Promise<Buffer | null>;
   /** Injected so the acceptance can observe what actually went out. */
   sendSecret?: SecretSender;
+  /** Arms the trail stores' write seam - see `TrailWriteFault`.  Absent in
+   *  production; present only so the interruption tests can stop the *real* writer at
+   *  a chosen file instead of arranging the resulting state afterwards. */
+  faultInjection?: { trailWriteFailureAfter?: number };
 }
 
 export function createCaseController(deps: CaseControllerDeps) {
@@ -98,8 +102,9 @@ export function createCaseController(deps: CaseControllerDeps) {
   const running = new Set<AbortController>();
   // The decision trail's own store, built once: it reads and appends the same
   // directory, and two instances would only be two objects over one layout.
-  const journals = new DecisionJournalStore(deps.store);
-  const batchJournals = new BatchJournalStore(deps.store);
+  const trailFault = { failAfterWrites: deps.faultInjection?.trailWriteFailureAfter };
+  const journals = new DecisionJournalStore(deps.store, trailFault);
+  const batchJournals = new BatchJournalStore(deps.store, trailFault);
 
   const taskKey = (workspaceId: string | null, action: string): string => `${workspaceId ?? '\u0000'}\u0000${action}`;
 

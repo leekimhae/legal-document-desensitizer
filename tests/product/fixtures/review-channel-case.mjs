@@ -103,14 +103,16 @@ export async function makeReviewCase(label, { resolution = true, materials = tru
 /** The controller, wired the way `main.ts` wires it.  The session has to be *moved*
  *  onto the case, not merely constructed: `handle` refuses an envelope whose
  *  `workspaceId` is not the live one, and `switchTo` is the only door that sets it. */
-export async function makeReviewController(info) {
+export async function makeReviewController(info, options = {}) {
   const session = new CaseSessionRegistry();
   const outcome = await session.switchTo(info.workspaceId, {
     prepare: async (next) => { await info.store.importContext(next); },
   });
   if (!outcome.ok) throw new Error(`the session refused to open the case: ${JSON.stringify(outcome)}`);
   return createCaseController({ store: info.store, session, installRoot: repoRoot,
-    recoveryRoot: join(info.base, 'recovery'), scanTimeoutMs: 180_000 });
+    recoveryRoot: join(info.base, 'recovery'), scanTimeoutMs: 180_000,
+    // Passed through only when a test arms it: the production wiring never sets it.
+    ...(options.faultInjection ? { faultInjection: options.faultInjection } : {}) });
 }
 
 export const send = (controller, request) => controller.handle(request, () => true);

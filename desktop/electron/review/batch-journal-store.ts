@@ -97,6 +97,17 @@ interface StoredLedger {
   readonly records: readonly Record<string, unknown>[];
 }
 
+/** A fault seam at the production write call site, for the interruption tests only.
+ *
+ *  A crash is not an exception, and the difference matters: what a crash leaves is a
+ *  `pending` line, some of the files written and the rest not.  Reproducing that in
+ *  process means *stopping the writer at a chosen file*, at the line where it would
+ *  otherwise call the broker - which is where this counter is read.  It is off unless
+ *  a caller arms it, it is never armed in production, and it does not model anything:
+ *  the serialisation, the file writes and the recovery judgement are all the real
+ *  ones, and only the number of files that get written is cut short. */
+export interface TrailWriteFault { failAfterWrites?: number }
+
 const decodeJson = (bytes: Buffer): unknown => {
   try {
     return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
@@ -142,8 +153,12 @@ async function readLedger(broker: NativePathBroker, parent: string, parentIdenti
 
 export class BatchJournalStore {
   private readonly store: WorkspaceStore;
+  private readonly fault: TrailWriteFault;
 
-  constructor(store: WorkspaceStore) { this.store = store; }
+  constructor(store: WorkspaceStore, fault: TrailWriteFault = {}) {
+    this.store = store;
+    this.fault = fault;
+  }
 
   // Append whatever the caller's ledger has that the directory does not.
   async commit(workspaceId: string, ledger: unknown): Promise<BatchJournalSummary> {
@@ -164,8 +179,15 @@ export class BatchJournalStore {
         const seal = { batchVersion: parsed.batchVersion, decisionsVersion: parsed.decisionsVersion,
           resolutionVersion: parsed.resolutionVersion, saltFingerprint: parsed.saltFingerprint };
         const files = batchTrailFiles(parsed);
+        let written = 0;
+        const writeFaulted = async (name: string, text: string): Promise<void> => {
+          if (this.fault.failAfterWrites !== undefined && written >= this.fault.failAfterWrites)
+            throw new Error(`the write stopped after ${written} file(s)`);
+          await broker.writeNew(join(parent, name), Buffer.from(text, 'utf8'), check);
+          written += 1;
+        };
         if (stored.header === null) {
-          await broker.writeNew(join(parent, HEADER_NAME), Buffer.from(files[0].text, 'utf8'), check);
+          await writeFaulted(HEADER_NAME, files[0].text);
         } else if (canonicalBatch(stored.header) !== canonicalBatch(seal)) {
           throw new SidecarError('INVALID_RESPONSE');
         }
@@ -174,8 +196,7 @@ export class BatchJournalStore {
           if (canonicalBatch(stored.records[index]) !== canonicalBatch(parsed.records[index]))
             throw new SidecarError('INVALID_RESPONSE');
         const appended = files.slice(1 + stored.records.length);
-        for (const file of appended)
-          await broker.writeNew(join(parent, file.name), Buffer.from(file.text, 'utf8'), check);
+        for (const file of appended) await writeFaulted(file.name, file.text);
         return { recordCount: parsed.records.length, appendedCount: appended.length,
           headDigest: parsed.records.length ? String(parsed.records[parsed.records.length - 1].digest) : null };
       } finally {

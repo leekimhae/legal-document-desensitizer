@@ -169,3 +169,77 @@ test('a batch that stopped part-way is blocked rather than completed by a fresh 
   assert.deepEqual(await appendRows(info), before, 'a refusal wrote no ledger row');
   assert.deepEqual(await trailNames(info), files, 'and no file, and removed none');
 });
+
+test('the real writer stopping after one file leaves a part, and a new instance finishes it', async () => {
+  const { info, view } = await prepared('写入中断一件');
+  const request = { clientToken: randomUUID(), kind: 'keep', rowId: view.rows[0].rowId,
+    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest({ records: [] }) };
+
+  // The store's own write loop is stopped after one file - the seal - at the line
+  // where it would call the broker.  Everything else is the product: the real
+  // serialisation, the real file writes, the real commit around them.
+  const armed = await makeReviewController(info, { faultInjection: { trailWriteFailureAfter: 1 } });
+  const stopped = await call(info, armed, 'review.decide', request);
+  assert.equal(stopped.ok, false, 'a write that was cut short must not report success');
+
+  // Four readings, one per claim.
+  const rows = await appendRows(info);
+  assert.deepEqual(rows.map((row) => row.state), ['pending'], 'the accepted line is on disk');
+  assert.equal(rows[0].artifactDigest, null, 'and nothing has been measured');
+  const names = await trailNames(info);
+  assert.deepEqual(names, ['decision-header.json'], 'one of the two intended files is on disk');
+  assert.equal(names.some((name) => name.startsWith('decision-0')), false, 'the record after it was not written');
+  assert.equal(rows.some((row) => row.state === 'committed' || row.state === 'abandoned'), false,
+    'and no terminal state was committed');
+
+  // A new store and a new controller, unarmed: the same act, resumed.
+  const fresh = await makeReviewController(info);
+  const finished = await call(info, fresh, 'review.decide', request);
+  assert.equal(finished.ok, true, JSON.stringify(finished));
+  assert.equal(finished.result.records.length, 1);
+  const settled = await appendRows(info);
+  assert.deepEqual(settled.map((row) => row.state), ['pending', 'committed']);
+  const after = await trailNames(info);
+  assert.equal(after.length, 2, 'the missing file was written, and only it: ' + after.join(', '));
+  assert.equal(after.filter((name) => name.startsWith('decision-0')).length, 1, 'no second copy of the record');
+  const record = JSON.parse(await readFile(join(info.caseRoot, AUDIT, after.find((n) => n.startsWith('decision-0'))), 'utf8'));
+  assert.equal(record.at, settled[0].startedAt, 'with the act’s own time, out of the accepted line');
+  assert.equal(settled[1].artifactDigest, settled[1].intendedWriteDigest, 'V3 over the completed tree');
+});
+
+test('a multi-file act stopped part-way is kept as evidence and blocks', async () => {
+  const { info, view } = await prepared('写入中断多件');
+  const clean = await makeReviewController(info);
+  const documents = [...new Set(view.rows.map((row) => row.documentId))].sort();
+  const plan = await call(info, clean, 'batch.plan', { kind: 'replace', method: 'confirm',
+    axis: 'document', values: [documents[0]], token: null });
+  assert.equal(plan.ok, true, JSON.stringify(plan));
+  const request = { kind: 'replace', method: 'confirm', axis: 'document', values: [documents[0]],
+    token: null, scopeDigest: plan.result.scopeDigest, actor: '刘律师',
+    expectedDecisionDigest: decisionTrailDigest({ records: [] }), clientToken: randomUUID() };
+
+  // The batch writes a *set*: the seal, one record per affected occurrence and then
+  // the batch ledger.  Stopped after three files, what is on disk is a proper part of
+  // it - and, unlike a single-record act, a part that cannot be reproduced.
+  const armed = await makeReviewController(info, { faultInjection: { trailWriteFailureAfter: 3 } });
+  const stopped = await call(info, armed, 'batch.apply', request);
+  assert.equal(stopped.ok, false, 'a write that was cut short must not report success');
+  const rows = await appendRows(info);
+  assert.deepEqual(rows.map((row) => row.state), ['pending'], 'the accepted line is on disk');
+  const names = await trailNames(info);
+  assert.equal(names.length, 3, 'the seal and two records: ' + names.join(', '));
+  assert.equal(names.filter((name) => name.startsWith('decision-0')).length, 2, 'two of the records are there');
+  assert.equal(names.some((name) => name.startsWith('batch-')), false, 'and the batch ledger is not');
+  assert.equal(rows.some((row) => row.state !== 'pending'), false, 'no terminal state was committed');
+
+  // Recovery on a new store and a new controller: the part is *not* completed and not
+  // undone.  The evidence stays exactly where it is, and the two arrivals are told so.
+  const fresh = await makeReviewController(info);
+  assert.equal((await call(info, fresh, 'batch.apply', request)).error.code, 'DUPLICATE_IN_FLIGHT',
+    'the same token is told the act is still in flight');
+  assert.equal((await call(info, fresh, 'batch.apply', { ...request, clientToken: randomUUID(),
+    expectedDecisionDigest: decisionTrailDigest({ records: [] }) })).error.code, 'IDEMPOTENCY_INDETERMINATE',
+  'and a new intent is refused by the gate, not settled by it');
+  assert.deepEqual(await appendRows(info), rows, 'nothing was added to the ledger');
+  assert.deepEqual(await trailNames(info), names, 'and nothing was written or removed in the trail');
+});

@@ -45,7 +45,7 @@ export const releaseChannel = 'case-redactor:release:v1';
 // later step would have to argue with.
 export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
   'scan.receipt', 'resolve.run', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
-  'review.preview', 'review.decide', 'decisions.state', 'batch.plan', 'batch.apply', 'manual.plan',
+  'review.preview', 'review.decide', 'decisions.state', 'review.snapshot', 'batch.plan', 'batch.apply', 'manual.plan',
   'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.render', 'task.status'] as const;
 export type CaseChannelAction = typeof CASE_CHANNEL_ACTIONS[number];
 export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
@@ -65,7 +65,7 @@ export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
  *  argue with. */
 export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
   'scan.receipt', 'resolve.run', 'resolve.decide', 'vault.seal', 'task.status',
-  'review.list', 'review.preview', 'decisions.state',
+  'review.list', 'review.preview', 'decisions.state', 'review.snapshot',
   // WB-03's write pair, plus the read that has to precede one of them: a batch is
   // applied against the `scopeDigest` a plan produced, so `batch.plan` is not
   // optional decoration - without it `batch.apply` has nothing to name.
@@ -252,6 +252,12 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   //     response carries `readyToPublish`, which is the reading that makes
   //     "unresolved conflicts block publication" checkable without a second rule.
   z.strictObject({ ...base, action: z.literal('decisions.state'), workspaceId: caseWorkspaceIdSchema }),
+  // 15a. review.snapshot - the same two readings as `decisions.state` and `review.list`,
+  //      but taken inside **one** case lock so that they describe one moment.  Two requests
+  //      cannot be made to agree by comparing their answers: a regrouping can leave row ids,
+  //      entity ids and risk untouched while the substitution changes, and a decision can
+  //      change while all three stay the same.
+  z.strictObject({ ...base, action: z.literal('review.snapshot'), workspaceId: caseWorkspaceIdSchema }),
   // 12. review.decide - one act on one occurrence.
   //
   //     Two of §4.2.1's request fields are not here, and both omissions are
@@ -329,6 +335,13 @@ export const casePolicyWriteSchema = z.strictObject({ revision: z.number().int()
 export const caseScanRunResultSchema = z.strictObject({ ...caseScanReceiptFields, policyDigest: digestSchema });
 export const caseScanReceiptViewSchema = z.strictObject({ receipt: caseScanReceiptSchema.nullable(),
   stale: z.boolean() });
+// WB-03's consistent snapshot: **two existing shapes side by side**, captured inside one
+// case lock.  Nothing is rewritten and no field is added to either member - the whole
+// reason the action exists is that reading them in two requests cannot be made to agree
+// (row ids, entity ids and risk move on a regrouping, and a substitution or a decision can
+// change while all three stay put).  The pair is the reading; the caller compares nothing.
+export const caseReviewSnapshotSchema = z.strictObject({
+  decision: sensitiveDecisionViewSchema, listing: sensitiveReviewViewSchema });
 export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePolicyViewSchema,
   casePolicyWriteSchema, caseScanRunResultSchema, caseScanReceiptViewSchema,
   sensitiveResolutionReceiptSchema, sensitiveVaultReceiptSchema, caseTaskRecordSchema,
@@ -336,6 +349,9 @@ export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePol
   // imported and handed on unchanged (§4.2.4 - "do not rewrite any response
   // shape" is this design's premise, not a preference).
   sensitiveReviewViewSchema, sensitivePreviewSchema, sensitiveDecisionViewSchema,
+  // The snapshot answers with both readings at once; each member is the shape its own
+  // action already answers with, imported rather than restated.
+  caseReviewSnapshotSchema,
   // The write pair answers with the folded state and, for a plan, the plan's own
   // shape.  `batch.plan` writes nothing, so its answer is the plan the caller will
   // hand back to `batch.apply` - including the `scopeDigest` that names it.
@@ -377,6 +393,7 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'review.list': return sensitiveReviewViewSchema.safeParse(result).success;
     case 'review.preview': return sensitivePreviewSchema.safeParse(result).success;
     case 'decisions.state': return sensitiveDecisionViewSchema.safeParse(result).success;
+    case 'review.snapshot': return caseReviewSnapshotSchema.safeParse(result).success;
     case 'review.decide': return sensitiveDecisionViewSchema.safeParse(result).success;
     case 'batch.plan': return sensitiveBatchPlanSchema.safeParse(result).success;
     case 'batch.apply': return sensitiveDecisionViewSchema.safeParse(result).success;

@@ -625,13 +625,22 @@ export function createCaseController(deps: CaseControllerDeps) {
    *  of the three states a case is in, and all three are about *what exists*:
    *  the salt file, which the first decision creates; the trail directory; and
    *  the review list the trail's records are checked against. */
-  async function handleDecisionsState(workspaceId: string) {
-    const caseRoot = await caseRootOf(workspaceId);
-    // The list first, under the lock, so "the rows the trail is checked against"
-    // is one reading.  The trail is read after the lock is released: the store
-    // opens its own transaction, and nesting one inside the case lock would be a
-    // second lock on the same case in one request.
-    const listing = await withCaseLock(caseRoot, async (broker) => await reviewListInLock(broker, caseRoot));
+  /** 清单、盐与日记**在同一个一致性边界内**读取。三者必须来自同一时刻：
+   *  决定状态是**对着清单**把每一行重算一遍，中间若换过一次解析回执，读到的就是
+   *  "旧决定 × 新清单"——两份都解析成功，但没有任何东西是一致的。
+   *
+   *  锁序固定为 **`caseRoot` → `internalRoot`**，这也是既有**写路径**的顺序：
+   *  `journals.commit` 就在 `commitAppendFiles` 的 `writeTrail` 里，而后者在案件锁内。
+   *  全仓 `withCaseLock` 只出现在本文件、`append-store.ts` 与 `commit-store.ts`，
+   *  没有任何路径先取仓库锁再取案件锁，所以这条顺序不会反转。
+   *  自己给自己加锁也不争用：两把锁的**键不同**（案件根 vs 仓库根），只是 scope 同名。
+   */
+  async function reviewStateInLock(broker: NativePathBroker, caseRoot: string, workspaceId: string) {
+    // 内部清单给 `replayDecisions` 用（它要 `documents` 与 `rows`），回报的形状是
+    // **筛选后的视图**——`review.list` 交出去的也是这个，快照不得交另一种东西。
+    // 这里不传选择器：快照要的是全案读数。
+    const listing = await reviewListInLock(broker, caseRoot);
+    const listingView = applySensitiveReviewFilter(listing, undefined);
     const saltRead = await readReviewSalt(caseRoot);
     const trail = await loadTrail(workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
     let salt: string;
@@ -671,36 +680,29 @@ export function createCaseController(deps: CaseControllerDeps) {
       throw new CaseRefusal('SENSITIVE_DECISION_JOURNAL_TAMPERED');
     }
     try {
-      return replayDecisions(journal, listing, salt);
+      return { decision: replayDecisions(journal, listing, salt), listing: listingView };
     } catch (error) {
       if (error instanceof SensitiveDecisionError) throw new CaseRefusal(error.code);
       throw error;
     }
   }
 
-  // ---- WB-03: the review family's writes ------------------------------------
-  //
-  // Both of these append to a trail rather than replacing an artifact, so both go
-  // through `commitAppendFiles`.  Three readings are shared by the two and are
-  // taken the same way:
-  //
-  //   * the **salt**, which the first write creates and no read does.  A damaged
-  //     record, or a trail with no record, is refused by name before anything is
-  //     written - the same two branches `decisions.state` answers with, for the
-  //     same reason: a salt nobody can read leaves every value digest in the case
-  //     unverifiable.
-  //   * the **trail**, read through its store and therefore *outside* the case
-  //     lock (the store takes its own, on the workspace root rather than the case
-  //     root - two different names, so nothing nests inside itself here).
-  //   * the **listing**, read *inside* the lock by the body, because that is what
-  //     the read-before-write gate compares and it has to be the list the write is
-  //     admitted against.
-  //
-  // A store that cannot reconcile a trail says so by throwing `SidecarError`, which
-  // is a transport word for a business condition: "the trail does not hold
-  // together".  Letting it travel would reach the lawyer as 内部错误, which names
-  // neither the trail nor the case, so it is translated here - once, for every
-  // reader of a trail.
+  /** `decisions.state` 与 `review.snapshot` 只差一件事：前者只要一半。
+   *  两者**共用同一个核心**，所以不存在"其中一个读的是分段的东西"——这正是
+   *  本轮要修的缺陷：原来它先在锁内取清单、出锁后才读盐与日记。 */
+  async function handleDecisionsState(workspaceId: string) {
+    const caseRoot = await caseRootOf(workspaceId);
+    return (await withCaseLock(caseRoot, async (broker) =>
+      await reviewStateInLock(broker, caseRoot, workspaceId))).decision;
+  }
+
+  /** 一致快照：两个读数在同一次取锁内取到，调用方不需要、也不应该再比较它们。 */
+  async function handleReviewSnapshot(input: Extract<CaseRequest, { action: 'review.snapshot' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) =>
+      await reviewStateInLock(broker, caseRoot, input.workspaceId));
+  }
+
   async function loadTrail(workspaceId: string, code: CaseErrorCode): Promise<unknown> {
     try { return await journals.load(workspaceId); }
     catch (error) { if (error instanceof SidecarError) throw new CaseRefusal(code); throw error; }
@@ -929,6 +931,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'review.list': result = await handleReviewList(input); break;
           case 'review.preview': result = await handleReviewPreview(input); break;
           case 'decisions.state': result = await handleDecisionsState(input.workspaceId); break;
+          case 'review.snapshot': result = await handleReviewSnapshot(input); break;
           case 'review.decide': result = await handleReviewDecide(input); break;
           case 'batch.plan': result = await handleBatchPlan(input); break;
           case 'batch.apply': result = await handleBatchApply(input); break;

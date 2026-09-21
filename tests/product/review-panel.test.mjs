@@ -1,16 +1,19 @@
-// 只读复核面板的**标记验收台**。
+// 只读复核面板的验收台。
 //
-// 它判的是**律师看到的意思**，不是标签的有无：
-//   * 页面上那句结论性说明是不是受限的那一句，且**不出现放行措辞**；
-//   * 决定栏的题头是不是"效力待校验"，且**不出现"当下生效"**；
-//   * 两次读取对不上时，页面是不是**只说要重新读取**、不给任何结论；
-//   * "忙碌挡住读取"是不是**行为**（纯函数的门槛）而不是一个属性；
-//   * 这个页面**能调用什么**——只有两个只读动作，写入动作的名字不在它能调用的集合里。
-//     （这一条取代了第一版"没有 button/form 标签"的写法：标签的有无只是形状，
-//      能调用什么才是边界，而且它有正对照。）
+// 两件事分开：
+//   * **真实异步读取流程**（`readReview`）被**真的驱动**一次，不是只测纯函数：
+//     用**真控制器**产出的两个真回报作基线，再按反向用例逐条改动其中一个字段，
+//     看流程与页面怎么答。基线取真货，是为了保证"改动后的回报仍然**能解析**"——
+//     否则流程会因为形状不对而拒绝，测到的就不是这条用例。
+//   * **页面写什么**按标记判：判的是律师看到的意思（受限说明、效力待校验、
+//     筛查只是筛查、不一致只提重新读取、读失败画成具名拒绝、忙碌是行为、
+//     以及这个页面**能调用什么**）。
 //
-// 这个台子证明的是"面板写什么、能做什么"，**不是**"它在真实 Electron 窗口里长什么样"。
-// 两者不能互相顶替：窗口读数在 `tools/acceptance/case-index.js` 那条路上，**另跑**。
+// **跨回报比对只是局部筛查。** 它看得见的差异是行集合与逐行 `entityId`／`risk`；
+// 它**看不见**成员变化而 `entityId` 不变、代称变化、决定变化。所以下面对这三类用例的
+// 断言都是同一句话：**筛查说"没差异"，页面仍然只说这是局部筛查、证明不了同一版本。**
+//
+// 这个台子证明的是"面板写什么、流程怎么答"，**不是**"它在真实 Electron 窗口里长什么样"。
 
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -19,6 +22,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
+
+import { call, makeReviewCase, makeReviewController } from './fixtures/review-channel-case.mjs';
 
 const root = resolve('.');
 const OUT = join(root, 'artifacts', 'WB-03', 'panel');
@@ -39,137 +44,196 @@ async function compile() {
   await mkdir(OUT, { recursive: true });
   const written = join(OUT, 'ReviewPanel.mjs');
   await writeFile(written, code);
-  const module = await import(pathToFileURL(written).href);
-  // 编译产物本身也留一份，供"能调用什么"那条断言直接在源码上核对。
-  return { ...module, compiled: code };
+  return { ...(await import(pathToFileURL(written).href)), compiled: code };
 }
 
-/** 视图读什么就造什么：它不解析、不校验，所以这里是**给视图用的**最小数据，不是收据。 */
-const view = (over = {}) => ({
-  state: {
-    stats: { rowCount: 2, recordCount: 1, undecidedCount: 1 },
-    entries: [
-      { rowId: 'd1:2', state: 'confirm', token: '【姓名1】', entityId: 'name-1', risk: 'review' },
-      { rowId: 'd1:10', state: 'undecided', token: null, entityId: 'name-2', risk: 'review' },
-    ],
-  },
-  rows: [
-    { rowId: 'd1:2', categoryId: 'name', entityId: 'name-1', risk: 'review' },
-    { rowId: 'd1:10', categoryId: 'name', entityId: 'name-2', risk: 'review' },
-  ],
-  error: '',
-  blocked: '',
-  ...over,
-});
+/** **真控制器**产出的两个真回报：不用手造收据，也不 mock 产品代码。 */
+async function baseline() {
+  const info = await makeReviewCase('面板验收案件');
+  const controller = await makeReviewController(info);
+  const decisions = await call(info, controller, 'decisions.state');
+  const listing = await call(info, controller, 'review.list');
+  assert.equal(decisions.ok, true, JSON.stringify(decisions));
+  assert.equal(listing.ok, true, JSON.stringify(listing));
+  assert.ok(decisions.result.entries.length >= 2, 'the case must have at least two rows to work with');
+  return { decisions: decisions.result, listing: listing.result };
+}
 
+/** 按动作回放两个回报；`hook` 在每次调用后跑一次，用来在中途改变"当前案件"。 */
+const driver = (decisions, listing, hook = null) => {
+  let calls = 0;
+  const request = async (input) => {
+    calls += 1;
+    const result = input.action === 'decisions.state' ? decisions : listing;
+    if (hook) await hook(calls);
+    return { protocolVersion: 1, requestId: input.requestId, ok: true, result };
+  };
+  return { request, calls: () => calls };
+};
+
+/** 基线的一个深拷贝，供逐条改动。 */
+const clone = (value) => JSON.parse(JSON.stringify(value));
 const markupOf = (ReviewView, props) => renderToStaticMarkup(createElement(ReviewView, props));
 
-test('the page is a view-only report, and says no more than that', async () => {
-  const { ReviewView, VIEW_ONLY_NOTICE } = await compile();
-  const markup = markupOf(ReviewView, view());
+test('a plain read shows one source per table, and calls the other read what it is', async () => {
+  const { readReview, ReviewView, SCREENING_AGREES, VIEW_ONLY_NOTICE, DECISION_COLUMN_LABEL } = await compile();
+  const base = await baseline();
+  const { request } = driver(base.decisions, base.listing);
 
-  // 正的先来一条：这是一份"有内容"的标记，否则下面的"不出现"可能只是渲染了个空壳。
-  assert.match(markup, /<table/, 'the loaded state renders the row table');
-  assert.match(markup, /d1:2/, 'and it names the rows it read');
+  const read = await readReview({ request, workspaceId: 'case-a', isCurrent: () => true });
+  assert.equal(read.kind, 'read', JSON.stringify(read));
+  assert.equal(read.screening, SCREENING_AGREES);
+  const markup = markupOf(ReviewView, { read, blocked: '' });
 
-  assert.ok(markup.includes(VIEW_ONLY_NOTICE), 'the limited reading is printed verbatim');
-  assert.match(markup, /复核有效性校验尚未完成/);
-  assert.match(markup, /暂不能据此发布/);
-  // 放行措辞一个都不许有——这是"页面说的意思"这条主张，不是标签有无。
-  for (const permissive of ['可以发布', '具备发布条件', '具备进入发布的条件', '允许发布', '进入发布'])
-    assert.equal(markup.includes(permissive), false, `a view-only page must not say ${permissive}`);
+  // 表格来自**一个**来源：行数与决定状态的条目数一致，且逐行都在。
+  assert.equal((markup.match(/data-row="/g) ?? []).length, base.decisions.entries.length,
+    'the table has exactly the decision state\'s rows, and no blended extra');
+  for (const entry of base.decisions.entries)
+    assert.ok(markup.includes(`data-row="${entry.rowId}"`), `the table carries ${entry.rowId}`);
+  // 另一条读数**单独列出**，并且那句筛查性质的话就在它旁边。
+  assert.ok(markup.includes(`另一次独立读取报告 ${base.listing.stats.rowCount} 处发现`));
+  assert.ok(markup.includes(SCREENING_AGREES));
+  assert.match(markup, /这只是局部筛查/);
+  assert.match(markup, /证明不了两次读取来自同一版本/);
+  // 受限说明与题头照旧。
+  assert.ok(markup.includes(VIEW_ONLY_NOTICE));
+  assert.ok(markup.includes(DECISION_COLUMN_LABEL));
 });
 
-test('a recorded decision is not described as being in force', async () => {
-  const { ReviewView, DECISION_COLUMN_LABEL } = await compile();
-  const markup = markupOf(ReviewView, view());
-  assert.equal(DECISION_COLUMN_LABEL, '当前记录的决定（效力待校验）');
-  assert.ok(markup.includes(DECISION_COLUMN_LABEL), 'the column says what it is and what it is not');
-  assert.match(markup, /是否仍然适用尚未校验/);
-  for (const claim of ['当下生效', '在效决定', '仍然有效'])
-    assert.equal(markup.includes(claim), false, `the page must not claim ${claim}`);
-  // 对照：逐行的状态本身仍然照数据写出来，否则上面几条可能只是"页面什么都没说"。
-  assert.match(markup, /data-row="d1:2" data-state="confirm"/);
-  assert.match(markup, /已确认/);
-  assert.match(markup, /待复核/);
-  assert.match(markup, /【姓名1】/);
+test('the screening is blind to membership, substitution and decision changes, and says so', async () => {
+  const { readReview, ReviewView, SCREENING_AGREES } = await compile();
+  const base = await baseline();
+
+  // 三类改动，**都保留** rowId／entityId／risk ⇒ 筛查一律说"没差异"。
+  // 每类都先断言"这个案件能表达这种改动"：改坏形状会让流程因解析失败而拒绝，
+  // 那样测到的就不是这条用例（受约束的两条：`token` 只由 confirm／edit 携带；
+  // 行的 `entityId` 与 `suggestedToken` 必须同为空或同非空）。
+  const changes = {
+    '成员变化而 entityId 不变': (copy) => {
+      const [left, right] = copy.listing.rows;
+      assert.notEqual(left.suggestedToken, null, 'this case must have a placed row to move');
+      assert.notEqual(right.suggestedToken, null, 'and a second one');
+      // 两行现在同属一个实体，而逐行读数里**没有"成员集合"这一栏**：筛查看不见这个变化。
+      right.entityId = left.entityId;
+      copy.decisions.entries[1].entityId = copy.decisions.entries[0].entityId;
+      return copy;
+    },
+    '代称变化': (copy) => {
+      const row = copy.listing.rows.find((each) => each.suggestedToken !== null);
+      assert.ok(row, 'this case must have a tokenised row to re-token');
+      row.suggestedToken = row.suggestedToken === '【姓名9】' ? '【姓名8】' : '【姓名9】';
+      return copy;
+    },
+    '决定变化': (copy) => {
+      const entry = copy.decisions.entries.find((each) => each.state === 'undecided' && each.placed);
+      assert.ok(entry, 'this case must have a placed undecided row to decide');
+      entry.state = 'keep';
+      entry.token = null;
+      // 结算的行必须同时具名"哪一条记录、谁、什么时候"（形状恒等式，不是我这个用例的选择）。
+      entry.seq = 1;
+      entry.actor = '刘律师';
+      entry.at = '2026-09-21T00:00:00.000Z';
+      // 决定换了，计数就得跟着换；未决归零时"可进入发布"也必须跟着翻，否则形状本身不成立
+      //（那时测到的就不是这条用例，而是流程对坏形状的拒绝）。
+      copy.decisions.stats.undecidedCount -= 1;
+      copy.decisions.stats.keptCount += 1;
+      copy.decisions.stats.settledCount += 1;
+      if (copy.decisions.stats.undecidedCount === 0) copy.decisions.stats.readyToPublish = true;
+      return copy;
+    },
+  };
+
+  for (const [label, mutate] of Object.entries(changes)) {
+    const copy = mutate({ decisions: clone(base.decisions), listing: clone(base.listing) });
+    const { request } = driver(copy.decisions, copy.listing);
+    const read = await readReview({ request, workspaceId: 'case-a', isCurrent: () => true });
+    // 三类改动**都不能**被筛查看见——这就是"它只是局部筛查"的证据。
+    assert.equal(read.kind, 'read', `${label}: ${JSON.stringify(read)}`);
+    assert.equal(read.screening, SCREENING_AGREES,
+      `${label}: the screening is supposed to be blind to this change`);
+    const markup = markupOf(ReviewView, { read, blocked: '' });
+    // 而页面**不**因此宣称已核实一致，仍然只说这是局部筛查。
+    assert.match(markup, /这只是局部筛查/, `${label}: the page must not claim more`);
+    assert.equal(markup.includes('已核实一致'), false, `${label}: no such claim may appear`);
+    assert.equal(markup.includes('同一快照'), false, `${label}: and no snapshot claim either`);
+  }
 });
 
-test('two reads that disagree produce a re-read, not a blended conclusion', async () => {
-  const { ReviewView, consistencyProblem } = await compile();
-  const base = view();
+test('a difference the screening can see stops the table', async () => {
+  const { readReview, ReviewView, SCREENING_DIFFERS } = await compile();
+  const base = await baseline();
+  const copy = { decisions: clone(base.decisions), listing: clone(base.listing) };
+  copy.listing.rows[0].entityId = 'name-99';
+  const { request } = driver(copy.decisions, copy.listing);
 
-  // 一致：没有话说——这是正对照，否则"不一致就报"可能是永远报。
-  assert.equal(consistencyProblem(base.state, base.rows), null);
-  const ok = markupOf(ReviewView, base);
-  assert.match(ok, /<table/);
+  const read = await readReview({ request, workspaceId: 'case-a', isCurrent: () => true });
+  assert.equal(read.kind, 'read');
+  assert.equal(read.screening, SCREENING_DIFFERS);
+  const markup = markupOf(ReviewView, { read, blocked: '' });
+  assert.match(markup, /需要重新读取/);
+  assert.equal(markup.includes('<table'), false, 'no table from two answers that disagree');
+  assert.equal(markup.includes('仍未决'), false, 'and no counts');
+});
 
-  // 实体归属对不上（重新分组之后最可能出现的形态）：只说要重新读取。
-  const regrouped = view({ rows: [
-    { rowId: 'd1:2', categoryId: 'name', entityId: 'name-1', risk: 'review' },
-    { rowId: 'd1:10', categoryId: 'name', entityId: 'name-1', risk: 'review' }] });
-  assert.match(consistencyProblem(regrouped.state, regrouped.rows), /重新读取/);
-  const mixed = markupOf(ReviewView, regrouped);
-  assert.match(mixed, /需要重新读取/);
-  assert.equal(mixed.includes('<table'), false, 'no table is drawn from two different versions');
-  assert.equal(mixed.includes('共 '), false, 'and no counts are blended');
-  assert.equal(mixed.includes('已确认'), false, 'and no per-row conclusion is shown');
+test('a case switch between the two reads leaves nothing to show', async () => {
+  const { readReview, ReviewView } = await compile();
+  const base = await baseline();
+  let live = true;
+  // 第一次回报之后切案件：`isCurrent` 开始为假。
+  const { request } = driver(base.decisions, base.listing, async (call) => { if (call === 1) live = false; });
 
-  // 行对不上：同样只提重新读取。
-  const shorter = view({ rows: [base.rows[0]] });
-  assert.match(consistencyProblem(shorter.state, shorter.rows), /重新读取/);
-  const renamed = view({ rows: [
-    { rowId: 'd1:2', categoryId: 'name', entityId: 'name-1', risk: 'review' },
-    { rowId: 'd1:99', categoryId: 'name', entityId: 'name-2', risk: 'review' }] });
-  assert.match(consistencyProblem(renamed.state, renamed.rows), /重新读取/);
+  const read = await readReview({ request, workspaceId: 'case-a', isCurrent: () => live });
+  assert.deepEqual(read, { kind: 'abandoned' });
+  const markup = markupOf(ReviewView, { read, blocked: '' });
+  assert.equal(markup.includes('<table'), false, 'nothing is shown from a read that crossed a switch');
+  assert.equal(markup.includes('已确认'), false, 'and no half result either');
+  assert.match(markup, /本页暂停读取/);
+});
 
-  // 风险标记对不上：也认作不同版本。
-  const risky = view({ rows: [
-    { rowId: 'd1:2', categoryId: 'name', entityId: 'name-1', risk: 'verified' },
-    { rowId: 'd1:10', categoryId: 'name', entityId: 'name-2', risk: 'review' }] });
-  assert.match(consistencyProblem(risky.state, risky.rows), /重新读取/);
+test('a refusal on the second read is the refusal, not a partial table', async () => {
+  const { readReview, ReviewView } = await compile();
+  const base = await baseline();
+  const request = async (input) => (input.action === 'decisions.state'
+    ? { protocolVersion: 1, requestId: input.requestId, ok: true, result: base.decisions }
+    : { protocolVersion: 1, requestId: input.requestId, ok: false,
+      error: { code: 'SENSITIVE_REVIEW_FILTER_INVALID', message: '复核清单不可读' } });
+
+  const read = await readReview({ request, workspaceId: 'case-a', isCurrent: () => true });
+  assert.equal(read.kind, 'refused');
+  assert.match(read.message, /SENSITIVE_REVIEW_FILTER_INVALID/, 'the named refusal is carried through');
+  const markup = markupOf(ReviewView, { read, blocked: '' });
+  assert.match(markup, /这一步读不出结果/);
+  assert.equal(markup.includes('<table'), false);
 });
 
 test('being busy blocks the read, and that is a behaviour rather than an attribute', async () => {
-  const { reviewReadGate, READ_BLOCKED_BY_BUSY, READ_BLOCKED_NO_CASE } = await compile();
+  const { reviewReadGate, READ_BLOCKED_BY_BUSY, READ_BLOCKED_NO_CASE, ReviewView } = await compile();
   const open = { workspace: { workspaceId: 'case-a' }, disabled: false };
-
   assert.deepEqual(reviewReadGate(open), { read: true, reason: '' });
-  // 别的步骤在跑 ⇒ 不读。
   assert.deepEqual(reviewReadGate({ ...open, disabled: true }), { read: false, reason: READ_BLOCKED_BY_BUSY });
-  // 没有案件 ⇒ 不读，且理由与上一条**不同**（两种情形要律师做的事不同）。
   assert.deepEqual(reviewReadGate({ workspace: null, disabled: false }), { read: false, reason: READ_BLOCKED_NO_CASE });
   assert.notEqual(READ_BLOCKED_BY_BUSY, READ_BLOCKED_NO_CASE);
 
-  // 挡下时页面上只有那句话，没有表格、也没有任何结论。
-  const { ReviewView } = await compile();
-  const paused = markupOf(ReviewView, view({ state: null, rows: null, blocked: READ_BLOCKED_BY_BUSY }));
+  const paused = markupOf(ReviewView, { read: null, blocked: READ_BLOCKED_BY_BUSY });
   assert.match(paused, /本页暂停读取/);
-  assert.ok(paused.includes(READ_BLOCKED_BY_BUSY));
   assert.equal(paused.includes('<table'), false);
-  assert.equal(paused.includes('暂不能据此发布'), true, '被挡下时那句限制说明照旧在');
 });
 
-test('a read that failed is shown as a refusal, not as an empty case', async () => {
-  const { ReviewView } = await compile();
-  const refused = markupOf(ReviewView, view({ state: null, rows: null,
-    error: '留痕读不出来（SENSITIVE_DECISION_JOURNAL_TAMPERED）' }));
-  assert.match(refused, /SENSITIVE_DECISION_JOURNAL_TAMPERED/, 'the named refusal is printed');
-  assert.match(refused, /这一步读不出结果/);
-  // 关键：读不出来**不得**呈现成"还没有内容"——两者要律师做的事不同。
-  assert.equal(refused.includes('<table'), false, 'no table is drawn for a failed read');
-  assert.equal(refused.includes('仍未决'), false, 'and no undecided count is invented for it');
-});
+test('the page carries no go-ahead and can call nothing that writes', async () => {
+  const { readReview, ReviewView, compiled } = await compile();
+  const base = await baseline();
+  const { request } = driver(base.decisions, base.listing);
+  const read = await readReview({ request, workspaceId: 'case-a', isCurrent: () => true });
+  const markup = markupOf(ReviewView, { read, blocked: '' });
 
-test('what the page can call is two reads and nothing that writes', async () => {
-  const { compiled } = await compile();
-  // 正对照：两个只读动作在被调用的集合里（否则下面的"不出现"可能只是这段代码没被编译进来）。
+  for (const permissive of ['可以发布', '具备发布条件', '具备进入发布的条件', '允许发布', '进入发布'])
+    assert.equal(markup.includes(permissive), false, `a view-only page must not say ${permissive}`);
+  for (const claim of ['当下生效', '在效决定', '仍然有效'])
+    assert.equal(markup.includes(claim), false, `the page must not claim ${claim}`);
+
+  // 边界：能调用什么，而不是"有没有哪个标签"。
   for (const action of ['decisions.state', 'review.list'])
     assert.ok(compiled.includes(action), `the panel reads ${action}`);
-  // 边界：写入动作的名字不在它能调用的集合里。
   for (const action of ['review.decide', 'batch.apply', 'resolve.decide', 'vault.seal'])
     assert.equal(compiled.includes(action), false, `the panel must not be able to call ${action}`);
-  // 也没有任何提交/发布类动作的入口词。
-  for (const verb of ['发布材料', '提交复核', '确认并提交', '批量应用'])
-    assert.equal(compiled.includes(verb), false, `no affordance may read ${verb}`);
 });

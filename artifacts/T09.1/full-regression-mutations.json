@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-16T17:07:10.519Z",
+  "generatedAt": "2026-09-21T04:24:33.309Z",
   "role": "mutation-attribution-report",
   "control": {
     "partition": [],
@@ -91,7 +91,7 @@
     {
       "id": "M5-register-grows-by-one",
       "kind": "register",
-      "what": "往登记表里加第三条（上限是 2，且它必须绑定产物里的红集）",
+      "what": "往空登记表里加入三条虚假失败（上限是 2，且它必须绑定产物里的红集）",
       "declared": [
         "the artefact is bound to the partition, the runner and the task book that produced it",
         "the red set is exactly the declared register, and the register stays small"
@@ -142,7 +142,7 @@
       "unreached": [],
       "error": null,
       "observedDetail": {
-        "the-overlap-between-categories-is-declared-and-small": "8 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_atomic_release.py、python-core/tests/test_office_text.py、python-core/tests/test_pdf_quality.py、python-core/tests/test_self_check.py、tests/product/atomic-file.test.mjs、tests/product/crash-recovery.test.mjs、tests/product/document-routing.test.mjs、tests/product/workspace-store.test.mjs——已超过上限 6 份，多出 2 份"
+        "the-overlap-between-categories-is-declared-and-small": "9 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_atomic_release.py、python-core/tests/test_office_text.py、python-core/tests/test_pdf_quality.py、python-core/tests/test_self_check.py、tests/product/atomic-file.test.mjs、tests/product/crash-recovery.test.mjs、tests/product/document-routing.test.mjs、tests/product/secret-prompt-contract.test.mjs、tests/product/workspace-store.test.mjs——已超过上限 6 份，多出 3 份"
       }
     },
     {
@@ -217,7 +217,7 @@
       "unreached": [],
       "error": null,
       "observedDetail": {
-        "the artefact carries counts, fingerprints and check ids, never case content or a local path": "no absolute path may appear' code: 'ERR_ASSERTION' name: 'AssertionError' expected: actual: '{\"schemaVersion\":1,\"task\":\"T09.1\",\"generatedAt\":\"2026-09-16T17:05:32.082Z\",\"mode\":\"full\",\"measuredThisRun\":"
+        "the artefact carries counts, fingerprints and check ids, never case content or a local path": "no absolute path may appear' code: 'ERR_ASSERTION' name: 'AssertionError' expected: actual: '{\"schemaVersion\":1,\"task\":\"T09.1\",\"generatedAt\":\"2026-09-21T04:23:43.811Z\",\"mode\":\"full\",\"measuredThisRun\":"
       }
     },
     {
@@ -305,9 +305,10 @@
   "disagreements": [],
   "restored": true,
   "sourceSha256": {
-    "tools/regression/categories.mjs": "e9f6357243c517d4158f072a60f36a8177f86d783dfcabfdfa6422ae3c5db977",
-    "tools/regression/run-full-regression.mjs": "c36ff03e1ccab6661d4c82b75fcaebf70b44518763fe8dfb5e17effa735ccce0",
-    "tests/product/full-regression-acceptance-contract.test.mjs": "c3905211fff8f7e9040605183227cba8fde58e28dfb984d1bf29617b5a88ffa8"
+    "tools/regression/categories.mjs": "d74e85e38d406ffe0d1ff7380db9d309ce4e2832fc8113c922aa688336fe792c",
+    "tools/regression/run-full-regression.mjs": "6179d1680637f24dab3dd699f959b047a820be0393966f2d06cca2cbf902e576",
+    "tests/product/full-regression-acceptance-contract.test.mjs": "7f4482d18499b7d7e9292ec0f9bd5339d00fed5bffb79076dab12c2cbfef0447",
+    "tools/regression/test-process.mjs": "d36a26f8915ed0c5973de74a2b1be9cbed9f759d07963f9f2e860f1ba4a347fb"
   },
   "status": "passed"
 }

@@ -251,14 +251,17 @@ const MUTATIONS = [
   {
     id: 'M5-register-grows-by-one',
     kind: 'register',
-    what: '往登记表里加第三条（上限是 2，且它必须绑定产物里的红集）',
+    what: '往空登记表里加入三条虚假失败（上限是 2，且它必须绑定产物里的红集）',
     declared: [
       'the red set is exactly the declared register, and the register stays small',
       'the artefact is bound to the partition, the runner and the task book that produced it',
     ],
-    anchor: '\n];\n',
-    replacement: "\n  { file: 'tests/product/atomic-file.test.mjs', category: '单元',"
-      + " reason: '变异：凭空加一条登记', clearing: '删除这条登记' },\n];\n",
+    anchor: 'export const KNOWN_RED_REGISTER = [];',
+    replacement: 'export const KNOWN_RED_REGISTER = [\n'
+      + ['atomic-file', 'case-idempotency', 'ledger-lock'].map((name) =>
+        `  { file: 'tests/product/${name}.test.mjs', category: '单元',`
+        + " reason: '变异：凭空加入登记', clearing: '删除这条登记' },").join('\n')
+      + '\n];',
     observe: contractFailures,
   },
   {

@@ -51,3 +51,31 @@ test('an answer the channel cannot vouch for is still refused, not passed throug
   assert.equal(answer.ok, false);
   assert.equal(answer.error.code, 'INVALID_RESPONSE', 'the client-side check is not relaxed by this change');
 });
+
+// Which vocabularies may travel through this channel, and which may not.
+//
+// Read from `handle`'s catch: a `CaseRefusal` carries a code the case layer owns (typed, so its
+// membership is a compile-time fact), an `EngineRefusal` and a `WorkspaceError` each have their
+// code re-checked against the closed set before it is sent, and everything else - notably a
+// `SidecarError`, whose codes are the path and engine-transport vocabularies - degrades to
+// INTERNAL_ERROR.  That is the applicability boundary, and it is worth pinning: an edit that
+// starts passing a transport code through by name is a contract change, and it should have to
+// say so here rather than arrive unnoticed.
+test('the transport vocabularies are not admitted, and every admitted code has a sentence', async () => {
+  const { pathCodes } = await import(new URL('../../desktop/electron/paths/native-broker.ts', import.meta.url));
+  assert.ok(pathCodes.length > 0, 'an empty vocabulary would make this check prove nothing');
+  const admittedTransports = pathCodes.filter((code) => caseErrorCodeSchema.safeParse(code).success);
+  assert.deepEqual(admittedTransports, [],
+    'a transport code would now travel by name, but it reaches a lawyer as INTERNAL_ERROR by design');
+
+  // `caseErrorCodeSchema` is a union of *enums*, so its `options` are the two enum schemas, not
+  // the codes - reading them as codes asked the message table about "[object Object]" and said
+  // every code was wordless.  The codes are one level further in.
+  const admitted = caseErrorCodeSchema.options
+    .flatMap((member) => (Array.isArray(member?.options) ? member.options : [member]))
+    .filter((code) => typeof code === 'string');
+  assert.ok(admitted.length > 20, 'the flattened set must be the real vocabulary, not a stub');
+  const wordless = admitted.filter((code) => !(typeof caseErrorMessages[code] === 'string'
+    && caseErrorMessages[code].length > 0));
+  assert.deepEqual(wordless, [], 'these would reach a lawyer as a bare identifier: ' + wordless.join(', '));
+});

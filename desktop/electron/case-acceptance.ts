@@ -50,10 +50,11 @@ import { nativeSecretPrompt } from './case/secret-prompt.ts';
 import { prepareCaseMaterial } from './case/acceptance-material.ts';
 import { readCaseFailureDiagnostics } from './case/case-controller.ts';
 import { SALT_FILE_RELATIVE } from './case/passphrase-record.ts';
+import { REVIEW_SALT_RELATIVE } from './case/review-salt.ts';
 import { CaseSessionRegistry } from './case/session-registry.ts';
 import { nativeCaseChannel } from './case/register.ts';
 import { canonicalJson } from './case/commit-container.ts';
-import { decisionTrailDigest } from '../shared/decision-contract.ts';
+import { decisionTrailDigest, SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST } from '../shared/decision-contract.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
@@ -794,39 +795,64 @@ async function run(): Promise<void> {
     checks.reviewStepScreenshotCaptured = true;
 
     // ---- 13. 失败场景：合成案件的一条记录被损毁后，页面必须显示具名拒绝 ----
-    // 判据落在两处：页面文字里出现**该码**（面板的拒绝分支渲染 "主消息（码）"），并且
-    // **一条数据行都不画**——拒绝既不能画成空表格，也不能留着上一轮的残留行。
-    // 只动这个合成案件的复核盐文件；解除故障＝把原字节写回。
+    // 顺序按用户口径：先在**故障前**做一次正常读取；再由一次**真实决定**创建复核盐与日记
+    // （仅限合成案件，不开放产品界面）；断言写入成功、盐文件存在、快照可读之后才注入故障；
+    // 注入前保存**原字节**，finally 写回（盐与已有日记绑定，不能删）；还原后比对字节，再验恢复。
     if (process.env.WB02_REVIEW_FAILURE_ONLY === '1') {
       const stamp13 = runId.slice(0, 8);
-      const saltPath13 = join(uiCaseRoot, ...SALT_FILE_RELATIVE.split('/'));
+      stage('13a a real decision creates the salt, after a normal read');
+      const beforeRead = await atReview();
+      assert.doesNotMatch(beforeRead, /（SENSITIVE_/u, 'the page was already refusing before anything was written');
+      const snapshot0 = await ask(review, { ...read('review.snapshot', uiWorkspaceId) });
+      assert.equal(snapshot0.ok, true, 'the snapshot did not read: ' + JSON.stringify(snapshot0.error));
+      const decisionView = ((snapshot0.result as { decision?: { records?: Array<{ digest: string }> } }).decision) ?? {};
+      const records = decisionView.records ?? [];
+      let expectedDigest: string;
+      if (records.length === 0) {
+        // The empty-trail constant is only correct for an empty trail, so that is asserted here
+        // rather than assumed.
+        assert.equal(records.length, 0, 'the empty-trail constant is only valid for an empty trail');
+        expectedDigest = SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST;
+      } else expectedDigest = decisionTrailDigest({ records });
+      const firstRow = (expectedRows.result?.rows as Array<{ rowId: string }>)[0];
+      const decided = await ask(review, write('review.decide', { kind: 'keep', rowId: firstRow.rowId,
+        actor: '窗口验收', expectedDecisionDigest: expectedDigest }, uiWorkspaceId));
+      assert.equal(decided.ok, true, 'the decision was refused: ' + JSON.stringify(decided.error));
+      const saltPath13 = join(uiCaseRoot, ...REVIEW_SALT_RELATIVE.split('/'));
+      assert.equal(existsSync(saltPath13), true, 'the decision created no review salt at ' + REVIEW_SALT_RELATIVE);
+      const afterDecision = await atReview();
+      assert.doesNotMatch(afterDecision, /（SENSITIVE_/u, 'the page refused before the fault was injected');
       const originalSalt = await readFile(saltPath13);
-      stage('13a a damaged record is refused by name, and nothing is drawn as a table');
+
+      stage('13b a damaged salt is refused by name, and nothing is drawn as a table');
       await writeFile(saltPath13, '{ damaged');
-      let failureText = '';
       try {
-        failureText = await atReview();
+        const failureText = await atReview();
         const refusedState = await pageState();
         readings.reviewFailurePageState = { ...refusedState, text: failureText.slice(0, 240) };
         assert.match(failureText, /（SENSITIVE_DECISION_JOURNAL_TAMPERED）/u,
           'the page did not show the named refusal: ' + failureText.slice(0, 240));
         assert.equal((refusedState.rows as string[]).length, 0,
-          'a refusal drew data rows - either leftovers from the previous read or an empty table');
+          'a refusal drew data rows - leftovers from the previous read, or an empty table');
         await paint();
         const failureFile = join(reviewDir, 'review-failure-' + stamp13 + '.png');
         await writeFile(failureFile, (await grab('review-failure')).toPNG());
         readings.reviewFailureScreenshot = relative(root, failureFile);
       } finally {
-        // 解除故障：把原字节写回（合成案件，未触碰任何用户数据）。
+        // Restored to the bytes that were valid before the injection; the salt is bound to an
+        // existing journal, so deleting it is not a way to undo anything.
         await writeFile(saltPath13, originalSalt);
       }
-      stage('13b the page reads again once the record is restored');
+      assert.equal(frameSha(await readFile(saltPath13)), frameSha(originalSalt),
+        'the salt was not restored byte-for-byte');
+
+      stage('13c the page reads again once the salt is restored');
       const recoveredText = await atReview();
       const recovered = await pageState();
       readings.reviewRecoveredPageState = { ...recovered, text: recoveredText.slice(0, 240) };
       assert.doesNotMatch(recoveredText, /（SENSITIVE_DECISION_JOURNAL_TAMPERED）/u,
-        'the refusal is still on the page after the record was restored');
-      assert.ok((recovered.rows as string[]).length > 0, 'the page did not recover: no rows after restoring');
+        'the refusal is still on the page after the salt was restored');
+      assert.ok((recovered.rows as string[]).length > 0, 'the page did not recover: no rows');
       await paint();
       const recoveredFile = join(reviewDir, 'review-recovered-' + stamp13 + '.png');
       await writeFile(recoveredFile, (await grab('review-recovered')).toPNG());

@@ -124,8 +124,15 @@ const REUSED_FROM_IPC = ['INVALID_REQUEST', 'UNSUPPORTED_VERSION', 'UNKNOWN_METH
 // `z.toJSONSchema`, an existing and documented limit here).
 export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze({
   ...Object.fromEntries(REUSED_FROM_IPC.map((code) => [code, ERROR_MESSAGES[code]])),
-  WORKSPACE_CONFLICT: workspaceMessages.WORKSPACE_CONFLICT,
-  WORKSPACE_INVALID: workspaceMessages.WORKSPACE_INVALID,
+  // The whole workspace family, not two of its members.  `handle`'s catch returns
+  // `error.code` for a `WorkspaceError`, so *any* code that vocabulary carries can leave
+  // through this channel - and the two that were listed here were the two somebody had
+  // already met.  Measured 2026-09-22: twenty-four of the thirty-eight workspace codes were
+  // not admitted, `BUSY` among them, so a busy write answered by Main came back to the
+  // lawyer as INVALID_RESPONSE ("响应格式不符合约定") instead of "工作区正在处理另一项操作".
+  // Spreading the map keeps each code's own sentence and its own owner: this is the reuse
+  // the two entries above were already doing, extended to the rest of its family.
+  ...workspaceMessages,
   ...sensitivePolicyMessages,
   ...sensitiveResolutionMessages,
   ...sensitiveVaultMessages,

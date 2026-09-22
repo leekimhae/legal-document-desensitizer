@@ -994,7 +994,14 @@ export function createCaseController(deps: CaseControllerDeps) {
         }
         if (task) finishTask(task, 'failed', error instanceof CaseRefusal || error instanceof WorkspaceError ? error.code : 'INTERNAL_ERROR');
         if (error instanceof CaseRefusal) return caseFailure(input.requestId, error.code);
-        if (error instanceof WorkspaceError) return caseFailure(input.requestId, error.code);
+        // Same closed-set discipline as the engine branch above, and for the same reason: a
+        // code this channel's clients do not accept would travel as a *different* code (the
+        // bridge substitutes INVALID_RESPONSE for an answer it cannot parse), which is how a
+        // busy workspace became "响应格式不符合约定".  A future workspace code degrades to
+        // INTERNAL_ERROR - honestly - instead of reaching a lawyer under a false name.
+        if (error instanceof WorkspaceError)
+          return caseFailure(input.requestId,
+            caseErrorCodeSchema.safeParse(error.code).success ? error.code : 'INTERNAL_ERROR');
         return caseFailure(input.requestId, 'INTERNAL_ERROR');
       }
     },

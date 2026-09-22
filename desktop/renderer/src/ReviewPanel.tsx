@@ -23,6 +23,12 @@ declare global { interface Window { caseActions: CaseBridge } }
 export const VIEW_ONLY_NOTICE =
   '当前仅供查看：复核有效性校验尚未完成，暂不能据此发布。';
 
+// A busy workspace is a refusal the reader can simply meet again, so the panel does - up to
+// REVIEW_BUSY_RETRIES times, spaced by REVIEW_BUSY_RETRY_MS.  Exported so the marker test can
+// pin the bound rather than restate it.
+export const REVIEW_BUSY_RETRIES = 3;
+export const REVIEW_BUSY_RETRY_MS = 250;
+
 export const DECISION_COLUMN_LABEL = '当前记录的决定（效力待校验）';
 
 export const READ_BLOCKED_BY_BUSY = '其他步骤正在运行，本页暂停读取；等它结束后再回来查看。';
@@ -125,18 +131,37 @@ export function ReviewPanel({ workspace, disabled, onBusyChange }: {
     if (!gate.read || !workspace) { setBusy(false); return () => { token.live = false; }; }
     const workspaceId = workspace.workspaceId;
     setBusy(true);
-    void readReview({
-      request: async (input) => {
-        try {
-          const answer = await window.caseActions.request(input);
-          return matchesCaseResponse(input, answer) ? answer : caseFailure(input.requestId, 'INVALID_RESPONSE');
-        } catch { return caseFailure(input.requestId, 'INTERNAL_ERROR'); }
-      },
-      workspaceId,
-      isCurrent: () => token.live && lifecycle.current === token,
-    }).then((result) => { if (token.live) setRead(result); })
-      .finally(() => { if (token.live) setBusy(false); });
-    return () => { token.live = false; };
+    let retries = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const attempt = (): void => {
+      void readReview({
+        request: async (input) => {
+          try {
+            const answer = await window.caseActions.request(input);
+            return matchesCaseResponse(input, answer) ? answer : caseFailure(input.requestId, 'INVALID_RESPONSE');
+          } catch { return caseFailure(input.requestId, 'INTERNAL_ERROR'); }
+        },
+        workspaceId,
+        isCurrent: () => token.live && lifecycle.current === token,
+      }).then((result) => {
+        if (!token.live) return;
+        // WB-03.  A busy workspace used to be a dead end: the read came back "the workspace is
+        // handling another operation", and the page had no way to try again - leaving the step
+        // and re-entering it was the only one.  So a busy answer is retried here, a bounded
+        // number of times, and the retry stops with the same lifecycle token that stops
+        // everything else: a case switch or an unmount cancels it.  Nothing is drawn from a
+        // background success - the panel shows whatever the last attempt actually read.
+        if (result.kind === 'refused' && result.message.includes('BUSY') && retries < REVIEW_BUSY_RETRIES) {
+          retries += 1;
+          timer = setTimeout(attempt, REVIEW_BUSY_RETRY_MS);
+          return;
+        }
+        setRead(result);
+        setBusy(false);
+      });
+    };
+    attempt();
+    return () => { token.live = false; if (timer !== undefined) clearTimeout(timer); };
   }, [workspace?.workspaceId, disabled]);
 
   return <div data-panel="review" data-read-only="true" data-busy={busy ? 'true' : 'false'}>

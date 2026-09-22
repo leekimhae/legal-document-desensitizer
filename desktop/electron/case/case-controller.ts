@@ -968,7 +968,13 @@ export function createCaseController(deps: CaseControllerDeps) {
         // for, and the next arrival of the token resolves it instead of redoing it.
         if (!alive() || !deps.session.sameEpoch(start)) {
           if (task) finishTask(task, 'cancelled', 'CANCELLED');
-          return caseFailure(input.requestId, 'FORBIDDEN');
+          // Thrown rather than returned so that the refusal goes through the same recording as every
+          // other one.  Returned here, a request that was received and then refused because the page
+          // reloaded or the case changed left **no terminal record at all** - so "the request ended"
+          // was unanswerable, and a scenario watching a read that was in flight across a switch could
+          // not tell "it finally answered" from "it was never recorded".  The answer is unchanged:
+          // the catch below turns `CaseRefusal` back into the same code.
+          throw new CaseRefusal('FORBIDDEN');
         }
         if (task) finishTask(task, 'succeeded', null);
         // The response is validated on the way out as well as on the way in: an

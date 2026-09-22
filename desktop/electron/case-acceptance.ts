@@ -1200,9 +1200,33 @@ async function run(): Promise<void> {
         await execute(review, `document.querySelector('[data-action="create-workspace"]').click()`);
       };
       // 面板自己那条 open 路径：接缝交回哪个目录，就打开哪个案件。
+      // 交回**实际应答与等待点**：面板区域的读数是产品自己写上去的（错误码/文案、面板状态、
+      // 是否被取消），所以"打开被拒绝/还在等"不是台子猜的，而是页面自己的话。失败时把这些
+      // 读数带回错误消息，产物里就能看到产品实际说了什么。
+      const workspacePanelState = async (): Promise<Record<string, string>> => JSON.parse(String(await execute(
+        review, `JSON.stringify({
+          panelState: String(document.querySelector('[data-workspace-state]')?.getAttribute('data-workspace-state') ?? ''),
+          label: String(document.querySelector('.workspace-summary strong')?.textContent ?? ''),
+          error: String(document.querySelector('[data-workspace-error]')?.textContent ?? ''),
+          status: Array.from(document.querySelectorAll('.workspace-panel [role="status"]')).map((n) => String(n.textContent)).join(' | ') })`)));
       const clickOpen = async (caseRoot: string): Promise<void> => {
         openTarget = caseRoot;
         await execute(review, `document.querySelector('[data-action="open-workspace"]').click()`);
+      };
+      /** 点开并等落地的**读数**；不抛错——由调用方决定这是"没完成"还是"被拒绝"。 */
+      const openViaButtonAndObserve = async (caseRoot: string, label: string, ms: number) => {
+        const before = await workspacePanelState();
+        await clickOpen(caseRoot);
+        const deadline = Date.now() + ms;
+        let last = before;
+        while (Date.now() < deadline) {
+          last = await workspacePanelState();
+          if (last.label === label) return { landed: true, before, after: last };
+          // 面板自己报了错就别再等满：把它当作这次打开的应答。
+          if (last.error.length > 0 && last.panelState !== 'busy') return { landed: false, before, after: last };
+          await delay(250);
+        }
+        return { landed: false, before, after: last, timedOut: true };
       };
       const settleOnCase = async (label: string, ms = 60_000): Promise<string> => {
         await until(review, `String(document.querySelector('.workspace-summary strong')?.textContent ?? '') === ${JSON.stringify(label)}`, ms);
@@ -1283,54 +1307,110 @@ async function run(): Promise<void> {
       assert.deepEqual(back.rows, jia.rows, '甲 does not read the same after 乙: ' + JSON.stringify(back.rows));
       assert.ok(back.rows.some((row) => row.state === 'keep'), '甲 lost its decision after the round trip');
 
-      stage('15e in flight: hold 甲\'s read, move to 乙, then release 甲');
-      // `review.snapshot` 在锁内被停住（既有接缝），此刻甲那次读取**真的还没返回**。
-      // 顺序按产品允许的方式做：面板正在读取时，App 会把复核面板的忙碌态传给工作区面板、
-      // 于是「打开已有工作区」按钮被禁用——**切换不能与读取重叠**是产品自身的行为。所以先把
-      // 页面导航到工作区阶段（复核面板卸载、按钮恢复可用），此时那次读取仍在 Main 里挂着；
-      // 再经**按钮**切到乙；然后放行甲。
+      stage('15e in flight: hold 甲\'s read in its lock, leave the review page, open 乙, then release 甲');
+      // 同步顺序（与"非窗口测量"一致：`case-switch-while-reading.test.mjs` 已测得**打开乙在甲持锁时
+      // 可以完成**，且被切换跨过的那次读取以 `FORBIDDEN` 结束）：
+      //   ① 甲的真实 snapshot 进锁并暂停 → ② 经**正常导航**离开复核页 → ③ 经**工作区按钮**打开乙
+      //   → ④ 验证乙的案件身份与页面 → ⑤ 放行甲 → ⑥ 验证乙未被迟到结果覆盖、且不再发出甲的重试。
+      // 不绕过按钮、不直调会话。所有等待有上限；`finally` 放行并收齐请求。
+      const readingsFor = (workspaceId: string, mark: number) => readCaseFailureDiagnostics()
+        .filter((row) => typeof row.seq === 'number' && row.seq > mark && row.action === 'review.snapshot'
+          && row.workspaceId === workspaceId);
+      /** 已收到、还没有终态记录的请求数——"在途"是**读出来的**，不是从接缝的名字推断的。 */
+      const outstandingOf = (rows: Array<{ requestId: string; kind: string }>): number => {
+        const kinds = new Map<string, Set<string>>();
+        for (const row of rows) kinds.set(row.requestId, (kinds.get(row.requestId) ?? new Set()).add(row.kind));
+        return [...kinds.values()]
+          .filter((seen) => !seen.has('answered') && !seen.has('thrown') && !seen.has('out-bound')).length;
+      };
+      /** 等"甲那次请求已经结束"的**明确信号**：出现终态记录，并交回它的码。 */
+      const waitForTerminal = async (workspaceId: string, mark: number, ms: number) => {
+        const deadline = Date.now() + ms;
+        for (;;) {
+          const rows = readingsFor(workspaceId, mark);
+          const terminal = rows.filter((row) => row.kind !== 'received')
+            .map((row) => ({ requestId: row.requestId, kind: row.kind, code: row.code }));
+          if (terminal.length > 0) return { terminal, outstanding: outstandingOf(rows) };
+          if (Date.now() >= deadline) return { terminal, outstanding: outstandingOf(rows), timedOut: true };
+          await delay(100);
+        }
+      };
       let releaseSpot: () => void = () => undefined;
-      const phaseMark = diagnosticMark(readCaseFailureDiagnostics());
+      const spotMark = diagnosticMark(readCaseFailureDiagnostics());
       spotGate = () => new Promise<void>((done) => { releaseSpot = done; });
       spotHeld = 0;
       let spotArmed = true;
       try {
+        // ① 进锁并暂停
         await execute(review, `location.hash = '#workspace'`);
         await delay(50);
         await execute(review, `location.hash = '#review'`);
-        const seen = Date.now() + 30_000;
-        while (spotHeld === 0 && Date.now() < seen) await delay(50);
+        const armedBy = Date.now() + 30_000;
+        while (spotHeld === 0 && Date.now() < armedBy) await delay(50);
         assert.equal(spotHeld, 1, 'no read of 甲 was held, so nothing was in flight');
-        readings.reviewSwitchButtonDisabledWhileReading = String(await execute(review,
+        const inFlight = { outstanding: outstandingOf(readingsFor(uiWorkspaceId, spotMark)) };
+        readings.reviewSwitchInFlight = inFlight;
+        assert.equal(inFlight.outstanding, 1,
+          'the held read is not visible as an outstanding request, so "in flight" is not established');
+        readings.reviewSwitchSwitchButtonWhileReading = String(await execute(review,
           `String(document.querySelector('[data-action="open-workspace"]').disabled)`));
+        // ② 正常导航离开复核页；那次读取仍在 Main 里挂着
         await execute(review, `location.hash = '#workspace'`);
         await until(review, `document.querySelector('[data-action="open-workspace"]').disabled === false`, 20_000);
-        // 到这里仍在途：`spotHeld === 1` 且释放还没发生。经按钮切到乙。
-        await clickOpen(yiCaseRoot);
+        assert.equal(outstandingOf(readingsFor(uiWorkspaceId, spotMark)), 1,
+          'the read stopped being outstanding just because the page left the review step');
+        // ③ 经工作区按钮打开乙（不绕过按钮、不直调会话）——**把产品自己的应答记下来**
+        const opened = await openViaButtonAndObserve(yiCaseRoot, YI_LABEL, 60_000);
+        readings.reviewSwitchOpenWhileInFlight = opened;
+        assert.equal(opened.landed, true,
+          'the workspace button did not land on 乙 while 甲\'s read was in flight; the page said: '
+          + JSON.stringify(opened));
         await settleOnCase(YI_LABEL);
-        readings.reviewSwitchSwitchedWhileJiaReadInFlight = true;
+        // ④ 乙的案件身份与页面
+        await atReview();
+        const beforeRelease = { caseId: await pageCase(), rows: await readRows() };
+        readings.reviewSwitchBeforeRelease = { ...beforeRelease,
+          outstandingJia: outstandingOf(readingsFor(uiWorkspaceId, spotMark)) };
+        assert.equal(beforeRelease.caseId, yiWorkspaceId, 'the page is not on 乙: ' + beforeRelease.caseId);
+        assert.deepEqual([...new Set(beforeRelease.rows.map((row) => row.state))], ['undecided'],
+          '乙 shows a decision that belongs to 甲: ' + JSON.stringify(beforeRelease.rows));
+        assert.equal(beforeRelease.rows.some((row) => jiaRowIds.has(row.rowId)), false,
+          '乙 draws 甲\'s rows: ' + JSON.stringify(beforeRelease.rows));
+        const beforeShot = await frame15('review-switch-yi-before-late');
+        // ⑤ 放行甲，等终态记录
         releaseSpot();
         spotArmed = false;
-        await atReview();
-        await delay(1_500);
-        const afterLate = { caseId: await pageCase(), rows: await readRows() };
-        readings.reviewSwitchAfterLateJiaAnswer = afterLate;
-        assert.equal(afterLate.caseId, yiWorkspaceId, 'the late answer moved the page off 乙');
-        assert.deepEqual([...new Set(afterLate.rows.map((row) => row.state))], ['undecided'],
-          'the late answer drew 甲\'s decision state on 乙: ' + JSON.stringify(afterLate.rows));
-        assert.equal(afterLate.rows.some((row) => jiaRowIds.has(row.rowId)), false,
-          'the late answer for 甲 drew 甲\'s rows on 乙: ' + JSON.stringify(afterLate.rows));
-        const shot15 = await frame15('review-switch-after-late');
+        const ended = await waitForTerminal(uiWorkspaceId, spotMark, 30_000);
+        readings.reviewSwitchLateJiaAnswer = ended;
+        assert.equal(ended.timedOut, undefined,
+          'the late read produced no terminal record, so "it ended" is not established: ' + JSON.stringify(ended));
+        assert.deepEqual(ended.terminal.map((row) => row.code), ['FORBIDDEN'],
+          'the late answer was not refused by the session epoch: ' + JSON.stringify(ended.terminal));
+        assert.equal(ended.outstanding, 0, 'the request is still outstanding after its terminal record');
+        // ⑥ 迟到结果落地之后：**多次采样**（不是放行后立刻截一张图）
+        const samples: Array<{ caseId: string; rows: unknown }> = [];
+        for (let index = 0; index < 6; index += 1) {
+          samples.push({ caseId: await pageCase(), rows: await readRows() });
+          await delay(1_000);
+        }
+        readings.reviewSwitchAfterLateSamples = samples;
+        for (const [index, sample] of samples.entries()) {
+          assert.equal(sample.caseId, yiWorkspaceId, `sample ${index}: the page left 乙`);
+          assert.deepEqual(sample.rows, beforeRelease.rows,
+            `sample ${index}: the page changed after 甲's late answer`);
+        }
+        const afterShot = await frame15('review-switch-after-late');
         const counted = countAttemptsByWorkspace(readCaseFailureDiagnostics(),
-          { mark: phaseMark, action: 'review.snapshot', workspaceId: uiWorkspaceId });
+          { mark: spotMark, action: 'review.snapshot', workspaceId: uiWorkspaceId });
         const countedYi = countAttemptsByWorkspace(readCaseFailureDiagnostics(),
-          { mark: phaseMark, action: 'review.snapshot', workspaceId: yiWorkspaceId });
+          { mark: spotMark, action: 'review.snapshot', workspaceId: yiWorkspaceId });
         readings.reviewSwitchInFlightCounts = { jia: counted, yi: countedYi };
         assert.equal(counted.complete, true, 'the phase cannot be attributed: ' + JSON.stringify(counted));
         assert.equal(counted.attempts, 1,
-          '甲 was read more than once after the switch, so its retries did not stop: ' + JSON.stringify(counted));
+          '甲 was read again after the switch, so its retries did not stop: ' + JSON.stringify(counted));
         assert.ok(countedYi.attempts >= 1, '乙 was never read, so this is not the switch it claims');
-        annotations15.push({ jiaShot1, yiShot, shot15, jia: jia.rows.length, yi: yi.rows.length });
+        annotations15.push({ jiaShot1, yiShot, beforeShot, afterShot,
+          jia: jia.rows.length, yi: yi.rows.length });
       } finally { releaseSpot(); if (spotArmed) spotGate = null; }
       readings.reviewSwitchScreenshots = annotations15;
       checks.reviewSwitchStaysOnTheCurrentCase = true;

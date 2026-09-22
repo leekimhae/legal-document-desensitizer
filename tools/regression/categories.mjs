@@ -85,6 +85,7 @@ export const MEMBERSHIP = {
     'tests/product/case-diagnostic-attribution.test.mjs',
     'tests/product/case-error-code-closure.test.mjs',
     'tests/product/case-failure-diagnostics.test.mjs',
+    'tests/product/case-switch-while-reading.test.mjs',
     'tests/product/case-idempotency.test.mjs',
     'tests/product/case-session-envelope.test.mjs',
     'tests/product/case-session-epoch.test.mjs',

@@ -745,7 +745,11 @@ async function run(): Promise<void> {
       const bytes = image.toPNG();
       const { width, height } = image.getSize();
       assert.ok(width > 200 && height > 200, `${name}: the capture is ${width}x${height}`);
-      const file = join(reviewDir, `${name}.png`);
+      // Bound to this run: a fixed name would be overwritten by the next run and then read
+      // against an older report.  The short form keeps the path readable; the artifact and
+      // the recorded hash are what tie the picture to the run.
+      const stamp = runId.slice(0, 8);
+      const file = join(reviewDir, `${name}-${stamp}.png`);
       await writeFile(file, bytes);
       readings[`${name}Screenshot`] = relative(root, file);
       readings[`${name}FrameSha256`] = frameSha(bytes);
@@ -761,7 +765,7 @@ async function run(): Promise<void> {
         `document.querySelector('[data-panel="review"] [data-row]')?.scrollIntoView({ block: 'center' })`);
       await paint();
       const tableState = await pageState();
-      const tableFile = join(reviewDir, `${name}-table.png`);
+      const tableFile = join(reviewDir, `${name}-${stamp}-table.png`);
       const tableImage = await grab(`${name}-table`);
       await writeFile(tableFile, tableImage.toPNG());
       readings[`${name}TableScreenshot`] = relative(root, tableFile);

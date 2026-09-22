@@ -325,6 +325,28 @@ async function run(): Promise<void> {
   const failureName = reviewStepOnly ? 'case-window-review-step-failure.json' : 'case-window-failure.json';
 
   try {
+    // WB-03.  A truncation taken from this entry rather than from a fresh probe: the case, the
+    // store, the channel, the session, the window security and every IPC install are the real
+    // ones, and the run stops as soon as the page has loaded and answered.  No engine runs and
+    // nothing is captured, so a failure here is about the wiring and nothing else.
+    if (process.env.WB02_IPC_ONLY === '1') {
+      stage('i1 window through the acceptance wiring');
+      const window = makeWindow();
+      await ready(window);
+      const state = await execute(window,
+        `(async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          return { readyState: document.readyState, title: document.title, hash: location.hash,
+            panels: Array.from(document.querySelectorAll('[data-panel]')).map((n) => n.getAttribute('data-panel')) }; })()`);
+      readings.truncatedPageState = state;
+      checks.truncatedRunReachedThePage = true;
+      stage('i2 stopping before any section');
+      await writeFile(join(artifacts, 'case-window-ipc-only.json'), JSON.stringify({
+        schemaVersion: 1, task: 'WB-02', mode: 'ipc-only', status: 'reached-the-page', runId,
+        capturedAt: new Date().toISOString(), checks, readings,
+      }, null, 2) + '\n');
+      console.log(JSON.stringify({ task: 'WB-02', mode: 'ipc-only', status: 'reached-the-page' }));
+      return;
+    }
     if (!reviewStepOnly) {
     const window = makeWindow();
     await ready(window);

@@ -329,22 +329,65 @@ async function run(): Promise<void> {
     // store, the channel, the session, the window security and every IPC install are the real
     // ones, and the run stops as soon as the page has loaded and answered.  No engine runs and
     // nothing is captured, so a failure here is about the wiring and nothing else.
-    if (process.env.WB02_IPC_ONLY === '1') {
+    // A truncation taken from this entry, in the order the review section actually does things -
+    // read off the source rather than assumed.  Between the section's first line and 12a the
+    // section also creates its artifact directory and navigates the page to `#workspace`; the
+    // truncated runs before this one did neither, so those steps are in the ladder too.
+    //
+    // `WB02_IPC_ONLY=1`: window + load + read the page.
+    // `WB02_IPC_ONLY=2`: + the `#workspace` navigation.
+    // `WB02_IPC_ONLY=3`: + the create request through the bridge.
+    // Every event carries the ids it happened on, so a run that dies says where it got to.
+    const ipcOnly = process.env.WB02_IPC_ONLY;
+    if (ipcOnly !== undefined) {
+      const trace: Array<Record<string, unknown>> = [];
+      const tracePush = (name: string, extra: Record<string, unknown> = {}) =>
+        trace.push({ name, at: new Date().toISOString(), ...extra });
+      const finish = async (status: string, code: number, window?: Electron.BrowserWindow) => {
+        readings.truncatedTrace = trace;
+        if (window && !window.isDestroyed())
+          readings.truncatedFinalPage = await execute(window,
+            `(async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+              return { readyState: document.readyState, title: document.title, hash: location.hash }; })()`);
+        await writeFile(join(artifacts, 'case-window-ipc-only-' + ipcOnly + '.json'), JSON.stringify({
+          schemaVersion: 1, task: 'WB-02', mode: 'ipc-only-' + ipcOnly, status, runId,
+          capturedAt: new Date().toISOString(), checks, readings,
+        }, null, 2) + '\n');
+        console.log(JSON.stringify({ task: 'WB-02', mode: 'ipc-only-' + ipcOnly, status }));
+        process.exitCode = code;
+      };
       stage('i1 window through the acceptance wiring');
+      tracePush('before-window');
       const window = makeWindow();
+      tracePush('window-created', { windowId: window.id, webContentsId: window.webContents.id });
       await ready(window);
-      const state = await execute(window,
+      tracePush('loaded', { windowId: window.id, webContentsId: window.webContents.id,
+        url: window.webContents.getURL() });
+      await execute(window,
         `(async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
           return { readyState: document.readyState, title: document.title, hash: location.hash,
             panels: Array.from(document.querySelectorAll('[data-panel]')).map((n) => n.getAttribute('data-panel')) }; })()`);
-      readings.truncatedPageState = state;
-      checks.truncatedRunReachedThePage = true;
-      stage('i2 stopping before any section');
-      await writeFile(join(artifacts, 'case-window-ipc-only.json'), JSON.stringify({
-        schemaVersion: 1, task: 'WB-02', mode: 'ipc-only', status: 'reached-the-page', runId,
-        capturedAt: new Date().toISOString(), checks, readings,
-      }, null, 2) + '\n');
-      console.log(JSON.stringify({ task: 'WB-02', mode: 'ipc-only', status: 'reached-the-page' }));
+      tracePush('page-read');
+      if (ipcOnly === '1') { stage('i2 stopping after the page read'); await finish('reached-the-page', 0, window); return; }
+
+      stage('i3 the section navigation');
+      await execute(window, `location.hash = '#workspace'`);
+      tracePush('hash-set', { to: '#workspace' });
+      await execute(window,
+        `(async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          return location.hash; })()`);
+      tracePush('hash-read');
+      if (ipcOnly === '2') { stage('i4 stopping after the navigation'); await finish('navigated', 0, window); return; }
+
+      stage('i5 the create request through the bridge');
+      const createRequest2 = { protocolVersion: 1, requestId: randomUUID(), action: 'create',
+        caseLabel: '窗口验收复核案件' };
+      tracePush('create-sent', { requestId: createRequest2.requestId });
+      const created2 = await execute(window,
+        `window.caseWorkspace.request(${JSON.stringify(createRequest2)})`) as WorkspaceResponse;
+      const created2Id = created2.ok ? (created2.workspace?.workspaceId ?? null) : null;
+      tracePush('create-returned', { ok: created2.ok, workspaceId: created2Id });
+      await finish(created2.ok ? 'created-a-case' : 'create-refused', created2.ok ? 0 : 1, window);
       return;
     }
     if (!reviewStepOnly) {

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, parsePromptPids,
-  reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout } from '../../desktop/electron/acceptance-timeout.ts';
+import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, countDistinctAttempts,
+  parsePromptPids, reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout } from '../../desktop/electron/acceptance-timeout.ts';
 
 test('a wait that answers keeps its answer and its value', async () => {
   const value = await withTimeout(Promise.resolve({ ok: true }), 1_000, 'stage a');
@@ -124,4 +124,23 @@ test('a review scenario passes only with both frames, each decodable and on the 
     assert.equal(verdict.ok, false, `${label} must not pass`);
     assert.ok(verdict.missing.length > 0, `${label} must say what is wrong with it`);
   }
+});
+
+test('a phase counts requests, not the records a request leaves behind', () => {
+  const rows = [
+    { action: 'review.snapshot', kind: 'received', requestId: 'a' },
+    { action: 'review.snapshot', kind: 'thrown', requestId: 'a' },
+    { action: 'review.snapshot', kind: 'received', requestId: 'b' },
+    { action: 'review.snapshot', kind: 'answered', requestId: 'b' },
+    { action: 'policy.get', kind: 'received', requestId: 'c' },
+    { action: 'policy.get', kind: 'answered', requestId: 'c' },
+  ];
+  assert.equal(countDistinctAttempts(rows, 'review.snapshot'), 2,
+    'received plus thrown (or answered) for one id is one attempt, not two');
+  assert.equal(countDistinctAttempts(rows, 'policy.get'), 1);
+  assert.equal(countDistinctAttempts(rows.slice(0, 2), 'review.snapshot'), 1);
+  assert.equal(countDistinctAttempts([], 'review.snapshot'), 0);
+  // A record with no id cannot be matched to another, so it counts on its own: two such records
+  // are two attempts, never one.
+  assert.equal(countDistinctAttempts([{ action: 'review.snapshot' }, { action: 'review.snapshot' }], 'review.snapshot'), 2);
 });

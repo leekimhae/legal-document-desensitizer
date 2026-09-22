@@ -82,6 +82,21 @@ export function reviewStepEvidenceComplete(frames: ReviewFrameEvidence[]): { ok:
   return { ok: missing.length === 0, missing };
 }
 
+/** WB-03.  How many times the page asked, counted from the channel's own records.
+ *
+ *  A request leaves **two** records - one when it arrives, one when it is answered - so counting
+ *  records counts every request twice.  What a phase costs is the number of **distinct request
+ *  ids**, and that is what this returns: same id, one attempt, whoever recorded it. */
+export function countDistinctAttempts(records: readonly { action?: string; kind?: string; requestId?: string }[],
+  action: string): number {
+  const mine = records.filter((row) => row.action === action);
+  const ids = mine.filter((row) => typeof row.requestId === 'string' && row.requestId.length > 0);
+  // A record without an id cannot be matched to another, so it is counted on its own rather than
+  // collapsed with the others: undercounting an attempt would let an exhausted retry look shorter
+  // than it was.
+  return new Set(ids.map((row) => String(row.requestId))).size + (mine.length - ids.length);
+}
+
 export const timeoutError = (ms: number, label: string): Error =>
   new Error(`acceptance stage timed out after ${ms}ms: ${label}`);
 

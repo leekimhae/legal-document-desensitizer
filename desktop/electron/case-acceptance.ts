@@ -61,8 +61,8 @@ import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
-import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout,
-  type ReviewFrameEvidence } from './acceptance-timeout.ts';
+import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, countDistinctAttempts, reviewStepEvidenceComplete, stageLine,
+  watchForPrompt, withTimeout, type ReviewFrameEvidence } from './acceptance-timeout.ts';
 
 const root = resolve(__dirname, '../..');
 const artifacts = join(root, 'artifacts/WB-02');
@@ -992,69 +992,93 @@ async function run(): Promise<void> {
       checks.reviewFailureShownThenRecovered = true;
 
     // ---- 14. 确定性忙碌：真锁 ＋ 页面真实的 review.snapshot ----------------------------
-    // 锁用产品的 `withCaseLock` 拿（不是模拟），页面走真实桥发出真实读取；持锁与释放都用
-    // 明确信号（Promise），不用固定延时猜时序；`finally` 保证释放，且每一步都有 deadline。
+    // 两条路径分开做，因为它们的结论不同：
+    //   A 重试上限内恢复：真持锁 → 观测到页面**至少一次** snapshot 返回 BUSY → 用明确信号
+    //     释放 → 断言**自动重试**拿到数据（不靠人去重新点）。
+    //   B 重试耗尽：持续持锁 → 断言**恰好 1 + REVIEW_BUSY_RETRIES 次**请求、requestId 各异、
+    //     页面明确显示 BUSY 且无行；释放后经**页面可用路径**（重挂载）再读，才断言恢复。
+    // 计数按 requestId 去重（received/answered 是同一请求的两条记录），并核对诊断缓冲上限
+    // 没有截掉本相位的证据。锁在 finally 释放，持锁那一支被 await 收齐。
     if (process.env.WB02_REVIEW_BUSY === '1') {
       const stamp14 = runId.slice(0, 8);
+      const busyPath = process.env.WB02_BUSY_STAGE === 'B';
       let releaseLock: () => void = () => undefined;
       const released = new Promise<void>((done) => { releaseLock = done; });
       let lockHeld: () => void = () => undefined;
       const held = new Promise<void>((done) => { lockHeld = done; });
       let holder: Promise<unknown> = Promise.resolve();
-      const requestsOf = () => readCaseFailureDiagnostics()
-        .filter((row) => row.action === 'review.snapshot')
-        .map((row) => ({ kind: row.kind, requestId: row.requestId }));
+      const diagnostics = () => readCaseFailureDiagnostics();
+      const attemptsSince = (mark: number) => countDistinctAttempts(diagnostics().slice(mark), 'review.snapshot');
       const rowsOnPage = async (): Promise<string[]> => (await pageState()).rows as string[];
-      const pageText = async (): Promise<string> => String(await execute(review,
+      const panelText = async (): Promise<string> => String(await execute(review,
         `String(document.querySelector('[data-panel="review"]').textContent)`));
-
-      try {
-        stage('14a the page reads with the lock free (baseline)');
-        await atReview();
-        const baselineRows = await rowsOnPage();
-        assert.ok(baselineRows.length > 0, 'the case has no rows, so the busy path cannot be told from an empty page');
-
-        // 真锁：用产品自己的加锁函数拿住案件锁，拿到后才继续（明确信号）。
-        stage('14b holding the real case lock');
-        holder = withCaseLock(uiCaseRoot, async () => { lockHeld(); await released; });
-        await withTimeout(held, 10_000, 'the lock holder never reported that it held the lock');
-        const beforeBusy = requestsOf().length;
-
-        // 让页面重新读取（切走再回来触发面板重挂载），并等**页面自己**说出 BUSY —— 这是
-        // 页面的信号，不是我们的等待；面板会在重试上限内自己重试，我们把锁留到它耗尽。
+      const remount = async (): Promise<void> => {
         await execute(review, `location.hash = '#workspace'`);
         await execute(review, `location.hash = '#review'`);
-        const busySeen = await until(review,
-          `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('BUSY')`, 20_000);
-        void busySeen;
-        const busyText = await pageText();
-        await paint();
-        const busyFile = join(reviewDir, 'review-busy-' + stamp14 + '.png');
-        await writeFile(busyFile, (await grab('review-busy')).toPNG());
-        const busyRows = await rowsOnPage();
-        readings.reviewBusyPageState = { ...(await pageState()), text: busyText.slice(0, 200) };
-        readings.reviewBusyScreenshot = relative(root, busyFile);
-        readings.reviewBusyRequests = requestsOf().slice(beforeBusy);
-        assert.match(busyText, /BUSY/u, 'the page did not report the busy refusal it met');
-        assert.equal(busyRows.length, 0,
-          'a busy read drew rows: either stale data or a normal empty page, and both would mislead');
+      };
+
+      try {
+        stage('14 baseline: the page reads with the lock free');
+        await atReview();
+        assert.ok((await rowsOnPage()).length > 0, 'the case has no rows, so busy cannot be told from empty');
+
+        stage('14 hold the real case lock');
+        holder = withCaseLock(uiCaseRoot, async () => { lockHeld(); await released; });
+        await withTimeout(held, 10_000, 'the lock holder never reported that it held the lock');
+        const mark = diagnostics().length;
+        assert.ok(mark < 32, 'the diagnostics buffer is already full, so this phase cannot be attributed');
+
+        stage('14 remount the panel so its own read goes out against the lock');
+        await remount();
+
+        if (!busyPath) {
+          // A：观测到**一次** BUSY 就释放，然后看页面是否靠自己重试拿到数据。
+          await until(review,
+            `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('BUSY')`, 20_000);
+          const gotBusy = attemptsSince(mark);
+          assert.ok(gotBusy >= 1, 'no snapshot attempt met the held lock, so branch A has nothing to release');
+          releaseLock();
+          await until(review,
+            `(document.querySelectorAll('[data-panel="review"] [data-row]')).length > 0`, 30_000);
+          readings.reviewBusyRecoveredWithinRetries = { attempts: gotBusy,
+            rows: await rowsOnPage(), text: (await panelText()).slice(0, 160) };
+          assert.match(await panelText(), /逐行查看/u,
+            'the page never showed data again inside the retry bound');
+        } else {
+          // B：持锁到耗尽，断言恰好四次请求、id 各异、页面明确显示忙碌且没有行。
+          const exhausted = await until(review,
+            `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('BUSY')`, 30_000);
+          void exhausted;
+          const attempts = attemptsSince(mark);
+          const ids = new Set(diagnostics().slice(mark)
+            .filter((row) => row.action === 'review.snapshot').map((row) => row.requestId));
+          readings.reviewBusyExhausted = { attempts, distinctRequestIds: ids.size,
+            rows: await rowsOnPage(), text: (await panelText()).slice(0, 160) };
+          assert.equal(attempts, 4, 'a persistently busy page should cost one first attempt plus three');
+          assert.equal(ids.size, 4, 'each attempt carries its own request id');
+          assert.match(await panelText(), /BUSY/u, 'the page did not say it was busy');
+          assert.equal((await rowsOnPage()).length, 0,
+            'a busy read drew rows: stale data or a normal empty page would both mislead');
+          await paint();
+          const busyFile = join(reviewDir, 'review-busy-' + stamp14 + '.png');
+          await writeFile(busyFile, (await grab('review-busy')).toPNG());
+          readings.reviewBusyScreenshot = relative(root, busyFile);
+        }
       } finally {
-        // 无论成功失败：释放锁，并把持有者这一支异步任务收回来。
         releaseLock();
         await holder.catch(() => undefined);
       }
 
-      stage('14c the same page reads when the lock is free again');
+      stage('14 the page reads again once the lock is free');
+      await remount();
       await until(review,
-        `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('逐行查看')`, 30_000);
-      const recoveredRows = await rowsOnPage();
-      assert.ok(recoveredRows.length > 0, 'the page did not recover after the lock was released');
+        `(document.querySelectorAll('[data-panel="review"] [data-row]')).length > 0`, 30_000);
+      readings.reviewBusyRecovered = { rows: await rowsOnPage(), text: (await panelText()).slice(0, 160) };
+      assert.match(await panelText(), /逐行查看/u, 'the page did not recover after the lock was released');
       await paint();
       const recoveredFile = join(reviewDir, 'review-busy-recovered-' + stamp14 + '.png');
       await writeFile(recoveredFile, (await grab('review-busy-recovered')).toPNG());
-      readings.reviewBusyRecoveredPageState = { ...(await pageState()), text: (await pageText()).slice(0, 200) };
       readings.reviewBusyRecoveredScreenshot = relative(root, recoveredFile);
-      readings.reviewBusyAllRequests = requestsOf();
       checks.reviewBusyIsNamedAndNotDrawnAsData = true;
     }
     }

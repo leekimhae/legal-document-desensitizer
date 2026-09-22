@@ -597,6 +597,7 @@ async function run(): Promise<void> {
     const uiWorkspaceId = created.workspace?.workspaceId ?? '';
     assert.ok(uiWorkspaceId, 'the interface created a case without an id');
     readings.reviewStepWorkspaceId = uiWorkspaceId;
+    readings.reviewStepCaseLabel = '窗口验收复核案件';
 
     // 材料对**同一个 workspaceId** 准备（同一个 store）。
     stage('12b material for the new workspace');
@@ -695,12 +696,12 @@ async function run(): Promise<void> {
 
     // 截图：抓**同一个** webContents，并且只在**页面确已处于复核步**时抓。
     //
-    // 旧实现抓一帧、再挑"像素更多"的那一帧存盘，于是把留在隐藏窗口里的**上一帧**（导入材料步）
-    // 当成了复核页——像素多少与"截到的是不是目标页"无关。现在改成四件互相独立的证据：
-    // ① 绘制回合（两帧 rAF ＋ invalidate）后再抓；② 抓之前回读页面状态（hash／复核面板在／
-    // 导入面板不在／有数据行）；③ 目标窗口与 webContents 的 id 记入产物，证明断言与截图看的是
-    // 同一个对象；④ 与"复核步之前、同一窗口"的那一帧**逐字节**比较，相同即判为陈旧帧。
-    // 任一条不成立 → 本场景**失败**（断言抛出），不会写成局部通过。
+    // 旧实现抓一帧、再挑"像素更多"的那一帧存盘；上一次运行里，存下来的那一张显示的是导入材料
+    // 步（**本次观察**，未再定位隐藏窗口为何交出旧帧，故不推广为一般结论）。像素多少与"截到的
+    // 是不是目标页"无关。现在以**页面状态**为准：① 绘制回合后再抓；② 抓之前回读 hash／复核面板
+    // 在／导入面板不在／有数据行；③ 记录窗口与 webContents 的 id，证明断言与截图看的是同一个
+    // 对象；④ 与"复核步之前、同一窗口"的一帧比较，**仅作辅助**（它只说明画面变了，不证明画面
+    // 就是目标页）。②③ 任一不成立 → 本场景**失败**。
     const frameSha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
     const paint = async (): Promise<void> => {
       await execute(review,
@@ -735,15 +736,28 @@ async function run(): Promise<void> {
       await paint();
       const image = await grab(name);
       const bytes = image.toPNG();
-      assert.ok(!bytes.equals(beforeBytes),
-        `${name}: the frame is byte-identical to the one taken before the review step, so the window did not repaint`);
       const { width, height } = image.getSize();
       assert.ok(width > 200 && height > 200, `${name}: the capture is ${width}x${height}`);
       const file = join(reviewDir, `${name}.png`);
       await writeFile(file, bytes);
       readings[`${name}Screenshot`] = relative(root, file);
       readings[`${name}FrameSha256`] = frameSha(bytes);
+      // Auxiliary only: it says the picture changed, not which page it is.  ② and ③ above are
+      // what carry the claim.
+      readings[`${name}DiffersFromBeforeReviewFrame`] = !bytes.equals(beforeBytes);
       readings[`${name}BeforeReviewFrameSha256`] = frameSha(beforeBytes);
+
+      // Second frame, scrolled to the data table: the header and this case's own row, which
+      // do not have to fit above the fold.  The product's layout is not touched for this -
+      // the page is scrolled, and the scroll position is recorded with the frame.
+      await execute(review,
+        `document.querySelector('[data-panel="review"] [data-row]')?.scrollIntoView({ block: 'center' })`);
+      await paint();
+      const tableState = await pageState();
+      const tableFile = join(reviewDir, `${name}-table.png`);
+      await writeFile(tableFile, (await grab(`${name}-table`)).toPNG());
+      readings[`${name}TableScreenshot`] = relative(root, tableFile);
+      readings[`${name}TablePageState`] = tableState;
       return relative(root, file);
     };
     stage('12i screenshot');

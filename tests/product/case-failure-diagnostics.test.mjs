@@ -68,11 +68,14 @@ test('a refusal inside the handler leaves a record that names the request and th
   const refused = await channel.controller.handle(request, () => true);
   assert.equal(refused.ok, false, JSON.stringify(refused));
 
-  const records = controller.readCaseFailureDiagnostics().filter((row) => row.requestId === request.requestId);
+  // One request leaves more than one record now (it arrives, then it is refused), so the reading
+  // this check is about is the record of the refusal itself.
+  const records = controller.readCaseFailureDiagnostics()
+    .filter((row) => row.requestId === request.requestId && row.kind === 'thrown');
   assert.equal(records.length, 1, 'exactly one record for this request, or the correlation is ambiguous');
   const [record] = records;
   assert.deepEqual(Object.keys(record).sort(),
-    ['action', 'at', 'code', 'kind', 'name', 'path', 'requestId'],
+    ['action', 'at', 'code', 'kind', 'name', 'path', 'requestId', 'seq'],
     'a closed set of fields: name, code, call site - and no message, which can carry case text');
   assert.equal(record.action, 'scan.run');
   assert.equal(record.kind, 'thrown');
@@ -126,4 +129,16 @@ test('a recorder that fails does not change the answer it was observing', async 
   // bound as "the recorder was not restored".
   assert.equal(controller.readCaseFailureDiagnostics().at(-1).requestId, restored.requestId,
     'the seam restores the real recorder: the newest record belongs to this request');
+});
+
+test('a record carries a number that never repeats, so a lost one can be seen', async (t) => {
+  const { channel, controller, workspaceId } = await fixture(t);
+  for (let index = 0; index < 3; index += 1) await channel.controller.handle(scanRequest(workspaceId), () => true);
+  const records = controller.readCaseFailureDiagnostics();
+  assert.ok(records.length >= 3);
+  const numbers = records.map((row) => row.seq);
+  assert.deepEqual(numbers, [...numbers].sort((a, b) => a - b), 'the numbers must not go backwards');
+  assert.equal(new Set(numbers).size, numbers.length, 'and must not repeat');
+  assert.equal(typeof controller.readCaseFailureDiagnosticsDropped(), 'number',
+    'how much the bound dropped has to be readable, or "nothing was lost" is not checkable');
 });

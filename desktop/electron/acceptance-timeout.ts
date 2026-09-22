@@ -82,19 +82,30 @@ export function reviewStepEvidenceComplete(frames: ReviewFrameEvidence[]): { ok:
   return { ok: missing.length === 0, missing };
 }
 
-/** WB-03.  How many times the page asked, counted from the channel's own records.
+/** WB-03.  How many times a page asked, counted from the channel's own records.
  *
- *  A request leaves **two** records - one when it arrives, one when it is answered - so counting
- *  records counts every request twice.  What a phase costs is the number of **distinct request
- *  ids**, and that is what this returns: same id, one attempt, whoever recorded it. */
-export function countDistinctAttempts(records: readonly { action?: string; kind?: string; requestId?: string }[],
-  action: string): number {
+ *  Three things this refuses to do.  It does not count *records*: one request leaves two of them
+ *  (it arrives, it is answered), so a record count would double every attempt.  It does not count
+ *  records of other actions: the caller names the action, and the phase's slice names the case and
+ *  the scenario.  And it does not guess: a record without a request id cannot be matched to
+ *  another, so its presence makes the whole reading **incomplete** and the count `null` - a number
+ *  that might be wrong is worse than no number when the check is "exactly four attempts". */
+export interface AttemptCount {
+  complete: boolean; attempts: number | null; withoutId: number; requestIds: string[];
+}
+
+export function countAttempts(records: readonly { action?: string; kind?: string; requestId?: string }[],
+  action: string): AttemptCount {
   const mine = records.filter((row) => row.action === action);
-  const ids = mine.filter((row) => typeof row.requestId === 'string' && row.requestId.length > 0);
-  // A record without an id cannot be matched to another, so it is counted on its own rather than
-  // collapsed with the others: undercounting an attempt would let an exhausted retry look shorter
-  // than it was.
-  return new Set(ids.map((row) => String(row.requestId))).size + (mine.length - ids.length);
+  const ids: string[] = [];
+  let withoutId = 0;
+  for (const row of mine) {
+    if (typeof row.requestId === 'string' && row.requestId.length > 0) ids.push(row.requestId);
+    else withoutId += 1;
+  }
+  const distinct = [...new Set(ids)];
+  return { complete: withoutId === 0, attempts: withoutId === 0 ? distinct.length : null,
+    withoutId, requestIds: distinct };
 }
 
 export const timeoutError = (ms: number, label: string): Error =>

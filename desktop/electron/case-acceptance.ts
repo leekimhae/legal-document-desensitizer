@@ -49,7 +49,7 @@ import { createMainWindow } from './window';
 import { nativeSecretPrompt } from './case/secret-prompt.ts';
 import { prepareCaseMaterial } from './case/acceptance-material.ts';
 import { withCaseLock } from './case/commit-store.ts';
-import { readCaseFailureDiagnostics } from './case/case-controller.ts';
+import { readCaseFailureDiagnostics, readCaseFailureDiagnosticsDropped } from './case/case-controller.ts';
 import { SALT_FILE_RELATIVE } from './case/passphrase-record.ts';
 import { REVIEW_SALT_RELATIVE } from './case/review-salt.ts';
 import { CaseSessionRegistry } from './case/session-registry.ts';
@@ -61,7 +61,7 @@ import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
-import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, countDistinctAttempts, reviewStepEvidenceComplete, stageLine,
+import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, countAttempts, reviewStepEvidenceComplete, stageLine,
   watchForPrompt, withTimeout, type ReviewFrameEvidence } from './acceptance-timeout.ts';
 
 const root = resolve(__dirname, '../..');
@@ -1024,7 +1024,7 @@ async function run(): Promise<void> {
       const held = new Promise<void>((done) => { lockHeld = done; });
       let holder: Promise<unknown> = Promise.resolve();
       const diagnostics = () => readCaseFailureDiagnostics();
-      const attemptsSince = (mark: number) => countDistinctAttempts(diagnostics().slice(mark), 'review.snapshot');
+      const attemptsSince = (mark: number) => countAttempts(diagnostics().slice(mark), 'review.snapshot');
       const rowsOnPage = async (): Promise<string[]> => (await pageState()).rows as string[];
       const panelText = async (): Promise<string> => String(await execute(review,
         `String(document.querySelector('[data-panel="review"]').textContent)`));
@@ -1042,7 +1042,7 @@ async function run(): Promise<void> {
         holder = withCaseLock(uiCaseRoot, async () => { lockHeld(); await released; });
         await withTimeout(held, 10_000, 'the lock holder never reported that it held the lock');
         const mark = diagnostics().length;
-        assert.ok(mark < 32, 'the diagnostics buffer is already full, so this phase cannot be attributed');
+        const droppedBefore = readCaseFailureDiagnosticsDropped();
 
         stage('14 remount the panel so its own read goes out against the lock');
         await remount();
@@ -1052,7 +1052,9 @@ async function run(): Promise<void> {
           await until(review,
             `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('BUSY')`, 20_000);
           const gotBusy = attemptsSince(mark);
-          assert.ok(gotBusy >= 1, 'no snapshot attempt met the held lock, so branch A has nothing to release');
+          assert.ok(gotBusy.complete, 'a record without a request id makes this phase incomplete; the count is not guessed');
+          assert.ok((gotBusy.attempts ?? 0) >= 1,
+            'no snapshot attempt met the held lock, so branch A has nothing to release');
           releaseLock();
           await until(review,
             `(document.querySelectorAll('[data-panel="review"] [data-row]')).length > 0`, 30_000);
@@ -1065,13 +1067,17 @@ async function run(): Promise<void> {
           const exhausted = await until(review,
             `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('BUSY')`, 30_000);
           void exhausted;
-          const attempts = attemptsSince(mark);
-          const ids = new Set(diagnostics().slice(mark)
-            .filter((row) => row.action === 'review.snapshot').map((row) => row.requestId));
-          readings.reviewBusyExhausted = { attempts, distinctRequestIds: ids.size,
+          const counted = attemptsSince(mark);
+          const dropped = readCaseFailureDiagnosticsDropped() - droppedBefore;
+          readings.reviewBusyExhausted = { complete: counted.complete, attempts: counted.attempts,
+            withoutId: counted.withoutId, requestIds: counted.requestIds, droppedInPhase: dropped,
             rows: await rowsOnPage(), text: (await panelText()).slice(0, 160) };
-          assert.equal(attempts, 4, 'a persistently busy page should cost one first attempt plus three');
-          assert.equal(ids.size, 4, 'each attempt carries its own request id');
+          assert.equal(counted.complete, true,
+            'a record without a request id makes this phase incomplete; the count is not guessed');
+          assert.equal(dropped, 0,
+            'the diagnostics bound dropped records during this phase, so its count cannot be trusted');
+          assert.equal(counted.attempts, 4, 'a persistently busy page should cost one first attempt plus three');
+          assert.equal(counted.requestIds.length, 4, 'each attempt carries its own request id');
           assert.match(await panelText(), /BUSY/u, 'the page did not say it was busy');
           assert.equal((await rowsOnPage()).length, 0,
             'a busy read drew rows: stale data or a normal empty page would both mislead');

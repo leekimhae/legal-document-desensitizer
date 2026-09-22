@@ -1043,11 +1043,20 @@ export function createCaseController(deps: CaseControllerDeps) {
  *  Bounded, and deliberately without messages: an error message here can carry a path or a
  *  fragment of case text, and this record must never become a second copy of either. */
 export interface CaseFailureDiagnostic {
+  /** Monotonic in this process and never reset: a gap in these numbers is a record that was
+   *  dropped, so "was anything lost" is answerable from the records themselves. */
+  seq: number;
   requestId: string; action: string; kind: 'received' | 'thrown' | 'out-bound' | 'answered';
   name: string; code: string | null; path: string | null; at: string;
 }
 const failureDiagnostics: CaseFailureDiagnostic[] = [];
+/** How many records the bound has evicted.  The bound is a reading, not a promise: a phase that
+ *  needs to be sure nothing was lost has to check this, because "there was room when it started"
+ *  says nothing about the middle of it. */
+let failureDiagnosticsDropped = 0;
 export function readCaseFailureDiagnostics(): CaseFailureDiagnostic[] { return failureDiagnostics; }
+export function readCaseFailureDiagnosticsDropped(): number { return failureDiagnosticsDropped; }
+let failureDiagnosticsSeq = 0;
 
 /** Test seam, in the same spirit as `recordTask`: the recording must be observable as
  *  "did not happen" without arranging for the producer to be unreachable. */
@@ -1062,8 +1071,10 @@ function recordFailure(action: string, error: unknown, requestId: string,
     // The two ends of a request's life in this process.  Without them, "nothing was recorded"
     // cannot be told from "it never arrived" - and that distinction is the whole question
     // when a client answers `INVALID_RESPONSE` for a request the channel may never have seen.
-    failureDiagnostics.push({ requestId, action, kind, name: 'ok', code: null, path: null, at: 'ok' });
-    if (failureDiagnostics.length > 32) failureDiagnostics.shift();
+    failureDiagnosticsSeq += 1;
+    failureDiagnostics.push({ seq: failureDiagnosticsSeq, requestId, action, kind, name: 'ok',
+      code: null, path: null, at: 'ok' });
+    if (failureDiagnostics.length > 32) { failureDiagnostics.shift(); failureDiagnosticsDropped += 1; }
     return;
   }
   const name = error instanceof Error ? error.name : typeof error;
@@ -1082,8 +1093,10 @@ function recordFailure(action: string, error: unknown, requestId: string,
     const frame = frames.find((line) => /desktop[\\/]/u.test(line)) ?? frames[0] ?? '';
     at = /([^\\/()\s]+:\d+:\d+)/u.exec(frame)?.[1] ?? '(no frame)';
   }
-  failureDiagnostics.push({ requestId, action, kind, name, code: typeof raw === 'string' ? raw : null, path, at });
-  if (failureDiagnostics.length > 32) failureDiagnostics.shift();
+  failureDiagnosticsSeq += 1;
+  failureDiagnostics.push({ seq: failureDiagnosticsSeq, requestId, action, kind, name,
+    code: typeof raw === 'string' ? raw : null, path, at });
+  if (failureDiagnostics.length > 32) { failureDiagnostics.shift(); failureDiagnosticsDropped += 1; }
 }
 
 /** Swapped by `setFailureRecorderForTest`; everything else goes through it. */

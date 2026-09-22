@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, countDistinctAttempts,
+import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, countAttempts,
   parsePromptPids, reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout } from '../../desktop/electron/acceptance-timeout.ts';
 
 test('a wait that answers keeps its answer and its value', async () => {
@@ -126,7 +126,7 @@ test('a review scenario passes only with both frames, each decodable and on the 
   }
 });
 
-test('a phase counts requests, not the records a request leaves behind', () => {
+test('a phase counts requests, not the records a request leaves behind - and refuses to guess', () => {
   const rows = [
     { action: 'review.snapshot', kind: 'received', requestId: 'a' },
     { action: 'review.snapshot', kind: 'thrown', requestId: 'a' },
@@ -135,12 +135,17 @@ test('a phase counts requests, not the records a request leaves behind', () => {
     { action: 'policy.get', kind: 'received', requestId: 'c' },
     { action: 'policy.get', kind: 'answered', requestId: 'c' },
   ];
-  assert.equal(countDistinctAttempts(rows, 'review.snapshot'), 2,
+  const counted = countAttempts(rows, 'review.snapshot');
+  assert.deepEqual(counted, { complete: true, attempts: 2, withoutId: 0, requestIds: ['a', 'b'] },
     'received plus thrown (or answered) for one id is one attempt, not two');
-  assert.equal(countDistinctAttempts(rows, 'policy.get'), 1);
-  assert.equal(countDistinctAttempts(rows.slice(0, 2), 'review.snapshot'), 1);
-  assert.equal(countDistinctAttempts([], 'review.snapshot'), 0);
-  // A record with no id cannot be matched to another, so it counts on its own: two such records
-  // are two attempts, never one.
-  assert.equal(countDistinctAttempts([{ action: 'review.snapshot' }, { action: 'review.snapshot' }], 'review.snapshot'), 2);
+  assert.equal(countAttempts(rows, 'policy.get').attempts, 1);
+  assert.equal(countAttempts(rows.slice(0, 2), 'review.snapshot').attempts, 1, 'the phase slice is the case and scenario filter');
+  assert.equal(countAttempts([], 'review.snapshot').attempts, 0);
+
+  // The reverse: a record with no id makes the reading incomplete and the count null.  Guessing a
+  // number here would let "exactly four attempts" pass on evidence that cannot support it.
+  const incomplete = countAttempts([...rows, { action: 'review.snapshot', kind: 'received' }], 'review.snapshot');
+  assert.equal(incomplete.complete, false);
+  assert.equal(incomplete.attempts, null, 'no number is reported when the evidence is incomplete');
+  assert.equal(incomplete.withoutId, 1);
 });

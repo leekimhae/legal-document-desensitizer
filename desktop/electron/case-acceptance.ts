@@ -41,7 +41,7 @@ import { app, type BrowserWindow } from 'electron';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import {appendFileSync,  existsSync , readFileSync} from 'node:fs';
+import {appendFileSync,  existsSync , readFileSync, mkdirSync, writeFileSync} from 'node:fs';
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -259,6 +259,22 @@ async function run(): Promise<void> {
   const runId = randomUUID();
   readings.runId = runId;
   readings.buildCaseAcceptance = 'out/main/case-acceptance.js';
+  // A run states who it is **before** it does anything.  An aborted run writes no artifact at the
+  // end, and then its log could only be attributed by timestamps or by whatever was written last -
+  // this file is the run's own name, written first.  A run that cannot write it still runs.
+  try {
+    mkdirSync(join(artifacts, 'WB-03'), { recursive: true });
+    writeFileSync(join(artifacts, 'WB-03', 'run-start-' + runId + '.json'), JSON.stringify({
+      runId, at: new Date().toISOString(), sourceSha: process.env.WB02_SOURCE_SHA ?? null,
+      profile: process.argv.find((arg) => arg.startsWith('--user-data-dir=')) ?? null,
+      argv: process.argv.slice(1),
+      switches: { disableGpu: process.argv.includes('--disable-gpu'),
+        hwAccelDisabled: process.env.WB02_DISABLE_HW_ACCEL === '1' },
+      modes: { reviewStepOnly: process.env.WB02_REVIEW_STEP_ONLY === '1',
+        failure: process.env.WB02_REVIEW_FAILURE_ONLY === '1', busy: process.env.WB02_REVIEW_BUSY === '1',
+        busyStage: process.env.WB02_BUSY_STAGE ?? null, ipcOnly: process.env.WB02_IPC_ONLY ?? null },
+    }, null, 2) + '\n');
+  } catch { /* the run continues without its own name */ }
   const windows: BrowserWindow[] = [];
 
   const makeWindow = (): BrowserWindow => {

@@ -13,7 +13,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { randomUUID } from 'node:crypto';
 
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
 import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
+import { sensitiveCategoryCatalog } from '../../desktop/shared/sensitive-contract.ts';
 import { call, makeReviewCase, makeReviewController, refusal } from './fixtures/review-channel-case.mjs';
 
 const prepared = async (label) => {
@@ -167,4 +171,62 @@ test('a case switch between requests does not show the previous case', async () 
   // 切回去仍然能读（会话没被上一次读取卡住）。
   const back = await call(first.info, first.controller, 'review.snapshot');
   assert.equal(back.ok, true, 'the session was left blocked by the earlier read');
+});
+
+// ---- 读取先持锁：一个真读取持锁期间到达的真写入必须被拒绝，而不是排队 ---------------
+//
+// The seam only orders events.  The read, the lock and the write below are the production ones:
+// `review.snapshot` takes the case lock and is paused inside it, a real `policy.set` is sent while
+// it is held, and the state that write would have changed is read off the disk rather than through
+// the channel - asking the channel would meet the same lock and prove nothing.
+
+const withDeadline = (work, ms, label) => Promise.race([work,
+  new Promise((_done, fail) => { setTimeout(() => fail(Error(`timed out: ${label}`)), ms); })]);
+
+test('a read holds the case lock, and a write arriving meanwhile is refused without changing state', async (t) => {
+  let heldResolve;
+  const held = new Promise((done) => { heldResolve = done; });
+  let releaseResolve;
+  const release = new Promise((done) => { releaseResolve = done; });
+
+  const info = await makeReviewCase('锁序案件');
+  const controller = await makeReviewController(info, { faultInjection: {
+    holdSnapshotInLock: async () => { heldResolve(); await release; } } });
+  // Whatever happens - failure, timeout or a passing run - the read is let go, so a broken test
+  // cannot leave a lock held for the next one.
+  t.after(() => releaseResolve());
+
+  const policyPath = join(info.caseRoot ?? info.base, '00_任务配置', 'policy.commit.json');
+  const policyOnDisk = async () => { try { return await readFile(policyPath, 'utf8'); } catch { return '(absent)'; } };
+  const before = await policyOnDisk();
+
+  // The digest is read *before* anything takes the lock, and it has to be the real one: a made-up
+  // digest would be refused after the release for a stale expectation - a refusal about the
+  // request rather than about the lock - and the last check would then be reading the wrong thing.
+  const current = await call(info, controller, 'policy.get');
+  assert.equal(current.ok, true, JSON.stringify(current.error));
+  const write = { clientToken: randomUUID(),
+    expectedPolicyDigest: String(current.result?.policyDigest ?? ''),
+    policy: { policyVersion: sensitiveCategoryCatalog.policyVersion,
+      enabled: sensitiveCategoryCatalog.categories.map((entry) => entry.id) } };
+
+  const reading = call(info, controller, 'review.snapshot');
+  await withDeadline(held, 5_000, 'the snapshot never reached the lock');
+
+  const blocked = await withDeadline(call(info, controller, 'policy.set', write), 10_000,
+    'the write did not come back while the read held the lock');
+  assert.equal(blocked.ok, false, JSON.stringify(blocked));
+  assert.equal(blocked.error.code, 'BUSY',
+    'a write while a read holds the lock must be refused by name, not queued');
+  assert.equal(await policyOnDisk(), before, 'the refused write changed the case on disk');
+
+  releaseResolve();
+  const snapshot = await withDeadline(reading, 10_000, 'the released snapshot did not come back');
+  assert.equal(snapshot.ok, true, JSON.stringify(snapshot.error));
+  assertAgrees(snapshot.result, 'after the read was released');
+
+  const accepted = await withDeadline(call(info, controller, 'policy.set', write), 10_000,
+    'the write after the release did not come back');
+  assert.equal(accepted.ok, true, `the write after the release was refused: ${JSON.stringify(accepted.error)}`);
+  assert.notEqual(await policyOnDisk(), before, 'the accepted write did not reach the disk');
 });

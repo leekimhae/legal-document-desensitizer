@@ -89,7 +89,14 @@ export interface CaseChannelOptions {
   /** Arms the trail stores' write seam - see `TrailWriteFault`.  Absent in
    *  production; present only so the interruption tests can stop the *real* writer at
    *  a chosen file instead of arranging the resulting state afterwards. */
-  faultInjection?: { trailWriteFailureAfter?: number };
+  faultInjection?: {
+    trailWriteFailureAfter?: number;
+    /** WB-03.  Called once **inside** the case lock, before `review.snapshot` reads, so a test
+     *  can order events against a read that really is holding the lock.  It controls *when*,
+     *  never *what*: the read below it, the lock above it and every decision they make stay the
+     *  production ones, and production wiring does not set this. */
+    holdSnapshotInLock?: () => Promise<void>;
+  };
 }
 
 export function createCaseController(deps: CaseControllerDeps) {
@@ -699,8 +706,12 @@ export function createCaseController(deps: CaseControllerDeps) {
   /** 一致快照：两个读数在同一次取锁内取到，调用方不需要、也不应该再比较它们。 */
   async function handleReviewSnapshot(input: Extract<CaseRequest, { action: 'review.snapshot' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
-    return await withCaseLock(caseRoot, async (broker) =>
-      await reviewStateInLock(broker, caseRoot, input.workspaceId));
+    return await withCaseLock(caseRoot, async (broker) => {
+      // A test seam for ordering, not for behaviour: it runs with the lock already held, and the
+      // read that follows is the real one.
+      await deps.faultInjection?.holdSnapshotInLock?.();
+      return await reviewStateInLock(broker, caseRoot, input.workspaceId);
+    });
   }
 
   async function loadTrail(workspaceId: string, code: CaseErrorCode): Promise<unknown> {

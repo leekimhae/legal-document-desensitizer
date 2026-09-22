@@ -793,6 +793,47 @@ async function run(): Promise<void> {
     assert.ok(evidence.ok, `the review-step evidence is incomplete: ${evidence.missing.join('; ')}`);
     checks.reviewStepScreenshotCaptured = true;
 
+    // ---- 13. 失败场景：合成案件的一条记录被损毁后，页面必须显示具名拒绝 ----
+    // 判据落在两处：页面文字里出现**该码**（面板的拒绝分支渲染 "主消息（码）"），并且
+    // **一条数据行都不画**——拒绝既不能画成空表格，也不能留着上一轮的残留行。
+    // 只动这个合成案件的复核盐文件；解除故障＝把原字节写回。
+    if (process.env.WB02_REVIEW_FAILURE_ONLY === '1') {
+      const stamp13 = runId.slice(0, 8);
+      const saltPath13 = join(uiCaseRoot, ...SALT_FILE_RELATIVE.split('/'));
+      const originalSalt = await readFile(saltPath13);
+      stage('13a a damaged record is refused by name, and nothing is drawn as a table');
+      await writeFile(saltPath13, '{ damaged');
+      let failureText = '';
+      try {
+        failureText = await atReview();
+        const refusedState = await pageState();
+        readings.reviewFailurePageState = { ...refusedState, text: failureText.slice(0, 240) };
+        assert.match(failureText, /（SENSITIVE_DECISION_JOURNAL_TAMPERED）/u,
+          'the page did not show the named refusal: ' + failureText.slice(0, 240));
+        assert.equal((refusedState.rows as string[]).length, 0,
+          'a refusal drew data rows - either leftovers from the previous read or an empty table');
+        await paint();
+        const failureFile = join(reviewDir, 'review-failure-' + stamp13 + '.png');
+        await writeFile(failureFile, (await grab('review-failure')).toPNG());
+        readings.reviewFailureScreenshot = relative(root, failureFile);
+      } finally {
+        // 解除故障：把原字节写回（合成案件，未触碰任何用户数据）。
+        await writeFile(saltPath13, originalSalt);
+      }
+      stage('13b the page reads again once the record is restored');
+      const recoveredText = await atReview();
+      const recovered = await pageState();
+      readings.reviewRecoveredPageState = { ...recovered, text: recoveredText.slice(0, 240) };
+      assert.doesNotMatch(recoveredText, /（SENSITIVE_DECISION_JOURNAL_TAMPERED）/u,
+        'the refusal is still on the page after the record was restored');
+      assert.ok((recovered.rows as string[]).length > 0, 'the page did not recover: no rows after restoring');
+      await paint();
+      const recoveredFile = join(reviewDir, 'review-recovered-' + stamp13 + '.png');
+      await writeFile(recoveredFile, (await grab('review-recovered')).toPNG());
+      readings.reviewRecoveredScreenshot = relative(root, recoveredFile);
+      checks.reviewFailureShownThenRecovered = true;
+    }
+
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>
       [file, sha256(Buffer.from((await readFile(join(root, file), 'utf8')).replace(/\r\n/g, '\n'), 'utf8'))])));
 

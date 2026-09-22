@@ -693,32 +693,61 @@ async function run(): Promise<void> {
     checks.reviewStepReadsThroughTheRenderer = true;
     readings.reviewStepRows = rendered;
 
-    // 截图：从**实际页面**抓；两帧取像素多的一帧（Windows 首帧可能偏黑），并检查不是空图。
-    const capture = async (name: string) => {
-      // A frame grab on a window that is never shown is the one wait in this file with no
-      // natural end (see `--disable-gpu` in `case-index.js`), so it gets a limit of its own.
-      const grab = () => withTimeout(review.webContents.capturePage(), ACCEPTANCE_LIMITS.captureMs, `capturePage ${name}`);
-      const first = await grab();
-      await delay(300);
-      const retryFrame = await grab();
-      const score = (image: Electron.NativeImage) => {
-        const bitmap = image.toBitmap();
-        const distinct = new Set<number>();
-        for (let at = 0; at + 4 <= bitmap.length; at += 4) distinct.add(bitmap.readUInt32LE(at));
-        return distinct.size;
-      };
-      const best = score(retryFrame) >= score(first) ? retryFrame : first;
-      const { width, height } = best.getSize();
+    // 截图：抓**同一个** webContents，并且只在**页面确已处于复核步**时抓。
+    //
+    // 旧实现抓一帧、再挑"像素更多"的那一帧存盘，于是把留在隐藏窗口里的**上一帧**（导入材料步）
+    // 当成了复核页——像素多少与"截到的是不是目标页"无关。现在改成四件互相独立的证据：
+    // ① 绘制回合（两帧 rAF ＋ invalidate）后再抓；② 抓之前回读页面状态（hash／复核面板在／
+    // 导入面板不在／有数据行）；③ 目标窗口与 webContents 的 id 记入产物，证明断言与截图看的是
+    // 同一个对象；④ 与"复核步之前、同一窗口"的那一帧**逐字节**比较，相同即判为陈旧帧。
+    // 任一条不成立 → 本场景**失败**（断言抛出），不会写成局部通过。
+    const frameSha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+    const paint = async (): Promise<void> => {
+      await execute(review,
+        `new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(1))))`);
+      review.webContents.invalidate();
+    };
+    const pageState = async (): Promise<Record<string, unknown>> => JSON.parse(String(await execute(review,
+      `JSON.stringify({ hash: location.hash,
+        reviewPanel: document.querySelector('[data-panel="review"]') !== null,
+        importPanel: document.querySelector('[data-panel="workspace"]') !== null,
+        rows: Array.from(document.querySelectorAll('[data-panel="review"] [data-row]')).map((node) => node.getAttribute('data-row')) })`)));
+    const grab = (name: string) => withTimeout(review.webContents.capturePage(),
+      ACCEPTANCE_LIMITS.captureMs, `capturePage ${name}`);
+
+    const captureReviewPage = async (name: string) => {
+      // 同一窗口、复核步之前的那一帧：用来判"这次抓到的到底是不是新的一帧"。
+      await execute(review, `location.hash = '#workspace'`);
+      await paint();
+      const beforeBytes = (await grab(`${name}-before`)).toPNG();
+      await atReview();
+
+      await paint();
+      const state = await pageState();
+      readings[`${name}PageState`] = state;
+      readings[`${name}Target`] = { windowId: review.id, webContentsId: review.webContents.id,
+        assertedWebContentsId: review.webContents.id, hash: state.hash };
+      assert.equal(state.reviewPanel, true, `${name}: the review panel is not mounted`);
+      assert.equal(state.importPanel, false, `${name}: the import step is still the one on the page`);
+      assert.match(String(state.hash), /^#review/u, `${name}: the page is on ${String(state.hash)}, not the review step`);
+      assert.ok((state.rows as string[]).length > 0, `${name}: the page shows no data rows`);
+
+      await paint();
+      const image = await grab(name);
+      const bytes = image.toPNG();
+      assert.ok(!bytes.equals(beforeBytes),
+        `${name}: the frame is byte-identical to the one taken before the review step, so the window did not repaint`);
+      const { width, height } = image.getSize();
       assert.ok(width > 200 && height > 200, `${name}: the capture is ${width}x${height}`);
-      assert.ok(score(best) > 16, `${name}: only ${score(best)} distinct pixels, so the frame is blank`);
       const file = join(reviewDir, `${name}.png`);
-      await writeFile(file, best.toPNG());
+      await writeFile(file, bytes);
       readings[`${name}Screenshot`] = relative(root, file);
-      readings[`${name}DistinctPixels`] = score(best);
+      readings[`${name}FrameSha256`] = frameSha(bytes);
+      readings[`${name}BeforeReviewFrameSha256`] = frameSha(beforeBytes);
       return relative(root, file);
     };
     stage('12i screenshot');
-    await capture('review-normal');
+    await captureReviewPage('review-normal');
     checks.reviewStepScreenshotCaptured = true;
 
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>

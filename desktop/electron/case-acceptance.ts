@@ -346,7 +346,8 @@ async function run(): Promise<void> {
       // the file is appended per event so a run that dies leaves what it got to.
       const trace: Array<Record<string, unknown>> = [];
       const traceStarted = performance.now();
-      const tracePath = join(artifacts, 'WB-03', 'ipc-only-' + ipcOnly + '-trace.log');
+      const tracePath = join(artifacts, 'WB-03', 'ipc-only-' + ipcOnly +
+        (process.env.WB02_RUN_TAG ? '-' + process.env.WB02_RUN_TAG : '') + '-trace.log');
       await mkdir(join(artifacts, 'WB-03'), { recursive: true });
       const tracePush = (name: string, extra: Record<string, unknown> = {}) => {
         const entry = { seq: trace.length + 1, ms: Math.round(performance.now() - traceStarted),

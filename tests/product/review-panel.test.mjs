@@ -144,3 +144,70 @@ test('what the page can call is one read and nothing that writes', async () => {
   for (const action of ['review.decide', 'batch.apply', 'resolve.decide', 'vault.seal', 'decisions.state', 'review.list'])
     assert.equal(compiled.includes(`'${action}'`), false, `the panel must not be able to call ${action}`);
 });
+
+// ---- retry behaviour, driven through the function the page calls -------------------------
+//
+// The marker checks above render statically, so they say nothing about the retry.  These drive
+// `readReview` itself: the same function the panel calls, with the same request shape.
+
+const busyAnswer = (requestId) => ({ protocolVersion: 1, requestId, ok: false,
+  error: { code: 'BUSY', message: '\u5de5\u4f5c\u533a\u6b63\u5728\u5904\u7406\u53e6\u4e00\u9879\u64cd\u4f5c\uff0c\u8bf7\u7a0d\u540e\u91cd\u8bd5\u3002' } });
+
+test('a busy read is met again, and only busy is', async () => {
+  const { readReview, REVIEW_BUSY_RETRIES, REVIEW_BUSY_RETRY_MS } = await compile();
+  assert.ok(REVIEW_BUSY_RETRIES >= 1 && REVIEW_BUSY_RETRY_MS > 0, 'the bound and the interval must be real');
+  const info = await makeReviewCase('\u5fd9\u788c\u91cd\u8bd5\u6848\u4ef6');
+  const controller = await makeReviewController(info);
+  const success = await call(info, controller, 'review.snapshot');
+
+  const ids = []; let count = 0;
+  const request = async (answer) => { count += 1; ids.push(answer.requestId);
+    return count === 1 ? busyAnswer(answer.requestId) : success; };
+  const read = await readReview({ request, workspaceId: 'window-review', isCurrent: () => true, retryMs: 1 });
+  assert.equal(read.kind, 'read', 'the second attempt must be the one that is shown');
+  assert.equal(count, 2, 'one busy answer costs exactly one extra read');
+  assert.equal(new Set(ids).size, 2, 'each attempt carries its own request id');
+  assert.equal(ids.every((id) => typeof id === 'string' && id.length >= 8), true);
+
+  let calls = 0; const seen = [];
+  const persistent = async (answer) => { calls += 1; seen.push(answer.action);
+    return busyAnswer(answer.requestId); };
+  const refused = await readReview({ request: persistent, workspaceId: 'window-review',
+    isCurrent: () => true, retryMs: 1 });
+  assert.equal(refused.kind, 'refused');
+  assert.match(refused.message, /BUSY/u, 'a workspace that stays busy must still say so, not draw an empty case');
+  assert.equal(calls, 1 + REVIEW_BUSY_RETRIES,
+    'the bound counts extra attempts: one first attempt plus REVIEW_BUSY_RETRIES of them');
+  assert.deepEqual([...new Set(seen)], ['review.snapshot'],
+    'the boundary is about the action, not about how many times a read is sent');
+});
+
+test('a refusal that is not busy is returned as it came, without a second read', async () => {
+  const { readReview } = await compile();
+  let calls = 0;
+  const request = async (input) => { calls += 1;
+    return { protocolVersion: 1, requestId: input.requestId, ok: false,
+      error: { code: 'INVALID_REQUEST', message: '\u8bf7\u6c42\u683c\u5f0f\u4e0d\u7b26\u5408\u7ea6\u5b9a\u3002' } }; };
+  const read = await readReview({ request, workspaceId: 'window-review', isCurrent: () => true, retryMs: 1 });
+  assert.equal(read.kind, 'refused');
+  assert.equal(calls, 1, 'only a busy workspace is worth asking again');
+});
+
+test('a case switch stops the sequence, before the first attempt and between attempts', async () => {
+  const { readReview } = await compile();
+  let calls = 0;
+  const request = async (input) => { calls += 1; return busyAnswer(input.requestId); };
+
+  const beforeFirst = await readReview({ request, workspaceId: 'window-review',
+    isCurrent: () => false, retryMs: 1 });
+  assert.equal(beforeFirst.kind, 'abandoned', 'nothing is read for a case the reader has left');
+  assert.equal(calls, 0, 'and no request is sent at all');
+
+  calls = 0;
+  let live = true;
+  const flipped = async (input) => { calls += 1; live = false; return busyAnswer(input.requestId); };
+  const duringWait = await readReview({ request: flipped, workspaceId: 'window-review',
+    isCurrent: () => live, retryMs: 1 });
+  assert.equal(calls, 1, 'once the case is left, no further attempt is made');
+  assert.equal(duringWait.kind, 'abandoned', 'and the old case\u0027s answer is not handed back');
+});

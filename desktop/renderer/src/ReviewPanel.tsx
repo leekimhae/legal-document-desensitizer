@@ -54,16 +54,40 @@ export async function readReview(input: {
   request: (request: CaseRequest) => Promise<CaseResponse>;
   workspaceId: string;
   isCurrent: () => boolean;
+  retryMs?: number;
 }): Promise<ReviewRead> {
-  const answer = await input.request({
-    protocolVersion: 1, requestId: crypto.randomUUID(), workspaceId: input.workspaceId,
-    action: 'review.snapshot',
-  });
-  if (!input.isCurrent()) return { kind: 'abandoned' };
-  if (!answer.ok) return { kind: 'refused', message: `${answer.error.message}（${answer.error.code}）` };
-  const snapshot = caseReviewSnapshotSchema.safeParse(answer.result);
-  if (!snapshot.success) return { kind: 'refused', message: '本次读取的应答不符合约定（INVALID_RESPONSE）' };
-  return { kind: 'read', view: snapshot.data.decision };
+  // WB-03.  A busy workspace is a refusal the reader can simply meet again, so the read meets it
+  // again - here, in the function the page actually calls, so that one implementation carries the
+  // policy and a test can drive it.  The shape is deliberate:
+  //   * `REVIEW_BUSY_RETRIES` is the number of **extra** attempts, so a persistently busy
+  //     workspace costs `1 + REVIEW_BUSY_RETRIES` reads (four by default) and then says it is
+  //     busy - it is never drawn as an empty case and never as a stale table;
+  //   * every attempt carries its **own** request id, and the request stays a *read*: the action
+  //     and the workspace id, no client token;
+  //   * only `BUSY` is retried; any other refusal is returned as it came;
+  //   * `isCurrent()` is asked before the first attempt, after every answer and before every wait,
+  //     so a case switch or an unmount stops the sequence and a result from a case the reader has
+  //     left is never returned.
+  const interval = input.retryMs ?? REVIEW_BUSY_RETRY_MS;
+  let extra = 0;
+  for (;;) {
+    if (!input.isCurrent()) return { kind: 'abandoned' };
+    const answer = await input.request({
+      protocolVersion: 1, requestId: crypto.randomUUID(), workspaceId: input.workspaceId,
+      action: 'review.snapshot',
+    });
+    if (!input.isCurrent()) return { kind: 'abandoned' };
+    if (answer.ok) {
+      const snapshot = caseReviewSnapshotSchema.safeParse(answer.result);
+      if (!snapshot.success) return { kind: 'refused', message: '本次读取的应答不符合约定（INVALID_RESPONSE）' };
+      return { kind: 'read', view: snapshot.data.decision };
+    }
+    const refusal = { kind: 'refused' as const, message: `${answer.error.message}（${answer.error.code}）` };
+    if (!refusal.message.includes('BUSY') || extra >= REVIEW_BUSY_RETRIES) return refusal;
+    extra += 1;
+    if (!input.isCurrent()) return { kind: 'abandoned' };
+    await new Promise((done) => setTimeout(done, interval));
+  }
 }
 
 const stateLabels: Record<string, string> = {
@@ -131,37 +155,20 @@ export function ReviewPanel({ workspace, disabled, onBusyChange }: {
     if (!gate.read || !workspace) { setBusy(false); return () => { token.live = false; }; }
     const workspaceId = workspace.workspaceId;
     setBusy(true);
-    let retries = 0;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const attempt = (): void => {
-      void readReview({
-        request: async (input) => {
-          try {
-            const answer = await window.caseActions.request(input);
-            return matchesCaseResponse(input, answer) ? answer : caseFailure(input.requestId, 'INVALID_RESPONSE');
-          } catch { return caseFailure(input.requestId, 'INTERNAL_ERROR'); }
-        },
-        workspaceId,
-        isCurrent: () => token.live && lifecycle.current === token,
-      }).then((result) => {
-        if (!token.live) return;
-        // WB-03.  A busy workspace used to be a dead end: the read came back "the workspace is
-        // handling another operation", and the page had no way to try again - leaving the step
-        // and re-entering it was the only one.  So a busy answer is retried here, a bounded
-        // number of times, and the retry stops with the same lifecycle token that stops
-        // everything else: a case switch or an unmount cancels it.  Nothing is drawn from a
-        // background success - the panel shows whatever the last attempt actually read.
-        if (result.kind === 'refused' && result.message.includes('BUSY') && retries < REVIEW_BUSY_RETRIES) {
-          retries += 1;
-          timer = setTimeout(attempt, REVIEW_BUSY_RETRY_MS);
-          return;
-        }
-        setRead(result);
-        setBusy(false);
-      });
-    };
-    attempt();
-    return () => { token.live = false; if (timer !== undefined) clearTimeout(timer); };
+    // The retry lives in `readReview` (one implementation, driven by the tests); the effect only
+    // wires the page to it, so there is no second retry layer here.
+    void readReview({
+      request: async (input) => {
+        try {
+          const answer = await window.caseActions.request(input);
+          return matchesCaseResponse(input, answer) ? answer : caseFailure(input.requestId, 'INVALID_RESPONSE');
+        } catch { return caseFailure(input.requestId, 'INTERNAL_ERROR'); }
+      },
+      workspaceId,
+      isCurrent: () => token.live && lifecycle.current === token,
+    }).then((result) => { if (token.live) setRead(result); })
+      .finally(() => { if (token.live) setBusy(false); });
+    return () => { token.live = false; };
   }, [workspace?.workspaceId, disabled]);
 
   return <div data-panel="review" data-read-only="true" data-busy={busy ? 'true' : 'false'}>

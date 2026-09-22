@@ -48,6 +48,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { createMainWindow } from './window';
 import { nativeSecretPrompt } from './case/secret-prompt.ts';
 import { prepareCaseMaterial } from './case/acceptance-material.ts';
+import { withCaseLock } from './case/commit-store.ts';
 import { readCaseFailureDiagnostics } from './case/case-controller.ts';
 import { SALT_FILE_RELATIVE } from './case/passphrase-record.ts';
 import { REVIEW_SALT_RELATIVE } from './case/review-salt.ts';
@@ -989,6 +990,73 @@ async function run(): Promise<void> {
       await writeFile(recoveredFile, (await grab('review-recovered')).toPNG());
       readings.reviewRecoveredScreenshot = relative(root, recoveredFile);
       checks.reviewFailureShownThenRecovered = true;
+
+    // ---- 14. 确定性忙碌：真锁 ＋ 页面真实的 review.snapshot ----------------------------
+    // 锁用产品的 `withCaseLock` 拿（不是模拟），页面走真实桥发出真实读取；持锁与释放都用
+    // 明确信号（Promise），不用固定延时猜时序；`finally` 保证释放，且每一步都有 deadline。
+    if (process.env.WB02_REVIEW_BUSY === '1') {
+      const stamp14 = runId.slice(0, 8);
+      let releaseLock: () => void = () => undefined;
+      const released = new Promise<void>((done) => { releaseLock = done; });
+      let lockHeld: () => void = () => undefined;
+      const held = new Promise<void>((done) => { lockHeld = done; });
+      let holder: Promise<unknown> = Promise.resolve();
+      const requestsOf = () => readCaseFailureDiagnostics()
+        .filter((row) => row.action === 'review.snapshot')
+        .map((row) => ({ kind: row.kind, requestId: row.requestId }));
+      const rowsOnPage = async (): Promise<string[]> => (await pageState()).rows as string[];
+      const pageText = async (): Promise<string> => String(await execute(review,
+        `String(document.querySelector('[data-panel="review"]').textContent)`));
+
+      try {
+        stage('14a the page reads with the lock free (baseline)');
+        await atReview();
+        const baselineRows = await rowsOnPage();
+        assert.ok(baselineRows.length > 0, 'the case has no rows, so the busy path cannot be told from an empty page');
+
+        // 真锁：用产品自己的加锁函数拿住案件锁，拿到后才继续（明确信号）。
+        stage('14b holding the real case lock');
+        holder = withCaseLock(uiCaseRoot, async () => { lockHeld(); await released; });
+        await withTimeout(held, 10_000, 'the lock holder never reported that it held the lock');
+        const beforeBusy = requestsOf().length;
+
+        // 让页面重新读取（切走再回来触发面板重挂载），并等**页面自己**说出 BUSY —— 这是
+        // 页面的信号，不是我们的等待；面板会在重试上限内自己重试，我们把锁留到它耗尽。
+        await execute(review, `location.hash = '#workspace'`);
+        await execute(review, `location.hash = '#review'`);
+        const busySeen = await until(review,
+          `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('BUSY')`, 20_000);
+        void busySeen;
+        const busyText = await pageText();
+        await paint();
+        const busyFile = join(reviewDir, 'review-busy-' + stamp14 + '.png');
+        await writeFile(busyFile, (await grab('review-busy')).toPNG());
+        const busyRows = await rowsOnPage();
+        readings.reviewBusyPageState = { ...(await pageState()), text: busyText.slice(0, 200) };
+        readings.reviewBusyScreenshot = relative(root, busyFile);
+        readings.reviewBusyRequests = requestsOf().slice(beforeBusy);
+        assert.match(busyText, /BUSY/u, 'the page did not report the busy refusal it met');
+        assert.equal(busyRows.length, 0,
+          'a busy read drew rows: either stale data or a normal empty page, and both would mislead');
+      } finally {
+        // 无论成功失败：释放锁，并把持有者这一支异步任务收回来。
+        releaseLock();
+        await holder.catch(() => undefined);
+      }
+
+      stage('14c the same page reads when the lock is free again');
+      await until(review,
+        `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('逐行查看')`, 30_000);
+      const recoveredRows = await rowsOnPage();
+      assert.ok(recoveredRows.length > 0, 'the page did not recover after the lock was released');
+      await paint();
+      const recoveredFile = join(reviewDir, 'review-busy-recovered-' + stamp14 + '.png');
+      await writeFile(recoveredFile, (await grab('review-busy-recovered')).toPNG());
+      readings.reviewBusyRecoveredPageState = { ...(await pageState()), text: (await pageText()).slice(0, 200) };
+      readings.reviewBusyRecoveredScreenshot = relative(root, recoveredFile);
+      readings.reviewBusyAllRequests = requestsOf();
+      checks.reviewBusyIsNamedAndNotDrawnAsData = true;
+    }
     }
 
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>

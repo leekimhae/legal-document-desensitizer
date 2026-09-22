@@ -39,7 +39,7 @@
 
 import { app, type BrowserWindow } from 'electron';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
@@ -57,7 +57,7 @@ import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
-import { ACCEPTANCE_LIMITS, stageLine, withTimeout } from './acceptance-timeout.ts';
+import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, stageLine, watchForPrompt, withTimeout } from './acceptance-timeout.ts';
 
 const root = resolve(__dirname, '../..');
 const artifacts = join(root, 'artifacts/WB-02');
@@ -91,7 +91,22 @@ const digestOf = (value: unknown) => sha256(Buffer.from(canonicalJson(value), 'u
  *  child, so these lines are what turns "produced no verdict" into "it stopped in
  *  section 7a".  The format and the limits live in `acceptance-timeout.ts`, where the
  *  property that a progress line can never be read as the verdict is enforced. */
-const stage = (name: string): void => { process.stdout.write(`${stageLine(name)}\n`); };
+const stage = (name: string): void => { currentStage = name; process.stdout.write(`${stageLine(name)}\n`); };
+
+/** WB-03.  What the run reached, and the three moments stages 7a and 7b can be stopped
+ *  between.  Both live at module scope because the failure path has to be able to read
+ *  them: the artifact is written at the *end* of a run, so the 2026-09-22 run that sat in
+ *  `vault.seal` for 240 s left no artifact, no stage, and no statement about whether the
+ *  passphrase prompt's process had even appeared.  A point-cast showed the cancel path
+ *  answering in ~0.5 s in both a plain process and Electron main, so these readings are
+ *  what the next failure has to carry. */
+let currentStage = '(none)';
+const sealDiagnostics: Record<string, unknown> = {};
+
+/** The prompt's own process list, as `tasklist` prints it.  A function so the watch can
+ *  poll without the caller rebuilding the filter each time. */
+const promptProcesses = (): string => String(spawnSync('tasklist.exe',
+  ['/FI', `IMAGENAME eq ${PROMPT_IMAGE}`, '/FO', 'CSV', '/NH'], { encoding: 'utf8', windowsHide: true }).stdout ?? '');
 
 const execute = (window: BrowserWindow, code: string, timeoutMs = ACCEPTANCE_LIMITS.rendererCallMs,
   label = 'renderer call') =>
@@ -128,7 +143,7 @@ function startDriver(mode: string, text?: string) {
   child.stdout.setEncoding('utf8');
   child.stdout.on('data', (chunk: string) => { out += chunk; });
   child.stderr.resume();
-  return { done: new Promise<void>((accept) => child.on('close', () => accept())),
+  return { done: new Promise<number>((accept) => child.on('close', (code) => accept(code ?? 2))),
     report: (): Record<string, unknown> => JSON.parse(out.trim() || '{}') };
 }
 
@@ -416,9 +431,19 @@ async function run(): Promise<void> {
     // presses 取消 - and the assertions are about what Main did with each.
     const saltPath = join(info.caseRoot, ...SALT_FILE_RELATIVE.split('/'));
     const cancelDriver = startDriver('cancel');
+    const cancelWatch = watchForPrompt(promptProcesses, { deadlineMs: 20_000 });
+    // Recorded as they happen rather than after the request.  The request is the thing that
+    // can time out, and waiting to read these until it returns is how the 2026-09-22 run
+    // lost both readings: 240 s of silence that could not say whether the prompt had
+    // appeared at all, nor what the driver had seen.
+    cancelWatch.then((watch) => { sealDiagnostics.promptCancelled = watch; }, () => undefined);
+    cancelDriver.done.then((code) => { sealDiagnostics.driverCancelled = { ...cancelDriver.report(), exitCode: code }; },
+      () => undefined);
     const cancelledSeal = await ask(window, write('vault.seal', { resolutionDigest }));
     await cancelDriver.done;
     const cancelReport = cancelDriver.report();
+    readings.sealPromptCancelled = await cancelWatch;
+    readings.sealDriverCancelled = cancelReport;
     assert.equal(cancelReport.code, 'CLICKED_CANCEL',
       `the cancel button was never pressed: ${JSON.stringify(cancelReport)}`);
     assert.equal(cancelledSeal.ok, false, 'a cancelled dialog still produced a seal');
@@ -439,9 +464,15 @@ async function run(): Promise<void> {
     // This is the point of the action: the key is derived from bytes that went
     // through the production collector, not from a value handed to it.
     const answerDriver = startDriver('answer', PASSPHRASE);
+    const answerWatch = watchForPrompt(promptProcesses, { deadlineMs: 20_000 });
+    answerWatch.then((watch) => { sealDiagnostics.promptAnswered = watch; }, () => undefined);
+    answerDriver.done.then((code) => { sealDiagnostics.driverAnswered = { ...answerDriver.report(), exitCode: code }; },
+      () => undefined);
     const seal = await ask(window, write('vault.seal', { resolutionDigest }));
     await answerDriver.done;
     const driverReport = answerDriver.report();
+    readings.sealPromptAnswered = await answerWatch;
+    readings.sealDriverAnswered = driverReport;
     assert.equal(driverReport.ok, true, `the dialog was never answered: ${JSON.stringify(driverReport)}`);
     assert.equal(seal.ok, true, `vault.seal failed: ${JSON.stringify(seal.error)}`);
     const mappingPath = join(info.caseRoot, '03_实体与映射', 'mapping.json');
@@ -697,6 +728,19 @@ async function run(): Promise<void> {
     }, null, 2) + '\n');
     console.log(JSON.stringify({ task: 'WB-02',
       status: Object.values(checks).every(Boolean) ? 'passed' : 'failed', checks }));
+  } catch (error) {
+    // A failed run used to leave nothing behind: the artifact is written at the end, so a run
+    // stopped at stage 7a produced no file at all - and "no artifact" reads the same as "the
+    // run never started".  The failure now gets its own file, carrying the stage it reached,
+    // the error verbatim, and whatever the seal's three moments had already reported.  A
+    // write that fails is swallowed rather than thrown: turning an error into a *different*
+    // error is the one outcome this harness exists to prevent.
+    const message = error instanceof Error ? error.message : String(error);
+    await writeFile(join(artifacts, 'case-window-failure.json'), JSON.stringify({
+      schemaVersion: 1, task: 'WB-02', status: 'failed', failedAtStage: currentStage, message,
+      capturedAt: new Date().toISOString(), sealDiagnostics, checks, readings,
+    }, null, 2) + '\n').catch(() => undefined);
+    throw error;
   } finally {
     for (const window of windows) if (!window.isDestroyed()) window.destroy();
     // Reported, not thrown.  The tree under `info.base` holds the engine's own job

@@ -53,6 +53,42 @@ export const stageLine = (stage: string): string => {
 export const timeoutError = (ms: number, label: string): Error =>
   new Error(`acceptance stage timed out after ${ms}ms: ${label}`);
 
+/** WB-03.  Whether the passphrase prompt's own process ever appeared.
+ *
+ *  Stage 7a asks `vault.seal`, whose collector is `SecretPrompt.exe`; the driver presses
+ *  取消 in its window.  When that request timed out at 240 s, the run left no reading of
+ *  the three moments involved - only "timed out".  A point-cast later showed the whole
+ *  cancel path answering in ~0.5 s, both from a plain process and from Electron main, so
+ *  the question that remains is *this* one: did the collector start at all under the board?
+ *  So the board watches for the process while the request is in flight and records it.
+ *
+ *  `parsePromptPids` takes the `tasklist` CSV verbatim, because the shape is the part that
+ *  can be wrong: `NO TASKS` and a header-only table are both "not there", and a parser that
+ *  read either as a pid would report a collector that never ran. */
+export const PROMPT_IMAGE = 'SecretPrompt.exe';
+
+export function parsePromptPids(csv: string): string[] {
+  return String(csv).split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith(`"${PROMPT_IMAGE}",`))
+    .map((line) => line.split(',')[1]?.replaceAll('"', '') ?? '')
+    .filter((pid) => /^\d+$/u.test(pid));
+}
+
+/** Polls `read` until the prompt appears or the deadline passes.  Resolves either way:
+ *  "not seen within N ms" is the reading, and throwing it away would leave the same gap
+ *  the timeout left. */
+export async function watchForPrompt(read: () => string, { deadlineMs = 20_000, intervalMs = 100 } = {}):
+Promise<{ visible: boolean; pid: string | null; waitedMs: number }> {
+  const started = Date.now();
+  for (;;) {
+    const pids = parsePromptPids(read());
+    if (pids.length) return { visible: true, pid: pids[0], waitedMs: Date.now() - started };
+    if (Date.now() - started >= deadlineMs) return { visible: false, pid: null, waitedMs: Date.now() - started };
+    await new Promise((done) => setTimeout(done, intervalMs));
+  }
+}
+
 export async function withTimeout<T>(work: Promise<T>, ms: number, label: string): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, stageLine,
-  withTimeout } from '../../desktop/electron/acceptance-timeout.ts';
+import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, parsePromptPids, stageLine,
+  watchForPrompt, withTimeout } from '../../desktop/electron/acceptance-timeout.ts';
 
 test('a wait that answers keeps its answer and its value', async () => {
   const value = await withTimeout(Promise.resolve({ ok: true }), 1_000, 'stage a');
@@ -57,6 +57,38 @@ test('the runner still decides a verdict by the words the guard is coupled to', 
   const runner = readFileSync(fileURLToPath(new URL('../../tools/acceptance/run-case-window.mjs', import.meta.url)), 'utf8');
   assert.match(runner, /from '\.\/case-window-report\.mjs'/u,
     'the runner must decide through the report module, or the words above are not the ones it uses');
+});
+
+test('a prompt that never ran is not read out of a task list that says so', () => {
+  // The real shapes, including the two that mean "not running" - a parser that read either
+  // of them as a pid would report a collector that never started.
+  assert.deepEqual(parsePromptPids('INFO: No tasks are running which match the specified criteria.\n'), []);
+  assert.deepEqual(parsePromptPids('"Image Name","PID","Session Name","Session#","Mem Usage"\n'), []);
+  assert.deepEqual(parsePromptPids(''), []);
+  assert.deepEqual(parsePromptPids('"Image Name","PID","Session Name","Session#","Mem Usage"\n"SecretPrompt.exe","29552","Console","1","10,240 K"\n'), ['29552']);
+  assert.deepEqual(parsePromptPids('"SecretPromptLauncher.exe","99","Console","1","1 K"\n'), [],
+    'an image whose name merely starts the same way is not the prompt');
+});
+
+test('the watch reports "not seen within N ms" rather than nothing at all', async () => {
+  const seen = await watchForPrompt(() => '"SecretPrompt.exe","1","Console","1","1 K"\n', { intervalMs: 1 });
+  assert.equal(seen.visible, true);
+  assert.equal(seen.pid, '1');
+
+  let calls = 0;
+  // 200 ms rather than the 25 this started as: with a 1 ms interval the poll count was
+  // sensitive to the scheduler, and the check went red once for that reason alone - a
+  // judgment that depends on how busy the machine is is not a judgment.
+  const never = await watchForPrompt(() => { calls += 1; return ''; }, { deadlineMs: 200, intervalMs: 1 });
+  assert.deepEqual({ visible: never.visible, pid: never.pid }, { visible: false, pid: null });
+  assert.ok(calls >= 2, 'giving up without ever polling would report the same reading for every input');
+
+  let polls = 0;
+  const later = await watchForPrompt(() => (polls++ >= 2 ? '"SecretPrompt.exe","7","Console","1","1 K"\n' : ''),
+    { deadlineMs: 500, intervalMs: 1 });
+  assert.equal(later.visible, true);
+  assert.equal(later.pid, '7');
+  assert.ok(later.waitedMs >= 0);
 });
 
 test('a progress line is one line, and a stage name that would read as the verdict is refused', () => {

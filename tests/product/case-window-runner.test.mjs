@@ -90,23 +90,41 @@ const GPU_ABORTED_RUN = [
   '[17728:0922/210624.479:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:417] GPU process isn\'t usable. Goodbye.',
 ].join('\n') + '\n';
 
-test('a run aborted by the GPU process names the launch condition instead of a stage', () => {
+test('a GPU abort preserves observations without inferring the launcher or skipped checks', () => {
   const outcome = caseWindowOutcome(GPU_ABORTED_RUN, { code: 3 });
   assert.equal(outcome.ok, false);
   // The count and the code are the reading: "the GPU was unavailable" and "something killed
   // it the moment it started, six times" are different problems with the same last line.
   assert.match(outcome.message, /died 6 time\(s\) \(exit_code 1\)/u);
-  assert.match(outcome.message, /launch condition, not the board/u);
-  assert.match(outcome.message, /not one check ran/u);
-  assert.doesNotMatch(outcome.message, /Case acceptance failed after stage/u,
-    'leading with a stage sends the reader after a defect in the board, and no board line ran');
+  assert.match(outcome.message, /last announced stage "12 review step"/u);
+  assert.match(outcome.message, /exit code 3/u);
+  assert.match(outcome.message, /cause is not established/u);
+  assert.doesNotMatch(outcome.message, /before `app.whenReady\(\)`|not one check ran|launch condition, not the board|sandbox isolation off/u);
   // The stage it happened to reach is still in the tail - dropped as the subject, not as evidence.
   assert.match(outcome.message, /\[case\] 12 review step/u);
+});
+
+test('a GPU abort after a verdict remains failure without claiming no checks ran', () => {
+  const output = '# tests 12\n[case] 13c recovered\nGPU process isn\'t usable. Goodbye.\n';
+  const outcome = caseWindowOutcome(output, { code: null, signal: 'SIGTERM' });
+  assert.equal(outcome.ok, false);
+  assert.match(outcome.message, /last announced stage "13c recovered"/u);
+  assert.match(outcome.message, /signal SIGTERM/u);
+  assert.match(outcome.message, /verdict line was printed/u);
+  assert.doesNotMatch(outcome.message, /not one check ran|before `app.whenReady\(\)`/u);
+});
+
+test('a GPU fatal without child-exit lines reports missing observations, not zero GPU deaths', () => {
+  const outcome = caseWindowOutcome("GPU process isn't usable. Goodbye.\n", { code: 3 });
+  assert.equal(outcome.ok, false);
+  assert.match(outcome.message, /no GPU child-exit lines were captured/u);
+  assert.match(outcome.message, /last announced stage \(none printed\)/u);
+  assert.doesNotMatch(outcome.message, /not one check ran|died 0 time/u);
 });
 
 test('the GPU reading is null for a run that failed for its own reasons', () => {
   assert.equal(gpuAbortReading(REPORTED_RUN), null,
     'a refused create is the board speaking, and it must not be re-labelled as an environment failure');
   assert.deepEqual(gpuAbortReading(GPU_ABORTED_RUN), { deaths: 6, exitCodes: ['1'] },
-    'two different exit codes among the deaths would mean two different causes');
+    'preserve observed exit codes without inferring causes');
 });

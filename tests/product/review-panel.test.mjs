@@ -211,3 +211,18 @@ test('a case switch stops the sequence, before the first attempt and between att
   assert.equal(calls, 1, 'once the case is left, no further attempt is made');
   assert.equal(duringWait.kind, 'abandoned', 'and the old case\u0027s answer is not handed back');
 });
+
+test('a switch during the wait is caught after the wait, before the next request', async () => {
+  // The check before a wait cannot catch a case left *during* it, so this one flips the flag
+  // while the loop is sleeping: the test would pass by accident if the loop only checked before
+  // the wait, because its second request would already be on the wire.
+  const { readReview } = await compile();
+  let calls = 0;
+  let live = true;
+  const request = async (input) => { calls += 1; return busyAnswer(input.requestId); };
+  setTimeout(() => { live = false; }, 5);
+  const read = await readReview({ request, workspaceId: 'window-review',
+    isCurrent: () => live, retryMs: 40 });
+  assert.equal(calls, 1, 'after the wait, the flag is read again: no request follows a case the reader left');
+  assert.equal(read.kind, 'abandoned', 'and nothing from that case is handed back');
+});

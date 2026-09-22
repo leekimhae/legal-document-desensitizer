@@ -100,6 +100,7 @@ export const MEMBERSHIP = {
     'tests/product/sidecar-protocol.test.mjs',
     'tests/product/sidecar-supervisor.test.mjs',
     'tests/product/sidecar-worker.test.mjs',
+    'tests/product/workspace-create-parent.test.mjs',
     'tests/product/workspace-ipc.test.mjs',
     'tests/product/workspace-store.test.mjs',
   ],

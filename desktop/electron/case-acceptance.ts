@@ -56,6 +56,7 @@ import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
+import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
 import { ACCEPTANCE_LIMITS, stageLine, withTimeout } from './acceptance-timeout.ts';
 
 const root = resolve(__dirname, '../..');
@@ -259,7 +260,21 @@ async function run(): Promise<void> {
       rendererPath: join(__dirname, '../renderer/index.html'),
       show: false, width: 1024, height: 720, useContentSize: true,
       workspaceStore: info.store, caseChannel: channel,
-      workspaceController: createWorkspaceController(info.store, async () => info.caseRoot),
+      // The picker hands `create` a directory that becomes the **publish parent** of the new
+      // case: it has to sit outside the store's internal root, and it must not already hold a
+      // publication tree.  `info.caseRoot` is neither - it is an existing case root, i.e.
+      // inside the internal root - and the store answers that with `WORKSPACE_INVALID`
+      // (measured, with the branches separated, in
+      // `tests/product/workspace-create-parent.test.mjs`).  The same constant *is* right for
+      // `open`, whose directory must have the internal root as its parent - which is why one
+      // constant for both kinds survived until the review step started creating through the
+      // interface.  Each create gets its own empty parent, so a second create cannot collide.
+      workspaceController: createWorkspaceController(info.store, async (kind) => {
+        if (kind === 'open') return info.caseRoot;
+        const parent = join(info.base, 'ui-create', randomUUID());
+        await mkdir(parent, { recursive: true });
+        return parent;
+      }),
     });
     windows.push(window);
     return window;
@@ -539,10 +554,13 @@ async function run(): Promise<void> {
     const createRequest = { protocolVersion: 1, requestId: randomUUID(), action: 'create',
       caseLabel: '窗口验收复核案件' };
     stage('12a create through the interface');
+    // The workspace bridge answers with `workspace`, not with `result` - the two bridges in
+    // this app do not share an envelope, and reading the wrong field would have failed the
+    // very next assertion (an empty id) as if the product had created a case without one.
     const created = await execute(review,
-      `window.caseWorkspace.request(${JSON.stringify(createRequest)})`) as Answer;
-    assert.equal(created.ok, true, `the interface refused to create a case: ${JSON.stringify(created)}`);
-    const uiWorkspaceId = String(created.result?.workspaceId ?? '');
+      `window.caseWorkspace.request(${JSON.stringify(createRequest)})`) as WorkspaceResponse;
+    assert.ok(created.ok, `the interface refused to create a case: ${JSON.stringify(created)}`);
+    const uiWorkspaceId = created.workspace?.workspaceId ?? '';
     assert.ok(uiWorkspaceId, 'the interface created a case without an id');
     readings.reviewStepWorkspaceId = uiWorkspaceId;
 

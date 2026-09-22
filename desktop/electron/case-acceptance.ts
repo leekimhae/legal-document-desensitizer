@@ -41,7 +41,7 @@ import { app, type BrowserWindow } from 'electron';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import {appendFileSync,  existsSync } from 'node:fs';
+import {appendFileSync,  existsSync , readFileSync} from 'node:fs';
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -346,8 +346,7 @@ async function run(): Promise<void> {
       // the file is appended per event so a run that dies leaves what it got to.
       const trace: Array<Record<string, unknown>> = [];
       const traceStarted = performance.now();
-      const tracePath = join(artifacts, 'WB-03', 'ipc-only-' + ipcOnly +
-        (process.env.WB02_RUN_TAG ? '-' + process.env.WB02_RUN_TAG : '') + '-trace.log');
+      const tracePath = join(artifacts, 'WB-03', 'ipc-only-' + ipcOnly + '-' + runId + '-trace.log');
       await mkdir(join(artifacts, 'WB-03'), { recursive: true });
       const tracePush = (name: string, extra: Record<string, unknown> = {}) => {
         const entry = { seq: trace.length + 1, ms: Math.round(performance.now() - traceStarted),
@@ -373,6 +372,12 @@ async function run(): Promise<void> {
         console.log(JSON.stringify({ task: 'WB-02', mode: 'ipc-only-' + ipcOnly, status }));
         process.exitCode = code;
       };
+      const bundleSha = createHash('sha256')
+        .update(readFileSync(join(root, 'out', 'main', 'case-acceptance.js'))).digest('hex').slice(0, 16);
+      const profileArg = process.argv.find((arg) => arg.startsWith('--user-data-dir=')) ?? '(none)';
+      tracePush('run', { runId, profile: profileArg, hwAccelDisabled: process.env.WB02_DISABLE_HW_ACCEL === '1',
+        sourceSha: process.env.WB02_SOURCE_SHA ?? null, bundleSha, entry: process.argv[1], tracePath });
+      console.log('[trace] ' + tracePath);
       stage('i1 window through the acceptance wiring');
       tracePush('before-window');
       const window = makeWindow();

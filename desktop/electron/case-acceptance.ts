@@ -61,8 +61,9 @@ import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
-import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, countAttempts, reviewStepEvidenceComplete, stageLine,
-  watchForPrompt, withTimeout, type ReviewFrameEvidence } from './acceptance-timeout.ts';
+import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, countAttemptsSince, diagnosticMark,
+  reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout,
+  type MarkerAttempts, type ReviewFrameEvidence } from './acceptance-timeout.ts';
 
 const root = resolve(__dirname, '../..');
 const artifacts = join(root, 'artifacts/WB-02');
@@ -1009,12 +1010,15 @@ async function run(): Promise<void> {
 
     // ---- 14. 确定性忙碌：真锁 ＋ 页面真实的 review.snapshot ----------------------------
     // 两条路径分开做，因为它们的结论不同：
-    //   A 重试上限内恢复：真持锁 → 观测到页面**至少一次** snapshot 返回 BUSY → 用明确信号
-    //     释放 → 断言**自动重试**拿到数据（不靠人去重新点）。
+    //   A 重试上限内恢复：真持锁 → 台子观测到页面**至少一次** snapshot 被以 BUSY 拒绝 → 用明确
+    //     信号释放 → 断言页面**自己的重试**拿到数据（不靠人去重新点，也不靠重挂载）。
     //   B 重试耗尽：持续持锁 → 断言**恰好 1 + REVIEW_BUSY_RETRIES 次**请求、requestId 各异、
     //     页面明确显示 BUSY 且无行；释放后经**页面可用路径**（重挂载）再读，才断言恢复。
-    // 计数按 requestId 去重（received/answered 是同一请求的两条记录），并核对诊断缓冲上限
-    // 没有截掉本相位的证据。锁在 finally 释放，持锁那一支被 await 收齐。
+    // 计数按 requestId 去重（received/answered 是同一请求的两条记录）。相位起点取**诊断通道的
+    // 单调 `seq`**，不取缓冲长度，完整性取"起点之后序号无缺口"——两条都由 2026-09-22 的实测
+    // 纠正：缓冲到 32 上限后 `slice(长度)` 恒空（页面明明收到了四次 BUSY 却读到 0 次），而缓冲
+    // 满时每次写入都会推高全局 dropped（本相位的记录一条没丢也会被误判）。锁在 finally 释放，
+    // 持锁那一支被 await 收齐。
     if (process.env.WB02_REVIEW_BUSY === '1') {
       const stamp14 = runId.slice(0, 8);
       const busyPath = process.env.WB02_BUSY_STAGE === 'B';
@@ -1024,7 +1028,26 @@ async function run(): Promise<void> {
       const held = new Promise<void>((done) => { lockHeld = done; });
       let holder: Promise<unknown> = Promise.resolve();
       const diagnostics = () => readCaseFailureDiagnostics();
-      const attemptsSince = (mark: number) => countAttempts(diagnostics().slice(mark), 'review.snapshot');
+      const attemptsSince = (mark: number) => countAttemptsSince(diagnostics(), mark, 'review.snapshot');
+      // A 分支要的是"页面**已经被以 BUSY 拒过一次**就释放"，而不是"页面把 BUSY 画出来"。后者只在
+      // `readReview` 把 1 + REVIEW_BUSY_RETRIES 次都用完之后才发生，等到那时页面已经放弃，
+      // 释放也换不回数据了。等的是通道自己的记录，而且等的是**具名 BUSY 那条**：请求进入时先落
+      // `received`，拒绝是稍后的 `thrown`，只在 `received` 上返回会读到"还没有拒绝"（2026-09-22
+      // 本轮实测：先按 `received` 返回，`busyRefusals` 为空，断言报成"持锁没有产生 BUSY"）。
+      // 以 BUSY 具名拒绝过本相位的记录，逐条给出 requestId：A 的结论是"页面确实被拒过"，
+      // 只数"有请求"是不够的——一次别的失败也会让页面停止读取。
+      const busyRefusals = (mark: number) => diagnostics()
+        .filter((row) => typeof row.seq === 'number' && row.seq > mark && row.action === 'review.snapshot'
+          && row.code === 'BUSY');
+      const waitForBusyRefusal = async (mark: number, ms: number): Promise<MarkerAttempts> => {
+        const deadline = Date.now() + ms;
+        for (;;) {
+          if (busyRefusals(mark).length >= 1) return attemptsSince(mark);
+          if (Date.now() >= deadline) return attemptsSince(mark);
+          await delay(50);
+        }
+      };
+
       const rowsOnPage = async (): Promise<string[]> => (await pageState()).rows as string[];
       const panelText = async (): Promise<string> => String(await execute(review,
         `String(document.querySelector('[data-panel="review"]').textContent)`));
@@ -1041,24 +1064,29 @@ async function run(): Promise<void> {
         stage('14 hold the real case lock');
         holder = withCaseLock(uiCaseRoot, async () => { lockHeld(); await released; });
         await withTimeout(held, 10_000, 'the lock holder never reported that it held the lock');
-        const mark = diagnostics().length;
+        const mark = diagnosticMark(diagnostics());
         const droppedBefore = readCaseFailureDiagnosticsDropped();
 
         stage('14 remount the panel so its own read goes out against the lock');
         await remount();
 
         if (!busyPath) {
-          // A：观测到**一次** BUSY 就释放，然后看页面是否靠自己重试拿到数据。
-          await until(review,
-            `String(document.querySelector('[data-panel="review"]')?.textContent ?? '').includes('BUSY')`, 20_000);
-          const gotBusy = attemptsSince(mark);
+          // A：台子记录到**一次** BUSY 拒绝就释放，然后看页面是否靠自己重试拿到数据。
+          const gotBusy = await waitForBusyRefusal(mark, 20_000);
+          const refusals = busyRefusals(mark);
+          const droppedA = readCaseFailureDiagnosticsDropped() - droppedBefore;
+          assert.equal(gotBusy.gapless, true,
+            'the diagnostics bound evicted records of this phase, so its count cannot be trusted');
           assert.ok(gotBusy.complete, 'a record without a request id makes this phase incomplete; the count is not guessed');
+          assert.ok(refusals.length >= 1,
+            'the held lock produced no BUSY refusal, so this phase is not the busy scenario');
           assert.ok((gotBusy.attempts ?? 0) >= 1,
             'no snapshot attempt met the held lock, so branch A has nothing to release');
           releaseLock();
           await until(review,
             `(document.querySelectorAll('[data-panel="review"] [data-row]')).length > 0`, 30_000);
           readings.reviewBusyRecoveredWithinRetries = { attempts: gotBusy,
+            busyRefusalRequestIds: refusals.map((row) => row.requestId), droppedInPhase: droppedA,
             rows: await rowsOnPage(), text: (await panelText()).slice(0, 160) };
           assert.match(await panelText(), /逐行查看/u,
             'the page never showed data again inside the retry bound');
@@ -1070,14 +1098,16 @@ async function run(): Promise<void> {
           const counted = attemptsSince(mark);
           const dropped = readCaseFailureDiagnosticsDropped() - droppedBefore;
           readings.reviewBusyExhausted = { complete: counted.complete, attempts: counted.attempts,
-            withoutId: counted.withoutId, requestIds: counted.requestIds, droppedInPhase: dropped,
+            withoutId: counted.withoutId, requestIds: counted.requestIds, mark: counted.mark,
+            maxSeq: counted.maxSeq, gapless: counted.gapless, droppedInPhase: dropped,
             rows: await rowsOnPage(), text: (await panelText()).slice(0, 160) };
+          assert.equal(counted.gapless, true,
+            'the diagnostics bound evicted records of this phase, so its count cannot be trusted');
           assert.equal(counted.complete, true,
             'a record without a request id makes this phase incomplete; the count is not guessed');
-          assert.equal(dropped, 0,
-            'the diagnostics bound dropped records during this phase, so its count cannot be trusted');
           assert.equal(counted.attempts, 4, 'a persistently busy page should cost one first attempt plus three');
           assert.equal(counted.requestIds.length, 4, 'each attempt carries its own request id');
+          assert.equal(busyRefusals(mark).length, 4, 'each of the four attempts must have been refused by name');
           assert.match(await panelText(), /BUSY/u, 'the page did not say it was busy');
           assert.equal((await rowsOnPage()).length, 0,
             'a busy read drew rows: stale data or a normal empty page would both mislead');

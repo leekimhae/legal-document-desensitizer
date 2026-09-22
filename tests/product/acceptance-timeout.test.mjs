@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, countAttempts,
+  countAttemptsSince, diagnosticMark,
   parsePromptPids, reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout } from '../../desktop/electron/acceptance-timeout.ts';
 
 test('a wait that answers keeps its answer and its value', async () => {
@@ -148,4 +149,44 @@ test('a phase counts requests, not the records a request leaves behind - and ref
   assert.equal(incomplete.complete, false);
   assert.equal(incomplete.attempts, null, 'no number is reported when the evidence is incomplete');
   assert.equal(incomplete.withoutId, 1);
+});
+
+test('a phase starts at the channel sequence, not at the buffer length', () => {
+  // The buffer's own bound is 32 records, and the acceptance run reached it before the busy phase
+  // (measured 2026-09-22: `seq` 11..42 present while the page had already been refused four times).
+  // A mark taken as the length then sits at the bound, `slice(mark)` is empty, and a phase that
+  // really happened reads as zero attempts.  The sequence is the mark that survives eviction.
+  const filler = Array.from({ length: 30 }, (_, index) => ({
+    seq: 11 + index, action: 'policy.get', kind: 'received', requestId: 'p' + String(index) }));
+  const twoBusy = [
+    { seq: 41, action: 'review.snapshot', kind: 'received', requestId: 'x' },
+    { seq: 42, action: 'review.snapshot', kind: 'thrown', requestId: 'x', code: 'BUSY' },
+  ];
+  const atBound = [...filler, ...twoBusy];
+  assert.equal(atBound.length, 32, 'the buffer is at its bound');
+  assert.equal(diagnosticMark(filler), 40, 'the mark is the highest sequence the buffer holds');
+  assert.equal(diagnosticMark([]), 0);
+
+  assert.equal(countAttempts(atBound.slice(atBound.length), 'review.snapshot').attempts, 0,
+    'this is why the length was the wrong mark: past the bound the slice is empty');
+  const counted = countAttemptsSince(atBound, diagnosticMark(filler), 'review.snapshot');
+  assert.equal(counted.attempts, 1, 'the phase is counted from its own sequence window');
+  assert.equal(counted.gapless, true, 'every sequence after the mark is present');
+
+  // The honest completeness reading: a gap after the mark means this phase lost a record, and the
+  // number that comes out is computed from whatever survived.  `dropped === 0` cannot answer this -
+  // while the buffer is full every write evicts an old record, so it rises even when nothing of
+  // ours went.  Here two sequences are missing from the window, and only `gapless` says so.
+  const whole = countAttemptsSince([...filler, { seq: 41, action: 'review.snapshot', kind: 'received', requestId: 'x' },
+    { seq: 42, action: 'review.snapshot', kind: 'thrown', requestId: 'x', code: 'BUSY' },
+    { seq: 43, action: 'review.snapshot', kind: 'received', requestId: 'y' },
+    { seq: 44, action: 'review.snapshot', kind: 'thrown', requestId: 'y', code: 'BUSY' }],
+  diagnosticMark(filler), 'review.snapshot');
+  assert.equal(whole.attempts, 2);
+  assert.equal(whole.gapless, true);
+  const lost = countAttemptsSince([...filler, { seq: 41, action: 'review.snapshot', kind: 'received', requestId: 'x' },
+    { seq: 44, action: 'review.snapshot', kind: 'thrown', requestId: 'y', code: 'BUSY' }],
+  diagnosticMark(filler), 'review.snapshot');
+  assert.equal(lost.gapless, false, 'a sequence missing from the window is what makes the count unusable');
+  assert.equal(lost.attempts, 2, 'the number keeps being computed from the survivors, so `gapless` is the gate');
 });

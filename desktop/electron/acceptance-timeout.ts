@@ -108,6 +108,40 @@ export function countAttempts(records: readonly { action?: string; kind?: string
     withoutId, requestIds: distinct };
 }
 
+/** WB-03.  Where a phase starts, read from the channel's own monotonic sequence.
+ *
+ *  Two mistakes this exists to prevent, both measured on 2026-09-22:
+ *
+ *  1. **A mark taken as `records.length` is wrong once the bound is reached.**  The buffer stops
+ *     growing at 32, so `slice(mark)` is empty and a phase that really happened reads as zero
+ *     attempts.  That run failed with "no snapshot attempt met the held lock" while the page was
+ *     showing `BUSY` - a failure message that pointed at the product for the harness's own
+ *     arithmetic.  `seq` is monotonic and never reset, so it survives eviction.
+ *  2. **"Nothing was lost" is not `dropped === 0`.**  While the buffer is full every write evicts
+ *     an old record and raises `dropped`, even when every record of this phase is still present.
+ *     The honest test is whether the sequence *after the mark* has a gap - see `countAttemptsSince`. */
+export function diagnosticMark(records: readonly { seq?: number }[]): number {
+  let mark = 0;
+  for (const row of records) if (typeof row.seq === 'number' && row.seq > mark) mark = row.seq;
+  return mark;
+}
+
+/** WB-03.  `countAttempts` for a phase that starts at `mark`, plus whether that phase's own
+ *  records survived the bound.  `gapless` is the completeness reading: sequences are unique and
+ *  increasing, so `after.length === maxSeq - mark` means every sequence in the window is present
+ *  and nothing belonging to this phase was evicted.  A caller that sees `gapless: false` must
+ *  report the count as unusable rather than as a smaller number. */
+export interface MarkerAttempts extends AttemptCount { mark: number; maxSeq: number; gapless: boolean }
+
+export function countAttemptsSince(
+  records: readonly { seq?: number; action?: string; kind?: string; requestId?: string }[],
+  mark: number, action: string): MarkerAttempts {
+  const after = records.filter((row) => typeof row.seq === 'number' && row.seq > mark);
+  let maxSeq = mark;
+  for (const row of after) if ((row.seq as number) > maxSeq) maxSeq = row.seq as number;
+  return { ...countAttempts(after, action), mark, maxSeq, gapless: after.length === maxSeq - mark };
+}
+
 export const timeoutError = (ms: number, label: string): Error =>
   new Error(`acceptance stage timed out after ${ms}ms: ${label}`);
 

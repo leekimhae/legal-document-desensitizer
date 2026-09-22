@@ -3,15 +3,27 @@
 // built harness.  Nothing else belongs here - the harness is TypeScript under
 // `desktop/electron/`, and anything that needs a type belongs there.
 //
-// `--disable-gpu` is required, and the requirement is a measurement rather than a
-// preference.  Started without it on the acceptance machine, Chromium's GPU
+// `--disable-gpu` is required.  Started without it on the acceptance machine, Chromium's GPU
 // process exits 1 on every retry and the browser then aborts the whole app with
 // `FATAL:...gpu_data_manager_impl_private.cc GPU process isn't usable. Goodbye.`
 // - which happens before `app.whenReady()` resolves, so not one check runs and
 // the failure looks like "the harness printed nothing".  `app.disableHardwareAcceleration()`
 // inside the harness is too late to prevent it, and so is any switch appended
-// after the app object exists.  With the switch on the command line the same
-// harness runs to its own verdict.
+// after the app object exists.
+//
+// Corrected 2026-09-22, because the paragraph above was read as "this switch is what
+// prevents that abort", and it is not.  Sixteen runs of this board on one build and one
+// machine: the switch was on the command line in all sixteen, and eight of them died with
+// exactly that FATAL.  The condition that decides it is how the run was started - the eight
+// the channel reported as having no sandbox isolation ended `exit 0` with a verdict and zero
+// GPU events, and the eight inside the process sandbox had the GPU child terminated six
+// times and the abort above, `exit 3`, no verdict, no check.  It is not the board, the
+// window or the switch: a twenty-line probe that only opens a blank window dies the same way
+// there.  `case-window-report.mjs` now reports that shape by name; the runs, the commands
+// and the counts are in `docs/verification/WB-03-阻塞交接.md`.
+//
+// Still unmeasured, and not claimed: whether the switch is needed at all in a run that is
+// not sandboxed.
 //
 // Nothing the harness asserts is a compositing behaviour: the renderer process,
 // the preload's `contextBridge`, `ipcRenderer.invoke`, the sender check, the

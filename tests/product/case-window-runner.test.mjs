@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { caseWindowOutcome, lastStage, tail } from '../../tools/acceptance/case-window-report.mjs';
+import { caseWindowOutcome, gpuAbortReading, lastStage, tail } from '../../tools/acceptance/case-window-report.mjs';
 
 // The window runner's own reporting, pointed at the output of a run that failed.
 //
@@ -72,4 +72,41 @@ test('the tail keeps the end of the output and says how much it dropped', () => 
   assert.match(kept, /^\[\.\.\. 50 earlier lines omitted\]\nline 50\n/u);
   assert.match(kept, /line 59$/u);
   assert.equal((tail('a\nb\nc\n', 10).match(/\n/gu) ?? []).length, 2, 'a short output is passed through whole');
+});
+
+// The GPU abort, verbatim from `.runtime/logs/busy-B1.log` (2026-09-22 21:06) - the shape
+// this board was blocked on for a session.  Six deaths in 1.5 s, then the browser's abort.
+// Kept as the run wrote it: the pid, the timestamps and the file:line are what make the two
+// Chromium messages recognisable, and a tidied fixture would be a different failure.
+const GPU_ABORTED_RUN = [
+  '[case] 0 makeCase',
+  '[17728:0922/210623.011:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1',
+  '[case] 12 review step',
+  '[17728:0922/210623.671:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1',
+  '[17728:0922/210623.798:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1',
+  '[17728:0922/210624.190:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1',
+  '[17728:0922/210624.361:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1',
+  '[17728:0922/210624.479:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=1',
+  '[17728:0922/210624.479:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:417] GPU process isn\'t usable. Goodbye.',
+].join('\n') + '\n';
+
+test('a run aborted by the GPU process names the launch condition instead of a stage', () => {
+  const outcome = caseWindowOutcome(GPU_ABORTED_RUN, { code: 3 });
+  assert.equal(outcome.ok, false);
+  // The count and the code are the reading: "the GPU was unavailable" and "something killed
+  // it the moment it started, six times" are different problems with the same last line.
+  assert.match(outcome.message, /died 6 time\(s\) \(exit_code 1\)/u);
+  assert.match(outcome.message, /launch condition, not the board/u);
+  assert.match(outcome.message, /not one check ran/u);
+  assert.doesNotMatch(outcome.message, /Case acceptance failed after stage/u,
+    'leading with a stage sends the reader after a defect in the board, and no board line ran');
+  // The stage it happened to reach is still in the tail - dropped as the subject, not as evidence.
+  assert.match(outcome.message, /\[case\] 12 review step/u);
+});
+
+test('the GPU reading is null for a run that failed for its own reasons', () => {
+  assert.equal(gpuAbortReading(REPORTED_RUN), null,
+    'a refused create is the board speaking, and it must not be re-labelled as an environment failure');
+  assert.deepEqual(gpuAbortReading(GPU_ABORTED_RUN), { deaths: 6, exitCodes: ['1'] },
+    'two different exit codes among the deaths would mean two different causes');
 });

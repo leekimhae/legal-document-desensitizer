@@ -36,6 +36,29 @@ export function tail(output, keep = 40) {
   return (lines.length > kept.length ? `[... ${lines.length - kept.length} earlier lines omitted]\n` : '') + kept.join('\n');
 }
 
+/** Chromium's own words when it gives up on the GPU process and aborts the browser.  The
+ *  abort is a `LOG(FATAL)` in the browser process and it happens before `app.whenReady()`
+ *  resolves, so a run that dies this way cannot report it in its own voice - the words in
+ *  the child's output are the only reading there is. */
+const GPU_ABORT = /GPU process isn't usable\. Goodbye\./u;
+
+/** Chromium's per-attempt line while it retries the GPU process.  Counted, because the
+ *  number of attempts is the difference between "the GPU was unavailable" and "something
+ *  killed it the moment it started, over and over". */
+const GPU_CHILD_DIED = /GPU process exited unexpectedly: exit_code=(-?\d+)/gu;
+
+/** The GPU abort as a reading: how many times the child died, and with which codes, or
+ *  `null` when this output is not that.  Measured on 2026-09-22 - see §"the launch
+ *  condition" in `docs/verification/WB-03-阻塞交接.md`: sixteen runs of the same board on
+ *  the same build split 8/8 by the launch condition alone, and only the sandboxed ones
+ *  carried this text. */
+export function gpuAbortReading(output) {
+  const text = String(output);
+  if (!GPU_ABORT.test(text)) return null;
+  const codes = [...text.matchAll(GPU_CHILD_DIED)].map((match) => match[1]);
+  return { deaths: codes.length, exitCodes: [...new Set(codes)] };
+}
+
 /** What the runner should say about a finished child.
  *
  *  Order matters.  A non-zero exit or a kill leads, with the no-verdict clause as a
@@ -49,6 +72,12 @@ export function caseWindowOutcome(output, { code = null, signal = null, timedOut
     ? 'killed by the runner\'s 600 s limit'
     : `exit code ${code}${signal ? `, signal ${signal}` : ''}`;
   const verdict = VERDICT.test(String(output));
+  // Before the generic branches, because this failure is not about the board at all: no
+  // check ran, so reporting "failed after stage X" invites the reader to look for a defect
+  // in stage X.  The condition that decides it is how the run was started.
+  const gpu = gpuAbortReading(output);
+  if (gpu)
+    return { ok: false, message: `Case acceptance was stopped by Chromium before it could report: the GPU child process died ${gpu.deaths} time(s) (exit_code ${gpu.exitCodes.join('/')}) and the browser then aborted with "GPU process isn't usable. Goodbye." - which happens before \`app.whenReady()\`, so ${where} and ${verdict ? 'the verdict line below was not the end of the run' : 'not one check ran'} (${ended}). This is the launch condition, not the board: an Electron window run started inside this channel's process sandbox shows it and the same command run with sandbox isolation off does not, measured 8/8 against 8/8 on 2026-09-22 with \`--disable-gpu\` present in both. Check how the run was started before reading anything into the checks.\n${tail(output)}` };
   if (timedOut || code !== 0)
     return { ok: false, message: `Case acceptance failed after ${where} (${ended}${verdict ? '' : '; no verdict line was printed'}):\n${tail(output)}` };
   if (!verdict)

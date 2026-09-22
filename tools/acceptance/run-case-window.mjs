@@ -37,10 +37,12 @@ try {
   await new Promise((done, fail) => {
     const child = spawn(electron, [join(root, 'tools/acceptance/case-index.js'),
       `--user-data-dir=${join(temporary, 'profile')}`,
-      // Software compositing.  Without it Chromium's GPU process exits 1 on every
-      // retry and the app aborts before `app.whenReady()` - see `case-index.js`
-      // for the measurement.  The harness records whether the switch arrived in
-      // the artifact's `runtime.hardwareAcceleration`, so the reading says which
+      // Software compositing, and required by the entry.  It is not, however, what decides
+      // the abort it was introduced for: on 2026-09-22 this exact command still died with
+      // the switch present - eight runs of eight - whenever the channel ran it inside the
+      // process sandbox, and never when it reported no sandbox isolation.  See the
+      // correction at the top of `case-index.js`.  The harness records whether the switch
+      // arrived in the artifact's `runtime.hardwareAcceleration`, so the reading says which
       // condition it was taken under.
       '--disable-gpu'],
     { cwd: root, env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });

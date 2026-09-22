@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, parsePromptPids, stageLine,
-  watchForPrompt, withTimeout } from '../../desktop/electron/acceptance-timeout.ts';
+import { ACCEPTANCE_LIMITS, PROGRESS_PREFIX, RUNNER_VERDICT_PATTERN, parsePromptPids,
+  reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout } from '../../desktop/electron/acceptance-timeout.ts';
 
 test('a wait that answers keeps its answer and its value', async () => {
   const value = await withTimeout(Promise.resolve({ ok: true }), 1_000, 'stage a');
@@ -100,4 +100,28 @@ test('a progress line is one line, and a stage name that would read as the verdi
   for (const collision of ['# tests 12', 'x "status":"passed"', 'two\nlines'])
     assert.throws(() => stageLine(collision), /progress line/u,
       `${JSON.stringify(collision)} would be printed into the output the runner scans for a verdict`);
+});
+
+test('a review scenario passes only with both frames, each decodable and on the review step', () => {
+  const frame = (name) => ({ name, bytes: 4096, width: 1024, height: 720,
+    pageState: { hash: '#review', reviewPanel: true, importPanel: false, rows: ['row-1'] } });
+
+  assert.deepEqual(reviewStepEvidenceComplete([frame('page'), frame('table')]), { ok: true, missing: [] });
+
+  // The reverse: a missing second frame must fail, and say which one is missing.
+  const noTable = reviewStepEvidenceComplete([frame('page')]);
+  assert.equal(noTable.ok, false);
+  assert.match(noTable.missing.join('; '), /saw 1/u);
+
+  for (const [label, second] of [
+    ['an empty file', { ...frame('table'), bytes: 0 }],
+    ['a capture that is too small', { ...frame('table'), width: 10, height: 10 }],
+    ['no page state beside it', { ...frame('table'), pageState: null }],
+    ['a frame of the import step', { ...frame('table'), pageState: { ...frame('table').pageState, importPanel: true, hash: '#workspace' } }],
+    ['a frame with no rows', { ...frame('table'), pageState: { ...frame('table').pageState, rows: [] } }],
+  ]) {
+    const verdict = reviewStepEvidenceComplete([frame('page'), second]);
+    assert.equal(verdict.ok, false, `${label} must not pass`);
+    assert.ok(verdict.missing.length > 0, `${label} must say what is wrong with it`);
+  }
 });

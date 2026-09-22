@@ -50,6 +50,38 @@ export const stageLine = (stage: string): string => {
   return `${PROGRESS_PREFIX}${stage}`;
 };
 
+/** WB-03.  Whether a review scenario's evidence is complete.
+ *
+ *  Two frames and two page states, and a scenario is only allowed to pass with all four: a
+ *  screenshot that was not written, decoded to nothing, or belongs to a page that was not the
+ *  review step is not evidence.  Kept here as a pure function so the rule can be pointed at a
+ *  missing frame in a test - the board calls it, but a rule that is only ever seen agreeing
+ *  with a passing run is not a rule. */
+export interface ReviewFrameEvidence {
+  name: string; bytes: number; width: number; height: number;
+  pageState: { hash?: unknown; reviewPanel?: unknown; importPanel?: unknown; rows?: unknown } | null;
+}
+
+export function reviewStepEvidenceComplete(frames: ReviewFrameEvidence[]): { ok: boolean; missing: string[] } {
+  const missing: string[] = [];
+  if (frames.length !== 2) missing.push(`expected the two frames (the page and the table), saw ${frames.length}`);
+  for (const frame of frames) {
+    const reasons: string[] = [];
+    if (!(frame.bytes > 0)) reasons.push('the file is empty');
+    if (!(frame.width > 200 && frame.height > 200)) reasons.push(`the capture is ${frame.width}x${frame.height}`);
+    const state = frame.pageState;
+    if (!state) reasons.push('no page state was recorded beside it');
+    else {
+      if (String(state.hash ?? '') !== '#review') reasons.push(`the page was on ${String(state.hash)}`);
+      if (state.reviewPanel !== true) reasons.push('the review panel was not mounted');
+      if (state.importPanel === true) reasons.push('the import step was still on the page');
+      if (!Array.isArray(state.rows) || state.rows.length === 0) reasons.push('no data rows');
+    }
+    if (reasons.length) missing.push(`${frame.name}: ${reasons.join(', ')}`);
+  }
+  return { ok: missing.length === 0, missing };
+}
+
 export const timeoutError = (ms: number, label: string): Error =>
   new Error(`acceptance stage timed out after ${ms}ms: ${label}`);
 

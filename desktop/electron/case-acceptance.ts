@@ -59,7 +59,8 @@ import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
-import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, stageLine, watchForPrompt, withTimeout } from './acceptance-timeout.ts';
+import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout,
+  type ReviewFrameEvidence } from './acceptance-timeout.ts';
 
 const root = resolve(__dirname, '../..');
 const artifacts = join(root, 'artifacts/WB-02');
@@ -251,6 +252,11 @@ async function run(): Promise<void> {
 
   const checks: Record<string, boolean> = {};
   const readings: Record<string, unknown> = {};
+  // One run, one id: the artifact, both frames and the case they belong to are tied together by
+  // it, so a reader can never mistake a previous run's picture for this one's.
+  const runId = randomUUID();
+  readings.runId = runId;
+  readings.buildCaseAcceptance = 'out/main/case-acceptance.js';
   const windows: BrowserWindow[] = [];
 
   const makeWindow = (): BrowserWindow => {
@@ -716,6 +722,7 @@ async function run(): Promise<void> {
     const grab = (name: string) => withTimeout(review.webContents.capturePage(),
       ACCEPTANCE_LIMITS.captureMs, `capturePage ${name}`);
 
+    const reviewFrames: ReviewFrameEvidence[] = [];
     const captureReviewPage = async (name: string) => {
       // 同一窗口、复核步之前的那一帧：用来判"这次抓到的到底是不是新的一帧"。
       await execute(review, `location.hash = '#workspace'`);
@@ -755,13 +762,31 @@ async function run(): Promise<void> {
       await paint();
       const tableState = await pageState();
       const tableFile = join(reviewDir, `${name}-table.png`);
-      await writeFile(tableFile, (await grab(`${name}-table`)).toPNG());
+      const tableImage = await grab(`${name}-table`);
+      await writeFile(tableFile, tableImage.toPNG());
       readings[`${name}TableScreenshot`] = relative(root, tableFile);
       readings[`${name}TablePageState`] = tableState;
+
+      // Both frames' own measurements, so the gate below judges the pictures rather than the
+      // fact that the code that writes them was reached.
+      for (const [frameName, frameImage, frameState] of [
+        [`${name} (page)`, image, state] as const,
+        [`${name}-table (table)`, tableImage, tableState] as const,
+      ]) {
+        const size = frameImage.getSize();
+        reviewFrames.push({ name: frameName, bytes: frameImage.toPNG().length,
+          width: size.width, height: size.height, pageState: frameState as ReviewFrameEvidence['pageState'] });
+      }
       return relative(root, file);
     };
     stage('12i screenshot');
     await captureReviewPage('review-normal');
+    const evidence = reviewStepEvidenceComplete(reviewFrames);
+    readings.reviewStepFrames = evidence;
+    // A scenario with one frame, an empty frame or a frame of the wrong page does not pass: it
+    // throws here, the check below stays unset, the run writes a failure artifact and exits
+    // non-zero.
+    assert.ok(evidence.ok, `the review-step evidence is incomplete: ${evidence.missing.join('; ')}`);
     checks.reviewStepScreenshotCaptured = true;
 
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>

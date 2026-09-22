@@ -959,12 +959,18 @@ export function createCaseController(deps: CaseControllerDeps) {
         // action whose payload stopped matching its own schema must not reach the
         // renderer looking like a success.
         const response = caseResponseSchema.safeParse({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
+        if (!response.success)
+          try { failureRecorder(input.action, response.error, input.requestId, 'out-bound'); } catch { /* observe only */ }
         return response.success ? response.data : caseFailure(input.requestId, 'INVALID_RESPONSE');
       } catch (error) {
         // Before any translation: the name, the original code and the call site are what
         // tells one `INVALID_RESPONSE` from another, and the mapping below is exactly where
         // that distinction is lost.  See `recordFailure`.
-        recordFailure(input.action, error);
+        //
+        // Wrapped: recording is an observation, and an observation that can change the
+        // answer it observes is not one.  A recorder that throws must leave the refusal
+        // below exactly as it would have been.
+        try { failureRecorder(input.action, error, input.requestId, 'thrown'); } catch { /* observe only */ }
         // An engine refusal is a named answer the engine already gave, not an
         // internal fault, and the whole point of translating it at the engine
         // boundary is that it survives to here.  Without this branch every
@@ -1016,20 +1022,44 @@ export function createCaseController(deps: CaseControllerDeps) {
  *
  *  Bounded, and deliberately without messages: an error message here can carry a path or a
  *  fragment of case text, and this record must never become a second copy of either. */
-export interface CaseFailureDiagnostic { action: string; name: string; code: string | null; at: string }
+export interface CaseFailureDiagnostic {
+  requestId: string; action: string; kind: 'thrown' | 'out-bound' | 'answered';
+  name: string; code: string | null; path: string | null; at: string;
+}
 const failureDiagnostics: CaseFailureDiagnostic[] = [];
 export function readCaseFailureDiagnostics(): CaseFailureDiagnostic[] { return failureDiagnostics; }
-function recordFailure(action: string, error: unknown): void {
+
+/** Test seam, in the same spirit as `recordTask`: the recording must be observable as
+ *  "did not happen" without arranging for the producer to be unreachable. */
+export function setFailureRecorderForTest(next?: (action: string, error: unknown, requestId: string,
+  kind: 'thrown' | 'out-bound') => void): void {
+  failureRecorder = next ?? recordFailure;
+}
+
+function recordFailure(action: string, error: unknown, requestId: string,
+  kind: 'thrown' | 'out-bound'): void {
   const name = error instanceof Error ? error.name : typeof error;
   const raw = (error as { code?: unknown } | null)?.code;
-  const frames = (error instanceof Error ? (error.stack ?? '') : '').split('\n').slice(1);
-  // The frame inside this repository names the call site; the basename keeps the record
-  // free of absolute paths, which carry the machine's directory layout and nothing useful.
-  const frame = frames.find((line) => /desktop[\\/]/u.test(line)) ?? frames[0] ?? '';
-  const at = /([^\\/()\s]+:\d+:\d+)/u.exec(frame)?.[1] ?? '(no frame)';
-  failureDiagnostics.push({ action, name, code: typeof raw === 'string' ? raw : null, at });
+  let path: string | null = null;
+  let at = 'ok';
+  if (kind === 'out-bound') {
+    // Field paths and types only.  A Zod issue carries the path it failed at and the two
+    // type names; it never carries the value, so a receipt cannot arrive here in pieces.
+    const issue = (error as { issues?: Array<{ path?: unknown[]; expected?: unknown; received?: unknown }> })
+      .issues?.[0];
+    path = Array.isArray(issue?.path) ? issue.path.join('.') : null;
+    at = `expected ${String(issue?.expected ?? '?')}, received ${String(issue?.received ?? '?')}`;
+  } else {
+    const frames = (error instanceof Error ? (error.stack ?? '') : '').split('\n').slice(1);
+    const frame = frames.find((line) => /desktop[\\/]/u.test(line)) ?? frames[0] ?? '';
+    at = /([^\\/()\s]+:\d+:\d+)/u.exec(frame)?.[1] ?? '(no frame)';
+  }
+  failureDiagnostics.push({ requestId, action, kind, name, code: typeof raw === 'string' ? raw : null, path, at });
   if (failureDiagnostics.length > 32) failureDiagnostics.shift();
 }
+
+/** Swapped by `setFailureRecorderForTest`; everything else goes through it. */
+let failureRecorder = recordFailure;
 
 export class CaseRefusal extends Error {
   readonly code: CaseErrorCode;

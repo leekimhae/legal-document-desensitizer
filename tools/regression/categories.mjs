@@ -82,6 +82,7 @@ export const MEMBERSHIP = {
     'python-core/tests/test_vault_passphrase_kdf.py',
     'tests/product/acceptance-timeout.test.mjs',
     'tests/product/atomic-file.test.mjs',
+    'tests/product/case-failure-diagnostics.test.mjs',
     'tests/product/case-idempotency.test.mjs',
     'tests/product/case-session-envelope.test.mjs',
     'tests/product/case-session-epoch.test.mjs',

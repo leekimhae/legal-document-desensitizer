@@ -625,12 +625,37 @@ async function run(): Promise<void> {
     stage('12e scan.run (real engine)');
     // The request's own id, recorded before it is sent: every diagnostic the three layers
     // produce is keyed by it, so the failing request can be followed rather than guessed at.
-    const uiScanRequest = write('scan.run', {
+    // Each attempt is its own request.  Re-using the id of a refused attempt is answered
+    // `RESOURCE_LIMIT` - the channel treats a repeated id as a replay - which is correct of
+    // the product and was wrong of the first version of this retry, measured on 2026-09-22.
+    // One logical write, several transmissions: the *request id* is new each time (a repeated
+    // id is answered `RESOURCE_LIMIT` - the channel treats it as a replay), while the
+    // `clientToken` and the payload stay fixed, which is what the idempotency rules are
+    // written against.  A retry therefore cannot look like a second, different write.
+    const scanToken = randomUUID();
+    const scanAttempt = () => write('scan.run', {
       policyDigest: String(uiSet.result?.policyDigest ?? ''), materialIds: [uiMaterialId],
-      timeoutMs: 180_000,
+      timeoutMs: 180_000, clientToken: scanToken,
     }, uiWorkspaceId);
+    let uiScanRequest = scanAttempt();
+    const scanAttemptIds: string[] = [String(uiScanRequest.requestId)];
     readings.reviewStepScanRequestId = String(uiScanRequest.requestId);
-    const uiScan = await ask(review, uiScanRequest);
+    // A busy workspace is the product telling the caller to come back - its mutex refuses
+    // rather than queues - so it is retried on that named answer and nothing else.  The
+    // signal that the contention is over is a real read answering, not a waiting period:
+    // `policy.get` takes the same locks, so when it answers the locks are free.
+    let uiScan = await ask(review, uiScanRequest);
+    let busyRetries = 0;
+    while (!uiScan.ok && uiScan.error?.code === 'BUSY' && busyRetries < 3) {
+      const flushed = await ask(review, read('policy.get', uiWorkspaceId));
+      if (!flushed.ok) break;
+      busyRetries += 1;
+      uiScanRequest = scanAttempt();
+      scanAttemptIds.push(String(uiScanRequest.requestId));
+      uiScan = await ask(review, uiScanRequest);
+    }
+    readings.reviewStepScanBusyRetries = busyRetries;
+    readings.reviewStepScanAttemptIds = scanAttemptIds;
     assert.equal(uiScan.ok, true, `scan.run on the new case failed: ${JSON.stringify(uiScan.error)}`);
     const { policyDigest: _uiPolicyDigest, ...uiReceiptFields } = uiScan.result as Record<string, unknown>;
     stage('12f resolve.run (real engine)');

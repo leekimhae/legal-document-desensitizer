@@ -80,6 +80,7 @@ export const MEMBERSHIP = {
     'python-core/tests/test_office_text.py',
     'python-core/tests/test_self_check.py',
     'python-core/tests/test_vault_passphrase_kdf.py',
+    'tests/product/acceptance-timeout.test.mjs',
     'tests/product/atomic-file.test.mjs',
     'tests/product/case-idempotency.test.mjs',
     'tests/product/case-session-epoch.test.mjs',

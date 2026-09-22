@@ -1,0 +1,68 @@
+/** WB-03.  The two things the window harness needs in order to say *where* it stopped.
+ *
+ *  The harness prints once, at the end, and every request it makes is an
+ *  `executeJavaScript` with no limit.  So a request that never settles and a run that
+ *  is merely slow have the same reading: no output, no exception, killed by the
+ *  runner's own 600 s limit.  On 2026-09-21 that is exactly what happened - the run
+ *  produced no verdict, and nothing on disk said which section it died in.
+ *
+ *  Hence: one line per stage written *as the stage starts*, and a limit on every wait.
+ *  A stage that stops becomes a reading (`timed out ... <stage>`), not an absence.
+ *
+ *  `withTimeout` keeps the original rejection.  Turning a product refusal into a
+ *  timeout would replace one reading with a differently-shaped one - the failure this
+ *  whole harness exists to avoid - so only "nothing arrived" is a timeout, and the
+ *  label is the stage's own label rather than some neighbouring stage's.
+ */
+
+export const ACCEPTANCE_LIMITS = {
+  /** A DOM read or a hash navigation: it either answers promptly or not at all. */
+  rendererCallMs: 30_000,
+  /** A product request.  `scan.run` carries its own 180 s engine allowance, so this has
+   *  to sit above that - a slow engine must not be reported as a stuck harness. */
+  productRequestMs: 240_000,
+  /** A frame grab.  The window is never shown (see the comment in `case-acceptance.ts`),
+   *  and a `capturePage()` on a window that never painted is the one wait here with no
+   *  natural end. */
+  captureMs: 10_000,
+};
+
+export const PROGRESS_PREFIX = '[case] ';
+
+/** The words `run-case-window.mjs` looks for to decide a run produced a verdict at all.
+ *  Kept as the same literal, and checked against that file by
+ *  `tests/product/acceptance-timeout.test.mjs`: the coupling is the point. */
+export const RUNNER_VERDICT_PATTERN = /# tests|"status":"passed"/u;
+
+/** The progress line's format, kept here rather than inlined so that the property that
+ *  matters can be enforced instead of hoped for.
+ *
+ *  A progress line goes to the same output the runner scans, and the runner's rule is
+ *  "the verdict words appeared somewhere, so the child reached its conclusion".  A stage
+ *  name carrying those words would therefore let a killed run read as a finished one -
+ *  which is the exact confusion these lines were added to remove.  So a name that would
+ *  collide is refused here, loudly, rather than printed. */
+export const stageLine = (stage: string): string => {
+  if (RUNNER_VERDICT_PATTERN.test(stage))
+    throw new Error(`a progress line may not carry the verdict's own words: ${JSON.stringify(stage)}`);
+  if (stage.includes('\n'))
+    throw new Error(`a progress line is one line: ${JSON.stringify(stage)}`);
+  return `${PROGRESS_PREFIX}${stage}`;
+};
+
+export const timeoutError = (ms: number, label: string): Error =>
+  new Error(`acceptance stage timed out after ${ms}ms: ${label}`);
+
+export async function withTimeout<T>(work: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      work,
+      new Promise<never>((_, reject) => { timer = setTimeout(() => reject(timeoutError(ms, label)), ms); }),
+    ]);
+  } finally {
+    // Cleared on both paths: a pending timer would keep the process alive after the
+    // sweep, which reads as a hung harness rather than a finished one.
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}

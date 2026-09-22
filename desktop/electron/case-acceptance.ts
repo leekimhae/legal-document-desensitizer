@@ -56,6 +56,7 @@ import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
+import { ACCEPTANCE_LIMITS, stageLine, withTimeout } from './acceptance-timeout.ts';
 
 const root = resolve(__dirname, '../..');
 const artifacts = join(root, 'artifacts/WB-02');
@@ -72,7 +73,8 @@ const sources = ['desktop/electron/case/case-controller.ts', 'desktop/electron/c
   'desktop/electron/case/commit-store.ts', 'desktop/electron/case/passphrase-record.ts',
   'desktop/electron/case/secret-prompt.ts', 'desktop/electron/window.ts',
   'desktop/electron/preload.ts', 'desktop/shared/case-contract.ts', 'desktop/shared/case-client.ts',
-  'desktop/electron/case-acceptance.ts', 'tools/acceptance/run-case-window.mjs',
+  'desktop/electron/case-acceptance.ts', 'desktop/electron/acceptance-timeout.ts',
+  'tools/acceptance/run-case-window.mjs',
   'tools/acceptance/case-index.js', 'tools/acceptance/answer-secret-prompt.py'];
 
 const MATERIAL = '张甲 同意向 李乙 支付人民币 100000 元。联系电话 13800000000。\n';
@@ -82,13 +84,23 @@ const sha256 = (buffer: Buffer) => createHash('sha256').update(buffer).digest('h
  *  so a digest computed here is the digest the controller computes.  A second
  *  canonical form would make the staleness checks disagree with themselves. */
 const digestOf = (value: unknown) => sha256(Buffer.from(canonicalJson(value), 'utf8'));
-const execute = (window: BrowserWindow, code: string) => window.webContents.executeJavaScript(code, true);
+
+/** One line per stage, written **as the stage begins** rather than at the end.  The
+ *  runner keeps the child's whole output and reports it when its own limit kills the
+ *  child, so these lines are what turns "produced no verdict" into "it stopped in
+ *  section 7a".  The format and the limits live in `acceptance-timeout.ts`, where the
+ *  property that a progress line can never be read as the verdict is enforced. */
+const stage = (name: string): void => { process.stdout.write(`${stageLine(name)}\n`); };
+
+const execute = (window: BrowserWindow, code: string, timeoutMs = ACCEPTANCE_LIMITS.rendererCallMs,
+  label = 'renderer call') =>
+  withTimeout(window.webContents.executeJavaScript(code, true), timeoutMs, label);
 
 async function until(window: BrowserWindow, code: string, timeoutMs = 30_000): Promise<void> {
   const deadline = Date.now() + timeoutMs;
   let last: unknown = null;
   while (Date.now() < deadline) {
-    last = await execute(window, code);
+    last = await execute(window, code, undefined, `until ${code.slice(0, 60)}`);
     if (last) return;
     await delay(25);
   }
@@ -97,9 +109,13 @@ async function until(window: BrowserWindow, code: string, timeoutMs = 30_000): P
 
 type Answer = { ok: boolean; result?: Record<string, unknown>; error?: { code: string; message: string } };
 /** Ask the case channel the way the renderer does.  The bridge is the renderer's
- *  own, so a refusal it produces is a reading and not an artefact of this file. */
+ *  own, so a refusal it produces is a reading and not an artefact of this file.  The
+ *  limit is the product's, not the DOM's: `scan.run` carries its own 180 s engine
+ *  allowance, and reporting a slow engine as a stuck harness would be the same mistake
+ *  in a new place. */
 const ask = (window: BrowserWindow, request: Record<string, unknown>) =>
-  execute(window, `window.caseActions.request(${JSON.stringify(request)})`) as Promise<Answer>;
+  execute(window, `window.caseActions.request(${JSON.stringify(request)})`,
+    ACCEPTANCE_LIMITS.productRequestMs, `ask ${String(request.action ?? 'unknown')}`) as Promise<Answer>;
 
 /** Start the answering driver.  It polls for the dialog, so it is started before
  *  the request that opens one. */
@@ -208,6 +224,7 @@ async function jobCount(at: string): Promise<number> {
 
 async function run(): Promise<void> {
   await mkdir(artifacts, { recursive: true });
+  stage('0 makeCase');
   const info = await makeCase('窗口验收案件', MATERIAL);
   const child = relative(root, resolve(info.base));
   assert.ok(!isAbsolute(child) && /^\.wb02-case-window-[a-zA-Z0-9]+$/.test(child), `unsafe temporary path ${child}`);
@@ -273,6 +290,7 @@ async function run(): Promise<void> {
     const window = makeWindow();
     await ready(window);
 
+    stage('1 policy.catalog');
     // ---- 1. policy.catalog, a pure-Main read -------------------------------
     // The wire result *is* the catalogue: the controller answers with the object
     // itself and `caseResultSchema` accepts it against
@@ -285,6 +303,7 @@ async function run(): Promise<void> {
       'the catalogue on the wire is not the catalogue Main holds');
     checks.catalogAnsweredThroughTheRenderer = true;
 
+    stage('2 the other three reads');
     // ---- 2. the other three reads, and the absence of an engine job ---------
     const jobsBefore = await jobCount(info.jobRoot);
     const policy = await ask(window, read('policy.get'));
@@ -304,6 +323,7 @@ async function run(): Promise<void> {
     assert.equal(await jobCount(info.jobRoot), jobsBefore, 'a read action started an engine job');
     checks.readsStartNoEngine = true;
 
+    stage('3 policy.set');
     // ---- 3. policy.set, the Main-only write --------------------------------
     const set = await ask(window, write('policy.set', {
       expectedPolicyDigest: String(policy.result?.policyDigest ?? ''),
@@ -315,6 +335,7 @@ async function run(): Promise<void> {
     assert.equal((await stat(policyFile)).isFile(), true, 'policy.set reported success without committing');
     checks.policyWriteLandsOnDisk = true;
 
+    stage('4 scan.run');
     // ---- 4. scan.run, through the real engine ------------------------------
     const scan = await ask(window, write('scan.run', {
       policyDigest: String(set.result?.policyDigest ?? ''),
@@ -330,6 +351,7 @@ async function run(): Promise<void> {
     assert.ok(await jobCount(info.jobRoot) > jobsBefore, 'scan.run reported success without an engine job on disk');
     checks.scanThroughTheRealEngine = true;
 
+    stage('5 reads agree with the commit');
     // ---- 5. scan.receipt and task.status agree with the commit -------------
     const after = await ask(window, read('scan.receipt'));
     assert.equal(after.ok, true);
@@ -343,6 +365,7 @@ async function run(): Promise<void> {
     checks.readsAgreeWithTheCommit = true;
     readings.scanTaskState = succeeded.result?.state;
 
+    stage('6 resolve.run');
     // ---- 6. resolve.run, through the real engine ---------------------------
     // `scan.run`'s container payload *is* the receipt, and the resolve gate
     // compares the digest of exactly that shape, so the digest is taken from the
@@ -359,6 +382,7 @@ async function run(): Promise<void> {
     const resolutionReceipt = sensitiveResolutionReceiptSchema.parse(resolve.result);
     const resolutionDigest = digestOf(resolutionReceipt);
 
+    stage('7a vault.seal cancelled');
     // ---- 7a. vault.seal with the dialog cancelled --------------------------
     // Cancelling is the other half of "the passphrase comes from the dialog", and
     // it is measured first so that the success below is a *second* attempt on the
@@ -386,6 +410,7 @@ async function run(): Promise<void> {
     assert.equal(existsSync(saltPath), false, 'a cancelled seal left a passphrase record behind');
     checks.cancelLeavesTheCaseUnsealed = true;
 
+    stage('7b vault.seal answered');
     // ---- 7b. the same action, answered ------------------------------------
     // The dialog is driven from another process again, this time pressing 确定.
     // This is the point of the action: the key is derived from bytes that went
@@ -417,6 +442,7 @@ async function run(): Promise<void> {
       'the seal receipt is not `envelope_receipt`\'s own sixteen fields');
     checks.sealOnCollectedPassphrase = true;
 
+    stage('8 passphrase on no disk');
     // ---- 8. the passphrase is on no disk -----------------------------------
     const haystack = [...await walk(info.caseRoot), ...await walk(join(info.base, 'recovery')), ...await walk(artifacts)];
     const needle = Buffer.from(PASSPHRASE, 'utf8');
@@ -425,6 +451,7 @@ async function run(): Promise<void> {
     assert.deepEqual(leaked, [], `the passphrase was written to: ${leaked.join(', ')}`);
     checks.passphraseIsOnNoDisk = true;
 
+    stage('9 untrusted sender');
     // ---- 9. an untrusted sender is refused ---------------------------------
     // `about:blank` is not the trusted document, so the sender check refuses
     // before the controller is reached.  Navigating away is the only way to make
@@ -439,6 +466,7 @@ async function run(): Promise<void> {
     assert.equal(untrusted.result, undefined, 'a refusal carried a result');
     checks.untrustedSenderRefused = true;
 
+    stage('10 navigation cancels in flight');
     // ---- 10. navigating away cancels the action in flight ------------------
     // A fresh window: the generation was invalidated by the navigation above and
     // this measurement needs an untorn page.
@@ -482,6 +510,7 @@ async function run(): Promise<void> {
       'the cancelled action still changed the committed receipt');
     checks.navigationCancelsAndSaysSo = true;
 
+    stage('11 named refusal');
     // ---- 11. the refusal keeps its own name across the bridge --------------
     // A named refusal, not an `INTERNAL_ERROR`: a scan assembled against a policy
     // digest that no longer matches is refused by the controller, and the point is
@@ -493,6 +522,7 @@ async function run(): Promise<void> {
     assert.ok(stale.error.message && !/INTERNAL/u.test(stale.error.message), 'the refusal lost its identity');
     checks.namedRefusalSurvivesTheBridge = true;
 
+    stage('12 review step');
     // ---- 12. WB-03 的复核步：真实界面创建 → 同一工作区准备材料 → 真实处理路径 → 真快照 ----
     // 这一段用**真实应用页面**：真窗口、真 preload 桥、真 IPC、真控制器、真引擎。
     // 关键事实：渲染层的工作区通道**只由它自己的 `create`** 变 active（契约里没有 `open`），
@@ -508,6 +538,7 @@ async function run(): Promise<void> {
 
     const createRequest = { protocolVersion: 1, requestId: randomUUID(), action: 'create',
       caseLabel: '窗口验收复核案件' };
+    stage('12a create through the interface');
     const created = await execute(review,
       `window.caseWorkspace.request(${JSON.stringify(createRequest)})`) as Answer;
     assert.equal(created.ok, true, `the interface refused to create a case: ${JSON.stringify(created)}`);
@@ -516,10 +547,12 @@ async function run(): Promise<void> {
     readings.reviewStepWorkspaceId = uiWorkspaceId;
 
     // 材料对**同一个 workspaceId** 准备（同一个 store）。
+    stage('12b material for the new workspace');
     const { caseRoot: uiCaseRoot } = await info.store.importContext(uiWorkspaceId);
     const uiMaterialId = await prepareMaterial(uiCaseRoot, uiWorkspaceId, MATERIAL);
 
     // 重载窗口：工作区面板挂载时会取 `status`，此时通道已 active，页面才拿得到案件。
+    stage('12c reload so the panel picks the workspace up');
     const reviewReloaded = ready(review);
     review.webContents.reload();
     await reviewReloaded;
@@ -527,18 +560,21 @@ async function run(): Promise<void> {
     // 真实处理路径，全部经**同一个桥**，scan 与 resolve 走真引擎。
     const uiPolicy = await ask(review, read('policy.get'));
     assert.equal(uiPolicy.ok, true, `policy.get on the new case failed: ${JSON.stringify(uiPolicy.error)}`);
+    stage('12d policy.set');
     const uiSet = await ask(review, write('policy.set', {
       expectedPolicyDigest: String(uiPolicy.result?.policyDigest ?? ''),
       policy: { policyVersion: sensitiveCategoryCatalog.policyVersion,
         enabled: sensitiveCategoryCatalog.categories.map((entry) => entry.id) },
     }));
     assert.equal(uiSet.ok, true, `policy.set on the new case failed: ${JSON.stringify(uiSet.error)}`);
+    stage('12e scan.run (real engine)');
     const uiScan = await ask(review, write('scan.run', {
       policyDigest: String(uiSet.result?.policyDigest ?? ''), materialIds: [uiMaterialId],
       timeoutMs: 180_000,
     }));
     assert.equal(uiScan.ok, true, `scan.run on the new case failed: ${JSON.stringify(uiScan.error)}`);
     const { policyDigest: _uiPolicyDigest, ...uiReceiptFields } = uiScan.result as Record<string, unknown>;
+    stage('12f resolve.run (real engine)');
     const uiResolve = await ask(review, write('resolve.run', {
       scanReceiptDigest: digestOf(caseScanReceiptSchema.parse(uiReceiptFields)),
     }));
@@ -555,10 +591,12 @@ async function run(): Promise<void> {
         `!String(document.querySelector('[data-panel="review"]')?.textContent).includes('正在读取')`, 30_000);
       return String(await execute(review, `document.querySelector('[data-panel="review"]').textContent`));
     };
+    stage('12g review page');
     const shown = await atReview();
     assert.match(shown, /复核有效性校验尚未完成/, 'the review page does not state its viewing limit');
     assert.match(shown, /暂不能据此发布/, 'the review page does not state its publication limit');
     // 页面必须出现**该案件自己的**行：行号只有快照答得回来。
+    stage('12h review.list');
     const expectedRows = await ask(review, { ...read('review.list') });
     assert.equal(expectedRows.ok, true, `review.list failed: ${JSON.stringify(expectedRows.error)}`);
     const wanted = (expectedRows.result?.rows as Array<{ rowId: string }>).map((row) => row.rowId);
@@ -573,9 +611,12 @@ async function run(): Promise<void> {
 
     // 截图：从**实际页面**抓；两帧取像素多的一帧（Windows 首帧可能偏黑），并检查不是空图。
     const capture = async (name: string) => {
-      const first = await review.webContents.capturePage();
+      // A frame grab on a window that is never shown is the one wait in this file with no
+      // natural end (see `--disable-gpu` in `case-index.js`), so it gets a limit of its own.
+      const grab = () => withTimeout(review.webContents.capturePage(), ACCEPTANCE_LIMITS.captureMs, `capturePage ${name}`);
+      const first = await grab();
       await delay(300);
-      const retryFrame = await review.webContents.capturePage();
+      const retryFrame = await grab();
       const score = (image: Electron.NativeImage) => {
         const bitmap = image.toBitmap();
         const distinct = new Set<number>();
@@ -592,6 +633,7 @@ async function run(): Promise<void> {
       readings[`${name}DistinctPixels`] = score(best);
       return relative(root, file);
     };
+    stage('12i screenshot');
     await capture('review-normal');
     checks.reviewStepScreenshotCaptured = true;
 

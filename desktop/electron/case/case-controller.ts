@@ -961,6 +961,10 @@ export function createCaseController(deps: CaseControllerDeps) {
         const response = caseResponseSchema.safeParse({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
         return response.success ? response.data : caseFailure(input.requestId, 'INVALID_RESPONSE');
       } catch (error) {
+        // Before any translation: the name, the original code and the call site are what
+        // tells one `INVALID_RESPONSE` from another, and the mapping below is exactly where
+        // that distinction is lost.  See `recordFailure`.
+        recordFailure(input.action, error);
         // An engine refusal is a named answer the engine already gave, not an
         // internal fault, and the whole point of translating it at the engine
         // boundary is that it survives to here.  Without this branch every
@@ -999,6 +1003,34 @@ export function createCaseController(deps: CaseControllerDeps) {
 /** A named refusal that is part of the case channel's own vocabulary.  Carrying
  *  it as an exception keeps the handler bodies linear; `handle` is the single
  *  place that turns it back into a response. */
+/** WB-03.  The error the channel caught, **before** it is turned into a code.
+ *
+ *  Why.  `scan.run` on the case the interface created answered `INVALID_RESPONSE`, and that
+ *  code is reachable from several places: an engine refusal carrying it, the out-bound
+ *  response check, and `supervisor.ts`'s mapping of a `PATH_*`/`IMPORT_*` failure onto it.
+ *  The reply does not say which of them spoke, and the reply is all a caller sees.  So the
+ *  original is kept here - its name, its own code if it has one, and the frame that threw
+ *  it - for a caller inside this process to read.  The acceptance board reads it into its
+ *  failure artifact; the wire contract is untouched, because the answer a client gets must
+ *  not start carrying internals to satisfy a test.
+ *
+ *  Bounded, and deliberately without messages: an error message here can carry a path or a
+ *  fragment of case text, and this record must never become a second copy of either. */
+export interface CaseFailureDiagnostic { action: string; name: string; code: string | null; at: string }
+const failureDiagnostics: CaseFailureDiagnostic[] = [];
+export function readCaseFailureDiagnostics(): CaseFailureDiagnostic[] { return failureDiagnostics; }
+function recordFailure(action: string, error: unknown): void {
+  const name = error instanceof Error ? error.name : typeof error;
+  const raw = (error as { code?: unknown } | null)?.code;
+  const frames = (error instanceof Error ? (error.stack ?? '') : '').split('\n').slice(1);
+  // The frame inside this repository names the call site; the basename keeps the record
+  // free of absolute paths, which carry the machine's directory layout and nothing useful.
+  const frame = frames.find((line) => /desktop[\\/]/u.test(line)) ?? frames[0] ?? '';
+  const at = /([^\\/()\s]+:\d+:\d+)/u.exec(frame)?.[1] ?? '(no frame)';
+  failureDiagnostics.push({ action, name, code: typeof raw === 'string' ? raw : null, at });
+  if (failureDiagnostics.length > 32) failureDiagnostics.shift();
+}
+
 export class CaseRefusal extends Error {
   readonly code: CaseErrorCode;
   constructor(code: CaseErrorCode) { super(code); this.code = code; }

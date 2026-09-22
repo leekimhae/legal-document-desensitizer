@@ -53,7 +53,14 @@ export const stageLine = (stage: string): string => {
 export const timeoutError = (ms: number, label: string): Error =>
   new Error(`acceptance stage timed out after ${ms}ms: ${label}`);
 
-/** WB-03.  Whether the passphrase prompt's own process ever appeared.
+/** WB-03.  Whether this watch ever SAW the passphrase prompt's process.
+ *
+ *  The name is deliberate:  means the poll never saw it, which is not the
+ *  same as "it never started".  The point-casts of 2026-09-22 produced exactly that gap - a
+ *  driver that found the window and pressed 取消 (positive evidence the prompt existed) while
+ *  this poll reported nothing, because the process lives for a fraction of a second.  So the
+ *  board records the driver's report beside this, and a request that completed is the only
+ *  evidence that the collector finished and the channel answered.
  *
  *  Stage 7a asks `vault.seal`, whose collector is `SecretPrompt.exe`; the driver presses
  *  取消 in its window.  When that request timed out at 240 s, the run left no reading of
@@ -79,12 +86,12 @@ export function parsePromptPids(csv: string): string[] {
  *  "not seen within N ms" is the reading, and throwing it away would leave the same gap
  *  the timeout left. */
 export async function watchForPrompt(read: () => string, { deadlineMs = 20_000, intervalMs = 100 } = {}):
-Promise<{ visible: boolean; pid: string | null; waitedMs: number }> {
+Promise<{ observed: boolean; pid: string | null; waitedMs: number }> {
   const started = Date.now();
   for (;;) {
     const pids = parsePromptPids(read());
-    if (pids.length) return { visible: true, pid: pids[0], waitedMs: Date.now() - started };
-    if (Date.now() - started >= deadlineMs) return { visible: false, pid: null, waitedMs: Date.now() - started };
+    if (pids.length) return { observed: true, pid: pids[0], waitedMs: Date.now() - started };
+    if (Date.now() - started >= deadlineMs) return { observed: false, pid: null, waitedMs: Date.now() - started };
     await new Promise((done) => setTimeout(done, intervalMs));
   }
 }

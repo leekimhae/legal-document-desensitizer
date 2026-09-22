@@ -47,6 +47,8 @@ import { isAbsolute, join, relative, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createMainWindow } from './window';
 import { nativeSecretPrompt } from './case/secret-prompt.ts';
+import { prepareCaseMaterial } from './case/acceptance-material.ts';
+import { readCaseFailureDiagnostics } from './case/case-controller.ts';
 import { SALT_FILE_RELATIVE } from './case/passphrase-record.ts';
 import { CaseSessionRegistry } from './case/session-registry.ts';
 import { nativeCaseChannel } from './case/register.ts';
@@ -208,28 +210,10 @@ async function makeCase(label: string, text: string) {
     jobRoot: join(caseRoot, '02_解析中间产物') };
 }
 
-/** 为一个**已存在**的 workspaceId 准备材料：材料落盘、置为只读、写导入收据。
- *  与 `makeCase` 第 152-174 行同一套，只是案件改由**界面**创建。 */
-async function prepareMaterial(caseRoot: string, workspaceId: string, text: string) {
-  const batchId = randomUUID();
-  const materialId = randomUUID();
-  const bytes = Buffer.from(text, 'utf8');
-  const materialDir = join(caseRoot, '01_原始材料', batchId);
-  await mkdir(materialDir, { recursive: true });
-  const materialPath = join(materialDir, `${materialId}.txt`);
-  await writeFile(materialPath, bytes);
-  await chmod(materialPath, 0o444);
-  const stamp = new Date().toISOString();
-  await mkdir(join(caseRoot, '00_任务配置', 'imports'), { recursive: true });
-  await writeFile(join(caseRoot, '00_任务配置', 'imports', `${batchId}.json`), JSON.stringify({
-    schemaVersion: 1, workspaceId, batchId, sequence: 1, importedAt: stamp, appVersion: '1.0.0',
-    files: [{ materialId, name: '材料.txt', bytes: bytes.length, sha256: sha256(bytes),
-      extension: '.txt', importedAt: stamp, sourcePath: 'C:////source////材料.txt',
-      selectionRoot: 'C:////source', relativeSource: '材料.txt', sourceSha256: sha256(bytes),
-      mime: 'text/plain', sourceIdentity: { device: '1', inode: '1', mtimeNs: '1', ctimeNs: '1' } }],
-    rejected: [],
-  }) + '\n');
-  return materialId;
+/** 材料的准备只有一份实现：`case/acceptance-material.ts` 里的 `prepareCaseMaterial`。
+ *  验收台与任何定点探针都走它，免得两处夹具悄悄分叉（2026-09-22 的教训）。 */
+async function prepareMaterial(caseRoot: string, workspaceId: string, text: string): Promise<string> {
+  return await prepareCaseMaterial(caseRoot, workspaceId, text, '1.0.0');
 }
 
 /** Count the engine's job directories.  A read action that quietly started an
@@ -739,6 +723,7 @@ async function run(): Promise<void> {
     await writeFile(join(artifacts, 'case-window-failure.json'), JSON.stringify({
       schemaVersion: 1, task: 'WB-02', status: 'failed', failedAtStage: currentStage, message,
       capturedAt: new Date().toISOString(), sealDiagnostics, checks, readings,
+      caseFailures: readCaseFailureDiagnostics(),
     }, null, 2) + '\n').catch(() => undefined);
     throw error;
   } finally {

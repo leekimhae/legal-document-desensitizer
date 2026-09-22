@@ -75,10 +75,14 @@ test('a refusal inside the handler leaves a record that names the request and th
   assert.equal(records.length, 1, 'exactly one record for this request, or the correlation is ambiguous');
   const [record] = records;
   assert.deepEqual(Object.keys(record).sort(),
-    ['action', 'at', 'code', 'kind', 'name', 'path', 'requestId', 'seq'],
-    'a closed set of fields: name, code, call site - and no message, which can carry case text');
+    ['action', 'at', 'code', 'kind', 'name', 'path', 'requestId', 'seq', 'workspaceId'],
+    'a closed set of fields: name, code, call site, and the case it was about - and no message, '
+    + 'which can carry case text');
   assert.equal(record.action, 'scan.run');
   assert.equal(record.kind, 'thrown');
+  assert.equal(record.workspaceId, workspaceId,
+    'the record must name the case the request was about; without it a scenario that reads two '
+    + 'cases in turn cannot attribute what it saw');
   assert.ok(record.code === null || typeof record.code === 'string');
   assert.equal(record.path, null, 'a thrown error has no field path; that belongs to the out-bound check');
   assert.match(String(record.at), /\.ts:\d+:\d+/u, 'the call site has to be a file:line, or it names nothing');

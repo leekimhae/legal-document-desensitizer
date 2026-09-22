@@ -904,8 +904,12 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (seen.has(input.requestId) || seen.size >= 4096) return caseFailure(input.requestId, 'RESOURCE_LIMIT');
       seen.add(input.requestId);
 
-      try { failureRecorder(input.action, null, input.requestId, 'received'); } catch { /* observe only */ }
+      // The envelope's case is read **before** the first record, so every record of a request
+      // carries the case it was about.  Attribution is not decoration: a scenario that reads two
+      // cases in turn cannot use "the records since the phase started" to tell whose request it
+      // saw, because that slice assumes a single active case.
       const envelopeWorkspace = 'workspaceId' in input ? input.workspaceId : undefined;
+      try { failureRecorder(input.action, null, input.requestId, 'received', envelopeWorkspace ?? null); } catch { /* observe only */ }
       // The contract's own list, not a second copy of it: the same four names
       // appear below when the task record is opened, and two spellings of "which
       // actions write" is how a newly wired write action ends up not being gated.
@@ -972,8 +976,8 @@ export function createCaseController(deps: CaseControllerDeps) {
         // renderer looking like a success.
         const response = caseResponseSchema.safeParse({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
         if (!response.success)
-          try { failureRecorder(input.action, response.error, input.requestId, 'out-bound'); } catch { /* observe only */ }
-        else try { failureRecorder(input.action, null, input.requestId, 'answered'); } catch { /* observe only */ }
+          try { failureRecorder(input.action, response.error, input.requestId, 'out-bound', envelopeWorkspace ?? null); } catch { /* observe only */ }
+        else try { failureRecorder(input.action, null, input.requestId, 'answered', envelopeWorkspace ?? null); } catch { /* observe only */ }
         return response.success ? response.data : caseFailure(input.requestId, 'INVALID_RESPONSE');
       } catch (error) {
         // Before any translation: the name, the original code and the call site are what
@@ -983,7 +987,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         // Wrapped: recording is an observation, and an observation that can change the
         // answer it observes is not one.  A recorder that throws must leave the refusal
         // below exactly as it would have been.
-        try { failureRecorder(input.action, error, input.requestId, 'thrown'); } catch { /* observe only */ }
+        try { failureRecorder(input.action, error, input.requestId, 'thrown', envelopeWorkspace ?? null); } catch { /* observe only */ }
         // An engine refusal is a named answer the engine already gave, not an
         // internal fault, and the whole point of translating it at the engine
         // boundary is that it survives to here.  Without this branch every
@@ -1046,7 +1050,15 @@ export interface CaseFailureDiagnostic {
   /** Monotonic in this process and never reset: a gap in these numbers is a record that was
    *  dropped, so "was anything lost" is answerable from the records themselves. */
   seq: number;
-  requestId: string; action: string; kind: 'received' | 'thrown' | 'out-bound' | 'answered';
+  requestId: string;
+  /** WB-03.  The case the request was **about**, taken from its envelope.  Without it a record
+   *  cannot be attributed to a case, and a scenario that reads two cases in turn cannot tell
+   *  whose request it was looking at - the phase slice alone assumes one active case, which is
+   *  false the moment a scenario switches.  `null` means the envelope did not carry one (a
+   *  malformed or pre-parse request), and a caller that needs attribution must treat that as
+   *  incomplete evidence rather than as "not this case". */
+  workspaceId: string | null;
+  action: string; kind: 'received' | 'thrown' | 'out-bound' | 'answered';
   name: string; code: string | null; path: string | null; at: string;
 }
 const failureDiagnostics: CaseFailureDiagnostic[] = [];
@@ -1061,18 +1073,18 @@ let failureDiagnosticsSeq = 0;
 /** Test seam, in the same spirit as `recordTask`: the recording must be observable as
  *  "did not happen" without arranging for the producer to be unreachable. */
 export function setFailureRecorderForTest(next?: (action: string, error: unknown, requestId: string,
-  kind: 'received' | 'thrown' | 'out-bound' | 'answered') => void): void {
+  kind: 'received' | 'thrown' | 'out-bound' | 'answered', workspaceId?: string | null) => void): void {
   failureRecorder = next ?? recordFailure;
 }
 
 function recordFailure(action: string, error: unknown, requestId: string,
-  kind: 'received' | 'thrown' | 'out-bound' | 'answered'): void {
+  kind: 'received' | 'thrown' | 'out-bound' | 'answered', workspaceId: string | null = null): void {
   if (kind === 'received' || kind === 'answered') {
     // The two ends of a request's life in this process.  Without them, "nothing was recorded"
     // cannot be told from "it never arrived" - and that distinction is the whole question
     // when a client answers `INVALID_RESPONSE` for a request the channel may never have seen.
     failureDiagnosticsSeq += 1;
-    failureDiagnostics.push({ seq: failureDiagnosticsSeq, requestId, action, kind, name: 'ok',
+    failureDiagnostics.push({ seq: failureDiagnosticsSeq, requestId, workspaceId, action, kind, name: 'ok',
       code: null, path: null, at: 'ok' });
     if (failureDiagnostics.length > 32) { failureDiagnostics.shift(); failureDiagnosticsDropped += 1; }
     return;
@@ -1094,7 +1106,7 @@ function recordFailure(action: string, error: unknown, requestId: string,
     at = /([^\\/()\s]+:\d+:\d+)/u.exec(frame)?.[1] ?? '(no frame)';
   }
   failureDiagnosticsSeq += 1;
-  failureDiagnostics.push({ seq: failureDiagnosticsSeq, requestId, action, kind, name,
+  failureDiagnostics.push({ seq: failureDiagnosticsSeq, requestId, workspaceId, action, kind, name,
     code: typeof raw === 'string' ? raw : null, path, at });
   if (failureDiagnostics.length > 32) { failureDiagnostics.shift(); failureDiagnosticsDropped += 1; }
 }

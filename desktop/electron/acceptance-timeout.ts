@@ -142,6 +142,47 @@ export function countAttemptsSince(
   return { ...countAttempts(after, action), mark, maxSeq, gapless: after.length === maxSeq - mark };
 }
 
+/** WB-03.  A phase's requests for **one case**, from records that each name their case.
+ *
+ *  The single-case slice above is only valid while one case is active; the moment a scenario
+ *  switches, two cases' records sit in the same window and "the records since the phase started"
+ *  cannot say whose request it saw.  So this one attributes by `workspaceId` as well, and treats
+ *  a record that names no case as **incomplete evidence** rather than as "not this case" - the
+ *  difference between "the other case" and "nobody knows" is the difference between a reading and
+ *  a guess.
+ *
+ *  `foreign` is reported rather than filtered away: a case switch legitimately puts another case's
+ *  requests in the window, so their presence must be visible without by itself making the reading
+ *  unusable.  `complete` asks for what actually matters - every record of this action in the window
+ *  names a case and a request id, and no sequence in the window is missing. */
+export interface WorkspaceAttempts {
+  action: string; workspaceId: string; mark: number; maxSeq: number;
+  attempts: number; requestIds: string[];
+  withoutId: number; withoutWorkspace: number; foreign: string[];
+  gapless: boolean; complete: boolean;
+}
+
+export function countAttemptsByWorkspace(
+  records: readonly { seq?: number; action?: string; requestId?: string; workspaceId?: string | null }[],
+  phase: { mark: number; action: string; workspaceId: string }): WorkspaceAttempts {
+  const window = records.filter((row) => typeof row.seq === 'number' && row.seq > phase.mark);
+  let maxSeq = phase.mark;
+  for (const row of window) if ((row.seq as number) > maxSeq) maxSeq = row.seq as number;
+  const mine = window.filter((row) => row.action === phase.action);
+  const withoutId = mine.filter((row) => !(typeof row.requestId === 'string' && row.requestId.length > 0)).length;
+  const withoutWorkspace = mine.filter((row) => row.workspaceId === null || row.workspaceId === undefined).length;
+  const foreign = [...new Set(mine
+    .map((row) => row.workspaceId)
+    .filter((id): id is string => typeof id === 'string' && id !== phase.workspaceId))];
+  const requestIds = [...new Set(mine
+    .filter((row) => row.workspaceId === phase.workspaceId && typeof row.requestId === 'string')
+    .map((row) => row.requestId as string))];
+  const gapless = window.length === maxSeq - phase.mark;
+  return { action: phase.action, workspaceId: phase.workspaceId, mark: phase.mark, maxSeq,
+    attempts: requestIds.length, requestIds, withoutId, withoutWorkspace, foreign, gapless,
+    complete: withoutId === 0 && withoutWorkspace === 0 && gapless };
+}
+
 export const timeoutError = (ms: number, label: string): Error =>
   new Error(`acceptance stage timed out after ${ms}ms: ${label}`);
 

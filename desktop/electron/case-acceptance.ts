@@ -61,7 +61,7 @@ import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
-import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, countAttemptsSince, diagnosticMark,
+import { ACCEPTANCE_LIMITS, PROMPT_IMAGE, countAttemptsByWorkspace, countAttemptsSince, diagnosticMark,
   reviewStepEvidenceComplete, stageLine, watchForPrompt, withTimeout,
   type MarkerAttempts, type ReviewFrameEvidence } from './acceptance-timeout.ts';
 
@@ -85,6 +85,12 @@ const sources = ['desktop/electron/case/case-controller.ts', 'desktop/electron/c
   'tools/acceptance/case-index.js', 'tools/acceptance/answer-secret-prompt.py'];
 
 const MATERIAL = '张甲 同意向 李乙 支付人民币 100000 元。联系电话 13800000000。\n';
+// The second case's material, deliberately unlike the first: a different payer, a different
+// amount, a different number, and a length that differs too - so "the rows on the page" and "the
+// case the page is on" cannot agree by accident.  A switch scenario whose two cases looked alike
+// would pass on a page that never switched at all.
+const MATERIAL_B = '王丙 拒绝向 赵丁 支付港币 250000 元。备用电话 13911112222。'
+  + '另有第三人与会，住址另附。\n';
 
 const sha256 = (buffer: Buffer) => createHash('sha256').update(buffer).digest('hex');
 /** The controller's own canonicalisation: `canonicalJson` *is* `canonicalDecision`,
@@ -248,9 +254,24 @@ async function run(): Promise<void> {
   // host as `<installRoot>/out/native/SidecarHost.exe`.  The recovery root is
   // thrown away with the temporary directory.  `collectSecret` is the production
   // collector, so nothing here hands the seal a passphrase.
+  // The product's own ordering seam, used as a one-shot latch: it stops the **next** `review.snapshot`
+  // with the case lock already held, and nothing else.  It is the same `faultInjection.holdSnapshotInLock`
+  // that `case-review-snapshot.test.mjs` drives - not a second seam, so there is one answer to "how a
+  // read is held" rather than two.  Unarmed in production: the value below is `null` until a scenario
+  // sets it, and the read that follows the hold is the real one.
+  let spotGate: (() => Promise<void>) | null = null;
+  let spotHeld = 0;
+  const holdNextSnapshot = async (): Promise<void> => {
+    const gate = spotGate;
+    if (gate === null) return;
+    spotGate = null;
+    spotHeld += 1;
+    await gate();
+  };
   const channel = nativeCaseChannel(info.store, {
     installRoot: root, recoveryRoot: join(info.base, 'recovery'), scanTimeoutMs: 180_000,
     collectSecret: nativeSecretPrompt,
+    faultInjection: { holdSnapshotInLock: holdNextSnapshot },
   }, session);
 
   const checks: Record<string, boolean> = {};
@@ -273,11 +294,18 @@ async function run(): Promise<void> {
         hwAccelDisabled: process.env.WB02_DISABLE_HW_ACCEL === '1' },
       modes: { reviewStepOnly: process.env.WB02_REVIEW_STEP_ONLY === '1',
         failure: process.env.WB02_REVIEW_FAILURE_ONLY === '1', busy: process.env.WB02_REVIEW_BUSY === '1',
-        busyStage: process.env.WB02_BUSY_STAGE ?? null, ipcOnly: process.env.WB02_IPC_ONLY ?? null },
+        busyStage: process.env.WB02_BUSY_STAGE ?? null, ipcOnly: process.env.WB02_IPC_ONLY ?? null,
+        switchCases: process.env.WB02_REVIEW_SWITCH === '1' },
     }, null, 2) + '\n');
   } catch { /* the run continues without its own name */ }
   const windows: BrowserWindow[] = [];
 
+  // The folder picker is the one substituted seam.  Which directory it hands back is the only
+  // thing a request needs in order to be steered at a particular case; the panel's own buttons,
+  // the bridge, the sender check, the controller and the session move are all the product's.
+  // Sections 1-11 open the case the board started on, and the switch scenario repoints this at
+  // the case it means to open - so "which case" is decided by the scenario and "how" is not.
+  let openTarget: string = info.caseRoot;
   const makeWindow = (): BrowserWindow => {
     const window = createMainWindow({
       preloadPath: join(__dirname, '../preload/index.js'),
@@ -294,7 +322,7 @@ async function run(): Promise<void> {
       // constant for both kinds survived until the review step started creating through the
       // interface.  Each create gets its own empty parent, so a second create cannot collide.
       workspaceController: createWorkspaceController(info.store, async (kind) => {
-        if (kind === 'open') return info.caseRoot;
+        if (kind === 'open') return openTarget;
         const parent = join(info.base, 'ui-create', randomUUID());
         await mkdir(parent, { recursive: true });
         return parent;
@@ -1133,6 +1161,179 @@ async function run(): Promise<void> {
       readings.reviewBusyRecoveredScreenshot = relative(root, recoveredFile);
       checks.reviewBusyIsNamedAndNotDrawnAsData = true;
     }
+    }
+
+    // ---- 15. 真实页面切换案件：甲 → 乙 → 甲，以及一次在途读取 ------------------------------
+    // 切换**只经产品已有的路径**：面板自己的「创建工作区／打开已有工作区」按钮 → preload 桥 →
+    // 发送方校验 → 工作区控制器 → 会话搬家。台子只决定**目录选择接缝返回哪个目录**（那一处本来
+    // 就是被替换的接缝），不直接搬会话、不替页面写状态——面板的 React 状态必须自己跟着变，
+    // 复核面板必须自己用**新案件**的 workspaceId 重新读取。
+    // 归属：诊断记录带 `workspaceId`（本轮的改动），相位由台子的 `seq` 水位线划；计数一律
+    // `countAttemptsByWorkspace`——按 workspaceId＋requestId＋相位，缺字段或序号有缺口一律判
+    // **证据不完整**，不猜。
+    if (process.env.WB02_REVIEW_SWITCH === '1') {
+      const stamp15 = runId.slice(0, 8);
+      const YI_LABEL = '切换案件乙';
+      const annotations15: Record<string, unknown>[] = [];
+      const reviews = `[data-panel="review"]`;
+      const readRows = async (): Promise<Array<{ rowId: string; state: string }>> => JSON.parse(String(await execute(
+        review, `JSON.stringify(Array.from(document.querySelectorAll('${reviews} [data-row]')).map((node) => ({ rowId: node.getAttribute('data-row'), state: node.getAttribute('data-state') })))`)));
+      const summary = async (): Promise<{ label: string; workspaceId: string }> => JSON.parse(String(await execute(
+        review, `JSON.stringify({ label: String(document.querySelector('.workspace-summary strong')?.textContent ?? ''),
+          workspaceId: String(document.querySelector('.workspace-summary small')?.textContent ?? '') })`)));
+      const pageCase = async (): Promise<string> =>
+        (/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/u.exec((await summary()).workspaceId) ?? [''])[0];
+      const frame15 = async (name: string): Promise<string> => {
+        await paint();
+        const file = join(reviewDir, name + '-' + stamp15 + '.png');
+        await writeFile(file, (await grab(name)).toPNG());
+        return relative(root, file);
+      };
+      // 面板自己那条 create 路径：填代号（走 React 的原生 setter，否则 state 不会变）再点按钮。
+      const clickCreate = async (label: string): Promise<void> => {
+        await execute(review, `(() => {
+          const input = document.querySelector('#case-label');
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+          setter.call(input, ${JSON.stringify(label)});
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          return input.value; })()`);
+        await execute(review, `document.querySelector('[data-action="create-workspace"]').click()`);
+      };
+      // 面板自己那条 open 路径：接缝交回哪个目录，就打开哪个案件。
+      const clickOpen = async (caseRoot: string): Promise<void> => {
+        openTarget = caseRoot;
+        await execute(review, `document.querySelector('[data-action="open-workspace"]').click()`);
+      };
+      const settleOnCase = async (label: string, ms = 60_000): Promise<string> => {
+        await until(review, `String(document.querySelector('.workspace-summary strong')?.textContent ?? '') === ${JSON.stringify(label)}`, ms);
+        return pageCase();
+      };
+      // 打开某个案件、让复核面板用**它**重读、并交回它实际画出来的行与决定状态。
+      const openAndRead = async (caseRoot: string, label: string) =>
+        ({ caseId: await (async () => { await clickOpen(caseRoot); const id = await settleOnCase(label);
+          await atReview(); return id; })(), rows: await readRows(), text: (await execute(review,
+          `String(document.querySelector('${reviews}').textContent)`)).slice(0, 200) });
+
+      stage('15a record a decision on 甲 so the two cases differ in decision state too');
+      await atReview();
+      const jiaBefore = await ask(review, { ...read('review.snapshot', uiWorkspaceId) });
+      assert.equal(jiaBefore.ok, true, 'the snapshot of 甲 failed: ' + JSON.stringify(jiaBefore.error));
+      const jiaView = (jiaBefore.result as { decision?: { records?: Array<{ digest: string }>; entries?: Array<{ rowId: string; state: string }> } }).decision ?? {};
+      const jiaEntries = jiaView.entries ?? [];
+      assert.ok(jiaEntries.length > 0, '甲 has no rows to switch with');
+      if (jiaEntries[0].state === 'undecided') {
+        const records = jiaView.records ?? [];
+        const decided = await ask(review, write('review.decide', { kind: 'keep', rowId: jiaEntries[0].rowId,
+          actor: '窗口验收', expectedDecisionDigest: records.length === 0
+            ? SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST : decisionTrailDigest({ records }) }, uiWorkspaceId));
+        assert.equal(decided.ok, true, 'the decision on 甲 was refused: ' + JSON.stringify(decided.error));
+      }
+      readings.reviewSwitchJiaRows = await readRows();
+
+      stage('15b create 乙 through the page, with unlike material');
+      openTarget = uiCaseRoot;
+      await clickCreate(YI_LABEL);
+      const yiWorkspaceId = await settleOnCase(YI_LABEL);
+      assert.notEqual(yiWorkspaceId, uiWorkspaceId, 'the page created a case that is not a new case');
+      const { caseRoot: yiCaseRoot } = await info.store.importContext(yiWorkspaceId);
+      const yiMaterialId = await prepareMaterial(yiCaseRoot, yiWorkspaceId, MATERIAL_B);
+      stage('15c 乙 through the real path (policy.set, scan.run, resolve.run)');
+      const yiPolicy = await ask(review, read('policy.get', yiWorkspaceId));
+      assert.equal(yiPolicy.ok, true, `policy.get on 乙 failed: ${JSON.stringify(yiPolicy.error)}`);
+      const yiSet = await ask(review, write('policy.set', {
+        expectedPolicyDigest: String(yiPolicy.result?.policyDigest ?? ''),
+        policy: { policyVersion: sensitiveCategoryCatalog.policyVersion,
+          enabled: sensitiveCategoryCatalog.categories.map((entry) => entry.id) },
+      }, yiWorkspaceId));
+      assert.equal(yiSet.ok, true, `policy.set on 乙 failed: ${JSON.stringify(yiSet.error)}`);
+      const yiScan = await ask(review, write('scan.run', {
+        policyDigest: String(yiSet.result?.policyDigest ?? ''), materialIds: [yiMaterialId],
+        timeoutMs: 180_000, clientToken: randomUUID(),
+      }, yiWorkspaceId));
+      assert.equal(yiScan.ok, true, `scan.run on 乙 failed: ${JSON.stringify(yiScan.error)}`);
+      const { policyDigest: _yiPolicyDigest, ...yiReceiptFields } = yiScan.result as Record<string, unknown>;
+      const yiResolve = await ask(review, write('resolve.run', {
+        scanReceiptDigest: digestOf(caseScanReceiptSchema.parse(yiReceiptFields)),
+      }, yiWorkspaceId));
+      assert.equal(yiResolve.ok, true, `resolve.run on 乙 failed: ${JSON.stringify(yiResolve.error)}`);
+
+      stage('15d 甲 → 乙 → 甲, each time through the page, each time by the case we asked for');
+      const jia = await openAndRead(uiCaseRoot, '窗口验收复核案件');
+      readings.reviewSwitchJia = { caseId: jia.caseId, rows: jia.rows, text: jia.text };
+      const jiaShot1 = await frame15('review-switch-jia');
+      assert.equal(jia.caseId, uiWorkspaceId, 'the page is not on 甲: ' + jia.caseId);
+      assert.ok(jia.rows.length > 0, '甲 has no rows on the page');
+      assert.ok(jia.rows.some((row) => row.state === 'keep'),
+        '甲 lost its decision: ' + JSON.stringify(jia.rows));
+
+      const yi = await openAndRead(yiCaseRoot, YI_LABEL);
+      readings.reviewSwitchYi = { caseId: yi.caseId, rows: yi.rows, text: yi.text };
+      const yiShot = await frame15('review-switch-yi');
+      assert.equal(yi.caseId, yiWorkspaceId, 'the page is not on 乙: ' + yi.caseId);
+      assert.ok(yi.rows.length > 0, '乙 has no rows on the page');
+      assert.deepEqual([...new Set(yi.rows.map((row) => row.state))], ['undecided'],
+        '乙 shows a decision that belongs to the other case: ' + JSON.stringify(yi.rows));
+      const jiaRowIds = new Set(jia.rows.map((row) => row.rowId));
+      assert.equal(yi.rows.some((row) => jiaRowIds.has(row.rowId)), false,
+        'the page still draws 甲\'s rows after switching to 乙: stale content, or no switch');
+
+      const back = await openAndRead(uiCaseRoot, '窗口验收复核案件');
+      readings.reviewSwitchBackJia = { caseId: back.caseId, rows: back.rows, text: back.text };
+      assert.equal(back.caseId, uiWorkspaceId, 'the page is not back on 甲: ' + back.caseId);
+      assert.deepEqual(back.rows, jia.rows, '甲 does not read the same after 乙: ' + JSON.stringify(back.rows));
+      assert.ok(back.rows.some((row) => row.state === 'keep'), '甲 lost its decision after the round trip');
+
+      stage('15e in flight: hold 甲\'s read, move to 乙, then release 甲');
+      // `review.snapshot` 在锁内被停住（既有接缝），此刻甲那次读取**真的还没返回**。
+      // 顺序按产品允许的方式做：面板正在读取时，App 会把复核面板的忙碌态传给工作区面板、
+      // 于是「打开已有工作区」按钮被禁用——**切换不能与读取重叠**是产品自身的行为。所以先把
+      // 页面导航到工作区阶段（复核面板卸载、按钮恢复可用），此时那次读取仍在 Main 里挂着；
+      // 再经**按钮**切到乙；然后放行甲。
+      let releaseSpot: () => void = () => undefined;
+      const phaseMark = diagnosticMark(readCaseFailureDiagnostics());
+      spotGate = () => new Promise<void>((done) => { releaseSpot = done; });
+      spotHeld = 0;
+      let spotArmed = true;
+      try {
+        await execute(review, `location.hash = '#workspace'`);
+        await delay(50);
+        await execute(review, `location.hash = '#review'`);
+        const seen = Date.now() + 30_000;
+        while (spotHeld === 0 && Date.now() < seen) await delay(50);
+        assert.equal(spotHeld, 1, 'no read of 甲 was held, so nothing was in flight');
+        readings.reviewSwitchButtonDisabledWhileReading = String(await execute(review,
+          `String(document.querySelector('[data-action="open-workspace"]').disabled)`));
+        await execute(review, `location.hash = '#workspace'`);
+        await until(review, `document.querySelector('[data-action="open-workspace"]').disabled === false`, 20_000);
+        // 到这里仍在途：`spotHeld === 1` 且释放还没发生。经按钮切到乙。
+        await clickOpen(yiCaseRoot);
+        await settleOnCase(YI_LABEL);
+        readings.reviewSwitchSwitchedWhileJiaReadInFlight = true;
+        releaseSpot();
+        spotArmed = false;
+        await atReview();
+        await delay(1_500);
+        const afterLate = { caseId: await pageCase(), rows: await readRows() };
+        readings.reviewSwitchAfterLateJiaAnswer = afterLate;
+        assert.equal(afterLate.caseId, yiWorkspaceId, 'the late answer moved the page off 乙');
+        assert.deepEqual([...new Set(afterLate.rows.map((row) => row.state))], ['undecided'],
+          'the late answer drew 甲\'s decision state on 乙: ' + JSON.stringify(afterLate.rows));
+        assert.equal(afterLate.rows.some((row) => jiaRowIds.has(row.rowId)), false,
+          'the late answer for 甲 drew 甲\'s rows on 乙: ' + JSON.stringify(afterLate.rows));
+        const shot15 = await frame15('review-switch-after-late');
+        const counted = countAttemptsByWorkspace(readCaseFailureDiagnostics(),
+          { mark: phaseMark, action: 'review.snapshot', workspaceId: uiWorkspaceId });
+        const countedYi = countAttemptsByWorkspace(readCaseFailureDiagnostics(),
+          { mark: phaseMark, action: 'review.snapshot', workspaceId: yiWorkspaceId });
+        readings.reviewSwitchInFlightCounts = { jia: counted, yi: countedYi };
+        assert.equal(counted.complete, true, 'the phase cannot be attributed: ' + JSON.stringify(counted));
+        assert.equal(counted.attempts, 1,
+          '甲 was read more than once after the switch, so its retries did not stop: ' + JSON.stringify(counted));
+        assert.ok(countedYi.attempts >= 1, '乙 was never read, so this is not the switch it claims');
+        annotations15.push({ jiaShot1, yiShot, shot15, jia: jia.rows.length, yi: yi.rows.length });
+      } finally { releaseSpot(); if (spotArmed) spotGate = null; }
+      readings.reviewSwitchScreenshots = annotations15;
+      checks.reviewSwitchStaysOnTheCurrentCase = true;
     }
 
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>

@@ -48,9 +48,15 @@ test('the limits leave the engine its own allowance and bound the unboundable wa
 });
 
 test('the runner still decides a verdict by the words the guard is coupled to', () => {
+  // The words moved once already: they used to live in the runner and now live in the
+  // report module, which the acceptance-timeout test caught rather than assumed away.
+  // So both halves are checked - the words, and that the runner decides through them.
+  const report = readFileSync(fileURLToPath(new URL('../../tools/acceptance/case-window-report.mjs', import.meta.url)), 'utf8');
+  assert.match(report, RUNNER_VERDICT_PATTERN,
+    'the verdict words are not where the progress-line guard assumes they are');
   const runner = readFileSync(fileURLToPath(new URL('../../tools/acceptance/run-case-window.mjs', import.meta.url)), 'utf8');
-  assert.match(runner, RUNNER_VERDICT_PATTERN,
-    'run-case-window.mjs no longer looks for these words: the guard below is coupled to a rule that moved');
+  assert.match(runner, /from '\.\/case-window-report\.mjs'/u,
+    'the runner must decide through the report module, or the words above are not the ones it uses');
 });
 
 test('a progress line is one line, and a stage name that would read as the verdict is refused', () => {

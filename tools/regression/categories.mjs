@@ -84,6 +84,7 @@ export const MEMBERSHIP = {
     'tests/product/atomic-file.test.mjs',
     'tests/product/case-idempotency.test.mjs',
     'tests/product/case-session-epoch.test.mjs',
+    'tests/product/case-window-runner.test.mjs',
     'tests/product/checkout-line-endings.test.mjs',
     'tests/product/document-routing.test.mjs',
     'tests/product/import-ipc.test.mjs',

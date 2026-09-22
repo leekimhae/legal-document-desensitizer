@@ -1,10 +1,17 @@
 // WB-02.  Runs the case-channel window acceptance in its own Electron process.
 //
-// The harness drives five real engine jobs (two scans, a resolve and a seal, plus
-// the one it cancels) and one real native dialog, so it needs minutes rather than
-// seconds and a profile of its own.  `--user-data-dir` is a throwaway: without it
-// the run would write into the developer's real profile, and the second run would
-// find the first one's engine roots.
+// The harness drives five real engine jobs (two scans, a resolve and a seal, plus the
+// one it cancels), one real native dialog, and - since WB-03 - the review step, so it
+// needs minutes rather than seconds and a profile of its own.  `--user-data-dir` is a
+// throwaway: without it the run would write into the developer's real profile, and the
+// second run would find the first one's engine roots.
+//
+// The child's output is forwarded as it arrives and kept.  Two readings come out of
+// that: a run in progress can be watched instead of guessed at, and a run that dies
+// reports the stage it reached, how it ended, and its own last lines.  See
+// `case-window-report.mjs` for why "produced no verdict" alone was not enough.  The
+// verdict line is still required before the exit code is believed: a process that dies
+// before printing anything exits non-zero too, and the two readings are the same shape.
 //
 // The temporary directory is created under `.gitignore`d paths and removed in a
 // `finally`.  Its name is checked against the pattern the other runners use, so a
@@ -16,6 +23,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import electron from 'electron';
+import { caseWindowOutcome } from './case-window-report.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const temporary = await mkdtemp(join(root, '.wb02-case-window-'));
@@ -38,18 +46,21 @@ try {
     { cwd: root, env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
     let timedOut = false;
-    child.stdout.on('data', (data) => { output += data; });
-    child.stderr.on('data', (data) => { output += data; });
+    // Forwarded, not merely accumulated: a stage line that appears only once the child
+    // is already dead is worth the same as no line at all.
+    const forward = (data) => { const text = String(data); output += text; process.stdout.write(text); };
+    child.stdout.on('data', forward);
+    child.stderr.on('data', forward);
     const timer = setTimeout(() => { timedOut = true; child.kill(); }, 600_000);
     child.once('error', (error) => { clearTimeout(timer); fail(error); });
-    child.once('close', (code) => {
+    child.once('close', (code, signal) => {
       clearTimeout(timer);
-      // The harness's own verdict line is required before the exit code is
-      // believed, and the exit code is not used as a substitute for it: a process
-      // that dies before printing anything exits non-zero too, and the two
-      // readings are the same shape.
-      if (!/# tests|"status":"passed"/u.test(output)) return fail(Error(`Case acceptance produced no verdict: ${output}`));
-      if (code !== 0 || timedOut) return fail(Error(`Case acceptance failed: ${output}`));
+      // The harness's own verdict line is required before the exit code is believed, and
+      // the exit code is not used as a substitute for it - but it is no longer used as a
+      // way of forgetting what the child said.  The stage, the way it ended and its last
+      // lines all travel with the failure.
+      const outcome = caseWindowOutcome(output, { code, signal, timedOut });
+      if (!outcome.ok) return fail(Error(outcome.message));
       done();
     });
   });

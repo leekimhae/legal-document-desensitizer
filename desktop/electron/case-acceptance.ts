@@ -41,7 +41,7 @@ import { app, type BrowserWindow } from 'electron';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import {appendFileSync,  existsSync } from 'node:fs';
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -340,9 +340,25 @@ async function run(): Promise<void> {
     // Every event carries the ids it happened on, so a run that dies says where it got to.
     const ipcOnly = process.env.WB02_IPC_ONLY;
     if (ipcOnly !== undefined) {
+      // Ordered, monotonic, and written as it happens: the stage lines and Chromium's own
+      // messages go to different streams and interleave unpredictably, so an event that is only
+      // kept in memory until the end is not evidence about order.  `seq` and `ms` are the order;
+      // the file is appended per event so a run that dies leaves what it got to.
       const trace: Array<Record<string, unknown>> = [];
-      const tracePush = (name: string, extra: Record<string, unknown> = {}) =>
-        trace.push({ name, at: new Date().toISOString(), ...extra });
+      const traceStarted = performance.now();
+      const tracePath = join(artifacts, 'WB-03', 'ipc-only-' + ipcOnly + '-trace.log');
+      await mkdir(join(artifacts, 'WB-03'), { recursive: true });
+      const tracePush = (name: string, extra: Record<string, unknown> = {}) => {
+        const entry = { seq: trace.length + 1, ms: Math.round(performance.now() - traceStarted),
+          at: new Date().toISOString(), name, ...extra };
+        trace.push(entry);
+        appendFileSync(tracePath, JSON.stringify(entry) + '\n');
+      };
+      // Async events are recorded too, so "nothing was observed" is not the same as "nothing was
+      // asked for".
+      app.on('child-process-gone', (_event, details) => {
+        tracePush('child-process-gone', { type: details.type, reason: details.reason, exitCode: details.exitCode });
+      });
       const finish = async (status: string, code: number, window?: Electron.BrowserWindow) => {
         readings.truncatedTrace = trace;
         if (window && !window.isDestroyed())
@@ -387,7 +403,51 @@ async function run(): Promise<void> {
         `window.caseWorkspace.request(${JSON.stringify(createRequest2)})`) as WorkspaceResponse;
       const created2Id = created2.ok ? (created2.workspace?.workspaceId ?? null) : null;
       tracePush('create-returned', { ok: created2.ok, workspaceId: created2Id });
-      await finish(created2.ok ? 'created-a-case' : 'create-refused', created2.ok ? 0 : 1, window);
+      if (!created2.ok || created2Id === null) {
+        await finish('create-refused', 1, window);
+        return;
+      }
+
+      // From here the ladder stops being a truncation and becomes a control: the same entry, the
+      // same args, the same build, and the section's own steps added back in their original order,
+      // each with a start and a finish in the trace.
+      if (ipcOnly !== '3') {
+        const { caseRoot: uiCaseRoot2 } = await info.store.importContext(created2Id);
+        stage('i6 material for the new workspace (12b)');
+        tracePush('12b-start');
+        await prepareMaterial(uiCaseRoot2, created2Id, MATERIAL);
+        tracePush('12b-done');
+
+        stage('i7 reload so the panel picks it up (12c)');
+        tracePush('12c-start');
+        const reloaded = ready(window);
+        window.webContents.reload();
+        await reloaded;
+        tracePush('12c-done');
+
+        if (ipcOnly === '5') {
+          stage('i8 policy through the case channel (12d)');
+          tracePush('12d-start');
+          const policyBefore = await ask(window, read('policy.get', created2Id));
+          const setPolicy = await ask(window, write('policy.set', {
+            expectedPolicyDigest: String(policyBefore.result?.policyDigest ?? ''),
+            policy: { policyVersion: sensitiveCategoryCatalog.policyVersion,
+              enabled: sensitiveCategoryCatalog.categories.map((entry) => entry.id) },
+          }, created2Id));
+          tracePush('12d-done', { policyGetOk: policyBefore.ok, policySetOk: setPolicy.ok,
+            policySetCode: setPolicy.ok ? null : (setPolicy.error?.code ?? null) });
+        }
+      }
+
+      // The observation window: the window stays alive and async events keep being recorded, so a
+      // failure that only appears after the steps - rather than during them - has somewhere to
+      // appear.
+      const holdMs = Number(process.env.WB02_HOLD_MS ?? '15000');
+      stage('i9 holding the window open for the observation window');
+      tracePush('hold-start', { holdMs, windowVisible: window.isVisible() });
+      await delay(holdMs);
+      tracePush('hold-done');
+      await finish('held-without-abort', 0, window);
       return;
     }
     if (!reviewStepOnly) {

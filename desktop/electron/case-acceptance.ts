@@ -308,7 +308,17 @@ async function run(): Promise<void> {
     protocolVersion: 1, requestId: randomUUID(), workspaceId, action,
   });
 
+  // WB-03.  A partial mode, for locating a failure in the review step without paying for
+  // sections 1 to 11 first (they take minutes of real engine work).  It keeps every real
+  // thing the section needs - the interface's own create, the material fixture, both IPC
+  // paths - and it writes its own artifact, whose verdict is `partial` rather than `passed`,
+  // so a partial run can never be read as a full acceptance.
+  const reviewStepOnly = process.env.WB02_REVIEW_STEP_ONLY === '1';
+  const artifactName = reviewStepOnly ? 'case-window-review-step.json' : 'case-window.json';
+  const failureName = reviewStepOnly ? 'case-window-review-step-failure.json' : 'case-window-failure.json';
+
   try {
+    if (!reviewStepOnly) {
     const window = makeWindow();
     await ready(window);
 
@@ -559,6 +569,7 @@ async function run(): Promise<void> {
     assert.equal(stale.error?.code, 'SENSITIVE_POLICY_STALE', `expected the named refusal, saw ${stale.error?.code}`);
     assert.ok(stale.error.message && !/INTERNAL/u.test(stale.error.message), 'the refusal lost its identity');
     checks.namedRefusalSurvivesTheBridge = true;
+    }
 
     stage('12 review step');
     // ---- 12. WB-03 的复核步：真实界面创建 → 同一工作区准备材料 → 真实处理路径 → 真快照 ----
@@ -612,10 +623,14 @@ async function run(): Promise<void> {
     }, uiWorkspaceId));
     assert.equal(uiSet.ok, true, `policy.set on the new case failed: ${JSON.stringify(uiSet.error)}`);
     stage('12e scan.run (real engine)');
-    const uiScan = await ask(review, write('scan.run', {
+    // The request's own id, recorded before it is sent: every diagnostic the three layers
+    // produce is keyed by it, so the failing request can be followed rather than guessed at.
+    const uiScanRequest = write('scan.run', {
       policyDigest: String(uiSet.result?.policyDigest ?? ''), materialIds: [uiMaterialId],
       timeoutMs: 180_000,
-    }, uiWorkspaceId));
+    }, uiWorkspaceId);
+    readings.reviewStepScanRequestId = String(uiScanRequest.requestId);
+    const uiScan = await ask(review, uiScanRequest);
     assert.equal(uiScan.ok, true, `scan.run on the new case failed: ${JSON.stringify(uiScan.error)}`);
     const { policyDigest: _uiPolicyDigest, ...uiReceiptFields } = uiScan.result as Record<string, unknown>;
     stage('12f resolve.run (real engine)');
@@ -684,12 +699,14 @@ async function run(): Promise<void> {
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) =>
       [file, sha256(Buffer.from((await readFile(join(root, file), 'utf8')).replace(/\r\n/g, '\n'), 'utf8'))])));
 
-    await writeFile(join(artifacts, 'case-window.json'), JSON.stringify({
+    await writeFile(join(artifacts, artifactName), JSON.stringify({
       schemaVersion: 1, task: 'WB-02',
       // **不硬编码** `passed`：状态由这次真的通过的检查聚合而来。一项没通过就是 `failed`，
       // 那样"复核步没有通过"不会被一个写死的 `passed` 盖过去（2026-09-21 用户裁定）。
-      status: Object.values(checks).every(Boolean) ? 'passed' : 'failed',
+      mode: reviewStepOnly ? 'review-step-only' : 'full',
+      status: reviewStepOnly ? 'partial' : (Object.values(checks).every(Boolean) ? 'passed' : 'failed'),
       capturedAt: new Date().toISOString(),
+      caseFailures: readCaseFailureDiagnostics(),
       runtime: { electron: process.versions.electron, platform: process.platform,
         // Recorded rather than assumed: the switch is passed by
         // tools/acceptance/run-case-window.mjs, and the artifact says whether it
@@ -710,8 +727,8 @@ async function run(): Promise<void> {
       hardwareAcceleration: 'disabled by `--disable-gpu` (see tools/acceptance/case-index.js); this '
         + 'reading covers the software-rendering condition only and says nothing about default GPU mode',
     }, null, 2) + '\n');
-    console.log(JSON.stringify({ task: 'WB-02',
-      status: Object.values(checks).every(Boolean) ? 'passed' : 'failed', checks }));
+    console.log(JSON.stringify({ task: 'WB-02', mode: reviewStepOnly ? 'review-step-only' : 'full',
+      status: reviewStepOnly ? 'partial' : (Object.values(checks).every(Boolean) ? 'passed' : 'failed'), checks }));
   } catch (error) {
     // A failed run used to leave nothing behind: the artifact is written at the end, so a run
     // stopped at stage 7a produced no file at all - and "no artifact" reads the same as "the
@@ -720,7 +737,7 @@ async function run(): Promise<void> {
     // write that fails is swallowed rather than thrown: turning an error into a *different*
     // error is the one outcome this harness exists to prevent.
     const message = error instanceof Error ? error.message : String(error);
-    await writeFile(join(artifacts, 'case-window-failure.json'), JSON.stringify({
+    await writeFile(join(artifacts, failureName), JSON.stringify({
       schemaVersion: 1, task: 'WB-02', status: 'failed', failedAtStage: currentStage, message,
       capturedAt: new Date().toISOString(), sealDiagnostics, checks, readings,
       caseFailures: readCaseFailureDiagnostics(),

@@ -893,6 +893,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (seen.has(input.requestId) || seen.size >= 4096) return caseFailure(input.requestId, 'RESOURCE_LIMIT');
       seen.add(input.requestId);
 
+      try { failureRecorder(input.action, null, input.requestId, 'received'); } catch { /* observe only */ }
       const envelopeWorkspace = 'workspaceId' in input ? input.workspaceId : undefined;
       // The contract's own list, not a second copy of it: the same four names
       // appear below when the task record is opened, and two spellings of "which
@@ -961,6 +962,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         const response = caseResponseSchema.safeParse({ protocolVersion: 1, requestId: input.requestId, ok: true, result });
         if (!response.success)
           try { failureRecorder(input.action, response.error, input.requestId, 'out-bound'); } catch { /* observe only */ }
+        else try { failureRecorder(input.action, null, input.requestId, 'answered'); } catch { /* observe only */ }
         return response.success ? response.data : caseFailure(input.requestId, 'INVALID_RESPONSE');
       } catch (error) {
         // Before any translation: the name, the original code and the call site are what
@@ -1023,7 +1025,7 @@ export function createCaseController(deps: CaseControllerDeps) {
  *  Bounded, and deliberately without messages: an error message here can carry a path or a
  *  fragment of case text, and this record must never become a second copy of either. */
 export interface CaseFailureDiagnostic {
-  requestId: string; action: string; kind: 'thrown' | 'out-bound' | 'answered';
+  requestId: string; action: string; kind: 'received' | 'thrown' | 'out-bound' | 'answered';
   name: string; code: string | null; path: string | null; at: string;
 }
 const failureDiagnostics: CaseFailureDiagnostic[] = [];
@@ -1032,12 +1034,20 @@ export function readCaseFailureDiagnostics(): CaseFailureDiagnostic[] { return f
 /** Test seam, in the same spirit as `recordTask`: the recording must be observable as
  *  "did not happen" without arranging for the producer to be unreachable. */
 export function setFailureRecorderForTest(next?: (action: string, error: unknown, requestId: string,
-  kind: 'thrown' | 'out-bound') => void): void {
+  kind: 'received' | 'thrown' | 'out-bound' | 'answered') => void): void {
   failureRecorder = next ?? recordFailure;
 }
 
 function recordFailure(action: string, error: unknown, requestId: string,
-  kind: 'thrown' | 'out-bound'): void {
+  kind: 'received' | 'thrown' | 'out-bound' | 'answered'): void {
+  if (kind === 'received' || kind === 'answered') {
+    // The two ends of a request's life in this process.  Without them, "nothing was recorded"
+    // cannot be told from "it never arrived" - and that distinction is the whole question
+    // when a client answers `INVALID_RESPONSE` for a request the channel may never have seen.
+    failureDiagnostics.push({ requestId, action, kind, name: 'ok', code: null, path: null, at: 'ok' });
+    if (failureDiagnostics.length > 32) failureDiagnostics.shift();
+    return;
+  }
   const name = error instanceof Error ? error.name : typeof error;
   const raw = (error as { code?: unknown } | null)?.code;
   let path: string | null = null;

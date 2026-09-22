@@ -293,12 +293,20 @@ async function run(): Promise<void> {
       && typeof require === 'undefined' && typeof process === 'undefined'`);
   };
 
-  const write = (action: string, extra: Record<string, unknown>): Record<string, unknown> => ({
-    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId,
-    action, clientToken: randomUUID(), ...extra,
+  // The envelope carries the case the request is *about*.  It used to be the case this board
+  // opened at startup, written into the helper - which is right for sections 1 to 11 and
+  // wrong for the review step, whose case is created later and moved onto the session by the
+  // interface's own create.  A request naming the earlier case while the session is on the
+  // later one is answered `WORKSPACE_CONFLICT`, a code whose message ("清单版本已变化") sends
+  // the reader after a version that never changed.  See
+  // `tests/product/case-session-envelope.test.mjs` for both halves of that rule.
+  const write = (action: string, extra: Record<string, unknown>,
+    workspaceId: string = info.workspaceId): Record<string, unknown> => ({
+    protocolVersion: 1, requestId: randomUUID(), workspaceId,
+    action, clientToken: randomUUID(), expectedPolicyDigest: undefined, ...extra,
   });
-  const read = (action: string): Record<string, unknown> => ({
-    protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId, action,
+  const read = (action: string, workspaceId: string = info.workspaceId): Record<string, unknown> => ({
+    protocolVersion: 1, requestId: randomUUID(), workspaceId, action,
   });
 
   try {
@@ -576,26 +584,29 @@ async function run(): Promise<void> {
     await reviewReloaded;
 
     // 真实处理路径，全部经**同一个桥**，scan 与 resolve 走真引擎。
-    const uiPolicy = await ask(review, read('policy.get'));
+    // 信封里的 `workspaceId` 必须是**这个**新案件：12a 的界面 create 已经把会话搬到它上面
+    //（`installWorkspaceIpc` 的 `session.settle`），仍写启动时那个案件就会被判
+    // `WORKSPACE_CONFLICT`——而那条消息说的是"清单版本已变化"，指向一个从未变过的东西。
+    const uiPolicy = await ask(review, read('policy.get', uiWorkspaceId));
     assert.equal(uiPolicy.ok, true, `policy.get on the new case failed: ${JSON.stringify(uiPolicy.error)}`);
     stage('12d policy.set');
     const uiSet = await ask(review, write('policy.set', {
       expectedPolicyDigest: String(uiPolicy.result?.policyDigest ?? ''),
       policy: { policyVersion: sensitiveCategoryCatalog.policyVersion,
         enabled: sensitiveCategoryCatalog.categories.map((entry) => entry.id) },
-    }));
+    }, uiWorkspaceId));
     assert.equal(uiSet.ok, true, `policy.set on the new case failed: ${JSON.stringify(uiSet.error)}`);
     stage('12e scan.run (real engine)');
     const uiScan = await ask(review, write('scan.run', {
       policyDigest: String(uiSet.result?.policyDigest ?? ''), materialIds: [uiMaterialId],
       timeoutMs: 180_000,
-    }));
+    }, uiWorkspaceId));
     assert.equal(uiScan.ok, true, `scan.run on the new case failed: ${JSON.stringify(uiScan.error)}`);
     const { policyDigest: _uiPolicyDigest, ...uiReceiptFields } = uiScan.result as Record<string, unknown>;
     stage('12f resolve.run (real engine)');
     const uiResolve = await ask(review, write('resolve.run', {
       scanReceiptDigest: digestOf(caseScanReceiptSchema.parse(uiReceiptFields)),
-    }));
+    }, uiWorkspaceId));
     assert.equal(uiResolve.ok, true, `resolve.run on the new case failed: ${JSON.stringify(uiResolve.error)}`);
     checks.reviewStepCaseIsPreparedThroughTheProduct = true;
 
@@ -615,7 +626,7 @@ async function run(): Promise<void> {
     assert.match(shown, /暂不能据此发布/, 'the review page does not state its publication limit');
     // 页面必须出现**该案件自己的**行：行号只有快照答得回来。
     stage('12h review.list');
-    const expectedRows = await ask(review, { ...read('review.list') });
+    const expectedRows = await ask(review, { ...read('review.list', uiWorkspaceId) });
     assert.equal(expectedRows.ok, true, `review.list failed: ${JSON.stringify(expectedRows.error)}`);
     const wanted = (expectedRows.result?.rows as Array<{ rowId: string }>).map((row) => row.rowId);
     assert.ok(wanted.length > 0, 'the prepared case has no rows, so there is nothing to show');

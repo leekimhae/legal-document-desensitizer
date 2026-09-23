@@ -13,6 +13,7 @@ plan reports before is the whole case, not the number of rows the engine is
 unsure about.
 """
 import json
+import copy
 import sys
 import unittest
 from pathlib import Path
@@ -206,6 +207,32 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(plan['affected'][0]['valueDigest'],
                          decisions.value_digest(SALT, self.case.rows[0]['categoryId'],
                                                 self.case.rows[0]['text']))
+
+    def test_edit_scope_changes_with_group_even_when_token_and_value_do_not(self):
+        raw = request(method='token', token='【姓名9】')
+        before = self.case.plan(raw)
+        changed = copy.deepcopy(self.case.listing)
+        extra = next(row for row in changed['rows'] if row['rowId'] == 'q2#q2:3')
+        extra['entityId'] = 'name-1'
+        extra['suggestedToken'] = self.case.rows[0]['suggestedToken']
+        after = batch.plan_batch(changed, self.case.trail, self.case.ledger, raw, SALT)
+        self.assertEqual(before['affected'][0]['valueDigest'], after['affected'][0]['valueDigest'])
+        self.assertEqual(before['affected'][0]['nextToken'], after['affected'][0]['nextToken'])
+        self.assertNotEqual(before['scopeDigest'], after['scopeDigest'])
+        with self.assertRaises(batch.BatchError) as caught:
+            batch.confirm_batch(changed, self.case.trail, self.case.ledger, raw,
+                                before['scopeDigest'], ACTOR, AT, SALT)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_BATCH_SCOPE_STALE')
+
+    def test_existing_batch_header_can_remain_on_v1_decision_reference(self):
+        old = copy.deepcopy(self.case.ledger)
+        old['decisionsVersion'] = decisions.LEGACY_DECISIONS_VERSION
+        raw = request(method='token', token='【姓名9】')
+        plan = batch.plan_batch(self.case.listing, self.case.trail, old, raw, SALT)
+        applied = batch.confirm_batch(self.case.listing, self.case.trail, old, raw,
+                                      plan['scopeDigest'], ACTOR, AT, SALT)
+        self.assertEqual(applied['batches']['decisionsVersion'], decisions.LEGACY_DECISIONS_VERSION)
+        self.assertEqual(applied['decisions']['decisionsVersion'], decisions.DECISIONS_VERSION)
 
     def test_a_plan_reports_whether_the_case_would_be_ready(self):
         # Every row is undecided until a record says otherwise, so the case is

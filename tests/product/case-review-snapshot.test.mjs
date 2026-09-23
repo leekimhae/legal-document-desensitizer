@@ -142,7 +142,7 @@ test('a refused or abandoned read leaves no lock behind', async () => {
   // ② 被命名拒绝的读取（轨迹损坏）：之后写入仍然要能拿到锁，且**仍然按具名理由拒**。
   const { writeFile, rm } = await import('node:fs/promises');
   const { join } = await import('node:path');
-  const header = join(info.caseRoot, '04_审计与恢复', 'decision-header.json');
+  const header = join(info.caseRoot, '04_审计与恢复', 'decision-v2-header.json');
   const seal = await import('node:fs/promises').then(async (fs) => await fs.readFile(header, 'utf8'));
   await writeFile(header, '{"not":"a seal"}\n');
   assert.equal(refusal(await call(info, controller, 'review.snapshot')), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');

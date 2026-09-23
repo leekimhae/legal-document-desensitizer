@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-21T07:43:29.801Z",
-  "mode": "full",
+  "generatedAt": "2026-09-23T10:08:11.110Z",
+  "mode": "partial",
   "measuredThisRun": [
-    "单元:tests/product/project-navigation.test.mjs"
+    "隐私:tests/product/decision-rebinding.test.mjs"
   ],
   "carriedFromPrevious": [
     "单元",
@@ -23,12 +23,12 @@
     "node": "24.19.0",
     "cpus": 20,
     "workspaceReach": "granted",
-    "targetTimeoutMs": 480000,
-    "windowMs": 0,
+    "targetTimeoutMs": 60000,
+    "windowMs": 120000,
     "reserveMs": 20000,
     "stoppedEarly": false,
-    "redo": true,
-    "elapsedMs": 399,
+    "redo": false,
+    "elapsedMs": 336,
     "plannedFiles": 1,
     "attemptedFiles": 1,
     "channels": [
@@ -36,8 +36,8 @@
     ]
   },
   "plan": {
-    "discoveredTestFiles": 177,
-    "claimedTestFiles": 177,
+    "discoveredTestFiles": 203,
+    "claimedTestFiles": 203,
     "roots": [
       "tests/product",
       "python-core/tests",
@@ -86,26 +86,26 @@
     ]
   },
   "measurements": {
-    "uniqueTestFiles": 177,
-    "casesRead": 2162,
-    "casesPassed": 2162,
+    "uniqueTestFiles": 203,
+    "casesRead": 2165,
+    "casesPassed": 2165,
     "casesFailed": 0,
-    "filesMeasured": 179,
-    "filesPending": 0,
+    "filesMeasured": 180,
+    "filesPending": 25,
     "crashes": 0,
     "byCategory": [
       {
         "readingVersion": 3,
         "name": "单元",
-        "members": 42,
+        "members": 53,
         "tests": 776,
         "pass": 776,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
         "durationMs": 64459,
-        "measuredAt": "2026-09-21T07:43:29.588Z",
-        "verdict": "passed",
+        "measuredAt": null,
+        "verdict": "not-run",
         "targets": [
           {
             "file": "python-core/tests/test_atomic_release.py",
@@ -906,7 +906,52 @@
             "red": []
           }
         ],
-        "pending": [],
+        "pending": [
+          {
+            "file": "tests/product/acceptance-timeout.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-diagnostic-attribution.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-error-code-closure.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-failure-diagnostics.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-switch-while-reading.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-session-envelope.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-window-runner.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/workspace-create-parent.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/workspace-switch-guard-contention.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/workspace-switch-guard-holder.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/workspace-switch-steps.test.mjs",
+            "root": "product"
+          }
+        ],
         "red": []
       },
       {
@@ -2354,15 +2399,15 @@
       {
         "readingVersion": 3,
         "name": "集成",
-        "members": 34,
+        "members": 39,
         "tests": 286,
         "pass": 286,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
         "durationMs": 1508174,
-        "measuredAt": "2026-09-21T07:05:37.727Z",
-        "verdict": "passed",
+        "measuredAt": null,
+        "verdict": "not-run",
         "targets": [
           {
             "file": "python-core/tests/test_markitdown_adapter.py",
@@ -3011,21 +3056,42 @@
             "red": []
           }
         ],
-        "pending": [],
+        "pending": [
+          {
+            "file": "tests/product/case-review-channel.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-review-snapshot.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-review-write-interruption.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-review-recovery.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/case-review-writes.test.mjs",
+            "root": "product"
+          }
+        ],
         "red": []
       },
       {
         "readingVersion": 3,
         "name": "端到端",
-        "members": 8,
+        "members": 10,
         "tests": 58,
         "pass": 58,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
         "durationMs": 9445,
-        "measuredAt": "2026-09-21T04:07:56.412Z",
-        "verdict": "passed",
+        "measuredAt": null,
+        "verdict": "not-run",
         "targets": [
           {
             "file": "demo/tests/manual-redaction.test.mjs",
@@ -3180,21 +3246,30 @@
             "red": []
           }
         ],
-        "pending": [],
+        "pending": [
+          {
+            "file": "tests/product/import-panel-trace.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/workspace-channel-busy.test.mjs",
+            "root": "product"
+          }
+        ],
         "red": []
       },
       {
         "readingVersion": 3,
         "name": "隐私",
-        "members": 13,
-        "tests": 406,
-        "pass": 406,
+        "members": 21,
+        "tests": 409,
+        "pass": 409,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 69145,
-        "measuredAt": "2026-09-21T04:06:34.841Z",
-        "verdict": "passed",
+        "durationMs": 69457,
+        "measuredAt": null,
+        "verdict": "not-run",
         "targets": [
           {
             "file": "python-core/tests/test_agent_access.py",
@@ -3406,6 +3481,25 @@
             "red": []
           },
           {
+            "file": "tests/product/decision-rebinding.test.mjs",
+            "root": "product",
+            "channel": "open",
+            "kind": "node-test",
+            "target": "tests/product",
+            "measuredAt": "2026-09-23T10:08:11.095Z",
+            "timedOut": false,
+            "status": 0,
+            "crash": false,
+            "budgetMs": 60000,
+            "tests": 3,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "durationMs": 312,
+            "red": []
+          },
+          {
             "file": "tests/product/secret-prompt-contract.test.mjs",
             "root": "product",
             "channel": "open",
@@ -3444,7 +3538,36 @@
             "red": []
           }
         ],
-        "pending": [],
+        "pending": [
+          {
+            "file": "tests/product/batch-journal-store.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/decision-generation-witness.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/decision-regroup.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/review-context.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/review-panel.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/review-salt.test.mjs",
+            "root": "product"
+          },
+          {
+            "file": "tests/product/review-salt-boundary.test.mjs",
+            "root": "product"
+          }
+        ],
         "red": []
       },
       {
@@ -3606,7 +3729,7 @@
   },
   "knownRedRegister": [],
   "sourceSha256": {
-    "tools/regression/categories.mjs": "d74e85e38d406ffe0d1ff7380db9d309ce4e2832fc8113c922aa688336fe792c",
+    "tools/regression/categories.mjs": "dad4aed43816da2935d203a5875472bfc0df5db46dd0c4a682b42a91728df1a4",
     "tools/regression/run-full-regression.mjs": "6179d1680637f24dab3dd699f959b047a820be0393966f2d06cca2cbf902e576",
     "tools/regression/test-process.mjs": "d36a26f8915ed0c5973de74a2b1be9cbed9f759d07963f9f2e860f1ba4a347fb",
     "tests/product/full-regression-acceptance-contract.test.mjs": "7f4482d18499b7d7e9292ec0f9bd5339d00fed5bffb79076dab12c2cbfef0447",
@@ -3621,12 +3744,12 @@
     {
       "id": "every-test-file-on-disk-is-claimed-by-a-category",
       "ok": true,
-      "detail": "盘上 177 份测试文件全部被至少一个类别认领（未认领 0 份）"
+      "detail": "盘上 203 份测试文件全部被至少一个类别认领（未认领 0 份）"
     },
     {
       "id": "every-claimed-test-file-exists-on-disk",
       "ok": true,
-      "detail": "类别声明的 177 份文件全部存在于盘上"
+      "detail": "类别声明的 203 份文件全部存在于盘上"
     },
     {
       "id": "no-category-is-an-empty-bin",
@@ -3646,12 +3769,12 @@
     {
       "id": "the-requested-subset-names-real-categories",
       "ok": true,
-      "detail": "本轮测量 1 段：单元:tests/product/project-navigation.test.mjs"
+      "detail": "本轮测量 1 段：隐私:tests/product/decision-rebinding.test.mjs"
     },
     {
       "id": "every-category-has-a-reading",
-      "ok": true,
-      "detail": "6 个类别各有一份完整读数（每份文件都测过，共 179 份文件）"
+      "ok": false,
+      "detail": "还有 4 个类别没有读完：单元(缺 11 份)、集成(缺 5 份)、端到端(缺 2 份)、隐私(缺 7 份)"
     },
     {
       "id": "the-red-set-is-exactly-the-declared-set",
@@ -3671,12 +3794,12 @@
     {
       "id": "every-category-reported-a-non-zero-reading",
       "ok": true,
-      "detail": "6 个类别共实测 2162 项用例读数，逐类：单元 776/776、契约 511/511、集成 286/286、端到端 58/58、隐私 406/406、恶意文件 125/125"
+      "detail": "6 个类别共实测 2165 项用例读数，逐类：单元 776/776、契约 511/511、集成 286/286、端到端 58/58、隐私 409/409、恶意文件 125/125"
     },
     {
       "id": "every-executed-command-read-at-least-one-case",
       "ok": true,
-      "detail": "179 份文件各是一次独立命令，每一份都真的读到了用例"
+      "detail": "180 份文件各是一次独立命令，每一份都真的读到了用例"
     },
     {
       "id": "no-suite-was-cancelled-or-skipped-into-a-green",
@@ -3696,12 +3819,7 @@
     {
       "id": "a-file-that-ran-out-of-budget-took-no-reading-and-is-recorded-as-pending",
       "ok": true,
-      "detail": "179 份已完成文件都给出了读数，没有以超时收场的测量"
-    },
-    {
-      "id": "the-artifact-satisfies-its-own-contract-test",
-      "ok": true,
-      "detail": "tests/product/full-regression-acceptance-contract.test.mjs 在本次运行刚写下的产物上通过（12 项断言）"
+      "detail": "180 份已完成文件都给出了读数，没有以超时收场的测量"
     },
     {
       "id": "the-artifact-records-no-corpus-content-and-no-absolute-path",
@@ -3711,11 +3829,11 @@
     {
       "id": "every-check-explains-itself-in-one-line",
       "ok": true,
-      "detail": "本轮 19 条检查逐条自述为单行（不超过 400 字）且含实测值"
+      "detail": "本轮 18 条检查逐条自述为单行（不超过 400 字）且含实测值"
     }
   ],
   "knownLimitations": [
-    "本产物是 T09.1 的交付证据：六个类别名逐词引用 docs/产品设计与分阶段任务书.md 的 T09.1 行，成员表在 tools/regression/categories.mjs。它证明「盘上 177 份测试文件全部被跑到，六类 2162 项用例读数的结果为通过或已登记的红」，不证明这些用例断言的东西本身是对的——那是各板块验收台的职责。",
+    "本产物是 T09.1 的交付证据：六个类别名逐词引用 docs/产品设计与分阶段任务书.md 的 T09.1 行，成员表在 tools/regression/categories.mjs。它证明「盘上 203 份测试文件全部被跑到，六类 2165 项用例读数的结果为通过或已登记的红」，不证明这些用例断言的东西本身是对的——那是各板块验收台的职责。",
     "本板块只跑测试，不重跑各板块的验收台（tools/**/run-*-acceptance.mjs）。那些运行器会重写 artifacts/ 下各自产物的 generatedAt，整批重跑属 T09.4「打包应用真实旅程」。因此本产物的绿不等于 artifacts/ 全面新鲜，两者是分开的两件事。",
     "度量单位是一份测试文件，合并单位也是：每份文件各是一次独立命令，测完立刻写入本产物，因此中断最多损失一份文件，而不是一个类别。这个粒度是实测逼出来的——python-core/tests/test_markitdown_runtime.py 会做两次 MarkItDown 离线重建，同一份检出上观测到 27.6 秒到 600 秒以上，而单条前台命令的时间窗上限是 600 秒；任何比「一份文件」更粗的单位都会把整个类别赔进去。",
     "执行环境是读数而不是判据，逐份文件记录在 `targets[].channel` 上。受限通道里 Electron 窗口的 GPU 子进程起不来（ERR_FAILED(-2)），MarkItDown 离线重建会被拖长，于是实测红集会多于登记表，由「红集恰好等于声明集」直接报出。两个通道的判据相同，没有第二个开关可以把它调绿；把不同通道的读数混在一起时，本字段是唯一的线索。",
@@ -3726,5 +3844,5 @@
     "产物不带案件语料正文、不带绝对路径，也不带子进程原始输出（原始日志留在运行期临时目录，不进仓库）；失败文件只以仓库相对路径与用例名出现。",
     "成员表把「契约」限定为按名字以 `-contract` 结尾的套件加上仓库自身的治理基线，「单元」限定为逐模块的引擎与逻辑套件；这不是唯一可能的切法，但它是一条可复算的规则，并由「盘上文件全部被认领」这条检查保证切法漏不掉任何东西。"
   ],
-  "status": "passed"
+  "status": "failed"
 }

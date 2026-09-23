@@ -283,7 +283,8 @@ def _ledger_of(raw):
     """Structure and chain, with nothing in hand but the ledger itself."""
     if type(raw) is not dict or frozenset(raw) != frozenset(BATCH_JOURNAL_KEYS):
         raise BatchError('SENSITIVE_BATCH_JOURNAL_TAMPERED')
-    if raw.get('batchVersion') != BATCH_VERSION or raw.get('decisionsVersion') != decisions.DECISIONS_VERSION:
+    if (raw.get('batchVersion') != BATCH_VERSION or raw.get('decisionsVersion') not in
+            (decisions.LEGACY_DECISIONS_VERSION, decisions.DECISIONS_VERSION)):
         raise BatchError('SENSITIVE_BATCH_JOURNAL_TAMPERED')
     if type(raw.get('resolutionVersion')) is not str or not raw['resolutionVersion']:
         raise BatchError('SENSITIVE_BATCH_JOURNAL_TAMPERED')
@@ -386,6 +387,7 @@ def _scope_digest(items):
     confirmation would then apply a shorter act than the one that was read.
     """
     payload = [{'rowId': item['rowId'], 'valueDigest': item['valueDigest'],
+                'contextDigest': item['contextDigest'],
                 'nextKind': item['nextKind'], 'nextToken': item['nextToken']} for item in items]
     return _sha256(_canonical(payload).encode('utf-8'))
 
@@ -433,7 +435,9 @@ def plan_batch(listing, decision_journal, batch_journal, request, salt):
                 'start': row['start'], 'end': row['end'],
                 'stateBefore': entry['state'], 'tokenBefore': entry['token'],
                 'nextKind': next_kind, 'nextToken': next_token,
-                'valueDigest': decisions.value_digest(salt, row['categoryId'], row['text'])}
+                'valueDigest': decisions.value_digest(salt, row['categoryId'], row['text']),
+                'contextDigest': decisions.context_digest(rows, row, next_kind,
+                                                          next_token if next_kind == 'edit' else None)}
         # A row already carrying the token that is about to be applied is
         # selected but not changed.  Counted apart from the affected ones,
         # because "twenty selected, nineteen changed" and "twenty changed" are

@@ -18,7 +18,7 @@
 // the three would not parse.  That is the same discipline the findings list used
 // for rows it may not hide, applied to rows a batch may not quietly skip.
 import { z } from 'zod';
-import { SENSITIVE_DECISIONS_VERSION } from './decision-contract.ts';
+import { SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISIONS_V1 } from './decision-contract.ts';
 import { SENSITIVE_RESOLUTION_VERSION } from './sensitive-contract.ts';
 import { SENSITIVE_REVIEW_RISKS, SENSITIVE_REVIEW_VERSION } from './review-contract.ts';
 
@@ -173,7 +173,7 @@ export function batchLedgerStructureProblem(ledger: unknown): string | null {
 
 export const sensitiveBatchJournalSchema = z.strictObject({
   batchVersion: z.literal(SENSITIVE_BATCH_VERSION),
-  decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
+  decisionsVersion: z.enum([SENSITIVE_DECISIONS_V1, SENSITIVE_DECISIONS_VERSION]),
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
   saltFingerprint: sensitiveBatchDigestSchema,
   records: z.array(sensitiveBatchRecordSchema).max(SENSITIVE_BATCH_MAX_BATCHES),
@@ -198,6 +198,7 @@ export const sensitiveBatchItemSchema = z.strictObject({
   nextKind: z.enum(['confirm', 'edit']),
   nextToken: sensitiveBatchTokenSchema,
   valueDigest: sensitiveBatchDigestSchema,
+  contextDigest: sensitiveBatchDigestSchema,
 });
 export type SensitiveBatchItem = z.infer<typeof sensitiveBatchItemSchema>;
 

@@ -8,7 +8,10 @@
     },
     "decisionsVersion": {
       "type": "string",
-      "const": "sensitive-decisions-v1"
+      "enum": [
+        "sensitive-decisions-v1",
+        "sensitive-decisions-v2"
+      ]
     },
     "resolutionVersion": {
       "type": "string",

@@ -25,6 +25,7 @@ import { parseLedger } from '../../desktop/electron/case/idempotency-ledger.ts';
 import { ledgerPath } from '../../desktop/electron/case/commit-store.ts';
 import { DECISION_TRAIL } from '../../desktop/electron/review/decision-journal-store.ts';
 import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
+import { reviewContextDigest } from '../../desktop/shared/review-context.ts';
 import { call, exists, makeReviewCase, makeReviewController, refusal } from './fixtures/review-channel-case.mjs';
 
 const AUDIT = '04_审计与恢复';
@@ -69,6 +70,37 @@ async function prepared(label) {
 const decide = (info, controller, extra) => call(info, controller, 'review.decide',
   { clientToken: randomUUID(), ...extra });
 
+test('Main independently rejects a stale full-case context before appending', async () => {
+  const { info, controller, view } = await prepared('上下文前置门');
+  const before = await state(info, controller);
+  const digest = await reviewContextDigest(view);
+  const rejected = await decide(info, controller, { kind: 'keep', rowId: view.rows[0].rowId,
+    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(before.result),
+    reviewContextDigest: digest === 'f'.repeat(64) ? 'e'.repeat(64) : 'f'.repeat(64) });
+  assert.equal(refusal(rejected), 'SENSITIVE_REVIEW_CONTEXT_STALE');
+  assert.deepEqual(await trailNames(info), []);
+  const accepted = await decide(info, controller, { kind: 'keep', rowId: view.rows[0].rowId,
+    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(before.result),
+    reviewContextDigest: digest });
+  assert.equal(accepted.ok, true, JSON.stringify(accepted));
+});
+
+test('ordinary reads and a new write refuse deletion of the final committed decision record', async () => {
+  const { info, controller, view } = await prepared('末条审计缺失');
+  const before = await state(info, controller);
+  const accepted = await decide(info, controller, { kind: 'keep', rowId: view.rows[0].rowId,
+    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(before.result) });
+  assert.equal(accepted.ok, true, JSON.stringify(accepted));
+  const recordName = (await trailNames(info)).find((name) => name.startsWith('decision-v2-0'));
+  assert.ok(recordName);
+  await rm(join(info.caseRoot, AUDIT, recordName));
+  assert.equal(refusal(await state(info, controller)), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+  assert.equal(refusal(await call(info, controller, 'review.list')), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+  const further = await decide(info, controller, { kind: 'keep', rowId: view.rows[1].rowId,
+    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(accepted.result) });
+  assert.equal(refusal(further), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+});
+
 test('a decision commits through the real controller, and the ledger witnesses the tree', async () => {
   const { info, controller, view } = await prepared('决定案件');
   const row = view.rows[0];
@@ -89,7 +121,7 @@ test('a decision commits through the real controller, and the ledger witnesses t
   // position and the first 16 digits of its own digest.
   const record = response.result.records[0];
   assert.deepEqual(await trailNames(info),
-    ['decision-000001-' + record.digest.slice(0, 16) + '.json', 'decision-header.json'].sort());
+    ['decision-v2-000001-' + record.digest.slice(0, 16) + '.json', 'decision-v2-header.json'].sort());
 
   // The ledger row is the only place the external readings live, and V3 is a
   // statement about this row alone: over a tree, `intendedWriteDigest` is the tree
@@ -179,7 +211,7 @@ test('a stale expected digest refuses and leaves the case exactly as it found it
     'a refusal inside the body must leave the ledger exactly as it found it');
 
   // ... and the same token can be re-sent afterwards, because nothing was admitted.
-  assert.equal(await exists(join(info.caseRoot, AUDIT, 'decision-header.json')), false);
+  assert.equal(await exists(join(info.caseRoot, AUDIT, 'decision-v2-header.json')), false);
   const digest = decisionTrailDigest((await state(info, controller)).result);
   const accepted = await decide(info, controller, { kind: 'keep', rowId: view.rows[0].rowId,
     actor: '刘律师', expectedDecisionDigest: digest });
@@ -229,7 +261,7 @@ test('a crash before the write settles as abandoned and lets the same token thro
   // holding a `pending` for an act that never reached the disk.  Both readings come
   // from the case itself - the record file the act wrote, and the ledger line - so
   // this is the state a crash really leaves, not a fabricated one.
-  const [record] = (await trailNames(info)).filter((name) => name.startsWith('decision-000002'));
+  const [record] = (await trailNames(info)).filter((name) => name.startsWith('decision-v2-000002'));
   assert.ok(record, 'the second act wrote a record');
   await rm(join(info.caseRoot, AUDIT, record));
   await writeLedgerLines(info, (await ledgerLines(info)).slice(0, -1));
@@ -261,7 +293,7 @@ test('a record whose bytes were changed is refused by name, before the ledger is
   const before = await readLedgerRows(info);
   const filesBefore = await trailNames(info);
 
-  const [record] = filesBefore.filter((name) => name.startsWith('decision-0'));
+  const [record] = filesBefore.filter((name) => name.startsWith('decision-v2-0'));
   await writeFile(join(info.caseRoot, AUDIT, record), '{"tampered":true}\n');
   const tampered = await decide(info, controller, { kind: 'keep', rowId: view.rows[1].rowId,
     actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(first.result) });
@@ -287,6 +319,14 @@ test('a batch is planned, applied, and both ledgers carry the act', async () => 
   assert.deepEqual(await trailNames(info), []);
 
   const digest = decisionTrailDigest((await state(info, controller)).result);
+  const contextDigest = await reviewContextDigest(view);
+  const wrongContext = contextDigest === 'f'.repeat(64) ? 'e'.repeat(64) : 'f'.repeat(64);
+  const contextRejected = await call(info, controller, 'batch.apply', { kind: 'replace', method: 'confirm',
+    axis: 'document', values: [documentIds[0]], token: null,
+    scopeDigest: plan.result.scopeDigest, actor: '刘律师', expectedDecisionDigest: digest,
+    reviewContextDigest: wrongContext, clientToken: randomUUID() });
+  assert.equal(refusal(contextRejected), 'SENSITIVE_REVIEW_CONTEXT_STALE');
+  assert.deepEqual(await trailNames(info), [], 'a stale batch wrote no decision record');
   const applied = await call(info, controller, 'batch.apply', { kind: 'replace', method: 'confirm',
     axis: 'document', values: [documentIds[0]], token: null,
     scopeDigest: plan.result.scopeDigest, actor: '刘律师',

@@ -185,13 +185,13 @@ test('a full review cycle leaves the value in exactly one file, and the fingerpr
 
   // The control: the fingerprint *is* readable on the case, in the trail header,
   // so "the probe found nothing" cannot be a probe that finds nothing.
-  const header = `internal/${info.workspaceId}/${AUDIT}/decision-header.json`;
+  const header = `internal/${info.workspaceId}/${AUDIT}/decision-v2-header.json`;
   const inFingerprint = await scanFor(info.base, saltSha256);
   assert.ok(inFingerprint.includes(header), `the header must carry the fingerprint: ${inFingerprint.join(', ')}`);
   assert.equal(inFingerprint.includes(recordPath), true, 'and the record is where the fingerprint is spelled too');
 
   // A record names the values it settles by digest, never by the value.
-  const records = (await readdir(join(info.caseRoot, AUDIT))).filter((name) => name.startsWith('decision-0'));
+  const records = (await readdir(join(info.caseRoot, AUDIT))).filter((name) => name.startsWith('decision-v2-0'));
   assert.ok(records.length >= 1, 'the cycle must have written a record');
   const text = await readFile(join(info.caseRoot, AUDIT, records[0]), 'utf8');
   assert.match(text, /"valueDigest":"[0-9a-f]{64}"/, 'a record names values by digest');
@@ -339,7 +339,7 @@ test('a salt without a trail is a case nobody decided in, and the first write ke
   const decided = await call(info, controller, 'review.decide', decisionRequest(info, view));
   assert.equal(decided.ok, true, JSON.stringify(decided));
   assert.deepEqual(await readFile(saltFile(info)), kept, 'the record was kept, not drawn again');
-  const header = JSON.parse(await readFile(join(info.caseRoot, AUDIT, 'decision-header.json'), 'utf8'));
+  const header = JSON.parse(await readFile(join(info.caseRoot, AUDIT, 'decision-v2-header.json'), 'utf8'));
   assert.equal(header.saltFingerprint, ensured.record.saltSha256,
     'and the trail the write made is bound to the salt that was already there');
 });

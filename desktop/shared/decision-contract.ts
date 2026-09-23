@@ -20,7 +20,8 @@ import { z } from 'zod';
 import { SENSITIVE_RESOLUTION_VERSION } from './sensitive-contract.ts';
 import { SENSITIVE_REVIEW_VERSION } from './review-contract.ts';
 
-export const SENSITIVE_DECISIONS_VERSION = 'sensitive-decisions-v1';
+export const SENSITIVE_DECISIONS_V1 = 'sensitive-decisions-v1';
+export const SENSITIVE_DECISIONS_VERSION = 'sensitive-decisions-v2';
 
 // Four acts.  The asymmetry is the design: the first three settle an occurrence
 // (the engine's token is accepted, the original stays, the lawyer's own token
@@ -48,9 +49,13 @@ export type SensitiveDecisionRowState = (typeof SENSITIVE_DECISION_ROW_STATES)[n
 // value, an entity, a category or a confidence, so a later edit cannot smuggle
 // one in without the reader refusing the record.
 export const SENSITIVE_DECISION_RECORD_KEYS = ['seq', 'rowId', 'kind', 'actor', 'at', 'token',
-  'revokes', 'valueDigest', 'previousDigest', 'digest'] as const;
+  'revokes', 'valueDigest', 'previousDigest', 'digest', 'contextDigest'] as const;
+export const SENSITIVE_DECISION_V1_RECORD_KEYS = SENSITIVE_DECISION_RECORD_KEYS
+  .filter((key) => key !== 'contextDigest');
 export const SENSITIVE_DECISION_JOURNAL_KEYS = ['decisionsVersion', 'resolutionVersion',
-  'saltFingerprint', 'records'] as const;
+  'saltFingerprint', 'records', 'legacyHeaderPresent', 'legacyRecordCount'] as const;
+export const SENSITIVE_DECISION_V1_JOURNAL_KEYS = SENSITIVE_DECISION_JOURNAL_KEYS
+  .filter((key) => key !== 'legacyHeaderPresent' && key !== 'legacyRecordCount');
 
 export const SENSITIVE_DECISION_MAX_RECORDS = 20_000;
 export const SENSITIVE_DECISION_MAX_ACTOR = 64;
@@ -83,7 +88,7 @@ export const sensitiveDecisionAtSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d
 export const sensitiveDecisionTokenSchema = z.string().min(3).max(40).regex(/^【[^【】\n\u2028\u2029]{1,20}\d{1,6}】$/);
 export const sensitiveDecisionRowIdSchema = z.string().regex(/^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\d+$/);
 
-export const sensitiveDecisionRecordSchema = z.strictObject({
+const decisionRecordBase = z.strictObject({
   seq: z.number().int().min(1).max(SENSITIVE_DECISION_MAX_RECORDS),
   rowId: sensitiveDecisionRowIdSchema,
   kind: z.enum(SENSITIVE_DECISION_KINDS),
@@ -94,7 +99,8 @@ export const sensitiveDecisionRecordSchema = z.strictObject({
   valueDigest: sensitiveDecisionDigestSchema,
   previousDigest: sensitiveDecisionDigestSchema.nullable(),
   digest: sensitiveDecisionDigestSchema,
-}).superRefine((record, ctx) => {
+});
+const decisionPayloadProblem = (record: z.infer<typeof decisionRecordBase>, ctx: z.RefinementCtx) => {
   // Payload and kind correspond in both directions: an `edit` with no token is a
   // decision with no content, and a `keep` carrying one is two decisions in one
   // record.
@@ -108,7 +114,18 @@ export const sensitiveDecisionRecordSchema = z.strictObject({
   } else if (record.token !== null || record.revokes !== null) {
     ctx.addIssue({ code: 'custom', message: `${record.kind} carries neither a token nor a withdrawal` });
   }
+};
+export const sensitiveDecisionV1RecordSchema = decisionRecordBase.superRefine(decisionPayloadProblem);
+export const sensitiveDecisionV2RecordSchema = decisionRecordBase.safeExtend({
+  contextDigest: sensitiveDecisionDigestSchema.nullable(),
+}).superRefine((record, ctx) => {
+  decisionPayloadProblem(record, ctx);
+  if ((record.kind === SENSITIVE_DECISION_REVOKE_KIND) !== (record.contextDigest === null))
+    ctx.addIssue({ code: 'custom', message: 'Only a revoke has no context binding' });
 });
+export const sensitiveDecisionRecordSchema = z.union([
+  sensitiveDecisionV1RecordSchema, sensitiveDecisionV2RecordSchema,
+]);
 export type SensitiveDecisionRecord = z.infer<typeof sensitiveDecisionRecordSchema>;
 
 // Returns the first structural or linkage problem, or `null` when the trail
@@ -118,8 +135,9 @@ export type SensitiveDecisionRecord = z.infer<typeof sensitiveDecisionRecordSche
 export function decisionJournalStructureProblem(journal: unknown): string | null {
   if (typeof journal !== 'object' || journal === null || Array.isArray(journal)) return 'The journal is not a record';
   const entry = journal as Record<string, unknown>;
-  if (SENSITIVE_DECISION_JOURNAL_KEYS.some((key) => !(key in entry))
-    || Object.keys(entry).length !== SENSITIVE_DECISION_JOURNAL_KEYS.length)
+  const keys = entry.decisionsVersion === SENSITIVE_DECISIONS_V1
+    ? SENSITIVE_DECISION_V1_JOURNAL_KEYS : SENSITIVE_DECISION_JOURNAL_KEYS;
+  if (keys.some((key) => !(key in entry)) || Object.keys(entry).length !== keys.length)
     return 'The journal does not carry exactly its own keys';
   const records = entry.records;
   if (!Array.isArray(records)) return 'The records are not a list';
@@ -138,15 +156,34 @@ export function decisionJournalStructureProblem(journal: unknown): string | null
   return null;
 }
 
-export const sensitiveDecisionJournalSchema = z.strictObject({
-  decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
+const decisionJournalV1Schema = z.strictObject({
+  decisionsVersion: z.literal(SENSITIVE_DECISIONS_V1),
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
   saltFingerprint: sensitiveDecisionDigestSchema,
-  records: z.array(sensitiveDecisionRecordSchema).max(SENSITIVE_DECISION_MAX_RECORDS),
+  records: z.array(sensitiveDecisionV1RecordSchema).max(SENSITIVE_DECISION_MAX_RECORDS),
 }).superRefine((journal, ctx) => {
   const problem = decisionJournalStructureProblem(journal);
   if (problem) ctx.addIssue({ code: 'custom', message: problem });
 });
+const decisionJournalV2Schema = z.strictObject({
+  decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
+  resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
+  saltFingerprint: sensitiveDecisionDigestSchema,
+  legacyHeaderPresent: z.boolean(), legacyRecordCount: z.number().int().min(0).max(SENSITIVE_DECISION_MAX_RECORDS),
+  records: z.array(sensitiveDecisionRecordSchema).max(SENSITIVE_DECISION_MAX_RECORDS),
+}).superRefine((journal, ctx) => {
+  const problem = decisionJournalStructureProblem(journal);
+  if (problem) ctx.addIssue({ code: 'custom', message: problem });
+  if ((!journal.legacyHeaderPresent && journal.legacyRecordCount !== 0)
+    || journal.legacyRecordCount > journal.records.length)
+    ctx.addIssue({ code: 'custom', message: 'Legacy generation count is invalid' });
+  journal.records.forEach((record, index) => {
+    const legacy = index < journal.legacyRecordCount;
+    if (!(legacy ? sensitiveDecisionV1RecordSchema : sensitiveDecisionV2RecordSchema).safeParse(record).success)
+      ctx.addIssue({ code: 'custom', message: `Record ${index + 1} has the wrong generation shape` });
+  });
+});
+export const sensitiveDecisionJournalSchema = z.union([decisionJournalV1Schema, decisionJournalV2Schema]);
 export type SensitiveDecisionJournal = z.infer<typeof sensitiveDecisionJournalSchema>;
 
 // One row's standing decision: the derived state and the actor who produced it.
@@ -184,7 +221,7 @@ export const sensitiveDecisionEntrySchema = z.strictObject({
 export type SensitiveDecisionEntry = z.infer<typeof sensitiveDecisionEntrySchema>;
 
 export const sensitiveDecisionViewSchema = z.strictObject({
-  decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
+  decisionsVersion: z.enum([SENSITIVE_DECISIONS_V1, SENSITIVE_DECISIONS_VERSION]),
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
   saltFingerprint: sensitiveDecisionDigestSchema,
   records: z.array(sensitiveDecisionRecordSchema),

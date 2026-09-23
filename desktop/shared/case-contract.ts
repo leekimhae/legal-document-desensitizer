@@ -96,6 +96,7 @@ export const CASE_NEW_ERROR_MESSAGES = Object.freeze({
   SENSITIVE_RESOLUTION_STALE: '跨文件解析回执已被改动，请重新解析后再提交。',
   SENSITIVE_VAULT_KEY_UNAVAILABLE: '案件主秘密当前在应用内不可得，未封存映射——这是具名拒绝，不是空回执。',
   SENSITIVE_DECISION_STALE: '复核决定已被改动，请重新读取后再提交。',
+  SENSITIVE_REVIEW_CONTEXT_STALE: '复核清单或替换结果已变化，请重新读取全案后再提交。',
   SENSITIVE_MANUAL_RULE_UNKNOWN: '要撤销的人工规则不在生效列表中。',
   SENSITIVE_REGION_STALE: '图片区域计划已被改动，请重新生成计划后再出图。',
   DUPLICATE_IN_FLIGHT: '同一次确认正在处理中，请等待它结束而不是重新提交。',
@@ -284,7 +285,8 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
     kind: z.enum(SENSITIVE_DECISION_KINDS), rowId: sensitiveDecisionRowIdSchema,
     token: sensitiveDecisionTokenSchema.nullable().optional(),
     revokes: z.number().int().min(1).max(20_000).nullable().optional(),
-    actor: sensitiveDecisionActorSchema, expectedDecisionDigest: digestSchema, clientToken: clientTokenSchema }),
+    actor: sensitiveDecisionActorSchema, expectedDecisionDigest: digestSchema,
+    reviewContextDigest: digestSchema, clientToken: clientTokenSchema }),
   // 13. batch.plan - what the act would change, enumerated, writing nothing.  Its
   //     request is the batch contract's own, spread rather than restated.
   z.strictObject({ ...base, action: z.literal('batch.plan'), workspaceId: caseWorkspaceIdSchema,
@@ -293,7 +295,8 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   //     was read.
   z.strictObject({ ...base, action: z.literal('batch.apply'), workspaceId: caseWorkspaceIdSchema,
     ...sensitiveBatchRequestSchema.shape, scopeDigest: digestSchema, actor: sensitiveDecisionActorSchema,
-    expectedDecisionDigest: digestSchema, clientToken: clientTokenSchema }),
+    expectedDecisionDigest: digestSchema, reviewContextDigest: digestSchema,
+    clientToken: clientTokenSchema }),
   // 15. resolve.decide - the lawyer's own partition, run through the engine and
   //     committed as the case's new resolution receipt.
   //

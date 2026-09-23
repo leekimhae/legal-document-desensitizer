@@ -56,6 +56,7 @@ import { CaseSessionRegistry } from './case/session-registry.ts';
 import { nativeCaseChannel } from './case/register.ts';
 import { canonicalJson } from './case/commit-container.ts';
 import { decisionTrailDigest, SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST } from '../shared/decision-contract.ts';
+import { reviewContextDigest } from '../shared/review-context.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { readWorkspaceStepRecords, readWorkspaceGuardRecords, readWorkspaceGuardDropped }
@@ -995,7 +996,9 @@ async function run(): Promise<void> {
       } else expectedDigest = decisionTrailDigest({ records });
       const firstRow = (expectedRows.result?.rows as Array<{ rowId: string }>)[0];
       const decided = await ask(review, write('review.decide', { kind: 'keep', rowId: firstRow.rowId,
-        actor: '窗口验收', expectedDecisionDigest: expectedDigest }, uiWorkspaceId));
+        actor: '窗口验收', expectedDecisionDigest: expectedDigest,
+        reviewContextDigest: await reviewContextDigest((snapshot0.result as {
+          review: Parameters<typeof reviewContextDigest>[0] }).review) }, uiWorkspaceId));
       assert.equal(decided.ok, true, 'the decision was refused: ' + JSON.stringify(decided.error));
       const saltPath13 = join(uiCaseRoot, ...REVIEW_SALT_RELATIVE.split('/'));
       assert.equal(existsSync(saltPath13), true, 'the decision created no review salt at ' + REVIEW_SALT_RELATIVE);
@@ -1304,7 +1307,9 @@ async function run(): Promise<void> {
         const records = jiaView.records ?? [];
         const decided = await ask(review, write('review.decide', { kind: 'keep', rowId: jiaEntries[0].rowId,
           actor: '窗口验收', expectedDecisionDigest: records.length === 0
-            ? SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST : decisionTrailDigest({ records }) }, uiWorkspaceId));
+            ? SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST : decisionTrailDigest({ records }),
+          reviewContextDigest: await reviewContextDigest((jiaBefore.result as {
+            review: Parameters<typeof reviewContextDigest>[0] }).review) }, uiWorkspaceId));
         assert.equal(decided.ok, true, 'the decision on 甲 was refused: ' + JSON.stringify(decided.error));
       }
       readings.reviewSwitchJiaRows = await readRows();

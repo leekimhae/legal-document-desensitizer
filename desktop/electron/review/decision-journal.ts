@@ -18,9 +18,10 @@ import { sourceBindingsSchema, sourcesMatch } from '../../shared/source-binding.
 // differently by each.
 import { createHash } from 'node:crypto';
 import {
-  SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISION_KINDS, SENSITIVE_DECISION_KEEP_KIND,
+  SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISIONS_V1, SENSITIVE_DECISION_KINDS, SENSITIVE_DECISION_KEEP_KIND,
   SENSITIVE_DECISION_MAX_DOCUMENTS, SENSITIVE_DECISION_MAX_RECORDS, SENSITIVE_DECISION_MAX_SALT,
-  SENSITIVE_DECISION_RECORD_KEYS, SENSITIVE_DECISION_REVOKE_KIND, SENSITIVE_DECISION_UNDECIDED,
+  SENSITIVE_DECISION_RECORD_KEYS, SENSITIVE_DECISION_V1_RECORD_KEYS,
+  SENSITIVE_DECISION_REVOKE_KIND, SENSITIVE_DECISION_UNDECIDED,
   SensitiveDecisionError, sensitiveDecisionActorSchema, sensitiveDecisionAtSchema,
   sensitiveDecisionJournalSchema, sensitiveDecisionRowIdSchema, sensitiveDecisionTokenSchema,
   sensitiveDecisionViewSchema,
@@ -37,6 +38,7 @@ interface DecisionRecord {
   seq: number; rowId: string; kind: string; actor: string; at: string;
   token: string | null; revokes: number | null;
   valueDigest: string; previousDigest: string | null; digest: string;
+  contextDigest?: string | null;
 }
 
 export interface DecisionInput {
@@ -77,9 +79,11 @@ export function decisionValueDigest(salt: unknown, categoryId: unknown, text: un
 // The digest covers every other field, including the link to the previous
 // record, so editing a record, dropping one, or moving two of them around all
 // break the chain at a place a reader can point at.
-export function decisionRecordDigest(record: Record<string, unknown>): string {
+export function decisionRecordDigest(record: Record<string, unknown>,
+  version = 'contextDigest' in record ? SENSITIVE_DECISIONS_VERSION : SENSITIVE_DECISIONS_V1): string {
   const unsigned: Record<string, unknown> = {};
-  for (const key of SENSITIVE_DECISION_RECORD_KEYS) if (key !== 'digest') unsigned[key] = record[key];
+  const keys = version === SENSITIVE_DECISIONS_V1 ? SENSITIVE_DECISION_V1_RECORD_KEYS : SENSITIVE_DECISION_RECORD_KEYS;
+  for (const key of keys) if (key !== 'digest') unsigned[key] = record[key];
   return sha256Hex(Buffer.from(canonicalDecision(unsigned), 'utf8'));
 }
 
@@ -93,8 +97,10 @@ export function parseDecisionJournal(raw: unknown): SensitiveDecisionJournal {
   } catch {
     throw new SensitiveDecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED');
   }
-  for (const record of journal.records)
-    if (decisionRecordDigest(record as unknown as Record<string, unknown>) !== record.digest)
+  for (const [index, record] of journal.records.entries())
+    if (decisionRecordDigest(record as unknown as Record<string, unknown>,
+      journal.decisionsVersion === SENSITIVE_DECISIONS_V1
+        || index < journal.legacyRecordCount ? SENSITIVE_DECISIONS_V1 : SENSITIVE_DECISIONS_VERSION) !== record.digest)
       throw new SensitiveDecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED');
   return journal;
 }
@@ -103,7 +109,8 @@ export function newDecisionJournal(resolutionVersion: unknown, salt: unknown): S
   if (typeof resolutionVersion !== 'string' || resolutionVersion.length === 0) throw new SensitiveDecisionError();
   return parseDecisionJournal({
     decisionsVersion: SENSITIVE_DECISIONS_VERSION, resolutionVersion,
-    saltFingerprint: decisionSaltFingerprint(salt), records: [],
+    saltFingerprint: decisionSaltFingerprint(salt), legacyHeaderPresent: false,
+    legacyRecordCount: 0, records: [],
   });
 }
 
@@ -143,10 +150,30 @@ export function decisionRows(listing: unknown): DecisionRow[] {
 // the standing record rather than rewriting it, so the row it leaves behind is
 // undecided again - not reverted to whatever was said before it, which would let
 // an old statement come back into force without anyone saying so.
-function effectiveRecords(records: readonly DecisionRecord[]): Map<string, DecisionRecord> {
+export function decisionContextDigest(row: DecisionRow, listing: unknown,
+  kind: string, token: string | null): string | null {
+  if (kind === SENSITIVE_DECISION_REVOKE_KIND) return null;
+  const members = decisionRows(listing)
+    .filter((member) => row.entityId === null
+      ? member.rowId === row.rowId : member.entityId === row.entityId)
+    .map((member) => ({ rowId: member.rowId, categoryId: member.categoryId, text: member.text }))
+    .sort((left, right) => left.rowId < right.rowId ? -1 : left.rowId > right.rowId ? 1 : 0);
+  const groupDigest = sha256Hex(Buffer.from(canonicalDecision(members), 'utf8'));
+  const substitution = kind === 'keep' ? 'original'
+    : kind === 'confirm' ? row.suggestedToken : token;
+  if (substitution === null) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNPLACED');
+  const substitutionDigest = sha256Hex(Buffer.from(canonicalDecision(substitution), 'utf8'));
+  return sha256Hex(Buffer.from(canonicalDecision({ groupDigest, substitutionDigest }), 'utf8'));
+}
+
+function effectiveRecords(records: readonly DecisionRecord[], legacyCount: number,
+  listing: unknown, rows: readonly DecisionRow[]): Map<string, DecisionRecord> {
   const effective = new Map<string, DecisionRecord>();
-  for (const record of records) {
+  const byId = new Map(rows.map((row) => [row.rowId, row]));
+  for (const [index, record] of records.entries()) {
     if (record.kind === SENSITIVE_DECISION_REVOKE_KIND) effective.delete(record.rowId);
+    else if (index < legacyCount || record.contextDigest !== decisionContextDigest(
+      byId.get(record.rowId)!, listing, record.kind, record.token)) effective.delete(record.rowId);
     else effective.set(record.rowId, record);
   }
   return effective;
@@ -202,7 +229,14 @@ function mergesOf(raw: Record<string, string> | null | undefined): Record<string
 // indistinguishable from "the write failed".
 export function appendDecision(journal: unknown, listing: unknown, salt: unknown, input: DecisionInput,
   declaredMerges?: Record<string, string> | null): SensitiveDecisionJournal {
-  const current = parseDecisionJournal(journal);
+  const parsed = parseDecisionJournal(journal);
+  // A v1 trail is verified, preserved, and frozen. Its next act begins v2.
+  const current = parsed.decisionsVersion === SENSITIVE_DECISIONS_V1
+    ? parseDecisionJournal({ decisionsVersion: SENSITIVE_DECISIONS_VERSION,
+      resolutionVersion: parsed.resolutionVersion, saltFingerprint: parsed.saltFingerprint,
+      legacyHeaderPresent: true, legacyRecordCount: parsed.records.length, records: parsed.records })
+    : parsed;
+  if (current.decisionsVersion !== SENSITIVE_DECISIONS_VERSION) throw new SensitiveDecisionError();
   if (decisionSaltFingerprint(salt) !== current.saltFingerprint) throw new SensitiveDecisionError();
   const { rowId, actor, at } = input;
   const kind = input.kind;
@@ -228,7 +262,9 @@ export function appendDecision(journal: unknown, listing: unknown, salt: unknown
   // so "confirm" would silently mean "keep".  The lawyer has `keep` for that.
   if (kind === 'confirm' && row.suggestedToken === null) throw new SensitiveDecisionError('SENSITIVE_DECISION_ROW_UNPLACED');
 
-  const effective = effectiveRecords(current.records as unknown as DecisionRecord[]);
+  replayDecisions(current, listing, salt);
+  const effective = effectiveRecords(current.records as unknown as DecisionRecord[], current.legacyRecordCount,
+    listing, rows);
   if (kind === SENSITIVE_DECISION_REVOKE_KIND) {
     const standing = effective.get(rowId);
     // Revoking something that is not the standing decision is a stale click or a
@@ -261,6 +297,7 @@ export function appendDecision(journal: unknown, listing: unknown, salt: unknown
     token: kind === 'edit' ? token : null,
     revokes: kind === SENSITIVE_DECISION_REVOKE_KIND ? revokes : null,
     valueDigest: boundValueDigest(salt, row, listing),
+    contextDigest: decisionContextDigest(row, listing, kind, kind === 'edit' ? token : null),
     previousDigest: current.records.length ? (current.records as unknown as DecisionRecord[])[current.records.length - 1].digest : null,
     digest: '',
   };
@@ -284,7 +321,9 @@ export function replayDecisions(journal: unknown, listing: unknown, salt: unknow
     if (boundValueDigest(salt, row, listing) !== record.valueDigest)
       throw new SensitiveDecisionError('SENSITIVE_DECISION_VALUE_MISMATCH');
   }
-  const effective = effectiveRecords(current.records as unknown as DecisionRecord[]);
+  const legacyCount = current.decisionsVersion === SENSITIVE_DECISIONS_V1
+    ? current.records.length : current.legacyRecordCount;
+  const effective = effectiveRecords(current.records as unknown as DecisionRecord[], legacyCount, listing, rows);
   const revoked = new Map<string, DecisionRecord>();
   const revisions = new Map<string, number>();
   for (const record of current.records as unknown as DecisionRecord[]) {
@@ -310,7 +349,7 @@ export function replayDecisions(journal: unknown, listing: unknown, salt: unknow
   for (const record of current.records) byKind[record.kind] = (byKind[record.kind] ?? 0) + 1;
   const undecided = entries.filter((entry) => entry.state === SENSITIVE_DECISION_UNDECIDED).length;
   return sensitiveDecisionViewSchema.parse({
-    decisionsVersion: SENSITIVE_DECISIONS_VERSION, resolutionVersion: current.resolutionVersion,
+    decisionsVersion: current.decisionsVersion, resolutionVersion: current.resolutionVersion,
     saltFingerprint: current.saltFingerprint, records: current.records, entries,
     stats: {
       rowCount: rows.length, recordCount: current.records.length,
@@ -400,7 +439,7 @@ export function applyDecisions(documents: unknown, listing: unknown, journal: un
   });
   const stats = view.stats;
   return {
-    decisionsVersion: SENSITIVE_DECISIONS_VERSION, resolutionVersion: view.resolutionVersion,
+    decisionsVersion: view.decisionsVersion, resolutionVersion: view.resolutionVersion,
     state: stats.readyToPublish ? 'ready' : 'blocked',
     rows: outcomes, documents: out,
     stats: {

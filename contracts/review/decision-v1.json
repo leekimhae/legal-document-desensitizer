@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "decisionsVersion": "sensitive-decisions-v1",
+  "decisionsVersion": "sensitive-decisions-v2",
   "resolutionVersion": "sensitive-resolution-v1",
   "reviewVersion": "sensitive-review-v1",
   "kinds": [
@@ -33,13 +33,16 @@
     "revokes",
     "valueDigest",
     "previousDigest",
-    "digest"
+    "digest",
+    "contextDigest"
   ],
   "journalKeys": [
     "decisionsVersion",
     "resolutionVersion",
     "saltFingerprint",
-    "records"
+    "records",
+    "legacyHeaderPresent",
+    "legacyRecordCount"
   ],
   "maxRecords": 20000,
   "maxActor": 64,

@@ -21,6 +21,8 @@ import { join } from 'node:path';
 import { createCaseController } from '../../../desktop/electron/case/case-controller.ts';
 import { commitReplace, withCaseLock } from '../../../desktop/electron/case/commit-store.ts';
 import { REVIEW_SALT_RELATIVE } from '../../../desktop/electron/case/review-salt.ts';
+import { reviewContextDigest } from '../../../desktop/shared/review-context.ts';
+import { buildSensitiveReviewList } from '../../../desktop/shared/review-contract.ts';
 import { canonicalJson } from '../../../desktop/electron/case/commit-container.ts';
 import { CaseSessionRegistry } from '../../../desktop/electron/case/session-registry.ts';
 import { WorkspaceStore } from '../../../desktop/electron/workspace/workspace-store.ts';
@@ -116,8 +118,14 @@ export async function makeReviewController(info, options = {}) {
 }
 
 export const send = (controller, request) => controller.handle(request, () => true);
-export const call = (info, controller, action, extra = {}) => send(controller,
-  { protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId, action, ...extra });
+export const call = async (info, controller, action, extra = {}) => {
+  const context = (action === 'review.decide' || action === 'batch.apply')
+    && !('reviewContextDigest' in extra)
+    ? { reviewContextDigest: await reviewContextDigest(buildSensitiveReviewList(info.receipt)) } : {};
+  return await send(controller,
+    { protocolVersion: 1, requestId: randomUUID(), workspaceId: info.workspaceId, action,
+      ...context, ...extra });
+};
 export const refusal = (response) => (response.ok ? null : response.error.code);
 export const saltFile = (info) => join(info.caseRoot, ...REVIEW_SALT_RELATIVE.split('/'));
 export const exists = async (path) => readFile(path).then(() => true, () => false);

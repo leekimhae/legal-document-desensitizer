@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "task": "T06.4",
-  "generatedAt": "2026-09-16T14:15:30.297Z",
+  "generatedAt": "2026-09-23T08:56:10.452Z",
   "batchVersion": "sensitive-batch-v1",
-  "decisionsVersion": "sensitive-decisions-v1",
+  "decisionsVersion": "sensitive-decisions-v2",
   "resolutionVersion": "sensitive-resolution-v1",
   "reviewVersion": "sensitive-review-v1",
   "productionReady": false,
@@ -22,7 +22,7 @@
     {
       "id": "the-same-request-plans-the-same-scope-twice",
       "ok": true,
-      "detail": "scope 8a7b42cae5d5… planned twice"
+      "detail": "scope 31e1dfc51a78�� planned twice"
     },
     {
       "id": "the-scope-names-every-occurrence-it-will-change",
@@ -72,7 +72,7 @@
     {
       "id": "the-merge-leaves-every-row-of-both-entities-with-one-token",
       "ok": true,
-      "detail": "2 occurrences of two entities carry ['【姓名1】']"
+      "detail": "2 occurrences of two entities carry ['������1��']"
     },
     {
       "id": "the-draft-shows-one-token-where-two-entities-used-to-be",
@@ -167,7 +167,7 @@
     {
       "id": "both-languages-write-the-same-trail-byte-for-byte",
       "ok": true,
-      "detail": "2689 bytes of decisions from the engine, 2689 from the main process"
+      "detail": "3320 bytes of decisions from the engine, 3320 from the main process"
     },
     {
       "id": "the-main-process-can-read-back-what-the-engine-wrote",
@@ -197,7 +197,7 @@
     {
       "id": "the-ledger-survives-a-restart-byte-for-byte",
       "ok": true,
-      "detail": "2933 bytes of ledger and 2689 of decisions read back"
+      "detail": "2933 bytes of ledger and 3320 of decisions read back"
     },
     {
       "id": "the-merges-survive-the-restart-and-still-bind-the-decisions",
@@ -279,7 +279,7 @@
     "unchangedTotal": 3,
     "selectedTotal": 10,
     "ledgerBytes": 2933,
-    "trailBytes": 2689,
+    "trailBytes": 3320,
     "undecidedAfter": 0,
     "engine": {
       "rowCount": 7,
@@ -307,7 +307,7 @@
         }
       ],
       "ledgerBytes": 2933,
-      "trailBytes": 2689,
+      "trailBytes": 3320,
       "substitutedCount": 7,
       "undecidedAfter": 0
     },
@@ -504,26 +504,26 @@
       "restored": true
     }
   ],
-  "ledgerSha256": "1a46fe5a9aead89cbacdfd99cf12a061daa126c30da2389c245e3f99588a14d1",
-  "trailSha256": "09315627249c3d3e9c055a8b23f37174acff5ab7329c1307334d39ac4d84d3f4",
+  "ledgerSha256": "e2c055158767f9ad57013c0cfd2c403e06f06b70d191f14b9606f60e1cd4ea0c",
+  "trailSha256": "ba65d15b155078cf76e2ade385246eb773c9090c7cd5444ce3cf6dc90acf3322",
   "unitSuites": [
     "python-core/tests/test_sensitive_batch.py"
   ],
   "sourceSha256": {
     "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
     "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
-    "python-core/desensitizer_core/sensitive/batch.py": "6645f98d9288789bb3e93a4b26fcb44e0dc255d4e2c7485f29ff7502d37175ef",
-    "python-core/desensitizer_core/sensitive/decisions.py": "8017049a6d28790eeed5ceeb29e0f83a9b557865a9ba5909e758f314a2ed87a9",
+    "python-core/desensitizer_core/sensitive/batch.py": "ce95329cd0fedbe5763022150d2afe77e051222e296945e5c3263221602dda09",
+    "python-core/desensitizer_core/sensitive/decisions.py": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
     "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
-    "python-core/tests/test_sensitive_batch.py": "3d0eaf612deba1a5d85b3f33143d30d544dedcdc3964bc5098679377cc98100e",
-    "desktop/shared/batch-contract.ts": "e8339c69ddf5cdbe2e75d7323115adbd10bb5b3e7d3d58bebaed67e4a73a9a97",
-    "desktop/electron/review/batch-journal.ts": "a04977a0e17eb41bb9fdd2cb22fe165f2ed460ce84421e803bf07c508bd45081",
-    "desktop/electron/review/decision-journal.ts": "0be7ad4995cab042b10a0144827249cd30714c05805247813fdfaa6749df4c58",
+    "python-core/tests/test_sensitive_batch.py": "196770048e47ebd228f27e2c22fd9cdb88fa2e5833c2da0bc5e23cd0c5c51453",
+    "desktop/shared/batch-contract.ts": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
+    "desktop/electron/review/batch-journal.ts": "ae4a738d25c7df93f104b7e45a17425d2bd9b02527c18d1ddd2e1c70134167a2",
+    "desktop/electron/review/decision-journal.ts": "498998efe4aa981af79b93a99f78508e15615cbda5d5ddd9b2c6837517428d15",
     "tools/review/batch_harness.py": "6351e0231f422626bb7bca4a7dec9016c4ab7e0f1b815c2a27bf66d486b95d2a",
     "tools/review/run-batch-acceptance.mjs": "47bd50f998d16048a9ee4a1079dcdaa30c8a9934d12cce7ba578e1326c593a75",
     "tools/review/export-batch-contracts.mjs": "c9ed40a9bc784995c92bc9580dc34169356f0c7f91e399ae8ea4a9246cd50166",
-    "contracts/review/batch-v1.json": "82c20e7b10761fd339c2a89913ff913609b1aa32340af7e28a1a79232e01ce30",
-    "contracts/review/batch-journal-v1.json": "0ffa31b3f304c445832577c47db31515bb086a244b2e58bafb15a4e1337b9875",
+    "contracts/review/batch-v1.json": "bd18b49b138188f350680a35cf5e7934f8447f4334c3e4bcc8cb5ff386c6368b",
+    "contracts/review/batch-journal-v1.json": "ffba27621f413406bc88394580adf5f86a709ac29ab92be211252706494c0d6f",
     "tests/product/fixtures/batch-case.mjs": "f891a33a5f2eb31f6d447a1a90cdf1c08811395d7d82332d65be2323ae244856",
     "tests/product/fixtures/batch-case-receipt.json": "745a5f4165beab56cba22e9f8a32bf6a2f579a48592b1fd8ba7d926a3c42187c",
     "tests/product/fixtures/batch-documents.json": "02f4ed122f6eb343fcc1baed4a7a3e694b28f66cc96a87ca454a632cae17f40e"

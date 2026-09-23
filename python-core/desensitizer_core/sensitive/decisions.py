@@ -1,5 +1,5 @@
 """The lawyer's decisions, and the trail that makes them auditable
-(`sensitive-decisions-v1`).
+(`sensitive-decisions-v2`, with read-only v1 history).
 
 T06.1 answers what has to be looked at; T06.2 shows where it is and what the
 Agent would receive.  Neither decides anything, and this layer is the one that
@@ -58,7 +58,8 @@ import re
 from . import review
 from .resolution import RESOLUTION_VERSION
 
-DECISIONS_VERSION = 'sensitive-decisions-v1'
+LEGACY_DECISIONS_VERSION = 'sensitive-decisions-v1'
+DECISIONS_VERSION = 'sensitive-decisions-v2'
 
 # Four acts, and the asymmetry between them is the design.  The first three
 # settle an occurrence; `revoke` is not a fourth way of settling anything, it is
@@ -79,9 +80,11 @@ ROW_STATES = SETTLING_KINDS + (UNDECIDED,)
 # The whole record, and nothing beyond it: no field here can hold a recovered
 # value, an entity, a category or a confidence, so a later edit cannot smuggle
 # one in without the reader refusing the record.
-RECORD_KEYS = ('seq', 'rowId', 'kind', 'actor', 'at', 'token', 'revokes',
-               'valueDigest', 'previousDigest', 'digest')
-JOURNAL_KEYS = ('decisionsVersion', 'resolutionVersion', 'saltFingerprint', 'records')
+LEGACY_RECORD_KEYS = ('seq', 'rowId', 'kind', 'actor', 'at', 'token', 'revokes',
+                      'valueDigest', 'previousDigest', 'digest')
+RECORD_KEYS = LEGACY_RECORD_KEYS + ('contextDigest',)
+LEGACY_JOURNAL_KEYS = ('decisionsVersion', 'resolutionVersion', 'saltFingerprint', 'records')
+JOURNAL_KEYS = LEGACY_JOURNAL_KEYS + ('legacyHeaderPresent', 'legacyRecordCount')
 
 MAX_RECORDS = review.MAX_ROWS
 MAX_ACTOR = 64
@@ -170,16 +173,18 @@ def _record_digest(record):
     """The digest covers every other field, including the link to the previous
     record.  Editing a record, dropping one, or moving two of them around all
     break the chain at a place a reader can point at."""
-    unsigned = {key: record[key] for key in RECORD_KEYS if key != 'digest'}
+    keys = RECORD_KEYS if 'contextDigest' in record else LEGACY_RECORD_KEYS
+    unsigned = {key: record[key] for key in keys if key != 'digest'}
     return _sha256(_canonical(unsigned).encode('utf-8'))
 
 
-def _record_of(raw, expected_seq, previous, code):
+def _record_of(raw, expected_seq, previous, code, legacy=False):
     """One record, structurally.  `code` is the caller's notion of wrong: at
     write time a malformed record is a refused input, at read time it is a trail
     that cannot be trusted, and collapsing the two would let the reader blame
     the caller."""
-    if type(raw) is not dict or frozenset(raw) != frozenset(RECORD_KEYS) or raw.get('seq') != expected_seq:
+    keys = LEGACY_RECORD_KEYS if legacy else RECORD_KEYS
+    if type(raw) is not dict or frozenset(raw) != frozenset(keys) or raw.get('seq') != expected_seq:
         raise DecisionError(code)
     kind, token, revokes = raw.get('kind'), raw.get('token'), raw.get('revokes')
     if kind not in KINDS:
@@ -203,6 +208,11 @@ def _record_of(raw, expected_seq, previous, code):
         raise DecisionError(code)
     if type(raw.get('valueDigest')) is not str or not _DIGEST.match(raw['valueDigest']):
         raise DecisionError(code)
+    if not legacy:
+        context = raw['contextDigest']
+        if (context is not None if kind == REVOKE_KIND else
+                type(context) is not str or not _DIGEST.match(context)):
+            raise DecisionError(code)
     if raw.get('previousDigest') != previous:
         raise DecisionError(code)
     if type(raw.get('digest')) is not str or raw['digest'] != _record_digest(raw):
@@ -220,9 +230,12 @@ def _journal_of(raw):
     must be 1..n with no gap, so deleting the middle of a trail is a refusal
     rather than a shorter but still valid-looking history.
     """
-    if type(raw) is not dict or frozenset(raw) != frozenset(JOURNAL_KEYS):
+    if type(raw) is not dict:
         raise DecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED')
-    if raw.get('decisionsVersion') != DECISIONS_VERSION:
+    version = raw.get('decisionsVersion')
+    if version not in (LEGACY_DECISIONS_VERSION, DECISIONS_VERSION):
+        raise DecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED')
+    if frozenset(raw) != frozenset(LEGACY_JOURNAL_KEYS if version == LEGACY_DECISIONS_VERSION else JOURNAL_KEYS):
         raise DecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED')
     if type(raw.get('resolutionVersion')) is not str or not raw['resolutionVersion']:
         raise DecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED')
@@ -231,9 +244,16 @@ def _journal_of(raw):
     records = raw.get('records')
     if type(records) is not list or len(records) > MAX_RECORDS:
         raise DecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED')
+    legacy_count = len(records) if version == LEGACY_DECISIONS_VERSION else raw['legacyRecordCount']
+    if version == DECISIONS_VERSION:
+        if (type(raw['legacyHeaderPresent']) is not bool or type(legacy_count) is not int
+                or not 0 <= legacy_count <= len(records)
+                or (legacy_count > 0 and not raw['legacyHeaderPresent'])):
+            raise DecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED')
     previous = None
     for index, record in enumerate(records):
-        _record_of(record, index + 1, previous, 'SENSITIVE_DECISION_JOURNAL_TAMPERED')
+        _record_of(record, index + 1, previous, 'SENSITIVE_DECISION_JOURNAL_TAMPERED',
+                   legacy=index < legacy_count)
         previous = record['digest']
     return raw
 
@@ -243,7 +263,8 @@ def new_journal(resolution_version, salt):
     if type(resolution_version) is not str or not resolution_version:
         raise DecisionError()
     return {'decisionsVersion': DECISIONS_VERSION, 'resolutionVersion': resolution_version,
-            'saltFingerprint': salt_fingerprint(salt), 'records': []}
+            'saltFingerprint': salt_fingerprint(salt), 'legacyHeaderPresent': False,
+            'legacyRecordCount': 0, 'records': []}
 
 
 def _bound_value_digest(salt, row, listing):
@@ -291,22 +312,57 @@ def _rows_of(listing):
     return rows
 
 
-def _effective(records):
+def group_digest(rows, row):
+    """Bind membership by contents, independent of the engine's entity id."""
+    members = [member for member in rows
+               if (member['entityId'] == row['entityId'] if row['entityId'] is not None
+                   else member['rowId'] == row['rowId'])]
+    payload = [{'rowId': member['rowId'], 'categoryId': member['categoryId'],
+                'text': member['text']} for member in sorted(members, key=lambda item: item['rowId'])]
+    return _sha256(_canonical(payload).encode('utf-8'))
+
+
+def context_digest(rows, row, kind, token=None):
+    """The group and exact printable replacement approved by one decision."""
+    if kind == REVOKE_KIND:
+        return None
+    replacement = ('original' if kind == KEEP_KIND else
+                   row['suggestedToken'] if kind == 'confirm' else token)
+    if type(replacement) is not str:
+        raise DecisionError('SENSITIVE_DECISION_TOKEN_INVALID')
+    return _sha256(_canonical({
+        'groupDigest': group_digest(rows, row),
+        'substitutionDigest': _sha256(_canonical(replacement).encode('utf-8')),
+    }).encode('utf-8'))
+
+
+def _effective(records, applicable=None):
     """The record that currently speaks for each row, in one fold.
 
-    A revoke *removes the standing record* rather than rewriting it, so the row
-    it leaves behind is undecided again - not reverted to whatever was said
-    before it.  Reverting would let an old statement come back into force
-    without anyone saying so, which is the difference between an audit trail and
-    an undo stack.
+    Every later act occupies its place in the sequence, even when its context is
+    no longer applicable.  A revoke or an inapplicable later decision leaves the
+    row undecided, not reverted to an earlier approval.  Reverting would let an
+    old statement come back into force without anyone saying so.
     """
     effective = {}
     for record in records:
         if record['kind'] == REVOKE_KIND:
             effective.pop(record['rowId'], None)
-        else:
+        elif applicable is None or record['seq'] in applicable:
             effective[record['rowId']] = record
+        else:
+            effective.pop(record['rowId'], None)
     return effective
+
+
+def _applicable(current, rows):
+    by_id = {row['rowId']: row for row in rows}
+    legacy_count = (len(current['records']) if current['decisionsVersion'] == LEGACY_DECISIONS_VERSION
+                    else current['legacyRecordCount'])
+    return {record['seq'] for record in current['records'][legacy_count:]
+            if record['kind'] != REVOKE_KIND and
+            record['contextDigest'] == context_digest(rows, by_id[record['rowId']],
+                                                       record['kind'], record['token'])}
 
 
 def _token_of(record, row):
@@ -414,7 +470,10 @@ def decide(journal, listing, salt, row_id, kind, actor, at, token=None, revokes=
         # because one row was left unplaced.
         raise DecisionError('SENSITIVE_DECISION_ROW_UNPLACED')
 
-    effective = _effective(current['records'])
+    # Validate every historical value binding before deciding what is in force.
+    # A v1 record stays visible but cannot approve a v2 result.
+    replay(current, listing, salt)
+    effective = _effective(current['records'], _applicable(current, rows))
     if kind == REVOKE_KIND:
         standing = effective.get(row_id)
         if standing is None or standing['seq'] != revokes:
@@ -453,12 +512,18 @@ def decide(journal, listing, salt, row_id, kind, actor, at, token=None, revokes=
               'token': token if kind == 'edit' else None,
               'revokes': revokes if kind == REVOKE_KIND else None,
               'valueDigest': _bound_value_digest(salt, row, listing),
+              'contextDigest': context_digest(rows, row, kind, token),
               'previousDigest': current['records'][-1]['digest'] if current['records'] else None,
               'digest': None}
     record['digest'] = _record_digest(record)
     _record_of(record, seq, record['previousDigest'], 'SENSITIVE_DECISION_INPUT_INVALID')
+    legacy_count = (len(current['records']) if current['decisionsVersion'] == LEGACY_DECISIONS_VERSION
+                    else current['legacyRecordCount'])
     return {'decisionsVersion': DECISIONS_VERSION, 'resolutionVersion': current['resolutionVersion'],
             'saltFingerprint': current['saltFingerprint'],
+            'legacyHeaderPresent': (current['decisionsVersion'] == LEGACY_DECISIONS_VERSION or
+                                    current['legacyHeaderPresent']),
+            'legacyRecordCount': legacy_count,
             'records': list(current['records']) + [record]}
 
 
@@ -485,7 +550,7 @@ def replay(journal, listing, salt):
             raise DecisionError('SENSITIVE_DECISION_ROW_UNKNOWN')
         if _bound_value_digest(salt, row, listing) != record['valueDigest']:
             raise DecisionError('SENSITIVE_DECISION_VALUE_MISMATCH')
-    effective = _effective(current['records'])
+    effective = _effective(current['records'], _applicable(current, rows))
     revoked, revisions = {}, {}
     for record in current['records']:
         revisions[record['rowId']] = revisions.get(record['rowId'], 0) + 1
@@ -513,7 +578,7 @@ def replay(journal, listing, salt):
     undecided = [entry for entry in entries if entry['state'] == UNDECIDED]
     kept = [entry for entry in entries if entry['state'] == KEEP_KIND]
     return {
-        'decisionsVersion': DECISIONS_VERSION,
+        'decisionsVersion': current['decisionsVersion'],
         'resolutionVersion': current['resolutionVersion'],
         'saltFingerprint': current['saltFingerprint'],
         'records': current['records'],

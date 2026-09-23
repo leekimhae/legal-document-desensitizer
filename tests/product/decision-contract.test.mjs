@@ -64,7 +64,7 @@ test('the vocabulary is closed, and it is asymmetric on purpose', () => {
     { ...sensitiveDecisionContract, kinds: [...SENSITIVE_DECISION_KINDS, 'undecided'] },
     { ...sensitiveDecisionContract, recordKeys: SENSITIVE_DECISION_RECORD_KEYS.slice(1) },
     { ...sensitiveDecisionContract, codes: sensitiveDecisionContract.codes.slice(1) },
-    { ...sensitiveDecisionContract, decisionsVersion: 'sensitive-decisions-v2' },
+    { ...sensitiveDecisionContract, decisionsVersion: 'sensitive-decisions-v3' },
   ]) assert.equal(sensitiveDecisionContractSchema.safeParse(broken).success, false,
     `the pin must refuse ${JSON.stringify(broken).slice(0, 60)}`);
 });

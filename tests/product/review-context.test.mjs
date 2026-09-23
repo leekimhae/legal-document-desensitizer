@@ -19,6 +19,8 @@ test('review context digest is stable for the same unfiltered case and changes w
 });
 
 test('a filtered review view cannot stand in for the full-case context', async () => {
+  const allRows = applySensitiveReviewFilter(full);
+  assert.equal(await reviewContextDigest(allRows), await reviewContextDigest(full));
   const local = applySensitiveReviewFilter(full, { documentIds: [full.documents[0].documentId] });
   await assert.rejects(reviewContextDigest(local));
 });

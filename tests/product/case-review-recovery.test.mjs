@@ -115,11 +115,11 @@ test('a half-written act that can be re-run is finished, with no second copy of 
   assert.equal(first.ok, true, JSON.stringify(first));
   const before = await ownedNames(info, DECISION_TRAIL.prefixes);
   assert.equal(before.length, 2);
-  await rm(join(info.caseRoot, AUDIT, before.find((name) => name.startsWith('decision-'))));
+  await rm(join(info.caseRoot, AUDIT, before.find((name) => name.startsWith('decision-v2-0'))));
   await dropLastLine(info);
 
   const partial = await readings(info);
-  assert.deepEqual(partial.files.map((file) => file.name), ['decision-header.json']);
+  assert.deepEqual(partial.files.map((file) => file.name), ['decision-v2-header.json']);
   assert.equal(partial.pending !== null, true, 'the act is still unsettled');
   assert.notEqual(partial.tree.digest, partial.pending.preStateDigest,
     'the seal alone is already a different tree');
@@ -133,7 +133,7 @@ test('a half-written act that can be re-run is finished, with no second copy of 
   assert.equal(finished.result.records.length, 1);
   const names = await ownedNames(info, DECISION_TRAIL.prefixes);
   assert.equal(names.length, 2, `a seal and one record: ${names.join(', ')}`);
-  assert.equal(names.filter((name) => name.startsWith('decision-000001')).length, 1);
+  assert.equal(names.filter((name) => name.startsWith('decision-v2-000001')).length, 1);
   // Completed *in place*: no `abandoned` line, because the act did partly apply and
   // `abandoned` means "the product equals the pre-state, so it did not".
   assert.equal((await appendRows(info)).map((row) => row.state).join(','), 'pending,committed');
@@ -161,9 +161,9 @@ async function interruptedBatch(label, between) {
     'this case must drive more than one record, or the record window would be empty');
 
   const whole = await ownedNames(info, BATCH_TRAIL.prefixes);
-  // The seal is named `decision-header.json`, which also starts with `decision-`:
+  // The seal is named `decision-v2-header.json`, which also starts with `decision-`:
   // taking it for a record would make the "interruption" a missing seal instead.
-  const records = whole.filter((name) => name.startsWith('decision-0'));
+  const records = whole.filter((name) => name.startsWith('decision-v2-0'));
   if (between === 'records') await rm(join(info.caseRoot, AUDIT, records[records.length - 1]));
   else for (const name of whole.filter((name) => name.startsWith('batch-')))
     await rm(join(info.caseRoot, AUDIT, name));
@@ -200,7 +200,7 @@ test('a batch interrupted between its two ledgers blocks the same way', async ()
   const state = await readings(info);
   assert.equal(await exists(join(info.caseRoot, AUDIT, 'batch-header.json')), false,
     'the batch ledger never landed');
-  assert.ok(state.files.some((file) => file.name.startsWith('decision-0')),
+  assert.ok(state.files.some((file) => file.name.startsWith('decision-v2-0')),
     'the decisions the act drove are on disk');
   // The case now holds decisions that no batch ledger accounts for.  That is the
   // disagreement an operator acts on, and it is *visible*: the trail on disk is not
@@ -253,10 +253,10 @@ test('records without a seal are damaged, and the refusal does not wait on a dig
     rowId: view.rows[0].rowId, actor: '刘律师', expectedDecisionDigest: digest });
   assert.equal(first.ok, true, JSON.stringify(first));
 
-  await rm(join(info.caseRoot, AUDIT, 'decision-header.json'));
+  await rm(join(info.caseRoot, AUDIT, 'decision-v2-header.json'));
   // The record is still there and still readable; only the seal that binds the case
   // to it is gone.
-  assert.equal((await ownedNames(info, DECISION_TRAIL.prefixes)).some((n) => n.startsWith('decision-0')), true);
+  assert.equal((await ownedNames(info, DECISION_TRAIL.prefixes)).some((n) => n.startsWith('decision-v2-0')), true);
 
   // Reading refuses rather than reporting an empty trail: "no records" and "records
   // nobody can bind" are different statements about the case.

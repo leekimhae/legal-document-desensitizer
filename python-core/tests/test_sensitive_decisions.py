@@ -26,6 +26,9 @@ the same value under two different case salts must digest to two different names
 none of them is decoration.
 """
 from pathlib import Path
+import copy
+import hashlib
+import json
 import sys
 import unittest
 
@@ -77,6 +80,129 @@ def journal_for(listing, salt=SALT):
 
 def record(journal, index):
     return journal['records'][index]
+
+
+def legacy_journal(listing, row):
+    """A sealed v1 prefix, built with the original ten-field wire shape."""
+    current = decisions.new_journal(listing['resolutionVersion'], SALT)
+    legacy = {'decisionsVersion': 'sensitive-decisions-v1',
+              'resolutionVersion': current['resolutionVersion'],
+              'saltFingerprint': current['saltFingerprint'], 'records': []}
+    old = {'seq': 1, 'rowId': row['rowId'], 'kind': 'confirm', 'actor': ACTOR,
+           'at': AT, 'token': None, 'revokes': None,
+           'valueDigest': decisions._bound_value_digest(SALT, row, listing),
+           'previousDigest': None}
+    old['digest'] = hashlib.sha256(json.dumps(old, sort_keys=True, separators=(',', ':'),
+                                           ensure_ascii=False).encode('utf-8')).hexdigest()
+    legacy['records'].append(old)
+    return legacy
+
+
+class ContextRebindingTests(unittest.TestCase):
+    def setUp(self):
+        self.listing = listing_for(CLEARED)
+        self.row = row_of(self.listing, 'p1', 'name')
+
+    def entry(self, trail, listing=None):
+        view = decisions.replay(trail, listing or self.listing, SALT)
+        return next(item for item in view['entries'] if item['rowId'] == self.row['rowId'])
+
+    def test_v2_records_bind_group_and_printed_replacement(self):
+        for kind, token in [('confirm', None), ('edit', '【姓名9】'), ('keep', None)]:
+            trail = decisions.decide(journal_for(self.listing), self.listing, SALT,
+                                     self.row['rowId'], kind, ACTOR, AT, token=token)
+            self.assertEqual(trail['decisionsVersion'], 'sensitive-decisions-v2')
+            self.assertEqual(len(trail['records'][0]['contextDigest']), 64)
+            changed = copy.deepcopy(self.listing)
+            changed_row = next(item for item in changed['rows'] if item['rowId'] == self.row['rowId'])
+            changed_row['suggestedToken'] = '【姓名8】'
+            if kind == 'confirm':
+                self.assertEqual(self.entry(trail, changed)['state'], 'undecided')
+            else:
+                self.assertEqual(self.entry(trail, changed)['state'], kind)
+
+    def test_group_membership_change_invalidates_only_touched_rows(self):
+        other = row_of(self.listing, 'p2', 'phone')
+        same_document = row_of(self.listing, 'p1', 'id_card')
+        other_document = row_of(self.listing, 'p2', 'id_card')
+        trail = decisions.decide(journal_for(self.listing), self.listing, SALT,
+                                 self.row['rowId'], 'keep', ACTOR, AT)
+        trail = decisions.decide(trail, self.listing, SALT, other['rowId'], 'keep', ACTOR, LATER)
+        for row in (same_document, other_document):
+            trail = decisions.decide(trail, self.listing, SALT, row['rowId'], 'keep', ACTOR, LATER)
+        changed = copy.deepcopy(self.listing)
+        member = next(item for item in changed['rows'] if item['rowId'] == other['rowId'])
+        member['entityId'] = self.row['entityId']
+        member['suggestedToken'] = self.row['suggestedToken']
+        view = decisions.replay(trail, changed, SALT)
+        states = {item['rowId']: item['state'] for item in view['entries']}
+        self.assertEqual(states[self.row['rowId']], 'undecided')
+        self.assertEqual(states[other['rowId']], 'undecided')
+        self.assertEqual(states[same_document['rowId']], 'keep')
+        self.assertEqual(states[other_document['rowId']], 'keep')
+
+    def test_entity_renumber_with_identical_members_and_tokens_keeps_decision(self):
+        trail = decisions.decide(journal_for(self.listing), self.listing, SALT,
+                                 self.row['rowId'], 'confirm', ACTOR, AT)
+        changed = copy.deepcopy(self.listing)
+        for row in changed['rows']:
+            if row['entityId'] == self.row['entityId']:
+                row['entityId'] = 'renumbered-entity'
+        self.assertEqual(self.entry(trail, changed)['state'], 'confirm')
+
+    def test_value_mismatch_remains_a_named_refusal(self):
+        trail = decisions.decide(journal_for(self.listing), self.listing, SALT,
+                                 self.row['rowId'], 'keep', ACTOR, AT)
+        changed = copy.deepcopy(self.listing)
+        next(item for item in changed['rows'] if item['rowId'] == self.row['rowId'])['text'] += '改'
+        with self.assertRaises(decisions.DecisionError) as caught:
+            decisions.replay(trail, changed, SALT)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_DECISION_VALUE_MISMATCH')
+
+    def test_v1_history_is_inert_and_v2_append_keeps_continuous_sequence(self):
+        old = legacy_journal(self.listing, self.row)
+        self.assertEqual(self.entry(old)['state'], 'undecided')
+        trail = decisions.decide(old, self.listing, SALT, self.row['rowId'], 'confirm', ACTOR, LATER)
+        self.assertEqual(trail['legacyHeaderPresent'], True)
+        self.assertEqual(trail['legacyRecordCount'], 1)
+        self.assertEqual([r['seq'] for r in trail['records']], [1, 2])
+        self.assertEqual(trail['records'][0], old['records'][0])
+        self.assertEqual(self.entry(trail)['seq'], 2)
+        with self.assertRaises(decisions.DecisionError):
+            decisions.decide(trail, self.listing, SALT, self.row['rowId'], 'revoke', ACTOR, AT,
+                             revokes=1)
+
+    def test_revoke_does_not_revive_older_decision_after_context_change(self):
+        trail = decisions.decide(journal_for(self.listing), self.listing, SALT,
+                                 self.row['rowId'], 'confirm', ACTOR, AT)
+        changed = copy.deepcopy(self.listing)
+        next(item for item in changed['rows'] if item['rowId'] == self.row['rowId'])['suggestedToken'] = '【姓名8】'
+        trail = decisions.decide(trail, changed, SALT, self.row['rowId'], 'confirm', ACTOR, LATER)
+        trail = decisions.decide(trail, changed, SALT, self.row['rowId'], 'revoke',
+                                 ACTOR, LATER, revokes=2)
+        self.assertIsNone(trail['records'][2]['contextDigest'])
+        # The first approval would match this context again; the revoke must
+        # still prevent its return after the second approval became inapplicable.
+        self.assertEqual(self.entry(trail)['state'], 'undecided')
+
+    def test_later_inapplicable_decision_does_not_revive_earlier_approval(self):
+        trail = decisions.decide(journal_for(self.listing), self.listing, SALT,
+                                 self.row['rowId'], 'confirm', ACTOR, AT)
+        changed = copy.deepcopy(self.listing)
+        next(item for item in changed['rows'] if item['rowId'] == self.row['rowId'])['suggestedToken'] = '【姓名8】'
+        trail = decisions.decide(trail, changed, SALT, self.row['rowId'], 'confirm', ACTOR, LATER)
+        # Decision 1 matches the original context again. Decision 2 superseded
+        # it and is now invalid, leaving the row undecided.
+        self.assertEqual(self.entry(trail)['state'], 'undecided')
+
+    def test_v2_missing_context_cannot_be_decoded_as_v1(self):
+        trail = decisions.decide(journal_for(self.listing), self.listing, SALT,
+                                 self.row['rowId'], 'confirm', ACTOR, AT)
+        forged = copy.deepcopy(trail)
+        del forged['records'][0]['contextDigest']
+        with self.assertRaises(decisions.DecisionError) as caught:
+            decisions.decode(json.dumps(forged, ensure_ascii=False).encode('utf-8'))
+        self.assertEqual(caught.exception.code, 'SENSITIVE_DECISION_JOURNAL_TAMPERED')
 
 
 class StateTests(unittest.TestCase):

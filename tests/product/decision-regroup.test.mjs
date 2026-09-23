@@ -1,17 +1,11 @@
-// WB-03.  A decision must not survive a regrouping - the **runtime reproduction**.
+// WB-03. A decision must not survive a regrouping - the runtime regression.
 //
 // The business rule under test, as ruled: what the lawyer approved is the concrete
 // review result *at that moment*, and once the entity relation or the actual
 // substitution changes, the old decision must not silently approve the new result.
 //
-// **This file is a reproduction, not a fixed expectation.**  Every reading below has
-// its *prediction written above it*, because the question is where the rule holds and
-// where it does not, and an assertion written after a run records whatever happened
-// rather than testing anything.  Where the prediction is that the product does **not**
-// deliver the rule, the assertion fixes the **current** behaviour and the comment says
-// so in the same breath: the reading is a measurement, not an approval.  §4.9.2's four
-// assertions are **not** satisfied here and this file does not claim they are; the
-// design for the fix is WB-01 §4.9.8 (under review, not implemented).
+// The original runtime reproduction showed that v1 kept a confirm after regrouping.
+// This test now guards the approved v2 binding and Main's stale-context gate.
 //
 // Everything goes through the **real controller and the real engine**
 // (`fixtures/case-engine-chain.mjs`).  A probe over the engine's own resolution layer
@@ -19,22 +13,9 @@
 // reports names in - a probe is not evidence about the controller, and none is used as
 // evidence here.
 //
-// The predictions, in one place, so that a disagreement is visible as a disagreement:
-//
-//   decision state       still accepted, row still `confirm`  binding covers the row's
-//                                                             own text and the documents'
-//                                                             digests, and a regrouping
-//                                                             moves neither
-//   substitution         the two tokens collapse to one, and   the state takes the token
-//                        the state reports the current one     of the row as it is *now*
-//   old decisionDigest   **accepted**                          the regrouping never
-//                                                             touches the decision journal
-//   old scopeDigest      `SENSITIVE_BATCH_SCOPE_STALE`         `scopeDigestOf` covers
-//                                                             `nextToken`, which for a
-//                                                             `confirm` batch is the
-//                                                             *row's* current token
-//   old resolutionDigest `SENSITIVE_RESOLUTION_STALE`          the slot holds a new receipt
-//   restart              identical, field for field            the state is on disk
+// Expected: the affected row becomes undecided; both old write requests are
+// rejected by the review context gate; the old resolution digest remains stale;
+// the on-disk state reads identically after a controller restart.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -45,6 +26,7 @@ import { join } from 'node:path';
 
 import { commitContainerSchema } from '../../desktop/electron/case/commit-container.ts';
 import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
+import { reviewContextDigest } from '../../desktop/shared/review-context.ts';
 import { SENSITIVE_POLICY_VERSION } from '../../desktop/shared/sensitive-contract.ts';
 import { PASSPHRASE, defaultPolicy, digestOf, grantRecoveryRoot, host, makeCase, makeController,
   prepareSid, root, scanRequest, send } from './fixtures/case-engine-chain.mjs';
@@ -114,6 +96,7 @@ test('a decision does not survive a regrouping: the runtime reading', {
   const resolutionDigestBefore = digestOf(containerBefore.payload);
 
   const listBefore = await listOf(controller, info);
+  const contextBeforeMerge = await reviewContextDigest(listBefore);
   const namesBefore = namesIn(listBefore);
   assert.equal(namesBefore.length, 2, `the case must start with two name rows: ${JSON.stringify(namesBefore)}`);
   assert.equal(new Set(namesBefore.map((row) => row.suggestedToken)).size, 2,
@@ -134,7 +117,8 @@ test('a decision does not survive a regrouping: the runtime reading', {
   const target = namesBefore[1];
   const decided = await send(controller, request(info, 'review.decide', {
     clientToken: randomUUID(), kind: 'confirm', rowId: target.rowId, actor: '刘律师',
-    expectedDecisionDigest: decisionTrailDigest({ records: [] }) }));
+    expectedDecisionDigest: decisionTrailDigest({ records: [] }),
+    reviewContextDigest: contextBeforeMerge }));
   assert.equal(decided.ok, true, `review.decide refused: ${JSON.stringify(decided)}`);
   const afterDecision = decided.result;
   assert.equal(afterDecision.records.length, 1);
@@ -158,12 +142,11 @@ test('a decision does not survive a regrouping: the runtime reading', {
     'the case must actually be under a different resolution, or nothing below is about a regrouping');
 
   // --- reading 1: the decision state ----------------------------------------
-  // PREDICTION: accepted, and the row is still `confirm`.  The binding covers the row's
-  // own text and the documents' digests, and a regrouping moves neither.
+  // The old value digest can remain identical while the v2 context binding expires.
   const stateAfter = await stateOf(controller, info);
   const entryAfter = stateAfter.entries.find((entry) => entry.rowId === target.rowId);
-  assert.equal(entryAfter.state, 'confirm',
-    'PREDICTION MISSED if this reads undecided: the regrouping is supposed to leave the row in force');
+  assert.equal(entryAfter.state, 'undecided',
+    'the old approval must not stand for the regrouped result');
   assert.equal(stateAfter.records.length, 1, 'and the history is retained, which it is');
   assert.equal(stateAfter.records[0].valueDigest, recordAtDecision.valueDigest,
     'the mechanism, measured: the regrouping leaves the bound value digest byte for byte alone');
@@ -213,26 +196,23 @@ test('a decision does not survive a regrouping: the runtime reading', {
   // The batch first, because the decision replay below writes and would move the trail
   // tail that this leg's own gate reads.
   //
-  // PREDICTION: `SENSITIVE_BATCH_SCOPE_STALE`.  `scopeDigestOf` covers each affected
-  // row's `nextToken`, and for a `confirm` batch that is the *row's* current token -
-  // which the merge moved for at least one of the two.
+  // The Main gate checks the page's full review context before applying an old plan.
   const applied = await send(controller, request(info, 'batch.apply', {
     kind: 'replace', method: 'confirm', axis: 'document', values: [namesBefore[0].documentId], token: null,
     scopeDigest: scopeDigestBefore, actor: '刘律师',
-    expectedDecisionDigest: decisionDigestBeforeMerge, clientToken: randomUUID() }));
+    expectedDecisionDigest: decisionDigestBeforeMerge, reviewContextDigest: contextBeforeMerge,
+    clientToken: randomUUID() }));
   assert.equal(applied.ok, false, `a batch against the superseded grouping was accepted: ${JSON.stringify(applied)}`);
-  assert.equal(applied.error.code, 'SENSITIVE_BATCH_SCOPE_STALE',
+  assert.equal(applied.error.code, 'SENSITIVE_REVIEW_CONTEXT_STALE',
     'PREDICTION MISSED if this is another code: the refusal has to come from the staleness gate itself');
 
-  // PREDICTION: **accepted**.  The regrouping never touches the decision journal, so the
-  // digest the renderer read is still the trail's tail and the read-before-write gate has
-  // nothing to compare that would see the difference.  This is the reading the design has
-  // to change: the gate must also check the review context the page was rendered against.
+  // The trail tail has not moved, so the context gate must reject this old request.
   const replayed = await send(controller, request(info, 'review.decide', {
     clientToken: randomUUID(), kind: 'keep', rowId: namesAfter[0].rowId, actor: '刘律师',
-    expectedDecisionDigest: decisionDigestBeforeMerge }));
-  assert.equal(replayed.ok, true,
-    'PREDICTION MISSED if this was refused: then the gate does see the regrouping, and this reading is wrong');
+    expectedDecisionDigest: decisionDigestBeforeMerge,
+    reviewContextDigest: contextBeforeMerge }));
+  assert.equal(replayed.ok, false);
+  assert.equal(replayed.error.code, 'SENSITIVE_REVIEW_CONTEXT_STALE');
   assert.equal(decisionDigestBeforeMerge, decisionTrailDigest(stateAfter),
     'and the reason is visible: the trail tail never moved, so an old page\'s digest is still "current"');
 
@@ -277,7 +257,9 @@ test('a regrouping does not bring a withdrawn decision back', {
   const containerBefore = commitContainerSchema.parse(JSON.parse(await readFile(resolveFile, 'utf8')));
   const resolutionDigestBefore = digestOf(containerBefore.payload);
 
-  const names = namesIn(await listOf(controller, info));
+  const currentList = await listOf(controller, info);
+  const context = await reviewContextDigest(currentList);
+  const names = namesIn(currentList);
   assert.equal(names.length, 2, `the case must start with two name rows: ${JSON.stringify(names)}`);
   const target = names[1];
 
@@ -285,11 +267,11 @@ test('a regrouping does not bring a withdrawn decision back', {
   // as well - otherwise "still undecided after" would prove nothing about the revoke.
   const decided = await send(controller, request(info, 'review.decide', {
     clientToken: randomUUID(), kind: 'confirm', rowId: target.rowId, actor: '刘律师',
-    expectedDecisionDigest: decisionTrailDigest({ records: [] }) }));
+    expectedDecisionDigest: decisionTrailDigest({ records: [] }), reviewContextDigest: context }));
   assert.equal(decided.ok, true, `review.decide refused: ${JSON.stringify(decided)}`);
   const revoked = await send(controller, request(info, 'review.decide', {
     clientToken: randomUUID(), kind: 'revoke', rowId: target.rowId, revokes: 1, actor: '刘律师',
-    expectedDecisionDigest: decisionTrailDigest(decided.result) }));
+    expectedDecisionDigest: decisionTrailDigest(decided.result), reviewContextDigest: context }));
   assert.equal(revoked.ok, true, `the revoke was refused: ${JSON.stringify(revoked)}`);
   const beforeMerge = revoked.result;
   const entryBefore = beforeMerge.entries.find((entry) => entry.rowId === target.rowId);

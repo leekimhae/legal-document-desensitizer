@@ -38,7 +38,7 @@ test('the case channel carries exactly the design table, and says which names it
   }
 });
 
-test('the seventeen new codes are the design table, name by name', async () => {
+test('the eighteen new codes are the design table, name by name', async () => {
   const contract = await import('../../desktop/shared/case-contract.ts');
   const design = await read('docs/WB-01-接线与权限设计.md');
   const section = design.slice(design.indexOf('#### 4.3.1'), design.indexOf('**复用而不新增**'));

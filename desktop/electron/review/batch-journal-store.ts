@@ -41,7 +41,7 @@ import {
 } from '../../shared/batch-contract.ts';
 // `batch-contract.ts` imports this one without re-exporting it, and the seal has
 // to name the decisions version the window was taken against.
-import { SENSITIVE_DECISIONS_VERSION } from '../../shared/decision-contract.ts';
+import { SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISIONS_V1 } from '../../shared/decision-contract.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -81,7 +81,7 @@ export function batchTrailFiles(ledger: unknown): { name: string; text: string }
 
 const headerSchema = z.strictObject({
   batchVersion: z.literal(SENSITIVE_BATCH_VERSION),
-  decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
+  decisionsVersion: z.enum([SENSITIVE_DECISIONS_V1, SENSITIVE_DECISIONS_VERSION]),
   resolutionVersion: z.string().min(1).max(64),
   saltFingerprint: z.string().regex(/^[a-f0-9]{64}$/),
 });

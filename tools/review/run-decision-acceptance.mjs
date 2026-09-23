@@ -202,9 +202,9 @@ try {
   // The header is a decision-* file too, so "one file per record" has to be
   // counted by the record files' own shape and not by their prefix: counting by
   // prefix would let a trail of n records pass with n+1 files on disk.
-  const recordFiles = (listing) => listing.filter((name) => /^decision-\d{6}-[a-f0-9]{16}\.json$/.test(name));
+  const recordFiles = (listing) => listing.filter((name) => /^decision-v2-\d{6}-[a-f0-9]{16}\.json$/.test(name));
   record('the-store-keeps-the-audit-directory-it-was-given',
-    names.includes('decision-header.json') && names.length === recordFiles(names).length + 1
+    names.includes('decision-v2-header.json') && names.length === recordFiles(names).length + 1
     && recordFiles(names).length === journal.records.length,
     `${names.length} entries in 04_审计与恢复, ${recordFiles(names).length} of them record files for ${journal.records.length} records`);
 
@@ -236,7 +236,7 @@ try {
 
   // A rewritten file is refused on load, and the header is what makes two cases
   // unable to share one directory.
-  const victim = names.find((name) => /^decision-\d{6}-/.test(name));
+  const victim = names.find((name) => /^decision-v2-\d{6}-/.test(name));
   const victimPath = join(directory, victim);
   const original = await readFile(victimPath);
   const tampered = JSON.parse(original.toString('utf8'));
@@ -268,8 +268,8 @@ try {
 const MUTATIONS = [
   { id: 'the-fold-lets-a-withdrawn-decision-stand',
     file: 'python-core/desensitizer_core/sensitive/decisions.py',
-    find: "            effective.pop(record['rowId'], None)",
-    replace: "            pass",
+    find: "        if record['kind'] == REVOKE_KIND:\n            effective.pop(record['rowId'], None)",
+    replace: "        if record['kind'] == REVOKE_KIND:\n            pass",
     expect: ['a-withdrawn-row-is-undecided-and-nothing-comes-back-to-life',
       'the-state-of-a-row-is-the-fold-of-its-records',
       'the-draft-is-the-fold-and-not-a-second-opinion',
@@ -278,8 +278,8 @@ const MUTATIONS = [
       'the-measurement-is-not-vacuous'] },
   { id: 'the-digest-stops-covering-the-actor',
     file: 'python-core/desensitizer_core/sensitive/decisions.py',
-    find: "    unsigned = {key: record[key] for key in RECORD_KEYS if key != 'digest'}",
-    replace: "    unsigned = {key: record[key] for key in RECORD_KEYS if key not in ('digest', 'actor')}",
+    find: "    unsigned = {key: record[key] for key in keys if key != 'digest'}",
+    replace: "    unsigned = {key: record[key] for key in keys if key not in ('digest', 'actor')}",
     expect: ['a-rewritten-trail-is-refused-by-name'] },
   { id: 'a-kept-row-is-redacted-anyway',
     file: 'python-core/desensitizer_core/sensitive/decisions.py',
@@ -310,8 +310,8 @@ const MUTATIONS = [
       'a-case-with-a-row-still-undecided-is-blocked', 'the-measurement-is-not-vacuous'] },
   { id: 'an-unplaced-row-may-be-confirmed',
     file: 'python-core/desensitizer_core/sensitive/decisions.py',
-    find: "        raise DecisionError('SENSITIVE_DECISION_ROW_UNPLACED')\n\n    effective = _effective(",
-    replace: "        pass\n\n    effective = _effective(",
+    find: "        raise DecisionError('SENSITIVE_DECISION_ROW_UNPLACED')\n\n    # Validate every historical value binding",
+    replace: "        pass\n\n    # Validate every historical value binding",
     expect: ['an-unplaced-row-is-settled-but-never-confirmed', 'every-refusal-code-is-producible'] },
   { id: 'a-comment-is-rewritten-and-nothing-else',
     file: 'python-core/desensitizer_core/sensitive/decisions.py',

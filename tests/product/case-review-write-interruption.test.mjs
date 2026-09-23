@@ -77,12 +77,12 @@ test('a trail the boundary cannot accept refuses the act before it writes anythi
   // anything**: no record, and not even an accepted line, because the trail is read
   // before the write is admitted.  A refusal that still wrote a ledger row would be
   // an admission the case never made.
-  await writeFile(join(info.caseRoot, AUDIT, 'decision-header.json'), '{"not":"a seal"}\n');
+  await writeFile(join(info.caseRoot, AUDIT, 'decision-v2-header.json'), '{"not":"a seal"}\n');
   const refused = await call(info, controller, 'review.decide', request);
   assert.equal(refused.ok, false, 'a write that could not be made must not report success');
   assert.equal(refusal(refused), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
   assert.deepEqual(await appendRows(info), [], 'the refusal wrote no ledger row');
-  assert.deepEqual(await trailNames(info), ['decision-header.json'], 'and no file of its own');
+  assert.deepEqual(await trailNames(info), ['decision-v2-header.json'], 'and no file of its own');
 
   // A second instance of the product - a fresh store, a fresh controller - reads the
   // same case, with nothing carried over in memory, and refuses it the same way.
@@ -96,7 +96,7 @@ test('a trail the boundary cannot accept refuses the act before it writes anythi
   // With the obstruction gone the same act goes through, and the record it writes
   // carries the accepted line's time - the reading that makes an act the same act
   // however long after a crash it is resumed.
-  await rm(join(info.caseRoot, AUDIT, 'decision-header.json'));
+  await rm(join(info.caseRoot, AUDIT, 'decision-v2-header.json'));
   const finished = await call(info, restarted, 'review.decide', request);
   assert.equal(finished.ok, true, JSON.stringify(finished));
   const settled = await appendRows(info);
@@ -104,11 +104,11 @@ test('a trail the boundary cannot accept refuses the act before it writes anythi
   assert.equal(settled[1].artifactDigest, settled[1].intendedWriteDigest, 'V3 over the written tree');
   const names = await trailNames(info);
   assert.equal(names.length, 2, 'a seal and one record: ' + names.join(', '));
-  const recordName = names.find((name) => name.startsWith('decision-0'));
+  const recordName = names.find((name) => name.startsWith('decision-v2-0'));
   const record = JSON.parse(await readFile(join(info.caseRoot, AUDIT, recordName), 'utf8'));
   assert.equal(record.at, settled[0].startedAt,
     'the record time comes from the accepted line, not from the attempt that writes it');
-  assert.equal(recordName, 'decision-000001-' + record.digest.slice(0, 16) + '.json',
+  assert.equal(recordName, 'decision-v2-000001-' + record.digest.slice(0, 16) + '.json',
     'and its name repeats its own position and digest');
 });
 
@@ -126,7 +126,7 @@ test('a batch that stopped part-way is blocked rather than completed by a fresh 
     token: null, scopeDigest: plan.result.scopeDigest, actor: '刘律师',
     expectedDecisionDigest: decisionTrailDigest({ records: [] }), clientToken: randomUUID() };
   assert.equal((await call(info, controller, 'batch.apply', request)).ok, true);
-  const records = (await trailNames(info)).filter((name) => name.startsWith('decision-0'));
+  const records = (await trailNames(info)).filter((name) => name.startsWith('decision-v2-0'));
   assert.ok(records.length >= 2, 'this case must drive more than one record');
   await rm(join(info.caseRoot, AUDIT, records[records.length - 1]));
   const lines = (await readFile(ledgerPath(info.caseRoot), 'utf8')).split('\n').filter((line) => line.length);
@@ -158,8 +158,8 @@ test('the real writer stopping after one file leaves a part, and a new instance 
   assert.deepEqual(rows.map((row) => row.state), ['pending'], 'the accepted line is on disk');
   assert.equal(rows[0].artifactDigest, null, 'and nothing has been measured');
   const names = await trailNames(info);
-  assert.deepEqual(names, ['decision-header.json'], 'one of the two intended files is on disk');
-  assert.equal(names.some((name) => name.startsWith('decision-0')), false, 'the record after it was not written');
+  assert.deepEqual(names, ['decision-v2-header.json'], 'one of the two intended files is on disk');
+  assert.equal(names.some((name) => name.startsWith('decision-v2-0')), false, 'the record after it was not written');
   assert.equal(rows.some((row) => row.state === 'committed' || row.state === 'abandoned'), false,
     'and no terminal state was committed');
 
@@ -172,8 +172,8 @@ test('the real writer stopping after one file leaves a part, and a new instance 
   assert.deepEqual(settled.map((row) => row.state), ['pending', 'committed']);
   const after = await trailNames(info);
   assert.equal(after.length, 2, 'the missing file was written, and only it: ' + after.join(', '));
-  assert.equal(after.filter((name) => name.startsWith('decision-0')).length, 1, 'no second copy of the record');
-  const record = JSON.parse(await readFile(join(info.caseRoot, AUDIT, after.find((n) => n.startsWith('decision-0'))), 'utf8'));
+  assert.equal(after.filter((name) => name.startsWith('decision-v2-0')).length, 1, 'no second copy of the record');
+  const record = JSON.parse(await readFile(join(info.caseRoot, AUDIT, after.find((n) => n.startsWith('decision-v2-0'))), 'utf8'));
   assert.equal(record.at, settled[0].startedAt, 'with the act’s own time, out of the accepted line');
   assert.equal(settled[1].artifactDigest, settled[1].intendedWriteDigest, 'V3 over the completed tree');
 });
@@ -199,7 +199,7 @@ test('a multi-file act stopped part-way is kept as evidence and blocks', async (
   assert.deepEqual(rows.map((row) => row.state), ['pending'], 'the accepted line is on disk');
   const names = await trailNames(info);
   assert.equal(names.length, 3, 'the seal and two records: ' + names.join(', '));
-  assert.equal(names.filter((name) => name.startsWith('decision-0')).length, 2, 'two of the records are there');
+  assert.equal(names.filter((name) => name.startsWith('decision-v2-0')).length, 2, 'two of the records are there');
   assert.equal(names.some((name) => name.startsWith('batch-')), false, 'and the batch ledger is not');
   assert.equal(rows.some((row) => row.state !== 'pending'), false, 'no terminal state was committed');
 

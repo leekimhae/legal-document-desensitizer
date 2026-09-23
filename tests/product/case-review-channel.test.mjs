@@ -49,7 +49,7 @@ test('a case nobody has resolved refuses by name, and the reads write nothing', 
   }
   // A read writes nothing: not the salt, not the trail.
   assert.equal(await exists(saltFile(info)), false, 'a read created the salt record');
-  assert.equal(await exists(join(info.caseRoot, '04_审计与恢复', 'decision-header.json')), false);
+  assert.equal(await exists(join(info.caseRoot, '04_审计与恢复', 'decision-v2-header.json')), false);
 });
 
 test('a damaged salt refuses decisions.state even when there is no trail', async () => {
@@ -80,7 +80,7 @@ test('a damaged salt refuses decisions.state even when there is no trail', async
     // ... and the answer carries no state at all, so it cannot be read as "nothing
     // is undecided here".
     assert.equal('result' in response && response.result !== undefined && response.ok, false);
-    assert.equal(await exists(join(info.caseRoot, '04_审计与恢复', 'decision-header.json')), false,
+    assert.equal(await exists(join(info.caseRoot, '04_审计与恢复', 'decision-v2-header.json')), false,
       `${why}: the refusal created a trail`);
   }
 });

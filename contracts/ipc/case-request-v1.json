@@ -587,6 +587,10 @@
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
         },
+        "reviewContextDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
         "clientToken": {
           "type": "string",
           "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
@@ -601,6 +605,7 @@
         "rowId",
         "actor",
         "expectedDecisionDigest",
+        "reviewContextDigest",
         "clientToken"
       ],
       "additionalProperties": false
@@ -769,6 +774,10 @@
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
         },
+        "reviewContextDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
         "clientToken": {
           "type": "string",
           "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
@@ -787,6 +796,7 @@
         "scopeDigest",
         "actor",
         "expectedDecisionDigest",
+        "reviewContextDigest",
         "clientToken"
       ],
       "additionalProperties": false

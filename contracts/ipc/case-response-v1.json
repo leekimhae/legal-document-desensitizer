@@ -2752,7 +2752,10 @@
               "properties": {
                 "decisionsVersion": {
                   "type": "string",
-                  "const": "sensitive-decisions-v1"
+                  "enum": [
+                    "sensitive-decisions-v1",
+                    "sensitive-decisions-v2"
+                  ]
                 },
                 "resolutionVersion": {
                   "type": "string",
@@ -2765,94 +2768,200 @@
                 "records": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "seq": {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 20000
-                      },
-                      "rowId": {
-                        "type": "string",
-                        "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
-                      },
-                      "kind": {
-                        "type": "string",
-                        "enum": [
-                          "confirm",
-                          "keep",
-                          "edit",
-                          "revoke"
-                        ]
-                      },
-                      "actor": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 64,
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
-                      },
-                      "at": {
-                        "type": "string",
-                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
-                      },
-                      "token": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "minLength": 3,
-                            "maxLength": 40,
-                            "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "revokes": {
-                        "anyOf": [
-                          {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "seq": {
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 20000
                           },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "valueDigest": {
-                        "type": "string",
-                        "pattern": "^[a-f0-9]{64}$"
-                      },
-                      "previousDigest": {
-                        "anyOf": [
-                          {
+                          "rowId": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "confirm",
+                              "keep",
+                              "edit",
+                              "revoke"
+                            ]
+                          },
+                          "actor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+                          },
+                          "at": {
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
+                          },
+                          "token": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 3,
+                                "maxLength": 40,
+                                "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "revokes": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 20000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "valueDigest": {
                             "type": "string",
                             "pattern": "^[a-f0-9]{64}$"
                           },
-                          {
-                            "type": "null"
+                          "previousDigest": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
                           }
-                        ]
+                        },
+                        "required": [
+                          "seq",
+                          "rowId",
+                          "kind",
+                          "actor",
+                          "at",
+                          "token",
+                          "revokes",
+                          "valueDigest",
+                          "previousDigest",
+                          "digest"
+                        ],
+                        "additionalProperties": false
                       },
-                      "digest": {
-                        "type": "string",
-                        "pattern": "^[a-f0-9]{64}$"
+                      {
+                        "type": "object",
+                        "properties": {
+                          "seq": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 20000
+                          },
+                          "rowId": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "confirm",
+                              "keep",
+                              "edit",
+                              "revoke"
+                            ]
+                          },
+                          "actor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+                          },
+                          "at": {
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
+                          },
+                          "token": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 3,
+                                "maxLength": 40,
+                                "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "revokes": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 20000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "valueDigest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "previousDigest": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "digest": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "contextDigest": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "seq",
+                          "rowId",
+                          "kind",
+                          "actor",
+                          "at",
+                          "token",
+                          "revokes",
+                          "valueDigest",
+                          "previousDigest",
+                          "digest",
+                          "contextDigest"
+                        ],
+                        "additionalProperties": false
                       }
-                    },
-                    "required": [
-                      "seq",
-                      "rowId",
-                      "kind",
-                      "actor",
-                      "at",
-                      "token",
-                      "revokes",
-                      "valueDigest",
-                      "previousDigest",
-                      "digest"
-                    ],
-                    "additionalProperties": false
+                    ]
                   }
                 },
                 "entries": {
@@ -3085,7 +3194,10 @@
                   "properties": {
                     "decisionsVersion": {
                       "type": "string",
-                      "const": "sensitive-decisions-v1"
+                      "enum": [
+                        "sensitive-decisions-v1",
+                        "sensitive-decisions-v2"
+                      ]
                     },
                     "resolutionVersion": {
                       "type": "string",
@@ -3098,94 +3210,200 @@
                     "records": {
                       "type": "array",
                       "items": {
-                        "type": "object",
-                        "properties": {
-                          "seq": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 20000
-                          },
-                          "rowId": {
-                            "type": "string",
-                            "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
-                          },
-                          "kind": {
-                            "type": "string",
-                            "enum": [
-                              "confirm",
-                              "keep",
-                              "edit",
-                              "revoke"
-                            ]
-                          },
-                          "actor": {
-                            "type": "string",
-                            "minLength": 1,
-                            "maxLength": 64,
-                            "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
-                          },
-                          "at": {
-                            "type": "string",
-                            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
-                          },
-                          "token": {
-                            "anyOf": [
-                              {
-                                "type": "string",
-                                "minLength": 3,
-                                "maxLength": 40,
-                                "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          },
-                          "revokes": {
-                            "anyOf": [
-                              {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "seq": {
                                 "type": "integer",
                                 "minimum": 1,
                                 "maximum": 20000
                               },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          },
-                          "valueDigest": {
-                            "type": "string",
-                            "pattern": "^[a-f0-9]{64}$"
-                          },
-                          "previousDigest": {
-                            "anyOf": [
-                              {
+                              "rowId": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "confirm",
+                                  "keep",
+                                  "edit",
+                                  "revoke"
+                                ]
+                              },
+                              "actor": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64,
+                                "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+                              },
+                              "at": {
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
+                              },
+                              "token": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 3,
+                                    "maxLength": 40,
+                                    "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "revokes": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 20000
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "valueDigest": {
                                 "type": "string",
                                 "pattern": "^[a-f0-9]{64}$"
                               },
-                              {
-                                "type": "null"
+                              "previousDigest": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[a-f0-9]{64}$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "digest": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
                               }
-                            ]
+                            },
+                            "required": [
+                              "seq",
+                              "rowId",
+                              "kind",
+                              "actor",
+                              "at",
+                              "token",
+                              "revokes",
+                              "valueDigest",
+                              "previousDigest",
+                              "digest"
+                            ],
+                            "additionalProperties": false
                           },
-                          "digest": {
-                            "type": "string",
-                            "pattern": "^[a-f0-9]{64}$"
+                          {
+                            "type": "object",
+                            "properties": {
+                              "seq": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 20000
+                              },
+                              "rowId": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "confirm",
+                                  "keep",
+                                  "edit",
+                                  "revoke"
+                                ]
+                              },
+                              "actor": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64,
+                                "pattern": "^[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+                              },
+                              "at": {
+                                "type": "string",
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$"
+                              },
+                              "token": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 3,
+                                    "maxLength": 40,
+                                    "pattern": "^【[^【】\\n\\u2028\\u2029]{1,20}\\d{1,6}】$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "revokes": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 20000
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "valueDigest": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              "previousDigest": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[a-f0-9]{64}$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "digest": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              "contextDigest": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[a-f0-9]{64}$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "seq",
+                              "rowId",
+                              "kind",
+                              "actor",
+                              "at",
+                              "token",
+                              "revokes",
+                              "valueDigest",
+                              "previousDigest",
+                              "digest",
+                              "contextDigest"
+                            ],
+                            "additionalProperties": false
                           }
-                        },
-                        "required": [
-                          "seq",
-                          "rowId",
-                          "kind",
-                          "actor",
-                          "at",
-                          "token",
-                          "revokes",
-                          "valueDigest",
-                          "previousDigest",
-                          "digest"
-                        ],
-                        "additionalProperties": false
+                        ]
                       }
                     },
                     "entries": {
@@ -3926,6 +4144,10 @@
                       "valueDigest": {
                         "type": "string",
                         "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "contextDigest": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
                       }
                     },
                     "required": [
@@ -3940,7 +4162,8 @@
                       "tokenBefore",
                       "nextKind",
                       "nextToken",
-                      "valueDigest"
+                      "valueDigest",
+                      "contextDigest"
                     ],
                     "additionalProperties": false
                   }
@@ -4030,6 +4253,10 @@
                         "type": "string",
                         "pattern": "^[a-f0-9]{64}$"
                       },
+                      "contextDigest": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
                       "reason": {
                         "type": "string",
                         "const": "already-in-force"
@@ -4048,6 +4275,7 @@
                       "nextKind",
                       "nextToken",
                       "valueDigest",
+                      "contextDigest",
                       "reason"
                     ],
                     "additionalProperties": false
@@ -4273,6 +4501,7 @@
                     "SENSITIVE_RESOLUTION_STALE",
                     "SENSITIVE_VAULT_KEY_UNAVAILABLE",
                     "SENSITIVE_DECISION_STALE",
+                    "SENSITIVE_REVIEW_CONTEXT_STALE",
                     "SENSITIVE_MANUAL_RULE_UNKNOWN",
                     "SENSITIVE_REGION_STALE",
                     "DUPLICATE_IN_FLIGHT",

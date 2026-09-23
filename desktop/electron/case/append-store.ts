@@ -104,7 +104,7 @@ const belongsTo = (trail: AppendTrail, name: string): boolean =>
  *  Every file's content is read and hashed, because the name alone is not the
  *  product: a file renamed to match a record it does not hold is exactly what
  *  having the name inside the digest is for. */
-async function readTree(broker: NativePathBroker, caseRoot: string, trail: AppendTrail): Promise<TreeReading> {
+export async function readTree(broker: NativePathBroker, caseRoot: string, trail: AppendTrail): Promise<TreeReading> {
   const directory = join(caseRoot, ...trail.directory.split('/'));
   let names: string[];
   try { names = (await readdir(directory)).filter((name) => belongsTo(trail, name)); }

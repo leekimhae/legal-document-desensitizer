@@ -32,16 +32,20 @@ import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
 import {
-  SENSITIVE_DECISIONS_VERSION, SensitiveDecisionError,
+  SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISIONS_V1, SensitiveDecisionError,
   type SensitiveDecisionJournal,
 } from '../../shared/decision-contract.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { canonicalDecision, parseDecisionJournal } from './decision-journal.ts';
+import { ensureDecisionWitness, readDecisionWitness,
+  type DecisionWitness } from './decision-generation-witness.ts';
 
 const HEADER_NAME = 'decision-header.json';
+const V2_HEADER_NAME = 'decision-v2-header.json';
 const RECORD_PATTERN = /^decision-(\d{6})-([a-f0-9]{16})\.json$/;
+const V2_RECORD_PATTERN = /^decision-v2-(\d{6})-([a-f0-9]{16})\.json$/;
 const MAX_FILES = 20_008;
 
 /** What this trail is, in the terms the commit machinery needs: where it lives,
@@ -60,18 +64,27 @@ export const DECISION_TRAIL = Object.freeze({
  *  hold a record nobody could look up by name. */
 export function decisionTrailFiles(journal: unknown): { name: string; text: string }[] {
   const parsed = parseDecisionJournal(journal);
+  const seal = (version: string) => `${canonicalDecision({ decisionsVersion: version,
+    resolutionVersion: parsed.resolutionVersion, saltFingerprint: parsed.saltFingerprint })}\n`;
+  const files = (records: readonly { seq: number; digest: string }[], prefix: string) => records.map((record) => ({
+    name: `${prefix}${String(record.seq).padStart(6, '0')}-${record.digest.slice(0, 16)}.json`,
+    text: `${canonicalDecision(record)}\n`,
+  }));
+  if (parsed.decisionsVersion === SENSITIVE_DECISIONS_V1)
+    return [{ name: HEADER_NAME, text: seal(SENSITIVE_DECISIONS_V1) },
+      ...files(parsed.records, 'decision-')];
   return [
-    { name: HEADER_NAME, text: `${canonicalDecision({ decisionsVersion: parsed.decisionsVersion,
-      resolutionVersion: parsed.resolutionVersion, saltFingerprint: parsed.saltFingerprint })}\n` },
-    ...(parsed.records as unknown as { seq: number; digest: string }[]).map((record) => ({
-      name: `decision-${String(record.seq).padStart(6, '0')}-${record.digest.slice(0, 16)}.json`,
-      text: `${canonicalDecision(record)}\n`,
-    })),
+    ...(parsed.legacyHeaderPresent ? [
+      { name: HEADER_NAME, text: seal(SENSITIVE_DECISIONS_V1) },
+      ...files(parsed.records.slice(0, parsed.legacyRecordCount), 'decision-'),
+    ] : []),
+    { name: V2_HEADER_NAME, text: seal(SENSITIVE_DECISIONS_VERSION) },
+    ...files(parsed.records.slice(parsed.legacyRecordCount), 'decision-v2-'),
   ];
 }
 
 const headerSchema = z.strictObject({
-  decisionsVersion: z.literal(SENSITIVE_DECISIONS_VERSION),
+  decisionsVersion: z.enum([SENSITIVE_DECISIONS_V1, SENSITIVE_DECISIONS_VERSION]),
   resolutionVersion: z.string().min(1).max(64),
   saltFingerprint: z.string().regex(/^[a-f0-9]{64}$/),
 });
@@ -83,8 +96,10 @@ export interface DecisionJournalSummary {
 }
 
 interface StoredTrail {
-  readonly header: z.infer<typeof headerSchema> | null;
-  readonly records: readonly Record<string, unknown>[];
+  readonly v1Header: z.infer<typeof headerSchema> | null;
+  readonly v1Records: readonly Record<string, unknown>[];
+  readonly v2Header: z.infer<typeof headerSchema> | null;
+  readonly v2Records: readonly Record<string, unknown>[];
 }
 
 /** A fault seam at the production write call site, for the interruption tests only.
@@ -114,17 +129,22 @@ async function readTrail(broker: NativePathBroker, parent: string, parentIdentit
   const check = { anchor: parent, anchorIdentity: parentIdentity };
   const names = (await readdir(parent)).sort();
   if (names.length > MAX_FILES) throw new SidecarError('RESOURCE_LIMIT');
-  let header: z.infer<typeof headerSchema> | null = null;
-  const records: Record<string, unknown>[] = [];
+  let v1Header: z.infer<typeof headerSchema> | null = null;
+  let v2Header: z.infer<typeof headerSchema> | null = null;
+  const v1Records: Record<string, unknown>[] = [];
+  const v2Records: Record<string, unknown>[] = [];
   for (const name of names) {
-    if (name === HEADER_NAME) {
+    if (name === HEADER_NAME || name === V2_HEADER_NAME) {
       const parsed = headerSchema.safeParse(decodeJson(await broker.read(join(parent, name), check)));
-      if (!parsed.success) throw new SidecarError('INVALID_RESPONSE');
-      header = parsed.data;
+      const expected = name === HEADER_NAME ? SENSITIVE_DECISIONS_V1 : SENSITIVE_DECISIONS_VERSION;
+      if (!parsed.success || parsed.data.decisionsVersion !== expected) throw new SidecarError('INVALID_RESPONSE');
+      if (name === HEADER_NAME) v1Header = parsed.data;
+      else v2Header = parsed.data;
       continue;
     }
     if (!name.startsWith('decision-')) continue;
-    const match = RECORD_PATTERN.exec(name);
+    const v2 = name.startsWith('decision-v2-');
+    const match = (v2 ? V2_RECORD_PATTERN : RECORD_PATTERN).exec(name);
     if (!match) throw new SidecarError('INVALID_RESPONSE');
     const raw = decodeJson(await broker.read(join(parent, name), check));
     if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new SidecarError('INVALID_RESPONSE');
@@ -135,10 +155,22 @@ async function readTrail(broker: NativePathBroker, parent: string, parentIdentit
     if (String(record.seq).padStart(6, '0') !== match[1]
       || typeof record.digest !== 'string' || record.digest.slice(0, 16) !== match[2])
       throw new SidecarError('INVALID_RESPONSE');
-    records.push(record);
+    (v2 ? v2Records : v1Records).push(record);
   }
-  records.sort((left, right) => (left.seq as number) - (right.seq as number));
-  return { header, records };
+  v1Records.sort((left, right) => (left.seq as number) - (right.seq as number));
+  v2Records.sort((left, right) => (left.seq as number) - (right.seq as number));
+  return { v1Header, v1Records, v2Header, v2Records };
+}
+
+function witnessFor(workspaceId: string, saltFingerprint: string, stored: StoredTrail): DecisionWitness {
+  return { schemaVersion: 1, currentGeneration: 2, workspaceId, saltFingerprint,
+    v1HeaderPresent: stored.v1Header !== null, v1RecordCount: stored.v1Records.length,
+    v1HeadDigest: stored.v1Records.length
+      ? stored.v1Records[stored.v1Records.length - 1].digest as string : null };
+}
+
+function same(left: unknown, right: unknown): boolean {
+  return canonicalDecision(left) === canonicalDecision(right);
 }
 
 export class DecisionJournalStore {
@@ -163,6 +195,8 @@ export class DecisionJournalStore {
     } catch {
       throw new SidecarError('INVALID_RESPONSE');
     }
+    if (parsed.decisionsVersion !== SENSITIVE_DECISIONS_VERSION)
+      throw new SidecarError('INVALID_RESPONSE');
     return this.store.transaction(workspaceId, async ({ caseRoot }) => {
       const broker = new NativePathBroker();
       try {
@@ -171,11 +205,35 @@ export class DecisionJournalStore {
         if (!parentInfo.directory) throw new SidecarError('INVALID_RESPONSE');
         const check = { anchor: parent, anchorIdentity: parentInfo.identity };
         const stored = await readTrail(broker, parent, parentInfo.identity);
-        const seal = { decisionsVersion: parsed.decisionsVersion, resolutionVersion: parsed.resolutionVersion,
-          saltFingerprint: parsed.saltFingerprint };
-        // Built once, by the function that owns the naming rule; the seal is its
-        // first entry, so neither the header write nor the record loop below spells
-        // a name or a byte pattern a second time.
+        if ((stored.v1Header === null && stored.v1Records.length)
+          || (stored.v2Header === null && stored.v2Records.length)
+          || (stored.v1Header !== null) !== parsed.legacyHeaderPresent
+          || stored.v1Records.length !== parsed.legacyRecordCount)
+          throw new SidecarError('INVALID_RESPONSE');
+        const v1Seal = { decisionsVersion: SENSITIVE_DECISIONS_V1,
+          resolutionVersion: parsed.resolutionVersion, saltFingerprint: parsed.saltFingerprint };
+        const v2Seal = { ...v1Seal, decisionsVersion: SENSITIVE_DECISIONS_VERSION };
+        if ((stored.v1Header !== null && !same(stored.v1Header, v1Seal))
+          || (stored.v2Header !== null && !same(stored.v2Header, v2Seal)))
+          throw new SidecarError('INVALID_RESPONSE');
+        for (let index = 0; index < stored.v1Records.length; index += 1)
+          if (!same(stored.v1Records[index], parsed.records[index])) throw new SidecarError('INVALID_RESPONSE');
+        const newRecords = parsed.records.slice(parsed.legacyRecordCount);
+        if (stored.v2Records.length > newRecords.length) throw new SidecarError('INVALID_RESPONSE');
+        for (let index = 0; index < stored.v2Records.length; index += 1)
+          if (!same(stored.v2Records[index], newRecords[index])) throw new SidecarError('INVALID_RESPONSE');
+        if (stored.v1Header) {
+          try { parseDecisionJournal({ ...stored.v1Header, records: stored.v1Records }); }
+          catch { throw new SidecarError('INVALID_RESPONSE'); }
+        }
+        const witness = await readDecisionWitness(caseRoot);
+        if (witness.kind === 'damaged'
+          || (witness.kind === 'absent' && stored.v2Header !== null)
+          || (witness.kind === 'ok' && stored.v2Header === null))
+          throw new SidecarError('INVALID_RESPONSE');
+        const expected = witnessFor(workspaceId, parsed.saltFingerprint, stored);
+        if (witness.kind === 'ok' && !same(witness.record, expected))
+          throw new SidecarError('INVALID_RESPONSE');
         const files = decisionTrailFiles(parsed);
         // Every file this commit writes goes through `writeFaulted`, so the seam is
         // at the call site rather than around it and the count is of real writes.
@@ -186,16 +244,15 @@ export class DecisionJournalStore {
           await broker.writeNew(join(parent, name), Buffer.from(text, 'utf8'), check);
           written += 1;
         };
-        if (stored.header === null) {
-          await writeFaulted(HEADER_NAME, files[0].text);
-        } else if (canonicalDecision(stored.header) !== canonicalDecision(seal)) {
+        // `append-files` has already written its pending intent. The independent
+        // witness is promoted before the first v2 header or record.
+        const ensured = await ensureDecisionWitness(caseRoot, expected);
+        if (ensured.kind !== 'ok')
           throw new SidecarError('INVALID_RESPONSE');
-        }
-        if (stored.records.length > parsed.records.length) throw new SidecarError('INVALID_RESPONSE');
-        for (let index = 0; index < stored.records.length; index += 1)
-          if (canonicalDecision(stored.records[index]) !== canonicalDecision(parsed.records[index]))
-            throw new SidecarError('INVALID_RESPONSE');
-        const appended = files.slice(1 + stored.records.length);
+        if (stored.v2Header === null)
+          await writeFaulted(V2_HEADER_NAME, files.find((file) => file.name === V2_HEADER_NAME)!.text);
+        const appended = files.filter((file) => V2_RECORD_PATTERN.test(file.name))
+          .slice(stored.v2Records.length);
         for (const file of appended) await writeFaulted(file.name, file.text);
         return { recordCount: parsed.records.length, appendedCount: appended.length,
           headDigest: parsed.records.length ? parsed.records[parsed.records.length - 1].digest : null };
@@ -209,28 +266,46 @@ export class DecisionJournalStore {
   // hand: structure, sequence, links and every record's own digest.  `null` means
   // this case has no decisions yet, which is not the same as a broken trail.
   async load(workspaceId: string): Promise<SensitiveDecisionJournal | null> {
-    return this.store.transaction(workspaceId, async ({ caseRoot }) => {
+    try {
+      return await this.store.transaction(workspaceId, async ({ caseRoot }) => {
       const broker = new NativePathBroker();
       try {
         const parent = join(caseRoot, '04_审计与恢复');
         const parentInfo = await broker.inspect(parent);
         if (!parentInfo.directory) throw new SidecarError('INVALID_RESPONSE');
         const stored = await readTrail(broker, parent, parentInfo.identity);
-        // Records with no seal are **damaged**, not "no trail".  The seal is what
-        // binds the records to a salt, to a resolution version and to each other's
-        // reading; a directory that holds records without it cannot be read as an
-        // empty history - and reading it as one would make the next arrival refuse
-        // on a *digest* comparison, which is the wrong reason for the right
-        // outcome.  Its own test is `case-review-writes.test.mjs`.
-        if (stored.header === null && stored.records.length) throw new SidecarError('INVALID_RESPONSE');
-        if (stored.header === null) return null;
-        return parseDecisionJournal({ ...stored.header, records: stored.records });
+        if ((stored.v1Header === null && stored.v1Records.length)
+          || (stored.v2Header === null && stored.v2Records.length))
+          throw new SidecarError('INVALID_RESPONSE');
+        const witness = await readDecisionWitness(caseRoot);
+        if (witness.kind === 'damaged'
+          || (witness.kind === 'absent' && stored.v2Header !== null)
+          || (witness.kind === 'ok' && stored.v2Header === null))
+          throw new SidecarError('INVALID_RESPONSE');
+        const v1 = stored.v1Header
+          ? parseDecisionJournal({ ...stored.v1Header, records: stored.v1Records }) : null;
+        if (witness.kind === 'absent') return v1;
+        if (!same(witness.record, witnessFor(workspaceId, witness.record.saltFingerprint, stored)))
+          throw new SidecarError('INVALID_RESPONSE');
+        if (stored.v2Header!.saltFingerprint !== witness.record.saltFingerprint
+          || (v1 && (v1.saltFingerprint !== stored.v2Header!.saltFingerprint
+            || v1.resolutionVersion !== stored.v2Header!.resolutionVersion)))
+          throw new SidecarError('INVALID_RESPONSE');
+        return parseDecisionJournal({ ...stored.v2Header,
+          legacyHeaderPresent: stored.v1Header !== null,
+          legacyRecordCount: stored.v1Records.length,
+          records: [...stored.v1Records, ...stored.v2Records] });
       } catch (error) {
         if (error instanceof SensitiveDecisionError) throw new SidecarError('INVALID_RESPONSE');
         throw error;
       } finally {
         await broker.close();
       }
-    });
+      });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT')
+        throw new SidecarError('INVALID_RESPONSE');
+      throw error;
+    }
   }
 }

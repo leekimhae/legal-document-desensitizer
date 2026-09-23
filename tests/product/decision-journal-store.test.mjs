@@ -15,14 +15,17 @@
 //   * the header is written once and pins the case, so two cases cannot share a
 //     directory and a re-sealed trail is refused.
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rename, rm, rmdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { DecisionJournalStore } from '../../desktop/electron/review/decision-journal-store.ts';
+import { DECISION_WITNESS_RELATIVE } from '../../desktop/electron/review/decision-generation-witness.ts';
 import {
-  appendDecision, encodeDecisionJournal, newDecisionJournal, replayDecisions,
+  appendDecision, canonicalDecision, decisionRecordDigest, encodeDecisionJournal,
+  newDecisionJournal, replayDecisions,
 } from '../../desktop/electron/review/decision-journal.ts';
+import { SENSITIVE_DECISIONS_V1 } from '../../desktop/shared/decision-contract.ts';
 import { buildSensitiveReviewList } from '../../desktop/shared/review-contract.ts';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { decisionActor, decisionAt, decisionLater, decisionReceipt, decisionSalt } from './fixtures/decision-case.mjs';
@@ -66,16 +69,20 @@ test('a trail is one immutable file per record, plus a seal written once', async
   assert.equal(summary.headDigest, journal.records[2].digest);
   const names = await namesOf(directory);
   assert.equal(names.length, 4, `${names.length} entries: ${names.join(', ')}`);
-  assert.ok(names.includes('decision-header.json'));
+  assert.ok(names.includes('decision-v2-header.json'));
   // The name repeats the position and the record's own digest, so a file can be
   // checked against the record it holds without opening it.  (Sorted, the seal
   // comes last: it is not a record and is not counted as one.)
-  const recordNames = names.filter((name) => name !== 'decision-header.json');
+  const recordNames = names.filter((name) => name !== 'decision-v2-header.json');
   assert.deepEqual(recordNames, journal.records.map(
-    (record) => `decision-${String(record.seq).padStart(6, '0')}-${record.digest.slice(0, 16)}.json`));
-  const seal = JSON.parse(await readFile(join(directory, 'decision-header.json'), 'utf8'));
+    (record) => `decision-v2-${String(record.seq).padStart(6, '0')}-${record.digest.slice(0, 16)}.json`));
+  const seal = JSON.parse(await readFile(join(directory, 'decision-v2-header.json'), 'utf8'));
   assert.deepEqual(seal, { decisionsVersion: journal.decisionsVersion,
     resolutionVersion: journal.resolutionVersion, saltFingerprint: journal.saltFingerprint });
+  const caseRoot = join(directory, '..');
+  const witness = JSON.parse(await readFile(join(caseRoot, ...DECISION_WITNESS_RELATIVE.split('/')), 'utf8'));
+  assert.equal(witness.currentGeneration, 2);
+  assert.equal(witness.workspaceId, id);
 });
 
 test('the state after a restart is the state before it, byte for byte', async (t) => {
@@ -99,7 +106,7 @@ test('the state after a restart is the state before it, byte for byte', async (t
   assert.equal(await other.journalStore.load(other.id), null);
   const empty = newDecisionJournal(listing.resolutionVersion, decisionSalt);
   await other.journalStore.commit(other.id, empty);
-  assert.deepEqual(await namesOf(other.directory), ['decision-header.json']);
+  assert.deepEqual(await namesOf(other.directory), ['decision-v2-header.json']);
   const loadedEmpty = await other.journalStore.load(other.id);
   assert.notEqual(loadedEmpty, null);
   assert.equal(loadedEmpty.records.length, 0);
@@ -136,7 +143,7 @@ test('a rewritten, renamed or unreadable record is refused rather than skipped',
   const { journalStore, id, directory } = await workspace(t);
   const journal = threeDecisions();
   await journalStore.commit(id, journal);
-  const names = (await namesOf(directory)).filter((name) => name !== 'decision-header.json');
+  const names = (await namesOf(directory)).filter((name) => name !== 'decision-v2-header.json');
   const [second, third] = [names[1], names[2]];
 
   // Renaming a record: the contents still verify, so only the name can catch it.
@@ -175,7 +182,7 @@ test('a rewritten, renamed or unreadable record is refused rather than skipped',
     await writeFile(join(directory, third), original);
     assert.deepEqual(await journalStore.load(id), journal, `the trail came back after ${JSON.stringify(bytes)}`);
   }
-  assert.equal((await namesOf(directory)).filter((name) => name === 'decision-header.json').length, 1,
+  assert.equal((await namesOf(directory)).filter((name) => name === 'decision-v2-header.json').length, 1,
     'every refusal above left the seal exactly where it was');
 });
 
@@ -218,4 +225,67 @@ test('the seal refuses a second case, a second salt and a trail that is not an e
       JSON.stringify(notAJournal));
   // And the trail that was there is untouched by every refusal above.
   assert.deepEqual(await journalStore.load(id), mine);
+});
+
+test('an old v1 generation stays inert while a v2 write preserves its files and sequence', async (t) => {
+  const { journalStore, id, directory } = await workspace(t);
+  const first = structuredClone(threeDecisions().records[0]);
+  delete first.contextDigest;
+  first.digest = decisionRecordDigest(first, SENSITIVE_DECISIONS_V1);
+  const legacy = { decisionsVersion: SENSITIVE_DECISIONS_V1, resolutionVersion: listing.resolutionVersion,
+    saltFingerprint: newDecisionJournal(listing.resolutionVersion, decisionSalt).saltFingerprint,
+    records: [first] };
+  const v1Header = { decisionsVersion: legacy.decisionsVersion,
+    resolutionVersion: legacy.resolutionVersion, saltFingerprint: legacy.saltFingerprint };
+  const v1Name = `decision-000001-${first.digest.slice(0, 16)}.json`;
+  await writeFile(join(directory, 'decision-header.json'), `${canonicalDecision(v1Header)}\n`);
+  await writeFile(join(directory, v1Name), `${canonicalDecision(first)}\n`);
+  const before = await journalStore.load(id);
+  assert.deepEqual(before, legacy);
+  assert.equal(replayDecisions(before, listing, decisionSalt).entries
+    .find((entry) => entry.rowId === first.rowId).state, 'undecided');
+
+  const upgraded = appendDecision(before, listing, decisionSalt, {
+    rowId: first.rowId, kind: 'confirm', actor: decisionActor, at: decisionLater });
+  await journalStore.commit(id, upgraded);
+  assert.equal(upgraded.legacyRecordCount, 1);
+  assert.equal(upgraded.records[1].seq, 2);
+  assert.deepEqual(await journalStore.load(id), upgraded);
+  assert.equal(await readFile(join(directory, v1Name), 'utf8'), `${canonicalDecision(first)}\n`);
+  assert.equal(replayDecisions(upgraded, listing, decisionSalt).entries
+    .find((entry) => entry.rowId === first.rowId).state, 'confirm');
+});
+
+test('ordinary reads refuse a missing v2 generation or its independent witness', async (t) => {
+  const { journalStore, id, directory } = await workspace(t);
+  await journalStore.commit(id, threeDecisions());
+  const witnessPath = join(directory, '..', ...DECISION_WITNESS_RELATIVE.split('/'));
+  const witnessBytes = await readFile(witnessPath);
+  await rm(witnessPath);
+  assert.equal(await refused(journalStore.load(id)), 'INVALID_RESPONSE', 'v2 without witness is refused');
+  await writeFile(witnessPath, witnessBytes);
+  const v2 = (await namesOf(directory)).filter((name) => name.startsWith('decision-v2-'));
+  const saved = await Promise.all(v2.map(async (name) => [name, await readFile(join(directory, name))]));
+  for (const [name] of saved) await rm(join(directory, name));
+  assert.equal(await refused(journalStore.load(id)), 'INVALID_RESPONSE', 'witness without v2 is refused');
+  for (const [name, bytes] of saved) await writeFile(join(directory, name), bytes);
+  assert.equal((await journalStore.load(id)).records.length, 3);
+});
+
+test('deleting the whole audit directory cannot turn a witnessed v2 case into an empty one', async (t) => {
+  const { journalStore, id, directory } = await workspace(t);
+  await journalStore.commit(id, threeDecisions());
+  for (const name of await namesOf(directory)) await rm(join(directory, name));
+  await rmdir(directory);
+  assert.equal(await refused(journalStore.load(id)), 'INVALID_RESPONSE');
+});
+
+test('witness promoted before the v2 header makes an interrupted creation visible', async (t) => {
+  const { store, id, directory } = await workspace(t);
+  const stopped = new DecisionJournalStore(store, { failAfterWrites: 0 });
+  await assert.rejects(stopped.commit(id, threeDecisions()), /the write stopped after 0 file/);
+  const witnessPath = join(directory, '..', ...DECISION_WITNESS_RELATIVE.split('/'));
+  assert.equal(JSON.parse(await readFile(witnessPath, 'utf8')).currentGeneration, 2);
+  assert.deepEqual(await namesOf(directory), []);
+  assert.equal(await refused(new DecisionJournalStore(store).load(id)), 'INVALID_RESPONSE');
 });

@@ -14,17 +14,18 @@ import { canonicalDecision, appendDecision, newDecisionJournal, replayDecisions 
 import { BATCH_TRAIL, BatchJournalStore, batchTrailFiles } from '../review/batch-journal-store.ts';
 import { DECISION_TRAIL, DecisionJournalStore, decisionTrailFiles } from '../review/decision-journal-store.ts';
 import { confirmBatch, newBatchJournal, planBatch } from '../review/batch-journal.ts';
-import { commitAppendFiles } from './append-store.ts';
+import { commitAppendFiles, readTree } from './append-store.ts';
 import { SensitiveBatchError, sensitiveBatchPlanSchema } from '../../shared/batch-contract.ts';
 import { SensitiveDecisionError, decisionTrailDigest, sensitiveDecisionViewSchema } from '../../shared/decision-contract.ts';
 import { SensitiveReviewError, applySensitiveReviewFilter, buildSensitiveReviewList } from '../../shared/review-contract.ts';
+import { reviewContextDigest } from '../../shared/review-context.ts';
 import { SensitivePreviewError, buildSensitivePreview } from '../../shared/preview-contract.ts';
 import { ensureReviewSalt, readReviewSalt, reviewSaltValue } from './review-salt.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
-import { commitReplace, readCommitted, withCaseLock } from './commit-store.ts';
+import { commitReplace, readCommitted, readLedger, withCaseLock } from './commit-store.ts';
 import { caseDocuments, EngineRefusal, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
 import { ensureSaltRecord } from './passphrase-record.ts';
 import type { CaseSessionRegistry } from './session-registry.ts';
@@ -575,10 +576,26 @@ export function createCaseController(deps: CaseControllerDeps) {
     }
   }
 
+  /** The latest committed append-files line is an independent reading of the
+   * audit tree. A hash chain alone cannot notice deletion of its final record. */
+  async function verifyReviewAuditInLock(broker: NativePathBroker, caseRoot: string): Promise<void> {
+    const ledger = await readLedger(broker, caseRoot);
+    if (!ledger.ok) throw new CaseRefusal(ledger.code);
+    const latest = [...ledger.rows].reverse().find((row) => row.state === 'committed'
+      && (row.action === 'review.decide' || row.action === 'batch.apply'));
+    if (!latest) return;
+    const observed = await readTree(broker, caseRoot,
+      latest.action === 'batch.apply' ? BATCH_TRAIL : DECISION_TRAIL);
+    if (observed.kind !== 'tree' || observed.digest !== latest.artifactDigest)
+      throw new CaseRefusal('SENSITIVE_DECISION_JOURNAL_TAMPERED');
+  }
+
   async function handleReviewList(input: Extract<CaseRequest, { action: 'review.list' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
     return await withCaseLock(caseRoot, async (broker) => {
       const list = await reviewListInLock(broker, caseRoot);
+      await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+      await verifyReviewAuditInLock(broker, caseRoot);
       try {
         // The selector travels as it arrived; `applySensitiveReviewFilter`
         // validates it and refuses a filter that would hide a pending item - the
@@ -650,6 +667,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     const listingView = applySensitiveReviewFilter(listing, undefined);
     const saltRead = await readReviewSalt(caseRoot);
     const trail = await loadTrail(workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    await verifyReviewAuditInLock(broker, caseRoot);
     let salt: string;
     let journal: unknown;
     // The order of these four branches is the rule, not an implementation detail.
@@ -744,7 +762,8 @@ export function createCaseController(deps: CaseControllerDeps) {
       token: input.clientToken, requestId: input.requestId,
       requestDigest: requestDigest('review.decide', { kind: input.kind, rowId: input.rowId,
         token: input.token ?? null, revokes: input.revokes ?? null,
-        expectedDecisionDigest: input.expectedDecisionDigest, actor: input.actor },
+        expectedDecisionDigest: input.expectedDecisionDigest,
+        reviewContextDigest: input.reviewContextDigest, actor: input.actor },
         { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
       trailProblemCode: 'SENSITIVE_DECISION_JOURNAL_TAMPERED',
       writeTrail: async () => {
@@ -752,6 +771,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         await journals.commit(input.workspaceId, journal);
       },
       body: async (broker, act) => {
+        await verifyReviewAuditInLock(broker, caseRoot);
         const listing = await reviewListInLock(broker, caseRoot);
         const base = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
         try {
@@ -760,6 +780,8 @@ export function createCaseController(deps: CaseControllerDeps) {
           // then the act is appended.  A mismatch is a stale click, not a conflict
           // to reconcile.
           const current = replayDecisions(base, listing, salt);
+          if (await reviewContextDigest(listing) !== input.reviewContextDigest)
+            throw new CaseRefusal('SENSITIVE_REVIEW_CONTEXT_STALE');
           if (decisionTrailDigest(current) !== input.expectedDecisionDigest)
             throw new CaseRefusal('SENSITIVE_DECISION_STALE');
           // The record's time is the **act's** time, taken from the ledger, not the
@@ -778,6 +800,7 @@ export function createCaseController(deps: CaseControllerDeps) {
             inputDigest: intentDigest('review.decide', { rowId: input.rowId, kind: input.kind,
               token: input.token ?? null, revokes: input.revokes ?? null,
               expectedDecisionDigest: input.expectedDecisionDigest,
+              reviewContextDigest: input.reviewContextDigest,
               listing: sha256(canonical(listing.documents)) }),
             stableDigest: sha256(canonical(view)), resultPayload: view as unknown as Record<string, unknown>,
             files: decisionTrailFiles(journal),
@@ -829,7 +852,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       requestDigest: requestDigest('batch.apply', { kind: input.kind, method: input.method,
         axis: input.axis, values: input.values, token: input.token ?? null,
         scopeDigest: input.scopeDigest, expectedDecisionDigest: input.expectedDecisionDigest,
-        actor: input.actor },
+        reviewContextDigest: input.reviewContextDigest, actor: input.actor },
         { policyVersion: catalogue.policyVersion, ruleSetVersion: catalogue.ruleSetVersion }),
       trailProblemCode: 'SENSITIVE_BATCH_JOURNAL_TAMPERED',
       writeTrail: async () => {
@@ -842,11 +865,14 @@ export function createCaseController(deps: CaseControllerDeps) {
         await batchJournals.commit(input.workspaceId, nextBatches);
       },
       body: async (broker, act) => {
+        await verifyReviewAuditInLock(broker, caseRoot);
         const listing = await reviewListInLock(broker, caseRoot);
         const decisions = trail ?? newDecisionJournal(listing.resolutionVersion, salt);
         const ledger = batches ?? newBatchJournal(listing.resolutionVersion, salt);
         try {
           const current = replayDecisions(decisions, listing, salt);
+          if (await reviewContextDigest(listing) !== input.reviewContextDigest)
+            throw new CaseRefusal('SENSITIVE_REVIEW_CONTEXT_STALE');
           if (decisionTrailDigest(current) !== input.expectedDecisionDigest)
             throw new CaseRefusal('SENSITIVE_DECISION_STALE');
           // Same reason as `review.decide`: the records this act writes carry the
@@ -862,7 +888,8 @@ export function createCaseController(deps: CaseControllerDeps) {
           return {
             inputDigest: intentDigest('batch.apply', { kind: input.kind, method: input.method,
               axis: input.axis, values: input.values, token: input.token ?? null,
-              scopeDigest: input.scopeDigest, listing: sha256(canonical(listing.documents)) }),
+              scopeDigest: input.scopeDigest, reviewContextDigest: input.reviewContextDigest,
+              listing: sha256(canonical(listing.documents)) }),
             stableDigest: sha256(canonical(view)), resultPayload: view as unknown as Record<string, unknown>,
             files: [...decisionTrailFiles(applied.decisions), ...batchTrailFiles(applied.batches)],
           };

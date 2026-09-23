@@ -28,7 +28,7 @@ import {
 import { SENSITIVE_DECISIONS_VERSION, SENSITIVE_DECISION_UNDECIDED } from '../../shared/decision-contract.ts';
 import { SENSITIVE_REVIEW_RISKS } from '../../shared/review-contract.ts';
 import {
-  appendDecision, canonicalDecision, decisionRows, decisionSaltFingerprint, decisionValueDigest,
+  appendDecision, canonicalDecision, decisionContextDigest, decisionRows, decisionSaltFingerprint, decisionValueDigest,
   parseDecisionJournal, replayDecisions, type DecisionRow,
 } from './decision-journal.ts';
 
@@ -208,7 +208,8 @@ export function replayBatches(batchJournal: unknown, decisionJournal: unknown): 
 // apply a shorter act than the one that was read.
 function scopeDigestOf(items: readonly Record<string, unknown>[]): string {
   return sha256Hex(Buffer.from(canonicalBatch(items.map((item) => ({
-    rowId: item.rowId, valueDigest: item.valueDigest, nextKind: item.nextKind, nextToken: item.nextToken,
+    rowId: item.rowId, valueDigest: item.valueDigest, contextDigest: item.contextDigest,
+    nextKind: item.nextKind, nextToken: item.nextToken,
   }))), 'utf8'));
 }
 
@@ -256,6 +257,8 @@ export function planBatch(listing: unknown, decisionJournal: unknown, batchJourn
       rowId: row.rowId, documentId: row.documentId, categoryId: row.categoryId, entityId: row.entityId,
       risk: row.risk, start: row.start, end: row.end, stateBefore: entry.state, tokenBefore: entry.token,
       nextKind, nextToken, valueDigest: decisionValueDigest(salt, row.categoryId, row.text),
+      contextDigest: decisionContextDigest(row, listing, nextKind,
+        nextKind === 'edit' ? nextToken : null),
     };
     // A row already carrying the token that is about to be applied is selected
     // but not changed, and the two are counted apart: "twenty matched, nineteen

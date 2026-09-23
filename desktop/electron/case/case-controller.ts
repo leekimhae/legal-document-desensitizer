@@ -101,7 +101,7 @@ export interface CaseChannelOptions {
      *  can order events against a read that really is holding the lock.  It controls *when*,
      *  never *what*: the read below it, the lock above it and every decision they make stay the
      *  production ones, and production wiring does not set this. */
-    holdSnapshotInLock?: () => Promise<void>;
+    holdSnapshotInLock?: (request: { requestId: string; workspaceId: string }) => Promise<void>;
   };
 }
 
@@ -734,7 +734,8 @@ export function createCaseController(deps: CaseControllerDeps) {
     return await withCaseLock(caseRoot, async (broker) => {
       // A test seam for ordering, not for behaviour: it runs with the lock already held, and the
       // read that follows is the real one.
-      await deps.faultInjection?.holdSnapshotInLock?.();
+      await deps.faultInjection?.holdSnapshotInLock?.({ requestId: input.requestId,
+        workspaceId: input.workspaceId });
       return await reviewStateInLock(broker, caseRoot, input.workspaceId);
     });
   }
@@ -1172,6 +1173,14 @@ export function createCaseController(deps: CaseControllerDeps) {
         else try { failureRecorder(input.action, null, input.requestId, 'answered', envelopeWorkspace ?? null); } catch { /* observe only */ }
         return response.success ? response.data : caseFailure(input.requestId, 'INVALID_RESPONSE');
       } catch (error) {
+        // The success path checks the epoch before answering. A read can also fail
+        // after the switch (for example, an inner broker returns BUSY); that late
+        // failure must not be reported as though it still belonged to the old
+        // on-screen case. Keep the same final identity rule on both paths.
+        if (!alive() || !deps.session.sameEpoch(start)) {
+          if (task) { finishTask(task, 'cancelled', 'CANCELLED'); cancelledByNavigation = true; }
+          error = new CaseRefusal('FORBIDDEN');
+        }
         // Before any translation: the name, the original code and the call site are what
         // tells one `INVALID_RESPONSE` from another, and the mapping below is exactly where
         // that distinction is lost.  See `recordFailure`.

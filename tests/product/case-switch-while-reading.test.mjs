@@ -23,6 +23,7 @@ import { join } from 'node:path';
 import { createCaseController, readCaseFailureDiagnostics } from '../../desktop/electron/case/case-controller.ts';
 import { CaseSessionRegistry } from '../../desktop/electron/case/session-registry.ts';
 import { createWorkspaceController } from '../../desktop/electron/workspace/workspace-controller.ts';
+import { WorkspaceError } from '../../desktop/electron/workspace/layout.ts';
 import { makeReviewCase, repoRoot } from './fixtures/review-channel-case.mjs';
 
 /** Every wait has a bound; a step that never answers becomes a failure that names it. */
@@ -67,7 +68,11 @@ test('opening another case completes while a read of the first holds its lock', 
   let held = 0;
   const cases = createCaseController({ store: jia.store, session, installRoot: repoRoot,
     recoveryRoot: join(jia.base, 'recovery'), scanTimeoutMs: 180_000,
-    faultInjection: { holdSnapshotInLock: async () => { held += 1; await gate; } } });
+    faultInjection: { holdSnapshotInLock: async (inLock) => {
+      assert.equal(inLock.requestId, snapshot.requestId);
+      assert.equal(inLock.workspaceId, jia.workspaceId);
+      held += 1; await gate;
+    } } });
   const workspaces = createWorkspaceController(jia.store,
     async (kind) => (kind === 'open' ? yiCaseRoot : undefined));
 
@@ -150,4 +155,32 @@ test('a read paused in the lock answers only after the release', async () => {
   const ordinary = await cases.handle({ protocolVersion: 1, requestId: randomUUID(),
     workspaceId: jia.workspaceId, action: 'review.snapshot' }, () => true);
   assert.deepEqual(answered.result, ordinary.result, 'the paused read answered with a different value');
+});
+
+test('a late BUSY failure after case switch is reported as FORBIDDEN', async () => {
+  const { jia, yi } = await twoCasesOnOneStore();
+  const session = new CaseSessionRegistry();
+  await session.switchTo(jia.workspaceId, { prepare: async (next) => { await jia.store.importContext(next); } });
+  let release = () => undefined;
+  const gate = new Promise((done) => { release = done; });
+  let held = false;
+  const cases = createCaseController({ store: jia.store, session, installRoot: repoRoot,
+    recoveryRoot: join(jia.base, 'recovery'), scanTimeoutMs: 180_000,
+    faultInjection: { holdSnapshotInLock: async () => {
+      held = true; await gate; throw new WorkspaceError('BUSY');
+    } } });
+  const requestId = randomUUID();
+  const pending = cases.handle({ protocolVersion: 1, requestId,
+    workspaceId: jia.workspaceId, action: 'review.snapshot' }, () => true);
+  try {
+    await waitUntil(() => held, 20_000, 'the read never reached the lock');
+    const switched = await session.switchTo(yi.workspaceId,
+      { prepare: async (next) => { await jia.store.importContext(next); } });
+    assert.equal(switched.ok, true);
+  } finally { release(); }
+  const answered = await pending;
+  assert.equal(answered.ok, false);
+  assert.equal(answered.error?.code, 'FORBIDDEN');
+  const terminal = readCaseFailureDiagnostics().find((row) => row.requestId === requestId && row.kind === 'thrown');
+  assert.equal(terminal?.code, 'FORBIDDEN');
 });

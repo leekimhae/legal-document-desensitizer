@@ -1,0 +1,247 @@
+{
+  "task": "WB-03",
+  "phase": "restart",
+  "runId": "174ef513-40f5-45c1-b33c-e07fbbe2505e",
+  "status": "passed",
+  "checks": {
+    "openedAfterProcessRestart": true,
+    "manualStateRestored": true,
+    "manualRevokedThroughRenderer": true
+  },
+  "capturedAt": "2026-09-23T16:34:49.967Z",
+  "readings": {
+    "runId": "174ef513-40f5-45c1-b33c-e07fbbe2505e",
+    "phase": "restart",
+    "pid": 14020,
+    "restartLoadAttempts": 1,
+    "restored": {
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "ruleId": "rule-000001",
+      "screenshot": {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-restored-174ef513.png",
+        "state": {
+          "hash": "#review",
+          "workspace": "工作区编号：07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+          "manual": "draft",
+          "region": true
+        },
+        "viewport": {
+          "top": 300.84375,
+          "bottom": 420.09375,
+          "height": 720
+        },
+        "sha256": "85ab5bf6af4254cd508c013f969b1fa6c3b5e702dab205d5bfb4e79c787e8b79",
+        "windowId": 1,
+        "webContentsId": 1
+      }
+    },
+    "revokeAttempts": 1,
+    "revokedInSecondProcess": {
+      "ruleId": "rule-000001",
+      "screenshot": {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-revoked-174ef513.png",
+        "state": {
+          "hash": "#review",
+          "workspace": "工作区编号：07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+          "manual": "draft",
+          "region": true
+        },
+        "viewport": {
+          "top": 304.84375,
+          "bottom": 416.09375,
+          "height": 720
+        },
+        "sha256": "534aa4e07c59871840e40d28ac8e694833af1b10fb23b29d47824dc45dff8921",
+        "windowId": 1,
+        "webContentsId": 1
+      }
+    }
+  },
+  "caseDiagnostics": [
+    {
+      "seq": 1,
+      "requestId": "ddb755d4-0658-47ad-87a6-d1793b68d038",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 2,
+      "requestId": "ddb755d4-0658-47ad-87a6-d1793b68d038",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 3,
+      "requestId": "9ffdf0d6-8af4-4d57-a0d2-b56457b799a2",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "manual.state",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 4,
+      "requestId": "9ffdf0d6-8af4-4d57-a0d2-b56457b799a2",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "manual.state",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 5,
+      "requestId": "89ea618d-7283-45b6-9fbe-7e0767561be6",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "review.preview",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 6,
+      "requestId": "89ea618d-7283-45b6-9fbe-7e0767561be6",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "review.preview",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 7,
+      "requestId": "15005f39-a16b-43be-9e97-d26db653d908",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 8,
+      "requestId": "15005f39-a16b-43be-9e97-d26db653d908",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 9,
+      "requestId": "8481b32c-d318-42c3-83dd-259ce97bbbce",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "manual.revoke",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 10,
+      "requestId": "8481b32c-d318-42c3-83dd-259ce97bbbce",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "manual.revoke",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 11,
+      "requestId": "483336e2-b67a-47a6-abad-9a35c14162b8",
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    }
+  ],
+  "workspaceSteps": [
+    {
+      "requestId": "61b363c4-d751-4a42-9c3b-04cc90b5c168",
+      "action": "open",
+      "step": "received",
+      "outcome": "started",
+      "code": null,
+      "workspaceId": null,
+      "seq": 1,
+      "at": 1790181173328
+    },
+    {
+      "requestId": "61b363c4-d751-4a42-9c3b-04cc90b5c168",
+      "action": "open",
+      "step": "beginDraining",
+      "outcome": "ok",
+      "code": null,
+      "workspaceId": null,
+      "seq": 2,
+      "at": 1790181173328
+    },
+    {
+      "requestId": "61b363c4-d751-4a42-9c3b-04cc90b5c168",
+      "action": "open",
+      "step": "reclaimAll",
+      "outcome": "ok",
+      "code": null,
+      "workspaceId": null,
+      "seq": 3,
+      "at": 1790181173329
+    },
+    {
+      "requestId": "61b363c4-d751-4a42-9c3b-04cc90b5c168",
+      "action": "open",
+      "step": "open",
+      "outcome": "ok",
+      "code": null,
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "seq": 4,
+      "at": 1790181173549
+    },
+    {
+      "requestId": "61b363c4-d751-4a42-9c3b-04cc90b5c168",
+      "action": "open",
+      "step": "settle",
+      "outcome": "ok",
+      "code": null,
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "seq": 5,
+      "at": 1790181173549
+    },
+    {
+      "requestId": "61b363c4-d751-4a42-9c3b-04cc90b5c168",
+      "action": "open",
+      "step": "answered",
+      "outcome": "ok",
+      "code": null,
+      "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+      "seq": 6,
+      "at": 1790181173549
+    }
+  ],
+  "gateTrace": [],
+  "boundary": "real Electron Renderer -> preload -> IPC -> Main -> SidecarHost -> Python; native folder picker is the sole substituted input"
+}

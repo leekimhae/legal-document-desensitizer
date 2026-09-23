@@ -1,0 +1,472 @@
+{
+  "task": "WB-03",
+  "scope": "dedicated real Electron window acceptance",
+  "runId": "174ef513-40f5-45c1-b33c-e07fbbe2505e",
+  "startedAt": "2026-09-23T16:25:03.197Z",
+  "completedAt": "2026-09-23T16:35:50.471Z",
+  "status": "passed",
+  "boundary": "Renderer -> preload -> IPC -> Main -> SidecarHost -> Python; folder picker substituted",
+  "phases": [
+    {
+      "phase": "write",
+      "pid": 35160,
+      "startedAt": "2026-09-23T16:25:03.200Z",
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\case-ipc-write-174ef513-40f5-45c1-b33c-e07fbbe2505e.json",
+      "artifactSha256": "e18db24ae19835b890aa1732c2967847bcfa895cf999b10c7d797d207f78452e",
+      "screenshots": [
+        {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-plan-174ef513.png",
+          "sha256": "232290b7f07b5b9323d60ee9e15317d466902464698c48a7b817c16e36965c5a",
+          "windowId": 1,
+          "webContentsId": 1
+        },
+        {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-applied-174ef513.png",
+          "sha256": "85ab5bf6af4254cd508c013f969b1fa6c3b5e702dab205d5bfb4e79c787e8b79",
+          "windowId": 1,
+          "webContentsId": 1
+        },
+        {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\region-plan-174ef513.png",
+          "sha256": "e69262b1c6333f3cd63f19ea7b85d23d742ab98f39a07c71900eeff1cddd1d7c",
+          "windowId": 1,
+          "webContentsId": 1
+        }
+      ],
+      "checks": {
+        "workspaceCreatedThroughRenderer": true,
+        "manualLoadedThroughRenderer": true,
+        "manualPlanShown": true,
+        "manualApplied": true,
+        "busyRefusal": true,
+        "switchCancelsInFlight": true,
+        "regionPlanShown": true,
+        "regionRenderBlocked": true
+      },
+      "readings": {
+        "runId": "174ef513-40f5-45c1-b33c-e07fbbe2505e",
+        "phase": "write",
+        "pid": 35160,
+        "caseA": {
+          "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+          "materialId": "3ebc5e54-b8dd-4e59-9345-2fc19446588d"
+        },
+        "manualLoadAttempts": 1,
+        "selectionUi": {
+          "status": "已选 2–6",
+          "buttons": [
+            {
+              "text": "查看影响范围",
+              "disabled": false
+            },
+            {
+              "text": "确认并写入规则",
+              "disabled": true
+            }
+          ],
+          "offsets": [
+            2,
+            6,
+            true,
+            false
+          ]
+        },
+        "manualPlan": {
+          "planDigest": "6e420ebc68e97b6d2709596d028705e84cc18412ab40cbf5f245bc741cc14662",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-plan-174ef513.png",
+            "state": {
+              "hash": "#review",
+              "workspace": "工作区编号：07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "manual": "draft",
+              "region": true
+            },
+            "viewport": {
+              "top": 134.25,
+              "bottom": 585.6875,
+              "height": 720
+            },
+            "sha256": "232290b7f07b5b9323d60ee9e15317d466902464698c48a7b817c16e36965c5a",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        },
+        "manual": {
+          "ruleId": "rule-000001",
+          "planDigest": "6e420ebc68e97b6d2709596d028705e84cc18412ab40cbf5f245bc741cc14662",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-applied-174ef513.png",
+            "state": {
+              "hash": "#review",
+              "workspace": "工作区编号：07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "manual": "draft",
+              "region": true
+            },
+            "viewport": {
+              "top": 300.84375,
+              "bottom": 420.09375,
+              "height": 720
+            },
+            "sha256": "85ab5bf6af4254cd508c013f969b1fa6c3b5e702dab205d5bfb4e79c787e8b79",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        },
+        "heldSession": {
+          "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+          "epoch": 1,
+          "bootId": "c8dcbd9b-4c4c-4426-bc6c-dd575dc27cdc",
+          "state": "open"
+        },
+        "beforeRelease": {
+          "session": {
+            "workspaceId": "d3ba9d3f-c492-48a7-aff7-98158b12115f",
+            "epoch": 2,
+            "bootId": "c8dcbd9b-4c4c-4426-bc6c-dd575dc27cdc",
+            "state": "open"
+          },
+          "steps": [
+            {
+              "requestId": "f2b50833-d457-49ce-b258-4099bed65c56",
+              "action": "create",
+              "step": "received",
+              "outcome": "started",
+              "code": null,
+              "workspaceId": null,
+              "seq": 1,
+              "at": 1790180703636
+            },
+            {
+              "requestId": "f2b50833-d457-49ce-b258-4099bed65c56",
+              "action": "create",
+              "step": "beginDraining",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": null,
+              "seq": 2,
+              "at": 1790180703636
+            },
+            {
+              "requestId": "f2b50833-d457-49ce-b258-4099bed65c56",
+              "action": "create",
+              "step": "reclaimAll",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": null,
+              "seq": 3,
+              "at": 1790180703636
+            },
+            {
+              "requestId": "f2b50833-d457-49ce-b258-4099bed65c56",
+              "action": "create",
+              "step": "open",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "seq": 4,
+              "at": 1790180703920
+            },
+            {
+              "requestId": "f2b50833-d457-49ce-b258-4099bed65c56",
+              "action": "create",
+              "step": "settle",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "seq": 5,
+              "at": 1790180703920
+            },
+            {
+              "requestId": "f2b50833-d457-49ce-b258-4099bed65c56",
+              "action": "create",
+              "step": "answered",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "seq": 6,
+              "at": 1790180703920
+            },
+            {
+              "requestId": "b1673b71-cb5d-4033-9d01-b1df0b3b8312",
+              "action": "create",
+              "step": "received",
+              "outcome": "started",
+              "code": null,
+              "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "seq": 7,
+              "at": 1790180996414
+            },
+            {
+              "requestId": "b1673b71-cb5d-4033-9d01-b1df0b3b8312",
+              "action": "create",
+              "step": "beginDraining",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "seq": 8,
+              "at": 1790180996414
+            },
+            {
+              "requestId": "b1673b71-cb5d-4033-9d01-b1df0b3b8312",
+              "action": "create",
+              "step": "reclaimAll",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "seq": 9,
+              "at": 1790180996414
+            },
+            {
+              "requestId": "b1673b71-cb5d-4033-9d01-b1df0b3b8312",
+              "action": "create",
+              "step": "open",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": "d3ba9d3f-c492-48a7-aff7-98158b12115f",
+              "seq": 10,
+              "at": 1790180996657
+            },
+            {
+              "requestId": "b1673b71-cb5d-4033-9d01-b1df0b3b8312",
+              "action": "create",
+              "step": "settle",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": "d3ba9d3f-c492-48a7-aff7-98158b12115f",
+              "seq": 11,
+              "at": 1790180996657
+            },
+            {
+              "requestId": "b1673b71-cb5d-4033-9d01-b1df0b3b8312",
+              "action": "create",
+              "step": "answered",
+              "outcome": "ok",
+              "code": null,
+              "workspaceId": "d3ba9d3f-c492-48a7-aff7-98158b12115f",
+              "seq": 12,
+              "at": 1790180996657
+            }
+          ]
+        },
+        "switch": {
+          "from": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+          "to": "d3ba9d3f-c492-48a7-aff7-98158b12115f",
+          "heldRequestId": "b0ec26c0-10dc-41fd-8ab6-1d4c6b821a76",
+          "terminal": {
+            "seq": 30,
+            "requestId": "b0ec26c0-10dc-41fd-8ab6-1d4c6b821a76",
+            "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+            "action": "review.snapshot",
+            "kind": "thrown",
+            "name": "Error",
+            "code": "FORBIDDEN",
+            "path": null,
+            "at": "window-BVwA7bIA.js:12080:19"
+          },
+          "afterReleaseSession": {
+            "workspaceId": "d3ba9d3f-c492-48a7-aff7-98158b12115f",
+            "epoch": 2,
+            "bootId": "c8dcbd9b-4c4c-4426-bc6c-dd575dc27cdc",
+            "state": "open"
+          }
+        },
+        "region": {
+          "source": {
+            "text": "原告李四，\n身份证号 110101198503050039，\n到庭。",
+            "pages": [
+              {
+                "imageSha256": "9c9c14f0b7fcdd4ead8ba887141af18b9c2b9d8d3a7e7de1ee41d538b21bd6b3",
+                "boxes": [
+                  {
+                    "blockId": "p0001-b0001",
+                    "bbox": [
+                      8,
+                      8,
+                      60,
+                      18
+                    ]
+                  },
+                  {
+                    "blockId": "p0001-b0002",
+                    "bbox": [
+                      8,
+                      24,
+                      88,
+                      34
+                    ]
+                  },
+                  {
+                    "blockId": "p0001-b0003",
+                    "bbox": [
+                      8,
+                      40,
+                      48,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "boxes": 2,
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\region-plan-174ef513.png",
+            "state": {
+              "hash": "#review",
+              "workspace": "工作区编号：d3ba9d3f-c492-48a7-aff7-98158b12115f",
+              "manual": null,
+              "region": true
+            },
+            "viewport": {
+              "top": 380.140625,
+              "bottom": 444.140625,
+              "height": 720
+            },
+            "sha256": "e69262b1c6333f3cd63f19ea7b85d23d742ab98f39a07c71900eeff1cddd1d7c",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        },
+        "regionRender": {
+          "code": "SENSITIVE_REGION_EXPORT_UNAVAILABLE",
+          "temporaryPngCount": 0
+        }
+      }
+    },
+    {
+      "phase": "restart",
+      "pid": 14020,
+      "startedAt": "2026-09-23T16:32:52.858Z",
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\case-ipc-restart-174ef513-40f5-45c1-b33c-e07fbbe2505e.json",
+      "artifactSha256": "2d5096b548dd189cfaa825f4ed3db046160cc6dcf56c4b39cc3fb32ae02fb603",
+      "screenshots": [
+        {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-restored-174ef513.png",
+          "sha256": "85ab5bf6af4254cd508c013f969b1fa6c3b5e702dab205d5bfb4e79c787e8b79",
+          "windowId": 1,
+          "webContentsId": 1
+        },
+        {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-revoked-174ef513.png",
+          "sha256": "534aa4e07c59871840e40d28ac8e694833af1b10fb23b29d47824dc45dff8921",
+          "windowId": 1,
+          "webContentsId": 1
+        }
+      ],
+      "checks": {
+        "openedAfterProcessRestart": true,
+        "manualStateRestored": true,
+        "manualRevokedThroughRenderer": true
+      },
+      "readings": {
+        "runId": "174ef513-40f5-45c1-b33c-e07fbbe2505e",
+        "phase": "restart",
+        "pid": 14020,
+        "restartLoadAttempts": 1,
+        "restored": {
+          "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+          "ruleId": "rule-000001",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-restored-174ef513.png",
+            "state": {
+              "hash": "#review",
+              "workspace": "工作区编号：07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "manual": "draft",
+              "region": true
+            },
+            "viewport": {
+              "top": 300.84375,
+              "bottom": 420.09375,
+              "height": 720
+            },
+            "sha256": "85ab5bf6af4254cd508c013f969b1fa6c3b5e702dab205d5bfb4e79c787e8b79",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        },
+        "revokeAttempts": 1,
+        "revokedInSecondProcess": {
+          "ruleId": "rule-000001",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-revoked-174ef513.png",
+            "state": {
+              "hash": "#review",
+              "workspace": "工作区编号：07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "manual": "draft",
+              "region": true
+            },
+            "viewport": {
+              "top": 304.84375,
+              "bottom": 416.09375,
+              "height": 720
+            },
+            "sha256": "534aa4e07c59871840e40d28ac8e694833af1b10fb23b29d47824dc45dff8921",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        }
+      }
+    },
+    {
+      "phase": "verify-revoked",
+      "pid": 26160,
+      "startedAt": "2026-09-23T16:34:50.028Z",
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\case-ipc-verify-revoked-174ef513-40f5-45c1-b33c-e07fbbe2505e.json",
+      "artifactSha256": "f471be6e63f871d8a2b6519d63a1613040880a98c78f293a1c93bdb44b4301a0",
+      "screenshots": [
+        {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-revoked-restarted-174ef513.png",
+          "sha256": "534aa4e07c59871840e40d28ac8e694833af1b10fb23b29d47824dc45dff8921",
+          "windowId": 1,
+          "webContentsId": 1
+        }
+      ],
+      "checks": {
+        "openedAfterSecondRestart": true,
+        "revokePersisted": true
+      },
+      "readings": {
+        "runId": "174ef513-40f5-45c1-b33c-e07fbbe2505e",
+        "phase": "verify-revoked",
+        "pid": 26160,
+        "verifyLoadAttempts": 1,
+        "revoked": {
+          "workspaceId": "07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+          "ruleId": "rule-000001",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\manual-revoked-restarted-174ef513.png",
+            "state": {
+              "hash": "#review",
+              "workspace": "工作区编号：07a8338d-4a4a-4d52-a33f-ee25e7a52141",
+              "manual": "draft",
+              "region": true
+            },
+            "viewport": {
+              "top": 304.84375,
+              "bottom": 416.09375,
+              "height": 720
+            },
+            "sha256": "534aa4e07c59871840e40d28ac8e694833af1b10fb23b29d47824dc45dff8921",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        }
+      }
+    }
+  ],
+  "sourceHashes": {
+    "desktop/electron/case-ipc-acceptance.ts": "02ff5ae255444a86f44061a5c74f526e601533263ed7cccdb707ef8cc7a3c259",
+    "desktop/electron/case/acceptance-ocr.ts": "a2b7b9c0c9b5ac066eb16791b98845f6c22cade7d10a0c4b941c771e54278d94",
+    "desktop/renderer/src/ManualWorkbenchPanel.tsx": "94eb6af21cdd5fbbacf7020f771aa29e6265749c6ee1e6f631f3d30dac340dec",
+    "desktop/renderer/src/RegionPlanPanel.tsx": "b133bddd374a84b3ad5b667437f6445cebf9e4a4249032f071eedcd8c25f02fd",
+    "desktop/electron/case/case-controller.ts": "5e47fbfbc2df870b254b287cf585c7d7ae02a19723a6b94123c909bab2bfda9d",
+    "out/main/case-ipc-acceptance.js": "4afb303a30c66873981b795e07932404867fccd5cb51c2a684780c151cfb2721",
+    "out/preload/index.js": "cdebfd522efe6b93d3912934ba3202beb2b5e017b898274f132d26e28f17ee73",
+    "out/renderer/index.html": "c279e1df56f6be7dbacaa6260f5076e1d5e515f52b075c4a19d1b1db253c3fac"
+  },
+  "cleanup": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb03-case-ipc-l9cSf8",
+    "absent": true
+  },
+  "failure": null
+}

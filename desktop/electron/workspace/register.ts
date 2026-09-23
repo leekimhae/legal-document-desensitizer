@@ -8,6 +8,7 @@ import { createWorkspaceController, withStartupRecovery, type WorkspaceControlle
 import { DocumentRoutingService } from '../sidecar/document-routing-service.ts';
 import { bindSidecarLifetime } from '../sidecar/lifetime.ts';
 import type { CaseSessionRegistry } from '../case/session-registry.ts';
+import { noteWorkspaceStep as noteStep } from './switch-steps.ts';
 
 export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?: WorkspaceStore): WorkspaceController {
   const local = process.env.LOCALAPPDATA;
@@ -63,11 +64,39 @@ export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, s
     // A second switch that arrives while this one is in flight is refused with the
     // workspace channel's own `BUSY`: `WORKSPACE_DRAINING` belongs to the case
     // channel, which is the channel whose writes are being refused.
-    if (!session.beginDraining()) return workspaceFailure(correlationId(raw), 'BUSY');
-    if (!(await session.reclaimAll())) return workspaceFailure(correlationId(raw), 'ISOLATION_REQUIRED');
+    //
+    // WB-03.  Below, each step states its start and its result on a record keyed by the request's
+    // own id, and the record is written *before* the branch that acts on the verdict - so a step
+    // that is about to refuse is visible as a refusal rather than as a request that stopped.
+    const requestId = correlationId(raw);
+    const shape = { requestId, action: String(action) };
+    noteStep({ ...shape, step: 'received', outcome: 'started', code: null,
+      workspaceId: session.snapshot().workspaceId });
+    if (!session.beginDraining()) {
+      noteStep({ ...shape, step: 'beginDraining', outcome: 'refused', code: 'BUSY',
+        workspaceId: session.snapshot().workspaceId });
+      return workspaceFailure(requestId, 'BUSY');
+    }
+    noteStep({ ...shape, step: 'beginDraining', outcome: 'ok', code: null,
+      workspaceId: session.snapshot().workspaceId });
+    const reclaimed = await session.reclaimAll();
+    // The session's own verdict is the reading, not `reclaimed === false` alone: a `false` leaves
+    // the session `blocked`, which is a different state from "the switch did not happen".
+    noteStep({ ...shape, step: 'reclaimAll', outcome: reclaimed ? 'ok' : 'refused',
+      code: reclaimed ? null : 'ISOLATION_REQUIRED', workspaceId: session.snapshot().workspaceId });
+    if (!reclaimed) return workspaceFailure(requestId, 'ISOLATION_REQUIRED');
     const response = await controller.handle(raw, alive);
+    // Written whether or not the action succeeded, and with the response's own id: the step that
+    // decides "did the open itself complete" is this one, and a refusal names its code.
+    noteStep({ ...shape, step: 'open', outcome: response.ok ? 'ok' : 'refused',
+      code: response.ok ? null : response.error.code,
+      workspaceId: response.ok ? (response.workspace?.workspaceId ?? null) : session.snapshot().workspaceId });
     if (!response.ok || !response.workspace) { session.abort(); return response; }
     await session.settle(response.workspace.workspaceId);
+    noteStep({ ...shape, step: 'settle', outcome: 'ok', code: null,
+      workspaceId: session.snapshot().workspaceId });
+    noteStep({ ...shape, step: 'answered', outcome: 'ok', code: null,
+      workspaceId: response.workspace.workspaceId });
     return response;
   });
 }

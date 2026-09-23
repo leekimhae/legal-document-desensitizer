@@ -109,6 +109,8 @@ export const MEMBERSHIP = {
     'tests/product/workspace-create-parent.test.mjs',
     'tests/product/workspace-ipc.test.mjs',
     'tests/product/workspace-store.test.mjs',
+    'tests/product/workspace-switch-guard-contention.test.mjs',
+    'tests/product/workspace-switch-steps.test.mjs',
   ],
 
   // Every checked-in schema, pin and piece of cross-language evidence, plus the

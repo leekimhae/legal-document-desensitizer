@@ -58,6 +58,7 @@ import { canonicalJson } from './case/commit-container.ts';
 import { decisionTrailDigest, SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST } from '../shared/decision-contract.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
+import { readWorkspaceStepRecords } from './workspace/switch-steps.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
@@ -1213,20 +1214,68 @@ async function run(): Promise<void> {
         openTarget = caseRoot;
         await execute(review, `document.querySelector('[data-action="open-workspace"]').click()`);
       };
-      /** 点开并等落地的**读数**；不抛错——由调用方决定这是"没完成"还是"被拒绝"。 */
-      const openViaButtonAndObserve = async (caseRoot: string, label: string, ms: number) => {
+      /** The page's own trace of what it sent, plus the raw answer the bridge handed back.
+       *  Read **by requestId**, so "Main received it" and "the page sent it" are one value. */
+      const workspaceTrace = async (): Promise<Array<Record<string, unknown>>> => JSON.parse(String(await execute(
+        review, `JSON.stringify(window.__wb02WorkspaceTrace ?? [])`)));
+      /** Main's own step-by-step record of the switch, read from the process this board runs in. */
+      const workspaceSteps = (requestId: string) => readWorkspaceStepRecords()
+        .filter((row) => row.requestId === requestId);
+      /** The page's answer, as the three readings this scenario asserts on.  Named so the shape is
+       *  visible rather than nested in the entry. */
+      interface SentEntry {
+        requestId: string; action: 'create' | 'open' | 'status'; suppressed: boolean;
+        sentAt: number; settledAt: number | null;
+        response: { ok: boolean; code: string | null; workspaceId: string | null;
+          caseLabel: string | null; cancelled: boolean | null } | null;
+      }
+      interface OpenObservation {
+        before: Record<string, string>; buttonBefore: string; sent: boolean;
+        entry: SentEntry | null; steps: ReturnType<typeof workspaceSteps>;
+        trace: SentEntry[];
+        after: Record<string, string>;
+      }
+      /** Point the panel's open at a case and capture the whole round trip: the button's state at
+       *  click time, whether a request really left the page, Main's receipt and its four steps, and
+       *  the answer the page got back.  **Never** inferred from "乙 was not read". */
+      const openAndObserve = async (caseRoot: string, ms: number): Promise<OpenObservation> => {
         const before = await workspacePanelState();
+        const buttonBefore = String(await execute(review,
+          `String(document.querySelector('[data-action="open-workspace"]')?.disabled)`));
+        const traceBefore = (await workspaceTrace()).length;
         await clickOpen(caseRoot);
+        // The click's own record is written synchronously by `run`, so one settle is enough; the
+        // wait below is only for its `settledAt` (the response), and the trace's length is the
+        // signal rather than a fixed sleep.  Selected by `action === 'open'` rather than "the last
+        // one": the panel also traces its mount `status`, so "last" could name the wrong request.
         const deadline = Date.now() + ms;
-        let last = before;
+        let entry: SentEntry | null = null;
         while (Date.now() < deadline) {
-          last = await workspacePanelState();
-          if (last.label === label) return { landed: true, before, after: last };
-          // 面板自己报了错就别再等满：把它当作这次打开的应答。
-          if (last.error.length > 0 && last.panelState !== 'busy') return { landed: false, before, after: last };
+          const rows = await workspaceTrace();
+          const opened = rows.slice(traceBefore).filter((row) => String(row.action) === 'open');
+          if (opened.length > 0) { entry = opened[opened.length - 1] as unknown as SentEntry; break; }
           await delay(250);
         }
-        return { landed: false, before, after: last, timedOut: true };
+        if (entry === null) return { before, buttonBefore, sent: false, entry: null, steps: [],
+          trace: (await workspaceTrace()) as unknown as SentEntry[], after: before };
+        const requestId = entry.requestId;
+        // Bounded: the response arrives in the same entry (`settledAt` is set in `finally`), but a
+        // promise that never settles must name itself rather than hang the board.
+        const settleDeadline = Date.now() + ms;
+        let sent = entry;
+        let steps = workspaceSteps(requestId);
+        while (sent.settledAt === null && Date.now() < settleDeadline) {
+          await delay(250);
+          const rows = await workspaceTrace();
+          sent = (rows.find((row) => String(row.requestId) === requestId) ?? sent) as unknown as SentEntry;
+          steps = workspaceSteps(requestId);
+        }
+        return { before, buttonBefore, sent: sent.suppressed !== true, entry: sent, steps,
+          // The whole page trace, so the mount `status` request's send/settle times are readable
+          // beside the click: a click refused `BUSY` has to be explainable by what else the panel
+          // had in flight, and that is only visible if the other request is on the record too.
+          trace: (await workspaceTrace()) as unknown as SentEntry[],
+          after: await workspacePanelState() };
       };
       const settleOnCase = async (label: string, ms = 60_000): Promise<string> => {
         await until(review, `String(document.querySelector('.workspace-summary strong')?.textContent ?? '') === ${JSON.stringify(label)}`, ms);
@@ -1359,12 +1408,44 @@ async function run(): Promise<void> {
         await until(review, `document.querySelector('[data-action="open-workspace"]').disabled === false`, 20_000);
         assert.equal(outstandingOf(readingsFor(uiWorkspaceId, spotMark)), 1,
           'the read stopped being outstanding just because the page left the review step');
-        // ③ 经工作区按钮打开乙（不绕过按钮、不直调会话）——**把产品自己的应答记下来**
-        const opened = await openViaButtonAndObserve(yiCaseRoot, YI_LABEL, 60_000);
+        // ③ 经工作区按钮打开乙（不绕过按钮、不直调会话）——**四组观察点一起读**：
+        //   ① 点击时按钮可用性、前端是否真的发出请求；② Main 是否收到、四步各自的开始/完成/拒绝；
+        //   ③ Main 的最终应答、前端收到的应答；④ React 当前 workspaceId 与页面显示的案件身份。
+        //   归属：全部按**同一个 requestId**（前端自造、Main 的记录也用它）。
+        //   **不从"乙没有 snapshot"倒推 open 失败**：那是案件通道的记录，与工作区通道是两条路。
+        const opened = await openAndObserve(yiCaseRoot, 60_000);
         readings.reviewSwitchOpenWhileInFlight = opened;
-        assert.equal(opened.landed, true,
-          'the workspace button did not land on 乙 while 甲\'s read was in flight; the page said: '
-          + JSON.stringify(opened));
+        const openSteps = opened.steps.map((row) => ({ step: row.step, outcome: row.outcome, code: row.code }));
+        readings.reviewSwitchOpenSteps = openSteps;
+        // Every request the panel had on the wire, with its send/settle times - so a `BUSY` refusal
+        // of the click can be read against whatever else was still in flight.
+        readings.reviewSwitchPanelTrace = opened.trace.map((row) => ({ requestId: row.requestId,
+          action: row.action, sentAt: row.sentAt, settledAt: row.settledAt,
+          ok: row.response?.ok ?? null, code: row.response?.code ?? null, suppressed: row.suppressed }));
+        // **按首个缺失或失败的环节定位**——先排除最前面那一环，再往下走。
+        assert.equal(opened.buttonBefore === 'false', true,
+          'the open button was not usable at click time: ' + opened.buttonBefore);
+        assert.equal(opened.sent, true,
+          'the click was swallowed before it became a request, so nothing was asked of Main: '
+          + JSON.stringify(opened.entry));
+        // `sent` being true is exactly `entry !== null`; named so the assertions below read the
+        // answer rather than re-testing for absence at every line.
+        const sentEntry = opened.entry;
+        assert.ok(sentEntry !== null, 'the page recorded no request at all');
+        const received = opened.steps.find((row) => row.step === 'received');
+        assert.ok(received, 'Main has no record of this request at all, so it never arrived');
+        const refusedStep = opened.steps.find((row) => row.outcome === 'refused');
+        assert.equal(refusedStep, undefined,
+          `Main refused the switch at ${refusedStep?.step}: ${refusedStep?.code}`);
+        assert.deepEqual(openSteps.map((row) => row.step),
+          ['received', 'beginDraining', 'reclaimAll', 'open', 'settle', 'answered'],
+          'the switch did not walk §4.11\'s sequence: ' + JSON.stringify(openSteps));
+        assert.equal(sentEntry.response?.ok, true,
+          'the page did not receive a success: ' + JSON.stringify(sentEntry.response));
+        assert.equal(sentEntry.response?.workspaceId, yiWorkspaceId,
+          'the page received a case that was not 乙: ' + JSON.stringify(sentEntry.response));
+        assert.equal(opened.after.label, YI_LABEL,
+          'the panel did not draw 乙 after a successful open: ' + JSON.stringify(opened.after));
         await settleOnCase(YI_LABEL);
         // ④ 乙的案件身份与页面
         await atReview();

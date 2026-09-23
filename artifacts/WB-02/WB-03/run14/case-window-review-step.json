@@ -1,0 +1,1319 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "mode": "review-step-only",
+  "status": "partial",
+  "capturedAt": "2026-09-23T08:01:09.015Z",
+  "caseFailures": [
+    {
+      "seq": 25,
+      "requestId": "32168a4d-5af8-4e7f-a339-cbddfc7d3703",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 26,
+      "requestId": "fcbbcff2-5ec7-4b32-b9f6-be9fb60d231a",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "policy.get",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 27,
+      "requestId": "32168a4d-5af8-4e7f-a339-cbddfc7d3703",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "SENSITIVE_REVIEW_INPUT_INVALID",
+      "path": null,
+      "at": "window-Cf4bp6qT.js:9903:41"
+    },
+    {
+      "seq": 28,
+      "requestId": "fcbbcff2-5ec7-4b32-b9f6-be9fb60d231a",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "policy.get",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 29,
+      "requestId": "6a9bd2e9-5d59-466d-86b3-b4567cfeaedf",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "policy.set",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 30,
+      "requestId": "6a9bd2e9-5d59-466d-86b3-b4567cfeaedf",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "policy.set",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 31,
+      "requestId": "04cfcc30-d298-4c72-8a5b-01f31488cb7b",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "scan.run",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 32,
+      "requestId": "04cfcc30-d298-4c72-8a5b-01f31488cb7b",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "scan.run",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 33,
+      "requestId": "97756eb2-dc8e-4567-a53d-1d39a1eedf1b",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "resolve.run",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 34,
+      "requestId": "97756eb2-dc8e-4567-a53d-1d39a1eedf1b",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "resolve.run",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 35,
+      "requestId": "b8c78cb5-90ee-41f9-940f-3f8b05d9d2a6",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 36,
+      "requestId": "66aa49e3-815a-408c-bb3d-481a072e5ee4",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 37,
+      "requestId": "66aa49e3-815a-408c-bb3d-481a072e5ee4",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-Cf4bp6qT.js:9067:75"
+    },
+    {
+      "seq": 38,
+      "requestId": "b8c78cb5-90ee-41f9-940f-3f8b05d9d2a6",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 39,
+      "requestId": "00e1db77-f5b3-45e6-9310-03c543f6a387",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 40,
+      "requestId": "00e1db77-f5b3-45e6-9310-03c543f6a387",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 41,
+      "requestId": "1e6ccf5e-fced-4847-8b83-c1ce58b4673f",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 42,
+      "requestId": "de45a08e-187d-421f-827c-0a9faad68c72",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 43,
+      "requestId": "de45a08e-187d-421f-827c-0a9faad68c72",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-Cf4bp6qT.js:9067:75"
+    },
+    {
+      "seq": 44,
+      "requestId": "1e6ccf5e-fced-4847-8b83-c1ce58b4673f",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 45,
+      "requestId": "acc96f3d-bbe4-43e9-94a5-bdaef7f4e290",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 46,
+      "requestId": "acc96f3d-bbe4-43e9-94a5-bdaef7f4e290",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 47,
+      "requestId": "c6957dcc-2df3-405d-ba0a-2646e9f3696e",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 48,
+      "requestId": "7aec315e-d11f-46c5-95eb-e2d44f604541",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 49,
+      "requestId": "7aec315e-d11f-46c5-95eb-e2d44f604541",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-Cf4bp6qT.js:9067:75"
+    },
+    {
+      "seq": 50,
+      "requestId": "c6957dcc-2df3-405d-ba0a-2646e9f3696e",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 51,
+      "requestId": "183be94e-6b44-45af-8b1c-1abbbfbd12e9",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 52,
+      "requestId": "183be94e-6b44-45af-8b1c-1abbbfbd12e9",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 53,
+      "requestId": "49d84d68-37a6-4058-b46a-5515979453e3",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 54,
+      "requestId": "52ef1bd7-4f09-4015-801d-258ada1b3eeb",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 55,
+      "requestId": "52ef1bd7-4f09-4015-801d-258ada1b3eeb",
+      "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 56,
+      "requestId": "49d84d68-37a6-4058-b46a-5515979453e3",
+      "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "FORBIDDEN",
+      "path": null,
+      "at": "window-Cf4bp6qT.js:10276:17"
+    }
+  ],
+  "runtime": {
+    "electron": "44.1.1",
+    "platform": "win32",
+    "hardwareAcceleration": false
+  },
+  "checks": {
+    "reviewStepCaseIsPreparedThroughTheProduct": true,
+    "reviewStepReadsThroughTheRenderer": true,
+    "reviewStepScreenshotCaptured": true,
+    "reviewSwitchStaysOnTheCurrentCase": true
+  },
+  "readings": {
+    "runId": "87d86971-86ef-48df-bfaa-8d17122c8b30",
+    "buildCaseAcceptance": "out/main/case-acceptance.js",
+    "reviewStepWorkspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+    "reviewStepCaseLabel": "窗口验收复核案件",
+    "reviewStepScanRequestId": "55686d5e-1181-4496-981f-0138e3b18aa7",
+    "reviewStepScanBusyRetries": 1,
+    "reviewStepScanAttemptIds": [
+      "55686d5e-1181-4496-981f-0138e3b18aa7",
+      "a294c640-df9d-4f34-9b10-96389a80b557"
+    ],
+    "reviewStepRows": "928d04d9-6640-4078-9a3e-f08ece9b15cb#928d04d9-6640-4078-9a3e-f08ece9b15cb:30",
+    "review-normalPageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "928d04d9-6640-4078-9a3e-f08ece9b15cb#928d04d9-6640-4078-9a3e-f08ece9b15cb:30"
+      ]
+    },
+    "review-normalTarget": {
+      "windowId": 1,
+      "webContentsId": 1,
+      "assertedWebContentsId": 1,
+      "hash": "#review"
+    },
+    "review-normalScreenshot": "artifacts\\WB-02\\WB-03\\review-normal-87d86971.png",
+    "review-normalFrameSha256": "bed4f76c35bed518de93d9b24b6f95c33109a1f4ae97399af69275231dd09808",
+    "review-normalDiffersFromBeforeReviewFrame": true,
+    "review-normalBeforeReviewFrameSha256": "6e2fb9efca74074919eba156c6bedaf06206f54da61e7c06209e2771ab1db511",
+    "review-normalTableScreenshot": "artifacts\\WB-02\\WB-03\\review-normal-87d86971-table.png",
+    "review-normalTablePageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "928d04d9-6640-4078-9a3e-f08ece9b15cb#928d04d9-6640-4078-9a3e-f08ece9b15cb:30"
+      ]
+    },
+    "reviewStepFrames": {
+      "ok": true,
+      "missing": []
+    },
+    "reviewSwitchJiaRows": [
+      {
+        "rowId": "928d04d9-6640-4078-9a3e-f08ece9b15cb#928d04d9-6640-4078-9a3e-f08ece9b15cb:30",
+        "state": "undecided"
+      }
+    ],
+    "reviewSwitchJia": {
+      "caseId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "rows": [
+        {
+          "rowId": "928d04d9-6640-4078-9a3e-f08ece9b15cb#928d04d9-6640-4078-9a3e-f08ece9b15cb:30",
+          "state": "keep"
+        }
+      ],
+      "text": "律师复核逐行查看共 1 处发现、已作决定 1 条、仍未决 0 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。每一行是一处发现。\"当前记录的决定（效力待校验）\"是该处目前记着的决定，是否仍然适用尚未校验。行类别当前记录的决定（效力待校验）记录的代称928d04d9-6640-4078-9a3e-f08ece9b15cb#928d04d9-6640-4078-9a3e-f08ece9b1"
+    },
+    "reviewSwitchYi": {
+      "caseId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "rows": [
+        {
+          "rowId": "ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0:29",
+          "state": "undecided"
+        }
+      ],
+      "text": "律师复核逐行查看共 1 处发现、已作决定 0 条、仍未决 1 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。每一行是一处发现。\"当前记录的决定（效力待校验）\"是该处目前记着的决定，是否仍然适用尚未校验。行类别当前记录的决定（效力待校验）记录的代称ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f"
+    },
+    "reviewSwitchBackJia": {
+      "caseId": "4493be27-ca2e-4af6-ace4-980053d64989",
+      "rows": [
+        {
+          "rowId": "928d04d9-6640-4078-9a3e-f08ece9b15cb#928d04d9-6640-4078-9a3e-f08ece9b15cb:30",
+          "state": "keep"
+        }
+      ],
+      "text": "律师复核逐行查看共 1 处发现、已作决定 1 条、仍未决 0 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。每一行是一处发现。\"当前记录的决定（效力待校验）\"是该处目前记着的决定，是否仍然适用尚未校验。行类别当前记录的决定（效力待校验）记录的代称928d04d9-6640-4078-9a3e-f08ece9b15cb#928d04d9-6640-4078-9a3e-f08ece9b1"
+    },
+    "reviewSwitchInFlight": {
+      "outstanding": 1
+    },
+    "reviewSwitchSwitchButtonWhileReading": "true",
+    "reviewSwitchOpenWhileInFlight": {
+      "before": {
+        "panelState": "ready",
+        "label": "窗口验收复核案件",
+        "error": "",
+        "status": "窗口验收复核案件内部区：6 个固定分区发布区：尚未发布配置清单：第 1 版工作区编号：4493be27-ca2e-4af6-ace4-980053d64989"
+      },
+      "buttonBefore": "false",
+      "sent": true,
+      "entry": {
+        "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+        "action": "open",
+        "sentAt": 1790150459787,
+        "settledAt": 1790150459918,
+        "response": {
+          "ok": true,
+          "code": null,
+          "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+          "caseLabel": "切换案件乙",
+          "cancelled": false
+        },
+        "suppressed": false
+      },
+      "steps": [
+        {
+          "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+          "action": "open",
+          "step": "received",
+          "outcome": "started",
+          "code": null,
+          "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+          "seq": 31,
+          "at": 1790150459787
+        },
+        {
+          "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+          "action": "open",
+          "step": "beginDraining",
+          "outcome": "ok",
+          "code": null,
+          "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+          "seq": 32,
+          "at": 1790150459787
+        },
+        {
+          "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+          "action": "open",
+          "step": "reclaimAll",
+          "outcome": "ok",
+          "code": null,
+          "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+          "seq": 33,
+          "at": 1790150459787
+        },
+        {
+          "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+          "action": "open",
+          "step": "open",
+          "outcome": "ok",
+          "code": null,
+          "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+          "seq": 34,
+          "at": 1790150459918
+        },
+        {
+          "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+          "action": "open",
+          "step": "settle",
+          "outcome": "ok",
+          "code": null,
+          "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+          "seq": 35,
+          "at": 1790150459918
+        },
+        {
+          "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+          "action": "open",
+          "step": "answered",
+          "outcome": "ok",
+          "code": null,
+          "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+          "seq": 36,
+          "at": 1790150459918
+        }
+      ],
+      "trace": [
+        {
+          "requestId": "78eb5ffd-4a76-4ac6-a2c3-f421c7798cf5",
+          "action": "status",
+          "sentAt": 1790150107557,
+          "settledAt": 1790150107725,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+            "caseLabel": "窗口验收复核案件",
+            "cancelled": null
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "502f0e03-3ae2-4b90-afaf-43a555960fce",
+          "action": "create",
+          "sentAt": 1790150289609,
+          "settledAt": 1790150289909,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+            "caseLabel": "切换案件乙",
+            "cancelled": false
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "b6ce50cf-fc85-41a2-8f3f-ec392c8a18f5",
+          "action": "open",
+          "sentAt": 1790150451843,
+          "settledAt": 1790150451993,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+            "caseLabel": "窗口验收复核案件",
+            "cancelled": false
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "bba89c81-b4c5-4548-a8ee-2c39519c226e",
+          "action": "open",
+          "sentAt": 1790150454888,
+          "settledAt": 1790150455117,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+            "caseLabel": "切换案件乙",
+            "cancelled": false
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "cbe5abb4-3b8f-4ed3-abd4-3ffa78d95271",
+          "action": "open",
+          "sentAt": 1790150458182,
+          "settledAt": 1790150458410,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+            "caseLabel": "窗口验收复核案件",
+            "cancelled": false
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+          "action": "open",
+          "sentAt": 1790150459787,
+          "settledAt": 1790150459918,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+            "caseLabel": "切换案件乙",
+            "cancelled": false
+          },
+          "suppressed": false
+        }
+      ],
+      "after": {
+        "panelState": "ready",
+        "label": "切换案件乙",
+        "error": "",
+        "status": "切换案件乙内部区：6 个固定分区发布区：尚未发布配置清单：第 1 版工作区编号：88f1d76d-9502-402a-a094-d8b26bc2a171"
+      }
+    },
+    "reviewSwitchOpenSteps": [
+      {
+        "step": "received",
+        "outcome": "started",
+        "code": null
+      },
+      {
+        "step": "beginDraining",
+        "outcome": "ok",
+        "code": null
+      },
+      {
+        "step": "reclaimAll",
+        "outcome": "ok",
+        "code": null
+      },
+      {
+        "step": "open",
+        "outcome": "ok",
+        "code": null
+      },
+      {
+        "step": "settle",
+        "outcome": "ok",
+        "code": null
+      },
+      {
+        "step": "answered",
+        "outcome": "ok",
+        "code": null
+      }
+    ],
+    "reviewSwitchPanelTrace": [
+      {
+        "requestId": "78eb5ffd-4a76-4ac6-a2c3-f421c7798cf5",
+        "action": "status",
+        "sentAt": 1790150107557,
+        "settledAt": 1790150107725,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "502f0e03-3ae2-4b90-afaf-43a555960fce",
+        "action": "create",
+        "sentAt": 1790150289609,
+        "settledAt": 1790150289909,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "b6ce50cf-fc85-41a2-8f3f-ec392c8a18f5",
+        "action": "open",
+        "sentAt": 1790150451843,
+        "settledAt": 1790150451993,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "bba89c81-b4c5-4548-a8ee-2c39519c226e",
+        "action": "open",
+        "sentAt": 1790150454888,
+        "settledAt": 1790150455117,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "cbe5abb4-3b8f-4ed3-abd4-3ffa78d95271",
+        "action": "open",
+        "sentAt": 1790150458182,
+        "settledAt": 1790150458410,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+        "action": "open",
+        "sentAt": 1790150459787,
+        "settledAt": 1790150459918,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      }
+    ],
+    "reviewSwitchOpenHolder": null,
+    "reviewSwitchGuardRecords": [
+      {
+        "seq": 1,
+        "kind": "held",
+        "action": "status",
+        "requestId": "8c5d0b18-9e0a-4a0c-85d0-25ddcef9e52c",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150107020
+      },
+      {
+        "seq": 2,
+        "kind": "released",
+        "action": "status",
+        "requestId": "8c5d0b18-9e0a-4a0c-85d0-25ddcef9e52c",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 0,
+        "code": null,
+        "at": 1790150107020
+      },
+      {
+        "seq": 3,
+        "kind": "held",
+        "action": "create",
+        "requestId": "ba5836a2-bd33-4980-9ac0-ae81a72abc9f",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150107028
+      },
+      {
+        "seq": 4,
+        "kind": "released",
+        "action": "create",
+        "requestId": "ba5836a2-bd33-4980-9ac0-ae81a72abc9f",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 445,
+        "code": null,
+        "at": 1790150107473
+      },
+      {
+        "seq": 5,
+        "kind": "held",
+        "action": "status",
+        "requestId": "78eb5ffd-4a76-4ac6-a2c3-f421c7798cf5",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150107559
+      },
+      {
+        "seq": 6,
+        "kind": "released",
+        "action": "status",
+        "requestId": "78eb5ffd-4a76-4ac6-a2c3-f421c7798cf5",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 165,
+        "code": null,
+        "at": 1790150107724
+      },
+      {
+        "seq": 7,
+        "kind": "held",
+        "action": "list-imports",
+        "requestId": "03d2805c-b56b-4535-9dba-3e1f817619b6",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150107730
+      },
+      {
+        "seq": 8,
+        "kind": "released",
+        "action": "list-imports",
+        "requestId": "03d2805c-b56b-4535-9dba-3e1f817619b6",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 360,
+        "code": null,
+        "at": 1790150108090
+      },
+      {
+        "seq": 9,
+        "kind": "held",
+        "action": "list-imports",
+        "requestId": "d9cb85fe-85d4-49c0-b050-f56e4ed77cde",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150283006
+      },
+      {
+        "seq": 10,
+        "kind": "released",
+        "action": "list-imports",
+        "requestId": "d9cb85fe-85d4-49c0-b050-f56e4ed77cde",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 417,
+        "code": null,
+        "at": 1790150283423
+      },
+      {
+        "seq": 11,
+        "kind": "held",
+        "action": "list-imports",
+        "requestId": "119084fb-0722-4c96-8fb3-a655e60b30e8",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150287870
+      },
+      {
+        "seq": 12,
+        "kind": "released",
+        "action": "list-imports",
+        "requestId": "119084fb-0722-4c96-8fb3-a655e60b30e8",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 333,
+        "code": null,
+        "at": 1790150288203
+      },
+      {
+        "seq": 13,
+        "kind": "held",
+        "action": "create",
+        "requestId": "502f0e03-3ae2-4b90-afaf-43a555960fce",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150289609
+      },
+      {
+        "seq": 14,
+        "kind": "released",
+        "action": "create",
+        "requestId": "502f0e03-3ae2-4b90-afaf-43a555960fce",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 300,
+        "code": null,
+        "at": 1790150289909
+      },
+      {
+        "seq": 15,
+        "kind": "held",
+        "action": "open",
+        "requestId": "b6ce50cf-fc85-41a2-8f3f-ec392c8a18f5",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150451843
+      },
+      {
+        "seq": 16,
+        "kind": "released",
+        "action": "open",
+        "requestId": "b6ce50cf-fc85-41a2-8f3f-ec392c8a18f5",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 149,
+        "code": null,
+        "at": 1790150451992
+      },
+      {
+        "seq": 17,
+        "kind": "held",
+        "action": "list-imports",
+        "requestId": "9eba679e-858c-476d-94b8-30cd0387430a",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150451999
+      },
+      {
+        "seq": 18,
+        "kind": "released",
+        "action": "list-imports",
+        "requestId": "9eba679e-858c-476d-94b8-30cd0387430a",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 241,
+        "code": null,
+        "at": 1790150452240
+      },
+      {
+        "seq": 19,
+        "kind": "held",
+        "action": "open",
+        "requestId": "bba89c81-b4c5-4548-a8ee-2c39519c226e",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150454888
+      },
+      {
+        "seq": 20,
+        "kind": "released",
+        "action": "open",
+        "requestId": "bba89c81-b4c5-4548-a8ee-2c39519c226e",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 228,
+        "code": null,
+        "at": 1790150455116
+      },
+      {
+        "seq": 21,
+        "kind": "held",
+        "action": "list-imports",
+        "requestId": "6c9bcc23-e796-4c35-88a2-db6e8e7fcc3d",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150455132
+      },
+      {
+        "seq": 22,
+        "kind": "released",
+        "action": "list-imports",
+        "requestId": "6c9bcc23-e796-4c35-88a2-db6e8e7fcc3d",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 250,
+        "code": null,
+        "at": 1790150455382
+      },
+      {
+        "seq": 23,
+        "kind": "held",
+        "action": "open",
+        "requestId": "cbe5abb4-3b8f-4ed3-abd4-3ffa78d95271",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150458182
+      },
+      {
+        "seq": 24,
+        "kind": "released",
+        "action": "open",
+        "requestId": "cbe5abb4-3b8f-4ed3-abd4-3ffa78d95271",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 228,
+        "code": null,
+        "at": 1790150458410
+      },
+      {
+        "seq": 25,
+        "kind": "held",
+        "action": "list-imports",
+        "requestId": "fa56696e-be90-4831-89b0-5bb7582396ce",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150458426
+      },
+      {
+        "seq": 26,
+        "kind": "released",
+        "action": "list-imports",
+        "requestId": "fa56696e-be90-4831-89b0-5bb7582396ce",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 236,
+        "code": null,
+        "at": 1790150458662
+      },
+      {
+        "seq": 27,
+        "kind": "held",
+        "action": "list-imports",
+        "requestId": "9088da7a-99db-4747-9b26-bbca93ee4090",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150459365
+      },
+      {
+        "seq": 28,
+        "kind": "refused",
+        "action": "list-imports",
+        "requestId": "70e453af-44cd-4235-b308-0142089f42b5",
+        "holderAction": "list-imports",
+        "holderRequestId": "9088da7a-99db-4747-9b26-bbca93ee4090",
+        "holderHeldMs": 281,
+        "code": "BUSY",
+        "at": 1790150459646
+      },
+      {
+        "seq": 29,
+        "kind": "released",
+        "action": "list-imports",
+        "requestId": "9088da7a-99db-4747-9b26-bbca93ee4090",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 409,
+        "code": null,
+        "at": 1790150459774
+      },
+      {
+        "seq": 30,
+        "kind": "held",
+        "action": "open",
+        "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150459787
+      },
+      {
+        "seq": 31,
+        "kind": "released",
+        "action": "open",
+        "requestId": "bc5dbceb-a0b6-4437-85fb-3f87e189f8e7",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": 131,
+        "code": null,
+        "at": 1790150459918
+      },
+      {
+        "seq": 32,
+        "kind": "held",
+        "action": "list-imports",
+        "requestId": "b8d50174-f459-4b80-9550-909ec06dd683",
+        "holderAction": null,
+        "holderRequestId": null,
+        "holderHeldMs": null,
+        "code": null,
+        "at": 1790150459918
+      }
+    ],
+    "reviewSwitchGuardDropped": 0,
+    "reviewSwitchImportTrace": [
+      {
+        "requestId": "03d2805c-b56b-4535-9dba-3e1f817619b6",
+        "action": "list-imports",
+        "sentAt": 1790150107730,
+        "settledAt": 1790150108092,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "d9cb85fe-85d4-49c0-b050-f56e4ed77cde",
+        "action": "list-imports",
+        "sentAt": 1790150283006,
+        "settledAt": 1790150283424,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "119084fb-0722-4c96-8fb3-a655e60b30e8",
+        "action": "list-imports",
+        "sentAt": 1790150287870,
+        "settledAt": 1790150288204,
+        "ok": false,
+        "code": "FORBIDDEN",
+        "suppressed": false
+      },
+      {
+        "requestId": "9eba679e-858c-476d-94b8-30cd0387430a",
+        "action": "list-imports",
+        "sentAt": 1790150451998,
+        "settledAt": 1790150452241,
+        "ok": false,
+        "code": "FORBIDDEN",
+        "suppressed": false
+      },
+      {
+        "requestId": "6c9bcc23-e796-4c35-88a2-db6e8e7fcc3d",
+        "action": "list-imports",
+        "sentAt": 1790150455132,
+        "settledAt": 1790150455382,
+        "ok": false,
+        "code": "FORBIDDEN",
+        "suppressed": false
+      },
+      {
+        "requestId": "fa56696e-be90-4831-89b0-5bb7582396ce",
+        "action": "list-imports",
+        "sentAt": 1790150458426,
+        "settledAt": 1790150458662,
+        "ok": false,
+        "code": "FORBIDDEN",
+        "suppressed": false
+      },
+      {
+        "requestId": "9088da7a-99db-4747-9b26-bbca93ee4090",
+        "action": "list-imports",
+        "sentAt": 1790150459365,
+        "settledAt": 1790150459774,
+        "ok": false,
+        "code": "FORBIDDEN",
+        "suppressed": false
+      },
+      {
+        "requestId": "70e453af-44cd-4235-b308-0142089f42b5",
+        "action": "list-imports",
+        "sentAt": 1790150459646,
+        "settledAt": 1790150459647,
+        "ok": false,
+        "code": "BUSY",
+        "suppressed": false
+      },
+      {
+        "requestId": "b8d50174-f459-4b80-9550-909ec06dd683",
+        "action": "list-imports",
+        "sentAt": 1790150459918,
+        "settledAt": null,
+        "ok": null,
+        "code": null,
+        "suppressed": false
+      }
+    ],
+    "reviewSwitchOpenHolderOnPage": null,
+    "reviewSwitchBeforeRelease": {
+      "caseId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+      "rows": [
+        {
+          "rowId": "ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0:29",
+          "state": "undecided"
+        }
+      ],
+      "outstandingJia": 1
+    },
+    "reviewSwitchLateJiaAnswer": {
+      "terminal": [
+        {
+          "requestId": "49d84d68-37a6-4058-b46a-5515979453e3",
+          "kind": "thrown",
+          "code": "FORBIDDEN"
+        }
+      ],
+      "outstanding": 0
+    },
+    "reviewSwitchAfterLateSamples": [
+      {
+        "caseId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+        "rows": [
+          {
+            "rowId": "ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0:29",
+            "state": "undecided"
+          }
+        ]
+      },
+      {
+        "caseId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+        "rows": [
+          {
+            "rowId": "ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0:29",
+            "state": "undecided"
+          }
+        ]
+      },
+      {
+        "caseId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+        "rows": [
+          {
+            "rowId": "ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0:29",
+            "state": "undecided"
+          }
+        ]
+      },
+      {
+        "caseId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+        "rows": [
+          {
+            "rowId": "ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0:29",
+            "state": "undecided"
+          }
+        ]
+      },
+      {
+        "caseId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+        "rows": [
+          {
+            "rowId": "ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0:29",
+            "state": "undecided"
+          }
+        ]
+      },
+      {
+        "caseId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+        "rows": [
+          {
+            "rowId": "ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0#ae6dc1bd-d9de-4bd3-80a2-c010e672f3f0:29",
+            "state": "undecided"
+          }
+        ]
+      }
+    ],
+    "reviewSwitchInFlightCounts": {
+      "jia": {
+        "action": "review.snapshot",
+        "workspaceId": "4493be27-ca2e-4af6-ace4-980053d64989",
+        "mark": 52,
+        "maxSeq": 56,
+        "attempts": 1,
+        "requestIds": [
+          "49d84d68-37a6-4058-b46a-5515979453e3"
+        ],
+        "withoutId": 0,
+        "withoutWorkspace": 0,
+        "foreign": [
+          "88f1d76d-9502-402a-a094-d8b26bc2a171"
+        ],
+        "gapless": true,
+        "complete": true
+      },
+      "yi": {
+        "action": "review.snapshot",
+        "workspaceId": "88f1d76d-9502-402a-a094-d8b26bc2a171",
+        "mark": 52,
+        "maxSeq": 56,
+        "attempts": 1,
+        "requestIds": [
+          "52ef1bd7-4f09-4015-801d-258ada1b3eeb"
+        ],
+        "withoutId": 0,
+        "withoutWorkspace": 0,
+        "foreign": [
+          "4493be27-ca2e-4af6-ace4-980053d64989"
+        ],
+        "gapless": true,
+        "complete": true
+      }
+    },
+    "reviewSwitchScreenshots": [
+      {
+        "jiaShot1": "artifacts\\WB-02\\WB-03\\review-switch-jia-87d86971.png",
+        "yiShot": "artifacts\\WB-02\\WB-03\\review-switch-yi-87d86971.png",
+        "beforeShot": "artifacts\\WB-02\\WB-03\\review-switch-yi-before-late-87d86971.png",
+        "afterShot": "artifacts\\WB-02\\WB-03\\review-switch-after-late-87d86971.png",
+        "jia": 1,
+        "yi": 1
+      }
+    ]
+  },
+  "sourceSha256": {
+    "desktop/electron/case/case-controller.ts": "d3fe23750827cdabe7fb083f4f022304cc4bd219adaa264a02250fa0918990b4",
+    "desktop/electron/case/engine-session.ts": "2c41846b40979fb592cabfa1cc22a85a3ee5163e58a1d9038587281c6cfd76d4",
+    "desktop/electron/case/register.ts": "77088f59598d2512b02600a6041b8a1e8237dd1e8422a13431b60d9ab22156fb",
+    "desktop/electron/case/session-registry.ts": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+    "desktop/electron/case/commit-store.ts": "ad9607e76ace468635c96fb7d85a30e7ef2d8f94fc79a26cd0f5e37fe8568850",
+    "desktop/electron/case/passphrase-record.ts": "d3f54f483ec807e785b45c294c1cb68d1f7239ea51c86fae235787fa6fad597c",
+    "desktop/electron/case/secret-prompt.ts": "412a002d2d5ed52aaba495e9a348fd132cf3414cab38a6b05a7786bbec5f5c76",
+    "desktop/electron/window.ts": "b597f3b26ff206b702c77da70d82ead7077b2d45679fcc9b24658e9b73dd4cbd",
+    "desktop/electron/preload.ts": "a60bffef56da8427f5f774aa0c7b95a9beb93675ca799b804eccb79c329f2239",
+    "desktop/shared/case-contract.ts": "536a508d8c2f4953ecda0ef8e9e74e58ec4f8bad0c31dd62079ab531bd0e93c1",
+    "desktop/shared/case-client.ts": "69115f08bc289133c09d3b836341fda137aa20b19c7cd659f8cb4e391ee96c81",
+    "desktop/electron/case-acceptance.ts": "faed560b09bb68fe5306cd16d7c5e08bd07d5380f601628b08843125c56f436f",
+    "desktop/electron/acceptance-timeout.ts": "e7c685916b91445c522c3059a88962df08c52d688909490d426655ee6d9bd98e",
+    "tools/acceptance/run-case-window.mjs": "84b150df7140cfb2d9ea036b3e5305dc4a5bbb0f99e816b81716e41e468497c0",
+    "tools/acceptance/case-index.js": "d5ba1b87b8ae805455f86e3c0c3c064803cd016b3a861c0ed58e10cbac3930c8",
+    "tools/acceptance/answer-secret-prompt.py": "847c926f395339f35aefc5a2284169a187ec979325360bfbfa637ad8c6800459"
+  },
+  "actions": [
+    "policy.catalog",
+    "policy.get",
+    "policy.set",
+    "scan.run",
+    "scan.receipt",
+    "resolve.run",
+    "vault.seal",
+    "task.status"
+  ],
+  "reviewStepActions": [
+    "review.snapshot",
+    "decisions.state",
+    "review.decide"
+  ],
+  "boundaries": "Renderer -> preload contextBridge -> ipcRenderer.invoke -> contents.ipc.handle (sender check, navigation generation) -> controller.handle -> real runCaseJob -> real SidecarHost.exe + sidecar_worker.py. The native passphrase dialog is driven by tools/acceptance/answer-secret-prompt.py pressing its real controls - automation into the actual EDIT/OK/Cancel controls, with the synthetic passphrase supplied on that driver's command line; collectSecret remains the production collector, so no passphrase is handed to the seal directly. The folder picker is the one substituted seam.",
+  "hardwareAcceleration": "disabled by `--disable-gpu` (see tools/acceptance/case-index.js); this reading covers the software-rendering condition only and says nothing about default GPU mode"
+}

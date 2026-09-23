@@ -1,0 +1,19 @@
+
+[case] 0 makeCase
+[case] 12 review step
+[case] 12a create through the interface
+[case] 12b material for the new workspace
+[case] 12c reload so the panel picks the workspace up
+[case] 12d policy.set
+[case] 12e scan.run (real engine)
+[case] 12f resolve.run (real engine)
+[case] 12g review page
+[case] 12h review.list
+[case] 12i screenshot
+[case] 15a record a decision on 甲 so the two cases differ in decision state too
+[case] 15b create 乙 through the page, with unlike material
+[case] 15c 乙 through the real path (policy.set, scan.run, resolve.run)
+[case] 15d 甲 → 乙 → 甲, each time through the page, each time by the case we asked for
+[case] 15e in flight: hold 甲's read in its lock, leave the review page, open 乙, then release 甲
+{"task":"WB-02","runId":"87d86971-86ef-48df-bfaa-8d17122c8b30","mode":"review-step-only","status":"partial","checks":{"reviewStepCaseIsPreparedThroughTheProduct":true,"reviewStepReadsThroughTheRenderer":true,"reviewStepScreenshotCaptured":true,"reviewSwitchStaysOnTheCurrentCase":true}}
+{"task":"WB-02","runId":"87d86971-86ef-48df-bfaa-8d17122c8b30","mode":"review-step-only","status":"partial","scope":"fixed-point scenario only; not WB-02 or WB-03 acceptance","checks":{"reviewStepCaseIsPreparedThroughTheProduct":true,"reviewStepReadsThroughTheRenderer":true,"reviewStepScreenshotCaptured":true,"reviewSwitchStaysOnTheCurrentCase":true}}

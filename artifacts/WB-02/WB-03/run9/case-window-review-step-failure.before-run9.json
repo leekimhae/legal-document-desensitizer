@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "status": "failed",
+  "failedAtStage": "15e in flight: hold 甲's read in its lock, leave the review page, open 乙, then release 甲",
+  "message": "Main refused the switch at open: BUSY\n+ actual - expected\n\n+ {\n+   action: 'open',\n+   at: 1790133146195,\n+   code: 'BUSY',\n+   outcome: 'refused',\n+   requestId: '4def5ba1-79ed-4d65-8b66-807a996f8a41',\n+   seq: 34,\n+   step: 'open',\n+   workspaceId: '055c4b88-e8bc-4848-b700-1b7c40e4e0b6'\n+ }\n- undefined\n",
+  "capturedAt": "2026-09-23T03:12:26.199Z",
+  "sealDiagnostics": {},
+  "checks": {
+    "reviewStepCaseIsPreparedThroughTheProduct": true,
+    "reviewStepReadsThroughTheRenderer": true,
+    "reviewStepScreenshotCaptured": true
+  },
+  "readings": {
+    "runId": "688ae824-8faa-4a6e-af34-8ded02cb1840",
+    "buildCaseAcceptance": "out/main/case-acceptance.js",
+    "reviewStepWorkspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+    "reviewStepCaseLabel": "窗口验收复核案件",
+    "reviewStepScanRequestId": "fd147b6e-9e07-4bcc-b15d-8b26d94f5ba1",
+    "reviewStepScanBusyRetries": 1,
+    "reviewStepScanAttemptIds": [
+      "fd147b6e-9e07-4bcc-b15d-8b26d94f5ba1",
+      "34764318-856c-4c38-9386-c993e6e9ff05"
+    ],
+    "reviewStepRows": "0bc244c8-8212-4590-8936-caad12ccd216#0bc244c8-8212-4590-8936-caad12ccd216:30",
+    "review-normalPageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "0bc244c8-8212-4590-8936-caad12ccd216#0bc244c8-8212-4590-8936-caad12ccd216:30"
+      ]
+    },
+    "review-normalTarget": {
+      "windowId": 1,
+      "webContentsId": 1,
+      "assertedWebContentsId": 1,
+      "hash": "#review"
+    },
+    "review-normalScreenshot": "artifacts\\WB-02\\WB-03\\review-normal-688ae824.png",
+    "review-normalFrameSha256": "9964717b0baa15f7239803de40c7cdeb2ce3a44bb7a21e52bab8430fc3936f25",
+    "review-normalDiffersFromBeforeReviewFrame": true,
+    "review-normalBeforeReviewFrameSha256": "59effe269abb34079d70876cc41ab029e2b0c2692ba3ae650d8779024bc0a4f3",
+    "review-normalTableScreenshot": "artifacts\\WB-02\\WB-03\\review-normal-688ae824-table.png",
+    "review-normalTablePageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "0bc244c8-8212-4590-8936-caad12ccd216#0bc244c8-8212-4590-8936-caad12ccd216:30"
+      ]
+    },
+    "reviewStepFrames": {
+      "ok": true,
+      "missing": []
+    },
+    "reviewSwitchJiaRows": [
+      {
+        "rowId": "0bc244c8-8212-4590-8936-caad12ccd216#0bc244c8-8212-4590-8936-caad12ccd216:30",
+        "state": "undecided"
+      }
+    ],
+    "reviewSwitchJia": {
+      "caseId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "rows": [
+        {
+          "rowId": "0bc244c8-8212-4590-8936-caad12ccd216#0bc244c8-8212-4590-8936-caad12ccd216:30",
+          "state": "keep"
+        }
+      ],
+      "text": "律师复核逐行查看共 1 处发现、已作决定 1 条、仍未决 0 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。每一行是一处发现。\"当前记录的决定（效力待校验）\"是该处目前记着的决定，是否仍然适用尚未校验。行类别当前记录的决定（效力待校验）记录的代称0bc244c8-8212-4590-8936-caad12ccd216#0bc244c8-8212-4590-8936-caad12ccd"
+    },
+    "reviewSwitchYi": {
+      "caseId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "rows": [
+        {
+          "rowId": "2dd08b1f-32e2-44eb-abd8-3cc1cf42646b#2dd08b1f-32e2-44eb-abd8-3cc1cf42646b:29",
+          "state": "undecided"
+        }
+      ],
+      "text": "律师复核逐行查看共 1 处发现、已作决定 0 条、仍未决 1 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。每一行是一处发现。\"当前记录的决定（效力待校验）\"是该处目前记着的决定，是否仍然适用尚未校验。行类别当前记录的决定（效力待校验）记录的代称2dd08b1f-32e2-44eb-abd8-3cc1cf42646b#2dd08b1f-32e2-44eb-abd8-3cc1cf426"
+    },
+    "reviewSwitchBackJia": {
+      "caseId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "rows": [
+        {
+          "rowId": "0bc244c8-8212-4590-8936-caad12ccd216#0bc244c8-8212-4590-8936-caad12ccd216:30",
+          "state": "keep"
+        }
+      ],
+      "text": "律师复核逐行查看共 1 处发现、已作决定 1 条、仍未决 0 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。每一行是一处发现。\"当前记录的决定（效力待校验）\"是该处目前记着的决定，是否仍然适用尚未校验。行类别当前记录的决定（效力待校验）记录的代称0bc244c8-8212-4590-8936-caad12ccd216#0bc244c8-8212-4590-8936-caad12ccd"
+    },
+    "reviewSwitchInFlight": {
+      "outstanding": 1
+    },
+    "reviewSwitchSwitchButtonWhileReading": "true",
+    "reviewSwitchOpenWhileInFlight": {
+      "before": {
+        "panelState": "ready",
+        "label": "窗口验收复核案件",
+        "error": "",
+        "status": "窗口验收复核案件内部区：6 个固定分区发布区：尚未发布配置清单：第 1 版工作区编号：055c4b88-e8bc-4848-b700-1b7c40e4e0b6"
+      },
+      "buttonBefore": "false",
+      "sent": true,
+      "entry": {
+        "requestId": "4def5ba1-79ed-4d65-8b66-807a996f8a41",
+        "action": "open",
+        "sentAt": 1790133146196,
+        "settledAt": 1790133146196,
+        "response": {
+          "ok": false,
+          "code": "BUSY",
+          "workspaceId": null,
+          "caseLabel": null,
+          "cancelled": null
+        },
+        "suppressed": false
+      },
+      "steps": [
+        {
+          "requestId": "4def5ba1-79ed-4d65-8b66-807a996f8a41",
+          "action": "open",
+          "step": "received",
+          "outcome": "started",
+          "code": null,
+          "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+          "seq": 31,
+          "at": 1790133146195
+        },
+        {
+          "requestId": "4def5ba1-79ed-4d65-8b66-807a996f8a41",
+          "action": "open",
+          "step": "beginDraining",
+          "outcome": "ok",
+          "code": null,
+          "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+          "seq": 32,
+          "at": 1790133146195
+        },
+        {
+          "requestId": "4def5ba1-79ed-4d65-8b66-807a996f8a41",
+          "action": "open",
+          "step": "reclaimAll",
+          "outcome": "ok",
+          "code": null,
+          "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+          "seq": 33,
+          "at": 1790133146195
+        },
+        {
+          "requestId": "4def5ba1-79ed-4d65-8b66-807a996f8a41",
+          "action": "open",
+          "step": "open",
+          "outcome": "refused",
+          "code": "BUSY",
+          "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+          "seq": 34,
+          "at": 1790133146195
+        }
+      ],
+      "trace": [
+        {
+          "requestId": "45342086-2bd7-4060-a35b-6d50781972a8",
+          "action": "status",
+          "sentAt": 1790132808370,
+          "settledAt": 1790132808562,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+            "caseLabel": "窗口验收复核案件",
+            "cancelled": null
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "a273f876-4274-40bf-a20c-a57d3522d8a3",
+          "action": "create",
+          "sentAt": 1790132983130,
+          "settledAt": 1790132983424,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+            "caseLabel": "切换案件乙",
+            "cancelled": false
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "af1fdd96-f198-4a14-b10c-dbaac5d32f50",
+          "action": "open",
+          "sentAt": 1790133139514,
+          "settledAt": 1790133139640,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+            "caseLabel": "窗口验收复核案件",
+            "cancelled": false
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "cdc78645-93c4-4db9-a5fc-5a5553af58ea",
+          "action": "open",
+          "sentAt": 1790133142565,
+          "settledAt": 1790133142776,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+            "caseLabel": "切换案件乙",
+            "cancelled": false
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "aa7c3b80-6ec2-4107-8e81-9bc9bc8e070d",
+          "action": "open",
+          "sentAt": 1790133144838,
+          "settledAt": 1790133145043,
+          "response": {
+            "ok": true,
+            "code": null,
+            "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+            "caseLabel": "窗口验收复核案件",
+            "cancelled": false
+          },
+          "suppressed": false
+        },
+        {
+          "requestId": "4def5ba1-79ed-4d65-8b66-807a996f8a41",
+          "action": "open",
+          "sentAt": 1790133146196,
+          "settledAt": 1790133146196,
+          "response": {
+            "ok": false,
+            "code": "BUSY",
+            "workspaceId": null,
+            "caseLabel": null,
+            "cancelled": null
+          },
+          "suppressed": false
+        }
+      ],
+      "after": {
+        "panelState": "empty",
+        "label": "",
+        "error": "工作区正在处理另一项操作，请稍后重试。（BUSY）",
+        "status": ""
+      }
+    },
+    "reviewSwitchOpenSteps": [
+      {
+        "step": "received",
+        "outcome": "started",
+        "code": null
+      },
+      {
+        "step": "beginDraining",
+        "outcome": "ok",
+        "code": null
+      },
+      {
+        "step": "reclaimAll",
+        "outcome": "ok",
+        "code": null
+      },
+      {
+        "step": "open",
+        "outcome": "refused",
+        "code": "BUSY"
+      }
+    ],
+    "reviewSwitchPanelTrace": [
+      {
+        "requestId": "45342086-2bd7-4060-a35b-6d50781972a8",
+        "action": "status",
+        "sentAt": 1790132808370,
+        "settledAt": 1790132808562,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "a273f876-4274-40bf-a20c-a57d3522d8a3",
+        "action": "create",
+        "sentAt": 1790132983130,
+        "settledAt": 1790132983424,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "af1fdd96-f198-4a14-b10c-dbaac5d32f50",
+        "action": "open",
+        "sentAt": 1790133139514,
+        "settledAt": 1790133139640,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "cdc78645-93c4-4db9-a5fc-5a5553af58ea",
+        "action": "open",
+        "sentAt": 1790133142565,
+        "settledAt": 1790133142776,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "aa7c3b80-6ec2-4107-8e81-9bc9bc8e070d",
+        "action": "open",
+        "sentAt": 1790133144838,
+        "settledAt": 1790133145043,
+        "ok": true,
+        "code": null,
+        "suppressed": false
+      },
+      {
+        "requestId": "4def5ba1-79ed-4d65-8b66-807a996f8a41",
+        "action": "open",
+        "sentAt": 1790133146196,
+        "settledAt": 1790133146196,
+        "ok": false,
+        "code": "BUSY",
+        "suppressed": false
+      }
+    ]
+  },
+  "caseFailures": [
+    {
+      "seq": 24,
+      "requestId": "1affc1f1-8341-4ea4-bddf-9d9042ad0073",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 25,
+      "requestId": "ddc31915-5456-4232-8f21-ef461267f170",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.decide",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 26,
+      "requestId": "ddc31915-5456-4232-8f21-ef461267f170",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.decide",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 27,
+      "requestId": "5141f66e-53d6-458f-baa8-76f2c7f7c21b",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 28,
+      "requestId": "c528e88b-c7d5-43e6-8832-1edf30548a8d",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "policy.get",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 29,
+      "requestId": "5141f66e-53d6-458f-baa8-76f2c7f7c21b",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "SENSITIVE_REVIEW_INPUT_INVALID",
+      "path": null,
+      "at": "window-CdDONP-k.js:9845:41"
+    },
+    {
+      "seq": 30,
+      "requestId": "c528e88b-c7d5-43e6-8832-1edf30548a8d",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "policy.get",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 31,
+      "requestId": "814ea762-3cf4-41b2-b051-69010b03398e",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "policy.set",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 32,
+      "requestId": "814ea762-3cf4-41b2-b051-69010b03398e",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "policy.set",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 33,
+      "requestId": "4714f6c1-1aef-4d86-870a-19bf45d7c729",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "scan.run",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 34,
+      "requestId": "4714f6c1-1aef-4d86-870a-19bf45d7c729",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "scan.run",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 35,
+      "requestId": "79ffbffc-11e1-408b-9c49-8337d65fa6d9",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "resolve.run",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 36,
+      "requestId": "79ffbffc-11e1-408b-9c49-8337d65fa6d9",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "resolve.run",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 37,
+      "requestId": "8ba28afc-8be0-40e9-b4a5-d060c1a54a14",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 38,
+      "requestId": "18adbc4d-46e6-4e89-b8ce-bb43a90fbc36",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 39,
+      "requestId": "18adbc4d-46e6-4e89-b8ce-bb43a90fbc36",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-CdDONP-k.js:9009:75"
+    },
+    {
+      "seq": 40,
+      "requestId": "8ba28afc-8be0-40e9-b4a5-d060c1a54a14",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 41,
+      "requestId": "f49d0291-2b2c-46e8-81ae-5533e0470ba7",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 42,
+      "requestId": "f49d0291-2b2c-46e8-81ae-5533e0470ba7",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 43,
+      "requestId": "a2eaf8fc-377a-49e8-b923-77dc2a37d85a",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 44,
+      "requestId": "98f43e19-e430-4987-bc6d-75ae635163f7",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 45,
+      "requestId": "98f43e19-e430-4987-bc6d-75ae635163f7",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-CdDONP-k.js:9009:75"
+    },
+    {
+      "seq": 46,
+      "requestId": "a2eaf8fc-377a-49e8-b923-77dc2a37d85a",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 47,
+      "requestId": "484fc1b4-10ad-4393-8b11-facb58cb8c6e",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 48,
+      "requestId": "484fc1b4-10ad-4393-8b11-facb58cb8c6e",
+      "workspaceId": "71399299-75fa-4cbb-94eb-249bc6fd71fb",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 49,
+      "requestId": "8e2ccfdc-f2c1-4705-a5c4-80ce36a1910b",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 50,
+      "requestId": "13fe6e83-938b-4103-b993-e0c2fc0ec9d3",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 51,
+      "requestId": "13fe6e83-938b-4103-b993-e0c2fc0ec9d3",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-CdDONP-k.js:9009:75"
+    },
+    {
+      "seq": 52,
+      "requestId": "8e2ccfdc-f2c1-4705-a5c4-80ce36a1910b",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 53,
+      "requestId": "be8f4379-88d1-4660-991a-e7b0882e27cf",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 54,
+      "requestId": "be8f4379-88d1-4660-991a-e7b0882e27cf",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 55,
+      "requestId": "38e8a369-3097-41d1-8f23-6cfdbbffd993",
+      "workspaceId": "055c4b88-e8bc-4848-b700-1b7c40e4e0b6",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    }
+  ]
+}

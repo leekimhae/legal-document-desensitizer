@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "mode": "review-step-only",
+  "status": "partial",
+  "capturedAt": "2026-09-22T14:46:47.828Z",
+  "caseFailures": [
+    {
+      "seq": 15,
+      "requestId": "d3d53822-13cc-4f4e-bb80-dba172e5c026",
+      "action": "review.list",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 16,
+      "requestId": "d3d53822-13cc-4f4e-bb80-dba172e5c026",
+      "action": "review.list",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 17,
+      "requestId": "399faa09-158a-4342-b6f5-8949a0fbec52",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 18,
+      "requestId": "399faa09-158a-4342-b6f5-8949a0fbec52",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 19,
+      "requestId": "4f367a50-f077-4209-a1ec-f4aed4937923",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 20,
+      "requestId": "4f367a50-f077-4209-a1ec-f4aed4937923",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 21,
+      "requestId": "c33104fa-77e6-4493-836f-f690a1dc91de",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 22,
+      "requestId": "c33104fa-77e6-4493-836f-f690a1dc91de",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 23,
+      "requestId": "2e1ebe97-0964-427c-9498-780dd298bbc2",
+      "action": "review.decide",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 24,
+      "requestId": "2e1ebe97-0964-427c-9498-780dd298bbc2",
+      "action": "review.decide",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 25,
+      "requestId": "0f02fd32-4c93-4c98-877d-faa5d0760831",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 26,
+      "requestId": "0f02fd32-4c93-4c98-877d-faa5d0760831",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-BI4ktiXg.js:1403:73"
+    },
+    {
+      "seq": 27,
+      "requestId": "8ab05c5f-dfa0-4df2-9f92-a352ca6ee7b9",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 28,
+      "requestId": "8ab05c5f-dfa0-4df2-9f92-a352ca6ee7b9",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 29,
+      "requestId": "249d6e5e-aed1-4597-9ddb-df7b4f10a6e7",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 30,
+      "requestId": "249d6e5e-aed1-4597-9ddb-df7b4f10a6e7",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-BI4ktiXg.js:1403:73"
+    },
+    {
+      "seq": 31,
+      "requestId": "f5d54ee0-3f1d-4168-8a9c-f73b608ca3df",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 32,
+      "requestId": "f5d54ee0-3f1d-4168-8a9c-f73b608ca3df",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "SENSITIVE_DECISION_JOURNAL_TAMPERED",
+      "path": null,
+      "at": "window-BI4ktiXg.js:9818:13"
+    },
+    {
+      "seq": 33,
+      "requestId": "beb8f645-46e7-482e-a339-2593130631bb",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 34,
+      "requestId": "beb8f645-46e7-482e-a339-2593130631bb",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 35,
+      "requestId": "f654b69a-2ae0-48de-923c-eccaeef44f64",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 36,
+      "requestId": "f654b69a-2ae0-48de-923c-eccaeef44f64",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 37,
+      "requestId": "5d59d33e-b91b-4206-bfbb-66fcd3ed178b",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 38,
+      "requestId": "5d59d33e-b91b-4206-bfbb-66fcd3ed178b",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-BI4ktiXg.js:8935:75"
+    },
+    {
+      "seq": 39,
+      "requestId": "9b2e3152-a55f-4f82-94f6-b902c0b21062",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 40,
+      "requestId": "9b2e3152-a55f-4f82-94f6-b902c0b21062",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-BI4ktiXg.js:8935:75"
+    },
+    {
+      "seq": 41,
+      "requestId": "6dce43c6-b82b-46d6-a98d-432721fd41a4",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 42,
+      "requestId": "6dce43c6-b82b-46d6-a98d-432721fd41a4",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-BI4ktiXg.js:8935:75"
+    },
+    {
+      "seq": 43,
+      "requestId": "df2d11a2-a4c8-4705-9c76-c0b960524185",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 44,
+      "requestId": "df2d11a2-a4c8-4705-9c76-c0b960524185",
+      "action": "review.snapshot",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-BI4ktiXg.js:8935:75"
+    },
+    {
+      "seq": 45,
+      "requestId": "57ba5e2c-605b-4b58-a0bf-6e3422dce1db",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 46,
+      "requestId": "57ba5e2c-605b-4b58-a0bf-6e3422dce1db",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    }
+  ],
+  "runtime": {
+    "electron": "44.1.1",
+    "platform": "win32",
+    "hardwareAcceleration": false
+  },
+  "checks": {
+    "reviewStepCaseIsPreparedThroughTheProduct": true,
+    "reviewStepReadsThroughTheRenderer": true,
+    "reviewStepScreenshotCaptured": true,
+    "reviewFailureShownThenRecovered": true,
+    "reviewBusyIsNamedAndNotDrawnAsData": true
+  },
+  "readings": {
+    "runId": "7c3a9170-cef6-4c9b-b869-fb68998ca749",
+    "buildCaseAcceptance": "out/main/case-acceptance.js",
+    "reviewStepWorkspaceId": "6617d6c0-6510-4b1f-94db-46ec29895fab",
+    "reviewStepCaseLabel": "窗口验收复核案件",
+    "reviewStepScanRequestId": "6a1b2772-9faa-421a-9197-7e09586608d2",
+    "reviewStepScanBusyRetries": 1,
+    "reviewStepScanAttemptIds": [
+      "6a1b2772-9faa-421a-9197-7e09586608d2",
+      "ede92a21-3e72-4dbd-a000-f1a2459a41c0"
+    ],
+    "reviewStepRows": "bc400ffe-d5fa-47aa-8ac3-894ce97f094c#bc400ffe-d5fa-47aa-8ac3-894ce97f094c:30",
+    "review-normalPageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "bc400ffe-d5fa-47aa-8ac3-894ce97f094c#bc400ffe-d5fa-47aa-8ac3-894ce97f094c:30"
+      ]
+    },
+    "review-normalTarget": {
+      "windowId": 1,
+      "webContentsId": 1,
+      "assertedWebContentsId": 1,
+      "hash": "#review"
+    },
+    "review-normalScreenshot": "artifacts\\WB-02\\WB-03\\review-normal-7c3a9170.png",
+    "review-normalFrameSha256": "f944d1d2cde2af43bbcaee8dbb3b3d93b6bf8d5175dba59918487e302037cfc1",
+    "review-normalDiffersFromBeforeReviewFrame": true,
+    "review-normalBeforeReviewFrameSha256": "ca1c6663e90f3501b0688e6482f4e8c4cc64fce0324d6079ccc0f1a300918fe1",
+    "review-normalTableScreenshot": "artifacts\\WB-02\\WB-03\\review-normal-7c3a9170-table.png",
+    "review-normalTablePageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "bc400ffe-d5fa-47aa-8ac3-894ce97f094c#bc400ffe-d5fa-47aa-8ac3-894ce97f094c:30"
+      ]
+    },
+    "reviewStepFrames": {
+      "ok": true,
+      "missing": []
+    },
+    "reviewFailurePageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [],
+      "text": "律师复核这一步读不出结果The trail does not hold together, so nothing in it can be relied on（SENSITIVE_DECISION_JOURNAL_TAMPERED）当前仅供查看：复核有效性校验尚未完成，暂不能据此发布。"
+    },
+    "reviewFailureScreenshot": "artifacts\\WB-02\\WB-03\\review-failure-7c3a9170.png",
+    "reviewRecoveredPageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "bc400ffe-d5fa-47aa-8ac3-894ce97f094c#bc400ffe-d5fa-47aa-8ac3-894ce97f094c:30"
+      ],
+      "text": "律师复核逐行查看共 1 处发现、已作决定 1 条、仍未决 0 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。每一行是一处发现。\"当前记录的决定（效力待校验）\"是该处目前记着的决定，是否仍然适用尚未校验。行类别当前记录的决定（效力待校验）记录的代称bc400ffe-d5fa-47aa-8ac3-894ce97f094c#bc400ffe-d5fa-47aa-8ac3-894ce97f094c:30phone保留原文—当前仅供查看：复核有效性校验尚未完成，暂不能据此"
+    },
+    "reviewRecoveredScreenshot": "artifacts\\WB-02\\WB-03\\review-recovered-7c3a9170.png",
+    "reviewBusyExhausted": {
+      "complete": true,
+      "attempts": 4,
+      "withoutId": 0,
+      "requestIds": [
+        "5d59d33e-b91b-4206-bfbb-66fcd3ed178b",
+        "9b2e3152-a55f-4f82-94f6-b902c0b21062",
+        "6dce43c6-b82b-46d6-a98d-432721fd41a4",
+        "df2d11a2-a4c8-4705-9c76-c0b960524185"
+      ],
+      "mark": 36,
+      "maxSeq": 44,
+      "gapless": true,
+      "droppedInPhase": 8,
+      "rows": [],
+      "text": "律师复核这一步读不出结果工作区正在处理另一项操作，请稍后重试。（BUSY）当前仅供查看：复核有效性校验尚未完成，暂不能据此发布。"
+    },
+    "reviewBusyScreenshot": "artifacts\\WB-02\\WB-03\\review-busy-7c3a9170.png",
+    "reviewBusyRecovered": {
+      "rows": [
+        "bc400ffe-d5fa-47aa-8ac3-894ce97f094c#bc400ffe-d5fa-47aa-8ac3-894ce97f094c:30"
+      ],
+      "text": "律师复核逐行查看共 1 处发现、已作决定 1 条、仍未决 0 处。 本页只呈现当前记录的内容，不判断这些记录是否仍然适用。每一行是一处发现。\"当前记录的决定（效力待校验）\"是该处目前记着的决定，是否仍然适用尚未校验。行类别当前记录的决定（效力待校验）记录的代称bc400ffe-d5fa-47aa-8ac3-894ce9"
+    },
+    "reviewBusyRecoveredScreenshot": "artifacts\\WB-02\\WB-03\\review-busy-recovered-7c3a9170.png"
+  },
+  "sourceSha256": {
+    "desktop/electron/case/case-controller.ts": "16413bf77f86f93a765db5a59a5c9f687d1f1bfef46dc6b5a93dd7ec742afef8",
+    "desktop/electron/case/engine-session.ts": "2c41846b40979fb592cabfa1cc22a85a3ee5163e58a1d9038587281c6cfd76d4",
+    "desktop/electron/case/register.ts": "77088f59598d2512b02600a6041b8a1e8237dd1e8422a13431b60d9ab22156fb",
+    "desktop/electron/case/session-registry.ts": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+    "desktop/electron/case/commit-store.ts": "ad9607e76ace468635c96fb7d85a30e7ef2d8f94fc79a26cd0f5e37fe8568850",
+    "desktop/electron/case/passphrase-record.ts": "d3f54f483ec807e785b45c294c1cb68d1f7239ea51c86fae235787fa6fad597c",
+    "desktop/electron/case/secret-prompt.ts": "412a002d2d5ed52aaba495e9a348fd132cf3414cab38a6b05a7786bbec5f5c76",
+    "desktop/electron/window.ts": "b597f3b26ff206b702c77da70d82ead7077b2d45679fcc9b24658e9b73dd4cbd",
+    "desktop/electron/preload.ts": "a60bffef56da8427f5f774aa0c7b95a9beb93675ca799b804eccb79c329f2239",
+    "desktop/shared/case-contract.ts": "536a508d8c2f4953ecda0ef8e9e74e58ec4f8bad0c31dd62079ab531bd0e93c1",
+    "desktop/shared/case-client.ts": "69115f08bc289133c09d3b836341fda137aa20b19c7cd659f8cb4e391ee96c81",
+    "desktop/electron/case-acceptance.ts": "e2c621cf3c2558d36311fb167c657552d25a46ef648623814aa41669a0c50f95",
+    "desktop/electron/acceptance-timeout.ts": "05392f1c8ec6e94d928e664db2045d922bb8650a5a56d668c40ae548cd2fe741",
+    "tools/acceptance/run-case-window.mjs": "21dbcc72964f4160d953c2c56a3cfefcf47b9ac74cfc751e7b8aa237a49900f4",
+    "tools/acceptance/case-index.js": "d5ba1b87b8ae805455f86e3c0c3c064803cd016b3a861c0ed58e10cbac3930c8",
+    "tools/acceptance/answer-secret-prompt.py": "847c926f395339f35aefc5a2284169a187ec979325360bfbfa637ad8c6800459"
+  },
+  "actions": [
+    "policy.catalog",
+    "policy.get",
+    "policy.set",
+    "scan.run",
+    "scan.receipt",
+    "resolve.run",
+    "vault.seal",
+    "task.status"
+  ],
+  "reviewStepActions": [
+    "review.snapshot",
+    "decisions.state",
+    "review.decide"
+  ],
+  "boundaries": "Renderer -> preload contextBridge -> ipcRenderer.invoke -> contents.ipc.handle (sender check, navigation generation) -> controller.handle -> real runCaseJob -> real SidecarHost.exe + sidecar_worker.py. The native passphrase dialog is driven by tools/acceptance/answer-secret-prompt.py pressing its real controls - automation into the actual EDIT/OK/Cancel controls, with the synthetic passphrase supplied on that driver's command line; collectSecret remains the production collector, so no passphrase is handed to the seal directly. The folder picker is the one substituted seam.",
+  "hardwareAcceleration": "disabled by `--disable-gpu` (see tools/acceptance/case-index.js); this reading covers the software-rendering condition only and says nothing about default GPU mode"
+}

@@ -6,6 +6,7 @@ import { ImportPanel } from './ImportPanel';
 import { RecognitionPanel } from './RecognitionPanel';
 import { ReviewPanel } from './ReviewPanel';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { subscribeWorkspaceRequests, workspaceRequestsInFlight } from './workspace-inflight.ts';
 
 function subscribeRoute(listener: () => void): () => void {
   window.addEventListener('hashchange', listener);
@@ -29,6 +30,13 @@ export function App(): React.JSX.Element {
   const [importBusy, setImportBusy] = useState(false);
   const [recognitionBusy, setRecognitionBusy] = useState(false);
   const [reviewBusy, setReviewBusy] = useState(false);
+  // The workspace controller is single-flight, so "is the channel busy" is part of the same decision
+  // as the panels' own claims - and it is the only term that survives a panel which unmounted while
+  // its request was still running.  Without it the buttons stay usable while Main would refuse the
+  // click: the 15e reading of 2026-09-23 is exactly that (`打开已有工作区` clicked with `disabled`
+  // false, refused `BUSY` by a `list-imports` the page itself had left in flight).  See
+  // `workspace-inflight.ts`.
+  const workspaceChannelBusy = useSyncExternalStore(subscribeWorkspaceRequests, workspaceRequestsInFlight) > 0;
   const stage = useSyncExternalStore(subscribeRoute, routeSnapshot);
   const network = useSyncExternalStore(subscribeNetwork, networkSnapshot);
   const index = stages.indexOf(stage);
@@ -83,7 +91,7 @@ export function App(): React.JSX.Element {
           </div>
           <p className="runtime-status" role="status"><span aria-hidden="true" />核心运行时：尚未连接</p>
         </div>
-        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={importBusy || recognitionBusy || reviewBusy} />
+        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={importBusy || recognitionBusy || reviewBusy || workspaceChannelBusy} />
         {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy} hidden={false} /> : null}
         {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy} /> : null}
         {/* 复核这一步只读：写入入口不在这里，原因写在面板上（见 ReviewPanel 的说明）。 */}

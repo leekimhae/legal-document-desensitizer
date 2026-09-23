@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-03",
+  "run": "run10",
+  "scenario": "15e switch-cases-while-reading",
+  "runId": "6378753b-6460-4908-a602-143f17e17b23",
+  "status": "failed",
+  "capturedAt": "2026-09-23T06:07:27.550Z",
+  "exitCode": 1,
+  "lastStage": "15e in flight: hold 甲's read in its lock, leave the review page, open 乙, then release 甲",
+  "endedAt": "the board's own assertion \"Main refused the switch at open: BUSY\"; no verdict line, so no case-window-review-step.json was written",
+  "readingsPresent": [
+    "reviewSwitchBackJia",
+    "reviewSwitchGuardDropped",
+    "reviewSwitchGuardRecords",
+    "reviewSwitchImportTrace",
+    "reviewSwitchInFlight",
+    "reviewSwitchJia",
+    "reviewSwitchJiaRows",
+    "reviewSwitchOpenHolder",
+    "reviewSwitchOpenHolderOnPage",
+    "reviewSwitchOpenSteps",
+    "reviewSwitchOpenWhileInFlight",
+    "reviewSwitchPanelTrace",
+    "reviewSwitchSwitchButtonWhileReading",
+    "reviewSwitchYi"
+  ],
+  "readingsAbsent": [
+    "reviewSwitchBeforeRelease",
+    "reviewSwitchLateJiaAnswer",
+    "reviewSwitchAfterLateSamples",
+    "reviewSwitchInFlightCounts",
+    "reviewSwitchScreenshots"
+  ],
+  "files": {
+    "case-window-review-step-failure.json": {
+      "bytes": 32224,
+      "sha256": "c71f1818e6db2662cd10effa3d96985c2199a9be534180dfd6291cdea5de4512"
+    },
+    "run-start-6378753b-6460-4908-a602-143f17e17b23.json": {
+      "bytes": 698,
+      "sha256": "475c4c3be56ef3e5baca84e95632c5c47f274e85ade800767980bcda2879c88a"
+    },
+    "run-start-d0397885-252a-4ae1-a064-5de2d50311b0.json": {
+      "bytes": 698,
+      "sha256": "fac49dd286f3c06c52b429b213d0e4ba2be7f0820891249174d898054966079a"
+    },
+    "window.log": {
+      "bytes": 4350,
+      "sha256": "4cb17b540023884e62d8f6f9c63b3f3276462a3c3559505f036841d1c10555a9"
+    },
+    "exit-code.txt": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "timing.txt": {
+      "bytes": 52,
+      "sha256": "11ca295c38fdd94b62dfccc2ecc05412db23bcf496dcc42ca82b7d0a19ed7afc"
+    },
+    "prelaunch.json": {
+      "bytes": 1717,
+      "sha256": "897050c8084cc34679779431632f4843c7033a82f9f249b031ca0b3e5fd10d32"
+    }
+  }
+}

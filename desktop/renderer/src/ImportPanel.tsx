@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { workspaceFailure, workspaceResponseSchema, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { importMessages, type ImportView } from '../../shared/import-contract.ts';
+import { noteWorkspaceRequestFinished, noteWorkspaceRequestStarted } from './workspace-inflight.ts';
 
 const empty: ImportView = { documents: [], lastBatch: null };
 function size(bytes: number): string { return bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`; }
@@ -52,6 +53,11 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
       return;
     }
     pending.current = true; setBusy(true); setError(null); setNotice('');
+    // Taken **after** the guard above: this counts what Main was asked to run, and it is released in
+    // the `finally` below rather than by this panel's `busy` state.  Leaving `#workspace` unmounts
+    // the panel while this request is still running, and this panel's own flag would then say "not
+    // busy" while the request still holds the controller's single-flight guard.
+    noteWorkspaceRequestStarted(id);
     const entry: ImportPanelTrace = { requestId: id, action, sentAt: Date.now(), settledAt: null,
       response: null, suppressed: false };
     trace(entry);
@@ -77,7 +83,11 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
       entry.response = { ok: false, code: 'WORKSPACE_IO' };
       if (live()) { setError('本地导入连接中断，请重新打开工作区核对结果。'); setView(empty); onWorkspaceChange(null); }
     }
-    finally { entry.settledAt = Date.now(); pending.current = false; if (live()) setBusy(false); }
+    // Released unconditionally, outside `live()`: this instance's `live` is false the moment the
+    // panel unmounts or `workspace` changes, and the request it left behind is exactly the one that
+    // still holds the guard.  Tying the release to `live()` would lose it and leave the buttons
+    // usable while Main is still busy - which is the reading this module exists to remove.
+    finally { entry.settledAt = Date.now(); pending.current = false; noteWorkspaceRequestFinished(id); if (live()) setBusy(false); }
   }
   useEffect(() => {
     let live = true;

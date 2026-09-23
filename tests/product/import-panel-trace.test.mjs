@@ -28,9 +28,15 @@ const OUT = join(root, 'artifacts', 'WB-03', 'panel');
 
 async function compile() {
   const url = (path) => pathToFileURL(join(root, path)).href;
+  // Every import the panel makes is rewritten to an absolute file URL: this harness compiles a *copy*
+  // that lives under `artifacts/`, so a relative specifier would resolve against the copy's directory.
+  // (`./workspace-inflight.ts` was added on 2026-09-23 - the panel takes its in-flight count from it -
+  // and without this line the copy simply would not load, failing all three checks below for a reason
+  // that has nothing to do with what they ask.)
   const prepared = (await readFile(join(root, SOURCE), 'utf8'))
     .replaceAll("'../../shared/workspace-contract.ts'", `'${url('desktop/shared/workspace-contract.ts')}'`)
-    .replaceAll("'../../shared/import-contract.ts'", `'${url('desktop/shared/import-contract.ts')}'`);
+    .replaceAll("'../../shared/import-contract.ts'", `'${url('desktop/shared/import-contract.ts')}'`)
+    .replaceAll("'./workspace-inflight.ts'", `'${url('desktop/renderer/src/workspace-inflight.ts')}'`);
   const { transformWithEsbuild } = await import('vite');
   const { code } = await transformWithEsbuild(prepared, SOURCE,
     { loader: 'tsx', jsx: 'automatic', format: 'esm', target: 'esnext' });

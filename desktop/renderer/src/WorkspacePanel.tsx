@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { workspaceFailure, workspaceResponseSchema, type WorkspaceBridge, type WorkspaceResponse, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { noteWorkspaceRequestFinished, noteWorkspaceRequestStarted } from './workspace-inflight.ts';
 
 declare global { interface Window { caseWorkspace: WorkspaceBridge } }
 
@@ -82,6 +83,10 @@ export function WorkspacePanel({ workspace, onWorkspaceChange: setWorkspace, onB
       return;
     }
     pending.current = true; setBusy(true); setError(null); setNotice('');
+    // Counted beside the panel's own flag: this panel's `busy` is enough for itself, but the count is
+    // what lets `App` keep *its* buttons honest in one place.  The mount `status` request is not
+    // counted because this panel starts `busy` at `true` and only clears it when that answer lands.
+    noteWorkspaceRequestStarted(id);
     const entry: WorkspacePanelTrace = { requestId: id, action, sentAt: Date.now(), settledAt: null,
       response: null, suppressed: false };
     trace(entry);
@@ -101,7 +106,7 @@ export function WorkspacePanel({ workspace, onWorkspaceChange: setWorkspace, onB
         : null;
       accept(accepted, action);
     } catch { accept(workspaceFailure(id, 'WORKSPACE_IO'), action); }
-    finally { entry.settledAt = Date.now(); pending.current = false; setBusy(false); }
+    finally { entry.settledAt = Date.now(); pending.current = false; noteWorkspaceRequestFinished(id); setBusy(false); }
   }
   return <section className="workspace-panel" aria-label="本地工作区" data-workspace-state={busy ? 'busy' : workspace ? 'ready' : 'empty'}>
     <div className="workspace-panel-heading"><h2>本地工作区</h2><span className="task-badge">{workspace ? '已创建 · 尚未发布' : '尚未打开'}</span></div>

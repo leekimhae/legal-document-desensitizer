@@ -1,0 +1,34 @@
+{
+  "scenario": "wb03-15e-switch-cases-while-reading",
+  "label": "run10",
+  "launchForm": "electron as a direct child of the project runner tools/acceptance/run-case-window.mjs (the entry pnpm acceptance:case calls)",
+  "hostForm": "foreground host shell, sandbox exemption requested (documented in docs/verification/WB-03-阻塞交接.md section 1)",
+  "entry": "tools/acceptance/run-case-window.mjs",
+  "childArgv": [
+    "tools/acceptance/case-index.js",
+    "--user-data-dir=<runner mkdtemp>/.wb02-case-window-*/profile",
+    "--disable-gpu"
+  ],
+  "env": [
+    "WB02_REVIEW_STEP_ONLY=1",
+    "WB02_REVIEW_SWITCH=1",
+    "WB02_SOURCE_SHA=70188c1"
+  ],
+  "absentEnv": [
+    "WB02_DISABLE_HW_ACCEL (not set: no experiment)",
+    "WB02_REVIEW_FAILURE_ONLY",
+    "WB02_REVIEW_BUSY",
+    "WB02_BUSY_STAGE",
+    "WB02_IPC_ONLY"
+  ],
+  "sourceShaEnv": "70188c1",
+  "headFull": "70188c1bf86c1cfc02a0619996fabc30d66816d1",
+  "lastCommitTouchingDesktop": "8f61fdb 2026-09-23 12:13:29 +0800 wb03: read the guard's holder from the guard, not from a mounted panel",
+  "bundlePath": "out/main/case-acceptance.js",
+  "bundleSha256": "e1e8c5223b0ca608a5973e6900327fdecadc16a70ed591438a40e1dfd5b68143",
+  "bundleFreshness": "bundle mtime 2026-09-23T04:45:35Z is newer than every tracked file under desktop/ and tools/acceptance (newest: desktop/renderer/src/ImportPanel.tsx 2026-09-23T04:09:13Z)",
+  "profileForm": "independent per-run profile created by the runner via mkdtemp under .wb02-case-window-*",
+  "rawLog": ".runtime/wb03-run10/window.log (complete child stdout+stderr, forwarded by the runner; NOT the runner tail verdict)",
+  "exitCodeFile": ".runtime/wb03-run10/exit-code.txt",
+  "at": "2026-09-23T05:55:49.284Z"
+}

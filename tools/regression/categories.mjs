@@ -252,6 +252,7 @@ export const MEMBERSHIP = {
     'tests/product/preview-window.test.mjs',
     'tests/product/region-panel.test.mjs',
     'tests/product/renderer-shell.test.mjs',
+    'tests/product/workspace-channel-busy.test.mjs',
     'demo/tests/manual-redaction.test.mjs',
     'demo/tests/offline-demo.test.mjs',
   ],

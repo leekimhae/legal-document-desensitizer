@@ -130,5 +130,16 @@ open: BUSY`），**没有结论行** ⇒ 按纪律：这不是"15e 通过"，是
 - 15e 的 ④⑤⑥ **未取得窗口读数**；切案的"迟到返回"仍**无窗口读数**；
 - 数据变化场景、**原配置下的完整窗口验收**：仍未做（13c、忙碌两分支、切案 15a–15d 的 `status` 依设计都是 `partial`）；
 - **WB-03 整体仍为部分完成**；本档案**不构成** 15e 通过、也不构成整体门禁通过；
-- 换过源的板子（`App.tsx` / `ImportPanel.tsx` / `WorkspacePanel.tsx` 被 T02.1、T02.2、WB-02 等绑定）
-  一律**过期**，刷新只能靠重跑，**不得手改哈希**（清单与入口见 `.runtime/wb03-stale-window-boards.md`）。
+- 换过源的板子一律**过期**，刷新只能靠重跑，**不得手改哈希**（清单与入口见 `.runtime/wb03-stale-window-boards.md`）。
+  按**全 `artifacts/` 扫描**（不按目录猜），绑定本次改过的 `App.tsx`／`ImportPanel.tsx`／`WorkspacePanel.tsx`
+  的产物共四个：**T01.4、T02.1、T02.2、T04.4（routing-window）**。其中 **T01.4 是本轮新过期的**
+  （`artifacts/T01.4/shell-acceptance.json` 绑定 `App.tsx`，而它此前不在过期清单里；全量套件里
+  `T01.4 real Electron journeys and screenshots match the current shell sources` 因此转红）——
+  本档案 §8 的初稿曾写"没有新增过期板"，**此处更正**。T02.1／T02.2／T04.4(routing-window) 在本轮之前
+  就已过期，本轮不给它们新的状态变化。
+- **全量产品套件**（本轮唯一一次，后台跑完）：**946 项、916 通过、30 失败**（约 33 分钟）。其中
+  **由本次改动直接造成者 1 条（T01.4）**；**既有过期产物 3 条**（`full-regression-acceptance-contract`
+  比对的是 09-21 的 T09.1 产物：177 vs 盘上 200 个测试文件、`categories.mjs` 摘要亦不等）；
+  **单跑即绿 1 条**（`renderer-shell` 的 busy gating 那条，单跑 14/14）；**其余 25 条未归因**
+  （引擎／Python 重度集成、两个原生窗口、`document-routing-acceptance` 等，均不绑本次改过的文件，
+  但**本轮未做基线对照**，故不写成"与本次无关已获证明"）。

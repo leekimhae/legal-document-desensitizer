@@ -1,0 +1,63 @@
+{
+  "scenario": "wb03-15e-switch-cases-while-reading-retest",
+  "label": "run11",
+  "why": "retest after the minimal fix; the last bundle predated the fix, so a rebuild was required before the run could be about the current build (same rule as the project notes: verify the bundle is newer than the sources, or start through `pnpm acceptance:case`, which builds)",
+  "gitHead": "87db21d81ef3656073dc12efdf3532d56317dc5a",
+  "gitHeadShort": "87db21d",
+  "buildCommand": "node node_modules/electron-vite/bin/electron-vite.js build --config desktop/electron.vite.config.ts",
+  "buildResult": "exit 0, \"✓ built in 987ms\"",
+  "bundleNewerThanEveryTrackedSource": true,
+  "newestTrackedSource": "desktop/renderer/src/App.tsx @ 2026-09-23T06:11:47.650Z",
+  "bundleMtime": "2026-09-23T07:05:56.630Z",
+  "mainBundle": {
+    "path": "out/main/case-acceptance.js",
+    "sha256": "e1e8c5223b0ca608a5973e6900327fdecadc16a70ed591438a40e1dfd5b68143"
+  },
+  "rendererAssets": [
+    {
+      "path": "out\\renderer\\assets\\error-boundary-acceptance-C3FrMlOX.js",
+      "sha256": "2bbb70debf8be987e0509afcb680d432a05e3e0cbd90f1fab5d7d9733ef04bae"
+    },
+    {
+      "path": "out\\renderer\\assets\\index-D5HaYqmQ.js",
+      "sha256": "834eea28ee24340646230f95c3441129a8b00e843146d0f0c6faa62acb74a614"
+    },
+    {
+      "path": "out\\renderer\\assets\\styles-Cf8-hPiU.js",
+      "sha256": "2a526552a7b494f00ece8690cd6c895f525f84c1210b30a70b3c68c4778890c5"
+    }
+  ],
+  "fixReachedTheBundle": {
+    "noteWorkspaceRequestFinished (renderer)": 3,
+    "workspaceRequestsInFlight (renderer)": 2,
+    "noteWorkspaceGuard (main chunks)": 4,
+    "holderRequestId (main chunks)": 3,
+    "reviewSwitchOpenHolder (main)": 2,
+    "reviewSwitchGuardRecords (main)": 1,
+    "__wb02ImportTrace (renderer)": 1
+  },
+  "nativeHosts": [
+    {
+      "name": "PathBroker.exe",
+      "bytes": 19456,
+      "mtime": "2026-09-23T07:05:53.640Z"
+    },
+    {
+      "name": "SidecarHost.exe",
+      "bytes": 51712,
+      "mtime": "2026-09-23T07:05:54.462Z"
+    },
+    {
+      "name": "MineruHost.exe",
+      "bytes": 43520,
+      "mtime": "2026-09-23T07:05:55.279Z"
+    },
+    {
+      "name": "SecretPrompt.exe",
+      "bytes": 10240,
+      "mtime": "2026-09-22T02:57:53.002Z"
+    }
+  ],
+  "appendOnlyBecauseMkdtemp": "profile is the runner's own mkdtemp under .wb02-case-window-*",
+  "at": "2026-09-23T07:06:12.095Z"
+}

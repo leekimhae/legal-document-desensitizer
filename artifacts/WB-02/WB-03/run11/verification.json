@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-03",
+  "run": "run11",
+  "scenario": "15e switch-cases-while-reading, retest on the fixed build",
+  "runId": "97f819d8-e060-4f88-8359-093e8112ad5b",
+  "producerRunStart": "run-start-97f819d8-e060-4f88-8359-093e8112ad5b.json",
+  "mode": "review-step-only",
+  "status": "partial",
+  "capturedAt": "2026-09-23T07:13:07.519Z",
+  "checks": {
+    "reviewStepCaseIsPreparedThroughTheProduct": true,
+    "reviewStepReadsThroughTheRenderer": true,
+    "reviewStepScreenshotCaptured": true,
+    "reviewSwitchStaysOnTheCurrentCase": true
+  },
+  "reachedFifteenE": true,
+  "stepResults": {
+    "1 in-flight read held in its lock": {
+      "outstanding": 1
+    },
+    "button disabled while reading (on #review)": "true",
+    "3 open 乙 through the button": {
+      "buttonBefore": "false",
+      "sent": true,
+      "steps": [
+        "received:started",
+        "beginDraining:ok",
+        "reclaimAll:ok",
+        "open:ok",
+        "settle:ok",
+        "answered:ok"
+      ],
+      "refusal": null,
+      "guardDropped": 0,
+      "panelAfter": {
+        "panelState": "ready",
+        "label": "切换案件乙",
+        "error": "",
+        "status": "切换案件乙内部区：6 个固定分区发布区：尚未发布配置清单：第 1 版工作区编号：d6da6360-a997-49bf-9b54-aa1ca43f75a1"
+      }
+    },
+    "4 乙 on the page before the release": {
+      "caseId": "d6da6360-a997-49bf-9b54-aa1ca43f75a1",
+      "rows": 1,
+      "states": [
+        "undecided"
+      ],
+      "outstandingJia": 1
+    },
+    "5 late answer of the held read": {
+      "terminal": [
+        {
+          "requestId": "a01483c7-0043-4532-aabe-9e7af02e9055",
+          "kind": "thrown",
+          "code": "FORBIDDEN"
+        }
+      ],
+      "outstanding": 0
+    },
+    "6 samples after the late answer": {
+      "samples": 6,
+      "distinctCaseIds": [
+        "d6da6360-a997-49bf-9b54-aa1ca43f75a1"
+      ],
+      "allRowsEqual": true
+    },
+    "counts by workspaceId": {
+      "jia": {
+        "action": "review.snapshot",
+        "workspaceId": "048ae918-911c-4225-b92b-30eb107d36ff",
+        "mark": 52,
+        "maxSeq": 56,
+        "attempts": 1,
+        "requestIds": [
+          "a01483c7-0043-4532-aabe-9e7af02e9055"
+        ],
+        "withoutId": 0,
+        "withoutWorkspace": 0,
+        "foreign": [
+          "d6da6360-a997-49bf-9b54-aa1ca43f75a1"
+        ],
+        "gapless": true,
+        "complete": true
+      },
+      "yi": {
+        "action": "review.snapshot",
+        "workspaceId": "d6da6360-a997-49bf-9b54-aa1ca43f75a1",
+        "mark": 52,
+        "maxSeq": 56,
+        "attempts": 1,
+        "requestIds": [
+          "238820fc-cc1f-4580-98e7-6db743358e6d"
+        ],
+        "withoutId": 0,
+        "withoutWorkspace": 0,
+        "foreign": [
+          "048ae918-911c-4225-b92b-30eb107d36ff"
+        ],
+        "gapless": true,
+        "complete": true
+      }
+    },
+    "15a-15d jia/yi/back": {
+      "jia": "048ae918-911c-4225-b92b-30eb107d36ff",
+      "yi": "d6da6360-a997-49bf-9b54-aa1ca43f75a1",
+      "backJia": "048ae918-911c-4225-b92b-30eb107d36ff"
+    }
+  },
+  "exitCodes": {
+    "runnerProcess": 1,
+    "childProcessAsReportedByTheRunner": 0,
+    "note": "Two different readings, kept apart: the runner exited 1 because its own verdict regex (/# tests|\"status\":\"passed\"/) does not match this mode's verdict line, which the board writes as \"status\":\"partial\" by design. The child exited 0 and printed that line."
+  },
+  "gpu": "no GPU line and no FATAL in the log",
+  "runStartsWritten": [
+    "97f819d8-e060-4f88-8359-093e8112ad5b",
+    "77e52bb0-a896-4b97-bea0-533b2caf4370"
+  ],
+  "unaccountedRunStart": "77e52bb0 (profile .wb02-case-window-GXBuOD, gone from disk, output not retained)",
+  "files": {
+    "window.log": {
+      "bytes": 3052,
+      "sha256": "58b3ea25966366352c222c5b7732d704edcd72e245d99f1f577b6d879f2cfa5b"
+    },
+    "exit-code.txt": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "timing.txt": {
+      "bytes": 52,
+      "sha256": "ea42244c1a2f557e1be39bd1bf40b2811f982bd3204ec9893b0121878b15ecbb"
+    },
+    "prelaunch.json": {
+      "bytes": 2379,
+      "sha256": "8bb5e5140902d899b5f20c6a4317a883e7b27ea0f944cd811304124a6b75fbd5"
+    },
+    "run-start-97f819d8-e060-4f88-8359-093e8112ad5b.json": {
+      "bytes": 698,
+      "sha256": "314f39f1688f74e6a7a8b2365d233aabe41fb7bc7432ef9581e4cbb16c60d096"
+    },
+    "run-start-77e52bb0-a896-4b97-bea0-533b2caf4370.json": {
+      "bytes": 698,
+      "sha256": "97b24b63216c9a33a2e53d2ee0b2912715ab85ef6f6a6aebcd1d431c2a2fab0f"
+    },
+    "case-window-review-step.json": {
+      "bytes": 40152,
+      "sha256": "c3b7a7ed2ed55624c2d5a3c90fe0075890e8291398238129963f9f3ace3e4421"
+    }
+  }
+}

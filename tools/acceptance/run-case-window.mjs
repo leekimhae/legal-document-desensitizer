@@ -17,19 +17,31 @@
 // `finally`.  Its name is checked against the pattern the other runners use, so a
 // bug that pointed this at the repository root would be refused rather than
 // having `rm -rf` pointed at the source tree.
+//
+// Two modes, two verdicts, two artifacts.  `WB02_REVIEW_STEP_ONLY=1` runs one scenario and the board
+// writes `status: "partial"` there **by design**, so its verdict line can never be the full mode's -
+// and run11, which finished 15e and printed that line, was reported as "no verdict" until
+// `fixedPointVerdict` existed.  That recognition is narrow on purpose (see `case-window-report.mjs`),
+// and it is never a pass: the summary says which scope it is, reads the artifact that run wrote rather
+// than the other mode's, and refuses an artifact that predates the run.
 
 import { spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import electron from 'electron';
-import { caseWindowOutcome } from './case-window-report.mjs';
+import { caseWindowOutcome, caseWindowSummary } from './case-window-report.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+/** The mode this runner started the child in.  The child sees the same environment, and the verdict
+ *  line has to name the same mode, so the two readings have to agree before anything is accepted. */
+const fixedPoint = process.env.WB02_REVIEW_STEP_ONLY === '1';
+const startedAt = Date.now();
 const temporary = await mkdtemp(join(root, '.wb02-case-window-'));
 const childPath = relative(root, resolve(temporary));
 if (isAbsolute(childPath) || !/^\.wb02-case-window-[a-zA-Z0-9]+$/.test(childPath)) throw Error('Unsafe temporary path');
 
+let verdict = null;
 try {
   const env = { ...process.env };
   delete env.ELECTRON_RENDERER_URL;
@@ -55,16 +67,23 @@ try {
       // The harness's own verdict line is required before the exit code is believed, and
       // the exit code is not used as a substitute for it - but it is no longer used as a
       // way of forgetting what the child said.  The stage, the way it ended and its last
-      // lines all travel with the failure.
-      const outcome = caseWindowOutcome(output, { code, signal, timedOut });
+      // lines all travel with the failure.  Which line counts as the verdict depends on the
+      // mode that was started: `fixedPoint` is passed in rather than sniffed from the output.
+      const outcome = caseWindowOutcome(output, { code, signal, timedOut }, { fixedPoint });
       if (!outcome.ok) return fail(Error(outcome.message));
+      verdict = outcome.verdict ?? null;
       done();
     });
   });
-  const result = JSON.parse(await readFile(join(root, 'artifacts/WB-02/case-window.json'), 'utf8'));
-  if (result.status !== 'passed' || Object.values(result.checks).some((passed) => passed !== true))
-    throw Error('Incomplete acceptance');
-  console.log(JSON.stringify({ task: result.task, status: result.status, checks: result.checks }));
+  // The artifact this run wrote - not the other mode's, which would report an older run's checks under
+  // this run's name.  `caseWindowSummary` refuses an artifact that predates the run, one whose checks
+  // are not all true, and a fixed-point verdict that dropped a check the artifact declares; the scope
+  // it prints is the fixed-point scenario, never WB-02 or WB-03 acceptance.
+  const artifactName = fixedPoint ? 'case-window-review-step.json' : 'case-window.json';
+  const summary = caseWindowSummary(JSON.parse(await readFile(join(root, 'artifacts/WB-02', artifactName), 'utf8')),
+    { fixedPoint, startedAt, verdict });
+  if (!summary.ok) throw Error(summary.message);
+  console.log(JSON.stringify(summary.report));
 } finally {
   // The profile holds several hundred files, so the host's bulk-delete guard can
   // refuse this removal.  That is a fact about housekeeping, not about the

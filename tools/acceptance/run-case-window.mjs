@@ -30,12 +30,16 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import electron from 'electron';
-import { caseWindowOutcome, caseWindowSummary } from './case-window-report.mjs';
+import { caseWindowOutcome, caseWindowSummary, fixedPointRequiredChecks } from './case-window-report.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 /** The mode this runner started the child in.  The child sees the same environment, and the verdict
  *  line has to name the same mode, so the two readings have to agree before anything is accepted. */
 const fixedPoint = process.env.WB02_REVIEW_STEP_ONLY === '1';
+/** What this launch's own switches owe (`WB02_REVIEW_SWITCH` and friends).  Read from the environment
+ *  the child was started with - never from what the verdict and the artifact happen to agree on, since
+ *  two records that both drop the same check agree perfectly. */
+const requiredChecks = fixedPoint ? fixedPointRequiredChecks() : [];
 const startedAt = Date.now();
 const temporary = await mkdtemp(join(root, '.wb02-case-window-'));
 const childPath = relative(root, resolve(temporary));
@@ -69,19 +73,20 @@ try {
       // way of forgetting what the child said.  The stage, the way it ended and its last
       // lines all travel with the failure.  Which line counts as the verdict depends on the
       // mode that was started: `fixedPoint` is passed in rather than sniffed from the output.
-      const outcome = caseWindowOutcome(output, { code, signal, timedOut }, { fixedPoint });
+      const outcome = caseWindowOutcome(output, { code, signal, timedOut }, { fixedPoint, requiredChecks });
       if (!outcome.ok) return fail(Error(outcome.message));
       verdict = outcome.verdict ?? null;
       done();
     });
   });
   // The artifact this run wrote - not the other mode's, which would report an older run's checks under
-  // this run's name.  `caseWindowSummary` refuses an artifact that predates the run, one whose checks
-  // are not all true, and a fixed-point verdict that dropped a check the artifact declares; the scope
-  // it prints is the fixed-point scenario, never WB-02 or WB-03 acceptance.
+  // this run's name.  `caseWindowSummary` refuses an artifact that predates the run or names another
+  // board, one that does not report exactly the checks this launch required, and a verdict that is not
+  // the same run's (`runId` compared strictly); the scope it prints is the fixed-point scenario, never
+  // WB-02 or WB-03 acceptance.
   const artifactName = fixedPoint ? 'case-window-review-step.json' : 'case-window.json';
   const summary = caseWindowSummary(JSON.parse(await readFile(join(root, 'artifacts/WB-02', artifactName), 'utf8')),
-    { fixedPoint, startedAt, verdict });
+    { fixedPoint, startedAt, verdict, requiredChecks });
   if (!summary.ok) throw Error(summary.message);
   console.log(JSON.stringify(summary.report));
 } finally {

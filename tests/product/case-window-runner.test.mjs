@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { caseWindowOutcome, caseWindowSummary, gpuAbortReading, lastStage, tail } from '../../tools/acceptance/case-window-report.mjs';
+import { caseWindowOutcome, caseWindowSummary, fixedPointRequiredChecks, gpuAbortReading, lastStage, tail } from '../../tools/acceptance/case-window-report.mjs';
 
 const root = resolve('.');
 
@@ -144,9 +144,13 @@ test('the GPU reading is null for a run that failed for its own reasons', () => 
 // reverse cases are copies of its real verdict line with one thing broken in each.
 //
 // The success path must stay narrow.  It is *not* "the word `partial` appears": the line has to parse
-// as the board's own fixed-point verdict (right task, right mode, right status, a non-empty `checks`
-// whose every value is `true`), the child has to have exited 0, and nothing else in the outcome may
-// already have failed it (GPU abort, kill, non-zero exit).
+// as the board's own fixed-point verdict (right task, right mode, right status, a `checks` whose every
+// value is `true`, and the run's own `runId`), the child has to have exited 0, and nothing else in the
+// outcome may already have failed it (GPU abort, kill, non-zero exit).
+//
+// Which checks are required is **not** taken from the fixtures.  `NEEDED_FOR_THIS_LAUNCH` states it
+// from the switches the run was started with, so a check that both the verdict and the artifact
+// happened to drop is still required - the two records agreeing with each other is not evidence.
 
 const RUN11_LOG = readFileSync(join(root, 'artifacts/WB-02/WB-03/run11/window.log'), 'utf8');
 const RUN11_LINES = RUN11_LOG.split('\n');
@@ -158,15 +162,31 @@ const RUN11_CHILD_OUTPUT = (() => {
 })();
 const RUN11_VERDICT_LINE = RUN11_LINES.find((line) => line.startsWith('{"task":"WB-02"'));
 const RUN11_VERDICT = JSON.parse(RUN11_VERDICT_LINE);
+const RUN_STARTED_AT = Date.parse('2026-09-23T07:07:23Z');
+const RUN11_ARTIFACT = JSON.parse(readFileSync(
+  join(root, 'artifacts/WB-02/WB-03/run11/case-window-review-step.json'), 'utf8'));
+const RUN11_RUN_ID = RUN11_ARTIFACT.readings.runId;
+/** What a `WB02_REVIEW_STEP_ONLY=1 WB02_REVIEW_SWITCH=1` launch must produce: section 12 runs in both
+ *  modes, section 15 runs because of its switch, and the full mode's twelve checks live inside
+ *  `!reviewStepOnly`, so they are not this launch's to require.  Stated here rather than imported, so
+ *  this board says what it expects instead of asking the implementation to confirm itself. */
+const NEEDED_FOR_THIS_LAUNCH = ['reviewStepCaseIsPreparedThroughTheProduct',
+  'reviewStepReadsThroughTheRenderer', 'reviewStepScreenshotCaptured',
+  'reviewSwitchStaysOnTheCurrentCase'];
+const SWITCH_CHECK = 'reviewSwitchStaysOnTheCurrentCase';
+/** The verdict line as the board writes it after this round - run11's real record plus the run's id,
+ *  which is the field the runner now holds against the artifact's (`case-acceptance.ts`). */
+const RUN11_VERDICT_WITH_RUN_ID = { ...RUN11_VERDICT, runId: RUN11_RUN_ID };
 /** One switched-out field at a time, on a copy of the real verdict line. */
 const withVerdict = (change) => caseWindowOutcome(
-  RUN11_CHILD_OUTPUT.replace(RUN11_VERDICT_LINE, JSON.stringify({ ...RUN11_VERDICT, ...change })) + '',
-  { code: 0 }, { fixedPoint: true });
-
+  RUN11_CHILD_OUTPUT.replace(RUN11_VERDICT_LINE, JSON.stringify({ ...RUN11_VERDICT_WITH_RUN_ID, ...change })),
+  { code: 0 }, { fixedPoint: true, requiredChecks: NEEDED_FOR_THIS_LAUNCH });
 test('run11\'s real fixed-point run is recognised as a finished scenario', () => {
   assert.equal(RUN11_VERDICT.mode, 'review-step-only', 'the archive stopped being the fixed-point run this board is about');
   assert.equal(RUN11_VERDICT.status, 'partial', 'this mode writes `partial` by design; the fixture must keep that');
-  const outcome = caseWindowOutcome(RUN11_CHILD_OUTPUT, { code: 0 }, { fixedPoint: true });
+  const outcome = caseWindowOutcome(
+    RUN11_CHILD_OUTPUT.replace(RUN11_VERDICT_LINE, JSON.stringify(RUN11_VERDICT_WITH_RUN_ID)),
+    { code: 0 }, { fixedPoint: true, requiredChecks: NEEDED_FOR_THIS_LAUNCH });
   assert.equal(outcome.ok, true, 'a finished fixed-point run must not be reported as "no verdict": ' + outcome.message);
 });
 
@@ -194,10 +214,15 @@ test('each check the fixed-point verdict declares must be exactly true', () => {
   assert.equal(withVerdict({ checks: {} }).ok, false, 'an empty check set was accepted');
   assert.equal(withVerdict({ checks: undefined }).ok, false, 'a verdict without checks was accepted');
   assert.equal(withVerdict({ checks: 'all good' }).ok, false, 'a verdict whose checks are not an object was accepted');
-  // Which checks are *required* is not a list kept in the runner (see the next test): here the only
-  // claim is that whatever the verdict does declare has to be true.
-  const superset = withVerdict({ checks: { ...checks, somethingElse: true } });
-  assert.equal(superset.ok, true, 'a verdict may declare more than the scenario asserted: ' + superset.message);
+  // A check the launch did not ask for is not accepted either.  This assertion used to expect the
+  // opposite ("whatever the verdict declares has to be true, extras are fine") while the required set
+  // was defined by the verdict and the artifact agreeing - which is the arrangement this round
+  // replaced, because agreement cannot notice a check that is missing from both.  Now the launch's
+  // switches define the list, so a check outside it is evidence of a different launch, and test 19
+  // holds the artifact to the same list.
+  const invented = withVerdict({ checks: { ...checks, somethingElse: true } });
+  assert.equal(invented.ok, false, 'a verdict declaring a check this launch did not ask for was accepted');
+  assert.match(invented.message, /somethingElse/u, 'the refusal has to name the check it did not ask for');
 });
 
 test('a malformed fixed-point verdict is not a verdict', () => {
@@ -249,14 +274,19 @@ test('a fixed-point verdict does not survive a bad exit, a kill, a missing verdi
 // The runner's post-run summary: which artifact it reads, what it may claim, and that it is never a
 // full acceptance.  Driven directly, because spawning a real window is what the rest of this board
 // deliberately does not do.
-const RUN_STARTED_AT = Date.parse('2026-09-23T07:07:23Z');
-const RUN11_ARTIFACT = JSON.parse(readFileSync(join(root, 'artifacts/WB-02/WB-03/run11/case-window-review-step.json'), 'utf8'));
+const fixedSummary = (artifact, change = {}, requiredChecks = NEEDED_FOR_THIS_LAUNCH) => {
+  const { verdict: verdictChange, ...artifactChange } = change;
+  return caseWindowSummary({ ...artifact, ...artifactChange },
+    { fixedPoint: true, startedAt: RUN_STARTED_AT, requiredChecks,
+      verdict: { ...RUN11_VERDICT_WITH_RUN_ID, ...(verdictChange ?? {}) } });
+};
 
 test('a fixed-point run is summarised as a finished scenario, never as full acceptance', () => {
-  const summary = caseWindowSummary(RUN11_ARTIFACT, { fixedPoint: true, startedAt: RUN_STARTED_AT, verdict: RUN11_VERDICT });
+  const summary = fixedSummary(RUN11_ARTIFACT);
   assert.equal(summary.ok, true, summary.message);
   assert.equal(summary.report.mode, 'review-step-only');
   assert.equal(summary.report.status, 'partial');
+  assert.equal(summary.report.runId, RUN11_RUN_ID);
   assert.match(summary.report.scope, /fixed-point scenario/u);
   assert.doesNotMatch(JSON.stringify(summary.report), /full acceptance|WB-03 accepted/iu);
   // The full mode must not accept this artifact: its status is the fixed-point mode's, by design.
@@ -265,33 +295,85 @@ test('a fixed-point run is summarised as a finished scenario, never as full acce
   // A fixed-point artifact with one check no longer true is not a finished scenario either.
   const broken = { ...RUN11_ARTIFACT, checks: { ...RUN11_ARTIFACT.checks } };
   broken.checks[Object.keys(broken.checks)[0]] = false;
-  assert.equal(caseWindowSummary(broken, { fixedPoint: true, startedAt: RUN_STARTED_AT, verdict: RUN11_VERDICT }).ok, false,
-    'a fixed-point artifact with a false check was accepted');
+  assert.equal(fixedSummary(broken).ok, false, 'a fixed-point artifact with a false check was accepted');
 });
 
-test('the verdict and the artifact of one run must declare the same checks', () => {
-  const artifactChecks = RUN11_ARTIFACT.checks;
-  const names = Object.keys(artifactChecks);
-  assert.ok(names.length > 1, 'the fixture carries too few checks for a difference to be visible');
-  // The verdict quietly dropped a check the artifact declares -> the required set is not covered.
-  const dropped = { ...RUN11_VERDICT.checks };
-  delete dropped[names[0]];
-  const missing = caseWindowSummary(RUN11_ARTIFACT, { fixedPoint: true, startedAt: RUN_STARTED_AT,
-    verdict: { checks: dropped } });
-  assert.equal(missing.ok, false, 'a verdict that dropped one of the run\'s own checks was accepted');
-  assert.match(missing.message, /do not declare the same checks/u);
-  // ...and a check only the verdict knows about is not this run's artifact either.
-  const extra = caseWindowSummary(RUN11_ARTIFACT, { fixedPoint: true, startedAt: RUN_STARTED_AT,
-    verdict: { checks: { ...RUN11_VERDICT.checks, invented: true } } });
-  assert.equal(extra.ok, false, 'a verdict declaring a check the artifact does not was accepted');
-  // No verdict at all is not a passed fixed-point run.
-  assert.equal(caseWindowSummary(RUN11_ARTIFACT, { fixedPoint: true, startedAt: RUN_STARTED_AT }).ok, false,
-    'an artifact was accepted without the verdict of the same run');
+test('which checks a launch owes is read off its switches, not off the records', () => {
+  const launch = { WB02_REVIEW_STEP_ONLY: '1', WB02_REVIEW_SWITCH: '1' };
+  assert.deepEqual(fixedPointRequiredChecks(launch), NEEDED_FOR_THIS_LAUNCH,
+    'the launch this board is about owes the review checks and the switch\'s');
+  const withoutSwitch = fixedPointRequiredChecks({ WB02_REVIEW_STEP_ONLY: '1' });
+  assert.equal(withoutSwitch.includes(SWITCH_CHECK), false,
+    'a launch that did not ask for the switch section must not require its check');
+  // The other two switch-gated review sections are named the same way.
+  const withOthers = fixedPointRequiredChecks({ WB02_REVIEW_STEP_ONLY: '1',
+    WB02_REVIEW_FAILURE_ONLY: '1', WB02_REVIEW_BUSY: '1' });
+  for (const name of ['reviewFailureShownThenRecovered', 'reviewBusyIsNamedAndNotDrawnAsData'])
+    assert.ok(withOthers.includes(name), `the ${name} section's switch did not add its check`);
+  // The full mode's checks live inside `!reviewStepOnly`, so none of them is a fixed-point launch's.
+  for (const name of ['catalogAnsweredThroughTheRenderer', 'sealOnCollectedPassphrase',
+    'namedRefusalSurvivesTheBridge'])
+    assert.equal(fixedPointRequiredChecks(launch).includes(name), false,
+      `a full-mode check was required of a fixed-point launch: ${name}`);
+  // `'1'` is the only thing that means "on": a stray value must not quietly add a requirement.
+  assert.deepEqual(fixedPointRequiredChecks({ WB02_REVIEW_STEP_ONLY: '1', WB02_REVIEW_SWITCH: 'true' }),
+    withoutSwitch);
+});
+
+test('a check this launch required is still required when both records dropped it', () => {
+  // The gap this closes: the verdict and the artifact were previously held against *each other*, so a
+  // check that both of them dropped left them in perfect agreement.  What a
+  // `WB02_REVIEW_STEP_ONLY=1 WB02_REVIEW_SWITCH=1` launch has to produce is decided by those switches,
+  // so the switch's own check is required whether or not either record still mentions it.
+  const dropped = { ...RUN11_ARTIFACT.checks };
+  delete dropped[SWITCH_CHECK];
+  const summary = fixedSummary(RUN11_ARTIFACT, { checks: dropped, verdict: { checks: dropped } });
+  assert.equal(summary.ok, false, 'both records dropping the same required check was accepted');
+  assert.match(summary.message, new RegExp(SWITCH_CHECK, 'u'),
+    'the refusal has to name the check it is missing: ' + summary.message);
+
+  // The same for the verdict alone: dropping it there must not read as "the rest is fine".
+  const verdictDropped = fixedSummary(RUN11_ARTIFACT, { verdict: { checks: dropped } });
+  assert.equal(verdictDropped.ok, false, 'a verdict that dropped a required check was accepted');
+
+  // And for the artifact alone, with a verdict that still declares everything: an artifact that
+  // under-reports must not be carried by the verdict being complete.
+  const artifactDropped = fixedSummary(RUN11_ARTIFACT, { checks: dropped });
+  assert.equal(artifactDropped.ok, false, 'an artifact that dropped a required check was accepted');
+
+  // A launch that did not ask for the switch section must not require its check - and must not accept
+  // an artifact that reports it either, since that is evidence of a different launch.
+  const withoutSwitch = fixedSummary(RUN11_ARTIFACT, {},
+    NEEDED_FOR_THIS_LAUNCH.filter((name) => name !== SWITCH_CHECK));
+  assert.equal(withoutSwitch.ok, false,
+    'an artifact carrying a check this launch did not ask for was accepted');
+});
+
+test('the verdict and the artifact have to be the same run', () => {
+  const other = '00000000-0000-4000-8000-000000000000';
+  assert.notEqual(other, RUN11_RUN_ID, 'the fixture run id must not be the one this test substitutes');
+  const mismatch = fixedSummary(RUN11_ARTIFACT, { verdict: { runId: other } });
+  assert.equal(mismatch.ok, false, 'a verdict from another run was accepted');
+  assert.match(mismatch.message, /same run/u);
+  // And a verdict with no run id at all is not this board's fixed-point verdict.
+  const missing = fixedSummary(RUN11_ARTIFACT, { verdict: { runId: undefined } });
+  assert.equal(missing.ok, false, 'a verdict without a run id was accepted');
+  const noRunIdLine = RUN11_CHILD_OUTPUT.replace(RUN11_VERDICT_LINE, RUN11_VERDICT_LINE);
+  assert.equal(caseWindowOutcome(noRunIdLine, { code: 0 },
+    { fixedPoint: true, requiredChecks: NEEDED_FOR_THIS_LAUNCH }).ok, false,
+  'run11\'s own line has no run id, which is exactly why the board now writes one');
+});
+
+test('an artifact from another board is not this board\'s reading', () => {
+  const summary = fixedSummary(RUN11_ARTIFACT, { task: 'WB-01' });
+  assert.equal(summary.ok, false, 'an artifact naming another board was accepted');
+  assert.match(summary.message, /task/u);
+  assert.equal(fixedSummary(RUN11_ARTIFACT, { task: undefined }).ok, false,
+    'an artifact with no task at all was accepted');
 });
 
 test('an artifact older than the run is not reported as that run\'s result', () => {
-  const stale = { ...RUN11_ARTIFACT, capturedAt: '2026-09-21T14:26:33.907Z' };
-  const summary = caseWindowSummary(stale, { fixedPoint: true, startedAt: RUN_STARTED_AT, verdict: RUN11_VERDICT });
+  const summary = fixedSummary({ ...RUN11_ARTIFACT, capturedAt: '2026-09-21T14:26:33.907Z' });
   assert.equal(summary.ok, false, 'a stale artifact was reported as this run\'s reading');
   assert.match(summary.message, /older than the run/u);
 });

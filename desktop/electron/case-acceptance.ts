@@ -1586,7 +1586,11 @@ async function run(): Promise<void> {
       hardwareAcceleration: 'disabled by `--disable-gpu` (see tools/acceptance/case-index.js); this '
         + 'reading covers the software-rendering condition only and says nothing about default GPU mode',
     }, null, 2) + '\n');
-    console.log(JSON.stringify({ task: 'WB-02', mode: reviewStepOnly ? 'review-step-only' : 'full',
+    // The verdict line carries this run's own `runId`, so the runner can hold it against the artifact
+    // the same run wrote: a verdict and an artifact from different runs must not be able to pass as one
+    // reading.  The id is the board's (`randomUUID`, written into `readings.runId` above), not the
+    // runner's, and this line stays the last thing printed when the run finishes.
+    console.log(JSON.stringify({ task: 'WB-02', runId, mode: reviewStepOnly ? 'review-step-only' : 'full',
       status: reviewStepOnly ? 'partial' : (Object.values(checks).every(Boolean) ? 'passed' : 'failed'), checks }));
   } catch (error) {
     // A failed run used to leave nothing behind: the artifact is written at the end, so a run

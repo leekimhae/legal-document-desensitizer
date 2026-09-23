@@ -26,6 +26,9 @@ import {
   sensitiveReviewCodeSchema, sensitiveReviewMessages, sensitiveReviewSelectorSchema,
   sensitiveReviewViewSchema,
 } from './review-contract.ts';
+import { sensitiveManualCodeSchema, sensitiveManualMessages, sensitiveManualRequestSchema,
+  sensitiveManualPlanSchema, sensitiveManualDraftSchema } from './manual-contract.ts';
+import { sensitiveRegionCodeSchema, sensitiveRegionMessages } from './region-contract.ts';
 
 // WB-02.  The two new channels exist because P05/P06 share one "case as it now
 // stands" and one set of staleness rules, while P07/P08 share one version
@@ -36,13 +39,8 @@ export const caseChannel = 'case-redactor:case:v1';
 export const releaseChannel = 'case-redactor:release:v1';
 
 // ---- 动作闭集（§4.2.1 / §4.2.2 的表，逐行抄写） ---------------------------
-// The channel tables are the design's, not this file's: `case:v1` carries the 22
-// names below, `release:v1` the 14.  WB-02 wires the eight of them that §4.2.3
-// specifies field by field; the rest are declared here so "the channel is the
-// table" is a checkable statement rather than a comment, and so the task record's
-// `action` cannot name something no channel offers.  They have no request schema
-// yet on purpose - a shape invented before its own design step is a contract the
-// later step would have to argue with.
+// The channel table is the declared action vocabulary. CASE_WIRED_ACTIONS below
+// identifies the subset with a validated request and an actual Main handler.
 export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
   'scan.receipt', 'resolve.run', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
   'review.preview', 'review.decide', 'decisions.state', 'review.snapshot', 'batch.plan', 'batch.apply', 'manual.plan',
@@ -54,28 +52,22 @@ export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
  *  these; an unwired name is refused as `INVALID_REQUEST`, exactly as the
  *  workspace channel already refuses a method it does not carry.
  *
- *  WB-03 extends the list rather than replacing it: the eight below are WB-02's,
- *  the three after them are the review family's *reads*, and the set is asserted
- *  against the request union dynamically (`tests/product/case-ipc-contract.test.mjs`
- *  compares the two sorted lists) so adding a name here without adding a request
- *  shape fails rather than describes.  The review family's two *writes* are
- *  deliberately absent for now: they append to an immutable-per-record trail
- *  rather than replacing one artifact, which needs a third `commitKind`, and a
- *  name listed before its own design step is a contract the later step has to
- *  argue with. */
+ *  The set is asserted against the request union dynamically by the IPC test,
+ *  so adding a name without its request shape fails. */
 export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
   'scan.receipt', 'resolve.run', 'resolve.decide', 'vault.seal', 'task.status',
   'review.list', 'review.preview', 'decisions.state', 'review.snapshot',
   // WB-03's write pair, plus the read that has to precede one of them: a batch is
   // applied against the `scopeDigest` a plan produced, so `batch.plan` is not
   // optional decoration - without it `batch.apply` has nothing to name.
-  'review.decide', 'batch.plan', 'batch.apply'] as const;
+  'review.decide', 'batch.plan', 'batch.apply',
+  'manual.plan', 'manual.apply', 'manual.revoke', 'manual.state', 'region.render'] as const;
 /** The actions that write, and therefore owe a `clientToken` and the digest of
  *  what they read (§4.7.1).  `review.decide` and `batch.apply` write an
  *  *append-files* product rather than replacing one artifact; the requirement is
  *  the same and so is the code that enforces it. */
 export const CASE_WRITE_ACTIONS = ['policy.set', 'scan.run', 'resolve.run', 'resolve.decide', 'vault.seal',
-  'review.decide', 'batch.apply'] as const;
+  'review.decide', 'batch.apply', 'manual.apply', 'manual.revoke', 'region.render'] as const;
 
 // ---- 信封字段 --------------------------------------------------------------
 export const clientTokenSchema = uuidSchema;
@@ -153,6 +145,9 @@ export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze
   ...sensitivePreviewMessages,
   ...sensitiveDecisionMessages,
   ...sensitiveBatchMessages,
+  ...sensitiveManualMessages,
+  ...sensitiveRegionMessages,
+  SENSITIVE_REGION_EXPORT_UNAVAILABLE: '图片安全导出尚未接通，不能生成或发布图片材料。',
 });
 /** Codes a case-channel action can raise from the case layer itself. */
 export const caseOwnedCodeSchema = z.enum(Object.keys(caseErrorMessages) as [string, ...string[]]);
@@ -170,7 +165,8 @@ export const caseOwnedCodeSchema = z.enum(Object.keys(caseErrorMessages) as [str
 export const casePassthroughCodeSchema = z.union([sensitiveScanCodeSchema, sensitivePolicyCodeSchema,
   sensitiveResolutionCodeSchema, sensitiveVaultCodeSchema,
   sensitiveReviewCodeSchema, sensitivePreviewCodeSchema, sensitiveDecisionCodeSchema,
-  sensitiveBatchCodeSchema]);
+  sensitiveBatchCodeSchema,
+  sensitiveManualCodeSchema.exclude(['SENSITIVE_MANUAL_RULE_UNKNOWN']), sensitiveRegionCodeSchema]);
 export const caseErrorCodeSchema = z.union([caseOwnedCodeSchema, casePassthroughCodeSchema]);
 export type CaseErrorCode = z.infer<typeof caseErrorCodeSchema>;
 export const caseErrorSchema = z.strictObject({ code: caseErrorCodeSchema, message: z.string().min(1).max(200) });
@@ -297,6 +293,17 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
     ...sensitiveBatchRequestSchema.shape, scopeDigest: digestSchema, actor: sensitiveDecisionActorSchema,
     expectedDecisionDigest: digestSchema, reviewContextDigest: digestSchema,
     clientToken: clientTokenSchema }),
+  z.strictObject({ ...base, action: z.literal('manual.plan'), workspaceId: caseWorkspaceIdSchema,
+    ...sensitiveManualRequestSchema.shape }),
+  z.strictObject({ ...base, action: z.literal('manual.apply'), workspaceId: caseWorkspaceIdSchema,
+    ...sensitiveManualRequestSchema.shape, scopeDigest: digestSchema,
+    actor: sensitiveDecisionActorSchema, clientToken: clientTokenSchema }),
+  z.strictObject({ ...base, action: z.literal('manual.revoke'), workspaceId: caseWorkspaceIdSchema,
+    ruleId: z.string().regex(/^rule-\d{6}$/), actor: sensitiveDecisionActorSchema,
+    clientToken: clientTokenSchema }),
+  z.strictObject({ ...base, action: z.literal('manual.state'), workspaceId: caseWorkspaceIdSchema }),
+  z.strictObject({ ...base, action: z.literal('region.render'), workspaceId: caseWorkspaceIdSchema,
+    planDigest: digestSchema, clientToken: clientTokenSchema }),
   // 15. resolve.decide - the lawyer's own partition, run through the engine and
   //     committed as the case's new resolution receipt.
   //
@@ -365,7 +372,7 @@ export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePol
   // The write pair answers with the folded state and, for a plan, the plan's own
   // shape.  `batch.plan` writes nothing, so its answer is the plan the caller will
   // hand back to `batch.apply` - including the `scopeDigest` that names it.
-  sensitiveBatchPlanSchema]);
+  sensitiveBatchPlanSchema, sensitiveManualPlanSchema, sensitiveManualDraftSchema]);
 export const caseResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
   z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
@@ -407,6 +414,11 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'review.decide': return sensitiveDecisionViewSchema.safeParse(result).success;
     case 'batch.plan': return sensitiveBatchPlanSchema.safeParse(result).success;
     case 'batch.apply': return sensitiveDecisionViewSchema.safeParse(result).success;
+    case 'manual.plan': return sensitiveManualPlanSchema.safeParse(result).success;
+    case 'manual.apply':
+    case 'manual.revoke':
+    case 'manual.state': return sensitiveManualDraftSchema.safeParse(result).success;
+    case 'region.render': return false;
   }
 }
 

@@ -40,6 +40,11 @@ export const CASE_ENGINE_METHODS = Object.freeze({
   'resolve.run': 'sensitive.resolve',
   'resolve.decide': 'sensitive.resolve',
   'vault.seal': 'sensitive.vault-seal',
+  'manual.plan': 'sensitive.manual',
+  'manual.apply': 'sensitive.manual',
+  'manual.revoke': 'sensitive.manual',
+  'manual.state': 'sensitive.manual',
+  'region.plan': 'sensitive.region-plan',
 } as const);
 
 export type CaseEngineAction = keyof typeof CASE_ENGINE_METHODS;

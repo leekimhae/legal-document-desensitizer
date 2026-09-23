@@ -137,7 +137,31 @@
                 "SENSITIVE_BATCH_CONFLICT",
                 "SENSITIVE_BATCH_NO_EFFECT",
                 "SENSITIVE_BATCH_SCOPE_STALE",
-                "SENSITIVE_BATCH_JOURNAL_TAMPERED"
+                "SENSITIVE_BATCH_JOURNAL_TAMPERED",
+                "SENSITIVE_MANUAL_INPUT_INVALID",
+                "SENSITIVE_MANUAL_SCOPE_INVALID",
+                "SENSITIVE_MANUAL_CATEGORY_INVALID",
+                "SENSITIVE_MANUAL_DOCUMENT_UNKNOWN",
+                "SENSITIVE_MANUAL_SELECTION_INVALID",
+                "SENSITIVE_MANUAL_TOKEN_INVALID",
+                "SENSITIVE_MANUAL_TOKEN_TAKEN",
+                "SENSITIVE_MANUAL_ENTITY_PARTIAL",
+                "SENSITIVE_MANUAL_RULE_OVERLAP",
+                "SENSITIVE_MANUAL_HITS_OVERLAP",
+                "SENSITIVE_MANUAL_RULE_STALE",
+                "SENSITIVE_MANUAL_REVOKE_STALE",
+                "SENSITIVE_MANUAL_HIT_NOT_REPLACED",
+                "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED",
+                "SENSITIVE_MANUAL_JOURNAL_TAMPERED",
+                "SENSITIVE_REGION_INPUT_INVALID",
+                "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
+                "SENSITIVE_REGION_TEXT_MISMATCH",
+                "SENSITIVE_REGION_SPAN_SPLIT",
+                "SENSITIVE_REGION_REGION_STALE",
+                "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
+                "SENSITIVE_REGION_IMAGE_UNCHANGED",
+                "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
+                "SENSITIVE_REGION_EXPORT_UNAVAILABLE"
               ]
             },
             {
@@ -229,6 +253,39 @@
                     "SENSITIVE_BATCH_NO_EFFECT",
                     "SENSITIVE_BATCH_SCOPE_STALE",
                     "SENSITIVE_BATCH_JOURNAL_TAMPERED"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_MANUAL_INPUT_INVALID",
+                    "SENSITIVE_MANUAL_SCOPE_INVALID",
+                    "SENSITIVE_MANUAL_CATEGORY_INVALID",
+                    "SENSITIVE_MANUAL_DOCUMENT_UNKNOWN",
+                    "SENSITIVE_MANUAL_SELECTION_INVALID",
+                    "SENSITIVE_MANUAL_TOKEN_INVALID",
+                    "SENSITIVE_MANUAL_TOKEN_TAKEN",
+                    "SENSITIVE_MANUAL_ENTITY_PARTIAL",
+                    "SENSITIVE_MANUAL_RULE_OVERLAP",
+                    "SENSITIVE_MANUAL_HITS_OVERLAP",
+                    "SENSITIVE_MANUAL_RULE_STALE",
+                    "SENSITIVE_MANUAL_REVOKE_STALE",
+                    "SENSITIVE_MANUAL_HIT_NOT_REPLACED",
+                    "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED",
+                    "SENSITIVE_MANUAL_JOURNAL_TAMPERED"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_REGION_INPUT_INVALID",
+                    "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
+                    "SENSITIVE_REGION_TEXT_MISMATCH",
+                    "SENSITIVE_REGION_SPAN_SPLIT",
+                    "SENSITIVE_REGION_REGION_STALE",
+                    "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
+                    "SENSITIVE_REGION_IMAGE_UNCHANGED",
+                    "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
                   ]
                 }
               ]

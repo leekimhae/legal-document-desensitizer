@@ -14,8 +14,8 @@
 // the Python engine, the renderer and the checked-in document are all measured
 // against.  The pattern is pinned exactly as the engine prints it, `\Z` included:
 // normalising it here would be the drift the pin exists to catch.
-// `region-preview-v1.json` is a schema pin, so the renderer cannot display a
-// document the engine could not have produced.
+// `region-preview-v1.json` and `region-plan-v1.json` are schema pins for
+// rendered output and the coordinates-only planning response respectively.
 //
 // Note for a reader of the schema file: `z.toJSONSchema` drops `superRefine`, and
 // this layer puts its whole point there - that a page has boxes exactly when its
@@ -31,13 +31,15 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { sensitiveRegionContract, sensitiveRegionPreviewSchema } from '../../desktop/shared/region-contract.ts';
+import { sensitiveRegionContract, sensitiveRegionPlanSchema,
+  sensitiveRegionPreviewSchema } from '../../desktop/shared/region-contract.ts';
 
 const output = new URL('../../contracts/review/', import.meta.url);
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const documents = {
   'regions-v1': sensitiveRegionContract,
   'region-preview-v1': z.toJSONSchema(sensitiveRegionPreviewSchema),
+  'region-plan-v1': z.toJSONSchema(sensitiveRegionPlanSchema),
 };
 const check = process.argv.includes('--check');
 if (!check) await mkdir(output, { recursive: true });

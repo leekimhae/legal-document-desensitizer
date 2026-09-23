@@ -52,8 +52,12 @@ const resolveRequest=z.strictObject({...identity,type:z.literal('request'),metho
   params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
 const vaultSealRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('sensitive.vault-seal'),
   params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
+const manualRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('sensitive.manual'),
+  params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
+const regionRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('sensitive.region-plan'),
+  params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
 export const sidecarRequestSchema = z.discriminatedUnion('method',[statusRequest,convertRequest,sampleRequest,
-  mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest]);
+  mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest]);
 // The engine's receipts, carried through the boundary.  `resultPayload` is what
 // the ledger stores and the renderer sees, so the frame's copy is checked for
 // the one property that matters at this layer: it is an object, not a scalar, and

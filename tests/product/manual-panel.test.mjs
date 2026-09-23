@@ -68,7 +68,7 @@ const CROSSED = { start: 4, end: 8 };
 function engine(requests) {
   const result = spawnSync(python, ['-B', 'tools/review/manual_harness.py', 'plans'],
     { cwd: root, input: JSON.stringify({ requests }), encoding: 'utf8', windowsHide: true,
-      maxBuffer: 64 * 1024 * 1024 });
+      maxBuffer: 64 * 1024 * 1024, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
   assert.equal(result.status, 0, result.stderr);
   return Object.fromEntries(JSON.parse(result.stdout).results.map((answer) => [answer.id, answer]));
 }

@@ -272,7 +272,7 @@ public static class SidecarHost {
         if(Text(r,"output")!="pdf-sample.json"||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
         Integer(r,"bytes",1,1048576);
     }
-    // The three case-channel engine methods share one param shape: a case root to
+    // The case-channel engine methods share one param shape: a case root to
     // read from, a job output directory to write to, both pinned by file identity,
     // and an opaque `input` carrying the stage's own vocabulary.  The host checks
     // the two identities and the two paths, because those are the part that
@@ -286,7 +286,7 @@ public static class SidecarHost {
         foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
         if(!(p["input"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
     }
-    static bool IsCaseMethod(string method){return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal";}
+    static bool IsCaseMethod(string method){return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan";}
     // The stages a case job may report, in order.  `checking` is where the worker
     // validates its input and, for the seal, where the secret frame has to have
     // arrived; `converting` is the work itself.  Neither name is new: they are the

@@ -14,12 +14,15 @@ import { canonicalDecision, appendDecision, newDecisionJournal, replayDecisions 
 import { BATCH_TRAIL, BatchJournalStore, batchTrailFiles } from '../review/batch-journal-store.ts';
 import { DECISION_TRAIL, DecisionJournalStore, decisionTrailFiles } from '../review/decision-journal-store.ts';
 import { confirmBatch, newBatchJournal, planBatch } from '../review/batch-journal.ts';
+import { MANUAL_TRAIL, ManualJournalStore, manualTrailFiles } from '../review/manual-journal-store.ts';
 import { commitAppendFiles, readTree } from './append-store.ts';
 import { SensitiveBatchError, sensitiveBatchPlanSchema } from '../../shared/batch-contract.ts';
 import { SensitiveDecisionError, decisionTrailDigest, sensitiveDecisionViewSchema } from '../../shared/decision-contract.ts';
 import { SensitiveReviewError, applySensitiveReviewFilter, buildSensitiveReviewList } from '../../shared/review-contract.ts';
 import { reviewContextDigest } from '../../shared/review-context.ts';
 import { SensitivePreviewError, buildSensitivePreview } from '../../shared/preview-contract.ts';
+import { SENSITIVE_MANUAL_VERSION, sensitiveManualDraftSchema, sensitiveManualJournalSchema,
+  sensitiveManualPlanSchema } from '../../shared/manual-contract.ts';
 import { ensureReviewSalt, readReviewSalt, reviewSaltValue } from './review-salt.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
@@ -113,6 +116,7 @@ export function createCaseController(deps: CaseControllerDeps) {
   const trailFault = { failAfterWrites: deps.faultInjection?.trailWriteFailureAfter };
   const journals = new DecisionJournalStore(deps.store, trailFault);
   const batchJournals = new BatchJournalStore(deps.store, trailFault);
+  const manualJournals = new ManualJournalStore(deps.store);
 
   const taskKey = (workspaceId: string | null, action: string): string => `${workspaceId ?? '\u0000'}\u0000${action}`;
 
@@ -904,6 +908,123 @@ export function createCaseController(deps: CaseControllerDeps) {
     return sensitiveDecisionViewSchema.parse(outcome.payload);
   }
 
+  async function loadManual(workspaceId: string) {
+    try { return await manualJournals.load(workspaceId); }
+    catch (error) {
+      if (error instanceof SidecarError) throw new CaseRefusal('SENSITIVE_MANUAL_JOURNAL_TAMPERED');
+      throw error;
+    }
+  }
+
+  async function manualSaltFor(caseRoot: string, journal: unknown): Promise<string> {
+    const salt = await readReviewSalt(caseRoot);
+    if (salt.kind === 'damaged' || (salt.kind === 'absent' && journal !== null))
+      throw new CaseRefusal('SENSITIVE_MANUAL_JOURNAL_TAMPERED');
+    return salt.kind === 'absent' ? NO_DECISION_SALT : reviewSaltValue(salt.record);
+  }
+
+  async function verifyManualAuditInLock(broker: NativePathBroker, caseRoot: string): Promise<void> {
+    const ledger = await readLedger(broker, caseRoot);
+    if (!ledger.ok) throw new CaseRefusal(ledger.code);
+    const latest = [...ledger.rows].reverse().find((row) => row.state === 'committed'
+      && (row.action === 'manual.apply' || row.action === 'manual.revoke'));
+    if (!latest) return;
+    const observed = await readTree(broker, caseRoot, MANUAL_TRAIL);
+    if (observed.kind !== 'tree' || observed.digest !== latest.artifactDigest)
+      throw new CaseRefusal('SENSITIVE_MANUAL_JOURNAL_TAMPERED');
+  }
+
+  async function runManual(action: 'manual.plan' | 'manual.apply' | 'manual.revoke' | 'manual.state',
+    caseRoot: string, workspaceId: string, payload: Record<string, unknown>) {
+    const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+      action, caseRoot, caseId: workspaceId, input: payload,
+      sourceSha256: sha256(canonical({ payload })), secret: null,
+    });
+    return engine.receipt;
+  }
+
+  async function manualSnapshotInLock(broker: NativePathBroker, caseRoot: string,
+    workspaceId: string) {
+    await verifyManualAuditInLock(broker, caseRoot);
+    const listing = await reviewListInLock(broker, caseRoot);
+    const journal = await loadManual(workspaceId);
+    const salt = await manualSaltFor(caseRoot, journal);
+    return { listing, journal, salt };
+  }
+
+  async function handleManualPlan(input: Extract<CaseRequest, { action: 'manual.plan' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    const documents = await caseDocuments(deps.store, input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) => {
+      const { listing, journal, salt } = await manualSnapshotInLock(broker, caseRoot, input.workspaceId);
+      const request = { documentId: input.documentId, start: input.start, end: input.end,
+        categoryId: input.categoryId, scope: input.scope, token: input.token };
+      const receipt = await runManual('manual.plan', caseRoot, input.workspaceId, {
+        operation: 'plan', documents, listing, journal, salt, request, actor: null, at: null,
+      });
+      return sensitiveManualPlanSchema.parse(receipt.plan);
+    });
+  }
+
+  async function handleManualState(input: Extract<CaseRequest, { action: 'manual.state' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    const documents = await caseDocuments(deps.store, input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) => {
+      const { listing, journal, salt } = await manualSnapshotInLock(broker, caseRoot, input.workspaceId);
+      const receipt = await runManual('manual.state', caseRoot, input.workspaceId, {
+        operation: 'state', documents, listing, journal, salt, request: null, actor: null, at: null,
+      });
+      return sensitiveManualDraftSchema.parse(receipt.draft);
+    });
+  }
+
+  async function handleManualWrite(input: Extract<CaseRequest, { action: 'manual.apply' | 'manual.revoke' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    const documents = await caseDocuments(deps.store, input.workspaceId);
+    const prior = await loadManual(input.workspaceId);
+    const decisionTrail = await loadTrail(input.workspaceId, 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    const salt = await reviewSaltFor(input.workspaceId, caseRoot, prior ?? decisionTrail);
+    let next: unknown = null;
+    const request = input.action === 'manual.apply'
+      ? { documentId: input.documentId, start: input.start, end: input.end,
+        categoryId: input.categoryId, scope: input.scope, token: input.token }
+      : input.ruleId;
+    const outcome = await commitAppendFiles({
+      caseRoot, action: input.action, trail: MANUAL_TRAIL, workspaceId: input.workspaceId,
+      completableFromPartial: false, token: input.clientToken, requestId: input.requestId,
+      requestDigest: requestDigest(input.action, { request,
+        scopeDigest: input.action === 'manual.apply' ? input.scopeDigest : null,
+        actor: input.actor }, { manualVersion: SENSITIVE_MANUAL_VERSION }),
+      trailProblemCode: 'SENSITIVE_MANUAL_JOURNAL_TAMPERED',
+      writeTrail: async () => {
+        if (next === null) throw new Error('manual trail was never assembled');
+        await manualJournals.commit(input.workspaceId, next);
+      },
+      body: async (broker, act) => {
+        await verifyManualAuditInLock(broker, caseRoot);
+        const listing = await reviewListInLock(broker, caseRoot);
+        const journal = await loadManual(input.workspaceId);
+        const receipt = await runManual(input.action, caseRoot, input.workspaceId, {
+          operation: input.action === 'manual.apply' ? 'apply' : 'revoke',
+          documents, listing, journal, salt, request, actor: input.actor, at: act.startedAt,
+        });
+        if (input.action === 'manual.apply'
+          && sensitiveManualPlanSchema.parse(receipt.plan).planDigest !== input.scopeDigest)
+          throw new CaseRefusal('SENSITIVE_MANUAL_RULE_STALE');
+        next = sensitiveManualJournalSchema.parse(receipt.journal);
+        const draft = sensitiveManualDraftSchema.parse(receipt.draft);
+        return {
+          inputDigest: intentDigest(input.action, { request, listing: sha256(canonical(listing.documents)),
+            scopeDigest: input.action === 'manual.apply' ? input.scopeDigest : null }),
+          stableDigest: sha256(canonical(draft)), resultPayload: draft as unknown as Record<string, unknown>,
+          files: manualTrailFiles(next),
+        };
+      },
+    });
+    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    return sensitiveManualDraftSchema.parse(outcome.payload);
+  }
+
   function engineDeps(timeoutMs: number): CaseEngineDeps {
     return { store: deps.store, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot,
       timeoutMs, sendSecret: deps.sendSecret };
@@ -978,6 +1099,11 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'review.decide': result = await handleReviewDecide(input); break;
           case 'batch.plan': result = await handleBatchPlan(input); break;
           case 'batch.apply': result = await handleBatchApply(input); break;
+          case 'manual.plan': result = await handleManualPlan(input); break;
+          case 'manual.apply': result = await handleManualWrite(input); break;
+          case 'manual.revoke': result = await handleManualWrite(input); break;
+          case 'manual.state': result = await handleManualState(input); break;
+          case 'region.render': throw new CaseRefusal('SENSITIVE_REGION_EXPORT_UNAVAILABLE');
           default:
             // The channel table declares more actions than this step answers, and
             // the contract says which: `CASE_WIRED_ACTIONS`.  A name outside it is

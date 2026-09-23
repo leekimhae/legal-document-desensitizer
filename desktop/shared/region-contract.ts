@@ -253,6 +253,58 @@ export const sensitiveRegionStatsSchema = z.strictObject({
   outsideChangedPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PIXELS),
 });
 
+// `region.plan` is coordinates only. The engine's plan intentionally has no
+// `output` or image bytes: a plan may be read before safe image export exists.
+const regionPlanPageSchema = sensitiveRegionPageSchema.omit({ output: true, refusalCode: true });
+const regionPlanMaterialSchema = z.strictObject({
+  documentId: sensitiveRegionDocumentIdSchema,
+  text: z.string().min(1).max(SENSITIVE_REGION_MAX_TEXT),
+  pages: z.array(regionPlanPageSchema).min(1).max(SENSITIVE_REGION_MAX_PAGES),
+});
+const regionPlanStatsSchema = sensitiveRegionStatsSchema.pick({
+  materialCount: true, pageCount: true, blockCount: true, occurrenceCount: true,
+  placedOccurrenceCount: true, blockingCount: true, boxCount: true,
+  coveredOccurrenceCount: true, plannedBoxPixelCount: true,
+});
+export const sensitiveRegionPlanSchema = z.strictObject({
+  regionVersion: z.literal(SENSITIVE_REGIONS_VERSION),
+  resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
+  reviewVersion: z.literal(SENSITIVE_REVIEW_VERSION),
+  fill: sensitiveRegionFillSchema,
+  publishable: z.boolean(),
+  refusalCode: sensitiveRegionCodeSchema.nullable(),
+  blockingRowIds: z.array(sensitiveRegionRowIdSchema).max(20_000),
+  materials: z.array(regionPlanMaterialSchema).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS),
+  regionDigest: sha,
+  stats: regionPlanStatsSchema,
+}).superRefine((plan, ctx) => {
+  const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
+  if (plan.publishable !== (plan.blockingRowIds.length === 0)
+    || plan.publishable !== (plan.refusalCode === null)) invalid('The blocking rows decide publishability');
+  const pages = plan.materials.flatMap((material) => material.pages);
+  const blocks = pages.flatMap((page) => page.blocks);
+  const boxes = pages.flatMap((page) => page.boxes);
+  const occurrences = pages.flatMap((page) => page.occurrences);
+  if (plan.stats.materialCount !== plan.materials.length || plan.stats.pageCount !== pages.length
+    || plan.stats.blockCount !== blocks.length || plan.stats.boxCount !== boxes.length
+    || plan.stats.occurrenceCount !== occurrences.length
+    || plan.stats.placedOccurrenceCount !== occurrences.filter((row) => row.placed).length
+    || plan.stats.blockingCount !== plan.blockingRowIds.length
+    || plan.stats.coveredOccurrenceCount !== boxes.reduce((sum, box) => sum + box.rowIds.length, 0)
+    || plan.stats.plannedBoxPixelCount !== boxes.reduce((sum, box) => sum +
+      (box.bbox[2] - box.bbox[0]) * (box.bbox[3] - box.bbox[1]), 0))
+    invalid('The region counts must describe the boxes and occurrences returned');
+  for (const page of pages) {
+    const byId = new Map(page.blocks.map((block) => [block.blockId, block]));
+    for (const box of page.boxes) {
+      const block = byId.get(box.blockId);
+      if (!block || box.page !== page.page || box.bbox.join() !== block.bbox.join()
+        || box.fill.join() !== plan.fill.join()) invalid('A box must cover its own recognised block');
+    }
+  }
+});
+export type SensitiveRegionPlan = z.infer<typeof sensitiveRegionPlanSchema>;
+
 function bboxArea(bbox: readonly number[]): number {
   return (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]);
 }

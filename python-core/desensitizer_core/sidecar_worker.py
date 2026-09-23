@@ -4,12 +4,9 @@ Main authorizes the material and pins its ancestry; the worker independently che
 the granted file handle, immutable source digest and fixed internal output layout.
 No raw document, pathname, library log or exception enters the protocol channel.
 
-Three of the methods on this channel are the *case* methods - `sensitive.scan`,
-`sensitive.resolve` and `sensitive.vault-seal`.  They differ from the document
-methods in exactly one respect that matters here: one of them takes a secret, and
-that secret arrives on a second frame shape that is not JSON.  Everything about
-that shape is decided in `read_secret` below, and nothing about it is decided
-anywhere else.
+Case methods include scan, resolve, vault-seal, manual and region-plan. Only
+vault-seal takes a secret, on the second non-JSON frame shape decided by
+`read_secret` below.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -57,7 +54,8 @@ _ENGINE_MESSAGE = "操作未能完成。"
 # output directory to write to, both pinned by identity, and an opaque `input`
 # carrying the stage's own vocabulary.  The host checks the two identities and
 # the two paths; what `input` may contain is this module's business.
-_CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal")
+_CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
+                 "sensitive.manual", "sensitive.region-plan")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
 _SECRET_LABEL = b"SEN1"
@@ -398,7 +396,7 @@ def prepare_conversion(request, cwd):
 
 
 # --------------------------------------------------------------------------
-# The three case methods.  Their job is to *decide* and to *write one file*;
+# The case methods are bounded calculations over Main-supplied case inputs;
 # the ledger, the idempotency token and the container's four-element binding
 # belong to Main, which is the only party that can see two requests at once.
 # What arrives here is one already-decided request, and what leaves is the
@@ -506,6 +504,59 @@ def case_resolve(request, cwd):
         raise EngineError(error.code) from None
     return {"engine": "sensitive", "state": "complete", "productionReady": False,
             "receipt": resolved}
+
+
+def case_manual(request, cwd):
+    """Run a manual-rule step on Main's case snapshot; Main owns its durable trail."""
+    module = importlib.import_module("desensitizer_core.sensitive.manual")
+    _case_inputs(request, cwd)
+    payload = request["params"]["input"]
+    if set(payload) != {"operation", "documents", "listing", "journal", "salt", "request", "actor", "at"}:
+        raise WorkerError()
+    operation = payload["operation"]
+    if operation not in ("plan", "apply", "revoke", "state"):
+        raise WorkerError()
+    try:
+        journal = payload["journal"]
+        if journal is None:
+            journal = module.new_journal(payload["listing"]["reviewVersion"], payload["salt"])
+        documents = payload["documents"]
+        listing = payload["listing"]
+        salt = payload["salt"]
+        if operation == "plan":
+            result = {"plan": module.plan_manual(documents, listing, journal, payload["request"], salt)}
+        elif operation == "apply":
+            added = module.add_rule(journal, documents, listing, payload["request"],
+                                    payload["actor"], payload["at"], salt)
+            result = {"journal": added["journal"], "plan": added["plan"],
+                      "draft": module.compose(documents, listing, added["journal"], salt)}
+        elif operation == "revoke":
+            changed = module.revoke_rule(journal, documents, listing, payload["request"],
+                                         payload["actor"], payload["at"], salt)
+            result = {"journal": changed, "draft": module.compose(documents, listing, changed, salt)}
+        else:
+            result = {"journal": journal, "draft": module.compose(documents, listing, journal, salt)}
+    except module.ManualError as error:
+        raise EngineError(error.code) from None
+    except (KeyError, TypeError, ValueError):
+        raise WorkerError() from None
+    return {"engine": "sensitive", "state": "complete", "productionReady": False,
+            "receipt": result}
+
+
+def case_region_plan(request, cwd):
+    """Return coordinates only; no image bytes or publishable product leave this op."""
+    module = importlib.import_module("desensitizer_core.sensitive.regions")
+    _case_inputs(request, cwd)
+    payload = request["params"]["input"]
+    if set(payload) != {"materials", "receipt"}:
+        raise WorkerError()
+    try:
+        plan = module.plan_regions(payload["materials"], payload["receipt"])
+    except module.RegionError as error:
+        raise EngineError(error.code) from None
+    return {"engine": "sensitive", "state": "complete", "productionReady": False,
+            "receipt": plan}
 
 
 def case_vault_seal(request, cwd, secret):
@@ -620,6 +671,10 @@ def _dispatch_case(request, cwd, control):
         return case_scan(request, cwd)
     if method == "sensitive.resolve":
         return case_resolve(request, cwd)
+    if method == "sensitive.manual":
+        return case_manual(request, cwd)
+    if method == "sensitive.region-plan":
+        return case_region_plan(request, cwd)
     secret = control.take_secret()
     try:
         return case_vault_seal(request, cwd, secret)

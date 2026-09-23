@@ -110,6 +110,7 @@ export const MEMBERSHIP = {
     'tests/product/workspace-ipc.test.mjs',
     'tests/product/workspace-store.test.mjs',
     'tests/product/workspace-switch-guard-contention.test.mjs',
+    'tests/product/workspace-switch-guard-holder.test.mjs',
     'tests/product/workspace-switch-steps.test.mjs',
   ],
 
@@ -246,6 +247,7 @@ export const MEMBERSHIP = {
   端到端: [
     'tests/product/document-routing-acceptance.test.mjs',
     'tests/product/findings-list-window.test.mjs',
+    'tests/product/import-panel-trace.test.mjs',
     'tests/product/manual-panel.test.mjs',
     'tests/product/preview-window.test.mjs',
     'tests/product/region-panel.test.mjs',

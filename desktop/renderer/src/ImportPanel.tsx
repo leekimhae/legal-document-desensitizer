@@ -5,6 +5,30 @@ import { importMessages, type ImportView } from '../../shared/import-contract.ts
 const empty: ImportView = { documents: [], lastBatch: null };
 function size(bytes: number): string { return bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`; }
 
+/** WB-03.  What this panel *sent*, and what came back.
+ *
+ *  `ImportPanel` is mounted on `#workspace` and fires `list-imports` whenever `workspace` changes
+ *  (`useEffect` on `[workspace]` below).  It takes the controller's same single-flight guard, so a
+ *  switch refused `BUSY` from the `#workspace` route has to be readable against this panel's requests
+ *  too - not only `WorkspacePanel`'s.  Without this the holder of the guard is unknowable from the
+ *  page's side, which is exactly the gap the 15e reading had.
+ *
+ *  Same discipline as `WorkspacePanel`'s trace: observation only, nothing reads it back, no branch
+ *  depends on it, and it carries only what a `WorkspaceResponse` already carries - never a message
+ *  body, never a path, and nothing from a material. */
+export interface ImportPanelTrace {
+  requestId: string; action: 'list-imports' | 'import-files' | 'import-folder';
+  sentAt: number; settledAt: number | null;
+  response: { ok: boolean; code: string | null } | null;
+  /** True when `request` returned before sending because `pending.current` was set or there was no
+   *  workspace - so "the click became a request" and "the click was swallowed" stay distinct. */
+  suppressed: boolean;
+}
+declare global { interface Window { __wb02ImportTrace?: ImportPanelTrace[] } }
+const trace = (entry: ImportPanelTrace): void => {
+  try { (window.__wb02ImportTrace ??= []).push(entry); } catch { /* observe only */ }
+};
+
 export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabled, hidden }: {
   workspace: WorkspaceSummary | null; onWorkspaceChange: (value: WorkspaceSummary | null) => void;
   onBusyChange: (value: boolean) => void; disabled: boolean; hidden: boolean;
@@ -21,13 +45,21 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
   useEffect(() => { if (error && !hidden) errorRef.current?.focus(); }, [error, hidden]);
 
   async function request(action: 'list-imports' | 'import-files' | 'import-folder', live = () => true): Promise<void> {
-    if (!workspace || pending.current) return;
-    pending.current = true; setBusy(true); setError(null); setNotice('');
     const id = crypto.randomUUID();
+    if (!workspace || pending.current) {
+      trace({ requestId: id, action, sentAt: Date.now(), settledAt: Date.now(), response: null,
+        suppressed: true });
+      return;
+    }
+    pending.current = true; setBusy(true); setError(null); setNotice('');
+    const entry: ImportPanelTrace = { requestId: id, action, sentAt: Date.now(), settledAt: null,
+      response: null, suppressed: false };
+    trace(entry);
     try {
       const raw = await window.caseWorkspace.request({ protocolVersion: 1, requestId: id, action });
       const parsed = workspaceResponseSchema.safeParse(raw);
       const response = parsed.success && parsed.data.requestId === id ? parsed.data : workspaceFailure(id, 'INVALID_RESPONSE');
+      entry.response = { ok: response.ok, code: response.ok ? null : response.error.code };
       if (!live()) return;
       if (response.ok && response.imports) {
         setView(response.imports); setVerified(true);
@@ -39,8 +71,13 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
           setView(empty); onWorkspaceChange(null);
         }
       } else { setError('材料记录响应不完整，请重新打开工作区。'); setView(empty); onWorkspaceChange(null); }
-    } catch { if (live()) { setError('本地导入连接中断，请重新打开工作区核对结果。'); setView(empty); onWorkspaceChange(null); } }
-    finally { pending.current = false; if (live()) setBusy(false); }
+    } catch {
+      // A throw is not "no answer at all": recording it as `WORKSPACE_IO` keeps "the bridge raised"
+      // and "the request never came back" as two different readings of the same null response.
+      entry.response = { ok: false, code: 'WORKSPACE_IO' };
+      if (live()) { setError('本地导入连接中断，请重新打开工作区核对结果。'); setView(empty); onWorkspaceChange(null); }
+    }
+    finally { entry.settledAt = Date.now(); pending.current = false; if (live()) setBusy(false); }
   }
   useEffect(() => {
     let live = true;

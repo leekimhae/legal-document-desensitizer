@@ -58,7 +58,8 @@ import { canonicalJson } from './case/commit-container.ts';
 import { decisionTrailDigest, SENSITIVE_DECISION_EMPTY_TRAIL_DIGEST } from '../shared/decision-contract.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
-import { readWorkspaceStepRecords } from './workspace/switch-steps.ts';
+import { readWorkspaceStepRecords, readWorkspaceGuardRecords, readWorkspaceGuardDropped }
+  from './workspace/switch-steps.ts';
 import { sensitiveCategoryCatalog, caseScanReceiptSchema, sensitiveResolutionReceiptSchema,
   SENSITIVE_VAULT_ENVELOPE_FIELDS } from '../shared/sensitive-contract.ts';
 import type { WorkspaceResponse } from '../shared/workspace-contract.ts';
@@ -1218,6 +1219,11 @@ async function run(): Promise<void> {
        *  Read **by requestId**, so "Main received it" and "the page sent it" are one value. */
       const workspaceTrace = async (): Promise<Array<Record<string, unknown>>> => JSON.parse(String(await execute(
         review, `JSON.stringify(window.__wb02WorkspaceTrace ?? [])`)));
+      /** The import panel's own record.  Mounted on `#workspace` - the route 15e clicks from - and it
+       *  takes the same single-flight guard, so the switch's `BUSY` has to be readable against these
+       *  requests too.  Without this, a `list-imports` holding the guard is invisible from the page. */
+      const importTrace = async (): Promise<Array<Record<string, unknown>>> => JSON.parse(String(await execute(
+        review, `JSON.stringify(window.__wb02ImportTrace ?? [])`)));
       /** Main's own step-by-step record of the switch, read from the process this board runs in. */
       const workspaceSteps = (requestId: string) => readWorkspaceStepRecords()
         .filter((row) => row.requestId === requestId);
@@ -1422,6 +1428,58 @@ async function run(): Promise<void> {
         readings.reviewSwitchPanelTrace = opened.trace.map((row) => ({ requestId: row.requestId,
           action: row.action, sentAt: row.sentAt, settledAt: row.settledAt,
           ok: row.response?.ok ?? null, code: row.response?.code ?? null, suppressed: row.suppressed }));
+        // Who was inside the controller's single-flight guard when the click was refused.  Read from
+        // the guard's own variable at the refusal, scoped to the click's requestId: the holder is the
+        // *other* request, so it cannot be read out of the refused request's own step sequence, and
+        // it must not be inferred from whichever panel happens to be mounted.
+        //
+        // Every record, not just the one line: the `held`/`released` pairs around the refusal are
+        // what show whether the guard was already busy *before* the click - an instant refusal with
+        // no `held` in between is a different reading from a slow one.
+        const guardRows = readWorkspaceGuardRecords();
+        const clickedGuard = guardRows.filter((row) => row.requestId === opened.entry?.requestId);
+        const guardRefusal = clickedGuard.find((row) => row.kind === 'refused');
+        readings.reviewSwitchOpenHolder = guardRefusal
+          ? { holderAction: guardRefusal.holderAction, holderRequestId: guardRefusal.holderRequestId,
+              holderHeldMs: guardRefusal.holderHeldMs, code: guardRefusal.code }
+          : null;
+        readings.reviewSwitchGuardRecords = guardRows.map((row) => ({ seq: row.seq, kind: row.kind,
+          action: row.action, requestId: row.requestId, holderAction: row.holderAction,
+          holderRequestId: row.holderRequestId, holderHeldMs: row.holderHeldMs, code: row.code,
+          at: row.at }));
+        readings.reviewSwitchGuardDropped = readWorkspaceGuardDropped();
+        // The import panel's own wire, read beside the guard record: the guard names the holder's
+        // requestId, and this is where that id can be matched to what the page was doing.  Its
+        // settle times are read too, so "still in flight at click time" is a reading rather than a
+        // guess from the action's name.
+        readings.reviewSwitchImportTrace = (await importTrace()).map((row) => ({
+          requestId: row.requestId, action: row.action, sentAt: row.sentAt, settledAt: row.settledAt,
+          ok: (row.response as { ok?: boolean } | null)?.ok ?? null,
+          code: (row.response as { code?: string | null } | null)?.code ?? null,
+          suppressed: row.suppressed }));
+        // Bind the guard's holder to the page's own wire.  The guard says *which request* held it;
+        // this says whether that request is one the page can name, and whether it was still unsettled
+        // at the click.  A holder this board can attribute to a component is a reading; a holder id
+        // that appears on no page trace is a different reading, and is recorded as such rather than
+        // being rounded to a component.
+        const holderOnPage = (readings.reviewSwitchImportTrace as Array<{ requestId: string;
+          action: string; settledAt: number | null }>)
+          .find((row) => row.requestId === guardRefusal?.holderRequestId);
+        readings.reviewSwitchOpenHolderOnPage = guardRefusal?.holderRequestId
+          ? { known: holderOnPage !== undefined, action: holderOnPage?.action ?? null,
+              settledAt: holderOnPage?.settledAt ?? null,
+              unsettledAtClick: holderOnPage ? holderOnPage.settledAt === null : null }
+          : null;
+        // A `BUSY` this board cannot attribute is a failed reading, not a passing one: the whole
+        // point of adding the record was that "refused BUSY" stops being the end of the answer.
+        if (openSteps.some((row) => row.code === 'BUSY')) {
+          assert.ok(guardRefusal,
+            'the switch was refused BUSY but the guard recorded no refusal for it, so the holder is '
+            + 'unknowable: ' + JSON.stringify(clickedGuard));
+          assert.ok(guardRefusal.holderRequestId,
+            'the guard refusal named no holder, so "which request held it" is still unanswered: '
+            + JSON.stringify(guardRefusal));
+        }
         // **按首个缺失或失败的环节定位**——先排除最前面那一环，再往下走。
         assert.equal(opened.buttonBefore === 'false', true,
           'the open button was not usable at click time: ' + opened.buttonBefore);

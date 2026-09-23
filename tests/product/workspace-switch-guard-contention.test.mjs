@@ -6,10 +6,16 @@
 // An instant refusal means the workspace controller's single-flight guard was already held when the
 // click arrived - and the panel's own trace shows no panel-issued `open`/`create` outstanding.
 //
-// The holder is a *different* renderer component: `RecognitionPanel` fires `list-imports` then
-// `list-routes` on the workspace channel whenever `workspace` changes, and both take the same guard.
-// This file measures that contention without a window, so the window's `BUSY` has a named cause and
-// a named holder rather than a story.
+// The holder is whatever else the *workspace channel* currently has inside the guard.  This file
+// measures that contention without a window, so the window's `BUSY` has a named cause.
+//
+// **What this file does not say** (2026-09-23 correction).  An earlier revision of this header named
+// `RecognitionPanel` as the holder.  That was an inference about the producer, and the route check
+// refutes it: `RecognitionPanel` mounts only when `stage.id === 'recognize'` (`App.tsx:88`), and 15e
+// only ever visits `#workspace` and `#review` - `stageFromHash('#workspace')` falls through to
+// `stages[0]`, which is `import` (`shell-model.ts:27`).  So `RecognitionPanel` is *never mounted*
+// during 15e and cannot be its holder.  The holder is read from the guard's own variable and
+// asserted in `workspace-switch-guard-holder.test.mjs`; this file only proves the guard is shared.
 //
 // The listing is held deterministically through the routing seam the controller already awaits
 // (`list-routes` -> `routing.list`), rather than by racing a fast local read: a race would pass or

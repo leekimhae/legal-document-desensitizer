@@ -9,6 +9,7 @@ import type { WorkspaceStore } from './workspace-store.ts';
 import { importSelected, listImports } from '../import/import-store.ts';
 import { ImportError } from '../import/source-path.ts';
 import type { ImportView } from '../../shared/import-contract.ts';
+import { noteWorkspaceGuard } from './switch-steps.ts';
 
 export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 'create' | 'open') => Promise<string | undefined>,
   chooseMaterials: (kind: 'files' | 'folder') => Promise<string[] | undefined> = async () => undefined,
@@ -17,6 +18,10 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
   let busy = false;
   let running: AbortController | undefined;
   const seen = new Set<string>();
+  // Who is inside the single-flight guard right now.  Read at the refusal so the answer names the
+  // holder from the guard's own variable, rather than being inferred from whichever panel is
+  // mounted.  Observation only: nothing below branches on it.
+  let holder: { action: string; requestId: string; since: number } | null = null;
   return { cancelActive() { running?.abort(); }, async handle(raw: unknown, alive: () => boolean = () => true): Promise<WorkspaceResponse> {
     const id = correlationId(raw);
     const parsed = workspaceRequestSchema.safeParse(raw);
@@ -24,8 +29,18 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
     if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
     const input = parsed.data;
     if (seen.has(input.requestId)) return workspaceFailure(id, 'INVALID_REQUEST');
-    if (busy || seen.size >= 4096) return workspaceFailure(id, 'BUSY');
+    if (busy || seen.size >= 4096) {
+      // The refusal is the only place the holder is knowable: record it here, before returning.
+      noteWorkspaceGuard({ kind: 'refused', action: input.action, requestId: input.requestId,
+        holderAction: holder?.action ?? null, holderRequestId: holder?.requestId ?? null,
+        holderHeldMs: holder ? Date.now() - holder.since : null,
+        code: 'BUSY' });
+      return workspaceFailure(id, 'BUSY');
+    }
     seen.add(input.requestId); busy = true;
+    holder = { action: input.action, requestId: input.requestId, since: Date.now() };
+    noteWorkspaceGuard({ kind: 'held', action: input.action, requestId: input.requestId,
+      holderAction: null, holderRequestId: null, holderHeldMs: null, code: null });
     try {
       let cancelled = false;
       let imports: ImportView | undefined;
@@ -77,7 +92,14 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
       if (error instanceof ImportError && error.code === 'IMPORT_INTEGRITY') active = null;
       if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
       return workspaceFailure(id, error instanceof WorkspaceError || error instanceof ImportError || error instanceof SidecarError ? error.code : 'WORKSPACE_IO');
-    } finally { busy = false; running = undefined; }
+    } finally {
+      // Cleared before the release record, so the record's own `holderHeldMs` reads the interval
+      // that just ended rather than a value zeroed under it.
+      const heldMs = holder ? Date.now() - holder.since : null;
+      noteWorkspaceGuard({ kind: 'released', action: input.action, requestId: input.requestId,
+        holderAction: null, holderRequestId: null, holderHeldMs: heldMs, code: null });
+      holder = null; busy = false; running = undefined;
+    }
   } };
 }
 export type WorkspaceController = ReturnType<typeof createWorkspaceController>;

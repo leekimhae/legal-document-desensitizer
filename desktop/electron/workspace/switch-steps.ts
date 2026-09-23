@@ -63,3 +63,65 @@ function push(record: Omit<WorkspaceStepRecord, 'seq' | 'at'>): void {
 export function noteWorkspaceStep(record: Omit<WorkspaceStepRecord, 'seq' | 'at'>): void {
   try { recorder(record); } catch { /* observe only */ }
 }
+
+// ---------------------------------------------------------------------------------------------
+// The single-flight guard's own record: **who held it** when a request was refused `BUSY`.
+//
+// Why this is separate from the step record above.  The step record answers "where did *this*
+// switch go".  A refusal at `open` answers "you cannot start" - and the question a refusal raises
+// is the *other* request: the one already inside the guard.  That request's own steps belong to a
+// different call of the same handler, so it cannot be read out of the refused request's sequence
+// at all.  Above all it must not be *inferred* from which panel happens to be mounted: a mount
+// condition is a guess about the producer, and this board has already been wrong once by naming a
+// holder before reading one (2026-09-23 retraction).
+//
+// So the guard itself records, at both ends, the request that is inside it:
+//   `held`     - this request just took the guard (it becomes the holder);
+//   `refused`  - this request was turned away, and `holder*` is *who was inside at that moment*;
+//   `released` - the holder left the guard.
+// The refusal record therefore carries the holder's **own** `action` and `requestId`, read from the
+// guard's live variable rather than reconstructed afterwards.  Identifiers and timing only: no
+// message, no path, and nothing that could come from a material.
+// ---------------------------------------------------------------------------------------------
+
+export interface WorkspaceGuardRecord {
+  /** Monotonic in this process; a gap means a record was dropped. */
+  seq: number;
+  kind: 'held' | 'refused' | 'released';
+  /** The request this record is about - the one taking the guard, or the one being refused. */
+  action: string | null;
+  requestId: string | null;
+  /** Only on `refused`: the request that was inside the guard at that instant.  `null` means the
+   *  guard was held but its holder was not observable - honest, and never replaced by a guess. */
+  holderAction: string | null;
+  holderRequestId: string | null;
+  /** How long the holder had been inside, in ms, at the moment of the refusal.  `null` when the
+   *  holder is not observable. */
+  holderHeldMs: number | null;
+  /** The refusal's own code, so a `BUSY` from this guard is not confused with one from elsewhere. */
+  code: string | null;
+  at: number;
+}
+
+const GUARD: WorkspaceGuardRecord[] = [];
+let guardDropped = 0;
+let guardSeq = 0;
+const GUARD_CAPACITY = 64;
+
+export function readWorkspaceGuardRecords(): WorkspaceGuardRecord[] { return GUARD; }
+export function readWorkspaceGuardDropped(): number { return guardDropped; }
+
+let guardRecorder: (record: Omit<WorkspaceGuardRecord, 'seq' | 'at'>) => void = pushGuard;
+export function setWorkspaceGuardRecorderForTest(next?: (record: Omit<WorkspaceGuardRecord, 'seq' | 'at'>) => void): void {
+  guardRecorder = next ?? pushGuard;
+}
+
+function pushGuard(record: Omit<WorkspaceGuardRecord, 'seq' | 'at'>): void {
+  guardSeq += 1;
+  GUARD.push({ ...record, seq: guardSeq, at: Date.now() });
+  if (GUARD.length > GUARD_CAPACITY) { GUARD.shift(); guardDropped += 1; }
+}
+
+export function noteWorkspaceGuard(record: Omit<WorkspaceGuardRecord, 'seq' | 'at'>): void {
+  try { guardRecorder(record); } catch { /* observe only */ }
+}

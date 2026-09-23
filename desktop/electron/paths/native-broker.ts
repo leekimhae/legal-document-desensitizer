@@ -56,6 +56,14 @@ export class NativePathBroker {
   async read(path: string, check: PathCheck = {}): Promise<Buffer> {
     const result = z.strictObject({ data: z.string().max(1398104).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).parse(await this.request('read', path, { maxBytes: 1048576, ...check })); return Buffer.from(result.data,'base64');
   }
+  async readPrefix(path: string, bytes: number, check: PathCheck = {}): Promise<Buffer> {
+    if (!Number.isInteger(bytes) || bytes < 1 || bytes > 1024) throw new PathError('PATH_LIMIT');
+    const result = z.strictObject({ data: z.string().max(1368).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).parse(await this.request('read', path,
+      { ...check, maxBytes: 33554432, prefixBytes: bytes }));
+    const prefix = Buffer.from(result.data, 'base64');
+    if (prefix.length !== bytes) throw new PathError('PATH_PROTOCOL');
+    return prefix;
+  }
   async hash(path: string, check: PathCheck = {}): Promise<string> { return z.strictObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/) }).parse(await this.request('hash', path, { maxBytes: 33554432, ...check })).sha256; }
   async writeNew(path: string, bytes: Buffer, check: PathCheck = {}): Promise<void> {
     if (bytes.length > 1048576) throw new PathError('PATH_LIMIT'); z.strictObject({ bytes: z.literal(bytes.length) }).parse(await this.request('write', path, { ...check, data: bytes.toString('base64') }));

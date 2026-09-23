@@ -16,3 +16,12 @@ test('region.render names the unavailable safe export and creates no image produ
   assert.match(answer.error.message, /不能生成或发布图片材料/);
   assert.deepEqual(await readdir(join(info.caseRoot, '02_解析中间产物')), []);
 });
+
+test('region.plan refuses when no verified OCR source is bound to the case', async () => {
+  const info = await makeCase('缺少 OCR 来源');
+  const controller = await makeController(info);
+  const answer = await send(controller, { protocolVersion: 1, requestId: randomUUID(),
+    workspaceId: info.workspaceId, action: 'region.plan' });
+  assert.equal(answer.ok, false);
+  assert.equal(answer.error.code, 'SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+});

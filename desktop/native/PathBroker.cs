@@ -337,7 +337,7 @@ public static class Broker {
         return new Dictionary<string, object> {{"applied",true}};
     }
     static object Execute(Dictionary<string, object> input) {
-        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","data","sid","access","destination","expectedBytes","expectedDigest"};
+        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","data","sid","access","destination","expectedBytes","expectedDigest"};
         foreach (string key in input.Keys) if (!allowed.Contains(key)) Fail("PATH_PROTOCOL");
         string op = Str(input,"op"), path = Str(input,"path"), anchor = Str(input,"anchor",true), anchorIdentity = Str(input,"anchorIdentity",true);
         string identity = Str(input,"identity",true);
@@ -363,6 +363,7 @@ public static class Broker {
             }
         }
         if (op != "inspect" && op != "read" && op != "hash" && op != "write" && op != "append" && op != "acl-grant" && op != "acl-revoke" && op != "acl-recover" && op != "acl-check" && op != "lock" && op != "unlock") Fail("PATH_PROTOCOL");
+        if (input.ContainsKey("prefixBytes") && op != "read") Fail("PATH_PROTOCOL");
         byte[] writeBytes = null;
         if (op == "write") { writeBytes = Convert.FromBase64String(Str(input,"data")); if (writeBytes.Length > 1048576) Fail("PATH_LIMIT"); }
         // Append needs to both read the file (for CAS) and write it (at EOF), so
@@ -386,8 +387,11 @@ public static class Broker {
             int maximum = Number(input,"maxBytes", 33554432); if (Size(lease.Info) > maximum) Fail("PATH_LIMIT");
             using (FileStream stream = new FileStream(lease.Handle, FileAccess.Read)) {
                 if (op == "hash") { using (SHA256 hash = SHA256.Create()) return new Dictionary<string, object> {{"sha256", BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant()}}; }
-                if (maximum > 1048576) Fail("PATH_LIMIT");
-                byte[] data = new byte[(int)Size(lease.Info)]; int offset = 0;
+                object prefixRaw; bool prefix = input.TryGetValue("prefixBytes", out prefixRaw);
+                if (!prefix && maximum > 1048576) Fail("PATH_LIMIT");
+                int length = prefix ? Number(input,"prefixBytes",1024) : (int)Size(lease.Info);
+                if (prefix && Size(lease.Info) < length) Fail("PATH_LIMIT");
+                byte[] data = new byte[length]; int offset = 0;
                 while (offset < data.Length) { int n = stream.Read(data,offset,data.Length-offset); if (n == 0) Fail("PATH_CHANGED"); offset += n; }
                 return new Dictionary<string, object> {{"data", Convert.ToBase64String(data)}};
             }

@@ -28,7 +28,7 @@ import {
 } from './review-contract.ts';
 import { sensitiveManualCodeSchema, sensitiveManualMessages, sensitiveManualRequestSchema,
   sensitiveManualPlanSchema, sensitiveManualDraftSchema } from './manual-contract.ts';
-import { sensitiveRegionCodeSchema, sensitiveRegionMessages } from './region-contract.ts';
+import { sensitiveRegionCodeSchema, sensitiveRegionMessages, sensitiveRegionPlanSchema } from './region-contract.ts';
 
 // WB-02.  The two new channels exist because P05/P06 share one "case as it now
 // stands" and one set of staleness rules, while P07/P08 share one version
@@ -61,7 +61,7 @@ export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set',
   // applied against the `scopeDigest` a plan produced, so `batch.plan` is not
   // optional decoration - without it `batch.apply` has nothing to name.
   'review.decide', 'batch.plan', 'batch.apply',
-  'manual.plan', 'manual.apply', 'manual.revoke', 'manual.state', 'region.render'] as const;
+  'manual.plan', 'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.render'] as const;
 /** The actions that write, and therefore owe a `clientToken` and the digest of
  *  what they read (§4.7.1).  `review.decide` and `batch.apply` write an
  *  *append-files* product rather than replacing one artifact; the requirement is
@@ -148,6 +148,7 @@ export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze
   ...sensitiveManualMessages,
   ...sensitiveRegionMessages,
   SENSITIVE_REGION_EXPORT_UNAVAILABLE: '图片安全导出尚未接通，不能生成或发布图片材料。',
+  SENSITIVE_REGION_SOURCE_UNAVAILABLE: '本案缺少可与解析回执核对的 OCR 页图来源，不能规划图片区域。',
 });
 /** Codes a case-channel action can raise from the case layer itself. */
 export const caseOwnedCodeSchema = z.enum(Object.keys(caseErrorMessages) as [string, ...string[]]);
@@ -302,6 +303,7 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
     ruleId: z.string().regex(/^rule-\d{6}$/), actor: sensitiveDecisionActorSchema,
     clientToken: clientTokenSchema }),
   z.strictObject({ ...base, action: z.literal('manual.state'), workspaceId: caseWorkspaceIdSchema }),
+  z.strictObject({ ...base, action: z.literal('region.plan'), workspaceId: caseWorkspaceIdSchema }),
   z.strictObject({ ...base, action: z.literal('region.render'), workspaceId: caseWorkspaceIdSchema,
     planDigest: digestSchema, clientToken: clientTokenSchema }),
   // 15. resolve.decide - the lawyer's own partition, run through the engine and
@@ -372,7 +374,8 @@ export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePol
   // The write pair answers with the folded state and, for a plan, the plan's own
   // shape.  `batch.plan` writes nothing, so its answer is the plan the caller will
   // hand back to `batch.apply` - including the `scopeDigest` that names it.
-  sensitiveBatchPlanSchema, sensitiveManualPlanSchema, sensitiveManualDraftSchema]);
+  sensitiveBatchPlanSchema, sensitiveManualPlanSchema, sensitiveManualDraftSchema,
+  sensitiveRegionPlanSchema]);
 export const caseResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
   z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
@@ -418,6 +421,7 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'manual.apply':
     case 'manual.revoke':
     case 'manual.state': return sensitiveManualDraftSchema.safeParse(result).success;
+    case 'region.plan': return sensitiveRegionPlanSchema.safeParse(result).success;
     case 'region.render': return false;
   }
 }

@@ -55,12 +55,15 @@ user32_text.SendMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_si
 user32_text.SendMessageW.restype = ctypes.c_ssize_t
 
 
-def find_window(deadline: float):
-    """The dialog, once it exists.  Polled rather than waited on: the prompt is
-    spawned by another process and there is no handle here to wait on."""
+def find_ready_window(deadline: float, control_ids: tuple[int, ...]):
+    """Wait until the dialog and the controls needed for this action exist.
+
+    The native prompt creates its top-level window before creating the edit and
+    buttons.  Finding the window alone can race that construction.
+    """
     while time.monotonic() < deadline:
         found = user32.FindWindowW(WINDOW_CLASS, None)
-        if found:
+        if found and all(user32.GetDlgItem(found, control_id) for control_id in control_ids):
             return int(found)
         time.sleep(0.02)
     return None
@@ -81,7 +84,8 @@ def main() -> int:
     parser.add_argument("--timeout-ms", type=int, default=10_000)
     arguments = parser.parse_args()
 
-    window = find_window(time.monotonic() + arguments.timeout_ms / 1000)
+    controls = (ID_FIELD, IDOK) if arguments.mode == "answer" else (IDCANCEL,) if arguments.mode == "cancel" else ()
+    window = find_ready_window(time.monotonic() + arguments.timeout_ms / 1000, controls)
     if window is None:
         print(json.dumps({"ok": False, "code": "NO_WINDOW"}))
         return 2

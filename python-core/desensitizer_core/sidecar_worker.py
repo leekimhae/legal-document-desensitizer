@@ -549,10 +549,10 @@ def case_region_plan(request, cwd):
     module = importlib.import_module("desensitizer_core.sensitive.regions")
     _case_inputs(request, cwd)
     payload = request["params"]["input"]
-    if set(payload) != {"materials", "receipt"}:
+    if set(payload) != {"materials", "receipt", "sourceKind"} or payload["sourceKind"] != "ocr-verified":
         raise WorkerError()
     try:
-        plan = module.plan_regions(payload["materials"], payload["receipt"])
+        plan = module.plan_regions(payload["materials"], payload["receipt"], verified_images=True)
     except module.RegionError as error:
         raise EngineError(error.code) from None
     return {"engine": "sensitive", "state": "complete", "productionReady": False,

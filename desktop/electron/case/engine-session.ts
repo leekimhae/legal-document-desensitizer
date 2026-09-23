@@ -1,5 +1,5 @@
-// The real Main-to-engine call for the case channel.  Three write actions need
-// the Python engine, and all three reach it the same way: the sidecar host is
+// The real Main-to-engine call for the case channel. Engine actions reach it
+// the same way: the sidecar host is
 // spawned, the job runs inside its AppContainer, and the answer comes back as a
 // terminal frame.  What differs between the actions is the *request* the worker
 // receives and the *shape* the answer has to parse as - not the transport.
@@ -23,6 +23,7 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { importedInputs } from '../import/import-store.ts';
+import { RouteRecordStore } from '../sidecar/route-record-store.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { PathGrantService } from '../paths/path-grant-service.ts';
 import { SALT_FILE_RELATIVE } from './passphrase-record.ts';
@@ -322,9 +323,17 @@ export async function caseDocuments(store: WorkspaceStore, workspaceId: string,
     .filter((record) => !wanted || wanted.has(record.materialId))
     .sort((left, right) => (left.materialId < right.materialId ? -1 : left.materialId > right.materialId ? 1 : 0));
   const broker = new NativePathBroker();
+  const routes = new RouteRecordStore(store);
   try {
     const documents: Array<{ documentId: string; text: string }> = [];
     for (const record of selected) {
+      if (record.path.toLowerCase().endsWith('.pdf')) {
+        const ocr = await routes.ocrSource(workspaceId, record.materialId);
+        if (ocr) {
+          documents.push({ documentId: record.materialId, text: ocr.material.text });
+          continue;
+        }
+      }
       const info = await broker.inspect(record.path);
       const bytes = await broker.read(record.path, { anchor: record.path, anchorIdentity: info.identity, identity: info.identity });
       documents.push({ documentId: record.materialId, text: bytes.toString('utf8') });

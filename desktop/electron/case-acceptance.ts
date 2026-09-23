@@ -864,7 +864,11 @@ async function run(): Promise<void> {
       return String(await execute(review, `document.querySelector('[data-panel="review"]').textContent`));
     };
     stage('12g review page');
+    const reviewRequestStart = readCaseFailureDiagnostics().length;
     const shown = await atReview();
+    assert.equal(readCaseFailureDiagnostics().slice(reviewRequestStart)
+      .some((event) => event.action === 'manual.state'), false,
+    'opening the review page started a long manual.state job without a user action');
     assert.match(shown, /复核有效性校验尚未完成/, 'the review page does not state its viewing limit');
     assert.match(shown, /暂不能据此发布/, 'the review page does not state its publication limit');
     // 页面必须出现**该案件自己的**行：行号只有快照答得回来。

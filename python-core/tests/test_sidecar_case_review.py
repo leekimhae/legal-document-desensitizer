@@ -1,5 +1,7 @@
 """The new case methods keep transport routing separate from review algorithms."""
 import json
+import base64
+import hashlib
 import sys
 import unittest
 from pathlib import Path
@@ -18,8 +20,18 @@ class ReviewCaseMethods(unittest.TestCase):
         documents = [{'documentId': item['documentId'], 'text': item['text']} for item in materials]
         policy = {'policyVersion': sensitive.POLICY_VERSION, 'enabled': list(sensitive.IMPLEMENTED_IDS)}
         receipt = sensitive.resolve(documents, policy, [])
+        compact = []
+        for material in materials:
+            pages = []
+            for page in material['pages']:
+                image = base64.b64decode(page['image'])
+                pages.append({'page': page['page'], 'width': page['width'], 'height': page['height'],
+                              'imageSha256': hashlib.sha256(image).hexdigest(),
+                              'channels': 3 if image[25] == 2 else 4, 'blocks': page['blocks']})
+            compact.append({'documentId': material['documentId'], 'text': material['text'], 'pages': pages})
         request = {'method': 'sensitive.region-plan',
-                   'params': {'input': {'materials': materials, 'receipt': receipt}}}
+                   'params': {'input': {'materials': compact, 'receipt': receipt,
+                                        'sourceKind': 'ocr-verified'}}}
         with patch.object(sidecar_worker, '_case_inputs'):
             answer = sidecar_worker.case_region_plan(request, REPO)
         self.assertEqual(answer['receipt']['regionVersion'], 'sensitive-regions-v1')

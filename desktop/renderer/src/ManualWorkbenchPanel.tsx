@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { matchesCaseResponse, type CaseRequest } from '../../shared/case-contract.ts';
 import { SENSITIVE_MANUAL_SCOPES, SENSITIVE_MANUAL_SCOPE_LABELS,
   sensitiveManualDraftSchema, sensitiveManualPlanSchema, type SensitiveManualDraft,
@@ -39,21 +39,11 @@ export function ManualWorkbenchPanel({ workspace, disabled, onBusyChange }: {
   useEffect(() => () => onBusyChange(false), [onBusyChange]);
 
   const workspaceId = workspace?.workspaceId;
+  const currentWorkspaceId = useRef(workspaceId);
+  currentWorkspaceId.current = workspaceId;
   useEffect(() => {
-    let live = true;
     setPreview(null); setDraft(null); setPlan(null); setSelection(null); setDocumentId(''); setError('');
-    if (!workspaceId || disabled) return () => { live = false; };
-    (async () => {
-      try {
-        const currentDraft = await ask({ ...envelope(workspaceId), action: 'manual.state' }, sensitiveManualDraftSchema);
-        const currentPreview = await ask({ ...envelope(workspaceId), action: 'review.preview', layout: 'full' },
-          sensitivePreviewSchema);
-        if (live) { setDraft(currentDraft); setPreview(currentPreview);
-          setDocumentId(currentPreview.documents[0]?.documentId ?? ''); }
-      } catch (failure) { if (live) setError(failure instanceof Error ? failure.message : '读取失败'); }
-    })();
-    return () => { live = false; };
-  }, [workspaceId, disabled]);
+  }, [workspaceId]);
 
   const current = preview?.documents.find((document) => document.documentId === documentId);
   const invalidSelection = !selection || selection.documentId !== documentId || selection.end <= selection.start;
@@ -68,6 +58,17 @@ export function ManualWorkbenchPanel({ workspace, disabled, onBusyChange }: {
     catch (failure) { setError(failure instanceof Error ? failure.message : '操作失败'); }
     finally { setBusy(false); }
   }
+
+  const load = () => perform(async () => {
+    if (!workspaceId) return;
+    const currentDraft = await ask({ ...envelope(workspaceId), action: 'manual.state' }, sensitiveManualDraftSchema);
+    const currentPreview = await ask({ ...envelope(workspaceId), action: 'review.preview', layout: 'full' },
+      sensitivePreviewSchema);
+    if (currentWorkspaceId.current === workspaceId) {
+      setDraft(currentDraft); setPreview(currentPreview);
+      setDocumentId(currentPreview.documents[0]?.documentId ?? '');
+    }
+  });
 
   const planSelection = () => perform(async () => {
     if (!workspaceId || invalidSelection) return;
@@ -123,6 +124,8 @@ export function ManualWorkbenchPanel({ workspace, disabled, onBusyChange }: {
       <div><button type="button" disabled={locked || invalidSelection} onClick={planSelection}>查看影响范围</button>
         <button type="button" disabled={locked || !plan || !actor.trim()} onClick={apply}>确认并写入规则</button></div>
       <ManualRulePanel plan={plan} draft={draft} disabled={locked || !actor.trim()} onRevoke={revoke} />
-    </> : <p role="status">{workspaceId ? '正在读取本案材料与规则。' : '请先打开案件。'}</p>}
+    </> : workspaceId ? <div><button type="button" data-manual-load disabled={locked} onClick={load}>
+      {busy ? '正在读取本案材料与规则…' : '读取人工规则与原文'}</button></div>
+      : <p role="status">请先打开案件。</p>}
   </section>;
 }

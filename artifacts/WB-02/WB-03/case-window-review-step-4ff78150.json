@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-02",
+  "mode": "review-step-only",
+  "status": "partial",
+  "capturedAt": "2026-09-23T12:42:04.546Z",
+  "caseFailures": [
+    {
+      "seq": 1,
+      "requestId": "f9f7e28c-ed05-4340-90bf-e67b80a3dd2b",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "policy.get",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 2,
+      "requestId": "f9f7e28c-ed05-4340-90bf-e67b80a3dd2b",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "policy.get",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 3,
+      "requestId": "3396de86-19aa-44e4-9d34-5744bad1c5d2",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "policy.set",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 4,
+      "requestId": "3396de86-19aa-44e4-9d34-5744bad1c5d2",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "policy.set",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 5,
+      "requestId": "0b8efba3-5495-4b99-a5a0-56fb079171ba",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "scan.run",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 6,
+      "requestId": "0b8efba3-5495-4b99-a5a0-56fb079171ba",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "scan.run",
+      "kind": "thrown",
+      "name": "Error",
+      "code": "BUSY",
+      "path": null,
+      "at": "window-C_7Whs-h.js:1414:73"
+    },
+    {
+      "seq": 7,
+      "requestId": "1c8a42c4-b62f-4705-b55b-8c3e74bdf064",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "policy.get",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 8,
+      "requestId": "1c8a42c4-b62f-4705-b55b-8c3e74bdf064",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "policy.get",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 9,
+      "requestId": "07b9a79a-05a6-4134-b7e1-5e8f80f285ec",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "scan.run",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 10,
+      "requestId": "07b9a79a-05a6-4134-b7e1-5e8f80f285ec",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "scan.run",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 11,
+      "requestId": "65f2c115-c0d3-42dc-bf18-eb0bf7935f38",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "resolve.run",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 12,
+      "requestId": "65f2c115-c0d3-42dc-bf18-eb0bf7935f38",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "resolve.run",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 13,
+      "requestId": "d1188ee1-0252-488f-9696-1adc25f34a2f",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 14,
+      "requestId": "d1188ee1-0252-488f-9696-1adc25f34a2f",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 15,
+      "requestId": "54a33402-7e2b-42a2-9cc1-ca803498d5d8",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "review.list",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 16,
+      "requestId": "54a33402-7e2b-42a2-9cc1-ca803498d5d8",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "review.list",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 17,
+      "requestId": "6fe30824-3723-4e8f-851c-5a0247166181",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "review.snapshot",
+      "kind": "received",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    },
+    {
+      "seq": 18,
+      "requestId": "6fe30824-3723-4e8f-851c-5a0247166181",
+      "workspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+      "action": "review.snapshot",
+      "kind": "answered",
+      "name": "ok",
+      "code": null,
+      "path": null,
+      "at": "ok"
+    }
+  ],
+  "runtime": {
+    "electron": "44.1.1",
+    "platform": "win32",
+    "hardwareAcceleration": false
+  },
+  "checks": {
+    "reviewStepCaseIsPreparedThroughTheProduct": true,
+    "reviewStepReadsThroughTheRenderer": true,
+    "reviewStepScreenshotCaptured": true
+  },
+  "readings": {
+    "runId": "4ff78150-5127-4393-aeec-7f4a3e6a63cb",
+    "buildCaseAcceptance": "out/main/case-acceptance.js",
+    "reviewStepWorkspaceId": "ee19340a-bf4d-4f04-81fc-9919e3fcca1c",
+    "reviewStepCaseLabel": "窗口验收复核案件",
+    "reviewStepScanRequestId": "0b8efba3-5495-4b99-a5a0-56fb079171ba",
+    "reviewStepScanBusyRetries": 1,
+    "reviewStepScanAttemptIds": [
+      "0b8efba3-5495-4b99-a5a0-56fb079171ba",
+      "07b9a79a-05a6-4134-b7e1-5e8f80f285ec"
+    ],
+    "reviewStepRows": "aa59eaf1-723d-41d8-9923-f50ebb6a7d2c#aa59eaf1-723d-41d8-9923-f50ebb6a7d2c:30",
+    "review-normalPageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "aa59eaf1-723d-41d8-9923-f50ebb6a7d2c#aa59eaf1-723d-41d8-9923-f50ebb6a7d2c:30"
+      ]
+    },
+    "review-normalTarget": {
+      "windowId": 1,
+      "webContentsId": 1,
+      "assertedWebContentsId": 1,
+      "hash": "#review"
+    },
+    "review-normalScreenshot": "artifacts\\WB-02\\WB-03\\review-normal-4ff78150.png",
+    "review-normalFrameSha256": "8cd3ab84a31e2a62ca394d5e1d31588b7d4671520db86a7864ec37298505f9fc",
+    "review-normalDiffersFromBeforeReviewFrame": true,
+    "review-normalBeforeReviewFrameSha256": "0192d396612fe70de96d28726911d39c4e7274d6a48ee6f75774274b83e23e3f",
+    "review-normalTableScreenshot": "artifacts\\WB-02\\WB-03\\review-normal-4ff78150-table.png",
+    "review-normalTablePageState": {
+      "hash": "#review",
+      "reviewPanel": true,
+      "importPanel": false,
+      "rows": [
+        "aa59eaf1-723d-41d8-9923-f50ebb6a7d2c#aa59eaf1-723d-41d8-9923-f50ebb6a7d2c:30"
+      ]
+    },
+    "reviewStepFrames": {
+      "ok": true,
+      "missing": []
+    }
+  },
+  "sourceSha256": {
+    "desktop/electron/case/case-controller.ts": "94a855edb5f5b8aa0b227e86fde9baa6e4d2343a2eaa997af38d1abe97056bc2",
+    "desktop/electron/case/engine-session.ts": "cba3e4fc76ade5fee9aabf4e7866908aad130bacc1e99da33de7204c0dc58c24",
+    "desktop/electron/case/register.ts": "77088f59598d2512b02600a6041b8a1e8237dd1e8422a13431b60d9ab22156fb",
+    "desktop/electron/case/session-registry.ts": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+    "desktop/electron/case/commit-store.ts": "ad9607e76ace468635c96fb7d85a30e7ef2d8f94fc79a26cd0f5e37fe8568850",
+    "desktop/electron/case/passphrase-record.ts": "d3f54f483ec807e785b45c294c1cb68d1f7239ea51c86fae235787fa6fad597c",
+    "desktop/electron/case/secret-prompt.ts": "412a002d2d5ed52aaba495e9a348fd132cf3414cab38a6b05a7786bbec5f5c76",
+    "desktop/electron/window.ts": "b597f3b26ff206b702c77da70d82ead7077b2d45679fcc9b24658e9b73dd4cbd",
+    "desktop/electron/preload.ts": "a60bffef56da8427f5f774aa0c7b95a9beb93675ca799b804eccb79c329f2239",
+    "desktop/shared/case-contract.ts": "915f25f7e756bf6ac34f6ac75f67b4b3ed6c4265eb1d492ebb375c20359773ac",
+    "desktop/shared/case-client.ts": "69115f08bc289133c09d3b836341fda137aa20b19c7cd659f8cb4e391ee96c81",
+    "desktop/electron/case-acceptance.ts": "f1985a48f59462d66642dd12ba6a86026f1df837e471e437231108e9129877f1",
+    "desktop/electron/acceptance-timeout.ts": "e7c685916b91445c522c3059a88962df08c52d688909490d426655ee6d9bd98e",
+    "tools/acceptance/run-case-window.mjs": "84b150df7140cfb2d9ea036b3e5305dc4a5bbb0f99e816b81716e41e468497c0",
+    "tools/acceptance/case-index.js": "d5ba1b87b8ae805455f86e3c0c3c064803cd016b3a861c0ed58e10cbac3930c8",
+    "tools/acceptance/answer-secret-prompt.py": "22d6b96f1a4e44c5ad8ef76b6e559bd23ca512d7e5a153035a88a49d4ca3c9fd"
+  },
+  "actions": [
+    "policy.catalog",
+    "policy.get",
+    "policy.set",
+    "scan.run",
+    "scan.receipt",
+    "resolve.run",
+    "vault.seal",
+    "task.status"
+  ],
+  "reviewStepActions": [
+    "review.snapshot",
+    "decisions.state",
+    "review.decide"
+  ],
+  "boundaries": "Renderer -> preload contextBridge -> ipcRenderer.invoke -> contents.ipc.handle (sender check, navigation generation) -> controller.handle -> real runCaseJob -> real SidecarHost.exe + sidecar_worker.py. The native passphrase dialog is driven by tools/acceptance/answer-secret-prompt.py pressing its real controls - automation into the actual EDIT/OK/Cancel controls, with the synthetic passphrase supplied on that driver's command line; collectSecret remains the production collector, so no passphrase is handed to the seal directly. The folder picker is the one substituted seam.",
+  "hardwareAcceleration": "disabled by `--disable-gpu` (see tools/acceptance/case-index.js); this reading covers the software-rendering condition only and says nothing about default GPU mode"
+}

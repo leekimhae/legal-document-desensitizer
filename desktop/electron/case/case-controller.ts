@@ -23,6 +23,8 @@ import { reviewContextDigest } from '../../shared/review-context.ts';
 import { SensitivePreviewError, buildSensitivePreview } from '../../shared/preview-contract.ts';
 import { SENSITIVE_MANUAL_VERSION, sensitiveManualDraftSchema, sensitiveManualJournalSchema,
   sensitiveManualPlanSchema } from '../../shared/manual-contract.ts';
+import { sensitiveRegionPlanSchema } from '../../shared/region-contract.ts';
+import { RouteRecordStore } from '../sidecar/route-record-store.ts';
 import { ensureReviewSalt, readReviewSalt, reviewSaltValue } from './review-salt.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
@@ -117,6 +119,7 @@ export function createCaseController(deps: CaseControllerDeps) {
   const journals = new DecisionJournalStore(deps.store, trailFault);
   const batchJournals = new BatchJournalStore(deps.store, trailFault);
   const manualJournals = new ManualJournalStore(deps.store);
+  const routes = new RouteRecordStore(deps.store);
 
   const taskKey = (workspaceId: string | null, action: string): string => `${workspaceId ?? '\u0000'}\u0000${action}`;
 
@@ -1025,6 +1028,34 @@ export function createCaseController(deps: CaseControllerDeps) {
     return sensitiveManualDraftSchema.parse(outcome.payload);
   }
 
+  async function handleRegionPlan(input: Extract<CaseRequest, { action: 'region.plan' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) => {
+      const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
+      if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
+      if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+      const receipt = sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
+      const materials = [];
+      for (const bound of receipt.documents) {
+        let source: Awaited<ReturnType<RouteRecordStore['ocrSource']>>;
+        try { source = await routes.ocrSource(input.workspaceId, bound.documentId); }
+        catch (error) {
+          if (error instanceof SidecarError) throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+          throw error;
+        }
+        if (!source || sha256(source.material.text) !== bound.textSha256)
+          throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+        materials.push(source.material);
+      }
+      const payload = { materials, receipt, sourceKind: 'ocr-verified' };
+      const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+        action: 'region.plan', caseRoot, caseId: input.workspaceId, input: payload,
+        sourceSha256: sha256(canonical({ payload })), secret: null,
+      });
+      return sensitiveRegionPlanSchema.parse(engine.receipt);
+    });
+  }
+
   function engineDeps(timeoutMs: number): CaseEngineDeps {
     return { store: deps.store, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot,
       timeoutMs, sendSecret: deps.sendSecret };
@@ -1080,6 +1111,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       // opens a task record; the read actions do not.
       const task = CASE_WRITE_ACTIONS.includes(input.action as never)
         ? startTask(input, 'workspaceId' in input ? input.workspaceId : null) : null;
+      let cancelledByNavigation = false;
 
       try {
         let result: unknown;
@@ -1103,6 +1135,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'manual.apply': result = await handleManualWrite(input); break;
           case 'manual.revoke': result = await handleManualWrite(input); break;
           case 'manual.state': result = await handleManualState(input); break;
+          case 'region.plan': result = await handleRegionPlan(input); break;
           case 'region.render': throw new CaseRefusal('SENSITIVE_REGION_EXPORT_UNAVAILABLE');
           default:
             // The channel table declares more actions than this step answers, and
@@ -1120,7 +1153,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         // that expired here has already landed on disk - that is what the ledger is
         // for, and the next arrival of the token resolves it instead of redoing it.
         if (!alive() || !deps.session.sameEpoch(start)) {
-          if (task) finishTask(task, 'cancelled', 'CANCELLED');
+          if (task) { finishTask(task, 'cancelled', 'CANCELLED'); cancelledByNavigation = true; }
           // Thrown rather than returned so that the refusal goes through the same recording as every
           // other one.  Returned here, a request that was received and then refused because the page
           // reloaded or the case changed left **no terminal record at all** - so "the request ended"
@@ -1166,7 +1199,8 @@ export function createCaseController(deps: CaseControllerDeps) {
           if (task) finishTask(task, refusalTaskState(error.code), error.code as CaseErrorCode);
           return caseFailure(input.requestId, error.code as CaseErrorCode);
         }
-        if (task) finishTask(task, 'failed', error instanceof CaseRefusal || error instanceof WorkspaceError ? error.code : 'INTERNAL_ERROR');
+        if (task && !cancelledByNavigation)
+          finishTask(task, 'failed', error instanceof CaseRefusal || error instanceof WorkspaceError ? error.code : 'INTERNAL_ERROR');
         if (error instanceof CaseRefusal) return caseFailure(input.requestId, error.code);
         // Same closed-set discipline as the engine branch above, and for the same reason: a
         // code this channel's clients do not accept would travel as a *different* code (the

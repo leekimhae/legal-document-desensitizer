@@ -349,6 +349,61 @@ a {
   line-height: 1.85;
 }
 
+[data-manual-workbench], [data-region-plan] {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+[data-manual-workbench] label {
+  display: grid;
+  gap: 6px;
+  color: #35445a;
+  font-size: 13px;
+}
+[data-manual-workbench] textarea {
+  min-height: 170px;
+  resize: vertical;
+  line-height: 1.7;
+}
+[data-manual-workbench] input,
+[data-manual-workbench] select,
+[data-manual-workbench] textarea {
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd2da;
+  border-radius: 6px;
+  background: #fff;
+  color: #23303f;
+}
+[data-manual-workbench] > div > button,
+[data-region-plan] > button {
+  margin: 0 8px 0 0;
+  padding: 8px 14px;
+  border: 1px solid #1f4e79;
+  border-radius: 6px;
+  background: #1f4e79;
+  color: #fff;
+  cursor: pointer;
+}
+[data-manual-workbench] > div > button:disabled,
+[data-region-plan] > button:disabled { opacity: .55; cursor: not-allowed; }
+[data-region-plan] > button { align-self: flex-start; }
+[data-region-plan] > div > section {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #dde3e8;
+  border-radius: 8px;
+  background: #fff;
+}
+[data-region-plan] h3,
+[data-region-plan] h4 { margin: 8px 0; color: #1a2a40; }
+[data-region-plan] table { width: 100%; border-collapse: collapse; font-size: 12px; }
+[data-region-plan] caption { padding: 8px 0; text-align: left; color: #4a586b; }
+[data-region-plan] th,
+[data-region-plan] td { padding: 8px; border-bottom: 1px solid #e8edf1; text-align: left; overflow-wrap: anywhere; }
+[data-region-plan] th { background: #f2f5f7; }
+
 .drop-panel {
   display: flex;
   min-width: 0;

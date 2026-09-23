@@ -120,7 +120,7 @@ export function prepareSid(jobId, installRoot, recoveryRoot) {
  *  mention and nothing else** - Chinese names are only reported when an anchor
  *  word carries them (原告/被告/证人/审判长) or an ID sits beside them.  The
  *  default is kept exactly as it was so the tests that came first are unmoved. */
-export async function makeCase(label, { text: materialText } = {}) {
+export async function makeCase(label, { text: materialText, extension = '.txt', sourceBytes } = {}) {
   const base = await mkdtemp(join(tmpdir(), 'wb02-controller-'));
   const internalRoot = join(base, 'internal');
   const publishParent = join(base, 'publish');
@@ -133,10 +133,10 @@ export async function makeCase(label, { text: materialText } = {}) {
   const batchId = randomUUID();
   const materialId = randomUUID();
   const text = materialText ?? '张甲 同意向 李乙 支付人民币 100000 元。联系电话 13800000000。\n';
-  const bytes = Buffer.from(text, 'utf8');
+  const bytes = sourceBytes ?? Buffer.from(text, 'utf8');
   const materialDir = join(caseRoot, '01_原始材料', batchId);
   await mkdir(materialDir, { recursive: true });
-  const materialPath = join(materialDir, `${materialId}.txt`);
+  const materialPath = join(materialDir, `${materialId}${extension}`);
   await writeFile(materialPath, bytes);
   // The imported copy is read-only once promoted - `copySource` chmods it 0o444
   // and `verifyStoredFile` refuses a stored file that is still writable.  A
@@ -148,10 +148,10 @@ export async function makeCase(label, { text: materialText } = {}) {
     schemaVersion: 1, workspaceId: summary.workspaceId, batchId, sequence: 1,
     importedAt: stamp, appVersion: '1.0.0',
     files: [{
-      materialId, name: '材料.txt', bytes: bytes.length, sha256: sha256(bytes),
-      extension: '.txt', importedAt: stamp,
-      sourcePath: 'C:\\source\\材料.txt', selectionRoot: 'C:\\source', relativeSource: '材料.txt',
-      sourceSha256: sha256(bytes), mime: 'text/plain',
+      materialId, name: `材料${extension}`, bytes: bytes.length, sha256: sha256(bytes),
+      extension, importedAt: stamp,
+      sourcePath: `C:\\source\\材料${extension}`, selectionRoot: 'C:\\source', relativeSource: `材料${extension}`,
+      sourceSha256: sha256(bytes), mime: extension === '.pdf' ? 'application/pdf' : 'text/plain',
       sourceIdentity: { device: '1', inode: '1', mtimeNs: '1', ctimeNs: '1' },
     }],
     rejected: [],

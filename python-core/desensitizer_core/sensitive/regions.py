@@ -384,7 +384,7 @@ def _blocks(raw, width, height, number):
     return blocks
 
 
-def _materials(raw):
+def _materials(raw, *, verified_images=False):
     """Validated materials, rebuilt so the caller's objects are never retained.
 
     The declared page size must equal the picture's own header, and the material's
@@ -413,8 +413,9 @@ def _materials(raw):
         seen.add(document_id)
         out_pages = []
         for index, page in enumerate(pages):
-            if type(page) is not dict or frozenset(page) != frozenset(
-                    ('page', 'width', 'height', 'image', 'blocks')):
+            expected = (('page', 'width', 'height', 'imageSha256', 'channels', 'blocks')
+                        if verified_images else ('page', 'width', 'height', 'image', 'blocks'))
+            if type(page) is not dict or frozenset(page) != frozenset(expected):
                 raise RegionError()
             number, width, height = page['page'], page['width'], page['height']
             if (type(number) is not int or number != index + 1
@@ -422,16 +423,24 @@ def _materials(raw):
                     or not 1 <= width <= MAX_SIDE or not 1 <= height <= MAX_SIDE
                     or width * height > MAX_PIXELS):
                 raise RegionError()
-            blob, digest, (image_width, image_height, channels) = _image(page['image'])
-            if (image_width, image_height) != (width, height):
-                raise RegionError()
+            if verified_images:
+                digest, channels = page['imageSha256'], page['channels']
+                if type(digest) is not str or not _HEX.fullmatch(digest) or type(channels) is not int or channels not in (3, 4):
+                    raise RegionError()
+                blob = None
+                image_base64 = None
+            else:
+                blob, digest, (image_width, image_height, channels) = _image(page['image'])
+                if (image_width, image_height) != (width, height):
+                    raise RegionError()
+                image_base64 = page['image']
             out_pages.append({'page': number, 'width': width, 'height': height,
                               'channels': channels, 'image': blob,
                               # The caller's own base64 is kept beside the bytes: a
                               # page with nothing to paint is handed back exactly as
                               # it arrived, and "exactly" has to be the string the
                               # caller wrote, not a re-encoding of the same pixels.
-                              'imageBase64': page['image'], 'imageSha256': digest,
+                              'imageBase64': image_base64, 'imageSha256': digest,
                               'blocks': _blocks(page['blocks'], width, height, number)})
         joined = '\n'.join(block['text'] for page in out_pages for block in page['blocks'])
         if joined != text:
@@ -530,9 +539,9 @@ def _digest(fill, materials):
                                      ensure_ascii=False).encode('utf-8')).hexdigest()
 
 
-def plan_regions(materials, receipt):
+def plan_regions(materials, receipt, *, verified_images=False):
     """Where the boxes go, and what the lawyer is being shown."""
-    prepared = _materials(materials)
+    prepared = _materials(materials, verified_images=verified_images)
     listing = _listing(receipt)
     by_document = {material['documentId'] for material in prepared}
     rows_by_document, blocking = {}, []

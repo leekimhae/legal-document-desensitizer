@@ -1,0 +1,16 @@
+✔ v2 write-ahead witness is created once outside the audit segment (110.442ms)
+✔ damaged or contradictory witness is refused without replacement (20.8998ms)
+✔ a verified v1 trail remains history but never approves a current row (6.6742ms)
+✔ v2 binding invalidates only rows whose membership or substitution changed (3.0712ms)
+✔ a value mismatch refuses and a revoke never revives an earlier decision (3.5204ms)
+✔ a decision does not survive a regrouping: the runtime reading (186046.9668ms)
+✔ a regrouping does not bring a withdrawn decision back (177647.5335ms)
+✔ region.plan binds real sealed OCR pages to the resolution, while render stays blocked (229095.0288ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 593972.9544

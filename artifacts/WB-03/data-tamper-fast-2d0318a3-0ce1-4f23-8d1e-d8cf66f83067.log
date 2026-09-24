@@ -1,0 +1,28 @@
+✔ Main independently rejects a stale full-case context before appending (2355.6126ms)
+✔ ordinary reads and a new write refuse deletion of the final committed decision record (2616.2459ms)
+✔ Main refuses single-sided loss of the v2 witness or audit header (4416.319ms)
+✔ a decision commits through the real controller, and the ledger witnesses the tree (1998.6575ms)
+✔ the second decision’s pre-state is the first decision’s product (2249.4112ms)
+✔ a retry with the same token is answered from the ledger and appends nothing (2322.293ms)
+✔ a stale expected digest refuses and leaves the case exactly as it found it (1926.0945ms)
+✔ a crash that finished the work but not the ledger settles as committed (1876.0556ms)
+✔ a crash before the write settles as abandoned and lets the same token through (2951.0694ms)
+✔ a record whose bytes were changed is refused by name, before the ledger is asked (1849.3171ms)
+✔ a batch is planned, applied, and both ledgers carry the act (3694.9322ms)
+✔ a trail is one immutable file per record, plus a seal written once (511.803ms)
+✔ the state after a restart is the state before it, byte for byte (1376.0104ms)
+✔ committing again appends only what the directory does not have (1576.9707ms)
+✔ a rewritten, renamed or unreadable record is refused rather than skipped (3775.0743ms)
+✔ the seal refuses a second case, a second salt and a trail that is not an extension (1599.3449ms)
+✔ an old v1 generation stays inert while a v2 write preserves its files and sequence (871.4485ms)
+✔ ordinary reads refuse a missing v2 generation or its independent witness (985.4363ms)
+✔ deleting the whole audit directory cannot turn a witnessed v2 case into an empty one (486.7983ms)
+✔ witness promoted before the v2 header makes an interrupted creation visible (564.2221ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40548.749

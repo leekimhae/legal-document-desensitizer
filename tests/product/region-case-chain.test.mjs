@@ -90,6 +90,17 @@ test('region.plan binds real sealed OCR pages to the resolution, while render st
   }));
   assert.equal(render.ok, false);
   assert.equal(render.error.code, 'SENSITIVE_REGION_EXPORT_UNAVAILABLE');
+  const pagePath = join(directory, pages[0].image.path);
+  const originalPage = await readFile(pagePath);
+  await writeFile(pagePath, Buffer.concat([originalPage, Buffer.from([0])]));
+  try {
+    const changedPage = await send(controller, request(info, 'region.plan'));
+    assert.equal(changedPage.ok, false);
+    assert.equal(changedPage.error.code, 'SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+  } finally { await writeFile(pagePath, originalPage); }
+  const restored = await successful(controller, request(info, 'region.plan'));
+  assert.equal(restored.regionDigest, plan.regionDigest,
+    'restoring the exact OCR page must restore the original coordinate plan');
   const completionPath = join(directory, 'ocr-complete.json');
   const completion = JSON.parse(await readFile(completionPath, 'utf8'));
   completion.result.sha256 = '0'.repeat(64);

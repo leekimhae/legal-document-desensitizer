@@ -1,0 +1,88 @@
+{
+  "task": "WB-03",
+  "runId": "2d0318a3-0ce1-4f23-8d1e-d8cf66f83067",
+  "capturedAt": "2026-09-24T01:29:22.167Z",
+  "baseCommit": "1a84a6f963810af573c725818fabe6bd08d8fffa",
+  "status": "passed",
+  "scope": "targeted product-path data-change and tamper acceptance",
+  "expectedRefusals": [
+    "SENSITIVE_REVIEW_CONTEXT_STALE",
+    "SENSITIVE_DECISION_JOURNAL_TAMPERED",
+    "SENSITIVE_REGION_SOURCE_UNAVAILABLE"
+  ],
+  "runs": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/product/case-review-writes.test.mjs",
+        "tests/product/decision-journal-store.test.mjs"
+      ],
+      "exitCode": 0,
+      "log": "artifacts/WB-03/data-tamper-fast-2d0318a3-0ce1-4f23-8d1e-d8cf66f83067.log",
+      "logSha256": "c2ae12593026f48aa510b9e6b3d1dc9894a8c2b577304ef00b3d84ee87f926f3",
+      "summary": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "requiredNames": [
+        "Main refuses single-sided loss of the v2 witness or audit header",
+        "ordinary reads refuse a missing v2 generation or its independent witness"
+      ]
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/product/decision-rebinding.test.mjs",
+        "tests/product/decision-generation-witness.test.mjs",
+        "tests/product/decision-regroup.test.mjs",
+        "tests/product/region-case-chain.test.mjs"
+      ],
+      "exitCode": 0,
+      "log": "artifacts/WB-03/data-tamper-chain-2d0318a3-0ce1-4f23-8d1e-d8cf66f83067.log",
+      "logSha256": "8c95da43062cc473e8bff970a8b76b166cc2502ff8aa57c03c5e0082dfd08d26",
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "requiredNames": [
+        "a verified v1 trail remains history but never approves a current row",
+        "v2 binding invalidates only rows whose membership or substitution changed",
+        "a decision does not survive a regrouping: the runtime reading",
+        "a regrouping does not bring a withdrawn decision back",
+        "region.plan binds real sealed OCR pages to the resolution, while render stays blocked"
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "desktop/electron/case/case-controller.ts": "5e47fbfbc2df870b254b287cf585c7d7ae02a19723a6b94123c909bab2bfda9d",
+    "desktop/electron/review/decision-journal-store.ts": "1dd0f54e077292d8407764570457058ed9b02d02b2e05bc495848322970e9b8b",
+    "desktop/electron/review/decision-generation-witness.ts": "ea231e4893b537229e0dbcd32ebd3e5643bc07c4d2105d08703ddb92bafa0b27",
+    "desktop/electron/sidecar/route-record-store.ts": "eddbe2a4ca034a9ffb39061bb1163da2f48f29b335b9ab7a20a1f6c6965e06d2",
+    "tests/product/case-review-writes.test.mjs": "3a182c85bfbb59fe1b3b71181098fd165492084c9d7e7a8688dec29e276073b9",
+    "tests/product/decision-journal-store.test.mjs": "1a26d72e98f9d7a11445d03646d1e71c3eadbc667b8f217eaa9ff90a96648a06",
+    "tests/product/decision-rebinding.test.mjs": "221ca2f541662e82a121d148298f010efab9d37a0e822b9f24796a0ff357cf71",
+    "tests/product/decision-generation-witness.test.mjs": "07599152c64b427919e8a2385ce34acf37c2216eb4fde6fc170824c2343968f3",
+    "tests/product/decision-regroup.test.mjs": "9dbe7472789791c604feb52b7f01036904a5c00cdcf7be991113a23122a1baa8",
+    "tests/product/region-case-chain.test.mjs": "11c3dd59d2b98f4a7c513255173bcd1e2d2229b5d5a310340ee3dda13f51d2d1",
+    "out/native/SidecarHost.exe": "75656a887dd4292c02bfe3d809f2536d9f4eda83ad6c0564a01984aafebece24"
+  },
+  "boundary": "regroup and OCR use Main -> SidecarHost -> Python; witness uses Main and on-disk stores; no renderer or packaged app in this run",
+  "limits": [
+    "T5 whole-case deletion or rollback to old backup cannot be detected with case-internal evidence",
+    "simultaneous loss of witness and audit evidence remains outside this detection claim",
+    "synthetic PDF and OCR pages do not validate live MinerU quality or safe image export"
+  ],
+  "logLineEndings": "LF normalized from PowerShell capture; test lines unchanged"
+}

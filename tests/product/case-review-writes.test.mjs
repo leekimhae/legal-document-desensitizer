@@ -24,6 +24,7 @@ import { EMPTY_TREE } from '../../desktop/electron/case/append-store.ts';
 import { parseLedger } from '../../desktop/electron/case/idempotency-ledger.ts';
 import { ledgerPath } from '../../desktop/electron/case/commit-store.ts';
 import { DECISION_TRAIL } from '../../desktop/electron/review/decision-journal-store.ts';
+import { DECISION_WITNESS_RELATIVE } from '../../desktop/electron/review/decision-generation-witness.ts';
 import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
 import { reviewContextDigest } from '../../desktop/shared/review-context.ts';
 import { call, exists, makeReviewCase, makeReviewController, refusal } from './fixtures/review-channel-case.mjs';
@@ -99,6 +100,44 @@ test('ordinary reads and a new write refuse deletion of the final committed deci
   const further = await decide(info, controller, { kind: 'keep', rowId: view.rows[1].rowId,
     actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(accepted.result) });
   assert.equal(refusal(further), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+});
+
+test('Main refuses single-sided loss of the v2 witness or audit header', async () => {
+  const { info, controller, view } = await prepared('代际单侧缺失');
+  const before = await state(info, controller);
+  const accepted = await decide(info, controller, { kind: 'keep', rowId: view.rows[0].rowId,
+    actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(before.result) });
+  assert.equal(accepted.ok, true, JSON.stringify(accepted));
+  const sound = await state(info, controller);
+  assert.equal(sound.ok, true);
+  const ledgerBefore = await readLedgerRows(info);
+  const witnessPath = join(info.caseRoot, ...DECISION_WITNESS_RELATIVE.split('/'));
+  const headerPath = join(info.caseRoot, AUDIT, 'decision-v2-header.json');
+  const witnessBytes = await readFile(witnessPath);
+  const headerBytes = await readFile(headerPath);
+  const refusedByMain = async (missingPath, survivingPath, survivingBytes) => {
+    assert.equal(refusal(await state(info, controller)), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    assert.equal(refusal(await call(info, controller, 'review.list')),
+      'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    const next = await decide(info, controller, { kind: 'keep', rowId: view.rows[1].rowId,
+      actor: '刘律师', expectedDecisionDigest: decisionTrailDigest(accepted.result) });
+    assert.equal(refusal(next), 'SENSITIVE_DECISION_JOURNAL_TAMPERED');
+    assert.deepEqual(await readLedgerRows(info), ledgerBefore, 'refusal must not append to the ledger');
+    await assert.rejects(readFile(missingPath), { code: 'ENOENT' },
+      'a refused read or write must not recreate the missing side');
+    assert.deepEqual(await readFile(survivingPath), survivingBytes,
+      'a refused read or write must not change the surviving side');
+  };
+
+  await rm(witnessPath);
+  try { await refusedByMain(witnessPath, headerPath, headerBytes); }
+  finally { await writeFile(witnessPath, witnessBytes); }
+  assert.deepEqual((await state(info, controller)).result, sound.result);
+
+  await rm(headerPath);
+  try { await refusedByMain(headerPath, witnessPath, witnessBytes); }
+  finally { await writeFile(headerPath, headerBytes); }
+  assert.deepEqual((await state(info, controller)).result, sound.result);
 });
 
 test('a decision commits through the real controller, and the ledger witnesses the tree', async () => {

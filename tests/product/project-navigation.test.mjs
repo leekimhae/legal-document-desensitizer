@@ -30,6 +30,14 @@ test('README current stage matches the authoritative roadmap instead of a histor
   const authoritative = stage(read('docs/产品设计与分阶段任务书.md'));
   assert.ok(authoritative, 'Roadmap has no current stage');
   assert.equal(stage(read('README.md')), authoritative);
+  const verdict = read('docs/verification/WB-03-收口核验.md')
+    .match(/^\*\*结论：(部分完成|已完成)/m)?.[1];
+  assert.ok(verdict, 'WB-03 closeout has no explicit verdict');
+  for (const path of ['README.md', 'docs/WorkBuddy交付收口任务书.md']) {
+    const entry = read(path);
+    assert.equal(entry.match(/WB-03 状态：(部分完成|已完成)/)?.[1], verdict, `${path}: stale WB-03 status`);
+    assert.doesNotMatch(entry, /WB-03 未开展/, `${path}: obsolete pre-work status`);
+  }
 });
 
 test('initial project guidance remains bounded as historical records accumulate', () => {

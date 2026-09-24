@@ -1,0 +1,163 @@
+artifacts with bindings: 69   current: 50   stale: 19
+
+artifacts/T04.2/mineru-service-before-audit-review.json  (status=passed, capturedAt=2026-09-09T13:43:55.323Z)
+  runner: (not found)
+  stale 9/11 bound sources; artifact mtime 2026-09-09T13:50:05.045Z
+    [sourceSha256] desktop/electron/sidecar/supervisor.ts
+    [sourceSha256] desktop/electron/sidecar/host-transport.ts
+    [sourceSha256] desktop/electron/ipc/sidecar-codec.ts
+    [sourceSha256] desktop/shared/sidecar-contract.ts
+    [sourceSha256] desktop/shared/ipc-contract.ts
+    [sourceSha256] desktop/native/SidecarHost.cs
+    [sourceSha256] python-core/desensitizer_core/mineru_adapter.py
+    [sourceSha256] python-core/desensitizer_core/mineru_worker.py
+    [sourceSha256] tools/windows/build-mineru-host.mjs
+artifacts/T04.3/ocr-728-quality-failure.json  (status=failed, capturedAt=2026-09-09T15:29:21.174Z)
+  runner: (not found)
+  stale 8/11 bound sources; artifact mtime 2026-09-09T15:37:54.829Z
+    [sourceSha256] desktop/shared/ocr-contract.ts
+    [sourceSha256] desktop/shared/sidecar-contract.ts
+    [sourceSha256] desktop/electron/ipc/sidecar-codec.ts
+    [sourceSha256] desktop/electron/sidecar/mineru-ocr-service.ts
+    [sourceSha256] desktop/native/SidecarHost.cs
+    [sourceSha256] tools/windows/build-mineru-host.mjs
+    [sourceSha256] python-core/desensitizer_core/mineru_ocr.py
+    [sourceSha256] python-core/desensitizer_core/mineru_worker.py
+artifacts/T04.3/ocr-first-failure.json  (status=failed, capturedAt=2026-09-09T15:05:49.598Z)
+  runner: (not found)
+  stale 8/11 bound sources; artifact mtime 2026-09-09T15:08:43.920Z
+    [sourceSha256] desktop/shared/ocr-contract.ts
+    [sourceSha256] desktop/shared/sidecar-contract.ts
+    [sourceSha256] desktop/electron/ipc/sidecar-codec.ts
+    [sourceSha256] desktop/electron/sidecar/mineru-ocr-service.ts
+    [sourceSha256] desktop/native/SidecarHost.cs
+    [sourceSha256] tools/windows/build-mineru-host.mjs
+    [sourceSha256] python-core/desensitizer_core/mineru_ocr.py
+    [sourceSha256] python-core/desensitizer_core/mineru_worker.py
+artifacts/WB-02/WB-03/codex-47b045cf-f4c5-40d9-9c16-ac8bed5335fd/before-case-window-review-step.json  (status=partial, capturedAt=2026-09-22T13:52:22.328Z)
+  runner: (not found)
+  stale 8/16 bound sources; artifact mtime 2026-09-22T13:52:22.329Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] desktop/electron/acceptance-timeout.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/case-index.js
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/case-window.json  (status=passed, capturedAt=2026-09-21T14:26:33.907Z)
+  runner: (not found)
+  stale 7/15 bound sources; artifact mtime 2026-09-23T12:54:47.385Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/case-index.js
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/WB-03/busy-2026-09-22/A-4e4294de/artifact.json  (status=partial, capturedAt=2026-09-22T14:44:07.580Z)
+  runner: (not found)
+  stale 7/16 bound sources; artifact mtime 2026-09-22T14:47:18.903Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] desktop/electron/acceptance-timeout.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/WB-03/busy-2026-09-22/B-7c3a9170/artifact.json  (status=partial, capturedAt=2026-09-22T14:46:47.828Z)
+  runner: (not found)
+  stale 7/16 bound sources; artifact mtime 2026-09-22T14:47:19.102Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] desktop/electron/acceptance-timeout.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/WB-03/busy-A-bcf8b20a-070b-429e-8342-35a9a83ab654/before-case-window-review-step.json  (status=partial, capturedAt=2026-09-22T14:03:22.482Z)
+  runner: (not found)
+  stale 7/16 bound sources; artifact mtime 2026-09-22T14:03:22.484Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] desktop/electron/acceptance-timeout.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/WB-03/codex-47b045cf-f4c5-40d9-9c16-ac8bed5335fd/case-window-review-step.json  (status=partial, capturedAt=2026-09-22T14:03:22.482Z)
+  runner: (not found)
+  stale 7/16 bound sources; artifact mtime 2026-09-22T14:03:22.484Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] desktop/electron/acceptance-timeout.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/WB-03/run5/case-window-review-step.before-run5.json  (status=partial, capturedAt=2026-09-22T14:46:47.828Z)
+  runner: (not found)
+  stale 7/16 bound sources; artifact mtime 2026-09-23T02:31:00.764Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] desktop/electron/acceptance-timeout.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/WB-03/run9/case-window-review-step.before-run9.json  (status=partial, capturedAt=2026-09-22T14:46:47.828Z)
+  runner: (not found)
+  stale 7/16 bound sources; artifact mtime 2026-09-23T04:45:50.740Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] desktop/electron/acceptance-timeout.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/WB-03/run11/case-window-review-step.json  (status=partial, capturedAt=2026-09-23T07:13:07.519Z)
+  runner: (not found)
+  stale 6/16 bound sources; artifact mtime 2026-09-23T07:13:07.520Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] tools/acceptance/run-case-window.mjs
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/case-window-review-step.json  (status=partial, capturedAt=2026-09-23T08:01:09.015Z)
+  runner: (not found)
+  stale 5/16 bound sources; artifact mtime 2026-09-23T12:54:47.383Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/WB-02/WB-03/run14/case-window-review-step.json  (status=partial, capturedAt=2026-09-23T08:01:09.015Z)
+  runner: (not found)
+  stale 5/16 bound sources; artifact mtime 2026-09-23T08:01:09.017Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+    [sourceSha256] desktop/electron/case/engine-session.ts
+    [sourceSha256] desktop/shared/case-contract.ts
+    [sourceSha256] desktop/electron/case-acceptance.ts
+    [sourceSha256] tools/acceptance/answer-secret-prompt.py
+artifacts/T04.2/verification.json  (status=passed, capturedAt=2026-09-21T04:29:08.858Z)
+  runner: tools/acceptance/run-refresh-remaining.mjs
+  stale 2/11 bound sources; artifact mtime 2026-09-21T06:05:26.592Z
+    [sourceSha256] desktop/native/SidecarHost.cs
+    [sourceSha256] desktop/shared/sidecar-contract.ts
+artifacts/T04.3/verification.json  (status=passed, capturedAt=2026-09-21T07:06:38.695Z)
+  runner: tools/acceptance/run-refresh-remaining.mjs
+  stale 1/8 bound sources; artifact mtime 2026-09-21T07:39:33.773Z
+    [sourceSha256] desktop/native/SidecarHost.cs
+artifacts/WB-02/case-engine-cleanup.json  (status=passed, capturedAt=2026-09-21T06:49:00.522Z)
+  runner: (not found)
+  stale 1/3 bound sources; artifact mtime 2026-09-21T06:49:00.527Z
+    [sourceSha256] desktop/native/SidecarHost.cs
+artifacts/WB-02/WB-03/case-window-c70d3d7b.json  (status=passed, capturedAt=2026-09-23T12:48:29.832Z)
+  runner: (not found)
+  stale 1/16 bound sources; artifact mtime 2026-09-23T12:48:29.833Z
+    [sourceSha256] desktop/electron/case/case-controller.ts
+artifacts/WB-02/WB-03/case-window-review-step-4ff78150.json  (status=partial, capturedAt=2026-09-23T12:42:04.546Z)
+  runner: (not found)
+  stale 1/16 bound sources; artifact mtime 2026-09-23T12:42:04.547Z
+    [sourceSha256] desktop/electron/case/case-controller.ts

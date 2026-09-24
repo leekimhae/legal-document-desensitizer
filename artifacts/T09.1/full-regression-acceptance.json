@@ -1,20 +1,18 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-24T06:04:38.304Z",
+  "generatedAt": "2026-09-24T10:34:29.621Z",
   "mode": "full",
   "measuredThisRun": [
+    "单元:project-navigation.test.mjs"
+  ],
+  "carriedFromPrevious": [
     "单元",
     "契约",
     "集成",
     "端到端",
     "隐私",
     "恶意文件"
-  ],
-  "carriedFromPrevious": [
-    "单元",
-    "契约",
-    "集成"
   ],
   "discardedReadings": [],
   "productionReady": false,
@@ -29,10 +27,10 @@
     "windowMs": 0,
     "reserveMs": 20000,
     "stoppedEarly": false,
-    "redo": false,
-    "elapsedMs": 1487361,
-    "plannedFiles": 69,
-    "attemptedFiles": 69,
+    "redo": true,
+    "elapsedMs": 379,
+    "plannedFiles": 1,
+    "attemptedFiles": 1,
     "channels": [
       "open"
     ]
@@ -105,8 +103,8 @@
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 93707,
-        "measuredAt": "2026-09-24T04:02:37.339Z",
+        "durationMs": 93711,
+        "measuredAt": "2026-09-24T10:34:29.422Z",
         "verdict": "passed",
         "targets": [
           {
@@ -970,17 +968,17 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-09-24T04:01:51.071Z",
+            "measuredAt": "2026-09-24T10:34:29.422Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
-            "budgetMs": 480000,
+            "budgetMs": 1800000,
             "tests": 3,
             "pass": 3,
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 168,
+            "durationMs": 172,
             "red": []
           },
           {
@@ -4372,7 +4370,7 @@
     "tools/regression/run-full-regression.mjs": "6179d1680637f24dab3dd699f959b047a820be0393966f2d06cca2cbf902e576",
     "tools/regression/test-process.mjs": "d36a26f8915ed0c5973de74a2b1be9cbed9f759d07963f9f2e860f1ba4a347fb",
     "tests/product/full-regression-acceptance-contract.test.mjs": "7f4482d18499b7d7e9292ec0f9bd5339d00fed5bffb79076dab12c2cbfef0447",
-    "docs/产品设计与分阶段任务书.md": "ad42d26afd06ada1022a788554bd7eebf47cd98ea403d380b272d70d961b42fc"
+    "docs/产品设计与分阶段任务书.md": "13f59c7ea92048f8fac14e4d3145459d97073d14dd2d52ee403d04b206044fd1"
   },
   "checks": [
     {
@@ -4408,7 +4406,7 @@
     {
       "id": "the-requested-subset-names-real-categories",
       "ok": true,
-      "detail": "本轮测量 6 段：单元、契约、集成、端到端、隐私、恶意文件"
+      "detail": "本轮测量 1 段：单元:project-navigation.test.mjs"
     },
     {
       "id": "every-category-has-a-reading",

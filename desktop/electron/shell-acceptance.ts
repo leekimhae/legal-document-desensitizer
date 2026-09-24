@@ -41,7 +41,9 @@ async function loaded(window: BrowserWindow, label = 'workbench'): Promise<void>
 }
 const click = (window: BrowserWindow, selector: string) => execute(window, `document.querySelector(${JSON.stringify(selector)}).click(); true`);
 const phase = (window: BrowserWindow, value: string, timeout = 3000) => until(window, `document.querySelector('[data-task-phase]')?.dataset.taskPhase === ${JSON.stringify(value)}`, timeout);
-const route = (window: BrowserWindow, id: string) => until(window, `document.querySelector('[data-stage]')?.dataset.stage === ${JSON.stringify(id)}`);
+const route = (window: BrowserWindow, id: string) => until(window, id === 'review'
+  ? `!!document.querySelector('[data-panel="review"]') && document.querySelector('nav a[aria-current="step"]')?.getAttribute('href') === '#review'`
+  : `document.querySelector('[data-stage]')?.dataset.stage === ${JSON.stringify(id)}`);
 async function paint(window: BrowserWindow): Promise<void> {
   await execute(window, 'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))');
 }
@@ -111,14 +113,11 @@ async function run(): Promise<void> {
     assert.equal(await execute(window, `document.activeElement?.tagName === 'H1'`), true);
     checks.keyboardSkipAndNavigation = true;
 
-    // `recognize` is rendered by RecognitionPanel since T04.4, so it states its
-    // prerequisite inline instead of through the tagged #stage-prerequisite
-    // element the other three stages still use. Each stage must still be the
-    // current step, show its own unmet prerequisite, and expose no unlocked
-    // business action.
+    // Recognition and review render their own panels. Check the prerequisite
+    // stated by each real panel and all review actions while no case is open.
     const prerequisites: Record<string, string> = {
       import: '请先创建或打开工作区', recognize: '请先创建或打开工作区',
-      review: '须先完成解析与识别', publish: '须先完成律师复核',
+      review: '尚未打开案件，本页没有可读取的内容', publish: '须先完成律师复核',
     };
     for (const id of ['import', 'recognize', 'review', 'publish']) {
       await click(window, `nav a[href="#${id}"]`);
@@ -126,11 +125,14 @@ async function run(): Promise<void> {
       const stage = await execute(window, `(() => {
         const current = document.querySelectorAll('nav a[aria-current="step"]');
         if (current.length !== 1 || current[0].getAttribute('href') !== '#${id}') return 'navigation';
-        const card = document.querySelector('[data-stage="${id}"]');
+        const card = document.querySelector('${id}' === 'review' ? '[data-panel="review"]' : '[data-stage="${id}"]');
         if (!card) return 'stage-card';
-        if ([...card.querySelectorAll('button')].some((button) => !button.disabled)) return 'unlocked-action';
+        const actions = '${id}' === 'review'
+          ? document.querySelectorAll('[data-panel="review"] button, [data-manual-workbench] button, [data-region-plan] button')
+          : card.querySelectorAll('button');
+        if ([...actions].some((button) => !button.disabled)) return 'unlocked-action';
         const tagged = document.querySelector('#stage-prerequisite');
-        const statement = '${id}' === 'recognize' ? card.textContent ?? '' : tagged?.textContent ?? '';
+        const statement = ['recognize', 'review'].includes('${id}') ? card.textContent ?? '' : tagged?.textContent ?? '';
         return statement.includes('${prerequisites[id]}') ? 'ok' : 'prerequisite';
       })()`);
       assert.equal(stage, 'ok', `stage ${id} must be current, state its unmet prerequisite and expose no unlocked action`);

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "task": "T01.4",
   "status": "passed",
-  "capturedAt": "2026-09-21T07:14:13.441Z",
+  "capturedAt": "2026-09-24T02:44:07.108Z",
   "runtime": {
     "electron": "44.1.1",
     "node": "24.19.0",
@@ -27,10 +27,10 @@
     "renderBoundaryAndRecovery": true
   },
   "sourceSha256": {
-    "desktop/renderer/src/App.tsx": "699003340bf18c18e99f2b3109c8465ca7ad7614f866c2a6ac76310fb71a6f44",
+    "desktop/renderer/src/App.tsx": "892d9b04fd82fef19e1f3eefd0c6cbdce29de00bd098b9f6910d2916584ce99a",
     "desktop/renderer/src/main.tsx": "fb37dfa2a3b88feffa4dd3d412502aed9f34e873897f8377c211dfa8012d1844",
-    "desktop/renderer/src/styles.css": "24cb920fde7e4de14f07b27fc83cdfcee63e16025157725deaeb4a5e53a72847",
-    "desktop/renderer/src/shell-model.ts": "b36fb6d058b6cfc38b262a35e922a14acdb35462e40c5febc18fc64ccc745627",
+    "desktop/renderer/src/styles.css": "1c460dfd4c70c3dc022356e8898994ea2d995e31104d5a948fcbb7d901df5a49",
+    "desktop/renderer/src/shell-model.ts": "e93a1a42efeeb7edcfe517a867863e0b55c2e838b60ea9971f5d4abf4c176d7b",
     "desktop/renderer/src/status-task.ts": "74d3063d86f4c50d4a9057da9b9c35fb7df8e0e8da8d823f550b56a426736e1a",
     "desktop/renderer/src/StatusPanel.tsx": "d8b39d1b66a94c335ed2632ce35bf1def2d170d1d24873853dae57f47019d2c4",
     "desktop/renderer/src/ErrorNotice.tsx": "b906713a198d90771890f6f205b05d46b6c89096c395a701a2719ea53db5e3d7",
@@ -38,13 +38,13 @@
     "desktop/shared/ipc-client.ts": "54ad7e4858c9249e20d96ec6ac17e5b5dca60486ba7a365effe0b1d12aa05ada",
     "desktop/shared/ipc-contract.ts": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
     "desktop/electron/window.ts": "b597f3b26ff206b702c77da70d82ead7077b2d45679fcc9b24658e9b73dd4cbd",
-    "desktop/electron/shell-acceptance.ts": "1358d72a0debb14a94feee83778a3849b320ea5632e50ea436aaf1ce1e6d91d1",
+    "desktop/electron/shell-acceptance.ts": "7a1a2a9f869a485cfc352052c593823b65a19ad078f56432bfc49e4e50dc4c98",
     "desktop/renderer/src/acceptance/error-boundary.tsx": "5641da0e6628916fc5df2a06b05abb23da5f1aa1268e3726e6589247cca392fd",
     "desktop/renderer/error-boundary-acceptance.html": "1418af2b702f7606e27a202c1d4728510e575d9a63108c7a2f0ed997eb773fda",
-    "desktop/electron.vite.config.ts": "a61194165968775332f03fc4f5e6624142779e72a9437be8bb7707bbb9bb86b8",
+    "desktop/electron.vite.config.ts": "84c914beaab4283cc04eb4431121461ceed9e08caef61936b12a625f3ea030bb",
     "tools/acceptance/run-shell-window.mjs": "0796ff2b5978a2c5bcf8a38295f321b738a7dfae659992fcf78aaab66fda7c90",
     "tools/acceptance/shell-index.js": "8795759b5138b91df99d6004f769097ed1481806afc2acdad4a5b4258e5dea94",
-    "package.json": "3abffc34f090de02fb6b3a639eb193d4962e12b221f6aad7a6bdc1f914ed71f4",
+    "package.json": "3dfeb36bb745a3a561b7604f065c35802fdce6b189adb96e0c331802f24e9eb9",
     "pnpm-lock.yaml": "a0de3785e690f41690b3ce96111f7eecefc2ce2772510d9d083918dbab23b2c7"
   },
   "screenshots": [
@@ -52,36 +52,36 @@
       "file": "workbench-1366x768.png",
       "width": 1366,
       "height": 768,
-      "bytes": 137168,
-      "sha256": "e8dcc408c1a6a14dc717acd8f3485dd0a06cce3af48bb6d369d8824cd4ef5257"
+      "bytes": 136822,
+      "sha256": "a3ff609d4baa06afa1851d4a8f6093ad9f628f344893d2e76a0e7e65981fab43"
     },
     {
       "file": "task-running-1366x768.png",
       "width": 1366,
       "height": 768,
-      "bytes": 139774,
-      "sha256": "9e1894f5a90f7d4d9013d41ccc3418362cb1c5f8424e9d0890800702c7ae6ae3"
+      "bytes": 129832,
+      "sha256": "62a5571c48bbc140d1264ad9bb9d4cf1f90b89749bbe9f6167ba7e78fcf9dd9e"
     },
     {
       "file": "error-1366x768.png",
       "width": 1366,
       "height": 768,
-      "bytes": 115086,
-      "sha256": "0a33536251e71c37070f57e4a6ddf182fe3fc2955e31a6dc65a7cc1aba82633c"
+      "bytes": 123709,
+      "sha256": "036421c0913178c76188cd60625c5bcf066c8e4c9fd3384fb040d5bfd7540922"
     },
     {
       "file": "error-960x640.png",
       "width": 960,
       "height": 640,
-      "bytes": 84415,
-      "sha256": "8cb9c39cf2747e8cca915013a198b1b4f51b8d663b69b9b93c502dac1600fb51"
+      "bytes": 80019,
+      "sha256": "2542bb79629796e349536318fca3af4211ea7e281a77558cdfcac05a09cea00e"
     },
     {
       "file": "publish-1920x1080.png",
       "width": 1920,
       "height": 1080,
-      "bytes": 234149,
-      "sha256": "1f284c23f7eb0d62020586eee13463818e5bc0cf63200cbb0fc548e8b10013ae"
+      "bytes": 233890,
+      "sha256": "218d82b7a8a4d58aca8af59ada7743b91eaf521addd171cb9d08c3092f2cdfd0"
     },
     {
       "file": "render-error-1366x768.png",

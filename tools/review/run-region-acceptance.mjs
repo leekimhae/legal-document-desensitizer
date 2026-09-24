@@ -48,13 +48,14 @@ import { SENSITIVE_REVIEW_VERSION } from '../../desktop/shared/review-contract.t
 const REPO = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const ARTIFACTS = join(REPO, 'artifacts', 'T06.5');
 const PYTHON = join(REPO, '.runtime', 'python', 'python.exe');
+const PYTHON_ENV = { ...process.env, PYTHONIOENCODING: 'utf-8' };
 const ENGINE = 'python-core/desensitizer_core/sensitive/regions.py';
 const CHECKS = [];
 const MEASUREMENTS = {};
 
 const record = (id, ok, detail = '') => CHECKS.push({ id, ok: Boolean(ok), detail: String(detail).slice(0, 400) });
 const harness = (command, input) => spawnSync(PYTHON, ['-B', 'tools/review/region_harness.py', command],
-  { cwd: REPO, encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024 });
+  { cwd: REPO, env: PYTHON_ENV, encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024 });
 // A subprocess's own last line, with any absolute path taken back out of it.  These
 // strings become a check's `detail`, and this artifact is required to leak no path:
 // the tools that ran on this machine are not exempt from that rule just because
@@ -70,7 +71,7 @@ const digestOf = async (path) => createHash('sha256')
 
 // --- the engine's own unit suite and sweep ---------------------------------
 const unit = spawnSync(PYTHON, ['-B', '-m', 'unittest', 'discover', '-s', 'tests',
-  '-p', 'test_sensitive_regions.py'], { cwd: join(REPO, 'python-core'), encoding: 'utf8' });
+  '-p', 'test_sensitive_regions.py'], { cwd: join(REPO, 'python-core'), env: PYTHON_ENV, encoding: 'utf8' });
 record('the-engine-unit-suite-passes', unit.status === 0, lastLine(unit));
 
 const sweepRun = harness('sweep');
@@ -104,6 +105,7 @@ const REQUESTS = [
   { id: 'split-value', case: 'split-value', damage: 'split-value' },
 ];
 const answered = harness('regions', JSON.stringify({ requests: REQUESTS }));
+if (answered.status !== 0) throw Error(`region harness failed: ${lastLine(answered)}`);
 const results = answered.status === 0 ? JSON.parse(answered.stdout).results : [];
 const produced = results.filter((result) => result.review !== null);
 const refused = results.filter((result) => result.review === null);
@@ -127,6 +129,7 @@ Object.assign(MEASUREMENTS, {
 // some input above, and the same input is refused by the same name again when
 // asked twice - a refusal that is not reproducible is a coin toss.
 const AGAIN = harness('regions', JSON.stringify({ requests: REQUESTS }));
+if (AGAIN.status !== 0) throw Error(`region harness repeat failed: ${lastLine(AGAIN)}`);
 const again = AGAIN.status === 0
   ? Object.fromEntries(JSON.parse(AGAIN.stdout).results.map((result) => [result.id, result.error])) : {};
 const stable = Object.fromEntries(results.map((result) => [result.id, result.error]));
@@ -211,7 +214,7 @@ print(json.dumps([{'left': int(1000 * b['bbox'][0] / b['width'] + 0.5),
   'width': int(1000 * (b['bbox'][2] - b['bbox'][0]) / b['width'] + 0.5),
   'height': int(1000 * (b['bbox'][3] - b['bbox'][1]) / b['height'] + 0.5)} for b in boxes]))`;
 const theirs = spawnSync(PYTHON, ['-B', '-c', PERMILLE_SCRIPT],
-  { cwd: REPO, encoding: 'utf8', input: JSON.stringify(geometry) });
+  { cwd: REPO, env: PYTHON_ENV, encoding: 'utf8', input: JSON.stringify(geometry) });
 const ours = geometry.map((entry) => {
   const rect = regionBoxRect(entry.bbox, entry.width, entry.height);
   return { left: rect.leftPermille, top: rect.topPermille,
@@ -235,7 +238,7 @@ const pin = JSON.parse(await readFile(join(REPO, 'contracts/review/regions-v1.js
 const engineContract = JSON.parse(execFileSync(PYTHON, ['-c',
   'import json,sys; sys.path.insert(0,"python-core");'
   + 'from desensitizer_core.sensitive import regions; print(json.dumps(regions.contract()))',
-], { cwd: REPO, encoding: 'utf8' }));
+], { cwd: REPO, env: PYTHON_ENV, encoding: 'utf8' }));
 record('the-three-copies-of-the-contract-agree',
   Object.keys(pin).length > 0 && Object.keys(pin).every((key) =>
     JSON.stringify(pin[key]) === JSON.stringify(sensitiveRegionContract[key])

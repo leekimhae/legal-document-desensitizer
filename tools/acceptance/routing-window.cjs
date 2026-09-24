@@ -32,6 +32,8 @@ app.whenReady().then(async()=>{
    await new Promise(resolve=>setTimeout(resolve,50));
    tabOrder.push(await execute('document.activeElement.textContent'));
   }
+  window.showInactive();
+  await execute('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
   await writeFile(screenshotPath,(await window.webContents.capturePage()).toPNG());
   await writeFile(resultPath,JSON.stringify({viewport:{width:1366,height:768},tabOrder,...dom},null,2)+'\n');
   console.log('routing-window-captured');

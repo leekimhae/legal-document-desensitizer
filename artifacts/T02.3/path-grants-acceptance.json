@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "task": "T02.3",
   "status": "passed",
-  "capturedAt": "2026-09-20T01:34:48.415Z",
+  "capturedAt": "2026-09-24T02:41:37.699Z",
   "checks": {
     "module": {
       "sourceRead": true,
@@ -94,8 +94,8 @@
   },
   "journalRemoved": true,
   "sourceSha256": {
-    "desktop/native/PathBroker.cs": "9acd1497961a30275c444ff091d5f0b75396ef780c5ee01a4a94fd79b1e3d4ad",
-    "desktop/electron/paths/native-broker.ts": "429b034d5d3d4777e53bd72d70ff1c1d1e96ac5c5adb1bf1b17bfdfd85abb111",
+    "desktop/native/PathBroker.cs": "6687e0cde20cfe899a014c0eb2296794cfbde5bde371c94542a90939357c6520",
+    "desktop/electron/paths/native-broker.ts": "a8f8f26186cd3a5fd9d4d9a4163bb24c286cdf10530bafdc9175e0222f87ccdc",
     "desktop/electron/paths/path-grant-service.ts": "a3acba8bafba9e644cd9cc33dcac513a2067ccc2e90608fb0eaff8ab83c81e86",
     "desktop/electron/import/import-store.ts": "09df55dabf20cfd18bedf1ed9316999f587517d24a0e5a69546e0280f58d507f",
     "desktop/electron/import/source-path.ts": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
@@ -107,7 +107,7 @@
     "python-core/tests/path_grants_probe.py": "dca58e5d23942293cefd0919fb51eefc6b0ec0f2f70808e3e0946dd210c9762d",
     "tools/acceptance/run-path-grants.mjs": "b7332f99def09b43b7d777cf7a1eb97cf7ca7c136b70ffd98efad69f077211b5"
   },
-  "nativeBinarySha256": "67d5de0dc7a2f37281bb5f0f9d91280218b2978a70fbbd3b50a4cc1bbe9a7125",
+  "nativeBinarySha256": "92d10a0afbb0f8035eabc60ed1b5141604aafedad6e0bc92d1eee56ab67d6a0f",
   "scope": "Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.",
   "temporaryRemoved": true
 }

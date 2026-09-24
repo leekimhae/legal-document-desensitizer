@@ -1,0 +1,31 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: boards
+stale artifacts on disk: 42
+
+run-path-grants …
+  passed (6s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-path-grants.log
+skip   run-agent-policy - already-current: 1 artifact(s) passed and are bound to the current sources
+run-security-window …
+  passed (1s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-security-window.log
+run-ipc-window …
+  passed (3s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-ipc-window.log
+run-shell-window …
+  failed (7s) - exit=1; missing artifacts/T01.4/shell-acceptance.json
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-shell-window.log
+
+summary
+  run-path-grants            passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T02.3/path-grants-acceptance.json (status=passed) 2026-09-24T02:41:37.699Z
+  run-agent-policy           reused                   already-current
+  run-security-window        passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T01.2/security-acceptance.json (status=passed) 2026-09-24T02:41:44.786Z
+  run-ipc-window             passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T01.3/ipc-acceptance.json (status=passed) 2026-09-24T02:41:48.141Z
+  run-shell-window           failed                   exit=1; missing artifacts/T01.4/shell-acceptance.json
+      MISSING artifacts/T01.4/shell-acceptance.json
+
+stopped at run-shell-window; everything before it was taken. Resume with --from run-shell-window
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

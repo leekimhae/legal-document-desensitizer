@@ -79,6 +79,7 @@ export const MEMBERSHIP = {
     'python-core/tests/test_ocr_quality.py',
     'python-core/tests/test_office_text.py',
     'python-core/tests/test_self_check.py',
+    'python-core/tests/test_secret_prompt_driver.py',
     'python-core/tests/test_vault_passphrase_kdf.py',
     'tests/product/acceptance-timeout.test.mjs',
     'tests/product/acceptance-material-pdf.test.mjs',

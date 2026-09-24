@@ -1,0 +1,9 @@
+T09.1 regression: 217 test files, 217 claimed, measuring 集成:case-controller-chain.test.mjs、集成:case-engine-integration.test.mjs — 2 file(s) without a reading
+  集成/case-controller-chain.test.mjs — starting (budget 900s)
+  集成/case-controller-chain.test.mjs: 10/10 cases, 0 failed, 528.5s
+  集成/case-engine-integration.test.mjs — starting (budget 900s)
+  集成/case-engine-integration.test.mjs: out of budget after 900.0s — no reading taken
+T09.1 partial reading written: failed (16/19 checks, measured 集成:case-controller-chain.test.mjs、集成:case-engine-integration.test.mjs, 149 file(s) done, 70 pending)
+  FAILED every-category-has-a-reading: 还有 4 个类别没有读完：集成(缺 22 份)、端到端(缺 10 份)、隐私(缺 31 份)、恶意文件(缺 7 份)
+  FAILED every-category-reported-a-non-zero-reading: 6 个类别共实测 1545 项用例读数，逐类：单元 858/858、契约 511/511、集成 176/176、端到端 0/0、隐私 0/0、恶意文件 0/0；其中 3 个类别一项用例都没有读到（端到端、隐私、恶意文件），0 份文件一条用例都没读到
+  FAILED a-file-that-ran-out-of-budget-took-no-reading-and-is-recorded-as-pending: 1 份文件以超时收场，按约定不产生读数、只在 pending 里等下一次补齐：tests/product/case-engine-integration.test.mjs

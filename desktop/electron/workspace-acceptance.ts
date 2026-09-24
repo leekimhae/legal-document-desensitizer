@@ -85,7 +85,7 @@ async function run(): Promise<void> {
     checks.honestBoundaryAndNoInternalPaths = true;
     await capture(window, 'workspace-1366x768.png', 1366, 768);
     await execute(window, `location.hash = 'review'; true`);
-    await until(window, `document.querySelector('[data-stage]')?.dataset.stage === 'review'`);
+    await until(window, `!!document.querySelector('[data-panel="review"]') && document.querySelector('nav a[aria-current="step"]')?.getAttribute('href') === '#review'`);
     assert.equal(await execute(window, `document.querySelector('[data-workspace-state]').dataset.workspaceState`), 'ready');
     const loaded = ready(window); window.webContents.reload(); await loaded;
     await until(window, `document.querySelector('[data-workspace-state]').dataset.workspaceState === 'ready'`);

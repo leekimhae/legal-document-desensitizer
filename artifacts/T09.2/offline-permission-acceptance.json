@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.2",
   "status": "passed",
-  "generatedAt": "2026-09-20T02:05:38.439Z",
-  "elapsedMs": 2481,
+  "generatedAt": "2026-09-24T03:11:04.144Z",
+  "elapsedMs": 1877,
   "plan": {
     "scenarioCellFromTaskBook": "断网、普通用户权限、中文长路径、磁盘不足和杀毒拦截场景",
     "scenarioNamesFromTaskBook": [
@@ -108,13 +108,13 @@
   },
   "environment": {
     "platform": "win32",
-    "node": "v22.22.2",
+    "node": "v24.19.0",
     "python": "3.12.10",
     "channel": "open",
     "integritySid": "S-1-16-8192",
     "longPathsEnabledInRegistry": 1,
-    "freeBytesOnScratchVolume": 208226213888,
-    "scratchRelative": ".runtime/tmp-t092/run-1789869935959"
+    "freeBytesOnScratchVolume": 202219679744,
+    "scratchRelative": ".runtime/tmp-t092/run-1790219462268"
   },
   "readings": [
     {
@@ -581,7 +581,7 @@
         }
       ],
       "observed": {
-        "freeBytes": 208226213888,
+        "freeBytes": 202219679744,
         "blockSize": 4096
       },
       "finished": true,
@@ -847,7 +847,7 @@
       "observed": {
         "threwWhileHeld": true,
         "thrownCode": "EPERM",
-        "elapsedMs": 354,
+        "elapsedMs": 202,
         "renameAttempts": 6,
         "temporaryFilesLeftBehind": 0,
         "targetBytesUnchangedAfterFailedAttempts": true,
@@ -938,7 +938,7 @@
     {
       "id": "the-exclusive-handle-was-really-exclusive",
       "passed": true,
-      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 354 ms 后放弃并保留原字节，释放后同一打开成功"
+      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 202 ms 后放弃并保留原字节，释放后同一打开成功"
     },
     {
       "id": "the-process-holds-no-elevated-rights",
@@ -1002,7 +1002,7 @@
     "tools/environment/probes/hold-exclusive.ps1": "b5ef2c93fb3c6fa101c789de841abfa4222d67993037d52d36e8d63b5168941c",
     "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
     "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
-    "desktop/electron/paths/native-broker.ts": "429b034d5d3d4777e53bd72d70ff1c1d1e96ac5c5adb1bf1b17bfdfd85abb111",
+    "desktop/electron/paths/native-broker.ts": "a8f8f26186cd3a5fd9d4d9a4163bb24c286cdf10530bafdc9175e0222f87ccdc",
     "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
     "tests/product/environment-acceptance-contract.test.mjs": "e45ef13808b5c1e3c5acee91d611908c9b5d186d78521de20abe75607c1f76be"
   }

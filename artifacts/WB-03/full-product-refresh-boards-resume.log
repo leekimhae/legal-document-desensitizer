@@ -1,0 +1,14 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: boards (from run-workspace-window)
+stale artifacts on disk: 38
+
+run-workspace-window …
+  failed (9s) - exit=1
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-workspace-window.log
+
+summary
+  run-workspace-window       failed                   exit=1
+      kept    artifacts/T02.1/workspace-acceptance.json (status=passed) 2026-09-21T07:14:19.584Z
+
+stopped at run-workspace-window; everything before it was taken. Resume with --from run-workspace-window
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

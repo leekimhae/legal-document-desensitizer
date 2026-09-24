@@ -1,0 +1,20 @@
+✔ the delivered host is the artifact under test (1.0918ms)
+✔ a scan reaches the engine and answers with a receipt (62656.4235ms)
+✔ a secret sent before the worker exists is refused by name, not queued (33303.531ms)
+✔ a seal reads the delivered secret, and no passphrase reaches any output (63211.0743ms)
+✔ the same seal without a secret frame is refused by the key, not by the timeout (33579.1302ms)
+✔ the frames already accepted reach the worker before the stream ends (270853.568ms)
+✔ the host refuses a case request before the job is prepared (96.4345ms)
+✔ a cancel queued behind the request is delivered before the stream ends (171468.0012ms)
+✔ a cancel reaches the worker while the job is still running (63305.9173ms)
+✔ a worker that is gone before the stream ends is the worker's own end (35684.8256ms)
+case-engine recovery: 17 test jobs reclaimed
+✔ the caller ending the stream is not a claim that cleanup happened (99750.4697ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1345211.5286

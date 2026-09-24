@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T06.5",
-  "generatedAt": "2026-09-12T14:18:06.356Z",
+  "generatedAt": "2026-09-24T03:15:20.393Z",
   "regionVersion": "sensitive-regions-v1",
   "resolutionVersion": "sensitive-resolution-v1",
   "reviewVersion": "sensitive-review-v1",
@@ -196,7 +196,7 @@
     {
       "id": "the-checked-in-schemas-are-fresh",
       "ok": true,
-      "detail": "Region contracts verified: 2 (contracts/review/)"
+      "detail": "Region contracts verified: 3 (contracts/review/)"
     },
     {
       "id": "seven-mutations-were-declared-before-any-of-them-was-applied",
@@ -544,12 +544,12 @@
   ],
   "contractSha256": "660011d09eb8401cdd2815b9fa34b53ed8f244c378524ba6ccb26a7a9a4b9476",
   "sourceSha256": {
-    "python-core/desensitizer_core/sensitive/regions.py": "4e26e5d517dc1890342504137c57ee6ce3874722863014982661cf02bc902dac",
+    "python-core/desensitizer_core/sensitive/regions.py": "ef7bf45fc25c303b26325a7e9d50bb370a2204838d203eb5c29e140e7f59d523",
     "python-core/tests/test_sensitive_regions.py": "f8ee4f2c8451f2f3e607617f6e544cb8a5fdee1a177a1b1ba193be34b1639f4c",
-    "desktop/shared/region-contract.ts": "422fc76cbe79869c9519df987c8eb729799e6a3a6c550504542d12c4ab044911",
+    "desktop/shared/region-contract.ts": "b6671125d45638ad465d77bd071dff3a30ca1f91edc7e5d274d3d42a1c1dcfed",
     "tools/review/region_harness.py": "9ab1c9acc713e07678c1d2ab38c79227302147935726be04ffdff0a57fcae9bb",
-    "tools/review/run-region-acceptance.mjs": "7b4df8ae68e422cf9f95ce158896a56a305b11c6b169607afe84d597b773ee06",
-    "tools/review/export-region-contracts.mjs": "e5f0f3e657afebf8d10b9a69954c7e8198144e963d106254a39d91c494676c11",
+    "tools/review/run-region-acceptance.mjs": "2ad74f5802e142fc20310097f0364cc3bc002d0b55f9bd013c49c1fc7c1a0994",
+    "tools/review/export-region-contracts.mjs": "c6383473a851e6605b8dcc217be9f72ca497d4d0c8b8faddcfc1053ec81e793d",
     "tools/review/make-region-fixtures.mjs": "b524907bf4b4806dbf9a5395f41d91d6bf37cac6d2e887d33451a4fc40426c85",
     "contracts/review/regions-v1.json": "4ef5c5cc6a1ad835fcdc46f2d97c0ac6ce8a651fd56afb39dfd1717cb5e3d7cb",
     "contracts/review/region-preview-v1.json": "8d1ac8b95611a894ae83bed63e19ae1436f2633d7ff80b87de7c00a5d00f3915",

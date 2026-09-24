@@ -1,0 +1,140 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: boards (from run-workspace-window)
+stale artifacts on disk: 38
+
+run    run-workspace-window - the last run was recorded as failed, so its artifacts do not show it finished; taking it again
+run-workspace-window …
+  passed (7s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-workspace-window.log
+run-import-window …
+  passed (9s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-import-window.log
+run-recovery-window …
+  passed (4s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-recovery-window.log
+run-sidecar-service …
+    … 20s · 0 log lines
+    … 40s · 0 log lines
+    … 60s · 1 log lines · {"task":"T03.2","check":"convert-txt","status":"passed"}
+    … 80s · 1 log lines · {"task":"T03.2","check":"convert-txt","status":"passed"}
+    … 100s · 1 log lines · {"task":"T03.2","check":"convert-txt","status":"passed"}
+    … 120s · 2 log lines · {"task":"T03.2","check":"convert-docx","status":"passed"}
+    … 140s · 2 log lines · {"task":"T03.2","check":"convert-docx","status":"passed"}
+    … 160s · 3 log lines · {"task":"T03.2","check":"convert-html","status":"passed"}
+    … 180s · 3 log lines · {"task":"T03.2","check":"convert-html","status":"passed"}
+    … 200s · 3 log lines · {"task":"T03.2","check":"convert-html","status":"passed"}
+    … 220s · 4 log lines · {"task":"T03.2","check":"convert-pdf","status":"passed"}
+    … 240s · 4 log lines · {"task":"T03.2","check":"convert-pdf","status":"passed"}
+    … 260s · 4 log lines · {"task":"T03.2","check":"convert-pdf","status":"passed"}
+    … 280s · 5 log lines · {"task":"T03.2","check":"cancel-running-conversion","status":"passed"}
+    … 300s · 5 log lines · {"task":"T03.2","check":"cancel-running-conversion","status":"passed"}
+    … 320s · 6 log lines · {"task":"T03.2","check":"deadline","status":"passed"}
+    … 340s · 6 log lines · {"task":"T03.2","check":"deadline","status":"passed"}
+    … 360s · 6 log lines · {"task":"T03.2","check":"deadline","status":"passed"}
+  passed (367s) - exit=0; 3/3 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-sidecar-service.log
+run-mineru-native-tree …
+    … 20s · 1 log lines · terminate: passed
+  passed (34s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-mineru-native-tree.log
+run-findings-window …
+    … 20s · 0 log lines
+  passed (32s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-findings-window.log
+skip   run-findings-acceptance - already-current: 1 artifact(s) passed and are bound to the current sources
+run-preview-window …
+    … 20s · 0 log lines
+  passed (34s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-preview-window.log
+skip   run-preview-acceptance - already-current: 1 artifact(s) passed and are bound to the current sources
+run-document-routing …
+    … 20s · 7 log lines · Starting textAuto
+    … 40s · 15 log lines · Native: exited
+    … 60s · 16 log lines · Native: cleaned
+    … 80s · 16 log lines · Native: cleaned
+    … 100s · 23 log lines · Native: exited
+    … 120s · 26 log lines · Starting scanAuto
+    … 140s · 34 log lines · Native: exited
+    … 160s · 36 log lines · Native: recovered
+    … 180s · 36 log lines · Native: recovered
+    … 200s · 36 log lines · Native: recovered
+    … 220s · 40 log lines · Worker: progress checking
+    … 240s · 40 log lines · Worker: progress checking
+    … 260s · 40 log lines · Worker: progress checking
+    … 280s · 40 log lines · Worker: progress checking
+    … 300s · 41 log lines · Worker: progress loading-model
+    … 320s · 43 log lines · Worker: progress recognizing
+    … 340s · 43 log lines · Worker: progress recognizing
+    … 360s · 43 log lines · Worker: progress recognizing
+    … 380s · 43 log lines · Worker: progress recognizing
+    … 400s · 43 log lines · Worker: progress recognizing
+    … 420s · 43 log lines · Worker: progress recognizing
+    … 440s · 47 log lines · Native: exited
+    … 460s · 47 log lines · Native: exited
+    … 480s · 50 log lines · Starting forceMarkitdown
+    … 500s · 57 log lines · Native: exited
+    … 520s · 57 log lines · Native: exited
+    … 540s · 61 log lines · Native: recovered
+    … 560s · 61 log lines · Native: recovered
+    … 580s · 65 log lines · Worker: progress checking
+    … 600s · 65 log lines · Worker: progress checking
+    … 620s · 65 log lines · Worker: progress checking
+    … 640s · 68 log lines · Worker: progress recognizing
+    … 660s · 68 log lines · Worker: progress recognizing
+    … 680s · 68 log lines · Worker: progress recognizing
+    … 700s · 68 log lines · Worker: progress recognizing
+    … 720s · 68 log lines · Worker: progress recognizing
+    … 740s · 68 log lines · Worker: progress recognizing
+    … 760s · 68 log lines · Worker: progress recognizing
+    … 780s · 72 log lines · Native: exited
+    … 800s · 72 log lines · Native: exited
+    … 820s · 75 log lines · Starting retry
+    … 840s · 83 log lines · Native: exited
+    … 860s · 83 log lines · Native: exited
+    … 880s · 84 log lines · Native: cleaned
+    … 900s · 91 log lines · Native: exited
+    … 920s · 94 log lines · Starting fallback
+    … 940s · 94 log lines · Starting fallback
+    … 960s · 102 log lines · Native: exited
+    … 980s · 104 log lines · Native: recovered
+    … 1000s · 104 log lines · Native: recovered
+    … 1020s · 111 log lines · Native: exited
+  passed (1035s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-document-routing.log
+run-environment …
+  passed (2s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-environment.log
+run-sidecar-native-tree …
+    … 20s · 1 log lines · terminate: passed
+    … 40s · 1 log lines · terminate: passed
+    … 60s · 4 log lines · bad-header: passed
+  passed (65s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-sidecar-native-tree.log
+
+summary
+  run-workspace-window       passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T02.1/workspace-acceptance.json (status=passed) 2026-09-24T02:45:47.338Z
+  run-import-window          passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T02.2/import-acceptance.json (status=passed) 2026-09-24T02:45:56.241Z
+  run-recovery-window        passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T02.5/recovery-window.json (status=passed) 2026-09-24T02:46:00.597Z
+  run-sidecar-service        passed                   exit=0; 3/3 artifact(s) rewritten by this run
+      rewrote artifacts/T03.2/sidecar-service-acceptance.json (status=passed) 2026-09-24T02:46:00.927Z
+      rewrote artifacts/T03.3/office-service-acceptance.json (status=passed) 2026-09-24T02:46:00.927Z
+      rewrote artifacts/T03.4/pdf-routing-acceptance.json (status=passed) 2026-09-24T02:46:00.927Z
+  run-mineru-native-tree     passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T04.2/native-tree.json (status=passed)
+  run-findings-window        passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T06.1/findings-window.json (status=passed) 2026-09-24T02:52:42.206Z
+  run-findings-acceptance    reused                   already-current
+  run-preview-window         passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T06.2/preview-window.json (status=passed) 2026-09-24T02:53:14.089Z
+  run-preview-acceptance     reused                   already-current
+  run-document-routing       passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T04.4/routing-acceptance.json (status=passed) 2026-09-24T02:53:48.068Z
+  run-environment            passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T09.2/offline-permission-acceptance.json (status=passed) 2026-09-24T03:11:04.144Z
+  run-sidecar-native-tree    passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T03.2/native-tree-acceptance.json
+
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

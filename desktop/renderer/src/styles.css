@@ -404,6 +404,77 @@ a {
 [data-region-plan] td { padding: 8px; border-bottom: 1px solid #e8edf1; text-align: left; overflow-wrap: anywhere; }
 [data-region-plan] th { background: #f2f5f7; }
 
+[data-case-recognition], [data-case-review-actions] {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+[data-case-recognition] fieldset, [data-case-review-actions] fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #dbe1e7;
+  border-radius: 8px;
+}
+[data-case-recognition] label, [data-case-review-actions] label {
+  display: grid;
+  gap: 6px;
+  color: #35445a;
+  font-size: 13px;
+}
+[data-case-recognition] .case-choice, [data-case-review-actions] .case-choice {
+  display: block;
+  padding: 8px;
+  border-radius: 6px;
+  background: #f6f8fa;
+  line-height: 1.5;
+}
+.case-choice input { margin-right: 8px; }
+.case-choice small { display: block; margin-left: 24px; color: #687584; }
+[data-case-recognition] input:not([type="checkbox"]),
+[data-case-review-actions] input:not([type="checkbox"]),
+[data-case-review-actions] select {
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd2da;
+  border-radius: 6px;
+  background: #fff;
+  color: #23303f;
+}
+[data-case-recognition] button, [data-case-review-actions] button {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px solid #1f4e79;
+  border-radius: 6px;
+  background: #1f4e79;
+  color: #fff;
+  cursor: pointer;
+}
+[data-case-recognition] button:disabled, [data-case-review-actions] button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.case-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+[data-case-recognition] table, [data-case-review-actions] table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+[data-case-recognition] th, [data-case-recognition] td,
+[data-case-review-actions] th, [data-case-review-actions] td {
+  padding: 8px;
+  border-bottom: 1px solid #e8edf1;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+[data-case-recognition] th, [data-case-review-actions] th { background: #f2f5f7; }
+[data-case-review-actions] > div:not(.import-card-copy) {
+  padding-top: 12px;
+  border-top: 1px solid #e3e7eb;
+}
+
 .drop-panel {
   display: flex;
   min-width: 0;

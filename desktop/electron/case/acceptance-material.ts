@@ -13,7 +13,7 @@ import { join } from 'node:path';
  *  The bytes are the real ones: the receipt's `bytes` and `sha256` are verified against the
  *  file on every read, so they have to be the real readings of the real file. */
 export async function prepareCaseMaterial(caseRoot: string, workspaceId: string, text: string | Buffer,
-  appVersion: string, extension: '.txt' | '.pdf' = '.txt'): Promise<string> {
+  appVersion: string, extension: '.txt' | '.pdf' = '.txt', sequence = 1): Promise<string> {
   const batchId = randomUUID();
   const materialId = randomUUID();
   const bytes = typeof text === 'string' ? Buffer.from(text, 'utf8') : text;
@@ -28,7 +28,7 @@ export async function prepareCaseMaterial(caseRoot: string, workspaceId: string,
   const stamp = new Date().toISOString();
   await mkdir(join(caseRoot, '00_任务配置', 'imports'), { recursive: true });
   await writeFile(join(caseRoot, '00_任务配置', 'imports', `${batchId}.json`), JSON.stringify({
-    schemaVersion: 1, workspaceId, batchId, sequence: 1, importedAt: stamp, appVersion,
+    schemaVersion: 1, workspaceId, batchId, sequence, importedAt: stamp, appVersion,
     files: [{ materialId, name: `材料${extension}`, bytes: bytes.length, sha256: sha256(bytes),
       extension, importedAt: stamp, sourcePath: `C:////source////材料${extension}`,
       selectionRoot: 'C:////source', relativeSource: `材料${extension}`, sourceSha256: sha256(bytes),

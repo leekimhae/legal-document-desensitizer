@@ -35,13 +35,15 @@ async function checkout(t, convert) {
   const guide = '[readme](README.md)\n';
   await put(directory, 'agents.md', convert(guide + 'x\n'.repeat(100) +
     'x'.repeat(4096 - Buffer.byteLength(guide) - 200)));
-  await put(directory, 'README.md', convert('> 当前阶段：P00\n[nav](docs/项目导航.md)\n'));
+  await put(directory, 'README.md', convert('> 当前阶段：P00\n[nav](docs/项目导航.md)\nWB-03 状态：部分完成\n'));
   await put(directory, 'docs/项目导航.md', convert('[rules](../agents.md)\n'));
   await put(directory, 'docs/产品设计与分阶段任务书.md', convert('> 当前阶段：P00\n'));
   // project-navigation.test.mjs:9 lists every project entry file and requires its links to
   // resolve, so a new entry must be laid out here too; otherwise this checkout cannot run it.
   await put(directory, 'docs/WorkBuddy交付收口任务书.md',
-    convert('[roadmap](产品设计与分阶段任务书.md)\n'));
+    convert('[roadmap](产品设计与分阶段任务书.md)\nWB-03 状态：部分完成\n'));
+  await put(directory, 'docs/verification/WB-03-收口核验.md',
+    convert('**结论：部分完成，整项收口未通过。**\n'));
   return directory;
 }
 

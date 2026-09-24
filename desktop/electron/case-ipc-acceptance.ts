@@ -36,7 +36,7 @@ function acceptRoot(): void {
   assert.ok(workRoot.startsWith(`${root}\\`) && /^\.wb03-case-ipc-[a-zA-Z0-9]+$/u.test(relative),
     'unsafe WB-03 acceptance root');
   assert.match(runId, /^[a-f0-9-]{36}$/u);
-  assert.ok(phase === 'write' || phase === 'restart' || phase === 'verify-revoked');
+  assert.ok(['write', 'restart', 'verify-revoked', 'review-ui', 'review-ui-restart'].includes(phase));
 }
 
 const execute = async (window: BrowserWindow, script: string, ms = 210_000): Promise<unknown> =>
@@ -120,6 +120,47 @@ async function click(window: BrowserWindow, selector: string): Promise<void> {
   assert.equal(clicked, true, `button unavailable: ${selector}`);
 }
 
+async function clickWhenEnabled(window: BrowserWindow, selector: string, ms = 45_000): Promise<void> {
+  await until(window, `(() => { const node = document.querySelector(${JSON.stringify(selector)});
+    if (!(node instanceof HTMLButtonElement) || node.disabled) return false;
+    node.click(); return true; })()`, ms);
+}
+
+async function setInput(window: BrowserWindow, selector: string, value: string): Promise<void> {
+  await until(window, `(() => { const field = document.querySelector(${JSON.stringify(selector)});
+    if (!(field instanceof HTMLInputElement) || field.disabled) return false;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(field, ${JSON.stringify(value)});
+    field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+}
+
+async function setSelect(window: BrowserWindow, selector: string, value: string): Promise<void> {
+  await until(window, `(() => { const field = document.querySelector(${JSON.stringify(selector)});
+    if (!(field instanceof HTMLSelectElement) || field.disabled) return false;
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(field, ${JSON.stringify(value)});
+    field.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+}
+
+async function captureWindowPng(window: BrowserWindow): Promise<Buffer> {
+  window.show(); window.focus();
+  await execute(window, `new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))`);
+  let bytes: Buffer | null = null;
+  let last: unknown;
+  for (let attempt = 0; attempt < 3 && bytes === null; attempt += 1) {
+    try { bytes = (await window.webContents.capturePage()).toPNG(); }
+    catch (cause) { last = cause; await delay(300 * (attempt + 1)); }
+  }
+  if (!bytes) throw last instanceof Error ? last : new Error('capturePage did not return an image');
+  return bytes;
+}
+
+async function reviewShot(window: BrowserWindow, name: string) {
+  await execute(window, `document.querySelector('[data-case-review-actions]')?.scrollIntoView({block:'start'})`);
+  const path = join(root, 'artifacts', 'WB-03', `${name}-${runId.slice(0, 8)}.png`);
+  await writeFile(path, await captureWindowPng(window));
+  return { path, sha256: sha256(await readFile(path)), windowId: window.id,
+    webContentsId: window.webContents.id };
+}
+
 async function loadManual(window: BrowserWindow): Promise<number> {
   for (let attempt = 1; attempt <= 4; attempt += 1) {
     await until(window, `(() => { const button = document.querySelector('[data-manual-load]');
@@ -175,7 +216,7 @@ async function screenshot(window: BrowserWindow, name: string) {
     manual: document.querySelector('[data-manual-panel]')?.getAttribute('data-manual-panel') ?? null,
     region: document.querySelector('[data-region-plan]') !== null })`);
   assert.equal((state as { hash: string }).hash, '#review');
-  const bytes = await Promise.race([window.webContents.capturePage().then((capture) => capture.toPNG()),
+  const bytes = await Promise.race([captureWindowPng(window),
     delay(20_000).then(() => { throw new Error(`capturePage timeout: ${name}`); })]);
   await writeFile(path, bytes);
   return { path, state, viewport, sha256: sha256(await readFile(path)), windowId: window.id,
@@ -209,10 +250,11 @@ async function run(): Promise<void> {
     } },
   }, session);
   const savedPath = join(workRoot, 'saved.json');
-  const saved: Saved | null = phase === 'write' ? null
+  const saved: Saved | null = phase === 'write' || phase === 'review-ui' ? null
     : JSON.parse(await readFile(savedPath, 'utf8')) as Saved;
   let openTarget = saved?.caseRoot ?? '';
   const windows: BrowserWindow[] = [];
+  const rendererDiagnostics: string[] = [];
   const makeWindow = (): BrowserWindow => {
     const window = createMainWindow({
       preloadPath: join(__dirname, '../preload/index.js'),
@@ -225,6 +267,12 @@ async function run(): Promise<void> {
         await mkdir(parent, { recursive: true });
         return parent;
       }),
+    });
+    window.webContents.on('console-message', (details) => {
+      rendererDiagnostics.push(String(details.message).slice(0, 500));
+    });
+    window.webContents.on('render-process-gone', (_event, details) => {
+      rendererDiagnostics.push(`render-process-gone:${details.reason}`);
     });
     windows.push(window);
     return window;
@@ -417,6 +465,183 @@ async function run(): Promise<void> {
       assert.equal(images.length, 0);
       checks.regionRenderBlocked = true;
       readings.regionRender = { code: render.error?.code, temporaryPngCount: images.length };
+    } else if (phase === 'review-ui') {
+      stage('create review UI case');
+      const created = await execute(window, `window.caseWorkspace.request(${JSON.stringify({
+        protocolVersion: 1, requestId: randomUUID(), action: 'create', caseLabel: 'WB03 界面复核案件',
+      })})`) as { ok: boolean; workspace?: { workspaceId: string } };
+      assert.equal(created.ok, true);
+      const workspaceId = created.workspace?.workspaceId ?? '';
+      assert.ok(workspaceId);
+      const { caseRoot } = await store.importContext(workspaceId);
+      await prepareCaseMaterial(caseRoot, workspaceId,
+        '被告人张三，身份证号 110101198503050039，电话 13800000000。\n', '1.0.0');
+      await prepareCaseMaterial(caseRoot, workspaceId,
+        '被害人张三，身份证号为 110101199003070011，电话 13900000000。\n', '1.0.0', '.txt', 2);
+      await prepareCaseMaterial(caseRoot, workspaceId,
+        '另有证人张三到庭陈述。\n', '1.0.0', '.txt', 3);
+      const reloaded = ready(window); window.webContents.reload(); await reloaded;
+      readings.uiBootstrap = await execute(window, `({ hash: location.hash,
+        app: !!document.querySelector('.app-shell'),
+        workspace: document.querySelector('[data-workspace-state]')?.getAttribute('data-workspace-state'),
+        body: document.body.textContent?.slice(0, 500) })`);
+      await until(window, `document.querySelector('[data-workspace-state="ready"]') !== null`, 60_000);
+      await execute(window, `location.hash = '#workspace'`);
+      await delay(50);
+      await execute(window, `location.hash = '#recognize'`);
+      try { await until(window, `document.querySelector('[data-case-recognition-load]') !== null`, 45_000); }
+      catch (cause) { readings.recognitionFailure = await execute(window, `({ hash: location.hash,
+        app: !!document.querySelector('.app-shell'),
+        workspace: document.querySelector('[data-workspace-state]')?.getAttribute('data-workspace-state'),
+        text: document.body.textContent?.slice(0, 900) })`); throw cause; }
+      await click(window, '[data-case-recognition-load]');
+      await until(window, `document.querySelectorAll('[data-case-recognition] .case-choice input').length === 12`, 60_000);
+      const chosen = await execute(window, `(() => { const labels = Array.from(document.querySelectorAll('[data-case-recognition] .case-choice'));
+        for (const label of labels) { const input = label.querySelector('input');
+          if (input?.checked && !['id_card', 'name', 'phone'].includes(label.getAttribute('data-category-id'))) input.click(); }
+        return labels.filter((label) => label.querySelector('input')?.checked).map((label) => label.getAttribute('data-category-id')); })()`);
+      readings.selectedCategories = chosen;
+      await until(window, `document.querySelector('[data-case-policy-save]')?.disabled === false`);
+      await click(window, '[data-case-policy-save]');
+      await until(window, `document.querySelector('[data-case-scan-run]')?.disabled === false`, 60_000);
+      checks.categoryChoiceThroughWindow = true;
+      stage('scan through recognition UI');
+      await click(window, '[data-case-scan-run]');
+      await until(window, `document.querySelector('[data-scan-state="current"]') !== null
+        || document.querySelector('[data-case-recognition] .workspace-error') !== null`, 300_000);
+      const scanState = await execute(window, `({ current: !!document.querySelector('[data-scan-state="current"]'),
+        text: document.querySelector('[data-case-recognition]')?.textContent?.slice(0, 1200),
+        error: document.querySelector('[data-case-recognition] .workspace-error')?.textContent })`) as {
+          current: boolean; text?: string; error?: string };
+      assert.equal(scanState.current, true, JSON.stringify(scanState));
+      assert.match(scanState.text ?? '', /张三/u);
+      assert.match(scanState.text ?? '', /13800000000/u);
+      checks.suggestionsShownThroughWindow = true;
+      stage('resolve through review UI');
+      await atReview(window);
+      await clickWhenEnabled(window, '[data-review-actions-load]');
+      await clickWhenEnabled(window, '[data-resolve-run]', 60_000);
+      await until(window, `document.querySelector('[data-resolution-state]') !== null
+        || document.querySelector('[data-case-review-actions] .workspace-error') !== null`, 300_000);
+      const initial = await okWhenIdle(window, request(workspaceId, 'resolve.receipt'));
+      assert.ok((initial.stats as { mentionCount: number }).mentionCount >= 7);
+      readings.initialConflictCount = (initial.stats as { conflictCount: number }).conflictCount;
+      assert.ok(readings.initialConflictCount, 'the two name sources must create a real conflict');
+      await until(window, `document.querySelectorAll('[data-case-review-actions] table[aria-label="跨文件实体分组"] input').length === 3`);
+      const groups = await execute(window, `Array.from(document.querySelectorAll('[data-case-review-actions] table[aria-label="跨文件实体分组"] tbody tr'))
+        .map((row) => ({ current: row.cells[2]?.textContent, label: row.querySelector('input')?.getAttribute('aria-label'),
+          group: row.querySelector('input')?.value }))`) as Array<{ current: string; label: string; group: string }>;
+      const identified = groups.find((entry) => entry.current !== '待定');
+      const pending = groups.find((entry) => entry.current === '待定');
+      assert.ok(identified && pending, `fixture did not expose a pending conflict: ${JSON.stringify(groups)}`);
+      await setInput(window, `input[aria-label="${pending.label}"]`, identified.group);
+      await clickWhenEnabled(window, '[data-resolve-decide]');
+      await until(window, `document.querySelector('[data-resolution-state="resolved"]') !== null
+        || document.querySelector('[data-case-review-actions] .workspace-error') !== null`, 300_000);
+      const grouped = await okWhenIdle(window, request(workspaceId, 'resolve.receipt'));
+      assert.equal((grouped.stats as { conflictCount: number }).conflictCount, 0);
+      checks.conflictDecidedThroughWindow = true;
+      stage('decide one row and batch through review UI');
+      const actorSet = await execute(window, `(() => { const field = Array.from(document.querySelectorAll('[data-case-review-actions] input'))
+        .find((node) => node.parentElement?.textContent?.includes('操作人标识'));
+        if (!(field instanceof HTMLInputElement)) return false;
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(field, 'lawyer-1');
+        field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+      assert.equal(actorSet, true);
+      await clickWhenEnabled(window, '[data-review-decide]');
+      await until(window, `Number(document.querySelector('[data-case-review-actions]')?.getAttribute('data-decision-record-count')) >= 1
+        || document.querySelector('[data-case-review-actions] .workspace-error') !== null`, 300_000);
+      const decided = await okWhenIdle(window, request(workspaceId, 'decisions.state'));
+      assert.equal((decided.stats as { recordCount: number }).recordCount, 1);
+      checks.singleDecisionThroughWindow = true;
+      const phoneSelected = await execute(window, `(() => { const box = Array.from(document.querySelectorAll('[data-case-review-actions] fieldset input'))
+        .find((input) => input.parentElement?.textContent?.includes('phone'));
+        if (!(box instanceof HTMLInputElement) || box.disabled) return false; box.click(); return true; })()`);
+      assert.equal(phoneSelected, true);
+      await clickWhenEnabled(window, '[data-batch-plan-button]');
+      await until(window, `document.querySelector('[data-batch-plan]') !== null
+        || document.querySelector('[data-case-review-actions] .workspace-error') !== null`, 120_000);
+      const planned = await execute(window, `document.querySelector('[data-batch-plan]')?.textContent ?? ''`);
+      assert.match(String(planned), /计划影响/u);
+      await clickWhenEnabled(window, '[data-batch-apply]');
+      await until(window, `Number(document.querySelector('[data-case-review-actions]')?.getAttribute('data-decision-record-count')) > 1
+        || document.querySelector('[data-case-review-actions] .workspace-error') !== null`, 300_000);
+      const applied = await okWhenIdle(window, request(workspaceId, 'decisions.state'));
+      assert.ok((applied.stats as { recordCount: number }).recordCount > 1);
+      checks.batchAppliedThroughWindow = true;
+      stage('keep, edit and revoke through review UI');
+      const reviewWindow = window;
+      const pickRow = async (category: string): Promise<string> => String(await execute(reviewWindow,
+        `Array.from(document.querySelectorAll('[data-review-row-select] option'))
+          .find((option) => option.textContent?.includes(${JSON.stringify(` · ${category} · `)}))?.value ?? ''`));
+      const keptRow = await pickRow('id_card');
+      const editedRow = await pickRow('name');
+      assert.ok(keptRow && editedRow, 'the review rows do not contain the fixture categories');
+      let records = (applied.stats as { recordCount: number }).recordCount;
+      await setSelect(window, '[data-review-row-select]', keptRow);
+      await setSelect(window, '[data-review-kind]', 'keep');
+      await clickWhenEnabled(window, '[data-review-decide]');
+      await until(window, `Number(document.querySelector('[data-case-review-actions]')?.getAttribute('data-decision-record-count')) > ${records}
+        || document.querySelector('[data-case-review-actions] .workspace-error') !== null`, 120_000);
+      const kept = await okWhenIdle(window, request(workspaceId, 'decisions.state'));
+      assert.equal((kept.entries as Array<{ rowId: string; state: string }>).find((entry) => entry.rowId === keptRow)?.state, 'keep');
+      checks.keepDecisionThroughWindow = true;
+      records = (kept.stats as { recordCount: number }).recordCount;
+      await setSelect(window, '[data-review-row-select]', editedRow);
+      await setSelect(window, '[data-review-kind]', 'edit');
+      await setInput(window, '[data-review-edit-token]', '【律师1】');
+      await clickWhenEnabled(window, '[data-review-decide]');
+      await until(window, `Number(document.querySelector('[data-case-review-actions]')?.getAttribute('data-decision-record-count')) > ${records}
+        || document.querySelector('[data-case-review-actions] .workspace-error') !== null`, 120_000);
+      const edited = await okWhenIdle(window, request(workspaceId, 'decisions.state'));
+      assert.equal((edited.entries as Array<{ rowId: string; state: string; token: string }>).find((entry) => entry.rowId === editedRow)?.token, '【律师1】');
+      checks.editDecisionThroughWindow = true;
+      records = (edited.stats as { recordCount: number }).recordCount;
+      await setSelect(window, '[data-review-kind]', 'revoke');
+      await clickWhenEnabled(window, '[data-review-decide]');
+      await until(window, `Number(document.querySelector('[data-case-review-actions]')?.getAttribute('data-decision-record-count')) > ${records}
+        || document.querySelector('[data-case-review-actions] .workspace-error') !== null`, 120_000);
+      const revoked = await okWhenIdle(window, request(workspaceId, 'decisions.state'));
+      assert.equal((revoked.entries as Array<{ rowId: string; state: string }>).find((entry) => entry.rowId === editedRow)?.state, 'undecided');
+      checks.revokeDecisionThroughWindow = true;
+      readings.decisionRecordCount = (revoked.stats as { recordCount: number }).recordCount;
+      await writeFile(savedPath, JSON.stringify({ workspaceId, caseRoot, materialId: '', ruleId: '',
+        pdfWorkspaceId: '', pdfCaseRoot: '', pdfMaterialId: '' }));
+      readings.reviewUi = { workspaceId, screenshot: await reviewShot(window, 'review-ui-applied') };
+      stage('switch case after review writes');
+      const switched = await execute(window, `window.caseWorkspace.request(${JSON.stringify({
+        protocolVersion: 1, requestId: randomUUID(), action: 'create', caseLabel: 'WB03 界面隔离乙案',
+      })})`) as { ok: boolean; workspace?: { workspaceId: string } };
+      assert.equal(switched.ok, true);
+      assert.notEqual(switched.workspace?.workspaceId, workspaceId);
+      const switchedReload = ready(window); window.webContents.reload(); await switchedReload;
+      await until(window, `document.querySelector('[data-workspace-state="ready"]') !== null`, 60_000);
+      await atReview(window);
+      await clickWhenEnabled(window, '[data-review-actions-load]');
+      await until(window, `document.querySelector('[data-case-review-actions]')?.getAttribute('data-scan-read') === 'true'`);
+      const switchedUi = await execute(window, `({ oldTextVisible: document.querySelector('[data-case-review-actions]')?.textContent?.includes('张三'),
+        oldResolutionVisible: !!document.querySelector('[data-resolution-state]') })`) as {
+          oldTextVisible: boolean; oldResolutionVisible: boolean };
+      assert.equal(switchedUi.oldTextVisible, false);
+      assert.equal(switchedUi.oldResolutionVisible, false);
+      checks.caseSwitchClearsReviewUi = true;
+      readings.switchedTo = switched.workspace?.workspaceId;
+    } else if (phase === 'review-ui-restart') {
+      assert.ok(saved);
+      stage('read decided case in new window process');
+      openTarget = saved.caseRoot;
+      await clickWhenEnabled(window, '[data-action="open-workspace"]');
+      await until(window, `document.querySelector('.workspace-summary small')?.textContent?.includes(${JSON.stringify(saved.workspaceId)})`, 40_000);
+      await atReview(window);
+      await clickWhenEnabled(window, '[data-review-actions-load]');
+      await until(window, `document.querySelector('[data-resolution-state="resolved"]') !== null`, 90_000);
+      const restored = await okWhenIdle(window, request(saved.workspaceId, 'resolve.receipt'));
+      const state = await okWhenIdle(window, request(saved.workspaceId, 'decisions.state'));
+      assert.equal((restored.stats as { conflictCount: number }).conflictCount, 0);
+      assert.ok((state.stats as { recordCount: number }).recordCount >= 6);
+      checks.decisionsReadAfterRestart = true;
+      readings.reviewUiRestored = { workspaceId: saved.workspaceId,
+        screenshot: await reviewShot(window, 'review-ui-restarted') };
     } else if (phase === 'restart') {
       assert.ok(saved);
       stage('open A after process restart');
@@ -476,6 +701,7 @@ async function run(): Promise<void> {
       task: 'WB-03', phase, runId, status: 'failed', stage: currentStage,
       error: error instanceof Error ? error.stack ?? error.message : String(error),
       checks, readings, caseDiagnostics: readCaseFailureDiagnostics(), workspaceSteps: readWorkspaceStepRecords(), gateTrace,
+      rendererDiagnostics,
     }, null, 2) + '\n').catch(() => undefined);
     throw error;
   } finally {

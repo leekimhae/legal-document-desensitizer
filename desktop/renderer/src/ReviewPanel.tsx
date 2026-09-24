@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 import { caseFailure, caseReviewSnapshotSchema, matchesCaseResponse,
   type CaseBridge, type CaseRequest, type CaseResponse } from '../../shared/case-contract.ts';
 import type { SensitiveDecisionView } from '../../shared/decision-contract.ts';
+import type { SensitiveReviewView } from '../../shared/review-contract.ts';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
 
 declare global { interface Window { caseActions: CaseBridge } }
@@ -45,7 +46,7 @@ export function reviewReadGate({ workspace, disabled }: { workspace: WorkspaceSu
 export type ReviewRead =
   | { kind: 'refused'; message: string }
   | { kind: 'abandoned' }
-  | { kind: 'read'; view: SensitiveDecisionView };
+  | { kind: 'read'; view: SensitiveDecisionView; listing: SensitiveReviewView };
 
 /** **实际异步读取流程**：一次请求，一次解析，一次问"这还是当前案件吗"。
  *  抽出来是为了让它在测试里被真的驱动一次，而不是只测一个纯函数。
@@ -80,7 +81,7 @@ export async function readReview(input: {
     if (answer.ok) {
       const snapshot = caseReviewSnapshotSchema.safeParse(answer.result);
       if (!snapshot.success) return { kind: 'refused', message: '本次读取的应答不符合约定（INVALID_RESPONSE）' };
-      return { kind: 'read', view: snapshot.data.decision };
+      return { kind: 'read', view: snapshot.data.decision, listing: snapshot.data.listing };
     }
     const refusal = { kind: 'refused' as const, message: `${answer.error.message}（${answer.error.code}）` };
     if (!refusal.message.includes('BUSY') || extra >= REVIEW_BUSY_RETRIES) return refusal;

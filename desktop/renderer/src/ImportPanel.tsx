@@ -120,6 +120,6 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
     {view.documents.length ? <ul className="material-list" aria-label="已导入材料">{view.documents.map((doc) => <li key={doc.materialId} data-material-id={doc.materialId}>
       <div><strong>{doc.name}</strong><span>{size(doc.bytes)} · 只读副本</span></div>
       <details><summary>来源校验值 SHA-256</summary><code>{doc.sha256}</code><small>材料编号：{doc.materialId}</small></details>
-    </li>)}</ul> : <div className="material-empty"><strong>将材料放入安全工作区</strong><p>导入后可查看文件清单和来源校验值。解析与识别将在后续任务开放。</p></div>}
+    </li>)}</ul> : <div className="material-empty"><strong>将材料放入安全工作区</strong><p>导入后可查看文件清单和来源校验值，并在下一步运行解析与识别。</p></div>}
   </section>;
 }

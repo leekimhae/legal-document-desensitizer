@@ -26,7 +26,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { newReviewSaltRecord, reviewSaltText } from '../../desktop/electron/case/review-salt.ts';
@@ -47,9 +47,28 @@ test('a case nobody has resolved refuses by name, and the reads write nothing', 
     const response = await call(info, controller, action);
     assert.equal(refusal(response), 'SENSITIVE_REVIEW_INPUT_INVALID', action);
   }
+  const resolution = await call(info, controller, 'resolve.receipt');
+  assert.equal(refusal(resolution), 'SENSITIVE_RESOLUTION_STALE',
+    'no committed grouping cannot be shown as an empty or current receipt');
   // A read writes nothing: not the salt, not the trail.
   assert.equal(await exists(saltFile(info)), false, 'a read created the salt record');
   assert.equal(await exists(join(info.caseRoot, '04_审计与恢复', 'decision-v2-header.json')), false);
+});
+
+test('resolve.receipt refuses a damaged committed grouping by name', async () => {
+  const info = await makeCase('回执篡改案件');
+  const controller = await makeController(info);
+  const target = join(info.caseRoot, '04_审计与恢复', 'resolve', 'receipt.commit.json');
+  const original = await readFile(target, 'utf8');
+  const damaged = JSON.parse(original);
+  damaged.payload.documents[0].textSha256 = 'f'.repeat(64);
+  await writeFile(target, `${JSON.stringify(damaged)}\n`);
+  const refused = await call(info, controller, 'resolve.receipt');
+  assert.equal(refusal(refused), 'IDEMPOTENCY_LEDGER_INVALID');
+  assert.equal('result' in refused, false, 'a damaged receipt must not leak its payload');
+  assert.equal(await readFile(target, 'utf8'), `${JSON.stringify(damaged)}\n`,
+    'a read must not silently repair the damaged commit');
+  await writeFile(target, original);
 });
 
 test('a damaged salt refuses decisions.state even when there is no trail', async () => {

@@ -72,6 +72,8 @@ test('one read, one table, and no second source to reconcile', async () => {
   const read = await readReview({ request, workspaceId: 'case-a', isCurrent: () => true });
   assert.equal(read.kind, 'read', JSON.stringify(read));
   assert.equal(calls(), 1, 'the page must take one reading, not two it then has to reconcile');
+  assert.deepEqual(read.listing, snapshot.listing,
+    'the action panel must receive the same full-case listing as the decision table');
 
   const markup = markupOf(ReviewView, { read, blocked: '' });
   assert.equal((markup.match(/data-row="/g) ?? []).length, snapshot.decision.entries.length,

@@ -357,6 +357,34 @@ export function createCaseController(deps: CaseControllerDeps) {
     return sensitiveResolutionReceiptSchema.parse(outcome.payload);
   }
 
+  /** Read the committed grouping without replacing a lawyer's resolve.decide result.
+   * The receipt is useful only for the same scan, policy and imported text that
+   * produced it; a later input change must not become an editable old grouping. */
+  async function handleResolveReceipt(workspaceId: string) {
+    const caseRoot = await caseRootOf(workspaceId);
+    return await withCaseLock(caseRoot, async (broker) => {
+      const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
+      if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
+      if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
+      const receipt = sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
+      const scanned = await readCommitted(broker, caseRoot, 'scan.run');
+      if (scanned.kind === 'refused') throw new CaseRefusal(scanned.code);
+      if (scanned.kind === 'none') throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
+      const scan = caseScanReceiptSchema.parse(scanned.container.payload);
+      const policy = await readPolicyInLock(broker, caseRoot, null);
+      const current = await caseDocuments(deps.store, workspaceId);
+      const bound = new Map(receipt.documents.map((document) => [document.documentId, document.textSha256]));
+      const scanBound = new Map(scan.documents.map((document) => [document.documentId, document.textSha256]));
+      if (canonical(receipt.enabled) !== canonical(policy.enabled)
+        || canonical(scan.enabled) !== canonical(policy.enabled)
+        || current.length !== bound.size || scanBound.size !== bound.size
+        || current.some((document) => bound.get(document.documentId) !== sha256(document.text)
+          || scanBound.get(document.documentId) !== bound.get(document.documentId)))
+        throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
+      return receipt;
+    });
+  }
+
   /** `resolve.decide`: the same engine op as `resolve.run`, with the lawyer's own
    *  partition in `payload.decisions`, committed into the same slot (§4.9.1 - a
    *  re-grouping changes the resolution the case is under, so there is one).  Four
@@ -1123,6 +1151,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'scan.receipt': result = await handleScanReceipt(input.workspaceId); break;
           case 'scan.run': result = await handleScanRun(input); break;
           case 'resolve.run': result = await handleResolveRun(input); break;
+          case 'resolve.receipt': result = await handleResolveReceipt(input.workspaceId); break;
           case 'resolve.decide': result = await handleResolveDecide(input); break;
           case 'vault.seal': result = await handleVaultSeal(input); break;
           case 'review.list': result = await handleReviewList(input); break;

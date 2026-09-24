@@ -94,7 +94,7 @@ export function RecognitionPanel({ workspace, disabled, onBusyChange }: {
   return <section className="import-card recognition-panel" data-stage="recognize" aria-labelledby="recognition-title" aria-busy={busy}>
     <div className="import-card-copy"><p className="card-kicker">步骤 02</p><h2 id="recognition-title">本地解析与重试</h2>
       <p>仅在点击后处理已导入材料。MinerU OCR 仅开放受控合成 PDF；正式案件 OCR 尚未开放。productionReady:false。</p>
-      <p>此处展示解析摘要，敏感信息识别与律师复核尚未开放。</p></div>
+      <p>此处展示解析摘要；下方可选择敏感信息类别，律师复核在下一步进行。</p></div>
     {busy ? <p role="status">正在本机读取或处理，请稍候。</p> : null}
     {error ? <p role="alert" className="workspace-error">{error}</p> : null}
     {!workspace ? <p>请先创建或打开工作区。</p> : ready && !documents.length ? <p>请先导入材料。</p> : null}

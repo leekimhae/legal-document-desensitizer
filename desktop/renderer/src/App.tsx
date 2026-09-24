@@ -4,7 +4,9 @@ import { StatusPanel } from './StatusPanel';
 import { WorkspacePanel } from './WorkspacePanel';
 import { ImportPanel } from './ImportPanel';
 import { RecognitionPanel } from './RecognitionPanel';
+import { CaseRecognitionPanel } from './CaseRecognitionPanel';
 import { ReviewPanel } from './ReviewPanel';
+import { CaseReviewActionsPanel } from './CaseReviewActionsPanel';
 import { ManualWorkbenchPanel } from './ManualWorkbenchPanel';
 import { RegionPlanPanel } from './RegionPlanPanel';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
@@ -31,7 +33,9 @@ export function App(): React.JSX.Element {
   const [workspaceBusy, setWorkspaceBusy] = useState(true);
   const [importBusy, setImportBusy] = useState(false);
   const [recognitionBusy, setRecognitionBusy] = useState(false);
+  const [caseRecognitionBusy, setCaseRecognitionBusy] = useState(false);
   const [reviewBusy, setReviewBusy] = useState(false);
+  const [reviewActionsBusy, setReviewActionsBusy] = useState(false);
   const [manualBusy, setManualBusy] = useState(false);
   const [regionBusy, setRegionBusy] = useState(false);
   // The workspace controller is single-flight, so "is the channel busy" is part of the same decision
@@ -95,15 +99,18 @@ export function App(): React.JSX.Element {
           </div>
           <p className="runtime-status" role="status"><span aria-hidden="true" />核心运行时：尚未连接</p>
         </div>
-        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={importBusy || recognitionBusy || reviewBusy || manualBusy || regionBusy || workspaceChannelBusy} />
+        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || workspaceChannelBusy} />
         {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy} hidden={false} /> : null}
-        {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy} /> : null}
-        {/* 决定表仍只读；人工选词的写入口在独立面板中逐次确认。 */}
-        {stage.id === 'review' && !workspaceBusy ? <ReviewPanel workspace={workspace} onBusyChange={setReviewBusy} disabled={importBusy || recognitionBusy || manualBusy || regionBusy} /> : null}
+        {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy || caseRecognitionBusy} /> : null}
+        {stage.id === 'recognize' && !workspaceBusy ? <CaseRecognitionPanel workspace={workspace}
+          onBusyChange={setCaseRecognitionBusy} disabled={importBusy || recognitionBusy} /> : null}
+        {stage.id === 'review' && !workspaceBusy ? <ReviewPanel workspace={workspace} onBusyChange={setReviewBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewActionsBusy || manualBusy || regionBusy} /> : null}
+        {stage.id === 'review' && !workspaceBusy ? <CaseReviewActionsPanel workspace={workspace}
+          onBusyChange={setReviewActionsBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || manualBusy || regionBusy} /> : null}
         {stage.id === 'review' && !workspaceBusy ? <ManualWorkbenchPanel workspace={workspace}
-          onBusyChange={setManualBusy} disabled={importBusy || recognitionBusy || reviewBusy || regionBusy} /> : null}
+          onBusyChange={setManualBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || regionBusy} /> : null}
         {stage.id === 'review' && !workspaceBusy ? <RegionPlanPanel workspace={workspace}
-          onBusyChange={setRegionBusy} disabled={importBusy || recognitionBusy || reviewBusy || manualBusy} /> : null}
+          onBusyChange={setRegionBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy} /> : null}
         {stage.id !== 'import' && stage.id !== 'recognize' && stage.id !== 'review' ? <section className="import-card" aria-labelledby="stage-title" data-stage={stage.id}>
           <div className="import-card-copy">
             <p className="card-kicker">步骤 {String(index + 1).padStart(2, '0')}</p>

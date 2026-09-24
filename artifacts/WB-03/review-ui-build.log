@@ -1,0 +1,64 @@
+$ pnpm typecheck && electron-vite build --config desktop/electron.vite.config.ts
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+vite v7.2.6 building ssr environment for production...
+transforming...
+✓ 84 modules transformed.
+rendering chunks...
+out/main/index.js                                  1.36 kB
+out/main/chunks/acceptance-material-DlOrjlWm.js    1.68 kB
+out/main/chunks/secret-prompt-BVIqerou.js          3.44 kB
+out/main/recovery-acceptance.js                    5.17 kB
+out/main/acceptance.js                             5.45 kB
+out/main/workspace-acceptance.js                   9.53 kB
+out/main/ipc-acceptance.js                        11.03 kB
+out/main/security-acceptance.js                   11.48 kB
+out/main/import-acceptance.js                     13.75 kB
+out/main/shell-acceptance.js                      16.83 kB
+out/main/case-ipc-acceptance.js                   50.07 kB
+out/main/case-acceptance.js                       80.17 kB
+out/main/chunks/window-D-w5vTYO.js               607.64 kB
+✓ built in 1.33s
+vite v7.2.6 building ssr environment for production...
+transforming...
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 115 modules transformed.
+rendering chunks...
+out/preload/security-acceptance.js    0.22 kB
+out/preload/ipc-acceptance.js         0.28 kB
+out/preload/index.js                426.19 kB
+✓ built in 410ms
+vite v7.2.6 building client environment for production...
+transforming...
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js (70:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js (330:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "node_modules/.pnpm/zod@4.5.4/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 161 modules transformed.
+rendering chunks...
+../../out/renderer/error-boundary-acceptance.html                  0.49 kB
+../../out/renderer/index.html                                      0.66 kB
+../../out/renderer/assets/index-DoHWp_ih.css                       8.02 kB
+../../out/renderer/assets/styles-CfofE3U4.css                     21.30 kB
+../../out/renderer/assets/error-boundary-acceptance-CqYF-crM.js    0.72 kB
+../../out/renderer/assets/index-BCFc2NrK.js                      365.62 kB
+../../out/renderer/assets/styles-DiR3ShoD.js                     749.23 kB
+✓ built in 753ms

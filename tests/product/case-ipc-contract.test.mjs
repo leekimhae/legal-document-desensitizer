@@ -73,6 +73,18 @@ test('every request is strict, bounded, and refuses an action name it does not c
   assert.equal(contract.caseRequestSchema.safeParse({ protocolVersion: 1, requestId: id, action: 'scan.run', workspaceId: 'case-1', policyDigest: 'a'.repeat(64), timeoutMs: contract.CASE_SCAN_TIMEOUT_MAX_MS + 1, clientToken: id }).success, false, 'the timeout bound is the contract');
 });
 
+test('resolve.receipt is a strict case-bound read of the existing resolution shape', async () => {
+  const contract = await import('../../desktop/shared/case-contract.ts');
+  const id = '0f9a1d2c-3b4e-4a5f-8c7d-9e0f1a2b3c4d';
+  const request = { protocolVersion: 1, requestId: id, action: 'resolve.receipt', workspaceId: 'case-1' };
+  assert.equal(contract.caseRequestSchema.safeParse(request).success, true);
+  assert.equal(contract.CASE_WRITE_ACTIONS.includes(request.action), false);
+  assert.equal(contract.caseRequestSchema.safeParse({ ...request, clientToken: id }).success, false);
+  assert.equal(contract.caseRequestSchema.safeParse({ ...request, workspaceId: '../case' }).success, false);
+  assert.equal(contract.matchesCaseResponse(request, { protocolVersion: 1, requestId: id,
+    ok: true, result: { resolved: true } }), false, 'a partial receipt must be refused');
+});
+
 test('task.status keeps the queried id and the envelope id apart', async () => {
   const contract = await import('../../desktop/shared/case-contract.ts');
   const envelope = '0f9a1d2c-3b4e-4a5f-8c7d-9e0f1a2b3c4d';

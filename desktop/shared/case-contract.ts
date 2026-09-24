@@ -42,7 +42,7 @@ export const releaseChannel = 'case-redactor:release:v1';
 // The channel table is the declared action vocabulary. CASE_WIRED_ACTIONS below
 // identifies the subset with a validated request and an actual Main handler.
 export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
-  'scan.receipt', 'resolve.run', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
+  'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
   'review.preview', 'review.decide', 'decisions.state', 'review.snapshot', 'batch.plan', 'batch.apply', 'manual.plan',
   'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.render', 'task.status'] as const;
 export type CaseChannelAction = typeof CASE_CHANNEL_ACTIONS[number];
@@ -55,7 +55,7 @@ export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
  *  The set is asserted against the request union dynamically by the IPC test,
  *  so adding a name without its request shape fails. */
 export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
-  'scan.receipt', 'resolve.run', 'resolve.decide', 'vault.seal', 'task.status',
+  'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'task.status',
   'review.list', 'review.preview', 'decisions.state', 'review.snapshot',
   // WB-03's write pair, plus the read that has to precede one of them: a batch is
   // applied against the `scopeDigest` a plan produced, so `batch.plan` is not
@@ -223,6 +223,9 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   // 6. resolve.run
   z.strictObject({ ...base, action: z.literal('resolve.run'), workspaceId: caseWorkspaceIdSchema,
     scanReceiptDigest: digestSchema, clientToken: clientTokenSchema }),
+  // Read the committed grouping after a process restart. Re-running resolve.run
+  // would replace a lawyer's newer resolve.decide receipt in the same slot.
+  z.strictObject({ ...base, action: z.literal('resolve.receipt'), workspaceId: caseWorkspaceIdSchema }),
   // 7. vault.seal
   z.strictObject({ ...base, action: z.literal('vault.seal'), workspaceId: caseWorkspaceIdSchema,
     resolutionDigest: digestSchema, clientToken: clientTokenSchema }),
@@ -397,6 +400,7 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'scan.run': return caseScanRunResultSchema.safeParse(result).success;
     case 'scan.receipt': return caseScanReceiptViewSchema.safeParse(result).success;
     case 'resolve.run': return sensitiveResolutionReceiptSchema.safeParse(result).success;
+    case 'resolve.receipt': return sensitiveResolutionReceiptSchema.safeParse(result).success;
     case 'resolve.decide': return sensitiveResolutionReceiptSchema.safeParse(result).success;
     case 'vault.seal': return sensitiveVaultReceiptSchema.safeParse(result).success;
     case 'task.status': {

@@ -37,8 +37,9 @@ export function WorkspacePanel({ workspace, onWorkspaceChange: setWorkspace, onB
   const [notice, setNotice] = useState('');
   const pending = useRef(false);
   const errorRef = useRef<HTMLParagraphElement>(null);
+  const focusError = useRef(false);
   useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
-  useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
+  useEffect(() => { if (error && focusError.current) errorRef.current?.focus(); }, [error]);
 
   function accept(response: WorkspaceResponse, action: string): void {
     if (response.ok) {
@@ -47,6 +48,8 @@ export function WorkspacePanel({ workspace, onWorkspaceChange: setWorkspace, onB
       setNotice(response.cancelled ? '已取消，未创建或切换工作区。' : '');
     } else {
       if (action !== 'create') setWorkspace(null);
+      // A background mount/status refusal must not steal focus from stage navigation.
+      focusError.current = action !== 'status';
       setError(`${response.error.message}（${response.error.code}）`);
     }
   }

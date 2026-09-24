@@ -109,7 +109,14 @@ async function run(): Promise<void> {
     await route(window, 'recognize');
     // The stage DOM commits before App's focus effect. Observe that effect
     // within the existing bounded wait rather than racing it from Main.
-    await until(window, `document.activeElement?.tagName === 'H1'`);
+    try { await until(window, `document.activeElement?.tagName === 'H1'`); }
+    catch (cause) {
+      const state = await execute(window, `({ hash: location.hash,
+        active: document.activeElement?.outerHTML?.slice(0, 300) ?? null,
+        heading: document.querySelector('h1')?.outerHTML?.slice(0, 300) ?? null,
+        stage: document.querySelector('[data-stage]')?.getAttribute('data-stage') ?? null })`);
+      throw new Error(`Heading focus after keyboard navigation: ${JSON.stringify(state)}`, { cause });
+    }
     assert.equal(await execute(window, `document.activeElement?.tagName === 'H1'`), true);
     checks.keyboardSkipAndNavigation = true;
 

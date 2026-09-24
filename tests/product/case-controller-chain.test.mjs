@@ -490,6 +490,10 @@ test('resolve.decide reaches the engine with the lawyer’s own partition', {
   const beforeContainer = commitContainerSchema.parse(JSON.parse(await readFile(resolveFile, 'utf8')));
   assert.equal(beforeContainer.action, 'resolve.run');
   const beforeDigest = digestOf(beforeContainer.payload);
+  const firstRead = await send(controller, { protocolVersion: 1, requestId: randomUUID(),
+    workspaceId: info.workspaceId, action: 'resolve.receipt' });
+  assert.equal(firstRead.ok, true, JSON.stringify(firstRead));
+  assert.deepEqual(firstRead.result, before, 'the read must return the committed grouping without recomputing it');
 
   // The mentions the decision will be about, read off the receipt the engine just
   // produced rather than composed here: an id this fixture invented would be
@@ -529,6 +533,16 @@ test('resolve.decide reaches the engine with the lawyer’s own partition', {
   assert.equal(afterContainer.action, 'resolve.decide');
   assert.notEqual(digestOf(afterContainer.payload), beforeDigest,
     'the case is supposed to be under a different resolution now');
+  const restarted = await makeController(info, undefined);
+  const restored = await send(restarted, { protocolVersion: 1, requestId: randomUUID(),
+    workspaceId: info.workspaceId, action: 'resolve.receipt' });
+  assert.equal(restored.ok, true, JSON.stringify(restored));
+  assert.deepEqual(restored.result, after,
+    'a process restart must read the lawyer decision, not rerun and overwrite the old grouping');
+  const wrongCase = await send(restarted, { protocolVersion: 1, requestId: randomUUID(),
+    workspaceId: 'other-case', action: 'resolve.receipt' });
+  assert.equal(wrongCase.ok, false);
+  assert.equal(wrongCase.error.code, 'WORKSPACE_CONFLICT');
 
   const entityOf = (receipt, mentionId) => receipt.documents.flatMap((document) => document.findings)
     .find((finding) => finding.mentionId === mentionId).entityId;

@@ -1,0 +1,105 @@
+{
+  "task": "WB-03",
+  "scope": "lawyer-facing recognition and decision window journey",
+  "runId": "d2898e61-a0d1-4198-9762-6df858c7f4ef",
+  "status": "passed",
+  "phases": [
+    {
+      "phase": "review-ui",
+      "pid": 21372,
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\case-ipc-review-ui-d2898e61-a0d1-4198-9762-6df858c7f4ef.json",
+      "sha256": "fbcfd7d08f9187fc9737a25167b93858c4f91826dd05159ce130b7c0dc213a80",
+      "checks": {
+        "categoryChoiceThroughWindow": true,
+        "suggestionsShownThroughWindow": true,
+        "conflictDecidedThroughWindow": true,
+        "singleDecisionThroughWindow": true,
+        "batchAppliedThroughWindow": true,
+        "keepDecisionThroughWindow": true,
+        "editDecisionThroughWindow": true,
+        "revokeDecisionThroughWindow": true,
+        "caseSwitchClearsReviewUi": true
+      },
+      "readings": {
+        "runId": "d2898e61-a0d1-4198-9762-6df858c7f4ef",
+        "phase": "review-ui",
+        "pid": 21372,
+        "uiBootstrap": {
+          "hash": "",
+          "app": true,
+          "workspace": "busy",
+          "body": "\n    跳到主要内容卷卷宗工作台案件材料脱敏工作区离线工作模式系统网络可用 · 无需联网处理流程4 个步骤01导入材料添加待处理的案件文件02解析与识别本地解析与敏感建议03律师复核逐项决定与批量计划04发布给 Agent仅发布脱敏后的材料隐私边界原始材料不会离开本机，发布前须经律师确认。案件材料 / 01从案件材料开始建立一份仅在本机处理的安全工作副本，再进入脱敏流程。核心运行时：尚未连接本地工作区尚未打开内部材料分区保存；Agent 发布区独立创建，仅用于后续通过复核的脱敏成果。案件代号创建工作区打开已有工作区创建时选择发布父目录；打开时选择内部工作区的 UUID 文件夹。正在处理工作区操作；目录选择可在系统对话框中取消。步骤 01导入案件材料创建只读工作副本并记录来源校验值，原件保持不变。材料仅保存在本机内部区。选择文件选择文件夹请先创建或打开工作区单文件最多 32 MB，每批最多 64 份、256 MB；链接及异常路径会被拒绝。已导入 0 份尚未读取案件文件将材料放入安全工作区导入后可查看文件清单和来源校验值，并在下一步运行解析与识别。浏览步骤不会执行材料处理查看下一步 →应"
+        },
+        "selectedCategories": [
+          "id_card",
+          "phone",
+          "name"
+        ],
+        "initialConflictCount": 1,
+        "decisionRecordCount": 6,
+        "reviewUi": {
+          "workspaceId": "6f2fd368-1176-4594-8e06-e7258c9fdee1",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\review-ui-applied-d2898e61.png",
+            "sha256": "dfd06599342206e8679ee544b598110f63c3b234e95ee660f21ae52a543aff37",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        },
+        "switchedTo": "4f64393e-edaa-4d88-a8c5-c53e25fc92de"
+      }
+    },
+    {
+      "phase": "review-ui-restart",
+      "pid": 22248,
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\case-ipc-review-ui-restart-d2898e61-a0d1-4198-9762-6df858c7f4ef.json",
+      "sha256": "dfae2af08a1e0ef83c2aef41f28e9bca9000644a4013ceb2f31339cce92370d8",
+      "checks": {
+        "decisionsReadAfterRestart": true
+      },
+      "readings": {
+        "runId": "d2898e61-a0d1-4198-9762-6df858c7f4ef",
+        "phase": "review-ui-restart",
+        "pid": 22248,
+        "reviewUiRestored": {
+          "workspaceId": "6f2fd368-1176-4594-8e06-e7258c9fdee1",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\review-ui-restarted-d2898e61.png",
+            "sha256": "9bef81f9073fb606e3af9340f8a4be493e745bcd7a778ad34d241a2362efe9ec",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        }
+      }
+    }
+  ],
+  "sourceHashes": {
+    "desktop/electron/case-ipc-acceptance.ts": "5728b8a824dc53de320c64f2252fb8f873606fd32deffc00105135da3ca9e38f",
+    "desktop/electron/case/acceptance-material.ts": "b9b9bd513ef586cb4c5503ae8719f001b32c882218f9532df145a067634e8753",
+    "desktop/electron/case/case-controller.ts": "8b91c7189952453451768b3e37571988c905076928dd669ccb6e83eedc90f8fa",
+    "desktop/renderer/src/CaseRecognitionPanel.tsx": "41dd8ac4323e8c01f8ded427ea94d873af4829c773a8d0c1ee9c300720e62d1a",
+    "desktop/renderer/src/CaseReviewActionsPanel.tsx": "cf2447208bd536373e2308966cb3a062591d150c153314256b008d033ba3d224",
+    "desktop/renderer/src/ReviewPanel.tsx": "1ed6091efaad79d12dc6c3cbab3045e12406c541a74d383fac91e5927b88c6fc",
+    "desktop/renderer/src/ImportPanel.tsx": "0549cb304bd8d53721fec4c0110bb248701e37843c1374a374d69af81ed50d17",
+    "desktop/renderer/src/RecognitionPanel.tsx": "33e833c0055bc2db8cbe49575ad6372494309b7f2e9366ff541cd1c35fad7fb2",
+    "desktop/renderer/src/review-grouping.ts": "9d262c9fe084c99325a307c93ad3949e76c5ed3695afa8960f299ae2e80e6439",
+    "desktop/renderer/src/case-read-retry.ts": "527eeafb2cd00ed4a6575d3c1c289068db7a0c10c86d1466407fccf507ae3c3b",
+    "desktop/renderer/src/styles.css": "2c2b981039a93a5ed63e70fa4fb0b70e286ce619285d72f2cd502e653bd58e8f",
+    "desktop/shared/case-contract.ts": "4275c01e4046d83850407841a042daeb6e254c54cda9d4a7d9e1bb232286a7df",
+    "desktop/shared/case-digest.ts": "4e7ee94fb599841ca5436cba4ad240585e88d16232e4fc8162f515b6efbfde24",
+    "tools/acceptance/run-case-review-ui-window.mjs": "e0d6fc1b0546f1972a2270f01cb53382d4caf3d164deece3dd77434466d8f4ef",
+    "out/main/case-ipc-acceptance.js": "d9cc644c4c99e7561b99ffe93b96c6cd07341a005d145eb670b110ad6a6c306f",
+    "out/preload/index.js": "4459b0370ee432b551dd11d92a0b15d932576ed84a3de5e15fa679e190bb58dc",
+    "out/renderer/index.html": "513c21c455fd8382e861f85dfeb8a28a007aaafdc52e93aeefe259be86ccbd68",
+    "out/renderer/assets/error-boundary-acceptance-CqYF-crM.js": "7cf74718ef1f0e698a7619e923f6b09ac59332a4bf0cb0d27712d1991248cea0",
+    "out/renderer/assets/index-CqjTajs_.js": "65b6f773aadb27e1c4a7e15400fbad3d7b5bf6f3e7327cb84b0351e00c4c18b2",
+    "out/renderer/assets/index-DoHWp_ih.css": "c6911837e23980a75035de16bec8ffa6f9508efd198a13e1e2a565ef10564bdf",
+    "out/renderer/assets/styles-CfofE3U4.css": "2c2b981039a93a5ed63e70fa4fb0b70e286ce619285d72f2cd502e653bd58e8f",
+    "out/renderer/assets/styles-DiR3ShoD.js": "06af0d8dffa5b5cc29129df76a9d80b478e0b940d7b6caf660e750251f178287"
+  },
+  "cleanup": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb03-case-ipc-JEBmBc",
+    "absent": true
+  },
+  "failure": null
+}

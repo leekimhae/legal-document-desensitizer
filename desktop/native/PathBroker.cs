@@ -400,7 +400,7 @@ public static class Broker {
         }
     }
     static object Execute(Dictionary<string, object> input) {
-        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","data","sid","access","destination","destinationAnchor","destinationAnchorIdentity","expectedSha256","expectedBytes","expectedDigest"};
+        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","offset","chunkBytes","data","sid","access","destination","destinationAnchor","destinationAnchorIdentity","expectedSha256","expectedBytes","expectedDigest"};
         foreach (string key in input.Keys) if (!allowed.Contains(key)) Fail("PATH_PROTOCOL");
         string op = Str(input,"op"), path = Str(input,"path"), anchor = Str(input,"anchor",true), anchorIdentity = Str(input,"anchorIdentity",true);
         string identity = Str(input,"identity",true);
@@ -426,8 +426,9 @@ public static class Broker {
                 using (PathLease created = Open(path, 0x80, 3, anchor, anchorIdentity)) return Info(created);
             }
         }
-        if (op != "inspect" && op != "read" && op != "hash" && op != "write" && op != "append" && op != "acl-grant" && op != "acl-revoke" && op != "acl-recover" && op != "acl-check" && op != "lock" && op != "unlock") Fail("PATH_PROTOCOL");
+        if (op != "inspect" && op != "read" && op != "read-chunk" && op != "hash" && op != "write" && op != "append" && op != "acl-grant" && op != "acl-revoke" && op != "acl-recover" && op != "acl-check" && op != "lock" && op != "unlock") Fail("PATH_PROTOCOL");
         if (input.ContainsKey("prefixBytes") && op != "read") Fail("PATH_PROTOCOL");
+        if ((input.ContainsKey("offset") || input.ContainsKey("chunkBytes")) && op != "read-chunk") Fail("PATH_PROTOCOL");
         byte[] writeBytes = null;
         if (op == "write") { writeBytes = Convert.FromBase64String(Str(input,"data")); if (writeBytes.Length > 1048576) Fail("PATH_LIMIT"); }
         // Append needs to both read the file (for CAS) and write it (at EOF), so
@@ -436,7 +437,7 @@ public static class Broker {
         // resolution and the window this op exists to close.  It keeps
         // OPEN_EXISTING: `write` owns first creation, so "append" can never mean
         // "start a new file and call it the same ledger".
-        uint rights = op == "read" || op == "hash" ? 0x80000000u : op == "write" ? 0x40000000u : op == "append" ? 0x80000004u : 0x80u;
+        uint rights = op == "read" || op == "read-chunk" || op == "hash" ? 0x80000000u : op == "write" ? 0x40000000u : op == "append" ? 0x80000004u : 0x80u;
         using (PathLease lease = Open(path, rights, op == "write" ? 1u : 3u, anchor, anchorIdentity)) {
             Expected(lease, identity);
             if (op == "inspect") return Info(lease);
@@ -451,6 +452,14 @@ public static class Broker {
             int maximum = Number(input,"maxBytes", 33554432); if (Size(lease.Info) > maximum) Fail("PATH_LIMIT");
             using (FileStream stream = new FileStream(lease.Handle, FileAccess.Read)) {
                 if (op == "hash") { using (SHA256 hash = SHA256.Create()) return new Dictionary<string, object> {{"sha256", BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant()}}; }
+                if (op == "read-chunk") {
+                    long position = Long(input,"offset"); int chunk = Number(input,"chunkBytes",1048576);
+                    if (position + chunk > Size(lease.Info)) Fail("PATH_LIMIT");
+                    stream.Position = position;
+                    byte[] part = new byte[chunk]; int filled = 0;
+                    while (filled < part.Length) { int n = stream.Read(part,filled,part.Length-filled); if (n == 0) Fail("PATH_CHANGED"); filled += n; }
+                    return new Dictionary<string, object> {{"data", Convert.ToBase64String(part)}};
+                }
                 object prefixRaw; bool prefix = input.TryGetValue("prefixBytes", out prefixRaw);
                 if (!prefix && maximum > 1048576) Fail("PATH_LIMIT");
                 int length = prefix ? Number(input,"prefixBytes",1024) : (int)Size(lease.Info);

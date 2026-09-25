@@ -56,6 +56,15 @@ export class NativePathBroker {
   async read(path: string, check: PathCheck = {}): Promise<Buffer> {
     const result = z.strictObject({ data: z.string().max(1398104).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).parse(await this.request('read', path, { maxBytes: 1048576, ...check })); return Buffer.from(result.data,'base64');
   }
+  async readChunk(path: string, offset: number, chunkBytes: number, check: PathCheck): Promise<Buffer> {
+    if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isInteger(chunkBytes)
+        || chunkBytes < 1 || chunkBytes > 1048576) throw new PathError('PATH_LIMIT');
+    const result = z.strictObject({ data: z.string().max(1398104).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) })
+      .parse(await this.request('read-chunk', path, { ...check, offset, chunkBytes }));
+    const bytes = Buffer.from(result.data, 'base64');
+    if (bytes.length !== chunkBytes) throw new PathError('PATH_PROTOCOL');
+    return bytes;
+  }
   async readPrefix(path: string, bytes: number, check: PathCheck = {}): Promise<Buffer> {
     if (!Number.isInteger(bytes) || bytes < 1 || bytes > 1024) throw new PathError('PATH_LIMIT');
     const result = z.strictObject({ data: z.string().max(1368).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).parse(await this.request('read', path,

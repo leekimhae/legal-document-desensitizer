@@ -45,6 +45,26 @@ test('native operations verify the granted root identity and bounded reads', asy
   await assert.rejects(broker.read(join(anchor, 'a.txt'), { anchor, anchorIdentity: info.identity, maxBytes: 10 }), { code: 'PATH_CHANGED' });
 });
 
+test('native checked chunks read a safe page above the one MiB pipe frame', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const root = await mkdtemp(join(tmpdir(), 'wb03-page-chunks-'));
+  const broker = new NativePathBroker();
+  t.after(async () => { await broker.close(); await rm(root, { recursive: true, force: true }); });
+  const path = join(root, 'safe.png');
+  const original = Buffer.alloc(1_200_007, 83);
+  await writeFile(path, original);
+  const parent = await broker.inspect(root);
+  const item = await broker.inspect(path, { anchor: root, anchorIdentity: parent.identity });
+  const check = { anchor: root, anchorIdentity: parent.identity, identity: item.identity,
+    maxBytes: 8 * 1024 * 1024 };
+  const assembled = Buffer.concat([
+    await broker.readChunk(path, 0, 1_000_000, check),
+    await broker.readChunk(path, 1_000_000, 200_007, check),
+  ]);
+  assert.deepEqual(assembled, original);
+  await assert.rejects(broker.readChunk(path, original.length - 1, 2, check), { code: 'PATH_LIMIT' });
+});
+
 test('failed ACL grants cannot revoke a pre-existing lease owned by another broker', async (t) => {
   const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
   const root=await mkdtemp(join(tmpdir(),'t023-acl-owner-'));const owner=new NativePathBroker(),other=new NativePathBroker();

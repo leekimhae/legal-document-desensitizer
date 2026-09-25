@@ -189,9 +189,27 @@ test('the case and release contracts are pinned, and the pin set is closed in bo
   // The union is a discriminated union, so the pin must keep the discriminator.
   assert.ok(JSON.stringify(request).includes('clientToken'), 'the request pin must carry the new envelope field');
   const release = JSON.parse(await read('contracts/ipc/release-response-v1.json'));
-  // The release channel pins only the failure variant: no action's success shape is
-  // fixed yet, and a `result` member here would be a contract WB-04 has to argue
-  // with rather than write.
-  assert.equal(release.properties.ok.const, false);
-  assert.equal('result' in release.properties, false);
+  // (2026-09-25, WB-04a) **This assertion expired rather than broke, and the
+  // evidence is its own wording.**  It read:
+  //     assert.equal(release.properties.ok.const, false);
+  //     assert.equal('result' in release.properties, false);
+  // with the reason written above it - "the release channel pins only the failure
+  // variant: no action's success shape is fixed **yet**".  WB-04a is the step that
+  // fixes eight of them, so the pin it described could not survive the step that
+  // was always going to follow it.  What replaces it is the same claim made where
+  // it still holds: the pin is a two-arm union, the refusal arm carries no
+  // `result`, and `result` belongs to the success arm alone.
+  const arms = release.oneOf;
+  assert.ok(Array.isArray(arms) && arms.length === 2, 'the release pin is a two-arm union');
+  const refusal = arms.find((arm) => arm.properties.ok.const === false);
+  const success = arms.find((arm) => arm.properties.ok.const === true);
+  assert.ok(refusal && success, 'both arms keep their discriminator');
+  assert.equal('result' in refusal.properties, false, 'a refusal carries no result');
+  assert.equal('error' in success.properties, false, 'a success carries no refusal');
+  assert.ok('result' in success.properties, 'the success arm carries the action\u2019s own shape');
+  const releaseRequest = JSON.parse(await read('contracts/ipc/release-request-v1.json'));
+  assert.deepEqual(releaseRequest.oneOf.map((arm) => arm.properties.action.const),
+    ['release.plan', 'release.publish', 'release.status', 'release.rollback', 'release.recover',
+      'access.grant', 'access.read', 'access.revoke'],
+    'the request pin carries the eight wired actions and no others');
 });

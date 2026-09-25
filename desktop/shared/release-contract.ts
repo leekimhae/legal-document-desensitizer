@@ -1,19 +1,29 @@
 import { z } from 'zod';
 import { uuidSchema } from './ipc-contract.ts';
-import { CASE_NEW_ERROR_CODES, caseErrorMessages, caseErrorSchema, caseOwnedCodeSchema,
-  casePassthroughCodeSchema, type CaseErrorCode } from './case-contract.ts';
+import { CASE_NEW_ERROR_CODES, caseErrorMessages, caseOwnedCodeSchema,
+  casePassthroughCodeSchema, caseWorkspaceIdSchema, clientTokenSchema, digestSchema,
+  type CaseErrorCode } from './case-contract.ts';
+import { RELEASE_04A_ACTIONS, RELEASE_PATH_CODES, RELEASE_TTL_MAX_MS, accessGrantViewSchema,
+  accessReadResultSchema, accessRevokeViewSchema, releasePathCodeSchema, releasePlanViewSchema,
+  releasePublishedSchema, releasePublishCodeSchema, releasePublishMessages, releaseReadPathSchema,
+  releaseRecoverViewSchema, releaseResultSchema, releaseReviewerSchema, releaseStatusViewSchema }
+  from './release-actions-contract.ts';
 
 // WB-02, second of the two new channels.  `release:v1` is where P07/P08 live:
 // planning, publishing, signing, rollback, release recovery, Agent access and the
 // audit reads.  They share one version identity and one fail-closed gate, which
 // is why they are one channel and why they are not merged into `case:v1`.
 //
-// This file is deliberately thin in this step.  §4.2.3 fixes the fields of eight
-// `case:v1` actions; it does not fix any `release:v1` action's fields, and
-// inventing them now would hand WB-04 a contract to argue with instead of a
-// design to implement.  What WB-02 does pin is the part that is *already*
-// decided: the channel name, the 14-name action table, the shared refusal
-// vocabulary, and the fact that nothing on this channel is answerable yet.
+// WB-04a wires eight of the fourteen names.  What WB-02 pinned and this step does
+// not touch: the channel name, the fourteen-name action table, and the fact that
+// the vocabulary of a refusal is the case channel's (one table, one owner).  What
+// this step adds: a request branch with a validated shape per wired action, a
+// response union that can answer, and the `PATH_*` family - the codes every
+// `access.*` refusal travels in, which until now no shared contract admitted.
+//
+// The comment that used to stand here said the channel was "deliberately thin in
+// this step ... nothing on this channel is answerable yet".  That was true of
+// WB-02 and is not true of this one, so it is replaced rather than extended.
 export const releaseChannel = 'case-redactor:release:v1';
 
 export const RELEASE_CHANNEL_ACTIONS = ['release.plan', 'release.publish', 'release.status',
@@ -22,33 +32,135 @@ export const RELEASE_CHANNEL_ACTIONS = ['release.plan', 'release.publish', 'rele
 export type ReleaseChannelAction = typeof RELEASE_CHANNEL_ACTIONS[number];
 export const releaseChannelActionSchema = z.enum(RELEASE_CHANNEL_ACTIONS);
 
+/** The actions this step answers.  `releaseRequestSchema` is the union *over
+ *  these*, so a declared-but-unwired name is refused as `INVALID_REQUEST` before
+ *  a handler is looked for - the same shape `case-contract.ts` uses for the names
+ *  it does not carry yet.  The six the difference names are WB-04b's. */
+export const RELEASE_WIRED_ACTIONS = RELEASE_04A_ACTIONS;
+export type ReleaseWiredAction = typeof RELEASE_04A_ACTIONS[number];
+
+/** The sentences for the path family.  They are written here because this is the
+ *  first contract that carries these codes: `native-broker.ts` has the codes and
+ *  no messages, and a refusal that reaches the lawyer as a bare identifier is the
+ *  failure mode `case-contract.ts:138-143` records for the passphrase record.
+ *  Keeping each code's own sentence beside the code is the same discipline the
+ *  case channel's table follows. */
+const releasePathMessages: Readonly<Record<string, string>> = Object.freeze({
+  PATH_INVALID: '该路径不符合发布区允许的形状，已拒绝。',
+  PATH_DENIED: '该位置不在本次授权范围内，已拒绝。',
+  PATH_LINK: '该位置是链接或被硬链接，不作为普通文件处理。',
+  PATH_CHANGED: '我认识的那个对象已经变了（内容或被替换），已停止操作。',
+  PATH_COLLISION: '目标已存在，拒绝创建而不覆盖。',
+  PATH_LIMIT: '路径或授权数量已达上限，已停止操作。',
+  PATH_BUSY: '另一个实例正在处理同一位置，请等待它结束。',
+  PATH_IO: '本地文件操作未完成，请检查目录权限与可用空间。',
+  PATH_PROTOCOL: '本地文件代理的请求或应答不符合约定。',
+  PATH_EXPIRED: '该授权已到期，请重新授权。',
+  PATH_REVOKED: '该授权已被撤权或会话已关闭。',
+  PATH_RECOVERY: '中断恢复尚未完成或记录校验失败，已阻止继续处理。请保留现场并检查目录权限。',
+});
+
 // §4.3.1: the 17 new codes belong to *both* new contracts.  A code that only one
 // of the two carried would make "which channel can refuse with this" depend on
 // which file a reader happened to open.
-export const releaseErrorMessages: Readonly<Record<string, string>> = Object.freeze({ ...caseErrorMessages });
+export const releaseErrorMessages: Readonly<Record<string, string>> = Object.freeze({
+  ...caseErrorMessages, ...releasePathMessages, ...releasePublishMessages });
 export const releaseOwnedCodeSchema = caseOwnedCodeSchema;
 export const releasePassthroughCodeSchema = casePassthroughCodeSchema;
-export const releaseErrorCodeSchema = z.union([releaseOwnedCodeSchema, releasePassthroughCodeSchema]);
-export const releaseErrorSchema = caseErrorSchema;
+/** Four arms: what the release layer says itself, what the case domains already
+ *  own, the path family a grant or a read refuses with, and the publish / access
+ *  families a publish or a read refuses with.  The last two are admissions, not
+ *  new codes - see `release-actions-contract.ts` for the finding (every release
+ *  refusal would otherwise have arrived as `INVALID_RESPONSE`) and for what is
+ *  deliberately still missing (the WB-04b families). */
+export const releaseErrorCodeSchema = z.union([releaseOwnedCodeSchema,
+  releasePassthroughCodeSchema, releasePathCodeSchema, releasePublishCodeSchema]);
+/** The refusal's own shape, spelled here rather than aliased to
+ *  `caseErrorSchema`: that schema validates the *code* against the case
+ *  channel's union, so aliasing it would have refused every `PATH_*` and
+ *  `SENSITIVE_PUBLISH_*` refusal the arms above were just widened to admit - a
+ *  board that only widened the union and stopped would have produced exactly that
+ *  bug, which is why the first run of the test file failed on it. */
+export const releaseErrorSchema = z.strictObject({ code: releaseErrorCodeSchema,
+  message: z.string().min(1).max(200) });
 export type ReleaseErrorCode = CaseErrorCode;
 export const RELEASE_INHERITED_NEW_CODES = CASE_NEW_ERROR_CODES;
+export const RELEASE_PATH_CODE_SET = RELEASE_PATH_CODES;
 
-/** What a request on this channel may look like while no action is wired: one of
- *  the 14 declared names, and nothing else.  `strictObject` is the point - an
- *  unwired action must be refused by name (`UNKNOWN_METHOD` semantics live in the
- *  request schema), and a permissive envelope would look like a wired channel
- *  that happens to ignore its parameters. */
-export const releaseRequestSchema = z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema,
-  action: releaseChannelActionSchema });
+const base = { protocolVersion: z.literal(1), requestId: uuidSchema };
+
+// ---- 请求 ------------------------------------------------------------------
+// `strictObject` throughout: an extra key is refused before any handler runs, so
+// "the renderer sent something this step does not know" is a refusal about the
+// request rather than a field quietly ignored.
+export const releaseRequestSchema = z.discriminatedUnion('action', [
+  // 1. release.plan - read-only.  It recomputes the readiness and the three plans
+  //    under the case lock and answers whether a publish would be allowed.
+  z.strictObject({ ...base, action: z.literal('release.plan'), workspaceId: caseWorkspaceIdSchema }),
+  // 2. release.publish - the four things a publish binds (§4.7.1): what it read
+  //    (the plan digest), who asks for it, that this is one intent, and the case.
+  z.strictObject({ ...base, action: z.literal('release.publish'), workspaceId: caseWorkspaceIdSchema,
+    planDigest: digestSchema, reviewer: releaseReviewerSchema, clientToken: clientTokenSchema }),
+  // 3. release.status - read-only, and the action that must be able to say
+  //    "there is a candidate nobody has claimed" after a restart (§3.7).
+  z.strictObject({ ...base, action: z.literal('release.status'), workspaceId: caseWorkspaceIdSchema }),
+  // 4. release.rollback - names the version to go back to.  Which versions are
+  //    eligible ("the one the pointer names was preceded by") is Main's rule and
+  //    not a shape.
+  z.strictObject({ ...base, action: z.literal('release.rollback'), workspaceId: caseWorkspaceIdSchema,
+    releaseId: uuidSchema, clientToken: clientTokenSchema }),
+  // 5. release.recover - `adopt` is deliberately required rather than defaulted:
+  //    "clean up around a candidate" and "make this candidate current" are the two
+  //    answers a lawyer gives, and a default would let a caller express one while
+  //    thinking the other.  §3.9's gate is what an `adopt: true` has to pass.
+  z.strictObject({ ...base, action: z.literal('release.recover'), workspaceId: caseWorkspaceIdSchema,
+    adopt: z.boolean(), clientToken: clientTokenSchema }),
+  // 6. access.grant - a read-only lease on the version the pointer names *now*.
+  z.strictObject({ ...base, action: z.literal('access.grant'), workspaceId: caseWorkspaceIdSchema,
+    ttlMs: z.number().int().min(1).max(RELEASE_TTL_MAX_MS), clientToken: clientTokenSchema }),
+  // 7. access.read - the path is release-relative and shaped by the publication
+  //    policy; whether it may be read *now* depends on the pointer and is Main's.
+  z.strictObject({ ...base, action: z.literal('access.read'), workspaceId: caseWorkspaceIdSchema,
+    grantId: uuidSchema, path: releaseReadPathSchema }),
+  // 8. access.revoke - the lease to end.
+  z.strictObject({ ...base, action: z.literal('access.revoke'), workspaceId: caseWorkspaceIdSchema,
+    grantId: uuidSchema, clientToken: clientTokenSchema }),
+]);
 export type ReleaseRequest = z.infer<typeof releaseRequestSchema>;
 
-/** The only answer this channel can give in this step is a refusal.  There is no
- *  success variant yet because there is no action whose result shape is fixed;
- *  a success variant with `result: z.unknown()` would be the placeholder this
- *  step is forbidden from shipping. */
-export const releaseResponseSchema = z.strictObject({ protocolVersion: z.literal(1),
-  requestId: uuidSchema.nullable(), ok: z.literal(false), error: releaseErrorSchema });
+// ---- 响应 ------------------------------------------------------------------
+/** §4.7.2's "the first response *is* the object a retry returns" is why each
+ *  action's answer is one member of the result union rather than a per-action
+ *  envelope.  The union itself lives beside the shapes it collects. */
+export const releaseResponseSchema = z.discriminatedUnion('ok', [
+  z.strictObject({ ...base, ok: z.literal(true), result: releaseResultSchema }),
+  z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
+    error: releaseErrorSchema }),
+]);
 export type ReleaseResponse = z.infer<typeof releaseResponseSchema>;
+
+/** The pairing check, the case channel's own rule applied here: a response whose
+ *  `requestId` is not the request's, or whose payload belongs to another action,
+ *  is refused in both directions.  A refusal is admissible for any action - a
+ *  refusal is about the action, not a claim about its payload. */
+export function matchesReleaseResponse(input: ReleaseRequest, response: ReleaseResponse): boolean {
+  if (response.requestId !== input.requestId) return false;
+  if (!response.ok) return true;
+  const result = response.result;
+  switch (input.action) {
+    case 'release.plan': return releasePlanViewSchema.safeParse(result).success;
+    case 'release.publish': return releasePublishedSchema.safeParse(result).success;
+    case 'release.status': return releaseStatusViewSchema.safeParse(result).success;
+    case 'release.rollback': return releasePublishedSchema.safeParse(result).success;
+    case 'release.recover': return releaseRecoverViewSchema.safeParse(result).success;
+    case 'access.grant': return accessGrantViewSchema.safeParse(result).success;
+    // Two arms, and the decision that they are the *only* two is in
+    // `release-actions-contract.ts`: replacing this with "any object" is how a
+    // search answer and a material answer would stop being distinguishable.
+    case 'access.read': return accessReadResultSchema.safeParse(result).success;
+    case 'access.revoke': return accessRevokeViewSchema.safeParse(result).success;
+  }
+}
 
 export function releaseFailure(requestId: string | null, code: ReleaseErrorCode): ReleaseResponse {
   return { protocolVersion: 1, requestId, ok: false,

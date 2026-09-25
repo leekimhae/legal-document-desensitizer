@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: the case channel carries exactly the design table, and says which names it answers
+ok 1 - the case channel carries exactly the design table, and says which names it answers
+  ---
+  duration_ms: 227.207
+  type: 'test'
+  ...
+# Subtest: the eighteen new codes are the design table, name by name
+ok 2 - the eighteen new codes are the design table, name by name
+  ---
+  duration_ms: 3.2991
+  type: 'test'
+  ...
+# Subtest: every request is strict, bounded, and refuses an action name it does not carry
+ok 3 - every request is strict, bounded, and refuses an action name it does not carry
+  ---
+  duration_ms: 5.1967
+  type: 'test'
+  ...
+# Subtest: resolve.receipt is a strict case-bound read of the existing resolution shape
+ok 4 - resolve.receipt is a strict case-bound read of the existing resolution shape
+  ---
+  duration_ms: 1.3212
+  type: 'test'
+  ...
+# Subtest: task.status keeps the queried id and the envelope id apart
+ok 5 - task.status keeps the queried id and the envelope id apart
+  ---
+  duration_ms: 1.0351
+  type: 'test'
+  ...
+# Subtest: a response that belongs to another action is refused in both directions
+ok 6 - a response that belongs to another action is refused in both directions
+  ---
+  duration_ms: 1.6963
+  type: 'test'
+  ...
+# Subtest: scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2)
+ok 7 - scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2)
+  ---
+  duration_ms: 3.9885
+  type: 'test'
+  ...
+# Subtest: the case and release contracts are pinned, and the pin set is closed in both directions
+ok 8 - the case and release contracts are pinned, and the pin set is closed in both directions
+  ---
+  duration_ms: 7.0321
+  type: 'test'
+  ...
+# Subtest: the wired set is exactly the eight 04a actions
+ok 9 - the wired set is exactly the eight 04a actions
+  ---
+  duration_ms: 1.2328
+  type: 'test'
+  ...
+# Subtest: every wired action parses its own request and nothing else
+ok 10 - every wired action parses its own request and nothing else
+  ---
+  duration_ms: 8.0234
+  type: 'test'
+  ...
+# Subtest: unknown actions and unwired names are refused by the request schema
+ok 11 - unknown actions and unwired names are refused by the request schema
+  ---
+  duration_ms: 0.4205
+  type: 'test'
+  ...
+# Subtest: an unknown field is refused for every wired action, and a missing one too
+ok 12 - an unknown field is refused for every wired action, and a missing one too
+  ---
+  duration_ms: 0.8048
+  type: 'test'
+  ...
+# Subtest: a workspace identifier that cannot be the active case is refused
+ok 13 - a workspace identifier that cannot be the active case is refused
+  ---
+  duration_ms: 1.1919
+  type: 'test'
+  ...
+# Subtest: the refusal vocabulary is a closed set, in both directions
+ok 14 - the refusal vocabulary is a closed set, in both directions
+  ---
+  duration_ms: 3.8796
+  type: 'test'
+  ...
+# Subtest: the path family equals the codes the path implementation actually raises
+ok 15 - the path family equals the codes the path implementation actually raises
+  ---
+  duration_ms: 1.0632
+  type: 'test'
+  ...
+# Subtest: a refusal is admissible for every action, and never carries a result
+ok 16 - a refusal is admissible for every action, and never carries a result
+  ---
+  duration_ms: 0.7397
+  type: 'test'
+  ...
+# Subtest: a response belonging to another action is refused
+ok 17 - a response belonging to another action is refused
+  ---
+  duration_ms: 5.2552
+  type: 'test'
+  ...
+# Subtest: the plan view carries one digest exactly when it may be published
+ok 18 - the plan view carries one digest exactly when it may be published
+  ---
+  duration_ms: 0.8574
+  type: 'test'
+  ...
+# Subtest: the status view cannot describe two different states at once
+ok 19 - the status view cannot describe two different states at once
+  ---
+  duration_ms: 0.4031
+  type: 'test'
+  ...
+# Subtest: the recovery report cannot claim a repair it did not make
+ok 20 - the recovery report cannot claim a repair it did not make
+  ---
+  duration_ms: 0.1679
+  type: 'test'
+  ...
+# Subtest: the checkpoint list is the publish pin, not a second list
+ok 21 - the checkpoint list is the publish pin, not a second list
+  ---
+  duration_ms: 0.1517
+  type: 'test'
+  ...
+# Subtest: a material read and a search result are the only two answers to access.read
+ok 22 - a material read and a search result are the only two answers to access.read
+  ---
+  duration_ms: 1.2922
+  type: 'test'
+  ...
+# Subtest: the granted lease and the reviewer field are bounded where the design says
+ok 23 - the granted lease and the reviewer field are bounded where the design says
+  ---
+  duration_ms: 0.5703
+  type: 'test'
+  ...
+# Subtest: a read request may name the release’s own files and nothing outside it
+ok 24 - a read request may name the release’s own files and nothing outside it
+  ---
+  duration_ms: 0.8346
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 517.9333

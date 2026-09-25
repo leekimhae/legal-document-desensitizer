@@ -1,204 +1,527 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "protocolVersion": {
-      "type": "number",
-      "const": 1
-    },
-    "requestId": {
-      "anyOf": [
-        {
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
           "type": "string",
           "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
         },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "ok": {
-      "type": "boolean",
-      "const": false
-    },
-    "error": {
-      "type": "object",
-      "properties": {
-        "code": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "result": {
           "anyOf": [
             {
-              "type": "string",
-              "enum": [
-                "INVALID_REQUEST",
-                "UNSUPPORTED_VERSION",
-                "UNKNOWN_METHOD",
-                "FORBIDDEN",
-                "INVALID_RESPONSE",
-                "INTERNAL_ERROR",
-                "CANCELLED",
-                "TIMEOUT",
-                "DUPLICATE_REQUEST",
-                "RESOURCE_LIMIT",
-                "ISOLATION_REQUIRED",
-                "TRANSPORT_ERROR",
-                "PROTOCOL_ERROR",
-                "RUNTIME_INTEGRITY",
-                "MODEL_LOAD_FAILED",
-                "MEMORY_LIMIT",
-                "PDF_ENCRYPTED",
-                "INVALID_PDF",
-                "DOCUMENT_LIMIT_EXCEEDED",
-                "MARKITDOWN_RUNTIME_INTEGRITY",
-                "IMPORT_PATH",
-                "IMPORT_LINK",
-                "IMPORT_COLLISION",
-                "IMPORT_TYPE",
-                "IMPORT_LIMIT",
-                "IMPORT_CHANGED",
-                "IMPORT_INTEGRITY",
-                "IMPORT_IO",
-                "IMPORT_DUPLICATE",
-                "IMPORT_NO_WORKSPACE",
-                "IMPORT_CANCELLED",
-                "BUSY",
-                "WORKSPACE_COLLISION",
-                "WORKSPACE_INVALID",
-                "WORKSPACE_VERSION",
-                "WORKSPACE_CONFLICT",
-                "WORKSPACE_IO",
-                "WORKSPACE_RECOVERY",
-                "SENSITIVE_POLICY_INVALID",
-                "SENSITIVE_POLICY_EMPTY",
-                "SENSITIVE_CATEGORY_UNKNOWN",
-                "SENSITIVE_CATEGORY_NOT_IMPLEMENTED",
-                "SENSITIVE_RESOLUTION_INPUT_INVALID",
-                "SENSITIVE_RESOLUTION_LIMIT_EXCEEDED",
-                "SENSITIVE_RESOLUTION_DECISION_INVALID",
-                "SENSITIVE_RESOLUTION_DECISION_UNKNOWN",
-                "SENSITIVE_RESOLUTION_DECISION_CONFLICT",
-                "SENSITIVE_RESOLUTION_INCOMPLETE",
-                "SENSITIVE_VAULT_INPUT_INVALID",
-                "SENSITIVE_VAULT_KEY_MISSING",
-                "SENSITIVE_VAULT_NONCE_REUSED",
-                "SENSITIVE_VAULT_AUTH_FAILED",
-                "SENSITIVE_VAULT_REALM_MISMATCH",
-                "SENSITIVE_VAULT_LIMIT_EXCEEDED",
-                "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
-                "SENSITIVE_VAULT_TARGET_FORBIDDEN",
-                "SENSITIVE_VAULT_SECRET_IN_LOG",
-                "SENSITIVE_VAULT_PASSPHRASE_INPUT_INVALID",
-                "SENSITIVE_VAULT_PASSPHRASE_PARAMS_INVALID",
-                "SENSITIVE_VAULT_PASSPHRASE_RECORD_INVALID",
-                "SENSITIVE_VAULT_PASSPHRASE_RECORD_MISSING",
-                "SENSITIVE_VAULT_PASSPHRASE_KDF_UNSUPPORTED",
-                "SENSITIVE_VAULT_PASSPHRASE_SALT_REUSED",
-                "SENSITIVE_POLICY_STALE",
-                "SENSITIVE_SCAN_STALE",
-                "SENSITIVE_RESOLUTION_STALE",
-                "SENSITIVE_VAULT_KEY_UNAVAILABLE",
-                "SENSITIVE_DECISION_STALE",
-                "SENSITIVE_REVIEW_CONTEXT_STALE",
-                "SENSITIVE_MANUAL_RULE_UNKNOWN",
-                "SENSITIVE_REGION_STALE",
-                "DUPLICATE_IN_FLIGHT",
-                "IDEMPOTENCY_TOKEN_REUSED",
-                "IDEMPOTENCY_DIVERGENCE",
-                "IDEMPOTENCY_ABANDONED",
-                "IDEMPOTENCY_INDETERMINATE",
-                "IDEMPOTENCY_RESULT_UNAVAILABLE",
-                "IDEMPOTENCY_LIMIT",
-                "IDEMPOTENCY_LEDGER_INVALID",
-                "SENSITIVE_SIGN_LEDGER_TRUNCATED",
-                "WORKSPACE_DRAINING",
-                "SENSITIVE_REVIEW_INPUT_INVALID",
-                "SENSITIVE_REVIEW_FILTER_INVALID",
-                "SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN",
-                "SENSITIVE_PREVIEW_INPUT_INVALID",
-                "SENSITIVE_PREVIEW_LAYOUT_INVALID",
-                "SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN",
-                "SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE",
-                "SENSITIVE_DECISION_INPUT_INVALID",
-                "SENSITIVE_DECISION_KIND_INVALID",
-                "SENSITIVE_DECISION_ROW_UNKNOWN",
-                "SENSITIVE_DECISION_ROW_UNPLACED",
-                "SENSITIVE_DECISION_VALUE_MISMATCH",
-                "SENSITIVE_DECISION_TOKEN_INVALID",
-                "SENSITIVE_DECISION_TOKEN_CONFLICT",
-                "SENSITIVE_DECISION_REVOKE_STALE",
-                "SENSITIVE_DECISION_JOURNAL_TAMPERED",
-                "SENSITIVE_BATCH_INPUT_INVALID",
-                "SENSITIVE_BATCH_KIND_INVALID",
-                "SENSITIVE_BATCH_AXIS_INVALID",
-                "SENSITIVE_BATCH_TARGET_UNKNOWN",
-                "SENSITIVE_BATCH_SELECTION_EMPTY",
-                "SENSITIVE_BATCH_MERGE_INCOMPLETE",
-                "SENSITIVE_BATCH_TOKEN_INVALID",
-                "SENSITIVE_BATCH_UNPLACED_SELECTED",
-                "SENSITIVE_BATCH_CONFLICT",
-                "SENSITIVE_BATCH_NO_EFFECT",
-                "SENSITIVE_BATCH_SCOPE_STALE",
-                "SENSITIVE_BATCH_JOURNAL_TAMPERED",
-                "SENSITIVE_MANUAL_INPUT_INVALID",
-                "SENSITIVE_MANUAL_SCOPE_INVALID",
-                "SENSITIVE_MANUAL_CATEGORY_INVALID",
-                "SENSITIVE_MANUAL_DOCUMENT_UNKNOWN",
-                "SENSITIVE_MANUAL_SELECTION_INVALID",
-                "SENSITIVE_MANUAL_TOKEN_INVALID",
-                "SENSITIVE_MANUAL_TOKEN_TAKEN",
-                "SENSITIVE_MANUAL_ENTITY_PARTIAL",
-                "SENSITIVE_MANUAL_RULE_OVERLAP",
-                "SENSITIVE_MANUAL_HITS_OVERLAP",
-                "SENSITIVE_MANUAL_RULE_STALE",
-                "SENSITIVE_MANUAL_REVOKE_STALE",
-                "SENSITIVE_MANUAL_HIT_NOT_REPLACED",
-                "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED",
-                "SENSITIVE_MANUAL_JOURNAL_TAMPERED",
-                "SENSITIVE_REGION_INPUT_INVALID",
-                "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
-                "SENSITIVE_REGION_TEXT_MISMATCH",
-                "SENSITIVE_REGION_SPAN_SPLIT",
-                "SENSITIVE_REGION_REGION_STALE",
-                "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
-                "SENSITIVE_REGION_IMAGE_UNCHANGED",
-                "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
-                "SENSITIVE_REGION_EXPORT_UNAVAILABLE",
-                "SENSITIVE_REGION_SOURCE_UNAVAILABLE",
-                "SENSITIVE_REGION_OUTPUT_INVALID",
-                "SENSITIVE_REGION_MANIFEST_TAMPERED"
-              ]
+              "type": "object",
+              "properties": {
+                "publishable": {
+                  "type": "boolean"
+                },
+                "planDigest": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "provenance": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "sourcePlanDigest": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "indexDigest": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "reportDigest": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "sourcePlanDigest",
+                        "indexDigest",
+                        "reportDigest"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "blockers": {
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "POLICY_SCAN_STALE",
+                      "SCAN_RESOLUTION_STALE",
+                      "OCR_SOURCE_CHANGED",
+                      "MANUAL_SPAN_SPLIT",
+                      "UNRESOLVED_CONFLICT",
+                      "UNDECIDED",
+                      "PREVIEW_NOT_CONFIRMED",
+                      "PREVIEW_STALE",
+                      "IMAGE_NOT_RENDERED",
+                      "IMAGE_STALE"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "publishable",
+                "planDigest",
+                "provenance",
+                "blockers"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "current": {
+                  "type": "object",
+                  "properties": {
+                    "releaseId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "manifestSha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "releaseId",
+                    "manifestSha256"
+                  ],
+                  "additionalProperties": false
+                },
+                "reached": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "staging-created",
+                      "candidate-filled",
+                      "candidate-prepared",
+                      "version-committed",
+                      "pointer-written",
+                      "pointer-switched",
+                      "instructions-written",
+                      "done"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "current",
+                "reached"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "unpublished",
+                    "unpublished-with-candidate",
+                    "published"
+                  ]
+                },
+                "current": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "releaseId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                        },
+                        "manifestSha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "releaseId",
+                        "manifestSha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "incomplete": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "releaseId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                        }
+                      },
+                      "required": [
+                        "releaseId"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "versions": {
+                  "maxItems": 512,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  }
+                }
+              },
+              "required": [
+                "state",
+                "current",
+                "incomplete",
+                "versions"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "pointerRepaired": {
+                  "type": "boolean"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "unpublished",
+                    "unpublished-with-candidate",
+                    "published"
+                  ]
+                },
+                "actions": {
+                  "maxItems": 512,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "removed-staging",
+                      "removed-stray",
+                      "repaired-pointer",
+                      "cleared-journal",
+                      "left-unrecognised",
+                      "kept-unreferenced",
+                      "nothing-to-do"
+                    ]
+                  }
+                },
+                "unreferenced": {
+                  "maxItems": 512,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  }
+                }
+              },
+              "required": [
+                "pointerRepaired",
+                "state",
+                "actions",
+                "unreferenced"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "grantId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "releaseId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "manifestSha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "ttlMs": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 840000
+                }
+              },
+              "required": [
+                "grantId",
+                "releaseId",
+                "manifestSha256",
+                "ttlMs"
+              ],
+              "additionalProperties": false
             },
             {
               "anyOf": [
                 {
-                  "type": "string",
-                  "enum": [
-                    "SENSITIVE_TEXT_INVALID",
-                    "SENSITIVE_SCAN_LIMIT_EXCEEDED"
-                  ]
+                  "type": "object",
+                  "properties": {
+                    "documentId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 240
+                    },
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "byteSize": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4194304
+                    },
+                    "heading": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "paragraphs": {
+                      "maxItems": 512,
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "documentId",
+                    "path",
+                    "digest",
+                    "byteSize",
+                    "heading",
+                    "paragraphs"
+                  ],
+                  "additionalProperties": false
                 },
+                {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "scope": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 240
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "hits": {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 240
+                          },
+                          "paragraphIndex": {
+                            "type": "integer",
+                            "minimum": -1,
+                            "maximum": 512
+                          },
+                          "line": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 512
+                          },
+                          "column": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 4194304
+                          },
+                          "text": {
+                            "type": "string",
+                            "maxLength": 1024
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "paragraphIndex",
+                          "line",
+                          "column",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "scannedDocuments": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 512
+                    },
+                    "scannedBytes": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "truncated": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "query",
+                    "scope",
+                    "hits",
+                    "scannedDocuments",
+                    "scannedBytes",
+                    "truncated"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "revoked": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "revoked"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "requestId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ok": {
+          "type": "boolean",
+          "const": false
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "anyOf": [
                 {
                   "type": "string",
                   "enum": [
+                    "INVALID_REQUEST",
+                    "UNSUPPORTED_VERSION",
+                    "UNKNOWN_METHOD",
+                    "FORBIDDEN",
+                    "INVALID_RESPONSE",
+                    "INTERNAL_ERROR",
+                    "CANCELLED",
+                    "TIMEOUT",
+                    "DUPLICATE_REQUEST",
+                    "RESOURCE_LIMIT",
+                    "ISOLATION_REQUIRED",
+                    "TRANSPORT_ERROR",
+                    "PROTOCOL_ERROR",
+                    "RUNTIME_INTEGRITY",
+                    "MODEL_LOAD_FAILED",
+                    "MEMORY_LIMIT",
+                    "PDF_ENCRYPTED",
+                    "INVALID_PDF",
+                    "DOCUMENT_LIMIT_EXCEEDED",
+                    "MARKITDOWN_RUNTIME_INTEGRITY",
+                    "IMPORT_PATH",
+                    "IMPORT_LINK",
+                    "IMPORT_COLLISION",
+                    "IMPORT_TYPE",
+                    "IMPORT_LIMIT",
+                    "IMPORT_CHANGED",
+                    "IMPORT_INTEGRITY",
+                    "IMPORT_IO",
+                    "IMPORT_DUPLICATE",
+                    "IMPORT_NO_WORKSPACE",
+                    "IMPORT_CANCELLED",
+                    "BUSY",
+                    "WORKSPACE_COLLISION",
+                    "WORKSPACE_INVALID",
+                    "WORKSPACE_VERSION",
+                    "WORKSPACE_CONFLICT",
+                    "WORKSPACE_IO",
+                    "WORKSPACE_RECOVERY",
                     "SENSITIVE_POLICY_INVALID",
                     "SENSITIVE_POLICY_EMPTY",
                     "SENSITIVE_CATEGORY_UNKNOWN",
-                    "SENSITIVE_CATEGORY_NOT_IMPLEMENTED"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
+                    "SENSITIVE_CATEGORY_NOT_IMPLEMENTED",
                     "SENSITIVE_RESOLUTION_INPUT_INVALID",
                     "SENSITIVE_RESOLUTION_LIMIT_EXCEEDED",
                     "SENSITIVE_RESOLUTION_DECISION_INVALID",
                     "SENSITIVE_RESOLUTION_DECISION_UNKNOWN",
                     "SENSITIVE_RESOLUTION_DECISION_CONFLICT",
-                    "SENSITIVE_RESOLUTION_INCOMPLETE"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
+                    "SENSITIVE_RESOLUTION_INCOMPLETE",
                     "SENSITIVE_VAULT_INPUT_INVALID",
                     "SENSITIVE_VAULT_KEY_MISSING",
                     "SENSITIVE_VAULT_NONCE_REUSED",
@@ -207,29 +530,38 @@
                     "SENSITIVE_VAULT_LIMIT_EXCEEDED",
                     "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
                     "SENSITIVE_VAULT_TARGET_FORBIDDEN",
-                    "SENSITIVE_VAULT_SECRET_IN_LOG"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
+                    "SENSITIVE_VAULT_SECRET_IN_LOG",
+                    "SENSITIVE_VAULT_PASSPHRASE_INPUT_INVALID",
+                    "SENSITIVE_VAULT_PASSPHRASE_PARAMS_INVALID",
+                    "SENSITIVE_VAULT_PASSPHRASE_RECORD_INVALID",
+                    "SENSITIVE_VAULT_PASSPHRASE_RECORD_MISSING",
+                    "SENSITIVE_VAULT_PASSPHRASE_KDF_UNSUPPORTED",
+                    "SENSITIVE_VAULT_PASSPHRASE_SALT_REUSED",
+                    "SENSITIVE_POLICY_STALE",
+                    "SENSITIVE_SCAN_STALE",
+                    "SENSITIVE_RESOLUTION_STALE",
+                    "SENSITIVE_VAULT_KEY_UNAVAILABLE",
+                    "SENSITIVE_DECISION_STALE",
+                    "SENSITIVE_REVIEW_CONTEXT_STALE",
+                    "SENSITIVE_MANUAL_RULE_UNKNOWN",
+                    "SENSITIVE_REGION_STALE",
+                    "DUPLICATE_IN_FLIGHT",
+                    "IDEMPOTENCY_TOKEN_REUSED",
+                    "IDEMPOTENCY_DIVERGENCE",
+                    "IDEMPOTENCY_ABANDONED",
+                    "IDEMPOTENCY_INDETERMINATE",
+                    "IDEMPOTENCY_RESULT_UNAVAILABLE",
+                    "IDEMPOTENCY_LIMIT",
+                    "IDEMPOTENCY_LEDGER_INVALID",
+                    "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+                    "WORKSPACE_DRAINING",
                     "SENSITIVE_REVIEW_INPUT_INVALID",
                     "SENSITIVE_REVIEW_FILTER_INVALID",
-                    "SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
+                    "SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN",
                     "SENSITIVE_PREVIEW_INPUT_INVALID",
                     "SENSITIVE_PREVIEW_LAYOUT_INVALID",
                     "SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN",
-                    "SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
+                    "SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE",
                     "SENSITIVE_DECISION_INPUT_INVALID",
                     "SENSITIVE_DECISION_KIND_INVALID",
                     "SENSITIVE_DECISION_ROW_UNKNOWN",
@@ -238,12 +570,7 @@
                     "SENSITIVE_DECISION_TOKEN_INVALID",
                     "SENSITIVE_DECISION_TOKEN_CONFLICT",
                     "SENSITIVE_DECISION_REVOKE_STALE",
-                    "SENSITIVE_DECISION_JOURNAL_TAMPERED"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
+                    "SENSITIVE_DECISION_JOURNAL_TAMPERED",
                     "SENSITIVE_BATCH_INPUT_INVALID",
                     "SENSITIVE_BATCH_KIND_INVALID",
                     "SENSITIVE_BATCH_AXIS_INVALID",
@@ -255,12 +582,7 @@
                     "SENSITIVE_BATCH_CONFLICT",
                     "SENSITIVE_BATCH_NO_EFFECT",
                     "SENSITIVE_BATCH_SCOPE_STALE",
-                    "SENSITIVE_BATCH_JOURNAL_TAMPERED"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
+                    "SENSITIVE_BATCH_JOURNAL_TAMPERED",
                     "SENSITIVE_MANUAL_INPUT_INVALID",
                     "SENSITIVE_MANUAL_SCOPE_INVALID",
                     "SENSITIVE_MANUAL_CATEGORY_INVALID",
@@ -275,12 +597,7 @@
                     "SENSITIVE_MANUAL_REVOKE_STALE",
                     "SENSITIVE_MANUAL_HIT_NOT_REPLACED",
                     "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED",
-                    "SENSITIVE_MANUAL_JOURNAL_TAMPERED"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
+                    "SENSITIVE_MANUAL_JOURNAL_TAMPERED",
                     "SENSITIVE_REGION_INPUT_INVALID",
                     "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
                     "SENSITIVE_REGION_TEXT_MISMATCH",
@@ -288,31 +605,279 @@
                     "SENSITIVE_REGION_REGION_STALE",
                     "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
                     "SENSITIVE_REGION_IMAGE_UNCHANGED",
-                    "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+                    "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
+                    "SENSITIVE_REGION_EXPORT_UNAVAILABLE",
+                    "SENSITIVE_REGION_SOURCE_UNAVAILABLE",
+                    "SENSITIVE_REGION_OUTPUT_INVALID",
+                    "SENSITIVE_REGION_MANIFEST_TAMPERED"
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_TEXT_INVALID",
+                        "SENSITIVE_SCAN_LIMIT_EXCEEDED"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_POLICY_INVALID",
+                        "SENSITIVE_POLICY_EMPTY",
+                        "SENSITIVE_CATEGORY_UNKNOWN",
+                        "SENSITIVE_CATEGORY_NOT_IMPLEMENTED"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_RESOLUTION_INPUT_INVALID",
+                        "SENSITIVE_RESOLUTION_LIMIT_EXCEEDED",
+                        "SENSITIVE_RESOLUTION_DECISION_INVALID",
+                        "SENSITIVE_RESOLUTION_DECISION_UNKNOWN",
+                        "SENSITIVE_RESOLUTION_DECISION_CONFLICT",
+                        "SENSITIVE_RESOLUTION_INCOMPLETE"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_VAULT_INPUT_INVALID",
+                        "SENSITIVE_VAULT_KEY_MISSING",
+                        "SENSITIVE_VAULT_NONCE_REUSED",
+                        "SENSITIVE_VAULT_AUTH_FAILED",
+                        "SENSITIVE_VAULT_REALM_MISMATCH",
+                        "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+                        "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+                        "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+                        "SENSITIVE_VAULT_SECRET_IN_LOG"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_REVIEW_INPUT_INVALID",
+                        "SENSITIVE_REVIEW_FILTER_INVALID",
+                        "SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_PREVIEW_INPUT_INVALID",
+                        "SENSITIVE_PREVIEW_LAYOUT_INVALID",
+                        "SENSITIVE_PREVIEW_DOCUMENT_UNKNOWN",
+                        "SENSITIVE_PREVIEW_AGENT_UNPUBLISHABLE"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_DECISION_INPUT_INVALID",
+                        "SENSITIVE_DECISION_KIND_INVALID",
+                        "SENSITIVE_DECISION_ROW_UNKNOWN",
+                        "SENSITIVE_DECISION_ROW_UNPLACED",
+                        "SENSITIVE_DECISION_VALUE_MISMATCH",
+                        "SENSITIVE_DECISION_TOKEN_INVALID",
+                        "SENSITIVE_DECISION_TOKEN_CONFLICT",
+                        "SENSITIVE_DECISION_REVOKE_STALE",
+                        "SENSITIVE_DECISION_JOURNAL_TAMPERED"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_BATCH_INPUT_INVALID",
+                        "SENSITIVE_BATCH_KIND_INVALID",
+                        "SENSITIVE_BATCH_AXIS_INVALID",
+                        "SENSITIVE_BATCH_TARGET_UNKNOWN",
+                        "SENSITIVE_BATCH_SELECTION_EMPTY",
+                        "SENSITIVE_BATCH_MERGE_INCOMPLETE",
+                        "SENSITIVE_BATCH_TOKEN_INVALID",
+                        "SENSITIVE_BATCH_UNPLACED_SELECTED",
+                        "SENSITIVE_BATCH_CONFLICT",
+                        "SENSITIVE_BATCH_NO_EFFECT",
+                        "SENSITIVE_BATCH_SCOPE_STALE",
+                        "SENSITIVE_BATCH_JOURNAL_TAMPERED"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_MANUAL_INPUT_INVALID",
+                        "SENSITIVE_MANUAL_SCOPE_INVALID",
+                        "SENSITIVE_MANUAL_CATEGORY_INVALID",
+                        "SENSITIVE_MANUAL_DOCUMENT_UNKNOWN",
+                        "SENSITIVE_MANUAL_SELECTION_INVALID",
+                        "SENSITIVE_MANUAL_TOKEN_INVALID",
+                        "SENSITIVE_MANUAL_TOKEN_TAKEN",
+                        "SENSITIVE_MANUAL_ENTITY_PARTIAL",
+                        "SENSITIVE_MANUAL_RULE_OVERLAP",
+                        "SENSITIVE_MANUAL_HITS_OVERLAP",
+                        "SENSITIVE_MANUAL_RULE_STALE",
+                        "SENSITIVE_MANUAL_REVOKE_STALE",
+                        "SENSITIVE_MANUAL_HIT_NOT_REPLACED",
+                        "SENSITIVE_MANUAL_PLAIN_TEXT_CHANGED",
+                        "SENSITIVE_MANUAL_JOURNAL_TAMPERED"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_REGION_INPUT_INVALID",
+                        "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
+                        "SENSITIVE_REGION_TEXT_MISMATCH",
+                        "SENSITIVE_REGION_SPAN_SPLIT",
+                        "SENSITIVE_REGION_REGION_STALE",
+                        "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
+                        "SENSITIVE_REGION_IMAGE_UNCHANGED",
+                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "PATH_INVALID",
+                    "PATH_DENIED",
+                    "PATH_LINK",
+                    "PATH_CHANGED",
+                    "PATH_COLLISION",
+                    "PATH_LIMIT",
+                    "PATH_BUSY",
+                    "PATH_IO",
+                    "PATH_PROTOCOL",
+                    "PATH_EXPIRED",
+                    "PATH_REVOKED",
+                    "PATH_RECOVERY"
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_PUBLISH_ROOT_INVALID",
+                        "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+                        "SENSITIVE_PUBLISH_STAGING_INVALID",
+                        "SENSITIVE_PUBLISH_CANDIDATE_INVALID",
+                        "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE",
+                        "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES",
+                        "SENSITIVE_PUBLISH_LEDGER_INVALID",
+                        "SENSITIVE_PUBLISH_VERSION_EXISTS",
+                        "SENSITIVE_PUBLISH_POINTER_INVALID",
+                        "SENSITIVE_PUBLISH_ALREADY_CURRENT",
+                        "SENSITIVE_PUBLISH_JOURNAL_INVALID",
+                        "SENSITIVE_PUBLISH_POINTER_DANGLING",
+                        "SENSITIVE_PUBLISH_NO_VERSION",
+                        "SENSITIVE_PUBLISH_CANDIDATE_DRIFT",
+                        "SENSITIVE_PUBLISH_POINTER_DRIFT"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_RELEASE_PLAN_INVALID",
+                        "SENSITIVE_RELEASE_SOURCE_INVALID",
+                        "SENSITIVE_RELEASE_TARGET_INVALID",
+                        "SENSITIVE_RELEASE_TARGET_NOT_EMPTY",
+                        "SENSITIVE_RELEASE_PLAN_STALE",
+                        "SENSITIVE_RELEASE_SOURCE_IS_A_LINK",
+                        "SENSITIVE_RELEASE_SOURCE_IS_A_HARDLINK",
+                        "SENSITIVE_RELEASE_ENTRY_TOO_LARGE",
+                        "SENSITIVE_RELEASE_TOO_MANY_ENTRIES",
+                        "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+                        "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+                        "SENSITIVE_RELEASE_MISPLACED_MATERIAL",
+                        "SENSITIVE_RELEASE_DIRECTORY_NOT_ALLOWED",
+                        "SENSITIVE_RELEASE_ENTRY_NOT_A_FILE",
+                        "SENSITIVE_RELEASE_COPY_CHANGED",
+                        "SENSITIVE_RELEASE_RECORD_DRIFT"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_AGENT_REQUEST_INVALID",
+                        "SENSITIVE_AGENT_PATH_OUTSIDE_RELEASE",
+                        "SENSITIVE_AGENT_LINK_ESCAPES_RELEASE",
+                        "SENSITIVE_AGENT_NOT_IN_INDEX",
+                        "SENSITIVE_AGENT_RELEASE_INVALID",
+                        "SENSITIVE_AGENT_REPORT_INVALID",
+                        "SENSITIVE_AGENT_ENTRY_TOO_LARGE",
+                        "SENSITIVE_AGENT_TOO_MANY_ENTRIES",
+                        "SENSITIVE_AGENT_DOCUMENT_MISSING",
+                        "SENSITIVE_AGENT_DOCUMENT_UNREPORTED",
+                        "SENSITIVE_AGENT_RELEASE_NOT_CLEANED",
+                        "SENSITIVE_AGENT_DIGEST_MISMATCH",
+                        "SENSITIVE_AGENT_WALK_UNSTABLE",
+                        "SENSITIVE_AGENT_INSTRUCTION_DRIFT"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_ACCESS_REQUEST_INVALID",
+                        "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+                        "SENSITIVE_ACCESS_LINK_ESCAPES_GRANT",
+                        "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+                        "SENSITIVE_ACCESS_QUERY_INVALID",
+                        "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+                        "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+                        "SENSITIVE_ACCESS_POINTER_ABSENT",
+                        "SENSITIVE_ACCESS_POINTER_INVALID",
+                        "SENSITIVE_ACCESS_VERSION_MISSING",
+                        "SENSITIVE_ACCESS_VERSION_UNSOUND",
+                        "SENSITIVE_ACCESS_INDEX_INVALID",
+                        "SENSITIVE_ACCESS_GRANT_INVALID",
+                        "SENSITIVE_ACCESS_TEXT_TOO_LARGE",
+                        "SENSITIVE_ACCESS_TOO_MANY_HITS",
+                        "SENSITIVE_ACCESS_INDEX_DRIFT",
+                        "SENSITIVE_ACCESS_READ_UNSTABLE"
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVE_PUBLISH_INPUT_INVALID",
+                        "SENSITIVE_PUBLISH_RELEASE_INVALID",
+                        "SENSITIVE_PUBLISH_DOCUMENT_DUPLICATE",
+                        "SENSITIVE_PUBLISH_DOCUMENT_PATH_OUTSIDE_RELEASE",
+                        "SENSITIVE_PUBLISH_TEXT_TOO_LONG",
+                        "SENSITIVE_PUBLISH_TOO_MANY_DOCUMENTS",
+                        "SENSITIVE_PUBLISH_TOO_MANY_FINDINGS",
+                        "SENSITIVE_PUBLISH_NOT_CONVERGED",
+                        "SENSITIVE_PUBLISH_REMOVALS_OVERLAP",
+                        "SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED"
+                      ]
+                    }
                   ]
                 }
               ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
             }
-          ]
-        },
-        "message": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
-        "code",
-        "message"
+        "protocolVersion",
+        "requestId",
+        "ok",
+        "error"
       ],
       "additionalProperties": false
     }
-  },
-  "required": [
-    "protocolVersion",
-    "requestId",
-    "ok",
-    "error"
-  ],
-  "additionalProperties": false
+  ]
 }

@@ -166,6 +166,7 @@ export const MEMBERSHIP = {
     'tests/product/region-contract.test.mjs',
     'tests/product/release-allowlist-acceptance-contract.test.mjs',
     'tests/product/release-allowlist-contract.test.mjs',
+    'tests/product/release-ipc-contract.test.mjs',
     'tests/product/release-manifest-contract.test.mjs',
     'tests/product/review-list-acceptance-contract.test.mjs',
     'tests/product/review-list-contract.test.mjs',

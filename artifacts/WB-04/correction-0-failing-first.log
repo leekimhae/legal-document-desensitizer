@@ -1,0 +1,176 @@
+TAP version 13
+# Subtest: the wired set is exactly the eight 04a actions
+ok 1 - the wired set is exactly the eight 04a actions
+  ---
+  duration_ms: 1.0708
+  type: 'test'
+  ...
+# Subtest: every wired action parses its own request and nothing else
+ok 2 - every wired action parses its own request and nothing else
+  ---
+  duration_ms: 7.6277
+  type: 'test'
+  ...
+# Subtest: unknown actions and unwired names are refused by the request schema
+ok 3 - unknown actions and unwired names are refused by the request schema
+  ---
+  duration_ms: 0.385
+  type: 'test'
+  ...
+# Subtest: an unknown field is refused for every wired action, and a missing one too
+ok 4 - an unknown field is refused for every wired action, and a missing one too
+  ---
+  duration_ms: 0.7257
+  type: 'test'
+  ...
+# Subtest: a workspace identifier that cannot be the active case is refused
+ok 5 - a workspace identifier that cannot be the active case is refused
+  ---
+  duration_ms: 1.0921
+  type: 'test'
+  ...
+# Subtest: the refusal vocabulary is a closed set, in both directions
+ok 6 - the refusal vocabulary is a closed set, in both directions
+  ---
+  duration_ms: 3.65
+  type: 'test'
+  ...
+# Subtest: the path family equals the codes the path implementation actually raises
+ok 7 - the path family equals the codes the path implementation actually raises
+  ---
+  duration_ms: 1.0397
+  type: 'test'
+  ...
+# Subtest: a refusal is admissible for every action, and never carries a result
+ok 8 - a refusal is admissible for every action, and never carries a result
+  ---
+  duration_ms: 0.7518
+  type: 'test'
+  ...
+# Subtest: a response belonging to another action is refused
+not ok 9 - a response belonging to another action is refused
+  ---
+  duration_ms: 2.0464
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-ipc-contract.test.mjs:284:1'
+  failureType: 'testCodeFailure'
+  error: 'release.status: its own answer must match'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-ipc-contract.test.mjs:286:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the plan view carries one digest exactly when it may be published
+ok 10 - the plan view carries one digest exactly when it may be published
+  ---
+  duration_ms: 0.8241
+  type: 'test'
+  ...
+# Subtest: the status view can hold an old current version and an unclaimed candidate at once
+not ok 11 - the status view can hold an old current version and an unclaimed candidate at once
+  ---
+  duration_ms: 0.289
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-ipc-contract.test.mjs:332:1'
+  failureType: 'testCodeFailure'
+  error: 'must be accepted: {"current":{"releaseId":"11111111-1111-4111-8111-111111111111","manifestSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"versions":["11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222"],"unclaimed":["22222222-2222-4222-8222-222222222222"],"issues":["staging:unpublished-candidate"]}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-ipc-contract.test.mjs:346:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the recovery report does not equate "nothing repaired" with "nothing published"
+not ok 12 - the recovery report does not equate "nothing repaired" with "nothing published"
+  ---
+  duration_ms: 0.4124
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-ipc-contract.test.mjs:366:1'
+  failureType: 'testCodeFailure'
+  error: 'a published release with nothing to repair is a legal answer'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-ipc-contract.test.mjs:371:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the recovery actions are the engine’s `action:object` strings, not any string
+not ok 13 - the recovery actions are the engine’s `action:object` strings, not any string
+  ---
+  duration_ms: 0.1654
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-ipc-contract.test.mjs:389:1'
+  failureType: 'testCodeFailure'
+  error: 'removed-staging:.CaseRedactor.publish-staging-11111111-1111-4111-8111-111111111111 is a legal action'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-ipc-contract.test.mjs:396:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the checkpoint list is the publish pin, not a second list
+ok 14 - the checkpoint list is the publish pin, not a second list
+  ---
+  duration_ms: 0.1534
+  type: 'test'
+  ...
+# Subtest: a material read and a search result are the only two answers to access.read
+ok 15 - a material read and a search result are the only two answers to access.read
+  ---
+  duration_ms: 2.3129
+  type: 'test'
+  ...
+# Subtest: the granted lease and the reviewer field are bounded where the design says
+ok 16 - the granted lease and the reviewer field are bounded where the design says
+  ---
+  duration_ms: 0.5193
+  type: 'test'
+  ...
+# Subtest: a read request may name the release’s own files and nothing outside it
+ok 17 - a read request may name the release’s own files and nothing outside it
+  ---
+  duration_ms: 0.683
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 13
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 451.5615

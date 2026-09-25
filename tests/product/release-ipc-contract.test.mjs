@@ -35,7 +35,8 @@ import {
   releaseRequestSchema, releaseResponseSchema,
 } from '../../desktop/shared/release-contract.ts';
 import {
-  RELEASE_PATH_CODES, RELEASE_RECOVER_ACTIONS, RELEASE_TTL_MAX_MS, accessGrantViewSchema,
+  RELEASE_PATH_CODES, RELEASE_RECOVER_ACTIONS, RELEASE_RECOVER_ACTIONS_BARE,
+  RELEASE_RECOVER_ACTIONS_WITH_OBJECT, RELEASE_TTL_MAX_MS, accessGrantViewSchema,
   releasePlanViewSchema, releasePublishedSchema, releaseRecoverViewSchema, releaseStatusViewSchema,
 } from '../../desktop/shared/release-actions-contract.ts';
 import { REVIEW_READINESS_BLOCKERS } from '../../desktop/shared/review-readiness-contract.ts';
@@ -91,10 +92,13 @@ const searchResult = { query: '张三', scope: null, hits: [{ path: `documents/$
 const results = {
   'release.plan': ok(planView([])),
   'release.publish': ok({ current: pointer, reached: [...PUBLISH_CHECKPOINTS] }),
-  'release.status': ok({ state: 'published', current: pointer, incomplete: null, versions: [UUID] }),
+  'release.status': ok({ current: pointer, versions: [UUID, UUID2], unclaimed: [UUID2], issues: [] }),
   'release.rollback': ok({ current: pointer, reached: ['pointer-written', 'pointer-switched'] }),
-  'release.recover': ok({ pointerRepaired: true, state: 'published', actions: ['repaired-pointer'],
-    unreferenced: [UUID2] }),
+  // The engine's own strings: `recover` appends `action:object` for the five
+  // actions that name something and the bare name for the two that cannot
+  // (`atomic_release.py:1378-1412`).
+  'release.recover': ok({ pointerRepaired: true, current: pointer,
+    actions: [`repaired-pointer:${UUID}`, `kept-unreferenced:${UUID2}`], unreferenced: [UUID2] }),
   'access.grant': ok({ grantId: UUID2, releaseId: UUID, manifestSha256: DIGEST, ttlMs: 60_000 }),
   'access.read': ok(material),
   'access.revoke': ok({ revoked: true }),
@@ -326,47 +330,92 @@ test('the plan view carries one digest exactly when it may be published', () => 
     'every readiness blocker is expressible');
 });
 
-test('the status view cannot describe two different states at once', () => {
-  const published = { state: 'published', current: pointer, incomplete: null, versions: [UUID] };
-  const candidate = { state: 'unpublished-with-candidate', current: null,
-    incomplete: { releaseId: UUID }, versions: [UUID] };
-  const fresh = { state: 'unpublished', current: null, incomplete: null, versions: [] };
-  for (const view of [published, candidate, fresh]) {
-    assert.ok(releaseStatusViewSchema.safeParse(view).success, JSON.stringify(view));
+test('the status view can hold an old current version and an unclaimed candidate at once', () => {
+  // Legal engine states, taken from `_state_of`/`inspect`
+  // (`atomic_release.py:1222-1279`): `current` is null or a pointer, and the
+  // versions on disk are listed separately.  Nothing in that document makes the
+  // two exclusive - a publish that committed a version and died before switching
+  // leaves the *older* release current and the new one unclaimed, and that is the
+  // state §3.7 exists to report.
+  const bothAtOnce = { current: pointer, versions: [UUID, UUID2], unclaimed: [UUID2],
+    issues: ['staging:unpublished-candidate'] };
+  const olderOnly = { current: pointer, versions: [UUID], unclaimed: [], issues: [] };
+  const candidateOnly = { current: null, versions: [UUID2], unclaimed: [UUID2],
+    issues: ['journal:in-flight'] };
+  const empty = { current: null, versions: [], unclaimed: [], issues: [] };
+  for (const view of [bothAtOnce, olderOnly, candidateOnly, empty]) {
+    assert.ok(releaseStatusViewSchema.safeParse(view).success,
+      `must be accepted: ${JSON.stringify(view)}`);
   }
   for (const view of [
-    { ...published, current: null },
-    { ...published, incomplete: { releaseId: UUID2 } },
-    { ...candidate, current: pointer },
-    { ...fresh, incomplete: { releaseId: UUID } },
-    { ...published, versions: [UUID2] },
-    { ...candidate, versions: [] },
+    // The current version has to be one of the versions on disk...
+    { ...olderOnly, versions: [] },
+    // ...an unclaimed candidate too...
+    { ...candidateOnly, versions: [] },
+    // ...and a version cannot be both current and unclaimed.
+    { ...bothAtOnce, unclaimed: [UUID] },
+    { ...olderOnly, unclaimed: [UUID] },
+    // The issues are the engine's own five kinds, each as `kind:detail`.
+    { ...olderOnly, issues: ['something-else'] },
+    { ...olderOnly, issues: ['staging'] },
   ]) {
     assert.ok(!releaseStatusViewSchema.safeParse(view).success,
       `must be refused: ${JSON.stringify(view)}`);
   }
 });
 
-test('the recovery report cannot claim a repair it did not make', () => {
-  assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: false, state: 'unpublished',
-    actions: ['removed-staging'], unreferenced: [] }).success);
-  assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: false, state: 'unpublished',
-    actions: ['nothing-to-do'], unreferenced: [] }).success);
-  assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: true, state: 'published',
-    actions: ['repaired-pointer'], unreferenced: [UUID] }).success);
+test('the recovery report does not equate "nothing repaired" with "nothing published"', () => {
+  // `recover` reports `pointerRepaired: false` whenever the repair branch did not
+  // run - which includes the ordinary case of a release area that was already
+  // consistent *and published* (`atomic_release.py:1398-1401`).  So the only sound
+  // rule is one-directional: a repair makes the pointer name a version.
+  assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: pointer,
+    actions: ['nothing-to-do'], unreferenced: [] }).success,
+  'a published release with nothing to repair is a legal answer');
+  assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: null,
+    actions: ['removed-staging:.CaseRedactor.publish-staging-1'], unreferenced: [] }).success);
+  assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: true, current: pointer,
+    actions: [`repaired-pointer:${UUID}`], unreferenced: [UUID2] }).success);
   for (const view of [
-    { pointerRepaired: true, state: 'unpublished', actions: [], unreferenced: [] },
-    { pointerRepaired: false, state: 'published', actions: [], unreferenced: [] },
-    { pointerRepaired: false, state: 'unpublished',
-      actions: ['nothing-to-do', 'removed-staging'], unreferenced: [] },
-    { pointerRepaired: false, state: 'unpublished', actions: ['discarded-candidate'],
+    { pointerRepaired: true, current: null, actions: [`repaired-pointer:${UUID}`],
+      unreferenced: [] },
+    { pointerRepaired: false, current: pointer, actions: ['nothing-to-do', `stray:current.json.next`],
       unreferenced: [] },
   ]) {
     assert.ok(!releaseRecoverViewSchema.safeParse(view).success,
       `must be refused: ${JSON.stringify(view)}`);
   }
-  assert.ok(RELEASE_RECOVER_ACTIONS.includes('kept-unreferenced'),
-    'keeping an unreferenced version is reportable: nothing deletes a version');
+});
+
+test('the recovery actions are the engine\u2019s `action:object` strings, not any string', () => {
+  // The two groups are the engine's own split, and they have to *partition* the
+  // seven names: a name that drifts from one list to the other would silently
+  // change which strings are legal.
+  assert.deepEqual([...RELEASE_RECOVER_ACTIONS_WITH_OBJECT, ...RELEASE_RECOVER_ACTIONS_BARE].sort(),
+    [...RELEASE_RECOVER_ACTIONS].sort(), 'the two groups partition the seven actions');
+  // Every shape below is a string the engine actually appends.
+  const legal = [`removed-staging:.CaseRedactor.publish-staging-${UUID}`,
+    'removed-stray:current.json.next', 'removed-stray:.CaseRedactor.publish-state.json.next',
+    'removed-stray:.CaseRedactor.release-ledger.json.next', 'left-unrecognised:something',
+    `repaired-pointer:${UUID}`, `kept-unreferenced:${UUID2}`, 'cleared-journal', 'nothing-to-do'];
+  for (const action of legal) {
+    assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: null,
+      actions: [action], unreferenced: [] }).success, `${action} is a legal action`);
+  }
+  const illegal = [
+    // The five that name something must name it...
+    'repaired-pointer', 'removed-staging', 'removed-stray', 'left-unrecognised', 'kept-unreferenced',
+    // ...the two that cannot, must not...
+    'cleared-journal:extra', 'nothing-to-do:extra',
+    // ...and nothing outside the seven is an action of this layer.
+    `discarded-candidate:${UUID}`, 'restored-pointer', '',
+    // Bounded, so a damaged listing cannot answer with an unbounded string.
+    `kept-unreferenced:${'x'.repeat(300)}`,
+  ];
+  for (const action of illegal) {
+    assert.ok(!releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: null,
+      actions: [action], unreferenced: [] }).success, `${action} must be refused`);
+  }
 });
 
 test('the checkpoint list is the publish pin, not a second list', () => {

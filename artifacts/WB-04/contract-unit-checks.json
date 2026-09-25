@@ -66,16 +66,17 @@
   "findings": [
     {
       "id": "F1",
-      "what": "No shared contract admitted the release channel's own refusal families. `casePassthroughCodeSchema` carries the case domains only, `PATH_*` lived only in desktop/electron/paths/native-broker.ts, and the publish/allowlist/index/safe-markdown/access codes lived only in their own policies.",
-      "effect": "every honest release refusal (PATH_CHANGED, SENSITIVE_PUBLISH_CANDIDATE_DRIFT, SENSITIVE_ACCESS_*, ...) would have reached the lawyer as INVALID_RESPONSE",
+      "what": "A contract gap found before any wiring (not a defect that fired in the product): no shared contract admitted the release channel's own refusal families. `casePassthroughCodeSchema` carries the case domains only, `PATH_*` lived only in desktop/electron/paths/native-broker.ts, and the publish/allowlist/index/safe-markdown/access codes lived only in their own policies.",
+      "effect": "if a release path were wired in this shape, every honest release refusal (PATH_CHANGED, SENSITIVE_PUBLISH_CANDIDATE_DRIFT, SENSITIVE_ACCESS_*, ...) would arrive as INVALID_RESPONSE; `release:v1` has no handler, so no product path has hit it",
+      "wordingCorrected": "2026-09-26: this line said the failure \"would have reached the lawyer\", which reads as a fired defect. It is a pre-wiring contract gap.",
       "howFound": "the new board failed on `SENSITIVE_PUBLISH_CANDIDATE_DRIFT must be admitted` - found by running it, not by reading",
       "fix": "release-actions-contract.ts admits two more arms, each taken from the contract that owns it, list and sentence both; admittance counts 222 codes",
       "debt": "the signing / recovery / audit families stay unadmitted while their actions are unwired (WB-04b adds them with its own board); `PathError` should one day take its codes from the shared table instead of a test comparing two lists"
     },
     {
       "id": "F2",
-      "what": "`releaseErrorSchema` was aliased to `caseErrorSchema`, whose code field validates against the CASE union",
-      "effect": "widening the release code union alone would still have refused every PATH_* and SENSITIVE_PUBLISH_* refusal - a board that stopped at the union would have shipped a channel where the new codes parse as requests but not as refusals",
+      "what": "A contract gap found before any wiring (second half): releaseErrorSchema was aliased to caseErrorSchema, whose code field validates against the CASE union.",
+      "effect": "Widening the release code union alone would still have refused every PATH_* and SENSITIVE_PUBLISH_* refusal - a channel whose new codes parse as requests but not as refusals. Same conditional wording as F1: no release path is wired, so nothing fired in the product.",
       "howFound": "the same board run, on `PATH_INVALID must be expressible as a refusal`",
       "fix": "release-contract.ts spells its own error schema over the release union"
     },

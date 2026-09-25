@@ -66,7 +66,7 @@
 
 **`release.recover` 的默认语义保持不动**：引用完整优先；指针悬空而恰好一个候选才补指针；两个候选 ⇒ 拒绝且整棵树一个字节不改。**但产品路径不再让它承担"自动启动恢复"这一角色**：自动路径由 §3.7 R-取消2 定义（不调用 `recover`、只如实报告）；`recover` 只在律师**显式处置**时被调用，且是否认领由 §3.9 的 `H-采纳` 闸门决定。
 
-`release.status` 除既有的指针／版本列表／阻塞原因外，必须能报出 §3.7 的**未完成**状态（盘上有完整版本而指针仍为 unpublished），且这一项**不得**被写成"已发布"。
+`release.status` 报**两个独立读数**：`current`（指针，可为空）与 `unclaimed`（盘上完整、指针未指向、台账也无 `published` 记录的版本），外加引擎自己的 `issues`（§3.7 已更正：旧稿把它们写成了互斥状态，于是"旧版本仍是当前 ＋ 同时有未认领候选"被判成不合法，与引擎矛盾）。未认领候选**不得**被写成"已发布"。
 
 ### 3.2 签署：`release.sign`
 
@@ -123,13 +123,16 @@
 
 ### 3.7 【P4：有条件批准】取消、已提交与待恢复的边界（按 8 个检查点重定义）
 
-**先把三种状态分开说**（上一稿把三者混成"取消＝回收"）：
+**先分清"读数"与"状态机"——这一段在 2026-09-26 改过，因为旧写法与引擎矛盾。**
+上一稿把三件事写成了三种互斥状态（`published`／`unpublished-with-candidate`／`unpublished`），于是"**旧版本仍是当前、同时有一个待处置的新候选**"被判成不合法。引擎的读数不是这样：`_state_of`（`atomic_release.py:1222-1279`）把 `current`（指针，可为 `null`）与盘上的版本目录**分开报**，一次"已提交版本、指针未切换"的中断留下的正是"旧版本 current ＋ 新版本未认领"。⇒ 契约改为**两个独立读数**（`current` 与 `unclaimed`，后者＝指针未指向、且台账无 `published` 记录，由 Main 按 §3.7 R-取消3 判定），三名字降为**叙述用名**而非状态机：
 
-| 状态名 | 判据（盘上事实，由 Main 复算） | 谁写 |
+| 叙述名 | 判据（盘上事实，由 Main 复算） | 谁写 |
 | --- | --- | --- |
-| **已提交（committed）** | 指针 `current.json` 的 `releaseId` ＝ 该次发布的 `releaseId` | 引擎 `switch` |
-| **未完成（incomplete）** | 版本目录已在 `versions/<releaseId>` 且可通过 `_verify_version`，但指针**未**指向它 | 引擎 `commit` |
+| **已提交（committed）** | **指针** `current.json` 的 `releaseId` ＝ 该次发布的 `releaseId` | 引擎 `switch` |
+| **未完成（incomplete／unclaimed）** | 版本目录已在 `versions/<releaseId>` 且可通过 `_verify_version`，但指针**未**指向它、台账也没有它的 `published` 记录 | 引擎 `commit` |
 | **待恢复（pending-cleanup）** | 存在暂存目录（`.CaseRedactor.publish-staging-*`）或 `.next` 残留，或任务在非终态被杀 | 引擎 `begin`／`_write_by_single_rename` |
+
+**三者可以并存**：已提交与未完成是**两个不同的版本**上的事实，`release.status` 必须能同时报出它们；`pointerRepaired: false` 也**不代表**没有已发布版本——补指针分支没跑，恰恰包含"本来就一致且已发布"这一格（`atomic_release.py:1398-1401`）。
 
 **8 个检查点逐个定义**（"可承认的取消"＝此时取消能被如实报告为已取消）：
 
@@ -235,7 +238,7 @@
 | 12 | **报告漂移**：`safety-report.json` 或版本内容改一字节 ⇒ `SENSITIVE_SIGN_REPORT_DRIFT`／发布面阻断 | #3 篡改用例 | exit 0；具名码 | 同上 | 旧批准失效 |
 | 13 | **隐私**：渲染层可见面、发布产物、日志、IPC 响应的秘密扫描；恢复明文不进 Agent 区／日志；回报不含盘符／UNC／`..` | `tests/product/renderer-secret-surface.test.mjs` | exit 0；扫描计数 | 扫描器与产物 | 越权读取、隐私泄漏 |
 | 14 | **AUD-0918 三项探针保持通过** | 既有三套探针重跑 | 各 exit 0 | 既有绑定 | 历史回归 |
-| **15** | **首次发布在 `version-committed` 之后取消／中断 ⇒ 重启后不得意外成为当前发布**：`release.status` 报"未完成"，`current.json` 仍为 unpublished，候选未被认领 | `release-ipc-window`（重启进程）＋ `release-engine-integration` 的定点注入 | exit 0；指针字节与 `status` 逐字段 | 运行前后摘要 | 意外发布 |
+| **15** | **首次发布在 `version-committed` 之后取消／中断 ⇒ 重启后不得意外成为当前发布**：`release.status` 的 `current` 仍为空（指针 unpublished），候选出现在 `unclaimed` 里且未被认领 | `release-ipc-window`（重启进程）＋ `release-engine-integration` 的定点注入 | exit 0；指针字节与 `status` 逐字段 | 运行前后摘要 | 意外发布 |
 | **16** | **显式处置两条路径**：认领（`adopt=true`）⇒ 指针补上并记 `ACTION_REPAIRED_POINTER`；丢弃（`adopt=false`）⇒ 只清暂存／stray、**版本目录保留**、指针仍 unpublished | 同上 ＋ `python-core/tests/test_atomic_release.py` 扩写 | exit 0；`actions`／`unreferenced` 读数 | 引擎测试绑定 | 意外发布、失败清理 |
 | **17** | **取消语义**：可承认的取消仅限检查点 1–3 且须"整树回收＋暂存为 0"；第 4 格及以后 ⇒ **不得**返回 `cancelled`，报"版本已形成、未切换"；未回收 ⇒ `ISOLATION_REQUIRED` | `release-ipc-window` ＋ `run-sidecar-native-tree.mjs` | exit 0；任务态与回收读数 | 同上 | 取消被误报 |
 | **18** | **旧可用版本不被删除**：取消／丢弃／恢复／回滚全程 `versions/` 版本目录集合**单调不减**（逐名比对） | #7／#16／#17 的断言段 | exit 0；集合差为空 | 引擎测试绑定 | 版本被删 |

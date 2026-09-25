@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { uuidSchema } from './ipc-contract.ts';
 import { CASE_NEW_ERROR_CODES, caseErrorMessages, caseOwnedCodeSchema,
-  casePassthroughCodeSchema, caseWorkspaceIdSchema, clientTokenSchema, digestSchema,
-  type CaseErrorCode } from './case-contract.ts';
+  casePassthroughCodeSchema, caseWorkspaceIdSchema, clientTokenSchema, digestSchema }
+  from './case-contract.ts';
 import { RELEASE_04A_ACTIONS, RELEASE_PATH_CODES, RELEASE_TTL_MAX_MS, accessGrantViewSchema,
   accessReadResultSchema, accessRevokeViewSchema, releasePathCodeSchema, releasePlanViewSchema,
   releasePublishedSchema, releasePublishCodeSchema, releasePublishMessages, releaseReadPathSchema,
@@ -69,12 +69,20 @@ export const releaseOwnedCodeSchema = caseOwnedCodeSchema;
 export const releasePassthroughCodeSchema = casePassthroughCodeSchema;
 /** Four arms: what the release layer says itself, what the case domains already
  *  own, the path family a grant or a read refuses with, and the publish / access
- *  families a publish or a read refuses with.  The last two are admissions, not
- *  new codes - see `release-actions-contract.ts` for the finding (every release
- *  refusal would otherwise have arrived as `INVALID_RESPONSE`) and for what is
- *  deliberately still missing (the WB-04b families). */
+ *  families a publish or a read refuses with.  The last two are admissions of
+ *  codes that already had owners, not new codes - see
+ *  `release-actions-contract.ts` for the gap this closes (found before any
+ *  release path was wired) and for what is deliberately still missing (the
+ *  WB-04b families). */
 export const releaseErrorCodeSchema = z.union([releaseOwnedCodeSchema,
   releasePassthroughCodeSchema, releasePathCodeSchema, releasePublishCodeSchema]);
+/** The type has to be the schema's own, not the case channel's: `CaseErrorCode`
+ *  is the union of the case arms only, so aliasing it would have made every
+ *  `PATH_*` and `SENSITIVE_PUBLISH_*` refusal a type error at the point of use -
+ *  and, worse, would have let a caller believe the set is smaller than what the
+ *  channel will actually accept.  Derived rather than restated, so the type cannot
+ *  drift from the schema it describes. */
+export type ReleaseErrorCode = z.infer<typeof releaseErrorCodeSchema>;
 /** The refusal's own shape, spelled here rather than aliased to
  *  `caseErrorSchema`: that schema validates the *code* against the case
  *  channel's union, so aliasing it would have refused every `PATH_*` and
@@ -83,7 +91,6 @@ export const releaseErrorCodeSchema = z.union([releaseOwnedCodeSchema,
  *  bug, which is why the first run of the test file failed on it. */
 export const releaseErrorSchema = z.strictObject({ code: releaseErrorCodeSchema,
   message: z.string().min(1).max(200) });
-export type ReleaseErrorCode = CaseErrorCode;
 export const RELEASE_INHERITED_NEW_CODES = CASE_NEW_ERROR_CODES;
 export const RELEASE_PATH_CODE_SET = RELEASE_PATH_CODES;
 

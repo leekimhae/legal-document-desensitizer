@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-04a",
+  "unit": "contract-unit correction round (after 532a5e5 was reviewed)",
+  "recordedAt": "2026-09-26T00:35+08:00",
+  "baseCommit": "532a5e5",
+  "method": "failing test first: the three reported problems were written as tests over results the existing engine actually produces, the board was run to confirm it fails, and only then was the contract corrected",
+  "failingFirst": {
+    "command": "node --test tests/product/release-ipc-contract.test.mjs",
+    "exitCode": 1,
+    "tests": 17,
+    "pass": 13,
+    "fail": 4,
+    "failing": [
+      "the status view can hold an old current version and an unclaimed candidate at once",
+      "the recovery report does not equate \"nothing repaired\" with \"nothing published\"",
+      "the recovery actions are the engine's `action:object` strings, not any string",
+      "a response belonging to another action is refused (cascade: the release.status sample no longer parsed)"
+    ],
+    "log": "artifacts/WB-04/correction-0-failing-first.log",
+    "logSha256_16": "514e1d14a303ce25"
+  },
+  "corrections": [
+    {
+      "id": "C1",
+      "what": "the release status view was a three-value exclusive state machine ('published' / 'unpublished-with-candidate' / 'unpublished')",
+      "engineEvidence": "`_state_of`/`inspect` reports `current` (null or a pointer) and the versions on disk separately (`atomic_release.py:1222-1279`); a publish that committed a version and died before switching leaves the older release current and the new one unclaimed",
+      "fix": "the status view carries two independent readings - `current` and `unclaimed` (versions the pointer does not name and the ledger does not record as published) - plus the engine's own `issues` (five kinds, `kind:detail`); invariants: both readings name versions on disk, and a version cannot be both",
+      "tests": "the coexist state parses; four illegal combinations are refused"
+    },
+    {
+      "id": "C2",
+      "what": "the recovery report asserted `pointerRepaired === (state === 'published')`",
+      "engineEvidence": "the repair branch runs only when the pointer has to be put back (`atomic_release.py:1398-1401`), so an area that was already consistent *and published* reports `pointerRepaired: false`",
+      "fix": "one-directional rule only: `pointerRepaired === true` implies the report names a current version; `current` is the pointer after the run",
+      "tests": "published + nothing-to-do parses; repair without a current version is refused"
+    },
+    {
+      "id": "C3",
+      "what": "recovery actions were validated as one of seven bare names",
+      "engineEvidence": "five actions are appended as `action:object` and two as the bare name (`atomic_release.py:1378-1412`), so the enum would have refused every real answer",
+      "fix": "`action:object` where the object is required for the five (`removed-staging`, `removed-stray`, `repaired-pointer`, `left-unrecognised`, `kept-unreferenced`) and forbidden for the two (`cleared-journal`, `nothing-to-do`); object colon-free and bounded at 160, total at 200",
+      "tests": "all nine legal engine strings parse; eleven illegal shapes are refused; the two groups partition the seven names"
+    },
+    {
+      "id": "C4",
+      "what": "`ReleaseErrorCode` was aliased to `CaseErrorCode`, which is the case-channel union only",
+      "fix": "derived from the schema instead: `type ReleaseErrorCode = z.infer<typeof releaseErrorCodeSchema>` - a type that cannot announce a smaller set than the channel accepts",
+      "tests": "the closed-set test walks the schema's four arms and asserts each admitted code is expressible as a refusal"
+    },
+    {
+      "id": "C5",
+      "what": "the directed shared type check reported TS2345 in `desktop/shared/agent-access-contract.ts:638`",
+      "cause": "`new Map(AGENT_ACCESS_PROBES.map((probe) => [probe.id, probe.code]))` infers the key type from `probe.id`'s literal union, while `finding.probe` is a plain string - nobody saw it because neither shipped tsconfig includes `desktop/shared` unless something under `electron/` or `renderer/` imports the file, and nothing imports this one yet",
+      "fix": "annotate the map `new Map<string, string>(... (probe): [string, string] => ...)`; behaviour unchanged, and `finding.probe` is not widened because the battery is answered by name",
+      "consequence": "this file is a bound source of the T07.5 acceptance board, whose recorded hashes now differ - see blockers"
+    }
+  ],
+  "wordingCorrections": [
+    "F1 and F2 are now described as contract gaps found before any wiring (conditional: 'if a release path were wired in this shape ...'), not as defects that fired in a product path - `release:v1` has no handler, so nothing could have fired. Corrected in the contract comments, in artifacts/WB-04/contract-unit-checks.json (with a `wordingCorrected` note), and in the log entry."
+  ],
+  "checksAfterCorrection": [
+    {
+      "command": "node --test tests/product/release-ipc-contract.test.mjs tests/product/case-ipc-contract.test.mjs tests/product/agent-policy.test.mjs",
+      "exitCode": 0,
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "log": "artifacts/WB-04/correction-1-green-boards.log",
+      "logSha256_16": "967a14f09f7f4248"
+    },
+    {
+      "command": "node tools/ipc/export-schemas.mjs --check",
+      "exitCode": 0,
+      "stdout": "IPC JSON Schemas verified: 15",
+      "log": "artifacts/WB-04/correction-3-schema-check.log",
+      "logSha256_16": "42a960fade9189eb"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p desktop/tsconfig.node.json --composite false",
+      "exitCode": 0,
+      "diagnostics": 0,
+      "log": "artifacts/WB-04/correction-4-tsc-node.log",
+      "logSha256_16": "e3b0c44298fc1c14"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p desktop/tsconfig.web.json --composite false",
+      "exitCode": 0,
+      "diagnostics": 0,
+      "log": "artifacts/WB-04/correction-5-tsc-web.log",
+      "logSha256_16": "e3b0c44298fc1c14"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p .runtime/tsconfig.wb04-contracts.json",
+      "exitCode": 0,
+      "diagnostics": 0,
+      "log": "artifacts/WB-04/correction-6-tsc-shared-directed.log",
+      "logSha256_16": "e3b0c44298fc1c14",
+      "note": "this is the check that covers the new shared files; it replaced the previous exit 2 and is the reason C5 was fixed"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BL1",
+      "what": "`tests/product/agent-access-acceptance-contract.test.mjs` now fails one check: 'the hashes are still the hashes of the files on disk' -> ['desktop/shared/agent-access-contract.ts']",
+      "reading": "exit 1, 10/11, log artifacts/WB-04/correction-2-agent-access-binding-stale.log",
+      "why": "the T07.5 acceptance artifact binds its sources by hash, and C5 changed one of them. The board is designed to fail until the acceptance is re-run - this is the alarm working, not a broken check.",
+      "whyNotFixedHere": "re-running that acceptance needs the Python harness, and this channel cannot create child processes (design §7.3)",
+      "action": "must be re-run in a spawn-capable environment; the recorded hash must not be hand-edited",
+      "logSha256_16": "4c6496777d72b7e3"
+    }
+  ],
+  "notDone": [
+    "no engine or Main wiring (paused by instruction)",
+    "no native build and no spawn-based board in this channel",
+    "WB-04a is still incomplete as a whole; this round corrects the contract unit only"
+  ],
+  "containsCaseContent": false,
+  "lfNormalisationNote": "desktop/shared/agent-access-contract.ts was rewritten to LF before committing (the first edit had produced CRLF; CR count 772 -> 0), and every check below was re-run on the final bytes. Evidence: git diff --check exits 0."
+}

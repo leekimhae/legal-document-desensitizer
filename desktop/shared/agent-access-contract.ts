@@ -629,7 +629,17 @@ export const agentAccessSchema = z.strictObject(accessShape).superRefine((access
   // battery whose codes drifted from the ones it was written against, is a report
   // of a test that was never run.  "The boundary was tested" has to be an equation
   // against the declaration, not a non-empty list.
-  const declared = new Map(AGENT_ACCESS_PROBES.map((probe) => [probe.id, probe.code]));
+  // Typed explicitly, and for a reason worth writing down: `AGENT_ACCESS_PROBES`
+  // declares `id` as a literal union (it is the battery's own vocabulary), so
+  // `new Map(probes.map(probe => [probe.id, probe.code]))` infers a key type of
+  // that union - and `finding.probe` is a plain `z.string()`, which makes the
+  // `get` below a type error.  Nobody saw it until a type check covered this file
+  // (neither shipped tsconfig includes `desktop/shared` unless something under
+  // `electron/` or `renderer/` imports it, and nothing does yet).  Annotating the
+  // map is the fix rather than widening `finding.probe`: the battery is answered
+  // *by name*, and the lookup is the thing that has to accept any name.
+  const declared = new Map<string, string>(
+    AGENT_ACCESS_PROBES.map((probe): [string, string] => [probe.id, probe.code]));
   const missing = [...declared.keys()].filter((id) => !probes.includes(id));
   if (missing.length > 0)
     invalid(`The battery is answered in full, and every finding names a probe of it (missing ${missing.length})`);

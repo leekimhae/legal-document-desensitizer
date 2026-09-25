@@ -63,15 +63,16 @@ export const RELEASE_PATH_MAX_CHARS = 240;
 export const RELEASE_LIST_MAX = PUBLISH_MAX_ENTRIES;
 
 // ---- 拒绝码：把 `PATH_*` 家族接入本信道 ------------------------------------
-// **A finding of this step, written down rather than worked around.**  Every
-// `access.*` refusal is a `PATH_*` code (§4.2.2's rows for grant / read / revoke
-// list `PATH_*`), and the version-changed refusal this design pins is
-// `PATH_CHANGED` - but until now *no* `PATH_*` code was admitted by any shared
-// contract: `casePassthroughCodeSchema` carries the sensitive domains, and the
-// path family is declared in `desktop/electron/paths/native-broker.ts:7` only.
-// An honest refusal would therefore have left Main as `INVALID_RESPONSE`
-// ("响应格式不符合约定") - the same failure mode `case-contract.ts:127-131`
-// records for the workspace family.
+// **A contract gap found before any wiring, not a defect that fired in the
+// product.**  Every `access.*` refusal is a `PATH_*` code (§4.2.2's rows for grant
+// / read / revoke list `PATH_*`), and the version-changed refusal this design pins
+// is `PATH_CHANGED` - but *no* `PATH_*` code was admitted by any shared contract:
+// `casePassthroughCodeSchema` carries the sensitive domains, and the path family
+// is declared in `desktop/electron/paths/native-broker.ts:7` only.  `release:v1`
+// has no handler at all yet, so nothing in the product can have hit this; what the
+// gap means is that an honest refusal would become `INVALID_RESPONSE`
+// ("响应格式不符合约定") as soon as a release path is wired in this shape - the
+// failure mode `case-contract.ts:127-131` records for the workspace family.
 //
 // The family is listed here rather than imported from `native-broker.ts` on
 // purpose: that module imports `node:child_process`, and this contract is
@@ -88,17 +89,18 @@ export const RELEASE_PATH_CODES = Object.freeze(['PATH_INVALID', 'PATH_DENIED', 
 export const releasePathCodeSchema = z.enum(RELEASE_PATH_CODES as unknown as [string, ...string[]]);
 
 // ---- 拒绝码（续）：发布域与读取域自己的码 --------------------------------
-// **The same finding, one step wider, and it is the reason this file changed
-// shape while being written.**  A release refusal is not only a `PATH_*` code:
-// `release.publish` refuses with `SENSITIVE_PUBLISH_*` ("§4.2.2: `SENSITIVE_PUBLISH_VERSION_EXISTS`
-// / `_CANDIDATE_DRIFT` / `_POINTER_DRIFT`"), the plan step refuses with the
+// **The same gap, one step wider - still found before any wiring.**  A release
+// refusal is not only a `PATH_*` code: `release.publish` refuses with
+// `SENSITIVE_PUBLISH_*` (§4.2.2 lists `SENSITIVE_PUBLISH_VERSION_EXISTS` /
+// `_CANDIDATE_DRIFT` / `_POINTER_DRIFT`), the plan step refuses with the
 // allowlist / index / safe-markdown families, and `access.read` refuses with
 // `SENSITIVE_ACCESS_*`.  None of those was admitted by any shared contract either
-// - `casePassthroughCodeSchema` carries the *case* domains only - so without the
-// arm below every honest release refusal would have reached the lawyer as
-// `INVALID_RESPONSE`.  The first run of this step's board failed on exactly that
-// (`SENSITIVE_PUBLISH_CANDIDATE_DRIFT must be admitted`), which is how the gap was
-// found rather than argued about.
+// - `casePassthroughCodeSchema` carries the *case* domains only - so **if a
+// release path were wired in this shape**, every honest release refusal would
+// arrive as `INVALID_RESPONSE`.  That sentence is deliberately conditional:
+// `release:v1` has no handler, so no product path has hit this, and calling it a
+// fired defect would be a claim this repository cannot support.  The board found
+// it by failing on `SENSITIVE_PUBLISH_CANDIDATE_DRIFT must be admitted`.
 //
 // Each family is taken from the contract that owns it, list and sentence both:
 // nothing here is retyped, so "which codes exist" and "what they say" each keep
@@ -136,16 +138,33 @@ function blockersAreOrdered(blockers: readonly string[]): boolean {
     < REVIEW_READINESS_BLOCKERS.indexOf(blocker as never));
 }
 
-/** The eight recovery actions the engine's `recover` reports (mirrored from
- *  `atomic_release.py:211-217`).  Mirrored without a cross-language check this
- *  step cannot run (the channel has no working child process - see the WB-04
- *  design §7.3), so the owed comparison is named here rather than implied:
- *  **debt** - the engine unit adds the `contract()` equality for these seven
- *  names, and until it does, this constant is a claim and not a reading. */
+/** The seven recovery actions the engine reports (`atomic_release.py:211-217`),
+ *  split by whether they name something.  Five are appended as
+ *  `action:object` (`:1378-1403`) and two as the bare name (`:1406`, `:1412`), so
+ *  a schema that accepted "one of seven strings" would reject every real answer -
+ *  measured on the board, which is how this was found. */
 export const RELEASE_RECOVER_ACTIONS = Object.freeze(['removed-staging', 'removed-stray',
   'repaired-pointer', 'cleared-journal', 'left-unrecognised', 'kept-unreferenced',
   'nothing-to-do'] as const);
-export const releaseRecoverActionSchema = z.enum(RELEASE_RECOVER_ACTIONS as unknown as [string, ...string[]]);
+export const RELEASE_RECOVER_ACTIONS_WITH_OBJECT = Object.freeze(['removed-staging',
+  'removed-stray', 'repaired-pointer', 'left-unrecognised', 'kept-unreferenced'] as const);
+export const RELEASE_RECOVER_ACTIONS_BARE = Object.freeze(['cleared-journal',
+  'nothing-to-do'] as const);
+/** The named object is a staging-directory name, a stray name, a version id or a
+ *  directory entry, and the longest thing the engine can put there is a file name
+ *  from `os.listdir` - bounded here so a damaged listing cannot answer with an
+ *  unbounded string, and colon-free because no such name can contain one. */
+export const RELEASE_RECOVER_OBJECT_MAX_CHARS = 160;
+export const RELEASE_RECOVER_ACTION_MAX_CHARS = 200;
+export const releaseRecoverActionSchema = z.string().min(1).max(RELEASE_RECOVER_ACTION_MAX_CHARS)
+  .refine((value) => {
+    const [action, ...rest] = value.split(':');
+    if ((RELEASE_RECOVER_ACTIONS_BARE as readonly string[]).includes(action))
+      return rest.length === 0;
+    if (!(RELEASE_RECOVER_ACTIONS_WITH_OBJECT as readonly string[]).includes(action)) return false;
+    return rest.length === 1 && rest[0].length > 0
+      && rest[0].length <= RELEASE_RECOVER_OBJECT_MAX_CHARS && !/[\s:]/.test(rest[0]);
+  }, 'Not an action this layer reports');
 
 /** The reviewer field is the signing layer's identifier rule, imported rather
  *  than restated: `signature.py`'s `REVIEWER_PATTERN` is already mirrored once
@@ -164,15 +183,23 @@ export const releaseReviewerSchema = z.string().regex(new RegExp(SENSITIVE_SIGN_
 export const releaseReadPathSchema = z.string().min(1).max(RELEASE_PATH_MAX_CHARS)
   .refine((path) => classifyAgentPath(path) !== null, 'Not a path inside a release');
 
-// ---- 案件态：三种状态，由盘上事实派生 --------------------------------------
-/** `published` = the pointer names a version; `unpublished-with-candidate` = a
- *  complete version exists that the pointer does not name - the state §3.7 calls
- *  **未完成**, and the one the adoption gate (§3.9) decides about;
- *  `unpublished` = neither.  Derived by Main from the release area on every read;
- *  the renderer never declares one. */
-export const releaseStateSchema = z.enum(['unpublished', 'unpublished-with-candidate', 'published']);
-
+// ---- 案件态：两个独立的读数，不是一台状态机 --------------------------------
+/** **This replaced a three-value state machine, and the replacement is the fix.**
+ *  The first version had `'published' | 'unpublished-with-candidate' |
+ *  'unpublished'` and made them exclusive, which the engine's own state document
+ *  contradicts: `_state_of` (`atomic_release.py:1222-1279`) reports `current`
+ *  (null or a pointer) and the versions on disk **separately**, and a publish that
+ *  committed a version and died before switching leaves the *older* release
+ *  current and the new one unclaimed - a legal, reachable state the machine could
+ *  not express.  So the status view now carries `current` and `unclaimed` as two
+ *  independent readings, and `issues` as the engine's own list. */
 const releasePointerViewSchema = z.strictObject({ releaseId: uuidSchema, manifestSha256: digestSchema });
+/** The engine's `kind:detail` issues (`atomic_release.py:1234-1267`): five kinds,
+ *  each naming something by name rather than by path - which is why the detail is
+ *  colon-free and bounded. */
+export const RELEASE_ISSUE_KINDS = ['pointer', 'journal', 'ledger', 'staging', 'stray'] as const;
+export const releaseIssueSchema = z.string().min(1).max(200)
+  .regex(/^(pointer|journal|ledger|staging|stray):[^\s:]{1,160}$/);
 
 // ---- 1. release.plan -------------------------------------------------------
 /** What a publish would need, and what would stop it.
@@ -231,47 +258,56 @@ export const releasePublishedSchema = z.strictObject({
 });
 
 // ---- 3. release.status -----------------------------------------------------
+/** What the release area looks like now, as two independent readings rather than
+ *  one state: `current` (the pointer, or null) and `unclaimed` (versions on disk
+ *  that the pointer does not name **and** the ledger does not record as published
+ *  - §3.7 R-取消3's identification rule, computed by Main).  They can both be
+ *  non-empty; that is the state a cancelled or interrupted first publish leaves
+ *  behind, and the state the adoption gate decides about. */
 export const releaseStatusViewSchema = z.strictObject({
-  state: releaseStateSchema,
   current: releasePointerViewSchema.nullable(),
-  incomplete: z.strictObject({ releaseId: uuidSchema }).nullable(),
   versions: z.array(uuidSchema).max(RELEASE_LIST_MAX),
+  unclaimed: z.array(uuidSchema).max(RELEASE_LIST_MAX),
+  issues: z.array(releaseIssueSchema).max(RELEASE_LIST_MAX),
 }).superRefine((view, ctx) => {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
-  if ((view.state === 'published') !== (view.current !== null))
-    invalid('Only a published release names a current version');
-  if ((view.state === 'unpublished-with-candidate') !== (view.incomplete !== null))
-    invalid('Only a release with an incomplete publish names a candidate');
-  if (view.state === 'published' && !view.versions.some((id) => id === view.current?.releaseId))
+  // The four equations a reader can check without the disk: both readings name
+  // versions that are on it, and a version cannot be both current and unclaimed.
+  if (view.current !== null && !view.versions.includes(view.current.releaseId))
     invalid('The current version is one of the versions on disk');
-  // A candidate is a directory in `versions/` too - it was committed before the
-  // pointer was to move, and the reason it is visible at all is that it is on
-  // disk.  A report of a candidate that no listing contains is a report about a
-  // directory nobody can find.
-  if (view.incomplete !== null
-    && !view.versions.some((id) => id === view.incomplete?.releaseId))
-    invalid('The incomplete candidate is one of the versions on disk');
+  for (const releaseId of view.unclaimed) {
+    if (!view.versions.includes(releaseId))
+      invalid('An unclaimed candidate is one of the versions on disk');
+    if (releaseId === view.current?.releaseId)
+      invalid('A version cannot be both current and unclaimed');
+  }
 });
 
 // ---- 5. release.recover ----------------------------------------------------
 /** The recovery's own report, and - since §3.7 - the shape that carries the
  *  "未完成" reading after a restart.  `adopt` travels in the request because the
  *  difference between "clean up around a candidate" and "make this candidate
- *  current" is exactly the difference a lawyer is being asked about. */
+ *  current" is exactly the difference a lawyer is being asked about.
+ *
+ *  **`pointerRepaired` and "there is a published version" are not negations.**
+ *  The repair branch runs only when the pointer has to be put back
+ *  (`atomic_release.py:1398-1401`); an area that was already consistent *and
+ *  published* reports `pointerRepaired: false` and a current version both.  The
+ *  rule below is therefore one-directional, and the version that was corrected had
+ *  the biconditional - which would have refused the ordinary "nothing to do" answer
+ *  of a published case. */
 export const releaseRecoverViewSchema = z.strictObject({
   pointerRepaired: z.boolean(),
-  state: releaseStateSchema,
+  current: releasePointerViewSchema.nullable(),
   actions: z.array(releaseRecoverActionSchema).max(RELEASE_LIST_MAX),
   unreferenced: z.array(uuidSchema).max(RELEASE_LIST_MAX),
 }).superRefine((view, ctx) => {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
-  // The two are one event: a repair *is* the switch that makes a candidate
-  // current, so a report that repaired the pointer and still calls the release
-  // unpublished (or the reverse) is describing two different runs.
-  if (view.pointerRepaired !== (view.state === 'published'))
-    invalid('A repaired pointer and a published release are the same event');
-  // "Nothing to do" is an answer about the whole run, so it cannot travel beside
-  // an action that did something.
+  if (view.pointerRepaired && view.current === null)
+    invalid('A repaired pointer names a version');
+  // "Nothing to do" is an answer about the whole run (`atomic_release.py:1412`
+  // substitutes it for the empty list), so it cannot travel beside an action that
+  // did something.
   if (view.actions.includes('nothing-to-do') && view.actions.length > 1)
     invalid('"Nothing to do" is the whole answer or none of it');
 });

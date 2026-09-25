@@ -141,13 +141,71 @@
             {
               "type": "object",
               "properties": {
-                "state": {
-                  "type": "string",
-                  "enum": [
-                    "unpublished",
-                    "unpublished-with-candidate",
-                    "published"
+                "current": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "releaseId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                        },
+                        "manifestSha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "releaseId",
+                        "manifestSha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
                   ]
+                },
+                "versions": {
+                  "maxItems": 512,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  }
+                },
+                "unclaimed": {
+                  "maxItems": 512,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  }
+                },
+                "issues": {
+                  "maxItems": 512,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "^(pointer|journal|ledger|staging|stray):[^\\s:]{1,160}$"
+                  }
+                }
+              },
+              "required": [
+                "current",
+                "versions",
+                "unclaimed",
+                "issues"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "pointerRepaired": {
+                  "type": "boolean"
                 },
                 "current": {
                   "anyOf": [
@@ -174,71 +232,13 @@
                     }
                   ]
                 },
-                "incomplete": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "releaseId": {
-                          "type": "string",
-                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                        }
-                      },
-                      "required": [
-                        "releaseId"
-                      ],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "versions": {
-                  "maxItems": 512,
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-                  }
-                }
-              },
-              "required": [
-                "state",
-                "current",
-                "incomplete",
-                "versions"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "object",
-              "properties": {
-                "pointerRepaired": {
-                  "type": "boolean"
-                },
-                "state": {
-                  "type": "string",
-                  "enum": [
-                    "unpublished",
-                    "unpublished-with-candidate",
-                    "published"
-                  ]
-                },
                 "actions": {
                   "maxItems": 512,
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "enum": [
-                      "removed-staging",
-                      "removed-stray",
-                      "repaired-pointer",
-                      "cleared-journal",
-                      "left-unrecognised",
-                      "kept-unreferenced",
-                      "nothing-to-do"
-                    ]
+                    "minLength": 1,
+                    "maxLength": 200
                   }
                 },
                 "unreferenced": {
@@ -252,7 +252,7 @@
               },
               "required": [
                 "pointerRepaired",
-                "state",
+                "current",
                 "actions",
                 "unreferenced"
               ],

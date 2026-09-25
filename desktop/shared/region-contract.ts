@@ -98,8 +98,6 @@ export const sensitiveRegionMessages = Object.freeze({
   SENSITIVE_REGION_IMAGE_UNCHANGED:
     '遮框存在但没有任何像素被改变：文字已改而图片未改，属于本层必须拒绝的最严重情形。',
   SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED: '遮框之外的像素被改动，拒绝对未展示的区域动手。',
-  SENSITIVE_REGION_OUTPUT_INVALID: '安全图片产物与计划或收据不符，拒绝提交。',
-  SENSITIVE_REGION_MANIFEST_TAMPERED: '安全图片清单或页面损坏，拒绝读取或复核。',
 });
 export type SensitiveRegionCode = keyof typeof sensitiveRegionMessages;
 // The last two are **guards**: no well-formed case can reach them, they exist so

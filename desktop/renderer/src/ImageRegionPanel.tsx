@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './region.css';
+import type { FinalRegionPlan } from '../../shared/final-region-contract.ts';
+import type { RegionManifest } from '../../shared/region-render-contract.ts';
 import { sensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';
 import {
   regionBoxRect, regionCoveragePermille, sensitiveRegionMessages, sensitiveRegionPreviewSchema,
@@ -123,6 +125,38 @@ function PageOverlay({ page, selected }: { page: SensitiveRegionPage; selected: 
       })}
     </div>
   );
+}
+
+/** The case channel supplies only a verified safe PNG. No original-page URL or
+ * filesystem path is accepted by this view. */
+export function VerifiedSafePage({ page, output, image }: {
+  page: FinalRegionPlan['materials'][number]['pages'][number];
+  output: RegionManifest['pages'][number] | null;
+  image: string;
+}): React.JSX.Element {
+  return <section className="region-page" data-verified-safe-page={page.page}>
+    <h4>{`安全衍生页 ${page.page} · ${page.width}×${page.height}`}</h4>
+    <div className="region-overlay" style={{ aspectRatio: `${page.width} / ${page.height}` }}>
+      <img className="region-picture" data-safe-picture={page.page}
+        src={`data:image/png;base64,${image}`} width={page.width} height={page.height}
+        alt={`第 ${page.page} 页已核验的安全衍生图片`} />
+      {page.boxes.map((box) => {
+        const rect = regionBoxRect(box.bbox, page.width, page.height);
+        return <span key={box.blockId} className="region-box"
+          data-safe-box={box.blockId} data-box-bbox={box.bbox.join(',')}
+          style={{ left: permilleToPercent(rect.leftPermille),
+            top: permilleToPercent(rect.topPermille),
+            width: permilleToPercent(rect.widthPermille),
+            height: permilleToPercent(rect.heightPermille) }}
+          title={`${box.blockId} · 行 ${box.rowIds.join('、')} · 人工规则 ${box.ruleIds.join('、')}`} />;
+      })}
+    </div>
+    {output ? <p data-safe-pixels>{`遮框 ${output.boxCount} 个 · 框内 ${output.boxPixelCount} 像素 · `
+      + `实际改变 ${output.changedPixelCount} 像素 · 填充色 ${output.filledPixelCount} 像素 · `
+      + `框外变化 ${output.outsideChangedPixelCount} 像素`}</p>
+      : <p>重启后按当前清单与来源重新核验此页。</p>}
+    {output ? <p>{`图片摘要 ${output.sha256.slice(0, 16)}…`}</p> : null}
+  </section>;
 }
 
 function PageColumn({ material, page, selected, onSelect }: {

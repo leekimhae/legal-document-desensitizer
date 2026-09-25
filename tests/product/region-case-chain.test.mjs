@@ -21,7 +21,7 @@ const successful = async (controller, input) => {
 };
 
 test('final region plan and safe page bind sealed OCR, decisions and restart reads', {
-  skip: process.platform !== 'win32' || !existsSync(host), timeout: 1_800_000,
+  skip: process.platform !== 'win32' || !existsSync(host), timeout: 3_600_000,
 }, async () => {
   const fixture = JSON.parse(await readFile('tests/product/fixtures/region-materials.json', 'utf8'))
     .cases[0].materials[0];
@@ -130,6 +130,11 @@ test('final region plan and safe page bind sealed OCR, decisions and restart rea
     }));
     assert.equal(corruptedReplay.ok, false);
     assert.equal(corruptedReplay.error.code, 'SENSITIVE_REGION_MANIFEST_TAMPERED');
+    const corruptedReadiness = await send(controller, request(info, 'review.readiness', {
+      expectedPreviewDigest: null,
+    }));
+    assert.equal(corruptedReadiness.ok, false);
+    assert.equal(corruptedReadiness.error.code, 'SENSITIVE_REGION_MANIFEST_TAMPERED');
   } finally { await writeFile(storedPage, storedBytes); }
   const readSafe = async (owner) => await successful(owner, request(info, 'region.page', {
     renderDigest: render.renderDigest, documentId: info.materialId, page: 1,
@@ -138,6 +143,16 @@ test('final region plan and safe page bind sealed OCR, decisions and restart rea
   assert.equal(safe.sha256, render.pages[0].sha256);
   assert.ok(Buffer.from(safe.image, 'base64').length > 0);
   assert.deepEqual(await readSafe(await makeController(info)), safe);
+  const unconfirmed = await successful(controller, request(info, 'review.readiness', {
+    expectedPreviewDigest: null,
+  }));
+  assert.deepEqual(unconfirmed.blockers, ['PREVIEW_NOT_CONFIRMED']);
+  const ready = await successful(controller, request(info, 'review.readiness', {
+    expectedPreviewDigest: unconfirmed.previewDigest,
+  }));
+  assert.equal(ready.ready, true);
+  assert.deepEqual(ready.blockers, []);
+  assert.equal(ready.contextDigest, unconfirmed.contextDigest);
   const pagePath = join(directory, pages[0].image.path);
   const originalPage = await readFile(pagePath);
   await writeFile(pagePath, Buffer.concat([originalPage, Buffer.from([0])]));
@@ -150,15 +165,43 @@ test('final region plan and safe page bind sealed OCR, decisions and restart rea
     }));
     assert.equal(changedSafe.ok, false);
     assert.equal(changedSafe.error.code, 'SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+    const changedReadiness = await successful(controller, request(info, 'review.readiness', {
+      expectedPreviewDigest: ready.previewDigest,
+    }));
+    assert.equal(changedReadiness.ready, false);
+    assert.ok(changedReadiness.blockers.includes('OCR_SOURCE_CHANGED'));
+    assert.ok(changedReadiness.blockers.includes('IMAGE_STALE'));
+    assert.ok(changedReadiness.blockers.includes('PREVIEW_STALE'));
   } finally { await writeFile(pagePath, originalPage); }
   const restored = await successful(controller, request(info, 'region.plan'));
   assert.equal(restored.regionDigest, plan.regionDigest,
     'restoring the exact OCR page must restore the original coordinate plan');
   const completionPath = join(directory, 'ocr-complete.json');
-  const completion = JSON.parse(await readFile(completionPath, 'utf8'));
+  const originalCompletion = await readFile(completionPath);
+  const completion = JSON.parse(originalCompletion.toString('utf8'));
   completion.result.sha256 = '0'.repeat(64);
   await writeFile(completionPath, JSON.stringify(completion));
   const tampered = await send(controller, request(info, 'region.plan'));
   assert.equal(tampered.ok, false);
   assert.equal(tampered.error.code, 'SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+  await writeFile(completionPath, originalCompletion);
+  const standing = await successful(controller, request(info, 'decisions.state'));
+  const chosen = standing.entries.find((entry) => entry.seq !== null);
+  assert.ok(chosen);
+  await successful(controller, request(info, 'review.decide', {
+    kind: 'revoke', rowId: chosen.rowId, revokes: chosen.seq, actor: '刘律师',
+    expectedDecisionDigest: decisionTrailDigest(standing),
+    reviewContextDigest: await reviewContextDigest(listed), clientToken: randomUUID(),
+  }));
+  const oldPage = await send(controller, request(info, 'region.page', {
+    renderDigest: render.renderDigest, documentId: info.materialId, page: 1,
+  }));
+  assert.equal(oldPage.ok, false);
+  assert.equal(oldPage.error.code, 'SENSITIVE_REGION_STALE');
+  const changedDecision = await successful(controller, request(info, 'review.readiness', {
+    expectedPreviewDigest: ready.previewDigest,
+  }));
+  assert.ok(changedDecision.blockers.includes('UNDECIDED'));
+  assert.ok(changedDecision.blockers.includes('IMAGE_STALE'));
+  assert.ok(changedDecision.blockers.includes('PREVIEW_STALE'));
 });

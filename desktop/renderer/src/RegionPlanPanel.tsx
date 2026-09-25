@@ -1,56 +1,147 @@
 import { useEffect, useRef, useState } from 'react';
 import { matchesCaseResponse, type CaseRequest } from '../../shared/case-contract.ts';
+import { finalRegionPlanSchema, type FinalRegionPlan } from '../../shared/final-region-contract.ts';
+import { sensitivePreviewSchema, type SensitivePreview } from '../../shared/preview-contract.ts';
+import { regionPageResultSchema, regionRenderResultSchema,
+  type RegionManifest } from '../../shared/region-render-contract.ts';
 import { sensitiveRegionPlanSchema, type SensitiveRegionPlan } from '../../shared/region-contract.ts';
+import { readinessPreviewDigest, reviewReadinessSchema,
+  type ReviewReadiness } from '../../shared/review-readiness-contract.ts';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { VerifiedSafePage } from './ImageRegionPanel';
+import { readCaseAction } from './case-read-retry.ts';
+
+const blockerLabels: Record<string, string> = {
+  POLICY_SCAN_STALE: '策略与扫描不一致', SCAN_RESOLUTION_STALE: '扫描与分组不一致',
+  OCR_SOURCE_CHANGED: 'OCR 来源已变化或不可用', MANUAL_SPAN_SPLIT: '人工选词跨越识别区块',
+  UNRESOLVED_CONFLICT: '仍有未解决的分组冲突', UNDECIDED: '仍有未完成的律师决定',
+  PREVIEW_NOT_CONFIRMED: '尚未核对当前文本预览', PREVIEW_STALE: '文本预览已变化',
+  IMAGE_NOT_RENDERED: '尚无安全图片', IMAGE_STALE: '安全图片与当前决定不一致',
+};
 
 export function RegionPlanPanel({ workspace, disabled, onBusyChange }: {
   workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;
 }): React.JSX.Element {
-  const [plan, setPlan] = useState<SensitiveRegionPlan | null>(null);
+  const [suggestion, setSuggestion] = useState<SensitiveRegionPlan | null>(null);
+  const [finalPlan, setFinalPlan] = useState<FinalRegionPlan | null>(null);
+  const [render, setRender] = useState<RegionManifest | null>(null);
+  const [safePage, setSafePage] = useState<ReturnType<typeof regionPageResultSchema.parse> | null>(null);
+  const [preview, setPreview] = useState<SensitivePreview | null>(null);
+  const [previewDigest, setPreviewDigest] = useState<string | null>(null);
+  const [readiness, setReadiness] = useState<ReviewReadiness | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const workspaceId = workspace?.workspaceId;
   const currentWorkspaceId = useRef(workspaceId);
+  const renderToken = useRef<string | null>(null);
   currentWorkspaceId.current = workspaceId;
-  useEffect(() => { setPlan(null); setError(''); }, [workspaceId]);
+  useEffect(() => {
+    setSuggestion(null); setFinalPlan(null); setRender(null); setSafePage(null);
+    setPreview(null); setPreviewDigest(null); setReadiness(null); setError(''); setBusy(false);
+    renderToken.current = null;
+  }, [workspaceId]);
   useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
   useEffect(() => () => onBusyChange(false), [onBusyChange]);
 
-  async function inspect() {
-    if (!workspaceId || disabled || busy) return;
-    setBusy(true); setError(''); setPlan(null);
-    const request: CaseRequest = { protocolVersion: 1, requestId: crypto.randomUUID(),
-      workspaceId, action: 'region.plan' };
-    try {
-      const answer = await window.caseActions.request(request);
-      if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);
-      if (!matchesCaseResponse(request, answer)) throw new Error('区域计划应答无效（INVALID_RESPONSE）');
-      if (workspaceId === currentWorkspaceId.current) setPlan(sensitiveRegionPlanSchema.parse(answer.result));
-    } catch (failure) {
-      if (workspaceId === currentWorkspaceId.current)
-        setError(failure instanceof Error ? failure.message : '区域计划读取失败');
-    } finally { setBusy(false); }
+  const current = (id: string) => currentWorkspaceId.current === id;
+  async function ask(input: CaseRequest): Promise<unknown> {
+    const readOnly = input.action === 'region.plan' || input.action === 'region.final-plan'
+      || input.action === 'region.page' || input.action === 'review.preview'
+      || input.action === 'review.readiness';
+    const answer = readOnly
+      ? await readCaseAction(input, (request) => window.caseActions.request(request),
+        { retries: 12, retryMs: 1_000, isCurrent: () => current(input.workspaceId) })
+      : await window.caseActions.request(input);
+    if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);
+    if (!readOnly && !matchesCaseResponse(input, answer))
+      throw new Error('案件应答无效（INVALID_RESPONSE）');
+    return answer.result;
   }
+  async function perform(action: (id: string) => Promise<void>) {
+    if (!workspaceId || disabled || busy) return;
+    setBusy(true); setError('');
+    try { await action(workspaceId); }
+    catch (failure) {
+      if (current(workspaceId)) setError(failure instanceof Error ? failure.message : '图片复核失败');
+    } finally { if (current(workspaceId)) setBusy(false); }
+  }
+  const request = (id: string, action: CaseRequest['action'], extra = {}) =>
+    ({ protocolVersion: 1, requestId: crypto.randomUUID(), workspaceId: id,
+      action, ...extra }) as CaseRequest;
 
+  const inspect = () => perform(async (id) => {
+    const result = sensitiveRegionPlanSchema.parse(await ask(request(id, 'region.plan')));
+    if (current(id)) setSuggestion(result);
+  });
+  const planFinal = () => perform(async (id) => {
+    setFinalPlan(null); setRender(null); setSafePage(null); setPreview(null);
+    setPreviewDigest(null); setReadiness(null); renderToken.current = null;
+    const result = finalRegionPlanSchema.parse(await ask(request(id, 'region.final-plan')));
+    if (current(id)) setFinalPlan(result);
+  });
+  const renderFinal = () => perform(async (id) => {
+    if (!finalPlan?.publishable) return;
+    setRender(null); setSafePage(null); setReadiness(null);
+    renderToken.current ??= crypto.randomUUID();
+    const result = regionRenderResultSchema.parse(await ask(request(id, 'region.render', {
+      planDigest: finalPlan.planDigest, clientToken: renderToken.current,
+    })));
+    if (current(id)) setRender({ ...result, version: 'region-manifest-v1', workspaceId: id });
+  });
+  const showPage = (documentId: string, page: number) => perform(async (id) => {
+    const renderDigest = render?.renderDigest ?? readiness?.renderDigest;
+    if (!renderDigest) return;
+    setSafePage(null);
+    const result = regionPageResultSchema.parse(await ask(request(id, 'region.page', {
+      renderDigest, documentId, page,
+    })));
+    const metadata = render?.pages.find((item) => item.documentId === documentId && item.page === page);
+    if (result.renderDigest !== renderDigest || (render && (!metadata || result.sha256 !== metadata.sha256)))
+      throw new Error('安全页与清单不一致（SENSITIVE_REGION_MANIFEST_TAMPERED）');
+    if (current(id)) setSafePage(result);
+  });
+  const inspectPreview = () => perform(async (id) => {
+    if (!finalPlan) return;
+    setPreview(null); setPreviewDigest(null); setReadiness(null);
+    const result = sensitivePreviewSchema.parse(await ask(request(id, 'review.preview')));
+    const digest = await readinessPreviewDigest(result, finalPlan.contextDigest);
+    if (current(id)) { setPreview(result); setPreviewDigest(digest); }
+  });
+  const checkReadiness = () => perform(async (id) => {
+    const result = reviewReadinessSchema.parse(await ask(request(id, 'review.readiness', {
+      expectedPreviewDigest: previewDigest,
+    })));
+    if (current(id)) setReadiness(result);
+  });
+
+  const pagePlan = finalPlan?.materials.find((material) => material.documentId === safePage?.documentId)
+    ?.pages.find((page) => page.page === safePage?.page);
+  const pageOutput = render?.pages.find((page) => page.documentId === safePage?.documentId
+    && page.page === safePage?.page);
   return <section className="import-card" aria-labelledby="region-plan-title" data-region-plan>
     <div className="import-card-copy">
       <p className="card-kicker">图片区域</p>
-      <h2 id="region-plan-title">核对 OCR 区块与遮挡坐标</h2>
-      <p>计划只列坐标。图片安全导出尚未接通，图片材料目前不能生成或发布。</p>
+      <h2 id="region-plan-title">核对 OCR 坐标与安全图片</h2>
+      <p>按当前律师决定生成安全衍生页，并逐页复核。实际发布仍由下一阶段控制。</p>
     </div>
-    <button type="button" onClick={inspect} disabled={disabled || busy || !workspaceId}>
-      {busy ? '正在核对来源…' : '生成区域坐标计划'}</button>
+    <div className="region-actions">
+      <button type="button" onClick={inspect} disabled={disabled || busy || !workspaceId}>生成 OCR 坐标建议</button>
+      <button type="button" onClick={planFinal} disabled={disabled || busy || !workspaceId}>重算最终遮挡计划</button>
+      <button type="button" onClick={renderFinal} disabled={disabled || busy || !finalPlan?.publishable}>生成安全图片</button>
+      <button type="button" onClick={inspectPreview} disabled={disabled || busy || !finalPlan}>核对当前文本预览</button>
+      <button type="button" onClick={checkReadiness} disabled={disabled || busy || !workspaceId}>复核就绪检查</button>
+    </div>
+    {busy ? <p role="status">正在核对案件盘上状态…</p> : null}
     {error ? <p role="alert" className="workspace-error">{error}</p> : null}
-    {plan ? <div>
-      <p role="status">{`已核对 ${plan.stats.materialCount} 份材料、${plan.stats.pageCount} 页；`
-        + `${plan.stats.boxCount} 个遮挡框，${plan.stats.blockingCount} 行仍阻断。图片仍不可发布。`}</p>
-      {plan.materials.map((material) => <section key={material.documentId}
-        aria-label={`材料 ${material.documentId}`}>
+    {suggestion ? <div data-region-suggestion>
+      <p>{`OCR 建议：${suggestion.stats.materialCount} 份材料、${suggestion.stats.pageCount} 页，`
+        + `${suggestion.stats.boxCount} 个建议框；${suggestion.stats.blockingCount} 行尚需复核。`}</p>
+      {suggestion.materials.map((material) => <section key={material.documentId}>
         <h3>{material.documentId}</h3>
         {material.pages.map((page) => <div key={page.page}>
           <h4>{`第 ${page.page} 页 · ${page.width}×${page.height}`}</h4>
-          <p>{`页图摘要 ${page.imageSha256.slice(0, 16)}…`}</p>
-          <table><caption>待遮挡区块坐标</caption><thead><tr><th>区块</th><th>识别文字</th><th>坐标</th></tr></thead>
+          <p>{`OCR 页图摘要 ${page.imageSha256.slice(0, 16)}…`}</p>
+          <table><caption>OCR 区块与建议坐标</caption><thead><tr><th>区块</th><th>识别文字</th><th>坐标</th></tr></thead>
             <tbody>{page.boxes.map((box) => {
               const block = page.blocks.find((item) => item.blockId === box.blockId);
               return <tr key={box.blockId}><td>{box.blockId}</td><td>{block?.text ?? ''}</td>
@@ -58,6 +149,48 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange }: {
             })}</tbody></table>
         </div>)}
       </section>)}
+    </div> : null}
+    {finalPlan ? <div data-final-region-plan>
+      <p role="status">{`最终计划：${finalPlan.materials.length} 份材料，${finalPlan.materials.flatMap((m) => m.pages).length} 页；`
+        + (finalPlan.publishable ? '可生成安全衍生页。' : `仍阻断：${finalPlan.blockers.join('、')}。`)}</p>
+      {finalPlan.materials.map((material) => <section key={material.documentId}>
+        <h3>{material.documentId}</h3>
+        {material.pages.map((page) => <div key={page.page}>
+          <h4>{`第 ${page.page} 页：${page.boxes.length} 个最终遮框`}</h4>
+          <ul>{page.boxes.map((box) => <li key={box.blockId}>
+            {`${box.blockId} [${box.bbox.join(', ')}] · 决定 ${box.rowIds.join('、') || '无'} · 人工规则 ${box.ruleIds.join('、') || '无'}`}
+          </li>)}</ul>
+        </div>)}
+      </section>)}
+    </div> : null}
+    {render ? <div data-safe-render>
+      <p>{`已提交安全图片清单 ${render.renderDigest.slice(0, 16)}…；展示前逐页复核来源和文件。`}</p>
+      {render.pages.map((item) => <button type="button" key={`${item.documentId}-${item.page}`}
+        disabled={disabled || busy} onClick={() => showPage(item.documentId, item.page)}>
+        {`查看 ${item.documentId} 第 ${item.page} 页安全图片`}</button>)}
+    </div> : null}
+    {!render && readiness?.renderDigest && finalPlan ? <div data-safe-render>
+      <p>{`当前安全图片清单 ${readiness.renderDigest.slice(0, 16)}…；重启后每次展示仍重新核验。`}</p>
+      {finalPlan.materials.flatMap((material) => material.pages.map((page) =>
+        <button type="button" key={`${material.documentId}-${page.page}`} disabled={disabled || busy}
+          onClick={() => showPage(material.documentId, page.page)}>
+          {`查看 ${material.documentId} 第 ${page.page} 页安全图片`}</button>))}
+    </div> : null}
+    {safePage && pagePlan
+      ? <VerifiedSafePage page={pagePlan} output={pageOutput ?? null} image={safePage.image} /> : null}
+    {preview ? <div data-review-preview>
+      <h3>当前文本预览</h3>
+      {preview.documents.map((document) => <section key={document.documentId}>
+        <h4>{document.documentId}</h4>
+        <pre>{document.agent?.text ?? '当前分组尚不能生成 Agent 文本'}</pre>
+      </section>)}
+      <p>{`预览摘要 ${previewDigest?.slice(0, 16)}…；复核检查会重新计算。`}</p>
+    </div> : null}
+    {readiness ? <div data-review-readiness data-ready={readiness.ready ? 'true' : 'false'}>
+      <h3>{readiness.ready ? 'WB-03 复核就绪候选' : '仍有复核阻断'}</h3>
+      <p>该读数只说明当前案件条件；实际发布由 WB-04 再核验。</p>
+      <ul>{readiness.blockers.map((blocker) => <li key={blocker} data-blocker={blocker}>
+        {`${blocker}：${blockerLabels[blocker]}`}</li>)}</ul>
     </div> : null}
   </section>;
 }

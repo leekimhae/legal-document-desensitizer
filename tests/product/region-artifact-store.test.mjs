@@ -7,7 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
-import { readRegionPage, stageRegionProduct } from '../../desktop/electron/case/region-artifact-store.ts';
+import { readRegionPage, stageRegionProduct,
+  verifyRegionManifest } from '../../desktop/electron/case/region-artifact-store.ts';
 
 const python = '.runtime/python/python.exe';
 const script = `import json,os,sys
@@ -44,6 +45,8 @@ test('Main accepts real painted worker page, stores it by digest and verifies re
   const f = await fixture(t);
   const manifest = await stageRegionProduct(f.broker, f.root, f.workspaceId,
     f.job, f.jobIdentity, f.plan, f.receipt);
+  assert.equal(existsSync(join(f.root, '05_发布暂存', 'regions', 'current.commit.json')), false,
+    'staged pages alone must not publish a manifest after a pre-rename crash');
   assert.equal(manifest.pages.length, 1);
   assert.equal(manifest.planDigest, f.plan.planDigest);
   const original = await readFile(join(f.job, 'region-output', f.receipt.pages[0].name));
@@ -102,4 +105,18 @@ test('Main refuses an existing content-addressed page whose bytes changed', {
   await assert.rejects(stageRegionProduct(f.broker, f.root, f.workspaceId,
     f.job, f.jobIdentity, f.plan, f.receipt),
   { code: 'SENSITIVE_REGION_MANIFEST_TAMPERED' });
+});
+
+test('a committed manifest with a missing safe page cannot be read after restart', {
+  skip: process.platform !== 'win32' || !existsSync(python),
+}, async t => {
+  const f = await fixture(t);
+  const manifest = await stageRegionProduct(f.broker, f.root, f.workspaceId,
+    f.job, f.jobIdentity, f.plan, f.receipt);
+  await rm(join(f.root, '05_发布暂存', 'regions', 'pages',
+    `${manifest.pages[0].sha256}.png`));
+  const restarted = new NativePathBroker();
+  t.after(() => restarted.close());
+  await assert.rejects(verifyRegionManifest(restarted, f.root, manifest),
+    { code: 'SENSITIVE_REGION_MANIFEST_TAMPERED' });
 });

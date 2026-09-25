@@ -32,6 +32,7 @@ import { sensitiveRegionCodeSchema, sensitiveRegionDocumentIdSchema,
   sensitiveRegionMessages, sensitiveRegionPlanSchema, SENSITIVE_REGION_MAX_PAGES } from './region-contract.ts';
 import { finalRegionPlanSchema } from './final-region-contract.ts';
 import { regionPageResultSchema, regionRenderResultSchema } from './region-render-contract.ts';
+import { reviewReadinessSchema } from './review-readiness-contract.ts';
 
 // WB-02.  The two new channels exist because P05/P06 share one "case as it now
 // stands" and one set of staleness rules, while P07/P08 share one version
@@ -48,7 +49,7 @@ export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set
   'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
   'review.preview', 'review.decide', 'decisions.state', 'review.snapshot', 'batch.plan', 'batch.apply', 'manual.plan',
   'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.final-plan',
-  'region.render', 'region.page', 'task.status'] as const;
+  'region.render', 'region.page', 'review.readiness', 'task.status'] as const;
 export type CaseChannelAction = typeof CASE_CHANNEL_ACTIONS[number];
 export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
 
@@ -66,7 +67,7 @@ export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set',
   // optional decoration - without it `batch.apply` has nothing to name.
   'review.decide', 'batch.plan', 'batch.apply',
   'manual.plan', 'manual.apply', 'manual.revoke', 'manual.state', 'region.plan',
-  'region.final-plan', 'region.render', 'region.page'] as const;
+  'region.final-plan', 'region.render', 'region.page', 'review.readiness'] as const;
 /** The actions that write, and therefore owe a `clientToken` and the digest of
  *  what they read (§4.7.1).  `review.decide` and `batch.apply` write an
  *  *append-files* product rather than replacing one artifact; the requirement is
@@ -154,6 +155,8 @@ export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze
   ...sensitiveRegionMessages,
   SENSITIVE_REGION_EXPORT_UNAVAILABLE: '图片安全导出尚未接通，不能生成或发布图片材料。',
   SENSITIVE_REGION_SOURCE_UNAVAILABLE: '本案缺少可与解析回执核对的 OCR 页图来源，不能规划图片区域。',
+  SENSITIVE_REGION_OUTPUT_INVALID: '安全图片产物与计划或收据不符，拒绝提交。',
+  SENSITIVE_REGION_MANIFEST_TAMPERED: '安全图片清单或页面损坏，拒绝读取或复核。',
 });
 /** Codes a case-channel action can raise from the case layer itself. */
 export const caseOwnedCodeSchema = z.enum(Object.keys(caseErrorMessages) as [string, ...string[]]);
@@ -318,6 +321,8 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   z.strictObject({ ...base, action: z.literal('region.page'), workspaceId: caseWorkspaceIdSchema,
     renderDigest: digestSchema, documentId: sensitiveRegionDocumentIdSchema,
     page: z.number().int().min(1).max(SENSITIVE_REGION_MAX_PAGES) }),
+  z.strictObject({ ...base, action: z.literal('review.readiness'), workspaceId: caseWorkspaceIdSchema,
+    expectedPreviewDigest: digestSchema.nullable() }),
   // 15. resolve.decide - the lawyer's own partition, run through the engine and
   //     committed as the case's new resolution receipt.
   //
@@ -387,7 +392,8 @@ export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePol
   // shape.  `batch.plan` writes nothing, so its answer is the plan the caller will
   // hand back to `batch.apply` - including the `scopeDigest` that names it.
   sensitiveBatchPlanSchema, sensitiveManualPlanSchema, sensitiveManualDraftSchema,
-  sensitiveRegionPlanSchema, finalRegionPlanSchema, regionRenderResultSchema, regionPageResultSchema]);
+  sensitiveRegionPlanSchema, finalRegionPlanSchema, regionRenderResultSchema,
+  regionPageResultSchema, reviewReadinessSchema]);
 export const caseResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
   z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
@@ -438,6 +444,7 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'region.final-plan': return finalRegionPlanSchema.safeParse(result).success;
     case 'region.render': return regionRenderResultSchema.safeParse(result).success;
     case 'region.page': return regionPageResultSchema.safeParse(result).success;
+    case 'review.readiness': return reviewReadinessSchema.safeParse(result).success;
   }
 }
 

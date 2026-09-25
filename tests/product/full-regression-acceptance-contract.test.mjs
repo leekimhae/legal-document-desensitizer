@@ -104,6 +104,26 @@ test('every member file of a category has exactly one reading, and no reading is
   }
 });
 
+test('measured long case chains receive bounded time and finish with real readings', () => {
+  const targets = artifact.measurements.byCategory.flatMap((entry) => entry.targets);
+  const minimumMinutes = new Map([
+    ['tests/product/case-controller-chain.test.mjs', 12],
+    ['tests/product/case-engine-integration.test.mjs', 25],
+    ['tests/product/decision-regroup.test.mjs', 12],
+    ['tests/product/manual-case-chain.test.mjs', 12],
+    ['tests/product/region-case-chain.test.mjs', 35],
+  ]);
+  for (const [file, minutes] of minimumMinutes) {
+    const target = targets.find((entry) => entry.file === file);
+    assert.ok(target, `${file}: no regression target`);
+    assert.equal(target.timedOut, false, `${file}: timed out without a reading`);
+    assert.equal(target.status, 0, `${file}: failed`);
+    assert.ok(target.budgetMs >= minutes * 60 * 1000,
+      `${file}: ${target.budgetMs}ms budget is below its measured native duration`);
+    assert.ok(target.durationMs <= target.budgetMs, `${file}: reading exceeded its budget`);
+  }
+});
+
 test('the artefact is still true of the test files that exist now', () => {
   const onDisk = walkTests();
   assert.equal(artifact.plan.discoveredTestFiles, onDisk.length,

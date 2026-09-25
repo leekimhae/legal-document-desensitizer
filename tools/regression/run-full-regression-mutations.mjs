@@ -241,6 +241,7 @@ const MUTATIONS = [
       "    'python-core/tests/test_safe_markdown.py',",
       "    'tests/product/import-file-kind.test.mjs',",
       "    'tests/product/native-path-broker.test.mjs',",
+      "    'tests/product/region-worker-products.test.mjs',",
       "    'tests/product/path-grants.test.mjs',",
       "    'tests/product/safe-import.test.mjs',",
       "    'tests/product/window-security-policy.test.mjs',",

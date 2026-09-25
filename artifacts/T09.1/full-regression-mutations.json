@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-24T10:34:36.595Z",
+  "generatedAt": "2026-09-25T12:58:39.388Z",
   "role": "mutation-attribution-report",
   "control": {
     "partition": [],
@@ -83,7 +83,7 @@
       "unreached": [],
       "error": null,
       "observedDetail": {
-        "every-test-file-on-disk-is-claimed-by-a-category": "6 份测试文件没有任何类别认领，因此不会被跑到：python-core/tests/test_safe_markdown.py、tests/product/import-file-kind.test.mjs、tests/product/native-path-broker.test.mjs、tests/product/path-grants.test.mjs、tests/product/safe-import.test.mjs",
+        "every-test-file-on-disk-is-claimed-by-a-category": "7 份测试文件没有任何类别认领，因此不会被跑到：python-core/tests/test_safe_markdown.py、tests/product/import-file-kind.test.mjs、tests/product/native-path-broker.test.mjs、tests/product/path-grants.test.mjs、tests/product/region-worker-products.test.mjs",
         "no-category-is-an-empty-bin": "空类别：恶意文件；不在六个名字里的类别：无",
         "each-malicious-kind-has-a-witness-inside-the-category": "与任务书 §10 的恶意输入类别对不上：任务书点名而本板块没有见证的 0 类（无）；本板块多出而任务书没有的 0 类（无）；见证文件不在「恶意文件」成员表里的 6 类（目录穿越、符号链接、压缩炸弹、伪扩展名、超大页、损坏PDF）"
       }
@@ -217,7 +217,7 @@
       "unreached": [],
       "error": null,
       "observedDetail": {
-        "the artefact carries counts, fingerprints and check ids, never case content or a local path": "no absolute path may appear' code: 'ERR_ASSERTION' name: 'AssertionError' expected: actual: '{\"schemaVersion\":1,\"task\":\"T09.1\",\"generatedAt\":\"2026-09-24T10:34:29.621Z\",\"mode\":\"full\",\"measuredThisRun\":"
+        "the artefact carries counts, fingerprints and check ids, never case content or a local path": "no absolute path may appear' code: 'ERR_ASSERTION' name: 'AssertionError' expected: actual: '{\"schemaVersion\":1,\"task\":\"T09.1\",\"generatedAt\":\"2026-09-25T12:56:46.720Z\",\"mode\":\"full\",\"measuredThisRun\":"
       }
     },
     {
@@ -305,9 +305,9 @@
   "disagreements": [],
   "restored": true,
   "sourceSha256": {
-    "tools/regression/categories.mjs": "24848c38b3792905e4fa7781fd58f90fd93cc85913b9cd871c83fca7af3c646d",
-    "tools/regression/run-full-regression.mjs": "6179d1680637f24dab3dd699f959b047a820be0393966f2d06cca2cbf902e576",
-    "tests/product/full-regression-acceptance-contract.test.mjs": "7f4482d18499b7d7e9292ec0f9bd5339d00fed5bffb79076dab12c2cbfef0447",
+    "tools/regression/categories.mjs": "c2c8b9d2f0dbacba3f3c6e513c246193bfa089f19e645e3986c24c53aa67c737",
+    "tools/regression/run-full-regression.mjs": "b0007de48168b8da65c85624a7b2334f348d5d9ce110c43a5dc2dc695409071a",
+    "tests/product/full-regression-acceptance-contract.test.mjs": "c4acf926b3f7b71a7b7975ad447898afb785aed1b60a1fc5ed9a9b219d00710e",
     "tools/regression/test-process.mjs": "d36a26f8915ed0c5973de74a2b1be9cbed9f759d07963f9f2e860f1ba4a347fb"
   },
   "status": "passed"

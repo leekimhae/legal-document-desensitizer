@@ -28,6 +28,7 @@
     "acceptance:case": "pnpm build:native && pnpm build && node tools/acceptance/run-case-window.mjs",
     "acceptance:wb03-window": "pnpm build:native && pnpm build && node tools/acceptance/run-case-ipc-window.mjs",
     "acceptance:wb03-review-ui": "pnpm build && node tools/acceptance/run-case-review-ui-window.mjs",
+    "acceptance:wb03-safe-image": "pnpm build && node tools/acceptance/run-case-safe-image-window.mjs",
     "acceptance:paths": "node tools/windows/build-path-broker.mjs && node tools/acceptance/run-path-grants.mjs",
     "refresh:remaining": "node tools/acceptance/run-refresh-remaining.mjs",
     "refresh:trial": "node tools/acceptance/run-refresh-remaining.mjs --only run-path-grants",

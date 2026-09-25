@@ -11,12 +11,16 @@ import { nativeCaseChannel, type CaseChannel } from './case/register.ts';
 import { prepareCaseMaterial } from './case/acceptance-material.ts';
 import { stageSealedOcrRoute } from './case/acceptance-ocr.ts';
 import { canonicalJson } from './case/commit-container.ts';
+import { commitContainerSchema } from './case/commit-container.ts';
 import { readCaseFailureDiagnostics } from './case/case-controller.ts';
 import { CaseSessionRegistry } from './case/session-registry.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
 import { readWorkspaceStepRecords } from './workspace/switch-steps.ts';
 import { caseScanReceiptSchema, sensitiveCategoryCatalog } from '../shared/sensitive-contract.ts';
+import { decisionTrailDigest, sensitiveDecisionViewSchema } from '../shared/decision-contract.ts';
+import { sensitiveReviewViewSchema } from '../shared/review-contract.ts';
+import { reviewContextDigest } from '../shared/review-context.ts';
 
 const root = resolve(__dirname, '../..');
 const workRoot = process.env.WB03_ACCEPT_ROOT ?? '';
@@ -29,14 +33,15 @@ const stage = (name: string) => { currentStage = name; process.stdout.write(`[wb
 let currentStage = '(none)';
 type Answer = { ok: boolean; result?: Record<string, unknown>; error?: { code: string; message: string } };
 type Saved = { workspaceId: string; caseRoot: string; materialId: string; ruleId: string;
-  pdfWorkspaceId: string; pdfCaseRoot: string; pdfMaterialId: string };
+  pdfWorkspaceId: string; pdfCaseRoot: string; pdfMaterialId: string; renderDigest?: string };
 
 function acceptRoot(): void {
   const relative = workRoot.replaceAll('\\', '/').slice(root.replaceAll('\\', '/').length + 1);
   assert.ok(workRoot.startsWith(`${root}\\`) && /^\.wb03-case-ipc-[a-zA-Z0-9]+$/u.test(relative),
     'unsafe WB-03 acceptance root');
   assert.match(runId, /^[a-f0-9-]{36}$/u);
-  assert.ok(['write', 'restart', 'verify-revoked', 'review-ui', 'review-ui-restart'].includes(phase));
+  assert.ok(['write', 'restart', 'verify-revoked', 'review-ui', 'review-ui-restart',
+    'safe-image', 'safe-image-restart'].includes(phase));
 }
 
 const execute = async (window: BrowserWindow, script: string, ms = 210_000): Promise<unknown> =>
@@ -161,6 +166,14 @@ async function reviewShot(window: BrowserWindow, name: string) {
     webContentsId: window.webContents.id };
 }
 
+async function safeShot(window: BrowserWindow, name: string, selector: string) {
+  await execute(window, `document.querySelector(${JSON.stringify(selector)})?.scrollIntoView({block:'center'})`);
+  const path = join(root, 'artifacts', 'WB-03', `${name}-${runId.slice(0, 8)}.png`);
+  await writeFile(path, await captureWindowPng(window));
+  return { path, sha256: sha256(await readFile(path)), windowId: window.id,
+    webContentsId: window.webContents.id };
+}
+
 async function loadManual(window: BrowserWindow): Promise<number> {
   for (let attempt = 1; attempt <= 4; attempt += 1) {
     await until(window, `(() => { const button = document.querySelector('[data-manual-load]');
@@ -250,7 +263,7 @@ async function run(): Promise<void> {
     } },
   }, session);
   const savedPath = join(workRoot, 'saved.json');
-  const saved: Saved | null = phase === 'write' || phase === 'review-ui' ? null
+  const saved: Saved | null = phase === 'write' || phase === 'review-ui' || phase === 'safe-image' ? null
     : JSON.parse(await readFile(savedPath, 'utf8')) as Saved;
   let openTarget = saved?.caseRoot ?? '';
   const windows: BrowserWindow[] = [];
@@ -438,7 +451,7 @@ async function run(): Promise<void> {
       await prepared(window, pdfWorkspaceId, pdfMaterialId);
       await atReview(window);
       stage('region plan via button');
-      await click(window, '[data-region-plan] > button');
+      await click(window, '[data-region-plan] .region-actions button:first-child');
       await until(window, `document.querySelectorAll('[data-region-plan] tbody tr').length > 0`, 180_000);
       const shown = await execute(window, `({ rows: document.querySelectorAll('[data-region-plan] tbody tr').length,
         text: document.querySelector('[data-region-plan]')?.textContent ?? '',
@@ -446,7 +459,7 @@ async function run(): Promise<void> {
           row.querySelector('td:last-child')?.textContent?.trim() ?? '') })`) as {
           rows: number; text: string; coordinates: string[] };
       assert.ok(shown.rows > 0);
-      assert.match(shown.text, /图片仍不可发布/u);
+      assert.match(shown.text, /OCR 建议/u);
       const sourceCoordinates = new Set(source.pages.flatMap((page) => page.boxes.map((box) => box.bbox.join(', '))));
       assert.ok(shown.coordinates.every((coordinate) => sourceCoordinates.has(coordinate)),
         'displayed coordinate did not come from sealed OCR');
@@ -455,16 +468,145 @@ async function run(): Promise<void> {
       }
       checks.regionPlanShown = true;
       readings.region = { source, boxes: shown.rows, screenshot: await screenshot(window, 'region-plan') };
-      stage('region render refused');
+      stage('stale region render refused');
       const render = await ask(window, request(pdfWorkspaceId, 'region.render', {
         planDigest: '0'.repeat(64), clientToken: randomUUID(),
       }));
       assert.equal(render.ok, false);
-      assert.equal(render.error?.code, 'SENSITIVE_REGION_EXPORT_UNAVAILABLE');
+      assert.equal(render.error?.code, 'SENSITIVE_REGION_STALE');
       const images = (await readdir(join(pdfCaseRoot, '05_发布暂存'))).filter((name) => /\.png$/iu.test(name));
       assert.equal(images.length, 0);
       checks.regionRenderBlocked = true;
       readings.regionRender = { code: render.error?.code, temporaryPngCount: images.length };
+    } else if (phase === 'safe-image') {
+      stage('create safe-image case through renderer');
+      const created = await execute(window, `window.caseWorkspace.request(${JSON.stringify({
+        protocolVersion: 1, requestId: randomUUID(), action: 'create', caseLabel: 'WB03 安全图片复核案件',
+      })})`) as { ok: boolean; workspace?: { workspaceId: string } };
+      assert.equal(created.ok, true);
+      const workspaceId = created.workspace?.workspaceId ?? '';
+      assert.ok(workspaceId);
+      const { caseRoot } = await store.importContext(workspaceId);
+      const materialId = await prepareCaseMaterial(caseRoot, workspaceId,
+        await readFile(join(root, 'tests/fixtures/T03.4/text-short.pdf')), '1.0.0', '.pdf');
+      await stageSealedOcrRoute(store, workspaceId, caseRoot, materialId);
+      const reloaded = ready(window); window.webContents.reload(); await reloaded;
+      await prepared(window, workspaceId, materialId);
+      await atReview(window);
+      stage('settle lawyer decisions through window IPC');
+      const listed = sensitiveReviewViewSchema.parse(await okWhenIdle(window,
+        request(workspaceId, 'review.list')));
+      for (const row of listed.rows) {
+        const before = sensitiveDecisionViewSchema.parse(await okWhenIdle(window,
+          request(workspaceId, 'decisions.state')));
+        await okWhenIdle(window, request(workspaceId, 'review.decide', {
+          kind: 'confirm', rowId: row.rowId, actor: '刘律师',
+          expectedDecisionDigest: decisionTrailDigest(before),
+          reviewContextDigest: await reviewContextDigest(listed), clientToken: randomUUID(),
+        }));
+      }
+      checks.lawyerDecisionsSettled = true;
+      stage('final plan through review window');
+      await clickWhenEnabled(window, '[data-region-plan] .region-actions button:nth-child(2)');
+      await until(window, `document.querySelector('[data-final-region-plan]') !== null
+        || document.querySelector('[data-region-plan] .workspace-error') !== null`, 300_000);
+      const finalText = String(await execute(window,
+        `document.querySelector('[data-final-region-plan]')?.textContent ?? ''`));
+      assert.match(finalText, /可生成安全衍生页/u);
+      checks.finalPlanShown = true;
+      readings.safePlan = { screenshot: await safeShot(window, 'safe-final-plan', '[data-final-region-plan]') };
+      stage('render verified safe page through review window');
+      await clickWhenEnabled(window, '[data-region-plan] .region-actions button:nth-child(3)');
+      await until(window, `document.querySelector('[data-region-plan] p[role="status"]')?.textContent?.includes('正在核对') === true`, 30_000);
+      const busyButtons = await execute(window, `Array.from(document.querySelectorAll('[data-region-plan] .region-actions button'))
+        .every((button) => button.disabled)`);
+      assert.equal(busyButtons, true);
+      checks.renderBusyState = true;
+      await until(window, `document.querySelector('[data-safe-render]') !== null
+        || document.querySelector('[data-region-plan] .workspace-error') !== null`, 600_000);
+      await clickWhenEnabled(window, '[data-safe-render] button:first-of-type');
+      await until(window, `document.querySelector('[data-safe-picture]')?.complete === true
+        || document.querySelector('[data-region-plan] .workspace-error') !== null`, 300_000);
+      const firstSrc = String(await execute(window,
+        `document.querySelector('[data-safe-picture]')?.getAttribute('src') ?? ''`));
+      assert.match(firstSrc, /^data:image\/png;base64,/u);
+      const safeSha256 = sha256(Buffer.from(firstSrc.slice('data:image/png;base64,'.length), 'base64'));
+      checks.safePageShown = true;
+      readings.safePage = { sha256: safeSha256,
+        screenshot: await safeShot(window, 'safe-page', '[data-verified-safe-page]') };
+      stage('preview and readiness through review window');
+      await clickWhenEnabled(window, '[data-region-plan] .region-actions button:nth-child(4)');
+      await until(window, `document.querySelector('[data-review-preview]') !== null
+        || document.querySelector('[data-region-plan] .workspace-error') !== null`, 300_000);
+      await clickWhenEnabled(window, '[data-region-plan] .region-actions button:nth-child(5)');
+      await until(window, `document.querySelector('[data-review-readiness]') !== null
+        || document.querySelector('[data-region-plan] .workspace-error') !== null`, 300_000);
+      const readinessState = await execute(window,
+        `document.querySelector('[data-review-readiness]')?.getAttribute('data-ready')`);
+      assert.equal(readinessState, 'true');
+      checks.readinessShown = true;
+      readings.safeReady = { screenshot: await safeShot(window, 'safe-ready', '[data-review-readiness]') };
+      const current = commitContainerSchema.parse(JSON.parse(await readFile(join(caseRoot,
+        '05_发布暂存', 'regions', 'current.commit.json'), 'utf8')));
+      const manifest = current.payload as { renderDigest: string; pages: Array<{ sha256: string }> };
+      assert.equal(manifest.pages[0].sha256, safeSha256);
+      await writeFile(savedPath, JSON.stringify({ workspaceId, caseRoot, materialId, ruleId: '',
+        pdfWorkspaceId: '', pdfCaseRoot: '', pdfMaterialId: '', renderDigest: manifest.renderDigest } satisfies Saved));
+      stage('tampered safe page refuses window read');
+      await until(window, `document.querySelector('[data-region-plan] .region-actions button:nth-child(5)')?.disabled === false`, 60_000);
+      const pagePath = join(caseRoot, '05_发布暂存', 'regions', 'pages', `${safeSha256}.png`);
+      const original = await readFile(pagePath);
+      await writeFile(pagePath, Buffer.from('tampered'));
+      try {
+        let answer: Answer | null = null;
+        for (let attempt = 0; attempt < 8; attempt += 1) {
+          answer = await ask(window, request(workspaceId, 'region.page', {
+            renderDigest: manifest.renderDigest, documentId: materialId, page: 1,
+          }));
+          if (answer.error?.code !== 'BUSY') break;
+          await delay(750 * (attempt + 1));
+        }
+        assert.ok(answer);
+        assert.equal(answer.ok, false);
+        assert.equal(answer.error?.code, 'SENSITIVE_REGION_MANIFEST_TAMPERED');
+      } finally { await writeFile(pagePath, original); }
+      checks.tamperRefused = true;
+      stage('case switch clears rendered page');
+      await execute(window, `location.hash = '#workspace'`);
+      await until(window, `document.querySelector('#case-label')?.disabled === false`);
+      const caseLabelSet = await execute(window, `(() => { const field = document.querySelector('#case-label');
+        if (!(field instanceof HTMLInputElement)) return false;
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(field, 'WB03 安全图片切案');
+        field.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+      assert.equal(caseLabelSet, true);
+      await clickWhenEnabled(window, '[data-action="create-workspace"]');
+      await until(window, `document.querySelector('.workspace-summary strong')?.textContent === 'WB03 安全图片切案'`, 60_000);
+      const switchedId = String(await execute(window,
+        `document.querySelector('.workspace-summary small')?.textContent?.match(/[a-f0-9-]{36}/)?.[0] ?? ''`));
+      assert.ok(switchedId && switchedId !== workspaceId);
+      await atReview(window);
+      await until(window, `document.querySelector('[data-region-plan]') !== null`, 60_000);
+      await until(window, `document.querySelector('[data-safe-picture]') === null`, 60_000);
+      checks.caseSwitchClearsSafePage = true;
+    } else if (phase === 'safe-image-restart') {
+      assert.ok(saved?.renderDigest);
+      stage('open safe-image case after restart');
+      await clickWhenEnabled(window, '[data-action="open-workspace"]');
+      await until(window, `document.querySelector('.workspace-summary small')?.textContent?.includes(${JSON.stringify(saved.workspaceId)})`, 60_000);
+      await atReview(window);
+      await clickWhenEnabled(window, '[data-region-plan] .region-actions button:nth-child(2)');
+      await until(window, `document.querySelector('[data-final-region-plan]') !== null`, 300_000);
+      await clickWhenEnabled(window, '[data-region-plan] .region-actions button:nth-child(5)');
+      await until(window, `document.querySelector('[data-safe-render] button') !== null`, 300_000);
+      await clickWhenEnabled(window, '[data-safe-render] button:first-of-type');
+      await until(window, `document.querySelector('[data-safe-picture]')?.complete === true`, 300_000);
+      const src = String(await execute(window,
+        `document.querySelector('[data-safe-picture]')?.getAttribute('src') ?? ''`));
+      assert.match(src, /^data:image\/png;base64,/u);
+      checks.safePageReadAfterRestart = true;
+      readings.safeRestart = { workspaceId: saved.workspaceId,
+        sha256: sha256(Buffer.from(src.slice('data:image/png;base64,'.length), 'base64')),
+        screenshot: await safeShot(window, 'safe-restart', '[data-verified-safe-page]') };
     } else if (phase === 'review-ui') {
       stage('create review UI case');
       const created = await execute(window, `window.caseWorkspace.request(${JSON.stringify({

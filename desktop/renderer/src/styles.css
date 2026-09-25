@@ -377,7 +377,8 @@ a {
   color: #23303f;
 }
 [data-manual-workbench] > div > button,
-[data-region-plan] > button {
+[data-region-plan] .region-actions button,
+[data-region-plan] [data-safe-render] button {
   margin: 0 8px 0 0;
   padding: 8px 14px;
   border: 1px solid #1f4e79;
@@ -387,8 +388,9 @@ a {
   cursor: pointer;
 }
 [data-manual-workbench] > div > button:disabled,
-[data-region-plan] > button:disabled { opacity: .55; cursor: not-allowed; }
-[data-region-plan] > button { align-self: flex-start; }
+[data-region-plan] button:disabled { opacity: .55; cursor: not-allowed; }
+[data-region-plan] .region-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+[data-region-plan] [data-review-preview] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 [data-region-plan] > div > section {
   margin-top: 14px;
   padding: 14px;

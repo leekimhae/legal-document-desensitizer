@@ -28,6 +28,8 @@ import { finalRegionPlanSchema, regionSourceMatchesScan, verifyFinalRegionPlanDi
   FINAL_REGIONS_VERSION } from '../../shared/final-region-contract.ts';
 import { regionManifestSchema, regionPageResultSchema,
   regionRenderResultSchema } from '../../shared/region-render-contract.ts';
+import { deriveReadiness, readinessPreviewDigest,
+  type ReadinessFacts } from '../../shared/review-readiness-contract.ts';
 import { RouteRecordStore } from '../sidecar/route-record-store.ts';
 import { ensureReviewSalt, readReviewSalt, reviewSaltValue } from './review-salt.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
@@ -38,6 +40,7 @@ import { commitReplace, readCommitted, readLedger, withCaseLock } from './commit
 import { caseDocuments, EngineRefusal, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
 import { readRegionPage, RegionArtifactError, stageRegionProduct,
   verifyRegionManifest } from './region-artifact-store.ts';
+import { readinessSourceProblem } from './review-readiness.ts';
 import type { RegionSourceFile, RegionStagePayload } from './region-input-stage.ts';
 import { ensureSaltRecord } from './passphrase-record.ts';
 import type { CaseSessionRegistry } from './session-registry.ts';
@@ -1239,6 +1242,54 @@ export function createCaseController(deps: CaseControllerDeps) {
     });
   }
 
+  async function handleReviewReadiness(input: Extract<CaseRequest,
+    { action: 'review.readiness' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) => {
+      const policy = await readPolicyInLock(broker, caseRoot, null);
+      const scanned = await readCommitted(broker, caseRoot, 'scan.run');
+      if (scanned.kind === 'refused') throw new CaseRefusal(scanned.code);
+      const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
+      if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
+      const current = await readCommitted(broker, caseRoot, 'region.render');
+      if (current.kind === 'refused') throw new CaseRefusal(current.code);
+      const manifest = current.kind === 'ok'
+        ? await verifyRegionManifest(broker, caseRoot, current.container.payload) : null;
+      if (manifest && manifest.workspaceId !== input.workspaceId)
+        throw new CaseRefusal('SENSITIVE_REGION_MANIFEST_TAMPERED');
+      const policyDigest = sha256(canonical(policy));
+      const scanDigest = scanned.kind === 'ok' ? sha256(canonical(scanned.container.payload)) : null;
+      const resolutionDigest = resolved.kind === 'ok'
+        ? sha256(canonical(resolved.container.payload)) : null;
+      let sourceProblem: ReadinessFacts['sourceProblem'] = null;
+      let plan: Awaited<ReturnType<typeof finalPlanInLock>> | null = null;
+      let previewDigest: string;
+      try {
+        const region = await regionFinalInputInLock(broker, caseRoot, input.workspaceId);
+        plan = await finalPlanInLock(broker, caseRoot, input.workspaceId, region);
+        const documents = region.payload.materials.map((material) =>
+          ({ documentId: material.documentId, text: material.text }));
+        const preview = buildSensitivePreview(documents, region.payload.receipt);
+        previewDigest = await readinessPreviewDigest(preview, plan.contextDigest);
+      } catch (error) {
+        const code = error instanceof CaseRefusal ? error.code
+          : error instanceof EngineRefusal ? error.code : null;
+        sourceProblem = readinessSourceProblem(code);
+        if (sourceProblem === null) throw error;
+        previewDigest = sha256(canonical({ unavailable: sourceProblem,
+          policyDigest, scanDigest, resolutionDigest }));
+      }
+      const imageState: ReadinessFacts['imageState'] = manifest === null ? 'missing'
+        : plan !== null && plan.planDigest === manifest.planDigest
+          && plan.contextDigest === manifest.contextDigest ? 'current' : 'stale';
+      return await deriveReadiness({ policyDigest, scanDigest, resolutionDigest,
+        finalContextDigest: plan?.contextDigest ?? null, previewDigest,
+        renderDigest: manifest?.renderDigest ?? null,
+        expectedPreviewDigest: input.expectedPreviewDigest,
+        imageState, sourceProblem, planBlockers: plan?.blockers ?? [] });
+    });
+  }
+
   function engineDeps(timeoutMs: number): CaseEngineDeps {
     return { store: deps.store, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot,
       timeoutMs, sendSecret: deps.sendSecret };
@@ -1323,6 +1374,7 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'region.final-plan': result = await handleRegionFinalPlan(input); break;
           case 'region.render': result = await handleRegionRender(input); break;
           case 'region.page': result = await handleRegionPage(input); break;
+          case 'review.readiness': result = await handleReviewReadiness(input); break;
           default:
             // The channel table declares more actions than this step answers, and
             // the contract says which: `CASE_WIRED_ACTIONS`.  A name outside it is

@@ -1,0 +1,104 @@
+{
+  "task": "WB-03",
+  "scope": "safe PNG and readiness real-window journey",
+  "runId": "1f8f7610-518f-4eb7-819b-5c6e766c0cd4",
+  "status": "passed",
+  "phases": [
+    {
+      "phase": "safe-image",
+      "pid": 5012,
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\case-ipc-safe-image-1f8f7610-518f-4eb7-819b-5c6e766c0cd4.json",
+      "sha256": "76976868890993692ec11016e95e6377ac2526d47c0dc6c1d91d81989be275c0",
+      "checks": {
+        "lawyerDecisionsSettled": true,
+        "finalPlanShown": true,
+        "renderBusyState": true,
+        "safePageShown": true,
+        "readinessShown": true,
+        "tamperRefused": true,
+        "caseSwitchClearsSafePage": true
+      },
+      "readings": {
+        "runId": "1f8f7610-518f-4eb7-819b-5c6e766c0cd4",
+        "phase": "safe-image",
+        "pid": 5012,
+        "safePlan": {
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\safe-final-plan-1f8f7610.png",
+            "sha256": "8c8c39f6c7575dc318c24f4c470f759e0f12d5c1ad69df23bb9756748060171b",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        },
+        "safePage": {
+          "sha256": "5e80c3143d93cdf6da8b64a0dff066effbd030df28ef0c8baeec7c9acde602c6",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\safe-page-1f8f7610.png",
+            "sha256": "21bd991b14028697f73b4050f2d192f70b9a0175aec91eabe4aec803d760332b",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        },
+        "safeReady": {
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\safe-ready-1f8f7610.png",
+            "sha256": "50c32709d0d222583b0acd502c9e963eaa37c37f421590e14a9f7df41a892966",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        }
+      }
+    },
+    {
+      "phase": "safe-image-restart",
+      "pid": 29372,
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\case-ipc-safe-image-restart-1f8f7610-518f-4eb7-819b-5c6e766c0cd4.json",
+      "sha256": "6aac7cee780218048f7371d57fae53fcda8b49ddef7962d3ed282733b88c1d9b",
+      "checks": {
+        "safePageReadAfterRestart": true
+      },
+      "readings": {
+        "runId": "1f8f7610-518f-4eb7-819b-5c6e766c0cd4",
+        "phase": "safe-image-restart",
+        "pid": 29372,
+        "safeRestart": {
+          "workspaceId": "b27a59ed-ac36-4552-968b-2d24a7b19886",
+          "sha256": "5e80c3143d93cdf6da8b64a0dff066effbd030df28ef0c8baeec7c9acde602c6",
+          "screenshot": {
+            "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-03\\safe-restart-1f8f7610.png",
+            "sha256": "6ed33f9cb28f3315ffeeb0531d9043c273508021c99f19e2e4449e96cc8eb550",
+            "windowId": 1,
+            "webContentsId": 1
+          }
+        }
+      }
+    }
+  ],
+  "sourceHashes": {
+    "desktop/electron/case-ipc-acceptance.ts": "11e859472494c78dcca9ee4287db25404170ae1bc82519b3e354f6218a1b9dfc",
+    "desktop/electron/case/case-controller.ts": "b099bc801511d1acf43440c80ed9bcfa8c8c223adf28940028aea930e1a35734",
+    "desktop/electron/case/region-artifact-store.ts": "23d109d0a18a0a52b347f649a81302b0e008d4ccd96ad36a3d5c8d22f062bc16",
+    "desktop/electron/case/review-readiness.ts": "ec53624a299e5dde94118dfc3a8cc5aee21529afd464130c1bb90ea1d7789a87",
+    "desktop/electron/case/region-input-stage.ts": "6d4fb16a324da12b169cdee9050153cae9aec24ec871b63ef6eee00e3d548673",
+    "desktop/renderer/src/RegionPlanPanel.tsx": "0bf90e5a522bff6b3e4b1f3c6c87f2a8cd9167833fd3271700239c40671f36ab",
+    "desktop/renderer/src/ImageRegionPanel.tsx": "12f928eb3038fee73f0928638a6463ece4d6c9234ab2c57d48fbd2bcedd3a2c8",
+    "desktop/shared/review-readiness-contract.ts": "81fa01f87398dd07f3c0af264cbd8e8986aa0a97a960be1e429075ba5dab04db",
+    "desktop/shared/region-render-contract.ts": "fff8cd3429cef08608c68ad10a16829eff214e79272084959272c47d22c91111",
+    "desktop/shared/final-region-contract.ts": "eb2370cd267a1c1c4fb0eaca93ce40c8957b5a5bf62135997f539d2855813551",
+    "desktop/shared/case-contract.ts": "4baa454c01f77c0d8a56ef93298ec01ab700d48e0b7f2029ccec0f0472d72343",
+    "tools/acceptance/run-case-safe-image-window.mjs": "2b20d5cbefc8e4be56fb21eb5282a6514fd15328d77fb2ae28fc998e617cbbcb",
+    "out/main/case-ipc-acceptance.js": "42307fc2da722caef18b16cab90752bca9fba2ab2a32c573a8cf059499296464",
+    "out/preload/index.js": "b35a503441b3c490709533153711908fb7df18e60cdf58821bcb6018e834beee",
+    "out/renderer/index.html": "455d3a0d78e2bed0278923a5c2d09769c840d4574676846b4228277671d75156",
+    "out/renderer/assets/error-boundary-acceptance-DqQ4n9yD.js": "7410d1a8487d29857b442e0d271ec5545593f0b07f4329a0c776e5c3b15ca169",
+    "out/renderer/assets/index-D3rynC8T.css": "995843e9aeba4d6f20ccd6893f5d98bf2069928ddf67054cda6f0302930bc6cd",
+    "out/renderer/assets/index-DvM8Nyke.js": "70394def0f836a57d0f31bfa62b0296f9478027a6f8acea108506a7257b80466",
+    "out/renderer/assets/styles-B28SqUai.css": "ecb69e58f4dffb63344dd8fd34c3e1b67b92edfa3b370e021ff691a436b1e797",
+    "out/renderer/assets/styles-BJVtpBm5.js": "06af0d8dffa5b5cc29129df76a9d80b478e0b940d7b6caf660e750251f178287"
+  },
+  "cleanup": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb03-case-ipc-Z2nQsV",
+    "absent": true
+  },
+  "failure": null
+}

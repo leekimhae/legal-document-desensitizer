@@ -5308,9 +5308,7 @@
                         "SENSITIVE_REGION_REGION_STALE",
                         "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
                         "SENSITIVE_REGION_IMAGE_UNCHANGED",
-                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
-                        "SENSITIVE_REGION_OUTPUT_INVALID",
-                        "SENSITIVE_REGION_MANIFEST_TAMPERED"
+                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
                       ]
                     },
                     {
@@ -6170,6 +6168,60 @@
                 "image"
               ],
               "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ready": {
+                  "type": "boolean"
+                },
+                "contextDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "previewDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "renderDigest": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "blockers": {
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "POLICY_SCAN_STALE",
+                      "SCAN_RESOLUTION_STALE",
+                      "OCR_SOURCE_CHANGED",
+                      "MANUAL_SPAN_SPLIT",
+                      "UNRESOLVED_CONFLICT",
+                      "UNDECIDED",
+                      "PREVIEW_NOT_CONFIRMED",
+                      "PREVIEW_STALE",
+                      "IMAGE_NOT_RENDERED",
+                      "IMAGE_STALE"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "ready",
+                "contextDigest",
+                "previewDigest",
+                "renderDigest",
+                "blockers"
+              ],
+              "additionalProperties": false
             }
           ]
         }
@@ -6344,10 +6396,10 @@
                     "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
                     "SENSITIVE_REGION_IMAGE_UNCHANGED",
                     "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
-                    "SENSITIVE_REGION_OUTPUT_INVALID",
-                    "SENSITIVE_REGION_MANIFEST_TAMPERED",
                     "SENSITIVE_REGION_EXPORT_UNAVAILABLE",
-                    "SENSITIVE_REGION_SOURCE_UNAVAILABLE"
+                    "SENSITIVE_REGION_SOURCE_UNAVAILABLE",
+                    "SENSITIVE_REGION_OUTPUT_INVALID",
+                    "SENSITIVE_REGION_MANIFEST_TAMPERED"
                   ]
                 },
                 {
@@ -6471,9 +6523,7 @@
                         "SENSITIVE_REGION_REGION_STALE",
                         "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
                         "SENSITIVE_REGION_IMAGE_UNCHANGED",
-                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
-                        "SENSITIVE_REGION_OUTPUT_INVALID",
-                        "SENSITIVE_REGION_MANIFEST_TAMPERED"
+                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
                       ]
                     }
                   ]

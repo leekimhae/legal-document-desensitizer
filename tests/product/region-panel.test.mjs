@@ -32,7 +32,8 @@ const OUT = join(root, 'artifacts', 'T06.5', 'panel');
 function engine(requests) {
   const result = spawnSync(python, ['-B', 'tools/review/region_harness.py', 'regions'],
     { cwd: root, input: JSON.stringify({ requests }), encoding: 'utf8', windowsHide: true,
-      maxBuffer: 64 * 1024 * 1024 });
+      maxBuffer: 64 * 1024 * 1024,
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' } });
   assert.equal(result.status, 0, result.stderr);
   return Object.fromEntries(JSON.parse(result.stdout).results.map((answer) => [answer.id, answer]));
 }

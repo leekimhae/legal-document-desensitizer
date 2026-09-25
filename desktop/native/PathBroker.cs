@@ -347,7 +347,9 @@ public static class Broker {
         if (identity == null || anchor == null || targetAnchor == null ||
             !Regex.IsMatch(expected,"^[a-f0-9]{64}$") ||
             !Regex.IsMatch(targetAnchorIdentity,"^[a-f0-9]{8}:[a-f0-9]{16}$")) Fail("PATH_PROTOCOL");
-        int maximum = Number(input,"maxBytes",4*1024*1024);
+        // The source OCR page is capped at 4 MiB by its caller; a painted safe
+        // page may re-encode to 8 MiB. This primitive enforces either bound.
+        int maximum = Number(input,"maxBytes",8*1024*1024);
         using (PathLease source = Open(path,0x80000000u,3u,anchor,anchorIdentity)) {
             Expected(source,identity);
             if ((source.Info.Attributes & 0x10) != 0 || Size(source.Info) == 0 || Size(source.Info) > maximum)

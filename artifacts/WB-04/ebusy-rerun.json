@@ -72,6 +72,34 @@
       "未出现 “⚠️ Sandbox bypassed (escalation-approved)” 回显 ⇒ 不能据此认定已在本通道之外运行。"
     ]
   },
+  "channelOutsideReading": {
+    "measuredByMe": false,
+    "providedBy": "用户（Codex 在原生 Windows 独立复跑）",
+    "recordedAt": "2026-09-25",
+    "command": "同一批四份治理测试",
+    "exitCode": 0,
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "notes": [
+      "这是通道外的独立读数，不是本通道的读数；本通道的两组 EBUSY 日志仍记为本通道的失败，不得写成“已跑绿”。",
+      "两条读数的用例总数不同（本通道 18 / 通道外 21）⇒ 不把两者当作同一次命令的对照；通道外读数为准。",
+      "本通道观察只限定为本会话通道的现象，不作为通用结论。"
+    ]
+  },
+  "buildAttempt": {
+    "command": "node tools/windows/build-path-broker.mjs",
+    "exitCode": 1,
+    "error": "Native broker build failed: undefined undefined",
+    "nativeOutputsUnchanged": true,
+    "log": "artifacts/WB-04/build-attempt-path-broker.log"
+  },
+  "pureNodeCheckAvailable": {
+    "command": "node tools/ipc/export-schemas.mjs --check",
+    "exitCode": 0,
+    "stdout": "IPC JSON Schemas verified: 15",
+    "log": "artifacts/WB-04/schema-check-in-channel.log"
+  },
   "notRecorded": [
     "本轮不对这 12 项作交付结论：既不得写成“环境问题所以不算”，也不得指认产品缺陷。",
     "WB-04 的全部窗口／集成验收台都依赖 spawn，因此必须在本通道之外运行（见设计文档 §7.3）。"

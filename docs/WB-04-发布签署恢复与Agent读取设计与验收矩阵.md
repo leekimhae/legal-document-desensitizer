@@ -4,6 +4,8 @@
 
 > **修订记录（第二稿，2026-09-25）**：上一稿（提交 `2912188`）经用户核对后，P1＝**乙（容器化）**、P2＝**A（04a／04b 分段）**、P3＝**沿用 WB-01 线框**且 `publish/` 纳入宿主完整性绑定的**方向原则认可**；**P4 暂不批准**，要求按 8 个检查点重新定义"取消／已提交／待恢复"的边界并明确 `access.grant` 的版本语义。本稿据此重写 §3.1、§3.3、§3.4，新增 §3.7，并**更正上一稿两处错误**（见 §2.2）。
 
+> **修订记录（第三稿，2026-09-25，提交 `f9a959c` 之后）**：P4 **按本稿的分阶段取消边界有条件批准**；"版本已变"的**拒绝码定案为既有 `PATH_CHANGED`**（§3.3）。同时按用户要求在设计与矩阵中**新增一条硬门槛 `H-采纳`**：`adopt=true` 必须在案件锁内重算 `review.readiness` 与发布计划，并核对候选的 `releaseId`、清单及来源摘要；决定／策略／安全图片／报告已变化或无法证明同一候选 ⇒ **具名拒绝且指针零变化**，**律师确认不能代替这些检查**（§3.9、§6 第 23–25 条）。并明确 `adopt=false` 之后**重启仍须如实显示未完成状态**，既不静默认领、也不清掉待处置证据（§3.7 R-取消2）。§7.3 的通道结论按用户要求在措辞上收紧。
+
 任务书对应：WB-04（[收口任务书](WorkBuddy交付收口任务书.md) §3），依赖 WB-03（已完成自有范围，见 [WB-03 收口核验](verification/WB-03-收口核验.md)），对应 T07.1–T07.5、T08.1–T08.4。
 源码基线：`6d81efe`；上一稿文档提交 `2912188`。本轮仍**只改文档**：不改产品代码、不新增 IPC、不重建原生宿主、不动门禁、不 push。
 
@@ -62,7 +64,7 @@
 **检查点闭集的一处更正**：WB-01 §4.2.2 第 2 行写"四个检查点"，引擎常量是 **8 个**：`CHECKPOINTS = ('staging-created','candidate-filled','candidate-prepared','version-committed','pointer-written','pointer-switched','instructions-written','done')`（`:159-167`）。⇒ 以 8 个为闭集；进度阶段名在**宿主与 worker 两处**闭合；验收台**必须从引擎 `contract()` 读这张表**，不得自带一份。
 补一处实现细节以免误读：`pointer-written` 与 `pointer-switched` 是 `switch()` 内**一次改名**的前后两点（`_write_by_single_rename(..., flushed='pointer-written', switched='pointer-switched')`，`:987-988`）——前者是临时文件已刷盘、后者是改名已生效。
 
-**`release.recover` 的默认语义保持不动**：引用完整优先；指针悬空而恰好一个候选才补指针；两个候选 ⇒ 拒绝且整棵树一个字节不改。**产品路径对它的调用条件改由 §3.7 定义**（自动路径不再无条件调用）。
+**`release.recover` 的默认语义保持不动**：引用完整优先；指针悬空而恰好一个候选才补指针；两个候选 ⇒ 拒绝且整棵树一个字节不改。**但产品路径不再让它承担"自动启动恢复"这一角色**：自动路径由 §3.7 R-取消2 定义（不调用 `recover`、只如实报告）；`recover` 只在律师**显式处置**时被调用，且是否认领由 §3.9 的 `H-采纳` 闸门决定。
 
 `release.status` 除既有的指针／版本列表／阻塞原因外，必须能报出 §3.7 的**未完成**状态（盘上有完整版本而指针仍为 unpublished），且这一项**不得**被写成"已发布"。
 
@@ -84,7 +86,7 @@
 | --- | --- |
 | `access.grant` | 从**当前指针**读出版本：`releaseId` ＋ `manifestSha256`，写进授权记录。指针为 unpublished ⇒ `SENSITIVE_ACCESS_POINTER_ABSENT`（既有码）。`ttlMs` 有上界、写死在契约里。响应报授权摘要（目录、**绑定版本**、到期时刻） |
 | `access.read` | 每次读**先读 `current.json`**，与授权绑定的 `releaseId` 比对：不等 ⇒ **具名拒绝**。**覆盖该授权下的全部读取**（含 `AGENTS.md` 与 `current.json`）——授权是"这一版"的授权，要读新版必须重新 `access.grant` |
-| 拒绝码（**待批准**） | 推荐复用既有 `PATH_CHANGED`（WB-01 §4.3.1 明示"复用而不新增"、语义正是"我认识的那个对象变了"）；备选＝新增 `SENSITIVE_ACCESS_VERSION_SUPERSEDED`，会动 §4.3.1 的 18 码闭集与 pin ⇒ 需单独批准 |
+| 拒绝码（**已定案**） | **复用既有 `PATH_CHANGED`**（用户 2026-09-25 裁定；WB-01 §4.3.1 明示可复用、语义正是"我认识的那个对象变了"）。**不新增码**，因此 §4.3.1 的 18 码闭集与 pin 不变 |
 | 指针变化后的主动处置 | `release.publish`／`release.rollback` 成功后 **Main 主动 revoke** 所有绑定到被取代版本的授权。撤权失败 ⇒ `PATH_RECOVERY`，且**不得**把该次发布报为"发布完成且授权已收敛"：`release.status` 必须如实并列"发布已生效"与"授权未清理"。**不回滚已生效的发布**（版本不可变、不可删除）。读时比对是第二道，即使 revoke 失败也读不到新版 |
 | 白名单 | 仍由引擎的 `agent_access` 具名判定（`INTERNAL_NAMES`／`STAGING_PREFIX`／`ROOT_MARKERS`，`agent_access.py:101-113`）；原件、映射、恢复缓存、内部台账、未发布版本一律不在可读集内。**判据是引擎的具名拒绝，不是路径前缀比较** |
 | `access.revoke` | 撤权；清理失败即 `PATH_RECOVERY`（不静默） |
@@ -119,7 +121,7 @@
 
 发布阶段四个标签页（发布／签署／授权读取／恢复），文案与类名取自 `shell-model.ts` 与既有面板；**不新增配色、不改 `styles.css`、不改四步 rail 与 `stages` 的 `id`**。第四座冻结桥 `caseRelease` 与既有三座同形。§3.7 的"未完成发布"需要一处**处置界面**：显示该版本的存在与未认领状态，提供"认领为当前发布""丢弃候选"两个动作（**两个动作都不删除版本目录**）。
 
-### 3.7 【P4 待批准】取消、已提交与待恢复的边界（按 8 个检查点重定义）
+### 3.7 【P4：有条件批准】取消、已提交与待恢复的边界（按 8 个检查点重定义）
 
 **先把三种状态分开说**（上一稿把三者混成"取消＝回收"）：
 
@@ -146,9 +148,10 @@
 
 **R-取消1（可承认边界）**：只有检查点 1–3 的取消可报 `cancelled`，且**必须以"作业整树回收完成 ＋ 暂存经复核为 0"为完成条件**；未达成 ⇒ `ISOLATION_REQUIRED`，任务态可为终态但**界面不得显示"已取消"**。检查点 4 及以后**一律不得报 `cancelled`**：第 4–5 报具名"**版本已形成、未切换**"，第 6–8 报"**已发布**"。
 
-**R-取消2（自动路径不得认领）**：自动启动恢复**不得**在"存在未完成的发布"时走 `recover` 的补指针路径。取**最小且默认兼容**的一支：
-- 给 `recover` 增加具名输入 `adopt`（默认 `true` ⇒ **今天的行为不变**，`atomic-release-acceptance-contract.test.mjs:161` 那条既有断言**继续绿**，不必改旧判据）；
-- **产品路径一律显式传值**：自动启动恢复传 `adopt=false`（只清暂存与 stray、不补指针、不删版本）；只有律师**显式确认**"认领为当前版本"时才传 `adopt=true`。
+**R-取消2（自动路径既不认领也不清理，只如实报告）**：
+- **自动启动恢复不调用 `release.recover`**：存在"未完成"状态或未收敛的发布意图时，Main 只**如实报告**（`release.status` 报未完成 ＋ 候选 `releaseId`），**既不补指针、也不清理**——暂存目录、`.next` 残留、journal、ledger 与候选版本目录**全部原样保留**（待处置证据不得被清掉）。
+- **`adopt` 输入只在律师显式处置时使用**：给 `recover` 增加具名输入 `adopt`（默认 `true` ⇒ **今天的行为不变**，`atomic-release-acceptance-contract.test.mjs:161` 那条既有断言**继续绿**，不必改旧判据）。律师选"认领" ⇒ `adopt=true`，但**必须先过 §3.9 的 `H-采纳` 闸门**；律师选"丢弃" ⇒ `adopt=false`（**此时才**清暂存／stray，**不补指针、不删除任何版本目录**）。
+- **`adopt=false` 之后的重启语义**：该案件**仍处于"未完成"状态**，`release.status` **必须继续如实显示**未完成与候选 `releaseId`；**不得**静默认领，**不得**把残留当成"已清理"（丢弃只发生在律师显式动作那一刻，且不产生任何"已发布"读数）。
 - 被否掉的一支：新增独立动作 `release.discard-candidate` 重写清理段——**否**，会在同一件事上造出第二套清理逻辑（U12 同族的理由）。
 
 **R-取消3（对账落点）**：把 `release.publish` 的**产物面定义为指针文件**（`current.json`）。于是"发布是否完成"的三态判定有唯一答案：指针指向该 `releaseId` ⇒ `committed`；指针不指向它而版本目录在 ⇒ **不是 `committed`、也不是 `not-applied`**（树已不等于 `preStateDigest`）⇒ **`indeterminate`** ⇒ 按 §4.8 的既有闸门**阻塞该动作**并要求人工处置，**不得自动补记、不得删除证据**。处置＝律师二选一：**"认领"**（`adopt=true` 走 `recover`）或**"丢弃"**（`adopt=false`：暂存／stray 清掉、**版本目录保留为 unreferenced**、指针保持 unpublished）。
@@ -172,6 +175,21 @@
 
 **连带代价（事先说清）**：改建宿主后，凡绑定 `sidecar_worker.py`／`publish/`／`recovery.py`／`SidecarHost.cs` 的既有证据全部过期，须按 §6 重跑；`contracts/ipc/*.json` 与 `contracts/publish/*.json` 的 pin 变化须同步登记。
 
+### 3.9 【硬门槛，用户 2026-09-25 要求】`H-采纳`：`adopt=true` 的准入条件
+
+**律师的"确认"只表示"我要认领这一个候选"这一意图，不构成任何事实判断。** 认领之前必须先由 Main 在**案件锁内**把事实重算一遍；**律师确认不能代替下列任何一条检查**。全部通过才允许调用 `recover(adopt=true)`；任一不通过 ⇒ **具名拒绝 + 指针零变化**（逐字节比对 `current.json` 前后摘要 ⇒ 相等）＋ **候选目录不被删除**。
+
+| # | 检查（全部在案件锁内、由 Main 重算） | 不通过时 |
+| --- | --- | --- |
+| H1 | **重算 `review.readiness`**（与 `review.readiness` 同一个 `deriveReadiness`）⇒ 无阻断项 | 阻断项**逐名**回报（不是笼统失败）：`POLICY_SCAN_STALE`／`SCAN_RESOLUTION_STALE`／`OCR_SOURCE_CHANGED`／`MANUAL_SPAN_SPLIT`／`UNRESOLVED_CONFLICT`／`UNDECIDED`／`PREVIEW_NOT_CONFIRMED`／`PREVIEW_STALE`／`IMAGE_NOT_RENDERED`／`IMAGE_STALE` |
+| H2 | **重算发布计划**（允许列表／安全文本＋安全报告／索引三份）⇒ 摘要与待认领候选的 `provenance` 三项逐一相符（`sourcePlanDigest`／`indexDigest`／`reportDigest`） | `SENSITIVE_RELEASE_PLAN_STALE`（决定／策略／安全图片任一变化都会走到这里） |
+| H3 | **核对所选候选的 `releaseId`、清单摘要与来源摘要**：候选目录必须可通过 `_verify_version` 背书，其 `manifest` 的 `releaseId`／`contentDigest`／`provenance` 与请求所指的候选**同一** | 候选不是本层能背书的版本 ⇒ `SENSITIVE_PUBLISH_NO_VERSION`；候选内容与清单／来源摘要不符 ⇒ `SENSITIVE_PUBLISH_CANDIDATE_DRIFT` |
+| H4 | **候选内安全报告未漂移**：`safety-report.json` 的内容与重算所得的报告一致 | `SENSITIVE_PUBLISH_CANDIDATE_DRIFT` |
+| H5 | **"同一候选"可证明**：候选目录名 ＝ `releaseId`、清单与来源摘要三项齐备且可比对；缺任一项即视为**无法证明** | **具名拒绝**（`SENSITIVE_PUBLISH_CANDIDATE_DRIFT`），**不得**"按最接近的那个候选"认领 |
+| H6 | **写前复核指针**：调用 `recover` 之前再读一次 `current.json`，其字节与 H1 开始时读到的**逐字节相同** | `SENSITIVE_PUBLISH_POINTER_DRIFT` |
+
+**补充口径**：① H1 重算用的输入必须取自**盘上当下事实**，不得取自 `release.plan` 时读到的缓存值——这正是"旧批准失效"在认领路径上的落点；② 检查失败**不产生任何副作用**（不写日志行之外的东西、不删候选、不动指针），因此"拒绝后重试"与"先修好再认领"都是干净的；③ **`adopt=false`（丢弃）不需要过 H 门槛**——它不改指针，只清暂存／stray。
+
 ## 4. 裁定记录与仍在等待的事项
 
 | # | 事项 | 你的裁定 | 本设计如何落实 |
@@ -179,8 +197,8 @@
 | P1 | `recovery.run` 产物侧绑定 | **乙：容器化**；不接受同伴文件撕裂窗口；要求补旧格式兼容**或**具名拒绝 | §3.4：容器化 ＋ **具名拒绝**（`SENSITIVE_RECOVERY_INPUT_INVALID`；不探测、不迁移、不新增码） |
 | P2 | 是否分段 | **A：WB-04a／04b 分段**；04b 完成前**不得**写 WB-04 已完成 | §7：04a＝发布＋读取（含 §3.7 取消边界）；04b＝签署＋恢复＋审计读；**编号状态直到 04b 收口前只写"部分完成"** |
 | P3 | 界面与绑定 | 沿用 WB-01 线框；`publish/` 纳入宿主完整性绑定的**方向原则认可** | §3.6、§3.8 第 3 行 |
-| P4 | 取消／已提交／待恢复边界 ＋ `access.grant` 版本语义 | **暂不批准**，要求按本稿重定义后再审 | §3.7（五条规则）＋ §3.3（固定版本）。**仍待批准** |
-| — | `access.read` 命中"版本已变"的拒绝码 | 未定 | §3.3 推荐复用 `PATH_CHANGED`；备选新增码需单独批准 |
+| P4 | 取消／已提交／待恢复边界 ＋ `access.grant` 版本语义 | **按本稿的分阶段取消边界"有条件批准"**（条件＝ 本稿 §3.9 的 `H-采纳` 硬门槛与 §3.7 R-取消2 的 `adopt=false` 重启语义已写入） | §3.7（五条规则）＋ §3.3（固定版本）＋ §3.9（`H-采纳`） |
+| — | `access.read` 命中"版本已变"的拒绝码 | **定案：复用既有 `PATH_CHANGED`** | §3.3：不新增码 ⇒ §4.3.1 的 18 码闭集与 pin 不变 |
 
 **不属 P4 的两条遗留**（本项不代它决定）：U9（`SENSITIVE_SIGN_LEDGER_TRUNCATED` 与既有 `LEDGER_INVALID` 的分工复核，属 WB-05）；U11 已按 WB-01 §8.2 第 11 项的 (i) 容器化在 WB-02 落地，本项只沿用。
 
@@ -194,8 +212,8 @@
 | 发布阶段用标签页 | WB-01 §8.1 第 4 条 | 否 |
 | 新增发布组引擎方法＋宿主改造＋绑定扩到 `publish/`（方向） | 本轮答复 | 方向已认可，**具体改动面仍待实施批准** |
 | P1／P2／P3 | 本轮答复 | 是（已裁定，见 §4） |
-| **P4：取消边界＋授权固定版本** | 本稿 §3.3／§3.7 | **仍待批准** |
-| `access.read` 版本已变的拒绝码 | 本稿 §3.3 | **待批准** |
+| **P4：取消边界＋授权固定版本** | 本稿 §3.3／§3.7／§3.9 | **有条件批准**（条件已落实为 §3.9 与 §3.7 R-取消2） |
+| `access.read` 版本已变的拒绝码 | 本稿 §3.3 | **已定案**：复用 `PATH_CHANGED` |
 
 ## 6. 验收矩阵（每条都能失败；判据先落到具名运行器）
 
@@ -225,6 +243,9 @@
 | **20** | **容器化与旧格式**：`recovered-mapping.json` 必须是容器；裸 payload（旧形状）⇒ `SENSITIVE_RECOVERY_INPUT_INVALID`；容器内无描述自身整文件属性的字段；`resultPayload` 无明文 | `python-core/tests/test_sensitive_recovery*.py` 扩写 ＋ 隐私扫描 | exit 0；具名码 | 引擎测试绑定 | 旧格式混入、隐私泄漏 |
 | 21 | **变异**：每处交付要求至少一处变异瞄准；判据＝**失败集恰好等于事前声明集**；留 1 处 clean-control；收尾**逐字节还原**并跑回全绿 | `run-atomic-release-acceptance.mjs` 变异段（WB-04 扩写） | 变异报告 `passed`、0 非预期差异 | 变异前后摘要 | 检查失效 |
 | 22 | **治理**：新测试登记进 `categories.mjs` 且成员归属唯一；`pnpm lint`／`typecheck`／`schema:check`／`git diff --check`；T09.1 六类回归 fresh 全量 | `tools/regression/run-full-regression.mjs --fresh` | 各 exit 0；20/20 聚合、0 pending | 输入摘要与盘上一致 | 测试未被运行 |
+| **23** | **`H-采纳` 正向（§3.9）**：事实未变时认领成功——指针补上并记 `ACTION_REPAIRED_POINTER`，`release.status` 由"未完成"转为"已发布"，候选成为当前版本 | `python-core/tests/test_atomic_release.py` 扩写 ＋ `tests/product/release-engine-integration.test.mjs` | exit 0；`actions`／指针读数逐字段 | 引擎与集成台绑定 | 认领路径不可用 |
+| **24** | **`H-采纳` 反例集（逐条具名拒绝，且每条都断言 `current.json` 逐字节未变、候选目录未被删除）**：① 决定变化后认领 ⇒ `SENSITIVE_RELEASE_PLAN_STALE`；② 策略变化 ⇒ 同上；③ 安全图片缺失／陈旧 ⇒ H1 阻断项逐名；④ 候选内 `safety-report.json` 漂移 ⇒ `SENSITIVE_PUBLISH_CANDIDATE_DRIFT`；⑤ 候选不完整／清单摘不符 ⇒ `SENSITIVE_PUBLISH_NO_VERSION` 或 `_CANDIDATE_DRIFT`；⑥ **无法证明同一候选**（来源摘要缺失或不可比对）⇒ `_CANDIDATE_DRIFT`，**不得**按最接近者认领；⑦ 认领判定与写之间指针被他方改动 ⇒ `SENSITIVE_PUBLISH_POINTER_DRIFT` | 同上（每条一个注入点） | exit 0；7 条拒绝码逐条断言 | 同上 | 旧批准被沿用、意外发布 |
+| **25** | **`adopt=false` 后的重启仍如实显示未完成**：丢弃不当场认领；重启后 `release.status` 报未完成 ＋ 候选 `releaseId`；且**在律师未选择丢弃前**，暂存／`.next`／journal／ledger／候选目录的**数量与摘要均未变**（待处置证据未被静默清掉） | `tests/product/release-ipc-window.test.mjs`（重启进程） | exit 0；逐项数量与摘要差为空 | 运行前后摘要 | 静默认领、证据被清 |
 
 **必须重跑的既有板**：`safe-markdown`／`agent-index`／`release-allowlist`／`atomic-release`／`agent-access` 五套；`signature`／`recovery`／`audit` 三套；以及受 `sidecar_worker.py`／`recovery.py` 影响、`.runtime/wb03-stale-window-boards.md` 里现役的窗口板条目。**不手改任何哈希**；定向补测只记"该范围的定向复核"，**不得写成一次全量通过**。
 
@@ -242,17 +263,25 @@
 
 04a＝发布（`plan`／`publish`／`status`／`rollback`／`recover`）＋ Agent 读取（`grant`／`read`／`revoke`）＋ 取消边界；04b＝签署＋恢复＋审计读。**两段各自可独立验收**：04a 的验收不依赖签署与恢复动作；04b 以 04a 的产物为输入。
 
-### 7.3 验收执行环境（本通道的硬限制，实测）
+### 7.3 验收执行环境（**本通道观察**，不是通用结论）
 
-本会话通道内**无法创建子进程**：任何 `spawnSync`（含 `C:\Windows\System32\cmd.exe`、`where.exe`）均返回 `status=null, error.code='EBUSY'`，带／不带 `NODE_OPTIONS` 相同，`shell:true` 相同。后果：**凡 spawn 的测试与验收台（本项全部窗口／集成台都是）必须在本通道之外运行**。
-- 判据与日志（已归档，随本稿一并提交）：[复跑汇总](../artifacts/WB-04/ebusy-rerun.json)、[沙箱内日志](../artifacts/WB-04/ebusy-rerun-sandboxed.log)、[去 `NODE_OPTIONS` 日志](../artifacts/WB-04/ebusy-rerun-no-node-options.log)；两次读数一致：**退出码 1、`# tests 18 / # pass 6 / # fail 12`**，且**红的恰是 spawn 的 12 项、不 spawn 的 6 项全绿**（`project-navigation` 3/3、`config-contract` 另 3 项）。
-- 因此本轮**不对这 12 项作交付结论**：既**不**写成"环境问题"了事，也**不**写成产品缺陷；只有本通道之外的复跑读数才能定案（§8 第 4 条）。
+**结论按用户 2026-09-25 的要求收紧：下文的 `EBUSY` 只是本会话通道的观察，不得当作通用结论，也不得据此指认产品缺陷。**
+
+- **本通道观察**：本会话通道内无法创建子进程——任何 `spawnSync`（含 `C:\Windows\System32\cmd.exe`、`where.exe`、以及同一个 node 自身）均返回 `status=null, error.code='EBUSY'`，带／不带 `NODE_OPTIONS` 相同、`shell:true` 相同。
+- **本通道的两组读数（仍记为本通道的失败，不得写成"已跑绿"）**：
+  - 四份治理测试：**退出码 1、`# tests 18 / # pass 6 / # fail 12`**（红的是 spawn 的 12 项，不 spawn 的 6 项全绿）。日志：[复跑汇总](../artifacts/WB-04/ebusy-rerun.json)、[沙箱内](../artifacts/WB-04/ebusy-rerun-sandboxed.log)、[去 `NODE_OPTIONS`](../artifacts/WB-04/ebusy-rerun-no-node-options.log)。
+  - 构建入口第一步 `node tools/windows/build-path-broker.mjs`：**退出码 1**，报 `Native broker build failed: undefined undefined`（内层 spawn 无 stdout／stderr）；**`out/native/` 四份产物与时间戳前后未变 ⇒ 未产生半成品**。日志：[构建尝试](../artifacts/WB-04/build-attempt-path-broker.log)。
+  - 可用：纯 node、不 spawn 的检查可以跑通（如 `node tools/ipc/export-schemas.mjs --check` ⇒ **exit 0，`IPC JSON Schemas verified: 15`**，[日志](../artifacts/WB-04/schema-check-in-channel.log)）。
+- **通道外的独立读数（用户方提供，不是本通道的读数）**：Codex 已在原生 Windows **独立复跑四份治理测试 ⇒ exit 0、21/21**。两条读数**用例总数不同**（本通道 18／通道外 21），因此**不把两者当作同一次命令的对照**；通道外读数为准，本通道读数仅作为"该通道不可用于验收"的证据保留。
+- **后果（对 WB-04 的硬约束）**：本项**全部窗口／集成／引擎台都依赖 spawn**，因此**都必须在本通道之外运行**；本通道内只能做只读核查、文档与纯 node 检查。**任何"可提交单元"都必须先在能启动子进程的环境完成测试**，否则不得提交、不得写"完成"。
+- 本轮对这 12 项的处置：**既不写成"环境问题所以不算"，也不写成产品缺陷**；本通道读数与通道外读数并列记录（§8 第 4 条）。
 
 ## 8. 口径纪律（本文件自己也受它约束）
 
 1. 本文件**不出现**"已接通""已消除""已可用"这类没有读数的断言；§1 每条都给复算方式。
 2. §3.1 的"8 个检查点"、§3.8 的"43 → 49"、§6 的板数均为**易腐计数**，实施中变动须**全文回搜同步**。
 3. **不得**把"设计写清"写成"判据已被验证"：本文件**没有任何一行产品代码因它变动**，§6 的 22 条**一条都还没跑过**。
-4. **不得**把本通道的 `EBUSY` 写成"环境问题所以不算"，也**不得**据此指认产品缺陷；**定向复核**与**全量通过**必须在措辞上分开。
+4. **不得**把本通道的 `EBUSY` 写成"环境问题所以不算"，也**不得**据此指认产品缺陷；它必须被限定为"**本通道观察**"；通道外的 21/21 **不是本通道的读数**，**不得**写成"我已跑绿"；**定向复核**与**全量通过**在措辞上必须分开。
 5. **不得**把路径竞态写成"已消除"（WB-05 的结论）；**不得**把 `reviewer` 写成身份认证或密码学签名。
-6. **P4 未获批准前**：§3.7 的取消边界与 §3.3 的固定版本授权**都不得先行落地**；`release.publish` 的取消路径尤其不得以"先做着看"的方式实现。
+6. **P4 已有条件批准** ⇒ §3.7 的取消边界与 §3.3 的固定版本授权可以落地，但**必须与 §3.9 的 `H-采纳` 门槛一并实现**（不得先做认领、后补检查）；**任何路径都不得跳过 `H-采纳`**，`adopt=false` 之后也不得让残留看上去"已清理"。
+7. **不得**为通过而在本通道内盲跑：本通道不能构建、不能跑 spawn 型验收 ⇒ 停在可复现状态并交回代码、日志与卡点（§7.3）。

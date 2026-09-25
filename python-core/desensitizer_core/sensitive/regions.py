@@ -124,6 +124,7 @@ MAX_SIDE = 2400
 MAX_BLOCKS_PER_PAGE = 2000
 MAX_PIXELS = 1_000_000
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
+MAX_OUTPUT_BYTES = 8 * 1024 * 1024
 MAX_TEXT = 1_000_000
 
 _BLOCK_ID = re.compile(r'p\d{4}-b\d{4}\Z')
@@ -752,14 +753,14 @@ def _sha_json(value):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def plan_final_regions(materials, receipt, decision, manual_draft):
+def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_images=False):
     """Project standing lawyer choices onto sealed OCR blocks, without painting.
 
     This is deliberately separate from ``plan_regions``: that older plan shows
     recognition suggestions, while a final mask must respect keep decisions and
     in-force manual rules. No caller-supplied rectangle is accepted.
     """
-    prepared = _materials(materials)
+    prepared = _materials(materials, verified_images=verified_images)
     listing = _listing(receipt)
     bound_documents = {item['documentId']: item for item in listing['documents']}
     if len(bound_documents) != len(prepared) or any(
@@ -869,6 +870,24 @@ def plan_final_regions(materials, receipt, decision, manual_draft):
                'blockers': blockers, 'materials': out_materials}
     payload['planDigest'] = _sha_json(payload)
     return payload
+
+
+def paint_final_page(page, blob, boxes):
+    """Paint one sealed source page; never retain another page's decoded pixels."""
+    if (type(page) is not dict or type(blob) is not bytes or not 0 < len(blob) <= MAX_IMAGE_BYTES
+            or type(boxes) is not list or hashlib.sha256(blob).hexdigest() != page.get('imageSha256')):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    try:
+        width, height, channels = read_dimensions(blob)
+    except PngError:
+        raise RegionError('SENSITIVE_REGION_INPUT_INVALID') from None
+    if (width, height, channels) != (page.get('width'), page.get('height'), page.get('channels')):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    staged = dict(page, image=blob, imageBase64=base64.b64encode(blob).decode('ascii'))
+    painted = _paint(staged, boxes)
+    if painted['bytes'] > MAX_OUTPUT_BYTES:
+        raise RegionError('SENSITIVE_REGION_INPUT_INVALID')
+    return painted
 
 
 def render_region_plan(materials, plan):

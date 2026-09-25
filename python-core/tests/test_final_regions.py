@@ -1,6 +1,7 @@
 """WB-03 final image masks follow the standing lawyer decision."""
 import sys
 import copy
+import base64
 import unittest
 from pathlib import Path
 
@@ -51,6 +52,35 @@ class FinalMask(unittest.TestCase):
         painted = regions._paint(prepared, [])
         self.assertEqual(painted['image'], materials[0]['pages'][0]['image'])
         self.assertFalse(painted['reencoded'])
+
+    def test_file_backed_page_metadata_yields_the_same_final_plan(self):
+        materials, receipt, decision, manual_draft = case()
+        original = regions.plan_final_regions(materials, receipt, decision, manual_draft)
+        metadata = copy.deepcopy(materials)
+        for item in metadata:
+            for one_page in item['pages']:
+                blob, digest, (_width, _height, channels) = regions._image(one_page.pop('image'))
+                self.assertTrue(blob)
+                one_page['imageSha256'] = digest
+                one_page['channels'] = channels
+        staged = regions.plan_final_regions(metadata, receipt, decision, manual_draft,
+                                            verified_images=True)
+        self.assertEqual(staged, original)
+
+    def test_pagewise_file_painter_binds_source_bytes_and_kept_pixels(self):
+        materials, receipt, decision, manual_draft = case()
+        plan = regions.plan_final_regions(materials, receipt, decision, manual_draft)
+        page_input = materials[0]['pages'][0]
+        blob = base64.b64decode(page_input['image'])
+        prepared = regions._materials(materials)[0]['pages'][0]
+        painted = regions.paint_final_page(prepared, blob,
+                                           plan['materials'][0]['pages'][0]['boxes'])
+        self.assertGreater(painted['changedPixelCount'], 0)
+        self.assertEqual(painted['outsideChangedPixelCount'], 0)
+        with self.assertRaises(regions.RegionError) as caught:
+            regions.paint_final_page(prepared, blob + b'changed',
+                                     plan['materials'][0]['pages'][0]['boxes'])
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_REGION_STALE')
 
     def test_edited_decision_still_masks_the_occurrence(self):
         materials, receipt, decision, manual_draft = case(edit_identity=True)

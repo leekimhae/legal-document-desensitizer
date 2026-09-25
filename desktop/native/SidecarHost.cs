@@ -286,7 +286,7 @@ public static class SidecarHost {
         foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
         if(!(p["input"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
     }
-    static bool IsCaseMethod(string method){return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan";}
+    static bool IsCaseMethod(string method){return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render";}
     // The stages a case job may report, in order.  `checking` is where the worker
     // validates its input and, for the seal, where the secret frame has to have
     // arrived; `converting` is the work itself.  Neither name is new: they are the

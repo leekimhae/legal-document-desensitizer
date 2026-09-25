@@ -28,7 +28,10 @@ import {
 } from './review-contract.ts';
 import { sensitiveManualCodeSchema, sensitiveManualMessages, sensitiveManualRequestSchema,
   sensitiveManualPlanSchema, sensitiveManualDraftSchema } from './manual-contract.ts';
-import { sensitiveRegionCodeSchema, sensitiveRegionMessages, sensitiveRegionPlanSchema } from './region-contract.ts';
+import { sensitiveRegionCodeSchema, sensitiveRegionDocumentIdSchema,
+  sensitiveRegionMessages, sensitiveRegionPlanSchema, SENSITIVE_REGION_MAX_PAGES } from './region-contract.ts';
+import { finalRegionPlanSchema } from './final-region-contract.ts';
+import { regionPageResultSchema, regionRenderResultSchema } from './region-render-contract.ts';
 
 // WB-02.  The two new channels exist because P05/P06 share one "case as it now
 // stands" and one set of staleness rules, while P07/P08 share one version
@@ -44,7 +47,8 @@ export const releaseChannel = 'case-redactor:release:v1';
 export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set', 'scan.run',
   'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
   'review.preview', 'review.decide', 'decisions.state', 'review.snapshot', 'batch.plan', 'batch.apply', 'manual.plan',
-  'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.render', 'task.status'] as const;
+  'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.final-plan',
+  'region.render', 'region.page', 'task.status'] as const;
 export type CaseChannelAction = typeof CASE_CHANNEL_ACTIONS[number];
 export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
 
@@ -61,7 +65,8 @@ export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set',
   // applied against the `scopeDigest` a plan produced, so `batch.plan` is not
   // optional decoration - without it `batch.apply` has nothing to name.
   'review.decide', 'batch.plan', 'batch.apply',
-  'manual.plan', 'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.render'] as const;
+  'manual.plan', 'manual.apply', 'manual.revoke', 'manual.state', 'region.plan',
+  'region.final-plan', 'region.render', 'region.page'] as const;
 /** The actions that write, and therefore owe a `clientToken` and the digest of
  *  what they read (§4.7.1).  `review.decide` and `batch.apply` write an
  *  *append-files* product rather than replacing one artifact; the requirement is
@@ -307,8 +312,12 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
     clientToken: clientTokenSchema }),
   z.strictObject({ ...base, action: z.literal('manual.state'), workspaceId: caseWorkspaceIdSchema }),
   z.strictObject({ ...base, action: z.literal('region.plan'), workspaceId: caseWorkspaceIdSchema }),
+  z.strictObject({ ...base, action: z.literal('region.final-plan'), workspaceId: caseWorkspaceIdSchema }),
   z.strictObject({ ...base, action: z.literal('region.render'), workspaceId: caseWorkspaceIdSchema,
     planDigest: digestSchema, clientToken: clientTokenSchema }),
+  z.strictObject({ ...base, action: z.literal('region.page'), workspaceId: caseWorkspaceIdSchema,
+    renderDigest: digestSchema, documentId: sensitiveRegionDocumentIdSchema,
+    page: z.number().int().min(1).max(SENSITIVE_REGION_MAX_PAGES) }),
   // 15. resolve.decide - the lawyer's own partition, run through the engine and
   //     committed as the case's new resolution receipt.
   //
@@ -378,7 +387,7 @@ export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePol
   // shape.  `batch.plan` writes nothing, so its answer is the plan the caller will
   // hand back to `batch.apply` - including the `scopeDigest` that names it.
   sensitiveBatchPlanSchema, sensitiveManualPlanSchema, sensitiveManualDraftSchema,
-  sensitiveRegionPlanSchema]);
+  sensitiveRegionPlanSchema, finalRegionPlanSchema, regionRenderResultSchema, regionPageResultSchema]);
 export const caseResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
   z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
@@ -426,7 +435,9 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'manual.revoke':
     case 'manual.state': return sensitiveManualDraftSchema.safeParse(result).success;
     case 'region.plan': return sensitiveRegionPlanSchema.safeParse(result).success;
-    case 'region.render': return false;
+    case 'region.final-plan': return finalRegionPlanSchema.safeParse(result).success;
+    case 'region.render': return regionRenderResultSchema.safeParse(result).success;
+    case 'region.page': return regionPageResultSchema.safeParse(result).success;
   }
 }
 

@@ -5308,7 +5308,9 @@
                         "SENSITIVE_REGION_REGION_STALE",
                         "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
                         "SENSITIVE_REGION_IMAGE_UNCHANGED",
-                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
+                        "SENSITIVE_REGION_OUTPUT_INVALID",
+                        "SENSITIVE_REGION_MANIFEST_TAMPERED"
                       ]
                     },
                     {
@@ -5759,6 +5761,415 @@
                 "stats"
               ],
               "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "finalRegionVersion": {
+                  "type": "string",
+                  "const": "sensitive-final-regions-v1"
+                },
+                "resolutionVersion": {
+                  "type": "string",
+                  "const": "sensitive-resolution-v1"
+                },
+                "sourceDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "resolutionDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "decisionDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "manualDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "contextDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "planDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "fill": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "const": 0
+                    },
+                    {
+                      "type": "number",
+                      "const": 0
+                    },
+                    {
+                      "type": "number",
+                      "const": 0
+                    },
+                    {
+                      "type": "number",
+                      "const": 255
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "publishable": {
+                  "type": "boolean"
+                },
+                "blockers": {
+                  "maxItems": 2,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "UNRESOLVED_CONFLICT",
+                      "UNDECIDED"
+                    ]
+                  }
+                },
+                "materials": {
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "documentId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9_.-]+$"
+                      },
+                      "pages": {
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "page": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 20
+                            },
+                            "width": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 2400
+                            },
+                            "height": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 2400
+                            },
+                            "imageSha256": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            },
+                            "boxes": {
+                              "maxItems": 2000,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "blockId": {
+                                    "type": "string",
+                                    "pattern": "^p\\d{4}-b\\d{4}$"
+                                  },
+                                  "page": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 20
+                                  },
+                                  "bbox": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 2400
+                                      },
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 2400
+                                      },
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 2400
+                                      },
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 2400
+                                      }
+                                    ],
+                                    "items": false,
+                                    "minItems": 4,
+                                    "maxItems": 4
+                                  },
+                                  "fill": {
+                                    "type": "array",
+                                    "prefixItems": [
+                                      {
+                                        "type": "number",
+                                        "const": 0
+                                      },
+                                      {
+                                        "type": "number",
+                                        "const": 0
+                                      },
+                                      {
+                                        "type": "number",
+                                        "const": 0
+                                      },
+                                      {
+                                        "type": "number",
+                                        "const": 255
+                                      }
+                                    ],
+                                    "items": false,
+                                    "minItems": 4,
+                                    "maxItems": 4
+                                  },
+                                  "rowIds": {
+                                    "maxItems": 2000,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 3,
+                                      "maxLength": 150,
+                                      "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
+                                    }
+                                  },
+                                  "ruleIds": {
+                                    "maxItems": 2000,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "pattern": "^rule-\\d{6}$"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "blockId",
+                                  "page",
+                                  "bbox",
+                                  "fill",
+                                  "rowIds",
+                                  "ruleIds"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "page",
+                            "width",
+                            "height",
+                            "imageSha256",
+                            "boxes"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "documentId",
+                      "pages"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "finalRegionVersion",
+                "resolutionVersion",
+                "sourceDigest",
+                "resolutionDigest",
+                "decisionDigest",
+                "manualDigest",
+                "contextDigest",
+                "planDigest",
+                "fill",
+                "publishable",
+                "blockers",
+                "materials"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "planDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "contextDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "pages": {
+                  "minItems": 1,
+                  "maxItems": 1280,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "documentId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9_.-]+$"
+                      },
+                      "page": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 20
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 8388608
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "boxCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000
+                      },
+                      "boxPixelCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000000000
+                      },
+                      "changedPixelCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000000000
+                      },
+                      "filledPixelCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000000000
+                      },
+                      "outsideChangedPixelCount": {
+                        "type": "number",
+                        "const": 0
+                      },
+                      "inputPixelSha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "outputPixelSha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "reencoded": {
+                        "type": "boolean"
+                      },
+                      "width": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 2400
+                      },
+                      "height": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 2400
+                      },
+                      "sourceSha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "documentId",
+                      "page",
+                      "bytes",
+                      "sha256",
+                      "boxCount",
+                      "boxPixelCount",
+                      "changedPixelCount",
+                      "filledPixelCount",
+                      "outsideChangedPixelCount",
+                      "inputPixelSha256",
+                      "outputPixelSha256",
+                      "reencoded",
+                      "width",
+                      "height",
+                      "sourceSha256"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "renderDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "planDigest",
+                "contextDigest",
+                "pages",
+                "renderDigest"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "documentId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9_.-]+$"
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "renderDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8388608
+                },
+                "image": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 11184812
+                }
+              },
+              "required": [
+                "documentId",
+                "page",
+                "renderDigest",
+                "sha256",
+                "bytes",
+                "image"
+              ],
+              "additionalProperties": false
             }
           ]
         }
@@ -5933,6 +6344,8 @@
                     "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
                     "SENSITIVE_REGION_IMAGE_UNCHANGED",
                     "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
+                    "SENSITIVE_REGION_OUTPUT_INVALID",
+                    "SENSITIVE_REGION_MANIFEST_TAMPERED",
                     "SENSITIVE_REGION_EXPORT_UNAVAILABLE",
                     "SENSITIVE_REGION_SOURCE_UNAVAILABLE"
                   ]
@@ -6058,7 +6471,9 @@
                         "SENSITIVE_REGION_REGION_STALE",
                         "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
                         "SENSITIVE_REGION_IMAGE_UNCHANGED",
-                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+                        "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED",
+                        "SENSITIVE_REGION_OUTPUT_INVALID",
+                        "SENSITIVE_REGION_MANIFEST_TAMPERED"
                       ]
                     }
                   ]

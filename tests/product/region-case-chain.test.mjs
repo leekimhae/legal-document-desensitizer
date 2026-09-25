@@ -5,6 +5,8 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { commitContainerSchema } from '../../desktop/electron/case/commit-container.ts';
+import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
+import { reviewContextDigest } from '../../desktop/shared/review-context.ts';
 import { RouteRecordStore } from '../../desktop/electron/sidecar/route-record-store.ts';
 import { qualityReport } from './fixtures/ocr-quality.mjs';
 import { defaultPolicy, digestOf, grantRecoveryRoot, host, makeCase, makeController,
@@ -18,8 +20,8 @@ const successful = async (controller, input) => {
   return answer.result;
 };
 
-test('region.plan binds real sealed OCR pages to the resolution, while render stays blocked', {
-  skip: process.platform !== 'win32' || !existsSync(host), timeout: 900_000,
+test('final region plan and safe page bind sealed OCR, decisions and restart reads', {
+  skip: process.platform !== 'win32' || !existsSync(host), timeout: 1_800_000,
 }, async () => {
   const fixture = JSON.parse(await readFile('tests/product/fixtures/region-materials.json', 'utf8'))
     .cases[0].materials[0];
@@ -88,11 +90,54 @@ test('region.plan binds real sealed OCR pages to the resolution, while render st
   for (const name of await readdir(join(info.caseRoot, '02_解析中间产物')))
     assert.equal(existsSync(join(info.caseRoot, '02_解析中间产物', name, 'region-input')), false,
       `raw OCR page copy survived region.plan job ${name}`);
-  const render = await send(controller, request(info, 'region.render', {
-    planDigest: plan.regionDigest, clientToken: randomUUID(),
+  const early = await successful(controller, request(info, 'region.final-plan'));
+  assert.equal(early.publishable, false);
+  assert.ok(early.blockers.includes('UNDECIDED'));
+  const listed = await successful(controller, request(info, 'review.list'));
+  assert.ok(listed.rows.length > 0);
+  for (const row of listed.rows) {
+    const before = await successful(controller, request(info, 'decisions.state'));
+    await successful(controller, request(info, 'review.decide', {
+      kind: 'confirm', rowId: row.rowId, actor: '刘律师',
+      expectedDecisionDigest: decisionTrailDigest(before),
+      reviewContextDigest: await reviewContextDigest(listed), clientToken: randomUUID(),
+    }));
+  }
+  const final = await successful(controller, request(info, 'region.final-plan'));
+  assert.equal(final.publishable, true);
+  const token = randomUUID();
+  const render = await successful(controller, request(info, 'region.render', {
+    planDigest: final.planDigest, clientToken: token,
   }));
-  assert.equal(render.ok, false);
-  assert.equal(render.error.code, 'SENSITIVE_REGION_EXPORT_UNAVAILABLE');
+  assert.equal(render.planDigest, final.planDigest);
+  assert.equal(render.pages.length, pages.length);
+  const replay = await successful(controller, request(info, 'region.render', {
+    planDigest: final.planDigest, clientToken: token,
+  }));
+  assert.deepEqual(replay, render);
+  const reused = await send(controller, request(info, 'region.render', {
+    planDigest: '0'.repeat(64), clientToken: token,
+  }));
+  assert.equal(reused.ok, false);
+  assert.equal(reused.error.code, 'IDEMPOTENCY_TOKEN_REUSED');
+  const storedPage = join(info.caseRoot, '05_发布暂存', 'regions', 'pages',
+    `${render.pages[0].sha256}.png`);
+  const storedBytes = await readFile(storedPage);
+  await writeFile(storedPage, Buffer.from('tampered safe page'));
+  try {
+    const corruptedReplay = await send(controller, request(info, 'region.render', {
+      planDigest: final.planDigest, clientToken: token,
+    }));
+    assert.equal(corruptedReplay.ok, false);
+    assert.equal(corruptedReplay.error.code, 'SENSITIVE_REGION_MANIFEST_TAMPERED');
+  } finally { await writeFile(storedPage, storedBytes); }
+  const readSafe = async (owner) => await successful(owner, request(info, 'region.page', {
+    renderDigest: render.renderDigest, documentId: info.materialId, page: 1,
+  }));
+  const safe = await readSafe(controller);
+  assert.equal(safe.sha256, render.pages[0].sha256);
+  assert.ok(Buffer.from(safe.image, 'base64').length > 0);
+  assert.deepEqual(await readSafe(await makeController(info)), safe);
   const pagePath = join(directory, pages[0].image.path);
   const originalPage = await readFile(pagePath);
   await writeFile(pagePath, Buffer.concat([originalPage, Buffer.from([0])]));
@@ -100,6 +145,11 @@ test('region.plan binds real sealed OCR pages to the resolution, while render st
     const changedPage = await send(controller, request(info, 'region.plan'));
     assert.equal(changedPage.ok, false);
     assert.equal(changedPage.error.code, 'SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+    const changedSafe = await send(controller, request(info, 'region.page', {
+      renderDigest: render.renderDigest, documentId: info.materialId, page: 1,
+    }));
+    assert.equal(changedSafe.ok, false);
+    assert.equal(changedSafe.error.code, 'SENSITIVE_REGION_SOURCE_UNAVAILABLE');
   } finally { await writeFile(pagePath, originalPage); }
   const restored = await successful(controller, request(info, 'region.plan'));
   assert.equal(restored.regionDigest, plan.regionDigest,

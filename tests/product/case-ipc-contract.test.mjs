@@ -13,7 +13,9 @@ const read = (path) => readFile(join(ROOT, path), 'utf8');
 test('the case channel carries exactly the design table, and says which names it answers', async () => {
   const contract = await import('../../desktop/shared/case-contract.ts');
   const design = await read('docs/WB-01-接线与权限设计.md');
-  const table = [...design.matchAll(/`([a-z]+\.[a-z]+)`/g)].map((match) => match[1]);
+  const regionDesign = await read('docs/superpowers/specs/2026-09-25-wb03-safe-image-readiness-design.md');
+  const table = [...(design + regionDesign).matchAll(/`([a-z]+\.[a-z-]+)`/g)]
+    .map((match) => match[1]);
   // The 22 names of §4.2.1 are a subset of all dotted names in the document, so the
   // check is one-directional on purpose: everything the channel declares has to
   // appear in the design, and the count has to be the design's own count.

@@ -4,7 +4,8 @@ import {
   SENSITIVE_REGION_MAX_SIDE, SENSITIVE_REGION_MAX_PIXELS,
   SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE,
 } from './region-contract.ts';
-import { SENSITIVE_RESOLUTION_VERSION } from './sensitive-contract.ts';
+import { SENSITIVE_RESOLUTION_VERSION, type CaseScanReceipt,
+  type SensitiveResolutionReceipt } from './sensitive-contract.ts';
 
 export const FINAL_REGIONS_VERSION = 'sensitive-final-regions-v1';
 const sha = z.string().regex(/^[0-9a-f]{64}$/);
@@ -80,6 +81,33 @@ function canonical(value: unknown): string {
     return `{${Object.keys(record).sort().map((key) => `${JSON.stringify(key)}:${canonical(record[key])}`).join(',')}}`;
   }
   return JSON.stringify(value);
+}
+
+/** A final page must use the scan that still describes the resolved source.
+ * Resolution adds case-wide mention/identity fields and replaces a scan's local
+ * token, so compare the original finding fields after omitting those additions. */
+export function regionSourceMatchesScan(policy: { enabled: readonly string[] },
+scan: Pick<CaseScanReceipt, 'enabled' | 'documents'>,
+resolution: Pick<SensitiveResolutionReceipt, 'enabled' | 'documents'>): boolean {
+  if (canonical(policy.enabled) !== canonical(scan.enabled)
+    || canonical(policy.enabled) !== canonical(resolution.enabled)
+    || scan.documents.length !== resolution.documents.length) return false;
+  for (let index = 0; index < scan.documents.length; index += 1) {
+    const scanned = scan.documents[index];
+    const resolved = resolution.documents[index];
+    if (scanned.documentId !== resolved.documentId
+      || scanned.textSha256 !== resolved.textSha256
+      || scanned.textLength !== resolved.textLength
+      || scanned.findings.length !== resolved.findings.length) return false;
+    for (let position = 0; position < scanned.findings.length; position += 1) {
+      const base = Object.fromEntries(Object.entries(resolved.findings[position])
+        .filter(([key]) => !['mentionId', 'entityId', 'suggestedToken'].includes(key)));
+      const scannedBase = Object.fromEntries(Object.entries(scanned.findings[position])
+        .filter(([key]) => key !== 'suggestedToken'));
+      if (canonical(base) !== canonical(scannedBase)) return false;
+    }
+  }
+  return true;
 }
 
 async function digest(value: unknown): Promise<string> {

@@ -24,6 +24,10 @@ import { SensitivePreviewError, buildSensitivePreview } from '../../shared/previ
 import { SENSITIVE_MANUAL_VERSION, sensitiveManualDraftSchema, sensitiveManualJournalSchema,
   sensitiveManualPlanSchema } from '../../shared/manual-contract.ts';
 import { sensitiveRegionPlanSchema } from '../../shared/region-contract.ts';
+import { finalRegionPlanSchema, regionSourceMatchesScan, verifyFinalRegionPlanDigests,
+  FINAL_REGIONS_VERSION } from '../../shared/final-region-contract.ts';
+import { regionManifestSchema, regionPageResultSchema,
+  regionRenderResultSchema } from '../../shared/region-render-contract.ts';
 import { RouteRecordStore } from '../sidecar/route-record-store.ts';
 import { ensureReviewSalt, readReviewSalt, reviewSaltValue } from './review-salt.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
@@ -32,6 +36,9 @@ import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { commitReplace, readCommitted, readLedger, withCaseLock } from './commit-store.ts';
 import { caseDocuments, EngineRefusal, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
+import { readRegionPage, RegionArtifactError, stageRegionProduct,
+  verifyRegionManifest } from './region-artifact-store.ts';
+import type { RegionSourceFile, RegionStagePayload } from './region-input-stage.ts';
 import { ensureSaltRecord } from './passphrase-record.ts';
 import type { CaseSessionRegistry } from './session-registry.ts';
 
@@ -1089,6 +1096,149 @@ export function createCaseController(deps: CaseControllerDeps) {
     });
   }
 
+  async function regionFinalInputInLock(broker: NativePathBroker, caseRoot: string,
+    workspaceId: string): Promise<{ payload: RegionStagePayload;
+      sources: RegionSourceFile[] }> {
+    const policy = await readPolicyInLock(broker, caseRoot, null);
+    const currentPolicyDigest = sha256(canonical(policy));
+    const scanned = await readCommitted(broker, caseRoot, 'scan.run');
+    if (scanned.kind === 'refused') throw new CaseRefusal(scanned.code);
+    if (scanned.kind === 'none') throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+    if (scanned.container.resultPayload.policyDigest !== currentPolicyDigest)
+      throw new CaseRefusal('SENSITIVE_POLICY_STALE');
+    const resolved = await readCommitted(broker, caseRoot, 'resolve.run');
+    if (resolved.kind === 'refused') throw new CaseRefusal(resolved.code);
+    if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+    const receipt = sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
+    const scan = caseScanReceiptSchema.parse(scanned.container.payload);
+    const { decision } = await reviewStateInLock(broker, caseRoot, workspaceId);
+    const materials: RegionStagePayload['materials'] = [];
+    const sources: RegionSourceFile[] = [];
+    for (const bound of receipt.documents) {
+      let source: Awaited<ReturnType<RouteRecordStore['ocrSource']>>;
+      try { source = await routes.ocrSource(workspaceId, bound.documentId); }
+      catch (error) {
+        if (error instanceof SidecarError) throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+        throw error;
+      }
+      if (!source || sha256(source.material.text) !== bound.textSha256)
+        throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+      materials.push(source.material);
+      sources.push(...source.imageFiles.map((file) =>
+        ({ documentId: bound.documentId, ...file })));
+    }
+    if (!regionSourceMatchesScan(policy, scan, receipt))
+      throw new CaseRefusal('SENSITIVE_RESOLUTION_STALE');
+    const { listing, journal, salt } = await manualSnapshotInLock(broker, caseRoot,
+      workspaceId);
+    // These are the exact OCR texts just sealed above. Reading caseDocuments here
+    // would open the same route a second time and could leak its storage error as
+    // an unrelated INTERNAL_ERROR before the region boundary names the refusal.
+    const documents = materials.map((material) => ({ documentId: material.documentId,
+      text: material.text }));
+    const manual = await runManual('manual.state', caseRoot, workspaceId,
+      { operation: 'state', documents, listing, journal, salt,
+        request: null, actor: null, at: null });
+    const manualDraft = sensitiveManualDraftSchema.parse(manual.draft);
+    return { payload: { sourceKind: 'ocr-verified', materials, receipt, decision,
+      manualDraft }, sources };
+  }
+
+  async function finalPlanInLock(broker: NativePathBroker, caseRoot: string,
+    workspaceId: string, staged?: Awaited<ReturnType<typeof regionFinalInputInLock>>) {
+    const region = staged ?? await regionFinalInputInLock(broker, caseRoot, workspaceId);
+    const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+      action: 'region.final-plan', caseRoot, caseId: workspaceId, input: {},
+      regionStage: region, sourceSha256: sha256(canonical(region.payload)), secret: null,
+    });
+    const plan = finalRegionPlanSchema.parse(engine.receipt);
+    if (!await verifyFinalRegionPlanDigests(plan))
+      throw new CaseRefusal('SENSITIVE_REGION_OUTPUT_INVALID');
+    return plan;
+  }
+
+  async function handleRegionFinalPlan(input: Extract<CaseRequest,
+    { action: 'region.final-plan' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) =>
+      await finalPlanInLock(broker, caseRoot, input.workspaceId));
+  }
+
+  async function handleRegionRender(input: Extract<CaseRequest,
+    { action: 'region.render' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    const outcome = await withCaseLock(caseRoot, async (broker) => {
+      const committed = await commitReplace(broker, {
+      caseRoot, action: 'region.render', workspaceId: input.workspaceId,
+      token: input.clientToken, requestId: input.requestId,
+      requestDigest: requestDigest('region.render', {
+        workspaceId: input.workspaceId, planDigest: input.planDigest,
+      }, { finalRegionVersion: FINAL_REGIONS_VERSION }),
+      body: async () => {
+        const region = await regionFinalInputInLock(broker, caseRoot, input.workspaceId);
+        const plan = await finalPlanInLock(broker, caseRoot, input.workspaceId, region);
+        if (plan.planDigest !== input.planDigest) throw new CaseRefusal('SENSITIVE_REGION_STALE');
+        if (!plan.publishable) throw new CaseRefusal('SENSITIVE_REGION_AGENT_UNPUBLISHABLE');
+        const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+          action: 'region.render', caseRoot, caseId: input.workspaceId, input: {},
+          regionStage: { ...region, planDigest: input.planDigest },
+          sourceSha256: sha256(canonical(region.payload)), secret: null,
+        });
+        const manifest = await stageRegionProduct(broker, caseRoot, input.workspaceId,
+          engine.outputDirectory, engine.outputIdentity, plan, engine.receipt);
+        const resultPayload = regionRenderResultSchema.parse({
+          planDigest: manifest.planDigest, contextDigest: manifest.contextDigest,
+          pages: manifest.pages, renderDigest: manifest.renderDigest,
+        });
+        return { inputDigest: intentDigest('region.render', {
+          planDigest: input.planDigest, contextDigest: plan.contextDigest }),
+          stableDigest: sha256(canonical(resultPayload)), resultPayload,
+          payload: manifest as unknown as Record<string, unknown> };
+      },
+      });
+      if (committed.kind === 'committed') {
+        const current = await readCommitted(broker, caseRoot, 'region.render');
+        if (current.kind === 'refused') throw new CaseRefusal(current.code);
+        if (current.kind === 'none') throw new CaseRefusal('IDEMPOTENCY_RESULT_UNAVAILABLE');
+        const manifest = await verifyRegionManifest(broker, caseRoot,
+          current.container.payload);
+        if (manifest.renderDigest !== committed.payload.renderDigest)
+          throw new CaseRefusal('IDEMPOTENCY_DIVERGENCE');
+        const plan = await finalPlanInLock(broker, caseRoot, input.workspaceId);
+        if (plan.planDigest !== manifest.planDigest
+          || plan.contextDigest !== manifest.contextDigest)
+          throw new CaseRefusal('SENSITIVE_REGION_STALE');
+      }
+      return committed;
+    });
+    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    return regionRenderResultSchema.parse(outcome.payload);
+  }
+
+  async function handleRegionPage(input: Extract<CaseRequest, { action: 'region.page' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) => {
+      const current = await readCommitted(broker, caseRoot, 'region.render');
+      if (current.kind === 'refused') throw new CaseRefusal(current.code);
+      if (current.kind === 'none') throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
+      const manifest = regionManifestSchema.parse(current.container.payload);
+      if (manifest.workspaceId !== input.workspaceId || manifest.renderDigest !== input.renderDigest)
+        throw new CaseRefusal('SENSITIVE_REGION_STALE');
+      const plan = await finalPlanInLock(broker, caseRoot, input.workspaceId);
+      if (plan.planDigest !== manifest.planDigest || plan.contextDigest !== manifest.contextDigest)
+        throw new CaseRefusal('SENSITIVE_REGION_STALE');
+      await verifyRegionManifest(broker, caseRoot, manifest);
+      const bytes = await readRegionPage(broker, caseRoot, manifest,
+        input.documentId, input.page);
+      const metadata = manifest.pages.find((page) => page.documentId === input.documentId
+        && page.page === input.page);
+      if (!metadata) throw new CaseRefusal('SENSITIVE_REGION_MANIFEST_TAMPERED');
+      return regionPageResultSchema.parse({ documentId: input.documentId,
+        page: input.page, renderDigest: manifest.renderDigest, sha256: metadata.sha256,
+        bytes: bytes.length, image: bytes.toString('base64') });
+    });
+  }
+
   function engineDeps(timeoutMs: number): CaseEngineDeps {
     return { store: deps.store, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot,
       timeoutMs, sendSecret: deps.sendSecret };
@@ -1170,7 +1320,9 @@ export function createCaseController(deps: CaseControllerDeps) {
           case 'manual.revoke': result = await handleManualWrite(input); break;
           case 'manual.state': result = await handleManualState(input); break;
           case 'region.plan': result = await handleRegionPlan(input); break;
-          case 'region.render': throw new CaseRefusal('SENSITIVE_REGION_EXPORT_UNAVAILABLE');
+          case 'region.final-plan': result = await handleRegionFinalPlan(input); break;
+          case 'region.render': result = await handleRegionRender(input); break;
+          case 'region.page': result = await handleRegionPage(input); break;
           default:
             // The channel table declares more actions than this step answers, and
             // the contract says which: `CASE_WIRED_ACTIONS`.  A name outside it is
@@ -1240,6 +1392,10 @@ export function createCaseController(deps: CaseControllerDeps) {
         if (error instanceof EngineRefusal && caseErrorCodeSchema.safeParse(error.code).success) {
           if (task) finishTask(task, refusalTaskState(error.code), error.code as CaseErrorCode);
           return caseFailure(input.requestId, error.code as CaseErrorCode);
+        }
+        if (error instanceof RegionArtifactError) {
+          if (task) finishTask(task, 'failed', error.code);
+          return caseFailure(input.requestId, error.code);
         }
         if (task && !cancelledByNavigation)
           finishTask(task, 'failed', error instanceof CaseRefusal || error instanceof WorkspaceError ? error.code : 'INTERNAL_ERROR');

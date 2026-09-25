@@ -51,6 +51,7 @@ export const CASE_ARTIFACTS = Object.freeze({
   // action, and the ledger's "is this container the one I wrote" comparison
   // would then have nothing to compare against.
   'vault.seal': MAPPING_ARTIFACT,
+  'region.render': '05_发布暂存/regions/current.commit.json',
 });
 
 export const ledgerPath = (caseRoot: string): string => join(caseRoot, IDEMPOTENCY_SECTION, IDEMPOTENCY_NAME);

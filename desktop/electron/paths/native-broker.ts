@@ -68,6 +68,16 @@ export class NativePathBroker {
   async writeNew(path: string, bytes: Buffer, check: PathCheck = {}): Promise<void> {
     if (bytes.length > 1048576) throw new PathError('PATH_LIMIT'); z.strictObject({ bytes: z.literal(bytes.length) }).parse(await this.request('write', path, { ...check, data: bytes.toString('base64') }));
   }
+  /** Copy a checked source into a new checked child without putting image bytes
+   *  on the JSON pipe. The source handle rejects writers for the entire copy. */
+  async copyNew(source: string, destination: string, check: PathCheck & {
+    destinationAnchor: string; destinationAnchorIdentity: string;
+    expectedSha256: string; maxBytes: number;
+  }): Promise<{ bytes: number; sha256: string; identity: string }> {
+    return z.strictObject({ bytes: z.number().int().positive().max(check.maxBytes),
+      sha256: z.literal(check.expectedSha256), identity: z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/) })
+      .parse(await this.request('copy-new', source, { ...check, destination }));
+  }
   /** Appends through the handle that was validated, after the two CAS readings
    *  agree.  Returns the identity so a caller can keep using it without a second
    *  inspect - and so the value it holds is one the broker observed. */

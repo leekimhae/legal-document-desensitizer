@@ -336,13 +336,75 @@ public static class Broker {
         RemoveOne(path,identity,anchor,anchorIdentity);
         return new Dictionary<string, object> {{"applied",true}};
     }
+    static object CopyNew(Dictionary<string, object> input, string path, string anchor, string anchorIdentity,
+                          string identity) {
+        string destination = Validate(Str(input,"destination"));
+        string targetAnchor = Str(input,"destinationAnchor");
+        string targetAnchorIdentity = Str(input,"destinationAnchorIdentity");
+        string expected = Str(input,"expectedSha256");
+        if (identity == null || anchor == null || targetAnchor == null ||
+            !Regex.IsMatch(expected,"^[a-f0-9]{64}$") ||
+            !Regex.IsMatch(targetAnchorIdentity,"^[a-f0-9]{8}:[a-f0-9]{16}$")) Fail("PATH_PROTOCOL");
+        int maximum = Number(input,"maxBytes",4*1024*1024);
+        using (PathLease source = Open(path,0x80000000u,3u,anchor,anchorIdentity)) {
+            Expected(source,identity);
+            if ((source.Info.Attributes & 0x10) != 0 || Size(source.Info) == 0 || Size(source.Info) > maximum)
+                Fail("PATH_LIMIT");
+            string actual;
+            using (SHA256 hash = SHA256.Create()) {
+                byte[] chunk = new byte[65536]; long remaining = Size(source.Info);
+                while (remaining > 0) {
+                    uint got; uint want = (uint)Math.Min((long)chunk.Length,remaining);
+                    if (!ReadFile(source.Handle,chunk,want,out got,IntPtr.Zero)) NativeFailure();
+                    if (got == 0) Fail("PATH_CHANGED");
+                    hash.TransformBlock(chunk,0,(int)got,null,0);
+                    remaining -= got;
+                }
+                hash.TransformFinalBlock(new byte[0],0,0);
+                actual = BitConverter.ToString(hash.Hash).Replace("-","").ToLowerInvariant();
+            }
+            if (actual != expected) Fail("PATH_CHANGED");
+            // The parent is pinned separately from the source's anchor; no
+            // directory borrowed from an OCR route can become an output target.
+            using (PathLease parent = Open(Parent(destination),0x80u,3u,targetAnchor,targetAnchorIdentity)) {
+                if ((parent.Info.Attributes & 0x10) == 0) Fail("PATH_DENIED");
+            }
+            string createdIdentity = null;
+            try {
+                using (PathLease target = Open(destination,0x40000000u,1u,targetAnchor,targetAnchorIdentity)) {
+                    createdIdentity = Identity(target.Info);
+                    if ((target.Info.Attributes & 0x10) != 0) Fail("PATH_DENIED");
+                    if (!SetFilePointerEx(source.Handle,0L,IntPtr.Zero,0)) NativeFailure();
+                    using (FileStream reader = new FileStream(source.Handle,FileAccess.Read))
+                    using (FileStream writer = new FileStream(target.Handle,FileAccess.Write)) {
+                        byte[] chunk = new byte[65536]; int got; long count = 0;
+                        while ((got = reader.Read(chunk,0,chunk.Length)) > 0) {
+                            count += got; if (count > maximum) Fail("PATH_LIMIT");
+                            writer.Write(chunk,0,got);
+                        }
+                        if (count != Size(source.Info)) Fail("PATH_CHANGED");
+                        writer.Flush(true);
+                    }
+                }
+            } catch {
+                if (createdIdentity != null) {
+                    try { RemoveOne(destination,createdIdentity,targetAnchor,targetAnchorIdentity); }
+                    catch { Fail("PATH_IO"); }
+                }
+                throw;
+            }
+            return new Dictionary<string, object> { {"bytes",Size(source.Info)}, {"sha256",actual},
+                                                    {"identity",createdIdentity} };
+        }
+    }
     static object Execute(Dictionary<string, object> input) {
-        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","data","sid","access","destination","expectedBytes","expectedDigest"};
+        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","data","sid","access","destination","destinationAnchor","destinationAnchorIdentity","expectedSha256","expectedBytes","expectedDigest"};
         foreach (string key in input.Keys) if (!allowed.Contains(key)) Fail("PATH_PROTOCOL");
         string op = Str(input,"op"), path = Str(input,"path"), anchor = Str(input,"anchor",true), anchorIdentity = Str(input,"anchorIdentity",true);
         string identity = Str(input,"identity",true);
         if ((anchor == null) != (anchorIdentity == null)) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");
+        if (op == "copy-new") return CopyNew(input,path,anchor,anchorIdentity,identity);
         if (op == "move-new") {
             string destination = Validate(Str(input,"destination"));
             // Only a same-parent insertion; never replace even an empty destination.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { commitContainerSchema } from '../../desktop/electron/case/commit-container.ts';
@@ -85,6 +85,9 @@ test('region.plan binds real sealed OCR pages to the resolution, while render st
   assert.equal(plan.materials[0].text, fixture.text);
   assert.ok(plan.stats.boxCount > 0);
   assert.equal('image' in plan.materials[0].pages[0], false);
+  for (const name of await readdir(join(info.caseRoot, '02_解析中间产物')))
+    assert.equal(existsSync(join(info.caseRoot, '02_解析中间产物', name, 'region-input')), false,
+      `raw OCR page copy survived region.plan job ${name}`);
   const render = await send(controller, request(info, 'region.render', {
     planDigest: plan.regionDigest, clientToken: randomUUID(),
   }));

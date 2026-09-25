@@ -25,5 +25,7 @@ test('WB-03 window fixture is a sealed OCR source the product revalidates', {
     assert.equal(source.material.text, staged.text);
     assert.ok(source.material.pages[0].blocks.length > 0);
     assert.equal(source.material.pages[0].imageSha256, staged.pages[0].imageSha256);
+    assert.equal(source.imageFiles[0].sha256, staged.pages[0].imageSha256);
+    assert.equal(source.imageFiles[0].bytes, (await readFile(source.imageFiles[0].path)).length);
   } finally { await rm(base, { recursive: true, force: true }); }
 });

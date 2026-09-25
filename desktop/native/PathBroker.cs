@@ -285,7 +285,9 @@ public static class Broker {
     static void ValidateTree(PathLease root, string path, int depth, List<PathLease> handles) {
         if (depth > 16) Fail("PATH_LIMIT");
         foreach (string name in Children(path)) {
-            if (handles.Count >= 1024) Fail("PATH_LIMIT");
+            // WB-03 can hold 64 materials x 20 source pages and the same number
+            // of safe outputs under one job. Keep the bounded walk above both.
+            if (handles.Count >= 4096) Fail("PATH_LIMIT");
             string child = path + "\\" + name;
             PathLease item = Open(child, 0x80, 3, root.Path, Identity(root.Info)); handles.Add(item);
             if ((item.Info.Attributes & 0x10) != 0) ValidateTree(root, child, depth + 1, handles);

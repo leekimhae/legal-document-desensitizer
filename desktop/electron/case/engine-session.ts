@@ -31,6 +31,8 @@ import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { NativeHostTransport } from '../sidecar/host-transport.ts';
 import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
 import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
+import { RegionStageError, removeRegionInput, stageRegionInput,
+  type RegionSourceFile, type RegionStagePayload, type RegionIndexReference } from './region-input-stage.ts';
 
 /** The engine methods this phase calls.  Each one is a `sidecar_worker` op that
  *  already existed; none was added for WB-02, and `resolve.decide` adds none
@@ -145,6 +147,8 @@ export interface CaseEngineResult {
    *  the receipt's and only the receipt's (§4.7.4.4 的 (i)：无线回报仍 ＝
    *  `envelope_receipt` 的既有 16 字段). */
   product: Buffer | null;
+  outputDirectory: string;
+  outputIdentity: string;
 }
 
 /** Run one case job inside the sandbox and return the worker's answer.
@@ -163,6 +167,8 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
    *  up for the envelope would be a parameter the host validates and the worker
    *  then ignores, which is worse than not sending it. */
   sourceSha256: string;
+  regionStage?: { payload: RegionStagePayload; sources: readonly RegionSourceFile[];
+    planDigest?: string };
   /** The passphrase, already collected natively (C3) and already validated for
    *  shape by the caller.  `null` for actions that need no secret. */
   secret: Buffer | null;
@@ -180,7 +186,9 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
   // a lease from a dead job can never be renewed by a live one.
   const binding = { owner: randomUUID(), workspaceId: request.caseId, jobId };
   let grantId: string | undefined;
-  let cleaned = false;
+  let regionReference: RegionIndexReference | undefined;
+  let outputDirectoryForCleanup: string | undefined;
+  let outputIdentityForCleanup: string | undefined;
   try {
     // The grant is the module role: it covers the case's imported inputs and one
     // output directory, which is exactly the reach this job needs.  `issue`
@@ -206,6 +214,16 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     const outputDirectory = join(request.caseRoot, '02_解析中间产物', jobId);
     const outputInfo = await broker.inspect(outputDirectory);
     const caseIdentity = await broker.inspect(request.caseRoot);
+    outputDirectoryForCleanup = outputDirectory;
+    outputIdentityForCleanup = outputInfo.identity;
+    if (request.regionStage) {
+      regionReference = await stageRegionInput(broker, outputDirectory, outputInfo.identity,
+        request.regionStage.payload, request.regionStage.sources);
+    }
+    const frameInput = regionReference
+      ? { ...regionReference, ...(request.regionStage?.planDigest
+        ? { planDigest: request.regionStage.planDigest } : {}) }
+      : request.input;
 
     const frame = sidecarRequestSchema.parse({
       protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId, caseId: request.caseId,
@@ -216,7 +234,8 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
       // expects to find the ids and paths it routes on.
       params: { inputPath: request.caseRoot, outputPath: outputDirectory,
         inputIdentity: caseIdentity.identity, outputDirectoryIdentity: outputInfo.identity,
-        format: 'txt', sourceSha256: request.sourceSha256, input: request.input },
+        format: 'txt', sourceSha256: regionReference?.indexSha256 ?? request.sourceSha256,
+        input: frameInput },
       timeoutMs: deps.timeoutMs,
     });
 
@@ -263,7 +282,6 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
       host.send({ protocolVersion: 1, type: 'host.prepare', jobId, installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot });
     } catch { host.terminate(); }
     const terminal = await resultPromise;
-    cleaned = true;
     if (terminal.type !== 'result') throw new EngineRefusal('INTERNAL_ERROR');
     const result = terminal.result as Record<string, unknown>;
     const receipt = result.receipt as Record<string, unknown> | undefined;
@@ -271,13 +289,20 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     // Read before the `finally` reclaims the grant: the body is the job's own
     // output, and a job whose tree has been reclaimed has nothing left to read.
     const product = await readProductBody(broker, outputDirectory, outputInfo.identity, request.action);
-    return { raw: result, receipt, product };
+    return { raw: result, receipt, product,
+      outputDirectory, outputIdentity: outputInfo.identity };
   } finally {
-    try { if (grantId) await grants.revoke(grantId, binding); await grants.close(); }
-    // Cleanup failure is not swallowed: a job whose tree was not reclaimed has
-    // not finished, whatever its answer said.
-    catch { throw new EngineRefusal('ISOLATION_REQUIRED'); }
-    finally { await broker.close(); }
+    let cleanupFailed = false;
+    try { if (grantId) await grants.revoke(grantId, binding); }
+    catch { cleanupFailed = true; }
+    try {
+      if (regionReference && outputDirectoryForCleanup && outputIdentityForCleanup)
+        await removeRegionInput(broker, outputDirectoryForCleanup,
+          outputIdentityForCleanup, regionReference);
+    } catch { cleanupFailed = true; }
+    try { await grants.close(); } catch { cleanupFailed = true; }
+    await broker.close();
+    if (cleanupFailed) throw new EngineRefusal('ISOLATION_REQUIRED');
   }
 }
 
@@ -308,6 +333,7 @@ export async function runCaseJob(deps: CaseEngineDeps, request: Parameters<typeo
   try {
     return await runCaseJobOnce(deps, request);
   } catch (error) {
+    if (error instanceof RegionStageError) throw new EngineRefusal(error.code);
     throw classifyEngineError(error) ?? error;
   }
 }

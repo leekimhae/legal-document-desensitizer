@@ -52,6 +52,9 @@ export const SENSITIVE_REGION_MAX_TEXT = 1_000_000;
 // bytes plus a fixed per-block overhead, and the raw bytes are at most
 // `MAX_PIXELS` four-byte pixels plus one filter byte per row.
 export const SENSITIVE_REGION_MAX_OUTPUT_BYTES = 8 * 1024 * 1024;
+export const SENSITIVE_REGION_MAX_INDEX_BYTES = 32 * 1024 * 1024;
+export const SENSITIVE_REGION_MAX_JOB_INPUT_BYTES = 256 * 1024 * 1024;
+export const SENSITIVE_REGION_MAX_JOB_OUTPUT_BYTES = 256 * 1024 * 1024;
 // The engine's own pattern is Python's (`\Z`), and it is pinned as that literal
 // rather than as a JavaScript one: the pin is compared byte-for-byte against what
 // the engine prints, and the validator below is a separate, JavaScript-valid

@@ -295,6 +295,7 @@ export const MEMBERSHIP = {
     'tests/product/manual-journal-store.test.mjs',
     'tests/product/region-export-block.test.mjs',
     'tests/product/region-case-chain.test.mjs',
+    'tests/product/region-input-stage.test.mjs',
     'tests/product/region-plan-schema.test.mjs',
     'tests/product/final-region-contract.test.mjs',
     'tests/product/region-plan-panel.test.mjs',

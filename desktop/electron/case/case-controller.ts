@@ -1065,6 +1065,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (resolved.kind === 'none') throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
       const receipt = sensitiveResolutionReceiptSchema.parse(resolved.container.payload);
       const materials = [];
+      const imageFiles = [];
       for (const bound of receipt.documents) {
         let source: Awaited<ReturnType<RouteRecordStore['ocrSource']>>;
         try { source = await routes.ocrSource(input.workspaceId, bound.documentId); }
@@ -1075,10 +1076,13 @@ export function createCaseController(deps: CaseControllerDeps) {
         if (!source || sha256(source.material.text) !== bound.textSha256)
           throw new CaseRefusal('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
         materials.push(source.material);
+        imageFiles.push(...source.imageFiles.map((file) => ({ documentId: bound.documentId, ...file })));
       }
-      const payload = { materials, receipt, sourceKind: 'ocr-verified' };
+      const payload = { materials, receipt, sourceKind: 'ocr-verified' as const };
       const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
         action: 'region.plan', caseRoot, caseId: input.workspaceId, input: payload,
+        regionStage: { payload: { ...payload, decision: null, manualDraft: null },
+          sources: imageFiles },
         sourceSha256: sha256(canonical({ payload })), secret: null,
       });
       return sensitiveRegionPlanSchema.parse(engine.receipt);

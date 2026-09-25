@@ -550,14 +550,13 @@ def case_manual(request, cwd):
 def case_region_plan(request, cwd):
     """Return coordinates only; no image bytes or publishable product leave this op."""
     module = importlib.import_module("desensitizer_core.sensitive.regions")
-    _case_inputs(request, cwd)
-    payload = request["params"]["input"]
-    if set(payload) != {"materials", "receipt", "sourceKind"} or payload["sourceKind"] != "ocr-verified":
-        raise WorkerError()
+    payload = _region_index(request, cwd)
     try:
         plan = module.plan_regions(payload["materials"], payload["receipt"], verified_images=True)
     except module.RegionError as error:
         raise EngineError(error.code) from None
+    if len(json.dumps(plan, ensure_ascii=False).encode('utf-8')) > MAX_FRAME_BYTES - 4096:
+        raise EngineError('RESOURCE_LIMIT')
     return {"engine": "sensitive", "state": "complete", "productionReady": False,
             "receipt": plan}
 

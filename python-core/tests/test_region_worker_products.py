@@ -85,6 +85,13 @@ class RegionFiles(unittest.TestCase):
         self.assertEqual(digest(output.read_bytes()), result['pages'][0]['sha256'])
         self.assertGreater(result['pages'][0]['changedPixelCount'], 0)
 
+    def test_ocr_suggestion_plan_uses_the_same_fixed_index(self):
+        preview = copy.deepcopy(self.request)
+        preview['method'] = 'sensitive.region-plan'
+        answer = worker.case_region_plan(preview, self.job)['receipt']
+        self.assertEqual(answer['regionVersion'], regions.REGIONS_VERSION)
+        self.assertEqual(answer['materials'][0]['documentId'], 'm1')
+
     def test_wrong_index_digest_and_forged_page_name_refuse(self):
         changed = copy.deepcopy(self.request)
         changed['params']['input']['indexSha256'] = '0' * 64
@@ -132,6 +139,39 @@ class RegionFiles(unittest.TestCase):
         self.assertEqual((job / 'region-input' / name).read_bytes(),
                          (job / 'region-output' / name).read_bytes())
         self.assertFalse(result['pages'][0]['reencoded'])
+
+    def test_cancel_after_first_page_leaves_no_committed_receipt(self):
+        plan = worker.case_region_final_plan(self.request, self.job)['receipt']
+        rendering = copy.deepcopy(self.request)
+        rendering['method'] = 'sensitive.region-render'
+        rendering['params']['input']['planDigest'] = plan['planDigest']
+
+        class CancelAfterPage:
+            checks = 0
+
+            def check_running(self):
+                self.checks += 1
+                if self.checks == 3:
+                    raise worker.WorkerError('CANCELLED')
+
+        with self.assertRaises(worker.WorkerError) as caught:
+            worker.case_region_render(rendering, self.job, CancelAfterPage())
+        self.assertEqual(caught.exception.code, 'CANCELLED')
+        output = self.job / 'region-output'
+        self.assertTrue((output / 'page-0001-0001.png').exists())
+        self.assertFalse((output / 'receipt.json').exists())
+
+    def test_output_job_bound_refuses_before_first_page_commit(self):
+        plan = worker.case_region_final_plan(self.request, self.job)['receipt']
+        rendering = copy.deepcopy(self.request)
+        rendering['method'] = 'sensitive.region-render'
+        rendering['params']['input']['planDigest'] = plan['planDigest']
+        with patch.object(worker, 'REGION_JOB_OUTPUT_LIMIT', 1):
+            with self.assertRaises(worker.EngineError) as caught:
+                worker.case_region_render(rendering, self.job)
+        self.assertEqual(caught.exception.code, 'RESOURCE_LIMIT')
+        self.assertFalse((self.job / 'region-output' / 'receipt.json').exists())
+        self.assertFalse((self.job / 'region-output' / 'page-0001-0001.png').exists())
 
 
 if __name__ == '__main__':

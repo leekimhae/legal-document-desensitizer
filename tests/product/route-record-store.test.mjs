@@ -55,6 +55,14 @@ async function setup(t,pdf=false){
  const record={schemaVersion:1,policyVersion:'pdf-route-v1',workspaceId:workspace.workspaceId,materialId:material.materialId,routeJobId:randomUUID(),sourceSha256:material.sha256,mode:'force-markitdown',sample:null,attempts:[{engine:'markitdown',engineVersion:'0.1.7',durationMs:10,status:'succeeded',jobId}],status:'succeeded',finalEngine:'markitdown',artifact:{jobId,output:'document.md',sha256:digest('synthetic markdown'),bytes:18},productionReady:false,completedAt:'2026-09-10T12:00:00.000Z',durationMs:20};
  return {record,directory,records:new RouteRecordStore(store)};
 }
+
+test('startup recovery removes abandoned region input but preserves completed job files',async t=>{
+ const f=await setup(t),job=join(f.directory,f.record.attempts[0].jobId),raw=join(job,'region-input');
+ await mkdir(raw);await writeFile(join(raw,'page-0001.png'),'private source copy');
+ await f.records.recover();
+ assert.equal(existsSync(raw),false);
+ assert.equal((await readFile(join(job,'document.md'),'utf8')),'synthetic markdown');
+});
 test('strict route schemas reject impossible states, paths, unknown fields and duplicate engines',async()=>{
  assert.ok(existsSync('desktop/shared/routing-contract.ts'),'routing schemas must exist');const {routeRecordSchema}=await import('../../desktop/shared/routing-contract.ts');
  const record={schemaVersion:1,policyVersion:'pdf-route-v1',workspaceId:randomUUID(),materialId:randomUUID(),routeJobId:randomUUID(),sourceSha256:'a'.repeat(64),mode:'auto',sample:null,attempts:[],status:'failed',finalEngine:null,errorCode:'INTERNAL_ERROR',failureStage:'sampling',productionReady:false,completedAt:'2026-09-10T12:00:00.000Z',durationMs:20};assert.equal(routeRecordSchema.safeParse(record).success,true);

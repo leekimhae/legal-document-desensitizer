@@ -6,6 +6,7 @@ import { ocrResultSchema } from '../../shared/ocr-contract.ts';
 import { pdfSampleResultSchema } from '../../shared/pdf-routing-contract.ts';
 import { compareRouteSummaries,routeRecordSchema,routeSummary,type RouteRecord } from '../../shared/routing-contract.ts';
 import { importedInputs } from '../import/import-store.ts';
+import { recoverRegionInputs } from '../case/region-input-stage.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { strictJson } from '../ipc/strict-json.ts';
@@ -122,6 +123,7 @@ export class RouteRecordStore {
     const doc=await validateOcrArtifacts(broker,directory,info.identity,receipt.result,
       {includeCompletionReceipt:true});
     const pages=[];
+    const imageFiles=[];
     for(const page of doc.pages){
      const path=join(directory,page.image.path),check={anchor:directory,anchorIdentity:info.identity};
      const image=await broker.inspect(path,check);
@@ -137,14 +139,24 @@ export class RouteRecordStore {
      }));
      pages.push({page:page.page,width:page.width,height:page.height,imageSha256:page.image.sha256,
       channels:header[25]===2?3:4,blocks});
+     imageFiles.push({page:page.page,path,anchor:directory,anchorIdentity:info.identity,
+      identity:image.identity,bytes:image.bytes,sha256:page.image.sha256});
     }
     return {sourceSha256:source.sha256,jobId,routeJobId:record.routeJobId,
-      material:{documentId:materialId,text:pages.flatMap(page=>page.blocks.map(block=>block.text)).join('\n'),pages}};
+      material:{documentId:materialId,text:pages.flatMap(page=>page.blocks.map(block=>block.text)).join('\n'),pages},
+      imageFiles};
    }finally{await broker.close();}
   });
  }
  async recover(){
   const entries=await opendir(this.store.internalRoot);let count=0;
-  for await(const entry of entries){if(uuidSchema.safeParse(entry.name).success){if(++count>1024)throw new SidecarError('RESOURCE_LIMIT');await this.list(entry.name);}}
+  for await(const entry of entries){if(uuidSchema.safeParse(entry.name).success){
+   if(++count>1024)throw new SidecarError('RESOURCE_LIMIT');
+   await this.store.transaction(entry.name,async({caseRoot})=>{
+    const broker=new NativePathBroker();
+    try{await recoverRegionInputs(broker,caseRoot);}finally{await broker.close();}
+   });
+   await this.list(entry.name);
+  }}
  }
 }

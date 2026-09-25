@@ -5,7 +5,7 @@ import { sidecarMessageSchema, type SidecarMessage, type SidecarRequest } from '
 import { ERROR_MESSAGES, type ErrorCode } from '../../shared/ipc-contract.ts';
 import { PathError } from '../paths/native-broker.ts';
 
-export class SidecarError extends Error {readonly code:ErrorCode;readonly jobId?:string;constructor(code:ErrorCode,jobId?:string){super(ERROR_MESSAGES[code]);this.code=code;this.jobId=jobId;}}
+export class SidecarError extends Error {readonly code:string;readonly jobId?:string;constructor(code:string,jobId?:string){super(ERROR_MESSAGES[code as ErrorCode] ?? ERROR_MESSAGES.INTERNAL_ERROR);this.code=code;this.jobId=jobId;}}
 export function normalizeChildError(error:unknown,jobId:string|undefined,fallback:ErrorCode):SidecarError {
   const code=(error as {code?:unknown})?.code;
   const failure=error instanceof SidecarError?error.code:error instanceof PathError||typeof code==='string'&&/^(PATH_|IMPORT_)/.test(code)?'INVALID_RESPONSE':fallback;
@@ -27,7 +27,7 @@ interface Hooks {
 export function superviseConversation(host:HostTransport,input:SidecarRequest,hooks:Hooks):Promise<Terminal> {
   return new Promise((resolve,reject)=>{
     let phase:'preparing'|'starting'|'running'|'exited'|'cleaning'|'cleaned'='preparing';
-    let conversation:SidecarConversation|null=null,terminal:Terminal|null=null,reason:ErrorCode|null=null;
+    let conversation:SidecarConversation|null=null,terminal:Terminal|null=null,reason:string|null=null;
     let finished=false,prepared=false,exited=false,cancelSent=false,terminated=false,caseCleaned=false;
     let queue=Promise.resolve(),queued=0;let deadline=performance.now()+(hooks.prepareTimeoutMs??60_000);
     const control=(type:string)=>({protocolVersion:1,type,jobId:input.jobId});

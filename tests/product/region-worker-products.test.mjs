@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { link, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -30,6 +30,19 @@ test('verified file staging copies a 2 MiB OCR page without a Sidecar frame', as
   assert.equal(copied.sha256, digest);
   assert.equal(copied.bytes, bytes.length);
   assert.deepEqual(await readFile(target), bytes);
+  const { encodeFrame } = await import('../../desktop/electron/ipc/sidecar-codec.ts');
+  const request = {
+    protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId: randomUUID(),
+    caseId: randomUUID(), method: 'sensitive.region-final-plan', timeoutMs: 1000,
+    params: { inputPath: root, outputPath: output, inputIdentity: (await broker.inspect(root)).identity,
+      outputDirectoryIdentity: outputRoot.identity, format: 'txt', sourceSha256: digest,
+      input: { indexSha256: digest, indexBytes: 500, indexIdentity: sourceInfo.identity } },
+  };
+  const frame = encodeFrame(request);
+  assert.ok(frame.length < 4096, 'the 2 MiB image must stay outside the Sidecar frame');
+  const renderFrame = encodeFrame({ ...request, method: 'sensitive.region-render',
+    params: { ...request.params, input: { ...request.params.input, planDigest: digest } } });
+  assert.ok(renderFrame.length < 4096);
   await assert.rejects(broker.copyNew(sourceFile, target, {
     identity: sourceInfo.identity, anchor: source, anchorIdentity: sourceRoot.identity,
     destinationAnchor: output, destinationAnchorIdentity: outputRoot.identity,

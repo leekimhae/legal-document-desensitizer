@@ -46,6 +46,8 @@ export const CASE_ENGINE_METHODS = Object.freeze({
   'manual.revoke': 'sensitive.manual',
   'manual.state': 'sensitive.manual',
   'region.plan': 'sensitive.region-plan',
+  'region.final-plan': 'sensitive.region-final-plan',
+  'region.render': 'sensitive.region-render',
 } as const);
 
 export type CaseEngineAction = keyof typeof CASE_ENGINE_METHODS;
@@ -67,7 +69,8 @@ const ENGINE_CODE = /^[A-Z][A-Z0-9_]{2,63}$/u;
 export function classifyEngineError(error: unknown): EngineRefusal | null {
   if (!(error instanceof SidecarError)) return null;
   const code = String(error.code ?? '');
-  if (code === 'CANCELLED' || code === 'TIMEOUT') return new EngineRefusal(code);
+  if (code === 'CANCELLED' || code === 'TIMEOUT' || code === 'RESOURCE_LIMIT')
+    return new EngineRefusal(code);
   // The supervisor normalises a worker's own `error` frame into a SidecarError
   // whose code is the worker's code, so the naming test is the discriminator.
   return ENGINE_CODE.test(code) && code.startsWith('SENSITIVE_') ? new EngineRefusal(code) : null;

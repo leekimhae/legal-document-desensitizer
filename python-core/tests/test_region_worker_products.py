@@ -1,0 +1,138 @@
+"""Fixed-name WB-03 Sidecar input and pagewise safe products."""
+import base64
+import copy
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.dont_write_bytecode = True
+REPO = Path(__file__).absolute().parents[2]
+sys.path[:0] = [str(REPO / 'python-core'), str(Path(__file__).parent)]
+
+from desensitizer_core import sidecar_worker as worker  # noqa: E402
+from desensitizer_core.sensitive import regions  # noqa: E402
+from test_final_regions import case  # noqa: E402
+
+IDENTITY = '00000000:0000000000000000'
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def prepare(root, *, all_keep=False):
+    materials, receipt, decision, draft = case(all_keep=all_keep)
+    job = root / 'job'
+    source = job / 'region-input'
+    source.mkdir(parents=True)
+    metadata = copy.deepcopy(materials)
+    pages = []
+    for material_index, item in enumerate(metadata, 1):
+        for page_index, page in enumerate(item['pages'], 1):
+            blob = base64.b64decode(page.pop('image'))
+            name = f'page-{material_index:04d}-{page_index:04d}.png'
+            (source / name).write_bytes(blob)
+            page['imageSha256'] = digest(blob)
+            page['channels'] = 3
+            pages.append({'documentId': item['documentId'], 'page': page_index,
+                          'name': name, 'bytes': len(blob), 'sha256': digest(blob),
+                          'identity': IDENTITY})
+    index = {'version': 'region-input-v1', 'sourceKind': 'ocr-verified-files',
+             'materials': metadata, 'receipt': receipt, 'decision': decision,
+             'manualDraft': draft, 'pages': pages}
+    body = json.dumps(index, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    (source / 'index.json').write_bytes(body)
+    request = {'method': 'sensitive.region-final-plan',
+               'params': {'inputPath': str(root), 'outputPath': str(job),
+                          'inputIdentity': IDENTITY, 'outputDirectoryIdentity': IDENTITY,
+                          'input': {'indexSha256': digest(body), 'indexBytes': len(body),
+                                    'indexIdentity': IDENTITY}}}
+    return request, job, index, materials
+
+
+class RegionFiles(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.request, self.job, self.index, self.materials = prepare(self.root)
+        self.open = patch.object(worker, '_open_verified',
+                                 side_effect=lambda path, _identity, directory=False:
+                                 os.open(path, os.O_RDONLY))
+        self.inputs = patch.object(worker, '_case_inputs', return_value=(self.root, self.job))
+        self.open.start()
+        self.inputs.start()
+        self.addCleanup(self.open.stop)
+        self.addCleanup(self.inputs.stop)
+
+    def test_final_plan_and_pagewise_products_use_fixed_job_files(self):
+        planned = worker.case_region_final_plan(self.request, self.job)['receipt']
+        self.assertEqual(planned['planDigest'], regions.plan_final_regions(
+            self.index['materials'], self.index['receipt'], self.index['decision'],
+            self.index['manualDraft'], verified_images=True)['planDigest'])
+        rendering = copy.deepcopy(self.request)
+        rendering['method'] = 'sensitive.region-render'
+        rendering['params']['input']['planDigest'] = planned['planDigest']
+        result = worker.case_region_render(rendering, self.job)['receipt']
+        self.assertEqual(result['planDigest'], planned['planDigest'])
+        self.assertEqual(len(result['pages']), 1)
+        output = self.job / 'region-output' / result['pages'][0]['name']
+        self.assertEqual(digest(output.read_bytes()), result['pages'][0]['sha256'])
+        self.assertGreater(result['pages'][0]['changedPixelCount'], 0)
+
+    def test_wrong_index_digest_and_forged_page_name_refuse(self):
+        changed = copy.deepcopy(self.request)
+        changed['params']['input']['indexSha256'] = '0' * 64
+        with self.assertRaises(worker.EngineError):
+            worker.case_region_final_plan(changed, self.job)
+        forged = copy.deepcopy(self.index)
+        forged['pages'][0]['name'] = '../outside.png'
+        body = json.dumps(forged, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        (self.job / 'region-input' / 'index.json').write_bytes(body)
+        changed['params']['input']['indexSha256'] = digest(body)
+        changed['params']['input']['indexBytes'] = len(body)
+        with self.assertRaises(worker.EngineError):
+            worker.case_region_final_plan(changed, self.job)
+
+    def test_stale_plan_refuses_before_output_directory_exists(self):
+        rendering = copy.deepcopy(self.request)
+        rendering['method'] = 'sensitive.region-render'
+        rendering['params']['input']['planDigest'] = '0' * 64
+        with self.assertRaises(worker.EngineError) as caught:
+            worker.case_region_render(rendering, self.job)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_REGION_STALE')
+        self.assertFalse((self.job / 'region-output').exists())
+
+    def test_declared_page_over_four_mib_has_named_resource_refusal(self):
+        forged = copy.deepcopy(self.index)
+        forged['pages'][0]['bytes'] = 4 * 1024 * 1024 + 1
+        body = json.dumps(forged, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        (self.job / 'region-input' / 'index.json').write_bytes(body)
+        changed = copy.deepcopy(self.request)
+        changed['params']['input']['indexSha256'] = digest(body)
+        changed['params']['input']['indexBytes'] = len(body)
+        with self.assertRaises(worker.EngineError) as caught:
+            worker.case_region_final_plan(changed, self.job)
+        self.assertEqual(caught.exception.code, 'RESOURCE_LIMIT')
+
+    def test_kept_page_is_byte_identical_in_output_file(self):
+        root = self.root / 'kept'
+        root.mkdir()
+        request, job, _index, _materials = prepare(root, all_keep=True)
+        plan = worker.case_region_final_plan(request, job)['receipt']
+        request['method'] = 'sensitive.region-render'
+        request['params']['input']['planDigest'] = plan['planDigest']
+        result = worker.case_region_render(request, job)['receipt']
+        name = result['pages'][0]['name']
+        self.assertEqual((job / 'region-input' / name).read_bytes(),
+                         (job / 'region-output' / name).read_bytes())
+        self.assertFalse(result['pages'][0]['reencoded'])
+
+
+if __name__ == '__main__':
+    unittest.main()

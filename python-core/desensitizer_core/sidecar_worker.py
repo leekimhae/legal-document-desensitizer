@@ -11,6 +11,7 @@ vault-seal takes a secret, on the second non-JSON frame shape decided by
 import sys
 sys.dont_write_bytecode = True
 
+import base64
 import hashlib
 import hmac
 import importlib
@@ -40,6 +41,7 @@ _NATIVE_ID = re.compile(r"[0-9a-f]{8}:[0-9a-f]{16}\Z")
 _IDENTITY = {"protocolVersion", "requestId", "caseId", "jobId"}
 _ERRORS = {"PROTOCOL_ERROR": "通信协议校验失败。", "INTERNAL_ERROR": "操作未能完成。",
            "CANCELLED": "操作已取消。", "TIMEOUT": "操作已超时。",
+           "RESOURCE_LIMIT": "请求数量已达上限。",
            "PDF_ENCRYPTED": "PDF 已加密，无法读取。", "INVALID_PDF": "PDF 文件无效或已损坏。",
            "DOCUMENT_LIMIT_EXCEEDED": "文档超出处理限制。",
            "MARKITDOWN_RUNTIME_INTEGRITY": "MarkItDown 运行环境完整性校验失败。"}
@@ -55,7 +57,8 @@ _ENGINE_MESSAGE = "操作未能完成。"
 # carrying the stage's own vocabulary.  The host checks the two identities and
 # the two paths; what `input` may contain is this module's business.
 _CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
-                 "sensitive.manual", "sensitive.region-plan")
+                 "sensitive.manual", "sensitive.region-plan", "sensitive.region-final-plan",
+                 "sensitive.region-render")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
 _SECRET_LABEL = b"SEN1"
@@ -559,6 +562,169 @@ def case_region_plan(request, cwd):
             "receipt": plan}
 
 
+REGION_INDEX_LIMIT = 32 * 1024 * 1024
+REGION_JOB_INPUT_LIMIT = 256 * 1024 * 1024
+REGION_JOB_OUTPUT_LIMIT = 256 * 1024 * 1024
+
+
+def _region_bytes(path, identity, size, digest, limit):
+    if type(size) is int and size > limit:
+        raise EngineError('RESOURCE_LIMIT')
+    if (type(identity) is not str or not _NATIVE_ID.fullmatch(identity)
+            or type(size) is not int or not 0 < size
+            or type(digest) is not str or not _HASH.fullmatch(digest)):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    try:
+        descriptor = _open_verified(path, identity)
+        with os.fdopen(descriptor, 'rb') as stream:
+            body = stream.read(limit + 1)
+    except WorkerError:
+        raise EngineError('SENSITIVE_REGION_REGION_STALE') from None
+    except OSError:
+        raise EngineError('SENSITIVE_REGION_REGION_STALE') from None
+    if len(body) != size or hashlib.sha256(body).hexdigest() != digest:
+        raise EngineError('SENSITIVE_REGION_REGION_STALE')
+    return body
+
+
+def _region_index(request, cwd, *, render=False):
+    """Only the fixed job-owned index may name fixed job-owned PNG pages."""
+    module = importlib.import_module('desensitizer_core.sensitive.regions')
+    _case_inputs(request, cwd)
+    params = request['params']['input']
+    required = {'indexSha256', 'indexBytes', 'indexIdentity'}
+    if set(params) != required | ({'planDigest'} if render else set()):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    if render and (type(params['planDigest']) is not str
+                   or not _HASH.fullmatch(params['planDigest'])):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    root = Path(cwd) / 'region-input'
+    index_path = root / 'index.json'
+    body = _region_bytes(index_path, params['indexIdentity'], params['indexBytes'],
+                         params['indexSha256'], REGION_INDEX_LIMIT)
+    try:
+        index = json.loads(body.decode('utf-8'))
+    except (UnicodeError, ValueError):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID') from None
+    if (type(index) is not dict or set(index) != {'version', 'sourceKind', 'materials',
+            'receipt', 'decision', 'manualDraft', 'pages'}
+            or index['version'] != 'region-input-v1'
+            or index['sourceKind'] != 'ocr-verified-files'
+            or type(index['materials']) is not list or type(index['pages']) is not list
+            or not 1 <= len(index['materials']) <= module.MAX_DOCUMENTS):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    if any(type(material) is not dict or type(material.get('documentId')) is not str
+           or type(material.get('pages')) is not list
+           or not 1 <= len(material['pages']) <= module.MAX_PAGES
+           or any(type(page) is not dict or type(page.get('page')) is not int
+                  or type(page.get('imageSha256')) is not str
+                  or type(page.get('width')) is not int or type(page.get('height')) is not int
+                  or type(page.get('channels')) is not int for page in material['pages'])
+           for material in index['materials']):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    expected = [(material_index, page_index, material['documentId'], page)
+                for material_index, material in enumerate(index['materials'], 1)
+                for page_index, page in enumerate(material['pages'], 1)]
+    if not expected or len(expected) > module.MAX_DOCUMENTS * module.MAX_PAGES \
+            or len(expected) != len(index['pages']):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    total = len(body)
+    for (material_index, page_index, document_id, page), file in zip(expected, index['pages']):
+        name = f'page-{material_index:04d}-{page_index:04d}.png'
+        if (type(file) is not dict or set(file) != {'documentId', 'page', 'name',
+                'bytes', 'sha256', 'identity'} or file['name'] != name
+                or file['documentId'] != document_id or file['page'] != page_index
+                or page['page'] != page_index or page['imageSha256'] != file['sha256']):
+            raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+        total += file['bytes'] if type(file['bytes']) is int else REGION_JOB_INPUT_LIMIT + 1
+        if total > REGION_JOB_INPUT_LIMIT:
+            raise EngineError('RESOURCE_LIMIT')
+        blob = _region_bytes(root / name, file['identity'], file['bytes'],
+                             file['sha256'], module.MAX_IMAGE_BYTES)
+        try:
+            geometry = module.read_dimensions(blob)
+        except module.PngError:
+            raise EngineError('SENSITIVE_REGION_INPUT_INVALID') from None
+        if geometry != (page['width'], page['height'], page['channels']):
+            raise EngineError('SENSITIVE_REGION_REGION_STALE')
+    return index
+
+
+def case_region_final_plan(request, cwd):
+    module = importlib.import_module('desensitizer_core.sensitive.regions')
+    index = _region_index(request, cwd)
+    try:
+        plan = module.plan_final_regions(index['materials'], index['receipt'],
+                 index['decision'], index['manualDraft'], verified_images=True)
+    except module.RegionError as error:
+        raise EngineError(error.code) from None
+    if len(json.dumps(plan, ensure_ascii=False).encode('utf-8')) > MAX_FRAME_BYTES - 4096:
+        raise EngineError('RESOURCE_LIMIT')
+    return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False,
+            'receipt': plan}
+
+
+def case_region_render(request, cwd, control=None):
+    module = importlib.import_module('desensitizer_core.sensitive.regions')
+    index = _region_index(request, cwd, render=True)
+    try:
+        plan = module.plan_final_regions(index['materials'], index['receipt'],
+                 index['decision'], index['manualDraft'], verified_images=True)
+        if plan['planDigest'] != request['params']['input']['planDigest']:
+            raise module.RegionError('SENSITIVE_REGION_REGION_STALE')
+        if not plan['publishable']:
+            raise module.RegionError('SENSITIVE_REGION_AGENT_UNPUBLISHABLE')
+        output = Path(cwd) / 'region-output'
+        output.mkdir()
+        produced, total = [], 0
+        for material_index, material in enumerate(index['materials'], 1):
+            for page_index, page in enumerate(material['pages'], 1):
+                if control is not None:
+                    control.check_running()
+                source_name = f'page-{material_index:04d}-{page_index:04d}.png'
+                source = index['pages'][len(produced)]
+                blob = _region_bytes(Path(cwd) / 'region-input' / source_name,
+                                     source['identity'], source['bytes'], source['sha256'],
+                                     module.MAX_IMAGE_BYTES)
+                boxes = plan['materials'][material_index - 1]['pages'][page_index - 1]['boxes']
+                painted = module.paint_final_page(page, blob, boxes)
+                result = base64.b64decode(painted.pop('image'))
+                total += len(result)
+                if total > REGION_JOB_OUTPUT_LIMIT:
+                    raise EngineError('RESOURCE_LIMIT')
+                name = source_name
+                temporary = output / ('.' + name + '.tmp')
+                with temporary.open('xb') as stream:
+                    stream.write(result)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                if control is not None:
+                    control.check_running()
+                os.rename(temporary, output / name)
+                produced.append({'documentId': material['documentId'], 'page': page_index,
+                                 'name': name, 'bytes': len(result),
+                                 'sha256': hashlib.sha256(result).hexdigest(),
+                                 **{key: value for key, value in painted.items()
+                                    if key not in ('bytes', 'outputSha256')}})
+        receipt = {'planDigest': plan['planDigest'], 'contextDigest': plan['contextDigest'],
+                   'pages': produced}
+        body = json.dumps(receipt, sort_keys=True, separators=(',', ':')).encode('utf-8')
+        if len(body) > MAX_FRAME_BYTES - 4096:
+            raise EngineError('RESOURCE_LIMIT')
+        temporary = output / '.receipt.tmp'
+        with temporary.open('xb') as stream:
+            stream.write(body)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if control is not None:
+            control.check_running()
+        os.rename(temporary, output / 'receipt.json')
+        return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False,
+                'receipt': receipt}
+    except module.RegionError as error:
+        raise EngineError(error.code) from None
+
+
 def case_vault_seal(request, cwd, secret):
     """`sensitive.vault-seal`: derive the case key, seal the mapping, write it.
 
@@ -675,6 +841,10 @@ def _dispatch_case(request, cwd, control):
         return case_manual(request, cwd)
     if method == "sensitive.region-plan":
         return case_region_plan(request, cwd)
+    if method == "sensitive.region-final-plan":
+        return case_region_final_plan(request, cwd)
+    if method == "sensitive.region-render":
+        return case_region_render(request, cwd, control)
     secret = control.take_secret()
     try:
         return case_vault_seal(request, cwd, secret)

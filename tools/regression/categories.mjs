@@ -69,6 +69,7 @@ export const MEMBERSHIP = {
     'python-core/tests/test_sensitive_manual.py',
     'python-core/tests/test_sensitive_preview.py',
     'python-core/tests/test_final_regions.py',
+    'python-core/tests/test_region_worker_products.py',
     'python-core/tests/test_sensitive_regions.py',
     'python-core/tests/test_sensitive_resolution.py',
     'python-core/tests/test_sensitive_review.py',

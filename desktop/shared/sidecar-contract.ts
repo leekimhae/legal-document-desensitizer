@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { errorSchema, uuidSchema } from './ipc-contract.ts';
+import { ERROR_MESSAGES, errorSchema, uuidSchema } from './ipc-contract.ts';
 import { ocrResultSchema } from './ocr-contract.ts';
 
 export const MAX_FRAME_BYTES = 1_048_576;
@@ -56,8 +56,13 @@ const manualRequest=z.strictObject({...identity,type:z.literal('request'),method
   params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
 const regionRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('sensitive.region-plan'),
   params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
+const finalRegionRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('sensitive.region-final-plan'),
+  params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
+const renderRegionRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('sensitive.region-render'),
+  params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
 export const sidecarRequestSchema = z.discriminatedUnion('method',[statusRequest,convertRequest,sampleRequest,
-  mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest]);
+  mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest,
+  finalRegionRequest,renderRegionRequest]);
 // The engine's receipts, carried through the boundary.  `resultPayload` is what
 // the ledger stores and the renderer sees, so the frame's copy is checked for
 // the one property that matters at this layer: it is an object, not a scalar, and
@@ -72,12 +77,19 @@ export const pdfSampleFileResultSchema=z.strictObject({output:z.literal('pdf-sam
 export const sidecarCancelSchema = z.strictObject({
   ...identity, type: z.literal('cancel'), reason: z.enum(['CANCELLED', 'TIMEOUT']),
 });
+// Sensitive engine codes are pass-through refusals. Their wire message is fixed
+// and cannot quote case text; Main maps the code to the lawyer-facing sentence.
+const sensitiveEngineErrorSchema = z.strictObject({
+  code: z.string().regex(/^SENSITIVE_[A-Z0-9_]{3,63}$/),
+  message: z.literal(ERROR_MESSAGES.INTERNAL_ERROR),
+});
 export const sidecarMessageSchema = z.discriminatedUnion('type', [
   sidecarRequestSchema,
   sidecarCancelSchema,
   z.strictObject({ ...sequenced, type: z.literal('progress'), stage: z.enum(['starting', 'checking','converting','sampling','loading-model','ready','rendering','recognizing','writing','complete']), percent: z.number().int().min(0).max(100) }),
   z.strictObject({ ...sequenced, type: z.literal('result'), result: z.union([z.strictObject({ core: z.literal('ready') }),conversionResultSchema,pdfSampleFileResultSchema,mineruReadySchema,ocrResultSchema,caseEngineResultSchema]) }),
-  z.strictObject({ ...sequenced, type: z.literal('error'), error: errorSchema }),
+  z.strictObject({ ...sequenced, type: z.literal('error'),
+    error: z.union([errorSchema, sensitiveEngineErrorSchema]) }),
 ]);
 export type SidecarMessage = z.infer<typeof sidecarMessageSchema>;
 export type SidecarRequest = z.infer<typeof sidecarRequestSchema>;

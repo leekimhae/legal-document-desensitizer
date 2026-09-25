@@ -1,6 +1,6 @@
 import { basename, dirname } from 'node:path';
 import { correlationId } from '../../shared/ipc-contract.ts';
-import { matchesWorkspaceResponse, workspaceFailure, workspaceRequestSchema, workspaceResponseSchema, type WorkspaceResponse, type WorkspaceSummary, type WorkspaceErrorCode } from '../../shared/workspace-contract.ts';
+import { matchesWorkspaceResponse, workspaceFailure, workspaceMessages, workspaceRequestSchema, workspaceResponseSchema, type WorkspaceResponse, type WorkspaceSummary, type WorkspaceErrorCode } from '../../shared/workspace-contract.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { DocumentRoutingService } from '../sidecar/document-routing-service.ts';
 import type { RouteSummary } from '../../shared/routing-contract.ts';
@@ -91,7 +91,10 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
     } catch (error) {
       if (error instanceof ImportError && error.code === 'IMPORT_INTEGRITY') active = null;
       if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
-      return workspaceFailure(id, error instanceof WorkspaceError || error instanceof ImportError || error instanceof SidecarError ? error.code : 'WORKSPACE_IO');
+      const sidecarCode = error instanceof SidecarError && Object.hasOwn(workspaceMessages, error.code)
+        ? error.code as WorkspaceErrorCode : null;
+      return workspaceFailure(id, error instanceof WorkspaceError || error instanceof ImportError
+        ? error.code : sidecarCode ?? 'WORKSPACE_IO');
     } finally {
       // Cleared before the release record, so the record's own `holderHeldMs` reads the interval
       // that just ended rather than a value zeroed under it.

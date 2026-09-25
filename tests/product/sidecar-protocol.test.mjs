@@ -49,6 +49,15 @@ test('coalesced messages preserve order and strict UTF-8 Chinese errors round-tr
   stream.end();
 });
 
+test('a named sensitive-engine refusal crosses the worker frame unchanged', () => {
+  const stream = decoder();
+  const input = request();
+  const failed = { ...result(input), type: 'error',
+    error: { code: 'SENSITIVE_REGION_REGION_STALE', message: '操作未能完成。' } };
+  delete failed.result;
+  assert.deepEqual(stream.push(rawFrame(failed)), [failed]);
+});
+
 test('invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder', () => {
   const input = request();
   const oversized = Buffer.alloc(4);

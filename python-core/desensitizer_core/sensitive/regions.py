@@ -740,6 +740,137 @@ def _outside_changed(original, painted, spans, width, height, channels):
     return changed
 
 
+FINAL_REGIONS_VERSION = 'sensitive-final-regions-v1'
+
+
+def _sha_json(value):
+    try:
+        encoded = json.dumps(value, sort_keys=True, separators=(',', ':'),
+                             ensure_ascii=False, allow_nan=False).encode('utf-8')
+    except (TypeError, ValueError, UnicodeError):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE') from None
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def plan_final_regions(materials, receipt, decision, manual_draft):
+    """Project standing lawyer choices onto sealed OCR blocks, without painting.
+
+    This is deliberately separate from ``plan_regions``: that older plan shows
+    recognition suggestions, while a final mask must respect keep decisions and
+    in-force manual rules. No caller-supplied rectangle is accepted.
+    """
+    prepared = _materials(materials)
+    listing = _listing(receipt)
+    bound_documents = {item['documentId']: item for item in listing['documents']}
+    if len(bound_documents) != len(prepared) or any(
+        item['documentId'] not in bound_documents
+        or len(item['text']) != bound_documents[item['documentId']]['textLength']
+        or hashlib.sha256(item['text'].encode('utf-8')).hexdigest()
+        != bound_documents[item['documentId']]['textSha256'] for item in prepared
+    ):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    if type(decision) is not dict or type(decision.get('entries')) is not list:
+        raise RegionError()
+    if type(manual_draft) is not dict or type(manual_draft.get('rules')) is not list \
+            or type(manual_draft.get('hits')) is not list:
+        raise RegionError()
+    rows = {row['rowId']: row for row in listing['rows']}
+    entries = decision['entries']
+    if (decision.get('resolutionVersion') != listing['resolutionVersion']
+            or manual_draft.get('resolutionVersion') != listing['resolutionVersion']
+            or manual_draft.get('reviewVersion') != listing['reviewVersion']
+            or len(entries) != len(rows)
+            or any(type(entry) is not dict or type(entry.get('rowId')) is not str
+                   for entry in entries)
+            or {entry['rowId'] for entry in entries} != set(rows)):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    if (any(type(rule) is not dict or type(rule.get('ruleId')) is not str
+            for rule in manual_draft['rules'])
+            or any(type(hit) is not dict or type(hit.get('ruleId')) is not str
+                   for hit in manual_draft['hits'])):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    active_rules = {rule['ruleId']: rule for rule in manual_draft['rules']
+                    if rule.get('inForce') is True}
+    for rule_id, rule in active_rules.items():
+        count = sum(hit.get('ruleId') == rule_id for hit in manual_draft['hits'])
+        if type(rule.get('hitCount')) is not int or count != rule['hitCount']:
+            raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    if any(hit.get('ruleId') not in active_rules for hit in manual_draft['hits']):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    if any(hit.get('documentId') not in bound_documents
+           for hit in manual_draft['hits']):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+    blockers = []
+    if any(row['entityId'] is None for row in rows.values()):
+        blockers.append('UNRESOLVED_CONFLICT')
+    if any(entry.get('state') == 'undecided' for entry in entries):
+        blockers.append('UNDECIDED')
+    if any(entry.get('state') not in ('confirm', 'edit', 'keep', 'undecided')
+           or entry.get('documentId') != rows[entry['rowId']]['documentId']
+           for entry in entries):
+        raise RegionError('SENSITIVE_REGION_REGION_STALE')
+
+    out_materials = []
+    for material in prepared:
+        document_id = material['documentId']
+        spans = _spans_of(material['pages'], material['text'])
+        selected = [rows[entry['rowId']] for entry in entries
+                    if entry['documentId'] == document_id
+                    and entry['state'] in ('confirm', 'edit')]
+        selected.sort(key=lambda row: (row['start'], row['end']))
+        placed = _place(spans, selected, material['text'])
+        manual_rows = []
+        for hit in manual_draft['hits']:
+            if hit.get('documentId') != document_id:
+                continue
+            manual_rows.append({'rowId': hit['ruleId'], 'start': hit['start'],
+                                'end': hit['end'], 'text': hit['text']})
+        manual_rows.sort(key=lambda row: (row['start'], row['end']))
+        placed_manual = _place(spans, manual_rows, material['text'])
+        by_page = {}
+        for item, origin in [(item, 'decision') for item in placed] + \
+                            [(item, 'manual') for item in placed_manual]:
+            page_number = item['page']['page']
+            block = item['block']
+            key = (page_number, block['blockId'])
+            box = by_page.setdefault(key, {'blockId': block['blockId'], 'page': page_number,
+                                           'bbox': list(block['bbox']),
+                                           'fill': list(OCCLUSION_FILL),
+                                           'rowIds': [], 'ruleIds': []})
+            box['rowIds' if origin == 'decision' else 'ruleIds'].append(item['row']['rowId'])
+        pages = []
+        for page in material['pages']:
+            boxes = [box for (number, _), box in by_page.items() if number == page['page']]
+            pages.append({'page': page['page'], 'width': page['width'],
+                          'height': page['height'], 'imageSha256': page['imageSha256'],
+                          'boxes': boxes})
+        out_materials.append({'documentId': document_id, 'pages': pages})
+    source = [{'documentId': item['documentId'], 'textSha256':
+               hashlib.sha256(item['text'].encode('utf-8')).hexdigest(),
+               'pages': [{'page': page['page'], 'width': page['width'],
+                          'height': page['height'], 'channels': page['channels'],
+                          'imageSha256': page['imageSha256'],
+                          'blocks': page['blocks']} for page in item['pages']]}
+              for item in prepared]
+    source_digest = _sha_json(source)
+    resolution_digest = _sha_json(receipt)
+    decision_digest = _sha_json(decision)
+    manual_digest = _sha_json(manual_draft)
+    context_digest = _sha_json({'sourceDigest': source_digest,
+                                'resolutionDigest': resolution_digest,
+                                'decisionDigest': decision_digest,
+                                'manualDigest': manual_digest})
+    payload = {'finalRegionVersion': FINAL_REGIONS_VERSION,
+               'resolutionVersion': listing['resolutionVersion'],
+               'sourceDigest': source_digest, 'resolutionDigest': resolution_digest,
+               'decisionDigest': decision_digest, 'manualDigest': manual_digest,
+               'contextDigest': context_digest,
+               'fill': list(OCCLUSION_FILL), 'publishable': not blockers,
+               'blockers': blockers, 'materials': out_materials}
+    payload['planDigest'] = _sha_json(payload)
+    return payload
+
+
 def render_region_plan(materials, plan):
     """Paint the boxes the plan names, then measure what was painted.
 

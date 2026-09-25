@@ -1,0 +1,177 @@
+"""WB-03 final image masks follow the standing lawyer decision."""
+import sys
+import copy
+import unittest
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+REPO = Path(__file__).absolute().parents[2]
+sys.path[:0] = [str(REPO / 'python-core'), str(Path(__file__).parent)]
+
+from desensitizer_core.sensitive import decisions, manual, regions, review  # noqa: E402
+from test_sensitive_regions import page, picture, receipt_of  # noqa: E402
+
+SALT = 'synthetic-final-region-salt'
+ACTOR = '测试律师'
+AT = '2026-09-25T03:00:00Z'
+IDENTITY = '110101198503050039'
+
+
+def case(*, all_keep=False, edit_identity=False):
+    lines = ['原告李四，', f'身份证号 {IDENTITY}，', '到庭。']
+    text = '\n'.join(lines)
+    blocks = [
+        {'blockId': f'p0001-b{index:04d}', 'bbox': bbox, 'text': line}
+        for index, (line, bbox) in enumerate(zip(lines, ([4, 4, 92, 18],
+                                                        [4, 20, 92, 38],
+                                                        [4, 40, 92, 58])), 1)
+    ]
+    materials = [{'documentId': 'm1', 'text': text,
+                  'pages': [page(1, 96, 64, picture(96, 64, 3), blocks)]}]
+    receipt = receipt_of(materials)
+    listing = review.findings_list(receipt)
+    journal = decisions.new_journal(listing['resolutionVersion'], SALT)
+    for row in listing['rows']:
+        kind = 'keep' if all_keep or row['categoryId'] == 'name' else ('edit' if edit_identity else 'confirm')
+        journal = decisions.decide(journal, listing, SALT, row['rowId'], kind, ACTOR, AT,
+                                   token='【身份证3】' if kind == 'edit' else None)
+    decision = decisions.replay(journal, listing, SALT)
+    documents = [{'documentId': 'm1', 'text': text}]
+    manual_draft = manual.replay(manual.new_journal(listing['reviewVersion'], SALT),
+                                 documents, listing, SALT)
+    return materials, receipt, decision, manual_draft
+
+
+class FinalMask(unittest.TestCase):
+    def test_all_kept_page_is_byte_identical_after_painter(self):
+        materials, receipt, decision, manual_draft = case(all_keep=True)
+        plan = regions.plan_final_regions(materials, receipt, decision, manual_draft)
+        self.assertEqual(plan['materials'][0]['pages'][0]['boxes'], [])
+        prepared = regions._materials(materials)[0]['pages'][0]
+        painted = regions._paint(prepared, [])
+        self.assertEqual(painted['image'], materials[0]['pages'][0]['image'])
+        self.assertFalse(painted['reencoded'])
+
+    def test_edited_decision_still_masks_the_occurrence(self):
+        materials, receipt, decision, manual_draft = case(edit_identity=True)
+        plan = regions.plan_final_regions(materials, receipt, decision, manual_draft)
+        self.assertEqual(plan['materials'][0]['pages'][0]['boxes'][0]['blockId'], 'p0001-b0002')
+
+    def test_revoked_decision_blocks_the_final_plan(self):
+        materials, receipt, _decision, manual_draft = case()
+        listing = review.findings_list(receipt)
+        journal = decisions.new_journal(listing['resolutionVersion'], SALT)
+        for row in listing['rows']:
+            kind = 'keep' if row['categoryId'] == 'name' else 'confirm'
+            journal = decisions.decide(journal, listing, SALT, row['rowId'], kind, ACTOR, AT)
+        identity = next(row for row in listing['rows'] if row['categoryId'] != 'name')
+        journal = decisions.decide(journal, listing, SALT, identity['rowId'], 'revoke', ACTOR,
+                                   AT, revokes=len(journal['records']))
+        plan = regions.plan_final_regions(materials, receipt,
+                                          decisions.replay(journal, listing, SALT), manual_draft)
+        self.assertFalse(plan['publishable'])
+        self.assertIn('UNDECIDED', plan['blockers'])
+        self.assertEqual(plan['materials'][0]['pages'][0]['boxes'], [])
+
+    def test_revoked_manual_rule_stops_masking_its_block(self):
+        materials, receipt, decision, _draft = case()
+        listing = review.findings_list(receipt)
+        documents = [{'documentId': 'm1', 'text': materials[0]['text']}]
+        start = materials[0]['text'].index('到庭')
+        request = {'documentId': 'm1', 'start': start, 'end': start + 2,
+                   'categoryId': 'name', 'scope': manual.SCOPE_THIS, 'token': None}
+        added = manual.add_rule(manual.new_journal(listing['reviewVersion'], SALT),
+                                documents, listing, request, ACTOR, AT, SALT)
+        revoked = manual.revoke_rule(added['journal'], documents, listing,
+                                     'rule-000001', ACTOR, AT, SALT)
+        draft = manual.replay(revoked, documents, listing, SALT)
+        plan = regions.plan_final_regions(materials, receipt, decision, draft)
+        self.assertEqual([box['blockId'] for box in plan['materials'][0]['pages'][0]['boxes']],
+                         ['p0001-b0002'])
+
+    def test_keep_preserves_its_block_while_confirm_masks_only_its_own_block(self):
+        materials, receipt, decision, manual_draft = case()
+        plan = regions.plan_final_regions(materials, receipt, decision, manual_draft)
+        self.assertTrue(plan['publishable'])
+        self.assertEqual([box['blockId'] for box in plan['materials'][0]['pages'][0]['boxes']],
+                         ['p0001-b0002'])
+        self.assertEqual(len(plan['planDigest']), 64)
+
+    def test_in_force_manual_selection_adds_its_own_block(self):
+        materials, receipt, decision, _ = case()
+        listing = review.findings_list(receipt)
+        documents = [{'documentId': 'm1', 'text': materials[0]['text']}]
+        start = materials[0]['text'].index('到庭')
+        request = {'documentId': 'm1', 'start': start, 'end': start + 2,
+                   'categoryId': 'name', 'scope': manual.SCOPE_THIS, 'token': None}
+        added = manual.add_rule(manual.new_journal(listing['reviewVersion'], SALT),
+                                documents, listing, request, ACTOR, AT, SALT)
+        draft = manual.replay(added['journal'], documents, listing, SALT)
+        plan = regions.plan_final_regions(materials, receipt, decision, draft)
+        boxes = plan['materials'][0]['pages'][0]['boxes']
+        self.assertEqual([box['blockId'] for box in boxes], ['p0001-b0002', 'p0001-b0003'])
+        self.assertEqual(boxes[1]['ruleIds'], ['rule-000001'])
+
+    def test_a_missing_in_force_manual_hit_cannot_make_a_safe_plan(self):
+        materials, receipt, decision, _ = case()
+        listing = review.findings_list(receipt)
+        documents = [{'documentId': 'm1', 'text': materials[0]['text']}]
+        start = materials[0]['text'].index('到庭')
+        request = {'documentId': 'm1', 'start': start, 'end': start + 2,
+                   'categoryId': 'name', 'scope': manual.SCOPE_THIS, 'token': None}
+        added = manual.add_rule(manual.new_journal(listing['reviewVersion'], SALT),
+                                documents, listing, request, ACTOR, AT, SALT)
+        draft = manual.replay(added['journal'], documents, listing, SALT)
+        forged = copy.deepcopy(draft)
+        forged['hits'] = []
+        with self.assertRaises(regions.RegionError) as caught:
+            regions.plan_final_regions(materials, receipt, decision, forged)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_REGION_STALE')
+
+    def test_manual_hit_for_another_material_cannot_disappear(self):
+        materials, receipt, decision, manual_draft = case()
+        changed = copy.deepcopy(manual_draft)
+        changed['rules'] = [{'ruleId': 'rule-000001', 'inForce': True, 'hitCount': 1}]
+        changed['hits'] = [{'ruleId': 'rule-000001', 'documentId': 'elsewhere',
+                            'start': 0, 'end': 2, 'text': '原告'}]
+        with self.assertRaises(regions.RegionError) as caught:
+            regions.plan_final_regions(materials, receipt, decision, changed)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_REGION_STALE')
+
+    def test_decision_and_manual_history_are_bound_even_when_boxes_match(self):
+        materials, receipt, decision, manual_draft = case()
+        original = regions.plan_final_regions(materials, receipt, decision, manual_draft)
+        changed = copy.deepcopy(decision)
+        changed['entries'][0]['actor'] = '另一律师'
+        other = regions.plan_final_regions(materials, receipt, changed, manual_draft)
+        self.assertNotEqual(original['contextDigest'], other['contextDigest'])
+        self.assertNotEqual(original['planDigest'], other['planDigest'])
+        changed_rule = copy.deepcopy(manual_draft)
+        changed_rule['records'] = [{'audit': 'new'}]
+        other = regions.plan_final_regions(materials, receipt, decision, changed_rule)
+        self.assertNotEqual(original['planDigest'], other['planDigest'])
+
+    def test_ocr_material_must_match_sealed_receipt(self):
+        materials, receipt, decision, manual_draft = case()
+        changed = copy.deepcopy(materials)
+        changed[0]['text'] = changed[0]['text'].replace('李四', '王五')
+        changed[0]['pages'][0]['blocks'][0]['text'] = '原告王五，'
+        with self.assertRaises(regions.RegionError) as caught:
+            regions.plan_final_regions(changed, receipt, decision, manual_draft)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_REGION_STALE')
+
+    def test_manual_selection_across_blocks_is_refused(self):
+        materials, receipt, decision, manual_draft = case()
+        changed = copy.deepcopy(manual_draft)
+        split_at = materials[0]['text'].index('\n')
+        changed['rules'] = [{'ruleId': 'rule-000001', 'inForce': True, 'hitCount': 1}]
+        changed['hits'] = [{'ruleId': 'rule-000001', 'documentId': 'm1',
+                            'start': split_at - 1, 'end': split_at + 2,
+                            'text': materials[0]['text'][split_at - 1:split_at + 2]}]
+        with self.assertRaises(regions.RegionError) as caught:
+            regions.plan_final_regions(materials, receipt, decision, changed)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_SPAN_SPLIT')
+
+
+if __name__ == '__main__':
+    unittest.main()

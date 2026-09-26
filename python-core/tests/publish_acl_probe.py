@@ -4,14 +4,27 @@ import os
 import importlib.util
 from pathlib import Path
 import sys
+import types
 
 mode = sys.argv[1]
 sid = sys.argv[2]
 parent, publication, unrelated, journal, original, mapping = map(Path, sys.argv[3:])
 module_path = Path(__file__).resolve().parents[1] / 'desensitizer_core' / 'publish' / 'windows_acl.py'
-spec = importlib.util.spec_from_file_location('publish_windows_acl', module_path)
+core = types.ModuleType('desensitizer_core')
+core.__path__ = [str(module_path.parent.parent)]
+package = types.ModuleType('desensitizer_core.publish')
+package.__path__ = [str(module_path.parent)]
+sys.modules[core.__name__] = core
+sys.modules[package.__name__] = package
+spec = importlib.util.spec_from_file_location('desensitizer_core.publish.windows_acl', module_path)
 acl = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = acl
 spec.loader.exec_module(acl)
+release_spec = importlib.util.spec_from_file_location(
+    'desensitizer_core.publish.atomic_release', module_path.parent / 'atomic_release.py')
+release = importlib.util.module_from_spec(release_spec)
+sys.modules[release_spec.name] = release
+release_spec.loader.exec_module(release)
 
 
 def allowed(action):
@@ -87,5 +100,27 @@ checks["stageFile"] = allowed(stage_file)
 checks["journalNextCreate"] = allowed(create_journal_next)
 checks["journalReplace"] = allowed(replace_journal)
 checks["versionCommit"] = allowed(commit_version)
+if mode == 'granted':
+    engine_result = {}
+
+    def fill_safe(staging):
+        candidate_root = Path(staging)
+        (candidate_root / 'documents').mkdir()
+        (candidate_root / 'documents' / 'safe.md').write_text(
+            '# Synthetic safe material\n', encoding='utf-8')
+        (candidate_root / release.ROOT_FILES[0]).write_text(
+            '# Synthetic index\n', encoding='utf-8')
+        (candidate_root / release.ROOT_FILES[1]).write_text(
+            '{}\n', encoding='utf-8')
+
+    def engine_publish():
+        engine_result.update(release.publish(str(publication), 'synthetic-engine',
+                                             fill_safe, secure_sid=sid))
+
+    checks['enginePublish'] = allowed(engine_publish)
+    if checks['enginePublish']:
+        checks['engineVersionName'] = engine_result['releaseId']
+        checks['engineJournalName'] = Path(release._journal_path(str(publication))).name
+        checks['engineLedgerName'] = Path(release._ledger_path(str(publication))).name
 checks["pointerSwitch"] = allowed(switch_pointer)
 print(json.dumps(checks, separators=(",", ":")))

@@ -62,6 +62,7 @@ import shutil
 import sys
 import unicodedata
 import uuid
+from . import windows_acl
 
 sys.dont_write_bytecode = True
 
@@ -446,7 +447,8 @@ def _read_bytes(path):
         return handle.read()
 
 
-def _write_by_single_rename(target, data, checkpoint=None, flushed=None, switched=None):
+def _write_by_single_rename(target, data, checkpoint=None, flushed=None, switched=None,
+                            secure_sid=None):
     """Write a sibling, flush it, then move it onto the name in one operation.
 
     The live name is never opened for writing, so it never exists in a truncated
@@ -455,7 +457,8 @@ def _write_by_single_rename(target, data, checkpoint=None, flushed=None, switche
     file nobody can point at.
     """
     temporary = target + '.next'
-    handle = open(temporary, 'wb')
+    handle = (windows_acl.create_file(temporary, secure_sid) if secure_sid is not None
+              else open(temporary, 'wb'))
     try:
         handle.write(data)
         handle.flush()
@@ -789,7 +792,7 @@ def prepare(staging_dir, release_id, provenance=None):
 # ---------------------------------------------------------------------------
 # The three steps
 # ---------------------------------------------------------------------------
-def begin(agent_root, release_id, checkpoint=None):
+def begin(agent_root, release_id, checkpoint=None, *, secure_sid=None):
     """Make a private candidate directory and say where it is.
 
     Nothing of the release root is touched: the candidate is a name the Agent
@@ -807,14 +810,18 @@ def begin(agent_root, release_id, checkpoint=None):
     name = _staging_prefix(root) + str(uuid.uuid4())
     staging = os.path.join(parent, name)
     try:
-        os.mkdir(staging)
+        if secure_sid is None:
+            os.mkdir(staging)
+        else:
+            windows_acl.create_directory(staging, secure_sid)
     except OSError as error:
         raise AtomicReleaseError(CODE_STAGING_INVALID,
                                  '建不出暂存目录（%s）' % error.__class__.__name__)
     if _volume(staging) != _volume(_landmark(root)):
         shutil.rmtree(staging, ignore_errors=True)
         raise AtomicReleaseError(CODE_STAGING_INVALID, '暂存目录建在了另一个卷上')
-    _write_journal(root, {'state': 'staging', 'releaseId': None, 'staging': name})
+    _write_journal(root, {'state': 'staging', 'releaseId': None, 'staging': name},
+                   secure_sid=secure_sid)
     if checkpoint is not None:
         checkpoint('staging-created')
     return {'stagingName': name, 'stagingPath': staging}
@@ -1014,12 +1021,12 @@ def _write_root_instructions(agent_root):
     return True
 
 
-def _write_journal(agent_root, fields):
+def _write_journal(agent_root, fields, secure_sid=None):
     """The record of a publish that is in flight, or that there is none."""
     document = {'schemaVersion': 1, 'releaseVersion': RELEASE_VERSION}
     document.update({key: fields[key] for key in ('state', 'releaseId', 'staging')})
-    _write_by_single_rename(_journal_path(agent_root),
-                            _encode(document))
+    _write_by_single_rename(_journal_path(agent_root), _encode(document),
+                            secure_sid=secure_sid)
 
 
 def _read_ledger(root):
@@ -1049,7 +1056,8 @@ def _read_ledger(root):
     return document
 
 
-def _append_ledger(root, kind, release_id, previous_release_id, manifest_digest):
+def _append_ledger(root, kind, release_id, previous_release_id, manifest_digest,
+                   secure_sid=None):
     """Add one relation between two versions, and return the ledger it leaves.
 
     Append-only and replaced as a whole file rather than opened for writing: a
@@ -1064,7 +1072,8 @@ def _append_ledger(root, kind, release_id, previous_release_id, manifest_digest)
              'previousReleaseId': previous_release_id, 'manifestDigest': manifest_digest}
     document = {'schemaVersion': 1, 'releaseVersion': RELEASE_VERSION,
                 'entries': existing['entries'] + [entry]}
-    _write_by_single_rename(_ledger_path(root), _encode(document))
+    _write_by_single_rename(_ledger_path(root), _encode(document),
+                            secure_sid=secure_sid)
     return document
 
 
@@ -1075,7 +1084,8 @@ def ledger(agent_root):
                         'entries': []}
 
 
-def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
+def publish(agent_root, release_id, fill, provenance=None, checkpoint=None, *,
+            secure_sid=None):
     """Build a candidate, validate it, make it a version, then point at it.
 
     Ordered so that every interruption leaves a state a reader can live with:
@@ -1100,6 +1110,8 @@ def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
     `recover` that cleans up - one owner for deletion rather than a cleanup path
     per failure, each with its own idea of what is safe to remove.
     """
+    if secure_sid is not None:
+        windows_acl.require_job_sid(secure_sid)
     root = _checked_root(agent_root)
     _checked_release_id(release_id)
     # The ledger and the pointer are both read before anything is written.  The
@@ -1110,7 +1122,8 @@ def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
     _read_ledger(root)
     existing = _read_pointer(root)
     previous = existing['releaseId'] if existing else None
-    started = begin(root, release_id, checkpoint=checkpoint)
+    started = begin(root, release_id, checkpoint=checkpoint,
+                    secure_sid=secure_sid)
     fill(started['stagingPath'])
     if checkpoint is not None:
         checkpoint('candidate-filled')
@@ -1119,18 +1132,20 @@ def publish(agent_root, release_id, fill, provenance=None, checkpoint=None):
         checkpoint('candidate-prepared')
     committed = commit(root, started['stagingPath'], release_id, prepared['manifestDigest'],
                        checkpoint=checkpoint)
-    _write_journal(root, {'state': 'committed', 'releaseId': release_id, 'staging': None})
+    _write_journal(root, {'state': 'committed', 'releaseId': release_id, 'staging': None},
+                   secure_sid=secure_sid)
     pointer = switch(root, release_id, checkpoint=checkpoint)
     wrote_instructions = _write_root_instructions(root)
     if checkpoint is not None:
         checkpoint('instructions-written')
-    _write_journal(root, {'state': 'idle', 'releaseId': None, 'staging': None})
+    _write_journal(root, {'state': 'idle', 'releaseId': None, 'staging': None},
+                   secure_sid=secure_sid)
     # History last, and before the run is declared done: a publish that reported
     # success while the ledger still lacked the relation it just made would be a
     # success whose *record* is missing, which is the one thing the ledger exists
     # so that it cannot happen.
     _append_ledger(root, LEDGER_KIND_PUBLISHED, release_id, previous,
-                   pointer['manifestSha256'])
+                   pointer['manifestSha256'], secure_sid=secure_sid)
     if checkpoint is not None:
         checkpoint('done')
     return {'schemaVersion': 1,
@@ -1339,7 +1354,7 @@ def _repair_decision(root, current, versions):
         % (current['releaseId'], len(others)))
 
 
-def recover(agent_root, checkpoint=None, *, adopt=True):
+def recover(agent_root, checkpoint=None, *, adopt=True, secure_sid=None):
     """Put an interrupted publish back into a state a reader can live with.
 
     Every step is one this board can justify without knowing anything about the
@@ -1350,6 +1365,8 @@ def recover(agent_root, checkpoint=None, *, adopt=True):
     reset. Earlier successful deletions need not be undone: a retry enumerates
     what remains, while the unchanged journal still records the interrupted run.
     """
+    if secure_sid is not None:
+        windows_acl.require_job_sid(secure_sid)
     if type(adopt) is not bool:
         raise AtomicReleaseError(CODE_CANDIDATE_INVALID, 'adopt 必须是真或假')
     root = _checked_root(agent_root)
@@ -1422,7 +1439,8 @@ def recover(agent_root, checkpoint=None, *, adopt=True):
     if journal is not None:
         if journal['state'] != 'idle':
             actions.append(ACTION_CLEARED_JOURNAL)
-        _write_journal(root, {'state': 'idle', 'releaseId': None, 'staging': None})
+        _write_journal(root, {'state': 'idle', 'releaseId': None, 'staging': None},
+                       secure_sid=secure_sid)
     if checkpoint is not None:
         checkpoint('recovered')
     return {'schemaVersion': 1,
@@ -1438,7 +1456,7 @@ def recover(agent_root, checkpoint=None, *, adopt=True):
             'after': _state_of(root)}
 
 
-def rollback(agent_root, to=None, checkpoint=None):
+def rollback(agent_root, to=None, checkpoint=None, *, secure_sid=None):
     """Point at a version that was published before, without touching either one.
 
     Rolling back and finishing an interrupted publish are the same operation: what
@@ -1460,6 +1478,8 @@ def rollback(agent_root, to=None, checkpoint=None):
     `inspect` is for - it lists every version with its counts and marks the current
     one.
     """
+    if secure_sid is not None:
+        windows_acl.require_job_sid(secure_sid)
     root = _checked_root(agent_root)
     if to is None:
         raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '回退要说清回到哪个版本')
@@ -1468,7 +1488,8 @@ def rollback(agent_root, to=None, checkpoint=None):
     current = _read_pointer(root)
     came_from = current['releaseId'] if current else None
     pointer = switch(root, to, checkpoint=checkpoint)
-    _append_ledger(root, LEDGER_KIND_ROLLED_BACK, to, came_from, pointer['manifestSha256'])
+    _append_ledger(root, LEDGER_KIND_ROLLED_BACK, to, came_from,
+                   pointer['manifestSha256'], secure_sid=secure_sid)
     return {'schemaVersion': 1,
             'releaseVersion': RELEASE_VERSION,
             'releaseId': to,

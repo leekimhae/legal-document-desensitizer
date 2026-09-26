@@ -74,11 +74,15 @@ def current_appcontainer_sid():
         kernel.CloseHandle(token)
 
 
-def _security(sid, directory):
+def require_job_sid(sid):
     if not isinstance(sid, str) or not re.fullmatch(r'S-1-15-2(?:-\d+){7}', sid):
         raise JobAclError('invalid publisher SID')
     if current_appcontainer_sid() != sid:
         raise JobAclError('publisher SID does not match its process token')
+
+
+def _security(sid, directory):
+    require_job_sid(sid)
     advapi = ctypes.WinDLL('advapi32', use_last_error=True)
     advapi.ConvertStringSecurityDescriptorToSecurityDescriptorW.argtypes = [
         ctypes.c_wchar_p, ctypes.c_uint32, ctypes.POINTER(ctypes.c_void_p),

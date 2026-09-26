@@ -31,8 +31,17 @@ try {
                     $sid = Invoke-Harness 'CreateUniqueProfile' @($name)
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo '.runtime/python'),$sid)))
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/path_grants_probe.py'),$sid)))
+                    $response = @{ok=$true; sid=$sid.Value}
+                }
+                'create-publisher' {
+                    if ($null -ne $name) { throw 'Already created' }
+                    $name = 'WB04-' + [guid]::NewGuid().ToString('N')
+                    $sid = Invoke-Harness 'CreateUniqueProfile' @($name)
+                    $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo '.runtime/python'),$sid)))
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/publish_acl_probe.py'),$sid)))
-                    $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/desensitizer_core/publish/windows_acl.py'),$sid)))
+                    foreach ($source in (Get-ChildItem -LiteralPath (Join-Path $repo 'python-core/desensitizer_core/publish') -Filter '*.py' -File)) {
+                        $leases.Add((Invoke-Harness 'GrantReadExecute' @($source.FullName,$sid)))
+                    }
                     $response = @{ok=$true; sid=$sid.Value}
                 }
                 'probe' {

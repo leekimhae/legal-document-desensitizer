@@ -56,8 +56,10 @@
 
 **两段式**（沿用 WB-03 的 `region.final-plan` → `region.render` 形态）：
 
-1. `release.plan`（**只读**）：Main 在案件锁内调用与 `review.readiness` **同一个** `deriveReadiness` 得到 `blockers`；**阻断项非空时仍返回成功但 `publishable:false`**（"还没准备好"不是错误）。`publishable` 为真时按引擎既有依赖顺序产出三份计划与摘要（允许列表 → 安全文本＋安全报告 → 索引），响应只报**摘要与计数**，不回传正文。
-2. `release.publish`（**写**）：请求带 `planDigest`＋`reviewer`＋`clientToken`。Main 在锁内**重算** readiness 与三份计划摘要，逐项与 `planDigest` 比对：不符 ⇒ `SENSITIVE_RELEASE_PLAN_STALE`。通过后调用引擎 `atomic_release.publish(agent_root, release_id, fill, provenance, checkpoint)`，`fill` 的输入就是刚重算出的那份候选，`provenance` 三项取三份计划的摘要（`atomic_release.py:193`）。
+1. `release.plan`（**只读**）：Main 在案件锁内调用与 `review.readiness` **同一个** `deriveReadiness` 得到 `blockers`；**阻断项非空时仍返回成功但 `publishable:false`**（"还没准备好"不是错误）。`publishable` 为真时按引擎既有依赖顺序产出三份计划与摘要（允许列表 → 安全文本＋安全报告 → 索引），并签发一次性 `releaseId`；响应只报**摘要与计数**，不回传正文。WB-03 合法安全页如超过当前发布引擎的 **512 项／单文件 1 MiB** 预算，应在计划阶段提前具名拒绝，不暗中扩大发布上限。
+2. `release.publish`（**写**）：请求回传该次计划的 `releaseId`＋`planDigest`＋`reviewer`＋`clientToken`。Main 在锁内验证这对 ID／摘要尚未使用，并**重算** readiness 与三份计划摘要，逐项比对：不符 ⇒ `SENSITIVE_RELEASE_PLAN_STALE`。通过后调用引擎 `atomic_release.publish(agent_root, release_id, fill, provenance, checkpoint)`，`fill` 的输入就是刚重算出的那份候选，`provenance` 三项取三份计划的摘要（`atomic_release.py:193`）。
+
+**2026-09-26 输入边界补正（已批准）**：安全正文由仅有案件内读写权的 case sidecar 从当前 OCR、决定和人工规则生成并校验，再封成摘要与原生身份绑定的安全文本包。持有外部发布写权的 worker 只逐项读取这份安全文本包与当前安全 PNG，不读取原始 OCR／决定／人工规则。Main 在案件锁内用有界具名清单和小帧引用传递，worker 在实际读取时重验身份、长度、摘要与计划同一性；任一漂移即具名拒绝。这个补正不授权把原始案件树暴露给 publisher。
 
 **"失败即关闭、旧可用版本不被替代"由引擎既有顺序保证**（`:1078-1135`）：日志先于候选、版本改名先于日志记账、指针最后替换、历史最后追加。**Main 不新增第二套发布顺序**，也**不新增任何删除动作**。
 

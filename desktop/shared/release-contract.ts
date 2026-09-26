@@ -104,10 +104,13 @@ export const releaseRequestSchema = z.discriminatedUnion('action', [
   // 1. release.plan - read-only.  It recomputes the readiness and the three plans
   //    under the case lock and answers whether a publish would be allowed.
   z.strictObject({ ...base, action: z.literal('release.plan'), workspaceId: caseWorkspaceIdSchema }),
-  // 2. release.publish - the four things a publish binds (§4.7.1): what it read
-  //    (the plan digest), who asks for it, that this is one intent, and the case.
+  // 2. release.publish - return the one-time release ID issued with the plan
+  //    digest, who asks for it, that this is one intent, and the case. Main must
+  //    check the ID/digest pair against its case-locked plan record and consume it.
+  //    `expectedPreviewDigest` is a separate pending protocol decision.
   z.strictObject({ ...base, action: z.literal('release.publish'), workspaceId: caseWorkspaceIdSchema,
-    planDigest: digestSchema, reviewer: releaseReviewerSchema, clientToken: clientTokenSchema }),
+    releaseId: uuidSchema, planDigest: digestSchema, reviewer: releaseReviewerSchema,
+    clientToken: clientTokenSchema }),
   // 3. release.status - read-only, and the action that must be able to say
   //    "there is a candidate nobody has claimed" after a restart (§3.7).
   z.strictObject({ ...base, action: z.literal('release.status'), workspaceId: caseWorkspaceIdSchema }),
@@ -156,7 +159,10 @@ export function matchesReleaseResponse(input: ReleaseRequest, response: ReleaseR
   const result = response.result;
   switch (input.action) {
     case 'release.plan': return releasePlanViewSchema.safeParse(result).success;
-    case 'release.publish': return releasePublishedSchema.safeParse(result).success;
+    case 'release.publish': {
+      const published = releasePublishedSchema.safeParse(result);
+      return published.success && published.data.current.releaseId === input.releaseId;
+    }
     case 'release.status': return releaseStatusViewSchema.safeParse(result).success;
     case 'release.rollback': return releasePublishedSchema.safeParse(result).success;
     case 'release.recover': return releaseRecoverViewSchema.safeParse(result).success;

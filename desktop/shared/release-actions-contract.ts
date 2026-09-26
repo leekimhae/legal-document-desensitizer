@@ -218,10 +218,12 @@ export const releaseIssueSchema = z.string().min(1).max(200)
  *  `agent-index-v1.json`), they are read from the case by whichever step needs
  *  them, and shipping them here would put a second copy of a pinned document on
  *  the wire.  What the lawyer and the publish gate need is exactly what is here:
- *  whether it may go out, the digest that names the plan, the three source
- *  digests the candidate's provenance must repeat, and the blockers by name. */
+ *  whether it may go out, the one-time release ID and digest that name the plan,
+ *  the three source digests the candidate's provenance must repeat, and the
+ *  blockers by name.  Main enforces one-time use under the case lock. */
 export const releasePlanViewSchema = z.strictObject({
   publishable: z.boolean(),
+  releaseId: uuidSchema.nullable(),
   planDigest: digestSchema.nullable(),
   provenance: z.strictObject({ sourcePlanDigest: digestSchema, indexDigest: digestSchema,
     reportDigest: digestSchema }).nullable(),
@@ -239,6 +241,8 @@ export const releasePlanViewSchema = z.strictObject({
   // hole in it (the same reason §4.9.3 gives for recomputing at the entry).
   if (view.publishable !== (view.planDigest !== null))
     invalid('A plan carries a digest exactly when it may be published');
+  if (view.publishable !== (view.releaseId !== null))
+    invalid('A plan carries a release ID exactly when it may be published');
   if (view.publishable !== (view.provenance !== null))
     invalid('A plan carries provenance exactly when it may be published');
 });

@@ -59,8 +59,8 @@ const VERSION_PATH = `versions/${UUID}/documents/${UUID2}.md`;
  *  by construction, which is the one thing this board must not do. */
 const requests = {
   'release.plan': { action: 'release.plan', workspaceId: CASE },
-  'release.publish': { action: 'release.publish', workspaceId: CASE, planDigest: DIGEST,
-    reviewer: 'lawyer.01', clientToken: UUID },
+  'release.publish': { action: 'release.publish', workspaceId: CASE, releaseId: UUID,
+    planDigest: DIGEST, reviewer: 'lawyer.01', clientToken: UUID },
   'release.status': { action: 'release.status', workspaceId: CASE },
   'release.rollback': { action: 'release.rollback', workspaceId: CASE, releaseId: UUID,
     clientToken: UUID },
@@ -78,6 +78,7 @@ const ok = (result) => ({ protocolVersion: 1, requestId: UUID, ok: true, result 
 // One valid answer per action, so that the cross-action test below has real
 // payloads to mix up rather than shape-identical stubs.
 const planView = (blockers) => ({ publishable: blockers.length === 0,
+  releaseId: blockers.length === 0 ? UUID : null,
   planDigest: blockers.length === 0 ? DIGEST : null,
   provenance: blockers.length === 0
     ? { sourcePlanDigest: DIGEST, indexDigest: 'b'.repeat(64), reportDigest: 'c'.repeat(64) }
@@ -303,7 +304,7 @@ test('a response belonging to another action is refused', () => {
     'publish and rollback answer with the same shape');
 });
 
-test('the plan view carries one digest exactly when it may be published', () => {
+test('the plan view binds a one-time release ID and digest exactly when publishable', () => {
   assert.ok(releasePlanViewSchema.safeParse(planView([])).success);
   assert.ok(releasePlanViewSchema.safeParse(planView(['UNDECIDED'])).success);
   // The order a plan reports is the readiness contract's order, not the order the
@@ -313,6 +314,12 @@ test('the plan view carries one digest exactly when it may be published', () => 
     { ...planView([]), publishable: false },
     { ...planView(['UNDECIDED']), publishable: true },
     { ...planView(['UNDECIDED']), planDigest: DIGEST },
+    { ...planView(['UNDECIDED']), releaseId: UUID },
+    { ...planView([]), releaseId: null },
+    { ...planView([]), releaseId: UUID2, planDigest: null },
+    { ...planView([]), releaseId: 'not-a-uuid' },
+    { publishable: true, planDigest: DIGEST, provenance: planView([]).provenance,
+      blockers: [] },
     { ...planView([]), provenance: null },
     { ...planView(['UNDECIDED', 'UNDECIDED']) },
     { ...planView(['IMAGE_STALE', 'UNDECIDED']) },
@@ -328,6 +335,23 @@ test('the plan view carries one digest exactly when it may be published', () => 
   assert.ok(REVIEW_READINESS_BLOCKERS.every(
     (name) => releasePlanViewSchema.safeParse(planView([name])).success),
     'every readiness blocker is expressible');
+});
+
+test('publish must return the release ID issued by its plan alongside that plan digest', () => {
+  assert.ok(parses(envelope('release.publish')));
+  const { releaseId: _missing, ...withoutReleaseId } = envelope('release.publish');
+  assert.ok(!parses(withoutReleaseId), 'publish cannot omit the issued release ID');
+  for (const releaseId of [null, 'not-a-uuid', '../case', DIGEST]) {
+    assert.ok(!parses({ ...envelope('release.publish'), releaseId }),
+      `publish must reject releaseId ${JSON.stringify(releaseId)}`);
+  }
+  assert.ok(!parses({ ...envelope('release.publish'), planDigest: null }),
+    'publish cannot omit the plan digest paired with its release ID');
+  assert.ok(!parses({ ...envelope('release.plan'), releaseId: UUID }),
+    'the planner issues the ID; the caller cannot supply one');
+  assert.ok(matchesReleaseResponse(envelope('release.publish'), results['release.publish']));
+  assert.ok(!matchesReleaseResponse({ ...envelope('release.publish'), releaseId: UUID2 },
+    results['release.publish']), 'a publish reply cannot switch to another release ID');
 });
 
 test('the status view can hold an old current version and an unclaimed candidate at once', () => {

@@ -1,4 +1,4 @@
-// WB-02, U-C.  The engine's sensitive package is bound into the host, and a pin
+// WB-02 U-C / WB-04a. The sensitive and publish packages are bound into the host, and a pin
 // that no longer matches stops the job before it can start.
 //
 // Two claims, and they need two different kinds of evidence:
@@ -34,6 +34,7 @@ import { buildSidecarHost } from '../../tools/windows/build-sidecar-host.mjs';
 const root = resolve('.');
 const SOURCE = join(root, 'desktop/native/SidecarHost.cs');
 const SENSITIVE = 'python-core/desensitizer_core/sensitive';
+const PUBLISH = 'python-core/desensitizer_core/publish';
 const PIN = /\{"([^"]+)","([0-9a-f]{64})"\}/g;
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -54,6 +55,18 @@ async function pythonModules(relative) {
 }
 
 const pinsOf = (text) => new Map([...text.matchAll(PIN)].map((match) => [match[1], match[2]]));
+
+test('WB-04a binds every publish engine module into the native host', async () => {
+  const outDir = await mkdtemp(join(tmpdir(), 'wb04-publish-integrity-'));
+  buildSidecarHost({ outDir });
+  const pinned = pinsOf(await readFile(join(outDir, 'SidecarIntegrity.cs'), 'utf8'));
+  const modules = await pythonModules(PUBLISH);
+  assert.equal(modules.length, 6, 'publish package inventory changed; review the trust boundary');
+  assert.deepEqual([...pinned.keys()].filter((path) => path.startsWith(`${PUBLISH}/`)).sort(),
+    [...modules].sort(), 'every executable publish module must be in the host manifest');
+  for (const path of modules)
+    assert.equal(pinned.get(path), sha256(await readFile(join(root, path))), `${path} is not bound to current bytes`);
+});
 
 test('the manifest binds every module of the engine sensitive package', async () => {
   const outDir = await mkdtemp(join(tmpdir(), 'wb02-integrity-manifest-'));

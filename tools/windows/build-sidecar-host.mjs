@@ -37,7 +37,8 @@ export function buildSidecarHost({ outDir = join(root, 'out/native') } = {}) {
   const trusted = ['references/runtime/python-3.12.10-embed-amd64.files.json', 'references/markitdown/runtime-lock.json',
     'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/markitdown_adapter.py',
     'python-core/desensitizer_core/markitdown_runtime.py',
-    ...pythonModules('python-core/desensitizer_core/sensitive')].sort();
+    ...pythonModules('python-core/desensitizer_core/sensitive'),
+    ...pythonModules('python-core/desensitizer_core/publish')].sort();
   const entries = trusted.map(path => `{"${path}","${createHash('sha256').update(readFileSync(join(root, path))).digest('hex')}"}`);
   const integrity = join(outDir, 'SidecarIntegrity.cs');
   writeFileSync(integrity, `namespace CaseRedactor { static class SidecarIntegrity { internal const string Engine = "markitdown"; internal static readonly System.Collections.Generic.Dictionary<string,string> Hashes = new System.Collections.Generic.Dictionary<string,string> {${entries.join(',')}}; } }\n`);

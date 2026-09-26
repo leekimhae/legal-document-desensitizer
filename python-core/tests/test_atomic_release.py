@@ -161,9 +161,9 @@ class AtomicReleaseTest(unittest.TestCase):
         # version directory is reached through a junction onto a second volume,
         # while the candidate is built beside the root.  Measured on the devices,
         # because that is the only thing that decides it.
-        target = os.path.join(another_volume(), 'CaseRedactor-t074-versions')
-        shutil.rmtree(target, ignore_errors=True)
-        os.makedirs(target)
+        # A unique target avoids deleting an unrelated directory left by a
+        # different run on the second volume before this test starts.
+        target = tempfile.mkdtemp(prefix='CaseRedactor-t074-versions-', dir=another_volume())
         self.addCleanup(shutil.rmtree, target, ignore_errors=True)
         junction(os.path.join(self.root, 'versions'), target)
         before = snapshot(self.root)
@@ -937,6 +937,63 @@ class AtomicReleaseTest(unittest.TestCase):
         self.assertTrue(result['after']['consistent'], result['after']['issues'])
         self.assertEqual(result['actions'],
                          ['%s:v1' % ar.ACTION_REPAIRED_POINTER, ar.ACTION_CLEARED_JOURNAL])
+
+    def test_explicit_discard_keeps_a_committed_first_version_unclaimed(self):
+        started = ar.begin(self.root, 'v1')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v1')
+        ar.commit(self.root, started['stagingPath'], 'v1', prepared['manifestDigest'])
+        ar._write_journal(self.root, {'state': 'committed', 'releaseId': 'v1', 'staging': None})
+        before_versions = sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR)))
+        result = ar.recover(self.root, adopt=False)
+        self.assertFalse(result['pointerRepaired'])
+        self.assertIsNone(result['current'])
+        self.assertEqual(result['unreferenced'], ['v1'])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR))), before_versions)
+        self.assertFalse(os.path.exists(os.path.join(self.root, ar.POINTER_NAME)))
+        self.assertIn('%s:v1' % ar.ACTION_KEPT_UNREFERENCED, result['actions'])
+        self.assertIn(ar.ACTION_CLEARED_JOURNAL, result['actions'])
+        self.assertIsNone(ar.inspect(self.root)['current'], 'restart must still see no published version')
+
+    def test_explicit_discard_keeps_the_old_pointer_and_both_versions(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v2')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v2')
+        ar.commit(self.root, started['stagingPath'], 'v2', prepared['manifestDigest'])
+        ar._write_journal(self.root, {'state': 'committed', 'releaseId': 'v2', 'staging': None})
+        pointer_path = os.path.join(self.root, ar.POINTER_NAME)
+        with open(pointer_path, 'rb') as stream:
+            before_pointer = stream.read()
+        before_versions = sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR)))
+        result = ar.recover(self.root, adopt=False)
+        self.assertFalse(result['pointerRepaired'])
+        self.assertEqual(result['current']['releaseId'], 'v1')
+        self.assertEqual(result['unreferenced'], ['v2'])
+        with open(pointer_path, 'rb') as stream:
+            self.assertEqual(stream.read(), before_pointer)
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR))), before_versions)
+
+    def test_explicit_discard_never_guesses_between_two_unclaimed_versions(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        ar.publish(self.root, 'v2', fill_candidate)
+        os.remove(os.path.join(self.root, ar.POINTER_NAME))
+        started = ar.begin(self.root, 'v9')
+        before_versions = sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR)))
+        result = ar.recover(self.root, adopt=False)
+        self.assertEqual(result['removedStaging'], [started['stagingName']])
+        self.assertIsNone(result['current'])
+        self.assertFalse(result['pointerRepaired'])
+        self.assertEqual(result['unreferenced'], ['v1', 'v2'])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR))), before_versions)
+        self.assertFalse(os.path.exists(os.path.join(self.root, ar.POINTER_NAME)))
+
+    def test_explicit_discard_requires_a_boolean_choice(self):
+        before = snapshot(self.root)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.recover(self.root, adopt=0)
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+        self.assertEqual(snapshot(self.root), before)
 
     def test_a_journal_naming_a_candidate_that_is_gone_is_still_believed(self):
         ar.publish(self.root, 'v1', fill_candidate)

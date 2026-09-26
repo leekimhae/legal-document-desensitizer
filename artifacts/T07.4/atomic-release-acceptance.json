@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T07.4",
-  "generatedAt": "2026-09-17T13:13:02.846Z",
+  "generatedAt": "2026-09-26T03:43:14.048Z",
   "releaseVersion": "atomic-release-v1",
   "productionReady": false,
   "syntheticOnly": true,
@@ -10,7 +10,7 @@
     {
       "id": "the-engine-unit-suite-passes",
       "ok": true,
-      "detail": "Ran 62 tests in 4.722s；判定 OK"
+      "detail": "Ran 66 tests in 2.709s；判定 OK"
     },
     {
       "id": "the-first-release-is-published-at-all",
@@ -25,7 +25,7 @@
     {
       "id": "the-candidate-is-a-sibling-of-the-root-on-the-same-volume",
       "ok": true,
-      "detail": "暂存区是 `.CaseRedactor.publish-staging-78607aa553a68485eccb338f31bc6fe76c30825eb1881d377c467feaa8d7a4b3-f0dc9773-21e2-451b-978c-985ec44aa6a1`（与发布根同级=True、被发布根包含=False、与发布根同一个卷=True）"
+      "detail": "暂存区是 `.CaseRedactor.publish-staging-78607aa553a68485eccb338f31bc6fe76c30825eb1881d377c467feaa8d7a4b3-6735acbe-eb40-4e0a-b550-bef2035de9f4`（与发布根同级=True、被发布根包含=False、与发布根同一个卷=True）"
     },
     {
       "id": "nothing-is-created-inside-the-version-directory-until-the-rename",
@@ -680,7 +680,7 @@
         "pointer": "previous",
         "oldPointerByteCount": 155,
         "stagingOutside": [
-          ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-cee28ad9-2d1c-4dfc-bdfc-5cd8e7dacb0f"
+          ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-68e260fd-16ef-4a15-8571-612a014bb26a"
         ],
         "stagingInside": [],
         "journalState": "staging",
@@ -710,20 +710,20 @@
         },
         "recovered": {
           "actions": [
-            "removed-staging:.CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-cee28ad9-2d1c-4dfc-bdfc-5cd8e7dacb0f",
+            "removed-staging:.CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-68e260fd-16ef-4a15-8571-612a014bb26a",
             "cleared-journal"
           ],
           "consistent": true,
           "ok": true,
           "pending": {
             "releaseId": null,
-            "staging": ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-cee28ad9-2d1c-4dfc-bdfc-5cd8e7dacb0f",
+            "staging": ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-68e260fd-16ef-4a15-8571-612a014bb26a",
             "state": "staging"
           },
           "pointerRepaired": false,
           "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
           "removedStaging": [
-            ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-cee28ad9-2d1c-4dfc-bdfc-5cd8e7dacb0f"
+            ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-68e260fd-16ef-4a15-8571-612a014bb26a"
           ],
           "unreferenced": []
         },
@@ -797,7 +797,7 @@
         "pointer": "previous",
         "oldPointerByteCount": 155,
         "stagingOutside": [
-          ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-3368bf9e-c6a2-4ec2-ac23-16d975cd6a69"
+          ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-c5b3401a-7c33-408c-a1df-fbd91b46c6a2"
         ],
         "stagingInside": [],
         "journalState": "staging",
@@ -827,20 +827,20 @@
         },
         "recovered": {
           "actions": [
-            "removed-staging:.CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-3368bf9e-c6a2-4ec2-ac23-16d975cd6a69",
+            "removed-staging:.CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-c5b3401a-7c33-408c-a1df-fbd91b46c6a2",
             "cleared-journal"
           ],
           "consistent": true,
           "ok": true,
           "pending": {
             "releaseId": null,
-            "staging": ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-3368bf9e-c6a2-4ec2-ac23-16d975cd6a69",
+            "staging": ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-c5b3401a-7c33-408c-a1df-fbd91b46c6a2",
             "state": "staging"
           },
           "pointerRepaired": false,
           "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
           "removedStaging": [
-            ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-3368bf9e-c6a2-4ec2-ac23-16d975cd6a69"
+            ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-c5b3401a-7c33-408c-a1df-fbd91b46c6a2"
           ],
           "unreferenced": []
         },
@@ -914,7 +914,7 @@
         "pointer": "previous",
         "oldPointerByteCount": 155,
         "stagingOutside": [
-          ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-14fd3d13-1c07-49cc-a23c-d05f31e4dd45"
+          ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-22959e85-0d02-4c32-a3bc-f63bbbf9108d"
         ],
         "stagingInside": [],
         "journalState": "staging",
@@ -944,20 +944,20 @@
         },
         "recovered": {
           "actions": [
-            "removed-staging:.CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-14fd3d13-1c07-49cc-a23c-d05f31e4dd45",
+            "removed-staging:.CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-22959e85-0d02-4c32-a3bc-f63bbbf9108d",
             "cleared-journal"
           ],
           "consistent": true,
           "ok": true,
           "pending": {
             "releaseId": null,
-            "staging": ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-14fd3d13-1c07-49cc-a23c-d05f31e4dd45",
+            "staging": ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-22959e85-0d02-4c32-a3bc-f63bbbf9108d",
             "state": "staging"
           },
           "pointerRepaired": false,
           "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
           "removedStaging": [
-            ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-14fd3d13-1c07-49cc-a23c-d05f31e4dd45"
+            ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-22959e85-0d02-4c32-a3bc-f63bbbf9108d"
           ],
           "unreferenced": []
         },
@@ -1066,7 +1066,7 @@
           "ok": true,
           "pending": {
             "releaseId": null,
-            "staging": ".CaseRedactor.publish-staging-489d5071bb4f899fa1111d287986ae6aeac3295281292e6202eb20019f1b7a6f-4537bcb1-352c-4288-a0ff-0c5b515c04d9",
+            "staging": ".CaseRedactor.publish-staging-489d5071bb4f899fa1111d287986ae6aeac3295281292e6202eb20019f1b7a6f-ea4d247a-3501-4cf3-be3e-83c17148fd87",
             "state": "staging"
           },
           "pointerRepaired": false,
@@ -2159,9 +2159,9 @@
   ],
   "contractSha256": "d82e5a94c5bb03698ae6d1022b003229bc839a7dd6593ef3a55d673c2db4d5e7",
   "sourceSha256": {
-    "python-core/desensitizer_core/publish/atomic_release.py": "59ea062f7788e48bcbcfcd6f996c8c4ecdfe10d335d04449bfdc19cd385ee269",
+    "python-core/desensitizer_core/publish/atomic_release.py": "318d316c5336104ad2f887ec0f70ea1027883d7c9792d1301134f011ee29f620",
     "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
-    "python-core/tests/test_atomic_release.py": "602c20863e3e8da2b128c7a1c6a994d387d3edb327ae96ae71ee9e99745e094a",
+    "python-core/tests/test_atomic_release.py": "c2d818fe9fe8d5f7271e426f9aca6f204a415435fc3e122716f45e9a1ca5200b",
     "desktop/shared/atomic-release-contract.ts": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
     "tools/review/atomic_release_harness.py": "8e4de60c25edb15ca082d6630b95098674631190656fa4a4fb4deef88c5be88d",
     "tools/review/export-atomic-release-contracts.mjs": "ee243b9bb7c6f5a572fbc626a7a960e197d6354d58620f4a7c2c653d251916d0",

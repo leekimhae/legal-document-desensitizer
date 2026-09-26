@@ -1339,7 +1339,7 @@ def _repair_decision(root, current, versions):
         % (current['releaseId'], len(others)))
 
 
-def recover(agent_root, checkpoint=None):
+def recover(agent_root, checkpoint=None, *, adopt=True):
     """Put an interrupted publish back into a state a reader can live with.
 
     Every step is one this board can justify without knowing anything about the
@@ -1350,15 +1350,33 @@ def recover(agent_root, checkpoint=None):
     reset. Earlier successful deletions need not be undone: a retry enumerates
     what remains, while the unchanged journal still records the interrupted run.
     """
+    if type(adopt) is not bool:
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, 'adopt 必须是真或假')
     root = _checked_root(agent_root)
     parent = os.path.dirname(root)
     journal = _read_journal(root)
     current = _read_pointer(root)
     _checked_versions(root)
     versions = _list_versions(root)
-    target, refusal = _repair_decision(root, current, versions)
-    if refusal is not None:
-        raise refusal
+    if adopt:
+        target, refusal = _repair_decision(root, current, versions)
+        if refusal is not None:
+            raise refusal
+    else:
+        # A lawyer's explicit discard cleans only staging and stray siblings.
+        # An absent pointer must stay absent even if there is exactly one complete
+        # version; multiple unclaimed versions are likewise kept, not guessed at.
+        # An existing pointer is still verified before any deletion: a damaged
+        # published release cannot be made to look healthy by clearing its journal.
+        target = None
+        if current is not None:
+            standing, refusal = _repair_decision(root, current, versions)
+            if refusal is not None:
+                raise refusal
+            if standing != current['releaseId']:
+                raise AtomicReleaseError(CODE_POINTER_DANGLING,
+                                         '当前指针无法背书，丢弃不得改指针')
+            target = current['releaseId']
 
     actions = []
     staging = _staging_names(root)
@@ -1395,7 +1413,7 @@ def recover(agent_root, checkpoint=None):
         if name.startswith(_staging_prefix(root)) and name not in staging:
             actions.append('%s:%s' % (ACTION_LEFT_UNRECOGNISED, name))
     repaired = False
-    if target is not None and (current is None or current['releaseId'] != target):
+    if adopt and target is not None and (current is None or current['releaseId'] != target):
         switch(root, target)
         repaired = True
         actions.append('%s:%s' % (ACTION_REPAIRED_POINTER, target))

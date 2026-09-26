@@ -3,6 +3,7 @@ import {
   type SidecarCancel, type SidecarMessage, type SidecarRequest,
 } from '../../shared/sidecar-contract.ts';
 import { ERROR_MESSAGES } from '../../shared/ipc-contract.ts';
+import { PUBLISH_CHECKPOINTS } from '../../shared/atomic-release-contract.ts';
 import { strictJson } from './strict-json.ts';
 
 const pdfSampleErrorCodes=new Set(['PDF_ENCRYPTED','INVALID_PDF','DOCUMENT_LIMIT_EXCEEDED','MARKITDOWN_RUNTIME_INTEGRITY']);
@@ -121,6 +122,7 @@ export class SidecarConversation {
         :this.request.method==='publish.inspect'?['starting','checking','complete']
         :this.request.method==='publish.recover'?['starting','checking','recovered','complete']
         :this.request.method==='publish.rollback'?['starting','checking','pointer-written','pointer-switched','complete']
+        :this.request.method==='publish.publish'?['starting','checking',...PUBLISH_CHECKPOINTS,'complete']
         :['starting','checking'];
       const index=stages.indexOf(message.stage);
       if(index<0||index<this.stageIndex)return this.fail();

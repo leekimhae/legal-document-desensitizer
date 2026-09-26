@@ -107,8 +107,157 @@ test('publisher may read only the safe pages named by Main, with no case subtree
     { ...f.binding, jobId: randomUUID() }, randomUUID(), 300000, [otherDigest.toUpperCase()]),
   { code: 'PATH_INVALID' });
 });
-for (const change of ['deleted', 'replaced'])
-  test(`publisher live revoke releases stable ACLs after selected safe page is ${change}`, async (t) => {
+test('publisher safe-text grant names exact files and never inherits onto later private files', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const broker = new NativePathBroker();
+  const f = await fixture(t, { broker });
+  const releaseId = randomUUID(), sid = 'S-1-15-2-108-208-308-408-508-608-708';
+  const caseJobId = randomUUID();
+  assert.notEqual(caseJobId, f.binding.jobId);
+  const packagePath = join(f.caseRoot, '02_解析中间产物', caseJobId, 'publish-safe-text');
+  const documents = join(packagePath, 'documents');
+  await mkdir(documents, { recursive: true });
+  const name = `documents/${randomUUID()}.md`;
+  const document = join(packagePath, ...name.split('/'));
+  const report = join(packagePath, 'safety-report.json');
+  const documentBytes = Buffer.from('only safe text');
+  const reportBytes = Buffer.from('{"safe":true}\n');
+  await writeFile(document, documentBytes);
+  await writeFile(report, reportBytes);
+  const fileRef = async (name, bytes) => ({ name, bytes: bytes.length,
+    sha256: createHash('sha256').update(bytes).digest('hex'),
+    identity: (await broker.inspect(join(packagePath, ...name.split('/')))).identity });
+  const files = [await fileRef(name, documentBytes),
+    await fileRef('safety-report.json', reportBytes)];
+  const safeText = { packagePath, packageIdentity: (await broker.inspect(packagePath)).identity,
+    releaseId, contextDigest: 'a'.repeat(64), reportDigest: 'd'.repeat(64), files };
+  const otherParent = join(f.root, 'other-publish');
+  await mkdir(otherParent);
+  const other = await f.store.create(otherParent, '另一个合成案件');
+  const otherPackage = join(f.root, 'internal', other.workspaceId,
+    '02_解析中间产物', caseJobId, 'publish-safe-text');
+  await mkdir(join(otherPackage, 'documents'), { recursive: true });
+  await writeFile(join(otherPackage, ...name.split('/')), documentBytes);
+  await writeFile(join(otherPackage, 'safety-report.json'), reportBytes);
+  const otherFiles = await Promise.all(files.map(async file => ({ ...file,
+    identity: (await broker.inspect(join(otherPackage, ...file.name.split('/')))).identity })));
+  await assert.rejects(f.service.grantPublisher(f.binding, releaseId, 300000, [],
+    { ...safeText, packagePath: otherPackage,
+      packageIdentity: (await broker.inspect(otherPackage)).identity, files: otherFiles }),
+  { code: 'PATH_INVALID' });
+  const grant = await f.service.grantPublisher(f.binding, releaseId, 300000, [], safeText);
+  assert.equal(grant.role, 'publisher');
+  await f.service.applyAcl(grant.id, f.binding, sid);
+  const entries = path => {
+    const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split(/\r?\n/).filter(line => line.includes(sid));
+  };
+  for (const path of [document, report]) {
+    assert.equal(entries(path).length, 1, path);
+    assert.ok(entries(path).every(line => !line.includes('(CI)') && !line.includes('(OI)')));
+  }
+  for (const path of [f.caseRoot, join(f.caseRoot, '02_解析中间产物'),
+    join(f.caseRoot, '02_解析中间产物', caseJobId), packagePath, documents]) {
+    assert.equal(entries(path).length, 1, path);
+    assert.ok(entries(path).every(line => !line.includes('(CI)') && !line.includes('(OI)')));
+  }
+  const latePrivate = join(documents, `${randomUUID()}.md`);
+  await writeFile(latePrivate, 'private late bytes');
+  assert.deepEqual(entries(latePrivate), []);
+  assert.deepEqual(entries(join(f.caseRoot, '01_原始材料')), []);
+  assert.deepEqual(entries(join(f.caseRoot, '03_实体与映射')), []);
+  await f.service.revoke(grant.id, f.binding);
+  for (const path of [document, report, latePrivate, packagePath, documents, f.caseRoot])
+    assert.deepEqual(entries(path), [], `residual SID: ${path}`);
+});
+test('publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory', async () => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const { PathGrantService } = await import('../../desktop/electron/paths/path-grant-service.ts');
+  const { recoverPathLease } = await import('../../desktop/electron/paths/path-recovery.ts');
+  const root = await mkdtemp(join(tmpdir(), 't023-safe-recover-'));
+  const internal = join(root, 'internal'), parent = join(root, 'publish');
+  await mkdir(internal); await mkdir(parent);
+  const store = new WorkspaceStore(internal, '0.1.0');
+  const workspace = await store.create(parent, '合成安全文本包恢复');
+  const caseRoot = join(internal, workspace.workspaceId);
+  const publishRoot = join(parent, '02_Agent脱敏材料');
+  const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
+  const caseJobId = randomUUID();
+  assert.notEqual(caseJobId, binding.jobId);
+  const releaseId = randomUUID();
+  const packagePath = join(caseRoot, '02_解析中间产物', caseJobId, 'publish-safe-text');
+  const documents = join(packagePath, 'documents');
+  await mkdir(documents, { recursive: true });
+  const document = join(documents, `${randomUUID()}.md`);
+  const report = join(packagePath, 'safety-report.json');
+  const documentBytes = Buffer.from('safe text before crash');
+  const reportBytes = Buffer.from('{"safe":true}\n');
+  await writeFile(document, documentBytes); await writeFile(report, reportBytes);
+  const broker = new NativePathBroker(), recoveryBroker = new NativePathBroker();
+  const service = new PathGrantService(store, { broker });
+  const sid = 'S-1-15-2-109-209-309-409-509-609-709';
+  const entries = path => {
+    const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split(/\r?\n/).filter(line => line.includes(sid));
+  };
+  let applied = false, unlocked = false;
+  try {
+    const files = [];
+    for (const [path, bytes] of [[document, documentBytes], [report, reportBytes]])
+      files.push({ name: path === report ? 'safety-report.json' : `documents/${path.split(/[\\/]/).at(-1)}`,
+        bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'),
+        identity: (await broker.inspect(path)).identity });
+    const refs = { packagePath, packageIdentity: (await broker.inspect(packagePath)).identity,
+      releaseId, contextDigest: 'b'.repeat(64), reportDigest: 'd'.repeat(64), files };
+    const grant = await service.grantPublisher(binding, releaseId, 300000, [], refs);
+    await service.applyAcl(grant.id, binding, sid); applied = true;
+    assert.equal(entries(document).length, 1);
+    const journal = join(caseRoot, '04_审计与恢复', '.path-lease.json');
+    const record = JSON.parse(await readFile(journal, 'utf8'));
+    assert.equal(record.payload.schemaVersion, 6);
+    assert.equal(record.payload.caseJobId, caseJobId);
+    assert.ok(record.payload.safeText);
+    await broker.lock(caseRoot, 'acl', true); unlocked = true;
+    const movedPackage = join(caseRoot, '02_解析中间产物', caseJobId, 'moved-safe-text');
+    await rename(packagePath, movedPackage);
+    for (const state of ['missing', 'replaced']) {
+      if (state === 'replaced') await mkdir(packagePath);
+      await assert.rejects(recoverPathLease(recoveryBroker, caseRoot, workspace.workspaceId,
+        async () => ({ publishRoot })), { code: 'WORKSPACE_RECOVERY' }, state);
+      assert.equal(entries(join(movedPackage, 'safety-report.json')).length, 1,
+        `moved ACL must remain isolated: ${state}`);
+      assert.equal((await readFile(journal, 'utf8')).length > 0, true,
+        `journal retained: ${state}`);
+      if (state === 'replaced') await rm(packagePath, { recursive: true });
+    }
+    await rename(movedPackage, packagePath);
+    delete record.payload.caseJobId;
+    delete record.payload.safeText;
+    record.payload.targets = record.payload.targets.filter(target => target.access !== 'anchor');
+    record.sha256 = createHash('sha256').update(JSON.stringify(record.payload)).digest('hex');
+    await writeFile(journal, JSON.stringify(record) + '\n');
+    await assert.rejects(recoverPathLease(recoveryBroker, caseRoot, workspace.workspaceId,
+      async () => ({ publishRoot })), { code: 'WORKSPACE_RECOVERY' });
+    assert.equal(entries(document).length, 1, 'unlocated ACL must remain isolated');
+    assert.equal((await readFile(journal, 'utf8')).length > 0, true);
+    record.payload.caseJobId = caseJobId;
+    record.sha256 = createHash('sha256').update(JSON.stringify(record.payload)).digest('hex');
+    await writeFile(journal, JSON.stringify(record) + '\n');
+    assert.equal(await recoverPathLease(recoveryBroker, caseRoot, workspace.workspaceId,
+      async () => ({ publishRoot })), 1);
+    for (const path of [document, report, packagePath, documents,
+      join(caseRoot, '02_解析中间产物'), join(caseRoot, '02_解析中间产物', caseJobId), caseRoot])
+      assert.deepEqual(entries(path), [], `residual SID after recovery: ${path}`);
+  } finally {
+    if (applied && !unlocked) await broker.lock(caseRoot, 'acl', true).catch(() => {});
+    await broker.close(); await recoveryBroker.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+for (const change of ['renamed', 'replaced'])
+  test(`publisher live revoke isolates selected safe page after it is ${change}`, async (t) => {
     const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
     const broker = new NativePathBroker();
     const f = await fixture(t, { broker });
@@ -118,16 +267,25 @@ for (const change of ['deleted', 'replaced'])
     const bytes = Buffer.from('selected safe page to move');
     const digest = createHash('sha256').update(bytes).digest('hex');
     const page = join(pages, `${digest}.png`);
+    const moved = join(pages, `${'a'.repeat(64)}.png`);
     await writeFile(page, bytes);
     const grant = await f.service.grantPublisher(f.binding, randomUUID(), 300000, [digest]);
     await f.service.applyAcl(grant.id, f.binding, sid);
-    await rm(page);
+    await rename(page, moved);
     if (change === 'replaced') await writeFile(page, 'replacement with a different identity');
+    await assert.rejects(f.service.revoke(grant.id, f.binding), { code: 'PATH_RECOVERY' });
+    const journal = join(f.caseRoot, '04_审计与恢复', '.path-lease.json');
+    assert.ok((await readFile(journal, 'utf8')).length > 0, 'drift keeps journal');
+    await broker.checkAclAbsent(moved, sid, {});
+    if (change === 'replaced') {
+      await broker.checkAclAbsent(page, sid, {});
+      await rm(page);
+    }
+    await rename(moved, page);
     await f.service.revoke(grant.id, f.binding);
     const targets = [f.caseRoot, join(f.caseRoot, '05_发布暂存'),
       join(f.caseRoot, '05_发布暂存', 'regions'), pages,
-      f.publishRoot, join(f.publishRoot, '..')];
-    if (change === 'replaced') targets.push(page);
+      f.publishRoot, join(f.publishRoot, '..'), page];
     for (const target of targets) await broker.checkAclAbsent(target, sid, {});
     assert.deepEqual(await readdir(join(f.caseRoot, '04_审计与恢复')), []);
   });
@@ -160,6 +318,33 @@ test('module lease renewal starts a fresh bounded execution window without reviv
   const revoked = await f.service.grantModule(secondBinding,[f.material],600000);
   await f.service.revoke(revoked.id,secondBinding);
   assert.throws(()=>f.service.renewModule(revoked.id,secondBinding,1000),{code:'PATH_REVOKED'});
+});
+test('publisher renewal extends only a live grant with the original Main binding', async (t) => {
+  const f = await fixture(t);
+  const releaseId = randomUUID();
+  const grant = await f.service.grantPublisher(f.binding, releaseId, 600000);
+  f.tick(599999);
+  assert.throws(() => f.service.renewPublisher(grant.id,
+    { ...f.binding, jobId: randomUUID() }, 900000), { code: 'PATH_DENIED' });
+  assert.throws(() => f.service.renewPublisher(grant.id, f.binding, 900001),
+    { code: 'PATH_LIMIT' });
+  const renewed = f.service.renewPublisher(grant.id, f.binding, 900000);
+  assert.deepEqual(renewed, { id: grant.id, role: 'publisher', inputIds: [], ttlMs: 900000 });
+  f.tick(899999);
+  assert.equal(f.service.publisherContext(grant.id, f.binding).version.split(/[\\/]/).at(-1),
+    releaseId);
+  f.tick(2);
+  assert.throws(() => f.service.renewPublisher(grant.id, f.binding, 1000),
+    { code: 'PATH_EXPIRED' });
+  const secondBinding = { ...f.binding, jobId: randomUUID() };
+  const second = await f.service.grantPublisher(secondBinding, randomUUID());
+  await f.service.revoke(second.id, secondBinding);
+  assert.throws(() => f.service.renewPublisher(second.id, secondBinding, 1000),
+    { code: 'PATH_REVOKED' });
+  const moduleBinding = { ...f.binding, jobId: randomUUID() };
+  const module = await f.service.grantModule(moduleBinding, [f.material]);
+  assert.throws(() => f.service.renewPublisher(module.id, moduleBinding, 1000),
+    { code: 'PATH_DENIED' });
 });
 test('Agent grant is read-only, disjoint and revocable; links cannot broaden it', async (t) => {
   const f = await fixture(t); const binding = { owner:f.binding.owner,workspaceId:f.binding.workspaceId };

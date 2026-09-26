@@ -62,8 +62,10 @@ _CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
                  "sensitive.region-render", "sensitive.publish-safe-text")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
-_PUBLISH_METHODS = ("publish.inspect", "publish.recover", "publish.rollback")
+_PUBLISH_METHODS = ("publish.inspect", "publish.recover", "publish.rollback", "publish.publish")
 _PUBLISH_PARAMS = frozenset(("rootPath", "rootIdentity", "rootKey"))
+_PUBLISH_FILE = re.compile(r"documents/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.md\Z")
+_PUBLISH_FILE_BUDGET = 1_048_576
 _SECRET_LABEL = b"SEN1"
 # The readings a case-level scan receipt carries about the *run* rather than about
 # any one document.  Taken from the engine's own per-text receipt rather than
@@ -143,6 +145,53 @@ def _uuid(value):
     return type(value) is str and _UUID.fullmatch(value) is not None
 
 
+def _validate_sealed_publish_params(request):
+    """Keep the publisher frame to digest and native-identity references only."""
+    params = request["params"]
+    if (set(params) != _PUBLISH_PARAMS | {"releaseId", "sourcePlanDigest", "indexDigest",
+                                         "reportDigest", "safeText", "safePages"}
+            or not _uuid(params["releaseId"])
+            or any(type(params[key]) is not str or not _HASH.fullmatch(params[key])
+                   for key in ("sourcePlanDigest", "indexDigest", "reportDigest"))):
+        raise ProtocolError()
+    package, pages = params["safeText"], params["safePages"]
+    if (type(package) is not dict or set(package) != {"packagePath", "packageIdentity",
+                                                  "contextDigest", "files"}
+            or type(package["packagePath"]) is not str
+            or not 4 <= len(package["packagePath"]) <= 1024
+            or "\0" in package["packagePath"]
+            or type(package["packageIdentity"]) is not str
+            or not _NATIVE_ID.fullmatch(package["packageIdentity"])
+            or type(package["contextDigest"]) is not str
+            or not _HASH.fullmatch(package["contextDigest"])
+            or type(package["files"]) is not list
+            or not 2 <= len(package["files"]) <= 65
+            or type(pages) is not list or len(pages) > 1280):
+        raise ProtocolError()
+    names = []
+    for item in package["files"]:
+        if (type(item) is not dict or set(item) != {"name", "bytes", "sha256", "identity"}
+                or type(item["name"]) is not str
+                or item["name"] != "safety-report.json" and not _PUBLISH_FILE.fullmatch(item["name"])
+                or type(item["bytes"]) is not int or item["bytes"] < 0
+                or type(item["sha256"]) is not str or not _HASH.fullmatch(item["sha256"])
+                or type(item["identity"]) is not str or not _NATIVE_ID.fullmatch(item["identity"])):
+            raise ProtocolError()
+        names.append(item["name"])
+    if names[-1] != "safety-report.json" or len(set(names)) != len(names) \
+            or any(name == "safety-report.json" for name in names[:-1]):
+        raise ProtocolError()
+    seen_pages = set()
+    for item in pages:
+        if (type(item) is not dict or set(item) != {"sha256", "bytes", "identity"}
+                or type(item["sha256"]) is not str or not _HASH.fullmatch(item["sha256"])
+                or type(item["bytes"]) is not int or item["bytes"] < 1
+                or type(item["identity"]) is not str or not _NATIVE_ID.fullmatch(item["identity"])
+                or item["sha256"] in seen_pages):
+            raise ProtocolError()
+        seen_pages.add(item["sha256"])
+
+
 def _validate(value):
     if (type(value) is not dict or type(value.get("protocolVersion")) is not int
             or value["protocolVersion"] != 1
@@ -174,17 +223,19 @@ def _validate(value):
             method = value["method"]
             expected = _PUBLISH_PARAMS | ({"adopt"} if method == "publish.recover" else
                                           {"releaseId"} if method == "publish.rollback" else set())
-            if (set(params) != expected
-                    or type(params["rootPath"]) is not str
+            if ((method != "publish.publish" and set(params) != expected)
+                    or type(params.get("rootPath")) is not str
                     or not 4 <= len(params["rootPath"]) <= 1024
                     or "\0" in params["rootPath"]
-                    or type(params["rootIdentity"]) is not str
+                    or type(params.get("rootIdentity")) is not str
                     or not _NATIVE_ID.fullmatch(params["rootIdentity"])
-                    or type(params["rootKey"]) is not str
+                    or type(params.get("rootKey")) is not str
                     or not _HASH.fullmatch(params["rootKey"])
                     or (method == "publish.recover" and type(params["adopt"]) is not bool)
                     or (method == "publish.rollback" and not _uuid(params["releaseId"]))):
                 raise ProtocolError()
+            if method == "publish.publish":
+                _validate_sealed_publish_params(value)
         elif value["method"] in ("document.convert", "document.pdf-sample"):
             if (set(params) != {"inputPath", "outputPath", "format", "sourceSha256", "inputIdentity", "outputDirectoryIdentity"}
                     or params["format"] not in ("txt", "html", "docx", "pdf")
@@ -984,6 +1035,147 @@ def _publish_root(request, cwd):
     return root
 
 
+def _sealed_package_root(request):
+    """Derive exactly the two safe read surfaces; no raw case path is a request field."""
+    raw = request["params"]["safeText"]["packagePath"]
+    try:
+        package = _path(raw)
+    except (WorkerError, TypeError, ValueError):
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID") from None
+    if (package.name != "publish-safe-text" or not _uuid(package.parent.name)
+            or package.parent.parent.name != "02_解析中间产物"
+            or package.parents[2].name != request["caseId"]):
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+    return package, package.parents[2] / "05_发布暂存" / "regions" / "pages"
+
+
+def _bound_safe_bytes(path, item, *, limit=_PUBLISH_FILE_BUDGET):
+    """Open the granted object by final name and native identity at each read."""
+    try:
+        descriptor = _open_verified(path, item["identity"])
+        with os.fdopen(descriptor, "rb") as source:
+            body = source.read(limit + 1)
+    except (OSError, WorkerError):
+        raise EngineError("SENSITIVE_RELEASE_PLAN_STALE") from None
+    if (len(body) != item["bytes"] or len(body) > limit
+            or not hmac.compare_digest(hashlib.sha256(body).hexdigest(), item["sha256"])):
+        raise EngineError("SENSITIVE_RELEASE_PLAN_STALE")
+    return body
+
+
+def _sealed_publish_plan(request, check=None):
+    """Read every safe source and finish all budget/provenance checks before begin()."""
+    from desensitizer_core.publish import agent_index, atomic_release, release_allowlist
+
+    params = request["params"]
+    package, page_dir = _sealed_package_root(request)
+    files, pages = params["safeText"]["files"], params["safePages"]
+    if len(files) + len(pages) + 1 > atomic_release.MAX_ENTRIES:
+        raise EngineError(atomic_release.CODE_TOO_MANY_ENTRIES)
+    if any(item["bytes"] > atomic_release.MAX_FILE_BYTES for item in files + pages):
+        raise EngineError(atomic_release.CODE_ENTRY_TOO_LARGE)
+    try:
+        directory = _open_verified(package, params["safeText"]["packageIdentity"], True)
+        os.close(directory)
+    except (OSError, WorkerError):
+        raise EngineError("SENSITIVE_RELEASE_PLAN_STALE") from None
+    materials = []
+    for item in files[:-1]:
+        if check is not None:
+            check()
+        _bound_safe_bytes(package / item["name"], item)
+        materials.append({"path": item["name"], "byteSize": item["bytes"],
+                          "digest": item["sha256"]})
+    for item in pages:
+        if check is not None:
+            check()
+        _bound_safe_bytes(page_dir / (item["sha256"] + ".png"), item)
+        materials.append({"path": "assets/" + item["sha256"] + ".png",
+                          "byteSize": item["bytes"], "digest": item["sha256"]})
+    report_item = files[-1]
+    report_body = _bound_safe_bytes(package / "safety-report.json", report_item)
+    try:
+        report = json.loads(report_body.decode("utf-8"), object_pairs_hook=_object)
+        if type(report) is not dict or agent_index._encode_document(report) != report_body:
+            raise ValueError()
+        source_plan = release_allowlist.plan_entries(materials)
+        if source_plan["refused"] or source_plan["counts"]["copyCount"] != len(materials):
+            raise ValueError()
+        index, instructions = agent_index.plan_index(materials, report)
+    except (ValueError, UnicodeError, ProtocolError, TypeError, KeyError):
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID") from None
+    if (report.get("releaseId") != params["releaseId"]
+            or report.get("reportDigest") != params["reportDigest"]
+            or source_plan["planDigest"] != params["sourcePlanDigest"]
+            or index["indexDigest"] != params["indexDigest"]):
+        raise EngineError("SENSITIVE_RELEASE_PLAN_STALE")
+    if (len(instructions.encode("utf-8")) > atomic_release.MAX_FILE_BYTES
+            or len(report_body) > atomic_release.MAX_FILE_BYTES):
+        raise EngineError(atomic_release.CODE_ENTRY_TOO_LARGE)
+    return package, page_dir, report, index, instructions
+
+
+def _publish_sealed(request, root, *, checkpoint=None, check=None):
+    """Use the existing atomic engine; fill reads only sealed text and safe PNG."""
+    from desensitizer_core.publish import agent_index, atomic_release, windows_acl
+
+    params = request["params"]
+    package, page_dir, report, expected_index, instructions = _sealed_publish_plan(request, check)
+    reached = []
+
+    def at_checkpoint(stage):
+        if check is not None:
+            check()
+        reached.append(stage)
+        if checkpoint is not None:
+            checkpoint(stage)
+
+    def fill(staging):
+        stage = Path(staging)
+        (stage / "documents").mkdir()
+        if params["safePages"]:
+            (stage / "assets").mkdir()
+        for item in params["safeText"]["files"][:-1]:
+            if check is not None:
+                check()
+            body = _bound_safe_bytes(package / item["name"], item)
+            _write_publish_candidate(stage / item["name"], body)
+        for item in params["safePages"]:
+            if check is not None:
+                check()
+            body = _bound_safe_bytes(page_dir / (item["sha256"] + ".png"), item)
+            _write_publish_candidate(stage / "assets" / (item["sha256"] + ".png"), body)
+        report_body = _bound_safe_bytes(package / "safety-report.json",
+                                        params["safeText"]["files"][-1])
+        _write_publish_candidate(stage / "safety-report.json", report_body)
+        try:
+            observed, text = agent_index.build_index(str(stage), report)
+        except agent_index.AgentIndexError as error:
+            raise EngineError(error.code) from None
+        if observed["indexDigest"] != expected_index["indexDigest"] or text != instructions:
+            raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_DRIFT")
+        _write_publish_candidate(stage / "案件材料索引.md", text.encode("utf-8"))
+
+    sid = windows_acl.current_appcontainer_sid()
+    result = atomic_release.publish(str(root), params["releaseId"], fill,
+        {"sourcePlanDigest": params["sourcePlanDigest"],
+         "indexDigest": params["indexDigest"], "reportDigest": params["reportDigest"]},
+        checkpoint=at_checkpoint, secure_sid=sid, staging_uuid=request["jobId"],
+        expected_root_key=params["rootKey"])
+    if (result["current"]["releaseId"] != params["releaseId"]
+            or result["current"]["manifestSha256"] != result["manifestDigest"]
+            or tuple(reached) != atomic_release.CHECKPOINTS):
+        raise WorkerError()
+    return _publish_receipt({"current": result["current"], "reached": reached}, "publish")
+
+
+def _write_publish_candidate(path, body):
+    with path.open("xb") as output:
+        output.write(body)
+        output.flush()
+        os.fsync(output.fileno())
+
+
 def _publish_status(value, root):
     """Project an engine inspection to the bounded release.status vocabulary.
 
@@ -1174,13 +1366,15 @@ def _publish_recover_preflight(root, adopt):
             raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
 
 
-def _dispatch_publish(request, cwd):
+def _dispatch_publish(request, cwd, *, checkpoint=None, check=None):
     from desensitizer_core.publish import atomic_release, windows_acl
 
     root = _publish_root(request, cwd)
     method, params = request["method"], request["params"]
     if method == "publish.inspect":
         return _publish_receipt(_publish_status(atomic_release.inspect(str(root)), root), "inspect")
+    if method == "publish.publish":
+        return _publish_sealed(request, root, checkpoint=checkpoint, check=check)
     if method == "publish.recover":
         _publish_recover_preflight(root, params["adopt"])
     else:
@@ -1645,7 +1839,14 @@ def run_publish(request, cwd, control, emit):
 
     def work():
         try:
-            completed.put(("result", _dispatch_publish(request, cwd)))
+            def checkpoint(stage):
+                from desensitizer_core.publish import atomic_release
+                emit("progress", stage=stage,
+                     percent=10 + 80 * (atomic_release.CHECKPOINTS.index(stage) + 1)
+                     // len(atomic_release.CHECKPOINTS))
+            completed.put(("result", _dispatch_publish(request, cwd,
+                checkpoint=checkpoint if request["method"] == "publish.publish" else None,
+                check=control.check_running)))
         except BaseException as error:
             candidate = getattr(error, "code", None)
             completed.put(("error", candidate if type(candidate) is str else "INTERNAL_ERROR"))

@@ -50,6 +50,7 @@ export const CASE_ENGINE_METHODS = Object.freeze({
   'region.plan': 'sensitive.region-plan',
   'region.final-plan': 'sensitive.region-final-plan',
   'region.render': 'sensitive.region-render',
+  'publish.safe-text': 'sensitive.publish-safe-text',
 } as const);
 
 export type CaseEngineAction = keyof typeof CASE_ENGINE_METHODS;
@@ -168,7 +169,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
    *  then ignores, which is worse than not sending it. */
   sourceSha256: string;
   regionStage?: { payload: RegionStagePayload; sources: readonly RegionSourceFile[];
-    planDigest?: string };
+    planDigest?: string; releaseId?: string; expectedContextDigest?: string };
   /** The passphrase, already collected natively (C3) and already validated for
    *  shape by the caller.  `null` for actions that need no secret. */
   secret: Buffer | null;
@@ -222,7 +223,10 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     }
     const frameInput = regionReference
       ? { ...regionReference, ...(request.regionStage?.planDigest
-        ? { planDigest: request.regionStage.planDigest } : {}) }
+        ? { planDigest: request.regionStage.planDigest } : {}),
+      ...(request.action === 'publish.safe-text'
+        ? { releaseId: request.regionStage?.releaseId,
+          expectedContextDigest: request.regionStage?.expectedContextDigest } : {}) }
       : request.input;
 
     const frame = sidecarRequestSchema.parse({

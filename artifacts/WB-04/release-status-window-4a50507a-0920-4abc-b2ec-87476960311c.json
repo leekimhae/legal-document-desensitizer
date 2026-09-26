@@ -1,0 +1,241 @@
+{
+  "task": "WB-04a",
+  "scope": "release.status real Electron window",
+  "runId": "4a50507a-0920-4abc-b2ec-87476960311c",
+  "startedAt": "2026-09-26T09:39:10.467Z",
+  "completedAt": "2026-09-26T09:43:47.029Z",
+  "status": "passed",
+  "boundary": "Status: Renderer -> preload -> IPC -> Main -> SidecarHost -> Python; fixture setup: stopped-process T07.4 engine; cleanup failure: controlled Main injection",
+  "phases": [
+    {
+      "phase": "setup",
+      "pid": 21972,
+      "exitCode": 0,
+      "checks": {
+        "trustedWindowCreated": true,
+        "workspaceCreatedThroughRenderer": true,
+        "emptyStatusThroughSidecar": true
+      },
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-status-setup-4a50507a-0920-4abc-b2ec-87476960311c.json",
+      "artifactSha256": "e0d3cf4ba1a7120d680c2f3e8a21ace6ed6279bbd55bc0717a4b6c9a4913c7c2",
+      "readings": {
+        "pid": 21972,
+        "empty": {
+          "current": null,
+          "versions": [],
+          "unclaimed": [],
+          "issues": []
+        }
+      }
+    },
+    {
+      "phase": "status",
+      "pid": 18252,
+      "exitCode": 0,
+      "checks": {
+        "openedThroughRenderer": true,
+        "currentAndUnclaimedCoexist": true,
+        "statusReadPreservesDisk": true,
+        "windowStatusScreenshot": true,
+        "switchRefusesOldCase": true
+      },
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-status-status-4a50507a-0920-4abc-b2ec-87476960311c.json",
+      "artifactSha256": "4edb9665716cf7e245f8b4549b86299b7e03a2f4d3079b7bbf1809538bc39261",
+      "readings": {
+        "pid": 18252,
+        "status": {
+          "current": {
+            "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "manifestSha256": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6"
+          },
+          "versions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ],
+          "unclaimed": [
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ],
+          "issues": [
+            "journal:in-flight"
+          ]
+        },
+        "diskSha256": {
+          "before": "60e7e3d375b686bbc2f9a2816db03ac0ee7c94223215175596be19eb1bcb7ad0",
+          "after": "60e7e3d375b686bbc2f9a2816db03ac0ee7c94223215175596be19eb1bcb7ad0"
+        },
+        "screenshot": {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-status-status-4a50507a-0920-4abc-b2ec-87476960311c.png",
+          "sha256": "12276f8f652bf6e0995acc11429ffed966f4138d903e11e66cddc9590d35fc57",
+          "windowId": 1,
+          "webContentsId": 1
+        },
+        "switch": {
+          "otherWorkspaceId": "1c66a8ce-a9e2-4061-850e-fa8fda26ad40",
+          "refusal": "WORKSPACE_CONFLICT"
+        }
+      }
+    },
+    {
+      "phase": "restart",
+      "pid": 36616,
+      "exitCode": 0,
+      "checks": {
+        "openedAfterProcessRestart": true,
+        "statePreserved": true,
+        "statusReadPreservesDisk": true
+      },
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-status-restart-4a50507a-0920-4abc-b2ec-87476960311c.json",
+      "artifactSha256": "ce52f64960f797f29407f6c274df92b79ec40208d275ac90b346974fbc96f237",
+      "readings": {
+        "pid": 36616,
+        "status": {
+          "current": {
+            "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "manifestSha256": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6"
+          },
+          "versions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ],
+          "unclaimed": [
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ],
+          "issues": [
+            "journal:in-flight"
+          ]
+        },
+        "diskSha256": {
+          "before": "60e7e3d375b686bbc2f9a2816db03ac0ee7c94223215175596be19eb1bcb7ad0",
+          "after": "60e7e3d375b686bbc2f9a2816db03ac0ee7c94223215175596be19eb1bcb7ad0"
+        }
+      }
+    },
+    {
+      "phase": "fault",
+      "pid": 34912,
+      "exitCode": 0,
+      "checks": {
+        "invalidLedgerNamedRefusal": true,
+        "invalidLedgerNotRepaired": true,
+        "failedCleanupBlocksSwitch": true,
+        "blockedStatusRefused": true
+      },
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-status-fault-4a50507a-0920-4abc-b2ec-87476960311c.json",
+      "artifactSha256": "53b54406480717f623aa01f275d57f573bb68601989f2987df00ca5c1477d6b5",
+      "readings": {
+        "pid": 34912,
+        "invalidLedger": "SENSITIVE_PUBLISH_LEDGER_INVALID",
+        "cleanupInjection": {
+          "status": "PATH_RECOVERY",
+          "switch": "ISOLATION_REQUIRED",
+          "blocked": "WORKSPACE_DRAINING"
+        }
+      }
+    }
+  ],
+  "fixture": {
+    "firstExitCode": 0,
+    "crashExitCode": 70,
+    "checkpoint": "version-committed",
+    "currentId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+    "candidateId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+  },
+  "tamper": {
+    "ledgerName": ".CaseRedactor.release-ledger-1ac70770bd59cbb55ba1bffa25616fe7409803ef1bb69895b0ba1048ebfdbf93.json",
+    "priorSha256": "e3edaf4f23736a73e6c59646fd49642ce931e2d09e91de09c87ad80d3e7b8e98",
+    "corruptSha256": "4a535ba499a75715b20611b97b34dff4f26ebd762c035471320df0c82f241e3d"
+  },
+  "sourceHashes": {
+    "desktop/electron/release-status-acceptance.ts": "f4f8c1d05a73a2d61eb42e08af9e362c1b348d601e16e58ae6b50488519024d7",
+    "desktop/electron.vite.config.ts": "9b73f42c6132936437601b6f4125d89b44da1c2d72e1dceb714982425d639945",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/preload.ts": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+    "desktop/electron/release/register.ts": "75dedd910d7b3375ccbbaeace0f9cea28ee8d7920e3c8715e9c990c74116c0d9",
+    "desktop/electron/release/release-controller.ts": "61b14fad08ceb4df9e083cb654aac066fdb484b45c7f86fcabe465ab382a0f31",
+    "desktop/electron/release/release-engine-session.ts": "f72939c2aa95090a9b66992449a73a4d25442f7c16f80b5737b3f50892baffc8",
+    "desktop/electron/paths/path-grant-service.ts": "341610cd63b86f5ce23d11b1d67c3680f22828b6ae2932336a5a96c4967dd9c1",
+    "desktop/shared/release-actions-contract.ts": "87ab95487ba65d863a1ef8a7ed9dde998c8ddcc31068469044a984da9a604e26",
+    "desktop/shared/release-contract.ts": "e1764965e1695bfca50a9e6293dbfd73f2b3cba378f50a42068eeabeb01c284f",
+    "desktop/shared/sidecar-contract.ts": "eacccc99bdd2d59e9587387d5f8f3bf21d685e5202899866ee2b569de023fe82",
+    "contracts/ipc/release-request-v1.json": "5b7de5fe4830e686e3fa4bb378a17ad9971fb6913fc7554ee039caf0b8fe9211",
+    "contracts/ipc/release-response-v1.json": "caf7a9ead6ba867aa4138f355c0134908f09f8afafad965726949639627e5f95",
+    "contracts/ipc/sidecar-message-v1.json": "15f01b91b6671e053b4bdc3bb589279a6e24310d53731748d2df39cf648412c8",
+    "python-core/desensitizer_core/sidecar_worker.py": "7029418bdff9403c3d65c282179e8d50a8d650d9e78aaa769e480e2d5d6e0b9e",
+    "python-core/desensitizer_core/publish/atomic_release.py": "81931f3a5ab6c037c23a9444bf556a243a10ac3e86ff6b5dfb8a289474652567",
+    "desktop/native/SidecarHost.cs": "ffaf48f7efe9637dd41f9e7ebe1ef2453a1cb0ac69c120610d48c954b5e434fe",
+    "tools/review/atomic_release_harness.py": "8e4de60c25edb15ca082d6630b95098674631190656fa4a4fb4deef88c5be88d",
+    "tests/product/fixtures/atomic-release-cases.json": "d32de1e16688272accd8b03e9df8c83ff9c37658252e4baac22b026b7445e007",
+    "tools/acceptance/release-status-index.js": "d456701a4ea56966d53419b21105425be19654ae7e9e9f1d7b885b6262d470e3",
+    "tools/acceptance/release-status-window-report.mjs": "8d322f8d2dd58eb52b03171efbfa713b171cbae01042d876c080933cc6c8fdbb",
+    "tools/acceptance/run-release-status-window.mjs": "b3544667d9ce828f7370b34653bf89537ede0a55f6401538594322e8757cc9cc",
+    "out/main/release-status-acceptance.js": "1e1fe2269569d417d4ce19380a82c6385064974a75ef09b06ca5f91cc03a211a",
+    "out/preload/index.js": "3d26c2c61ce45e3fe12cc9716ca4e3575b1bb6d43fe43a2365431e9826b1ef70",
+    "out/renderer/index.html": "ca343b1e73f2963d991258f6d2f4507f43590d5550f66fd0dfe7b8b04e47e21d",
+    "out/native/SidecarHost.exe": "8cbeed8acb52889c0668ce272433f13ee4fb5dc6b876f54cf6ce416ba65953be",
+    "out/native/PathBroker.exe": "41925df8c7ba4c91b4548ff3b082e1bd412cb2a0d09574b1a3abed9659e42606",
+    "python-core/desensitizer_core/publish/agent_access.py": "da95616c0d6e1033d73d42d3badb38909ff7a5a12ea6766dedb897b41c7b26dd",
+    "python-core/desensitizer_core/publish/agent_index.py": "4666b1ca167a470fc57e9a8cf9e5697e53e1433b6c0fb886a537ca52f8aeffd3",
+    "python-core/desensitizer_core/publish/final_text.py": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+    "python-core/desensitizer_core/publish/release_allowlist.py": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+    "python-core/desensitizer_core/publish/safe_markdown.py": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+    "python-core/desensitizer_core/publish/windows_acl.py": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "out/main/chunks/acceptance-material-DlOrjlWm.js": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03",
+    "out/main/chunks/secret-prompt-BVIqerou.js": "7c164d853d2dff9285cd8c5089e189a7b7e411125f939096af9f1c0e914ff9a1",
+    "out/main/chunks/window-CwY0JkSg.js": "307ebcaadfc3cd1f73bb9e1b33a54e14a220dcc26af868806cff65959a596cb0",
+    "out/renderer/assets/error-boundary-acceptance-DqQ4n9yD.js": "7410d1a8487d29857b442e0d271ec5545593f0b07f4329a0c776e5c3b15ca169",
+    "out/renderer/assets/index-BmIVlxwk.js": "29b3d6917dd9c915601f584fd2a38e9e930e395f2950f180760420df6e6111f8",
+    "out/renderer/assets/index-D3rynC8T.css": "995843e9aeba4d6f20ccd6893f5d98bf2069928ddf67054cda6f0302930bc6cd",
+    "out/renderer/assets/styles-B28SqUai.css": "ecb69e58f4dffb63344dd8fd34c3e1b67b92edfa3b370e021ff691a436b1e797",
+    "out/renderer/assets/styles-BJVtpBm5.js": "06af0d8dffa5b5cc29129df76a9d80b478e0b940d7b6caf660e750251f178287"
+  },
+  "sourceHashesAfter": {
+    "desktop/electron/release-status-acceptance.ts": "f4f8c1d05a73a2d61eb42e08af9e362c1b348d601e16e58ae6b50488519024d7",
+    "desktop/electron.vite.config.ts": "9b73f42c6132936437601b6f4125d89b44da1c2d72e1dceb714982425d639945",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/preload.ts": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+    "desktop/electron/release/register.ts": "75dedd910d7b3375ccbbaeace0f9cea28ee8d7920e3c8715e9c990c74116c0d9",
+    "desktop/electron/release/release-controller.ts": "61b14fad08ceb4df9e083cb654aac066fdb484b45c7f86fcabe465ab382a0f31",
+    "desktop/electron/release/release-engine-session.ts": "f72939c2aa95090a9b66992449a73a4d25442f7c16f80b5737b3f50892baffc8",
+    "desktop/electron/paths/path-grant-service.ts": "341610cd63b86f5ce23d11b1d67c3680f22828b6ae2932336a5a96c4967dd9c1",
+    "desktop/shared/release-actions-contract.ts": "87ab95487ba65d863a1ef8a7ed9dde998c8ddcc31068469044a984da9a604e26",
+    "desktop/shared/release-contract.ts": "e1764965e1695bfca50a9e6293dbfd73f2b3cba378f50a42068eeabeb01c284f",
+    "desktop/shared/sidecar-contract.ts": "eacccc99bdd2d59e9587387d5f8f3bf21d685e5202899866ee2b569de023fe82",
+    "contracts/ipc/release-request-v1.json": "5b7de5fe4830e686e3fa4bb378a17ad9971fb6913fc7554ee039caf0b8fe9211",
+    "contracts/ipc/release-response-v1.json": "caf7a9ead6ba867aa4138f355c0134908f09f8afafad965726949639627e5f95",
+    "contracts/ipc/sidecar-message-v1.json": "15f01b91b6671e053b4bdc3bb589279a6e24310d53731748d2df39cf648412c8",
+    "python-core/desensitizer_core/sidecar_worker.py": "7029418bdff9403c3d65c282179e8d50a8d650d9e78aaa769e480e2d5d6e0b9e",
+    "python-core/desensitizer_core/publish/atomic_release.py": "81931f3a5ab6c037c23a9444bf556a243a10ac3e86ff6b5dfb8a289474652567",
+    "desktop/native/SidecarHost.cs": "ffaf48f7efe9637dd41f9e7ebe1ef2453a1cb0ac69c120610d48c954b5e434fe",
+    "tools/review/atomic_release_harness.py": "8e4de60c25edb15ca082d6630b95098674631190656fa4a4fb4deef88c5be88d",
+    "tests/product/fixtures/atomic-release-cases.json": "d32de1e16688272accd8b03e9df8c83ff9c37658252e4baac22b026b7445e007",
+    "tools/acceptance/release-status-index.js": "d456701a4ea56966d53419b21105425be19654ae7e9e9f1d7b885b6262d470e3",
+    "tools/acceptance/release-status-window-report.mjs": "8d322f8d2dd58eb52b03171efbfa713b171cbae01042d876c080933cc6c8fdbb",
+    "tools/acceptance/run-release-status-window.mjs": "b3544667d9ce828f7370b34653bf89537ede0a55f6401538594322e8757cc9cc",
+    "out/main/release-status-acceptance.js": "1e1fe2269569d417d4ce19380a82c6385064974a75ef09b06ca5f91cc03a211a",
+    "out/preload/index.js": "3d26c2c61ce45e3fe12cc9716ca4e3575b1bb6d43fe43a2365431e9826b1ef70",
+    "out/renderer/index.html": "ca343b1e73f2963d991258f6d2f4507f43590d5550f66fd0dfe7b8b04e47e21d",
+    "out/native/SidecarHost.exe": "8cbeed8acb52889c0668ce272433f13ee4fb5dc6b876f54cf6ce416ba65953be",
+    "out/native/PathBroker.exe": "41925df8c7ba4c91b4548ff3b082e1bd412cb2a0d09574b1a3abed9659e42606",
+    "python-core/desensitizer_core/publish/agent_access.py": "da95616c0d6e1033d73d42d3badb38909ff7a5a12ea6766dedb897b41c7b26dd",
+    "python-core/desensitizer_core/publish/agent_index.py": "4666b1ca167a470fc57e9a8cf9e5697e53e1433b6c0fb886a537ca52f8aeffd3",
+    "python-core/desensitizer_core/publish/final_text.py": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+    "python-core/desensitizer_core/publish/release_allowlist.py": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+    "python-core/desensitizer_core/publish/safe_markdown.py": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+    "python-core/desensitizer_core/publish/windows_acl.py": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "out/main/chunks/acceptance-material-DlOrjlWm.js": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03",
+    "out/main/chunks/secret-prompt-BVIqerou.js": "7c164d853d2dff9285cd8c5089e189a7b7e411125f939096af9f1c0e914ff9a1",
+    "out/main/chunks/window-CwY0JkSg.js": "307ebcaadfc3cd1f73bb9e1b33a54e14a220dcc26af868806cff65959a596cb0",
+    "out/renderer/assets/error-boundary-acceptance-DqQ4n9yD.js": "7410d1a8487d29857b442e0d271ec5545593f0b07f4329a0c776e5c3b15ca169",
+    "out/renderer/assets/index-BmIVlxwk.js": "29b3d6917dd9c915601f584fd2a38e9e930e395f2950f180760420df6e6111f8",
+    "out/renderer/assets/index-D3rynC8T.css": "995843e9aeba4d6f20ccd6893f5d98bf2069928ddf67054cda6f0302930bc6cd",
+    "out/renderer/assets/styles-B28SqUai.css": "ecb69e58f4dffb63344dd8fd34c3e1b67b92edfa3b370e021ff691a436b1e797",
+    "out/renderer/assets/styles-BJVtpBm5.js": "06af0d8dffa5b5cc29129df76a9d80b478e0b940d7b6caf660e750251f178287"
+  },
+  "cleanup": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-status-I0E5bV",
+    "absent": true
+  },
+  "failure": null
+}

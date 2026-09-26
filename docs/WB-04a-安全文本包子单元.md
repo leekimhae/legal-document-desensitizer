@@ -14,4 +14,10 @@ worker 以固定 `region-input/index.json` 读取同一已授权作业目录，�
 
 worker 先在内存算完并核对每个 Markdown 和报告的 UTF-8 字节数均不超过 `agent_index.MAX_FILE_BYTES`（1 MiB），再只写作业目录内的 `publish-safe-text.tmp/documents/<发布文书ID>.md` 与 `safety-report.json`。安全清洗后文书可以是 0 字节。全部文件写完、刷盘并逐文件读回核对摘要后，单次改名为 `publish-safe-text`；已存在目标具名拒绝，不覆盖。终端回执只含 `releaseId`、`contextDigest`、`reportDigest`、各文件固定相对名／字节数／SHA-256，不含正文、绝对路径、OCR 内容或原始文书 ID。未拿到完整终端回执的临时目录只能由 Main 的作业清理机制核验后回收，不能当作发布输入。
 
-Main 后续必须通过 NativePathBroker 按回执逐文件复核原生身份、长度和摘要，才可在发布作业授权中逐项给这些**安全产物**与已提交的内容寻址安全 PNG 只读 ACL。publisher worker 再次在实际读取时核对身份和摘要，重算计划三摘要；不得读取 `region-input`、原件、映射或源 OCR 文本。`expectedPreviewDigest` 如何成为发布计划的可验证确认凭证仍待协议裁定，故本子单元不得被当作发布许可或写入接通。
+Main 通过 NativePathBroker 按回执逐文件复核原生身份、长度和摘要；发布作业授权只向这些**安全产物**与已提交的内容寻址安全 PNG 逐项授予只读 ACL。publisher worker 在实际读取时再次核对身份和摘要，并重算计划三摘要；它不读取 `region-input`、原件、映射或源 OCR 文本。发布作业的暂存名钉定为 `rootKey-jobId`，与撤权及重启恢复的定位规则一致。
+
+## 当前实现边界
+
+两步包的案内生成、Main 文件绑定、逐文件发布授权、publisher worker 读入与原子引擎调用均已落地。普通撤权对安全 PNG 有界扫描、逐对象清 SID 并复扫；原路径缺失或身份漂移时保留日志并具名报 `PATH_RECOVERY`。单文件超过 1 MiB 或总项数超过 512 由现有发布预算具名拒绝，不能截断安全页。
+
+`release.plan` 仍返回 `PREVIEW_NOT_CONFIRMED`，`release.publish` 仍未接通。案内安全文本作业会写内部临时包，不能拿它直接冒充只读计划；律师预览确认见证、计划的一次性 releaseId 与三摘要重算、发布结果的独立指针观察须在同一案件锁内接入后才可开放写入。当前 `withPublicationLock` 缺少生产见证验证器时会关闭，且在调用 publisher 前会再次核对见证；现有原语及下层验收不构成 WB-04a 整体完成证明。

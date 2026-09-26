@@ -27,6 +27,21 @@ const leaseV3=z.strictObject({schemaVersion:z.literal(3),role:z.literal('publish
   // keeps the 1280-page ceiling within the journal's bounded read size.
   safePages:z.array(z.strictObject({sha256:z.string().regex(/^[a-f0-9]{64}$/),identity}))
     .min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS*SENSITIVE_REGION_MAX_PAGES).optional()});
+const safePageRef=z.strictObject({sha256:z.string().regex(/^[a-f0-9]{64}$/),identity});
+const safeTextFileRef=z.strictObject({name:z.string().min(1).max(80),bytes:z.number().int().min(0).max(1048576),
+  sha256:z.string().regex(/^[a-f0-9]{64}$/),identity});
+const leaseV6=z.strictObject({schemaVersion:z.literal(6),role:z.literal('publisher-safe-text'),grantId:uuidSchema,
+  binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
+  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
+  rootKey:z.string().regex(/^[a-f0-9]{64}$/),caseJobId:uuidSchema,
+  safeTextAnchorIdentities:z.tuple([identity,identity,identity,identity,identity]),
+  safeTextFileIdentities:z.array(identity).min(2).max(65),
+  // The writer keeps the detailed names for audit, while recovery derives the
+  // fixed package from caseJobId and can clear ACLs if this detail is omitted.
+  safeText:z.strictObject({contextDigest:z.string().regex(/^[a-f0-9]{64}$/),
+    reportDigest:z.string().regex(/^[a-f0-9]{64}$/),files:z.array(safeTextFileRef).min(2).max(65)}).optional(),
+  targets:z.array(z.strictObject({resource,access:z.enum(['anchor','output','publish-parent','publish-file'])})).min(2).max(12),
+  safePages:z.array(safePageRef).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS*SENSITIVE_REGION_MAX_PAGES).optional()});
 const leaseV4=z.strictObject({schemaVersion:z.literal(4),role:z.literal('inspector'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
   sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),rootKey:z.string().regex(/^[a-f0-9]{64}$/),
@@ -36,8 +51,48 @@ const leaseV5=z.strictObject({schemaVersion:z.literal(5),role:z.literal('agent')
   sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
   manifestSha256:z.string().regex(/^[a-f0-9]{64}$/),
   targets:z.array(z.strictObject({resource,access:z.enum(['anchor','read'])})).length(3)});
-const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5]);
+const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5,leaseV6]);
 const MAX_SAFE_PAGE_RECOVERY_SCAN=4096;
+const MAX_SAFE_TEXT_RECOVERY_SCAN=256;
+
+type RecoveryReach={path:string;anchor:string;anchorIdentity:string;identity:string};
+
+async function scanPublisherSafeText(broker:NativePathBroker,caseRoot:string,caseIdentity:string,
+  caseJobId:string,anchorIdentities:readonly string[],fileIdentities:readonly string[]) {
+  try {
+    if(anchorIdentities.length!==5 || anchorIdentities[0]!==caseIdentity
+      || new Set(fileIdentities).size!==fileIdentities.length)recoveryFailed();
+    const anchors:RecoveryReach[]=[{path:caseRoot,anchor:caseRoot,
+      anchorIdentity:caseIdentity,identity:caseIdentity}];
+    let anchor=caseRoot,anchorIdentity=caseIdentity;
+    for(const [index,part] of ['02_解析中间产物',caseJobId,'publish-safe-text','documents'].entries()){
+      const path=join(anchor,part);
+      const info=await broker.inspect(path,{anchor,anchorIdentity,identity:anchorIdentities[index+1]});
+      if(!info.directory || info.identity!==anchorIdentities[index+1])recoveryFailed();
+      anchors.push({path,anchor:path,anchorIdentity:info.identity,identity:info.identity});
+      anchor=path;anchorIdentity=info.identity;
+    }
+    const packageDirectory=anchors[3],documents=anchors[4],files:RecoveryReach[]=[];
+    async function collect(directory:RecoveryReach,skipDocuments:boolean){
+      const entries=await opendir(directory.path);
+      for await(const entry of entries){
+        if(files.length>=MAX_SAFE_TEXT_RECOVERY_SCAN)recoveryFailed();
+        if(skipDocuments && entry.name==='documents' && entry.isDirectory())continue;
+        if(!entry.isFile())recoveryFailed();
+        const path=join(directory.path,entry.name);
+        const info=await broker.inspect(path,{anchor:directory.path,anchorIdentity:directory.identity});
+        if(info.directory)recoveryFailed();
+        files.push({path,anchor:directory.path,anchorIdentity:directory.identity,identity:info.identity});
+      }
+    }
+    await collect(packageDirectory,true);
+    await collect(documents,false);
+    const found=new Set(files.map(file=>file.identity));
+    if(fileIdentities.some(expected=>!found.has(expected)))recoveryFailed();
+    files.sort((left,right)=>left.path.localeCompare(right.path));
+    return {anchors,files};
+  } catch { recoveryFailed(); }
+}
 
 async function scanSafePages(broker:NativePathBroker,path:string,identity:string){
   const files:Array<{path:string;anchor:string;anchorIdentity:string;identity:string}>=[];
@@ -67,7 +122,8 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
     const inspectorLogs=new Set<string>();
     let safeDirectory:{path:string;identity:string}|undefined;
     let safePageSnapshot:Awaited<ReturnType<typeof scanSafePages>>|undefined;
-    if (lease.schemaVersion===3) {
+    let safeTextSnapshot:Awaited<ReturnType<typeof scanPublisherSafeText>>|undefined;
+    if (lease.schemaVersion===3 || lease.schemaVersion===6) {
       const names=await publisherPaths(publishRoot,lease.binding.jobId,lease.releaseId);
       if(names.rootKey!==lease.rootKey)recoveryFailed();
       const parentIdentity=(await broker.inspect(names.parent)).identity;
@@ -99,10 +155,32 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
         safePageSnapshot=await scanSafePages(broker,anchor,anchorIdentity);
         dynamic.push(...safePageSnapshot);
       }
+      if(lease.schemaVersion===6){
+        const expectedIds=lease.safeTextFileIdentities;
+        if(lease.safeText){
+          const files=lease.safeText.files;
+          if(files.length!==expectedIds.length || files.some((file,index)=>file.identity!==expectedIds[index])
+            || files.at(-1)?.name!=='safety-report.json'
+            || new Set(files.map(file=>file.name)).size!==files.length
+            || files.slice(0,-1).some(file=>!file.name.startsWith('documents/')
+              || !file.name.endsWith('.md')
+              || !uuidSchema.safeParse(file.name.slice('documents/'.length,-'.md'.length)).success))recoveryFailed();
+        }
+        safeTextSnapshot=await scanPublisherSafeText(broker,root,caseIdentity,lease.caseJobId,
+          lease.safeTextAnchorIdentities,expectedIds);
+        for(const item of safeTextSnapshot.anchors)
+          allowed.set(item.path,{access:'anchor',anchor:item.path,anchorIdentity:item.identity});
+        // The independent caseJobId and identity lists remain after a journal
+        // detail omission. Scan every file in that fixed package, then anchors
+        // from leaf to root, rather than trusting a list of paths in the journal.
+        dynamic.push(...safeTextSnapshot.files,...[...safeTextSnapshot.anchors].reverse());
+      }
       if(lease.targets.filter(target=>target.access==='publish-parent').length!==1
         || lease.targets.filter(target=>target.access==='output').length!==1
         || lease.targets.filter(target=>target.access==='publish-file').length>2
-        || lease.targets.filter(target=>target.access==='anchor').length!==(safePages.length?4:0))recoveryFailed();
+        || (lease.schemaVersion===3
+          ? lease.targets.filter(target=>target.access==='anchor').length!==(safePages.length?4:0)
+          : lease.targets.filter(target=>target.access==='anchor').length>(safePages.length?8:5)))recoveryFailed();
       for(const path of [names.version,names.staging,names.ledgerNext,names.journalNext,
                          names.ledger,names.journal]) {
         if(!await exists(path))continue;
@@ -169,10 +247,10 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       const r=target.resource,expected=allowed.get(r.path);
       if(!expected || seen.has(r.path) || target.access!==expected.access || r.anchor!==expected.anchor || r.anchorIdentity!==expected.anchorIdentity || r.sha256!==expected.sha256)recoveryFailed();
       seen.add(r.path);
-      if(!((lease.schemaVersion===3 && target.access==='publish-file')
+      if(!(((lease.schemaVersion===3 || lease.schemaVersion===6) && target.access==='publish-file')
         || (lease.schemaVersion===4 && inspectorLogs.has(r.path)))) {
         try { await broker.inspect(r.path,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity}); }
-        catch(error) { if(lease.schemaVersion===5)recoveryFailed();throw error; }
+        catch(error) { if(lease.schemaVersion===5 || lease.schemaVersion===6)recoveryFailed();throw error; }
       }
     }
     if(lease.schemaVersion===4) for(const target of lease.targets) {
@@ -187,7 +265,7 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
     for(const item of dynamic)
       try{await broker.recoverAcl(item.path,lease.sid,{identity:item.identity,anchor:item.anchor,anchorIdentity:item.anchorIdentity});}catch{failed=true;}
     for(const target of [...lease.targets].reverse()) {
-      if((lease.schemaVersion===3 && target.access==='publish-file')
+      if(((lease.schemaVersion===3 || lease.schemaVersion===6) && target.access==='publish-file')
         || (lease.schemaVersion===4 && inspectorLogs.has(target.resource.path)))continue;
       try{const r=target.resource;await broker.recoverAcl(r.path,lease.sid,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity});}catch{failed=true;}
     }
@@ -199,6 +277,18 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       for(const item of current)
         await broker.checkAclAbsent(item.path,lease.sid,{identity:item.identity,
           anchor:item.anchor,anchorIdentity:item.anchorIdentity});
+    }
+    if(safeTextSnapshot && lease.schemaVersion===6){
+      const current=await scanPublisherSafeText(broker,root,caseIdentity,lease.caseJobId,
+        lease.safeTextAnchorIdentities,lease.safeTextFileIdentities);
+      if(current.files.length!==safeTextSnapshot.files.length
+        || current.files.some((item,index)=>item.path!==safeTextSnapshot!.files[index].path
+          || item.identity!==safeTextSnapshot!.files[index].identity))recoveryFailed();
+      for(const item of [...current.files,...current.anchors]) {
+        try {await broker.checkAclAbsent(item.path,lease.sid,{identity:item.identity,
+          anchor:item.anchor,anchorIdentity:item.anchorIdentity});}
+        catch {recoveryFailed();}
+      }
     }
     await removeOwned(broker,journal,root);return 1;
   } finally {await broker.lock(root,'acl',true);}

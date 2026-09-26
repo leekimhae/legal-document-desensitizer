@@ -1402,6 +1402,200 @@
             "timeoutMs"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "publish.publish"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "rootPath": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 1024,
+                  "allOf": [
+                    {
+                      "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                    },
+                    {
+                      "pattern": "[\\\\/]02_Agent脱敏材料$"
+                    }
+                  ]
+                },
+                "rootIdentity": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                },
+                "rootKey": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "releaseId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "sourcePlanDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "indexDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "reportDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "safeText": {
+                  "type": "object",
+                  "properties": {
+                    "packagePath": {
+                      "type": "string",
+                      "minLength": 4,
+                      "maxLength": 1024,
+                      "allOf": [
+                        {
+                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                        },
+                        {
+                          "pattern": "[\\\\/]02_解析中间产物[\\\\/][a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}[\\\\/]publish-safe-text$"
+                        }
+                      ]
+                    },
+                    "packageIdentity": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                    },
+                    "contextDigest": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "files": {
+                      "minItems": 2,
+                      "maxItems": 65,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^(?:documents\\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\\.md|safety-report\\.json)$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 8388608
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "identity": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "bytes",
+                          "sha256",
+                          "identity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "packagePath",
+                    "packageIdentity",
+                    "contextDigest",
+                    "files"
+                  ],
+                  "additionalProperties": false
+                },
+                "safePages": {
+                  "maxItems": 1280,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 8388608
+                      },
+                      "identity": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                      }
+                    },
+                    "required": [
+                      "sha256",
+                      "bytes",
+                      "identity"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "rootPath",
+                "rootIdentity",
+                "rootKey",
+                "releaseId",
+                "sourcePlanDigest",
+                "indexDigest",
+                "reportDigest",
+                "safeText",
+                "safePages"
+              ],
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -1486,8 +1680,14 @@
             "rendering",
             "recognizing",
             "writing",
+            "staging-created",
+            "candidate-filled",
+            "candidate-prepared",
+            "version-committed",
             "pointer-written",
             "pointer-switched",
+            "instructions-written",
+            "done",
             "recovered",
             "complete"
           ]
@@ -2330,6 +2530,81 @@
                         "releaseId",
                         "previousReleaseId",
                         "current"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "engine",
+                    "state",
+                    "productionReady",
+                    "operation",
+                    "receipt"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "engine": {
+                      "type": "string",
+                      "const": "publish"
+                    },
+                    "state": {
+                      "type": "string",
+                      "const": "complete"
+                    },
+                    "productionReady": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "operation": {
+                      "type": "string",
+                      "const": "publish"
+                    },
+                    "receipt": {
+                      "type": "object",
+                      "properties": {
+                        "current": {
+                          "type": "object",
+                          "properties": {
+                            "releaseId": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                            },
+                            "manifestSha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "required": [
+                            "releaseId",
+                            "manifestSha256"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "reached": {
+                          "minItems": 8,
+                          "maxItems": 8,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "staging-created",
+                              "candidate-filled",
+                              "candidate-prepared",
+                              "version-committed",
+                              "pointer-written",
+                              "pointer-switched",
+                              "instructions-written",
+                              "done"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "current",
+                        "reached"
                       ],
                       "additionalProperties": false
                     }

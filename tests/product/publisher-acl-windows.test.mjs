@@ -141,8 +141,11 @@ test('production publisher lease carries a full AppContainer release and revokes
   const otherBytes = Buffer.from('synthetic safe page other');
   const selectedDigest = createHash('sha256').update(selectedBytes).digest('hex');
   const otherDigest = createHash('sha256').update(otherBytes).digest('hex');
+  const lateBytes = Buffer.from('synthetic safe page created after grant');
+  const lateDigest = createHash('sha256').update(lateBytes).digest('hex');
   const selected = join(safePages, `${selectedDigest}.png`);
   const other = join(safePages, `${otherDigest}.png`);
+  const late = join(safePages, `${lateDigest}.png`);
   await writeFile(selected, selectedBytes);
   await writeFile(other, otherBytes);
   const service = new PathGrantService(store);
@@ -156,6 +159,11 @@ test('production publisher lease carries a full AppContainer release and revokes
     worker = harness();
     const sid = (await worker.request({ op: 'create-publisher' })).sid;
     await service.applyAcl(grant.id, binding, sid);
+    await writeFile(late, lateBytes);
+    assert.deepEqual((await worker.request({ op: 'safe-text-probe',
+      paths: [selected, other, late, original, mapping, safePages] })).result,
+    { selectedRead: true, reportRead: false, lateRead: false,
+      rawOcrRead: false, decisionsRead: false, packageList: false });
     const request = { op: 'publish-probe', mode: 'service',
       jobId: binding.jobId, releaseId, rootKey: names.rootKey,
       paths: [parent, publication, unrelated, genericJournal, original, mapping, selected, other] };
@@ -180,7 +188,7 @@ test('production publisher lease carries a full AppContainer release and revokes
                         names.version, join(names.version, 'documents', 'safe.md'),
                         caseRoot, join(caseRoot, '05_发布暂存'),
                         join(caseRoot, '05_发布暂存', 'regions'), safePages,
-                        selected, other, unrelated])
+                        selected, other, late, unrelated])
       assert.deepEqual(aclEntries(path, sid), [], `residual AppContainer ACE: ${path}`);
     const revoked = (await worker.request({ ...request, mode: 'revoked' })).result;
     assert.equal(revoked.tokenSidMatches, true);
@@ -192,6 +200,64 @@ test('production publisher lease carries a full AppContainer release and revokes
   } finally {
     if (worker) await worker.end();
     await service.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('publisher AppContainer reads only named safe-text files, not late files, OCR or decisions', async () => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const root = await mkdtemp(join(repo, '.t02.3-smoke-'));
+  assert.match(relative(repo, root), /^\.t02\.3-smoke-[A-Za-z0-9]+$/);
+  const internal = join(root, 'internal'), parent = join(root, '发布');
+  await mkdir(internal); await mkdir(parent);
+  const store = new WorkspaceStore(internal, '0.1.0');
+  const workspace = await store.create(parent, '合成安全文本授权');
+  const caseRoot = join(internal, workspace.workspaceId);
+  const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
+  const caseJobId = randomUUID();
+  assert.notEqual(caseJobId, binding.jobId);
+  const releaseId = randomUUID();
+  const packagePath = join(caseRoot, '02_解析中间产物', caseJobId, 'publish-safe-text');
+  const documents = join(packagePath, 'documents');
+  await mkdir(documents, { recursive: true });
+  const selected = join(documents, `${randomUUID()}.md`);
+  const report = join(packagePath, 'safety-report.json');
+  const late = join(documents, `${randomUUID()}.md`);
+  const rawOcr = join(caseRoot, '02_解析中间产物', caseJobId, 'raw-ocr.txt');
+  const decisions = join(caseRoot, '03_实体与映射', 'decision-private.txt');
+  const selectedBytes = Buffer.from('safe Markdown'), reportBytes = Buffer.from('{"safe":true}\n');
+  await writeFile(selected, selectedBytes); await writeFile(report, reportBytes);
+  await writeFile(rawOcr, 'raw private OCR'); await writeFile(decisions, 'private decision');
+  const broker = new NativePathBroker();
+  const service = new PathGrantService(store, { broker });
+  let worker;
+  try {
+    const file = async (name, path, bytes) => ({ name, bytes: bytes.length,
+      sha256: createHash('sha256').update(bytes).digest('hex'),
+      identity: (await broker.inspect(path)).identity });
+    const files = [await file(`documents/${selected.split(/[\\/]/).at(-1)}`, selected, selectedBytes),
+      await file('safety-report.json', report, reportBytes)];
+    const safeText = { packagePath, packageIdentity: (await broker.inspect(packagePath)).identity,
+      releaseId, contextDigest: 'c'.repeat(64), reportDigest: 'd'.repeat(64), files };
+    const grant = await service.grantPublisher(binding, releaseId, 300000, [], safeText);
+    worker = harness();
+    const sid = (await worker.request({ op: 'create-publisher' })).sid;
+    const paths = [selected, report, late, rawOcr, decisions, packagePath];
+    const probe = async () => (await worker.request({ op: 'safe-text-probe', paths })).result;
+    await service.applyAcl(grant.id, binding, sid);
+    await writeFile(late, 'late private bytes');
+    assert.deepEqual(await probe(), { selectedRead: true, reportRead: true,
+      lateRead: false, rawOcrRead: false, decisionsRead: false, packageList: false });
+    await service.revoke(grant.id, binding);
+    assert.deepEqual(await probe(), { selectedRead: false, reportRead: false,
+      lateRead: false, rawOcrRead: false, decisionsRead: false, packageList: false });
+    for (const path of [selected, report, late, rawOcr, decisions, packagePath, documents, caseRoot])
+      assert.deepEqual(aclEntries(path, sid), [], `residual SID: ${path}`);
+    assert.equal((await worker.request({ op: 'close' })).profileDeleted, true);
+  } finally {
+    await service.close();
+    if (worker) await worker.end();
+    await broker.close();
     await rm(root, { recursive: true, force: true });
   }
 });

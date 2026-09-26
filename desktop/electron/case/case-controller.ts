@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { correlationId } from '../../shared/ipc-contract.ts';
+import { correlationId, uuidSchema } from '../../shared/ipc-contract.ts';
 import {
   CASE_TASK_RETENTION, CASE_WRITE_ACTIONS, caseErrorCodeSchema, caseFailure, casePolicyWriteSchema,
   caseRequestSchema, caseResponseSchema, caseScanRunResultSchema, type CaseErrorCode, type CaseRequest,
@@ -42,6 +42,13 @@ import { readRegionPage, RegionArtifactError, stageRegionProduct,
   verifyRegionManifest } from './region-artifact-store.ts';
 import { readinessSourceProblem } from './review-readiness.ts';
 import type { RegionSourceFile, RegionStagePayload } from './region-input-stage.ts';
+import { recheckSafeTextPackage, verifySafeTextPackage } from '../release/safe-text-package.ts';
+import type { SafeTextPackageReference } from '../release/safe-text-package.ts';
+import { bindSafePages, type BoundSafePage } from '../release/safe-page-package.ts';
+import { runPublicationWithOutcome } from '../release/publication-lock.ts';
+import type { PublicationLockOutcome, PublicationPointerFact,
+  PublicationReceiptFact } from '../release/publication-lock.ts';
+import type { ReviewReadiness } from '../../shared/review-readiness-contract.ts';
 import { ensureSaltRecord } from './passphrase-record.ts';
 import type { CaseSessionRegistry } from './session-registry.ts';
 
@@ -83,6 +90,11 @@ export interface CaseControllerDeps extends CaseChannelOptions {
   store: WorkspaceStore;
   session: CaseSessionRegistry;
   catalogue?: SensitiveCategoryCatalog;
+  /** WB-04a: absent until a durable lawyer-preview witness is approved and
+   * implemented. A release caller never supplies a freshly computed digest as
+   * its own confirmation. This verifier runs with the current case lock held. */
+  verifyPreviewWitnessInLock?: (broker: NativePathBroker, caseRoot: string,
+    workspaceId: string) => Promise<{ expectedPreviewDigest: string }>;
 }
 
 /** The engine-facing half of the controller's dependencies, named separately so
@@ -1242,10 +1254,8 @@ export function createCaseController(deps: CaseControllerDeps) {
     });
   }
 
-  async function handleReviewReadiness(input: Extract<CaseRequest,
-    { action: 'review.readiness' }>) {
-    const caseRoot = await caseRootOf(input.workspaceId);
-    return await withCaseLock(caseRoot, async (broker) => {
+  async function reviewReadinessInLock(broker: NativePathBroker, caseRoot: string,
+    workspaceId: string, expectedPreviewDigest: string | null) {
       const policy = await readPolicyInLock(broker, caseRoot, null);
       const scanned = await readCommitted(broker, caseRoot, 'scan.run');
       if (scanned.kind === 'refused') throw new CaseRefusal(scanned.code);
@@ -1255,7 +1265,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       if (current.kind === 'refused') throw new CaseRefusal(current.code);
       const manifest = current.kind === 'ok'
         ? await verifyRegionManifest(broker, caseRoot, current.container.payload) : null;
-      if (manifest && manifest.workspaceId !== input.workspaceId)
+      if (manifest && manifest.workspaceId !== workspaceId)
         throw new CaseRefusal('SENSITIVE_REGION_MANIFEST_TAMPERED');
       const policyDigest = sha256(canonical(policy));
       const scanDigest = scanned.kind === 'ok' ? sha256(canonical(scanned.container.payload)) : null;
@@ -1265,8 +1275,8 @@ export function createCaseController(deps: CaseControllerDeps) {
       let plan: Awaited<ReturnType<typeof finalPlanInLock>> | null = null;
       let previewDigest: string;
       try {
-        const region = await regionFinalInputInLock(broker, caseRoot, input.workspaceId);
-        plan = await finalPlanInLock(broker, caseRoot, input.workspaceId, region);
+        const region = await regionFinalInputInLock(broker, caseRoot, workspaceId);
+        plan = await finalPlanInLock(broker, caseRoot, workspaceId, region);
         const documents = region.payload.materials.map((material) =>
           ({ documentId: material.documentId, text: material.text }));
         const preview = buildSensitivePreview(documents, region.payload.receipt);
@@ -1285,8 +1295,16 @@ export function createCaseController(deps: CaseControllerDeps) {
       return await deriveReadiness({ policyDigest, scanDigest, resolutionDigest,
         finalContextDigest: plan?.contextDigest ?? null, previewDigest,
         renderDigest: manifest?.renderDigest ?? null,
-        expectedPreviewDigest: input.expectedPreviewDigest,
+        expectedPreviewDigest,
         imageState, sourceProblem, planBlockers: plan?.blockers ?? [] });
+  }
+
+  async function handleReviewReadiness(input: Extract<CaseRequest,
+    { action: 'review.readiness' }>) {
+    const caseRoot = await caseRootOf(input.workspaceId);
+    return await withCaseLock(caseRoot, async (broker) => {
+      return await reviewReadinessInLock(broker, caseRoot,
+        input.workspaceId, input.expectedPreviewDigest);
     });
   }
 
@@ -1295,7 +1313,128 @@ export function createCaseController(deps: CaseControllerDeps) {
       timeoutMs, sendSecret: deps.sendSecret };
   }
 
+  type SafeTextPreparation = { workspaceId: string; releaseId: string;
+    expectedContextDigest: string };
+
+  async function preparePublishSafeTextInLock(broker: NativePathBroker, caseRoot: string,
+    input: SafeTextPreparation, signal: AbortSignal) {
+    if (signal.aborted) throw new EngineRefusal('CANCELLED');
+    const region = await regionFinalInputInLock(broker, caseRoot, input.workspaceId);
+    const plan = await finalPlanInLock(broker, caseRoot, input.workspaceId, region);
+    if (!plan.publishable) throw new CaseRefusal('SENSITIVE_REGION_AGENT_UNPUBLISHABLE');
+    if (plan.contextDigest !== input.expectedContextDigest)
+      throw new EngineRefusal('SENSITIVE_RELEASE_PLAN_STALE');
+    const current = await readCommitted(broker, caseRoot, 'region.render');
+    if (current.kind === 'refused') throw new CaseRefusal(current.code);
+    if (current.kind === 'none') throw new CaseRefusal('SENSITIVE_REGION_OUTPUT_INVALID');
+    const manifest = await verifyRegionManifest(broker, caseRoot, current.container.payload);
+    if (manifest.workspaceId !== input.workspaceId ||
+        manifest.contextDigest !== plan.contextDigest ||
+        manifest.planDigest !== plan.planDigest)
+      throw new EngineRefusal('SENSITIVE_RELEASE_PLAN_STALE');
+    const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+      action: 'publish.safe-text', caseRoot, caseId: input.workspaceId,
+      input: {}, regionStage: { ...region,
+        releaseId: input.releaseId, expectedContextDigest: plan.contextDigest },
+      sourceSha256: sha256(canonical(region.payload)), secret: null, signal,
+    });
+    const safeText = await verifySafeTextPackage(broker, engine.outputDirectory,
+      engine.outputIdentity, { releaseId: input.releaseId,
+        contextDigest: input.expectedContextDigest }, engine.raw);
+    // The case lock excludes Main writers. This second read also catches
+    // out-of-band OCR, decision and image drift during the case job.
+    const after = await finalPlanInLock(broker, caseRoot, input.workspaceId);
+    if (!after.publishable || after.planDigest !== plan.planDigest ||
+        after.contextDigest !== plan.contextDigest)
+      throw new EngineRefusal('SENSITIVE_RELEASE_PLAN_STALE');
+    await verifyRegionManifest(broker, caseRoot, current.container.payload);
+    await recheckSafeTextPackage(broker, safeText);
+    return { safeText, manifest };
+  }
+
   return {
+    /** The future release.publish callback runs before this case lock is
+     * released. A preview digest is never accepted from the caller: the only
+     * source is the trusted, lock-scoped disk verifier, currently unwired.
+     * This bound snapshot is not a release.plan authorization: the callback
+     * must still rederive its plan/provenance and consume its plan credential
+     * within this lock before any external write. Its pointer observer must
+     * independently read the current pointer, not echo the worker receipt. */
+    async withPublicationLock<T extends PublicationReceiptFact>(input: SafeTextPreparation,
+      publish: (snapshot: { readiness: ReviewReadiness;
+        safeText: SafeTextPackageReference; safePages: BoundSafePage[];
+        renderDigest: string }, signal: AbortSignal) => Promise<T>,
+      observeCurrentPointerInLock: (broker: NativePathBroker) =>
+        Promise<PublicationPointerFact | null>):
+        Promise<PublicationLockOutcome<T>> {
+      if (!uuidSchema.safeParse(input.releaseId).success ||
+          !/^[a-f0-9]{64}$/u.test(input.expectedContextDigest))
+        throw new EngineRefusal('INVALID_REQUEST');
+      if (!deps.session.permits({ writes: true, startsWork: true }))
+        throw new CaseRefusal('WORKSPACE_DRAINING');
+      const start = deps.session.snapshot();
+      if (start.workspaceId !== input.workspaceId) throw new CaseRefusal('WORKSPACE_CONFLICT');
+      const controller = new AbortController();
+      running.add(controller);
+      try {
+        const caseRoot = await caseRootOf(input.workspaceId);
+        return await runPublicationWithOutcome({
+          withLock: async <R>(operation: (broker: NativePathBroker) => Promise<R>): Promise<R> =>
+            await withCaseLock(caseRoot, async (broker) => {
+              if (controller.signal.aborted || !deps.session.sameEpoch(start))
+                throw new EngineRefusal('CANCELLED');
+              return await operation(broker);
+            }),
+          verifyPreviewWitnessInLock: deps.verifyPreviewWitnessInLock
+            ? async (broker: NativePathBroker) => await deps.verifyPreviewWitnessInLock!(
+              broker, caseRoot, input.workspaceId) : undefined,
+          readinessInLock: async (broker: NativePathBroker, expectedPreviewDigest: string) =>
+            await reviewReadinessInLock(broker, caseRoot,
+              input.workspaceId, expectedPreviewDigest),
+          prepareInLock: async (broker: NativePathBroker) =>
+            await preparePublishSafeTextInLock(broker, caseRoot, input, controller.signal),
+          bindPagesInLock: async (broker: NativePathBroker,
+            prepared: Awaited<ReturnType<typeof preparePublishSafeTextInLock>>) =>
+            await bindSafePages(broker, caseRoot, prepared.manifest.pages,
+              prepared.safeText.files.length),
+          beforePublishInLock: async () => {
+            if (controller.signal.aborted || !deps.session.sameEpoch(start))
+              throw new EngineRefusal('CANCELLED');
+          },
+        }, { releaseId: input.releaseId,
+          isSessionCurrent: () => !controller.signal.aborted && deps.session.sameEpoch(start),
+          observeCurrentPointerInLock },
+        async (snapshot) => await publish(snapshot, controller.signal));
+      } finally { running.delete(controller); }
+    },
+    /** Trusted Main-only preparation. This is deliberately absent from
+     * `caseRequestSchema`: a Renderer cannot select a source tree or ask the
+     * case worker to publish. The caller still needs a separate, current
+     * preview-confirmation witness and release plan before any external write. */
+    async preparePublishSafeText(input: { workspaceId: string; releaseId: string;
+      expectedContextDigest: string }) {
+      if (!uuidSchema.safeParse(input.releaseId).success ||
+          !/^[a-f0-9]{64}$/u.test(input.expectedContextDigest))
+        throw new EngineRefusal('INVALID_REQUEST');
+      if (!deps.session.permits({ writes: true, startsWork: true }))
+        throw new CaseRefusal('WORKSPACE_DRAINING');
+      const start = deps.session.snapshot();
+      if (start.workspaceId !== input.workspaceId) throw new CaseRefusal('WORKSPACE_CONFLICT');
+      const controller = new AbortController();
+      running.add(controller);
+      try {
+        const caseRoot = await caseRootOf(input.workspaceId);
+        const prepared = await withCaseLock(caseRoot, async (broker) => {
+          if (controller.signal.aborted || !deps.session.sameEpoch(start))
+            throw new EngineRefusal('CANCELLED');
+          return (await preparePublishSafeTextInLock(broker, caseRoot,
+            input, controller.signal)).safeText;
+        });
+        if (controller.signal.aborted || !deps.session.sameEpoch(start))
+          throw new EngineRefusal('CANCELLED');
+        return prepared;
+      } finally { running.delete(controller); }
+    },
     /** §4.11 step 1: cancelling reaches the engine work each channel started.  A
      *  cancellation that has not reclaimed the tree is not a cancellation, and the
      *  registry is told so rather than told "done". */

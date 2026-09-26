@@ -4,6 +4,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { PUBLISH_CHECKPOINTS } from '../../desktop/shared/atomic-release-contract.ts';
 
 const exe = resolve('out/native/SidecarHost.exe');
 let validator;
@@ -14,7 +15,7 @@ before(()=>{
 class Harness { static int Main(string[] a) { var t=Assembly.LoadFrom(a[0]).GetType("CaseRedactor.SidecarHost"); var f=BindingFlags.NonPublic|BindingFlags.Static;
 foreach(var k in new[]{"JobId","RequestId","CaseId"})t.GetField(k,f).SetValue(null,"11111111-1111-4111-8111-111111111111");
 if(a.Length>3)t.GetField("Method",f).SetValue(null,a[3]);
-if(a.Length>4)t.GetField("PublishRollbackTarget",f).SetValue(null,a[4]);
+if(a.Length>4){t.GetField("PublishRollbackTarget",f).SetValue(null,a[4]);t.GetField("PublishTarget",f).SetValue(null,a[4]);}
 if(a.Length>5)t.GetField("SafeTextTarget",f).SetValue(null,a[5]);
 if(a.Length>6)t.GetField("SafeTextContext",f).SetValue(null,a[6]);
 var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2]); try{t.GetMethod(a[1],f).Invoke(null,new object[]{v});Console.Write("OK");}catch(TargetInvocationException e){Console.Write(e.InnerException.Message);}return 0;} }`);
@@ -113,6 +114,43 @@ test('native host closes publisher request and result shapes and checkpoint stag
     const progress={protocolVersion:1,type:'progress',jobId:id,requestId:id,caseId:id,
       sequence:1,stage,percent:90};
     assert.equal(validate('WorkerFrame',progress,method),method==='publish.inspect'?'HOST_PROTOCOL':'OK');
+  }
+});
+
+test('native host binds sealed publisher references and all publish checkpoints',()=>{
+  const id='11111111-1111-4111-8111-111111111111';
+  const caseJobId='22222222-2222-4222-8222-222222222222';
+  const digest='a'.repeat(64),identity='00000001:0000000000000001';
+  const doc=`documents/${id}.md`;
+  const safeText={packagePath:`C:\\case\\02_解析中间产物\\${caseJobId}\\publish-safe-text`,
+    packageIdentity:identity,contextDigest:digest,files:[
+      {name:doc,bytes:0,sha256:digest,identity},
+      {name:'safety-report.json',bytes:90,sha256:digest,identity}]};
+  const params={rootPath:'C:\\external\\02_Agent脱敏材料',rootIdentity:identity,rootKey:digest,
+    releaseId:id,sourcePlanDigest:digest,indexDigest:digest,reportDigest:digest,
+    safeText,safePages:[{sha256:digest,bytes:33,identity}]};
+  const request={protocolVersion:1,type:'request',jobId:id,requestId:id,caseId:id,
+    method:'publish.publish',params,timeoutMs:30000};
+  assert.equal(validate('ValidateRequest',request),'OK');
+  for(const bad of [{rawOcrPath:'C:\\case\\raw.txt'},
+    {safeText:{...safeText,packagePath:'C:\\case\\02_解析中间产物\\not-uuid\\publish-safe-text'}},
+    {safeText:{...safeText,files:[safeText.files[0],safeText.files[0]]}},
+    {safePages:[{...params.safePages[0],bytes:8_388_609}]}])
+    assert.equal(validate('ValidateRequest',{...request,params:{...params,...bad}}),'HOST_PROTOCOL');
+  const receipt={current:{releaseId:id,manifestSha256:digest},reached:[...PUBLISH_CHECKPOINTS]};
+  const result={protocolVersion:1,type:'result',jobId:id,requestId:id,caseId:id,sequence:1,
+    result:{engine:'publish',state:'complete',operation:'publish',receipt,productionReady:false}};
+  assert.equal(validate('WorkerFrame',result,'publish.publish',id),'OK');
+  for(const bad of [{...receipt,reached:receipt.reached.slice(0,-1)},
+    {...receipt,current:{...receipt.current,releaseId:caseJobId}},
+    {...receipt,sourcePath:'C:\\case\\raw.txt'}])
+    assert.equal(validate('WorkerFrame',{...result,result:{...result.result,receipt:bad}},
+      'publish.publish',id),'HOST_PROTOCOL');
+  for(const stage of ['staging-created','done','recovered']){
+    const progress={protocolVersion:1,type:'progress',jobId:id,requestId:id,caseId:id,
+      sequence:1,stage,percent:90};
+    assert.equal(validate('WorkerFrame',progress,'publish.publish'),
+      stage==='recovered'?'HOST_PROTOCOL':'OK');
   }
 });
 

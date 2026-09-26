@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { ERROR_MESSAGES, errorSchema, uuidSchema } from './ipc-contract.ts';
 import { ocrResultSchema } from './ocr-contract.ts';
 import { releaseRecoverViewSchema, releaseStatusViewSchema } from './release-actions-contract.ts';
+import { PUBLISH_CHECKPOINTS } from './atomic-release-contract.ts';
 
 export const MAX_FRAME_BYTES = 1_048_576;
 export const CANCEL_GRACE_MS = 1_000;
@@ -86,10 +87,29 @@ const recoverPublishRequest=z.strictObject({...identity,type:z.literal('request'
   params:publishRoot.extend({adopt:z.boolean()}),timeoutMs:z.number().int().min(1).max(1800000)});
 const rollbackPublishRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.rollback'),
   params:publishRoot.extend({releaseId:uuidSchema}),timeoutMs:z.number().int().min(1).max(1800000)});
+const safeTextBoundFileSchema=z.strictObject({
+  name:z.string().regex(/^(?:documents\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md|safety-report\.json)$/),
+  bytes:z.number().int().min(0).max(8_388_608),sha256:digest,identity:fileIdentity,
+});
+export const sealedSafeTextPackageSchema=z.strictObject({
+  packagePath:absolutePath.regex(/[\\/]02_解析中间产物[\\/][a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}[\\/]publish-safe-text$/u),
+  packageIdentity:fileIdentity,contextDigest:digest,
+  files:z.array(safeTextBoundFileSchema).min(2).max(65),
+}).superRefine((value,ctx)=>{
+  const names=value.files.map((file)=>file.name);
+  if(names.at(-1)!=='safety-report.json'||new Set(names).size!==names.length
+    ||names.slice(0,-1).some((name)=>!name.startsWith('documents/')))
+    ctx.addIssue({code:'custom',message:'The sealed package lists unique documents and one final report'});
+});
+export const publishSealedRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.publish'),
+  params:publishRoot.extend({releaseId:uuidSchema,sourcePlanDigest:digest,indexDigest:digest,
+    reportDigest:digest,safeText:sealedSafeTextPackageSchema,
+    safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
+      identity:fileIdentity})).max(1280)}),timeoutMs:z.number().int().min(1).max(1800000)});
 export const sidecarRequestSchema = z.discriminatedUnion('method',[statusRequest,convertRequest,sampleRequest,
   mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest,
   finalRegionRequest,renderRegionRequest,safeTextRequest,
-  inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest]);
+  inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest]);
 // The engine's receipts, carried through the boundary.  `resultPayload` is what
 // the ledger stores and the renderer sees, so the frame's copy is checked for
 // the one property that matters at this layer: it is an object, not a scalar, and
@@ -123,6 +143,13 @@ const publishRollbackReceiptSchema = z.strictObject({
   current:z.strictObject({releaseId:uuidSchema,manifestSha256:z.string().regex(/^[a-f0-9]{64}$/)}),
 }).refine((receipt)=>receipt.releaseId===receipt.current.releaseId,
   'The rollback pointer must name the returned release');
+const publishSealedReceiptSchema=z.strictObject({
+  current:z.strictObject({releaseId:uuidSchema,manifestSha256:digest}),
+  reached:z.array(z.enum(PUBLISH_CHECKPOINTS as unknown as [string,...string[]]))
+    .length(PUBLISH_CHECKPOINTS.length).refine((items)=>
+      items.every((item,index)=>item===PUBLISH_CHECKPOINTS[index]),
+      'A successful publish reaches every engine checkpoint in order'),
+});
 // A result frame has no request method field. The operation discriminator keeps
 // the three engine operations from admitting one another's raw state.
 export const publishEngineResultSchema = z.discriminatedUnion('operation', [
@@ -131,6 +158,8 @@ export const publishEngineResultSchema = z.discriminatedUnion('operation', [
     receipt:releaseRecoverViewSchema }),
   z.strictObject({ ...publishEngineBase, operation:z.literal('rollback'),
     receipt:publishRollbackReceiptSchema }),
+  z.strictObject({ ...publishEngineBase, operation:z.literal('publish'),
+    receipt:publishSealedReceiptSchema }),
 ]);
 export const conversionResultSchema = z.strictObject({output:z.enum(['document.md','mineru-request.json']),sha256:z.string().regex(/^[a-f0-9]{64}$/),
   bytes:z.number().int().min(0).max(32*1024*1024),sourceSha256:z.string().regex(/^[a-f0-9]{64}$/)});
@@ -148,7 +177,7 @@ const sensitiveEngineErrorSchema = z.strictObject({
 export const sidecarMessageSchema = z.discriminatedUnion('type', [
   sidecarRequestSchema,
   sidecarCancelSchema,
-  z.strictObject({ ...sequenced, type: z.literal('progress'), stage: z.enum(['starting', 'checking','converting','sampling','loading-model','ready','rendering','recognizing','writing','pointer-written','pointer-switched','recovered','complete']), percent: z.number().int().min(0).max(100) }),
+  z.strictObject({ ...sequenced, type: z.literal('progress'), stage: z.enum(['starting', 'checking','converting','sampling','loading-model','ready','rendering','recognizing','writing','staging-created','candidate-filled','candidate-prepared','version-committed','pointer-written','pointer-switched','instructions-written','done','recovered','complete']), percent: z.number().int().min(0).max(100) }),
   z.strictObject({ ...sequenced, type: z.literal('result'), result: z.union([z.strictObject({ core: z.literal('ready') }),conversionResultSchema,pdfSampleFileResultSchema,mineruReadySchema,ocrResultSchema,caseEngineResultSchema,safeTextEngineResultSchema,publishEngineResultSchema]) }),
   z.strictObject({ ...sequenced, type: z.literal('error'),
     error: z.union([errorSchema, sensitiveEngineErrorSchema]) }),

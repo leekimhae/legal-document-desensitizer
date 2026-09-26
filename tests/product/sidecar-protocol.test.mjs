@@ -6,6 +6,7 @@ const module = await import('../../desktop/electron/ipc/sidecar-codec.ts').catch
   throw error;
 });
 const contracts = await import('../../desktop/shared/sidecar-contract.ts');
+const { PUBLISH_CHECKPOINTS } = await import('../../desktop/shared/atomic-release-contract.ts');
 const request = () => ({
   protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId: randomUUID(), caseId: randomUUID(),
   method: 'core.status', params: {}, timeoutMs: 100,
@@ -165,6 +166,36 @@ test('publish recovery and rollback accept only their ordered progress stages', 
     assert.throws(() => new module.SidecarConversation(input).accept({ ...progress(input), stage: 'unknown' }),
       { message: 'PROTOCOL_ERROR' });
   }
+});
+
+test('sealed publication accepts the engine checkpoints in order before its terminal receipt', () => {
+  const releaseId = randomUUID();
+  const input = { ...request(), method: 'publish.publish', timeoutMs: 30000,
+    params: { rootPath: 'C:\\case\\02_Agent脱敏材料',
+      rootIdentity: '00000001:0000000000000002', rootKey: 'a'.repeat(64),
+      releaseId, sourcePlanDigest: 'b'.repeat(64), indexDigest: 'c'.repeat(64),
+      reportDigest: 'd'.repeat(64),
+      safeText: { packagePath: `C:\\case\\02_解析中间产物\\${randomUUID()}\\publish-safe-text`,
+        packageIdentity: '00000001:0000000000000003', contextDigest: 'e'.repeat(64),
+        files: [{ name: `documents/${randomUUID()}.md`, bytes: 12,
+          sha256: 'f'.repeat(64), identity: '00000001:0000000000000004' },
+        { name: 'safety-report.json', bytes: 20,
+          sha256: 'd'.repeat(64), identity: '00000001:0000000000000005' }] },
+      safePages: [] } };
+  assert.equal(contracts.sidecarRequestSchema.safeParse(input).success, true);
+  const conversation = new module.SidecarConversation(input);
+  const stages = ['starting', 'checking', ...PUBLISH_CHECKPOINTS, 'complete'];
+  stages.forEach((stage, index) => {
+    assert.equal(conversation.accept({ ...progress(input, index + 1, index * 9), stage })?.type,
+      'progress', stage);
+  });
+  const terminal = { ...result(input, stages.length + 1), result: {
+    engine: 'publish', state: 'complete', operation: 'publish',
+    receipt: { current: { releaseId, manifestSha256: 'a'.repeat(64) },
+      reached: [...PUBLISH_CHECKPOINTS] }, productionReady: false } };
+  assert.deepEqual(conversation.accept(terminal), terminal);
+  assert.throws(() => new module.SidecarConversation(input).accept({
+    ...progress(input), stage: 'recovered' }), { message: 'PROTOCOL_ERROR' });
 });
 
 test('case safe-text method has a closed small-frame reference and body-free receipt', () => {

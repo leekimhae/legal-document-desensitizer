@@ -59,6 +59,7 @@ import hashlib
 import json
 import os
 import shutil
+import stat
 import sys
 import unicodedata
 import uuid
@@ -447,6 +448,22 @@ def _read_bytes(path):
         return handle.read()
 
 
+def _status_stat(path, code):
+    """Distinguish a missing status path from one the caller cannot inspect."""
+    try:
+        return os.stat(path)
+    except FileNotFoundError:
+        try:
+            os.lstat(path)
+        except FileNotFoundError:
+            return None
+        except OSError as exc:
+            raise AtomicReleaseError(code, '发布状态所需路径不可读取') from exc
+        raise AtomicReleaseError(code, '发布状态所需路径有名字但没有可读取的落点')
+    except OSError as exc:
+        raise AtomicReleaseError(code, '发布状态所需路径不可读取') from exc
+
+
 def _write_by_single_rename(target, data, checkpoint=None, flushed=None, switched=None,
                             secure_sid=None):
     """Write a sibling, flush it, then move it onto the name in one operation.
@@ -598,8 +615,8 @@ def _staging_names(root):
     found = []
     try:
         names = os.listdir(parent)
-    except OSError:
-        return found
+    except OSError as exc:
+        raise AtomicReleaseError(CODE_STAGING_INVALID, '暂存区父目录不可枚举') from exc
     for name in names:
         if not name.startswith(prefix):
             continue
@@ -919,7 +936,7 @@ def _read_pointer(root):
     state and not two.
     """
     path = os.path.join(root, POINTER_NAME)
-    if not os.path.exists(path):
+    if _status_stat(path, CODE_POINTER_INVALID) is None:
         return None
     document = _read_document(path)
     if pointer_is_unpublished(document):
@@ -1052,7 +1069,7 @@ def _read_ledger(root):
     corrupt one as an absent one would erase the history rather than answer for it.
     """
     path = _ledger_path(root)
-    if not os.path.exists(path):
+    if _status_stat(path, CODE_LEDGER_INVALID) is None:
         return None
     document = _read_document(path)
     if type(document) is not dict or set(document) != set(LEDGER_KEYS) \
@@ -1189,7 +1206,7 @@ def _read_journal(root):
     was interrupted.
     """
     path = _journal_path(root)
-    if not os.path.exists(path):
+    if _status_stat(path, CODE_JOURNAL_INVALID) is None:
         return None
     document = _read_document(path)
     if type(document) is not dict or set(document) != set(JOURNAL_KEYS) \
@@ -1227,18 +1244,33 @@ def _list_versions(root):
     """
     found = []
     versions = os.path.join(root, VERSIONS_DIR)
-    if not os.path.isdir(versions):
+    versions_status = _status_stat(versions, CODE_CANDIDATE_INVALID)
+    if versions_status is None:
         return found
-    for name in sorted(os.listdir(versions), key=_sort_key):
+    if not stat.S_ISDIR(versions_status.st_mode):
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '版本目录不是目录')
+    try:
+        names = sorted(os.listdir(versions), key=_sort_key)
+    except OSError as exc:
+        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '版本目录不可枚举') from exc
+    for name in names:
         directory = os.path.join(versions, name)
-        if not os.path.isdir(directory):
+        entry_status = _status_stat(directory, CODE_CANDIDATE_INVALID)
+        if entry_status is None or not stat.S_ISDIR(entry_status.st_mode):
             continue
         manifest_file = os.path.join(directory, MANIFEST_NAME)
         digest, counts, content = None, None, None
-        if os.path.isfile(manifest_file):
-            raw = _read_bytes(manifest_file)
+        manifest_status = _status_stat(manifest_file, CODE_CANDIDATE_INVALID)
+        if manifest_status is not None and stat.S_ISREG(manifest_status.st_mode):
+            try:
+                raw = _read_bytes(manifest_file)
+            except OSError as exc:
+                raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '版本清单不可读取') from exc
             digest = _digest_bytes(raw)
-            manifest = _read_document(manifest_file)
+            try:
+                manifest = json.loads(raw.decode('utf-8'))
+            except (ValueError, UnicodeDecodeError):
+                manifest = None
             if type(manifest) is dict:
                 counts = manifest.get('counts') if type(manifest.get('counts')) is dict else None
                 content = manifest.get('contentDigest')
@@ -1283,9 +1315,10 @@ def _state_of(root):
         if not standing:
             issues.append('pointer:SENSITIVE_PUBLISH_POINTER_DANGLING')
     staging = _staging_names(root)
-    strays = [name for name in ROOT_STRAYS if os.path.exists(os.path.join(root, name))]
-    journal_next = os.path.exists(_journal_path(root) + '.next')
-    ledger_next = os.path.exists(_ledger_path(root) + '.next')
+    strays = [name for name in ROOT_STRAYS
+              if _status_stat(os.path.join(root, name), CODE_ROOT_INVALID) is not None]
+    journal_next = _status_stat(_journal_path(root) + '.next', CODE_JOURNAL_INVALID) is not None
+    ledger_next = _status_stat(_ledger_path(root) + '.next', CODE_LEDGER_INVALID) is not None
     if staging:
         issues.append('staging:unpublished-candidate')
     issues.extend('stray:%s' % name for name in strays)

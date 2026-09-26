@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -1013,6 +1014,96 @@ class AtomicReleaseTest(unittest.TestCase):
         self.assertEqual(snapshot(self.root), before_root)
         self.assertEqual(snapshot(self.base), before_parent)
         self.assertEqual(ar._staging_names(self.root), [started['stagingName']])
+
+    def test_inspect_does_not_treat_denied_pointer_journal_or_ledger_as_absent(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        paths = ((os.path.join(self.root, ar.POINTER_NAME),
+                  'pointer:SENSITIVE_PUBLISH_POINTER_INVALID'),
+                 (ar._journal_path(self.root),
+                  'journal:SENSITIVE_PUBLISH_JOURNAL_INVALID'),
+                 (ar._ledger_path(self.root),
+                  'ledger:SENSITIVE_PUBLISH_LEDGER_INVALID'))
+        original_stat = os.stat
+        for target, issue in paths:
+            with self.subTest(target=target):
+                def denied(path, *args, **kwargs):
+                    if os.fspath(path) == target:
+                        raise PermissionError(13, 'access denied', target)
+                    return original_stat(path, *args, **kwargs)
+                with patch.object(os, 'stat', side_effect=denied):
+                    state = ar.inspect(self.root)
+                self.assertIn(issue, state['issues'])
+
+    def test_inspect_refuses_a_status_name_that_exists_but_does_not_resolve(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        pointer = os.path.join(self.root, ar.POINTER_NAME)
+        original_stat = os.stat
+        def unresolved(path, *args, **kwargs):
+            if os.fspath(path) == pointer:
+                raise FileNotFoundError(2, 'target not found', pointer)
+            return original_stat(path, *args, **kwargs)
+        with patch.object(os, 'stat', side_effect=unresolved):
+            state = ar.inspect(self.root)
+        self.assertIn('pointer:SENSITIVE_PUBLISH_POINTER_INVALID', state['issues'])
+
+    def test_inspect_refuses_denied_versions_or_manifest_instead_of_hiding_them(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        versions = os.path.join(self.root, ar.VERSIONS_DIR)
+        manifest = os.path.join(versions, 'v1', ar.MANIFEST_NAME)
+        original_stat, original_listdir, original_open = os.stat, os.listdir, open
+        for stage, target in (('versions-stat', versions), ('manifest-stat', manifest)):
+            with self.subTest(stage=stage):
+                def denied(path, *args, **kwargs):
+                    if os.fspath(path) == target:
+                        raise PermissionError(13, 'access denied', target)
+                    return original_stat(path, *args, **kwargs)
+                with patch.object(os, 'stat', side_effect=denied):
+                    with self.assertRaises(ar.AtomicReleaseError) as caught:
+                        ar.inspect(self.root)
+                self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+        def denied_list(path):
+            if os.fspath(path) == versions:
+                raise PermissionError(13, 'access denied', versions)
+            return original_listdir(path)
+        with patch.object(os, 'listdir', side_effect=denied_list):
+            with self.assertRaises(ar.AtomicReleaseError) as caught:
+                ar.inspect(self.root)
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+        def denied_open(path, *args, **kwargs):
+            if os.fspath(path) == manifest:
+                raise PermissionError(13, 'access denied', manifest)
+            return original_open(path, *args, **kwargs)
+        with patch('builtins.open', side_effect=denied_open):
+            with self.assertRaises(ar.AtomicReleaseError) as caught:
+                ar.inspect(self.root)
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)
+
+    def test_inspect_refuses_denied_parent_listing_and_stray_presence_checks(self):
+        ar.begin(self.root, 'v1')
+        original_listdir, original_stat = os.listdir, os.stat
+        def denied_list(path):
+            if os.fspath(path) == self.base:
+                raise PermissionError(13, 'access denied', self.base)
+            return original_listdir(path)
+        with patch.object(os, 'listdir', side_effect=denied_list):
+            with self.assertRaises(ar.AtomicReleaseError) as caught:
+                ar.inspect(self.root)
+        self.assertEqual(caught.exception.code, ar.CODE_STAGING_INVALID)
+        for target, code in ((os.path.join(self.root, ar.POINTER_NEXT), ar.CODE_ROOT_INVALID),
+                             (os.path.join(self.root, ar.ROOT_INSTRUCTIONS + '.next'), ar.CODE_ROOT_INVALID),
+                             (ar._journal_path(self.root) + '.next', ar.CODE_JOURNAL_INVALID),
+                             (ar._ledger_path(self.root) + '.next', ar.CODE_LEDGER_INVALID)):
+            with self.subTest(target=target):
+                write_bytes(target, b'partial')
+                def denied(path, *args, **kwargs):
+                    if os.fspath(path) == target:
+                        raise PermissionError(13, 'access denied', target)
+                    return original_stat(path, *args, **kwargs)
+                with patch.object(os, 'stat', side_effect=denied):
+                    with self.assertRaises(ar.AtomicReleaseError) as caught:
+                        ar.inspect(self.root)
+                self.assertEqual(caught.exception.code, code)
+                os.remove(target)
 
     def test_inspecting_never_names_a_path_on_this_machine(self):
         ar.publish(self.root, 'v1', fill_candidate)

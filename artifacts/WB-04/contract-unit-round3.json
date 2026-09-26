@@ -11,7 +11,9 @@
     "tests": 18,
     "pass": 17,
     "fail": 1,
-    "failing": ["a left-unrecognised name may be any file name the filesystem allows"],
+    "failing": [
+      "a left-unrecognised name may be any file name the filesystem allows"
+    ],
     "firstError": "left-unrecognised:我的案子 2026 副本 (2)… is a legal action (34 chars)",
     "log": "artifacts/WB-04/round3-0-failing-first-start-of-line.log",
     "logSha256_16": "6faa7d5c954d0887"
@@ -24,53 +26,106 @@
     "boundaryTested": "255-char object accepted (273 total); a 256-char object and a 291-char string refused; empty object, extra colon, and the eight forbidden/separator characters refused"
   },
   "checksAfterCorrection": [
-    { "command": "node --test tests/product/release-ipc-contract.test.mjs", "exitCode": 0,
-      "tests": 18, "pass": 18, "fail": 0,
-      "log": "artifacts/WB-04/round3-1-contract-board-green.log", "logSha256_16": "a6660597131d42c6" },
-    { "command": "node tools/ipc/export-schemas.mjs --check", "exitCode": 0,
+    {
+      "command": "node --test tests/product/release-ipc-contract.test.mjs",
+      "exitCode": 0,
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "log": "artifacts/WB-04/round3-1-contract-board-green.log",
+      "logSha256_16": "a6660597131d42c6"
+    },
+    {
+      "command": "node tools/ipc/export-schemas.mjs --check",
+      "exitCode": 0,
       "stdout": "IPC JSON Schemas verified: 15",
       "note": "release-response-v1.json was regenerated first (exit 0); only that pin changed",
-      "log": "artifacts/WB-04/round3-3-schema-check.log", "logSha256_16": "42a960fade9189eb" },
-    { "command": "node --test tests/product/release-ipc-contract.test.mjs tests/product/case-ipc-contract.test.mjs tests/product/agent-policy.test.mjs",
-      "exitCode": 0, "tests": 31, "pass": 31, "fail": 0,
-      "log": "artifacts/WB-04/round3-4-green-boards.log", "logSha256_16": "a05d176e3c2c7e03" },
-    { "command": "node node_modules/typescript/bin/tsc --noEmit -p desktop/tsconfig.node.json --composite false",
-      "exitCode": 0, "diagnostics": 0,
-      "log": "artifacts/WB-04/round3-5-tsc-node.log", "logSha256_16": "e3b0c44298fc1c14" },
-    { "command": "node node_modules/typescript/bin/tsc --noEmit -p desktop/tsconfig.web.json --composite false",
-      "exitCode": 0, "diagnostics": 0,
-      "log": "artifacts/WB-04/round3-6-tsc-web.log", "logSha256_16": "e3b0c44298fc1c14" },
-    { "command": "node node_modules/typescript/bin/tsc --noEmit -p .runtime/tsconfig.wb04-contracts.json",
-      "exitCode": 0, "diagnostics": 0,
-      "log": "artifacts/WB-04/round3-7-tsc-shared-directed.log", "logSha256_16": "e3b0c44298fc1c14" }
+      "log": "artifacts/WB-04/round3-3-schema-check.log",
+      "logSha256_16": "42a960fade9189eb"
+    },
+    {
+      "command": "node --test tests/product/release-ipc-contract.test.mjs tests/product/case-ipc-contract.test.mjs tests/product/agent-policy.test.mjs",
+      "exitCode": 0,
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "log": "artifacts/WB-04/round3-4-green-boards.log",
+      "logSha256_16": "a05d176e3c2c7e03"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p desktop/tsconfig.node.json --composite false",
+      "exitCode": 0,
+      "diagnostics": 0,
+      "log": "artifacts/WB-04/round3-5-tsc-node.log",
+      "logSha256_16": "e3b0c44298fc1c14"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p desktop/tsconfig.web.json --composite false",
+      "exitCode": 0,
+      "diagnostics": 0,
+      "log": "artifacts/WB-04/round3-6-tsc-web.log",
+      "logSha256_16": "e3b0c44298fc1c14"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p .runtime/tsconfig.wb04-contracts.json",
+      "exitCode": 0,
+      "diagnostics": 0,
+      "log": "artifacts/WB-04/round3-7-tsc-shared-directed.log",
+      "logSha256_16": "e3b0c44298fc1c14"
+    }
   ],
   "t075BindingRefresh": {
     "requested": "re-run the T07.5 acceptance in a spawn-capable environment to refresh the source bindings, hand-edit no hash, and re-run its contract test",
     "attemptedHere": true,
-    "outcome": "blocked - this channel cannot create child processes, so the refresh could not be performed here and is left as a red item",
+    "outcome": "blocked here, then released externally: refreshed by Codex in a native environment at e2fb736 (main acceptance 66/66, two product tests 20/20 per the user); this evidence is not to be re-refreshed from this channel",
     "readings": [
-      { "command": "node tools/review/run-agent-access-acceptance.mjs", "exitCode": 1,
+      {
+        "command": "node tools/review/run-agent-access-acceptance.mjs",
+        "exitCode": 1,
         "error": "TypeError: Cannot read properties of undefined (reading 'match') at run-agent-access-acceptance.mjs:114 - the child spawn returned nothing, so `unit.stderr` was undefined",
-        "log": "artifacts/WB-04/round3-8-t075-refresh-blocked.log", "logSha256_16": "d499d9488b8e980c" },
-      { "command": "node --test tests/product/agent-access-contract.test.mjs", "exitCode": 1,
-        "tests": 1, "pass": 0, "fail": 1,
-        "log": "artifacts/WB-04/round3-9-agent-access-contract-blocked.log", "logSha256_16": "eb5bb9540eb5671c" },
-      { "command": "node --test tests/product/agent-access-acceptance-contract.test.mjs", "exitCode": 1,
-        "tests": 11, "pass": 10, "fail": 1,
-        "failing": ["the hashes are still the hashes of the files on disk -> ['desktop/shared/agent-access-contract.ts']"],
-        "log": "artifacts/WB-04/round3-10-agent-access-binding-stale.log", "logSha256_16": "44d52ce449b34fca" }
+        "log": "artifacts/WB-04/round3-8-t075-refresh-blocked.log",
+        "logSha256_16": "d499d9488b8e980c"
+      },
+      {
+        "command": "node --test tests/product/agent-access-contract.test.mjs",
+        "exitCode": 1,
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "log": "artifacts/WB-04/round3-9-agent-access-contract-blocked.log",
+        "logSha256_16": "eb5bb9540eb5671c"
+      },
+      {
+        "command": "node --test tests/product/agent-access-acceptance-contract.test.mjs",
+        "exitCode": 1,
+        "tests": 11,
+        "pass": 10,
+        "fail": 1,
+        "failing": [
+          "the hashes are still the hashes of the files on disk -> ['desktop/shared/agent-access-contract.ts']"
+        ],
+        "log": "artifacts/WB-04/round3-10-agent-access-binding-stale.log",
+        "logSha256_16": "44d52ce449b34fca"
+      }
     ],
     "commandsForASpawnCapableEnvironment": [
       "node tools/review/run-agent-access-acceptance.mjs",
       "node --test tests/product/agent-access-contract.test.mjs",
       "node --test tests/product/agent-access-acceptance-contract.test.mjs"
     ],
-    "doNotHandEdit": "artifacts/T07.5/agent-access-acceptance.json's sourceSha256 must be produced by the re-run, never edited"
+    "doNotHandEdit": "artifacts/T07.5/agent-access-acceptance.json's sourceSha256 must be produced by the re-run, never edited",
+    "outcomeAtAttemptTime": "blocked - this channel cannot create child processes, so the refresh could not be performed here and is left as a red item",
+    "resolvedBy": "e2fb736b46ed60bf7ea29eeec5650c3322cfd4bb",
+    "verifiedInThisChannel": "exit 0, 11/11"
   },
   "whitespaceCleanup": {
     "what": "the archived evidence logs carried TAP indentation as trailing whitespace (git diff --check HEAD^ HEAD flagged two lines in artifacts/WB-04/correction-2-agent-access-binding-stale.log)",
     "fix": "trailing whitespace stripped from the archived copies in artifacts/WB-04/*.log, and stripped on the way in for this round's logs; the raw run logs under .runtime/ are untouched",
-    "filesActuallyChanged": ["correction-2-agent-access-binding-stale.log", "ebusy-rerun-no-node-options.log", "ebusy-rerun-sandboxed.log"],
+    "filesActuallyChanged": [
+      "correction-2-agent-access-binding-stale.log",
+      "ebusy-rerun-no-node-options.log",
+      "ebusy-rerun-sandboxed.log"
+    ],
     "note": "a `grep '[ \\t]$'` scan was a false-positive class here (in this grep, `\\t` inside brackets means the letter t), so the authoritative check is `git diff --check`, and that is what is reported"
   },
   "notDone": [

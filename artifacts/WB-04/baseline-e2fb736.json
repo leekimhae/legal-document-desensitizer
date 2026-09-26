@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-04",
+  "kind": "baseline-change-record",
+  "recordedAt": "2026-09-26T11:30+08:00",
+  "baseline": {
+    "commit": "e2fb736b46ed60bf7ea29eeec5650c3322cfd4bb",
+    "subject": "WB-04a: refresh T07.5 source binding evidence",
+    "author": "leekimhae",
+    "parent": "eb6b3598965471ca14d5db4cfddd371d2432abdc",
+    "branch": "codex-progress-bug-audit-20260918",
+    "note": "direct child of my contract-unit commits; nothing was rebased or reset, and the working tree was clean when this was recorded",
+    "changedByThatCommit": [
+      "artifacts/T07.5/agent-access-acceptance.json (sourceSha256 refreshed by a real re-run)",
+      "docs/操作日志.md (entry added by the same author)"
+    ],
+    "parentReadFrom": "git rev-parse eb6b359^{commit} (read in bash; this channel cannot spawn git from Node)",
+    "parentCorrectedFrom": "eb6b359c67cbb0d0d3cd0e0bf5b0e0f0f6a4b39e"
+  },
+  "readings": [
+    {
+      "what": "main acceptance",
+      "value": "66/66",
+      "providedBy": "user (Codex, native environment)",
+      "measuredByMe": false
+    },
+    {
+      "what": "two product tests",
+      "value": "20/20",
+      "providedBy": "user (Codex, native environment)",
+      "measuredByMe": false
+    },
+    {
+      "what": "agent-access-acceptance-contract board (the binding check itself)",
+      "value": "exit 0, 11/11",
+      "measuredByMe": true,
+      "how": "node --test tests/product/agent-access-acceptance-contract.test.mjs on e2fb736 - this board is pure Node, so it runs in this channel",
+      "log": "artifacts/WB-04/round4-0-agent-access-binding-released.log",
+      "logSha256": "e97be29bf8c232c921022b5d1f58e522a117aefb7ba51ff7a87f0741572ee479"
+    }
+  ],
+  "resolvedBlocker": {
+    "id": "BL1",
+    "was": "tests/product/agent-access-acceptance-contract.test.mjs failed the binding check because the TS2345 fix changed desktop/shared/agent-access-contract.ts",
+    "resolution": "re-run in a spawn-capable environment by the baseline commit above; the hash was produced by the re-run and never hand-edited",
+    "verifiedInChannel": "the board itself now passes 11/11 here"
+  },
+  "instruction": {
+    "doNotReRefresh": "this evidence is not to be re-refreshed by this channel",
+    "handover": "the next 04a segment (engine / sidecar host / Main) is carried out by Codex in an environment that can build natively and run window acceptance",
+    "wb04aStatus": "still incomplete",
+    "push": "not pushed"
+  },
+  "containsCaseContent": false
+}

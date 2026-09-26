@@ -107,7 +107,12 @@
       "why": "the T07.5 acceptance artifact binds its sources by hash, and C5 changed one of them. The board is designed to fail until the acceptance is re-run - this is the alarm working, not a broken check.",
       "whyNotFixedHere": "re-running that acceptance needs the Python harness, and this channel cannot create child processes (design §7.3)",
       "action": "must be re-run in a spawn-capable environment; the recorded hash must not be hand-edited",
-      "logSha256_16": "c972f3d467e474f6"
+      "logSha256_16": "c972f3d467e474f6",
+      "resolvedBy": "e2fb736b46ed60bf7ea29eeec5650c3322cfd4bb",
+      "resolvedHow": "re-run by Codex in a native environment (the recorded hash was produced by the re-run, never edited)",
+      "resolvedAt": "2026-09-26",
+      "verifiedInThisChannel": "exit 0, 11/11 on e2fb736 - the board is pure Node, so it runs here; see artifacts/WB-04/round4-0-agent-access-binding-released.log",
+      "status": "released (was the only open blocker of this unit)"
     }
   ],
   "notDone": [

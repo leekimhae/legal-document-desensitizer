@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, readdir, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importSelected } from '../../desktop/electron/import/import-store.ts';
@@ -15,7 +15,11 @@ async function fixture(t, options = {}) {
   const store = new WorkspaceStore(internal,'0.1.0'); const workspace = await store.create(publish,'合成案件');
   const source = join(root,'source.txt'); await writeFile(source,'synthetic input'); const imported = await importSelected(store,workspace.workspaceId,[source]);
   let time = 0; const service = new PathGrantService(store, { now: () => time, ...options });
-  t.after(async () => { await service.close(); await rm(root, {recursive:true,force:true}); });
+  t.after(async () => {
+    try { await service.close(); }
+    catch (error) { await options.broker?.close(); throw error; }
+    finally { await rm(root, {recursive:true,force:true}); }
+  });
   const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
   return { root, store, service, binding, material: imported.documents[0].materialId, caseRoot: join(internal,workspace.workspaceId), publishRoot: join(publish,'02_Agent脱敏材料'), tick: (n) => { time += n; } };
 }
@@ -52,6 +56,70 @@ test('publisher grant owns only its parent, publication and exact dynamic artifa
     assert.deepEqual(entries(path), [], `SID remained on ${path}`);
   assert.equal((await readFile(unrelated, 'utf8')), 'unrelated');
 });
+test('publisher may read only the safe pages named by Main, with no case subtree grant', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const broker = new NativePathBroker();
+  const f = await fixture(t, { broker });
+  const releaseId = randomUUID(), sid = 'S-1-15-2-106-206-306-406-506-606-706';
+  const pages = join(f.caseRoot, '05_发布暂存', 'regions', 'pages');
+  await mkdir(pages, { recursive: true });
+  const selectedBytes = Buffer.from('synthetic safe png A');
+  const otherBytes = Buffer.from('synthetic safe png B');
+  const selectedDigest = createHash('sha256').update(selectedBytes).digest('hex');
+  const otherDigest = createHash('sha256').update(otherBytes).digest('hex');
+  const selected = join(pages, `${selectedDigest}.png`);
+  const other = join(pages, `${otherDigest}.png`);
+  await writeFile(selected, selectedBytes);
+  await writeFile(other, otherBytes);
+  const grant = await f.service.grantPublisher(f.binding, releaseId, 300000, [selectedDigest]);
+  await f.service.applyAcl(grant.id, f.binding, sid);
+  const entries = path => {
+    const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split(/\r?\n/).filter(line => line.includes(sid));
+  };
+  assert.equal(entries(selected).length, 1);
+  assert.deepEqual(entries(other), []);
+  assert.deepEqual(entries(join(f.caseRoot, '01_原始材料')), []);
+  for (const path of [f.caseRoot, join(f.caseRoot, '05_发布暂存'),
+                      join(f.caseRoot, '05_发布暂存', 'regions'), pages]) {
+    const acl = entries(path);
+    assert.equal(acl.length, 1);
+    assert.ok(acl.every(line => !line.includes('(CI)') && !line.includes('(OI)')),
+      `ancestor must not inherit: ${path}`);
+  }
+  await f.service.revoke(grant.id, f.binding);
+  for (const path of [f.caseRoot, join(f.caseRoot, '05_发布暂存'),
+                      join(f.caseRoot, '05_发布暂存', 'regions'), pages, selected, other])
+    assert.deepEqual(entries(path), []);
+  await assert.rejects(f.service.grantPublisher(
+    { ...f.binding, jobId: randomUUID() }, randomUUID(), 300000, [otherDigest.toUpperCase()]),
+  { code: 'PATH_INVALID' });
+});
+for (const change of ['deleted', 'replaced'])
+  test(`publisher live revoke releases stable ACLs after selected safe page is ${change}`, async (t) => {
+    const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+    const broker = new NativePathBroker();
+    const f = await fixture(t, { broker });
+    const sid = 'S-1-15-2-107-207-307-407-507-607-707';
+    const pages = join(f.caseRoot, '05_发布暂存', 'regions', 'pages');
+    await mkdir(pages, { recursive: true });
+    const bytes = Buffer.from('selected safe page to move');
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    const page = join(pages, `${digest}.png`);
+    await writeFile(page, bytes);
+    const grant = await f.service.grantPublisher(f.binding, randomUUID(), 300000, [digest]);
+    await f.service.applyAcl(grant.id, f.binding, sid);
+    await rm(page);
+    if (change === 'replaced') await writeFile(page, 'replacement with a different identity');
+    await f.service.revoke(grant.id, f.binding);
+    const targets = [f.caseRoot, join(f.caseRoot, '05_发布暂存'),
+      join(f.caseRoot, '05_发布暂存', 'regions'), pages,
+      f.publishRoot, join(f.publishRoot, '..')];
+    if (change === 'replaced') targets.push(page);
+    for (const target of targets) await broker.checkAclAbsent(target, sid, {});
+    assert.deepEqual(await readdir(join(f.caseRoot, '04_审计与恢复')), []);
+  });
 test('module capabilities expose only selected input files and one job output directory', async (t) => {
   const f = await fixture(t); const grant = await f.service.grantModule(f.binding,[f.material],1000);
   assert.doesNotMatch(JSON.stringify(grant), /internal|sourcePath|publishRoot/);

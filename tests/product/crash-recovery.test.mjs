@@ -139,6 +139,88 @@ test('publisher ACL journal recovers exact replaced files and committed version 
     assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
   }finally{await child.kill();await broker.close();}
 });
+test('publisher crash recovery revokes exact safe page and noninheriting case anchors',async(t)=>{
+  const f=await fixture(t),a=await f.store.create(f.parent,'test');
+  const root=join(f.internal,a.workspaceId),journal=join(root,'04_审计与恢复/.path-lease.json');
+  const child=await stoppedProcess(f.root,'acl-publisher-safe',a.workspaceId,'acl:applied');
+  const lease=JSON.parse(await readFile(journal)).payload;
+  const digest=createHash('sha256').update('synthetic current safe page').digest('hex');
+  const page=join(root,'05_发布暂存','regions','pages',`${digest}.png`);
+  assert.deepEqual(lease.safePages?.map(item=>item.sha256),[digest]);
+  const broker=new NativePathBroker();
+  try{
+    await assert.rejects(broker.checkAclAbsent(page,lease.sid,{}),{code:'PATH_COLLISION'});
+    await child.kill();
+    await recoverInFreshProcess(f.root);
+    for(const path of [root,join(root,'05_发布暂存'),join(root,'05_发布暂存','regions'),
+                       join(root,'05_发布暂存','regions','pages'),page])
+      await broker.checkAclAbsent(path,lease.sid,{});
+    assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
+  }finally{await child.kill();await broker.close();}
+});
+test('rechecksummed safe-page ACL lease cannot redirect recovery to an invented page',async(t)=>{
+  const f=await fixture(t),a=await f.store.create(f.parent,'test');
+  const root=join(f.internal,a.workspaceId),journal=join(root,'04_审计与恢复/.path-lease.json');
+  const child=await stoppedProcess(f.root,'acl-publisher-safe',a.workspaceId,'acl:applied');
+  await child.kill();
+  const original=await readFile(journal),forged=JSON.parse(original);
+  const old=forged.payload.safePages[0].sha256;
+  forged.payload.safePages[0].sha256='../outside';
+  assert.notEqual(forged.payload.safePages[0].sha256,old);
+  forged.sha256=createHash('sha256').update(JSON.stringify(forged.payload)).digest('hex');
+  await writeFile(journal,JSON.stringify(forged));
+  await assert.rejects(f.store.recover());
+  assert.deepEqual(JSON.parse(await readFile(journal)),forged);
+  await writeFile(journal,original);
+  await recoverInFreshProcess(f.root);
+  assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
+});
+test('rechecksummed legal safe-page name cannot leave the originally granted SID behind',async(t)=>{
+  const f=await fixture(t),a=await f.store.create(f.parent,'test');
+  const root=join(f.internal,a.workspaceId),journal=join(root,'04_审计与恢复/.path-lease.json');
+  const child=await stoppedProcess(f.root,'acl-publisher-safe',a.workspaceId,'acl:applied');
+  const broker=new NativePathBroker();
+  try{
+    await child.kill();
+    const forged=JSON.parse(await readFile(journal));
+    const oldDigest=forged.payload.safePages[0].sha256;
+    const pages=join(root,'05_发布暂存','regions','pages');
+    const original=join(pages,`${oldDigest}.png`);
+    const otherBytes=Buffer.from('another legitimate safe page');
+    const otherDigest=createHash('sha256').update(otherBytes).digest('hex');
+    const other=join(pages,`${otherDigest}.png`);
+    await writeFile(other,otherBytes);
+    forged.payload.safePages=[{sha256:otherDigest,identity:(await broker.inspect(other)).identity}];
+    forged.sha256=createHash('sha256').update(JSON.stringify(forged.payload)).digest('hex');
+    await writeFile(journal,JSON.stringify(forged));
+    await recoverInFreshProcess(f.root);
+    await broker.checkAclAbsent(original,forged.payload.sid,{});
+    await broker.checkAclAbsent(other,forged.payload.sid,{});
+    assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
+  }finally{await child.kill();await broker.close();}
+});
+for(const change of ['deleted','replaced'])
+  test(`publisher ACL recovery releases stable grants when an old safe page is ${change}`,async(t)=>{
+    const f=await fixture(t),a=await f.store.create(f.parent,'test');
+    const root=join(f.internal,a.workspaceId),journal=join(root,'04_审计与恢复/.path-lease.json');
+    const child=await stoppedProcess(f.root,'acl-publisher-safe',a.workspaceId,'acl:applied');
+    const lease=JSON.parse(await readFile(journal)).payload;
+    const digest=lease.safePages[0].sha256;
+    const page=join(root,'05_发布暂存','regions','pages',`${digest}.png`);
+    const broker=new NativePathBroker();
+    try{
+      await child.kill();
+      await rm(page);
+      if(change==='replaced')await writeFile(page,'different synthetic safe page');
+      await recoverInFreshProcess(f.root);
+      for(const path of [root,join(root,'05_发布暂存'),join(root,'05_发布暂存','regions'),
+                         join(root,'05_发布暂存','regions','pages'),
+                         f.parent,join(f.parent,'02_Agent脱敏材料')])
+        await broker.checkAclAbsent(path,lease.sid,{});
+      if(change==='replaced')await broker.checkAclAbsent(page,lease.sid,{});
+      assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
+    }finally{await child.kill();await broker.close();}
+  });
 
 test('rechecksummed publisher ACL journal cannot name an outside parent',async(t)=>{
   const f=await fixture(t),a=await f.store.create(f.parent,'test');

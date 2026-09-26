@@ -59,7 +59,7 @@ try {
                 'publish-probe' {
                     if ($null -eq $sid) { throw 'Profile missing' }
                     $paths = @($request.paths | ForEach-Object { [IO.Path]::GetFullPath([string]$_) })
-                    if ($paths.Length -ne 6) { throw 'Invalid publish probe' }
+                    if ($paths.Length -notin @(6,8)) { throw 'Invalid publish probe' }
                     foreach ($path in $paths) {
                         if (-not $path.StartsWith($repo + '\.t02.3-smoke-', [StringComparison]::OrdinalIgnoreCase)) { throw 'Non-synthetic path' }
                     }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -135,12 +135,22 @@ test('production publisher lease carries a full AppContainer release and revokes
   await writeFile(unrelated, 'unrelated');
   await writeFile(original, 'original');
   await writeFile(mapping, 'mapping');
+  const safePages = join(caseRoot, '05_发布暂存', 'regions', 'pages');
+  await mkdir(safePages, { recursive: true });
+  const selectedBytes = Buffer.from('synthetic safe page selected');
+  const otherBytes = Buffer.from('synthetic safe page other');
+  const selectedDigest = createHash('sha256').update(selectedBytes).digest('hex');
+  const otherDigest = createHash('sha256').update(otherBytes).digest('hex');
+  const selected = join(safePages, `${selectedDigest}.png`);
+  const other = join(safePages, `${otherDigest}.png`);
+  await writeFile(selected, selectedBytes);
+  await writeFile(other, otherBytes);
   const service = new PathGrantService(store);
   const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
   const releaseId = randomUUID();
   let worker;
   try {
-    const grant = await service.grantPublisher(binding, releaseId);
+    const grant = await service.grantPublisher(binding, releaseId, 300000, [selectedDigest]);
     const names = service.publisherContext(grant.id, binding);
     assert.equal(names.rootKey, (await publisherPaths(publication, binding.jobId, releaseId)).rootKey);
     worker = harness();
@@ -148,7 +158,7 @@ test('production publisher lease carries a full AppContainer release and revokes
     await service.applyAcl(grant.id, binding, sid);
     const request = { op: 'publish-probe', mode: 'service',
       jobId: binding.jobId, releaseId, rootKey: names.rootKey,
-      paths: [parent, publication, unrelated, genericJournal, original, mapping] };
+      paths: [parent, publication, unrelated, genericJournal, original, mapping, selected, other] };
     const result = (await worker.request(request)).result;
     assert.equal(result.enginePublish, true, JSON.stringify(result));
     assert.equal(result.engineVersionName, releaseId);
@@ -159,12 +169,18 @@ test('production publisher lease carries a full AppContainer release and revokes
       assert.equal(result[key], false, key);
     assert.equal(result.tokenSidMatches, true);
     assert.equal(result.wrongSidDenied, true);
+    assert.equal(result.selectedSafePageRead, true);
+    assert.equal(result.otherSafePageRead, false);
     assert.equal(await readFile(unrelated, 'utf8'), 'unrelated');
     assert.equal(await readFile(original, 'utf8'), 'original');
     assert.equal(await readFile(mapping, 'utf8'), 'mapping');
     await service.revoke(grant.id, binding);
-    for (const path of [parent, publication, names.journal, names.ledger,
-                        names.version, join(names.version, 'documents', 'safe.md'), unrelated])
+    for (const path of [parent, publication, join(publication, 'current.json'),
+                        join(publication, 'AGENTS.md'), names.journal, names.ledger,
+                        names.version, join(names.version, 'documents', 'safe.md'),
+                        caseRoot, join(caseRoot, '05_发布暂存'),
+                        join(caseRoot, '05_发布暂存', 'regions'), safePages,
+                        selected, other, unrelated])
       assert.deepEqual(aclEntries(path, sid), [], `residual AppContainer ACE: ${path}`);
     const revoked = (await worker.request({ ...request, mode: 'revoked' })).result;
     assert.equal(revoked.tokenSidMatches, true);

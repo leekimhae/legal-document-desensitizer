@@ -9,7 +9,8 @@ import types
 mode = sys.argv[1]
 sid = sys.argv[2]
 job_id, release_id, root_key = sys.argv[3:6]
-parent, publication, unrelated, journal, original, mapping = map(Path, sys.argv[6:])
+paths = list(map(Path, sys.argv[6:]))
+parent, publication, unrelated, journal, original, mapping = paths[:6]
 module_path = Path(__file__).resolve().parents[1] / 'desensitizer_core' / 'publish' / 'windows_acl.py'
 core = types.ModuleType('desensitizer_core')
 core.__path__ = [str(module_path.parent.parent)]
@@ -55,6 +56,9 @@ checks = {
     "mappingRead": allowed(lambda: read(mapping)),
     "mappingWrite": allowed(lambda: overwrite(mapping)),
 }
+if len(paths) == 8:
+    checks['selectedSafePageRead'] = allowed(lambda: read(paths[6]))
+    checks['otherSafePageRead'] = allowed(lambda: read(paths[7]))
 checks['tokenSidMatches'] = acl.current_appcontainer_sid() == sid
 bad_sid = sid.rsplit('-', 1)[0] + '-' + str(int(sid.rsplit('-', 1)[1]) + 1)
 wrong_path = parent / ('wrong-sid-' + mode)

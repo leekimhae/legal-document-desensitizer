@@ -1,7 +1,8 @@
 import { join } from 'node:path';
-import { readdir } from 'node:fs/promises';
+import { opendir, readdir } from 'node:fs/promises';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
+import { SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_PAGES } from '../../shared/region-contract.ts';
 import { importReceiptSchema } from '../../shared/import-contract.ts';
 import { SALT_FILE_RELATIVE } from '../case/passphrase-record.ts';
 import { cleanAtomicTemps, exists, readRecord, recoveryFailed, removeOwned } from '../workspace/recovery-io.ts';
@@ -20,8 +21,28 @@ const leaseV3=z.strictObject({schemaVersion:z.literal(3),role:z.literal('publish
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
   sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
   rootKey:z.string().regex(/^[a-f0-9]{64}$/),
-  targets:z.array(z.strictObject({resource,access:z.enum(['output','publish-parent','publish-file'])})).min(2).max(4)});
+  targets:z.array(z.strictObject({resource,access:z.enum(['anchor','output','publish-parent','publish-file'])})).min(2).max(8),
+  // Only digest + file identity are journalled for each safe page. Absolute paths
+  // are reconstructed under the fixed content-addressed page directory; this
+  // keeps the 1280-page ceiling within the journal's bounded read size.
+  safePages:z.array(z.strictObject({sha256:z.string().regex(/^[a-f0-9]{64}$/),identity}))
+    .min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS*SENSITIVE_REGION_MAX_PAGES).optional()});
 const leaseSchema=z.union([leaseV2,leaseV3]);
+const MAX_SAFE_PAGE_RECOVERY_SCAN=4096;
+
+async function scanSafePages(broker:NativePathBroker,path:string,identity:string){
+  const files:Array<{path:string;anchor:string;anchorIdentity:string;identity:string}>=[];
+  const directory=await opendir(path);
+  for await(const entry of directory){
+    if(files.length>=MAX_SAFE_PAGE_RECOVERY_SCAN || !/^[a-f0-9]{64}\.png$/.test(entry.name)
+      || !entry.isFile())recoveryFailed();
+    const file=join(path,entry.name);
+    const info=await broker.inspect(file,{anchor:path,anchorIdentity:identity});
+    if(info.directory)recoveryFailed();
+    files.push({path:file,anchor:path,anchorIdentity:identity,identity:info.identity});
+  }
+  return files.sort((a,b)=>a.path.localeCompare(b.path));
+}
 
 export async function recoverPathLease(broker:NativePathBroker,root:string,id:string,context:()=>Promise<{publishRoot:string}>):Promise<number> {
   const journal=join(root,'04_审计与恢复/.path-lease.json');
@@ -34,6 +55,8 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
     const {publishRoot}=await context(),caseIdentity=(await broker.inspect(root)).identity;
     const allowed=new Map<string,{access:'read'|'output'|'anchor'|'publish-parent'|'publish-file';anchor:string;anchorIdentity:string;sha256?:string}>();
     const dynamic: Array<{path:string;anchor:string;anchorIdentity:string;identity:string}> = [];
+    let safeDirectory:{path:string;identity:string}|undefined;
+    let safePageSnapshot:Awaited<ReturnType<typeof scanSafePages>>|undefined;
     if (lease.schemaVersion===3) {
       const names=await publisherPaths(publishRoot,lease.binding.jobId,lease.releaseId);
       if(names.rootKey!==lease.rootKey)recoveryFailed();
@@ -43,9 +66,33 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       allowed.set(publishRoot,{access:'output',anchor:publishRoot,anchorIdentity:rootIdentity});
       for(const path of [names.journal,names.ledger])
         allowed.set(path,{access:'publish-file',anchor:names.parent,anchorIdentity:parentIdentity});
+      const safePages=lease.safePages??[];
+      if(safePages.length){
+        let anchor=root,anchorIdentity=caseIdentity;
+        allowed.set(root,{access:'anchor',anchor:root,anchorIdentity:caseIdentity});
+        for(const part of ['05_发布暂存','regions','pages']){
+          const path=join(anchor,part);
+          const info=await broker.inspect(path,{anchor,anchorIdentity});
+          if(!info.directory)recoveryFailed();
+          allowed.set(path,{access:'anchor',anchor:path,anchorIdentity:info.identity});
+          anchor=path;anchorIdentity=info.identity;
+        }
+        const seenPages=new Set<string>();
+        for(const item of safePages){
+          if(seenPages.has(item.sha256))recoveryFailed();
+          seenPages.add(item.sha256);
+        }
+        // The checksum detects corruption, not a rechecksummed omission.
+        // Purge this job SID from every page in the fixed directory, so a
+        // forged valid digest cannot leave the originally granted page behind.
+        safeDirectory={path:anchor,identity:anchorIdentity};
+        safePageSnapshot=await scanSafePages(broker,anchor,anchorIdentity);
+        dynamic.push(...safePageSnapshot);
+      }
       if(lease.targets.filter(target=>target.access==='publish-parent').length!==1
         || lease.targets.filter(target=>target.access==='output').length!==1
-        || lease.targets.filter(target=>target.access==='publish-file').length>2)recoveryFailed();
+        || lease.targets.filter(target=>target.access==='publish-file').length>2
+        || lease.targets.filter(target=>target.access==='anchor').length!==(safePages.length?4:0))recoveryFailed();
       for(const path of [names.version,names.staging,names.ledgerNext,names.journalNext,
                          names.ledger,names.journal]) {
         if(!await exists(path))continue;
@@ -98,6 +145,14 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       try{const r=target.resource;await broker.recoverAcl(r.path,lease.sid,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity});}catch{failed=true;}
     }
     if(failed)recoveryFailed();
+    if(safeDirectory && safePageSnapshot){
+      const current=await scanSafePages(broker,safeDirectory.path,safeDirectory.identity);
+      if(current.length!==safePageSnapshot.length || current.some((item,index)=>
+        item.path!==safePageSnapshot![index].path || item.identity!==safePageSnapshot![index].identity))recoveryFailed();
+      for(const item of current)
+        await broker.checkAclAbsent(item.path,lease.sid,{identity:item.identity,
+          anchor:item.anchor,anchorIdentity:item.anchorIdentity});
+    }
     await removeOwned(broker,journal,root);return 1;
   } finally {await broker.lock(root,'acl',true);}
 }

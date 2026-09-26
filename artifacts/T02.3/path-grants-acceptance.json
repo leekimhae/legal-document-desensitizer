@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "task": "T02.3",
   "status": "passed",
-  "capturedAt": "2026-09-26T06:07:21.050Z",
+  "capturedAt": "2026-09-26T07:05:31.287Z",
   "checks": {
     "module": {
       "sourceRead": true,
@@ -96,18 +96,19 @@
   "sourceSha256": {
     "desktop/native/PathBroker.cs": "83ccd69114da81376d1908b9000f3be114122470d728fa6caeac9438ffe041c9",
     "desktop/electron/paths/native-broker.ts": "62e02ab4518e44ad0bedc97debea01be1216407095a02d23186dc66038bb96c5",
-    "desktop/electron/paths/path-grant-service.ts": "3852c692fa2f4bbfdcb2fba1ff943fcf26e022b61ccac3720fde1143087eec35",
+    "desktop/electron/paths/path-grant-service.ts": "147962da771e1ec6131387c0de7025b0bf4ca806e1e743864584c263f46ad431",
     "desktop/electron/import/import-store.ts": "09df55dabf20cfd18bedf1ed9316999f587517d24a0e5a69546e0280f58d507f",
     "desktop/electron/import/source-path.ts": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
     "desktop/electron/import/source-copy.ts": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
     "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
     "tools/windows/build-path-broker.mjs": "a8776213f4c33dbf4460bfc675fbcaa0ce535150c8a0b4f8b2c3fc5e401bb620",
-    "tools/windows/path-acl-harness.ps1": "81e5c3f852b286298bf733658a6c67dd09bca40449f061775425671efc0460ad",
+    "tools/windows/path-acl-harness.ps1": "81e07f7218682625e0c6ca476ee97d9de75e2285050214f66eebdbbd35484d34",
     "tools/windows/AppContainerHarness.cs": "912c103a09a10410bb6e3719456b24673e338b0464847f6e4d5b5ed663a812b9",
     "python-core/tests/path_grants_probe.py": "dca58e5d23942293cefd0919fb51eefc6b0ec0f2f70808e3e0946dd210c9762d",
-    "tools/acceptance/run-path-grants.mjs": "b7332f99def09b43b7d777cf7a1eb97cf7ca7c136b70ffd98efad69f077211b5"
+    "tools/acceptance/run-path-grants.mjs": "2a59c9136dd485d7f411db81227370c5580a5acca611016ac8faec73db6ee3db",
+    "tools/acceptance/synthetic-agent-release.mjs": "1b0ec1594aa0192e664cfd24cc675dee3a033abafa53708e4209905eb245da6d"
   },
   "nativeBinarySha256": "41925df8c7ba4c91b4548ff3b082e1bd412cb2a0d09574b1a3abed9659e42606",
-  "scope": "Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.",
+  "scope": "Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. Agent access is limited to the version bound at issuance, not the publication root. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.",
   "temporaryRemoved": true
 }

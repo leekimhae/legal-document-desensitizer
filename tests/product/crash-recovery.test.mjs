@@ -100,6 +100,8 @@ test('a live ACL lease cannot be recovered; a dead broker lease is actually revo
   const f=await fixture(t),a=await f.store.create(f.parent,'test'),root=join(f.internal,a.workspaceId),journal=join(root,'04_审计与恢复/.path-lease.json');
   const child=await stoppedProcess(f.root,'acl',a.workspaceId,'acl:applied');
   const bytes=await readFile(journal),lease=JSON.parse(bytes).payload,broker=new NativePathBroker();
+  assert.equal(lease.schemaVersion,5);
+  assert.equal(lease.role,'agent');
   try {
     await assert.rejects(f.store.open(a.workspaceId),{code:'BUSY'});assert.deepEqual(await readFile(journal),bytes);
     const r=lease.targets[0].resource;
@@ -268,6 +270,7 @@ test('publisher recovery accepts atomically replaced journal and ledger identiti
 test('corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations',async(t)=>{
   const f=await fixture(t),a=await f.store.create(f.parent,'test'),root=join(f.internal,a.workspaceId),journal=join(root,'04_审计与恢复/.path-lease.json');
   const child=await stoppedProcess(f.root,'acl',a.workspaceId,'acl:applied');await child.kill();const original=await readFile(journal);
+  assert.equal(JSON.parse(original).payload.schemaVersion,5);
   const forged=JSON.parse(original);forged.payload.targets[0].resource.path=f.root;
   for(const checksum of ['0'.repeat(64),createHash('sha256').update(JSON.stringify(forged.payload)).digest('hex')]) {
     forged.sha256=checksum;await writeFile(journal,JSON.stringify(forged));

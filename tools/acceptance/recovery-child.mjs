@@ -5,6 +5,7 @@ import { PathGrantService } from '../../desktop/electron/paths/path-grant-servic
 import { randomUUID } from 'node:crypto';
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { seedSyntheticAgentRelease } from './synthetic-agent-release.mjs';
 
 const [root,operation,id,point]=process.argv.slice(2);
 const store=new WorkspaceStore(join(root,'internal'),'0.1.0',{checkpoint:async(name)=>{
@@ -22,6 +23,16 @@ try {
       if(operation==='acl-publisher-safe'){
         const pages=join(root,'internal',id,'05_发布暂存','regions','pages');
         await mkdir(pages,{recursive:true});await writeFile(join(pages,`${safeDigest}.png`),safePage);
+      }
+      if(operation==='acl'){
+        // This recovery probe is about the Agent ACL journal. Agent grants now
+        // require a pinned published version, so seed the smallest synthetic
+        // version the grant service can validate before stopping at acl:applied.
+        const {publishRoot}=await store.importContext(id),releaseId=randomUUID();
+        const version=join(publishRoot,'versions',releaseId);
+        const {manifestSha256}=await seedSyntheticAgentRelease(version,releaseId);
+        await writeFile(join(publishRoot,'current.json'),JSON.stringify({schemaVersion:1,
+          releaseId,manifestSha256})+'\n');
       }
       const grant=operation==='acl'?await service.grantAgent(binding)
         :operation.startsWith('acl-publisher')?await service.grantPublisher(binding,randomUUID(),300000,

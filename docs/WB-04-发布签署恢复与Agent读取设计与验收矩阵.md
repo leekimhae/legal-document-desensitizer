@@ -94,6 +94,10 @@
 | `access.revoke` | 撤权；清理失败即 `PATH_RECOVERY`（不静默） |
 | 渲染层 | 永远拿不到绝对路径：回报不出现盘符／UNC／`..` 段（WB-01 §3.1 的 D15 口径） |
 
+**2026-09-26 物理 ACL 补正**：旧的 `grantAgent` 给整个发布根继承只读权，旧 SID 可绕过 Main 的 `PATH_CHANGED` 比对直接打开新版文件。现签发时绑定当前 `releaseId` 与清单摘要，发布根和 `versions` 仅获不继承的遍历权，具名版本目录才获只读权；`AGENTS.md`／`current.json` 只能经 Main 的 `access.read` 受控读取，并同样做读前、读后指针比对。即使新指针已生效而撤权失败，旧 SID 也不能直读新版字节；旧版已有 ACL 在 `PATH_RECOVERY` 清理完成前可能仍能直读旧版，必须如实报告并阻断后续授权，不能把逻辑拒绝写成物理 ACL 已清除。
+
+**本原语仍有物理边界待补**：Main 读取现在校验签发时的版本目录身份、清单摘要，以及清单内所请求文件的长度和摘要；目录改名时撤权和重启恢复须保留日志并报 `PATH_RECOVERY`，不得把原路径已消失当作 ACL 已清除。但具名版本目录的原生 `read` ACL 会继承给授权期间新增的文件；若其他有权进程向该目录写入，AppContainer 可以绕过 Main 直接读到新增字节。本子单元尚不满足最终 Agent 隔离，`access.grant/read/revoke` 不得因此接上 release:v1。逐文件 ACL 或同等不可变写屏障及其恢复设计须另行裁定并以真实 AppContainer 正反例验收。
+
 ### 3.4 受控恢复：`recovery.warning` → `recovery.confirm` → `recovery.run`（＋`audit.read`／`audit.verify`）
 
 - `recovery.warning`：由引擎**五项事实**渲染警示（`WARNING_FACTS`／`WARNING_TEMPLATES`，`recovery.py:87-101`）＋ `warningSha256`。

@@ -235,6 +235,8 @@ export const MEMBERSHIP = {
     'tests/product/case-review-recovery.test.mjs',
     'tests/product/case-review-writes.test.mjs',
     'tests/product/crash-recovery.test.mjs',
+    'tests/product/agent-fixed-version.test.mjs',
+    'tests/product/agent-fixed-version-windows.test.mjs',
     'tests/product/inspector-grant.test.mjs',
     'tests/product/markitdown-adapter.test.mjs',
     'tests/product/mineru-adapter.test.mjs',

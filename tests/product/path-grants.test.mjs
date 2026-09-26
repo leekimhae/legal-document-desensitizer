@@ -8,6 +8,8 @@ import { spawnSync } from 'node:child_process';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importSelected } from '../../desktop/electron/import/import-store.ts';
 import { publisherPaths } from '../../desktop/electron/paths/publisher-paths.ts';
+import { renderAgentInstructions } from '../../desktop/shared/agent-instructions.ts';
+import { seedSyntheticAgentRelease } from '../../tools/acceptance/synthetic-agent-release.mjs';
 
 async function fixture(t, options = {}) {
   const { PathGrantService } = await import('../../desktop/electron/paths/path-grant-service.ts');
@@ -22,6 +24,15 @@ async function fixture(t, options = {}) {
   });
   const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
   return { root, store, service, binding, material: imported.documents[0].materialId, caseRoot: join(internal,workspace.workspaceId), publishRoot: join(publish,'02_Agent脱敏材料'), tick: (n) => { time += n; } };
+}
+async function publishCurrent(publication, releaseId = randomUUID()) {
+  const version = join(publication, 'versions', releaseId);
+  const { manifestSha256 } = await seedSyntheticAgentRelease(version, releaseId,
+    { '案件材料索引.md': 'synthetic current' });
+  await writeFile(join(publication, 'AGENTS.md'), renderAgentInstructions());
+  await writeFile(join(publication, 'current.json'), JSON.stringify({ schemaVersion: 1,
+    releaseId, manifestSha256 }) + '\n');
+  return { releaseId, manifestSha256, version };
 }
 test('publisher grant owns only its parent, publication and exact dynamic artifacts', async (t) => {
   const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
@@ -152,6 +163,7 @@ test('module lease renewal starts a fresh bounded execution window without reviv
 });
 test('Agent grant is read-only, disjoint and revocable; links cannot broaden it', async (t) => {
   const f = await fixture(t); const binding = { owner:f.binding.owner,workspaceId:f.binding.workspaceId };
+  await publishCurrent(f.publishRoot);
   const grant = await f.service.grantAgent(binding,1000);
   assert.match((await f.service.read(grant.id,binding,'publication','current.json')).toString(),/releaseId/);
   await assert.rejects(f.service.write(grant.id,binding,'write.txt',Buffer.from('denied')),{code:'PATH_DENIED'});
@@ -177,6 +189,8 @@ test('unresolved ACL journals block new grants and invalid SID identities cannot
 
 test('concurrent grants cannot reuse one AppContainer SID across cases', async(t)=>{
   const f=await fixture(t);const parent=join(f.root,'second');await mkdir(parent);const second=await f.store.create(parent,'second');
+  await publishCurrent(f.publishRoot);
+  await publishCurrent(join(parent,'02_Agent脱敏材料'));
   const a={owner:randomUUID(),workspaceId:f.binding.workspaceId},b={owner:randomUUID(),workspaceId:second.workspaceId};
   const x=await f.service.grantAgent(a),y=await f.service.grantAgent(b);const sid='S-1-15-2-102-202-302-402-502-602-702';
   const results=await Promise.allSettled([f.service.applyAcl(x.id,a,sid),f.service.applyAcl(y.id,b,sid)]);
@@ -185,6 +199,7 @@ test('concurrent grants cannot reuse one AppContainer SID across cases', async(t
 
 test('Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes',async(t)=>{
   const f=await fixture(t),binding={owner:f.binding.owner,workspaceId:f.binding.workspaceId};
+  const bound=await publishCurrent(f.publishRoot);
   const grant=await f.service.grantAgent(binding);
   await writeFile(join(f.publishRoot,'secret.json'),'{"mapping":"synthetic-private"}');
   await assert.rejects(f.service.read(grant.id,binding,'publication','secret.json'),{code:'PATH_DENIED'});
@@ -194,30 +209,27 @@ test('Agent data policy rejects unknown files, untrusted instructions and noncur
   await writeFile(join(f.publishRoot,'versions',releaseId,'案件材料索引.md'),'synthetic unpublished');
   await assert.rejects(f.service.read(grant.id,binding,'publication',`versions/${releaseId}/案件材料索引.md`),{code:'PATH_DENIED'});
   await writeFile(join(f.publishRoot,'current.json'),JSON.stringify({schemaVersion:1,releaseId:null,manifestSha256:null,sourcePath:'private'}));
-  await assert.rejects(f.service.read(grant.id,binding,'publication','current.json'),{code:'PATH_DENIED'});
-  await writeFile(join(f.publishRoot,'current.json'),'{"schemaVersion":"SYNTHETIC_PRIVATE_MARKER","schemaVersion":1,"releaseId":null,"manifestSha256":null}');
+  await assert.rejects(f.service.read(grant.id,binding,'publication','current.json'),{code:'PATH_CHANGED'});
+  await writeFile(join(f.publishRoot,'current.json'),`{"schemaVersion":"SYNTHETIC_PRIVATE_MARKER","schemaVersion":1,"releaseId":"${bound.releaseId}","manifestSha256":"${bound.manifestSha256}"}`);
   const safePointer=await f.service.read(grant.id,binding,'publication','current.json');
   assert.doesNotMatch(safePointer.toString(),/SYNTHETIC_PRIVATE_MARKER/);
-  assert.deepEqual(JSON.parse(safePointer),{schemaVersion:1,releaseId:null,manifestSha256:null});
+  assert.deepEqual(JSON.parse(safePointer),{schemaVersion:1,releaseId:bound.releaseId,manifestSha256:bound.manifestSha256});
 });
 
-test('current-release reads reject pointer changes during access and linked version roots',async(t)=>{
+test('current-release reads reject pointer changes and unlisted linked version paths',async(t)=>{
   const {NativePathBroker}=await import('../../desktop/electron/paths/native-broker.ts');
-  const {renderAgentInstructions}=await import('../../desktop/shared/agent-instructions.ts');
   const broker=new NativePathBroker(),read=broker.read.bind(broker);let mutate;
   broker.read=async(path,check)=>{const bytes=await read(path,check);if(mutate&&path.endsWith('案件材料索引.md')){await mutate();mutate=undefined;}return bytes;};
-  const f=await fixture(t,{broker}),binding={owner:f.binding.owner,workspaceId:f.binding.workspaceId};const grant=await f.service.grantAgent(binding);
-  await writeFile(join(f.publishRoot,'AGENTS.md'),renderAgentInstructions());
+  const f=await fixture(t,{broker}),binding={owner:f.binding.owner,workspaceId:f.binding.workspaceId};
+  const bound=await publishCurrent(f.publishRoot),grant=await f.service.grantAgent(binding);
   assert.equal((await f.service.read(grant.id,binding,'publication','AGENTS.md')).toString(),renderAgentInstructions());
-  const id=randomUUID(),version=join(f.publishRoot,'versions',id),pointer=join(f.publishRoot,'current.json');await mkdir(version);
-  await writeFile(join(version,'案件材料索引.md'),'synthetic current');
-  await writeFile(pointer,JSON.stringify({schemaVersion:1,releaseId:id,manifestSha256:'a'.repeat(64)}));
-  assert.equal((await f.service.read(grant.id,binding,'publication',`versions/${id}/案件材料索引.md`)).toString(),'synthetic current');
+  const pointer=join(f.publishRoot,'current.json');
+  assert.equal((await f.service.read(grant.id,binding,'publication',`versions/${bound.releaseId}/案件材料索引.md`)).toString(),'synthetic current');
   mutate=()=>writeFile(pointer,JSON.stringify({schemaVersion:1,releaseId:randomUUID(),manifestSha256:'b'.repeat(64)}));
-  await assert.rejects(f.service.read(grant.id,binding,'publication',`versions/${id}/案件材料索引.md`),{code:'PATH_CHANGED'});
-  const linked=randomUUID();await symlink(f.caseRoot,join(f.publishRoot,'versions',linked),'junction');
-  await writeFile(pointer,JSON.stringify({schemaVersion:1,releaseId:linked,manifestSha256:'c'.repeat(64)}));
-  await assert.rejects(f.service.read(grant.id,binding,'publication',`versions/${linked}/manifest.json`),{code:'PATH_LINK'});
+  await assert.rejects(f.service.read(grant.id,binding,'publication',`versions/${bound.releaseId}/案件材料索引.md`),{code:'PATH_CHANGED'});
+  await writeFile(pointer,JSON.stringify({schemaVersion:1,releaseId:bound.releaseId,manifestSha256:bound.manifestSha256}));
+  const linked=join(bound.version,'documents');await symlink(f.caseRoot,linked,'junction');
+  await assert.rejects(f.service.read(grant.id,binding,'publication',`versions/${bound.releaseId}/documents/${randomUUID()}.md`),{code:'PATH_DENIED'});
 });
 
 test('cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry', async(t)=>{
@@ -230,6 +242,7 @@ test('cleanup failure retains its journal, revokes other targets and cases, and 
   const f=await fixture(t,{broker});
   const x=await f.service.grantModule(f.binding,[f.material]);failedPath=join(f.caseRoot,'02_解析中间产物',f.binding.jobId);
   const parent=join(f.root,'second');await mkdir(parent);const second=await f.store.create(parent,'second');
+  await publishCurrent(join(parent,'02_Agent脱敏材料'));
   const b={owner:randomUUID(),workspaceId:second.workspaceId},y=await f.service.grantAgent(b);
   await f.service.applyAcl(x.id,f.binding,'S-1-15-2-103-203-303-403-503-603-703');
   await f.service.applyAcl(y.id,b,'S-1-15-2-104-204-304-404-504-604-704');

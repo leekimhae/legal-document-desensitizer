@@ -52,6 +52,14 @@ try {
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/publish_inspect_acl_probe.py'),$sid)))
                     $response = @{ok=$true; sid=$sid.Value}
                 }
+                'create-agent' {
+                    if ($null -ne $name) { throw 'Already created' }
+                    $name = 'WB04A-' + [guid]::NewGuid().ToString('N')
+                    $sid = Invoke-Harness 'CreateUniqueProfile' @($name)
+                    $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo '.runtime/python'),$sid)))
+                    $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/agent_fixed_acl_probe.py'),$sid)))
+                    $response = @{ok=$true; sid=$sid.Value}
+                }
                 'probe' {
                     if ($null -eq $sid) { throw 'Profile missing' }
                     $paths = @($request.paths | ForEach-Object { [IO.Path]::GetFullPath([string]$_) })
@@ -94,6 +102,19 @@ try {
                     $profile = Invoke-Harness 'GetProfileDirectory' @($sid)
                     $process = Invoke-Harness 'LaunchAppContainer' @((Join-Path $repo '.runtime/python/python.exe'),$arguments,$profile,$sid)
                     if ($process.ExitCode -ne 0 -or $process.Stderr.Length -ne 0) { throw ('Inspect probe failed: exit=' + $process.ExitCode + ' stderr=' + $process.Stderr.Substring([Math]::Max(0,$process.Stderr.Length-500))) }
+                    $response = @{ok=$true; result=($process.Stdout | ConvertFrom-Json)}
+                }
+                'agent-probe' {
+                    if ($null -eq $sid) { throw 'Profile missing' }
+                    $paths = @($request.paths | ForEach-Object { [IO.Path]::GetFullPath([string]$_) })
+                    if ($paths.Length -ne 9) { throw 'Invalid Agent probe' }
+                    foreach ($path in $paths) {
+                        if (-not $path.StartsWith($repo + '\.t02.3-smoke-', [StringComparison]::OrdinalIgnoreCase)) { throw 'Non-synthetic path' }
+                    }
+                    $arguments = [string[]](@('-I','-S','-B',(Join-Path $repo 'python-core/tests/agent_fixed_acl_probe.py')) + $paths)
+                    $profile = Invoke-Harness 'GetProfileDirectory' @($sid)
+                    $process = Invoke-Harness 'LaunchAppContainer' @((Join-Path $repo '.runtime/python/python.exe'),$arguments,$profile,$sid)
+                    if ($process.ExitCode -ne 0 -or $process.Stderr.Length -ne 0) { throw ('Agent probe failed: exit=' + $process.ExitCode + ' stderr=' + $process.Stderr.Substring([Math]::Max(0,$process.Stderr.Length-500))) }
                     $response = @{ok=$true; result=($process.Stdout | ConvertFrom-Json)}
                 }
                 'close' {

@@ -8,6 +8,7 @@ import { SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_PAGES,
   SENSITIVE_REGION_MAX_OUTPUT_BYTES } from '../../shared/region-contract.ts';
 import { agentPointerSchema, classifyAgentPath, isAgentReadPathAllowed } from '../../shared/agent-policy.ts';
 import { renderAgentInstructions } from '../../shared/agent-instructions.ts';
+import { PUBLISH_MAX_ENTRIES, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { atomicWrite } from '../workspace/atomic-file.ts';
 import { importedInputs } from '../import/import-store.ts';
@@ -25,6 +26,8 @@ interface Resource { path: string; identity: string; anchor: string; anchorIdent
 type GrantAccess = 'read' | 'output' | 'anchor' | 'publish-parent' | 'publish-list' | 'publish-file';
 interface Grant { id: string; binding: GrantBinding; role: GrantSummary['role']; expires: number; caseRoot: string;
   inputs: Map<string, Resource>; output?: Resource; publication?: Resource; revoked: boolean; pending: Set<Promise<unknown>>;
+  agent?: { releaseId: string; manifestSha256: string; versions: Resource; version: Resource;
+    entries: Map<string, { byteSize: number; digest: string }> };
   publisher?: { names: PublisherPaths; parent: Resource; root: Resource; existing: Resource[];
     safeAnchors: Resource[]; safePages: Resource[]; releaseId: string };
   inspector?: { rootKey: string; parent: Resource; root: Resource; existing: Resource[] };
@@ -39,6 +42,13 @@ interface Grant { id: string; binding: GrantBinding; role: GrantSummary['role'];
   timer?: NodeJS.Timeout; aclReserved?: boolean; cleanupFailed?: boolean; cleanup?: Promise<void>; acl?: { sid: string; journal: string; targets: Array<{ resource: Resource; access: GrantAccess }> }; }
 function deny(code: ConstructorParameters<typeof PathError>[0] = 'PATH_DENIED'): never { throw new PathError(code); }
 function parseBinding(raw: GrantBinding): GrantBinding { const value = bindingSchema.safeParse(raw); if (!value.success) deny('PATH_INVALID'); return value.data; }
+function publishedPointer(bytes: Buffer, code: ConstructorParameters<typeof PathError>[0]) {
+  try {
+    const pointer = agentPointerSchema.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+    if (pointer.releaseId !== null) return pointer;
+  } catch { /* malformed and unpublished pointers are both unusable here */ }
+  deny(code);
+}
 function child(root: string, relative: string): string {
   if (typeof relative !== 'string' || !relative || relative.length > 512 || relative.includes('\\') || relative.split('/').some((part) => !part || part === '.' || part === '..' || /[:<>"|?*]|[. ]$/.test(part))) deny('PATH_INVALID');
   return join(root, ...relative.split('/'));
@@ -157,7 +167,51 @@ export class PathGrantService {
             anchorIdentity: parent.identity });
         }
         grant.inspector = { rootKey: names.rootKey, parent, root, existing };
-      } else grant.publication = { path: context.publishRoot, identity: context.publishIdentity, anchor: context.publishRoot, anchorIdentity: context.publishIdentity };
+      } else {
+        const publication: Resource = { path: context.publishRoot, identity: context.publishIdentity,
+          anchor: context.publishRoot, anchorIdentity: context.publishIdentity };
+        const pointerPath = join(publication.path, 'current.json');
+        let before: Buffer;
+        try { before = await this.broker.read(pointerPath, check(publication)); }
+        catch { deny('PATH_DENIED'); }
+        const pointer = publishedPointer(before, 'PATH_DENIED');
+        const versionsPath = join(publication.path, 'versions');
+        const versionsInfo = await this.broker.inspect(versionsPath, check(publication));
+        if (!versionsInfo.directory) deny('PATH_INVALID');
+        const versions: Resource = { path: versionsPath, identity: versionsInfo.identity,
+          anchor: versionsPath, anchorIdentity: versionsInfo.identity };
+        const versionPath = join(versionsPath, pointer.releaseId);
+        const versionInfo = await this.broker.inspect(versionPath, check(versions));
+        if (!versionInfo.directory) deny('PATH_INVALID');
+        const version: Resource = { path: versionPath, identity: versionInfo.identity,
+          anchor: versionsPath, anchorIdentity: versionsInfo.identity };
+        const manifestPath = join(versionPath, 'manifest.json');
+        let manifestBytes: Buffer;
+        try { manifestBytes = await this.broker.read(manifestPath,
+          { anchor: versionPath, anchorIdentity: versionInfo.identity }); }
+        catch { deny('PATH_CHANGED'); }
+        const manifestDigest = createHash('sha256').update(manifestBytes).digest('hex');
+        if (manifestDigest !== pointer.manifestSha256) deny('PATH_CHANGED');
+        let entries: Map<string, { byteSize: number; digest: string }>;
+        try {
+          const manifest = releaseManifestSchema.parse(JSON.parse(new TextDecoder('utf-8',
+            { fatal: true }).decode(manifestBytes)));
+          const canonicalEntries = manifest.entries.map(entry =>
+            ({ byteSize: entry.byteSize, digest: entry.digest, path: entry.path }));
+          const contentDigest = createHash('sha256').update(JSON.stringify(canonicalEntries)).digest('hex');
+          if (manifest.releaseId !== pointer.releaseId || manifest.entries.length > PUBLISH_MAX_ENTRIES
+            || manifest.contentDigest !== contentDigest) deny('PATH_CHANGED');
+          entries = new Map(manifest.entries.map(entry =>
+            [entry.path, { byteSize: entry.byteSize, digest: entry.digest }]));
+        } catch { deny('PATH_CHANGED'); }
+        let after: Buffer;
+        try { after = await this.broker.read(pointerPath, check(publication)); }
+        catch { deny('PATH_CHANGED'); }
+        if (!before.equals(after)) deny('PATH_CHANGED');
+        grant.publication = publication;
+        grant.agent = { releaseId: pointer.releaseId, manifestSha256: pointer.manifestSha256,
+          versions, version, entries };
+      }
       if (this.closed) deny('PATH_REVOKED'); grant.expires = this.now() + ttlMs; this.grants.set(grant.id,grant);
       grant.timer = setTimeout(() => { void this.revoke(grant.id,grant.binding).catch(() => { grant.cleanupFailed = true; }); }, ttlMs);
       grant.timer.unref();
@@ -176,6 +230,11 @@ export class PathGrantService {
   }
   // Calling this is a trusted Main decision about a lawyer-selected publication root; it is not a renderer API.
   grantAgent(binding: GrantBinding, ttlMs = 300000): Promise<GrantSummary> { return this.issue(binding,ttlMs,'agent',[]); }
+  agentContext(id: string, binding: GrantBinding): { releaseId: string; manifestSha256: string } {
+    const grant = this.find(id, binding);
+    if (!grant.agent) deny();
+    return { releaseId: grant.agent.releaseId, manifestSha256: grant.agent.manifestSha256 };
+  }
   /** Trusted Main issues this only after case-lock readiness and plan checks. */
   grantPublisher(binding: GrantBinding, releaseId: string, ttlMs = 300000,
     safePageDigests: readonly string[] = []): Promise<GrantSummary> {
@@ -201,6 +260,20 @@ export class PathGrantService {
     const pending = run(); grant.pending.add(pending);
     try { const value = await pending; this.find(grant.id,grant.binding); return value; } finally { grant.pending.delete(pending); }
   }
+  private async verifyAgentVersion(grant: Grant): Promise<void> {
+    const agent = grant.agent!;
+    try {
+      const versions = await this.broker.inspect(agent.versions.path,
+        { ...check(grant.publication!), identity: agent.versions.identity });
+      if (!versions.directory || versions.identity !== agent.versions.identity) deny('PATH_CHANGED');
+      const version = await this.broker.inspect(agent.version.path,
+        { ...check(agent.versions), identity: agent.version.identity });
+      if (!version.directory || version.identity !== agent.version.identity) deny('PATH_CHANGED');
+      const digest = await this.broker.hash(join(agent.version.path, 'manifest.json'),
+        { ...check(agent.version), maxBytes: 1048576 });
+      if (digest !== agent.manifestSha256) deny('PATH_CHANGED');
+    } catch { deny('PATH_CHANGED'); }
+  }
   async read(id: string, binding: GrantBinding, kind: 'input' | 'output' | 'publication', name: string): Promise<Buffer> {
     const grant = this.find(id,binding);
     const resource = kind === 'input' ? grant.inputs.get(name) : kind === 'output' ? grant.output : kind === 'publication' ? grant.publication : undefined;
@@ -209,19 +282,40 @@ export class PathGrantService {
       const path = kind === 'input' ? resource.path : child(resource.path,name);
       let pointerBytes: Buffer | undefined;
       if (kind === 'publication') {
-        if (!classifyAgentPath(name)) deny();
-        if (name.startsWith('versions/')) {
-          let pointer;
-          try {
-            pointerBytes = await this.broker.read(child(resource.path,'current.json'),check(resource));
-            pointer = agentPointerSchema.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(pointerBytes)));
-          }
-          catch { deny(); }
-          if (!isAgentReadPathAllowed(name,pointer.releaseId)) deny();
-        }
+        if (!grant.agent || !classifyAgentPath(name)
+          || !isAgentReadPathAllowed(name,grant.agent.releaseId)) deny();
+        await this.verifyAgentVersion(grant);
+        try {
+          pointerBytes = await this.broker.read(child(resource.path,'current.json'),check(resource));
+          const pointer = publishedPointer(pointerBytes, 'PATH_CHANGED');
+          if (pointer.releaseId !== grant.agent.releaseId
+            || pointer.manifestSha256 !== grant.agent.manifestSha256) deny('PATH_CHANGED');
+        } catch { deny('PATH_CHANGED'); }
       }
-      let data = await this.broker.read(path, { ...check(resource), ...(kind === 'input' ? { identity: resource.identity } : {}) });
-      if (pointerBytes && !pointerBytes.equals(await this.broker.read(child(resource.path,'current.json'),check(resource)))) deny('PATH_CHANGED');
+      let data: Buffer;
+      if (kind === 'publication' && name === 'current.json') data = pointerBytes!;
+      else if (kind === 'publication' && name !== 'AGENTS.md') {
+        const agent = grant.agent!;
+        const relative = name.slice(`versions/${agent.releaseId}/`.length);
+        const entry = agent.entries.get(relative);
+        if (relative !== 'manifest.json' && !entry) deny();
+        try { data = await this.broker.read(path, check(agent.version)); }
+        catch { deny('PATH_CHANGED'); }
+        const digest = createHash('sha256').update(data).digest('hex');
+        if (relative === 'manifest.json' ? digest !== agent.manifestSha256
+          : data.length !== entry!.byteSize || digest !== entry!.digest) deny('PATH_CHANGED');
+      } else data = await this.broker.read(path,
+        { ...check(resource), ...(kind === 'input' ? { identity: resource.identity } : {}) });
+      if (pointerBytes) {
+        await this.verifyAgentVersion(grant);
+        let after: Buffer;
+        try { after = await this.broker.read(child(resource.path,'current.json'),check(resource)); }
+        catch { deny('PATH_CHANGED'); }
+        if (!pointerBytes.equals(after)) deny('PATH_CHANGED');
+        const pointer = publishedPointer(after, 'PATH_CHANGED');
+        if (pointer.releaseId !== grant.agent!.releaseId
+          || pointer.manifestSha256 !== grant.agent!.manifestSha256) deny('PATH_CHANGED');
+      }
       if (kind === 'publication' && name === 'AGENTS.md') {
         if (data.toString('utf8').replace(/\r\n/g,'\n') !== renderAgentInstructions()) deny();
         data = Buffer.from(renderAgentInstructions());
@@ -254,7 +348,11 @@ export class PathGrantService {
     for (const resource of grant.inputs.values()) targets.push({ resource, access: 'read' });
     for (const resource of grant.extraReads) targets.push({ resource, access: 'read' });
     if (grant.output) targets.push({ resource: grant.output, access: 'output' });
-    if (grant.publication) targets.push({ resource: grant.publication, access: 'read' });
+    if (grant.agent) {
+      targets.push({ resource: grant.publication!, access: 'anchor' });
+      targets.push({ resource: grant.agent.versions, access: 'anchor' });
+      targets.push({ resource: grant.agent.version, access: 'read' });
+    }
     if (grant.publisher) {
       for (const resource of grant.publisher.safeAnchors) targets.push({ resource, access: 'anchor' });
       for (const resource of grant.publisher.safePages) targets.push({ resource, access: 'read' });
@@ -281,6 +379,10 @@ export class PathGrantService {
       : grant.inspector
         ? { schemaVersion:4, role:'inspector', grantId:id, binding:grant.binding,
             sid, rootKey:grant.inspector.rootKey, targets }
+        : grant.agent
+          ? { schemaVersion:5, role:'agent', grantId:id, binding:grant.binding,
+              sid, releaseId:grant.agent.releaseId, manifestSha256:grant.agent.manifestSha256,
+              targets }
         : { schemaVersion:2, grantId:id, binding:grant.binding, sid, targets };
     const bytes = JSON.stringify(payload); const sha256 = createHash('sha256').update(bytes).digest('hex');
     await atomicWrite(journal,JSON.stringify({ payload, sha256 }) + '\n','create');

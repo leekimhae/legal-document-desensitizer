@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importSelected } from '../../desktop/electron/import/import-store.ts';
 import { PathGrantService } from '../../desktop/electron/paths/path-grant-service.ts';
+import { seedSyntheticAgentRelease } from './synthetic-agent-release.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const inventory = JSON.parse(await readFile(join(root,'references/runtime/python-3.12.10-embed-amd64.files.json')));
@@ -39,8 +40,14 @@ try {
   const material=result.documents[0]; const caseRoot=join(internal,workspace.workspaceId);const source=join(caseRoot,'01_原始材料',result.lastBatch.batchId,material.materialId+'.txt');
   const jobId=randomUUID(),owner=randomUUID();const binding={owner,workspaceId:workspace.workspaceId,jobId};
   service=new PathGrantService(store);const moduleGrant=await service.grantModule(binding,[material.materialId]);
+  const publishRoot=join(parent,'02_Agent脱敏材料'),releaseId=randomUUID();
+  const version=join(publishRoot,'versions',releaseId);
+  const {manifestSha256}=await seedSyntheticAgentRelease(version,releaseId);
+  await writeFile(join(publishRoot,'current.json'),JSON.stringify({schemaVersion:1,releaseId,
+    manifestSha256})+'\n');
   const agentBinding={owner:randomUUID(),workspaceId:workspace.workspaceId};const agentGrant=await service.grantAgent(agentBinding);
-  const output=join(caseRoot,'02_解析中间产物',jobId), publication=join(parent,'02_Agent脱敏材料','synthetic.txt');await writeFile(publication,'synthetic safe publication');
+  const output=join(caseRoot,'02_解析中间产物',jobId),publication=join(version,'synthetic.txt');
+  await writeFile(publication,'synthetic safe publication');
   const other=join(internal,'other-case.txt'),mapping=join(caseRoot,'03_实体与映射','mapping.txt'),config=join(caseRoot,'00_任务配置','current.json');await writeFile(other,'other');await writeFile(mapping,'mapping');
   const paths=[source,output,publication,other,mapping,config];
   worker=harness();let profile=await worker.request({op:'create'});
@@ -64,10 +71,10 @@ try {
   evidence.checks.expiry=expired;evidence.checks.expiryCleanup=await worker.request({op:'close'});await worker.end();worker=undefined;
   assert.deepEqual(await readdir(join(caseRoot,'04_审计与恢复')),[]);evidence.journalRemoved=true;
   await service.close();service=undefined;
-  const sources=['desktop/native/PathBroker.cs','desktop/electron/paths/native-broker.ts','desktop/electron/paths/path-grant-service.ts','desktop/electron/import/import-store.ts','desktop/electron/import/source-path.ts','desktop/electron/import/source-copy.ts','desktop/electron/workspace/layout.ts','tools/windows/build-path-broker.mjs','tools/windows/path-acl-harness.ps1','tools/windows/AppContainerHarness.cs','python-core/tests/path_grants_probe.py','tools/acceptance/run-path-grants.mjs'];
+  const sources=['desktop/native/PathBroker.cs','desktop/electron/paths/native-broker.ts','desktop/electron/paths/path-grant-service.ts','desktop/electron/import/import-store.ts','desktop/electron/import/source-path.ts','desktop/electron/import/source-copy.ts','desktop/electron/workspace/layout.ts','tools/windows/build-path-broker.mjs','tools/windows/path-acl-harness.ps1','tools/windows/AppContainerHarness.cs','python-core/tests/path_grants_probe.py','tools/acceptance/run-path-grants.mjs','tools/acceptance/synthetic-agent-release.mjs'];
   evidence.sourceSha256=Object.fromEntries(await Promise.all(sources.map(async(file)=>[file,hash((await readFile(join(root,file),'utf8')).replace(/\r\n/g,'\n'))])));
   evidence.nativeBinarySha256=hash(await readFile(join(root,'out/native/PathBroker.exe')));
-  evidence.scope='Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.';
+  evidence.scope='Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. Agent access is limited to the version bound at issuance, not the publication root. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.';
 } catch(error) {failures.push(error);} finally {
   const cleanupErrors=[];
   if(worker)try{await worker.end();}catch(error){cleanupErrors.push(error);}

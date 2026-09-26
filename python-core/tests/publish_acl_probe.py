@@ -8,7 +8,8 @@ import types
 
 mode = sys.argv[1]
 sid = sys.argv[2]
-parent, publication, unrelated, journal, original, mapping = map(Path, sys.argv[3:])
+job_id, release_id, root_key = sys.argv[3:6]
+parent, publication, unrelated, journal, original, mapping = map(Path, sys.argv[6:])
 module_path = Path(__file__).resolve().parents[1] / 'desensitizer_core' / 'publish' / 'windows_acl.py'
 core = types.ModuleType('desensitizer_core')
 core.__path__ = [str(module_path.parent.parent)]
@@ -95,12 +96,13 @@ def switch_pointer():
     os.replace(pointer_next, pointer)
 
 
-checks["stageDirectory"] = allowed(stage_directory)
-checks["stageFile"] = allowed(stage_file)
-checks["journalNextCreate"] = allowed(create_journal_next)
-checks["journalReplace"] = allowed(replace_journal)
-checks["versionCommit"] = allowed(commit_version)
-if mode == 'granted':
+if mode != 'service':
+    checks["stageDirectory"] = allowed(stage_directory)
+    checks["stageFile"] = allowed(stage_file)
+    checks["journalNextCreate"] = allowed(create_journal_next)
+    checks["journalReplace"] = allowed(replace_journal)
+    checks["versionCommit"] = allowed(commit_version)
+if mode in ('granted', 'service'):
     engine_result = {}
 
     def fill_safe(staging):
@@ -114,13 +116,16 @@ if mode == 'granted':
             '{}\n', encoding='utf-8')
 
     def engine_publish():
-        engine_result.update(release.publish(str(publication), 'synthetic-engine',
-                                             fill_safe, secure_sid=sid))
+        engine_result.update(release.publish(str(publication), release_id,
+                                             fill_safe, secure_sid=sid,
+                                             staging_uuid=job_id,
+                                             expected_root_key=root_key))
 
     checks['enginePublish'] = allowed(engine_publish)
     if checks['enginePublish']:
         checks['engineVersionName'] = engine_result['releaseId']
         checks['engineJournalName'] = Path(release._journal_path(str(publication))).name
         checks['engineLedgerName'] = Path(release._ledger_path(str(publication))).name
-checks["pointerSwitch"] = allowed(switch_pointer)
+if mode != 'service':
+    checks["pointerSwitch"] = allowed(switch_pointer)
 print(json.dumps(checks, separators=(",", ":")))

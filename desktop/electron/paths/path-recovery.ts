@@ -7,14 +7,21 @@ import { SALT_FILE_RELATIVE } from '../case/passphrase-record.ts';
 import { cleanAtomicTemps, exists, readRecord, recoveryFailed, removeOwned } from '../workspace/recovery-io.ts';
 import { readPlainFile } from '../workspace/layout.ts';
 import { NativePathBroker } from './native-broker.ts';
+import { publisherPaths } from './publisher-paths.ts';
 
 const identity=z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
 const resource=z.strictObject({path:z.string().max(1024),identity,anchor:z.string().max(1024),anchorIdentity:identity,sha256:z.string().regex(/^[0-9a-f]{64}$/).optional()});
-const leaseSchema=z.strictObject({schemaVersion:z.literal(2),grantId:uuidSchema,
+const leaseV2=z.strictObject({schemaVersion:z.literal(2),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema.optional()}),
   // The ceiling is 64 materials plus the three fixed reaches: the case root, the
   // job's output directory and the passphrase record a seal also names.
   sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),targets:z.array(z.strictObject({resource,access:z.enum(['read','output','anchor'])})).min(1).max(67)});
+const leaseV3=z.strictObject({schemaVersion:z.literal(3),role:z.literal('publisher'),grantId:uuidSchema,
+  binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
+  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),releaseId:uuidSchema,
+  rootKey:z.string().regex(/^[a-f0-9]{64}$/),
+  targets:z.array(z.strictObject({resource,access:z.enum(['output','publish-parent','publish-file'])})).min(2).max(4)});
+const leaseSchema=z.union([leaseV2,leaseV3]);
 
 export async function recoverPathLease(broker:NativePathBroker,root:string,id:string,context:()=>Promise<{publishRoot:string}>):Promise<number> {
   const journal=join(root,'04_审计与恢复/.path-lease.json');
@@ -25,8 +32,29 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
     await cleanAtomicTemps(broker,journal);if(!await exists(journal))return 0;
     const lease=await readRecord(journal,leaseSchema);if(lease.binding.workspaceId!==id)recoveryFailed();
     const {publishRoot}=await context(),caseIdentity=(await broker.inspect(root)).identity;
-    const allowed=new Map<string,{access:'read'|'output'|'anchor';anchor:string;anchorIdentity:string;sha256?:string}>();
-    if(lease.binding.jobId) {
+    const allowed=new Map<string,{access:'read'|'output'|'anchor'|'publish-parent'|'publish-file';anchor:string;anchorIdentity:string;sha256?:string}>();
+    const dynamic: Array<{path:string;anchor:string;anchorIdentity:string;identity:string}> = [];
+    if (lease.schemaVersion===3) {
+      const names=await publisherPaths(publishRoot,lease.binding.jobId,lease.releaseId);
+      if(names.rootKey!==lease.rootKey)recoveryFailed();
+      const parentIdentity=(await broker.inspect(names.parent)).identity;
+      const rootIdentity=(await broker.inspect(publishRoot)).identity;
+      allowed.set(names.parent,{access:'publish-parent',anchor:names.parent,anchorIdentity:parentIdentity});
+      allowed.set(publishRoot,{access:'output',anchor:publishRoot,anchorIdentity:rootIdentity});
+      for(const path of [names.journal,names.ledger])
+        allowed.set(path,{access:'publish-file',anchor:names.parent,anchorIdentity:parentIdentity});
+      if(lease.targets.filter(target=>target.access==='publish-parent').length!==1
+        || lease.targets.filter(target=>target.access==='output').length!==1
+        || lease.targets.filter(target=>target.access==='publish-file').length>2)recoveryFailed();
+      for(const path of [names.version,names.staging,names.ledgerNext,names.journalNext,
+                         names.ledger,names.journal]) {
+        if(!await exists(path))continue;
+        const anchor=path===names.version?publishRoot:names.parent;
+        const anchorIdentity=path===names.version?rootIdentity:parentIdentity;
+        const info=await broker.inspect(path,{anchor,anchorIdentity});
+        dynamic.push({path,anchor,anchorIdentity,identity:info.identity});
+      }
+    } else if(lease.binding.jobId) {
       const receipts=join(root,'00_任务配置/imports');
       if(!await exists(receipts))recoveryFailed();
       await broker.inspect(receipts);
@@ -58,10 +86,15 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
     for(const target of lease.targets) {
       const r=target.resource,expected=allowed.get(r.path);
       if(!expected || seen.has(r.path) || target.access!==expected.access || r.anchor!==expected.anchor || r.anchorIdentity!==expected.anchorIdentity || r.sha256!==expected.sha256)recoveryFailed();
-      seen.add(r.path);await broker.inspect(r.path,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity});
+      seen.add(r.path);
+      if(lease.schemaVersion!==3 || target.access!=='publish-file')
+        await broker.inspect(r.path,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity});
     }
     let failed=false;
+    for(const item of dynamic)
+      try{await broker.recoverAcl(item.path,lease.sid,{identity:item.identity,anchor:item.anchor,anchorIdentity:item.anchorIdentity});}catch{failed=true;}
     for(const target of [...lease.targets].reverse()) {
+      if(lease.schemaVersion===3 && target.access==='publish-file')continue;
       try{const r=target.resource;await broker.recoverAcl(r.path,lease.sid,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity});}catch{failed=true;}
     }
     if(failed)recoveryFailed();

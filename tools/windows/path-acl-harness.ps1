@@ -63,8 +63,13 @@ try {
                     foreach ($path in $paths) {
                         if (-not $path.StartsWith($repo + '\.t02.3-smoke-', [StringComparison]::OrdinalIgnoreCase)) { throw 'Non-synthetic path' }
                     }
-                    if ($request.mode -notin @('granted','revoked')) { throw 'Invalid publish mode' }
-                    $arguments = [string[]](@('-I','-S','-B',(Join-Path $repo 'python-core/tests/publish_acl_probe.py'),[string]$request.mode,$sid.Value) + $paths)
+                    if ($request.mode -notin @('granted','revoked','service')) { throw 'Invalid publish mode' }
+                    foreach ($field in @('jobId','releaseId')) {
+                        $parsed = [guid]::Empty
+                        if (-not [guid]::TryParse([string]$request.$field,[ref]$parsed)) { throw 'Invalid publish job identifiers' }
+                    }
+                    if ([string]$request.rootKey -notmatch '^[a-f0-9]{64}$') { throw 'Invalid publish root key' }
+                    $arguments = [string[]](@('-I','-S','-B',(Join-Path $repo 'python-core/tests/publish_acl_probe.py'),[string]$request.mode,$sid.Value,[string]$request.jobId,[string]$request.releaseId,[string]$request.rootKey) + $paths)
                     $profile = Invoke-Harness 'GetProfileDirectory' @($sid)
                     $process = Invoke-Harness 'LaunchAppContainer' @((Join-Path $repo '.runtime/python/python.exe'),$arguments,$profile,$sid)
                     if ($process.ExitCode -ne 0 -or $process.Stderr.Length -ne 0) { throw ('Publish probe failed: exit=' + $process.ExitCode + ' stderr=' + $process.Stderr.Substring([Math]::Max(0,$process.Stderr.Length-500))) }

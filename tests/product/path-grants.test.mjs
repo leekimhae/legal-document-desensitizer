@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, rm, symlink, readdir } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, readdir, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importSelected } from '../../desktop/electron/import/import-store.ts';
+import { publisherPaths } from '../../desktop/electron/paths/publisher-paths.ts';
 
 async function fixture(t, options = {}) {
   const { PathGrantService } = await import('../../desktop/electron/paths/path-grant-service.ts');
@@ -17,6 +19,39 @@ async function fixture(t, options = {}) {
   const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
   return { root, store, service, binding, material: imported.documents[0].materialId, caseRoot: join(internal,workspace.workspaceId), publishRoot: join(publish,'02_Agent脱敏材料'), tick: (n) => { time += n; } };
 }
+test('publisher grant owns only its parent, publication and exact dynamic artifacts', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const broker = new NativePathBroker();
+  const f = await fixture(t, { broker });
+  const releaseId = randomUUID(), sid = 'S-1-15-2-105-205-305-405-505-605-705';
+  const names = await publisherPaths(f.publishRoot, f.binding.jobId, releaseId);
+  const unrelated = join(names.parent, 'unrelated.txt');
+  await writeFile(unrelated, 'unrelated');
+  const grant = await f.service.grantPublisher(f.binding, releaseId);
+  assert.equal(grant.role, 'publisher');
+  assert.deepEqual(grant.inputIds, []);
+  await f.service.applyAcl(grant.id, f.binding, sid);
+  const entries = path => {
+    const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split(/\r?\n/).filter(line => line.includes(sid));
+  };
+  assert.deepEqual(entries(unrelated), []);
+  await writeFile(names.journal, '{}');
+  await mkdir(join(f.publishRoot, 'versions'), { recursive: true });
+  await mkdir(names.staging);
+  const journalInfo = await broker.inspect(names.journal);
+  const stagingInfo = await broker.inspect(names.staging);
+  await broker.acl(names.journal, sid, 'publish-file', false, { identity: journalInfo.identity });
+  await broker.acl(names.staging, sid, 'output', false, { identity: stagingInfo.identity });
+  await writeFile(join(names.staging, 'safe.md'), 'safe');
+  await rename(names.staging, names.version);
+  await f.service.revoke(grant.id, f.binding);
+  for (const path of [names.parent, f.publishRoot, names.journal, names.version,
+                      join(names.version, 'safe.md'), unrelated])
+    assert.deepEqual(entries(path), [], `SID remained on ${path}`);
+  assert.equal((await readFile(unrelated, 'utf8')), 'unrelated');
+});
 test('module capabilities expose only selected input files and one job output directory', async (t) => {
   const f = await fixture(t); const grant = await f.service.grantModule(f.binding,[f.material],1000);
   assert.doesNotMatch(JSON.stringify(grant), /internal|sourcePath|publishRoot/);

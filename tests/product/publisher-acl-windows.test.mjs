@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { publisherPaths } from '../../desktop/electron/paths/publisher-paths.ts';
+import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
+import { PathGrantService } from '../../desktop/electron/paths/path-grant-service.ts';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -55,9 +59,12 @@ test('zero-capability publisher can commit a synthetic version without access to
     await broker.acl(publication, sid, 'output', false, { identity: publicationInfo.identity });
     await broker.acl(journal, sid, 'publish-file', false, { identity: journalInfo.identity, anchor: parent, anchorIdentity: parentInfo.identity });
     const paths = [parent, publication, unrelated, journal, original, mapping];
-    const granted = (await worker.request({ op: 'publish-probe', mode: 'granted', paths })).result;
+    const jobId = randomUUID(), releaseId = randomUUID();
+    const { rootKey } = await publisherPaths(publication, jobId, releaseId);
+    const request = { op: 'publish-probe', paths, jobId, releaseId, rootKey };
+    const granted = (await worker.request({ ...request, mode: 'granted' })).result;
     const { engineVersionName, engineJournalName, engineLedgerName, ...grantedChecks } = granted;
-    assert.equal(engineVersionName, 'synthetic-engine');
+    assert.equal(engineVersionName, releaseId);
     assert.match(engineJournalName, /^\.CaseRedactor\.publish-state-[a-f0-9]{64}\.json$/);
     assert.match(engineLedgerName, /^\.CaseRedactor\.release-ledger-[a-f0-9]{64}\.json$/);
     assert.deepEqual(grantedChecks, {
@@ -100,7 +107,7 @@ test('zero-capability publisher can commit a synthetic version without access to
     assert.deepEqual(aclEntries(engineLedger, sid), []);
     assert.deepEqual(aclEntries(engineVersion, sid), []);
     assert.deepEqual(aclEntries(join(engineVersion, 'documents', 'safe.md'), sid), []);
-    const revoked = (await worker.request({ op: 'publish-probe', mode: 'revoked', paths })).result;
+    const revoked = (await worker.request({ ...request, mode: 'revoked' })).result;
     assert.equal(revoked.tokenSidMatches, true);
     assert.equal(revoked.wrongSidDenied, true);
     assert.ok(Object.entries(revoked).every(([name, value]) => ['tokenSidMatches', 'wrongSidDenied'].includes(name) || value === false), JSON.stringify(revoked));
@@ -108,6 +115,67 @@ test('zero-capability publisher can commit a synthetic version without access to
   } finally {
     if (worker) await worker.end();
     await broker.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('production publisher lease carries a full AppContainer release and revokes every dynamic ACE', async () => {
+  const root = await mkdtemp(join(repo, '.t02.3-smoke-'));
+  assert.match(relative(repo, root), /^\.t02\.3-smoke-[A-Za-z0-9]+$/);
+  const internal = join(root, 'internal'), parent = join(root, '发布');
+  await mkdir(internal); await mkdir(parent);
+  const store = new WorkspaceStore(internal, '0.1.0');
+  const workspace = await store.create(parent, '合成发布案件');
+  const publication = join(parent, '02_Agent脱敏材料');
+  const caseRoot = join(internal, workspace.workspaceId);
+  const unrelated = join(parent, 'unrelated.txt');
+  const original = join(caseRoot, '01_原始材料', 'original.txt');
+  const mapping = join(caseRoot, '03_实体与映射', 'mapping.txt');
+  const genericJournal = join(parent, '.CaseRedactor.publish-state.json');
+  await writeFile(unrelated, 'unrelated');
+  await writeFile(original, 'original');
+  await writeFile(mapping, 'mapping');
+  const service = new PathGrantService(store);
+  const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
+  const releaseId = randomUUID();
+  let worker;
+  try {
+    const grant = await service.grantPublisher(binding, releaseId);
+    const names = service.publisherContext(grant.id, binding);
+    assert.equal(names.rootKey, (await publisherPaths(publication, binding.jobId, releaseId)).rootKey);
+    worker = harness();
+    const sid = (await worker.request({ op: 'create-publisher' })).sid;
+    await service.applyAcl(grant.id, binding, sid);
+    const request = { op: 'publish-probe', mode: 'service',
+      jobId: binding.jobId, releaseId, rootKey: names.rootKey,
+      paths: [parent, publication, unrelated, genericJournal, original, mapping] };
+    const result = (await worker.request(request)).result;
+    assert.equal(result.enginePublish, true, JSON.stringify(result));
+    assert.equal(result.engineVersionName, releaseId);
+    assert.equal(result.engineJournalName, names.journal.split(/[\\/]/).at(-1));
+    assert.equal(result.engineLedgerName, names.ledger.split(/[\\/]/).at(-1));
+    for (const key of ['unrelatedRead', 'unrelatedWrite', 'unrelatedDelete',
+                      'originalRead', 'originalWrite', 'mappingRead', 'mappingWrite'])
+      assert.equal(result[key], false, key);
+    assert.equal(result.tokenSidMatches, true);
+    assert.equal(result.wrongSidDenied, true);
+    assert.equal(await readFile(unrelated, 'utf8'), 'unrelated');
+    assert.equal(await readFile(original, 'utf8'), 'original');
+    assert.equal(await readFile(mapping, 'utf8'), 'mapping');
+    await service.revoke(grant.id, binding);
+    for (const path of [parent, publication, names.journal, names.ledger,
+                        names.version, join(names.version, 'documents', 'safe.md'), unrelated])
+      assert.deepEqual(aclEntries(path, sid), [], `residual AppContainer ACE: ${path}`);
+    const revoked = (await worker.request({ ...request, mode: 'revoked' })).result;
+    assert.equal(revoked.tokenSidMatches, true);
+    assert.equal(revoked.wrongSidDenied, true);
+    assert.ok(Object.entries(revoked).every(([key, value]) =>
+      ['tokenSidMatches', 'wrongSidDenied'].includes(key) || value === false), JSON.stringify(revoked));
+    assert.equal((await worker.request({ op: 'close' })).profileDeleted, true);
+    assert.deepEqual((await readFile(join(caseRoot, '04_审计与恢复/.path-lease.json')).catch(error => error.code)), 'ENOENT');
+  } finally {
+    if (worker) await worker.end();
+    await service.close();
     await rm(root, { recursive: true, force: true });
   }
 });

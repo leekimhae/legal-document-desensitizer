@@ -8,6 +8,7 @@ import { importSelected, listImports } from '../../desktop/electron/import/impor
 import { stoppedProcess, recoverInFreshProcess } from '../../tools/acceptance/recovery-process.mjs';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 import { createHash, randomUUID } from 'node:crypto';
+import { publisherPaths } from '../../desktop/electron/paths/publisher-paths.ts';
 
 async function fixture(t, checkpoint) {
   const root = await mkdtemp(join(tmpdir(), 't025-recovery-'));
@@ -105,6 +106,79 @@ test('a live ACL lease cannot be recovered; a dead broker lease is actually revo
     await assert.rejects(broker.checkAclAbsent(r.path,lease.sid,{identity:r.identity}),{code:'PATH_COLLISION'});
     await child.kill();await recoverInFreshProcess(f.root);
     await broker.checkAclAbsent(r.path,lease.sid,{identity:r.identity});
+    assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
+  }finally{await child.kill();await broker.close();}
+});
+
+test('publisher ACL journal recovers exact replaced files and committed version after a killed job',async(t)=>{
+  const f=await fixture(t),a=await f.store.create(f.parent,'test');
+  const root=join(f.internal,a.workspaceId),publication=join(f.parent,'02_Agent脱敏材料');
+  const child=await stoppedProcess(f.root,'acl-publisher',a.workspaceId,'acl:applied');
+  const journal=join(root,'04_审计与恢复/.path-lease.json');
+  const lease=JSON.parse(await readFile(journal)).payload;
+  assert.equal(lease.schemaVersion,3);assert.equal(lease.role,'publisher');
+  const names=await publisherPaths(publication,lease.binding.jobId,lease.releaseId);
+  assert.equal(names.rootKey,lease.rootKey);
+  const broker=new NativePathBroker();
+  try{
+    await writeFile(names.journal,'synthetic journal');
+    await mkdir(join(publication,'versions'),{recursive:true});
+    await mkdir(names.staging);
+    const journalInfo=await broker.inspect(names.journal),stageInfo=await broker.inspect(names.staging);
+    await broker.acl(names.journal,lease.sid,'publish-file',false,{identity:journalInfo.identity});
+    await broker.acl(names.staging,lease.sid,'output',false,{identity:stageInfo.identity});
+    await writeFile(join(names.staging,'safe.md'),'synthetic safe');
+    await rename(names.staging,names.version);
+    await assert.rejects(f.store.recover(),{code:'BUSY'});
+    await child.kill();
+    await recoverInFreshProcess(f.root);
+    for(const path of [names.parent,publication,names.journal,names.version,
+                       join(names.version,'safe.md')])
+      await broker.checkAclAbsent(path,lease.sid,{});
+    assert.equal(await readFile(join(names.version,'safe.md'),'utf8'),'synthetic safe');
+    assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
+  }finally{await child.kill();await broker.close();}
+});
+
+test('rechecksummed publisher ACL journal cannot name an outside parent',async(t)=>{
+  const f=await fixture(t),a=await f.store.create(f.parent,'test');
+  const root=join(f.internal,a.workspaceId),journal=join(root,'04_审计与恢复/.path-lease.json');
+  const child=await stoppedProcess(f.root,'acl-publisher',a.workspaceId,'acl:applied');
+  await child.kill();
+  const original=await readFile(journal);
+  const forged=JSON.parse(original);
+  forged.payload.targets.find(target=>target.access==='publish-parent').resource.path=f.root;
+  forged.sha256=createHash('sha256').update(JSON.stringify(forged.payload)).digest('hex');
+  await writeFile(journal,JSON.stringify(forged));
+  await assert.rejects(f.store.recover());
+  assert.deepEqual(JSON.parse(await readFile(journal)),forged);
+  await writeFile(journal,original);
+  await recoverInFreshProcess(f.root);
+  assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
+});
+
+test('publisher recovery accepts atomically replaced journal and ledger identities',async(t)=>{
+  const f=await fixture(t),a=await f.store.create(f.parent,'test');
+  const root=join(f.internal,a.workspaceId),publication=join(f.parent,'02_Agent脱敏材料');
+  const before=await publisherPaths(publication,randomUUID(),randomUUID());
+  await writeFile(before.journal,'old journal');await writeFile(before.ledger,'old ledger');
+  const child=await stoppedProcess(f.root,'acl-publisher',a.workspaceId,'acl:applied');
+  const lease=JSON.parse(await readFile(join(root,'04_审计与恢复/.path-lease.json'))).payload;
+  const names=await publisherPaths(publication,lease.binding.jobId,lease.releaseId);
+  assert.equal(lease.targets.filter(target=>target.access==='publish-file').length,2);
+  const broker=new NativePathBroker();
+  try{
+    for(const path of [names.journal,names.ledger]){
+      const next=path+'.next';await writeFile(next,'new synthetic record');
+      const info=await broker.inspect(next);
+      await broker.acl(next,lease.sid,'publish-file',false,{identity:info.identity});
+      await rename(next,path);
+    }
+    await child.kill();await recoverInFreshProcess(f.root);
+    for(const path of [names.parent,publication,names.journal,names.ledger])
+      await broker.checkAclAbsent(path,lease.sid,{});
+    assert.equal(await readFile(names.journal,'utf8'),'new synthetic record');
+    assert.equal(await readFile(names.ledger,'utf8'),'new synthetic record');
     assert.deepEqual(await readdir(join(root,'04_审计与恢复')),[]);
   }finally{await child.kill();await broker.close();}
 });

@@ -37,6 +37,23 @@ class WindowsPublisherAclTests(unittest.TestCase):
             self.assertEqual(caught.exception.code, atomic_release.CODE_STAGING_INVALID)
             self.assertEqual(set(os.listdir(parent)), before)
 
+    def test_root_key_and_job_uuid_are_checked_before_staging_creation(self):
+        with tempfile.TemporaryDirectory(prefix='wb04-token-') as parent:
+            root = os.path.join(parent, '02_Agent脱敏材料')
+            os.mkdir(root)
+            for options in ({'expected_root_key': '0' * 64},
+                            {'staging_uuid': 'not-a-uuid'}):
+                with self.assertRaises(atomic_release.AtomicReleaseError):
+                    atomic_release.begin(root, 'synthetic-version', **options)
+                self.assertEqual(os.listdir(parent), ['02_Agent脱敏材料'])
+
+            job = 'fdcb5f6b-1647-4af4-9d11-e39976bd8437'
+            started = atomic_release.begin(
+                root, 'synthetic-version', staging_uuid=job,
+                expected_root_key=atomic_release._root_key(root))
+            self.assertEqual(started['stagingName'],
+                             atomic_release._staging_prefix(root) + job)
+
     def test_publish_and_recover_preflight_sid_before_any_write_or_delete(self):
         sid = 'S-1-15-2-103-203-303-403-503-603-703'
         with tempfile.TemporaryDirectory(prefix='wb04-token-') as parent:

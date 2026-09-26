@@ -27,4 +27,6 @@
 
 专属创建能力已抽为 `publish/windows_acl.py`，真实 AppContainer 探针直接调用它。辅助函数先从当前进程令牌读取 AppContainer SID，再与作业 SID 比对；普通进程和错 SID 均在建对象前拒绝。合成测试还在 ACL 锁内按新文件身份清除被替换的日志和已提交版本上的 SID ACE，并读回验证子文件无残余。
 
-引擎现已在显式传入 `secure_sid` 时调用该辅助函数：`begin` 安全创建暂存目录，日志与台账的 `.next` 安全创建；`publish`、显式 `recover`、`rollback` 在任何写盘或删除前复核进程令牌 SID。默认无 `secure_sid` 的既有 T07.4 路径保持原行为。真实 AppContainer 合成验收已调用**完整的 `atomic_release.publish`**，经历暂存、填充、三次日志替换、版本提交、指针切换和台账写入，并在 ACL 锁内对最终日志、台账及版本按新身份撤权，读回子文件无本作业 SID ACE。产品层的授权服务还没有记录这些动态对象的身份与回收步骤，因而仍不得开放发布 IPC。
+引擎现已在显式传入 `secure_sid` 时调用该辅助函数：`begin` 安全创建暂存目录，日志与台账的 `.next` 安全创建；`publish`、显式 `recover`、`rollback` 在任何写盘或删除前复核进程令牌 SID。默认无 `secure_sid` 的既有 T07.4 路径保持原行为。真实 AppContainer 合成验收已调用**完整的 `atomic_release.publish`**，经历暂存、填充、三次日志替换、版本提交、指针切换和台账写入，并在 ACL 锁内对最终日志、台账及版本按新身份撤权，读回子文件无本作业 SID ACE。
+
+`PathGrantService.grantPublisher` 已将父目录、发布根、旧日志／台账具名文件纳入单一 ACL 作业；发布根摘要、作业 UUID、发布 UUID 在写入前确定暂存、版本、日志、台账及其 `.next` 的确切路径，`atomic_release` 再独立比对根摘要。v3 ACL 日志记录发布作业身份和这些重算所需的值，撤权与崩溃恢复按当前原生身份清除动态对象的 SID ACE；旧 v2 模块／Agent 日志继续可恢复。完整合成发布现已使用**生产授权服务加真实 AppContainer**跑通，进程被杀与日志／台账替换后的恢复、伪造父目录反例也通过。仍未完成的是安全输入授权、worker／宿主方法和 Main／Renderer 发布信道；发布 IPC 保持关闭。

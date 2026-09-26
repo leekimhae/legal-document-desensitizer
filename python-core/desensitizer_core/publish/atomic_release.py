@@ -792,7 +792,8 @@ def prepare(staging_dir, release_id, provenance=None):
 # ---------------------------------------------------------------------------
 # The three steps
 # ---------------------------------------------------------------------------
-def begin(agent_root, release_id, checkpoint=None, *, secure_sid=None):
+def begin(agent_root, release_id, checkpoint=None, *, secure_sid=None,
+          staging_uuid=None, expected_root_key=None):
     """Make a private candidate directory and say where it is.
 
     Nothing of the release root is touched: the candidate is a name the Agent
@@ -804,10 +805,23 @@ def begin(agent_root, release_id, checkpoint=None, *, secure_sid=None):
     """
     root = _checked_root(agent_root)
     _checked_release_id(release_id)
+    if expected_root_key is not None and (type(expected_root_key) is not str
+                                          or expected_root_key != _root_key(root)):
+        raise AtomicReleaseError(CODE_STAGING_INVALID,
+                                 '发布根摘要与作业授权不一致')
+    if staging_uuid is not None:
+        try:
+            canonical_uuid = str(uuid.UUID(staging_uuid))
+        except (ValueError, TypeError, AttributeError):
+            raise AtomicReleaseError(CODE_STAGING_INVALID,
+                                     '暂存作业标识不是 UUID')
+        if type(staging_uuid) is not str or canonical_uuid != staging_uuid:
+            raise AtomicReleaseError(CODE_STAGING_INVALID,
+                                     '暂存作业标识不是规范 UUID')
     parent = _checked_staging(root)
     _checked_versions(root)
     _refuse_if_published(root, release_id)
-    name = _staging_prefix(root) + str(uuid.uuid4())
+    name = _staging_prefix(root) + (staging_uuid or str(uuid.uuid4()))
     staging = os.path.join(parent, name)
     try:
         if secure_sid is None:
@@ -1085,7 +1099,7 @@ def ledger(agent_root):
 
 
 def publish(agent_root, release_id, fill, provenance=None, checkpoint=None, *,
-            secure_sid=None):
+            secure_sid=None, staging_uuid=None, expected_root_key=None):
     """Build a candidate, validate it, make it a version, then point at it.
 
     Ordered so that every interruption leaves a state a reader can live with:
@@ -1123,7 +1137,8 @@ def publish(agent_root, release_id, fill, provenance=None, checkpoint=None, *,
     existing = _read_pointer(root)
     previous = existing['releaseId'] if existing else None
     started = begin(root, release_id, checkpoint=checkpoint,
-                    secure_sid=secure_sid)
+                    secure_sid=secure_sid, staging_uuid=staging_uuid,
+                    expected_root_key=expected_root_key)
     fill(started['stagingPath'])
     if checkpoint is not None:
         checkpoint('candidate-filled')
@@ -1354,7 +1369,8 @@ def _repair_decision(root, current, versions):
         % (current['releaseId'], len(others)))
 
 
-def recover(agent_root, checkpoint=None, *, adopt=True, secure_sid=None):
+def recover(agent_root, checkpoint=None, *, adopt=True, secure_sid=None,
+            expected_root_key=None):
     """Put an interrupted publish back into a state a reader can live with.
 
     Every step is one this board can justify without knowing anything about the
@@ -1370,6 +1386,10 @@ def recover(agent_root, checkpoint=None, *, adopt=True, secure_sid=None):
     if type(adopt) is not bool:
         raise AtomicReleaseError(CODE_CANDIDATE_INVALID, 'adopt 必须是真或假')
     root = _checked_root(agent_root)
+    if expected_root_key is not None and (type(expected_root_key) is not str
+                                          or expected_root_key != _root_key(root)):
+        raise AtomicReleaseError(CODE_STAGING_INVALID,
+                                 '发布根摘要与作业授权不一致')
     parent = os.path.dirname(root)
     journal = _read_journal(root)
     current = _read_pointer(root)
@@ -1456,7 +1476,8 @@ def recover(agent_root, checkpoint=None, *, adopt=True, secure_sid=None):
             'after': _state_of(root)}
 
 
-def rollback(agent_root, to=None, checkpoint=None, *, secure_sid=None):
+def rollback(agent_root, to=None, checkpoint=None, *, secure_sid=None,
+             expected_root_key=None):
     """Point at a version that was published before, without touching either one.
 
     Rolling back and finishing an interrupted publish are the same operation: what
@@ -1481,6 +1502,10 @@ def rollback(agent_root, to=None, checkpoint=None, *, secure_sid=None):
     if secure_sid is not None:
         windows_acl.require_job_sid(secure_sid)
     root = _checked_root(agent_root)
+    if expected_root_key is not None and (type(expected_root_key) is not str
+                                          or expected_root_key != _root_key(root)):
+        raise AtomicReleaseError(CODE_STAGING_INVALID,
+                                 '发布根摘要与作业授权不一致')
     if to is None:
         raise AtomicReleaseError(CODE_RELEASE_ID_INVALID, '回退要说清回到哪个版本')
     _checked_release_id(to)

@@ -31,6 +31,7 @@ try {
                     $sid = Invoke-Harness 'CreateUniqueProfile' @($name)
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo '.runtime/python'),$sid)))
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/path_grants_probe.py'),$sid)))
+                    $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/publish_acl_probe.py'),$sid)))
                     $response = @{ok=$true; sid=$sid.Value}
                 }
                 'probe' {
@@ -40,6 +41,20 @@ try {
                         if (-not $path.StartsWith($repo + '\.t02.3-smoke-', [StringComparison]::OrdinalIgnoreCase)) { throw 'Non-synthetic path' }
                     }
                     $arguments = [string[]](@('-I','-S','-B',(Join-Path $repo 'python-core/tests/path_grants_probe.py'),[string]$request.mode) + $paths)
+                    $profile = Invoke-Harness 'GetProfileDirectory' @($sid)
+                    $process = Invoke-Harness 'LaunchAppContainer' @((Join-Path $repo '.runtime/python/python.exe'),$arguments,$profile,$sid)
+                    if ($process.ExitCode -ne 0 -or $process.Stderr.Length -ne 0) { throw 'Probe failed' }
+                    $response = @{ok=$true; result=($process.Stdout | ConvertFrom-Json)}
+                }
+                'publish-probe' {
+                    if ($null -eq $sid) { throw 'Profile missing' }
+                    $paths = @($request.paths | ForEach-Object { [IO.Path]::GetFullPath([string]$_) })
+                    if ($paths.Length -ne 6) { throw 'Invalid publish probe' }
+                    foreach ($path in $paths) {
+                        if (-not $path.StartsWith($repo + '\.t02.3-smoke-', [StringComparison]::OrdinalIgnoreCase)) { throw 'Non-synthetic path' }
+                    }
+                    if ($request.mode -notin @('granted','revoked')) { throw 'Invalid publish mode' }
+                    $arguments = [string[]](@('-I','-S','-B',(Join-Path $repo 'python-core/tests/publish_acl_probe.py'),[string]$request.mode,$sid.Value) + $paths)
                     $profile = Invoke-Harness 'GetProfileDirectory' @($sid)
                     $process = Invoke-Harness 'LaunchAppContainer' @((Join-Path $repo '.runtime/python/python.exe'),$arguments,$profile,$sid)
                     if ($process.ExitCode -ne 0 -or $process.Stderr.Length -ne 0) { throw 'Probe failed' }

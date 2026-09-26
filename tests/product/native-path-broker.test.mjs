@@ -128,3 +128,44 @@ test('an anchor grant is the directory itself and reaches nothing under it', asy
   await broker.acl(caseRoot, sid, 'anchor', true, { identity: anchor.identity });
   assert.deepEqual(aclEntries(caseRoot, sid), [], 'revocation left the container on the case root');
 });
+
+test('publisher parent create grant does not inherit into existing children', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const root = await mkdtemp(join(tmpdir(), 'wb04-parent-acl-'));
+  const broker = new NativePathBroker();
+  const unrelated = join(root, 'unrelated.txt');
+  const existing = join(root, '.CaseRedactor.publish-state.json');
+  await writeFile(unrelated, 'unrelated');
+  await writeFile(existing, 'synthetic journal');
+  const sid = 'S-1-15-2-103-203-303-403-503-603-703';
+  const parent = await broker.inspect(root);
+  const journal = await broker.inspect(existing, { anchor: root, anchorIdentity: parent.identity });
+  t.after(async () => {
+    try {
+      await Promise.allSettled([
+        broker.acl(existing, sid, 'publish-file', true, { identity: journal.identity, anchor: root, anchorIdentity: parent.identity }),
+        broker.acl(root, sid, 'publish-parent', true, { identity: parent.identity }),
+      ]);
+    } finally {
+      await broker.close();
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  await broker.acl(root, sid, 'publish-parent', false, { identity: parent.identity });
+  const parentEntries = aclEntries(root, sid);
+  assert.equal(parentEntries.length, 1);
+  assert.equal(/\(OI\)|\(CI\)|\(IO\)/.test(parentEntries[0]), false);
+  for (const right of ['F', 'M', 'W', 'D', 'DC', 'WDAC'])
+    assert.equal(new RegExp(`\\(${right}[,)]`).test(parentEntries[0]), false, `publisher parent has ${right}: ${parentEntries[0]}`);
+  assert.deepEqual(aclEntries(unrelated, sid), []);
+  assert.deepEqual(aclEntries(existing, sid), []);
+
+  await broker.acl(existing, sid, 'publish-file', false, { identity: journal.identity, anchor: root, anchorIdentity: parent.identity });
+  assert.equal(aclEntries(existing, sid).length, 1);
+  assert.deepEqual(aclEntries(unrelated, sid), []);
+  await broker.acl(existing, sid, 'publish-file', true, { identity: journal.identity, anchor: root, anchorIdentity: parent.identity });
+  await broker.acl(root, sid, 'publish-parent', true, { identity: parent.identity });
+  assert.deepEqual(aclEntries(root, sid), []);
+  assert.deepEqual(aclEntries(existing, sid), []);
+});

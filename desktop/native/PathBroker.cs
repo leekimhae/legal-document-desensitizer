@@ -244,8 +244,9 @@ public static class Broker {
         // under it.  It is read here rather than inside the else-branch because
         // it also decides whether the tree walk below happens at all.
         string access = revoke ? null : Str(input, "access");
-        if (!revoke && access != "read" && access != "output" && access != "anchor") Fail("PATH_DENIED");
-        if (!revoke && access != "read" && !directory) Fail("PATH_DENIED");
+        if (!revoke && access != "read" && access != "output" && access != "anchor" && access != "publish-parent" && access != "publish-file") Fail("PATH_DENIED");
+        if (!revoke && !directory && access != "read" && access != "publish-file") Fail("PATH_DENIED");
+        if (!revoke && directory && access == "publish-file") Fail("PATH_DENIED");
         // Granting requires a small, locked, link-free tree. Revocation must still remove
         // our root ACE after untrusted output grows; Windows propagates inherited ACE
         // removal without following junction targets.
@@ -254,19 +255,28 @@ public static class Broker {
         // An anchor grants no descendant, so the shape of the tree cannot change what
         // it grants; walking it would only risk PATH_LIMIT on a case root that holds
         // materials and intermediate products.
-        if (directory && !revoke && access != "anchor") ValidateTree(lease, lease.Path, 0, descendants);
+        if (directory && !revoke && access != "anchor" && access != "publish-parent") ValidateTree(lease, lease.Path, 0, descendants);
         FileSystemSecurity security = Security(lease.Path, directory);
         if (revoke) security.PurgeAccessRules(sid);
         else {
             foreach (FileSystemAccessRule rule in security.GetAccessRules(true, true, typeof(SecurityIdentifier))) if (rule.IdentityReference.Equals(sid)) Fail("PATH_COLLISION");
             FileSystemRights fileRights = FileSystemRights.Read | FileSystemRights.Synchronize;
             if (access == "output") fileRights |= FileSystemRights.Write | FileSystemRights.Delete;
+            if (access == "publish-file") fileRights |= FileSystemRights.Write | FileSystemRights.Delete;
             if (access == "anchor")
                 // No inheritable rule is added: reach stops at this directory. The
                 // rights stop short of ReadData and ListDirectory, so the holder can
                 // pass through and read attributes, but cannot list or read anything.
                 security.AddAccessRule(new FileSystemAccessRule(sid,
                     FileSystemRights.ReadAttributes | FileSystemRights.Synchronize | FileSystemRights.Traverse,
+                    AccessControlType.Allow));
+            else if (access == "publish-parent")
+                // No inheritance and no DELETE_CHILD: creation in the chosen
+                // parent must not hand the worker rights over existing siblings.
+                security.AddAccessRule(new FileSystemAccessRule(sid,
+                    FileSystemRights.ReadAttributes | FileSystemRights.Synchronize |
+                    FileSystemRights.Traverse | FileSystemRights.ListDirectory |
+                    FileSystemRights.CreateFiles | FileSystemRights.CreateDirectories,
                     AccessControlType.Allow));
             else if (!directory) security.AddAccessRule(new FileSystemAccessRule(sid, fileRights, AccessControlType.Allow));
             else {

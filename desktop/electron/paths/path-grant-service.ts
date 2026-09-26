@@ -13,20 +13,21 @@ import { atomicWrite } from '../workspace/atomic-file.ts';
 import { importedInputs } from '../import/import-store.ts';
 import { assertDisjoint } from '../workspace/layout.ts';
 import { NativePathBroker, PathError, type PathCheck } from './native-broker.ts';
-import { publisherPaths, type PublisherPaths } from './publisher-paths.ts';
+import { publicationLogPaths, publisherPaths, type PublisherPaths } from './publisher-paths.ts';
 
 const bindingSchema = z.strictObject({ owner: uuidSchema, workspaceId: uuidSchema, jobId: uuidSchema.optional() });
 export type GrantBinding = z.infer<typeof bindingSchema>;
-export interface GrantSummary { id: string; role: 'module' | 'agent' | 'publisher'; inputIds: string[]; ttlMs: number }
+export interface GrantSummary { id: string; role: 'module' | 'agent' | 'publisher' | 'inspector'; inputIds: string[]; ttlMs: number }
 interface Resource { path: string; identity: string; anchor: string; anchorIdentity: string; sha256?: string }
 /** The levels an ACL target can be granted at.  `anchor` is the directory itself
  *  and nothing under it: `read` on a directory adds inheritable rules and so
  *  reaches the whole subtree, which is the reach a module job must not have. */
-type GrantAccess = 'read' | 'output' | 'anchor' | 'publish-parent' | 'publish-file';
-interface Grant { id: string; binding: GrantBinding; role: 'module' | 'agent' | 'publisher'; expires: number; caseRoot: string;
+type GrantAccess = 'read' | 'output' | 'anchor' | 'publish-parent' | 'publish-list' | 'publish-file';
+interface Grant { id: string; binding: GrantBinding; role: GrantSummary['role']; expires: number; caseRoot: string;
   inputs: Map<string, Resource>; output?: Resource; publication?: Resource; revoked: boolean; pending: Set<Promise<unknown>>;
   publisher?: { names: PublisherPaths; parent: Resource; root: Resource; existing: Resource[];
     safeAnchors: Resource[]; safePages: Resource[]; releaseId: string };
+  inspector?: { rootKey: string; parent: Resource; root: Resource; existing: Resource[] };
   /** The case root, granted `anchor` so a job can open it and pass through it to
    *  reach what it was separately granted. Module roles only: the agent role
    *  reaches a publication root and never the case. */
@@ -60,7 +61,7 @@ export class PathGrantService {
     if (await exists(journal) && ![...this.grants.values()].some((grant) => grant.acl?.journal === journal && !grant.revoked && !grant.cleanupFailed)) deny('PATH_RECOVERY');
     return { ...roots, caseIdentity: internal.identity, publishIdentity: publication.identity };
   }
-  private async issue(binding: GrantBinding, ttlMs: number, role: 'agent' | 'module' | 'publisher', materialIds: string[], extraReadPaths: string[] = [], releaseId?: string,
+  private async issue(binding: GrantBinding, ttlMs: number, role: GrantSummary['role'], materialIds: string[], extraReadPaths: string[] = [], releaseId?: string,
     safePageDigests: readonly string[] = []): Promise<GrantSummary> {
     binding = parseBinding(binding);
     if (this.closed || this.grants.size + this.creating >= 4096 || [...this.grants.values()].filter((g) => !g.revoked).length + this.creating >= 64) deny('PATH_LIMIT');
@@ -137,6 +138,25 @@ export class PathGrantService {
           }
         }
         grant.publisher = { names, parent, root, existing, safeAnchors, safePages, releaseId: releaseId! };
+      } else if (role === 'inspector') {
+        const names = await publicationLogPaths(context.publishRoot);
+        assertDisjoint(context.caseRoot, names.parent);
+        if (join(names.parent, '02_Agent脱敏材料') !== context.publishRoot) deny('PATH_INVALID');
+        const parentInfo = await this.broker.inspect(names.parent);
+        if (!parentInfo.directory) deny('PATH_INVALID');
+        const parent: Resource = { path: names.parent, identity: parentInfo.identity,
+          anchor: names.parent, anchorIdentity: parentInfo.identity };
+        const root: Resource = { path: context.publishRoot, identity: context.publishIdentity,
+          anchor: context.publishRoot, anchorIdentity: context.publishIdentity };
+        const existing: Resource[] = [];
+        for (const path of [names.journal, names.ledger]) {
+          if (!await exists(path)) continue;
+          const info = await this.broker.inspect(path, { anchor: parent.path, anchorIdentity: parent.identity });
+          if (info.directory) deny('PATH_INVALID');
+          existing.push({ path, identity: info.identity, anchor: parent.path,
+            anchorIdentity: parent.identity });
+        }
+        grant.inspector = { rootKey: names.rootKey, parent, root, existing };
       } else grant.publication = { path: context.publishRoot, identity: context.publishIdentity, anchor: context.publishRoot, anchorIdentity: context.publishIdentity };
       if (this.closed) deny('PATH_REVOKED'); grant.expires = this.now() + ttlMs; this.grants.set(grant.id,grant);
       grant.timer = setTimeout(() => { void this.revoke(grant.id,grant.binding).catch(() => { grant.cleanupFailed = true; }); }, ttlMs);
@@ -160,6 +180,10 @@ export class PathGrantService {
   grantPublisher(binding: GrantBinding, releaseId: string, ttlMs = 300000,
     safePageDigests: readonly string[] = []): Promise<GrantSummary> {
     return this.issue(binding, ttlMs, 'publisher', [], [], releaseId, safePageDigests);
+  }
+  /** Trusted Main issues this for a read-only release status worker. */
+  grantInspector(binding: GrantBinding, ttlMs = 300000): Promise<GrantSummary> {
+    return this.issue(binding, ttlMs, 'inspector', []);
   }
   publisherContext(id: string, binding: GrantBinding): PublisherPaths {
     const grant = this.find(id, binding);
@@ -238,6 +262,11 @@ export class PathGrantService {
       for (const resource of grant.publisher.existing) targets.push({ resource, access: 'publish-file' });
       targets.push({ resource: grant.publisher.root, access: 'output' });
     }
+    if (grant.inspector) {
+      targets.push({ resource: grant.inspector.parent, access: 'publish-list' });
+      for (const resource of grant.inspector.existing) targets.push({ resource, access: 'read' });
+      targets.push({ resource: grant.inspector.root, access: 'read' });
+    }
     const journal = join(grant.caseRoot,'04_审计与恢复/.path-lease.json');
     await this.broker.lock(grant.caseRoot,'acl');
     try {
@@ -249,7 +278,10 @@ export class PathGrantService {
           targets: targets.filter((target) => !grant.publisher!.safePages.includes(target.resource)),
           ...(grant.publisher.safePages.length ? { safePages: grant.publisher.safePages.map((resource) =>
             ({ sha256: resource.sha256, identity: resource.identity })) } : {}) }
-      : { schemaVersion:2, grantId:id, binding:grant.binding, sid, targets };
+      : grant.inspector
+        ? { schemaVersion:4, role:'inspector', grantId:id, binding:grant.binding,
+            sid, rootKey:grant.inspector.rootKey, targets }
+        : { schemaVersion:2, grantId:id, binding:grant.binding, sid, targets };
     const bytes = JSON.stringify(payload); const sha256 = createHash('sha256').update(bytes).digest('hex');
     await atomicWrite(journal,JSON.stringify({ payload, sha256 }) + '\n','create');
     grant.acl = { sid,journal,targets };
@@ -286,9 +318,19 @@ export class PathGrantService {
         } catch { failed = true; }
       }
     }
+    if (grant.inspector) for (const resource of grant.inspector.existing) {
+      try {
+        if (!await exists(resource.path)) continue;
+        const info = await this.broker.inspect(resource.path, check(grant.inspector.parent));
+        if (info.directory) deny('PATH_RECOVERY');
+        await this.broker.recoverAcl(resource.path, grant.acl.sid,
+          { ...check(grant.inspector.parent), identity: info.identity });
+      } catch { failed = true; }
+    }
     for (const target of [...grant.acl.targets].reverse()) {
       if (target.access === 'publish-file') continue; // atomic replace changed its identity; recovered above
       if (grant.publisher?.safePages.includes(target.resource)) continue; // removed by current identity above
+      if (grant.inspector?.existing.includes(target.resource)) continue; // exact logs can be atomically replaced
       try { await this.broker.acl(target.resource.path,grant.acl.sid,target.access,true,{ ...check(target.resource), identity:target.resource.identity }); }
       catch { failed = true; }
     }

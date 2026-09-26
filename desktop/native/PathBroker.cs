@@ -244,7 +244,7 @@ public static class Broker {
         // under it.  It is read here rather than inside the else-branch because
         // it also decides whether the tree walk below happens at all.
         string access = revoke ? null : Str(input, "access");
-        if (!revoke && access != "read" && access != "output" && access != "anchor" && access != "publish-parent" && access != "publish-file") Fail("PATH_DENIED");
+        if (!revoke && access != "read" && access != "output" && access != "anchor" && access != "publish-parent" && access != "publish-list" && access != "publish-file") Fail("PATH_DENIED");
         if (!revoke && !directory && access != "read" && access != "publish-file") Fail("PATH_DENIED");
         if (!revoke && directory && access == "publish-file") Fail("PATH_DENIED");
         // Granting requires a small, locked, link-free tree. Revocation must still remove
@@ -255,7 +255,7 @@ public static class Broker {
         // An anchor grants no descendant, so the shape of the tree cannot change what
         // it grants; walking it would only risk PATH_LIMIT on a case root that holds
         // materials and intermediate products.
-        if (directory && !revoke && access != "anchor" && access != "publish-parent") ValidateTree(lease, lease.Path, 0, descendants);
+        if (directory && !revoke && access != "anchor" && access != "publish-parent" && access != "publish-list") ValidateTree(lease, lease.Path, 0, descendants);
         FileSystemSecurity security = Security(lease.Path, directory);
         if (revoke) security.PurgeAccessRules(sid);
         else {
@@ -277,6 +277,13 @@ public static class Broker {
                     FileSystemRights.ReadAttributes | FileSystemRights.Synchronize |
                     FileSystemRights.Traverse | FileSystemRights.ListDirectory |
                     FileSystemRights.CreateFiles | FileSystemRights.CreateDirectories,
+                    AccessControlType.Allow));
+            else if (access == "publish-list")
+                // Inspection can enumerate this exact directory, but receives
+                // neither creation rights nor an ACE on any child it discovers.
+                security.AddAccessRule(new FileSystemAccessRule(sid,
+                    FileSystemRights.ReadAttributes | FileSystemRights.Synchronize |
+                    FileSystemRights.Traverse | FileSystemRights.ListDirectory,
                     AccessControlType.Allow));
             else if (!directory) security.AddAccessRule(new FileSystemAccessRule(sid, fileRights, AccessControlType.Allow));
             else {

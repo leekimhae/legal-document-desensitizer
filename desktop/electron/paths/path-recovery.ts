@@ -8,7 +8,7 @@ import { SALT_FILE_RELATIVE } from '../case/passphrase-record.ts';
 import { cleanAtomicTemps, exists, readRecord, recoveryFailed, removeOwned } from '../workspace/recovery-io.ts';
 import { readPlainFile } from '../workspace/layout.ts';
 import { NativePathBroker } from './native-broker.ts';
-import { publisherPaths } from './publisher-paths.ts';
+import { publicationLogPaths, publisherPaths } from './publisher-paths.ts';
 
 const identity=z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
 const resource=z.strictObject({path:z.string().max(1024),identity,anchor:z.string().max(1024),anchorIdentity:identity,sha256:z.string().regex(/^[0-9a-f]{64}$/).optional()});
@@ -27,7 +27,11 @@ const leaseV3=z.strictObject({schemaVersion:z.literal(3),role:z.literal('publish
   // keeps the 1280-page ceiling within the journal's bounded read size.
   safePages:z.array(z.strictObject({sha256:z.string().regex(/^[a-f0-9]{64}$/),identity}))
     .min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS*SENSITIVE_REGION_MAX_PAGES).optional()});
-const leaseSchema=z.union([leaseV2,leaseV3]);
+const leaseV4=z.strictObject({schemaVersion:z.literal(4),role:z.literal('inspector'),grantId:uuidSchema,
+  binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
+  sid:z.string().regex(/^S-1-15-2(?:-\d+){7}$/),rootKey:z.string().regex(/^[a-f0-9]{64}$/),
+  targets:z.array(z.strictObject({resource,access:z.enum(['read','publish-list'])})).min(2).max(4)});
+const leaseSchema=z.union([leaseV2,leaseV3,leaseV4]);
 const MAX_SAFE_PAGE_RECOVERY_SCAN=4096;
 
 async function scanSafePages(broker:NativePathBroker,path:string,identity:string){
@@ -53,8 +57,9 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
     await cleanAtomicTemps(broker,journal);if(!await exists(journal))return 0;
     const lease=await readRecord(journal,leaseSchema);if(lease.binding.workspaceId!==id)recoveryFailed();
     const {publishRoot}=await context(),caseIdentity=(await broker.inspect(root)).identity;
-    const allowed=new Map<string,{access:'read'|'output'|'anchor'|'publish-parent'|'publish-file';anchor:string;anchorIdentity:string;sha256?:string}>();
+    const allowed=new Map<string,{access:'read'|'output'|'anchor'|'publish-parent'|'publish-list'|'publish-file';anchor:string;anchorIdentity:string;sha256?:string}>();
     const dynamic: Array<{path:string;anchor:string;anchorIdentity:string;identity:string}> = [];
+    const inspectorLogs=new Set<string>();
     let safeDirectory:{path:string;identity:string}|undefined;
     let safePageSnapshot:Awaited<ReturnType<typeof scanSafePages>>|undefined;
     if (lease.schemaVersion===3) {
@@ -101,6 +106,19 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
         const info=await broker.inspect(path,{anchor,anchorIdentity});
         dynamic.push({path,anchor,anchorIdentity,identity:info.identity});
       }
+    } else if(lease.schemaVersion===4) {
+      const names=await publicationLogPaths(publishRoot);
+      if(names.rootKey!==lease.rootKey)recoveryFailed();
+      const parentIdentity=(await broker.inspect(names.parent)).identity;
+      const rootIdentity=(await broker.inspect(publishRoot)).identity;
+      allowed.set(names.parent,{access:'publish-list',anchor:names.parent,anchorIdentity:parentIdentity});
+      allowed.set(publishRoot,{access:'read',anchor:publishRoot,anchorIdentity:rootIdentity});
+      for(const path of [names.journal,names.ledger]) {
+        allowed.set(path,{access:'read',anchor:names.parent,anchorIdentity:parentIdentity});
+        inspectorLogs.add(path);
+      }
+      if(lease.targets.filter(target=>target.access==='publish-list').length!==1
+        || lease.targets.filter(target=>target.resource.path===publishRoot && target.access==='read').length!==1)recoveryFailed();
     } else if(lease.binding.jobId) {
       const receipts=join(root,'00_任务配置/imports');
       if(!await exists(receipts))recoveryFailed();
@@ -134,14 +152,24 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       const r=target.resource,expected=allowed.get(r.path);
       if(!expected || seen.has(r.path) || target.access!==expected.access || r.anchor!==expected.anchor || r.anchorIdentity!==expected.anchorIdentity || r.sha256!==expected.sha256)recoveryFailed();
       seen.add(r.path);
-      if(lease.schemaVersion!==3 || target.access!=='publish-file')
+      if(!((lease.schemaVersion===3 && target.access==='publish-file')
+        || (lease.schemaVersion===4 && inspectorLogs.has(r.path))))
         await broker.inspect(r.path,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity});
+    }
+    if(lease.schemaVersion===4) for(const target of lease.targets) {
+      const path=target.resource.path;
+      if(!inspectorLogs.has(path) || !await exists(path))continue;
+      const anchor=target.resource.anchor,anchorIdentity=target.resource.anchorIdentity;
+      const info=await broker.inspect(path,{anchor,anchorIdentity});
+      if(info.directory)recoveryFailed();
+      dynamic.push({path,anchor,anchorIdentity,identity:info.identity});
     }
     let failed=false;
     for(const item of dynamic)
       try{await broker.recoverAcl(item.path,lease.sid,{identity:item.identity,anchor:item.anchor,anchorIdentity:item.anchorIdentity});}catch{failed=true;}
     for(const target of [...lease.targets].reverse()) {
-      if(lease.schemaVersion===3 && target.access==='publish-file')continue;
+      if((lease.schemaVersion===3 && target.access==='publish-file')
+        || (lease.schemaVersion===4 && inspectorLogs.has(target.resource.path)))continue;
       try{const r=target.resource;await broker.recoverAcl(r.path,lease.sid,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity});}catch{failed=true;}
     }
     if(failed)recoveryFailed();

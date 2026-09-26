@@ -12,9 +12,8 @@ export interface PublisherPaths {
   rootKey: string; parent: string; journal: string; ledger: string;
   staging: string; version: string; journalNext: string; ledgerNext: string;
 }
-export async function publisherPaths(root: string, jobId: string, releaseId: string): Promise<PublisherPaths> {
-  if (typeof root !== 'string' || !isAbsolute(root)
-    || !uuidSchema.safeParse(jobId).success || !uuidSchema.safeParse(releaseId).success)
+export async function publicationLogPaths(root: string): Promise<Pick<PublisherPaths, 'rootKey' | 'parent' | 'journal' | 'ledger'>> {
+  if (typeof root !== 'string' || !isAbsolute(root))
     throw new PathError('PATH_INVALID');
   const canonical = await realpath(root);
   const normalized = canonical.toLowerCase().replaceAll('\\', '/');
@@ -22,8 +21,14 @@ export async function publisherPaths(root: string, jobId: string, releaseId: str
   const parent = dirname(root);
   const journal = join(parent, `.CaseRedactor.publish-state-${rootKey}.json`);
   const ledger = join(parent, `.CaseRedactor.release-ledger-${rootKey}.json`);
-  return { rootKey, parent, journal, ledger,
-    staging: join(parent, `.CaseRedactor.publish-staging-${rootKey}-${jobId.toLowerCase()}`),
+  return { rootKey, parent, journal, ledger };
+}
+export async function publisherPaths(root: string, jobId: string, releaseId: string): Promise<PublisherPaths> {
+  if (!uuidSchema.safeParse(jobId).success || !uuidSchema.safeParse(releaseId).success)
+    throw new PathError('PATH_INVALID');
+  const common = await publicationLogPaths(root);
+  return { ...common,
+    staging: join(common.parent, `.CaseRedactor.publish-staging-${common.rootKey}-${jobId.toLowerCase()}`),
     version: join(root, 'versions', releaseId.toLowerCase()),
-    journalNext: `${journal}.next`, ledgerNext: `${ledger}.next` };
+    journalNext: `${common.journal}.next`, ledgerNext: `${common.ledger}.next` };
 }

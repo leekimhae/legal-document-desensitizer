@@ -103,7 +103,7 @@ export class NativePathBroker {
    *  so it can be opened and passed through without the whole tree becoming
    *  readable - which is what `read` would do, since `read` on a directory adds
    *  inheritable rules. */
-  async acl(path: string, sid: string, access: 'read' | 'output' | 'anchor' | 'publish-parent' | 'publish-file', revoke: boolean, check: PathCheck): Promise<void> {
+  async acl(path: string, sid: string, access: 'read' | 'output' | 'anchor' | 'publish-parent' | 'publish-list' | 'publish-file', revoke: boolean, check: PathCheck): Promise<void> {
     z.strictObject({ applied: z.literal(true) }).parse(await this.request(revoke ? 'acl-revoke' : 'acl-grant', path, { ...check, sid, access }));
   }
   async lock(path: string, scope: 'workspace' | 'creation' | 'acl', release = false): Promise<void> {

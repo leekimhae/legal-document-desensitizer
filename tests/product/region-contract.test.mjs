@@ -45,6 +45,13 @@ function contract() {
   return JSON.parse(result.stdout);
 }
 
+function sweep() {
+  const result = spawnSync(python, ['-B', 'tools/review/region_harness.py', 'sweep'],
+    { cwd: root, encoding: 'utf8', windowsHide: true, maxBuffer: 16 * 1024 * 1024 });
+  assert.equal(result.status, 0, result.stderr);
+  return JSON.parse(result.stdout);
+}
+
 const REQUESTS = [
   { id: 'r1', case: 'r1' }, { id: 'r2', case: 'r2' }, { id: 'r3', case: 'r3' },
   { id: 'r4', case: 'r4' }, { id: 'w', case: 'w' },
@@ -106,7 +113,7 @@ test('the pin is a rule, not a description of itself', () => {
 
 test('every refusal has a name, and the guards are not input refusals', () => {
   const codes = Object.keys(sensitiveRegionMessages);
-  assert.equal(codes.length, 8);
+  assert.equal(codes.length, 9);
   for (const code of codes) {
     assert.match(code, /^SENSITIVE_REGION_[A-Z_]+$/, code);
     assert.ok(sensitiveRegionMessages[code].trim().length > 0, `${code} must explain itself`);
@@ -138,6 +145,18 @@ test('every refusal has a name, and the guards are not input refusals', () => {
     'a value across two blocks has no covering rectangle');
   assert.equal(byId['dropped-material'].error, 'SENSITIVE_REGION_DOCUMENT_UNKNOWN');
   assert.equal(byId['tampered-offset'].error, 'SENSITIVE_REGION_TEXT_MISMATCH');
+});
+
+test('a kept occurrence and a mask in one OCR block are a producible input refusal', () => {
+  const code = 'SENSITIVE_REGION_KEEP_MASK_CONFLICT';
+  assert.ok(Object.keys(sensitiveRegionMessages).includes(code));
+  assert.ok(contract().codes.includes(code));
+  assert.equal(SENSITIVE_REGION_GUARD_CODES.includes(code), false);
+  const result = sweep();
+  assert.equal(result.measurements.refusals['keep-mask-conflict'], code);
+  assert.ok(result.checks.find((check) =>
+    check.id === 'a-kept-word-and-mask-in-one-ocr-block-are-refused')?.ok);
+  assert.ok(result.checks.find((check) => check.id === 'every-input-refusal-is-producible')?.ok);
 });
 
 test('every document the engine produced satisfies the contract', () => {

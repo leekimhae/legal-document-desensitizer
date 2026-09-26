@@ -92,6 +92,8 @@ export const sensitiveRegionMessages = Object.freeze({
   SENSITIVE_REGION_DOCUMENT_UNKNOWN: '输入指向本案不存在的材料，拒绝按残缺的材料作答。',
   SENSITIVE_REGION_TEXT_MISMATCH: '识别文本与区块不一致，坐标会落在错误的位置，拒绝作答。',
   SENSITIVE_REGION_SPAN_SPLIT: '发现跨过了两个识别区块，一个矩形无法同时盖住两处，拒绝作答。',
+  SENSITIVE_REGION_KEEP_MASK_CONFLICT:
+    '同一识别区块既有明确保留的文字又有需要遮挡的内容；缺少词级坐标，拒绝遮住保留像素。',
   SENSITIVE_REGION_REGION_STALE: '遮框计划与当前图片或回执不符，拒绝按旧计划涂改这张图片。',
   SENSITIVE_REGION_AGENT_UNPUBLISHABLE:
     '本案仍有未定论的发现，发布稿会保留原文，因此不产出任何输出图片。',

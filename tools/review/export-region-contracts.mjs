@@ -9,7 +9,7 @@
 //   node tools/review/export-region-contracts.mjs --check    # verify freshness
 //
 // `regions-v1.json` is a *value* pin: the printed vocabulary of this layer - the
-// eight refusal codes, the two of them that are guards, the one fill colour, the
+// nine refusal codes, the two of them that are guards, the one fill colour, the
 // bounds this board shares with the OCR contract, and the block-id pattern - that
 // the Python engine, the renderer and the checked-in document are all measured
 // against.  The pattern is pinned exactly as the engine prints it, `\Z` included:

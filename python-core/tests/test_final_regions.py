@@ -18,14 +18,15 @@ AT = '2026-09-25T03:00:00Z'
 IDENTITY = '110101198503050039'
 
 
-def case(*, all_keep=False, edit_identity=False):
-    lines = ['原告李四，', f'身份证号 {IDENTITY}，', '到庭。']
+def case(*, all_keep=False, edit_identity=False, mixed_block=False):
+    lines = ([f'原告李四，身份证号 {IDENTITY}，', '到庭。'] if mixed_block
+             else ['原告李四，', f'身份证号 {IDENTITY}，', '到庭。'])
     text = '\n'.join(lines)
+    boxes = ([4, 4, 92, 38], [4, 40, 92, 58]) if mixed_block else (
+        [4, 4, 92, 18], [4, 20, 92, 38], [4, 40, 92, 58])
     blocks = [
         {'blockId': f'p0001-b{index:04d}', 'bbox': bbox, 'text': line}
-        for index, (line, bbox) in enumerate(zip(lines, ([4, 4, 92, 18],
-                                                        [4, 20, 92, 38],
-                                                        [4, 40, 92, 58])), 1)
+        for index, (line, bbox) in enumerate(zip(lines, boxes), 1)
     ]
     materials = [{'documentId': 'm1', 'text': text,
                   'pages': [page(1, 96, 64, picture(96, 64, 3), blocks)]}]
@@ -126,6 +127,42 @@ class FinalMask(unittest.TestCase):
         self.assertEqual([box['blockId'] for box in plan['materials'][0]['pages'][0]['boxes']],
                          ['p0001-b0002'])
         self.assertEqual(len(plan['planDigest']), 64)
+
+    def test_keep_and_confirm_or_edit_in_one_ocr_rectangle_refuse_instead_of_painting_keep(self):
+        for edit in (False, True):
+            with self.subTest(edit=edit):
+                materials, receipt, decision, manual_draft = case(
+                    edit_identity=edit, mixed_block=True)
+                block = materials[0]['pages'][0]['blocks'][0]
+                self.assertEqual(block['bbox'], [4, 4, 92, 38])
+                self.assertIn('李四', block['text'])
+                self.assertIn(IDENTITY, block['text'])
+                listing = review.findings_list(receipt)
+                kept = [row for row in listing['rows'] if row['categoryId'] == 'name']
+                masked = [row for row in listing['rows'] if row['categoryId'] != 'name']
+                self.assertTrue(kept and masked)
+                self.assertTrue(all(row['start'] < len(block['text']) and
+                                    row['end'] <= len(block['text'])
+                                    for row in kept + masked))
+                with self.assertRaises(regions.RegionError) as caught:
+                    regions.plan_final_regions(materials, receipt, decision, manual_draft)
+                self.assertEqual(caught.exception.code,
+                                 'SENSITIVE_REGION_KEEP_MASK_CONFLICT')
+
+    def test_kept_ocr_rectangle_refuses_an_in_force_manual_mask_in_the_same_block(self):
+        materials, receipt, decision, _draft = case(all_keep=True, mixed_block=True)
+        listing = review.findings_list(receipt)
+        documents = [{'documentId': 'm1', 'text': materials[0]['text']}]
+        request = {'documentId': 'm1', 'start': 0, 'end': 2,
+                   'categoryId': 'name', 'scope': manual.SCOPE_THIS, 'token': None}
+        added = manual.add_rule(manual.new_journal(listing['reviewVersion'], SALT),
+                                documents, listing, request, ACTOR, AT, SALT)
+        draft = manual.replay(added['journal'], documents, listing, SALT)
+        self.assertEqual(materials[0]['pages'][0]['blocks'][0]['bbox'], [4, 4, 92, 38])
+        self.assertEqual(draft['hits'][0]['text'], '原告')
+        with self.assertRaises(regions.RegionError) as caught:
+            regions.plan_final_regions(materials, receipt, decision, draft)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_KEEP_MASK_CONFLICT')
 
     def test_in_force_manual_selection_adds_its_own_block(self):
         materials, receipt, decision, _ = case()

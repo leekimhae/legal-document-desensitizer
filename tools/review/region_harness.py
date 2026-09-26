@@ -61,7 +61,7 @@ import zlib
 REPO = Path(__file__).absolute().parents[2]
 sys.path.insert(0, str(REPO / 'python-core'))
 from desensitizer_core import sensitive  # noqa: E402
-from desensitizer_core.sensitive import regions, review  # noqa: E402
+from desensitizer_core.sensitive import decisions, manual, regions, review  # noqa: E402
 
 ALL = list(sensitive.IMPLEMENTED_IDS)
 FIXTURE = REPO / 'tests/product/fixtures/region-materials.json'
@@ -123,8 +123,42 @@ def _merged_probe():
     text = '\n'.join(block['text'] for block in page['blocks'])
     return [{'documentId': material['documentId'], 'text': text,
              'pages': [{'page': 1, 'width': page['width'], 'height': page['height'],
-                        'image': page['image'],
-                        'blocks': [{'blockId': 'p0001-b0001', 'bbox': [8, 8, 88, 34], 'text': text}]}]}]
+                         'image': page['image'],
+                         'blocks': [{'blockId': 'p0001-b0001', 'bbox': [8, 8, 88, 34], 'text': text}]}]}]
+
+
+def _keep_mask_probe(mixed):
+    """The same kept name and masked ID in one OCR box or two separate boxes."""
+    image = _fixture()['cases'][0]['materials'][0]['pages'][0]['image']
+    identity = '110101198503050039'
+    if mixed:
+        lines = ['原告李四，身份证号 %s，' % identity, '到庭。']
+        boxes = ([4, 4, 92, 38], [4, 40, 92, 58])
+    else:
+        lines = ['原告李四，', '身份证号 %s，' % identity, '到庭。']
+        boxes = ([4, 4, 92, 18], [4, 20, 92, 38], [4, 40, 92, 58])
+    blocks = [{'blockId': 'p0001-b%04d' % index, 'bbox': bbox, 'text': line}
+              for index, (line, bbox) in enumerate(zip(lines, boxes), 1)]
+    materials = [{'documentId': 'keep-mask', 'text': '\n'.join(lines),
+                  'pages': [{'page': 1, 'width': 96, 'height': 64,
+                             'image': image, 'blocks': blocks}]}]
+    receipt = _receipt(materials, ALL)
+    listing = review.findings_list(receipt)
+    salt = 'synthetic-region-keep-mask'
+    journal = decisions.new_journal(listing['resolutionVersion'], salt)
+    for row in listing['rows']:
+        kind = 'keep' if row['categoryId'] == 'name' else 'confirm'
+        journal = decisions.decide(journal, listing, salt, row['rowId'], kind,
+                                   '测试律师', '2026-09-25T03:00:00Z')
+    decision = decisions.replay(journal, listing, salt)
+    documents = [{'documentId': materials[0]['documentId'], 'text': materials[0]['text']}]
+    draft = manual.replay(manual.new_journal(listing['reviewVersion'], salt),
+                          documents, listing, salt)
+    try:
+        plan = regions.plan_final_regions(materials, receipt, decision, draft)
+    except regions.RegionError as error:
+        return error.code, None
+    return None, plan
 
 
 def _repeat_probe():
@@ -633,6 +667,16 @@ def sweep():
            '拒绝是关于粒度而不是关于文本'
            % (split['error'], merged['error'] or '产出',
               merged['review']['stats']['boxCount'] if merged['review'] else 0))
+    mixed_error, _mixed_plan = _keep_mask_probe(True)
+    separated_error, separated_plan = _keep_mask_probe(False)
+    separated_boxes = (separated_plan['materials'][0]['pages'][0]['boxes']
+                       if separated_plan else [])
+    record('a-kept-word-and-mask-in-one-ocr-block-are-refused',
+           mixed_error == 'SENSITIVE_REGION_KEEP_MASK_CONFLICT'
+           and separated_error is None and separated_plan['publishable']
+           and [box['blockId'] for box in separated_boxes] == ['p0001-b0002'],
+           '同块的保留词和遮挡项被具名拒绝（%s）；分块对照只遮挡识别区块 %s'
+           % (mixed_error, [box['blockId'] for box in separated_boxes]))
 
     # (5) The plan is bound to the picture it was made against: the same pixels in
     # a different file are a different picture as far as the digest is concerned.
@@ -864,6 +908,7 @@ def sweep():
     produced = {damage: _review_of(_fixture_case(DAMAGE_CASE[damage]), damage)['error']
                 for damage in DAMAGES}
     produced['split-value'] = split['error']
+    produced['keep-mask-conflict'] = mixed_error
     produced['stale-plan'] = stale
     produced['unpublishable'] = 'SENSITIVE_REGION_AGENT_UNPUBLISHABLE' if blocked else None
     raised = {code for code in produced.values() if code}

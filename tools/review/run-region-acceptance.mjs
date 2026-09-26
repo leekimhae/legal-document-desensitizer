@@ -79,7 +79,7 @@ if (sweepRun.status !== 0) record('the-sweep-runs', false, lastLine(sweepRun));
 const sweep = sweepRun.status === 0 ? JSON.parse(sweepRun.stdout) : { checks: [], measurements: {} };
 Object.assign(MEASUREMENTS, { engine: sweep.measurements ?? {} });
 for (const check of sweep.checks ?? []) record(check.id, check.ok, check.detail);
-record('the-sweep-ran-every-check', (sweep.checks?.length ?? 0) >= 27, `${sweep.checks?.length ?? 0} checks`);
+record('the-sweep-ran-every-check', (sweep.checks?.length ?? 0) >= 28, `${sweep.checks?.length ?? 0} checks`);
 
 // The fixture itself is bound: the corpus the sweep grades is required to be what
 // its generator produces, so a picture edited by hand cannot pass as a fixture.
@@ -303,6 +303,11 @@ const MUTATIONS = [
     find: '        if start < block_start or end > block_end:',
     replace: '        if start < block_start:',
     expect: ['the-value-stays-inside-one-block', 'every-input-refusal-is-producible'] },
+  { id: 'a-kept-word-may-be-masked-in-its-own-block',
+    find: '            if key in protected:',
+    replace: '            if False and key in protected:',
+    expect: ['a-kept-word-and-mask-in-one-ocr-block-are-refused',
+      'every-input-refusal-is-producible'] },
   // The block forgets where it begins.  Nothing about the picture changes and the
   // offsets still point at their values in the material's text - the only thing
   // that breaks is the bridge a screen marks a value with, which is exactly the
@@ -326,6 +331,7 @@ const MUTATION_INTENTS = {
   'the-box-is-no-longer-the-block': '框就是持有这个值的那个识别区块的矩形，不是另画的矩形',
   'an-unfinished-case-is-published-anyway': '未完成案件照常给坐标，但绝不产出"图片已干净而草稿还带原值"的输出',
   'a-value-may-span-two-blocks': '一个值必须落在一个区块内：跨块要具名拒绝，而不是画一个盖不住的框',
+  'a-kept-word-may-be-masked-in-its-own-block': '同一区块有保留词时不得用整块矩形遮挡，无法可靠细分就具名拒绝',
   'the-block-forgets-where-it-begins': '区块必须说出自己在识别文本中的真实起点：'
   + '偏一个字符，屏幕上高亮的就不是那个值，而所有数字看上去仍然合理',
   'a-comment-is-rewritten-and-nothing-else': '对照组：只改注释，扫描必须保持全绿',
@@ -367,8 +373,8 @@ for (const mutation of MUTATIONS) {
     ok: verdict === 'caught-as-declared' || verdict === 'clean-control',
     restored: restoredBytes.equals(before) });
 }
-record('seven-mutations-were-declared-before-any-of-them-was-applied',
-  MUTATIONS.filter((mutation) => mutation.expect.length > 0).length === 7
+record('eight-mutations-were-declared-before-any-of-them-was-applied',
+  MUTATIONS.filter((mutation) => mutation.expect.length > 0).length === 8
   && MUTATIONS.filter((mutation) => mutation.expect.length === 0).length === 1
   && mutations.every((mutation) => mutation.verdict !== 'anchor-not-unique'),
   `${MUTATIONS.length} 个变异，其中 ${MUTATIONS.filter((m) => m.expect.length > 0).length} 个声明了失败集`);

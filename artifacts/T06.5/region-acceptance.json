@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T06.5",
-  "generatedAt": "2026-09-25T10:44:29.876Z",
+  "generatedAt": "2026-09-26T06:40:45.035Z",
   "regionVersion": "sensitive-regions-v1",
   "resolutionVersion": "sensitive-resolution-v1",
   "reviewVersion": "sensitive-review-v1",
@@ -57,6 +57,11 @@
       "id": "the-value-stays-inside-one-block",
       "ok": true,
       "detail": "跨块的值被具名拒绝（SENSITIVE_REGION_SPAN_SPLIT）；同一段文本合成一个区块则被接受（产出，1 个框）——拒绝是关于粒度而不是关于文本"
+    },
+    {
+      "id": "a-kept-word-and-mask-in-one-ocr-block-are-refused",
+      "ok": true,
+      "detail": "同块的保留词和遮挡项被具名拒绝（SENSITIVE_REGION_KEEP_MASK_CONFLICT）；分块对照只遮挡识别区块 ['p0001-b0002']"
     },
     {
       "id": "a-plan-presented-against-another-picture-is-refused",
@@ -126,7 +131,7 @@
     {
       "id": "every-input-refusal-is-producible",
       "ok": true,
-      "detail": "6 类可被输入触发的拒绝码逐条真的产生过（另有 2 类守卫码声明在案、不由输入触发）：claim-the-case-is-resolved→SENSITIVE_REGION_INPUT_INVALID、corrupt-an-image→SENSITIVE_REGION_INPUT_INVALID、drop-a-material→SENSITIVE_REGION_DOCUMENT_UNKNOWN、none→None、relabel-the-receipt→SENSITIVE_REGION_INPUT_INVALID、split-value→SENSITIVE_REGION_SPAN_SPLIT、stale-plan→SENSITIVE_REGION_REGION_STALE、tamper-an-offset→SENSITIVE_REGION_TEXT_MISMATCH、unpublishab"
+      "detail": "7 类可被输入触发的拒绝码逐条真的产生过（另有 2 类守卫码声明在案、不由输入触发）：claim-the-case-is-resolved→SENSITIVE_REGION_INPUT_INVALID、corrupt-an-image→SENSITIVE_REGION_INPUT_INVALID、drop-a-material→SENSITIVE_REGION_DOCUMENT_UNKNOWN、keep-mask-conflict→SENSITIVE_REGION_KEEP_MASK_CONFLICT、none→None、relabel-the-receipt→SENSITIVE_REGION_INPUT_INVALID、split-value→SENSITIVE_REGION_SPAN_SPLIT、stale-plan→SENSITIVE_REGION_REGION_STALE、tamp"
     },
     {
       "id": "no-well-formed-case-raises-a-guard",
@@ -141,7 +146,7 @@
     {
       "id": "the-contract-is-derivable-from-the-module",
       "ok": true,
-      "detail": "契约由模块自身导出：8 类拒绝码（其中 2 类守卫）、12 个类别、填充色 [0, 0, 0, 255]"
+      "detail": "契约由模块自身导出：9 类拒绝码（其中 2 类守卫）、12 个类别、填充色 [0, 0, 0, 255]"
     },
     {
       "id": "the-measurement-is-not-vacuous",
@@ -151,7 +156,7 @@
     {
       "id": "the-sweep-ran-every-check",
       "ok": true,
-      "detail": "27 checks"
+      "detail": "28 checks"
     },
     {
       "id": "the-fixture-is-what-its-generator-produces",
@@ -199,14 +204,14 @@
       "detail": "Region contracts verified: 3 (contracts/review/)"
     },
     {
-      "id": "seven-mutations-were-declared-before-any-of-them-was-applied",
+      "id": "eight-mutations-were-declared-before-any-of-them-was-applied",
       "ok": true,
-      "detail": "8 个变异，其中 7 个声明了失败集"
+      "detail": "9 个变异，其中 8 个声明了失败集"
     },
     {
       "id": "every-mutation-was-caught-by-the-check-that-named-it",
       "ok": true,
-      "detail": "[\"the-painter-becomes-the-identity:caught-as-declared\",\"the-painter-paints-the-whole-scanline:caught-as-declared\",\"the-boxes-stop-naming-what-they-cover:caught-as-declared\",\"the-box-is-no-longer-the-block:caught-as-declared\",\"an-unfinished-case-is-published-anyway:caught-as-declared\",\"a-value-may-span-two-blocks:caught-as-declared\",\"the-block-forgets-where-it-begins:caught-as-declared\",\"a-comment-"
+      "detail": "[\"the-painter-becomes-the-identity:caught-as-declared\",\"the-painter-paints-the-whole-scanline:caught-as-declared\",\"the-boxes-stop-naming-what-they-cover:caught-as-declared\",\"the-box-is-no-longer-the-block:caught-as-declared\",\"an-unfinished-case-is-published-anyway:caught-as-declared\",\"a-value-may-span-two-blocks:caught-as-declared\",\"a-kept-word-may-be-masked-in-its-own-block:caught-as-declared\",\"t"
     },
     {
       "id": "the-control-mutation-left-the-sweep-green",
@@ -221,7 +226,7 @@
     {
       "id": "every-mutation-declares-why-it-exists",
       "ok": true,
-      "detail": "8 条意图记录在案"
+      "detail": "9 条意图记录在案"
     },
     {
       "id": "the-image-unchanged-guard-is-load-bearing-and-was-observed",
@@ -290,6 +295,7 @@
         "claim-the-case-is-resolved": "SENSITIVE_REGION_INPUT_INVALID",
         "corrupt-an-image": "SENSITIVE_REGION_INPUT_INVALID",
         "drop-a-material": "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
+        "keep-mask-conflict": "SENSITIVE_REGION_KEEP_MASK_CONFLICT",
         "none": null,
         "relabel-the-receipt": "SENSITIVE_REGION_INPUT_INVALID",
         "split-value": "SENSITIVE_REGION_SPAN_SPLIT",
@@ -508,6 +514,27 @@
       "restored": true
     },
     {
+      "id": "a-kept-word-may-be-masked-in-its-own-block",
+      "intent": "同一区块有保留词时不得用整块矩形遮挡，无法可靠细分就具名拒绝",
+      "file": "python-core/desensitizer_core/sensitive/regions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-kept-word-and-mask-in-one-ocr-block-are-refused",
+        "every-input-refusal-is-producible"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-kept-word-and-mask-in-one-ocr-block-are-refused",
+        "every-input-refusal-is-producible"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
       "id": "the-block-forgets-where-it-begins",
       "intent": "区块必须说出自己在识别文本中的真实起点：偏一个字符，屏幕上高亮的就不是那个值，而所有数字看上去仍然合理",
       "file": "python-core/desensitizer_core/sensitive/regions.py",
@@ -542,17 +569,17 @@
       "restored": true
     }
   ],
-  "contractSha256": "660011d09eb8401cdd2815b9fa34b53ed8f244c378524ba6ccb26a7a9a4b9476",
+  "contractSha256": "71e1baac23ca62c7d9a05773a889a22c1f61d0b0b349c5ccfbfafb746157611e",
   "sourceSha256": {
-    "python-core/desensitizer_core/sensitive/regions.py": "df09e236903d606d0ddf2a627f606d8d5d1ecd55696856c945607b04a9c7198c",
+    "python-core/desensitizer_core/sensitive/regions.py": "31e93dcb883c85760efad8281287ddafb047983bea333b83c762de8791a4db28",
     "python-core/tests/test_sensitive_regions.py": "f8ee4f2c8451f2f3e607617f6e544cb8a5fdee1a177a1b1ba193be34b1639f4c",
-    "desktop/shared/region-contract.ts": "2bf88b913bc96f2ef99bd2093d8b0d5906c62de125d908111d6d71d8c2adf19b",
-    "tools/review/region_harness.py": "9ab1c9acc713e07678c1d2ab38c79227302147935726be04ffdff0a57fcae9bb",
-    "tools/review/run-region-acceptance.mjs": "2ad74f5802e142fc20310097f0364cc3bc002d0b55f9bd013c49c1fc7c1a0994",
-    "tools/review/export-region-contracts.mjs": "c6383473a851e6605b8dcc217be9f72ca497d4d0c8b8faddcfc1053ec81e793d",
+    "desktop/shared/region-contract.ts": "d496cbd848eed153e66233d3092b51a92063e9ea09ce314d8e4fd016a531637a",
+    "tools/review/region_harness.py": "3ce61809e97a52f60a30eb6fd8b749af3a87254102f90f71839d69e92d3cf887",
+    "tools/review/run-region-acceptance.mjs": "07bd23377c6937df75b91e3a7912e7f2efe51d57964b5475296299309e72a6df",
+    "tools/review/export-region-contracts.mjs": "b7daa42e3fb8378d3a183c8ad1e2474ae66c2bdcd1e1c01b205a1d885bd0da5a",
     "tools/review/make-region-fixtures.mjs": "b524907bf4b4806dbf9a5395f41d91d6bf37cac6d2e887d33451a4fc40426c85",
-    "contracts/review/regions-v1.json": "4ef5c5cc6a1ad835fcdc46f2d97c0ac6ce8a651fd56afb39dfd1717cb5e3d7cb",
-    "contracts/review/region-preview-v1.json": "8d1ac8b95611a894ae83bed63e19ae1436f2633d7ff80b87de7c00a5d00f3915",
+    "contracts/review/regions-v1.json": "ee5c3e75559802df91a41b976c1d7475a09c1851d8395388229e7362c170e218",
+    "contracts/review/region-preview-v1.json": "0e8976dc459f43ca97d59b4d305f9e501112db54c12fa12b2ea4f8f62681cbb8",
     "tests/product/fixtures/region-materials.json": "44fcfb230dc5e68d7601b6e2810e0107de63df6f966cb2bc44a1c50d3ed776eb",
     "desktop/renderer/src/ImageRegionPanel.tsx": "12f928eb3038fee73f0928638a6463ece4d6c9234ab2c57d48fbd2bcedd3a2c8",
     "desktop/renderer/src/region.css": "24191d9699f9f24b2ab1069e60d6df440de9e82a1ff78ee7b2902b771b8e16fa"

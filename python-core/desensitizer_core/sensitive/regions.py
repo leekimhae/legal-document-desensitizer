@@ -138,10 +138,11 @@ class RegionError(Exception):
     """A region review that cannot be produced.  Every code is a named refusal."""
 
     CODES = ('SENSITIVE_REGION_INPUT_INVALID',
-             'SENSITIVE_REGION_DOCUMENT_UNKNOWN',
-             'SENSITIVE_REGION_TEXT_MISMATCH',
-             'SENSITIVE_REGION_SPAN_SPLIT',
-             'SENSITIVE_REGION_REGION_STALE',
+              'SENSITIVE_REGION_DOCUMENT_UNKNOWN',
+              'SENSITIVE_REGION_TEXT_MISMATCH',
+              'SENSITIVE_REGION_SPAN_SPLIT',
+              'SENSITIVE_REGION_KEEP_MASK_CONFLICT',
+              'SENSITIVE_REGION_REGION_STALE',
              'SENSITIVE_REGION_AGENT_UNPUBLISHABLE',
              'SENSITIVE_REGION_IMAGE_UNCHANGED',
              'SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED')
@@ -820,6 +821,19 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
                     and entry['state'] in ('confirm', 'edit')]
         selected.sort(key=lambda row: (row['start'], row['end']))
         placed = _place(spans, selected, material['text'])
+        kept = [rows[entry['rowId']] for entry in entries
+                if entry['documentId'] == document_id and entry['state'] == 'keep']
+        # OCR gives one rectangle per block, not per word. A mask on any part of
+        # a block containing a kept span would erase pixels the lawyer kept.
+        kept_ranges = sorted((row['start'], row['end']) for row in kept)
+        protected, keep_index = set(), 0
+        for page, block, block_start, block_end in spans:
+            while (keep_index < len(kept_ranges)
+                   and kept_ranges[keep_index][1] <= block_start):
+                keep_index += 1
+            if (keep_index < len(kept_ranges)
+                    and kept_ranges[keep_index][0] < block_end):
+                protected.add((page['page'], block['blockId']))
         manual_rows = []
         for hit in manual_draft['hits']:
             if hit.get('documentId') != document_id:
@@ -834,6 +848,8 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
             page_number = item['page']['page']
             block = item['block']
             key = (page_number, block['blockId'])
+            if key in protected:
+                raise RegionError('SENSITIVE_REGION_KEEP_MASK_CONFLICT')
             box = by_page.setdefault(key, {'blockId': block['blockId'], 'page': page_number,
                                            'bbox': list(block['bbox']),
                                            'fill': list(OCCLUSION_FILL),

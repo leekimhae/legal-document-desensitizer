@@ -81,6 +81,7 @@ test('the sweep is carried whole, and the coordinate bridge is one of its checks
     'the-picture-is-what-changed-not-the-file',
     'the-text-and-the-picture-redact-the-same-occurrences',
     'an-unfinished-case-produces-no-output-image',
+    'a-kept-word-and-mask-in-one-ocr-block-are-refused',
     'every-input-refusal-is-producible',
     'no-well-formed-case-raises-a-guard',
   ];

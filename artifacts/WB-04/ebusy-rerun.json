@@ -18,7 +18,7 @@
       "skipped": 0,
       "durationMs": 4112.66,
       "log": "artifacts/WB-04/ebusy-rerun-sandboxed.log",
-      "logSha256": "127076e074772ab9ae95406a1793f5e7aeddfcbc4059d8b67cdd5eebcf8a74e3"
+      "logSha256": "a382c55a2af3ad3a"
     },
     {
       "mode": "escalation-approved-bash-without-NODE_OPTIONS",
@@ -31,7 +31,7 @@
       "skipped": 0,
       "durationMs": 3444.81,
       "log": "artifacts/WB-04/ebusy-rerun-no-node-options.log",
-      "logSha256": "4ab1218f61c151da26dab90418172acdcd3c93ceef6bb356903843bcebc80491"
+      "logSha256": "718d71fc8ee8ae54"
     }
   ],
   "failingItems": [
@@ -60,11 +60,34 @@
     "verdict": "本通道无法创建子进程；不是产品缺陷，也不是本轮文档改动引起，但未经本通道之外的复跑不得最终定案。",
     "probe": "node -e \"spawnSync(<cmd>).status / .error.code\"",
     "probeReadings": [
-      { "command": "git --version", "status": null, "errorCode": "EBUSY", "stdout": "" },
-      { "command": "C:/Windows/System32/cmd.exe /c echo hi", "status": null, "errorCode": "EBUSY", "stdout": "" },
-      { "command": "C:/Windows/System32/where.exe cmd", "status": null, "errorCode": "EBUSY", "stdout": "" },
-      { "command": "node -e 0 (the same managed node binary)", "status": "null", "errorCode": "EBUSY" },
-      { "command": "cmd /c echo hi with shell:true", "status": null, "errorCode": "EBUSY" }
+      {
+        "command": "git --version",
+        "status": null,
+        "errorCode": "EBUSY",
+        "stdout": ""
+      },
+      {
+        "command": "C:/Windows/System32/cmd.exe /c echo hi",
+        "status": null,
+        "errorCode": "EBUSY",
+        "stdout": ""
+      },
+      {
+        "command": "C:/Windows/System32/where.exe cmd",
+        "status": null,
+        "errorCode": "EBUSY",
+        "stdout": ""
+      },
+      {
+        "command": "node -e 0 (the same managed node binary)",
+        "status": "null",
+        "errorCode": "EBUSY"
+      },
+      {
+        "command": "cmd /c echo hi with shell:true",
+        "status": null,
+        "errorCode": "EBUSY"
+      }
     ],
     "notes": [
       "带与不带 NODE_OPTIONS 的两次读数完全一致 ⇒ 与 node-language-shim 无关。",
@@ -104,5 +127,6 @@
     "本轮不对这 12 项作交付结论：既不得写成“环境问题所以不算”，也不得指认产品缺陷。",
     "WB-04 的全部窗口／集成验收台都依赖 spawn，因此必须在本通道之外运行（见设计文档 §7.3）。"
   ],
-  "containsCaseContent": false
+  "containsCaseContent": false,
+  "whitespaceCleanupNote": "archived logs had trailing whitespace stripped in round 3; these hashes are of the stripped copies"
 }

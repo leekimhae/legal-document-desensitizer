@@ -1,0 +1,11 @@
+file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/review/run-agent-access-acceptance.mjs:114
+const unitCount = Number((unit.stderr.match(/Ran (\d+) tests?/) ?? [])[1] ?? 0);
+                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'match')
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/review/run-agent-access-acceptance.mjs:114:39
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.2

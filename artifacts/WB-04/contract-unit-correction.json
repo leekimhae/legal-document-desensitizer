@@ -107,7 +107,7 @@
       "why": "the T07.5 acceptance artifact binds its sources by hash, and C5 changed one of them. The board is designed to fail until the acceptance is re-run - this is the alarm working, not a broken check.",
       "whyNotFixedHere": "re-running that acceptance needs the Python harness, and this channel cannot create child processes (design §7.3)",
       "action": "must be re-run in a spawn-capable environment; the recorded hash must not be hand-edited",
-      "logSha256_16": "4c6496777d72b7e3"
+      "logSha256_16": "c972f3d467e474f6"
     }
   ],
   "notDone": [
@@ -116,5 +116,6 @@
     "WB-04a is still incomplete as a whole; this round corrects the contract unit only"
   ],
   "containsCaseContent": false,
-  "lfNormalisationNote": "desktop/shared/agent-access-contract.ts was rewritten to LF before committing (the first edit had produced CRLF; CR count 772 -> 0), and every check below was re-run on the final bytes. Evidence: git diff --check exits 0."
+  "lfNormalisationNote": "desktop/shared/agent-access-contract.ts was rewritten to LF before committing (the first edit had produced CRLF; CR count 772 -> 0), and every check below was re-run on the final bytes. Evidence: git diff --check exits 0.",
+  "whitespaceCleanupNote": "archived logs had trailing whitespace stripped in round 3; the hashes recorded here are of the stripped copies, and the raw run logs under .runtime/ were never touched"
 }

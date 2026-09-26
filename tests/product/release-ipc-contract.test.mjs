@@ -418,6 +418,48 @@ test('the recovery actions are the engine\u2019s `action:object` strings, not an
   }
 });
 
+test('a left-unrecognised name may be any file name the filesystem allows', () => {
+  // The object of `left-unrecognised` is not a name this layer chose: it is an
+  // entry of the *parent* directory (`os.listdir`, `atomic_release.py:1393-1396`),
+  // reported as found.  So the shape has to admit every name a filesystem can
+  // hold - including one with spaces, which the first version of this schema
+  // refused.  Bounded on the filesystem's own component limit (255 characters on
+  // Windows) rather than on a number this contract invented.
+  const legal = ['left-unrecognised:我的案子 2026 副本 (2)',
+    'left-unrecognised:.CaseRedactor.publish-staging-1234 5678',
+    'left-unrecognised:副本 - 最终版.md',
+    'left-unrecognised:name with trailing-then-dot.',
+    `left-unrecognised:${'n'.repeat(255)}`];
+  for (const action of legal) {
+    assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: null,
+      actions: [action], unreferenced: [] }).success,
+    `${action.slice(0, 45)}\u2026 is a legal action (${action.length} chars)`);
+  }
+  const illegal = [
+    // One character past the component limit...
+    `left-unrecognised:${'n'.repeat(256)}`,
+    // ...and past the total this schema is allowed to carry.
+    `left-unrecognised:${'n'.repeat(273)}`,
+    // An empty object says nothing was found.
+    'left-unrecognised:',
+    // Characters a file name cannot contain on Windows, and the separator this
+    // vocabulary itself uses to split the action from its object.
+    'left-unrecognised:a:b', 'left-unrecognised:a/b', 'left-unrecognised:a\\b',
+    'left-unrecognised:a*b', 'left-unrecognised:a?b', 'left-unrecognised:a|b',
+  ];
+  for (const action of illegal) {
+    assert.ok(!releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: null,
+      actions: [action], unreferenced: [] }).success,
+    `${action.slice(0, 45)}\u2026 must be refused (${action.length} chars)`);
+  }
+  // The action *name* stays a closed set: a name outside the seven is refused no
+  // matter how well-formed the object is.
+  for (const action of ['restored-pointer:abc', 'discarded-candidate:abc', 'left-unrecognized:abc']) {
+    assert.ok(!releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: null,
+      actions: [action], unreferenced: [] }).success, `${action} must be refused`);
+  }
+});
+
 test('the checkpoint list is the publish pin, not a second list', () => {
   assert.ok(PUBLISH_CHECKPOINTS.length >= 8);
   assert.ok(releasePublishedSchema.safeParse({ current: pointer, reached: [] }).success);

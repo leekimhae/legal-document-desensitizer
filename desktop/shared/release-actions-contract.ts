@@ -151,11 +151,18 @@ export const RELEASE_RECOVER_ACTIONS_WITH_OBJECT = Object.freeze(['removed-stagi
 export const RELEASE_RECOVER_ACTIONS_BARE = Object.freeze(['cleared-journal',
   'nothing-to-do'] as const);
 /** The named object is a staging-directory name, a stray name, a version id or a
- *  directory entry, and the longest thing the engine can put there is a file name
- *  from `os.listdir` - bounded here so a damaged listing cannot answer with an
- *  unbounded string, and colon-free because no such name can contain one. */
-export const RELEASE_RECOVER_OBJECT_MAX_CHARS = 160;
-export const RELEASE_RECOVER_ACTION_MAX_CHARS = 200;
+ *  directory entry.  **It is bounded by the filesystem, not by a number this
+ *  contract chose**: `left-unrecognised` reports an entry of the *parent*
+ *  directory exactly as `os.listdir` returned it (`atomic_release.py:1393-1396`),
+ *  so a name with spaces is a name this vocabulary has to carry - the first
+ *  version of this schema refused one, which the board caught.  Windows bounds a
+ *  path component at 255 characters and forbids these nine characters, and that
+ *  is what is enforced here: stricter than "any string", looser than a guess. */
+export const RELEASE_RECOVER_OBJECT_MAX_CHARS = 255;
+/** Longest action name (`left-unrecognised`, 17) + the separator + the component
+ *  limit.  Derived so the two bounds cannot drift apart. */
+export const RELEASE_RECOVER_ACTION_MAX_CHARS = 18 + RELEASE_RECOVER_OBJECT_MAX_CHARS;
+const RECOVER_OBJECT_PATTERN = /^[^/\\:*?"<>|\u0000-\u001f]+$/;
 export const releaseRecoverActionSchema = z.string().min(1).max(RELEASE_RECOVER_ACTION_MAX_CHARS)
   .refine((value) => {
     const [action, ...rest] = value.split(':');
@@ -163,7 +170,8 @@ export const releaseRecoverActionSchema = z.string().min(1).max(RELEASE_RECOVER_
       return rest.length === 0;
     if (!(RELEASE_RECOVER_ACTIONS_WITH_OBJECT as readonly string[]).includes(action)) return false;
     return rest.length === 1 && rest[0].length > 0
-      && rest[0].length <= RELEASE_RECOVER_OBJECT_MAX_CHARS && !/[\s:]/.test(rest[0]);
+      && rest[0].length <= RELEASE_RECOVER_OBJECT_MAX_CHARS
+      && RECOVER_OBJECT_PATTERN.test(rest[0]);
   }, 'Not an action this layer reports');
 
 /** The reviewer field is the signing layer's identifier rule, imported rather

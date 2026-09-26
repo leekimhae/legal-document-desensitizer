@@ -9,9 +9,9 @@ not ok 1 - fresh LF checkout passes tools/verify-license-baseline.mjs
   error: |-
     tools/verify-license-baseline.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -32,9 +32,9 @@ not ok 2 - fresh LF checkout passes tools/verify-security-baseline.mjs
   error: |-
     tools/verify-security-baseline.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -55,9 +55,9 @@ not ok 3 - fresh LF checkout passes tests/product/project-navigation.test.mjs
   error: |-
     tests/product/project-navigation.test.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -78,9 +78,9 @@ not ok 4 - fresh CRLF checkout passes tools/verify-license-baseline.mjs
   error: |-
     tools/verify-license-baseline.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -101,9 +101,9 @@ not ok 5 - fresh CRLF checkout passes tools/verify-security-baseline.mjs
   error: |-
     tools/verify-security-baseline.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -124,9 +124,9 @@ not ok 6 - fresh CRLF checkout passes tests/product/project-navigation.test.mjs
   error: |-
     tests/product/project-navigation.test.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -147,9 +147,9 @@ not ok 7 - fresh mixed checkout passes tools/verify-license-baseline.mjs
   error: |-
     tools/verify-license-baseline.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -170,9 +170,9 @@ not ok 8 - fresh mixed checkout passes tools/verify-security-baseline.mjs
   error: |-
     tools/verify-security-baseline.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -193,9 +193,9 @@ not ok 9 - fresh mixed checkout passes tests/product/project-navigation.test.mjs
   error: |-
     tests/product/project-navigation.test.mjs: undefined
     undefined
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -239,9 +239,9 @@ not ok 12 - product workspace excludes the concept demo and generated runtime pa
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     null !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0

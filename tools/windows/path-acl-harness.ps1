@@ -32,6 +32,7 @@ try {
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo '.runtime/python'),$sid)))
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/path_grants_probe.py'),$sid)))
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/publish_acl_probe.py'),$sid)))
+                    $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/desensitizer_core/publish/windows_acl.py'),$sid)))
                     $response = @{ok=$true; sid=$sid.Value}
                 }
                 'probe' {
@@ -57,7 +58,7 @@ try {
                     $arguments = [string[]](@('-I','-S','-B',(Join-Path $repo 'python-core/tests/publish_acl_probe.py'),[string]$request.mode,$sid.Value) + $paths)
                     $profile = Invoke-Harness 'GetProfileDirectory' @($sid)
                     $process = Invoke-Harness 'LaunchAppContainer' @((Join-Path $repo '.runtime/python/python.exe'),$arguments,$profile,$sid)
-                    if ($process.ExitCode -ne 0 -or $process.Stderr.Length -ne 0) { throw 'Probe failed' }
+                    if ($process.ExitCode -ne 0 -or $process.Stderr.Length -ne 0) { throw ('Publish probe failed: exit=' + $process.ExitCode + ' stderr=' + $process.Stderr.Substring([Math]::Max(0,$process.Stderr.Length-500))) }
                     $response = @{ok=$true; result=($process.Stdout | ConvertFrom-Json)}
                 }
                 'close' {

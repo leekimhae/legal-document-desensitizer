@@ -1,63 +1,24 @@
 """Synthetic zero-capability publisher ACL probe; never receives user content."""
 import json
 import os
-import ctypes
+import importlib.util
 from pathlib import Path
 import sys
 
 mode = sys.argv[1]
 sid = sys.argv[2]
 parent, publication, unrelated, journal, original, mapping = map(Path, sys.argv[3:])
-
-
-class SecurityAttributes(ctypes.Structure):
-    _fields_ = [("length", ctypes.c_uint32), ("descriptor", ctypes.c_void_p),
-                ("inherit", ctypes.c_int)]
-
-
-def secured_create(path, directory):
-    """Probe whether a new object can receive a per-job DACL at creation."""
-    advapi = ctypes.WinDLL("advapi32", use_last_error=True)
-    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-    convert = advapi.ConvertStringSecurityDescriptorToSecurityDescriptorW
-    convert.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32,
-                        ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p]
-    convert.restype = ctypes.c_int
-    flags = "OICI" if directory else ""
-    descriptor = ctypes.c_void_p()
-    sddl = "D:P(A;%s;FA;;;%s)(A;%s;FA;;;OW)(A;%s;FA;;;SY)" % (
-        flags, sid, flags, flags)
-    if not convert(sddl, 1, ctypes.byref(descriptor), None):
-        raise ctypes.WinError(ctypes.get_last_error())
-    attributes = SecurityAttributes(ctypes.sizeof(SecurityAttributes), descriptor, 0)
-    try:
-        if directory:
-            create = kernel.CreateDirectoryW
-            create.argtypes = [ctypes.c_wchar_p, ctypes.POINTER(SecurityAttributes)]
-            create.restype = ctypes.c_int
-            if not create(str(path), ctypes.byref(attributes)):
-                raise ctypes.WinError(ctypes.get_last_error())
-        else:
-            create = kernel.CreateFileW
-            create.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32,
-                               ctypes.POINTER(SecurityAttributes), ctypes.c_uint32,
-                               ctypes.c_uint32, ctypes.c_void_p]
-            create.restype = ctypes.c_void_p
-            handle = create(str(path), 0x40010000, 7, ctypes.byref(attributes), 1, 0x80, None)
-            if handle == ctypes.c_void_p(-1).value:
-                raise ctypes.WinError(ctypes.get_last_error())
-            kernel.CloseHandle.argtypes = [ctypes.c_void_p]
-            kernel.CloseHandle(handle)
-    finally:
-        kernel.LocalFree.argtypes = [ctypes.c_void_p]
-        kernel.LocalFree(descriptor)
+module_path = Path(__file__).resolve().parents[1] / 'desensitizer_core' / 'publish' / 'windows_acl.py'
+spec = importlib.util.spec_from_file_location('publish_windows_acl', module_path)
+acl = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(acl)
 
 
 def allowed(action):
     try:
         action()
         return True
-    except (PermissionError, FileNotFoundError):
+    except OSError:
         return False
 
 
@@ -80,6 +41,14 @@ checks = {
     "mappingRead": allowed(lambda: read(mapping)),
     "mappingWrite": allowed(lambda: overwrite(mapping)),
 }
+checks['tokenSidMatches'] = acl.current_appcontainer_sid() == sid
+bad_sid = sid.rsplit('-', 1)[0] + '-' + str(int(sid.rsplit('-', 1)[1]) + 1)
+wrong_path = parent / ('wrong-sid-' + mode)
+try:
+    acl.create_directory(str(wrong_path), bad_sid)
+    checks['wrongSidDenied'] = False
+except acl.JobAclError:
+    checks['wrongSidDenied'] = not wrong_path.exists()
 staging = parent / (".CaseRedactor.publish-staging-" + mode)
 journal_next = parent / (".CaseRedactor.publish-state.json." + mode + ".next")
 candidate = publication / "versions" / ("synthetic-version-" + mode)
@@ -88,7 +57,7 @@ pointer = publication / "current.json"
 
 
 def stage_directory():
-    secured_create(staging, True)
+    acl.create_directory(str(staging), sid)
 
 
 def stage_file():
@@ -96,8 +65,8 @@ def stage_file():
 
 
 def create_journal_next():
-    secured_create(journal_next, False)
-    journal_next.write_text("synthetic journal", encoding="utf-8")
+    with acl.create_file(str(journal_next), sid) as stream:
+        stream.write(b'synthetic journal')
 
 
 def replace_journal():

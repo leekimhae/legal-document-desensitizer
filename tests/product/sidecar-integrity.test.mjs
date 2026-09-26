@@ -61,7 +61,7 @@ test('WB-04a binds every publish engine module into the native host', async () =
   buildSidecarHost({ outDir });
   const pinned = pinsOf(await readFile(join(outDir, 'SidecarIntegrity.cs'), 'utf8'));
   const modules = await pythonModules(PUBLISH);
-  assert.equal(modules.length, 6, 'publish package inventory changed; review the trust boundary');
+  assert.equal(modules.length, 7, 'publish package inventory changed; review the trust boundary');
   assert.deepEqual([...pinned.keys()].filter((path) => path.startsWith(`${PUBLISH}/`)).sort(),
     [...modules].sort(), 'every executable publish module must be in the host manifest');
   for (const path of modules)

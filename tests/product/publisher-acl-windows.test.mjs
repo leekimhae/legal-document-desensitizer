@@ -1,12 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+
+function aclEntries(path, sid) {
+  const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout.split(/\r?\n/).filter(line => line.includes(sid));
+}
 
 function harness() {
   const executable = join(process.env.SystemRoot ?? 'C:\\Windows', 'System32/WindowsPowerShell/v1.0/powershell.exe');
@@ -54,20 +59,33 @@ test('zero-capability publisher can commit a synthetic version without access to
     assert.deepEqual(granted, {
       unrelatedRead: false, unrelatedWrite: false, unrelatedDelete: false,
       originalRead: false, originalWrite: false, mappingRead: false, mappingWrite: false,
+      tokenSidMatches: true, wrongSidDenied: true,
       stageDirectory: true, stageFile: true, journalNextCreate: true,
       journalReplace: true, versionCommit: true, pointerSwitch: true,
     });
     assert.equal(await readFile(unrelated, 'utf8'), 'unrelated');
     assert.equal(await readFile(original, 'utf8'), 'original');
     assert.equal(await readFile(mapping, 'utf8'), 'mapping');
-    // The journal was atomically replaced. Revocation must use its new identity;
-    // the test records whether that replacement inherited an AppContainer ACE.
+    // The journal's original identity disappeared during the atomic replacement.
+    // Recovery removes the job SID from the current exact object and candidate,
+    // then ordinary revocation removes the stable parent/publication grants.
     const nextJournal = await broker.inspect(journal);
-    await broker.acl(journal, sid, 'publish-file', true, { identity: nextJournal.identity });
+    const candidate = join(publication, 'versions', 'synthetic-version-granted');
+    const candidateInfo = await broker.inspect(candidate);
+    await broker.lock(parent, 'acl');
+    try {
+      await broker.recoverAcl(journal, sid, { identity: nextJournal.identity, anchor: parent, anchorIdentity: parentInfo.identity });
+      await broker.recoverAcl(candidate, sid, { identity: candidateInfo.identity, anchor: publication, anchorIdentity: publicationInfo.identity });
+    } finally { await broker.lock(parent, 'acl', true); }
     await broker.acl(publication, sid, 'output', true, { identity: publicationInfo.identity });
     await broker.acl(parent, sid, 'publish-parent', true, { identity: parentInfo.identity });
+    assert.deepEqual(aclEntries(journal, sid), []);
+    assert.deepEqual(aclEntries(candidate, sid), []);
+    assert.deepEqual(aclEntries(join(candidate, 'safe.txt'), sid), []);
     const revoked = (await worker.request({ op: 'publish-probe', mode: 'revoked', paths })).result;
-    assert.ok(Object.values(revoked).every(value => value === false), JSON.stringify(revoked));
+    assert.equal(revoked.tokenSidMatches, true);
+    assert.equal(revoked.wrongSidDenied, true);
+    assert.ok(Object.entries(revoked).every(([name, value]) => ['tokenSidMatches', 'wrongSidDenied'].includes(name) || value === false), JSON.stringify(revoked));
     assert.equal((await worker.request({ op: 'close' })).profileDeleted, true);
   } finally {
     if (worker) await worker.end();

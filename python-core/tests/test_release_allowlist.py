@@ -74,6 +74,18 @@ def _snapshot(root):
     return found
 
 
+def _file_metadata(root):
+    records = []
+    for directory, _children, files in os.walk(str(root)):
+        for name in files:
+            full = os.path.join(directory, name)
+            with open(full, 'rb') as handle:
+                data = handle.read()
+            records.append({'path': os.path.relpath(full, str(root)).replace('\\', '/'),
+                            'byteSize': len(data), 'digest': hashlib.sha256(data).hexdigest()})
+    return records
+
+
 class ReleaseTestCase(unittest.TestCase):
     def setUp(self):
         shutil.rmtree(str(BASE), ignore_errors=True)
@@ -357,6 +369,32 @@ class TestThePlanAndTheBuild(ReleaseTestCase):
         self.assertFalse(os.path.exists(str(self.target)), '计划不该建目标目录')
         self.assertEqual(plan['counts']['copyCount'], 3)
         self.assertEqual(plan['counts']['refusedCount'], 1)
+
+    def test_metadata_plan_matches_disk_copies_exclusions_digest_and_writes_nothing(self):
+        self.good()
+        _write(self.source, 'documents/notes.txt', '不发布')
+        _write(self.source, 'assets/附表.md', '放错位置')
+        _write(self.source, 'drafts/草稿.md', '不在布局内')
+        before = _snapshot(self.source)
+        metadata = _file_metadata(self.source)
+        disk = ra.plan(str(self.source), str(self.target))
+        self.assertTrue(callable(getattr(ra, 'plan_entries', None)))
+        memory = ra.plan_entries(metadata)
+        self.assertEqual(disk, memory)
+        self.assertEqual(before, _snapshot(self.source))
+        self.assertFalse(os.path.exists(str(self.target)))
+
+    def test_metadata_plan_and_disk_plan_stop_on_the_same_file_bound(self):
+        _write(self.source, 'documents/big.md', b'x' * (ra.MAX_FILE_BYTES + 1))
+        metadata = _file_metadata(self.source)
+        self.assertTrue(callable(getattr(ra, 'plan_entries', None)))
+        with self.assertRaises(ra.ReleaseAllowlistError) as disk:
+            ra.plan(str(self.source), str(self.target))
+        with self.assertRaises(ra.ReleaseAllowlistError) as memory:
+            ra.plan_entries(metadata)
+        self.assertEqual(disk.exception.code, memory.exception.code)
+        self.assertEqual('SENSITIVE_RELEASE_ENTRY_TOO_LARGE', memory.exception.code)
+        self.assertFalse(os.path.exists(str(self.target)))
 
     def test_the_build_writes_the_bytes_the_plan_described(self):
         self.good()

@@ -388,6 +388,15 @@ def _refused(relative, code):
     return {'path': relative, 'code': code}
 
 
+def _extension_refusal(name, extensions):
+    extension = extension_of(name)
+    if extension not in ALLOWED_EXTENSIONS:
+        return CODE_EXTENSION_NOT_ALLOWED
+    if extension not in extensions:
+        return CODE_MISPLACED_MATERIAL
+    return None
+
+
 class _Collector(object):
     """The two lists, plus the one bound that has to hold while they fill."""
 
@@ -429,12 +438,9 @@ def _inspect_file(full, relative, directory, extensions, collector):
     if not os.path.isfile(full):
         collector.add_refusal(relative, CODE_ENTRY_NOT_A_FILE)
         return
-    extension = extension_of(name)
-    if extension not in ALLOWED_EXTENSIONS:
-        collector.add_refusal(relative, CODE_EXTENSION_NOT_ALLOWED)
-        return
-    if extension not in extensions:
-        collector.add_refusal(relative, CODE_MISPLACED_MATERIAL)
+    refusal = _extension_refusal(name, extensions)
+    if refusal is not None:
+        collector.add_refusal(relative, refusal)
         return
     size = os.path.getsize(full)
     if size > MAX_FILE_BYTES:
@@ -503,6 +509,77 @@ def _counts(copies, refused):
     return {key: counts[key] for key in COUNT_KEYS}
 
 
+def _plan_payload(copies, refused):
+    payload = {'schemaVersion': 1, 'allowlistVersion': ALLOWLIST_VERSION,
+               'copies': copies, 'refused': refused, 'counts': _counts(copies, refused)}
+    payload['planDigest'] = digest_of_plan(payload)
+    return payload
+
+
+def plan_entries(files):
+    """Read-only plan from already verified ordinary-file size/digest metadata.
+
+    This does not authorize publication: metadata cannot attest file identity,
+    links or the bytes themselves. A later disk ``plan``/``build`` must rewalk the
+    exact safe source package and compare its plan digest before writing output.
+    """
+    if type(files) is not list:
+        raise ReleaseAllowlistError(CODE_PLAN_INVALID)
+    groups, root_files, seen = {}, {}, set()
+    for item in files:
+        if type(item) is not dict or set(item) != {'path', 'byteSize', 'digest'}:
+            raise ReleaseAllowlistError(CODE_PLAN_INVALID)
+        path, size, digest = item['path'], item['byteSize'], item['digest']
+        if (type(path) is not str or not path or '\\' in path or '\x00' in path
+                or ':' in path or path.startswith('/') or path in seen
+                or type(size) is not int or size < 0 or type(digest) is not str
+                or re.fullmatch(r'[0-9a-f]{64}', digest) is None):
+            raise ReleaseAllowlistError(CODE_PLAN_INVALID)
+        parts = path.split('/')
+        if len(parts) not in (1, 2) or any(part in ('', '.', '..') for part in parts):
+            raise ReleaseAllowlistError(CODE_PLAN_INVALID)
+        seen.add(path)
+        if len(parts) == 1:
+            root_files[path] = item
+        else:
+            groups.setdefault(parts[0], {})[parts[1]] = item
+    if set(root_files) & set(groups):
+        raise ReleaseAllowlistError(CODE_PLAN_INVALID)
+    collector = _Collector()
+    for name in sorted(set(root_files) | set(groups), key=_sort_key):
+        if name in groups:
+            if private_marker(name) is not None:
+                collector.add_refusal(name, CODE_NAME_IS_PRIVATE)
+                continue
+            directory, extensions = placement(name)
+            if directory is None:
+                collector.add_refusal(name, CODE_DIRECTORY_NOT_ALLOWED)
+                continue
+            for child in sorted(groups[name], key=_sort_key):
+                item = groups[name][child]
+                relative = '%s/%s' % (directory, child)
+                if private_marker(child) is not None:
+                    collector.add_refusal(relative, CODE_NAME_IS_PRIVATE)
+                    continue
+                refusal = _extension_refusal(child, extensions)
+                if refusal is not None:
+                    collector.add_refusal(relative, refusal)
+                    continue
+                if item['byteSize'] > MAX_FILE_BYTES:
+                    raise ReleaseAllowlistError(CODE_ENTRY_TOO_LARGE)
+                collector.add_copy({'path': relative, 'kind': KIND_OF_DIRECTORY[directory],
+                                    'byteSize': item['byteSize'], 'digest': item['digest']})
+        else:
+            if private_marker(name) is not None:
+                collector.add_refusal(name, CODE_NAME_IS_PRIVATE)
+                continue
+            refusal = _extension_refusal(name, ())
+            collector.add_refusal(name, refusal)
+    collector.copies.sort(key=lambda entry: _sort_key(entry['path']))
+    collector.refused.sort(key=lambda item: (_sort_key(item['path']), item['code']))
+    return _plan_payload(collector.copies, collector.refused)
+
+
 def _check_target_path(target):
     """Reject redirected destinations, including missing children of junctions."""
     current = os.path.abspath(target)
@@ -552,15 +629,7 @@ def plan(source_root, target_root):
     """
     source, _target = _checked_roots(source_root, target_root)
     copies, refused = _walk_source(source)
-    payload = {
-        'schemaVersion': 1,
-        'allowlistVersion': ALLOWLIST_VERSION,
-        'copies': copies,
-        'refused': refused,
-        'counts': _counts(copies, refused),
-    }
-    payload['planDigest'] = digest_of_plan(payload)
-    return payload
+    return _plan_payload(copies, refused)
 
 
 def _target_state(target):

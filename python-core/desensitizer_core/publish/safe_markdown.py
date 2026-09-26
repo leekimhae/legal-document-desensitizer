@@ -953,8 +953,54 @@ def sanitize(documents, release_id):
         'stats': stats,
     }
     report['reportDigest'] = _digest(json.dumps(report, ensure_ascii=False, sort_keys=True,
-                                                separators=(',', ':')))
+                                                 separators=(',', ':')))
     return report
+
+
+def sanitize_with_text(documents, release_id):
+    """Return the existing report and its fixed-point safe Markdown documents.
+
+    Input documents contain only a publication UUID and Markdown. Their release
+    paths are derived here, never supplied by the caller or copied from Markdown.
+    Each returned body is reconstructed from the report's removals and checked
+    against every round digest before it can be handed to a publisher.
+    """
+    if type(documents) is not list or not documents:
+        raise PublishError('SENSITIVE_PUBLISH_INPUT_INVALID')
+    if len(documents) > MAX_DOCUMENTS:
+        raise PublishError('SENSITIVE_PUBLISH_TOO_MANY_DOCUMENTS')
+    prepared = []
+    for document in documents:
+        if type(document) is not dict or set(document) != {'documentId', 'markdown'}:
+            raise PublishError('SENSITIVE_PUBLISH_INPUT_INVALID')
+        document_id = document['documentId']
+        if type(document_id) is not str or re.fullmatch(RELEASE_ID_PATTERN, document_id) is None:
+            raise PublishError('SENSITIVE_PUBLISH_INPUT_INVALID')
+        prepared.append({'documentId': document_id,
+                         'path': 'versions/%s/documents/%s.md' % (release_id, document_id),
+                         'markdown': document['markdown']})
+
+    report = sanitize(prepared, release_id)
+    safe_documents = []
+    for document, recorded in zip(prepared, report['documents']):
+        current = document['markdown']
+        if _digest(current) != recorded['sourceDigest']:
+            raise PublishError('SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED')
+        for detail in recorded['roundDetails']:
+            if _digest(current) != detail['inputDigest'] or len(current) != detail['inputLength']:
+                raise PublishError('SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED')
+            removals = sorted((span for finding in recorded['findings']
+                               if finding['round'] == detail['round']
+                               for span in finding['removals']), key=lambda item: item['start'])
+            current = _apply_removals(current, removals)
+            if _digest(current) != detail['outputDigest'] or len(current) != detail['outputLength']:
+                raise PublishError('SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED')
+        if not recorded['converged'] or _digest(current) != recorded['safeDigest'] \
+                or len(current) != recorded['safeLength']:
+            raise PublishError('SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED')
+        safe_documents.append({'documentId': document['documentId'], 'path': document['path'],
+                               'markdown': current})
+    return {'report': report, 'documents': safe_documents}
 
 
 def contract():

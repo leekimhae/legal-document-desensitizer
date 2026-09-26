@@ -7,6 +7,7 @@ descends into and `os.path.islink` does not report) and two spellings of one
 Unicode name.  A test that described them in a data structure instead would be
 measuring a `startswith` on a string this file invented.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -18,6 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parents[1]))
 from desensitizer_core.publish import agent_index as ai  # noqa: E402
+from desensitizer_core.publish import atomic_release as ar  # noqa: E402
+from desensitizer_core.publish import release_allowlist as ra  # noqa: E402
 from desensitizer_core.publish import safe_markdown as sm  # noqa: E402
 
 REPO = Path(__file__).absolute().parents[2]
@@ -38,6 +41,21 @@ def _sanitized(markdown, artifact_id=DOC_ID):
     report = sm.sanitize([{'documentId': 'm1', 'path': _document_path(artifact_id),
                            'markdown': markdown}], RELEASE_ID)
     return report, _safe_text(markdown, report['documents'][0])
+
+
+def _material_metadata(root):
+    records = []
+    for directory, _children, files in os.walk(root):
+        for name in files:
+            full = os.path.join(directory, name)
+            relative = os.path.relpath(full, root).replace('\\', '/')
+            if relative in (ai.SAFETY_REPORT_NAME, ai.BOUNDARY_FILES[0][0]):
+                continue
+            with open(full, 'rb') as handle:
+                data = handle.read()
+            records.append({'path': relative, 'byteSize': len(data),
+                            'digest': hashlib.sha256(data).hexdigest()})
+    return records
 
 
 def _safe_text(source, document):
@@ -103,6 +121,75 @@ class TreeTestCase(unittest.TestCase):
         for path, data in documents.items():
             self.write(path, data)
         return self.root, report
+
+
+class InMemoryPlanTest(TreeTestCase):
+    def release_with_source_count(self, count):
+        root, report = self.release('本院认为。\n', assets=())
+        for number in range(count - 1):
+            self.write('assets/f%04d.png' % number, PNG)
+        ai.write_report(root, report)
+        metadata = _material_metadata(root)
+        self.assertEqual(count, len(metadata))
+        return root, report, metadata
+
+    def test_510_source_entries_leave_room_for_both_boundary_documents(self):
+        root, report, metadata = self.release_with_source_count(510)
+        planned = ai.plan_index(metadata, report)
+        disk = ai.build_index(root, report)
+        self.assertEqual(planned, disk)
+        ai.write_release(root, *disk)
+        prepared = ar.prepare(root, RELEASE_ID)
+        self.assertEqual(ai.MAX_ENTRIES, prepared['entryCount'])
+
+    def test_511_source_entries_refuse_before_a_boundary_file_is_written(self):
+        root, report, metadata = self.release_with_source_count(511)
+        self.assertEqual(511, ra.plan_entries(metadata)['counts']['copyCount'])
+        for build in (lambda: ai.plan_index(metadata, report),
+                      lambda: ai.build_index(root, report)):
+            with self.assertRaises(ai.AgentIndexError) as caught:
+                build()
+            self.assertEqual(ai.CODE_TOO_MANY_ENTRIES, caught.exception.code)
+        self.assertFalse(os.path.exists(os.path.join(root, ai.BOUNDARY_FILES[0][0])))
+
+    def test_plan_matches_disk_index_report_note_and_digest_without_writes(self):
+        root, report = self.release('本院认为，原告【姓名1】。\n',
+                                    extra_documents=[(DOC_TWO, '被告【姓名2】已到庭。\n')])
+        ai.write_report(root, report)
+        metadata = _material_metadata(root)
+        before = {path: (os.stat(os.path.join(root, path)).st_mtime_ns,
+                         Path(root, path).read_bytes()) for path in
+                  [item['path'] for item in metadata] + [ai.SAFETY_REPORT_NAME]}
+        disk = ai.build_index(root, report)
+        self.assertTrue(callable(getattr(ai, 'plan_index', None)))
+        memory = ai.plan_index(metadata, report)
+        self.assertEqual(disk, memory)
+        self.assertEqual(before, {path: (os.stat(os.path.join(root, path)).st_mtime_ns,
+                                        Path(root, path).read_bytes()) for path in before})
+        self.assertFalse(os.path.exists(os.path.join(root, ai.BOUNDARY_FILES[0][0])))
+
+    def test_plan_and_disk_reject_original_document_bytes_by_the_same_code(self):
+        source = '原告【姓名1】参见 [卷宗](http://case.example.cn/1)。\n'
+        report, _safe = _sanitized(source)
+        self.write('documents/%s.md' % DOC_ID, source)
+        ai.write_report(self.root, report)
+        metadata = _material_metadata(self.root)
+        self.assertTrue(callable(getattr(ai, 'plan_index', None)))
+        with self.assertRaises(ai.AgentIndexError) as disk:
+            ai.build_index(self.root, report)
+        with self.assertRaises(ai.AgentIndexError) as memory:
+            ai.plan_index(metadata, report)
+        self.assertEqual(disk.exception.code, memory.exception.code)
+        self.assertEqual('SENSITIVE_AGENT_RELEASE_NOT_CLEANED', memory.exception.code)
+
+    def test_changed_report_bytes_cannot_match_the_read_only_index_digest(self):
+        root, report = self.release('本院认为，原告【姓名1】。\n')
+        planned, _note = ai.plan_index(_material_metadata(root), report)
+        ai.write_report(root, report)
+        with open(os.path.join(root, ai.SAFETY_REPORT_NAME), 'ab') as handle:
+            handle.write(b' ')
+        actual, _note = ai.build_index(root, report)
+        self.assertNotEqual(planned['indexDigest'], actual['indexDigest'])
 
 
 # ---------------------------------------------------------------------------

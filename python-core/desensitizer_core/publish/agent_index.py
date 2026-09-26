@@ -43,6 +43,7 @@ import json
 import os
 import unicodedata
 
+from . import release_allowlist as ra
 from . import safe_markdown as sm
 
 INDEX_VERSION = 'agent-index-v1'
@@ -357,6 +358,10 @@ def resolve_request(root, index, request):
     if not is_inside(real_root, landed):
         raise AgentIndexError(CODE_LINK_ESCAPES_RELEASE,
                               '`%s` 的落点不在本目录内' % inside_spelling)
+    return _canonical_index_path(index, inside_spelling)
+
+
+def _canonical_index_path(index, inside_spelling):
     allowed = {}
     for entry in index['entries']:
         allowed[_fold_key(entry['path'])] = entry['path']
@@ -377,6 +382,17 @@ def resolve_request(root, index, request):
 # ---------------------------------------------------------------------------
 # Walking the release
 # ---------------------------------------------------------------------------
+def _check_entry_budget(entries, excluded):
+    """Reserve the boundary note that publication adds after indexing.
+
+    The walk skips that note because it describes the index, but the atomic
+    candidate counts it as a file. Its slot is therefore part of this budget.
+    """
+    if len(entries) + len(excluded) + len(BOUNDARY_FILES) > MAX_ENTRIES:
+        raise AgentIndexError(CODE_TOO_MANY_ENTRIES,
+                              '条目、排除与边界合计已超过上限 %d' % MAX_ENTRIES)
+
+
 def _walk(root):
     """Every file under `root`, split into materials, exclusions and boundary.
 
@@ -428,9 +444,12 @@ def _walk(root):
         # thousand files in order to then announce that there are too many would
         # be work nobody asked for, and the bound is about what this layer is
         # willing to index at all.
-        if len(entries) + len(excluded) > MAX_ENTRIES:
-            raise AgentIndexError(CODE_TOO_MANY_ENTRIES,
-                                  '条目与排除合计已超过上限 %d' % MAX_ENTRIES)
+        _check_entry_budget(entries, excluded)
+    return _finalize_entries(entries, excluded)
+
+
+def _finalize_entries(entries, excluded):
+    """Apply the same collision, kind and ordering rules to either source."""
     # Two names that a reader cannot tell apart.  Both are excluded rather than
     # one being picked: nothing here can say which spelling is the real one, and
     # an index line a reader cannot act on is worse than a line saying so.
@@ -555,6 +574,41 @@ def build_index(root, report):
         raise AgentIndexError(CODE_RELEASE_INVALID, '`%s` 不是目录' % root)
     _check_report(report)
     entries, excluded = _walk(root)
+    return _index_from_entries(entries, excluded, report, root)
+
+
+def plan_index(files, report):
+    """Read-only prospective index over a verified safe source file list.
+
+    ``files`` contains ordinary source material metadata, not the report. The
+    exact report bytes this module would write are included before indexing.
+    This plan is not publication authorization: disk ``build_index`` must walk
+    the constructed candidate again and match its digest before publication.
+    """
+    _check_report(report)
+    try:
+        source_plan = ra.plan_entries(files)
+    except ra.ReleaseAllowlistError as error:
+        code = (CODE_ENTRY_TOO_LARGE if error.code == ra.CODE_ENTRY_TOO_LARGE else
+                CODE_TOO_MANY_ENTRIES if error.code == ra.CODE_TOO_MANY_ENTRIES else
+                CODE_RELEASE_INVALID)
+        raise AgentIndexError(code) from error
+    if source_plan['refused']:
+        raise AgentIndexError(CODE_RELEASE_INVALID, '安全来源含允许列表排除项')
+    report_bytes = _encode_document(report)
+    if len(report_bytes) > MAX_FILE_BYTES:
+        raise AgentIndexError(CODE_ENTRY_TOO_LARGE)
+    entries = [{'path': item['path'], 'kind': None, 'byteSize': item['byteSize'],
+                'digest': item['digest']} for item in source_plan['copies']]
+    entries.append({'path': SAFETY_REPORT_NAME, 'kind': None,
+                    'byteSize': len(report_bytes), 'digest': _digest_bytes(report_bytes)})
+    _check_entry_budget(entries, [])
+    entries, excluded = _finalize_entries(entries, [])
+    return _index_from_entries(entries, excluded, report, None)
+
+
+def _index_from_entries(entries, excluded, report, root):
+    """One reconciliation and digest path for disk and read-only planning."""
     _reconcile(entries, report)
     counts, aliases = _counts(entries, excluded)
     payload = {
@@ -574,7 +628,8 @@ def build_index(root, report):
     # disagree - which is why it is proved with a mutation instead of an input.
     for entry in entries:
         try:
-            resolved = resolve_request(root, payload, entry['path'])
+            resolved = (resolve_request(root, payload, entry['path']) if root is not None
+                        else _canonical_index_path(payload, '/'.join(_request_path(entry['path']))))
         except AgentIndexError as error:
             raise AgentIndexError(CODE_WALK_UNSTABLE,
                                   '`%s` 被自己的解析器拒绝为 %s' % (entry['path'], error.code))

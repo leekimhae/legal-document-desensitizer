@@ -97,6 +97,73 @@ def fixture_documents(case_id):
     raise AssertionError('no case ' + case_id)
 
 
+def publication_documents(case_id):
+    for case in CORPUS['cases']:
+        if case['caseId'] == case_id:
+            return [{'documentId': entry['artifactId'], 'markdown': entry['markdown']}
+                    for entry in case['documents']]
+    raise AssertionError('no case ' + case_id)
+
+
+class SafeTextOutput(unittest.TestCase):
+    """Publication receives only the fixed-point text, bound to derived paths."""
+
+    def publish(self, documents):
+        self.assertTrue(callable(getattr(sm, 'sanitize_with_text', None)))
+        return sm.sanitize_with_text(documents, RELEASE)
+
+    def test_clean_document_retains_its_text_and_uses_a_derived_path(self):
+        documents = publication_documents('clean')
+        result = self.publish(documents)
+        document = result['documents'][0]
+        expected_path = 'versions/%s/documents/%s.md' % (RELEASE, documents[0]['documentId'])
+        self.assertEqual(expected_path, document['path'])
+        self.assertEqual(documents[0]['markdown'], document['markdown'])
+        self.assertEqual(sm._digest(document['markdown']),
+                         result['report']['documents'][0]['safeDigest'])
+        self.assertEqual(result['report'], sm.sanitize([{
+            'documentId': documents[0]['documentId'], 'path': expected_path,
+            'markdown': documents[0]['markdown']}], RELEASE))
+
+    def test_malicious_links_and_resources_cannot_survive_as_publication_text(self):
+        documents = publication_documents('vectors')
+        result = self.publish(documents)
+        safe = result['documents'][0]['markdown']
+        self.assertNotEqual(documents[0]['markdown'], safe)
+        for secret in ('https://', 'javascript:', 'file:', 'C:\\', 'win.ini', '<script>',
+                       '13800138000', '\u200b', '../../02_解析中间产物'):
+            self.assertNotIn(secret, safe)
+        self.assertIn('../assets/' + ASSET + '.png', safe)
+        self.assertEqual(sm._digest(safe), result['report']['documents'][0]['safeDigest'])
+
+    def test_later_round_removal_is_applied_before_returning_text(self):
+        documents = publication_documents('rounds')
+        result = self.publish(documents)
+        safe = result['documents'][0]['markdown']
+        self.assertEqual('命令  在此。', safe)
+        self.assertEqual(3, result['report']['documents'][0]['rounds'])
+        self.assertEqual(sm._digest(safe), result['report']['documents'][0]['safeDigest'])
+
+    def test_only_trusted_uuid_ids_can_name_publication_files(self):
+        document = publication_documents('clean')[0]
+        self.assertEqual('SENSITIVE_PUBLISH_INPUT_INVALID', refusal(lambda:
+            self.publish([{**document, 'path': '../../原文.md'}])))
+        self.assertEqual('SENSITIVE_PUBLISH_INPUT_INVALID', refusal(lambda:
+            self.publish([{**document, 'documentId': 'not-a-uuid'}])))
+
+    def test_text_limit_is_enforced_before_publication_text_is_returned(self):
+        document = publication_documents('clean')[0]
+        document['markdown'] = 'x' * (sm.MAX_TEXT_CHARACTERS + 1)
+        self.assertEqual('SENSITIVE_PUBLISH_TEXT_TOO_LONG', refusal(lambda:
+            self.publish([document])))
+
+    def test_document_count_bound_is_checked_before_any_document_name(self):
+        documents = [publication_documents('clean')[0]] * sm.MAX_DOCUMENTS
+        documents.append({'documentId': '../bad', 'markdown': 'text'})
+        self.assertEqual('SENSITIVE_PUBLISH_TOO_MANY_DOCUMENTS', refusal(lambda:
+            self.publish(documents)))
+
+
 class Deobfuscation(unittest.TestCase):
     """A destination is classified after it is decoded, and the disguise is named."""
 

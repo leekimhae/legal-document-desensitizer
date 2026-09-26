@@ -25,6 +25,7 @@ import struct
 import threading
 import time
 import traceback
+import uuid
 
 # Isolated embedded Python excludes the script directory and ignores PYTHONPATH.
 # Only this fixed installation package root is added, never cwd or caller paths.
@@ -58,9 +59,11 @@ _ENGINE_MESSAGE = "操作未能完成。"
 # the two paths; what `input` may contain is this module's business.
 _CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
                  "sensitive.manual", "sensitive.region-plan", "sensitive.region-final-plan",
-                 "sensitive.region-render")
+                 "sensitive.region-render", "sensitive.publish-safe-text")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
+_PUBLISH_METHODS = ("publish.inspect", "publish.recover", "publish.rollback")
+_PUBLISH_PARAMS = frozenset(("rootPath", "rootIdentity", "rootKey"))
 _SECRET_LABEL = b"SEN1"
 # The readings a case-level scan receipt carries about the *run* rather than about
 # any one document.  Taken from the engine's own per-text receipt rather than
@@ -166,6 +169,21 @@ def _validate(value):
                     or any(type(params[key]) is not str or not 1 <= len(params[key]) <= 32767
                            or "\0" in params[key] for key in ("inputPath", "outputPath"))
                     or type(params["input"]) is not dict):
+                raise ProtocolError()
+        elif value["method"] in _PUBLISH_METHODS:
+            method = value["method"]
+            expected = _PUBLISH_PARAMS | ({"adopt"} if method == "publish.recover" else
+                                          {"releaseId"} if method == "publish.rollback" else set())
+            if (set(params) != expected
+                    or type(params["rootPath"]) is not str
+                    or not 4 <= len(params["rootPath"]) <= 1024
+                    or "\0" in params["rootPath"]
+                    or type(params["rootIdentity"]) is not str
+                    or not _NATIVE_ID.fullmatch(params["rootIdentity"])
+                    or type(params["rootKey"]) is not str
+                    or not _HASH.fullmatch(params["rootKey"])
+                    or (method == "publish.recover" and type(params["adopt"]) is not bool)
+                    or (method == "publish.rollback" and not _uuid(params["releaseId"]))):
                 raise ProtocolError()
         elif value["method"] in ("document.convert", "document.pdf-sample"):
             if (set(params) != {"inputPath", "outputPath", "format", "sourceSha256", "inputIdentity", "outputDirectoryIdentity"}
@@ -586,13 +604,13 @@ def _region_bytes(path, identity, size, digest, limit):
     return body
 
 
-def _region_index(request, cwd, *, render=False):
+def _region_index(request, cwd, *, render=False, extra_keys=()):
     """Only the fixed job-owned index may name fixed job-owned PNG pages."""
     module = importlib.import_module('desensitizer_core.sensitive.regions')
     _case_inputs(request, cwd)
     params = request['params']['input']
     required = {'indexSha256', 'indexBytes', 'indexIdentity'}
-    if set(params) != required | ({'planDigest'} if render else set()):
+    if set(params) != required | ({'planDigest'} if render else set()) | set(extra_keys):
         raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
     if render and (type(params['planDigest']) is not str
                    or not _HASH.fullmatch(params['planDigest'])):
@@ -661,6 +679,101 @@ def case_region_final_plan(request, cwd):
         raise EngineError('RESOURCE_LIMIT')
     return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False,
             'receipt': plan}
+
+
+def _publish_document_id(release_id, source_id):
+    """Stable v4-shaped release name from a length-delimited internal ID."""
+    raw = source_id.encode('utf-8')
+    digest = hashlib.sha256(b'WB04a-safe-document-v1\0' + release_id.encode('ascii')
+                            + len(raw).to_bytes(4, 'big') + raw).digest()
+    return str(uuid.UUID(bytes=digest[:16], version=4))
+
+
+def case_publish_safe_text(request, cwd, control=None):
+    """Build only reviewed, sanitized text inside the case job's fixed output."""
+    from desensitizer_core.publish import agent_index, final_text, safe_markdown
+    from desensitizer_core.sensitive import regions
+
+    params = request['params']
+    reference = params['input']
+    if (set(reference) != {'indexSha256', 'indexBytes', 'indexIdentity',
+                           'releaseId', 'expectedContextDigest'}
+            or params['sourceSha256'] != reference['indexSha256']
+            or not _uuid(reference['releaseId'])
+            or type(reference['expectedContextDigest']) is not str
+            or not _HASH.fullmatch(reference['expectedContextDigest'])):
+        raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
+    index = _region_index(request, cwd, extra_keys={'releaseId', 'expectedContextDigest'})
+    try:
+        plan = regions.plan_final_regions(index['materials'], index['receipt'],
+               index['decision'], index['manualDraft'], verified_images=True)
+        if not plan['publishable']:
+            raise EngineError('SENSITIVE_REGION_AGENT_UNPUBLISHABLE')
+        if plan['contextDigest'] != reference['expectedContextDigest']:
+            raise EngineError('SENSITIVE_RELEASE_PLAN_STALE')
+        reviewed = final_text.derive_final_text(index['materials'], index['receipt'],
+                                                index['decision'], index['manualDraft'])
+        release_id = reference['releaseId']
+        renamed, seen = [], set()
+        for document in reviewed:
+            document_id = _publish_document_id(release_id, document['documentId'])
+            if document_id in seen:
+                raise EngineError('SENSITIVE_PUBLISH_DOCUMENT_DUPLICATE')
+            seen.add(document_id)
+            renamed.append({'documentId': document_id, 'markdown': document['markdown']})
+        safe = safe_markdown.sanitize_with_text(renamed, release_id)
+    except regions.RegionError as error:
+        raise EngineError(error.code) from None
+    except safe_markdown.PublishError as error:
+        raise EngineError(error.code) from None
+
+    if len(safe['documents']) != len(renamed):
+        raise WorkerError()
+    payloads = []
+    for source, document in zip(renamed, safe['documents']):
+        name = f'documents/{source["documentId"]}.md'
+        if document['path'] != f'versions/{release_id}/{name}':
+            raise WorkerError()
+        body = document['markdown'].encode('utf-8')
+        if len(body) > agent_index.MAX_FILE_BYTES:
+            raise EngineError(agent_index.CODE_ENTRY_TOO_LARGE)
+        payloads.append((name, body))
+    report = safe['report']
+    report_bytes = agent_index._encode_document(report)
+    if len(report_bytes) > agent_index.MAX_FILE_BYTES:
+        raise EngineError(agent_index.CODE_ENTRY_TOO_LARGE)
+    payloads.append((agent_index.SAFETY_REPORT_NAME, report_bytes))
+
+    output = Path(cwd) / 'publish-safe-text'
+    temporary = Path(cwd) / 'publish-safe-text.tmp'
+    if os.path.lexists(output) or os.path.lexists(temporary):
+        raise EngineError('SENSITIVE_PUBLISH_STAGING_INVALID')
+    if control is not None:
+        control.check_running()
+    temporary.mkdir()
+    (temporary / 'documents').mkdir()
+    files = []
+    for name, body in payloads:
+        if control is not None:
+            control.check_running()
+        target = temporary / name
+        with target.open('xb') as stream:
+            stream.write(body)
+            stream.flush()
+            os.fsync(stream.fileno())
+        with target.open('rb') as stream:
+            observed = stream.read(agent_index.MAX_FILE_BYTES + 1)
+        if len(observed) != len(body) or hashlib.sha256(observed).digest() != hashlib.sha256(body).digest():
+            raise EngineError('SENSITIVE_PUBLISH_STAGING_INVALID')
+        files.append({'name': name, 'bytes': len(body),
+                      'sha256': hashlib.sha256(body).hexdigest()})
+    if control is not None:
+        control.check_running()
+    os.rename(temporary, output)
+    return {'engine': 'sensitive', 'state': 'complete', 'operation': 'publish-safe-text',
+            'productionReady': False,
+            'receipt': {'releaseId': release_id, 'contextDigest': plan['contextDigest'],
+                        'reportDigest': report['reportDigest'], 'files': files}}
 
 
 def case_region_render(request, cwd, control=None):
@@ -844,6 +957,8 @@ def _dispatch_case(request, cwd, control):
         return case_region_final_plan(request, cwd)
     if method == "sensitive.region-render":
         return case_region_render(request, cwd, control)
+    if method == "sensitive.publish-safe-text":
+        return case_publish_safe_text(request, cwd, control)
     secret = control.take_secret()
     try:
         return case_vault_seal(request, cwd, secret)
@@ -852,6 +967,231 @@ def _dispatch_case(request, cwd, control):
         # was given, and it is dropped as soon as the key exists.
         for index in range(len(secret)):
             secret[index] = 0
+
+
+def _publish_root(request, cwd):
+    """Recheck the exact granted publication root before any engine I/O."""
+    from desensitizer_core.publish import atomic_release
+
+    params = request["params"]
+    root = _path(params["rootPath"])
+    if root.name != "02_Agent脱敏材料" or not _same_path(root, _path(str(cwd))):
+        raise EngineError("SENSITIVE_PUBLISH_ROOT_INVALID")
+    descriptor = _open_verified(root, params["rootIdentity"], True)
+    os.close(descriptor)
+    if atomic_release._root_key(str(root)) != params["rootKey"]:
+        raise EngineError("SENSITIVE_PUBLISH_STAGING_INVALID")
+    return root
+
+
+def _publish_status(value, root):
+    """Project an engine inspection to the bounded release.status vocabulary.
+
+    The engine's ledger can grow independently of one response frame. Main needs
+    only membership, never the history rows or full version metadata on the pipe.
+    An unreadable pointer or ledger makes membership unknowable and is refused.
+    """
+    from desensitizer_core.publish import atomic_release
+
+    issues = value.get("issues")
+    if type(issues) is not list:
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+    if "ledger:SENSITIVE_PUBLISH_LEDGER_INVALID" in issues:
+        raise EngineError("SENSITIVE_PUBLISH_LEDGER_INVALID")
+    if "pointer:SENSITIVE_PUBLISH_POINTER_INVALID" in issues:
+        raise EngineError("SENSITIVE_PUBLISH_POINTER_INVALID")
+    if "pointer:SENSITIVE_PUBLISH_POINTER_DANGLING" in issues:
+        raise EngineError("SENSITIVE_PUBLISH_POINTER_DANGLING")
+    raw_versions, ledger, staging = (value.get("versions"), value.get("ledger"),
+                                     value.get("staging"))
+    entries = [] if ledger is None else ledger.get("entries") if type(ledger) is dict else None
+    if type(raw_versions) is not list or type(entries) is not list or type(staging) is not list:
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+    if any(len(items) > atomic_release.MAX_ENTRIES
+           for items in (raw_versions, entries, staging, issues)):
+        raise EngineError(atomic_release.CODE_TOO_MANY_ENTRIES)
+    if any(type(issue) is not str or not re.fullmatch(
+            r"(pointer|journal|ledger|staging|stray):[^\s:]{1,160}", issue)
+           for issue in issues):
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+    versions = []
+    for entry in raw_versions:
+        release_id = entry.get("releaseId") if type(entry) is dict else None
+        if not _uuid(release_id):
+            raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+        # inspect() deliberately lists directory names without re-reading their
+        # bytes.  A chooser must not offer a bare or altered directory as an
+        # unclaimed version, so use the engine's own switch/recovery verifier.
+        verified_digest, reason = atomic_release._verify_version(str(root), release_id)
+        if reason is not None or verified_digest != entry.get("manifestDigest"):
+            raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+        versions.append(release_id)
+    if len(set(versions)) != len(versions):
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+    current = value.get("current")
+    if current is not None:
+        if (type(current) is not dict or not _uuid(current.get("releaseId"))
+                or type(current.get("manifestSha256")) is not str
+                or not _HASH.fullmatch(current["manifestSha256"])):
+            raise EngineError("SENSITIVE_PUBLISH_POINTER_INVALID")
+        current = {"releaseId": current["releaseId"],
+                   "manifestSha256": current["manifestSha256"]}
+        if current["releaseId"] not in versions:
+            raise EngineError("SENSITIVE_PUBLISH_POINTER_DANGLING")
+    published = set()
+    for entry in entries:
+        if type(entry) is not dict or not _uuid(entry.get("releaseId")):
+            raise EngineError("SENSITIVE_PUBLISH_LEDGER_INVALID")
+        if entry.get("kind") == atomic_release.LEDGER_KIND_PUBLISHED:
+            published.add(entry["releaseId"])
+    unclaimed = [release_id for release_id in versions
+                 if release_id not in published
+                 and (current is None or release_id != current["releaseId"])]
+    status = {"current": current, "versions": versions,
+              "unclaimed": unclaimed, "issues": issues}
+    if len(json.dumps(status, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_FRAME_BYTES - 4096:
+        raise EngineError(atomic_release.CODE_TOO_MANY_ENTRIES)
+    return status
+
+
+def _publish_receipt(value, operation, expected_release_id=None):
+    """An engine receipt may name release-relative objects, never local paths."""
+    if operation == "recover":
+        value = _publish_recover_view(value)
+    elif operation == "rollback":
+        value = _publish_rollback_view(value, expected_release_id)
+    def safe(item, depth=0):
+        if depth > 8:
+            return False
+        if type(item) is str:
+            return (len(item) <= 32767 and "\0" not in item
+                    and not re.search(r"[A-Za-z]:[\\/]|\\\\", item)
+                    and not item.startswith(("/", "\\"))
+                    and ".." not in re.split(r"[\\/]", item))
+        if type(item) is list:
+            return all(safe(child, depth + 1) for child in item)
+        if type(item) is dict:
+            return all(type(key) is str and safe(key, depth + 1)
+                       and safe(child, depth + 1)
+                       for key, child in item.items())
+        return item is None or type(item) in (int, bool)
+    if type(value) is not dict or not safe(value):
+        raise WorkerError("INTERNAL_ERROR")
+    return {"engine": "publish", "state": "complete", "operation": operation, "receipt": value,
+            "productionReady": False}
+
+
+def _publish_rollback_view(value, expected_release_id):
+    """A switched pointer is success only for the exact requested version."""
+    if (type(value) is not dict or not _uuid(expected_release_id)
+            or not {"releaseId", "previousReleaseId", "current"} <= set(value)):
+        raise WorkerError("INTERNAL_ERROR")
+    release_id, previous, current = (value.get("releaseId"),
+                                     value.get("previousReleaseId"), value.get("current"))
+    if (release_id != expected_release_id or (previous is not None and not _uuid(previous))
+            or type(current) is not dict or current.get("releaseId") != expected_release_id
+            or type(current.get("manifestSha256")) is not str
+            or not _HASH.fullmatch(current["manifestSha256"])):
+        raise WorkerError("INTERNAL_ERROR")
+    return {"releaseId": release_id, "previousReleaseId": previous,
+            "current": {"releaseId": expected_release_id,
+                        "manifestSha256": current["manifestSha256"]}}
+
+
+def _publish_recover_view(value):
+    """Keep recovery's decision, never its nested post-run ledger or journal."""
+    from desensitizer_core.publish import atomic_release
+
+    if type(value) is not dict or type(value.get("pointerRepaired")) is not bool:
+        raise WorkerError("INTERNAL_ERROR")
+    current = value.get("current")
+    if current is not None:
+        if (type(current) is not dict or not _uuid(current.get("releaseId"))
+                or type(current.get("manifestSha256")) is not str
+                or not _HASH.fullmatch(current["manifestSha256"])):
+            raise WorkerError("INTERNAL_ERROR")
+        current = {"releaseId": current["releaseId"],
+                   "manifestSha256": current["manifestSha256"]}
+    if value["pointerRepaired"] and current is None:
+        raise WorkerError("INTERNAL_ERROR")
+    actions, unreferenced = value.get("actions"), value.get("unreferenced")
+    if (type(actions) is not list or not actions
+            or type(unreferenced) is not list
+            or len(actions) > atomic_release.MAX_ENTRIES
+            or len(unreferenced) > atomic_release.MAX_ENTRIES):
+        raise EngineError(atomic_release.CODE_TOO_MANY_ENTRIES)
+    bare = {atomic_release.ACTION_CLEARED_JOURNAL, atomic_release.ACTION_NOTHING_TO_DO}
+    named = {atomic_release.ACTION_REMOVED_STAGING, atomic_release.ACTION_REMOVED_STRAY,
+             atomic_release.ACTION_REPAIRED_POINTER, atomic_release.ACTION_LEFT_UNRECOGNISED,
+             atomic_release.ACTION_KEPT_UNREFERENCED}
+    for action in actions:
+        if type(action) is not str:
+            raise WorkerError("INTERNAL_ERROR")
+        name, sep, obj = action.partition(":")
+        if name in bare:
+            if sep:
+                raise WorkerError("INTERNAL_ERROR")
+        elif (name not in named or not sep or not obj or len(obj) > 255
+              or re.search(r'[/\\:*?"<>|\x00-\x1f]', obj)):
+            raise WorkerError("INTERNAL_ERROR")
+    if atomic_release.ACTION_NOTHING_TO_DO in actions and len(actions) != 1:
+        raise WorkerError("INTERNAL_ERROR")
+    if any(not _uuid(item) for item in unreferenced):
+        raise WorkerError("INTERNAL_ERROR")
+    return {"pointerRepaired": value["pointerRepaired"], "current": current,
+            "actions": actions, "unreferenced": unreferenced}
+
+
+def _publish_recover_preflight(root, adopt):
+    """Bound a write's later report before the engine cleans or repairs disk."""
+    from desensitizer_core.publish import atomic_release
+
+    snapshot = atomic_release.inspect(str(root))
+    _publish_status(snapshot, root)
+    parent = os.path.dirname(str(root))
+    prefix = atomic_release._staging_prefix(str(root))
+    prefixed = [name for name in os.listdir(parent) if name.startswith(prefix)]
+    # Each parent entry yields at most one action.  Other actions name a version,
+    # a root stray, a .next sibling, a pointer repair or a cleared journal.
+    journal = snapshot["journal"]
+    upper = (len(prefixed) + len(snapshot["versions"]) + len(snapshot["strays"])
+             + int(snapshot["journalStray"]) + int(snapshot["ledgerStray"])
+             + int(adopt) + int(journal is not None and journal["state"] != "idle"))
+    upper = max(1, upper)  # The engine substitutes nothing-to-do for an empty list.
+    if upper > atomic_release.MAX_ENTRIES:
+        raise EngineError(atomic_release.CODE_TOO_MANY_ENTRIES)
+    for name in prefixed:
+        if len(name) > 255 or re.search(r'[/\\:*?"<>|\x00-\x1f]', name):
+            raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+
+
+def _dispatch_publish(request, cwd):
+    from desensitizer_core.publish import atomic_release, windows_acl
+
+    root = _publish_root(request, cwd)
+    method, params = request["method"], request["params"]
+    if method == "publish.inspect":
+        return _publish_receipt(_publish_status(atomic_release.inspect(str(root)), root), "inspect")
+    if method == "publish.recover":
+        _publish_recover_preflight(root, params["adopt"])
+    else:
+        # The engine accepts older textual version names, but this wire surface
+        # promises UUIDs.  Refuse before switch rather than discovering an
+        # unreportable previousReleaseId after the pointer has moved.
+        current = atomic_release._read_pointer(str(root))
+        if current is not None and not _uuid(current["releaseId"]):
+            raise EngineError("SENSITIVE_PUBLISH_POINTER_INVALID")
+    # The SID is read from this worker's token. A caller-supplied SID would let a
+    # request select a different principal and break the narrow parent ACL.
+    sid = windows_acl.current_appcontainer_sid()
+    if method == "publish.recover":
+        value = atomic_release.recover(str(root), adopt=params["adopt"],
+                                       secure_sid=sid, expected_root_key=params["rootKey"])
+    else:
+        value = atomic_release.rollback(str(root), to=params["releaseId"],
+                                        secure_sid=sid, expected_root_key=params["rootKey"])
+    return _publish_receipt(value, "recover" if method == "publish.recover" else "rollback",
+                            params["releaseId"] if method == "publish.rollback" else None)
 
 
 class _Control:
@@ -1140,6 +1480,8 @@ def run_worker(input_stream, output_stream, cwd):
         emit("progress", stage="checking", percent=10)
         if request["method"] in _CASE_METHODS:
             return run_case(request, cwd, control, emit)
+        if request["method"] in _PUBLISH_METHODS:
+            return run_publish(request, cwd, control, emit)
         if request["method"] == "core.status":
             with control.lock:
                 control.check()
@@ -1285,6 +1627,34 @@ def run_case(request, cwd, control, emit):
         if container is not None:
             _commit_case(container, Path(cwd), request, control)
         emit("result", result=result)
+        return 0
+
+
+def run_publish(request, cwd, control, emit):
+    """One bounded publish primitive; Main owns readiness and H1-H6 gates."""
+    completed = queue.Queue(maxsize=1)
+
+    def work():
+        try:
+            completed.put(("result", _dispatch_publish(request, cwd)))
+        except BaseException as error:
+            candidate = getattr(error, "code", None)
+            completed.put(("error", candidate if type(candidate) is str else "INTERNAL_ERROR"))
+
+    threading.Thread(target=work, daemon=True).start()
+    while True:
+        control.check_running()
+        try:
+            kind, value = completed.get(timeout=0.01)
+        except queue.Empty:
+            continue
+        if kind == "error":
+            if value in _ERRORS:
+                raise WorkerError(value)
+            raise EngineError(value)
+        control.terminal = True
+        emit("progress", stage="complete", percent=100)
+        emit("result", result=value)
         return 0
 
 

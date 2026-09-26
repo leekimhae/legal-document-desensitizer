@@ -5,6 +5,7 @@ const module = await import('../../desktop/electron/ipc/sidecar-codec.ts').catch
   if (error.code === 'ERR_MODULE_NOT_FOUND') return {};
   throw error;
 });
+const contracts = await import('../../desktop/shared/sidecar-contract.ts');
 const request = () => ({
   protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId: randomUUID(), caseId: randomUUID(),
   method: 'core.status', params: {}, timeoutMs: 100,
@@ -82,6 +83,93 @@ test('unapproved payloads cannot be encoded for a sidecar', () => {
   decoder();
   assert.throws(() => module.encodeFrame({ ...request(), method: 'shell.exec' }), { message: 'PROTOCOL_ERROR' });
   assert.throws(() => module.encodeFrame({ ...request(), params: { data: 'x'.repeat(1_048_577) } }), { message: 'PROTOCOL_ERROR' });
+});
+
+test('publish sidecar methods require pinned root, a closed operation and no frame SID', () => {
+  const common = { rootPath: 'C:\\case\\02_Agent脱敏材料',
+    rootIdentity: '00000001:0000000000000002', rootKey: 'a'.repeat(64) };
+  for (const [method, extra] of [
+    ['publish.inspect', {}], ['publish.recover', { adopt: false }],
+    ['publish.rollback', { releaseId: randomUUID() }],
+  ]) {
+    const input = { ...request(), method, params: { ...common, ...extra } };
+    assert.deepEqual(new module.FrameDecoder().push(rawFrame(input)), [input]);
+    for (const bad of [{ secureSid: 'S-1-15-2-1' }, { rootIdentity: 'bad' }, { rootKey: 'bad' }])
+      assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...input, params: { ...input.params, ...bad } })),
+        { message: 'PROTOCOL_ERROR' });
+  }
+  const recover = { ...request(), method: 'publish.recover', params: { ...common, adopt: false } };
+  assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...recover,
+    params: { ...recover.params, adopt: 'false' } })), { message: 'PROTOCOL_ERROR' });
+  assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...recover,
+    params: { ...recover.params, rootPath: 'C:\\case\\..\\02_Agent脱敏材料' } })),
+    { message: 'PROTOCOL_ERROR' });
+  assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...recover,
+    method: 'publish.delete' })), { message: 'PROTOCOL_ERROR' });
+  const terminal = { ...result(recover), result: { engine: 'publish', state: 'complete',
+    operation: 'inspect', receipt: { current: null, versions: [], unclaimed: [], issues: [] },
+    productionReady: false } };
+  assert.deepEqual(new module.FrameDecoder().push(rawFrame(terminal)), [terminal]);
+  for (const receipt of [
+    { ...terminal.result.receipt, ledger: { entries: [] } },
+    { ...terminal.result.receipt, versions: Array.from({ length: 513 }, () => randomUUID()) },
+    { ...terminal.result.receipt, versions: ['foreign-release'] },
+  ]) assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...terminal,
+    result: { ...terminal.result, receipt } })), { message: 'PROTOCOL_ERROR' });
+  const recovery = { ...terminal, result: { ...terminal.result, operation: 'recover',
+    receipt: { pointerRepaired: false, current: null, actions: ['nothing-to-do'],
+      unreferenced: [] } } };
+  assert.deepEqual(new module.FrameDecoder().push(rawFrame(recovery)), [recovery]);
+  assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...recovery,
+    result: { ...recovery.result, receipt: { ...recovery.result.receipt,
+      after: { ledger: { entries: [{ secret: 'not-on-wire' }] } } } } })),
+  { message: 'PROTOCOL_ERROR' });
+  const target = randomUUID();
+  const rollback = { ...terminal, result: { ...terminal.result, operation: 'rollback',
+    receipt: { releaseId: target, previousReleaseId: null,
+      current: { releaseId: target, manifestSha256: 'a'.repeat(64) } } } };
+  assert.deepEqual(new module.FrameDecoder().push(rawFrame(rollback)), [rollback]);
+  for (const receipt of [{}, { ...rollback.result.receipt, versionPath: `versions/${target}` },
+    { ...rollback.result.receipt, current: { ...rollback.result.receipt.current,
+      releaseId: randomUUID() } }])
+    assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...rollback,
+      result: { ...rollback.result, receipt } })), { message: 'PROTOCOL_ERROR' });
+});
+
+test('case safe-text method has a closed small-frame reference and body-free receipt', () => {
+  const id = randomUUID();
+  const common = { inputPath:'C:\\case', outputPath:'C:\\case\\02_解析中间产物\\job',
+    inputIdentity:'00000001:0000000000000001',
+    outputDirectoryIdentity:'00000001:0000000000000002', format:'txt',
+    sourceSha256:'a'.repeat(64) };
+  const input = { ...request(), method:'sensitive.publish-safe-text',
+    params:{ ...common, input:{ indexSha256:'a'.repeat(64), indexBytes:100,
+      indexIdentity:'00000001:0000000000000003', releaseId:id,
+      expectedContextDigest:'b'.repeat(64) } } };
+  assert.deepEqual(new module.FrameDecoder().push(rawFrame(input)), [input]);
+  for (const patch of [{ sourcePath:'C:\\private\\original.txt' },
+    { indexBytes:0 }, { expectedContextDigest:'wrong' }])
+    assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...input,
+      params:{ ...input.params, input:{ ...input.params.input, ...patch } } })),
+    { message:'PROTOCOL_ERROR' });
+  assert.equal(typeof contracts.publishSafeTextReceiptSchema?.safeParse, 'function');
+  const receipt = { releaseId:id, contextDigest:'b'.repeat(64), reportDigest:'c'.repeat(64),
+    files:[{name:`documents/${id}.md`,bytes:9,sha256:'d'.repeat(64)},
+      {name:'safety-report.json',bytes:12,sha256:'e'.repeat(64)}] };
+  assert.equal(contracts.publishSafeTextReceiptSchema.safeParse(receipt).success, true);
+  assert.equal(contracts.publishSafeTextReceiptSchema.safeParse({...receipt,
+    files:[{...receipt.files[0],bytes:0},receipt.files[1]]}).success,true);
+  for (const bad of [{...receipt, markdown:'private'}, {...receipt, files:[{...receipt.files[0],
+    name:'../original.txt'},receipt.files[1]]}])
+    assert.equal(contracts.publishSafeTextReceiptSchema.safeParse(bad).success, false);
+  const terminal={...result(input),result:{engine:'sensitive',state:'complete',
+    operation:'publish-safe-text',receipt,productionReady:false}};
+  assert.deepEqual(new module.FrameDecoder().push(rawFrame(terminal)),[terminal]);
+  for (const bad of [{...terminal.result,receipt:{...receipt,rawText:'private'}},
+    {...terminal.result,receipt:{...receipt,files:[receipt.files[1],receipt.files[0]]}},
+    {...terminal.result,operation:'region-render'}])
+    assert.throws(()=>new module.FrameDecoder().push(rawFrame({...terminal,result:bad})),
+      {message:'PROTOCOL_ERROR'});
 });
 
 test('conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages', () => {

@@ -1,0 +1,144 @@
+"""WB-04a's case-confined safe-text package; no release root is granted."""
+import copy
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.dont_write_bytecode = True
+REPO = Path(__file__).absolute().parents[2]
+sys.path[:0] = [str(REPO / 'python-core'), str(Path(__file__).parent)]
+
+from desensitizer_core import sidecar_worker as worker  # noqa: E402
+from desensitizer_core.sensitive import regions  # noqa: E402
+from desensitizer_core.publish import final_text  # noqa: E402
+from test_publish_final_text import empty_draft  # noqa: E402
+from test_region_worker_products import prepare  # noqa: E402
+
+RELEASE_ID = 'a02f3515-77bb-4f28-96d5-b33c4ad73911'
+
+
+class SafeTextPackage(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.request, self.job, self.index, _ = prepare(self.root)
+        self.index['manualDraft'] = empty_draft(self.index['materials'], self.index['receipt'])
+        index_body = json.dumps(self.index, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        (self.job / 'region-input' / 'index.json').write_bytes(index_body)
+        self.request['params']['input'].update({
+            'indexSha256': hashlib.sha256(index_body).hexdigest(), 'indexBytes': len(index_body)})
+        context = regions.plan_final_regions(self.index['materials'], self.index['receipt'],
+            self.index['decision'], self.index['manualDraft'], verified_images=True)
+        self.request['method'] = 'sensitive.publish-safe-text'
+        self.request['params']['sourceSha256'] = self.request['params']['input']['indexSha256']
+        self.request['params']['input'].update({
+            'releaseId': RELEASE_ID, 'expectedContextDigest': context['contextDigest']})
+        self.open = patch.object(worker, '_open_verified',
+                                 side_effect=lambda path, _identity, directory=False:
+                                 os.open(path, os.O_RDONLY))
+        self.inputs = patch.object(worker, '_case_inputs', return_value=(self.root, self.job))
+        self.open.start()
+        self.inputs.start()
+        self.addCleanup(self.open.stop)
+        self.addCleanup(self.inputs.stop)
+
+    def test_package_contains_only_recomputed_safe_text_and_fixed_named_files(self):
+        result = worker.case_publish_safe_text(self.request, self.job)
+        receipt = result['receipt']
+        self.assertEqual(set(receipt), {'releaseId', 'contextDigest', 'reportDigest', 'files'})
+        self.assertEqual(receipt['releaseId'], RELEASE_ID)
+        self.assertEqual(result['engine'], 'sensitive')
+        self.assertEqual(result['operation'], 'publish-safe-text')
+        self.assertEqual(len(receipt['files']), 2)
+        for item in receipt['files']:
+            self.assertEqual(set(item), {'name', 'bytes', 'sha256'})
+            self.assertNotIn('..', item['name'].split('/'))
+            body = (self.job / 'publish-safe-text' / item['name']).read_bytes()
+            self.assertEqual((len(body), hashlib.sha256(body).hexdigest()),
+                             (item['bytes'], item['sha256']))
+        self.assertEqual(len(list((self.job / 'publish-safe-text' / 'documents').iterdir())), 1)
+        report = json.loads((self.job / 'publish-safe-text' / 'safety-report.json').read_text(encoding='utf-8'))
+        self.assertEqual(report['reportDigest'], receipt['reportDigest'])
+        document_body = (self.job / 'publish-safe-text' / receipt['files'][0]['name']).read_text(encoding='utf-8')
+        self.assertEqual(hashlib.sha256(document_body.encode('utf-8')).hexdigest(),
+                         report['documents'][0]['safeDigest'])
+        self.assertNotIn('110101198503050039', document_body)
+        self.assertNotIn('110101198503050039', json.dumps(report, ensure_ascii=False))
+        self.assertIn('李四', document_body)
+        self.assertNotIn('m1', json.dumps(receipt))
+        self.assertNotIn(str(self.root), json.dumps(receipt))
+        self.assertNotIn('publish-safe-text.tmp', [p.name for p in self.job.iterdir()])
+
+    def test_stale_context_or_spoofed_index_refuses_before_output(self):
+        for edit in ('context', 'source', 'path'):
+            with self.subTest(edit=edit):
+                changed = copy.deepcopy(self.request)
+                if edit == 'context':
+                    changed['params']['input']['expectedContextDigest'] = '0' * 64
+                elif edit == 'source':
+                    changed['params']['sourceSha256'] = '0' * 64
+                else:
+                    changed['params']['input']['sourcePath'] = '../original.txt'
+                with self.assertRaises(worker.EngineError):
+                    worker.case_publish_safe_text(changed, self.job)
+                self.assertFalse((self.job / 'publish-safe-text').exists())
+
+    def test_single_file_limit_refuses_without_partial_bundle(self):
+        from desensitizer_core.publish import agent_index
+        with patch.object(agent_index, 'MAX_FILE_BYTES', 1):
+            with self.assertRaises(worker.EngineError) as caught:
+                worker.case_publish_safe_text(self.request, self.job)
+        self.assertEqual(caught.exception.code, agent_index.CODE_ENTRY_TOO_LARGE)
+        self.assertFalse((self.job / 'publish-safe-text').exists())
+
+    def test_a_sanitized_empty_document_keeps_a_zero_byte_receipt(self):
+        source_id = self.index['materials'][0]['documentId']
+        with patch.object(final_text, 'derive_final_text', return_value=[
+                {'documentId': source_id, 'markdown': '<!-- synthetic -->'}]):
+            result = worker.case_publish_safe_text(self.request, self.job)
+        document = result['receipt']['files'][0]
+        self.assertEqual(document['bytes'], 0)
+        self.assertEqual(document['sha256'], hashlib.sha256(b'').hexdigest())
+        self.assertEqual((self.job / 'publish-safe-text' / document['name']).read_bytes(), b'')
+
+    def test_index_fact_or_original_page_drift_refuses_without_output(self):
+        index_path = self.job / 'region-input' / 'index.json'
+        original = index_path.read_bytes()
+        page_path = self.job / 'region-input' / 'page-0001-0001.png'
+        page_original = page_path.read_bytes()
+        for kind in ('ocr-text', 'ocr-coordinate', 'decision', 'manual', 'page'):
+            with self.subTest(kind=kind):
+                index_path.write_bytes(original)
+                page_path.write_bytes(page_original)
+                changed = copy.deepcopy(self.request)
+                if kind == 'page':
+                    page_path.write_bytes(page_original[:-1] + bytes([page_original[-1] ^ 1]))
+                else:
+                    index = copy.deepcopy(self.index)
+                    if kind == 'ocr-text':
+                        index['materials'][0]['text'] += 'tampered'
+                    elif kind == 'ocr-coordinate':
+                        index['materials'][0]['pages'][0]['blocks'][0]['bbox'][0] += 1
+                    elif kind == 'decision':
+                        index['decision']['entries'][0]['state'] = 'redact'
+                    else:
+                        index['manualDraft']['manualVersion'] = 'tampered'
+                    body = json.dumps(index, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+                    index_path.write_bytes(body)
+                    changed['params']['input']['indexSha256'] = hashlib.sha256(body).hexdigest()
+                    changed['params']['input']['indexBytes'] = len(body)
+                    changed['params']['sourceSha256'] = changed['params']['input']['indexSha256']
+                with self.assertRaises(worker.EngineError) as caught:
+                    worker.case_publish_safe_text(changed, self.job)
+                self.assertTrue(caught.exception.code.startswith('SENSITIVE_'))
+                self.assertFalse((self.job / 'publish-safe-text').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

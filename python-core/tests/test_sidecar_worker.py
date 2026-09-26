@@ -724,6 +724,219 @@ class WorkerTests(unittest.TestCase):
         process.kill()
         process.wait(timeout=5)
 
+    def publish_request(self, method, root=None, **extra):
+        root = root or self.case / "02_Agent脱敏材料"
+        root.mkdir(parents=True, exist_ok=True)
+        canonical = str(root.resolve()).lower().replace('\\', '/')
+        params = dict(rootPath=str(root), rootIdentity=native_identity(root),
+                      rootKey=hashlib.sha256(canonical.encode('utf-8')).hexdigest(), **extra)
+        return root, {**self.request, 'method': method, 'params': params}
+
+    def complete_publish_version(self, root, release_id):
+        from desensitizer_core.publish import agent_index, atomic_release
+        staging = root.parent / ('candidate-' + release_id)
+        (staging / 'documents').mkdir(parents=True)
+        (staging / 'assets').mkdir()
+        (staging / 'documents' / 'd1.md').write_text('# 安全材料\n', encoding='utf-8')
+        (staging / 'assets' / 'a1.png').write_bytes(
+            bytes.fromhex('89504e470d0a1a0a') + b'\x00' * 24)
+        (staging / agent_index.BOUNDARY_FILES[0][0]).write_text('# 说明\n', encoding='utf-8')
+        (staging / agent_index.SAFETY_REPORT_NAME).write_text('{}\n', encoding='utf-8')
+        prepared = atomic_release.prepare(str(staging), release_id)
+        atomic_release.commit(str(root), str(staging), release_id,
+                              prepared['manifestDigest'])
+
+    def test_publish_inspect_is_read_only_and_returns_no_absolute_path(self):
+        root, request = self.publish_request('publish.inspect')
+        process = self.start(cwd=root)
+        process.stdin.write(frame(request))
+        process.stdin.flush()
+        process.wait(timeout=30)
+        events = messages(process.stdout.read())
+        self.assertEqual(process.returncode, 0, events)
+        self.assertEqual(events[-1]['result']['engine'], 'publish')
+        self.assertEqual(events[-1]['result']['operation'], 'inspect')
+        receipt = events[-1]['result']['receipt']
+        self.assertEqual(set(receipt), {'current', 'versions', 'unclaimed', 'issues'})
+        self.assertIsNone(receipt['current'])
+        self.assertNotIn(str(root), json.dumps(events, ensure_ascii=False))
+        self.assertEqual(list(root.iterdir()), [])
+
+    def test_publish_inspect_projects_only_version_membership_not_ledger_records(self):
+        from desensitizer_core.publish import atomic_release
+        root, request = self.publish_request('publish.inspect')
+        published, candidate = str(uuid.uuid4()), str(uuid.uuid4())
+        for release_id in (published, candidate):
+            self.complete_publish_version(root, release_id)
+        ledger = {'schemaVersion': 1, 'releaseVersion': atomic_release.RELEASE_VERSION,
+                  'entries': [{'kind': 'published', 'releaseId': published,
+                               'previousReleaseId': None, 'manifestDigest': 'a' * 64}]}
+        Path(atomic_release._ledger_path(str(root))).write_text(json.dumps(ledger), encoding='utf-8')
+        process = self.start(cwd=root)
+        process.stdin.write(frame(request))
+        process.stdin.flush()
+        process.wait(timeout=30)
+        events = messages(process.stdout.read())
+        self.assertEqual(process.returncode, 0, events)
+        receipt = events[-1]['result']['receipt']
+        self.assertEqual(set(receipt), {'current', 'versions', 'unclaimed', 'issues'})
+        self.assertEqual(set(receipt['versions']), {published, candidate})
+        self.assertEqual(receipt['unclaimed'], [candidate])
+        self.assertNotIn('manifestDigest', json.dumps(receipt))
+
+    def test_publish_inspect_refuses_more_than_512_versions_or_ledger_entries(self):
+        from desensitizer_core.publish import atomic_release
+        for source in ('versions', 'ledger'):
+            with self.subTest(source=source):
+                root = self.case / source / '02_Agent脱敏材料'
+                root.mkdir(parents=True)
+                if source == 'versions':
+                    for _ in range(513):
+                        (root / 'versions' / str(uuid.uuid4())).mkdir(parents=True)
+                else:
+                    entries = [{'kind': 'published', 'releaseId': str(uuid.uuid4()),
+                                'previousReleaseId': None, 'manifestDigest': 'a' * 64}
+                               for _ in range(513)]
+                    ledger = {'schemaVersion': 1, 'releaseVersion': atomic_release.RELEASE_VERSION,
+                              'entries': entries}
+                    Path(atomic_release._ledger_path(str(root))).write_text(
+                        json.dumps(ledger), encoding='utf-8')
+                _root, request = self.publish_request('publish.inspect', root=root)
+                worker = self.worker()
+                with self.assertRaises(worker.EngineError) as refusal:
+                    worker._dispatch_publish(request, root)
+                self.assertEqual(refusal.exception.code, 'SENSITIVE_PUBLISH_TOO_MANY_ENTRIES')
+
+    def test_publish_inspect_refuses_unknown_pointer_or_ledger_truth(self):
+        from desensitizer_core.publish import atomic_release
+        worker = self.worker()
+        for source, expected in (('pointer', 'SENSITIVE_PUBLISH_POINTER_INVALID'),
+                                 ('ledger', 'SENSITIVE_PUBLISH_LEDGER_INVALID')):
+            with self.subTest(source=source):
+                root = self.case / source / '02_Agent脱敏材料'
+                _root, request = self.publish_request('publish.inspect', root=root)
+                damaged = root / 'current.json' if source == 'pointer' else Path(
+                    atomic_release._ledger_path(str(root)))
+                damaged.write_text('{"foreign":true}', encoding='utf-8')
+                with self.assertRaises(worker.EngineError) as refusal:
+                    worker._dispatch_publish(request, root)
+                self.assertEqual(refusal.exception.code, expected)
+
+    def test_publish_inspect_never_offers_an_incomplete_version_as_unclaimed(self):
+        worker = self.worker()
+        for manifest in (None, '{"foreign":true}'):
+            with self.subTest(manifest=manifest):
+                root = self.case / ('missing' if manifest is None else 'malformed') / '02_Agent脱敏材料'
+                _root, request = self.publish_request('publish.inspect', root=root)
+                version = root / 'versions' / str(uuid.uuid4())
+                version.mkdir(parents=True)
+                if manifest is not None:
+                    (version / 'manifest.json').write_text(manifest, encoding='utf-8')
+                with self.assertRaises(worker.EngineError) as refusal:
+                    worker._dispatch_publish(request, root)
+                self.assertEqual(refusal.exception.code, 'SENSITIVE_PUBLISH_CANDIDATE_INVALID')
+
+    def test_publish_writes_require_appcontainer_and_pinned_inputs(self):
+        worker = self.worker()
+        root, request = self.publish_request('publish.recover', adopt=False)
+        self.assertEqual(worker._validate(request), request)
+        rollback = {**request, 'method': 'publish.rollback',
+                    'params': {key: value for key, value in request['params'].items()
+                               if key != 'adopt'}}
+        rollback['params']['releaseId'] = str(uuid.uuid4())
+        self.assertEqual(worker._validate(rollback), rollback)
+        for invalid in (
+            {**request, 'params': {**request['params'], 'adopt': 'false'}},
+            {**request, 'params': {**request['params'], 'rootKey': '0' * 64}},
+            {**rollback, 'params': {**rollback['params'], 'releaseId': 'outside'}}):
+            if invalid['params'].get('rootKey') == '0' * 64:
+                # Syntactically legal: the worker must reject the mismatched key
+                # before invoking an engine operation.
+                with self.assertRaises(worker.EngineError):
+                    worker._publish_root(invalid, root)
+            else:
+                with self.assertRaises(worker.ProtocolError):
+                    worker._validate(invalid)
+        for operation in (request, rollback):
+            process = self.start(cwd=root)
+            process.stdin.write(frame(operation))
+            process.stdin.flush()
+            process.wait(timeout=30)
+            events = messages(process.stdout.read())
+            self.assertNotEqual(process.returncode, 0)
+            self.assertEqual(events[-1]['type'], 'error')
+            self.assertNotIn(str(root), json.dumps(events, ensure_ascii=False))
+        self.assertEqual(list(root.iterdir()), [])
+
+    def test_publish_receipt_cannot_embed_local_paths_even_as_keys(self):
+        worker = self.worker()
+        for unsafe in ({'C:\\private\\mapping.json': 1},
+                       {'issue': 'unsafe C:\\private\\mapping.json'},
+                       {'version': {'path': '..\\original.txt'}}):
+            with self.assertRaises(worker.WorkerError):
+                worker._publish_receipt(unsafe, 'recover')
+
+    def test_publish_recover_receipt_drops_nested_engine_state_and_ledger(self):
+        worker = self.worker()
+        raw = {'schemaVersion': 1, 'releaseVersion': 'atomic-release-v1',
+               'pointerRepaired': False, 'current': None, 'actions': ['nothing-to-do'],
+               'unreferenced': [], 'removedStaging': [], 'pending': None,
+               'after': {'ledger': {'entries': [{'secret': 'never-on-wire'}]}}}
+        result = worker._publish_receipt(raw, 'recover')
+        self.assertEqual(set(result['receipt']),
+                         {'pointerRepaired', 'current', 'actions', 'unreferenced'})
+        self.assertNotIn('secret', json.dumps(result))
+
+    def test_publish_recover_refuses_an_oversized_report_before_any_write(self):
+        from desensitizer_core.publish import atomic_release
+        worker = self.worker()
+        root, request = self.publish_request('publish.recover', adopt=False)
+        release_id = str(uuid.uuid4())
+        self.complete_publish_version(root, release_id)
+        siblings = [root.parent / (atomic_release._staging_prefix(str(root)) + str(i))
+                    for i in range(512)]
+        for sibling in siblings:
+            sibling.write_bytes(b'')
+        before = sorted(path.name for path in (root / 'versions').iterdir())
+        with self.assertRaises(worker.EngineError) as refusal:
+            worker._dispatch_publish(request, root)
+        self.assertEqual(refusal.exception.code, 'SENSITIVE_PUBLISH_TOO_MANY_ENTRIES')
+        self.assertEqual(before, sorted(path.name for path in (root / 'versions').iterdir()))
+        self.assertTrue(all(sibling.is_file() for sibling in siblings))
+        self.assertFalse((root / 'current.json').exists())
+
+    def test_publish_rollback_receipt_is_closed_and_bound_to_requested_version(self):
+        worker = self.worker()
+        target, previous = str(uuid.uuid4()), str(uuid.uuid4())
+        raw = {'schemaVersion': 1, 'releaseVersion': 'atomic-release-v1',
+               'releaseId': target, 'versionPath': 'versions/' + target,
+               'previousReleaseId': previous,
+               'current': {'schemaVersion': 1, 'releaseId': target,
+                           'manifestSha256': 'a' * 64}}
+        receipt = worker._publish_receipt(raw, 'rollback', target)['receipt']
+        self.assertEqual(set(receipt), {'releaseId', 'previousReleaseId', 'current'})
+        self.assertEqual(receipt['current'], {'releaseId': target, 'manifestSha256': 'a' * 64})
+        self.assertNotIn('versionPath', json.dumps(receipt))
+        for bad in ({}, {**raw, 'releaseId': previous},
+                    {**raw, 'current': {**raw['current'], 'releaseId': previous}},
+                    {key: value for key, value in raw.items() if key != 'previousReleaseId'},
+                    {**raw, 'previousReleaseId': 'foreign'}):
+            with self.subTest(bad=bad):
+                with self.assertRaises(worker.WorkerError):
+                    worker._publish_receipt(bad, 'rollback', target)
+
+    def test_publish_rollback_refuses_a_legacy_pointer_before_switch(self):
+        worker = self.worker()
+        root, request = self.publish_request('publish.rollback', releaseId=str(uuid.uuid4()))
+        pointer = root / 'current.json'
+        original = json.dumps({'schemaVersion': 1, 'releaseId': 'v1',
+                               'manifestSha256': 'a' * 64})
+        pointer.write_text(original, encoding='utf-8')
+        with self.assertRaises(worker.EngineError) as refusal:
+            worker._dispatch_publish(request, root)
+        self.assertEqual(refusal.exception.code, 'SENSITIVE_PUBLISH_POINTER_INVALID')
+        self.assertEqual(pointer.read_text(encoding='utf-8'), original)
+
 
 def read_wire(stream):
     header = stream.read(4)

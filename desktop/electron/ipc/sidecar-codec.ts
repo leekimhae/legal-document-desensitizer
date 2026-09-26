@@ -114,7 +114,14 @@ export class SidecarConversation {
     if (this.cancellation && (this.clock() >= this.cancellation.deadline || message.type === 'result')) return this.fail();
     if (message.type === 'progress') {
       if (message.percent < this.percent) return this.fail();
-      const stages=this.request.method==='mineru.initialize'?['starting','checking','loading-model','ready']:this.request.method==='mineru.ocr'?['starting','checking','loading-model','rendering','recognizing','writing','complete']:this.request.method==='document.pdf-sample'?['starting','checking','sampling','writing']:this.request.method==='document.convert'?['starting','checking','converting']:['starting','checking'];
+      const stages=this.request.method==='mineru.initialize'?['starting','checking','loading-model','ready']
+        :this.request.method==='mineru.ocr'?['starting','checking','loading-model','rendering','recognizing','writing','complete']
+        :this.request.method==='document.pdf-sample'?['starting','checking','sampling','writing']
+        :this.request.method==='document.convert'?['starting','checking','converting']
+        :this.request.method==='publish.inspect'?['starting','checking','complete']
+        :this.request.method==='publish.recover'?['starting','checking','recovered','complete']
+        :this.request.method==='publish.rollback'?['starting','checking','pointer-written','pointer-switched','complete']
+        :['starting','checking'];
       const index=stages.indexOf(message.stage);
       if(index<0||index<this.stageIndex)return this.fail();
       this.stageIndex=index;

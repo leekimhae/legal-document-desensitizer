@@ -136,6 +136,37 @@ test('publish sidecar methods require pinned root, a closed operation and no fra
       result: { ...rollback.result, receipt } })), { message: 'PROTOCOL_ERROR' });
 });
 
+test('publish inspection accepts its complete progress stage before the terminal receipt', () => {
+  const input = { ...request(), method: 'publish.inspect', timeoutMs: 30000,
+    params: { rootPath: 'C:\\case\\02_Agent脱敏材料',
+      rootIdentity: '00000001:0000000000000002', rootKey: 'a'.repeat(64) } };
+  const conversation = new module.SidecarConversation(input);
+  for (const [sequence, stage, percent] of [[1, 'starting', 0], [2, 'checking', 40], [3, 'complete', 100]]) {
+    assert.equal(conversation.accept({ ...progress(input, sequence, percent), stage })?.type, 'progress');
+  }
+  const terminal = { ...result(input, 4), result: { engine: 'publish', state: 'complete',
+    operation: 'inspect', receipt: { current: null, versions: [], unclaimed: [], issues: [] },
+    productionReady: false } };
+  assert.deepEqual(conversation.accept(terminal), terminal);
+});
+
+test('publish recovery and rollback accept only their ordered progress stages', () => {
+  const common = { rootPath: 'C:\\case\\02_Agent脱敏材料',
+    rootIdentity: '00000001:0000000000000002', rootKey: 'a'.repeat(64) };
+  for (const [method, extra, stages] of [
+    ['publish.recover', { adopt: false }, ['starting', 'checking', 'recovered', 'complete']],
+    ['publish.rollback', { releaseId: randomUUID() }, ['starting', 'checking', 'pointer-written', 'pointer-switched', 'complete']],
+  ]) {
+    const input = { ...request(), method, timeoutMs: 30000, params: { ...common, ...extra } };
+    const conversation = new module.SidecarConversation(input);
+    stages.forEach((stage, index) => {
+      assert.equal(conversation.accept({ ...progress(input, index + 1, index * 20), stage })?.type, 'progress');
+    });
+    assert.throws(() => new module.SidecarConversation(input).accept({ ...progress(input), stage: 'unknown' }),
+      { message: 'PROTOCOL_ERROR' });
+  }
+});
+
 test('case safe-text method has a closed small-frame reference and body-free receipt', () => {
   const id = randomUUID();
   const common = { inputPath:'C:\\case', outputPath:'C:\\case\\02_解析中间产物\\job',

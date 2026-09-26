@@ -1007,8 +1007,11 @@ def _publish_status(value, root):
     entries = [] if ledger is None else ledger.get("entries") if type(ledger) is dict else None
     if type(raw_versions) is not list or type(entries) is not list or type(staging) is not list:
         raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+    # MAX_ENTRIES is a single candidate's file budget. The append-only ledger
+    # can legitimately outgrow it while the projected status still fits one
+    # frame; never silently truncate history when deriving `unclaimed`.
     if any(len(items) > atomic_release.MAX_ENTRIES
-           for items in (raw_versions, entries, staging, issues)):
+           for items in (raw_versions, staging, issues)):
         raise EngineError(atomic_release.CODE_TOO_MANY_ENTRIES)
     if any(type(issue) is not str or not re.fullmatch(
             r"(pointer|journal|ledger|staging|stray):[^\s:]{1,160}", issue)
@@ -1039,10 +1042,16 @@ def _publish_status(value, root):
         if current["releaseId"] not in versions:
             raise EngineError("SENSITIVE_PUBLISH_POINTER_DANGLING")
     published = set()
+    present = set(versions)
     for entry in entries:
         if type(entry) is not dict or not _uuid(entry.get("releaseId")):
             raise EngineError("SENSITIVE_PUBLISH_LEDGER_INVALID")
         if entry.get("kind") == atomic_release.LEDGER_KIND_PUBLISHED:
+            # The engine never deletes committed versions. A ledger saying one
+            # was published while its directory is absent is a one-sided loss,
+            # not evidence that the release simply never existed.
+            if entry["releaseId"] not in present:
+                raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
             published.add(entry["releaseId"])
     unclaimed = [release_id for release_id in versions
                  if release_id not in published

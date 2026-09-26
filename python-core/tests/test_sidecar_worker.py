@@ -784,28 +784,55 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(receipt['unclaimed'], [candidate])
         self.assertNotIn('manifestDigest', json.dumps(receipt))
 
-    def test_publish_inspect_refuses_more_than_512_versions_or_ledger_entries(self):
+    def test_publish_inspect_refuses_more_than_512_versions(self):
         from desensitizer_core.publish import atomic_release
-        for source in ('versions', 'ledger'):
-            with self.subTest(source=source):
-                root = self.case / source / '02_Agent脱敏材料'
-                root.mkdir(parents=True)
-                if source == 'versions':
-                    for _ in range(513):
-                        (root / 'versions' / str(uuid.uuid4())).mkdir(parents=True)
-                else:
-                    entries = [{'kind': 'published', 'releaseId': str(uuid.uuid4()),
-                                'previousReleaseId': None, 'manifestDigest': 'a' * 64}
-                               for _ in range(513)]
-                    ledger = {'schemaVersion': 1, 'releaseVersion': atomic_release.RELEASE_VERSION,
-                              'entries': entries}
-                    Path(atomic_release._ledger_path(str(root))).write_text(
-                        json.dumps(ledger), encoding='utf-8')
-                _root, request = self.publish_request('publish.inspect', root=root)
-                worker = self.worker()
-                with self.assertRaises(worker.EngineError) as refusal:
-                    worker._dispatch_publish(request, root)
-                self.assertEqual(refusal.exception.code, 'SENSITIVE_PUBLISH_TOO_MANY_ENTRIES')
+        root = self.case / 'versions' / '02_Agent脱敏材料'
+        root.mkdir(parents=True)
+        for _ in range(513):
+            (root / 'versions' / str(uuid.uuid4())).mkdir(parents=True)
+        _root, request = self.publish_request('publish.inspect', root=root)
+        worker = self.worker()
+        with self.assertRaises(worker.EngineError) as refusal:
+            worker._dispatch_publish(request, root)
+        self.assertEqual(refusal.exception.code, 'SENSITIVE_PUBLISH_TOO_MANY_ENTRIES')
+
+    def test_publish_inspect_history_count_does_not_consume_candidate_entry_budget(self):
+        from desensitizer_core.publish import atomic_release
+        root, request = self.publish_request('publish.inspect')
+        release_id = str(uuid.uuid4())
+        self.complete_publish_version(root, release_id)
+        manifest_digest = atomic_release._list_versions(str(root))[0]['manifestDigest']
+        entries = [{'kind': 'published' if i == 0 else 'rolled-back',
+                    'releaseId': release_id, 'previousReleaseId': None,
+                    'manifestDigest': manifest_digest} for i in range(513)]
+        ledger = {'schemaVersion': 1, 'releaseVersion': atomic_release.RELEASE_VERSION,
+                  'entries': entries}
+        Path(atomic_release._ledger_path(str(root))).write_text(
+            json.dumps(ledger), encoding='utf-8')
+        process = self.start(cwd=root)
+        process.stdin.write(frame(request))
+        process.stdin.flush()
+        process.wait(timeout=30)
+        events = messages(process.stdout.read())
+        self.assertEqual(process.returncode, 0, events)
+        receipt = events[-1]['result']['receipt']
+        self.assertEqual(receipt['versions'], [release_id])
+        self.assertEqual(receipt['unclaimed'], [])
+        self.assertNotIn('entries', receipt)
+
+    def test_publish_inspect_refuses_published_ledger_version_missing_from_disk(self):
+        from desensitizer_core.publish import atomic_release
+        root, request = self.publish_request('publish.inspect')
+        missing = str(uuid.uuid4())
+        ledger = {'schemaVersion': 1, 'releaseVersion': atomic_release.RELEASE_VERSION,
+                  'entries': [{'kind': 'published', 'releaseId': missing,
+                               'previousReleaseId': None, 'manifestDigest': 'a' * 64}]}
+        Path(atomic_release._ledger_path(str(root))).write_text(
+            json.dumps(ledger), encoding='utf-8')
+        worker = self.worker()
+        with self.assertRaises(worker.EngineError) as refusal:
+            worker._dispatch_publish(request, root)
+        self.assertEqual(refusal.exception.code, 'SENSITIVE_PUBLISH_CANDIDATE_INVALID')
 
     def test_publish_inspect_refuses_unknown_pointer_or_ledger_truth(self):
         from desensitizer_core.publish import atomic_release

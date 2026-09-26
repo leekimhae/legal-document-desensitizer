@@ -1,0 +1,35 @@
+{
+  "task": "WB-04a",
+  "phase": "fault",
+  "runId": "af00b9b0-389f-42d5-a3c2-5a3789775c0d",
+  "status": "passed",
+  "checks": {
+    "invalidLedgerNamedRefusal": true,
+    "invalidLedgerNotRepaired": true,
+    "failedCleanupBlocksSwitch": true,
+    "blockedStatusRefused": true
+  },
+  "capturedAt": "2026-09-26T07:13:49.817Z",
+  "readings": {
+    "pid": 36524,
+    "invalidLedger": "SENSITIVE_PUBLISH_LEDGER_INVALID",
+    "cleanupInjection": {
+      "status": "PATH_RECOVERY",
+      "switch": "ISOLATION_REQUIRED",
+      "blocked": "WORKSPACE_DRAINING"
+    }
+  },
+  "diagnostics": [
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "host:prepared:",
+    "host:started:",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:error:SENSITIVE_PUBLISH_LEDGER_INVALID",
+    "host:exited:",
+    "host:cleaned:",
+    "host:close",
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged."
+  ],
+  "boundary": "invalid ledger through real Renderer -> preload -> IPC -> Main -> SidecarHost -> Python; cleanup failure is a controlled Main statusJob injection"
+}

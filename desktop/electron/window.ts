@@ -9,6 +9,7 @@ import type { WorkspaceController } from './workspace/workspace-controller.ts';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { installCaseIpc, nativeCaseChannel, type CaseChannel } from './case/register.ts';
 import type { CaseChannelOptions } from './case/case-controller.ts';
+import { installReleaseIpc, nativeReleaseChannel, type ReleaseChannel } from './release/register.ts';
 
 export interface MainWindowOptions {
   preloadPath: string;
@@ -23,6 +24,7 @@ export interface MainWindowOptions {
    *  real user profile.  Absent in production, where the store and the session are
    *  built here so that both channels resolve the same case roots. */
   caseChannel?: CaseChannel;
+  releaseChannel?: ReleaseChannel;
   /** The engine-facing dependencies of the case channel, used only when
    *  `caseChannel` is absent.  They are a required group rather than optional
    *  fields because a channel built without an `installRoot` would answer the read
@@ -68,11 +70,14 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
   // One store, one session, two channels: a second store would be a second answer
   // to "which case is open".
   const store = options.workspaceStore ?? defaultStore();
-  const channel = options.caseChannel ?? nativeCaseChannel(store, caseOptions(options));
+  const roots = caseOptions(options);
+  const channel = options.caseChannel ?? nativeCaseChannel(store, roots);
+  const release = options.releaseChannel ?? nativeReleaseChannel(store, channel, roots);
   const workspace = options.workspaceController ?? nativeWorkspaceController(window, store);
   installWindowIpc(window.webContents, trustedUrl, options.statusProvider);
   installWorkspaceIpc(window, trustedUrl, workspace, channel.session);
   installCaseIpc(window, trustedUrl, channel);
+  installReleaseIpc(window, trustedUrl, release);
   if (developmentUrl) {
     void window.loadURL(developmentUrl);
   } else {

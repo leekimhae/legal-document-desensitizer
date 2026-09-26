@@ -1,0 +1,36 @@
+{
+  "task": "WB-04a",
+  "phase": "setup",
+  "runId": "af00b9b0-389f-42d5-a3c2-5a3789775c0d",
+  "status": "passed",
+  "checks": {
+    "trustedWindowCreated": true,
+    "workspaceCreatedThroughRenderer": true,
+    "emptyStatusThroughSidecar": true
+  },
+  "capturedAt": "2026-09-26T07:10:19.782Z",
+  "readings": {
+    "pid": 24304,
+    "empty": {
+      "current": null,
+      "versions": [],
+      "unclaimed": [],
+      "issues": []
+    }
+  },
+  "diagnostics": [
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "host:prepared:",
+    "host:started:",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:progress:complete",
+    "host:result:",
+    "host:result-schema:valid",
+    "host:result-envelope:{\"jobId\":\"b40d1976-1394-412e-be9b-b52b255c966b\",\"caseId\":\"4aa31148-265d-4371-8e98-8a9c9664c280\",\"requestId\":\"f3fa9633-9436-4305-a813-27e3daac3e4b\",\"sequence\":4,\"result\":{\"engine\":\"publish\",\"state\":\"complete\",\"productionReady\":false,\"operation\":\"inspect\",\"receipt\":{\"current\":null,\"versions\":[],\"unclaimed\":[],\"issues\":[]}}}",
+    "host:exited:",
+    "host:cleaned:",
+    "host:close"
+  ],
+  "boundary": "real Renderer -> preload -> IPC -> Main -> SidecarHost -> Python; folder picker substituted"
+}

@@ -1,0 +1,28 @@
+{
+  "task": "WB-04a",
+  "phase": "setup",
+  "runId": "869b5e57-36b1-4c74-a655-df1d77780b83",
+  "status": "failed",
+  "stage": "create case through renderer",
+  "error": "AssertionError [ERR_ASSERTION]: {\"code\":\"PROTOCOL_ERROR\",\"message\":\"通信协议校验失败。\"}\n\nfalse !== true\n\n    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/out/main/release-status-acceptance.js:206:14)",
+  "checks": {
+    "trustedWindowCreated": true
+  },
+  "readings": {
+    "pid": 36504
+  },
+  "diagnostics": [
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "host:prepared:",
+    "host:started:",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:progress:complete",
+    "host:result:",
+    "host:result-schema:valid",
+    "host:result-envelope:{\"jobId\":\"c0995238-bacf-438f-baef-220b3a89c4ed\",\"caseId\":\"b0a62db2-826c-4b66-a74f-cbc83736697f\",\"requestId\":\"5fa67032-dacc-4328-8fa2-b8593f603640\",\"sequence\":4,\"result\":{\"engine\":\"publish\",\"state\":\"complete\",\"productionReady\":false,\"operation\":\"inspect\",\"receipt\":{\"current\":null,\"versions\":[],\"unclaimed\":[],\"issues\":[]}}}",
+    "host:exited:",
+    "host:cleaned:",
+    "host:close"
+  ]
+}

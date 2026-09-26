@@ -1,0 +1,62 @@
+{
+  "task": "WB-04a",
+  "phase": "status",
+  "runId": "af00b9b0-389f-42d5-a3c2-5a3789775c0d",
+  "status": "passed",
+  "checks": {
+    "openedThroughRenderer": true,
+    "currentAndUnclaimedCoexist": true,
+    "statusReadPreservesDisk": true,
+    "windowStatusScreenshot": true,
+    "switchRefusesOldCase": true
+  },
+  "capturedAt": "2026-09-26T07:11:30.575Z",
+  "readings": {
+    "pid": 25428,
+    "status": {
+      "current": {
+        "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+        "manifestSha256": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6"
+      },
+      "versions": [
+        "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+        "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+      ],
+      "unclaimed": [
+        "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+      ],
+      "issues": [
+        "journal:in-flight"
+      ]
+    },
+    "diskSha256": {
+      "before": "1adc5e38162b02b794513dd190569413eae712339222b56b7a4793ec2721d6ef",
+      "after": "1adc5e38162b02b794513dd190569413eae712339222b56b7a4793ec2721d6ef"
+    },
+    "screenshot": {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-status-status-af00b9b0-389f-42d5-a3c2-5a3789775c0d.png",
+      "sha256": "12276f8f652bf6e0995acc11429ffed966f4138d903e11e66cddc9590d35fc57",
+      "windowId": 1,
+      "webContentsId": 1
+    },
+    "switch": {
+      "otherWorkspaceId": "0345c50b-fbe1-47b0-a157-2ce6f8267c51",
+      "refusal": "WORKSPACE_CONFLICT"
+    }
+  },
+  "diagnostics": [
+    "%cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged.",
+    "host:prepared:",
+    "host:started:",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:progress:complete",
+    "host:result:",
+    "host:result-schema:valid",
+    "host:result-envelope:{\"jobId\":\"7c4ce52d-b4c3-4d5f-9c40-44a8dbc029bd\",\"caseId\":\"4aa31148-265d-4371-8e98-8a9c9664c280\",\"requestId\":\"5e3f9b74-61ad-414d-afb6-eecde674fb0c\",\"sequence\":4,\"result\":{\"engine\":\"publish\",\"state\":\"complete\",\"productionReady\":false,\"operation\":\"inspect\",\"receipt\":{\"current\":{\"releaseId\":\"5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f\",\"manifestSha256\":\"3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6\"},\"versions\":[\"5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f\",\"6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70\"],\"unclaimed\":[\"6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70\"],\"issues\":[\"journal:in-flight\"]}}}",
+    "host:exited:",
+    "host:cleaned:",
+    "host:close"
+  ],
+  "boundary": "real Renderer -> preload -> IPC -> Main -> SidecarHost -> Python; folder picker substituted"
+}

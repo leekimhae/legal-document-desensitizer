@@ -27,6 +27,7 @@ export default defineConfig({
           'recovery-acceptance': resolve(desktopRoot, 'electron/recovery-acceptance.ts'),
           'case-acceptance': resolve(desktopRoot, 'electron/case-acceptance.ts'),
           'case-ipc-acceptance': resolve(desktopRoot, 'electron/case-ipc-acceptance.ts'),
+          'release-status-acceptance': resolve(desktopRoot, 'electron/release-status-acceptance.ts'),
         },
       },
     },

@@ -115,6 +115,7 @@ export const MEMBERSHIP = {
     'tests/product/mineru-protocol.test.mjs',
     'tests/product/ocr-quality.test.mjs',
     'tests/product/project-navigation.test.mjs',
+    'tests/product/historical-sidecar-acl-maintenance.test.mjs',
     'tests/product/release-client.test.mjs',
     'tests/product/release-plan-controller.test.mjs',
     'tests/product/release-status-window-report.test.mjs',

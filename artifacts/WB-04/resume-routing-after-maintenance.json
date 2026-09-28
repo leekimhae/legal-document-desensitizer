@@ -1,0 +1,296 @@
+{
+  "result": {
+    "schemaVersion": 1,
+    "policyVersion": "pdf-route-v1",
+    "workspaceId": "948a6523-077b-49e3-a751-8c925fc066f8",
+    "materialId": "56ec49a1-01b3-4515-b7ea-478737c5bc39",
+    "routeJobId": "0d52193a-aafb-4757-928c-0df47edca604",
+    "completedAt": "2026-09-28T07:38:14.001Z",
+    "durationMs": 109179,
+    "mode": "auto",
+    "attempts": [
+      {
+        "engine": "markitdown",
+        "engineVersion": "0.1.7",
+        "durationMs": 51922,
+        "status": "succeeded",
+        "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca"
+      }
+    ],
+    "status": "succeeded",
+    "finalEngine": "markitdown",
+    "productionReady": false,
+    "sample": {
+      "policyVersion": "pdf-route-v1",
+      "pageCount": 1,
+      "samplePages": [
+        1
+      ],
+      "reasons": [],
+      "preferredEngine": "markitdown"
+    },
+    "quality": null
+  },
+  "events": [
+    {
+      "elapsedMs": 307,
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "elapsedMs": 307,
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "elapsedMs": 310,
+      "event": "close",
+      "code": 0
+    },
+    {
+      "elapsedMs": 315,
+      "event": "close",
+      "code": 0
+    },
+    {
+      "elapsedMs": 659,
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "elapsedMs": 665,
+      "event": "close",
+      "code": 0
+    },
+    {
+      "elapsedMs": 1853,
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "elapsedMs": 1854,
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "elapsedMs": 1858,
+      "event": "close",
+      "code": 0
+    },
+    {
+      "elapsedMs": 1859,
+      "event": "close",
+      "code": 0
+    },
+    {
+      "elapsedMs": 2229,
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "elapsedMs": 2234,
+      "event": "close",
+      "code": 0
+    },
+    {
+      "elapsedMs": 28656,
+      "protocolVersion": 1,
+      "type": "host",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "event": "prepared",
+      "sid": "S-1-15-2-2351030882-4248116525-2468257814-3783124048-3988895156-3171271267-1398622368"
+    },
+    {
+      "elapsedMs": 28816,
+      "protocolVersion": 1,
+      "type": "host",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "event": "started",
+      "pid": 15180
+    },
+    {
+      "elapsedMs": 28896,
+      "protocolVersion": 1,
+      "requestId": "d82a280e-3caf-4660-aad4-29ff657c731e",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 1,
+      "type": "progress",
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "elapsedMs": 28897,
+      "protocolVersion": 1,
+      "requestId": "d82a280e-3caf-4660-aad4-29ff657c731e",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 2,
+      "type": "progress",
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "elapsedMs": 28899,
+      "protocolVersion": 1,
+      "requestId": "d82a280e-3caf-4660-aad4-29ff657c731e",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 3,
+      "type": "progress",
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "elapsedMs": 30113,
+      "protocolVersion": 1,
+      "requestId": "d82a280e-3caf-4660-aad4-29ff657c731e",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 4,
+      "type": "progress",
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "elapsedMs": 30118,
+      "protocolVersion": 1,
+      "requestId": "d82a280e-3caf-4660-aad4-29ff657c731e",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 5,
+      "type": "result",
+      "result": {
+        "output": "pdf-sample.json",
+        "sha256": "71d0cdb874a6aaf6e7d7ce068e9f90ca6205ef7759a39d4e32bc72d9819c1833",
+        "bytes": 291,
+        "sourceSha256": "7c28965b5fdfb0bbe3f9680ac72a78d1eccb10ee66c8fef0780bfc8111161033"
+      }
+    },
+    {
+      "elapsedMs": 30123,
+      "protocolVersion": 1,
+      "type": "host",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "elapsedMs": 60394,
+      "protocolVersion": 1,
+      "type": "host",
+      "jobId": "4faafe75-8a22-4787-9b30-2d84d4f8af32",
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "elapsedMs": 60401,
+      "event": "close",
+      "code": 0
+    },
+    {
+      "elapsedMs": 87183,
+      "protocolVersion": 1,
+      "type": "host",
+      "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca",
+      "event": "prepared",
+      "sid": "S-1-15-2-4028869153-2492757113-567146305-794017319-1583157350-4152433293-815102510"
+    },
+    {
+      "elapsedMs": 87333,
+      "protocolVersion": 1,
+      "type": "host",
+      "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca",
+      "event": "started",
+      "pid": 37712
+    },
+    {
+      "elapsedMs": 87413,
+      "protocolVersion": 1,
+      "requestId": "17cfe6f1-f24d-4cbf-9966-7bf885210543",
+      "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 1,
+      "type": "progress",
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "elapsedMs": 87413,
+      "protocolVersion": 1,
+      "requestId": "17cfe6f1-f24d-4cbf-9966-7bf885210543",
+      "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 2,
+      "type": "progress",
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "elapsedMs": 87415,
+      "protocolVersion": 1,
+      "requestId": "17cfe6f1-f24d-4cbf-9966-7bf885210543",
+      "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 3,
+      "type": "progress",
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "elapsedMs": 88821,
+      "protocolVersion": 1,
+      "requestId": "17cfe6f1-f24d-4cbf-9966-7bf885210543",
+      "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca",
+      "caseId": "948a6523-077b-49e3-a751-8c925fc066f8",
+      "sequence": 4,
+      "type": "result",
+      "result": {
+        "output": "document.md",
+        "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
+        "bytes": 21,
+        "sourceSha256": "7c28965b5fdfb0bbe3f9680ac72a78d1eccb10ee66c8fef0780bfc8111161033"
+      }
+    },
+    {
+      "elapsedMs": 88827,
+      "protocolVersion": 1,
+      "type": "host",
+      "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca",
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "elapsedMs": 112322,
+      "protocolVersion": 1,
+      "type": "host",
+      "jobId": "ea2d0616-01c0-455a-899b-c90aa6006bca",
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "elapsedMs": 112327,
+      "event": "close",
+      "code": 0
+    }
+  ],
+  "elapsedMs": 112827
+}

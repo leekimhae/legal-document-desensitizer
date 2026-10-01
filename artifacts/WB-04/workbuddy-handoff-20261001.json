@@ -1,0 +1,67 @@
+{
+  "task": "WB-04a",
+  "status": "paused-blocked-native-recovery",
+  "capturedAt": "2026-10-01T22:42:35+08:00",
+  "repository": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件",
+  "branch": "codex-progress-bug-audit-20260918",
+  "head": "3e08122923e6eb1933e0923b9b6a38b22dffe033",
+  "sourceFreeze": {
+    "record": "artifacts/WB-04/review-fixed-source-freeze-20261001.json",
+    "rawNamedFileHashes": 198,
+    "lastVerified": "2026-10-01T20:58:36+08:00"
+  },
+  "orderedGates": {
+    "passed": 9,
+    "total": 13,
+    "passedNames": [
+      "adoption-matrix",
+      "publish-rollback-window",
+      "discard-restart-window",
+      "portable-current-board-and-mutations",
+      "portable-full",
+      "independent-model-integrity",
+      "legacy-packaged-journey",
+      "packaged-publication-ipc",
+      "packaged-ipc-evidence"
+    ],
+    "interrupted": "cancel-matrix",
+    "unrun": ["matrix-evidence", "packaged-publication-controls", "packaged-controls-evidence"]
+  },
+  "cancelMatrix": {
+    "runId": "9602d104-f261-45fe-a599-4f9ed4a846ed",
+    "checkpointCompleted": 2,
+    "checkpointTotal": 8,
+    "firstPublicationBranchesCompleted": 2,
+    "actualPhasesCompleted": 14,
+    "actualPhasesTotal": 26,
+    "progress": "artifacts/WB-04/cancel-matrix-progress-9602d104-f261-45fe-a599-4f9ed4a846ed.json",
+    "log": "artifacts/WB-04/review-fixed-cancel-matrix.log"
+  },
+  "ownedResidual": {
+    "fixtureRoot": ".wb04a-release-4LiS87",
+    "nativeJournal": ".wb04a-release-4LiS87/recovery/0cf4eb1f-30c0-438d-9f1b-6a00ef4dda7e.sidecar.json",
+    "queueStopped": true,
+    "manualDeletionAllowed": false,
+    "recoveryAttempt": "HOST_PATH_OPEN without elevation; elevated retry was rejected by automatic approval quota and did not execute"
+  },
+  "package": {
+    "path": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+    "bytes": 2386171887,
+    "sha256": "7b6c27b7fce39b11c1683275c731cbacd25536496537b5694245aba55eafae5b",
+    "modelSha256": "abf8681ca63b8dec7b67de257af47b821f179442f72998d0696ae2ed9232a5f0",
+    "modelCrc32": 267129950
+  },
+  "next": [
+    "Use an approved native Windows context to recover only the journal named above; verify Native journal and case lease counts before touching the fixture.",
+    "Continue or rerun the official cancellation matrix under the frozen source; partial counts are evidence only and are not a pass.",
+    "Run matrix-evidence, the packaged product-controls journey, and its evidence contract.",
+    "Run the 25 final foreground gates with --fresh, stopping on any failure, timeout, cancel, skip, guard block, or incomplete result.",
+    "Only after all gates pass, run the guarded closeout/document/navigation checks and make the final local commit. WB-04b remains unimplemented."
+  ],
+  "constraints": [
+    "WB-04a only; do not alter WB-03 product code or repeat the 302-account maintenance.",
+    "Do not run the non-idempotent history-apply helper or source-freeze --record.",
+    "Do not delete the fixture, journal, partial reports, or unrelated WB-02/WB-03 artifacts.",
+    "Do not push or synchronize GitHub."
+  ]
+}

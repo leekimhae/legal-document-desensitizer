@@ -1,6 +1,8 @@
 # WB-04 发布、签署、恢复与 Agent 读取设计及验收矩阵
 
-**状态：待用户审阅实施批准。未获批准前不改产品代码。**
+**状态：设计已获批准；WB-04a（发布与 Agent 读取）实施和验收进行中。WB-04b（签署、恢复与审计读）未实施，WB-04 整体仍为部分完成。**
+
+> **执行说明（2026-09-27）**：以下各稿的“本轮只改文档”和 §7.3 的 `EBUSY` 是 2026-09-25 WorkBuddy 通道的历史记录，不描述当前 Codex 执行环境。当前实现及最终验收读数另见 [WB-04a 验收](verification/WB-04a-验收.md)；该文件只有在全量复核完成后才作为收口依据。
 
 > **修订记录（第二稿，2026-09-25）**：上一稿（提交 `2912188`）经用户核对后，P1＝**乙（容器化）**、P2＝**A（04a／04b 分段）**、P3＝**沿用 WB-01 线框**且 `publish/` 纳入宿主完整性绑定的**方向原则认可**；**P4 暂不批准**，要求按 8 个检查点重新定义"取消／已提交／待恢复"的边界并明确 `access.grant` 的版本语义。本稿据此重写 §3.1、§3.3、§3.4，新增 §3.7，并**更正上一稿两处错误**（见 §2.2）。
 
@@ -52,6 +54,10 @@
 
 ### 3.1 发布：`release.plan` → `release.publish`（＋`release.status`／`release.rollback`）
 
+**预览确认补正（2026-09-26，已批准）**：律师在界面看到完整文本预览后，显式点击 `review.confirm-preview`；请求只回传当时看到的 `expectedPreviewDigest` 和幂等标识。Main 在案件锁内重算预览、最终遮挡计划、安全图片清单与复核状态，摘要相符且图片有效时，使用 WB-02 的 replace 容器和幂等台账提交 `00_任务配置/preview-confirmation.commit.json`。容器只保存 `previewDigest`、`contextDigest`、`renderDigest`，不存预览正文。重启后发布路径在同一案件锁内验证容器与台账属于同一次提交，再以当前盘上事实重算三项；缺失、单侧损坏或变化分别具名阻断。界面显示预览与确认是两个独立动作；重算摘要不能替代律师点击。`release.plan` 保持只读，确认记录由前置的案件写动作产生。
+
+**计划作业最小权限**：Main 先在案件锁内由 case sidecar 生成仅案件内部的安全文本包并核对安全 PNG，再把具名摘要和原生身份交给独立 `publish.plan`。计划 worker 只获安全包和 PNG 的逐文件读取 ACL，目录为不继承的遍历 ACL；请求不含外部发布根，worker 不调用 `begin`／`publish`，也没有发布父目录的创建或写入权限。它复用发布引擎的同一套允许列表、报告和索引计划函数返回三摘要及预算读数。这里的“只读”指不改变权威案件记录或外部发布树；内部派生作业的暂存文件需按既有作业生命周期清理。`release.plan`／`release.publish`／显式 `release.recover(adopt=true)` 都回传律师确认时看到的 `expectedPreviewDigest`，Main 在案件锁内与耐久见证比对。
+
 **落盘面（既有，不改形状）**：`02_Agent脱敏材料` 下的 `AGENTS.md`、`current.json`、`current.json.next`、`versions/<uuid>/`、根专属日志 `.CaseRedactor.publish-state.json`、版本台账 `.CaseRedactor.release-ledger.json`（`atomic_release.py:100-116`），由 `agent-policy.ts:16-35` 的固定策略逐路径允许，**策略只读、不可由调用方加载**。
 
 **两段式**（沿用 WB-03 的 `region.final-plan` → `region.render` 形态）：
@@ -94,9 +100,9 @@
 | `access.revoke` | 撤权；清理失败即 `PATH_RECOVERY`（不静默） |
 | 渲染层 | 永远拿不到绝对路径：回报不出现盘符／UNC／`..` 段（WB-01 §3.1 的 D15 口径） |
 
-**2026-09-26 物理 ACL 补正**：旧的 `grantAgent` 给整个发布根继承只读权，旧 SID 可绕过 Main 的 `PATH_CHANGED` 比对直接打开新版文件。现签发时绑定当前 `releaseId` 与清单摘要，发布根和 `versions` 仅获不继承的遍历权，具名版本目录才获只读权；`AGENTS.md`／`current.json` 只能经 Main 的 `access.read` 受控读取，并同样做读前、读后指针比对。即使新指针已生效而撤权失败，旧 SID 也不能直读新版字节；旧版已有 ACL 在 `PATH_RECOVERY` 清理完成前可能仍能直读旧版，必须如实报告并阻断后续授权，不能把逻辑拒绝写成物理 ACL 已清除。
+**2026-09-26 逐文件 ACL 补正**：签发时绑定当前 `releaseId` 和清单摘要；发布根、`versions`、选中版本及必要子目录只获不继承的遍历权，原生只读 ACE 逐项给签署清单里的允许文件，并绑定签发时的原生身份。`AGENTS.md`／`current.json` 只经 Main 的 `access.read` 受控读取。v7 撤权/恢复日志按固定版本树有界扫描，目录被移走或身份漂移时保留日志并具名失败。真实 AppContainer 反例已覆盖签发后新增文件、跨版本文件、根标记文件直读拒绝；同字节替换和非法清单路径也已通过定向测试。
 
-**本原语仍有物理边界待补**：Main 读取现在校验签发时的版本目录身份、清单摘要，以及清单内所请求文件的长度和摘要；目录改名时撤权和重启恢复须保留日志并报 `PATH_RECOVERY`，不得把原路径已消失当作 ACL 已清除。但具名版本目录的原生 `read` ACL 会继承给授权期间新增的文件；若其他有权进程向该目录写入，AppContainer 可以绕过 Main 直接读到新增字节。本子单元尚不满足最终 Agent 隔离，`access.grant/read/revoke` 不得因此接上 release:v1。逐文件 ACL 或同等不可变写屏障及其恢复设计须另行裁定并以真实 AppContainer 正反例验收。
+**剩余物理限制**：逐文件 ACE 阻断新文件与替换成新原生身份的文件，不阻止另一个已有写权的进程在授权期间原地改写同一文件身份。Main 的 `access.read` 会重新核对摘要，AppContainer 直接打开文件则绕过 Main。故“直读内容在整个租期持续不变”仍取决于发布版本目录的写入控制；未实现独立只读快照或写屏障前，不作更强承诺。撤权失败时旧版已授 ACL 也可能继续可读，应如实报告 `PATH_RECOVERY` 并阻断后续授权。
 
 ### 3.4 受控恢复：`recovery.warning` → `recovery.confirm` → `recovery.run`（＋`audit.read`／`audit.verify`）
 

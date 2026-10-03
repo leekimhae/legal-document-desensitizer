@@ -1,0 +1,203 @@
+{
+  "task": "WB-04a",
+  "status": "user-paused",
+  "capturedAt": "2026-10-03T15:26:46.277Z",
+  "repo": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件",
+  "headAtSaveStart": "e19b85dc4b6a944fc11df3917c0ecb933124c1af",
+  "headRole": "Before this pause-only document commit; use actual git log when resuming, do not overwrite candidate head.",
+  "ordered": {
+    "passed": 13,
+    "total": 13,
+    "strictReconcileExitCode": 0
+  },
+  "final": {
+    "passed": 0,
+    "total": 25,
+    "failedGate": "refresh-workspace-window",
+    "actualExitCode": 1
+  },
+  "sourceCandidate": {
+    "path": "artifacts/WB-04/workspace-status-candidate-20261003-r3.json",
+    "sha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+    "sourceCount": 200
+  },
+  "cancellation": {
+    "runId": "0399d71d-1119-4c83-be3e-792a0575a5e1",
+    "checkpoints": 8,
+    "firstPublicationBranches": 2,
+    "phases": 26,
+    "exitCode": 0,
+    "scopedCleanup": {
+      "absent": true,
+      "nativeJournalCount": 0,
+      "caseLeaseCount": 0
+    }
+  },
+  "packagedUi": {
+    "runId": "092102f8-7f7f-4211-9eb2-1498425c44af",
+    "exitCode": 0,
+    "scopedCleanup": {
+      "absent": true,
+      "nativeJournalCount": 0,
+      "caseLeaseCount": 0
+    }
+  },
+  "processCheck": {
+    "path": "artifacts/WB-04/pause-process-check-20261003.json",
+    "sha256": "547e739ef92af5ae98b808cb09ce37d9b3232ce23bb4f6c2b2671950bd5549d8",
+    "actors": 0
+  },
+  "stopMarker": {
+    "path": ".runtime/wb04a-stop-after-gate",
+    "sha256": "98bd171ced5d5dfd4519c8da5474bed8de8c1c2ac9aa173cc4f7a2d90b7fc015",
+    "reason": "Human explicitly paused; no current acceptance actors to stop."
+  },
+  "nextRequired": {
+    "source": "desktop/electron/workspace-acceptance.ts",
+    "line": 84,
+    "oldExpected": "尚未发布",
+    "currentPanelText": "发布状态：请在“发布给 Agent”查看",
+    "steps": [
+      "Verify Git, navigation, exact pause evidence and no competing native actors.",
+      "Review stale assertion; prepare a bound acceptance-fixture repair without weakening checks or changing product behavior.",
+      "Account for the strict 200-input R3 freeze: this previously unchanged acceptance file is outside the candidate and a new modification expands the tracked change set. Do not silently change the frozen candidate or use --record.",
+      "Targeted native window retest after repair and binding review; preserve failed raw logs. Only after that use a new final-run identity/log set to resume final25, including true --fresh regression.",
+      "Recheck all13 retained formal source/log/receipt/cleanup bindings before reuse; a passed historical run is not a current pass after drift.",
+      "Only all formal gates passed permits final source/evidence commit, then separate truthful document update/verification/commit. WB-04b remains unimplemented."
+    ]
+  },
+  "constraints": [
+    "Native acceptance serialized with Global\\CaseRedactor.SidecarAcl.",
+    "No push, git add -A, WB-03 edits, historical journal/root/report deletion.",
+    "Do not repeat 302 account maintenance, history-apply helper or source-freeze --record.",
+    "Preserve all failed coordinator exits; coordinator recovery does not invent producer executions.",
+    "Final-first-gate failure is actual exit1; do not mark passed, skip it, or overwrite original logs.",
+    "Pause-only document commit excludes existing source/test/evidence changes."
+  ],
+  "frozenRunnerBindings": [
+    {
+      "path": ".runtime/workspace-status-background-chain-20261003-r3.ps1",
+      "sha256": "a4aad87f919f3a7c95769176592d1e78fce367a2a479f940f34d4194eea18ef9"
+    },
+    {
+      "path": ".runtime/workspace-status-ordered-gates-20261003-r3.ps1",
+      "sha256": "a2d158fd5bf661f5acaa539f6c0367c1cfc5036442adf6d45de12ce1fa2b07a3"
+    },
+    {
+      "path": ".runtime/workspace-status-ordered-reconcile-20261003-r3.mjs",
+      "sha256": "d34f4091ca6d742e6afe1766933274feeaa002c0dfd4e778a7cef2b7ec5b9540"
+    },
+    {
+      "path": ".runtime/workspace-status-final-adoption-20261003-r3.mjs",
+      "sha256": "5a89c5719712dc6e7ec27272ac04264f9c75ed74c741a76db291419a5f8471fb"
+    },
+    {
+      "path": ".runtime/workspace-status-final-gates-20261003-r3.ps1",
+      "sha256": "32337f49290813ac6add5458175b98f9cc5b67567c8a8e3264aad12370e81e0a"
+    },
+    {
+      "path": ".runtime/wb04a-candidate-preflight-20261003-r3.mjs",
+      "sha256": "3f8234d7e226b149d69cb8560bbccae02025d7b8b45024d67e68cd61c328de55"
+    },
+    {
+      "path": ".runtime/wb04a-formal-report-path.mjs",
+      "sha256": "f9b08891f96951d9f925c0f5b87c72733daa08755f45aaaa0e4bb155412e3ae2"
+    },
+    {
+      "path": ".runtime/wb04a-fresh-authority-binding.mjs",
+      "sha256": "12f04162716f6b8fde2ffa36bb24d3d64ce623afd097aeae377194de35bea15e"
+    },
+    {
+      "path": ".runtime/wb04a-closeout-evidence-20261003-r3.mjs",
+      "sha256": "a0855543f20f04ba64ee45fd95a10a88bdf4a8df202becbb11caab83bda5e665"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-boundary-20261003-r3-r1.mjs",
+      "sha256": "08ee21a782e7c454c31bd86e990e600c79d6ca4ba42572212d9b41c1d7b372cc"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-ordered-20261003-r3-r1.ps1",
+      "sha256": "58d355b4976d2308519372400cfe704509a055a4e5a79cf28d93b4e44277614b"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-driver-20261003-r3-r1.ps1",
+      "sha256": "39c74d89d950755186de4fa91d19e0b61371115d000c4bfdccd0a69dd46d0748"
+    },
+    {
+      "sha256": "77496f60ad3991b6a4f5103f083967245ad87b66134fd78790e55ea9d82da501",
+      "path": ".runtime/workspace-status-summary-resume-20261003-r3-r2.mjs"
+    },
+    {
+      "sha256": "67fa23ba21c93b8901b6f2dd9f5db4e9ffdfb9bd3081f17acc0275defd3ca36f",
+      "path": ".runtime/workspace-status-resume-ordered-20261003-r3-r2.ps1"
+    },
+    {
+      "sha256": "c8f0cf0084146d6bab33d737d44af92e25e94cfbff6328d8828e748e52729ad1",
+      "path": ".runtime/workspace-status-resume-driver-20261003-r3-r2.ps1"
+    },
+    {
+      "path": ".runtime/workspace-status-complete-integer-gates-20261003-r3-r3.mjs",
+      "sha256": "b97d39b5c836abea2210c2a20add6e9e96d839e81b43b2da83e0dc4d97775d27"
+    },
+    {
+      "path": ".runtime/workspace-status-final-gates-20261003-r3-r3.ps1",
+      "sha256": "ec81ee326f0857ed9de0a8ba218a255f420a67eeadd5beac58b81360f57f2496"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-driver-20261003-r3-r3.ps1",
+      "sha256": "564404e839e3d3e130d6698f171b983e720b6e7b9abf7215c9df3eed8626fe5d"
+    }
+  ],
+  "files": [
+    {
+      "path": "artifacts/WB-04/workspace-status-candidate-20261003-r3.json",
+      "bytes": 26209,
+      "sha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a"
+    },
+    {
+      "path": "artifacts/WB-04/workspace-status-roll-forward-20261003-r3.json",
+      "bytes": 9864,
+      "sha256": "bff0c66e5a1fbfb25c94d731791f16e5c3a2e73e0eccbcd98eea6c4dd97ea89e"
+    },
+    {
+      "path": "artifacts/WB-04/adoption-ordered-gates-progress.json",
+      "bytes": 11532,
+      "sha256": "d84e824a5bf4147e5eb1ee201432e99af700898cdefacc2e92baa3b821e53900"
+    },
+    {
+      "path": "artifacts/WB-04/final-gates-progress.json",
+      "bytes": 1274,
+      "sha256": "f3b4f12c43d31f464ac64ff50ded50f1059aafedbdf964db5ebac4be88a610e7"
+    },
+    {
+      "path": "artifacts/WB-04/workspace-status-resume-chain-20261003-r3-r3.json",
+      "bytes": 4991,
+      "sha256": "4605da1127b25af913d43469a969b741e61aebedbf0de2625ca2437c7d48c2c3"
+    },
+    {
+      "path": "artifacts/WB-04/workspace-status-final-first-failure-20261003-r3-r3.json",
+      "bytes": 3576,
+      "sha256": "aed8ce0a1349fa5a078cdde4322cd84242a8ca6fa4018e06885a0fd7dadd36fd"
+    },
+    {
+      "path": "artifacts/WB-04/workspace-status-integer-completion-proof-20261003-r3-r3.json",
+      "bytes": 5306,
+      "sha256": "9bdbae69e600ce851c05b4647b557800b5778fd2393b594851a394ab5d4c82c7"
+    },
+    {
+      "path": "artifacts/WB-04/producer-exit-cancel-0399d71d-1119-4c83-be3e-792a0575a5e1.json",
+      "bytes": 779,
+      "sha256": "db07fd0501c057915ab66d2570911277b421eaa48e36d3c22985f4e2477dd231"
+    },
+    {
+      "path": "artifacts/WB-04/producer-exit-ui-092102f8-7f7f-4211-9eb2-1498425c44af.json",
+      "bytes": 702,
+      "sha256": "374593d162bdc48d662586a4fd61cd040da2faccc943466d57522f8587334638"
+    },
+    {
+      "path": "artifacts/WB-04/pause-process-check-20261003.json",
+      "bytes": 306,
+      "sha256": "547e739ef92af5ae98b808cb09ce37d9b3232ce23bb4f6c2b2671950bd5549d8"
+    }
+  ]
+}

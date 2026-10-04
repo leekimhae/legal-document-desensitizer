@@ -1,0 +1,47 @@
+✖ current recovery producer emits bound containers and preserves all declared refusal cases (204.8842ms)
+✖ the checked-in pin is what the engine prints and what this language declares (1.1672ms)
+✔ the pin passes its own schema, and a pin that lost a clause does not (2.7249ms)
+✔ the recovery destination literal rejects publish and arbitrary sections before refinement (0.3888ms)
+✔ the four clauses of the task are four steps of one vocabulary (0.0835ms)
+✔ every refusal code has a sentence, and no sentence is orphaned (0.2636ms)
+✔ the pin stores templates, so the count is substituted rather than written in (0.1571ms)
+✔ the renderer substitutes the counts it is given, and says so differently each time (0.154ms)
+✔ the destination rule is one rule: the publish area is refused first (0.2958ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 406.6808
+
+✖ failing tests:
+
+test at tests\product\recovery-container-harness.test.mjs:9:1
+✖ current recovery producer emits bound containers and preserves all declared refusal cases (204.8842ms)
+  TypeError: battery.cases is not iterable
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/recovery-container-harness.test.mjs:22:31)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\product\sensitive-recovery-contract.test.mjs:58:1
+✖ the checked-in pin is what the engine prints and what this language declares (1.1672ms)
+  AssertionError [ERR_ASSERTION]: python 与 pin 必须是同一份文档
+  + actual - expected
+  
+  + '{"categories":["id_card","credit_code","bank_card","plate","phone","email","name","organization","court","case_number","address","account"],"checkpoints":["plaintext-staged"],"codes":["SENSITIVE_RECOVERY_INPUT_INVALID","SENSITIVE_RECOVERY_SESSION_CLOSED","SENSITIVE_RECOVERY_WARNING_ABSENT","SENSITIVE_RECOVERY_WARNING_DRIFT","SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED","SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH","SENSITIVE_RECOVERY_CONFIRMATION_REPLAY","SENSITIVE_RECOVERY_GRANT_UNKNOWN","SENSITIVE_RECOVERY_GRANT_SPENT","SENSITIVE_RECOVERY_REALM_MISMATCH","SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN","SENSITIVE_RECOVERY_TARGET_FORBIDDEN","SENSITIVE_RECOVERY_DECRYPT_FAILED","SENSITIVE_RECOVERY_WRITE_FAILED"],"grantVersion":"recovery-grant-v1","receiptVersion":"recovery-receipt-v1","recoveredName":"recovered-mapping.json","recoverySection":"04_�����ָ�","recoveryVersion":"sensitive-recovery-v1","schemaVersion":1,"stagingSuffix":".staging","steps":["warning","confirmation","internal-output","fail-safe-close"],"vaultCodes":["SENSITIVE_VAULT_INPUT_INVALID","SENSITIVE_VAULT_KEY_MISSING","SENSITIVE_VAULT_NONCE_REUSED","SENSITIVE_VAULT_AUTH_FAILED","SENSITIVE_VAULT_REALM_MISMATCH","SENSITIVE_VAULT_LIMIT_EXCEEDED","SENSITIVE_VAULT_PUBLISH_FORBIDDEN","SENSITIVE_VAULT_TARGET_FORBIDDEN","SENSITIVE_VAULT_SECRET_IN_LOG"],"vaultVersion":"sensitive-vault-v1","warningFacts":["reveals-real-identities","identity-count","stays-internal","is-recorded","no-sharing"],"warningTemplates":{"identity-count":"������ԭ����Ŀ��Ϊ %d ��漰 %d ��ȡֵ��","is-recorded":"���λָ���ȷ���˽���������ơ�","no-sharing":"�ָ�������ö����ṩ��ȷ�轻�������������·�����","reveals-real-identities":"���λָ���Ѵ��ƻ�ԭΪ��ʵ���ݣ����Ľ��������ڲ���������","stays-internal":"�ָ����ֻд���ڲ�����04_�����ָ���������д�뷢������Ҳ������� Agent �ɶ�Ŀ¼��"},"warningVersion":"recovery-warning-v1"}'
+  - '{"categories":["id_card","credit_code","bank_card","plate","phone","email","name","organization","court","case_number","address","account"],"checkpoints":["plaintext-staged"],"codes":["SENSITIVE_RECOVERY_INPUT_INVALID","SENSITIVE_RECOVERY_SESSION_CLOSED","SENSITIVE_RECOVERY_WARNING_ABSENT","SENSITIVE_RECOVERY_WARNING_DRIFT","SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED","SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH","SENSITIVE_RECOVERY_CONFIRMATION_REPLAY","SENSITIVE_RECOVERY_GRANT_UNKNOWN","SENSITIVE_RECOVERY_GRANT_SPENT","SENSITIVE_RECOVERY_REALM_MISMATCH","SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN","SENSITIVE_RECOVERY_TARGET_FORBIDDEN","SENSITIVE_RECOVERY_DECRYPT_FAILED","SENSITIVE_RECOVERY_WRITE_FAILED"],"grantVersion":"recovery-grant-v1","receiptVersion":"recovery-receipt-v1","recoveredName":"recovered-mapping.json","recoverySection":"04_审计与恢复","recoveryVersion":"sensitive-recovery-v1","schemaVersion":1,"stagingSuffix":".staging","steps":["warning","confirmation","internal-output","fail-safe-close"],"vaultCodes":["SENSITIVE_VAULT_INPUT_INVALID","SENSITIVE_VAULT_KEY_MISSING","SENSITIVE_VAULT_NONCE_REUSED","SENSITIVE_VAULT_AUTH_FAILED","SENSITIVE_VAULT_REALM_MISMATCH","SENSITIVE_VAULT_LIMIT_EXCEEDED","SENSITIVE_VAULT_PUBLISH_FORBIDDEN","SENSITIVE_VAULT_TARGET_FORBIDDEN","SENSITIVE_VAULT_SECRET_IN_LOG"],"vaultVersion":"sensitive-vault-v1","warningFacts":["reveals-real-identities","identity-count","stays-internal","is-recorded","no-sharing"],"warningTemplates":{"identity-count":"将被还原的条目数为 %d 项，涉及 %d 个取值。","is-recorded":"本次恢复与确认人将被记入审计。","no-sharing":"恢复结果不得对外提供；确需交付，请另行重新发布。","reveals-real-identities":"本次恢复会把代称还原为真实身份，明文将出现在内部工作区。","stays-internal":"恢复结果只写入内部区「04_审计与恢复」，不会写入发布区，也不会进入 Agent 可读目录。"},"warningVersion":"recovery-warning-v1"}'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/sensitive-recovery-contract.test.mjs:62:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"categories":["id_card","credit_code","bank_card","plate","phone","email","name","organization","court","case_number","address","account"],"checkpoints":["plaintext-staged"],"codes":["SENSITIVE_RECOVERY_INPUT_INVALID","SENSITIVE_RECOVERY_SESSION_CLOSED","SENSITIVE_RECOVERY_WARNING_ABSENT","SENSITIVE_RECOVERY_WARNING_DRIFT","SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED","SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH","SENSITIVE_RECOVERY_CONFIRMATION_REPLAY","SENSITIVE_RECOVERY_GRANT_UNKNOWN","SENSITIVE_RECOVERY_GRANT_SPENT","SENSITIVE_RECOVERY_REALM_MISMATCH","SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN","SENSITIVE_RECOVERY_TARGET_FORBIDDEN","SENSITIVE_RECOVERY_DECRYPT_FAILED","SENSITIVE_RECOVERY_WRITE_FAILED"],"grantVersion":"recovery-grant-v1","receiptVersion":"recovery-receipt-v1","recoveredName":"recovered-mapping.json","recoverySection":"04_�����ָ�","recoveryVersion":"sensitive-recovery-v1","schemaVersion":1,"stagingSuffix":".staging","steps":["warning","confirmation","internal-output","fail-safe-close"],"vaultCodes":["SENSITIVE_VAULT_INPUT_INVALID","SENSITIVE_VAULT_KEY_MISSING","SENSITIVE_VAULT_NONCE_REUSED","SENSITIVE_VAULT_AUTH_FAILED","SENSITIVE_VAULT_REALM_MISMATCH","SENSITIVE_VAULT_LIMIT_EXCEEDED","SENSITIVE_VAULT_PUBLISH_FORBIDDEN","SENSITIVE_VAULT_TARGET_FORBIDDEN","SENSITIVE_VAULT_SECRET_IN_LOG"],"vaultVersion":"sensitive-vault-v1","warningFacts":["reveals-real-identities","identity-count","stays-internal","is-recorded","no-sharing"],"warningTemplates":{"identity-count":"������ԭ����Ŀ��Ϊ %d ��漰 %d ��ȡֵ��","is-recorded":"���λָ���ȷ���˽���������ơ�","no-sharing":"�ָ�������ö����ṩ��ȷ�轻�������������·�����","reveals-real-identities":"���λָ���Ѵ��ƻ�ԭΪ��ʵ���ݣ����Ľ��������ڲ���������","stays-internal":"�ָ����ֻд���ڲ�����04_�����ָ���������д�뷢������Ҳ������� Agent �ɶ�Ŀ¼��"},"warningVersion":"recovery-warning-v1"}',
+    expected: '{"categories":["id_card","credit_code","bank_card","plate","phone","email","name","organization","court","case_number","address","account"],"checkpoints":["plaintext-staged"],"codes":["SENSITIVE_RECOVERY_INPUT_INVALID","SENSITIVE_RECOVERY_SESSION_CLOSED","SENSITIVE_RECOVERY_WARNING_ABSENT","SENSITIVE_RECOVERY_WARNING_DRIFT","SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED","SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH","SENSITIVE_RECOVERY_CONFIRMATION_REPLAY","SENSITIVE_RECOVERY_GRANT_UNKNOWN","SENSITIVE_RECOVERY_GRANT_SPENT","SENSITIVE_RECOVERY_REALM_MISMATCH","SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN","SENSITIVE_RECOVERY_TARGET_FORBIDDEN","SENSITIVE_RECOVERY_DECRYPT_FAILED","SENSITIVE_RECOVERY_WRITE_FAILED"],"grantVersion":"recovery-grant-v1","receiptVersion":"recovery-receipt-v1","recoveredName":"recovered-mapping.json","recoverySection":"04_审计与恢复","recoveryVersion":"sensitive-recovery-v1","schemaVersion":1,"stagingSuffix":".staging","steps":["warning","confirmation","internal-output","fail-safe-close"],"vaultCodes":["SENSITIVE_VAULT_INPUT_INVALID","SENSITIVE_VAULT_KEY_MISSING","SENSITIVE_VAULT_NONCE_REUSED","SENSITIVE_VAULT_AUTH_FAILED","SENSITIVE_VAULT_REALM_MISMATCH","SENSITIVE_VAULT_LIMIT_EXCEEDED","SENSITIVE_VAULT_PUBLISH_FORBIDDEN","SENSITIVE_VAULT_TARGET_FORBIDDEN","SENSITIVE_VAULT_SECRET_IN_LOG"],"vaultVersion":"sensitive-vault-v1","warningFacts":["reveals-real-identities","identity-count","stays-internal","is-recorded","no-sharing"],"warningTemplates":{"identity-count":"将被还原的条目数为 %d 项，涉及 %d 个取值。","is-recorded":"本次恢复与确认人将被记入审计。","no-sharing":"恢复结果不得对外提供；确需交付，请另行重新发布。","reveals-real-identities":"本次恢复会把代称还原为真实身份，明文将出现在内部工作区。","stays-internal":"恢复结果只写入内部区「04_审计与恢复」，不会写入发布区，也不会进入 Agent 可读目录。"},"warningVersion":"recovery-warning-v1"}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

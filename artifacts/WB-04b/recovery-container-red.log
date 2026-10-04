@@ -1,0 +1,87 @@
+EEEEEFEEEE
+======================================================================
+ERROR: test_closed_context_and_digest_types_are_required (test_recovery_container.ContainerTests.test_closed_context_and_digest_types_are_required) (bad={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 35, in test_closed_context_and_digest_types_are_required
+    session.recover(grant, self.target, self.master, commit_context=bad)
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+ERROR: test_closed_context_and_digest_types_are_required (test_recovery_container.ContainerTests.test_closed_context_and_digest_types_are_required) (bad={'operationId': '12345678-1234-4234-8234-123456789abc', 'requestDigest': '1111111111111111111111111111111111111111111111111111111111111111', 'inputDigest': '2222222222222222222222222222222222222222222222222222222222222222', 'preStateDigest': None, 'extra': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 35, in test_closed_context_and_digest_types_are_required
+    session.recover(grant, self.target, self.master, commit_context=bad)
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+ERROR: test_closed_context_and_digest_types_are_required (test_recovery_container.ContainerTests.test_closed_context_and_digest_types_are_required) (bad={'operationId': 'bad', 'requestDigest': '1111111111111111111111111111111111111111111111111111111111111111', 'inputDigest': '2222222222222222222222222222222222222222222222222222222222222222', 'preStateDigest': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 35, in test_closed_context_and_digest_types_are_required
+    session.recover(grant, self.target, self.master, commit_context=bad)
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+ERROR: test_closed_context_and_digest_types_are_required (test_recovery_container.ContainerTests.test_closed_context_and_digest_types_are_required) (bad={'operationId': '12345678-1234-4234-8234-123456789abc', 'requestDigest': '1111111111111111111111111111111111111111111111111111111111111111', 'inputDigest': True, 'preStateDigest': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 35, in test_closed_context_and_digest_types_are_required
+    session.recover(grant, self.target, self.master, commit_context=bad)
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+ERROR: test_closed_context_and_digest_types_are_required (test_recovery_container.ContainerTests.test_closed_context_and_digest_types_are_required) (bad={'operationId': '12345678-1234-4234-8234-123456789abc', 'requestDigest': '1111111111111111111111111111111111111111111111111111111111111111', 'inputDigest': '2222222222222222222222222222222222222222222222222222222222222222', 'preStateDigest': 'short'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 35, in test_closed_context_and_digest_types_are_required
+    session.recover(grant, self.target, self.master, commit_context=bad)
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+ERROR: test_old_naked_payload_is_refused_and_preserved (test_recovery_container.ContainerTests.test_old_naked_payload_is_refused_and_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 72, in test_old_naked_payload_is_refused_and_preserved
+    session.recover(grant, self.target, self.master,
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+ERROR: test_post_decryption_drift_closes_spent_session_and_removes_staging (test_recovery_container.ContainerTests.test_post_decryption_drift_closes_spent_session_and_removes_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 94, in test_post_decryption_drift_closes_spent_session_and_removes_staging
+    session.recover(grant, self.target, self.master, checkpoint=changed, commit_context=context())
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+ERROR: test_prestate_drift_refuses_without_overwriting (test_recovery_container.ContainerTests.test_prestate_drift_refuses_without_overwriting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 80, in test_prestate_drift_refuses_without_overwriting
+    session.recover(grant, self.target, self.master, commit_context=context())
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+ERROR: test_writer_binds_one_container_and_keeps_wire_receipt_value_free (test_recovery_container.ContainerTests.test_writer_binds_one_container_and_keeps_wire_receipt_value_free)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 41, in test_writer_binds_one_container_and_keeps_wire_receipt_value_free
+    receipt = session.recover(grant, self.target, self.master, commit_context=context())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: RecoverySession.recover() got an unexpected keyword argument 'commit_context'
+
+======================================================================
+FAIL: test_missing_context_refuses_before_spending_or_decryption (test_recovery_container.ContainerTests.test_missing_context_refuses_before_spending_or_decryption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 22, in test_missing_context_refuses_before_spending_or_decryption
+    with self.assertRaises(recovery.RecoveryError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RecoveryError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.021s
+
+FAILED (failures=1, errors=9)

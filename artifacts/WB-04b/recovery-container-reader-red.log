@@ -1,0 +1,14 @@
+.....F.
+======================================================================
+FAIL: test_reader_rejects_half_container_and_rehashed_private_receipt (test_recovery_container.ContainerTests.test_reader_rejects_half_container_and_rehashed_private_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 112, in test_reader_rejects_half_container_and_rehashed_private_receipt
+    with self.assertRaises(recovery.RecoveryError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RecoveryError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.044s
+
+FAILED (failures=1)

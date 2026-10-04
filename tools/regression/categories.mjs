@@ -369,6 +369,8 @@ export const MEMBERSHIP = {
     'python-core/tests/test_publish_sealed_package_worker.py',
     'python-core/tests/test_sensitive_audit.py',
     'python-core/tests/test_sensitive_recovery.py',
+    'python-core/tests/test_recovery_container.py',
+    'tests/product/recovery-container-harness.test.mjs',
     'python-core/tests/test_sensitive_signature.py',
     'python-core/tests/test_signature_snapshot.py',
     'python-core/tests/test_signature_worker.py',

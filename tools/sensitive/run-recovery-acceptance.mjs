@@ -525,17 +525,17 @@ record('the-receipt-describes-the-bytes-that-are-actually-on-disk',
 // be holding the key after handing the file over.  Same treatment as the check
 // above - every clause reads its value rather than being asserted in a sentence.
 const sealedGaps = flow === null ? ['恢复流程未产出读数'] : [
-  flow.unsealed?.records?.length !== 2
-    ? `复原出的记录数为 ${flow.unsealed?.records?.length} 条，与封印时的 2 条不符` : null,
-  Array.isArray(flow.unsealed?.records)
-    && flow.unsealed.records.every((record) => Array.isArray(record.values) && record.values.length > 0)
+  flow.unsealed?.payload?.records?.length !== 2
+    ? `复原出的记录数为 ${flow.unsealed?.payload?.records?.length} 条，与封印时的 2 条不符` : null,
+  Array.isArray(flow.unsealed?.payload?.records)
+    && flow.unsealed.payload.records.every((record) => Array.isArray(record.values) && record.values.length > 0)
     ? null : '有记录不带取值',
   flow.closed !== true ? `成功路径上会话未关闭（closed=${flow.closed}）` : null,
   flow.keyLoaded !== false ? `成功路径上仍持有密钥（keyLoaded=${flow.keyLoaded}）` : null,
 ].filter(Boolean);
 record('the-recovered-plaintext-is-the-one-that-was-sealed', sealedGaps.length === 0,
   sealedGaps.length === 0
-    ? `复原出的 ${flow.unsealed.records.length} 条记录各带取值，写完即关闭且不再持有密钥`
+    ? `复原出的 ${flow.unsealed.payload.records.length} 条记录各带取值，写完即关闭且不再持有密钥`
     : `复原结果与封印时不一致：${sealedGaps.join('；')}`);
 
 record('the-workspace-holds-only-the-recovered-file-after-a-successful-run',

@@ -1,0 +1,23 @@
+E.E......
+======================================================================
+ERROR: test_cancelled_key_collection_closes_and_cannot_reuse_confirmation (test_recovery_container.ContainerTests.test_cancelled_key_collection_closes_and_cannot_reuse_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 133, in test_cancelled_key_collection_closes_and_cannot_reuse_confirmation
+    session.recover_with_key_loader(grant, self.target, cancelled, commit_context=context())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'RecoverySession' object has no attribute 'recover_with_key_loader'
+
+======================================================================
+ERROR: test_confirmation_is_spent_before_key_loader_runs (test_recovery_container.ContainerTests.test_confirmation_is_spent_before_key_loader_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_container.py", line 123, in test_confirmation_is_spent_before_key_loader_runs
+    session.recover_with_key_loader(grant, self.target, load, commit_context=context())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'RecoverySession' object has no attribute 'recover_with_key_loader'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.046s
+
+FAILED (errors=2)

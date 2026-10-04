@@ -54,6 +54,8 @@ import json
 import os
 import secrets
 import sys
+import re
+import uuid
 
 from . import categories, vault
 
@@ -137,6 +139,93 @@ def _canonical(document):
 
 def _digest(document):
     return hashlib.sha256(_canonical(document)).hexdigest()
+
+
+def _commit_context(value):
+    keys = {'operationId', 'requestDigest', 'inputDigest', 'preStateDigest'}
+    if not isinstance(value, dict) or set(value) != keys:
+        raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+    try:
+        if str(uuid.UUID(value['operationId'])) != value['operationId']:
+            raise ValueError()
+    except (ValueError, TypeError, AttributeError):
+        raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID') from None
+    for key in ('requestDigest', 'inputDigest', 'preStateDigest'):
+        item = value[key]
+        if key == 'preStateDigest' and item is None:
+            continue
+        if not isinstance(item, str) or re.fullmatch('[a-f0-9]{64}', item) is None:
+            raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+    return dict(value)
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError()
+        result[key] = value
+    return result
+
+
+def validate_container(raw):
+    """Validate the current format; old bare payloads are named refusals."""
+    keys = {'schemaVersion', 'action', 'operationId', 'requestDigest', 'inputDigest',
+            'preStateDigest', 'containerSha256', 'resultPayload', 'stableDigest', 'payload'}
+    try:
+        value = json.loads(raw, object_pairs_hook=_unique_object)
+        if not isinstance(value, dict) or set(value) != keys or type(value['schemaVersion']) is not int:
+            raise ValueError()
+        if value['schemaVersion'] != 1 or value['action'] != 'recovery.run':
+            raise ValueError()
+        _commit_context({key: value[key] for key in
+                         ('operationId', 'requestDigest', 'inputDigest', 'preStateDigest')})
+        unsigned = dict(value)
+        unsigned.pop('containerSha256')
+        if value['containerSha256'] != _digest(unsigned):
+            raise ValueError()
+        if not isinstance(value['resultPayload'], dict) or value['stableDigest'] != _digest(value['resultPayload']):
+            raise ValueError()
+        payload = value['payload']
+        if (not isinstance(payload, dict) or set(payload) != {'caseId', 'recoveryVersion', 'records'}
+                or payload['recoveryVersion'] != RECOVERY_VERSION or not isinstance(payload['records'], list)):
+            raise ValueError()
+        records = vault._checked_records(payload['records'])
+        if not isinstance(payload['caseId'], str) or not vault._CASE_ID.fullmatch(payload['caseId']):
+            raise ValueError()
+        result = value['resultPayload']
+        if (set(result) != {'caseId', 'recoveryVersion', 'recordCount', 'valueCount', 'categories',
+                           'warningSha256', 'actor', 'target'}
+                or result['caseId'] != payload['caseId'] or result['recoveryVersion'] != RECOVERY_VERSION
+                or type(result['recordCount']) is not int or result['recordCount'] != len(records)
+                or type(result['valueCount']) is not int
+                or result['valueCount'] != sum(len(record['values']) for record in records)
+                or result['categories'] != sorted({record['categoryId'] for record in records})
+                or result['target'] != RECOVERY_SECTION + '/' + RECOVERED_NAME
+                or not isinstance(result['actor'], str) or not result['actor'].strip()
+                or not isinstance(result['warningSha256'], str)
+                or re.fullmatch('[a-f0-9]{64}', result['warningSha256']) is None):
+            raise ValueError()
+        return value
+    except (ValueError, TypeError, KeyError, UnicodeError, RecoveryError, vault.VaultError):
+        raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID') from None
+
+
+def _check_prestate(path, expected):
+    try:
+        if not os.path.lexists(path):
+            if expected is not None:
+                raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+            return
+        if os.path.islink(path) or not os.path.isfile(path) or os.path.getsize(path) > 16 * 1024 * 1024:
+            raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+        with open(path, 'rb') as handle:
+            raw = handle.read(16 * 1024 * 1024 + 1)
+        validate_container(raw)
+        if len(raw) > 16 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != expected:
+            raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+    except OSError:
+        raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID') from None
 
 
 def warning_lines(record_count, value_count):
@@ -311,7 +400,7 @@ class RecoverySession:
                                        'nonce': secrets.token_hex(16)})).hexdigest()[:32]}
         return dict(self._grant)
 
-    def recover(self, grant, target, master, checkpoint=None):
+    def recover(self, grant, target, master, checkpoint=None, *, commit_context=None):
         """Write the recovered mapping to an internal destination, once.
 
         Gates are ordered so the refusal that still tells the truth comes first,
@@ -320,6 +409,31 @@ class RecoverySession:
         staged and before it is published; a callback that raises is how the
         acceptance interrupts a write that is already half done.
         """
+        authorized = self._authorize(grant, target, checkpoint, commit_context, master)
+        return self._write_authorized(authorized, master, checkpoint)
+
+    def recover_with_key_loader(self, grant, target, load_master, checkpoint=None, *, commit_context=None):
+        """Consume live session state before collecting a secret or deriving a key.
+
+        The loader is an in-process callback, never a serializable permission.
+        A cancelled collection closes the spent session just like a failed write.
+        """
+        if not callable(load_master):
+            raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+        authorized = self._authorize(grant, target, checkpoint, commit_context, deferred=True)
+        master = None
+        try:
+            master = load_master()
+            if not isinstance(master, (bytes, bytearray)) or len(master) < vault.MASTER_MIN_BYTES:
+                raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+            return self._write_authorized(authorized, master, checkpoint)
+        finally:
+            self.close()
+            if isinstance(master, bytearray):
+                for index in range(len(master)):
+                    master[index] = 0
+
+    def _authorize(self, grant, target, checkpoint, commit_context, master=None, deferred=False):
         if not isinstance(grant, dict) or not grant.get('grantId'):
             raise RecoveryError('SENSITIVE_RECOVERY_GRANT_UNKNOWN')
         if self._grant is None or grant.get('grantId') != self._grant['grantId']:
@@ -341,7 +455,7 @@ class RecoverySession:
             raise RecoveryError('SENSITIVE_RECOVERY_GRANT_SPENT')
         if self._closed:
             raise RecoveryError('SENSITIVE_RECOVERY_SESSION_CLOSED')
-        if not isinstance(master, (bytes, bytearray)) or len(master) < vault.MASTER_MIN_BYTES:
+        if not deferred and (not isinstance(master, (bytes, bytearray)) or len(master) < vault.MASTER_MIN_BYTES):
             raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
         if checkpoint is not None and not callable(checkpoint):
             raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
@@ -352,9 +466,15 @@ class RecoverySession:
         directory = os.path.dirname(path)
         if not directory or not os.path.isdir(directory):
             raise RecoveryError('SENSITIVE_RECOVERY_TARGET_FORBIDDEN')
+        context = _commit_context(commit_context)
+        _check_prestate(path, context['preStateDigest'])
         # Committed from here: a failure is a closure, not a retry, so the grant
         # is marked spent before any secret is produced.
         self._spent = True
+        return section, path, directory, context
+
+    def _write_authorized(self, authorized, master, checkpoint):
+        section, path, directory, context = authorized
         staging = _staging_path(directory, RECOVERED_NAME)
         try:
             self._vault = vault.CaseVault.reopen(self._case_id, bytes(master), self._envelope)
@@ -362,8 +482,16 @@ class RecoverySession:
         except vault.VaultError as error:
             self.close()
             raise RecoveryError('SENSITIVE_RECOVERY_DECRYPT_FAILED', error.code) from None
-        plaintext = _canonical({'caseId': self._case_id, 'recoveryVersion': RECOVERY_VERSION,
-                                'records': records})
+        payload = {'caseId': self._case_id, 'recoveryVersion': RECOVERY_VERSION, 'records': records}
+        result = {'caseId': self._case_id, 'recoveryVersion': RECOVERY_VERSION,
+                  'recordCount': len(records), 'valueCount': sum(len(record['values']) for record in records),
+                  'categories': sorted({record['categoryId'] for record in records}),
+                  'warningSha256': self._warning_sha256, 'actor': self._grant['actor'],
+                  'target': RECOVERY_SECTION + '/' + RECOVERED_NAME}
+        container = dict(schemaVersion=1, action='recovery.run', **context,
+                         resultPayload=result, stableDigest=_digest(result), payload=payload)
+        container['containerSha256'] = _digest(container)
+        plaintext = _canonical(container) + b'\n'
         try:
             with open(staging, 'wb') as handle:
                 handle.write(plaintext)
@@ -371,6 +499,7 @@ class RecoverySession:
                 os.fsync(handle.fileno())
             if checkpoint is not None:
                 checkpoint(CHECKPOINTS[0])
+            _check_prestate(path, context['preStateDigest'])
             os.replace(staging, path)
         except OSError:
             self._discard(staging)
@@ -391,7 +520,8 @@ class RecoverySession:
                    'categories': sorted({record['categoryId'] for record in records}),
                    'plaintextSha256': hashlib.sha256(plaintext).hexdigest(),
                    'plaintextBytes': len(plaintext), 'warningSha256': self._warning_sha256,
-                   'actor': self._grant['actor']}
+                   'actor': self._grant['actor'], 'containerSha256': container['containerSha256'],
+                   'operationId': context['operationId']}
         self.close()
         return receipt
 

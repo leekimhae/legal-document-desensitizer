@@ -1644,14 +1644,24 @@ def _recovery_battery(request):
     control = {}
     honest_session, honest_grant = confirmed()
     run('honest', {'refused': None, 'reopenCalls': 1, 'unsealCalls': 1, 'fileWritten': True},
-        lambda root, section, target: honest_session.recover(honest_grant, target, master),
+        lambda root, section, target: honest_session.recover(honest_grant, target, master, commit_context=_recovery_commit_context()),
         session=honest_session)
     # The plaintext that landed is the plaintext the envelope held: recomputed
     # here from the records rather than from the receipt, so a receipt that
     # described a write nobody made would not survive.
-    control['plaintextSha256'] = hashlib.sha256(
-        recovery._canonical({'caseId': case_id, 'recoveryVersion': recovery.RECOVERY_VERSION,
-                             'records': _recovery_records()})).hexdigest()
+    expected_payload = {'caseId': case_id, 'recoveryVersion': recovery.RECOVERY_VERSION,
+                        'records': _recovery_records()}
+    expected_result = {'caseId': case_id, 'recoveryVersion': recovery.RECOVERY_VERSION,
+                       'recordCount': len(_recovery_records()),
+                       'valueCount': sum(len(row['values']) for row in _recovery_records()),
+                       'categories': sorted({row['categoryId'] for row in _recovery_records()}),
+                       'warningSha256': honest_session.warning_sha256, 'actor': '刘律师',
+                       'target': recovery.RECOVERY_SECTION + '/' + recovery.RECOVERED_NAME}
+    expected_container = dict(schemaVersion=1, action='recovery.run', **_recovery_commit_context(),
+                              payload=expected_payload, resultPayload=expected_result,
+                              stableDigest=recovery._digest(expected_result))
+    expected_container['containerSha256'] = recovery._digest(expected_container)
+    control['plaintextSha256'] = hashlib.sha256(recovery._canonical(expected_container) + b'\n').hexdigest()
 
     # -- the warning is composed, complete, and a function of the case
     first, second = recovery.open_session(case_id, envelope), recovery.open_session(case_id, envelope)
@@ -1691,7 +1701,7 @@ def _recovery_battery(request):
     run('publish-forbidden',
         {'refused': 'SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN', 'reopenCalls': 0, 'unsealCalls': 0,
          'fileWritten': False},
-        lambda *_: session.recover(grant, publish_target, master), session=session,
+        lambda *_: session.recover(grant, publish_target, master, commit_context=_recovery_commit_context()), session=session,
         watch=('reopenCalls', 'unsealCalls'))
     control['publishTargetFile'] = publish_target.exists()
     session, grant = confirmed()
@@ -1700,13 +1710,13 @@ def _recovery_battery(request):
     run('target-forbidden',
         {'refused': 'SENSITIVE_RECOVERY_TARGET_FORBIDDEN', 'reopenCalls': 0, 'unsealCalls': 0,
          'fileWritten': False},
-        lambda *_: session.recover(grant, wrong_section / recovery.RECOVERED_NAME, master),
+        lambda *_: session.recover(grant, wrong_section / recovery.RECOVERED_NAME, master, commit_context=_recovery_commit_context()),
         session=session, watch=('reopenCalls', 'unsealCalls'))
     session, grant = confirmed()
     _, section, target = workspace('wrong-name')
     run('target-name-forbidden',
         {'refused': 'SENSITIVE_RECOVERY_TARGET_FORBIDDEN', 'reopenCalls': 0, 'fileWritten': False},
-        lambda *_: session.recover(grant, section / 'recovered.json', master), session=session)
+        lambda *_: session.recover(grant, section / 'recovered.json', master, commit_context=_recovery_commit_context()), session=session)
 
     # -- failed safety: the decryption fails, and the world is left as it was
     session, grant = confirmed()
@@ -1715,25 +1725,25 @@ def _recovery_battery(request):
          'reopenCalls': 1, 'unsealCalls': 1, 'fileWritten': False, 'residue': [],
          'closed': True, 'keyLoaded': False},
         lambda root, section, target: session.recover(
-            grant, target, _recovery_master('wrong')), session=session, watch=('unsealCalls',))
+            grant, target, _recovery_master('wrong'), commit_context=_recovery_commit_context()), session=session, watch=('unsealCalls',))
     # Same session, same grant, correct master: the flow is over.  This is the
     # case that distinguishes "closed" from "reusable", which look identical
     # from outside a session that has only ever been asked once.
     run('grant-spent', {'refused': 'SENSITIVE_RECOVERY_GRANT_SPENT', 'fileWritten': False},
-        lambda root, section, target: session.recover(grant, target, master), session=session)
+        lambda root, section, target: session.recover(grant, target, master, commit_context=_recovery_commit_context()), session=session)
 
     # -- authorisation tokens: not portable, not retargetable
     session = recovery.open_session(case_id, envelope)
     run('grant-unknown', {'refused': 'SENSITIVE_RECOVERY_GRANT_UNKNOWN', 'reopenCalls': 0},
         lambda *_: session.recover({'grantId': 'f' * 32, 'caseId': case_id,
-                                    'warningSha256': session.warning_sha256}, target, master))
+                                    'warningSha256': session.warning_sha256}, target, master, commit_context=_recovery_commit_context()))
     session, grant = confirmed()
     run('realm-mismatch', {'refused': 'SENSITIVE_RECOVERY_REALM_MISMATCH', 'reopenCalls': 0},
-        lambda *_: session.recover(dict(grant, caseId='case-elsewhere'), target, master))
+        lambda *_: session.recover(dict(grant, caseId='case-elsewhere'), target, master, commit_context=_recovery_commit_context()))
     session, grant = confirmed()
     run('grant-retargeted', {'refused': 'SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH',
                              'reopenCalls': 0},
-        lambda *_: session.recover(dict(grant, warningSha256='f' * 64), target, master))
+        lambda *_: session.recover(dict(grant, warningSha256='f' * 64), target, master, commit_context=_recovery_commit_context()))
     # A grant issued by one session is not accepted by another, even for the same
     # case and the same warning: the token identifies an authorisation, not a
     # question, which is why it carries a nonce rather than being derived.
@@ -1741,13 +1751,13 @@ def _recovery_battery(request):
     bearer = recovery.open_session(case_id, envelope)
     confirmed(bearer)
     run('grant-not-portable', {'refused': 'SENSITIVE_RECOVERY_GRANT_UNKNOWN', 'reopenCalls': 0},
-        lambda *_: bearer.recover(alien_grant, target, master))
+        lambda *_: bearer.recover(alien_grant, target, master, commit_context=_recovery_commit_context()))
 
     # -- closure on its own, with and without a spent grant
     session, grant = confirmed()
     session.close()
     run('session-closed', {'refused': 'SENSITIVE_RECOVERY_SESSION_CLOSED', 'reopenCalls': 0},
-        lambda *_: session.recover(grant, target, master), session=session)
+        lambda *_: session.recover(grant, target, master, commit_context=_recovery_commit_context()), session=session)
     session = recovery.open_session(case_id, envelope)
     session.close()
     run('close-before-confirm', {'refused': 'SENSITIVE_RECOVERY_SESSION_CLOSED'},
@@ -1757,17 +1767,17 @@ def _recovery_battery(request):
     # -- arguments, and the two ways a write can fail
     session, grant = confirmed()
     run('short-master', {'refused': 'SENSITIVE_RECOVERY_INPUT_INVALID', 'reopenCalls': 0},
-        lambda *_: session.recover(grant, target, b'short'))
+        lambda *_: session.recover(grant, target, b'short', commit_context=_recovery_commit_context()))
     session, grant = confirmed()
     run('callback-invalid', {'refused': 'SENSITIVE_RECOVERY_INPUT_INVALID', 'reopenCalls': 0},
-        lambda *_: session.recover(grant, target, master, checkpoint='not-callable'))
+        lambda *_: session.recover(grant, target, master, checkpoint='not-callable', commit_context=_recovery_commit_context()))
     session, grant = confirmed()
     _, section, target = workspace('write-obstacle')
     (section / ('.%s%s' % (recovery.RECOVERED_NAME, recovery.STAGING_SUFFIX))).mkdir()
     run('write-failed',
         {'refused': 'SENSITIVE_RECOVERY_WRITE_FAILED', 'fileWritten': False, 'closed': True,
          'keyLoaded': False},
-        lambda *_: session.recover(grant, target, master), session=session)
+        lambda *_: session.recover(grant, target, master, commit_context=_recovery_commit_context()), session=session)
     # The headline case for the fourth criterion: the plaintext has already
     # reached the disk and the process dies before it is published.  The reading
     # that matters is `residue` - an empty directory - because the destination
@@ -1778,7 +1788,7 @@ def _recovery_battery(request):
     run('interrupted-before-publish',
         {'witnessed': {'interrupted': True}, 'fileWritten': False, 'residue': [],
          'closed': True, 'keyLoaded': False, 'unsealCalls': 1},
-        lambda root, section, target: session.recover(grant, target, master, checkpoint=interrupt),
+        lambda root, section, target: session.recover(grant, target, master, checkpoint=interrupt, commit_context=_recovery_commit_context()),
         session=session, watch=('residue',))
 
     # -- the honest case again, last, so a battery that only ever ran one case
@@ -1786,12 +1796,17 @@ def _recovery_battery(request):
     session, grant = confirmed()
     _, _, target = workspace('honest-again')
     run('honest-again', {'refused': None, 'fileWritten': True, 'closed': True},
-        lambda *_: session.recover(grant, target, master), session=session)
+        lambda *_: session.recover(grant, target, master, commit_context=_recovery_commit_context()), session=session)
 
     return {'caseId': case_id, 'records': records, 'control': control,
             'secrets': {'master': master.hex()},
             'contract': recovery.contract(),
             'codes': list(recovery.RecoveryError.CODES)}
+
+
+def _recovery_commit_context():
+    return {'operationId': '12345678-1234-4234-8234-123456789abc',
+            'requestDigest': '1' * 64, 'inputDigest': '2' * 64, 'preStateDigest': None}
 
 
 def _recovery_flow(request):
@@ -1813,7 +1828,7 @@ def _recovery_flow(request):
     challenge = session.challenge
     grant = session.confirm({'warningSha256': challenge['warningSha256'],
                              'warning': challenge['warning']}, request.get('actor', '刘律师'))
-    receipt = session.recover(grant, target, master)
+    receipt = session.recover(grant, target, master, commit_context=_recovery_commit_context())
     on_disk = target.read_bytes() if target.exists() else b''
     return {'caseId': case_id, 'warning': challenge['warning'],
             'warningSha256': challenge['warningSha256'], 'receipt': receipt,

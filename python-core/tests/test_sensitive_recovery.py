@@ -65,6 +65,11 @@ def _records():
 CASE = 'case-unit'
 
 
+def _recovery_commit_context():
+    return {'operationId': '12345678-1234-4234-8234-123456789abc',
+            'requestDigest': '1' * 64, 'inputDigest': '2' * 64, 'preStateDigest': None}
+
+
 def _envelope(case_id=CASE, master=None):
     return vault.CaseVault(case_id, master or _master()).seal(
         _records(), nonce=bytes(vault.NONCE_BYTES))
@@ -258,25 +263,25 @@ class GrantTests(_Workspace):
     def test_a_grant_this_session_never_issued_is_refused(self):
         session, _ = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover({'grantId': 'f' * 32, 'caseId': CASE}, self.target, self.master)
+            session.recover({'grantId': 'f' * 32, 'caseId': CASE}, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_GRANT_UNKNOWN')
 
     def test_a_missing_grant_is_refused(self):
         session, _ = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(None, self.target, self.master)
+            session.recover(None, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_GRANT_UNKNOWN')
 
     def test_a_grant_retargeted_to_another_case_is_refused(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(dict(grant, caseId='case-elsewhere'), self.target, self.master)
+            session.recover(dict(grant, caseId='case-elsewhere'), self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_REALM_MISMATCH')
 
     def test_a_grant_retargeted_to_another_warning_is_refused(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(dict(grant, warningSha256='f' * 64), self.target, self.master)
+            session.recover(dict(grant, warningSha256='f' * 64), self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH')
 
     def test_a_grant_is_not_portable_between_sessions(self):
@@ -287,7 +292,7 @@ class GrantTests(_Workspace):
         _, grant = self.confirmed()
         bearer, _ = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            bearer.recover(grant, self.target, self.master)
+            bearer.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_GRANT_UNKNOWN')
 
     def test_two_grants_for_the_same_case_are_different(self):
@@ -299,7 +304,7 @@ class GrantTests(_Workspace):
         session, grant = self.confirmed()
         session.close()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.target, self.master)
+            session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_SESSION_CLOSED')
         self.assertFalse(session.spent)
 
@@ -323,21 +328,21 @@ class TargetTests(_Workspace):
                    / recovery.RECOVERED_NAME)
         publish.parent.mkdir(parents=True, exist_ok=True)
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, publish, self.master)
+            session.recover(grant, publish, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN')
         self.assertFalse(publish.exists())
 
     def test_the_publish_refusal_carries_the_vault_code_as_its_cause(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.root / vault.PUBLISH_ROOT_NAME / 'x.md', self.master)
+            session.recover(grant, self.root / vault.PUBLISH_ROOT_NAME / 'x.md', self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN')
         self.assertEqual(caught.exception.cause, 'SENSITIVE_VAULT_PUBLISH_FORBIDDEN')
 
     def test_the_publish_refusal_does_not_derive_a_key(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError):
-            session.recover(grant, self.root / vault.PUBLISH_ROOT_NAME / 'x.md', self.master)
+            session.recover(grant, self.root / vault.PUBLISH_ROOT_NAME / 'x.md', self.master, commit_context=_recovery_commit_context())
         self.assertFalse(session.key_loaded)
         self.assertIsNone(session._vault)
 
@@ -346,25 +351,25 @@ class TargetTests(_Workspace):
         elsewhere = self.root / '02_解析中间产物'
         elsewhere.mkdir(parents=True, exist_ok=True)
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, elsewhere / recovery.RECOVERED_NAME, self.master)
+            session.recover(grant, elsewhere / recovery.RECOVERED_NAME, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_TARGET_FORBIDDEN')
 
     def test_a_recovered_file_under_another_name_is_refused(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.section / 'recovered.json', self.master)
+            session.recover(grant, self.section / 'recovered.json', self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_TARGET_FORBIDDEN')
 
     def test_the_section_itself_is_not_a_destination(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.section, self.master)
+            session.recover(grant, self.section, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_TARGET_FORBIDDEN')
 
     def test_a_traversing_target_is_refused(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.root / '..' / recovery.RECOVERED_NAME, self.master)
+            session.recover(grant, self.root / '..' / recovery.RECOVERED_NAME, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_TARGET_FORBIDDEN')
 
     def test_a_forbidden_target_does_not_spend_the_confirmation(self):
@@ -373,7 +378,7 @@ class TargetTests(_Workspace):
         # case asserts the opposite and is in `FailSafeTests`.
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError):
-            session.recover(grant, self.root / vault.PUBLISH_ROOT_NAME / 'x.md', self.master)
+            session.recover(grant, self.root / vault.PUBLISH_ROOT_NAME / 'x.md', self.master, commit_context=_recovery_commit_context())
         self.assertFalse(session.spent)
         self.assertFalse(session.closed)
 
@@ -394,7 +399,7 @@ class WriteTests(_Workspace):
 
     def test_a_successful_recovery_writes_one_file_and_closes(self):
         session, grant = self.confirmed()
-        receipt = session.recover(grant, self.target, self.master)
+        receipt = session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertTrue(self.target.exists())
         self.assertEqual(sorted(item.name for item in self.section.iterdir()),
                          [recovery.RECOVERED_NAME])
@@ -405,20 +410,20 @@ class WriteTests(_Workspace):
 
     def test_the_written_plaintext_is_the_one_that_was_sealed(self):
         session, grant = self.confirmed()
-        receipt = session.recover(grant, self.target, self.master)
+        receipt = session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         written = json.loads(self.target.read_text(encoding='utf-8'))
-        self.assertEqual(written['records'], _records())
+        self.assertEqual(written['payload']['records'], _records())
         self.assertEqual(receipt['plaintextSha256'],
                          hashlib.sha256(self.target.read_bytes()).hexdigest())
 
     def test_the_receipt_describes_the_bytes_rather_than_the_intention(self):
         session, grant = self.confirmed()
-        receipt = session.recover(grant, self.target, self.master)
+        receipt = session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(receipt['plaintextBytes'], self.target.stat().st_size)
 
     def test_the_receipt_carries_no_restored_value(self):
         session, grant = self.confirmed()
-        receipt = session.recover(grant, self.target, self.master)
+        receipt = session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         serialized = json.dumps(receipt, ensure_ascii=False)
         for record in _records():
             for value in record['values']:
@@ -427,13 +432,13 @@ class WriteTests(_Workspace):
 
     def test_the_receipt_names_the_confirmer(self):
         session, grant = self.confirmed(actor='刘律师')
-        self.assertEqual(session.recover(grant, self.target, self.master)['actor'], '刘律师')
+        self.assertEqual(session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())['actor'], '刘律师')
 
     def test_a_second_recovery_with_the_same_grant_is_refused(self):
         session, grant = self.confirmed()
-        session.recover(grant, self.target, self.master)
+        session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.target, self.master)
+            session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_GRANT_SPENT')
 
     def test_an_interrupted_write_leaves_the_destination_absent_and_no_residue(self):
@@ -447,7 +452,7 @@ class WriteTests(_Workspace):
             raise Interrupt()
 
         with self.assertRaises(Interrupt):
-            session.recover(grant, self.target, self.master, checkpoint=checkpoint)
+            session.recover(grant, self.target, self.master, checkpoint=checkpoint, commit_context=_recovery_commit_context())
         self.assertFalse(self.target.exists())
         self.assertEqual(sorted(item.name for item in self.section.iterdir()), [])
         self.assertTrue(session.closed)
@@ -461,7 +466,7 @@ class WriteTests(_Workspace):
 
         with self.assertRaises(Interrupt):
             session.recover(grant, self.target, self.master,
-                            checkpoint=lambda point: (_ for _ in ()).throw(Interrupt()))
+                            checkpoint=lambda point: (_ for _ in ()).throw(Interrupt()), commit_context=_recovery_commit_context())
         self.assertTrue(session.closed)
 
     def test_a_write_that_cannot_start_is_named_and_closes(self):
@@ -469,7 +474,7 @@ class WriteTests(_Workspace):
         staging = self.staging()
         staging.mkdir()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.target, self.master)
+            session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_WRITE_FAILED')
         self.assertFalse(self.target.exists())
         self.assertTrue(session.closed)
@@ -485,7 +490,7 @@ class FailSafeTests(_Workspace):
     def test_a_failed_decryption_terminates_with_the_world_untouched(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.target, _master('wrong'))
+            session.recover(grant, self.target, _master('wrong'), commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_DECRYPT_FAILED')
         self.assertEqual(caught.exception.cause, 'SENSITIVE_VAULT_AUTH_FAILED')
         self.assertFalse(self.target.exists())
@@ -496,26 +501,26 @@ class FailSafeTests(_Workspace):
     def test_a_failure_drops_the_key_rather_than_only_flagging_it(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError):
-            session.recover(grant, self.target, _master('wrong'))
+            session.recover(grant, self.target, _master('wrong'), commit_context=_recovery_commit_context())
         self.assertTrue(session._vault.closed)
         self.assertEqual(session._vault._key, b'')
 
     def test_a_failed_attempt_spends_the_confirmation(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError):
-            session.recover(grant, self.target, _master('wrong'))
+            session.recover(grant, self.target, _master('wrong'), commit_context=_recovery_commit_context())
         self.assertTrue(session.spent)
         # A retry with the *correct* master is still refused: the failure closed
         # the flow, so the lawyer confirms again rather than reusing an attempt.
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.target, self.master)
+            session.recover(grant, self.target, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_GRANT_SPENT')
         self.assertFalse(self.target.exists())
 
     def test_a_failure_leaves_no_ciphertext_fragment_behind(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError):
-            session.recover(grant, self.target, _master('wrong'))
+            session.recover(grant, self.target, _master('wrong'), commit_context=_recovery_commit_context())
         self.assertEqual(sorted(self.section.rglob('*')), [])
 
     def test_a_short_master_is_a_caller_error_and_not_a_finding(self):
@@ -524,7 +529,7 @@ class FailSafeTests(_Workspace):
         # failure as a product defect.
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.target, b'too short')
+            session.recover(grant, self.target, b'too short', commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_INPUT_INVALID')
         self.assertIsNone(caught.exception.cause)
         self.assertFalse(session.spent)
@@ -532,7 +537,7 @@ class FailSafeTests(_Workspace):
     def test_a_non_callable_checkpoint_is_refused_before_anything_is_produced(self):
         session, grant = self.confirmed()
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, self.target, self.master, checkpoint='not callable')
+            session.recover(grant, self.target, self.master, checkpoint='not callable', commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_INPUT_INVALID')
         self.assertFalse(session.key_loaded)
         self.assertFalse(session.spent)
@@ -543,7 +548,7 @@ class FailSafeTests(_Workspace):
         session, grant = self.confirmed()
         absent = self.root / recovery.RECOVERY_SECTION / 'sub' / recovery.RECOVERED_NAME
         with self.assertRaises(recovery.RecoveryError) as caught:
-            session.recover(grant, absent, self.master)
+            session.recover(grant, absent, self.master, commit_context=_recovery_commit_context())
         self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_TARGET_FORBIDDEN')
         self.assertFalse(absent.parent.exists())
         self.assertFalse(session.key_loaded)

@@ -1,0 +1,37 @@
+✔ existing source/evidence commit owns all 205 exact source blobs (7907.6805ms)
+✔ accepted non-document inputs remain frozen after document edits (69.5374ms)
+✔ actual fresh report and original 23 step records remain unchanged (1.91ms)
+✖ official five full-source entrances are still current with declared normalization (3.1664ms)
+✔ fifteen mutations match declared failures and restore all bound inputs (0.974ms)
+✔ static/final/capture producer receipts are actual exit zero and logs match (1.0592ms)
+✔ current closeout conclusions expose synthetic scope and WB-04b limits (0.7208ms)
+✔ all current closeout and entry links resolve (5.8228ms)
+✔ formal cleanup belongs to each actual report and historical witnesses remain preserved (0.1904ms)
+✔ Git line-ending equivalences are explicit and outside the exact 205 candidate (0.166ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8080.2403
+
+✖ failing tests:
+
+test at artifacts\WB-04\document-closeout-contract-tests-20261004.mjs:7:1
+✖ official five full-source entrances are still current with declared normalization (3.1664ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'full' !== 'fresh'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04/document-closeout-contract-tests-20261004.mjs:7:371)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'full',
+    expected: 'fresh',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

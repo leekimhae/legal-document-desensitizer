@@ -2,7 +2,7 @@
 
 > 当前阶段：P00-P03、T04.1-T04.5、T05.1-T05.6、T06.1-T06.6、T07.1-T07.5、T08.1-T08.4、T09.1-T09.5 已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 发布与 Agent 读取已接通，验收状态见对应收口文档；WB-04b 未实施，WB-04 整体部分完成）；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
 
-WB-02 见 [验收对应表](docs/WB-02-验收对应表.md)。WB-03 状态：已完成；见 [收口核验](docs/verification/WB-03-收口核验.md)。WB-04a 见 [验收](docs/verification/WB-04a-验收.md)。
+WB-02 见 [验收对应表](docs/WB-02-验收对应表.md)。WB-03 状态：已完成；见 [收口核验](docs/verification/WB-03-收口核验.md)。WB-04a 状态：已完成（本机合成验收）；见 [收口核验](docs/verification/WB-04a-收口核验-20261004.md)。
 
 Windows 优先、本地离线、由律师最终复核的法律文书脱敏工作台。正式产品使用 Electron、React、TypeScript 和受控 Python 进程；网页 Demo 使用虚构数据。
 
@@ -25,7 +25,7 @@ Windows 优先、本地离线、由律师最终复核的法律文书脱敏工作
 
 ## 本地开发
 
-依赖已安装时直接在仓库根目录运行 `pnpm dev`。首次准备依赖才运行 `pnpm install`；不要在每个任务开始时重复安装。
+已有依赖时在仓库根运行 `pnpm dev`；首次才需 `pnpm install`，勿重复安装。
 
 ```powershell
 pnpm dev

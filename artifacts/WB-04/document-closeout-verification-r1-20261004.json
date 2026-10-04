@@ -1,0 +1,99 @@
+{
+  "task": "WB-04a",
+  "status": "verified",
+  "capturedAt": "2026-10-04T09:10:23.489Z",
+  "sourceEvidenceCommit": "d3eeb9c2c214f5bf69c67c9d84a5e1cdbf225516",
+  "currentSource": {
+    "path": "artifacts/WB-04/workspace-mutation-candidate-20261004-a5.json",
+    "sha256": "bd6f6d1f36a71b55323ecb46d595444ea29a43eaedeb2af81175b9eb2f3d4b36",
+    "sourceCount": 205
+  },
+  "closeout": {
+    "path": "artifacts/WB-04/closeout-before-docs.json",
+    "sha256": "4cfd066ce4a28f9cbef4a1244684496ec49fb3a809278fbdfdb840a1e6ea7a04"
+  },
+  "sourceByteProof": {
+    "path": "artifacts/WB-04/current-source-evidence-head-byte-proof-20261004.json",
+    "sha256": "f86ca6f46e2b9b6fbf05b73957deab8c72576f6c096543fc347ca4f5fb3d56f9"
+  },
+  "documentChanges": [
+    {
+      "path": "README.md",
+      "beforeBasis": "Existing source/evidence HEAD blob; not a claim about previous working-tree line endings",
+      "before": "d4dabb3c17e925d007eac09e815485111e8d2dd2473e35f535e2c6fa7b1b0407",
+      "snapshot": "artifacts/WB-04/document-before-0-20261004.snapshot",
+      "after": "9c953acab1f8cae8aae76a4e1b09d993816e83f25afcdbf52f5a504e1e843a91"
+    },
+    {
+      "path": "docs/项目导航.md",
+      "beforeBasis": "Existing source/evidence HEAD blob; not a claim about previous working-tree line endings",
+      "before": "5636a580e3ec383ed9dd2fdf1f9ca718302d92a3616baceebf4e9b48c54e75f8",
+      "snapshot": "artifacts/WB-04/document-before-1-20261004.snapshot",
+      "after": "0848b8141053f21b73873048d908a9c1752bad0c08b30624dae552e90827eb38"
+    },
+    {
+      "path": "docs/操作日志.md",
+      "beforeBasis": "Existing source/evidence HEAD blob; not a claim about previous working-tree line endings",
+      "before": "de8b3eeac052200d655aa51b5f4de0922d89c6a3c2bc00f8e2023ea20681e17a",
+      "snapshot": "artifacts/WB-04/document-before-2-20261004.snapshot",
+      "after": "3d058faeb0972235b3adb3cfda09e637eac16202d6135ca56010fbdaa82e51e4"
+    },
+    {
+      "path": "docs/verification/WB-04a-验收.md",
+      "beforeBasis": "Existing source/evidence HEAD blob; not a claim about previous working-tree line endings",
+      "before": "ac7bc98efba62a520de9db9fa7c4d6c6ea63bd223dac64d8b5331d2f67152ccf",
+      "snapshot": "artifacts/WB-04/document-before-3-20261004.snapshot",
+      "after": "b63fd964050483f450bd4c1e6ed8c0f84c182120304a2cafd8f3418ab57f3788"
+    },
+    {
+      "path": "docs/verification/WB-04a-收口核验-20261004.md",
+      "beforeBasis": "Existing source/evidence HEAD blob; not a claim about previous working-tree line endings",
+      "before": null,
+      "snapshot": null,
+      "after": "dcd700f04b5253d44f57d5307afbc8337875f7a25ac6e4e606b61e0f44b9dadf"
+    }
+  ],
+  "checks": [
+    {
+      "name": "navigation",
+      "command": "node --test tests/product/project-navigation.test.mjs",
+      "cases": 3,
+      "exitCode": 0,
+      "actualExitBasis": "Actual Codex exec_command completion exit_code 0 in this turn; run logs bound below, no invented producer timestamps",
+      "log": "artifacts/WB-04/document-navigation-final-20261004.log",
+      "logSha256": "50ab9f40d0ee9bbd905ce360a77ad82faad62a9b25d977961867ce38e31ab29e"
+    },
+    {
+      "name": "document-closeout-contract",
+      "command": "node --test artifacts/WB-04/document-closeout-contract-tests-20261004.mjs",
+      "cases": 10,
+      "exitCode": 0,
+      "actualExitBasis": "Actual Codex exec_command completion exit_code 0 in this turn; run logs bound below, no invented producer timestamps",
+      "log": "artifacts/WB-04/document-closeout-contract-green-r1-20261004.log",
+      "logSha256": "6a3919de6c8c5588f15aec0f9e85716497f4f0284d416b320f2bc1db3c85d211",
+      "checkerSha256": "d11b7ed3f9aef1788ea62fb5b73a089199d29d83ac963cb8abd2b8e2beaa5dd3"
+    },
+    {
+      "name": "document-diff-check",
+      "exitCode": 0,
+      "actualExitBasis": "Actual git -c core.autocrlf=false -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --check over the four tracked changed documents exited 0"
+    }
+  ],
+  "limits": {
+    "scope": "local Windows synthetic acceptance",
+    "productionReady": false,
+    "WB04b": "unimplemented",
+    "WB04": "partial",
+    "pushed": false,
+    "roadmapModified": false
+  },
+  "readingBudgets": {
+    "README": 6135,
+    "navigation": 8161
+  },
+  "previousDocumentVerification": {
+    "path": "artifacts/WB-04/document-closeout-verification-20261004.json",
+    "sha256": "93d74b8595a9be2e7a4174e350e92babe4bca211e7b8fc275fd9717aee5e2163"
+  },
+  "testRevisionReason": "Source-evidence ancestor check supports the forthcoming document child commit; same ten document contracts actual exit 0 after checker adjustment"
+}

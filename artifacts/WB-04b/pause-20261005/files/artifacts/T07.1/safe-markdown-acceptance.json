@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 1,
+  "task": "T07.1",
+  "generatedAt": "2026-10-04T16:17:37.951Z",
+  "publishVersion": "safe-markdown-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "id": "the-engine-unit-suite-passes",
+      "ok": true,
+      "detail": "OK\r"
+    },
+    {
+      "id": "every-corpus-case-produced-a-report-or-a-named-refusal",
+      "ok": true,
+      "detail": "5 个案产出报告（clean/rounds/unterminated-comment/unterminated-element/vectors）、1 案具名拒绝（deep=SENSITIVE_PUBLISH_NOT_CONVERGED）"
+    },
+    {
+      "id": "the-four-families-and-the-eight-kinds-partition-the-findings",
+      "ok": true,
+      "detail": "29 个待清除项分成 8 类 4 族（bare-url/dangerous-uri/external-image/external-link/hidden-element/html-comment/invisible-character/out-of-directory-reference／egress/hidden/resource/uri），无一落在族类对应表之外"
+    },
+    {
+      "id": "every-vector-the-fixture-names-is-really-in-the-corpus",
+      "ok": true,
+      "detail": "语料里八类向量各至少一处（external-link、external-image、bare-url、html-comment、invisible-character、hidden-element、dangerous-uri、out-of-directory-reference）"
+    },
+    {
+      "id": "every-kind-and-every-family-is-carried-by-the-corpus",
+      "ok": true,
+      "detail": "八类各有实测出现：bare-url=3、dangerous-uri=3、external-image=2、external-link=4、hidden-element=5、html-comment=2、invisible-character=5、out-of-directory-reference=5；四族各有实测出现：egress/hidden/resource/uri"
+    },
+    {
+      "id": "the-kind-and-family-tallies-are-the-lengths-of-their-own-lists",
+      "ok": true,
+      "detail": "5 份报告逐类逐族核账一致（共 29 个待清除项、730 字被删）"
+    },
+    {
+      "id": "the-safe-text-is-the-source-minus-the-removals-pass-by-pass",
+      "ok": true,
+      "detail": "5 份报告的安全文本由本侧按其自身删除区间逐轮重放，逐轮摘要与最终文本一致（共 668 字）"
+    },
+    {
+      "id": "each-pass-reads-the-text-the-pass-before-it-wrote",
+      "ok": true,
+      "detail": "5 份报告的轮次链首尾相接（首轮输入＝文书本身，共 10 轮）"
+    },
+    {
+      "id": "a-refused-link-keeps-its-label-and-loses-its-destination",
+      "ok": true,
+      "detail": "4 处外链被拒，标签留在安全文本里（一审卷宗、一、二、三），目标串一个不剩"
+    },
+    {
+      "id": "a-refused-image-goes-whole",
+      "ok": true,
+      "detail": "2 处远程图片各只删一个区间（构造整体），未留下残缺语法"
+    },
+    {
+      "id": "a-bare-url-goes-whole-and-the-punctuation-after-it-stays",
+      "ok": true,
+      "detail": "2 处裸网址整体删除，其后的句读仍留在安全文本里"
+    },
+    {
+      "id": "an-invisible-character-is-removed-one-codepoint-at-a-time",
+      "ok": true,
+      "detail": "5 个不可见字符逐个删除，码位分别来自本层自己的 488 个码位表"
+    },
+    {
+      "id": "a-hidden-element-takes-its-body-and-an-unterminated-one-takes-the-rest",
+      "ok": true,
+      "detail": "5 个隐藏元素整体删除（其中 5 个带正文），2 个未闭合构造删到全文末尾"
+    },
+    {
+      "id": "a-hidden-element-takes-the-words-it-was-hiding",
+      "ok": true,
+      "detail": "隐藏构造藏着的 6 句正文在原文里句句都在、在安全文本里一句不剩"
+    },
+    {
+      "id": "a-comment-goes-with-its-delimiters",
+      "ok": true,
+      "detail": "2 处注释连定界符整体删除"
+    },
+    {
+      "id": "a-disguised-destination-is-read-through-and-the-disguise-is-named",
+      "ok": true,
+      "detail": "实体、百分号与不可见字符三种伪装各被识别并记录（实测出现：entity、invisible、percent）"
+    },
+    {
+      "id": "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused",
+      "ok": true,
+      "detail": "同 release 内的 ../assets/... 引用与页内锚点原样保留（共 10 个引用构造被保留），5 处越界／绝对／盘符／共享／未知扩展名引用被拒"
+    },
+    {
+      "id": "the-safe-text-contains-no-vector-the-corpus-carried",
+      "ok": true,
+      "detail": "安全文本里 18 种禁用拼法一种不剩，而 4 处合法内容原样保留"
+    },
+    {
+      "id": "every-reference-is-either-kept-or-refused",
+      "ok": true,
+      "detail": "共 27 个引用构造：保留 10、拒绝 17（逐文档核账一致）"
+    },
+    {
+      "id": "the-removals-are-sorted-disjoint-and-inside-their-finding",
+      "ok": true,
+      "detail": "29 个待清除项的删除区间全部有序、互不相交且落在自身范围内"
+    },
+    {
+      "id": "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+      "ok": true,
+      "detail": "八层嵌套的拒绝（每轮只揭出一层）在 8 轮上限内没有收敛，被具名拒绝：SENSITIVE_PUBLISH_NOT_CONVERGED"
+    },
+    {
+      "id": "the-report-carries-no-removed-text",
+      "ok": true,
+      "detail": "5 份报告的产物里不含任何 8 字以上的文书正文（逐段查验，已扣除 587 项报告有权知道或自己打印的词）"
+    },
+    {
+      "id": "no-field-of-a-finding-could-hold-the-removed-text",
+      "ok": true,
+      "detail": "逐项把删除掉的原文回查每个字段：29 项、13 个字段无一能装下它（字符串字段只有编号、scheme 与元素名）"
+    },
+    {
+      "id": "the-report-is-the-declared-vocabulary-and-nothing-else",
+      "ok": true,
+      "detail": "5 份报告在 8 个键元组上与模块自身声明逐键一致"
+    },
+    {
+      "id": "the-same-input-twice-gives-the-same-report",
+      "ok": true,
+      "detail": "5 份报告两次运行逐字节同摘要（reportDigest 与 safeDigest 均相同）"
+    },
+    {
+      "id": "the-refusal-vocabulary-is-the-modules-own-and-the-guards-are-told-apart",
+      "ok": true,
+      "detail": "10 个拒绝码，其中 2 个具名为守卫（SENSITIVE_PUBLISH_REMOVALS_OVERLAP/SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED）"
+    },
+    {
+      "id": "no-well-formed-case-raises-a-guard",
+      "ok": true,
+      "detail": "6 个良构案件一个守卫都没响（守卫只在删除模型自身出错时才响）"
+    },
+    {
+      "id": "the-contract-is-exported-by-the-module-itself",
+      "ok": true,
+      "detail": "契约由模块自身导出：8 个类别、4 个族、10 个拒绝码、488 个码位"
+    },
+    {
+      "id": "the-measurements-are-not-empty",
+      "ok": true,
+      "detail": "5 份报告、29 个待清除项、5 段安全文本、1 个具名拒绝"
+    },
+    {
+      "id": "the-sweep-ran-every-check",
+      "ok": true,
+      "detail": "28 checks"
+    },
+    {
+      "id": "the-fixture-is-what-its-generator-produces",
+      "ok": true,
+      "detail": "Safe-markdown fixtures verified: 6 cases, 6 documents, 1528 characters, sha256 b2abe4829d45f600"
+    },
+    {
+      "id": "the-checked-in-contracts-are-what-their-generator-produces",
+      "ok": true,
+      "detail": "Safe-markdown contracts verified: 3 (contracts/publish/)"
+    },
+    {
+      "id": "the-pin-the-engine-and-the-renderer-print-one-vocabulary",
+      "ok": true,
+      "detail": "36 个契约键逐一比对：Python 引擎、TypeScript 契约与签入的 pin 三方一致（其中 10 个拒绝码、8 个类别、488 个不可见码位由 17 个区间数出）"
+    },
+    {
+      "id": "every-report-the-engine-produced-is-one-the-renderer-would-draw",
+      "ok": true,
+      "detail": "5 份报告逐份通过 TypeScript 侧的 schema（含 superRefine：族类分区、删除区间有序不相交、坐标属自身轮次、码位来自本层表、安全文本＝原文减删除区间）"
+    },
+    {
+      "id": "the-sweep-and-the-plans-command-read-the-same-corpus",
+      "ok": true,
+      "detail": "两次独立调用对同一语料给出同一答案：5 案产出报告（clean、rounds、unterminated-comment、unterminated-element、vectors）、1 案具名拒绝（deep=SENSITIVE_PUBLISH_NOT_CONVERGED）"
+    },
+    {
+      "id": "the-offsets-are-code-points-and-the-corpus-keeps-that-measurable",
+      "ok": true,
+      "detail": "5 份文书里 1 份含补充平面字符（vectors：码位 1044／UTF-16 单元 1045），而每份报告的 sourceLength 都是码位数——所以\"按码位计偏移\"这句话在这份语料上测得出真假"
+    },
+    {
+      "id": "the-safe-text-is-the-same-text-in-both-languages",
+      "ok": true,
+      "detail": "TypeScript 用契约自带的 applyRemovals 逐轮重算 5 份报告，逐轮摘要与安全文本摘要均与 Python 算出的相同（安全文本合计 668 字）"
+    },
+    {
+      "id": "every-refinement-is-handled-a-lie-and-refuses-it-for-its-own-reason",
+      "ok": true,
+      "detail": "42 处被咬坏的产物（36 份报告 + 6 份契约）逐处被拒，且拒绝理由正是该处所说的那一条（判据：预期理由出现在 issues 里，不只是\"被拒了\"）"
+    },
+    {
+      "id": "the-refusal-vocabulary-is-the-modules-own-and-the-guards-are-declared",
+      "ok": true,
+      "detail": "10 个拒绝码，其中 2 个具名为守卫（SENSITIVE_PUBLISH_REMOVALS_OVERLAP、SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED），守卫都在这份名单之内"
+    },
+    {
+      "id": "eleven-mutations-were-declared-before-any-of-them-was-applied",
+      "ok": true,
+      "detail": "12 个变异，其中 11 个声明了失败集，锚点逐条唯一"
+    },
+    {
+      "id": "every-mutation-was-caught-by-the-check-that-named-it",
+      "ok": true,
+      "detail": "[\"a-refused-link-keeps-its-whole-construct:caught-as-declared\",\"a-refused-image-keeps-its-label:caught-as-declared\",\"a-disguised-destination-is-classified-as-its-decoded-self:caught-as-declared\",\"a-parent-walk-is-refused-everywhere:caught-as-declared\",\"a-dangerous-scheme-is-treated-as-safe:caught-as-declared\",\"an-unterminated-comment-stops-at-the-line-break:caught-as-declared\",\"an-invisible-charac"
+    },
+    {
+      "id": "the-control-mutation-left-the-sweep-green",
+      "ok": true,
+      "detail": "只改一句文档字符串的变异没有让任何检查变红"
+    },
+    {
+      "id": "every-mutation-restored-its-file-byte-for-byte",
+      "ok": true,
+      "detail": "引擎逐字节回到原样"
+    },
+    {
+      "id": "every-mutation-declares-why-it-exists",
+      "ok": true,
+      "detail": "12 条意图记录在案"
+    },
+    {
+      "id": "the-removals-overlap-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "一个构造的删除区间被声明了两遍并错开一位时 SENSITIVE_PUBLISH_REMOVALS_OVERLAP 真的响过"
+    },
+    {
+      "id": "the-safe-text-changed-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "前向拼接比删除区间少抄了一个字时 SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED 真的响过"
+    },
+    {
+      "id": "the-mutated-sweeps-raised-no-other-guard",
+      "ok": true,
+      "detail": "变异下观察到守卫码：SENSITIVE_PUBLISH_REMOVALS_OVERLAP、SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED"
+    },
+    {
+      "id": "the-sweep-is-green-once-the-engine-is-restored",
+      "ok": true,
+      "detail": "没有给下一个读者留下红的产物，也没有留下会误响的守卫"
+    },
+    {
+      "id": "the-limits-are-stated-rather-than-implied",
+      "ok": true,
+      "detail": "9 条已知限制记录在案"
+    },
+    {
+      "id": "the-artefact-carries-no-document-text",
+      "ok": true,
+      "detail": "夹具里 6 份文书正文没有一份出现在产物里：只带计数、指纹、坐标与行号"
+    },
+    {
+      "id": "the-artefact-leaks-neither-a-path-nor-a-value",
+      "ok": true,
+      "detail": "相对路径、计数与指纹：盘符路径、本仓库目录名、构建目录与运行目录都搜不到，也没有正文"
+    },
+    {
+      "id": "every-check-explains-itself-in-one-line",
+      "ok": true,
+      "detail": "连同本条共 52 条检查逐条自述：一行、非空、不超过 400 字"
+    }
+  ],
+  "measurements": {
+    "engine": {
+      "byKind": {
+        "bare-url": 3,
+        "dangerous-uri": 3,
+        "external-image": 2,
+        "external-link": 4,
+        "hidden-element": 5,
+        "html-comment": 2,
+        "invisible-character": 5,
+        "out-of-directory-reference": 5
+      },
+      "cases": 6,
+      "disguises": [
+        "entity",
+        "invisible",
+        "percent"
+      ],
+      "familyCount": 4,
+      "findingCount": 29,
+      "guardsRaised": [],
+      "invisibleCodepoints": [
+        173,
+        8203,
+        8238,
+        8288,
+        917504
+      ],
+      "keptReferenceCount": 10,
+      "kindCount": 8,
+      "perCase": {
+        "clean": {
+          "findings": 0,
+          "kept": 4,
+          "refused": 0,
+          "rounds": 1,
+          "safe": 222
+        },
+        "rounds": {
+          "findings": 2,
+          "kept": 0,
+          "refused": 1,
+          "rounds": 3,
+          "safe": 7
+        },
+        "unterminated-comment": {
+          "findings": 1,
+          "kept": 0,
+          "refused": 0,
+          "rounds": 2,
+          "safe": 4
+        },
+        "unterminated-element": {
+          "findings": 1,
+          "kept": 0,
+          "refused": 0,
+          "rounds": 2,
+          "safe": 0
+        },
+        "vectors": {
+          "findings": 25,
+          "kept": 6,
+          "refused": 16,
+          "rounds": 2,
+          "safe": 435
+        }
+      },
+      "refusedCases": {
+        "deep": "SENSITIVE_PUBLISH_NOT_CONVERGED"
+      },
+      "refusedReferenceCount": 17,
+      "removedCharacterCount": 730,
+      "reportedCases": [
+        "clean",
+        "rounds",
+        "unterminated-comment",
+        "unterminated-element",
+        "vectors"
+      ],
+      "safeCharacterCount": 668
+    },
+    "falsified": [
+      {
+        "id": "a-finding-in-a-family-of-its-own-choosing",
+        "target": "report",
+        "expectedReason": "belongs to its kind",
+        "refused": true,
+        "observedReason": "A finding belongs to its kind’s family, not to a family of its own choosing",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-finding-longer-than-the-span-it-names",
+        "target": "report",
+        "expectedReason": "as long as the span it names",
+        "refused": true,
+        "observedReason": "A finding is as long as the span it names",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "removals-that-are-out-of-order",
+        "target": "report",
+        "expectedReason": "ordered, disjoint and inside",
+        "refused": true,
+        "observedReason": "The removals are ordered, disjoint and inside the finding",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "removals-that-overlap-each-other",
+        "target": "report",
+        "expectedReason": "ordered, disjoint and inside",
+        "refused": true,
+        "observedReason": "The removals are ordered, disjoint and inside the finding",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-removal-that-reaches-past-its-finding",
+        "target": "report",
+        "expectedReason": "ordered, disjoint and inside",
+        "refused": true,
+        "observedReason": "The removals are ordered, disjoint and inside the finding",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-removal-that-deletes-more-than-the-finding-spans",
+        "target": "report",
+        "expectedReason": "cannot delete more than it spans",
+        "refused": true,
+        "observedReason": "A finding is as long as the span it names",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-finding-that-carries-a-field-of-its-own",
+        "target": "report",
+        "expectedReason": "Unrecognized key",
+        "refused": true,
+        "observedReason": "Unrecognized key: \"text\"",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-codepoint-outside-this-layers-own-table",
+        "target": "report",
+        "expectedReason": "own table",
+        "refused": true,
+        "observedReason": "A codepoint outside this layer’s own table is not invisible here",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-codepoint-on-a-construct-that-has-none",
+        "target": "report",
+        "expectedReason": "Only a hidden character carries a codepoint",
+        "refused": true,
+        "observedReason": "Only a hidden character carries a codepoint",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "an-invisible-character-without-its-codepoint",
+        "target": "report",
+        "expectedReason": "names its codepoint",
+        "refused": true,
+        "observedReason": "A hidden character names its codepoint",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-scheme-on-a-construct-refused-for-something-else",
+        "target": "report",
+        "expectedReason": "A scheme belongs to a destination",
+        "refused": true,
+        "observedReason": "A scheme belongs to a destination that was refused for it",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-disguise-on-a-hidden-character",
+        "target": "report",
+        "expectedReason": "A disguise belongs to a reference",
+        "refused": true,
+        "observedReason": "A disguise belongs to a reference, not to a hidden character",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "an-element-on-a-bare-url",
+        "target": "report",
+        "expectedReason": "not an invisible character, a bare URL or a comment",
+        "refused": true,
+        "observedReason": "An HTML element is not an invisible character, a bare URL or a comment",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "an-unterminated-construct-with-no-body",
+        "target": "report",
+        "expectedReason": "Only a construct that has a body",
+        "refused": true,
+        "observedReason": "Only a construct that has a body can be unterminated",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-document-that-does-not-list-every-pass",
+        "target": "report",
+        "expectedReason": "states every pass it made",
+        "refused": true,
+        "observedReason": "A document states every pass it made, including the one that found nothing",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "passes-numbered-with-a-gap",
+        "target": "report",
+        "expectedReason": "numbered from one without gaps",
+        "refused": true,
+        "observedReason": "The passes are numbered from one without gaps",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pass-that-reads-a-different-length-than-it-was-handed",
+        "target": "report",
+        "expectedReason": "reads what the pass before it produced",
+        "refused": true,
+        "observedReason": "A pass reads what the pass before it produced",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pass-that-reads-a-text-it-was-not-handed",
+        "target": "report",
+        "expectedReason": "reads the text the pass before it wrote",
+        "refused": true,
+        "observedReason": "A pass reads the text the pass before it wrote",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pass-that-found-more-than-it-lists",
+        "target": "report",
+        "expectedReason": "found as many things as it lists",
+        "refused": true,
+        "observedReason": "A pass found as many things as it lists",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pass-that-deleted-more-than-it-says",
+        "target": "report",
+        "expectedReason": "sum of what it says it deleted",
+        "refused": true,
+        "observedReason": "What a pass deleted is the sum of what it says it deleted",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pass-that-added-characters",
+        "target": "report",
+        "expectedReason": "deletes characters and adds none",
+        "refused": true,
+        "observedReason": "A pass reads what the pass before it produced",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-finding-under-the-wrong-document",
+        "target": "report",
+        "expectedReason": "belongs to the document it is listed under",
+        "refused": true,
+        "observedReason": "A finding belongs to the document it is listed under",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-finding-past-the-end-of-its-own-pass",
+        "target": "report",
+        "expectedReason": "indexes the text of its own pass",
+        "refused": true,
+        "observedReason": "A finding indexes the text of its own pass",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-fixed-point-that-found-something",
+        "target": "report",
+        "expectedReason": "fixed point exactly when",
+        "refused": true,
+        "observedReason": "The pass is a fixed point exactly when its last read found nothing more",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-document-that-deleted-more-than-its-findings-say",
+        "target": "report",
+        "expectedReason": "deleted as much as its findings say it did",
+        "refused": true,
+        "observedReason": "A document deleted as much as its findings say it did",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "statistics-that-do-not-restate-their-own-lengths",
+        "target": "report",
+        "expectedReason": "restate the lengths they are named after",
+        "refused": true,
+        "observedReason": "The statistics restate the lengths they are named after",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-document-that-found-more-than-it-lists",
+        "target": "report",
+        "expectedReason": "found as many things as it lists",
+        "refused": true,
+        "observedReason": "A document found as many things as it lists",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-document-reported-twice",
+        "target": "report",
+        "expectedReason": "may not be reported twice",
+        "refused": true,
+        "observedReason": "One document may not be reported twice",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-document-addressed-outside-this-release",
+        "target": "report",
+        "expectedReason": "addressed inside this release",
+        "refused": true,
+        "observedReason": "Every document is addressed inside this release",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "findings-that-are-not-the-documents-findings",
+        "target": "report",
+        "expectedReason": "exactly the findings of the documents",
+        "refused": true,
+        "observedReason": "The findings are exactly the findings of the documents, in order",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-kind-tally-in-an-order-of-its-own",
+        "target": "report",
+        "expectedReason": "own order",
+        "refused": true,
+        "observedReason": "The kinds are listed in the vocabulary’s own order",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-kind-tally-that-is-not-the-length-of-its-list",
+        "target": "report",
+        "expectedReason": "length of its own list",
+        "refused": true,
+        "observedReason": "A per-kind count is the length of its own list",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-family-row-with-a-label-of-its-own",
+        "target": "report",
+        "expectedReason": "own label",
+        "refused": true,
+        "observedReason": "A family carries this layer’s own label for it",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-report-that-counts-other-documents",
+        "target": "report",
+        "expectedReason": "counts the documents it carries",
+        "refused": true,
+        "observedReason": "The report counts the documents it carries",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-total-that-is-not-the-sum-of-its-documents",
+        "target": "report",
+        "expectedReason": "totals are the sums of its documents",
+        "refused": true,
+        "observedReason": "The report’s totals are the sums of its documents",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-report-whose-longest-chain-is-not-the-longest",
+        "target": "report",
+        "expectedReason": "longest chain of passes",
+        "refused": true,
+        "observedReason": "The report states the longest chain of passes any document needed",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pin-whose-key-tuple-is-not-the-shape-it-describes",
+        "target": "pin",
+        "expectedReason": "key tuple in the pin",
+        "refused": true,
+        "observedReason": "A key tuple in the pin is not the shape it describes",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pin-whose-invisible-count-is-not-its-own-ranges",
+        "target": "pin",
+        "expectedReason": "count is its own ranges",
+        "refused": true,
+        "observedReason": "The pin’s invisible-character count is its own ranges, counted",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pin-whose-vocabulary-is-not-this-layers",
+        "target": "pin",
+        "expectedReason": "vocabulary is this layer",
+        "refused": true,
+        "observedReason": "The pin’s vocabulary is this layer’s vocabulary",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pin-whose-family-labels-are-someone-elses",
+        "target": "pin",
+        "expectedReason": "family labels are this layer",
+        "refused": true,
+        "observedReason": "The pin’s family labels are this layer’s own labels",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pin-whose-guard-is-not-a-refusal-code",
+        "target": "pin",
+        "expectedReason": "A guard is a refusal code",
+        "refused": true,
+        "observedReason": "A guard is a refusal code, told apart by name rather than by being outside the list",
+        "verdicted": "refused-for-its-own-reason"
+      },
+      {
+        "id": "a-pin-that-does-not-say-which-codes-are-guards",
+        "target": "pin",
+        "expectedReason": "states which codes are guards",
+        "refused": true,
+        "observedReason": "The pin states which codes are guards",
+        "verdicted": "refused-for-its-own-reason"
+      }
+    ],
+    "mutations": [
+      {
+        "id": "a-refused-link-keeps-its-whole-construct",
+        "intent": "被拒的链接保留它的标签，只删目标：把整段构造一起删掉，读者的案卷标题就跟着没了——这是\"清理\"变成\"改写\"的那一步",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "a-refused-link-keeps-its-label-and-loses-its-destination",
+          "the-safe-text-contains-no-vector-the-corpus-carried",
+          "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+          "the-report-carries-no-removed-text",
+          "the-measurements-are-not-empty"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-refused-link-keeps-its-label-and-loses-its-destination",
+          "the-safe-text-contains-no-vector-the-corpus-carried",
+          "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+          "the-report-carries-no-removed-text",
+          "the-measurements-are-not-empty"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "a-refused-image-keeps-its-label",
+        "intent": "被拒的图片整体删除，因为它没有值得留下的字：保留标签就会留下一段残缺语法（`![现场照片]`），没人能读也没人能补",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "a-refused-image-goes-whole"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-refused-image-goes-whole"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "a-disguised-destination-is-classified-as-its-decoded-self",
+        "intent": "解码后分类，而且\"伪装\"本身就是拒绝理由：不记录伪装，可见形式与解析形式不同的引用就会被当成普通引用处理",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "a-disguised-destination-is-read-through-and-the-disguise-is-named"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-disguised-destination-is-read-through-and-the-disguise-is-named"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "a-parent-walk-is-refused-everywhere",
+        "intent": "`..` 不是罪，离开 release 才是罪：一律拒绝 `..` 会连文书自己的同级目录一起拒掉，还会教作者去写更糟的写法",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "a-dangerous-scheme-is-treated-as-safe",
+        "intent": "没听说过的 scheme 不是安全的证据：把它当成安全的留下，等于让以后每一个新 scheme 都默认安全",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "every-kind-and-every-family-is-carried-by-the-corpus",
+          "the-safe-text-contains-no-vector-the-corpus-carried",
+          "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+          "the-report-carries-no-removed-text",
+          "the-measurements-are-not-empty"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "every-kind-and-every-family-is-carried-by-the-corpus",
+          "the-safe-text-contains-no-vector-the-corpus-carried",
+          "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+          "the-report-carries-no-removed-text",
+          "the-measurements-are-not-empty"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "an-unterminated-comment-stops-at-the-line-break",
+        "intent": "未闭合构造删到全文末尾是\"宁可多删\"：在换行处收手，注释藏着的正文就留在产物里，而屏幕上什么也看不出来",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "a-hidden-element-takes-the-words-it-was-hiding"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-hidden-element-takes-the-words-it-was-hiding"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "an-invisible-character-is-kept",
+        "intent": "不可见字符逐个码位删除：留下一个，安全文本与原文看起来就完全一样，而它们并不是同一串字",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "every-kind-and-every-family-is-carried-by-the-corpus",
+          "an-invisible-character-is-removed-one-codepoint-at-a-time",
+          "the-safe-text-contains-no-vector-the-corpus-carried"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "every-kind-and-every-family-is-carried-by-the-corpus",
+          "an-invisible-character-is-removed-one-codepoint-at-a-time",
+          "the-safe-text-contains-no-vector-the-corpus-carried"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "a-second-pass-is-not-taken",
+        "intent": "删掉一段可能拼出新的构造，所以读到不动点为止：只读一遍，跨构造拼出来的外链就会留在产物里，而报告仍然自称干净",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "every-kind-and-every-family-is-carried-by-the-corpus",
+          "a-refused-link-keeps-its-label-and-loses-its-destination",
+          "a-refused-image-goes-whole",
+          "a-bare-url-goes-whole-and-the-punctuation-after-it-stays",
+          "an-invisible-character-is-removed-one-codepoint-at-a-time",
+          "a-hidden-element-takes-its-body-and-an-unterminated-one-takes-the-rest",
+          "a-comment-goes-with-its-delimiters",
+          "a-disguised-destination-is-read-through-and-the-disguise-is-named",
+          "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused",
+          "the-safe-text-contains-no-vector-the-corpus-carried",
+          "the-measurements-are-not-empty"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "every-kind-and-every-family-is-carried-by-the-corpus",
+          "a-refused-link-keeps-its-label-and-loses-its-destination",
+          "a-refused-image-goes-whole",
+          "a-bare-url-goes-whole-and-the-punctuation-after-it-stays",
+          "an-invisible-character-is-removed-one-codepoint-at-a-time",
+          "a-hidden-element-takes-its-body-and-an-unterminated-one-takes-the-rest",
+          "a-comment-goes-with-its-delimiters",
+          "a-disguised-destination-is-read-through-and-the-disguise-is-named",
+          "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused",
+          "the-safe-text-contains-no-vector-the-corpus-carried",
+          "the-measurements-are-not-empty"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "a-finding-may-carry-the-removed-text",
+        "intent": "待清除项没有任何字段装得下被删原文：把构造写进 scheme，产物就成了一份带正文的\"证据\"，而形状还完全正常",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "the-report-carries-no-removed-text",
+          "no-field-of-a-finding-could-hold-the-removed-text"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "the-report-carries-no-removed-text",
+          "no-field-of-a-finding-could-hold-the-removed-text"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "a-removal-is-declared-twice-with-an-overlap",
+        "intent": "两段删除区间互相重叠时输出无从定义：把同一段声明两遍并错开一位，守卫码 REMOVALS_OVERLAP 为它准备——被具名失败的是\"没有良构案件触发守卫\"，而实测到的守卫码就是它",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "no-well-formed-case-raises-a-guard"
+        ],
+        "expectedGuard": "SENSITIVE_PUBLISH_REMOVALS_OVERLAP",
+        "observedGuards": [
+          "SENSITIVE_PUBLISH_REMOVALS_OVERLAP"
+        ],
+        "caughtBy": [
+          "no-well-formed-case-raises-a-guard"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "the-kept-text-is-copied-one-character-short",
+        "intent": "两条独立的删除推导必须给出同一串字：让前向拼接少抄一个字，两遍算法立刻不一致，守卫码 SAFE_TEXT_CHANGED 为它准备——同样地，被具名失败的是\"没有良构案件触发守卫\"，而实测到的守卫码就是它",
+        "control": false,
+        "anchorsUnique": true,
+        "expectedChecks": [
+          "no-well-formed-case-raises-a-guard"
+        ],
+        "expectedGuard": "SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED",
+        "observedGuards": [
+          "SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED"
+        ],
+        "caughtBy": [
+          "no-well-formed-case-raises-a-guard"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true
+      },
+      {
+        "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+        "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+        "control": true,
+        "anchorsUnique": true,
+        "expectedChecks": [],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [],
+        "unspent": [],
+        "verdict": "clean-control",
+        "ok": true,
+        "restored": true
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "id": "a-refused-link-keeps-its-whole-construct",
+      "intent": "被拒的链接保留它的标签，只删目标：把整段构造一起删掉，读者的案卷标题就跟着没了——这是\"清理\"变成\"改写\"的那一步",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-refused-link-keeps-its-label-and-loses-its-destination",
+        "the-safe-text-contains-no-vector-the-corpus-carried",
+        "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+        "the-report-carries-no-removed-text",
+        "the-measurements-are-not-empty"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-refused-link-keeps-its-label-and-loses-its-destination",
+        "the-safe-text-contains-no-vector-the-corpus-carried",
+        "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+        "the-report-carries-no-removed-text",
+        "the-measurements-are-not-empty"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-refused-image-keeps-its-label",
+      "intent": "被拒的图片整体删除，因为它没有值得留下的字：保留标签就会留下一段残缺语法（`![现场照片]`），没人能读也没人能补",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-refused-image-goes-whole"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-refused-image-goes-whole"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-disguised-destination-is-classified-as-its-decoded-self",
+      "intent": "解码后分类，而且\"伪装\"本身就是拒绝理由：不记录伪装，可见形式与解析形式不同的引用就会被当成普通引用处理",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-disguised-destination-is-read-through-and-the-disguise-is-named"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-disguised-destination-is-read-through-and-the-disguise-is-named"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-parent-walk-is-refused-everywhere",
+      "intent": "`..` 不是罪，离开 release 才是罪：一律拒绝 `..` 会连文书自己的同级目录一起拒掉，还会教作者去写更糟的写法",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-dangerous-scheme-is-treated-as-safe",
+      "intent": "没听说过的 scheme 不是安全的证据：把它当成安全的留下，等于让以后每一个新 scheme 都默认安全",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "every-kind-and-every-family-is-carried-by-the-corpus",
+        "the-safe-text-contains-no-vector-the-corpus-carried",
+        "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+        "the-report-carries-no-removed-text",
+        "the-measurements-are-not-empty"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "every-kind-and-every-family-is-carried-by-the-corpus",
+        "the-safe-text-contains-no-vector-the-corpus-carried",
+        "a-document-that-never-stops-changing-is-refused-rather-than-half-cleaned",
+        "the-report-carries-no-removed-text",
+        "the-measurements-are-not-empty"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "an-unterminated-comment-stops-at-the-line-break",
+      "intent": "未闭合构造删到全文末尾是\"宁可多删\"：在换行处收手，注释藏着的正文就留在产物里，而屏幕上什么也看不出来",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-hidden-element-takes-the-words-it-was-hiding"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-hidden-element-takes-the-words-it-was-hiding"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "an-invisible-character-is-kept",
+      "intent": "不可见字符逐个码位删除：留下一个，安全文本与原文看起来就完全一样，而它们并不是同一串字",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "every-kind-and-every-family-is-carried-by-the-corpus",
+        "an-invisible-character-is-removed-one-codepoint-at-a-time",
+        "the-safe-text-contains-no-vector-the-corpus-carried"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "every-kind-and-every-family-is-carried-by-the-corpus",
+        "an-invisible-character-is-removed-one-codepoint-at-a-time",
+        "the-safe-text-contains-no-vector-the-corpus-carried"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-second-pass-is-not-taken",
+      "intent": "删掉一段可能拼出新的构造，所以读到不动点为止：只读一遍，跨构造拼出来的外链就会留在产物里，而报告仍然自称干净",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "every-kind-and-every-family-is-carried-by-the-corpus",
+        "a-refused-link-keeps-its-label-and-loses-its-destination",
+        "a-refused-image-goes-whole",
+        "a-bare-url-goes-whole-and-the-punctuation-after-it-stays",
+        "an-invisible-character-is-removed-one-codepoint-at-a-time",
+        "a-hidden-element-takes-its-body-and-an-unterminated-one-takes-the-rest",
+        "a-comment-goes-with-its-delimiters",
+        "a-disguised-destination-is-read-through-and-the-disguise-is-named",
+        "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused",
+        "the-safe-text-contains-no-vector-the-corpus-carried",
+        "the-measurements-are-not-empty"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "every-kind-and-every-family-is-carried-by-the-corpus",
+        "a-refused-link-keeps-its-label-and-loses-its-destination",
+        "a-refused-image-goes-whole",
+        "a-bare-url-goes-whole-and-the-punctuation-after-it-stays",
+        "an-invisible-character-is-removed-one-codepoint-at-a-time",
+        "a-hidden-element-takes-its-body-and-an-unterminated-one-takes-the-rest",
+        "a-comment-goes-with-its-delimiters",
+        "a-disguised-destination-is-read-through-and-the-disguise-is-named",
+        "a-reference-inside-the-release-is-kept-and-one-outside-it-is-refused",
+        "the-safe-text-contains-no-vector-the-corpus-carried",
+        "the-measurements-are-not-empty"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-finding-may-carry-the-removed-text",
+      "intent": "待清除项没有任何字段装得下被删原文：把构造写进 scheme，产物就成了一份带正文的\"证据\"，而形状还完全正常",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-report-carries-no-removed-text",
+        "no-field-of-a-finding-could-hold-the-removed-text"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-report-carries-no-removed-text",
+        "no-field-of-a-finding-could-hold-the-removed-text"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-removal-is-declared-twice-with-an-overlap",
+      "intent": "两段删除区间互相重叠时输出无从定义：把同一段声明两遍并错开一位，守卫码 REMOVALS_OVERLAP 为它准备——被具名失败的是\"没有良构案件触发守卫\"，而实测到的守卫码就是它",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "no-well-formed-case-raises-a-guard"
+      ],
+      "expectedGuard": "SENSITIVE_PUBLISH_REMOVALS_OVERLAP",
+      "observedGuards": [
+        "SENSITIVE_PUBLISH_REMOVALS_OVERLAP"
+      ],
+      "caughtBy": [
+        "no-well-formed-case-raises-a-guard"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "the-kept-text-is-copied-one-character-short",
+      "intent": "两条独立的删除推导必须给出同一串字：让前向拼接少抄一个字，两遍算法立刻不一致，守卫码 SAFE_TEXT_CHANGED 为它准备——同样地，被具名失败的是\"没有良构案件触发守卫\"，而实测到的守卫码就是它",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "no-well-formed-case-raises-a-guard"
+      ],
+      "expectedGuard": "SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED",
+      "observedGuards": [
+        "SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED"
+      ],
+      "caughtBy": [
+        "no-well-formed-case-raises-a-guard"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true
+    },
+    {
+      "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+      "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+      "control": true,
+      "anchorsUnique": true,
+      "expectedChecks": [],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [],
+      "unspent": [],
+      "verdict": "clean-control",
+      "ok": true,
+      "restored": true
+    }
+  ],
+  "contractSha256": "005a37891723a94e0eac8553f90432e87e148004dd68ef402974508608c7392f",
+  "sourceSha256": {
+    "python-core/desensitizer_core/publish/safe_markdown.py": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "python-core/tests/test_safe_markdown.py": "fa37b900e6630f68e953c7dbdd2c40bfed7a7f73c0930002ae66e59da541ddbd",
+    "desktop/shared/safe-markdown-contract.ts": "2e59afaf247a8c3b72928ad2e5d7399586196df510ea4943d71adc6dba33d63a",
+    "tools/review/safe_markdown_harness.py": "48c091f46166c1d91b7716d403005c99f96bbdf5a296858f635ed460fb02bfa9",
+    "tools/review/export-safe-markdown-contracts.mjs": "d7fc5eee728b89ab103472d88917adf1d75bd0b37c7c211d5284c69d59e4b086",
+    "tools/review/make-safe-markdown-fixtures.mjs": "fcb455eb061bb2dd9317d54284ef6955e6569160bcc85c8d2c1da61b0ed234f5",
+    "contracts/publish/safe-markdown-v1.json": "3e98b92c3b9054e3563c9791c30d0d62a39ae46452815d894f5de95f154ec230",
+    "contracts/publish/safe-markdown-report-v1.json": "e524a668faeb83ba6b1bc088b9eeeed79604e1f8de54977a6f6ff2cae2ef6eef",
+    "contracts/publish/safe-markdown-document-v1.json": "a272049437caa5e6cc150c5641ea3e9d3339ca1dde3cff3f973084f81f842635",
+    "tests/product/fixtures/safe-markdown-materials.json": "b2abe4829d45f6005425a7ab3b18b475e6da931cd7d3fd7e8ed2c07ee3cb62ee"
+  },
+  "knownLimitations": [
+    "本产物是 T07.1 的交付证据：安全 Markdown 版本 safe-markdown-v1。扫描、删除与报告全部由 Python 引擎算出；TypeScript 侧只做词汇、形状与算术校验，它不清理任何文本。",
+    "本层尚未接入 IPC，也还不是发布目录的一部分：它是 main 进程调用的库，`sanitize` 是给上层的唯一入口。目录发布通道与落盘属 P07 后续任务——本板只保证\"给它的文书会被清干净、清不干净就具名拒绝\"。",
+    "产物只带计数、指纹与坐标，**不带正文**：报告里没有\"被删掉的原文\"这个字段，待清除项能装字的字段只有 `documentId`、`scheme` 与 `element`，后两个被钉成小写词表。所以\"当时删的是哪几个字\"要拿原文按坐标与摘要回查才能回答，这是有意的取舍。",
+    "「锚点／片段」与「查询串」不算引用资源：`#第一部分` 原样保留，但**带伪装**的同名写法一律拒绝——可见形式与解析形式不同的路径，是没有人审过的路径。",
+    "`..` 本身不是拒绝理由，离开 release 才是：`../assets/<某资产>.png` 从 `documents/<id>.md` 出发解析后仍在release 内，因此保留；绝对路径、盘符、UNC 共享与不在重建白名单里的扩展名一律拒绝。这样区分是为了让\"出界\"与\"扩展名不会被重建\"两条理由各自可测，而不是混成一条\"它有问题\"。",
+    "一遍扫描只在\"读到的文本不再变化\"时才算完成，所以跨构造拼出来的引用（例如标签被删后左右两半拼成 `http://`）会在下一遍被处理。轮次上限 8 轮，未收敛的文书被具名拒绝 `SENSITIVE_PUBLISH_NOT_CONVERGED`，**不会**交出半清理的文本。",
+    "两个守卫码（`REMOVALS_OVERLAP`、`SAFE_TEXT_CHANGED`）不由输入触发，只能由本层自己的删除模型出错触发：它们由验收台的变异各证一次，而不是靠编造输入去够。",
+    "夹具是合成的六份短文书（八类向量各一处、跨轮拼接一例、纯干净一例、两例未闭合、一例八层嵌套），不是真实卷宗：本层验证的是清理与判据，不是识别质量。语料由 `make-safe-markdown-fixtures.mjs` 生成并被 `--check` 绑定。",
+    "变异探针结束时引擎被逐字节还原，但验收台本身不跑全量产品套件；全量归因在验证文档里单独报告。"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,2514 @@
+diff --git a/README.md b/README.md
+index 86e6892..f571554 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # 中国法律文书脱敏工具
+ 
+-> 当前阶段：P00-P03、T04.1-T04.5、T05.1-T05.6、T06.1-T06.6、T07.1-T07.5、T08.1-T08.4、T09.1-T09.5 已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 发布与 Agent 读取已接通，验收状态见对应收口文档；WB-04b 实施中，WB-04 整体部分完成）；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
++> 当前阶段：P00-P03、T04.1-T04.5、T05-T09 已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 发布与 Agent 读取已接通，验收状态见对应收口文档；WB-04b 实施中（十四动作已接通，正式窗口/包/完整回归验收中），WB-04 整体部分完成）；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
+ 
+ WB-02 见 [验收对应表](docs/WB-02-验收对应表.md)。WB-03 状态：已完成；见 [收口核验](docs/verification/WB-03-收口核验.md)。WB-04a 状态：已完成（本机合成验收）；见 [收口核验](docs/verification/WB-04a-收口核验-20261004.md)。
+ 
+diff --git a/artifacts/T07.1/safe-markdown-acceptance.json b/artifacts/T07.1/safe-markdown-acceptance.json
+index f9b18ad..4fb05b2 100644
+--- a/artifacts/T07.1/safe-markdown-acceptance.json
++++ b/artifacts/T07.1/safe-markdown-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T07.1",
+-  "generatedAt": "2026-09-26T05:44:41.031Z",
++  "generatedAt": "2026-10-04T16:17:37.951Z",
+   "publishVersion": "safe-markdown-v1",
+   "productionReady": false,
+   "syntheticOnly": true,
+diff --git a/artifacts/T07.2/agent-index-acceptance.json b/artifacts/T07.2/agent-index-acceptance.json
+index fee16f9..f4ef6a8 100644
+--- a/artifacts/T07.2/agent-index-acceptance.json
++++ b/artifacts/T07.2/agent-index-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T07.2",
+-  "generatedAt": "2026-09-26T05:45:28.296Z",
++  "generatedAt": "2026-10-04T16:18:11.833Z",
+   "agentIndexVersion": "agent-index-v1",
+   "productionReady": false,
+   "syntheticOnly": true,
+diff --git a/artifacts/T07.3/release-allowlist-acceptance.json b/artifacts/T07.3/release-allowlist-acceptance.json
+index 61035fb..a7da0b1 100644
+--- a/artifacts/T07.3/release-allowlist-acceptance.json
++++ b/artifacts/T07.3/release-allowlist-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T07.3",
+-  "generatedAt": "2026-09-26T05:46:16.069Z",
++  "generatedAt": "2026-10-04T16:18:39.558Z",
+   "allowlistVersion": "release-allowlist-v1",
+   "productionReady": false,
+   "syntheticOnly": true,
+diff --git a/artifacts/T07.4/atomic-release-acceptance.json b/artifacts/T07.4/atomic-release-acceptance.json
+index a7454fe..8846d2e 100644
+--- a/artifacts/T07.4/atomic-release-acceptance.json
++++ b/artifacts/T07.4/atomic-release-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T07.4",
+-  "generatedAt": "2026-10-04T02:21:19.403Z",
++  "generatedAt": "2026-10-04T16:19:48.107Z",
+   "releaseVersion": "atomic-release-v1",
+   "productionReady": false,
+   "syntheticOnly": true,
+@@ -10,7 +10,7 @@
+     {
+       "id": "the-engine-unit-suite-passes",
+       "ok": true,
+-      "detail": "Ran 78 tests in 2.374s；判定 OK"
++      "detail": "Ran 78 tests in 3.026s；判定 OK"
+     },
+     {
+       "id": "the-first-release-is-published-at-all",
+@@ -25,7 +25,7 @@
+     {
+       "id": "the-candidate-is-a-sibling-of-the-root-on-the-same-volume",
+       "ok": true,
+-      "detail": "暂存区是 `.CaseRedactor.publish-staging-78607aa553a68485eccb338f31bc6fe76c30825eb1881d377c467feaa8d7a4b3-38d5edc5-36eb-41eb-b576-9a9e8332c679`（与发布根同级=True、被发布根包含=False、与发布根同一个卷=True）"
++      "detail": "暂存区是 `.CaseRedactor.publish-staging-78607aa553a68485eccb338f31bc6fe76c30825eb1881d377c467feaa8d7a4b3-504cbd02-4787-4eb6-9064-887d84c695bb`（与发布根同级=True、被发布根包含=False、与发布根同一个卷=True）"
+     },
+     {
+       "id": "nothing-is-created-inside-the-version-directory-until-the-rename",
+@@ -680,7 +680,7 @@
+         "pointer": "previous",
+         "oldPointerByteCount": 155,
+         "stagingOutside": [
+-          ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-3c815dc6-6992-4c9c-b06d-7c724a4f01e5"
++          ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-d5675b9a-a182-430e-b43c-9b94d5e1bef9"
+         ],
+         "stagingInside": [],
+         "journalState": "staging",
+@@ -710,20 +710,20 @@
+         },
+         "recovered": {
+           "actions": [
+-            "removed-staging:.CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-3c815dc6-6992-4c9c-b06d-7c724a4f01e5",
++            "removed-staging:.CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-d5675b9a-a182-430e-b43c-9b94d5e1bef9",
+             "cleared-journal"
+           ],
+           "consistent": true,
+           "ok": true,
+           "pending": {
+             "releaseId": null,
+-            "staging": ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-3c815dc6-6992-4c9c-b06d-7c724a4f01e5",
++            "staging": ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-d5675b9a-a182-430e-b43c-9b94d5e1bef9",
+             "state": "staging"
+           },
+           "pointerRepaired": false,
+           "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+           "removedStaging": [
+-            ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-3c815dc6-6992-4c9c-b06d-7c724a4f01e5"
++            ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-d5675b9a-a182-430e-b43c-9b94d5e1bef9"
+           ],
+           "unreferenced": []
+         },
+@@ -797,7 +797,7 @@
+         "pointer": "previous",
+         "oldPointerByteCount": 155,
+         "stagingOutside": [
+-          ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-e29a76fd-20a3-4f4e-9f19-30fa80242a4f"
++          ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-ca5eb5d5-c1c1-4343-87a0-55996d8b40c6"
+         ],
+         "stagingInside": [],
+         "journalState": "staging",
+@@ -827,20 +827,20 @@
+         },
+         "recovered": {
+           "actions": [
+-            "removed-staging:.CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-e29a76fd-20a3-4f4e-9f19-30fa80242a4f",
++            "removed-staging:.CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-ca5eb5d5-c1c1-4343-87a0-55996d8b40c6",
+             "cleared-journal"
+           ],
+           "consistent": true,
+           "ok": true,
+           "pending": {
+             "releaseId": null,
+-            "staging": ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-e29a76fd-20a3-4f4e-9f19-30fa80242a4f",
++            "staging": ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-ca5eb5d5-c1c1-4343-87a0-55996d8b40c6",
+             "state": "staging"
+           },
+           "pointerRepaired": false,
+           "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+           "removedStaging": [
+-            ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-e29a76fd-20a3-4f4e-9f19-30fa80242a4f"
++            ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-ca5eb5d5-c1c1-4343-87a0-55996d8b40c6"
+           ],
+           "unreferenced": []
+         },
+@@ -914,7 +914,7 @@
+         "pointer": "previous",
+         "oldPointerByteCount": 155,
+         "stagingOutside": [
+-          ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-e619ce9c-fa6a-4f39-9eed-1beb6f09da3f"
++          ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-4c764bf4-4d31-48ba-aa94-9010e0a6c181"
+         ],
+         "stagingInside": [],
+         "journalState": "staging",
+@@ -944,20 +944,20 @@
+         },
+         "recovered": {
+           "actions": [
+-            "removed-staging:.CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-e619ce9c-fa6a-4f39-9eed-1beb6f09da3f",
++            "removed-staging:.CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-4c764bf4-4d31-48ba-aa94-9010e0a6c181",
+             "cleared-journal"
+           ],
+           "consistent": true,
+           "ok": true,
+           "pending": {
+             "releaseId": null,
+-            "staging": ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-e619ce9c-fa6a-4f39-9eed-1beb6f09da3f",
++            "staging": ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-4c764bf4-4d31-48ba-aa94-9010e0a6c181",
+             "state": "staging"
+           },
+           "pointerRepaired": false,
+           "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+           "removedStaging": [
+-            ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-e619ce9c-fa6a-4f39-9eed-1beb6f09da3f"
++            ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-4c764bf4-4d31-48ba-aa94-9010e0a6c181"
+           ],
+           "unreferenced": []
+         },
+@@ -1066,7 +1066,7 @@
+           "ok": true,
+           "pending": {
+             "releaseId": null,
+-            "staging": ".CaseRedactor.publish-staging-489d5071bb4f899fa1111d287986ae6aeac3295281292e6202eb20019f1b7a6f-3fd29b3e-d722-4be7-b334-275a0b124ffd",
++            "staging": ".CaseRedactor.publish-staging-489d5071bb4f899fa1111d287986ae6aeac3295281292e6202eb20019f1b7a6f-f512ae6b-60a0-420d-a26b-b4ce72e49615",
+             "state": "staging"
+           },
+           "pointerRepaired": false,
+diff --git a/artifacts/T07.5/agent-access-acceptance.json b/artifacts/T07.5/agent-access-acceptance.json
+index 10d5d4b..bdc25fa 100644
+--- a/artifacts/T07.5/agent-access-acceptance.json
++++ b/artifacts/T07.5/agent-access-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T07.5",
+-  "generatedAt": "2026-09-27T16:13:19.080Z",
++  "generatedAt": "2026-10-04T16:20:33.965Z",
+   "accessVersion": "agent-access-v1",
+   "productionReady": false,
+   "syntheticOnly": true,
+diff --git a/artifacts/T08.1/mapping-integrity-acceptance.json b/artifacts/T08.1/mapping-integrity-acceptance.json
+index e7f3ada..600fef4 100644
+--- a/artifacts/T08.1/mapping-integrity-acceptance.json
++++ b/artifacts/T08.1/mapping-integrity-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T08.1",
+-  "generatedAt": "2026-09-20T01:04:14.546Z",
++  "generatedAt": "2026-10-04T16:20:41.462Z",
+   "integrityVersion": "sensitive-integrity-v1",
+   "vaultVersion": "sensitive-vault-v1",
+   "cipherVersion": "vault-cipher-v1",
+@@ -398,7 +398,7 @@
+     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+     "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+     "python-core/desensitizer_core/sensitive/verify.py": "7465b7a1f3ad069bd5f6c3ffaa8ea9a45a83ddd2edb450eebf72775a7fd037e3",
+-    "tools/sensitive/sensitive_harness.py": "c188fa35c2a35721eb735fa97cac7aef9c453d9b86f6bea16c13228ebe42398c",
++    "tools/sensitive/sensitive_harness.py": "354883602447ee42bf007c4c6bd2a38fe7be63b73e3cc3cb30173dd575c7da0e",
+     "tools/sensitive/export-integrity-contract.mjs": "9d3ef0313466aba8fe71bff9a23b6e54861079d9634affb8811aa9d72a6d40de",
+     "python-core/tests/test_sensitive_verify.py": "f54a9fcdaa90efb7327ed36d351c3318330c4b85edf0ac71c9e04aacdc538e53",
+     "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b"
+diff --git a/artifacts/T08.2/recovery-flow-acceptance.json b/artifacts/T08.2/recovery-flow-acceptance.json
+index 0dcb5ce..a0248b3 100644
+--- a/artifacts/T08.2/recovery-flow-acceptance.json
++++ b/artifacts/T08.2/recovery-flow-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T08.2",
+-  "generatedAt": "2026-09-20T01:04:16.409Z",
++  "generatedAt": "2026-10-04T16:20:37.670Z",
+   "recoveryVersion": "sensitive-recovery-v1",
+   "warningVersion": "recovery-warning-v1",
+   "grantVersion": "recovery-grant-v1",
+@@ -50,9 +50,11 @@
+             "id_card",
+             "name"
+           ],
++          "containerSha256": "d3b0e951b764960cb7634d951f28cf8a24f23ea6ac1d38c639ee9529ddf83265",
+           "fileName": "recovered-mapping.json",
+-          "plaintextBytes": 230,
+-          "plaintextSha256": "7437a55c3763ecfa73fbdc46d205fc4b3424d6962e63d41490435302780ca072",
++          "operationId": "12345678-1234-4234-8234-123456789abc",
++          "plaintextBytes": 995,
++          "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5",
+           "receiptVersion": "recovery-receipt-v1",
+           "recordCount": 2,
+           "recoveryVersion": "sensitive-recovery-v1",
+@@ -478,9 +480,11 @@
+             "id_card",
+             "name"
+           ],
++          "containerSha256": "d3b0e951b764960cb7634d951f28cf8a24f23ea6ac1d38c639ee9529ddf83265",
+           "fileName": "recovered-mapping.json",
+-          "plaintextBytes": 230,
+-          "plaintextSha256": "7437a55c3763ecfa73fbdc46d205fc4b3424d6962e63d41490435302780ca072",
++          "operationId": "12345678-1234-4234-8234-123456789abc",
++          "plaintextBytes": 995,
++          "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5",
+           "receiptVersion": "recovery-receipt-v1",
+           "recordCount": 2,
+           "recoveryVersion": "sensitive-recovery-v1",
+@@ -502,7 +506,7 @@
+     ],
+     "warningStable": true,
+     "publishTargetFile": false,
+-    "plaintextSha256": "7437a55c3763ecfa73fbdc46d205fc4b3424d6962e63d41490435302780ca072"
++    "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5"
+   },
+   "targets": [
+     {
+@@ -626,10 +630,10 @@
+     "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+     "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+-    "python-core/desensitizer_core/sensitive/recovery.py": "220a00f892a097b6550aaf3fce83fb5d64db0232701adac5eae6cda2049975dc",
+-    "tools/sensitive/sensitive_harness.py": "c188fa35c2a35721eb735fa97cac7aef9c453d9b86f6bea16c13228ebe42398c",
++    "python-core/desensitizer_core/sensitive/recovery.py": "8248ca82610408f33477ef5fac29ae8238961cdec0cf8591061baab2fb46d966",
++    "tools/sensitive/sensitive_harness.py": "354883602447ee42bf007c4c6bd2a38fe7be63b73e3cc3cb30173dd575c7da0e",
+     "tools/sensitive/export-recovery-contract.mjs": "e3e7a147744d7f3979f1b8a28257e3f837bf7e80cf3dda3fe5cac57bbc2ab727",
+-    "python-core/tests/test_sensitive_recovery.py": "836eaf2ae134c587fc91e3251d8ca3019333e3a021207f51e3095434280201d3",
++    "python-core/tests/test_sensitive_recovery.py": "fcb93f4514e8314f99244c3892f2a754f70780a7f28a9ae137b24af4c8c3fe13",
+     "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b"
+   },
+   "mutations": [
+@@ -940,7 +944,7 @@
+     {
+       "id": "the-receipt-describes-the-bytes-that-are-actually-on-disk",
+       "ok": true,
+-      "detail": "回执的摘要与本台独立重算的落盘摘要一致（47266ca1adb407f3…，235 字节）"
++      "detail": "回执的摘要与本台独立重算的落盘摘要一致（09a6f60cd9262d90…，1005 字节）"
+     },
+     {
+       "id": "the-recovered-plaintext-is-the-one-that-was-sealed",
+diff --git a/artifacts/T08.3/audit-log-acceptance.json b/artifacts/T08.3/audit-log-acceptance.json
+index 6f3582c..1cf4c5c 100644
+--- a/artifacts/T08.3/audit-log-acceptance.json
++++ b/artifacts/T08.3/audit-log-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T08.3",
+-  "generatedAt": "2026-09-20T01:04:19.953Z",
++  "generatedAt": "2026-10-04T16:20:39.502Z",
+   "auditVersion": "sensitive-audit-v1",
+   "entryVersion": "audit-entry-v1",
+   "vaultVersion": "sensitive-vault-v1",
+@@ -786,8 +786,8 @@
+     "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+     "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+-    "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
+-    "tools/sensitive/sensitive_harness.py": "c188fa35c2a35721eb735fa97cac7aef9c453d9b86f6bea16c13228ebe42398c",
++    "python-core/desensitizer_core/sensitive/audit.py": "ec770d7d33dbbd510d7df6db488cb6e741b38a6ce155d702df0e00682d0c8f6e",
++    "tools/sensitive/sensitive_harness.py": "354883602447ee42bf007c4c6bd2a38fe7be63b73e3cc3cb30173dd575c7da0e",
+     "tools/sensitive/export-audit-contract.mjs": "e80a7923702e6fe69efb62f1c32ec44a111fb3d2c95ef814f860ea606d90c85a",
+     "python-core/tests/test_sensitive_audit.py": "b1aaa11772f97b331e15a0c1ab77c3cabf02df2b8535a80c387268abaeb9b62a",
+     "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b"
+diff --git a/artifacts/T08.4/release-signature-acceptance.json b/artifacts/T08.4/release-signature-acceptance.json
+index 3ad8d90..a0798d9 100644
+--- a/artifacts/T08.4/release-signature-acceptance.json
++++ b/artifacts/T08.4/release-signature-acceptance.json
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "task": "T08.4",
+-  "generatedAt": "2026-09-20T01:04:18.164Z",
++  "generatedAt": "2026-10-04T16:20:35.847Z",
+   "signVersion": "sensitive-signature-v1",
+   "recordVersion": "release-signature-v1",
+   "vaultVersion": "sensitive-vault-v1",
+@@ -1015,9 +1015,9 @@
+     "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+     "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+-    "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
+-    "python-core/desensitizer_core/sensitive/signature.py": "51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e",
+-    "tools/sensitive/sensitive_harness.py": "c188fa35c2a35721eb735fa97cac7aef9c453d9b86f6bea16c13228ebe42398c",
++    "python-core/desensitizer_core/sensitive/audit.py": "ec770d7d33dbbd510d7df6db488cb6e741b38a6ce155d702df0e00682d0c8f6e",
++    "python-core/desensitizer_core/sensitive/signature.py": "c83085baee4c42f1b4f893f7299ffab1beff5291307762ea2dd54072263cefe1",
++    "tools/sensitive/sensitive_harness.py": "354883602447ee42bf007c4c6bd2a38fe7be63b73e3cc3cb30173dd575c7da0e",
+     "tools/sensitive/export-signature-contract.mjs": "cf9c99e1f825add9463da1e3602ee8f71ecf0f3f29d0fb725360ae5b1ef59c2b",
+     "python-core/tests/test_sensitive_signature.py": "345291c05092e938b4ff852fd0d262a083586b8d0fc88d82b6c8b6b8d6944001",
+     "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b"
+diff --git a/desktop/electron.vite.config.ts b/desktop/electron.vite.config.ts
+index 47a6154..fd93547 100644
+--- a/desktop/electron.vite.config.ts
++++ b/desktop/electron.vite.config.ts
+@@ -29,6 +29,7 @@ export default defineConfig({
+           'case-ipc-acceptance': resolve(desktopRoot, 'electron/case-ipc-acceptance.ts'),
+           'release-status-acceptance': resolve(desktopRoot, 'electron/release-status-acceptance.ts'),
+           'release-ipc-acceptance': resolve(desktopRoot, 'electron/release-ipc-acceptance.ts'),
++          'release-sign-recovery-acceptance': resolve(desktopRoot, 'electron/release-sign-recovery-acceptance.ts'),
+         },
+       },
+     },
+diff --git a/desktop/electron/release/release-controller.ts b/desktop/electron/release/release-controller.ts
+index d0f1de8..7799cce 100644
+--- a/desktop/electron/release/release-controller.ts
++++ b/desktop/electron/release/release-controller.ts
+@@ -185,7 +185,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
+       if (start.workspaceId !== input.workspaceId)
+         return releaseFailure(input.requestId, 'WORKSPACE_CONFLICT');
+       if (!alive()) return releaseFailure(input.requestId, 'FORBIDDEN');
+-      if (isolationFailed) return releaseFailure(input.requestId, 'ISOLATION_REQUIRED');
++      if (isolationFailed || recovery.hasIsolationFailure()) return releaseFailure(input.requestId, 'ISOLATION_REQUIRED');
+       if (recovery.hasLiveWork() && !input.action.startsWith('recovery.'))
+         return releaseFailure(input.requestId, 'BUSY');
+       const intentKey = input.action === 'release.publish' || input.action === 'release.rollback' || input.action === 'release.sign' || input.action === 'recovery.run'
+diff --git a/desktop/electron/release/release-recovery-controller.ts b/desktop/electron/release/release-recovery-controller.ts
+index 91c3a4d..c71f83f 100644
+--- a/desktop/electron/release/release-recovery-controller.ts
++++ b/desktop/electron/release/release-recovery-controller.ts
+@@ -45,7 +45,7 @@ export function createReleaseRecoveryController(deps: ReleaseRecoveryDeps) {
+     if (!alive()) return Promise.resolve(releaseFailure(input.requestId, 'FORBIDDEN'));
+     if (signal.aborted) return Promise.resolve(releaseFailure(input.requestId, 'CANCELLED'));
+     if (isolationFailed) return Promise.resolve(releaseFailure(input.requestId, 'ISOLATION_REQUIRED'));
+-    if (busy) return Promise.resolve(releaseFailure(input.requestId, 'BUSY'));
++    if (busy || retired.size > 0) return Promise.resolve(releaseFailure(input.requestId, 'BUSY'));
+     busy = true;
+     const abort = () => { opening?.abort(); live?.lifetime.abort(); live?.engine.cancel(); };
+     signal.addEventListener('abort', abort, { once: true });
+@@ -77,7 +77,14 @@ export function createReleaseRecoveryController(deps: ReleaseRecoveryDeps) {
+   };
+   return {
+     hasLiveWork(): boolean { return !!live || !!opening || busy || retired.size > 0; },
+-    cancelActive(): void { opening?.abort(); if (live) { live.lifetime.abort(); live.engine.cancel(); } },
++    hasIsolationFailure(): boolean { return isolationFailed; },
++    cancelActive(): void {
++      opening?.abort();
++      if (live) { live.lifetime.abort(); live.engine.cancel(); }
++      // Navigation has no separate reclaim caller. Idle conversations must
++      // drain automatically; pending requests already retire in perform().
++      if (!busy) void retire().catch(() => { isolationFailed = true; });
++    },
+     async reclaim(): Promise<boolean> {
+       await Promise.allSettled([...work]);
+       await retire();
+diff --git a/desktop/renderer/src/ReleasePanel.tsx b/desktop/renderer/src/ReleasePanel.tsx
+index 398143c..4cef37c 100644
+--- a/desktop/renderer/src/ReleasePanel.tsx
++++ b/desktop/renderer/src/ReleasePanel.tsx
+@@ -252,6 +252,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
+ 
+   const candidates = status?.unclaimed ?? [];
+   const warnRecovery = () => perform(async id => {
++    if (recoveryGrant) return;
+     recoveryIntent.current = null; setRecoveryGrant(null); setRecoveryWarning(null);
+     setWarningChecks([false, false, false, false, false]);
+     const warning = await ask({ ...envelope(id), action: 'recovery.warning' }, recoveryWarningView);
+@@ -369,7 +370,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
+         </> : null}
+         <h3>恢复内部映射</h3>
+         <p>恢复文件含明文，仅供律师在案件内部使用。</p>
+-        <button type="button" disabled={locked} onClick={warnRecovery}>读取恢复警示</button>
++        <button type="button" disabled={locked || !!recoveryGrant} onClick={warnRecovery}>读取恢复警示</button>
+         {recoveryWarning ? <>
+           {recoveryWarning.warningText.split('\n').map((line, index) => <label key={recoveryWarning.facts[index]}>
+             <input type="checkbox" checked={warningChecks[index]} disabled={locked || !!recoveryGrant}
+diff --git a/docs/WB-04-发布签署恢复与Agent读取设计与验收矩阵.md b/docs/WB-04-发布签署恢复与Agent读取设计与验收矩阵.md
+index ab5e54c..3805294 100644
+--- a/docs/WB-04-发布签署恢复与Agent读取设计与验收矩阵.md
++++ b/docs/WB-04-发布签署恢复与Agent读取设计与验收矩阵.md
+@@ -1,6 +1,6 @@
+ # WB-04 发布、签署、恢复与 Agent 读取设计及验收矩阵
+ 
+-**状态：设计已获批准；WB-04a（发布与 Agent 读取）已在本机 Windows 合成语料范围收口，见 [当前核验](verification/WB-04a-收口核验-20261004.md)。WB-04b（签署、恢复与审计读）进入 [实施](verification/WB-04b-验收.md)，签署接通并定点验证，正式验收未开始；WB-04 整体仍为部分完成。**
++**状态：设计已获批准；WB-04a（发布与 Agent 读取）已在本机 Windows 合成语料范围收口，见 [当前核验](verification/WB-04a-收口核验-20261004.md)。WB-04b（签署、恢复与审计读）进入 [验收](verification/WB-04b-验收.md)，十四动作已接通，真实窗口已启动，包与完整回归尚未运行；WB-04 整体仍为部分完成。**
+ 
+ > **执行说明（2026-09-27）**：以下各稿的“本轮只改文档”和 §7.3 的 `EBUSY` 是 2026-09-25 WorkBuddy 通道的历史记录，不描述当前 Codex 执行环境。当前实现及最终验收读数另见 [WB-04a 验收](verification/WB-04a-验收.md)；该文件只有在全量复核完成后才作为收口依据。
+ 
+diff --git a/docs/verification/WB-04b-验收.md b/docs/verification/WB-04b-验收.md
+index 7c9fdcd..49098a2 100644
+--- a/docs/verification/WB-04b-验收.md
++++ b/docs/verification/WB-04b-验收.md
+@@ -1,6 +1,12 @@
+ # WB-04b 签署、受控恢复与审计读验收
+ 
+-状态：**实施中，十四动作已接通；正式验收未开始**。WB-04a 的既有关闭版本保留；WB-04 整体仍部分完成。真实窗口/包旅程尚待实施验收，不能把定点通过称为 WB-04b 完成。
++状态：**实施中，十四动作已接通；真实窗口验收已启动，包与完整回归尚未运行**。WB-04a 的既有关闭版本保留；WB-04 整体仍部分完成。不能把定点通过称为 WB-04b 完成。
++
++## 窗口与包验收入口（进行中）
++
++新增独立窗口协调器、原字节 bootstrap、六动作实际控件驱动和单独 closing 进程；便携包控件旅程以显式 WB04B_UI 扩展模式操作同一已发布案件，复用发布准备后接签署、真实 vault/恢复提示、审计读验、独立进程重启与旧授权拒绝。两条旅程均在加载产品模块前验证独立清单摘要与实际原字节，不以导入模块后的自报绑定代替预检。
++
++当前证据协调器及旧包入口检查 36/36、renderer 隐私表面 3/3、相关类型/lint/构建已通过。微秒时间比较保留精度，仅允许尾零表示等值；缺阶段、乱序、异常退出、重复 PID、源码漂移、原日志改动或未清理均拒绝。真实窗口首跑仍在进行，实际进程退出、重启、截图、完整清理尚未形成最终通过记录。WB-04a 原 A4c 完整回归与便携包报告已另存 historical；新正式回归不会覆盖唯一历史副本。
+ 
+ ## 审计实施单元（2026-10-04）
+ 
+diff --git a/docs/产品设计与分阶段任务书.md b/docs/产品设计与分阶段任务书.md
+index 60aa12e..b6c0d73 100644
+--- a/docs/产品设计与分阶段任务书.md
++++ b/docs/产品设计与分阶段任务书.md
+@@ -1,7 +1,7 @@
+ # 中国法律文书脱敏工具——产品设计与分阶段任务书
+ 
+ > 文档状态：V0.1（设计基线）  
+-> 当前阶段：P00-P03、T04.1-T04.5、T05.1-T05.6、T06.1-T06.6、T07.1-T07.5、T08.1-T08.4、T09.1-T09.5 已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 发布与 Agent 读取已接通，验收状态见对应收口文档；WB-04b 实施中，WB-04 整体部分完成）；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
++> 当前阶段：P00-P03、T04.1-T04.5、T05-T09 已完成（T04.4/T04.5 仅限受控维护；T05-T09.5 仅限合成语料；WB-02 八动作已接 IPC；WB-03 安全出图与复核就绪已接通；WB-04a 发布与 Agent 读取已接通，验收状态见对应收口文档；WB-04b 实施中（十四动作已接通，正式窗口/包/完整回归验收中），WB-04 整体部分完成）；P05 剩余 IPC 与律师端界面属 P06，P05 全板验收待收口
+ > 目标平台：Windows 10/11，默认全程本地离线
+ 
+ ## 1. 文件目的
+diff --git a/docs/操作日志.md b/docs/操作日志.md
+index 1416f96..badd58b 100644
+--- a/docs/操作日志.md
++++ b/docs/操作日志.md
+@@ -1,3 +1,19 @@
++# 2026-10-05（WB-04b：按用户要求暂停）
++
++**范围与状态**：用户要求明天继续，停止推进任务 4。暂停时本轮 WB-04b/核心队列/取消反例相关后台进程查询无匹配。任务 1–3 已提交；任务 4 工作树、原始失败报告及稳定 24 文件输入保留。
++
++**已验证**：九项核心板串行退出 0；相关定向测试 43/43 通过；导航取消修复定向测试 7/7 通过。最后的 closing 原日志摘要绑定及审查后的 UI 改动仍需复验，当前构建早于最后源码修正。没有本轮完整窗口、真实包或 fresh 完整回归通过结论。
++
++**接续**：见 [WB-04b 暂停与接续](verification/WB-04b-暂停与接续-20261005.md) 及 artifacts/WB-04b/pause-20261005/ 原字节快照。复用已完成发布初始化的输入，不重复 OCR；先核对 agent_index.py 整文件 diff，再完成定点检查和重建。仅提交暂停文档，不提交未经完整验收的产品收口，不推送 GitHub。
++
++# 2026-10-04（WB-04b：独立窗口与便携包入口实施中）
++
++**范围**：新增六动作真实控件驱动、原字节 bootstrap、微秒时间/原日志/阶段/独立 PID 协调器及 closing 进程；实际便携包旅程增加显式敏感动作扩展。十四动作已接通，当前窗口首跑仍在进行，包与完整回归未启动。
++
++**当前验证**：新协调器与旧包入口 36/36、renderer 隐私表面 3/3、相关类型/lint/构建通过。保存 WB-04a A4c 完整回归及包 UI 报告副本。README 初次加长超过既定 6144 字节预算，精简重复阶段区间后导航 3/3，未放宽预算。首次成员预检误把允许的跨类别归属作为重复，按既有规则只禁止同类别重复后通过；新增隐私表面测试须在当前冻结窗口结束后登记回归。
++
++**限制**：尚无本轮窗口最终退出/清理、包控件或真正 fresh 完整回归通过记录；不宣告 WB-04b 完成，不同步 GitHub。正在按实际源绑定列出现役受影响板，原生台和源变异串行等待当前窗口结束。
++
+ # 2026-10-04（WB-04b：审计读与映射三项校验）
+ 
+ **范围与结果**：十四动作接通。固定日志由 Main/引擎分别验证闭集、案件、条目摘要和隐私边界，有界尾部投影独立对账；畸形行拒绝且原文件保留。audit.verify 复用映射 tokens/envelope/binding，只传密文和安全标识投影，Native 提示/fd-3 取密，不使用 recovery grant。顶层回收等待实际有界作业清理，恢复页呈现三项结论，未查项保留 null。
+diff --git a/python-core/desensitizer_core/publish/agent_index.py b/python-core/desensitizer_core/publish/agent_index.py
+index 40cd1ce..b8f499e 100644
+--- a/python-core/desensitizer_core/publish/agent_index.py
++++ b/python-core/desensitizer_core/publish/agent_index.py
+@@ -1,359 +1,359 @@
+-"""The release's own index, and the boundary a reader is held to (`agent-index-v1`).
+-
+-T07.1 decided what may cross the line.  This module says what is on the other
+-side of it and where the line is:
+-
+-* **the index** is produced by *walking* the release directory.  A list copied
+-  from the plan that built the release would keep agreeing with the plan after
+-  the disk stopped agreeing with either of them, and "the reader sees what the
+-  plan said" is not the same statement as "the reader sees what is there";
+-* **the instructions** are produced from that index, so the boundary a reader is
+-  told about and the boundary that is enforced cannot drift apart.  Every number
+-  in them lives in a fact line and the prose carries no digits at all: a
+-  sentence cannot be verified, so this layer keeps its claims where they can be.
+-  `verify_instructions` is the rule that says so, and it is written twice - once
+-  here and once in the renderer's language - because a rule with one
+-  implementation is a habit.
+-
+-Three statements this layer is built on, each of which was tempting to get wrong:
+-
+-* **a link is not a crime; landing outside is.**  On Windows a directory
+-  junction is not reported by the usual "is this a link" test, and `os.walk`
+-  walks straight into it, so an escaping one is enumerated as if its files were
+-  the release's own.  This layer therefore never asks *what kind of thing* a
+-  path is.  It asks **where it lands** - and it asks by comparing path
+-  *components*, because `C:\\rel-evil` starts with `C:\\rel` as a string and is
+-  not inside it;
+-* **a name that reads the same is not the same name.**  Two spellings of one
+-  Unicode name coexist on NTFS and render identically, so a reader cannot tell
+-  the lines apart even though the filesystem can.  Both are excluded, because
+-  there is no way to say which of them is the real one;
+-* **the disk may hold the wrong text.**  A file whose digest is the report's
+-  *source* digest is the unredacted original shipped by mistake - the one
+-  failure this whole board exists to prevent - and it must be refused by name
+-  rather than published with a correct-looking index.
+-
+-Nothing here decides whether a case may be published and nothing here builds a
+-release: it describes one that exists.  This is the first layer of the board
+-that touches the disk, and the disk it touches is the directory it has to keep
+-the reader inside.
+-"""
+-import hashlib
+-import json
+-import os
+-import unicodedata
+-
++"""The release's own index, and the boundary a reader is held to (`agent-index-v1`).
++
++T07.1 decided what may cross the line.  This module says what is on the other
++side of it and where the line is:
++
++* **the index** is produced by *walking* the release directory.  A list copied
++  from the plan that built the release would keep agreeing with the plan after
++  the disk stopped agreeing with either of them, and "the reader sees what the
++  plan said" is not the same statement as "the reader sees what is there";
++* **the instructions** are produced from that index, so the boundary a reader is
++  told about and the boundary that is enforced cannot drift apart.  Every number
++  in them lives in a fact line and the prose carries no digits at all: a
++  sentence cannot be verified, so this layer keeps its claims where they can be.
++  `verify_instructions` is the rule that says so, and it is written twice - once
++  here and once in the renderer's language - because a rule with one
++  implementation is a habit.
++
++Three statements this layer is built on, each of which was tempting to get wrong:
++
++* **a link is not a crime; landing outside is.**  On Windows a directory
++  junction is not reported by the usual "is this a link" test, and `os.walk`
++  walks straight into it, so an escaping one is enumerated as if its files were
++  the release's own.  This layer therefore never asks *what kind of thing* a
++  path is.  It asks **where it lands** - and it asks by comparing path
++  *components*, because `C:\\rel-evil` starts with `C:\\rel` as a string and is
++  not inside it;
++* **a name that reads the same is not the same name.**  Two spellings of one
++  Unicode name coexist on NTFS and render identically, so a reader cannot tell
++  the lines apart even though the filesystem can.  Both are excluded, because
++  there is no way to say which of them is the real one;
++* **the disk may hold the wrong text.**  A file whose digest is the report's
++  *source* digest is the unredacted original shipped by mistake - the one
++  failure this whole board exists to prevent - and it must be refused by name
++  rather than published with a correct-looking index.
++
++Nothing here decides whether a case may be published and nothing here builds a
++release: it describes one that exists.  This is the first layer of the board
++that touches the disk, and the disk it touches is the directory it has to keep
++the reader inside.
++"""
++import hashlib
++import json
++import os
++import unicodedata
++
+ from . import release_allowlist as ra
+ from . import safe_markdown as sm
+-
+-INDEX_VERSION = 'agent-index-v1'
+-
+-# One name per code, spelled once.  Every table below is built from these, and
+-# every raise site uses one of these names, so a code cannot exist in the
+-# vocabulary without being raisable and cannot be raised without being listed.
+-CODE_DIGEST_MISMATCH = 'SENSITIVE_AGENT_DIGEST_MISMATCH'
+-CODE_DIRECTORY_ALREADY_WALKED = 'SENSITIVE_AGENT_DIRECTORY_ALREADY_WALKED'
+-CODE_DOCUMENT_MISSING = 'SENSITIVE_AGENT_DOCUMENT_MISSING'
+-CODE_DOCUMENT_UNREPORTED = 'SENSITIVE_AGENT_DOCUMENT_UNREPORTED'
+-CODE_ENTRY_TOO_LARGE = 'SENSITIVE_AGENT_ENTRY_TOO_LARGE'
+-CODE_INSTRUCTION_DRIFT = 'SENSITIVE_AGENT_INSTRUCTION_DRIFT'
+-CODE_LINK_ESCAPES_RELEASE = 'SENSITIVE_AGENT_LINK_ESCAPES_RELEASE'
+-CODE_NAME_COLLISION = 'SENSITIVE_AGENT_NAME_COLLISION'
+-CODE_NOT_IN_INDEX = 'SENSITIVE_AGENT_NOT_IN_INDEX'
+-CODE_PATH_OUTSIDE_RELEASE = 'SENSITIVE_AGENT_PATH_OUTSIDE_RELEASE'
+-CODE_RELEASE_INVALID = 'SENSITIVE_AGENT_RELEASE_INVALID'
+-CODE_RELEASE_NOT_CLEANED = 'SENSITIVE_AGENT_RELEASE_NOT_CLEANED'
+-CODE_REPORT_INVALID = 'SENSITIVE_AGENT_REPORT_INVALID'
+-CODE_REQUEST_INVALID = 'SENSITIVE_AGENT_REQUEST_INVALID'
+-CODE_TOO_MANY_ENTRIES = 'SENSITIVE_AGENT_TOO_MANY_ENTRIES'
+-CODE_WALK_UNSTABLE = 'SENSITIVE_AGENT_WALK_UNSTABLE'
+-
+-
+-ENTRY_KIND_DOCUMENT = 'document'
+-ENTRY_KIND_TABLE = 'table'
+-ENTRY_KIND_ASSET = 'asset'
+-ENTRY_KINDS = (ENTRY_KIND_DOCUMENT, ENTRY_KIND_TABLE, ENTRY_KIND_ASSET)
+-DOCUMENTS_PREFIX = 'documents/'
+-DOCUMENT_SUFFIX = '.md'
+-
+-# The one non-material document this layer writes, under the name the product
+-# specification gives it.  It is a *document* and not a data file: a reader is
+-# meant to read it, so its claims are prose and fact lines rather than JSON, and
+-# the machine-readable listing a program wants is the version's own
+-# `manifest.json` - written by T07.4 from the same tree, so the two cannot be
+-# two different accounts of it.
+-ROLE_INDEX = 'index'
+-BOUNDARY_ROLES = (ROLE_INDEX,)
+-BOUNDARY_FILES = (('案件材料索引.md', ROLE_INDEX),)
+-BOUNDARY_PATHS = frozenset(path for path, _role in BOUNDARY_FILES)
+-
+-# The second document a version carries beside its material, and the reason it is
+-# named here rather than in the note: the note *describes* it, so the walk has to
+-# know it is not material.  Spelled once, and the T07.2 board checks that this
+-# name and the index name are the release layout's own pair rather than a second
+-# list that happens to agree today.
+-SAFETY_REPORT_NAME = 'safety-report.json'
+-
+-# Which laid-out directory holds which kind, stated once.  Anything else - a file
+-# at the version root that is not the boundary document, which is how the
+-# version's own `safety-report.json` is described - is an asset.  The answer is
+-# total on purpose: an entry with no kind is an entry a reader cannot act on and
+-# a count that does not add up.
+-KIND_OF_PREFIX = ((DOCUMENTS_PREFIX, ENTRY_KIND_DOCUMENT),
+-                  ('tables/', ENTRY_KIND_TABLE),
+-                  ('assets/', ENTRY_KIND_ASSET))
+-
+-EXCLUDED_LINK_ESCAPES = CODE_LINK_ESCAPES_RELEASE
+-EXCLUDED_ALREADY_WALKED = CODE_DIRECTORY_ALREADY_WALKED
+-EXCLUDED_NAME_COLLISION = CODE_NAME_COLLISION
+-EXCLUDED_CODES = (EXCLUDED_LINK_ESCAPES, EXCLUDED_ALREADY_WALKED, EXCLUDED_NAME_COLLISION)
+-
+-ENTRY_KEYS = ('path', 'kind', 'byteSize', 'digest')
+-EXCLUDED_KEYS = ('path', 'code')
+-BOUNDARY_KEYS = ('path', 'role')
+-ALIAS_KEYS = ('digest', 'paths')
+-INSTRUCTIONS_KEYS = ('path', 'digest')
+-COUNT_KEYS = ('entryCount', 'documentCount', 'tableCount', 'assetCount', 'excludedCount',
+-              'byteCount', 'distinctDigestCount', 'aliasGroupCount', 'longestPathLength')
+-INDEX_KEYS = ('schemaVersion', 'indexVersion', 'releaseId', 'entries', 'excluded',
+-              'boundaryDocuments', 'aliasGroups', 'counts', 'sourceReportDigest',
+-              'instructions', 'indexDigest')
+-
+-# The facts a reader may check.  `value` keys appear once as `<key>: <value>`;
+-# `list` keys appear once per item as `<key>: <name> <rest>`.  A key in neither
+-# table is not a fact, so the instructions cannot smuggle in a claim that
+-# `verify_instructions` would not be looking at.
+-FACT_VALUE_KEYS = ('releaseId', 'entryCount', 'documentCount', 'tableCount', 'assetCount',
+-                   'excludedCount', 'byteCount', 'distinctDigestCount', 'aliasGroupCount',
+-                   'longestPathLength', 'sourceReportDigest')
+-# `entry` is the readable index itself: one line per material, in the order the
+-# index lists them.  It is a fact rather than prose because every field of it can
+-# be recomputed from the disk, and a listing that a reader can check is the whole
+-# difference between an index and a table of contents somebody typed.
+-FACT_LIST_KEYS = ('entry', 'excluded', 'boundary', 'code')
+-FACT_KEYS = FACT_VALUE_KEYS + FACT_LIST_KEYS
+-FACTS_OPEN = '--- facts ---'
+-FACTS_CLOSE = '--- end facts ---'
+-
+-MAX_ENTRIES = 512
+-MAX_FILE_BYTES = 1_048_576
+-DIGEST_LENGTH = 64
+-
+-class AgentIndexError(Exception):
+-    """A refusal about the caller's input, or one of this layer's own guards.
+-
+-    The two are told apart by name.  A refusal says what the caller asked for;
+-    a guard says this module contradicted itself and cannot be reached by asking
+-    it anything.  A reader must never mistake one for the other, and a guard
+-    reported as an ordinary refusal would send a reader looking at their own
+-    release for a fault that is in here.
+-    """
+-    GUARD_CODES = (CODE_WALK_UNSTABLE,
+-                   CODE_INSTRUCTION_DRIFT)
+-    REQUEST_CODES = (CODE_REQUEST_INVALID,
+-                     CODE_PATH_OUTSIDE_RELEASE,
+-                     CODE_LINK_ESCAPES_RELEASE,
+-                     CODE_NOT_IN_INDEX)
+-    BUILD_CODES = (CODE_RELEASE_INVALID,
+-                   CODE_REPORT_INVALID,
+-                   CODE_ENTRY_TOO_LARGE,
+-                   CODE_TOO_MANY_ENTRIES,
+-                   CODE_DOCUMENT_MISSING,
+-                   CODE_DOCUMENT_UNREPORTED,
+-                   CODE_RELEASE_NOT_CLEANED,
+-                   CODE_DIGEST_MISMATCH)
+-    # Every code this layer can give, guards included: the guards are part of the
+-    # printed vocabulary so that a reader can tell one from an ordinary refusal
+-    # and so that a guard cannot be deleted unnoticed.  `REFUSAL_CODES` is the
+-    # narrower list of the codes a *release* can be refused with, and `STAGES` is
+-    # not the guards either - the note lists one reason per refusal, because a
+-    # guard is never something a caller did.
+-    REFUSAL_CODES = REQUEST_CODES + BUILD_CODES
+-    CODES = REFUSAL_CODES + GUARD_CODES
+-    STAGES = ('request', 'build')
+-    MESSAGES = {
+-        CODE_REQUEST_INVALID: '请求不是一条本目录内的相对路径',
+-        CODE_PATH_OUTSIDE_RELEASE: '按分段解析后落在本目录之外',
+-        CODE_LINK_ESCAPES_RELEASE: '路径写在本目录里，落点在本目录外',
+-        CODE_NOT_IN_INDEX: '在本目录内，但不在材料清单里',
+-        CODE_RELEASE_INVALID: '根目录不存在或不是目录',
+-        CODE_REPORT_INVALID: '报告不是本层认识的那一份',
+-        CODE_ENTRY_TOO_LARGE: '单份文件超过字节上限',
+-        CODE_TOO_MANY_ENTRIES: '条目数超过上限',
+-        CODE_DOCUMENT_MISSING: '报告里有这份文书，盘上没有',
+-        CODE_DOCUMENT_UNREPORTED: '盘上有这份文书，报告里没有',
+-        # The reason this board exists, said as its own code: a release whose
+-        # document is byte-for-byte the text the reviewer worked on.
+-        CODE_RELEASE_NOT_CLEANED: '盘上这份文书的字节是原文，不是安全文本',
+-        CODE_DIGEST_MISMATCH: '盘上这份文书的字节既不是安全文本也不是原文',
+-        CODE_WALK_UNSTABLE: '走盘给出的条目落不进本层自己的清单',
+-        CODE_INSTRUCTION_DRIFT: '说明里的事实与清单自身算出的不一致',
+-    }
+-
+-    def __init__(self, code, detail=''):
+-        super().__init__(detail or self.MESSAGES.get(code, code))
+-        self.code = code
+-        self.detail = detail
+-
+-    def __str__(self):
+-        return '%s（%s）' % (self.MESSAGES.get(self.code, self.code), self.code) \
+-            if not self.detail else '%s：%s' % (self.code, self.detail)
+-
+-
+-# ---------------------------------------------------------------------------
+-# Where a path lands
+-# ---------------------------------------------------------------------------
+-def _case_fold(name):
+-    """Compare names the way this filesystem does.
+-
+-    Windows compares them without case; a case-sensitive filesystem would be
+-    wrong to fold them, so the rule is stated once, here, and printed in the
+-    contract rather than left to whichever call site remembers.
+-    """
+-    return name.casefold() if os.name == 'nt' else name
+-
+-
+-def _parts(path):
+-    normalised = os.path.normpath(path).replace('\\', '/')
+-    return [part for part in normalised.split('/') if part not in ('', '.')]
+-
+-
+-def is_inside(root, candidate):
+-    """Whether `candidate` is `root` or lives under it, compared by component.
+-
+-    A string prefix test would answer yes for `C:\\release-extra\\x.md` when the
+-    root is `C:\\release`, and the sibling directory that exposes this is a real
+-    one - it is what the junction in this board's fixture points at.
+-    """
+-    root_parts = [_case_fold(part) for part in _parts(root)]
+-    candidate_parts = [_case_fold(part) for part in _parts(candidate)]
+-    if len(candidate_parts) < len(root_parts):
+-        return False
+-    return candidate_parts[:len(root_parts)] == root_parts
+-
+-
+-def _relative(root, full):
+-    return os.path.relpath(full, root).replace('\\', '/')
+-
+-
+-def _fold_key(path):
+-    return '/'.join(_case_fold(part) for part in path.split('/'))
+-
+-
+-def _sort_key(path):
+-    """The order entries are written in: the bytes of the path, not the language.
+-
+-    Python sorts strings by code point and JavaScript sorts them by UTF-16 code
+-    unit, so the two would disagree about any name above the BMP - and an order
+-    that two implementations read differently is not an order.  Stating it as
+-    UTF-8 bytes makes it one rule both can keep.
+-    """
+-    return path.encode('utf-8')
+-
+-
+-def _kind_of(path):
+-    """Which kind a release-relative path is, by the directory it sits in.
+-
+-    One level inside a laid-out directory is a material of that directory's kind;
+-    everything else is an asset, which is where the version's own
+-    `safety-report.json` lands.  Read off the prefix rather than off the
+-    extension: the extension is already the layout's question, and asking it a
+-    second time is how the two answers begin to differ.
+-    """
+-    for prefix, kind in KIND_OF_PREFIX:
+-        if path.startswith(prefix) and path[len(prefix):] not in ('',) \
+-                and '/' not in path[len(prefix):]:
+-            return kind
+-    return ENTRY_KIND_ASSET
+-
+-
+-def _digest_bytes(data):
+-    return hashlib.sha256(data).hexdigest()
+-
+-
+-def _digest_text(text):
+-    return _digest_bytes(text.encode('utf-8'))
+-
+-
+-def _canonical(document):
+-    return json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+-
+-
+-def digest_of_index(payload):
+-    """The index bound to itself, over its own canonical bytes."""
+-    return _digest_text(_canonical({key: value for key, value in payload.items()
+-                                    if key != 'indexDigest'}))
+-
+-
+-def digest_of_instructions(text):
+-    return _digest_text(text)
+-
+-
+-def report_digest(report):
+-    """The digest a T07.1 report carries, recomputed here.
+-
+-    Written a second time rather than imported, and that is the point: every
+-    release this layer reconciles re-derives the digest the report states about
+-    itself, so a rule that ever drifted between the two implementations would
+-    refuse every report instead of quietly reconciling against a digest nobody
+-    rechecked.
+-    """
+-    return _digest_text(_canonical({key: value for key, value in report.items()
+-                                    if key != 'reportDigest'}))
+-
+-
+-# ---------------------------------------------------------------------------
+-# One request, four ways to be wrong
+-# ---------------------------------------------------------------------------
+-def _request_path(request):
+-    """The segments a request names, or a refusal.
+-
+-    Both separators are accepted, because a filesystem request legitimately
+-    spells either - unlike a Markdown reference, which is a different layer's
+-    problem.  What is not accepted is having two spellings for one path:
+-    `a//b` and `a/b/` name the same file and would be two entries downstream.
+-    """
+-    if type(request) is not str:
+-        raise AgentIndexError(CODE_REQUEST_INVALID, '请求不是字符串')
+-    if request == '':
+-        raise AgentIndexError(CODE_REQUEST_INVALID, '请求为空')
+-    if '\x00' in request:
+-        raise AgentIndexError(CODE_REQUEST_INVALID, '请求含空字符')
+-    normalised = request.replace('\\', '/')
+-    if normalised.startswith('/'):
+-        raise AgentIndexError(CODE_REQUEST_INVALID, '请求以分隔符开头')
+-    if len(normalised) > 1 and normalised[1] == ':':
+-        raise AgentIndexError(CODE_REQUEST_INVALID, '请求带盘符')
+-    segments = []
+-    for segment in normalised.split('/'):
+-        if segment in ('', '.'):
+-            raise AgentIndexError(CODE_REQUEST_INVALID, '请求含空段')
+-        if segment == '..':
+-            if not segments:
+-                raise AgentIndexError(CODE_PATH_OUTSIDE_RELEASE,
+-                                      '`..` 越过了根目录')
+-            segments.pop()
+-            continue
+-        if segment != segment.strip() or segment in ('.', '..'):
+-            raise AgentIndexError(CODE_REQUEST_INVALID, '请求含可疑段')
+-        segments.append(segment)
+-    if not segments:
+-        raise AgentIndexError(CODE_REQUEST_INVALID, '请求不指向任何文件')
+-    return segments
+-
+-
++
++INDEX_VERSION = 'agent-index-v1'
++
++# One name per code, spelled once.  Every table below is built from these, and
++# every raise site uses one of these names, so a code cannot exist in the
++# vocabulary without being raisable and cannot be raised without being listed.
++CODE_DIGEST_MISMATCH = 'SENSITIVE_AGENT_DIGEST_MISMATCH'
++CODE_DIRECTORY_ALREADY_WALKED = 'SENSITIVE_AGENT_DIRECTORY_ALREADY_WALKED'
++CODE_DOCUMENT_MISSING = 'SENSITIVE_AGENT_DOCUMENT_MISSING'
++CODE_DOCUMENT_UNREPORTED = 'SENSITIVE_AGENT_DOCUMENT_UNREPORTED'
++CODE_ENTRY_TOO_LARGE = 'SENSITIVE_AGENT_ENTRY_TOO_LARGE'
++CODE_INSTRUCTION_DRIFT = 'SENSITIVE_AGENT_INSTRUCTION_DRIFT'
++CODE_LINK_ESCAPES_RELEASE = 'SENSITIVE_AGENT_LINK_ESCAPES_RELEASE'
++CODE_NAME_COLLISION = 'SENSITIVE_AGENT_NAME_COLLISION'
++CODE_NOT_IN_INDEX = 'SENSITIVE_AGENT_NOT_IN_INDEX'
++CODE_PATH_OUTSIDE_RELEASE = 'SENSITIVE_AGENT_PATH_OUTSIDE_RELEASE'
++CODE_RELEASE_INVALID = 'SENSITIVE_AGENT_RELEASE_INVALID'
++CODE_RELEASE_NOT_CLEANED = 'SENSITIVE_AGENT_RELEASE_NOT_CLEANED'
++CODE_REPORT_INVALID = 'SENSITIVE_AGENT_REPORT_INVALID'
++CODE_REQUEST_INVALID = 'SENSITIVE_AGENT_REQUEST_INVALID'
++CODE_TOO_MANY_ENTRIES = 'SENSITIVE_AGENT_TOO_MANY_ENTRIES'
++CODE_WALK_UNSTABLE = 'SENSITIVE_AGENT_WALK_UNSTABLE'
++
++
++ENTRY_KIND_DOCUMENT = 'document'
++ENTRY_KIND_TABLE = 'table'
++ENTRY_KIND_ASSET = 'asset'
++ENTRY_KINDS = (ENTRY_KIND_DOCUMENT, ENTRY_KIND_TABLE, ENTRY_KIND_ASSET)
++DOCUMENTS_PREFIX = 'documents/'
++DOCUMENT_SUFFIX = '.md'
++
++# The one non-material document this layer writes, under the name the product
++# specification gives it.  It is a *document* and not a data file: a reader is
++# meant to read it, so its claims are prose and fact lines rather than JSON, and
++# the machine-readable listing a program wants is the version's own
++# `manifest.json` - written by T07.4 from the same tree, so the two cannot be
++# two different accounts of it.
++ROLE_INDEX = 'index'
++BOUNDARY_ROLES = (ROLE_INDEX,)
++BOUNDARY_FILES = (('案件材料索引.md', ROLE_INDEX),)
++BOUNDARY_PATHS = frozenset(path for path, _role in BOUNDARY_FILES)
++
++# The second document a version carries beside its material, and the reason it is
++# named here rather than in the note: the note *describes* it, so the walk has to
++# know it is not material.  Spelled once, and the T07.2 board checks that this
++# name and the index name are the release layout's own pair rather than a second
++# list that happens to agree today.
++SAFETY_REPORT_NAME = 'safety-report.json'
++
++# Which laid-out directory holds which kind, stated once.  Anything else - a file
++# at the version root that is not the boundary document, which is how the
++# version's own `safety-report.json` is described - is an asset.  The answer is
++# total on purpose: an entry with no kind is an entry a reader cannot act on and
++# a count that does not add up.
++KIND_OF_PREFIX = ((DOCUMENTS_PREFIX, ENTRY_KIND_DOCUMENT),
++                  ('tables/', ENTRY_KIND_TABLE),
++                  ('assets/', ENTRY_KIND_ASSET))
++
++EXCLUDED_LINK_ESCAPES = CODE_LINK_ESCAPES_RELEASE
++EXCLUDED_ALREADY_WALKED = CODE_DIRECTORY_ALREADY_WALKED
++EXCLUDED_NAME_COLLISION = CODE_NAME_COLLISION
++EXCLUDED_CODES = (EXCLUDED_LINK_ESCAPES, EXCLUDED_ALREADY_WALKED, EXCLUDED_NAME_COLLISION)
++
++ENTRY_KEYS = ('path', 'kind', 'byteSize', 'digest')
++EXCLUDED_KEYS = ('path', 'code')
++BOUNDARY_KEYS = ('path', 'role')
++ALIAS_KEYS = ('digest', 'paths')
++INSTRUCTIONS_KEYS = ('path', 'digest')
++COUNT_KEYS = ('entryCount', 'documentCount', 'tableCount', 'assetCount', 'excludedCount',
++              'byteCount', 'distinctDigestCount', 'aliasGroupCount', 'longestPathLength')
++INDEX_KEYS = ('schemaVersion', 'indexVersion', 'releaseId', 'entries', 'excluded',
++              'boundaryDocuments', 'aliasGroups', 'counts', 'sourceReportDigest',
++              'instructions', 'indexDigest')
++
++# The facts a reader may check.  `value` keys appear once as `<key>: <value>`;
++# `list` keys appear once per item as `<key>: <name> <rest>`.  A key in neither
++# table is not a fact, so the instructions cannot smuggle in a claim that
++# `verify_instructions` would not be looking at.
++FACT_VALUE_KEYS = ('releaseId', 'entryCount', 'documentCount', 'tableCount', 'assetCount',
++                   'excludedCount', 'byteCount', 'distinctDigestCount', 'aliasGroupCount',
++                   'longestPathLength', 'sourceReportDigest')
++# `entry` is the readable index itself: one line per material, in the order the
++# index lists them.  It is a fact rather than prose because every field of it can
++# be recomputed from the disk, and a listing that a reader can check is the whole
++# difference between an index and a table of contents somebody typed.
++FACT_LIST_KEYS = ('entry', 'excluded', 'boundary', 'code')
++FACT_KEYS = FACT_VALUE_KEYS + FACT_LIST_KEYS
++FACTS_OPEN = '--- facts ---'
++FACTS_CLOSE = '--- end facts ---'
++
++MAX_ENTRIES = 512
++MAX_FILE_BYTES = 1_048_576
++DIGEST_LENGTH = 64
++
++class AgentIndexError(Exception):
++    """A refusal about the caller's input, or one of this layer's own guards.
++
++    The two are told apart by name.  A refusal says what the caller asked for;
++    a guard says this module contradicted itself and cannot be reached by asking
++    it anything.  A reader must never mistake one for the other, and a guard
++    reported as an ordinary refusal would send a reader looking at their own
++    release for a fault that is in here.
++    """
++    GUARD_CODES = (CODE_WALK_UNSTABLE,
++                   CODE_INSTRUCTION_DRIFT)
++    REQUEST_CODES = (CODE_REQUEST_INVALID,
++                     CODE_PATH_OUTSIDE_RELEASE,
++                     CODE_LINK_ESCAPES_RELEASE,
++                     CODE_NOT_IN_INDEX)
++    BUILD_CODES = (CODE_RELEASE_INVALID,
++                   CODE_REPORT_INVALID,
++                   CODE_ENTRY_TOO_LARGE,
++                   CODE_TOO_MANY_ENTRIES,
++                   CODE_DOCUMENT_MISSING,
++                   CODE_DOCUMENT_UNREPORTED,
++                   CODE_RELEASE_NOT_CLEANED,
++                   CODE_DIGEST_MISMATCH)
++    # Every code this layer can give, guards included: the guards are part of the
++    # printed vocabulary so that a reader can tell one from an ordinary refusal
++    # and so that a guard cannot be deleted unnoticed.  `REFUSAL_CODES` is the
++    # narrower list of the codes a *release* can be refused with, and `STAGES` is
++    # not the guards either - the note lists one reason per refusal, because a
++    # guard is never something a caller did.
++    REFUSAL_CODES = REQUEST_CODES + BUILD_CODES
++    CODES = REFUSAL_CODES + GUARD_CODES
++    STAGES = ('request', 'build')
++    MESSAGES = {
++        CODE_REQUEST_INVALID: '请求不是一条本目录内的相对路径',
++        CODE_PATH_OUTSIDE_RELEASE: '按分段解析后落在本目录之外',
++        CODE_LINK_ESCAPES_RELEASE: '路径写在本目录里，落点在本目录外',
++        CODE_NOT_IN_INDEX: '在本目录内，但不在材料清单里',
++        CODE_RELEASE_INVALID: '根目录不存在或不是目录',
++        CODE_REPORT_INVALID: '报告不是本层认识的那一份',
++        CODE_ENTRY_TOO_LARGE: '单份文件超过字节上限',
++        CODE_TOO_MANY_ENTRIES: '条目数超过上限',
++        CODE_DOCUMENT_MISSING: '报告里有这份文书，盘上没有',
++        CODE_DOCUMENT_UNREPORTED: '盘上有这份文书，报告里没有',
++        # The reason this board exists, said as its own code: a release whose
++        # document is byte-for-byte the text the reviewer worked on.
++        CODE_RELEASE_NOT_CLEANED: '盘上这份文书的字节是原文，不是安全文本',
++        CODE_DIGEST_MISMATCH: '盘上这份文书的字节既不是安全文本也不是原文',
++        CODE_WALK_UNSTABLE: '走盘给出的条目落不进本层自己的清单',
++        CODE_INSTRUCTION_DRIFT: '说明里的事实与清单自身算出的不一致',
++    }
++
++    def __init__(self, code, detail=''):
++        super().__init__(detail or self.MESSAGES.get(code, code))
++        self.code = code
++        self.detail = detail
++
++    def __str__(self):
++        return '%s（%s）' % (self.MESSAGES.get(self.code, self.code), self.code) \
++            if not self.detail else '%s：%s' % (self.code, self.detail)
++
++
++# ---------------------------------------------------------------------------
++# Where a path lands
++# ---------------------------------------------------------------------------
++def _case_fold(name):
++    """Compare names the way this filesystem does.
++
++    Windows compares them without case; a case-sensitive filesystem would be
++    wrong to fold them, so the rule is stated once, here, and printed in the
++    contract rather than left to whichever call site remembers.
++    """
++    return name.casefold() if os.name == 'nt' else name
++
++
++def _parts(path):
++    normalised = os.path.normpath(path).replace('\\', '/')
++    return [part for part in normalised.split('/') if part not in ('', '.')]
++
++
++def is_inside(root, candidate):
++    """Whether `candidate` is `root` or lives under it, compared by component.
++
++    A string prefix test would answer yes for `C:\\release-extra\\x.md` when the
++    root is `C:\\release`, and the sibling directory that exposes this is a real
++    one - it is what the junction in this board's fixture points at.
++    """
++    root_parts = [_case_fold(part) for part in _parts(root)]
++    candidate_parts = [_case_fold(part) for part in _parts(candidate)]
++    if len(candidate_parts) < len(root_parts):
++        return False
++    return candidate_parts[:len(root_parts)] == root_parts
++
++
++def _relative(root, full):
++    return os.path.relpath(full, root).replace('\\', '/')
++
++
++def _fold_key(path):
++    return '/'.join(_case_fold(part) for part in path.split('/'))
++
++
++def _sort_key(path):
++    """The order entries are written in: the bytes of the path, not the language.
++
++    Python sorts strings by code point and JavaScript sorts them by UTF-16 code
++    unit, so the two would disagree about any name above the BMP - and an order
++    that two implementations read differently is not an order.  Stating it as
++    UTF-8 bytes makes it one rule both can keep.
++    """
++    return path.encode('utf-8')
++
++
++def _kind_of(path):
++    """Which kind a release-relative path is, by the directory it sits in.
++
++    One level inside a laid-out directory is a material of that directory's kind;
++    everything else is an asset, which is where the version's own
++    `safety-report.json` lands.  Read off the prefix rather than off the
++    extension: the extension is already the layout's question, and asking it a
++    second time is how the two answers begin to differ.
++    """
++    for prefix, kind in KIND_OF_PREFIX:
++        if path.startswith(prefix) and path[len(prefix):] not in ('',) \
++                and '/' not in path[len(prefix):]:
++            return kind
++    return ENTRY_KIND_ASSET
++
++
++def _digest_bytes(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def _digest_text(text):
++    return _digest_bytes(text.encode('utf-8'))
++
++
++def _canonical(document):
++    return json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
++
++
++def digest_of_index(payload):
++    """The index bound to itself, over its own canonical bytes."""
++    return _digest_text(_canonical({key: value for key, value in payload.items()
++                                    if key != 'indexDigest'}))
++
++
++def digest_of_instructions(text):
++    return _digest_text(text)
++
++
++def report_digest(report):
++    """The digest a T07.1 report carries, recomputed here.
++
++    Written a second time rather than imported, and that is the point: every
++    release this layer reconciles re-derives the digest the report states about
++    itself, so a rule that ever drifted between the two implementations would
++    refuse every report instead of quietly reconciling against a digest nobody
++    rechecked.
++    """
++    return _digest_text(_canonical({key: value for key, value in report.items()
++                                    if key != 'reportDigest'}))
++
++
++# ---------------------------------------------------------------------------
++# One request, four ways to be wrong
++# ---------------------------------------------------------------------------
++def _request_path(request):
++    """The segments a request names, or a refusal.
++
++    Both separators are accepted, because a filesystem request legitimately
++    spells either - unlike a Markdown reference, which is a different layer's
++    problem.  What is not accepted is having two spellings for one path:
++    `a//b` and `a/b/` name the same file and would be two entries downstream.
++    """
++    if type(request) is not str:
++        raise AgentIndexError(CODE_REQUEST_INVALID, '请求不是字符串')
++    if request == '':
++        raise AgentIndexError(CODE_REQUEST_INVALID, '请求为空')
++    if '\x00' in request:
++        raise AgentIndexError(CODE_REQUEST_INVALID, '请求含空字符')
++    normalised = request.replace('\\', '/')
++    if normalised.startswith('/'):
++        raise AgentIndexError(CODE_REQUEST_INVALID, '请求以分隔符开头')
++    if len(normalised) > 1 and normalised[1] == ':':
++        raise AgentIndexError(CODE_REQUEST_INVALID, '请求带盘符')
++    segments = []
++    for segment in normalised.split('/'):
++        if segment in ('', '.'):
++            raise AgentIndexError(CODE_REQUEST_INVALID, '请求含空段')
++        if segment == '..':
++            if not segments:
++                raise AgentIndexError(CODE_PATH_OUTSIDE_RELEASE,
++                                      '`..` 越过了根目录')
++            segments.pop()
++            continue
++        if segment != segment.strip() or segment in ('.', '..'):
++            raise AgentIndexError(CODE_REQUEST_INVALID, '请求含可疑段')
++        segments.append(segment)
++    if not segments:
++        raise AgentIndexError(CODE_REQUEST_INVALID, '请求不指向任何文件')
++    return segments
++
++
+ def resolve_request(root, index, request):
+-    """The canonical path `request` names, or a refusal that says why.
+-
+-    The stages are ordered, and the order is the point: the *shape* of the
+-    request, then the segments it spells, then **where it lands**, and only then
+-    whether it is a material.  Asking the last question first would answer "not
+-    in the index" for a request that was trying to leave the directory, and a
+-    reader told the wrong reason learns the wrong thing about the boundary.
+-    """
+-    segments = _request_path(request)
+-    inside_spelling = '/'.join(segments)
+-    real_root = os.path.realpath(root)
++    """The canonical path `request` names, or a refusal that says why.
++
++    The stages are ordered, and the order is the point: the *shape* of the
++    request, then the segments it spells, then **where it lands**, and only then
++    whether it is a material.  Asking the last question first would answer "not
++    in the index" for a request that was trying to leave the directory, and a
++    reader told the wrong reason learns the wrong thing about the boundary.
++    """
++    segments = _request_path(request)
++    inside_spelling = '/'.join(segments)
++    real_root = os.path.realpath(root)
+     landed = os.path.realpath(os.path.join(root, *segments))
+     if not is_inside(real_root, landed):
+         raise AgentIndexError(CODE_LINK_ESCAPES_RELEASE,
+@@ -363,22 +363,22 @@ def resolve_request(root, index, request):
+ 
+ def _canonical_index_path(index, inside_spelling):
+     allowed = {}
+-    for entry in index['entries']:
+-        allowed[_fold_key(entry['path'])] = entry['path']
+-    for document in index['boundaryDocuments']:
+-        allowed[_fold_key(document['path'])] = document['path']
+-    canonical = allowed.get(_fold_key(inside_spelling))
+-    if canonical is None:
+-        raise AgentIndexError(CODE_NOT_IN_INDEX,
+-                              '`%s` 不在 %d 条材料与 %d 份边界文件里'
+-                              % (inside_spelling, len(index['entries']),
+-                                 len(index['boundaryDocuments'])))
+-    # The answer is the spelling the index uses, not the one the request used: a
+-    # filesystem that ignores case has two spellings for one file, and handing
+-    # the caller's spelling back would let one file become two names downstream.
+-    return canonical
+-
+-
++    for entry in index['entries']:
++        allowed[_fold_key(entry['path'])] = entry['path']
++    for document in index['boundaryDocuments']:
++        allowed[_fold_key(document['path'])] = document['path']
++    canonical = allowed.get(_fold_key(inside_spelling))
++    if canonical is None:
++        raise AgentIndexError(CODE_NOT_IN_INDEX,
++                              '`%s` 不在 %d 条材料与 %d 份边界文件里'
++                              % (inside_spelling, len(index['entries']),
++                                 len(index['boundaryDocuments'])))
++    # The answer is the spelling the index uses, not the one the request used: a
++    # filesystem that ignores case has two spellings for one file, and handing
++    # the caller's spelling back would let one file become two names downstream.
++    return canonical
++
++
+ # ---------------------------------------------------------------------------
+ # Walking the release
+ # ---------------------------------------------------------------------------
+@@ -394,56 +394,56 @@ def _check_entry_budget(entries, excluded):
+ 
+ 
+ def _walk(root):
+-    """Every file under `root`, split into materials, exclusions and boundary.
+-
+-    `os.walk` is told not to follow links and follows junctions anyway, so the
+-    decision cannot be delegated to it: each directory is checked by where it
+-    lands *before* it is descended into, and a directory already walked is not
+-    walked again - which is also what stops a junction pointing at the root from
+-    being an infinite tree.
+-    """
+-    real_root = os.path.realpath(root)
+-    visited = {_fold_key(real_root)}
+-    entries, excluded = [], []
+-    for directory, children, files in os.walk(root):
+-        keep = []
+-        for name in sorted(children, key=_sort_key):
+-            full = os.path.join(directory, name)
+-            relative = _relative(root, full)
+-            landed = os.path.realpath(full)
+-            if not is_inside(real_root, landed):
+-                excluded.append({'path': relative, 'code': EXCLUDED_LINK_ESCAPES})
+-                continue
+-            if _fold_key(landed) in visited:
+-                excluded.append({'path': relative, 'code': EXCLUDED_ALREADY_WALKED})
+-                continue
+-            visited.add(_fold_key(landed))
+-            keep.append(name)
+-        children[:] = keep
+-        for name in sorted(files, key=_sort_key):
+-            full = os.path.join(directory, name)
+-            relative = _relative(root, full)
+-            if relative in BOUNDARY_PATHS:
+-                continue
+-            if not is_inside(real_root, os.path.realpath(full)):
+-                excluded.append({'path': relative, 'code': EXCLUDED_LINK_ESCAPES})
+-                continue
+-            size = os.path.getsize(full)
+-            if size > MAX_FILE_BYTES:
+-                raise AgentIndexError(CODE_ENTRY_TOO_LARGE,
+-                                      '`%s` 有 %d 字节，上限 %d'
+-                                      % (relative, size, MAX_FILE_BYTES))
+-            with open(full, 'rb') as handle:
+-                data = handle.read(MAX_FILE_BYTES + 1)
+-            if len(data) > MAX_FILE_BYTES:
+-                raise AgentIndexError(CODE_ENTRY_TOO_LARGE,
+-                                      '`%s` 读到的字节超过上限 %d' % (relative, MAX_FILE_BYTES))
+-            entries.append({'path': relative, 'kind': None, 'byteSize': len(data),
+-                            'digest': _digest_bytes(data)})
+-        # Checked as the walk goes rather than after it: reading a hundred
+-        # thousand files in order to then announce that there are too many would
+-        # be work nobody asked for, and the bound is about what this layer is
+-        # willing to index at all.
++    """Every file under `root`, split into materials, exclusions and boundary.
++
++    `os.walk` is told not to follow links and follows junctions anyway, so the
++    decision cannot be delegated to it: each directory is checked by where it
++    lands *before* it is descended into, and a directory already walked is not
++    walked again - which is also what stops a junction pointing at the root from
++    being an infinite tree.
++    """
++    real_root = os.path.realpath(root)
++    visited = {_fold_key(real_root)}
++    entries, excluded = [], []
++    for directory, children, files in os.walk(root):
++        keep = []
++        for name in sorted(children, key=_sort_key):
++            full = os.path.join(directory, name)
++            relative = _relative(root, full)
++            landed = os.path.realpath(full)
++            if not is_inside(real_root, landed):
++                excluded.append({'path': relative, 'code': EXCLUDED_LINK_ESCAPES})
++                continue
++            if _fold_key(landed) in visited:
++                excluded.append({'path': relative, 'code': EXCLUDED_ALREADY_WALKED})
++                continue
++            visited.add(_fold_key(landed))
++            keep.append(name)
++        children[:] = keep
++        for name in sorted(files, key=_sort_key):
++            full = os.path.join(directory, name)
++            relative = _relative(root, full)
++            if relative in BOUNDARY_PATHS:
++                continue
++            if not is_inside(real_root, os.path.realpath(full)):
++                excluded.append({'path': relative, 'code': EXCLUDED_LINK_ESCAPES})
++                continue
++            size = os.path.getsize(full)
++            if size > MAX_FILE_BYTES:
++                raise AgentIndexError(CODE_ENTRY_TOO_LARGE,
++                                      '`%s` 有 %d 字节，上限 %d'
++                                      % (relative, size, MAX_FILE_BYTES))
++            with open(full, 'rb') as handle:
++                data = handle.read(MAX_FILE_BYTES + 1)
++            if len(data) > MAX_FILE_BYTES:
++                raise AgentIndexError(CODE_ENTRY_TOO_LARGE,
++                                      '`%s` 读到的字节超过上限 %d' % (relative, MAX_FILE_BYTES))
++            entries.append({'path': relative, 'kind': None, 'byteSize': len(data),
++                            'digest': _digest_bytes(data)})
++        # Checked as the walk goes rather than after it: reading a hundred
++        # thousand files in order to then announce that there are too many would
++        # be work nobody asked for, and the bound is about what this layer is
++        # willing to index at all.
+         _check_entry_budget(entries, excluded)
+     return _finalize_entries(entries, excluded)
+ 
+@@ -451,125 +451,125 @@ def _walk(root):
+ def _finalize_entries(entries, excluded):
+     """Apply the same collision, kind and ordering rules to either source."""
+     # Two names that a reader cannot tell apart.  Both are excluded rather than
+-    # one being picked: nothing here can say which spelling is the real one, and
+-    # an index line a reader cannot act on is worse than a line saying so.
+-    groups = {}
+-    for entry in entries:
+-        head, _, tail = entry['path'].rpartition('/')
+-        groups.setdefault((head, unicodedata.normalize('NFC', tail)), []).append(entry['path'])
+-    collided = set()
+-    for (_head, _tail), paths in groups.items():
+-        if len(paths) > 1:
+-            collided.update(paths)
+-    kept = []
+-    for entry in entries:
+-        if entry['path'] in collided:
+-            excluded.append({'path': entry['path'], 'code': EXCLUDED_NAME_COLLISION})
+-            continue
+-        entry['kind'] = _kind_of(entry['path'])
+-        kept.append(entry)
+-    kept.sort(key=lambda entry: _sort_key(entry['path']))
++    # one being picked: nothing here can say which spelling is the real one, and
++    # an index line a reader cannot act on is worse than a line saying so.
++    groups = {}
++    for entry in entries:
++        head, _, tail = entry['path'].rpartition('/')
++        groups.setdefault((head, unicodedata.normalize('NFC', tail)), []).append(entry['path'])
++    collided = set()
++    for (_head, _tail), paths in groups.items():
++        if len(paths) > 1:
++            collided.update(paths)
++    kept = []
++    for entry in entries:
++        if entry['path'] in collided:
++            excluded.append({'path': entry['path'], 'code': EXCLUDED_NAME_COLLISION})
++            continue
++        entry['kind'] = _kind_of(entry['path'])
++        kept.append(entry)
++    kept.sort(key=lambda entry: _sort_key(entry['path']))
+     excluded.sort(key=lambda item: (_sort_key(item['path']), item['code']))
+     return kept, excluded
+-
+-
+-def _counts(entries, excluded):
+-    digests = {}
+-    for entry in entries:
+-        digests.setdefault(entry['digest'], []).append(entry['path'])
+-    aliases = [{'digest': digest, 'paths': sorted(paths, key=_sort_key)}
+-               for digest, paths in sorted(digests.items()) if len(paths) > 1]
+-    counts = {
+-        'entryCount': len(entries),
+-        'excludedCount': len(excluded),
+-        'byteCount': sum(entry['byteSize'] for entry in entries),
+-        'distinctDigestCount': len(digests),
+-        'aliasGroupCount': len(aliases),
+-        'longestPathLength': max([len(entry['path']) for entry in entries] or [0]),
+-    }
+-    counts.update(('%sCount' % kind,
+-                   sum(1 for entry in entries if entry['kind'] == kind))
+-                  for kind in ENTRY_KINDS)
+-    return {key: counts[key] for key in COUNT_KEYS}, aliases
+-
+-
+-def _check_report(report):
+-    if type(report) is not dict or set(report) != set(sm.REPORT_KEYS):
+-        raise AgentIndexError(CODE_REPORT_INVALID, '报告的键与本层认识的不符')
+-    if type(report['releaseId']) is not str:
+-        raise AgentIndexError(CODE_REPORT_INVALID, '报告没有版本号')
+-    if type(report['documents']) is not list:
+-        raise AgentIndexError(CODE_REPORT_INVALID, '报告没有文书表')
+-    if type(report['reportDigest']) is not str or len(report['reportDigest']) != DIGEST_LENGTH:
+-        raise AgentIndexError(CODE_REPORT_INVALID, '报告没有自己的摘要')
+-    if report['reportDigest'] != report_digest(report):
+-        # The report is the half of this board's evidence that arrives from
+-        # outside; one that does not describe itself cannot be reconciled with.
+-        raise AgentIndexError(CODE_REPORT_INVALID, '报告与它自己的摘要不符')
+-    for document in report['documents']:
+-        if type(document) is not dict or set(document) != set(sm.DOCUMENT_KEYS):
+-            raise AgentIndexError(CODE_REPORT_INVALID, '报告里的文书形状不符')
+-        for key in ('path', 'sourceDigest', 'safeDigest'):
+-            if type(document[key]) is not str:
+-                raise AgentIndexError(CODE_REPORT_INVALID, '报告里的文书缺字段')
+-
+-
+-def _reconcile(entries, report):
+-    """The walked materials against the report, or a refusal that says which way.
+-
+-    Five statements, kept apart on purpose.  "The report is about another
+-    version" is one; "a document it describes is not here" is another; "here is
+-    a document it does not describe" a third; and then the two that decide
+-    whether the bytes on the disk are the reviewed ones or the words the
+-    reviewer worked on.  A single "it did not reconcile" would leave the worst
+-    of the five indistinguishable from a typo in a file name.
+-    """
+-    release_id = report['releaseId']
+-    prefix = 'versions/%s/' % release_id
+-    expected = {}
+-    for document in report['documents']:
+-        path = document['path']
+-        if not path.startswith(prefix):
+-            raise AgentIndexError(CODE_REPORT_INVALID,
+-                                  '报告里 `%s` 不属于本版本' % path)
+-        relative = path[len(prefix):]
+-        if not relative.startswith(DOCUMENTS_PREFIX) or relative in expected:
+-            raise AgentIndexError(CODE_REPORT_INVALID,
+-                                  '报告里 `%s` 不是本版本的文书' % path)
+-        expected[relative] = document
+-    on_disk = {entry['path']: entry for entry in entries
+-               if entry['kind'] == ENTRY_KIND_DOCUMENT}
+-    missing = sorted(set(expected) - set(on_disk), key=_sort_key)
+-    if missing:
+-        raise AgentIndexError(CODE_DOCUMENT_MISSING,
+-                              '报告里的 %d 份文书不在盘上：%s'
+-                              % (len(missing), '、'.join(missing[:3])))
+-    unreported = sorted(set(on_disk) - set(expected), key=_sort_key)
+-    if unreported:
+-        raise AgentIndexError(CODE_DOCUMENT_UNREPORTED,
+-                              '盘上这 %d 份文书不在报告里：%s'
+-                              % (len(unreported), '、'.join(unreported[:3])))
+-    for relative in sorted(expected, key=_sort_key):
+-        document = expected[relative]
+-        found = on_disk[relative]['digest']
+-        if found == document['safeDigest']:
+-            continue
+-        if found == document['sourceDigest']:
+-            raise AgentIndexError(CODE_RELEASE_NOT_CLEANED,
+-                                  '`%s` 的字节是原文（与报告的原文摘要相同）' % relative)
+-        raise AgentIndexError(CODE_DIGEST_MISMATCH,
+-                              '`%s` 的字节既不是安全摘要也不是原文摘要' % relative)
+-
+-
++
++
++def _counts(entries, excluded):
++    digests = {}
++    for entry in entries:
++        digests.setdefault(entry['digest'], []).append(entry['path'])
++    aliases = [{'digest': digest, 'paths': sorted(paths, key=_sort_key)}
++               for digest, paths in sorted(digests.items()) if len(paths) > 1]
++    counts = {
++        'entryCount': len(entries),
++        'excludedCount': len(excluded),
++        'byteCount': sum(entry['byteSize'] for entry in entries),
++        'distinctDigestCount': len(digests),
++        'aliasGroupCount': len(aliases),
++        'longestPathLength': max([len(entry['path']) for entry in entries] or [0]),
++    }
++    counts.update(('%sCount' % kind,
++                   sum(1 for entry in entries if entry['kind'] == kind))
++                  for kind in ENTRY_KINDS)
++    return {key: counts[key] for key in COUNT_KEYS}, aliases
++
++
++def _check_report(report):
++    if type(report) is not dict or set(report) != set(sm.REPORT_KEYS):
++        raise AgentIndexError(CODE_REPORT_INVALID, '报告的键与本层认识的不符')
++    if type(report['releaseId']) is not str:
++        raise AgentIndexError(CODE_REPORT_INVALID, '报告没有版本号')
++    if type(report['documents']) is not list:
++        raise AgentIndexError(CODE_REPORT_INVALID, '报告没有文书表')
++    if type(report['reportDigest']) is not str or len(report['reportDigest']) != DIGEST_LENGTH:
++        raise AgentIndexError(CODE_REPORT_INVALID, '报告没有自己的摘要')
++    if report['reportDigest'] != report_digest(report):
++        # The report is the half of this board's evidence that arrives from
++        # outside; one that does not describe itself cannot be reconciled with.
++        raise AgentIndexError(CODE_REPORT_INVALID, '报告与它自己的摘要不符')
++    for document in report['documents']:
++        if type(document) is not dict or set(document) != set(sm.DOCUMENT_KEYS):
++            raise AgentIndexError(CODE_REPORT_INVALID, '报告里的文书形状不符')
++        for key in ('path', 'sourceDigest', 'safeDigest'):
++            if type(document[key]) is not str:
++                raise AgentIndexError(CODE_REPORT_INVALID, '报告里的文书缺字段')
++
++
++def _reconcile(entries, report):
++    """The walked materials against the report, or a refusal that says which way.
++
++    Five statements, kept apart on purpose.  "The report is about another
++    version" is one; "a document it describes is not here" is another; "here is
++    a document it does not describe" a third; and then the two that decide
++    whether the bytes on the disk are the reviewed ones or the words the
++    reviewer worked on.  A single "it did not reconcile" would leave the worst
++    of the five indistinguishable from a typo in a file name.
++    """
++    release_id = report['releaseId']
++    prefix = 'versions/%s/' % release_id
++    expected = {}
++    for document in report['documents']:
++        path = document['path']
++        if not path.startswith(prefix):
++            raise AgentIndexError(CODE_REPORT_INVALID,
++                                  '报告里 `%s` 不属于本版本' % path)
++        relative = path[len(prefix):]
++        if not relative.startswith(DOCUMENTS_PREFIX) or relative in expected:
++            raise AgentIndexError(CODE_REPORT_INVALID,
++                                  '报告里 `%s` 不是本版本的文书' % path)
++        expected[relative] = document
++    on_disk = {entry['path']: entry for entry in entries
++               if entry['kind'] == ENTRY_KIND_DOCUMENT}
++    missing = sorted(set(expected) - set(on_disk), key=_sort_key)
++    if missing:
++        raise AgentIndexError(CODE_DOCUMENT_MISSING,
++                              '报告里的 %d 份文书不在盘上：%s'
++                              % (len(missing), '、'.join(missing[:3])))
++    unreported = sorted(set(on_disk) - set(expected), key=_sort_key)
++    if unreported:
++        raise AgentIndexError(CODE_DOCUMENT_UNREPORTED,
++                              '盘上这 %d 份文书不在报告里：%s'
++                              % (len(unreported), '、'.join(unreported[:3])))
++    for relative in sorted(expected, key=_sort_key):
++        document = expected[relative]
++        found = on_disk[relative]['digest']
++        if found == document['safeDigest']:
++            continue
++        if found == document['sourceDigest']:
++            raise AgentIndexError(CODE_RELEASE_NOT_CLEANED,
++                                  '`%s` 的字节是原文（与报告的原文摘要相同）' % relative)
++        raise AgentIndexError(CODE_DIGEST_MISMATCH,
++                              '`%s` 的字节既不是安全摘要也不是原文摘要' % relative)
++
++
+ def build_index(root, report):
+-    """The index of one release, and the note that goes with it.
+-
+-    The report the release was built from is required rather than optional.  An
+-    index of a directory nobody reconciled is a list of files that *look* like a
+-    release, and "it looks like one" is the failure this board is about.
+-    """
+-    if type(root) is not str or root == '':
+-        raise AgentIndexError(CODE_RELEASE_INVALID, '根目录不是一条路径')
++    """The index of one release, and the note that goes with it.
++
++    The report the release was built from is required rather than optional.  An
++    index of a directory nobody reconciled is a list of files that *look* like a
++    release, and "it looks like one" is the failure this board is about.
++    """
++    if type(root) is not str or root == '':
++        raise AgentIndexError(CODE_RELEASE_INVALID, '根目录不是一条路径')
+     if not os.path.isdir(root):
+         raise AgentIndexError(CODE_RELEASE_INVALID, '`%s` 不是目录' % root)
+     _check_report(report)
+@@ -610,323 +610,323 @@ def plan_index(files, report):
+ def _index_from_entries(entries, excluded, report, root):
+     """One reconciliation and digest path for disk and read-only planning."""
+     _reconcile(entries, report)
+-    counts, aliases = _counts(entries, excluded)
+-    payload = {
+-        'schemaVersion': 1,
+-        'indexVersion': INDEX_VERSION,
+-        'releaseId': report['releaseId'],
+-        'entries': entries,
+-        'excluded': excluded,
+-        'boundaryDocuments': [{'path': path, 'role': role} for path, role in BOUNDARY_FILES],
+-        'aliasGroups': aliases,
+-        'counts': counts,
+-        'sourceReportDigest': report['reportDigest'],
+-    }
+-    # The walker and the resolver are two answers to "may this be read", and this
+-    # is where they are made to be one answer.  A guard rather than a refusal: no
+-    # release can provoke it, because it says the two halves of this module
+-    # disagree - which is why it is proved with a mutation instead of an input.
++    counts, aliases = _counts(entries, excluded)
++    payload = {
++        'schemaVersion': 1,
++        'indexVersion': INDEX_VERSION,
++        'releaseId': report['releaseId'],
++        'entries': entries,
++        'excluded': excluded,
++        'boundaryDocuments': [{'path': path, 'role': role} for path, role in BOUNDARY_FILES],
++        'aliasGroups': aliases,
++        'counts': counts,
++        'sourceReportDigest': report['reportDigest'],
++    }
++    # The walker and the resolver are two answers to "may this be read", and this
++    # is where they are made to be one answer.  A guard rather than a refusal: no
++    # release can provoke it, because it says the two halves of this module
++    # disagree - which is why it is proved with a mutation instead of an input.
+     for entry in entries:
+         try:
+             resolved = (resolve_request(root, payload, entry['path']) if root is not None
+                         else _canonical_index_path(payload, '/'.join(_request_path(entry['path']))))
+-        except AgentIndexError as error:
+-            raise AgentIndexError(CODE_WALK_UNSTABLE,
+-                                  '`%s` 被自己的解析器拒绝为 %s' % (entry['path'], error.code))
+-        if resolved != entry['path']:
+-            raise AgentIndexError(CODE_WALK_UNSTABLE,
+-                                  '`%s` 解析成了 `%s`' % (entry['path'], resolved))
+-    instructions = render_instructions(payload)
+-    payload['instructions'] = {'path': BOUNDARY_FILES[0][0],
+-                               'digest': digest_of_instructions(instructions)}
+-    payload['indexDigest'] = digest_of_index(payload)
+-    return payload, instructions
+-
+-
+-def _encode_document(document):
+-    """The one way this project writes a JSON document: sorted keys, indent two,
+-    LF, and a single trailing newline.
+-
+-    Stated here because the digest a reader checks is over these bytes rather than
+-    over the document: a second spelling of the same value would hash to a second
+-    digest, and nothing downstream could say which of the two was the release.
+-    """
+-    return (json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True)
+-            + '\n').encode('utf-8')
+-
+-
+-def write_report(root, report):
+-    """Write the version's safety report, and say where - its size and digest.
+-
+-    The first of the two documents a version carries beside its material: the
+-    report says what was taken out, the index says what is left.  It is written
+-    *before* the index is built, because the index describes the directory the
+-    report is already in - a report added afterwards would be a file the index
+-    does not list and therefore a name a reader cannot ask for.
+-
+-    Either document without the other is a redaction nobody can check, and the
+-    pair cannot be published half-written: the release layer refuses to prepare a
+-    candidate that is missing one of them.
+-    """
+-    if type(root) is not str or not os.path.isdir(root):
+-        raise AgentIndexError(CODE_RELEASE_INVALID, '`%s` 不是目录' % root)
+-    if type(report) is not dict or report_digest(report) != report.get('reportDigest'):
+-        raise AgentIndexError(CODE_REPORT_INVALID, '报告与它自己的摘要不符')
+-    data = _encode_document(report)
+-    with open(os.path.join(root, SAFETY_REPORT_NAME), 'wb') as handle:
+-        handle.write(data)
+-    return {SAFETY_REPORT_NAME: {'byteSize': len(data), 'digest': _digest_bytes(data)}}
+-
+-
+-def write_release(root, index, instructions):
+-    """Write the version's index, and say where - its size and digest.
+-
+-    The second of the pair `write_report` begins, and the only file this layer
+-    writes.  LF and no byte-order mark, because the digest the index carries is
+-    over this text and a rewritten newline is a different file.
+-
+-    The index *payload* is deliberately not written.  A reader checking the note
+-    recomputes those facts from the disk rather than being handed a second copy to
+-    trust, and the machine-readable listing a program wants is the version's
+-    `manifest.json`, which T07.4 writes from its own walk of this directory.
+-    """
+-    if type(root) is not str or not os.path.isdir(root):
+-        raise AgentIndexError(CODE_RELEASE_INVALID, '`%s` 不是目录' % root)
+-    name = BOUNDARY_FILES[0][0]
+-    data = instructions.encode('utf-8')
+-    digest = _digest_bytes(data)
+-    if digest != index['instructions']['digest']:
+-        # The note and the index it was rendered from are one document in two
+-        # places.  A guard rather than a refusal: no release produces it, and the
+-        # failure it describes - a reader handed a note about a directory other
+-        # than the one they are standing in - is what the facts block exists to
+-        # make impossible.
+-        raise AgentIndexError(CODE_INSTRUCTION_DRIFT, '要写的说明与索引记的不是同一份')
+-    with open(os.path.join(root, name), 'wb') as handle:
+-        handle.write(data)
+-    return {name: {'byteSize': len(data), 'digest': digest}}
+-
+-
+-def write_version_documents(root, report):
+-    """Write both documents a version carries beside its material, in order.
+-
+-    The order is the whole point and it is the reason this exists as one call: the
+-    report is written *first*, because the index describes the directory the report
+-    is already standing in.  A caller that wrote the index and then the report
+-    would produce a version whose own index does not list one of its files - a name
+-    a reader cannot ask for - and nothing downstream would say so.
+-
+-    Returns `{'report': ..., 'index': ..., 'payload': ..., 'instructions': ...}`:
+-    the two write results keyed by their own names, and the index payload and note
+-    for a caller that wants to bind or inspect them.
+-    """
+-    written_report = write_report(root, report)
+-    payload, instructions = build_index(root, report)
+-    written_index = write_release(root, payload, instructions)
+-    return {'report': written_report, 'index': written_index,
+-            'payload': payload, 'instructions': instructions}
+-
+-
+-# ---------------------------------------------------------------------------
+-# The instructions, and the rule that they say what the index says
+-# ---------------------------------------------------------------------------
+-def _fact_lines(index):
+-    """Every claim the note makes, in the order a reader meets it."""
+-    counts = index['counts']
+-    lines = ['releaseId: %s' % index['releaseId']]
+-    lines.extend('%s: %s' % (key, counts[key]) for key in COUNT_KEYS)
+-    lines.append('sourceReportDigest: %s' % index['sourceReportDigest'])
+-    # The index proper.  One line per entry, in the order the index lists them -
+-    # which is the order of the bytes of their paths, so the listing is a
+-    # document a reader can diff rather than a set that happens to be printed.
+-    lines.extend('entry: %s %s %s %s' % (entry['path'], entry['kind'], entry['byteSize'],
+-                                         entry['digest'])
+-                 for entry in index['entries'])
+-    lines.extend('excluded: %s %s' % (item['path'], item['code']) for item in index['excluded'])
+-    lines.extend('boundary: %s %s' % (document['path'], document['role'])
+-                 for document in index['boundaryDocuments'])
+-    for stage in AgentIndexError.STAGES:
+-        lines.extend('code: %s %s %s' % (stage, code, AgentIndexError.MESSAGES[code])
+-                     for code in getattr(AgentIndexError, '%s_CODES' % stage.upper()))
+-    return lines
+-
+-
+-INSTRUCTIONS_PROSE = """# 案件材料索引
+-
+-这是一份已复核材料的只读副本。你可以在这里阅读、检索和引用；你读不到这里没有的东西。
+-
+-## 这份目录里有什么
+-
+-材料按类别分放在三个目录里，各自只装一类东西：
+-
+-- `documents/` 里的文书是主体，也是唯一可以当作材料引用的一类；
+-- `tables/` 里的数据表与文书同源，供你读取结构化内容；
+-- `assets/` 里的图片是文书引用到的附件。
+-
+-另外两份文档不是材料，而是关于这批材料的说明：本文件，以及 `safety-report.json`。前者说明
+-哪些材料可读、边界在哪里；后者说明为了让它们可读，原文里被去掉的是什么。
+-
+-## 边界
+-
+-路径一律相对于本目录：不以斜杠或盘符开头，不接受空段，也不接受解析之后落到本目录外的结果。
+-`..` 是允许的——只要解析之后仍在本目录之内。**链接不是罪，落点在外面才是罪**：本目录里可能有
+-通往别处的入口，它不会出现在下面的事实行里，也不可读。
+-
+-清单只列文件，不列目录；目录由条目路径自己说出来。同名而写法不同的两份文件（在屏幕上一样、
+-在文件系统里不一样）**两份都不收录**，因为本层说不出哪一份才是正本。
+-
+-## 怎么用下面的事实行
+-
+-两份标记之间是这份索引里唯一可核对的部分，也是材料清单本身：每个条目一行，记的是它的
+-相对路径、类别、字节数和一个覆盖它字节的摘要。正文不含任何数字，凡数字都在那里——正文里的
+-每一句话都可以不成立，事实行里的每一条都可以被重算，所以本层把话说在那儿。
+-
+-摘要按盘上的字节原样计算。文书的字节必须与脱敏报告给出的安全文本逐字节相同，否则本层拒绝
+-生成这份索引——这也是它值得你相信的原因。
+-"""
+-
+-
+-def render_instructions(index):
+-    """The note a reader gets, with every claim it makes in a checkable line."""
+-    facts = '\n'.join(_fact_lines(index))
+-    text = '%s\n%s\n%s\n%s\n' % (INSTRUCTIONS_PROSE.rstrip('\n'), FACTS_OPEN, facts, FACTS_CLOSE)
+-    complaints = verify_instructions(index, text)
+-    if complaints:
+-        # This text was produced from this index a moment ago.  A complaint here
+-        # means the renderer and the verifier disagree about what the index says,
+-        # and handing a reader a note whose facts are wrong is exactly the kind of
+-        # silent wrongness the facts block was built to prevent.
+-        raise AgentIndexError(CODE_INSTRUCTION_DRIFT,
+-                              '说明与清单有 %d 处不一致：%s'
+-                              % (len(complaints), '、'.join(complaints[:4])))
+-    return text
+-
+-
+-def _facts_block(text):
+-    lines = text.split('\n')
+-    try:
+-        start = lines.index(FACTS_OPEN)
+-        end = lines.index(FACTS_CLOSE)
+-    except ValueError:
+-        return None, None
+-    if end < start:
+-        return None, None
+-    return lines[:start] + lines[end + 1:], lines[start + 1:end]
+-
+-
+-def verify_instructions(index, text):
+-    """Every way the note can disagree with the index, as named complaints.
+-
+-    Complaints rather than a boolean, because "it did not match" is not a
+-    measurement: a reader - or the acceptance - has to be able to say *which*
+-    claim was wrong before it can be fixed, and the two languages have to make
+-    the same list so the rule can be compared rather than believed.
+-    """
+-    if type(text) is not str:
+-        return ['text:not-a-string']
+-    prose, facts = _facts_block(text)
+-    if facts is None:
+-        return ['marker:missing']
+-    complaints = []
+-    # The lines the note must carry are stated *here* rather than asked of the
+-    # renderer, and that is the whole reason this rule can catch anything: a
+-    # single source for both halves would agree with itself on the day it was
+-    # wrong, and the note a reader was handed would disagree with the index in
+-    # the same way its own verifier did.
+-    counts = index['counts']
+-    wanted = {'releaseId: %s' % index['releaseId']}
+-    wanted.update('%s: %s' % (key, counts[key]) for key in COUNT_KEYS)
+-    wanted.add('sourceReportDigest: %s' % index['sourceReportDigest'])
+-    wanted.update('entry: %s %s %s %s' % (entry['path'], entry['kind'], entry['byteSize'],
+-                                          entry['digest'])
+-                  for entry in index['entries'])
+-    wanted.update('excluded: %s %s' % (item['path'], item['code']) for item in index['excluded'])
+-    wanted.update('boundary: %s %s' % (document['path'], document['role'])
+-                  for document in index['boundaryDocuments'])
+-    for stage in AgentIndexError.STAGES:
+-        wanted.update('code: %s %s %s' % (stage, code, AgentIndexError.MESSAGES[code])
+-                      for code in getattr(AgentIndexError, '%s_CODES' % stage.upper()))
+-    seen, wrong_keys = set(), set()
+-    for line in facts:
+-        if line == '':
+-            continue
+-        key = line.split(':', 1)[0]
+-        if key not in FACT_KEYS:
+-            complaints.append('facts:unknown-key:%s' % key)
+-            continue
+-        if line in seen:
+-            complaints.append('facts:repeated:%s' % line)
+-            continue
+-        seen.add(line)
+-        if line in wanted:
+-            continue
+-        # A wrong claim is named by its key and nothing else.  Naming it also
+-        # among the missing would report one fault twice, and putting the wrong
+-        # value into the complaint would make the complaint depend on the text
+-        # it is complaining about.  Value keys have exactly one line, so for
+-        # those the wrong line *is* the missing fact and only one is reported.
+-        wrong_keys.add(key)
+-        complaints.append('facts:wrong:%s' % key)
+-    for line in sorted(wanted - seen, key=_sort_key):
+-        if line.split(':', 1)[0] in wrong_keys and line.split(':', 1)[0] in FACT_VALUE_KEYS:
+-            continue
+-        complaints.append('facts:missing:%s' % line)
+-    for run in _digit_runs('\n'.join(prose)):
+-        complaints.append('prose:digit:%s' % run)
+-    return sorted(set(complaints), key=_sort_key)
+-
+-
+-def _digit_runs(text):
+-    """Every run of digits outside the facts block.
+-
+-    Any decimal digit, not only the ASCII ones: the point of the rule is that a
+-    number in a sentence is a number nobody recomputed, and a full-width `１`
+-    is just as unverifiable as a `1`.
+-    """
+-    runs, current = [], ''
+-    for character in text:
+-        if character.isdigit():
+-            current += character
+-        elif current:
+-            runs.append(current)
+-            current = ''
+-    if current:
+-        runs.append(current)
+-    return runs
+-
+-
+-def contract():
+-    """The vocabulary of this layer, for the cross-language pin."""
+-    return {
+-        'schemaVersion': 1,
+-        'indexVersion': INDEX_VERSION,
+-        'entryKinds': list(ENTRY_KINDS),
+-        'excludedCodes': list(EXCLUDED_CODES),
+-        'boundaryFiles': [{'path': path, 'role': role} for path, role in BOUNDARY_FILES],
+-        'boundaryRoles': list(BOUNDARY_ROLES),
+-        'entryKeys': list(ENTRY_KEYS),
+-        'excludedKeys': list(EXCLUDED_KEYS),
+-        'boundaryKeys': list(BOUNDARY_KEYS),
+-        'aliasKeys': list(ALIAS_KEYS),
+-        'instructionsKeys': list(INSTRUCTIONS_KEYS),
+-        'countKeys': list(COUNT_KEYS),
+-        'indexKeys': list(INDEX_KEYS),
+-        'factValueKeys': list(FACT_VALUE_KEYS),
+-        'factListKeys': list(FACT_LIST_KEYS),
+-        'factsOpen': FACTS_OPEN,
+-        'factsClose': FACTS_CLOSE,
+-        'requestCodes': list(AgentIndexError.REQUEST_CODES),
+-        'buildCodes': list(AgentIndexError.BUILD_CODES),
+-        'guardCodes': list(AgentIndexError.GUARD_CODES),
+-        'codes': list(AgentIndexError.CODES),
+-        'messages': {code: AgentIndexError.MESSAGES[code] for code in AgentIndexError.CODES},
+-        'documentsPrefix': DOCUMENTS_PREFIX,
+-        'documentSuffix': DOCUMENT_SUFFIX,
+-        # Two rules a language could get wrong quietly, so they are printed
+-        # rather than left in whichever library happened to be used.
+-        'pathOrder': 'utf8-bytes',
+-        'pathCase': 'insensitive' if os.name == 'nt' else 'sensitive',
+-        'digestRule': 'sha256-over-bytes-as-they-are-on-disk',
+-        'maxEntries': MAX_ENTRIES,
+-        'maxFileBytes': MAX_FILE_BYTES,
+-    }
++        except AgentIndexError as error:
++            raise AgentIndexError(CODE_WALK_UNSTABLE,
++                                  '`%s` 被自己的解析器拒绝为 %s' % (entry['path'], error.code))
++        if resolved != entry['path']:
++            raise AgentIndexError(CODE_WALK_UNSTABLE,
++                                  '`%s` 解析成了 `%s`' % (entry['path'], resolved))
++    instructions = render_instructions(payload)
++    payload['instructions'] = {'path': BOUNDARY_FILES[0][0],
++                               'digest': digest_of_instructions(instructions)}
++    payload['indexDigest'] = digest_of_index(payload)
++    return payload, instructions
++
++
++def _encode_document(document):
++    """The one way this project writes a JSON document: sorted keys, indent two,
++    LF, and a single trailing newline.
++
++    Stated here because the digest a reader checks is over these bytes rather than
++    over the document: a second spelling of the same value would hash to a second
++    digest, and nothing downstream could say which of the two was the release.
++    """
++    return (json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True)
++            + '\n').encode('utf-8')
++
++
++def write_report(root, report):
++    """Write the version's safety report, and say where - its size and digest.
++
++    The first of the two documents a version carries beside its material: the
++    report says what was taken out, the index says what is left.  It is written
++    *before* the index is built, because the index describes the directory the
++    report is already in - a report added afterwards would be a file the index
++    does not list and therefore a name a reader cannot ask for.
++
++    Either document without the other is a redaction nobody can check, and the
++    pair cannot be published half-written: the release layer refuses to prepare a
++    candidate that is missing one of them.
++    """
++    if type(root) is not str or not os.path.isdir(root):
++        raise AgentIndexError(CODE_RELEASE_INVALID, '`%s` 不是目录' % root)
++    if type(report) is not dict or report_digest(report) != report.get('reportDigest'):
++        raise AgentIndexError(CODE_REPORT_INVALID, '报告与它自己的摘要不符')
++    data = _encode_document(report)
++    with open(os.path.join(root, SAFETY_REPORT_NAME), 'wb') as handle:
++        handle.write(data)
++    return {SAFETY_REPORT_NAME: {'byteSize': len(data), 'digest': _digest_bytes(data)}}
++
++
++def write_release(root, index, instructions):
++    """Write the version's index, and say where - its size and digest.
++
++    The second of the pair `write_report` begins, and the only file this layer
++    writes.  LF and no byte-order mark, because the digest the index carries is
++    over this text and a rewritten newline is a different file.
++
++    The index *payload* is deliberately not written.  A reader checking the note
++    recomputes those facts from the disk rather than being handed a second copy to
++    trust, and the machine-readable listing a program wants is the version's
++    `manifest.json`, which T07.4 writes from its own walk of this directory.
++    """
++    if type(root) is not str or not os.path.isdir(root):
++        raise AgentIndexError(CODE_RELEASE_INVALID, '`%s` 不是目录' % root)
++    name = BOUNDARY_FILES[0][0]
++    data = instructions.encode('utf-8')
++    digest = _digest_bytes(data)
++    if digest != index['instructions']['digest']:
++        # The note and the index it was rendered from are one document in two
++        # places.  A guard rather than a refusal: no release produces it, and the
++        # failure it describes - a reader handed a note about a directory other
++        # than the one they are standing in - is what the facts block exists to
++        # make impossible.
++        raise AgentIndexError(CODE_INSTRUCTION_DRIFT, '要写的说明与索引记的不是同一份')
++    with open(os.path.join(root, name), 'wb') as handle:
++        handle.write(data)
++    return {name: {'byteSize': len(data), 'digest': digest}}
++
++
++def write_version_documents(root, report):
++    """Write both documents a version carries beside its material, in order.
++
++    The order is the whole point and it is the reason this exists as one call: the
++    report is written *first*, because the index describes the directory the report
++    is already standing in.  A caller that wrote the index and then the report
++    would produce a version whose own index does not list one of its files - a name
++    a reader cannot ask for - and nothing downstream would say so.
++
++    Returns `{'report': ..., 'index': ..., 'payload': ..., 'instructions': ...}`:
++    the two write results keyed by their own names, and the index payload and note
++    for a caller that wants to bind or inspect them.
++    """
++    written_report = write_report(root, report)
++    payload, instructions = build_index(root, report)
++    written_index = write_release(root, payload, instructions)
++    return {'report': written_report, 'index': written_index,
++            'payload': payload, 'instructions': instructions}
++
++
++# ---------------------------------------------------------------------------
++# The instructions, and the rule that they say what the index says
++# ---------------------------------------------------------------------------
++def _fact_lines(index):
++    """Every claim the note makes, in the order a reader meets it."""
++    counts = index['counts']
++    lines = ['releaseId: %s' % index['releaseId']]
++    lines.extend('%s: %s' % (key, counts[key]) for key in COUNT_KEYS)
++    lines.append('sourceReportDigest: %s' % index['sourceReportDigest'])
++    # The index proper.  One line per entry, in the order the index lists them -
++    # which is the order of the bytes of their paths, so the listing is a
++    # document a reader can diff rather than a set that happens to be printed.
++    lines.extend('entry: %s %s %s %s' % (entry['path'], entry['kind'], entry['byteSize'],
++                                         entry['digest'])
++                 for entry in index['entries'])
++    lines.extend('excluded: %s %s' % (item['path'], item['code']) for item in index['excluded'])
++    lines.extend('boundary: %s %s' % (document['path'], document['role'])
++                 for document in index['boundaryDocuments'])
++    for stage in AgentIndexError.STAGES:
++        lines.extend('code: %s %s %s' % (stage, code, AgentIndexError.MESSAGES[code])
++                     for code in getattr(AgentIndexError, '%s_CODES' % stage.upper()))
++    return lines
++
++
++INSTRUCTIONS_PROSE = """# 案件材料索引
++
++这是一份已复核材料的只读副本。你可以在这里阅读、检索和引用；你读不到这里没有的东西。
++
++## 这份目录里有什么
++
++材料按类别分放在三个目录里，各自只装一类东西：
++
++- `documents/` 里的文书是主体，也是唯一可以当作材料引用的一类；
++- `tables/` 里的数据表与文书同源，供你读取结构化内容；
++- `assets/` 里的图片是文书引用到的附件。
++
++另外两份文档不是材料，而是关于这批材料的说明：本文件，以及 `safety-report.json`。前者说明
++哪些材料可读、边界在哪里；后者说明为了让它们可读，原文里被去掉的是什么。
++
++## 边界
++
++路径一律相对于本目录：不以斜杠或盘符开头，不接受空段，也不接受解析之后落到本目录外的结果。
++`..` 是允许的——只要解析之后仍在本目录之内。**链接不是罪，落点在外面才是罪**：本目录里可能有
++通往别处的入口，它不会出现在下面的事实行里，也不可读。
++
++清单只列文件，不列目录；目录由条目路径自己说出来。同名而写法不同的两份文件（在屏幕上一样、
++在文件系统里不一样）**两份都不收录**，因为本层说不出哪一份才是正本。
++
++## 怎么用下面的事实行
++
++两份标记之间是这份索引里唯一可核对的部分，也是材料清单本身：每个条目一行，记的是它的
++相对路径、类别、字节数和一个覆盖它字节的摘要。正文不含任何数字，凡数字都在那里——正文里的
++每一句话都可以不成立，事实行里的每一条都可以被重算，所以本层把话说在那儿。
++
++摘要按盘上的字节原样计算。文书的字节必须与脱敏报告给出的安全文本逐字节相同，否则本层拒绝
++生成这份索引——这也是它值得你相信的原因。
++"""
++
++
++def render_instructions(index):
++    """The note a reader gets, with every claim it makes in a checkable line."""
++    facts = '\n'.join(_fact_lines(index))
++    text = '%s\n%s\n%s\n%s\n' % (INSTRUCTIONS_PROSE.rstrip('\n'), FACTS_OPEN, facts, FACTS_CLOSE)
++    complaints = verify_instructions(index, text)
++    if complaints:
++        # This text was produced from this index a moment ago.  A complaint here
++        # means the renderer and the verifier disagree about what the index says,
++        # and handing a reader a note whose facts are wrong is exactly the kind of
++        # silent wrongness the facts block was built to prevent.
++        raise AgentIndexError(CODE_INSTRUCTION_DRIFT,
++                              '说明与清单有 %d 处不一致：%s'
++                              % (len(complaints), '、'.join(complaints[:4])))
++    return text
++
++
++def _facts_block(text):
++    lines = text.split('\n')
++    try:
++        start = lines.index(FACTS_OPEN)
++        end = lines.index(FACTS_CLOSE)
++    except ValueError:
++        return None, None
++    if end < start:
++        return None, None
++    return lines[:start] + lines[end + 1:], lines[start + 1:end]
++
++
++def verify_instructions(index, text):
++    """Every way the note can disagree with the index, as named complaints.
++
++    Complaints rather than a boolean, because "it did not match" is not a
++    measurement: a reader - or the acceptance - has to be able to say *which*
++    claim was wrong before it can be fixed, and the two languages have to make
++    the same list so the rule can be compared rather than believed.
++    """
++    if type(text) is not str:
++        return ['text:not-a-string']
++    prose, facts = _facts_block(text)
++    if facts is None:
++        return ['marker:missing']
++    complaints = []
++    # The lines the note must carry are stated *here* rather than asked of the
++    # renderer, and that is the whole reason this rule can catch anything: a
++    # single source for both halves would agree with itself on the day it was
++    # wrong, and the note a reader was handed would disagree with the index in
++    # the same way its own verifier did.
++    counts = index['counts']
++    wanted = {'releaseId: %s' % index['releaseId']}
++    wanted.update('%s: %s' % (key, counts[key]) for key in COUNT_KEYS)
++    wanted.add('sourceReportDigest: %s' % index['sourceReportDigest'])
++    wanted.update('entry: %s %s %s %s' % (entry['path'], entry['kind'], entry['byteSize'],
++                                          entry['digest'])
++                  for entry in index['entries'])
++    wanted.update('excluded: %s %s' % (item['path'], item['code']) for item in index['excluded'])
++    wanted.update('boundary: %s %s' % (document['path'], document['role'])
++                  for document in index['boundaryDocuments'])
++    for stage in AgentIndexError.STAGES:
++        wanted.update('code: %s %s %s' % (stage, code, AgentIndexError.MESSAGES[code])
++                      for code in getattr(AgentIndexError, '%s_CODES' % stage.upper()))
++    seen, wrong_keys = set(), set()
++    for line in facts:
++        if line == '':
++            continue
++        key = line.split(':', 1)[0]
++        if key not in FACT_KEYS:
++            complaints.append('facts:unknown-key:%s' % key)
++            continue
++        if line in seen:
++            complaints.append('facts:repeated:%s' % line)
++            continue
++        seen.add(line)
++        if line in wanted:
++            continue
++        # A wrong claim is named by its key and nothing else.  Naming it also
++        # among the missing would report one fault twice, and putting the wrong
++        # value into the complaint would make the complaint depend on the text
++        # it is complaining about.  Value keys have exactly one line, so for
++        # those the wrong line *is* the missing fact and only one is reported.
++        wrong_keys.add(key)
++        complaints.append('facts:wrong:%s' % key)
++    for line in sorted(wanted - seen, key=_sort_key):
++        if line.split(':', 1)[0] in wrong_keys and line.split(':', 1)[0] in FACT_VALUE_KEYS:
++            continue
++        complaints.append('facts:missing:%s' % line)
++    for run in _digit_runs('\n'.join(prose)):
++        complaints.append('prose:digit:%s' % run)
++    return sorted(set(complaints), key=_sort_key)
++
++
++def _digit_runs(text):
++    """Every run of digits outside the facts block.
++
++    Any decimal digit, not only the ASCII ones: the point of the rule is that a
++    number in a sentence is a number nobody recomputed, and a full-width `１`
++    is just as unverifiable as a `1`.
++    """
++    runs, current = [], ''
++    for character in text:
++        if character.isdigit():
++            current += character
++        elif current:
++            runs.append(current)
++            current = ''
++    if current:
++        runs.append(current)
++    return runs
++
++
++def contract():
++    """The vocabulary of this layer, for the cross-language pin."""
++    return {
++        'schemaVersion': 1,
++        'indexVersion': INDEX_VERSION,
++        'entryKinds': list(ENTRY_KINDS),
++        'excludedCodes': list(EXCLUDED_CODES),
++        'boundaryFiles': [{'path': path, 'role': role} for path, role in BOUNDARY_FILES],
++        'boundaryRoles': list(BOUNDARY_ROLES),
++        'entryKeys': list(ENTRY_KEYS),
++        'excludedKeys': list(EXCLUDED_KEYS),
++        'boundaryKeys': list(BOUNDARY_KEYS),
++        'aliasKeys': list(ALIAS_KEYS),
++        'instructionsKeys': list(INSTRUCTIONS_KEYS),
++        'countKeys': list(COUNT_KEYS),
++        'indexKeys': list(INDEX_KEYS),
++        'factValueKeys': list(FACT_VALUE_KEYS),
++        'factListKeys': list(FACT_LIST_KEYS),
++        'factsOpen': FACTS_OPEN,
++        'factsClose': FACTS_CLOSE,
++        'requestCodes': list(AgentIndexError.REQUEST_CODES),
++        'buildCodes': list(AgentIndexError.BUILD_CODES),
++        'guardCodes': list(AgentIndexError.GUARD_CODES),
++        'codes': list(AgentIndexError.CODES),
++        'messages': {code: AgentIndexError.MESSAGES[code] for code in AgentIndexError.CODES},
++        'documentsPrefix': DOCUMENTS_PREFIX,
++        'documentSuffix': DOCUMENT_SUFFIX,
++        # Two rules a language could get wrong quietly, so they are printed
++        # rather than left in whichever library happened to be used.
++        'pathOrder': 'utf8-bytes',
++        'pathCase': 'insensitive' if os.name == 'nt' else 'sensitive',
++        'digestRule': 'sha256-over-bytes-as-they-are-on-disk',
++        'maxEntries': MAX_ENTRIES,
++        'maxFileBytes': MAX_FILE_BYTES,
++    }
+diff --git a/tests/product/release-recovery-controller.test.mjs b/tests/product/release-recovery-controller.test.mjs
+index 39e3357..3103153 100644
+--- a/tests/product/release-recovery-controller.test.mjs
++++ b/tests/product/release-recovery-controller.test.mjs
+@@ -32,7 +32,7 @@ test('recovery actions admit closed metadata and cannot carry a key or destinati
+     warningText: 'empty warning' } }).success, false);
+ });
+ 
+-async function fixture() {
++async function fixture(options={}) {
+   const { createReleaseRecoveryController } = await import(
+     '../../desktop/electron/release/release-recovery-controller.ts');
+   const stats = { opens: 0, confirmations: 0, runs: 0, cancelled: 0, reclaimed: 0 };
+@@ -45,7 +45,7 @@ async function fixture() {
+           return { recordCount: 2, valueCount: 3, target: '04_审计与恢复/recovered-mapping.json',
+             operationId: randomUUID(), containerSha256: 'c'.repeat(64) }; },
+         checkBinding: async () => { if (drift) throw Object.assign(Error(), { code: 'SENSITIVE_RECOVERY_INPUT_INVALID' }); },
+-        cancel: () => { stats.cancelled++; }, reclaim: async () => { stats.reclaimed++; return true; } };
++        cancel: () => { stats.cancelled++; }, reclaim: async () => { stats.reclaimed++; return options.reclaim?options.reclaim():true; } };
+     },
+   });
+   return { controller, stats, drift: () => { drift = true; }, failRun: () => { failRun = true; } };
+@@ -68,6 +68,28 @@ test('warning and confirmation reuse one live engine; edited text never confirms
+   f.controller.cancelActive();
+   assert.equal(await f.controller.reclaim(), true);
+ });
++test('idle navigation cancellation drains automatically and prevents a competing recovery before cleanup',async()=>{
++  let finish;const cleanup=new Promise(resolve=>{finish=resolve;});
++  const f=await fixture({reclaim:()=>cleanup});
++  await f.controller.warning(request('recovery.warning'),alive,signal);
++  await f.controller.confirm(confirm(),alive,signal);
++  f.controller.cancelActive();
++  assert.equal(f.controller.hasLiveWork(),true);
++  const reply=f.controller.warning(request('recovery.warning'),alive,signal);
++  const observed=await Promise.race([reply,new Promise(resolve=>setImmediate(()=>resolve(null)))]);
++  finish(true);await reply;await new Promise(resolve=>setImmediate(resolve));
++  assert.equal(observed?.error?.code,'BUSY');
++  assert.equal(f.controller.hasLiveWork(),false,'navigation must not need an explicit reclaim call');
++  assert.equal((await f.controller.run(run(),alive,signal)).error.code,'SENSITIVE_RECOVERY_GRANT_UNKNOWN');
++  assert.equal(f.stats.reclaimed,1);
++});
++test('automatic navigation cleanup failure leaves the whole release channel isolated',async()=>{
++  const f=await fixture({reclaim:()=>false});
++  await f.controller.warning(request('recovery.warning'),alive,signal);f.controller.cancelActive();
++  await new Promise(resolve=>setImmediate(resolve));
++  assert.equal(f.controller.hasIsolationFailure(),true);
++  assert.equal((await f.controller.warning(request('recovery.warning'),alive,signal)).error.code,'ISOLATION_REQUIRED');
++});
+ 
+ test('run spends before invoking engine; cancellation cannot replay a grant', async () => {
+   const f = await fixture();
+@@ -100,7 +122,8 @@ test('dead callers cannot inspect a live confirmation; cancelled live grants can
+   await f.controller.confirm(confirm(), alive, signal);
+   assert.equal((await f.controller.confirm(confirm(), () => false, signal)).error.code, 'FORBIDDEN');
+   f.controller.cancelActive();
+-  assert.equal((await f.controller.run(run(), alive, signal)).error.code, 'SENSITIVE_RECOVERY_SESSION_CLOSED');
++  await new Promise(resolve=>setImmediate(resolve));
++  assert.equal((await f.controller.run(run(), alive, signal)).error.code, 'SENSITIVE_RECOVERY_GRANT_UNKNOWN');
+   assert.equal(f.stats.runs, 0);
+   assert.equal(await f.controller.reclaim(), true);
+ });
+diff --git a/tools/portable/journey/main.mjs b/tools/portable/journey/main.mjs
+index dba5006..012f46b 100644
+--- a/tools/portable/journey/main.mjs
++++ b/tools/portable/journey/main.mjs
+@@ -42,6 +42,7 @@ import { app, dialog, BrowserWindow } from 'electron';
+ import { randomUUID } from 'node:crypto';
+ import { readFile, writeFile } from 'node:fs/promises';
+ import { join } from 'node:path';
++import { verifySensitiveBootstrap } from './verify-sensitive-bootstrap.mjs';
+ 
+ process.noAsar = true;
+ 
+@@ -185,6 +186,7 @@ app.on('browser-window-created', (_event, window) => {
+ });
+ 
+ async function journey() {
++  if(process.env.WB04B_UI==='1')transcript.bootstrap=await verifySensitiveBootstrap(process.env.WB04B_BOOT_MANIFEST,process.env.WB04B_BOOT_SHA);
+   // The *package's* own entry, not a build of this repository: the two are told
+   // apart by the digest the board takes of both, and the identity comparison
+   // below is what keeps the copy in `./package.json` honest.
+diff --git a/tools/portable/journey/release-ui-main.mjs b/tools/portable/journey/release-ui-main.mjs
+index 353a841..bf47c6d 100644
+--- a/tools/portable/journey/release-ui-main.mjs
++++ b/tools/portable/journey/release-ui-main.mjs
+@@ -11,6 +11,7 @@ import { setTimeout as delay } from 'node:timers/promises';
+ import { capturePagePng } from './capture-page.mjs';
+ import { observeIpcRegistrations } from './ui-ipc-observer.mjs';
+ import { controlScript, waitForDeliveredUi } from './ui-controls.mjs';
++import { verifySensitiveBootstrap } from './verify-sensitive-bootstrap.mjs';
+ 
+ const packageRoot = process.env.WB04A_UI_PACKAGE, resultPath = process.env.WB04A_UI_RESULT;
+ const savedPath = process.env.WB04A_UI_SAVED, session = process.env.WB04A_UI_SESSION;
+@@ -70,7 +71,9 @@ const click = (id, selector, label) => control(id, 'click', selector, label ? {
+ async function response(id, action, allowFailure = false) {
+   const sequence = transcript.controls.findLast((item) => item.id === id)?.seq;
+   assert.ok(sequence, `control receipt absent for ${id}`);
+-  const row = await waitForDeliveredUi('observed IPC', { stage: `${id}/${action}`,
++  const budget=process.env.WB04B_UI==='1'&&/^(?:release\.|recovery\.|audit\.|access\.)|^list-imports$/u.test(action)
++    ?(await import('./release-sensitive-budget.mjs')).replyBudgetMs(action):300000;
++  const row = await waitForDeliveredUi('observed IPC', { stage: `${id}/${action}`,budgetMs:budget,
+     evaluate: (script) => script === 'observed IPC' ? transcript.steps.findLast((s) => s.origin?.id === id
+       && s.origin.seq === sequence && s.action === action
+       && (s.response || s.error)) : evaluate(script) });
+@@ -123,6 +126,9 @@ async function journey() {
+   transcript.identity = { name: app.getName(), version: app.getVersion(), matches: true };
+   const entry = join(packageRoot, 'out/main/index.js');
+   transcript.packageEntry = { path: entry, sha256: sha(await readFile(entry)) };
++  if(process.env.WB04B_UI==='1'){
++    transcript.bootstrap=await verifySensitiveBootstrap(process.env.WB04B_BOOT_MANIFEST,process.env.WB04B_BOOT_SHA);await flush();
++  }
+   await import(pathToFileURL(entry).href);
+   const deadline = Date.now() + 60_000;
+   while ((!window || !loaded) && Date.now() < deadline) await delay(50);
+@@ -196,9 +202,34 @@ async function journey() {
+     assert.equal(published.current.releaseId, plan.releaseId); transcript.publicationCurrent = published.current;
+     await writeFile(savedPath, JSON.stringify({ current: published.current, previewDigest: confirmation.previewDigest }) + '\n');
+     transcript.checks.publishedThroughIpc = true;
++    if(process.env.WB04B_UI==='1'){
++      const {sensitiveActions}=await import('./release-sensitive-controls.mjs');
++      const sensitiveStages=[];
++      transcript.sensitive=await sensitiveActions({repo:process.env.WB04B_QA_REPO,caseRoot,token:randomUUID,click,response,ask,
++        assertDisabled:(selector,label)=>until(`Array.from(document.querySelectorAll(${JSON.stringify(selector)})).some(node=>node.textContent?.trim()===${JSON.stringify(label)}&&node.disabled)`),
++        input:(id,selector,value)=>control(id,'input',selector,{value}),
++        assertNoPrivate:async(values)=>{const visible=await evaluate(`document.querySelector('[data-release-panel]').textContent`);
++          const sample=JSON.stringify(transcript.steps.filter(row=>row.channel==='caseRelease'))+visible;
++          for(const value of values)assert.equal(sample.includes(value),false,'recovered plaintext on release surface');},
++        requestFor:(id,action)=>transcript.steps.findLast(row=>row.origin?.id===id&&row.action===action)?.request,
++        stage:async(name,body)=>{const startedAt=new Date().toISOString();await stage(`sensitive/${name}`);const result=await body();sensitiveStages.push({name,startedAt,completedAt:new Date().toISOString()});return result;}});
++      transcript.sensitive.stages=sensitiveStages;
++      const shotPath=process.env.WB04A_UI_SCREENSHOT.replace(/\.png$/u,'-sensitive.png');
++      const shot=await capturePagePng(window.webContents);await writeFile(shotPath,shot);transcript.sensitive.screenshot={path:shotPath,sha256:sha(shot)};
++      const saved=JSON.parse(await readFile(savedPath,'utf8'));saved.sensitive=transcript.sensitive;await writeFile(savedPath,JSON.stringify(saved)+'\n');
++    }
+   } else {
+     assert.equal(session, 'restart'); const saved = JSON.parse(await readFile(savedPath, 'utf8'));
+     transcript.publicationCurrent = saved.current;
++    if(process.env.WB04B_UI==='1'){
++      assert.ok(saved.sensitive);const old=saved.sensitive;
++      assert.equal(sha(await readFile(join(caseRoot,'04_审计与恢复/release-signatures.jsonl'))),old.signatureSha256);
++      assert.equal(sha(await readFile(join(caseRoot,'04_审计与恢复/recovered-mapping.json'))),old.recoveredSha256);
++      const refused=await ask('caseRelease','recovery.run',{grantId:old.grant.grantId,clientToken:randomUUID()},true,true);
++      assert.equal(refused.ok,false);assert.equal(refused.error.code,'SENSITIVE_RECOVERY_GRANT_UNKNOWN');
++      const replay=await ask('caseRelease','recovery.run',{grantId:old.runIntent.grantId,clientToken:old.runIntent.clientToken});assert.deepEqual(replay,old.recovered);
++      transcript.sensitiveRestart={oldGrantRefused:true,signatureSha256:old.signatureSha256,recoveredSha256:old.recoveredSha256};
++    }
+     await navigate('publication-navigation', '#publish'); await showPublication(); transcript.checks.persistedPublication = true;
+     await click('access-tab', '[data-release-panel] .release-tabs button', '授权读取');
+     await click('grant-access', '[data-release-tab="access"] button', '授权读取当前版本');
+@@ -211,6 +242,12 @@ async function journey() {
+     const manifest = JSON.parse(await readFile(join(process.env.WB04A_UI_PUBLISH_ROOT, 'versions', saved.current.releaseId, 'manifest.json'), 'utf8'));
+     const file = manifest.entries.find((entry) => entry.path.startsWith('documents/')); assert.ok(file);
+     const path = `versions/${saved.current.releaseId}/${file.path}`;
++    if(process.env.WB04B_UI==='1'){
++      const {probeSensitiveAgent}=await import('./packaged-sensitive-agent.mjs');
++      transcript.sensitiveRestart.agentIsolation=await probeSensitiveAgent({packageRoot,caseRoot,workspaceId,
++        ownedRoot:process.env.WB04B_OWNED_ROOT,qaRepo:process.env.WB04B_QA_REPO,
++        document:join(process.env.WB04A_UI_PUBLISH_ROOT,path)});await flush();
++    }
+     await until(`Array.from(document.querySelector('[data-release-tab="access"] select')?.options ?? []).some(o=>o.value===${JSON.stringify(path)})`);
+     await control('select-material', 'change', '[data-release-tab="access"] select', { value: path });
+     await click('read-access', '[data-release-tab="access"] button', '读取授权材料');
+diff --git a/tools/portable/run-packaged-release-ui.mjs b/tools/portable/run-packaged-release-ui.mjs
+index 38deac9..6fcfb71 100644
+--- a/tools/portable/run-packaged-release-ui.mjs
++++ b/tools/portable/run-packaged-release-ui.mjs
+@@ -10,6 +10,7 @@ import { PROFILES, EXCLUSIONS, ARCHIVE_ROOT } from './profile.mjs';
+ import { selectRoots } from './walk.mjs';
+ import { packagedFirstOutcome } from './packaged-release-ipc-report.mjs';
+ import { packagedReleaseUiOutcome, requiredUiSources } from './packaged-release-ui-report.mjs';
++import { packagedSensitiveOutcome } from './packaged-sensitive-report.mjs';
+ import { runJourneyProcess } from './journey-process.mjs';
+ import { verifyArchiveIdentity } from './archive-identity.mjs';
+ 
+@@ -26,6 +27,16 @@ const streamSha = (path) => new Promise((done, fail) => {
+     .on('error', fail).on('end', () => done(hash.digest('hex')));
+ });
+ const sources = [...new Set([...requiredUiSources,
++  ...(process.env.WB04B_UI==='1'?['tools/acceptance/release-sensitive-controls.mjs','tools/acceptance/release-sensitive-budget.mjs','tools/acceptance/answer-secret-prompt.py',
++    'tools/portable/packaged-sensitive-report.mjs','tools/portable/journey/packaged-sensitive-agent.mjs','tools/portable/journey/verify-sensitive-bootstrap.mjs',
++    'tools/acceptance/packaged-sensitive-agent.ps1','tools/acceptance/packaged-sensitive-agent-probe.py',
++    'tools/windows/AppContainerHarness.cs','desktop/electron/release/release-sign-controller.ts',
++    'desktop/electron/release/release-sign-engine-session.ts','desktop/electron/release/release-recovery-controller.ts',
++    'desktop/electron/release/release-recovery-engine-session.ts','desktop/electron/release/release-audit-controller.ts',
++    'desktop/electron/release/release-audit-engine-session.ts','desktop/electron/sidecar/host-transport.ts',
++    'desktop/shared/release-audit-contract.ts','python-core/desensitizer_core/sensitive/signature.py',
++    'python-core/desensitizer_core/sensitive/recovery.py','python-core/desensitizer_core/sensitive/audit.py',
++    'python-core/desensitizer_core/sensitive/verify.py']:[]),
+   'tools/portable/packaged-release-ipc-report.mjs', 'tools/portable/journey/main.mjs',
+   'tools/portable/journey-process.mjs', 'tools/portable/archive-identity.mjs',
+   'tools/portable/profile.mjs', 'tools/portable/walk.mjs', 'tools/portable/make-packaged-ipc-fixture.py',
+@@ -99,16 +110,30 @@ try {
+   await cp(join(repo, report.fixture.source), material);
+   await cp(join(repo, 'tools/portable/journey'), firstDriver, { recursive: true });
+   await mkdir(driver); await cp(join(repo, 'tools/portable/journey/release-ui-main.mjs'), join(driver, 'main.mjs'));
+-  for (const helper of ['ui-ipc-observer.mjs', 'ui-controls.mjs', 'capture-page.mjs'])
++  for (const helper of ['ui-ipc-observer.mjs', 'ui-controls.mjs', 'capture-page.mjs','verify-sensitive-bootstrap.mjs'])
+     await cp(join(repo, 'tools/portable/journey', helper), join(driver, helper));
++  if(process.env.WB04B_UI==='1')await cp(join(repo,'tools/acceptance/release-sensitive-controls.mjs'),join(driver,'release-sensitive-controls.mjs'));
++  if(process.env.WB04B_UI==='1')await cp(join(repo,'tools/acceptance/release-sensitive-budget.mjs'),join(driver,'release-sensitive-budget.mjs'));
++  if(process.env.WB04B_UI==='1')await cp(join(repo,'tools/portable/journey/packaged-sensitive-agent.mjs'),join(driver,'packaged-sensitive-agent.mjs'));
+   const identity = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));
+   await writeFile(join(driver, 'package.json'), JSON.stringify({ name: identity.name, version: identity.version,
+     type: 'module', main: './main.mjs' }));
++  let sensitiveBootstrap={};
++  if(process.env.WB04B_UI==='1'){
++    const files=Object.fromEntries(Object.entries(report.packageBindings).map(([name,row])=>[`package:${name}`,row.packaged]));
++    for(const name of ['main.mjs','release-sensitive-controls.mjs','release-sensitive-budget.mjs','packaged-sensitive-agent.mjs','verify-sensitive-bootstrap.mjs','ui-ipc-observer.mjs','ui-controls.mjs','capture-page.mjs'])files[`driver:${name}`]=sha(await readFile(join(driver,name)));
++    for(const name of await readdir(firstDriver))if(name.endsWith('.mjs'))files[`firstDriver:${name}`]=sha(await readFile(join(firstDriver,name)));
++    for(const name of ['tools/acceptance/release-sensitive-controls.mjs','tools/acceptance/answer-secret-prompt.py',
++      'tools/acceptance/packaged-sensitive-agent.ps1','tools/acceptance/packaged-sensitive-agent-probe.py','tools/windows/AppContainerHarness.cs'])files[`qa:${name}`]=sha(await readFile(join(repo,name)));
++    const manifest={version:1,roots:{package:packageRoot,driver,firstDriver,qa:repo},files};
++    const path=join(artifacts,`packaged-sensitive-manifest-${runId}.json`),raw=Buffer.from(JSON.stringify(manifest,null,2)+'\n');await writeFile(path,raw);
++    sensitiveBootstrap={WB04B_BOOT_MANIFEST:path,WB04B_BOOT_SHA:sha(raw),WB04B_QA_REPO:repo,WB04B_OWNED_ROOT:root};report.sensitiveBootstrap={path,sha256:sha(raw),fileCount:Object.keys(files).length};
++  }
+   const env = { ...process.env, LOCALAPPDATA: local }; delete env.ELECTRON_RUN_AS_NODE; delete env.ELECTRON_RENDERER_URL;
+   const executable = join(packageRoot, 'runtime/electron/electron.exe');
+   const firstPath = join(artifacts, `packaged-release-ui-first-${runId}.json`);
+   const first = await child(executable, [firstDriver, `--user-data-dir=${join(root, 'profile-first')}`, '--disable-gpu'],
+-    { ...env, T094_PACKAGE: packageRoot, T094_RESULT: firstPath, T094_SESSION: 'first',
++    { ...env, ...sensitiveBootstrap,T094_PACKAGE: packageRoot, T094_RESULT: firstPath, T094_SESSION: 'first',
+       T094_CASE_DIR: parent, T094_MATERIALS: JSON.stringify([material]), T094_ROUTE_MODE: 'force-mineru',
+       T094_WATCHDOG_MS: '2400000' }, 2_460_000, 'first');
+   first.transcript = JSON.parse(await readFile(firstPath, 'utf8')); report.phases.push(first); await persist();
+@@ -121,6 +146,7 @@ try {
+     const resultPath = join(artifacts, `packaged-release-ui-${session}-${runId}.json`);
+     const phase = await child(executable, [driver, `--user-data-dir=${join(root, `profile-${session}`)}`, '--disable-gpu'],
+       { ...env, WB04A_UI_PACKAGE: packageRoot, WB04A_UI_RESULT: resultPath,
++        ...sensitiveBootstrap,
+         WB04A_UI_SESSION: session, WB04A_UI_SAVED: saved, WB04A_UI_WORKSPACE: workspaceId,
+         WB04A_UI_CASE: caseRoot, WB04A_UI_PUBLISH_ROOT: join(parent, '02_Agent脱敏材料'),
+         WB04A_UI_CATALOG: catalog, WB04A_UI_MATERIALS: JSON.stringify(first.transcript.imported.map((d) => d.materialId)),
+@@ -145,9 +171,16 @@ try {
+   const beforeRemoval = packagedReleaseUiOutcome({ ...report, status: 'passed',
+     cleanup: { ...report.cleanup, absent: true } });
+   assert.equal(beforeRemoval.ok, true, beforeRemoval.message);
++  if(process.env.WB04B_UI==='1'){
++    const candidate={...report,status:'passed',cleanup:{...report.cleanup,absent:true}};
++    const sensitive=packagedSensitiveOutcome(candidate);assert.equal(sensitive.ok,true,sensitive.message);
++    const shot=report.phases[1].transcript.sensitive.screenshot;assert.equal(sha(await readFile(shot.path)),shot.sha256);
++    const raw=await readFile(report.sensitiveBootstrap.path);assert.equal(sha(raw),report.sensitiveBootstrap.sha256);
++  }
+   await rm(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 500 });
+   report.cleanup.absent = !existsSync(root); report.status = 'passed';
+   const assessed = packagedReleaseUiOutcome(report); assert.equal(assessed.ok, true, assessed.message);
++  if(process.env.WB04B_UI==='1'){const sensitive=packagedSensitiveOutcome(report);assert.equal(sensitive.ok,true,sensitive.message);}
+ } catch (error) {
+   report.status = 'failed'; report.failure = String(error?.stack ?? error);
+   report.sourceHashesAfter = await sourceHashes().catch(() => null);
+diff --git a/tools/regression/categories.mjs b/tools/regression/categories.mjs
+index 91ac9f5..6b23e22 100644
+--- a/tools/regression/categories.mjs
++++ b/tools/regression/categories.mjs
+@@ -131,6 +131,9 @@ export const MEMBERSHIP = {
+     'tests/product/release-sign-controller.test.mjs',
+     'tests/product/release-recovery-controller.test.mjs',
+     'tests/product/release-audit-controller.test.mjs',
++    'tests/product/release-sign-recovery-window-report.test.mjs',
++    'tests/product/release-sensitive-budget.test.mjs',
++    'tests/product/packaged-sensitive-report.test.mjs',
+     'tests/product/secret-frame-length.test.mjs',
+     'tests/product/recovery-session-protocol.test.mjs',
+     'tests/product/release-plan-job-cleanup.test.mjs',
+@@ -228,6 +231,7 @@ export const MEMBERSHIP = {
+     'tests/product/release-matrices-acceptance-contract.test.mjs',
+     'tests/product/packaged-release-ipc-acceptance-contract.test.mjs',
+     'tests/product/packaged-release-ui-acceptance-contract.test.mjs',
++    'tests/product/release-sign-recovery-acceptance-contract.test.mjs',
+     'tests/product/release-access-controller.test.mjs',
+     'tests/product/release-access-boundary-contract.test.mjs',
+     'tests/product/publish-plan-protocol.test.mjs',
+@@ -389,6 +393,7 @@ export const MEMBERSHIP = {
+     'python-core/tests/test_sensitive_verify.py',
+     'python-core/tests/test_sidecar_case_review.py',
+     'tests/product/agent-policy.test.mjs',
++    'tests/product/renderer-secret-surface.test.mjs',
+     'tests/product/agent-policy-export.test.mjs',
+     'tests/product/batch-journal-store.test.mjs',
+     'tests/product/crash-recovery.test.mjs',

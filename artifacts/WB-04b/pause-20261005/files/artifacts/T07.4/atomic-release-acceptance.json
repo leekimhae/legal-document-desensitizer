@@ -1,0 +1,2190 @@
+{
+  "schemaVersion": 1,
+  "task": "T07.4",
+  "generatedAt": "2026-10-04T16:19:48.107Z",
+  "releaseVersion": "atomic-release-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "ipcConnected": false,
+  "checks": [
+    {
+      "id": "the-engine-unit-suite-passes",
+      "ok": true,
+      "detail": "Ran 78 tests in 3.026s；判定 OK"
+    },
+    {
+      "id": "the-first-release-is-published-at-all",
+      "ok": true,
+      "detail": "一次发布经过 8 个检查点，落到版本 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`，6 个条目 8896 字节"
+    },
+    {
+      "id": "every-checkpoint-is-one-the-contract-prints",
+      "ok": true,
+      "detail": "一次发布经过 8 个检查点：staging-created、candidate-filled、candidate-prepared、version-committed、pointer-written、pointer-switched、instructions-written、done"
+    },
+    {
+      "id": "the-candidate-is-a-sibling-of-the-root-on-the-same-volume",
+      "ok": true,
+      "detail": "暂存区是 `.CaseRedactor.publish-staging-78607aa553a68485eccb338f31bc6fe76c30825eb1881d377c467feaa8d7a4b3-504cbd02-4787-4eb6-9064-887d84c695bb`（与发布根同级=True、被发布根包含=False、与发布根同一个卷=True）"
+    },
+    {
+      "id": "nothing-is-created-inside-the-version-directory-until-the-rename",
+      "ok": true,
+      "detail": "候选填完与校验完时 `versions/` 里有 0/0 个版本，重命名之后有 1 个"
+    },
+    {
+      "id": "the-live-pointer-is-at-every-point-absent-or-whole",
+      "ok": true,
+      "detail": "八处检查点上指针的读数：staging-created=无；candidate-filled=无；candidate-prepared=无；version-committed=无；pointer-written=无；pointer-switched=5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f；instructions-written=5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f；done=5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f（每一处要么没有指针，要么指向一个完整的版本）"
+    },
+    {
+      "id": "the-pointer-is-written-beside-its-name-and-replaced-in-one-step",
+      "ok": true,
+      "detail": "写完同伴文件时指针还不在（`current.json.next` 在），切换之后指针在而同伴不在；指针 155 字节、以换行结束=True"
+    },
+    {
+      "id": "the-note-in-the-root-names-no-version",
+      "ok": true,
+      "detail": "根目录的 `AGENTS.md` 有 2163 字节，提到指针 True，提到 0 个版本号"
+    },
+    {
+      "id": "the-release-holds-what-the-allowlist-carried-and-not-the-source",
+      "ok": true,
+      "detail": "版本里有 7 个条目：清单里的 4 份材料加 `案件材料索引.md`、`safety-report.json`；被拒的 `internal-notes.md` 不在版本里，根目录没有遗留同伴文件（0 个）"
+    },
+    {
+      "id": "the-published-release-is-what-the-index-board-reads",
+      "ok": true,
+      "detail": "上一板重读已发布的版本：说明书的 5 条 entry 行与允许清单搬过去的 4 份材料加脱敏报告逐条相同；提交后再走一遍，索引多出的恰好是发布层后写的 `manifest.json`；整份版本的 7 个文件里，索引不列的只有按名字跳过的 `案件材料索引.md`"
+    },
+    {
+      "id": "the-three-documents-carry-the-keys-the-contract-prints",
+      "ok": true,
+      "detail": "指针 3 个键、清单 7 个键、日志 5 个键（停在 idle）、台账 1 条记录，逐条相符"
+    },
+    {
+      "id": "the-manifest-lists-its-entries-in-the-order-the-contract-prints",
+      "ok": true,
+      "detail": "清单里 6 个条目按 `utf8-bytes` 的字节序排；`U+E000.png` 与 `U+20BB7.png` 这两个名字若改按码元排会前后互换，所以这条顺序不是两种规则都同意的那一种"
+    },
+    {
+      "id": "a-publish-that-ran-to-completion-leaves-an-area-with-no-findings",
+      "ok": true,
+      "detail": "自检说：1 个版本、0 个暂存名、0 个半成品、问题 0 条"
+    },
+    {
+      "id": "publishing-beside-the-first-release-does-not-rewrite-one-byte-of-it",
+      "ok": true,
+      "detail": "第二次发布添了 7 个文件，改动了 1 个（`current.json`）；上一版的 8 个文件逐字节未变"
+    },
+    {
+      "id": "the-pointer-carries-no-relation-between-versions",
+      "ok": true,
+      "detail": "指针只有 `manifestSha256`、`releaseId`、`schemaVersion` 三个键，没有记「上一版」——那份关系在台账里"
+    },
+    {
+      "id": "the-ledger-remembers-where-the-release-came-from",
+      "ok": true,
+      "detail": "台账新添的一条是 published `6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70`（上一版 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`），清单摘要与本次发布逐位相同；盘上 2 个版本，被授予的目录里没有台账（0 个同名文件）"
+    },
+    {
+      "id": "a-number-that-is-taken-is-refused-having-written-nothing",
+      "ok": true,
+      "detail": "重发 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f` 得到 VERSION_EXISTS，暂存区剩 0 个候选，整棵树 一个字节都没变"
+    },
+    {
+      "id": "the-same-number-in-another-case-is-the-same-number",
+      "ok": true,
+      "detail": "拿 `5B1F0A34-7C62-4D51-9E83-1A2B3C4D5E6F` 去开一次发布，得到 VERSION_EXISTS，暂存区剩 0 个候选"
+    },
+    {
+      "id": "switching-to-the-version-that-is-already-current-changes-nothing",
+      "ok": true,
+      "detail": "对当前版本再切一次得到 ALREADY_CURRENT，指针字节未变"
+    },
+    {
+      "id": "the-inspection-names-no-path-from-this-machine",
+      "ok": true,
+      "detail": "报告有 1533 字节，含 0 个本机路径片段，提到 2 个版本、0 个暂存名"
+    },
+    {
+      "id": "the-inspection-agrees-with-a-second-enumeration-of-the-same-area",
+      "ok": true,
+      "detail": "报告与逐层列举都说：版本 5b1f0a34、6c2e1b45、暂存 0、半成品 0；报告说一致=True、问题 0 条"
+    },
+    {
+      "id": "the-child-dies-at-the-point-it-was-told-to",
+      "ok": true,
+      "detail": "8 个检查点各杀了一个进程，退出码是 70"
+    },
+    {
+      "id": "an-interruption-leaves-the-pointer-absent-or-pointing-at-a-whole-version",
+      "ok": true,
+      "detail": "八处检查点上指针的完整性：staging-created=完整、candidate-filled=完整、candidate-prepared=完整、version-committed=完整、pointer-written=完整、pointer-switched=完整、instructions-written=完整、done=完整"
+    },
+    {
+      "id": "an-interruption-leaves-the-pointer-either-the-old-release-or-the-new-one",
+      "ok": true,
+      "detail": "八处检查点上指针指向：staging-created=5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f、candidate-filled=5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f、candidate-prepared=5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f、version-committed=5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f、pointer-written=5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f、pointer-switched=6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70、instructions-written=6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70、done=6"
+    },
+    {
+      "id": "an-interruption-does-not-put-a-candidate-inside-the-release-root",
+      "ok": true,
+      "detail": "八处中断之后发布根里都没有暂存目录；候选留在发布根的父目录里（各为 1/1/1/0/0/0/0/0 个），它们是发布根的兄弟，由恢复删掉"
+    },
+    {
+      "id": "an-interruption-leaves-the-previous-release-byte-for-byte",
+      "ok": true,
+      "detail": "中断之后上一版的 7 个文件在 8/8 处逐字节未变"
+    },
+    {
+      "id": "recovery-puts-the-interrupted-area-back-into-a-state-a-reader-can-live-with",
+      "ok": true,
+      "detail": "八个检查点恢复之后：没有候选、没有半成品、指针各自指向 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`、`5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`、`5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`、`5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`、`5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`、`6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70`、`6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70`、`6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70`"
+    },
+    {
+      "id": "recovery-changes-nothing-the-second-time",
+      "ok": true,
+      "detail": "第二次恢复在 8/8 个检查点上让整棵树逐字节不变"
+    },
+    {
+      "id": "a-version-that-was-committed-but-not-pointed-at-is-kept-and-not-deleted",
+      "ok": true,
+      "detail": "版本已就位而指针未换的那两处，恢复之后仍留着未受引用的 `6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70`"
+    },
+    {
+      "id": "recovery-refuses-to-guess-between-two-candidates",
+      "ok": true,
+      "detail": "两个版本都在、指针不在时恢复得到 POINTER_DANGLING，整棵树 一个字节都没改"
+    },
+    {
+      "id": "recovery-repairs-the-pointer-when-there-is-exactly-one-candidate",
+      "ok": true,
+      "detail": "盘上只有 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f` 时恢复的动作是 repaired-pointer:5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f，之后指针指向 5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+    },
+    {
+      "id": "recovery-does-not-route-around-a-version-edited-after-publication",
+      "ok": true,
+      "detail": "把已发布版本的正文改了一个字节（清单没动）之后恢复得到 POINTER_DANGLING，树 未被改动"
+    },
+    {
+      "id": "recovery-refuses-a-journal-it-cannot-read-and-keeps-the-disk",
+      "ok": true,
+      "detail": "日志是一段坏字节时恢复得到 JOURNAL_INVALID，发布区 0 个文件与日志本身都原样"
+    },
+    {
+      "id": "going-back-changes-one-file-and-no-version",
+      "ok": true,
+      "detail": "回退改动了 1 个文件（`current.json`），两个版本 15 个文件一个都没动"
+    },
+    {
+      "id": "going-back-without-naming-a-version-is-refused",
+      "ok": true,
+      "detail": "不点名版本的回退得到 RELEASE_ID_INVALID，树未变"
+    },
+    {
+      "id": "going-back-appends-both-ends-to-the-ledger",
+      "ok": true,
+      "detail": "台账从 2 条增到 3 条，新的一条是 rolled-back：`5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f` ← `6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70`"
+    },
+    {
+      "id": "the-release-left-behind-is-still-available-to-go-back-to",
+      "ok": true,
+      "detail": "从 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f` 再点名回到 `6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70`；盘上 2 个版本都仍然完整（`5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`、`6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70`）"
+    },
+    {
+      "id": "going-back-to-a-version-that-is-not-there-is-refused-and-writes-nothing",
+      "ok": true,
+      "detail": "回退到一个不在盘上的编号得到 NO_VERSION，树未变"
+    },
+    {
+      "id": "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+      "ok": true,
+      "detail": "同一棵候选：没被动过时提交并切换成功（当前 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`），清单多一个字节时被 CANDIDATE_DRIFT 抓住（不是崩溃、不是别的码）"
+    },
+    {
+      "id": "the-name-rules-answer-the-battery-the-corpus-declares-not-disagreeing",
+      "ok": true,
+      "detail": "12 个名字：扩展名与所在目录的实测答案与本文件第二遍实现逐条相同"
+    },
+    {
+      "id": "the-version-number-rule-answers-the-battery-the-corpus-declares-not-disagreeing",
+      "ok": true,
+      "detail": "16 个版本号形状：本层的接受/拒绝与本文件第二遍实现逐条相同（拒了 11 个）"
+    },
+    {
+      "id": "the-sweep-ran-every-check",
+      "ok": true,
+      "detail": "40 条检查"
+    },
+    {
+      "id": "the-sweep-tripped-over-no-guard-of-its-own-accord",
+      "ok": true,
+      "detail": "一次干净扫描里本层没有自相矛盾（未预料的守卫 0 个）"
+    },
+    {
+      "id": "the-fixture-is-what-its-generator-produces",
+      "ok": true,
+      "detail": "atomic-release fixture: 3 release(s), 12 name(s), 16 release-number shape(s), sha256 d32de1e16688272a"
+    },
+    {
+      "id": "the-checked-in-contracts-are-what-their-generator-produces",
+      "ok": true,
+      "detail": "atomic-release contracts: 5 document(s) verified under contracts\\publish"
+    },
+    {
+      "id": "the-pin-the-engine-and-the-renderer-print-one-vocabulary",
+      "ok": true,
+      "detail": "50 个契约键逐一比对：Python 引擎、TypeScript 契约与签入的 pin 三方一致（13 个停码分在 4 个阶段、2 个守卫、8 个检查点）"
+    },
+    {
+      "id": "every-stop-is-answered-at-exactly-one-stage-and-every-guard-at-none",
+      "ok": true,
+      "detail": "13 个停码各自恰好属于一个阶段，四个阶段的并集与停码表逐条相同；2 个守卫在码表里但不属于任何阶段"
+    },
+    {
+      "id": "the-checkpoints-are-the-eight-names-the-contract-prints-in-that-order",
+      "ok": true,
+      "detail": "八个检查点：staging-created、candidate-filled、candidate-prepared、version-committed、pointer-written、pointer-switched、instructions-written、done"
+    },
+    {
+      "id": "the-engine-and-this-file-answer-one-name-the-same-way",
+      "ok": true,
+      "detail": "12 个名字的扩展名与所在目录，两种语言逐条给出同一个答案"
+    },
+    {
+      "id": "the-engine-and-this-file-answer-one-version-number-the-same-way",
+      "ok": true,
+      "detail": "16 个版本号形状，两种语言逐条给出同一个接受／拒绝（拒了 11 个）"
+    },
+    {
+      "id": "the-entries-are-listed-in-the-order-the-contract-prints",
+      "ok": true,
+      "detail": "6 个条目按 utf-8 字节序排列；同样的名字按码元排会变成另一种顺序（两条规则在这批名字上确实分歧）"
+    },
+    {
+      "id": "the-corpus-holds-two-names-the-two-order-rules-disagree-about",
+      "ok": true,
+      "detail": "`U+E000.png、U+D842U+DFB7.png` 按字节排与按码元排的前后关系相反"
+    },
+    {
+      "id": "a-second-language-recomputes-the-content-digest-from-the-files",
+      "ok": true,
+      "detail": "在 JavaScript 里重新走盘得到 6 个条目、8896 字节，内容摘要与清单里的 05553a77a92dba91… 逐位相同"
+    },
+    {
+      "id": "the-three-documents-on-disk-are-the-shapes-the-pin-declares",
+      "ok": true,
+      "detail": "盘上的指针（3 个键）、清单（7 个）与日志（5 个）各自通过它自己那份 schema"
+    },
+    {
+      "id": "every-lie-the-shapes-are-written-against-is-actually-refused",
+      "ok": true,
+      "detail": "8 条谎各被它那一份 schema 拒掉（三条形状的判据都在 `superRefine` 里，而 `toJSONSchema` 会把它丢掉，所以只能喂它一条谎来问）"
+    },
+    {
+      "id": "a-release-can-be-seeded-to-interrupt",
+      "ok": true,
+      "detail": "8 个检查点各播出了一个待中断的发布"
+    },
+    {
+      "id": "eight-killed-children-exit-at-the-points-they-were-told-to",
+      "ok": true,
+      "detail": "8/8 个子进程在指定检查点以 70 退出（不是异常展开，是进程直接消失）"
+    },
+    {
+      "id": "every-interruption-leaves-the-pointer-either-the-old-bytes-or-the-new-ones",
+      "ok": true,
+      "detail": "八处中断后 `current.json` 的字节：staging-created=previous、candidate-filled=previous、candidate-prepared=previous、version-committed=previous、pointer-written=previous、pointer-switched=new、instructions-written=new、done=new（旧版 155 字节；两种答案都被遇到，没有一个是别的什么）"
+    },
+    {
+      "id": "no-interruption-leaves-a-candidate-inside-the-release-root",
+      "ok": true,
+      "detail": "八处中断后发布根里都没有候选；前三个检查点上候选留在发布根的父目录里（各为 1/1/1 个），恢复之后父目录里也没有了"
+    },
+    {
+      "id": "no-interruption-changes-the-release-that-was-current",
+      "ok": true,
+      "detail": "上一版 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f` 的清单摘要与逐条目树摘要在八处中断之后、以及恢复之后都与中断前相同（树摘要 05553a77a92dba91…）"
+    },
+    {
+      "id": "an-interruption-leaves-a-record-of-the-publish-that-was-in-flight",
+      "ok": true,
+      "detail": "八处中断留下的日志状态：staging-created=staging、candidate-filled=staging、candidate-prepared=staging、version-committed=staging、pointer-written=committed、pointer-switched=committed、instructions-written=committed、done=idle"
+    },
+    {
+      "id": "recovery-after-every-interruption-leaves-one-whole-version-current",
+      "ok": true,
+      "detail": "八处恢复之后：候选与半成品为 0、指针各指向一个逐字节完整的版本（5b1f0a34、5b1f0a34、5b1f0a34、5b1f0a34、5b1f0a34、6c2e1b45、6c2e1b45、6c2e1b45）、日志都停在 idle 且自检一致"
+    },
+    {
+      "id": "recovery-reports-the-publish-that-was-in-flight",
+      "ok": true,
+      "detail": "恢复报出的待办：staging-created=staging、candidate-filled=staging、candidate-prepared=staging、version-committed=staging、pointer-written=committed、pointer-switched=committed、instructions-written=committed、done=无"
+    },
+    {
+      "id": "eight-mutations-were-declared-before-any-of-them-was-applied",
+      "ok": true,
+      "detail": "9 个变异，其中 8 个声明了失败集，锚点逐条唯一"
+    },
+    {
+      "id": "every-mutation-was-caught-by-the-check-that-named-it",
+      "ok": true,
+      "detail": "[\"the-candidate-is-staged-inside-the-release-root:caught-as-declared\",\"a-taken-version-number-is-not-asked-about:caught-as-declared\",\"the-pointer-is-written-in-place:caught-as-declared\",\"the-candidate-drift-guard-is-removed:caught-as-declared\",\"the-candidate-drift-guard-fires-on-every-commit:caught-as-declared\",\"the-pointer-drift-guard-fires-on-every-switch:caught-as-declared\",\"recovery-picks-a-ve"
+    },
+    {
+      "id": "the-control-mutation-left-the-sweep-green",
+      "ok": true,
+      "detail": "只改一句文档字符串的变异没有让任何检查变红"
+    },
+    {
+      "id": "every-mutation-restored-its-file-byte-for-byte",
+      "ok": true,
+      "detail": "9 个变异改动了引擎并逐字节还原，0 个从未落笔"
+    },
+    {
+      "id": "every-mutation-declares-why-it-exists",
+      "ok": true,
+      "detail": "9 条意图记录在案"
+    },
+    {
+      "id": "the-candidate-drift-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "校验过的候选与提交时的候选不是同一棵树时 SENSITIVE_PUBLISH_CANDIDATE_DRIFT 真的响过（按名字认出，而不是崩成 harness-crash）"
+    },
+    {
+      "id": "the-pointer-drift-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "写出去的指针与读回来的不是同一份时 SENSITIVE_PUBLISH_POINTER_DRIFT 真的响过（按名字认出，而不是崩成 harness-crash）"
+    },
+    {
+      "id": "the-mutated-sweeps-raised-no-other-guard",
+      "ok": true,
+      "detail": "变异下观察到守卫码：SENSITIVE_PUBLISH_CANDIDATE_DRIFT、SENSITIVE_PUBLISH_POINTER_DRIFT"
+    },
+    {
+      "id": "the-sweep-is-green-once-the-engine-is-restored",
+      "ok": true,
+      "detail": "没有给下一个读者留下红的产物，也没有留下会误响的守卫"
+    },
+    {
+      "id": "the-limits-are-stated-rather-than-implied",
+      "ok": true,
+      "detail": "12 条已知限制记录在案"
+    },
+    {
+      "id": "the-artefact-carries-no-release-text",
+      "ok": true,
+      "detail": "夹具里 3 段正文没有一段出现在产物里：只带计数、指纹、拒绝码与相对路径名"
+    },
+    {
+      "id": "the-artefact-leaks-neither-a-path-nor-a-value",
+      "ok": true,
+      "detail": "相对路径、计数与指纹：盘符路径、本仓库目录名、构建目录与运行目录都搜不到"
+    },
+    {
+      "id": "every-check-explains-itself-in-one-line",
+      "ok": true,
+      "detail": "连同本条共 76 条检查逐条自述：一行、非空、不超过 400 字"
+    },
+    {
+      "id": "no-two-checks-in-this-table-share-a-name",
+      "ok": true,
+      "detail": "76 个检查名各自只出现一次"
+    }
+  ],
+  "measurements": {
+    "engine": {
+      "names": [
+        {
+          "canonicalDirectory": "documents",
+          "declared": ".md",
+          "directory": "documents",
+          "engineExtensions": [
+            ".md"
+          ],
+          "extension": ".md",
+          "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "ownDirectory": "documents",
+          "ownExtension": ".md",
+          "ownExtensions": [
+            ".md"
+          ]
+        },
+        {
+          "canonicalDirectory": "documents",
+          "declared": ".md",
+          "directory": "documents",
+          "engineExtensions": [
+            ".md"
+          ],
+          "extension": ".md",
+          "name": "a1b2c3d4-1111-4a11-8a11-111111111111.MD",
+          "ownDirectory": "documents",
+          "ownExtension": ".md",
+          "ownExtensions": [
+            ".md"
+          ]
+        },
+        {
+          "canonicalDirectory": "documents",
+          "declared": ".md",
+          "directory": "documents",
+          "engineExtensions": [
+            ".md"
+          ],
+          "extension": ".md",
+          "name": "Ａ.ＭＤ",
+          "ownDirectory": "documents",
+          "ownExtension": ".md",
+          "ownExtensions": [
+            ".md"
+          ]
+        },
+        {
+          "canonicalDirectory": "documents",
+          "declared": ".bak",
+          "directory": "documents",
+          "engineExtensions": [
+            ".md"
+          ],
+          "extension": ".bak",
+          "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md.bak",
+          "ownDirectory": "documents",
+          "ownExtension": ".bak",
+          "ownExtensions": [
+            ".md"
+          ]
+        },
+        {
+          "canonicalDirectory": "documents",
+          "declared": "",
+          "directory": "documents",
+          "engineExtensions": [
+            ".md"
+          ],
+          "extension": "",
+          "name": "md",
+          "ownDirectory": "documents",
+          "ownExtension": "",
+          "ownExtensions": [
+            ".md"
+          ]
+        },
+        {
+          "canonicalDirectory": "documents",
+          "declared": "",
+          "directory": "documents",
+          "engineExtensions": [
+            ".md"
+          ],
+          "extension": "",
+          "name": ".md",
+          "ownDirectory": "documents",
+          "ownExtension": "",
+          "ownExtensions": [
+            ".md"
+          ]
+        },
+        {
+          "canonicalDirectory": "documents",
+          "declared": ".md",
+          "directory": "Documents",
+          "engineExtensions": [
+            ".md"
+          ],
+          "extension": ".md",
+          "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "ownDirectory": "Documents",
+          "ownExtension": ".md",
+          "ownExtensions": [
+            ".md"
+          ]
+        },
+        {
+          "canonicalDirectory": "assets",
+          "declared": ".md",
+          "directory": "ＡＳＳＥＴＳ",
+          "engineExtensions": [
+            ".png"
+          ],
+          "extension": ".md",
+          "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "ownDirectory": "ＡＳＳＥＴＳ",
+          "ownExtension": ".md",
+          "ownExtensions": [
+            ".png"
+          ]
+        },
+        {
+          "canonicalDirectory": "documents",
+          "declared": ".png",
+          "directory": "documents",
+          "engineExtensions": [
+            ".md"
+          ],
+          "extension": ".png",
+          "name": "a1b2c3d4-1111-4a11-8a11-111111111111.png",
+          "ownDirectory": "documents",
+          "ownExtension": ".png",
+          "ownExtensions": [
+            ".md"
+          ]
+        },
+        {
+          "canonicalDirectory": "assets",
+          "declared": ".md",
+          "directory": "assets",
+          "engineExtensions": [
+            ".png"
+          ],
+          "extension": ".md",
+          "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "ownDirectory": "assets",
+          "ownExtension": ".md",
+          "ownExtensions": [
+            ".png"
+          ]
+        },
+        {
+          "canonicalDirectory": null,
+          "declared": ".md",
+          "directory": "scratch",
+          "engineExtensions": [],
+          "extension": ".md",
+          "name": "a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "ownDirectory": null,
+          "ownExtension": ".md",
+          "ownExtensions": null
+        },
+        {
+          "canonicalDirectory": "assets",
+          "declared": ".md",
+          "directory": "assets",
+          "engineExtensions": [
+            ".png"
+          ],
+          "extension": ".md",
+          "name": "附表.md",
+          "ownDirectory": "assets",
+          "ownExtension": ".md",
+          "ownExtensions": [
+            ".png"
+          ]
+        }
+      ],
+      "releaseIds": [
+        {
+          "declared": false,
+          "engine": null,
+          "own": null,
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+        },
+        {
+          "declared": false,
+          "engine": null,
+          "own": null,
+          "releaseId": "2026-09-13T21-47-39"
+        },
+        {
+          "declared": false,
+          "engine": null,
+          "own": null,
+          "releaseId": "2026-09-13.1"
+        },
+        {
+          "declared": false,
+          "engine": null,
+          "own": null,
+          "releaseId": "release_2026-09"
+        },
+        {
+          "declared": false,
+          "engine": null,
+          "own": null,
+          "releaseId": "9f3a"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "leading-dot",
+          "releaseId": ".."
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "leading-dot",
+          "releaseId": "../escape"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "character",
+          "releaseId": "a/b"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "character",
+          "releaseId": "a\\b"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "character",
+          "releaseId": "a:b"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "character",
+          "releaseId": "附表"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "device",
+          "releaseId": "con"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "device",
+          "releaseId": "COM1"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "device",
+          "releaseId": "nul.txt"
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "empty",
+          "releaseId": ""
+        },
+        {
+          "declared": true,
+          "engine": "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+          "own": "too-long",
+          "releaseId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    },
+    "crashes": [
+      {
+        "checkpoint": "staging-created",
+        "seeded": true,
+        "exit": 70,
+        "pointer": "previous",
+        "oldPointerByteCount": 155,
+        "stagingOutside": [
+          ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-d5675b9a-a182-430e-b43c-9b94d5e1bef9"
+        ],
+        "stagingInside": [],
+        "journalState": "staging",
+        "versionBefore": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterInterruption": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterRecovery": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "recovered": {
+          "actions": [
+            "removed-staging:.CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-d5675b9a-a182-430e-b43c-9b94d5e1bef9",
+            "cleared-journal"
+          ],
+          "consistent": true,
+          "ok": true,
+          "pending": {
+            "releaseId": null,
+            "staging": ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-d5675b9a-a182-430e-b43c-9b94d5e1bef9",
+            "state": "staging"
+          },
+          "pointerRepaired": false,
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "removedStaging": [
+            ".CaseRedactor.publish-staging-055b872b3aae0e42ea3005e4142d5748be3440af64f7dabc8ac3f87288963af7-d5675b9a-a182-430e-b43c-9b94d5e1bef9"
+          ],
+          "unreferenced": []
+        },
+        "after": {
+          "installed": [
+            "AGENTS.md",
+            "current.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/附图.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/𠮷.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/manifest.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/safety-report.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/案件材料索引.md"
+          ],
+          "journal": {
+            "releaseId": null,
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1,
+            "staging": null,
+            "state": "idle"
+          },
+          "journalPresent": true,
+          "journalStray": false,
+          "ledger": {
+            "entries": [
+              {
+                "kind": "published",
+                "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+                "previousReleaseId": null,
+                "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+              }
+            ],
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1
+          },
+          "ledgerInsideRoot": [],
+          "ledgerPresent": true,
+          "ledgerStray": false,
+          "pointerByteSize": 155,
+          "pointerEndsWithNewline": true,
+          "pointerPresent": true,
+          "pointerReadable": true,
+          "pointerReleaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "pointerStandsBehind": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ],
+          "rootDigest": "f972663e3b118361f76b6e44ada5284c817ea8432647732f5d3fbefc0e5a84cf",
+          "staging": [],
+          "stagingInsideRoot": [],
+          "strays": [],
+          "versions": [
+            {
+              "entryCount": 6,
+              "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+              "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+              "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+              "whole": true,
+              "why": null
+            }
+          ],
+          "wholeVersions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ]
+        }
+      },
+      {
+        "checkpoint": "candidate-filled",
+        "seeded": true,
+        "exit": 70,
+        "pointer": "previous",
+        "oldPointerByteCount": 155,
+        "stagingOutside": [
+          ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-ca5eb5d5-c1c1-4343-87a0-55996d8b40c6"
+        ],
+        "stagingInside": [],
+        "journalState": "staging",
+        "versionBefore": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterInterruption": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterRecovery": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "recovered": {
+          "actions": [
+            "removed-staging:.CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-ca5eb5d5-c1c1-4343-87a0-55996d8b40c6",
+            "cleared-journal"
+          ],
+          "consistent": true,
+          "ok": true,
+          "pending": {
+            "releaseId": null,
+            "staging": ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-ca5eb5d5-c1c1-4343-87a0-55996d8b40c6",
+            "state": "staging"
+          },
+          "pointerRepaired": false,
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "removedStaging": [
+            ".CaseRedactor.publish-staging-eccf1546ca6882b9f497dabd5ec4b702c65718bea5ab538a44404502251c94ec-ca5eb5d5-c1c1-4343-87a0-55996d8b40c6"
+          ],
+          "unreferenced": []
+        },
+        "after": {
+          "installed": [
+            "AGENTS.md",
+            "current.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/附图.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/𠮷.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/manifest.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/safety-report.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/案件材料索引.md"
+          ],
+          "journal": {
+            "releaseId": null,
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1,
+            "staging": null,
+            "state": "idle"
+          },
+          "journalPresent": true,
+          "journalStray": false,
+          "ledger": {
+            "entries": [
+              {
+                "kind": "published",
+                "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+                "previousReleaseId": null,
+                "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+              }
+            ],
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1
+          },
+          "ledgerInsideRoot": [],
+          "ledgerPresent": true,
+          "ledgerStray": false,
+          "pointerByteSize": 155,
+          "pointerEndsWithNewline": true,
+          "pointerPresent": true,
+          "pointerReadable": true,
+          "pointerReleaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "pointerStandsBehind": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ],
+          "rootDigest": "f972663e3b118361f76b6e44ada5284c817ea8432647732f5d3fbefc0e5a84cf",
+          "staging": [],
+          "stagingInsideRoot": [],
+          "strays": [],
+          "versions": [
+            {
+              "entryCount": 6,
+              "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+              "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+              "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+              "whole": true,
+              "why": null
+            }
+          ],
+          "wholeVersions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ]
+        }
+      },
+      {
+        "checkpoint": "candidate-prepared",
+        "seeded": true,
+        "exit": 70,
+        "pointer": "previous",
+        "oldPointerByteCount": 155,
+        "stagingOutside": [
+          ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-4c764bf4-4d31-48ba-aa94-9010e0a6c181"
+        ],
+        "stagingInside": [],
+        "journalState": "staging",
+        "versionBefore": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterInterruption": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterRecovery": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "recovered": {
+          "actions": [
+            "removed-staging:.CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-4c764bf4-4d31-48ba-aa94-9010e0a6c181",
+            "cleared-journal"
+          ],
+          "consistent": true,
+          "ok": true,
+          "pending": {
+            "releaseId": null,
+            "staging": ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-4c764bf4-4d31-48ba-aa94-9010e0a6c181",
+            "state": "staging"
+          },
+          "pointerRepaired": false,
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "removedStaging": [
+            ".CaseRedactor.publish-staging-95dc02801631b04eed87062873655da1326d4e2c51d2d7ac8c7ba4ffc6e7ca0d-4c764bf4-4d31-48ba-aa94-9010e0a6c181"
+          ],
+          "unreferenced": []
+        },
+        "after": {
+          "installed": [
+            "AGENTS.md",
+            "current.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/附图.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/𠮷.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/manifest.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/safety-report.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/案件材料索引.md"
+          ],
+          "journal": {
+            "releaseId": null,
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1,
+            "staging": null,
+            "state": "idle"
+          },
+          "journalPresent": true,
+          "journalStray": false,
+          "ledger": {
+            "entries": [
+              {
+                "kind": "published",
+                "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+                "previousReleaseId": null,
+                "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+              }
+            ],
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1
+          },
+          "ledgerInsideRoot": [],
+          "ledgerPresent": true,
+          "ledgerStray": false,
+          "pointerByteSize": 155,
+          "pointerEndsWithNewline": true,
+          "pointerPresent": true,
+          "pointerReadable": true,
+          "pointerReleaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "pointerStandsBehind": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ],
+          "rootDigest": "f972663e3b118361f76b6e44ada5284c817ea8432647732f5d3fbefc0e5a84cf",
+          "staging": [],
+          "stagingInsideRoot": [],
+          "strays": [],
+          "versions": [
+            {
+              "entryCount": 6,
+              "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+              "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+              "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+              "whole": true,
+              "why": null
+            }
+          ],
+          "wholeVersions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ]
+        }
+      },
+      {
+        "checkpoint": "version-committed",
+        "seeded": true,
+        "exit": 70,
+        "pointer": "previous",
+        "oldPointerByteCount": 155,
+        "stagingOutside": [],
+        "stagingInside": [],
+        "journalState": "staging",
+        "versionBefore": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterInterruption": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterRecovery": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "recovered": {
+          "actions": [
+            "kept-unreferenced:6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+            "cleared-journal"
+          ],
+          "consistent": true,
+          "ok": true,
+          "pending": {
+            "releaseId": null,
+            "staging": ".CaseRedactor.publish-staging-489d5071bb4f899fa1111d287986ae6aeac3295281292e6202eb20019f1b7a6f-f512ae6b-60a0-420d-a26b-b4ce72e49615",
+            "state": "staging"
+          },
+          "pointerRepaired": false,
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "removedStaging": [],
+          "unreferenced": [
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ]
+        },
+        "after": {
+          "installed": [
+            "AGENTS.md",
+            "current.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/附图.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/𠮷.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/manifest.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/safety-report.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/案件材料索引.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/附图.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/𠮷.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/documents/b2c3d4e5-2222-4b22-8b22-222222222222.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/manifest.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/safety-report.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/案件材料索引.md"
+          ],
+          "journal": {
+            "releaseId": null,
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1,
+            "staging": null,
+            "state": "idle"
+          },
+          "journalPresent": true,
+          "journalStray": false,
+          "ledger": {
+            "entries": [
+              {
+                "kind": "published",
+                "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+                "previousReleaseId": null,
+                "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+              }
+            ],
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1
+          },
+          "ledgerInsideRoot": [],
+          "ledgerPresent": true,
+          "ledgerStray": false,
+          "pointerByteSize": 155,
+          "pointerEndsWithNewline": true,
+          "pointerPresent": true,
+          "pointerReadable": true,
+          "pointerReleaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "pointerStandsBehind": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ],
+          "rootDigest": "c20e09a7b0bde0b6e36bfc282d176fb144d499c8e2134dcabf7d9ee2f1bb7320",
+          "staging": [],
+          "stagingInsideRoot": [],
+          "strays": [],
+          "versions": [
+            {
+              "entryCount": 6,
+              "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+              "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+              "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+              "whole": true,
+              "why": null
+            },
+            {
+              "entryCount": 6,
+              "manifestDigest": "a827e23d8cb487dc2171474abf22fef898e9c616fbbdb83d19aed3f5fb7caac9",
+              "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+              "treeDigest": "cf751efabc0dcd0019a4e1bab58f5ebea7e9fd0d8eb343a156238487c1beae0e",
+              "whole": true,
+              "why": null
+            }
+          ],
+          "wholeVersions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ]
+        }
+      },
+      {
+        "checkpoint": "pointer-written",
+        "seeded": true,
+        "exit": 70,
+        "pointer": "previous",
+        "oldPointerByteCount": 155,
+        "stagingOutside": [],
+        "stagingInside": [],
+        "journalState": "committed",
+        "versionBefore": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterInterruption": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterRecovery": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "recovered": {
+          "actions": [
+            "removed-stray:current.json.next",
+            "kept-unreferenced:6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+            "cleared-journal"
+          ],
+          "consistent": true,
+          "ok": true,
+          "pending": {
+            "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+            "staging": null,
+            "state": "committed"
+          },
+          "pointerRepaired": false,
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "removedStaging": [],
+          "unreferenced": [
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ]
+        },
+        "after": {
+          "installed": [
+            "AGENTS.md",
+            "current.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/附图.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/𠮷.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/manifest.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/safety-report.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/案件材料索引.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/附图.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/𠮷.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/documents/b2c3d4e5-2222-4b22-8b22-222222222222.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/manifest.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/safety-report.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/案件材料索引.md"
+          ],
+          "journal": {
+            "releaseId": null,
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1,
+            "staging": null,
+            "state": "idle"
+          },
+          "journalPresent": true,
+          "journalStray": false,
+          "ledger": {
+            "entries": [
+              {
+                "kind": "published",
+                "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+                "previousReleaseId": null,
+                "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+              }
+            ],
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1
+          },
+          "ledgerInsideRoot": [],
+          "ledgerPresent": true,
+          "ledgerStray": false,
+          "pointerByteSize": 155,
+          "pointerEndsWithNewline": true,
+          "pointerPresent": true,
+          "pointerReadable": true,
+          "pointerReleaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "pointerStandsBehind": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ],
+          "rootDigest": "c20e09a7b0bde0b6e36bfc282d176fb144d499c8e2134dcabf7d9ee2f1bb7320",
+          "staging": [],
+          "stagingInsideRoot": [],
+          "strays": [],
+          "versions": [
+            {
+              "entryCount": 6,
+              "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+              "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+              "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+              "whole": true,
+              "why": null
+            },
+            {
+              "entryCount": 6,
+              "manifestDigest": "a827e23d8cb487dc2171474abf22fef898e9c616fbbdb83d19aed3f5fb7caac9",
+              "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+              "treeDigest": "cf751efabc0dcd0019a4e1bab58f5ebea7e9fd0d8eb343a156238487c1beae0e",
+              "whole": true,
+              "why": null
+            }
+          ],
+          "wholeVersions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ]
+        }
+      },
+      {
+        "checkpoint": "pointer-switched",
+        "seeded": true,
+        "exit": 70,
+        "pointer": "new",
+        "oldPointerByteCount": 155,
+        "stagingOutside": [],
+        "stagingInside": [],
+        "journalState": "committed",
+        "versionBefore": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterInterruption": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterRecovery": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "recovered": {
+          "actions": [
+            "kept-unreferenced:5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "cleared-journal"
+          ],
+          "consistent": true,
+          "ok": true,
+          "pending": {
+            "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+            "staging": null,
+            "state": "committed"
+          },
+          "pointerRepaired": false,
+          "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+          "removedStaging": [],
+          "unreferenced": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ]
+        },
+        "after": {
+          "installed": [
+            "AGENTS.md",
+            "current.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/附图.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/𠮷.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/manifest.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/safety-report.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/案件材料索引.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/附图.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/𠮷.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/documents/b2c3d4e5-2222-4b22-8b22-222222222222.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/manifest.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/safety-report.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/案件材料索引.md"
+          ],
+          "journal": {
+            "releaseId": null,
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1,
+            "staging": null,
+            "state": "idle"
+          },
+          "journalPresent": true,
+          "journalStray": false,
+          "ledger": {
+            "entries": [
+              {
+                "kind": "published",
+                "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+                "previousReleaseId": null,
+                "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+              }
+            ],
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1
+          },
+          "ledgerInsideRoot": [],
+          "ledgerPresent": true,
+          "ledgerStray": false,
+          "pointerByteSize": 155,
+          "pointerEndsWithNewline": true,
+          "pointerPresent": true,
+          "pointerReadable": true,
+          "pointerReleaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+          "pointerStandsBehind": [
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ],
+          "rootDigest": "245b0cff280d0c1c017a58388e900e32a5d25e4e3e080c6ce19da1302fb399bc",
+          "staging": [],
+          "stagingInsideRoot": [],
+          "strays": [],
+          "versions": [
+            {
+              "entryCount": 6,
+              "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+              "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+              "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+              "whole": true,
+              "why": null
+            },
+            {
+              "entryCount": 6,
+              "manifestDigest": "a827e23d8cb487dc2171474abf22fef898e9c616fbbdb83d19aed3f5fb7caac9",
+              "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+              "treeDigest": "cf751efabc0dcd0019a4e1bab58f5ebea7e9fd0d8eb343a156238487c1beae0e",
+              "whole": true,
+              "why": null
+            }
+          ],
+          "wholeVersions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ]
+        }
+      },
+      {
+        "checkpoint": "instructions-written",
+        "seeded": true,
+        "exit": 70,
+        "pointer": "new",
+        "oldPointerByteCount": 155,
+        "stagingOutside": [],
+        "stagingInside": [],
+        "journalState": "committed",
+        "versionBefore": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterInterruption": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterRecovery": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "recovered": {
+          "actions": [
+            "kept-unreferenced:5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "cleared-journal"
+          ],
+          "consistent": true,
+          "ok": true,
+          "pending": {
+            "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+            "staging": null,
+            "state": "committed"
+          },
+          "pointerRepaired": false,
+          "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+          "removedStaging": [],
+          "unreferenced": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ]
+        },
+        "after": {
+          "installed": [
+            "AGENTS.md",
+            "current.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/附图.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/𠮷.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/manifest.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/safety-report.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/案件材料索引.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/附图.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/𠮷.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/documents/b2c3d4e5-2222-4b22-8b22-222222222222.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/manifest.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/safety-report.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/案件材料索引.md"
+          ],
+          "journal": {
+            "releaseId": null,
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1,
+            "staging": null,
+            "state": "idle"
+          },
+          "journalPresent": true,
+          "journalStray": false,
+          "ledger": {
+            "entries": [
+              {
+                "kind": "published",
+                "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+                "previousReleaseId": null,
+                "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+              }
+            ],
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1
+          },
+          "ledgerInsideRoot": [],
+          "ledgerPresent": true,
+          "ledgerStray": false,
+          "pointerByteSize": 155,
+          "pointerEndsWithNewline": true,
+          "pointerPresent": true,
+          "pointerReadable": true,
+          "pointerReleaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+          "pointerStandsBehind": [
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ],
+          "rootDigest": "245b0cff280d0c1c017a58388e900e32a5d25e4e3e080c6ce19da1302fb399bc",
+          "staging": [],
+          "stagingInsideRoot": [],
+          "strays": [],
+          "versions": [
+            {
+              "entryCount": 6,
+              "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+              "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+              "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+              "whole": true,
+              "why": null
+            },
+            {
+              "entryCount": 6,
+              "manifestDigest": "a827e23d8cb487dc2171474abf22fef898e9c616fbbdb83d19aed3f5fb7caac9",
+              "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+              "treeDigest": "cf751efabc0dcd0019a4e1bab58f5ebea7e9fd0d8eb343a156238487c1beae0e",
+              "whole": true,
+              "why": null
+            }
+          ],
+          "wholeVersions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ]
+        }
+      },
+      {
+        "checkpoint": "done",
+        "seeded": true,
+        "exit": 70,
+        "pointer": "new",
+        "oldPointerByteCount": 155,
+        "stagingOutside": [],
+        "stagingInside": [],
+        "journalState": "idle",
+        "versionBefore": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterInterruption": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "versionAfterRecovery": {
+          "entryCount": 6,
+          "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+          "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+          "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+          "whole": true,
+          "why": null
+        },
+        "recovered": {
+          "actions": [
+            "kept-unreferenced:5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ],
+          "consistent": true,
+          "ok": true,
+          "pending": null,
+          "pointerRepaired": false,
+          "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+          "removedStaging": [],
+          "unreferenced": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+          ]
+        },
+        "after": {
+          "installed": [
+            "AGENTS.md",
+            "current.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/附图.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/assets/𠮷.png",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/manifest.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/safety-report.json",
+            "versions/5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f/案件材料索引.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/附图.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/assets/𠮷.png",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/documents/b2c3d4e5-2222-4b22-8b22-222222222222.md",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/manifest.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/safety-report.json",
+            "versions/6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70/案件材料索引.md"
+          ],
+          "journal": {
+            "releaseId": null,
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1,
+            "staging": null,
+            "state": "idle"
+          },
+          "journalPresent": true,
+          "journalStray": false,
+          "ledger": {
+            "entries": [
+              {
+                "kind": "published",
+                "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+                "previousReleaseId": null,
+                "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+              },
+              {
+                "kind": "published",
+                "manifestDigest": "a827e23d8cb487dc2171474abf22fef898e9c616fbbdb83d19aed3f5fb7caac9",
+                "previousReleaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+                "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+              }
+            ],
+            "releaseVersion": "atomic-release-v1",
+            "schemaVersion": 1
+          },
+          "ledgerInsideRoot": [],
+          "ledgerPresent": true,
+          "ledgerStray": false,
+          "pointerByteSize": 155,
+          "pointerEndsWithNewline": true,
+          "pointerPresent": true,
+          "pointerReadable": true,
+          "pointerReleaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+          "pointerStandsBehind": [
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ],
+          "rootDigest": "245b0cff280d0c1c017a58388e900e32a5d25e4e3e080c6ce19da1302fb399bc",
+          "staging": [],
+          "stagingInsideRoot": [],
+          "strays": [],
+          "versions": [
+            {
+              "entryCount": 6,
+              "manifestDigest": "3f50da490a6a509434deae97dd22e6724d60da22f423711869a67727fcb7b3d6",
+              "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+              "treeDigest": "05553a77a92dba91453100067e5fc863a12cfd0a47ee33e7145fecaa9260e580",
+              "whole": true,
+              "why": null
+            },
+            {
+              "entryCount": 6,
+              "manifestDigest": "a827e23d8cb487dc2171474abf22fef898e9c616fbbdb83d19aed3f5fb7caac9",
+              "releaseId": "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+              "treeDigest": "cf751efabc0dcd0019a4e1bab58f5ebea7e9fd0d8eb343a156238487c1beae0e",
+              "whole": true,
+              "why": null
+            }
+          ],
+          "wholeVersions": [
+            "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+            "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+          ]
+        }
+      }
+    ],
+    "mutations": [
+      {
+        "id": "the-candidate-is-staged-inside-the-release-root",
+        "intent": "候选必须落在阅读者说不出名字的地方。把暂存区挪到发布根里面，发布照样会成功——版本、指针、日志都对——只有\"候选在根外、与根同级、同一个卷\"这三件事同时为假，而它们正是\"半个版本住不进被授予的那个名字里\"的全部内容。单元测试一起红，说明那条几何断言是载重的。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "the-candidate-is-a-sibling-of-the-root-on-the-same-volume",
+          "an-interruption-does-not-put-a-candidate-inside-the-release-root",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "the-candidate-is-a-sibling-of-the-root-on-the-same-volume",
+          "an-interruption-does-not-put-a-candidate-inside-the-release-root",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "a-taken-version-number-is-not-asked-about",
+        "intent": "版本号必须先问、且要在写任何东西之前问。撤掉这道折叠比较，\"重发同一个编号\"仍然会被拒——但拒它的是提交那一步的最后一道 `os.path.exists`，而那时整个候选已经建好了：**结果一样，代价不一样**，被具名失败的两条检查量的正是这个代价（暂存区里剩着候选、树变了）。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "a-number-that-is-taken-is-refused-having-written-nothing",
+          "the-same-number-in-another-case-is-the-same-number",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-number-that-is-taken-is-refused-having-written-nothing",
+          "the-same-number-in-another-case-is-the-same-number",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-pointer-is-written-in-place",
+        "intent": "指针只能被替换，不能被截断。就地写会让活指针在一瞬间是半截的：第一次发布时它甚至会在\"写完\"那一刻就已经是新文档，于是\"写完还没换\"这个中间态不存在了。被具名失败的一条量的是这个中间态，另一条量的是恢复对它的判断——把\"版本已就位而指针未换\"那两处的中断读成了指针已经换过。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1,
+          1
+        ],
+        "expectedChecks": [
+          "the-pointer-is-written-beside-its-name-and-replaced-in-one-step",
+          "a-version-that-was-committed-but-not-pointed-at-is-kept-and-not-deleted",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "the-pointer-is-written-beside-its-name-and-replaced-in-one-step",
+          "a-version-that-was-committed-but-not-pointed-at-is-kept-and-not-deleted",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-candidate-drift-guard-is-removed",
+        "intent": "守卫 `CANDIDATE_DRIFT` 说的是一件调用方够得到的事：两次看同一棵候选之间它动了。撤掉它，那份被改过的清单会被照发不误——版本仍在，摘要却是在描述另一棵树。被具名失败的场景量的是两半：没被动过的候选提交得成、被动过的候选被按名字抓住。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-candidate-drift-guard-fires-on-every-commit",
+        "intent": "让守卫永远响：这证明它存在、载重、且扫描台按名字认出它而不是崩成 harness-crash。凡是需要播出一个版本才能往下走的场景都停了，所以被具名失败的是四条种子检查——**它们的存在正是为了在这种时候说一句人话，而不是让扫描台以 `FileNotFoundError` 收场**。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "the-first-release-is-published-at-all",
+          "a-release-can-be-seeded-to-interrupt",
+          "two-releases-can-be-seeded-to-recover-around",
+          "two-releases-can-be-seeded-to-go-back-between",
+          "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": "SENSITIVE_PUBLISH_CANDIDATE_DRIFT",
+        "observedGuards": [
+          "SENSITIVE_PUBLISH_CANDIDATE_DRIFT"
+        ],
+        "caughtBy": [
+          "the-first-release-is-published-at-all",
+          "a-release-can-be-seeded-to-interrupt",
+          "two-releases-can-be-seeded-to-recover-around",
+          "two-releases-can-be-seeded-to-go-back-between",
+          "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-pointer-drift-guard-fires-on-every-switch",
+        "intent": "守卫 `POINTER_DRIFT` 不由任何输入触发：它说的是写出去的指针与读回来的不是同一份，而这两者只有在模块自己出错时才会不同。所以让它在每次切换时响，是它唯一能被观测到的办法。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "the-first-release-is-published-at-all",
+          "a-release-can-be-seeded-to-interrupt",
+          "two-releases-can-be-seeded-to-recover-around",
+          "two-releases-can-be-seeded-to-go-back-between",
+          "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": "SENSITIVE_PUBLISH_POINTER_DRIFT",
+        "observedGuards": [
+          "SENSITIVE_PUBLISH_POINTER_DRIFT"
+        ],
+        "caughtBy": [
+          "the-first-release-is-published-at-all",
+          "a-release-can-be-seeded-to-interrupt",
+          "two-releases-can-be-seeded-to-recover-around",
+          "two-releases-can-be-seeded-to-go-back-between",
+          "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "recovery-picks-a-version-when-there-is-more-than-one",
+        "intent": "指针不在而盘上有两个版本时，\"哪一个是当前版本\"是猜的，而把猜出来的版本交给阅读者比拒绝更糟。替掉这条弃权规则，恢复会挑第一个——并且**一个字节都不改**这条也随之作废。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "recovery-refuses-to-guess-between-two-candidates",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "recovery-refuses-to-guess-between-two-candidates",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-ledger-does-not-remember-where-the-release-came-from",
+        "intent": "版本之间的来源关系从指针里搬进了台账（D3-A：记录留在内部区，不进 Agent 发布目录），于是这条变异攻击的对象也跟着搬了家——名字改掉，是因为它现在真的不再碰指针。把台账里的\"上一版\"写成空：所有版本都还在、都完整、指针也仍然只有一个当前版本，**没有任何东西会损坏**，只是\"这一版是从哪一版来的\"这句话没了着落。实测的失败集只有 `the-ledger-remembers-where-the-release-came-from` 一条，**引擎的单元套件保持全绿**——也就是说，版本关系这件事目前只有本台在守，单元测试没有一处断言它（这是实测边界，不是设计意图）。点名回退（`rollback(target)`）仍可用，因为那条路要的是目标版本号而不是来源路标。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "the-ledger-remembers-where-the-release-came-from"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "the-ledger-remembers-where-the-release-came-from"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+        "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+        "control": true,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [],
+        "unspent": [],
+        "verdict": "clean-control",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "id": "the-candidate-is-staged-inside-the-release-root",
+      "intent": "候选必须落在阅读者说不出名字的地方。把暂存区挪到发布根里面，发布照样会成功——版本、指针、日志都对——只有\"候选在根外、与根同级、同一个卷\"这三件事同时为假，而它们正是\"半个版本住不进被授予的那个名字里\"的全部内容。单元测试一起红，说明那条几何断言是载重的。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "the-candidate-is-a-sibling-of-the-root-on-the-same-volume",
+        "an-interruption-does-not-put-a-candidate-inside-the-release-root",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-candidate-is-a-sibling-of-the-root-on-the-same-volume",
+        "an-interruption-does-not-put-a-candidate-inside-the-release-root",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "a-taken-version-number-is-not-asked-about",
+      "intent": "版本号必须先问、且要在写任何东西之前问。撤掉这道折叠比较，\"重发同一个编号\"仍然会被拒——但拒它的是提交那一步的最后一道 `os.path.exists`，而那时整个候选已经建好了：**结果一样，代价不一样**，被具名失败的两条检查量的正是这个代价（暂存区里剩着候选、树变了）。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "a-number-that-is-taken-is-refused-having-written-nothing",
+        "the-same-number-in-another-case-is-the-same-number",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-number-that-is-taken-is-refused-having-written-nothing",
+        "the-same-number-in-another-case-is-the-same-number",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-pointer-is-written-in-place",
+      "intent": "指针只能被替换，不能被截断。就地写会让活指针在一瞬间是半截的：第一次发布时它甚至会在\"写完\"那一刻就已经是新文档，于是\"写完还没换\"这个中间态不存在了。被具名失败的一条量的是这个中间态，另一条量的是恢复对它的判断——把\"版本已就位而指针未换\"那两处的中断读成了指针已经换过。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1,
+        1
+      ],
+      "expectedChecks": [
+        "the-pointer-is-written-beside-its-name-and-replaced-in-one-step",
+        "a-version-that-was-committed-but-not-pointed-at-is-kept-and-not-deleted",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-pointer-is-written-beside-its-name-and-replaced-in-one-step",
+        "a-version-that-was-committed-but-not-pointed-at-is-kept-and-not-deleted",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-candidate-drift-guard-is-removed",
+      "intent": "守卫 `CANDIDATE_DRIFT` 说的是一件调用方够得到的事：两次看同一棵候选之间它动了。撤掉它，那份被改过的清单会被照发不误——版本仍在，摘要却是在描述另一棵树。被具名失败的场景量的是两半：没被动过的候选提交得成、被动过的候选被按名字抓住。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-candidate-drift-guard-fires-on-every-commit",
+      "intent": "让守卫永远响：这证明它存在、载重、且扫描台按名字认出它而不是崩成 harness-crash。凡是需要播出一个版本才能往下走的场景都停了，所以被具名失败的是四条种子检查——**它们的存在正是为了在这种时候说一句人话，而不是让扫描台以 `FileNotFoundError` 收场**。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "the-first-release-is-published-at-all",
+        "a-release-can-be-seeded-to-interrupt",
+        "two-releases-can-be-seeded-to-recover-around",
+        "two-releases-can-be-seeded-to-go-back-between",
+        "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": "SENSITIVE_PUBLISH_CANDIDATE_DRIFT",
+      "observedGuards": [
+        "SENSITIVE_PUBLISH_CANDIDATE_DRIFT"
+      ],
+      "caughtBy": [
+        "the-first-release-is-published-at-all",
+        "a-release-can-be-seeded-to-interrupt",
+        "two-releases-can-be-seeded-to-recover-around",
+        "two-releases-can-be-seeded-to-go-back-between",
+        "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-pointer-drift-guard-fires-on-every-switch",
+      "intent": "守卫 `POINTER_DRIFT` 不由任何输入触发：它说的是写出去的指针与读回来的不是同一份，而这两者只有在模块自己出错时才会不同。所以让它在每次切换时响，是它唯一能被观测到的办法。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "the-first-release-is-published-at-all",
+        "a-release-can-be-seeded-to-interrupt",
+        "two-releases-can-be-seeded-to-recover-around",
+        "two-releases-can-be-seeded-to-go-back-between",
+        "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": "SENSITIVE_PUBLISH_POINTER_DRIFT",
+      "observedGuards": [
+        "SENSITIVE_PUBLISH_POINTER_DRIFT"
+      ],
+      "caughtBy": [
+        "the-first-release-is-published-at-all",
+        "a-release-can-be-seeded-to-interrupt",
+        "two-releases-can-be-seeded-to-recover-around",
+        "two-releases-can-be-seeded-to-go-back-between",
+        "the-guard-that-says-the-candidate-moved-fires-and-only-then",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "recovery-picks-a-version-when-there-is-more-than-one",
+      "intent": "指针不在而盘上有两个版本时，\"哪一个是当前版本\"是猜的，而把猜出来的版本交给阅读者比拒绝更糟。替掉这条弃权规则，恢复会挑第一个——并且**一个字节都不改**这条也随之作废。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "recovery-refuses-to-guess-between-two-candidates",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "recovery-refuses-to-guess-between-two-candidates",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-ledger-does-not-remember-where-the-release-came-from",
+      "intent": "版本之间的来源关系从指针里搬进了台账（D3-A：记录留在内部区，不进 Agent 发布目录），于是这条变异攻击的对象也跟着搬了家——名字改掉，是因为它现在真的不再碰指针。把台账里的\"上一版\"写成空：所有版本都还在、都完整、指针也仍然只有一个当前版本，**没有任何东西会损坏**，只是\"这一版是从哪一版来的\"这句话没了着落。实测的失败集只有 `the-ledger-remembers-where-the-release-came-from` 一条，**引擎的单元套件保持全绿**——也就是说，版本关系这件事目前只有本台在守，单元测试没有一处断言它（这是实测边界，不是设计意图）。点名回退（`rollback(target)`）仍可用，因为那条路要的是目标版本号而不是来源路标。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "the-ledger-remembers-where-the-release-came-from"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-ledger-remembers-where-the-release-came-from"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+      "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+      "control": true,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [],
+      "unspent": [],
+      "verdict": "clean-control",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    }
+  ],
+  "contractSha256": "d82e5a94c5bb03698ae6d1022b003229bc839a7dd6593ef3a55d673c2db4d5e7",
+  "sourceSha256": {
+    "python-core/desensitizer_core/publish/atomic_release.py": "e63229f29b89598790400f28f2cbe524c8d49dcadd15d9e6642a01fc573865f0",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "python-core/tests/test_atomic_release.py": "891cc6b30cae05e13da9429aa6156a837c8b23b3c07328d384e819b98a66d311",
+    "desktop/shared/atomic-release-contract.ts": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
+    "tools/review/atomic_release_harness.py": "8e4de60c25edb15ca082d6630b95098674631190656fa4a4fb4deef88c5be88d",
+    "tools/review/export-atomic-release-contracts.mjs": "ee243b9bb7c6f5a572fbc626a7a960e197d6354d58620f4a7c2c653d251916d0",
+    "tools/review/make-atomic-release-fixtures.mjs": "2bda59c9c146f5937cedede2c2e24bea1839e8f071e533efb97dd41942ea049c",
+    "contracts/publish/atomic-release-v1.json": "77487cd6a5c0668002b730e7fb25b4ecced9203145ec14de2be5bcc6f2c3fd8a",
+    "contracts/publish/release-pointer-v1.json": "8618f5db0b81384e342272b314a2b57869b723598057468c125e79957a71b4c5",
+    "contracts/publish/release-manifest-v1.json": "0f8fd04fac279c60d3e6857fa8e6e866a63428e28584e031299093bc07c86113",
+    "contracts/publish/release-journal-v1.json": "8e76562a778b846a04a05a5caedfd3969c662621d12795ee378cfa1a9966e5a1",
+    "tests/product/fixtures/atomic-release-cases.json": "d32de1e16688272accd8b03e9df8c83ff9c37658252e4baac22b026b7445e007"
+  },
+  "knownLimitations": [
+    "本产物是 T07.4 的交付证据：原子版本发布版本 atomic-release-v1。同卷暂存、一次重命名出不覆盖的版本、单文件替换指针、崩溃恢复、回退，全部由 Python 引擎算出；TypeScript 侧只做词汇、名字判决、形状校验与这次在 JavaScript 里重算的内容摘要，它不读盘。",
+    "本层尚未接入 IPC，也没有把发布目录交给任何真实 Agent 读取：`begin`/`prepare`/`commit`/`switch` 是四个步骤而非一条命令，`publish` 把它们串起来，`recover` 是唯一会删除东西的那一个。真实 Agent 的读取验证、并发发布会话、多进程争用**都没有被这份语料测到**。",
+    "**跨卷暂存只测了一次**：语料建了一处另一个卷上的目录，用一个目录联接把版本目录引过去，让\"暂存区与版本目录不在同一个卷上\"这条被实地触发。本机沙箱不允许创建文件符号链接（`WinError 14007`），所以**符号链接形态的跨卷、以及别的平台上的挂载点都没有被测**——判据比的是卷号（`st_dev`），而 `st_dev` 在别的平台上的语义没有被这份语料问到。",
+    "Windows 目录联接不被 `os.path.islink` 报告（实测 False）而 `os.walk` 照样进去，只在 **junction 的 `st_dev` 报的是落点卷**（实测）这一条上被用到：它让\"同卷\"这个问题先于\"落点\"这个问题被问。**别的操作系统上的联接／绑定挂载没有被测**。",
+    "崩溃注入用的是 `os._exit(70)`：它跳过解释器退出时的清理，但不跳过内核已经做完的写。**断电、磁盘写缓存丢失、以及文件系统自身的顺序保证都没有被测**——本层依赖的是\"一次文件替换是原子的\"与\"一次重命名是原子的\"这两条平台承诺，它们被当作给定的前提，而不是被这份语料证明的东西。",
+    "`fsync` 只对指针同伴文件与清单调用（暂存区目录本身、以及版本目录的元数据没有 fsync）。**\"每次写入都落盘\"没有被测到**：语料测的是\"活指针要么是旧文档要么是新文档\"，而不是\"新文档在崩溃时一定还在\"。",
+    "弃权规则是\"只有一个候选才回退\"。这条规则连同八个检查点一起被测，但**三个以上候选、以及指针与版本都被外部编辑过的组合没有被测**——语料里最多两个版本。",
+    "折叠规则被印进 pin（`nameRule` 为 `nfkc-then-ascii-lowercase`），与 T07.3 是同一条规则，而本层**没有复用那个模块**（扫描台独立实现、契约各自生成）：两条规则今天一致，是靠 pin 与语料里全角／大写两种形状测出来的，不是靠共享代码保证的。",
+    "路径顺序被印进 pin（`pathOrder` 为 `utf8-bytes`）：语料里**两个资产名按字节排与按码元排前后相反**，所以\"两边顺序一致\"是一次测量。但排名只覆盖了\"清单里的条目顺序\"这一处用法；**别的语言里任何一处自己排路径的地方都没有被测**。",
+    "两个守卫码（`CANDIDATE_DRIFT`、`POINTER_DRIFT`）不由普通输入触发：前者要有人把候选在两步之间挪动，后者连那种办法都没有。它们各由一个变异证一次，而不是靠编造输入去够；扫描台按名字认出守卫并继续，所以守卫响起时被具名失败的是具体那几条检查，不是一次崩溃。",
+    "夹具是合成的三个版本（一次发布、一次并排发布、一次回退）加十二个名字与十六个版本号形状，不是真实卷宗：本层验证的是发布的时点与恢复的分寸，不是脱敏质量。语料由 `make-atomic-release-fixtures.mjs` 生成并被 `--check` 绑定。",
+    "变异探针结束时引擎被逐字节还原，但验收台本身不跑全量产品套件；全量归因在验证文档里单独报告。"
+  ],
+  "status": "passed"
+}

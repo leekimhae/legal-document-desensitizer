@@ -1,0 +1,235 @@
+{
+  "task": "WB-04b",
+  "status": "paused-by-user",
+  "at": "2026-10-04T16:31:18.504Z",
+  "branch": "codex-progress-bug-audit-20260918",
+  "head": "bf19dac1b9d5aea960470d2bf7ce72868213f098",
+  "files": {
+    "README.md": {
+      "sha256": "5adf479962025ff0c54e77c9386a64f49708b9f928521bf6519f75698cfa66d3",
+      "bytes": 6143,
+      "tracked": true
+    },
+    "artifacts/T07.1/safe-markdown-acceptance.json": {
+      "sha256": "e4eb56c5083caa6f75a38d00442ebe6a7a9d3d6ade8b8d4db5742277d2a45597",
+      "bytes": 52430,
+      "tracked": true
+    },
+    "artifacts/T07.2/agent-index-acceptance.json": {
+      "sha256": "b89b6111d27ba26c300f0dc65c5bcc19d3c2059aeeaef7367fdebd3cc820b1a7",
+      "bytes": 53685,
+      "tracked": true
+    },
+    "artifacts/T07.3/release-allowlist-acceptance.json": {
+      "sha256": "22aaed1b59355163b8f0d6d12eacbc5943540978e6f952484463ddfd3be6125b",
+      "bytes": 80140,
+      "tracked": true
+    },
+    "artifacts/T07.4/atomic-release-acceptance.json": {
+      "sha256": "e16379b6dd9c13ee79c39ff32b713cf008f301890848bf33cb98dfd9fce0b1ae",
+      "bytes": 96626,
+      "tracked": true
+    },
+    "artifacts/T07.5/agent-access-acceptance.json": {
+      "sha256": "7af584f5555d481fd21de4d591e546c778d701ff6e3d566f63cec32e5cb34a2e",
+      "bytes": 42563,
+      "tracked": true
+    },
+    "artifacts/T08.1/mapping-integrity-acceptance.json": {
+      "sha256": "fd22521970f740959dfc8bc4b6fa7efdb6ca01700d427ffc2148b7533f93c26e",
+      "bytes": 28027,
+      "tracked": true
+    },
+    "artifacts/T08.2/recovery-flow-acceptance.json": {
+      "sha256": "2e9cfbdf8ff8698658f930c1b79c0ccb395ea582a4c19506571d5ca05fa41c74",
+      "bytes": 44053,
+      "tracked": true
+    },
+    "artifacts/T08.3/audit-log-acceptance.json": {
+      "sha256": "a3991813e2c447e58c6ace0f7b5c68226f57494923f504dc40ffdc210b897dfd",
+      "bytes": 56333,
+      "tracked": true
+    },
+    "artifacts/T08.4/release-signature-acceptance.json": {
+      "sha256": "5882fefea33ff1aac33e7f59c9c76e61110af8e85d14772546f86fe4cdb3852b",
+      "bytes": 71190,
+      "tracked": true
+    },
+    "desktop/electron.vite.config.ts": {
+      "sha256": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+      "bytes": 2835,
+      "tracked": true
+    },
+    "desktop/electron/release/release-controller.ts": {
+      "sha256": "84a33f9f9742d13bc72d50ab54376fb156c58098b7089941c2855401b06f1fab",
+      "bytes": 16165,
+      "tracked": true
+    },
+    "desktop/electron/release/release-recovery-controller.ts": {
+      "sha256": "be57d0d750101dcc1845ba9beb7f8042ce8a54108112b6c2417b689c8710847c",
+      "bytes": 8120,
+      "tracked": true
+    },
+    "desktop/renderer/src/ReleasePanel.tsx": {
+      "sha256": "e8f535ed2eeb4d4f6a18a21383bfdcdcd93a74670535814b3125c9f6aa39eb1d",
+      "bytes": 25879,
+      "tracked": true
+    },
+    "docs/WB-04-发布签署恢复与Agent读取设计与验收矩阵.md": {
+      "sha256": "b7322a3668b471fd60102172204ee7ea74a036448ef0d7939ce98a86d6612534",
+      "bytes": 50963,
+      "tracked": true
+    },
+    "docs/verification/WB-04b-验收.md": {
+      "sha256": "187c6e1fc56848b4acd9c8a655ec5c2c3d795b87331c95992376fec2b278ec62",
+      "bytes": 9722,
+      "tracked": true
+    },
+    "docs/产品设计与分阶段任务书.md": {
+      "sha256": "55ad51fa897cca5ff105bb3d684c48a4db9443c3675f5e4f2cff88a0ac6d59c7",
+      "bytes": 133146,
+      "tracked": true
+    },
+    "docs/操作日志.md": {
+      "sha256": "86fdcf920c8e6020cd67a25910212b243c437a6b56ff88df83ca9c958b7cda10",
+      "bytes": 863406,
+      "tracked": true
+    },
+    "python-core/desensitizer_core/publish/agent_index.py": {
+      "sha256": "4666b1ca167a470fc57e9a8cf9e5697e53e1433b6c0fb886a537ca52f8aeffd3",
+      "bytes": 46273,
+      "tracked": true
+    },
+    "tests/product/release-recovery-controller.test.mjs": {
+      "sha256": "5fca4c03a920dee6f41c754b504b9ac840af693338e483fc77ed004f63d8b26c",
+      "bytes": 7656,
+      "tracked": true
+    },
+    "tools/portable/journey/main.mjs": {
+      "sha256": "6502260885415267b35bf05794e79654270f067ddb56ccfeec910ac2afcec6d9",
+      "bytes": 16922,
+      "tracked": true
+    },
+    "tools/portable/journey/release-ui-main.mjs": {
+      "sha256": "d835526e2e2c6fb97d74861be5fa642b17fc3550e3b5310756341dcaf02374c8",
+      "bytes": 21613,
+      "tracked": true
+    },
+    "tools/portable/run-packaged-release-ui.mjs": {
+      "sha256": "597252405b1d4e513db7afd6b8c176c7295271b1fa067107c081ec454747bc5b",
+      "bytes": 15645,
+      "tracked": true
+    },
+    "tools/regression/categories.mjs": {
+      "sha256": "03bf178ac521e24890670691302d3af90839cd5891b504fdb5ac283e7dd48bad",
+      "bytes": 24441,
+      "tracked": true
+    },
+    "desktop/electron/release-sign-recovery-acceptance.ts": {
+      "sha256": "d6838e124185eba50d2c12edbff3b56fa6c8d51573634e2dcb0def8e3d4df0ad",
+      "bytes": 13571,
+      "tracked": false
+    },
+    "tests/product/packaged-sensitive-report.test.mjs": {
+      "sha256": "fdf8fc8607a244f4432819ddccb8832a161f691422bafc1536872fed82b29581",
+      "bytes": 4072,
+      "tracked": false
+    },
+    "tests/product/release-sensitive-budget.test.mjs": {
+      "sha256": "4a645dc8195f3d6b6d083e5c09817385745f58ef2006654460865407081575ba",
+      "bytes": 1257,
+      "tracked": false
+    },
+    "tests/product/release-sign-recovery-acceptance-contract.test.mjs": {
+      "sha256": "f0183b1dedc2b0d792137c419bc85c57b0c01377dbe5ea23f863f3af4a2016bb",
+      "bytes": 1094,
+      "tracked": false
+    },
+    "tests/product/release-sign-recovery-window-report.test.mjs": {
+      "sha256": "ea7f5042da22a9fd2b626d12a4c1ff79ff57462c5f2f80edbaa4039704bca5db",
+      "bytes": 7002,
+      "tracked": false
+    },
+    "tests/product/renderer-secret-surface.test.mjs": {
+      "sha256": "3573665ce70245e94b4a4ccb58d3095888cc07901a460b5baaa3d47d8b189589",
+      "bytes": 2734,
+      "tracked": false
+    },
+    "tools/acceptance/packaged-sensitive-agent-probe.py": {
+      "sha256": "011a176839fa4ce55812306d7feaea44c41f92921621c84582cc6bbabc9566cf",
+      "bytes": 404,
+      "tracked": false
+    },
+    "tools/acceptance/packaged-sensitive-agent.ps1": {
+      "sha256": "31560dbb3c969244e74f492eac0b7c9bf86223ce924d886dc1b1be845a8ec34f",
+      "bytes": 3427,
+      "tracked": false
+    },
+    "tools/acceptance/release-sensitive-budget.mjs": {
+      "sha256": "790dd289ccec3f3593c8cdb49dddb6ec86c4be8ef6ac8577b36a30db3feba970",
+      "bytes": 1098,
+      "tracked": false
+    },
+    "tools/acceptance/release-sensitive-controls.mjs": {
+      "sha256": "5418722877cab0445f48af497e78ac49464aa7a6df82532adf2b0567c8c7dc4f",
+      "bytes": 4993,
+      "tracked": false
+    },
+    "tools/acceptance/release-sign-recovery-index.js": {
+      "sha256": "d4389c478d26c2e33b5727f352de9eee191285bd2a82c0b8419eb05ee456fc90",
+      "bytes": 548,
+      "tracked": false
+    },
+    "tools/acceptance/release-sign-recovery-window-report.mjs": {
+      "sha256": "a86927088901b1212550073b8fa9f490b3cc27910f9a5921f30362c57ebec75b",
+      "bytes": 11249,
+      "tracked": false
+    },
+    "tools/acceptance/run-release-sign-recovery-window.mjs": {
+      "sha256": "484aae18a9967052ce4470f16e549fd67fead0d9116f51072732b204d63c6621",
+      "bytes": 10964,
+      "tracked": false
+    },
+    "tools/acceptance/verify-release-sign-recovery-window.mjs": {
+      "sha256": "ba28e11663e69011938605deb613eb090acd628d73666bfe83c35700a38b2adc",
+      "bytes": 1041,
+      "tracked": false
+    },
+    "tools/portable/journey/packaged-sensitive-agent.mjs": {
+      "sha256": "f4cb0497f9b42016e39f5e8c5a36278f17fc1a3b8324aa7c1e33f1e892fdc613",
+      "bytes": 4164,
+      "tracked": false
+    },
+    "tools/portable/journey/verify-sensitive-bootstrap.mjs": {
+      "sha256": "49e08ddc6e7b760c21c9146bbe070627f4eaa7636c4f0a7059b29b2dcd23c679",
+      "bytes": 1027,
+      "tracked": false
+    }
+  },
+  "patch": {
+    "path": "working-tree.patch",
+    "sha256": "142bd7edeaa540d7fd1a6fa3345cb4f2d117e01a276de949f94502766bd9ae85",
+    "bytes": 141795
+  },
+  "agentIndex": {
+    "rawEqual": false,
+    "normalizedEqual": true,
+    "headSha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+    "currentSha256": "4666b1ca167a470fc57e9a8cf9e5697e53e1433b6c0fb886a537ca52f8aeffd3"
+  },
+  "input": {
+    "root": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-04UrU7",
+    "checkpointFiles": 24,
+    "drift": []
+  },
+  "formal": {
+    "coreBoardsPassed": 9,
+    "lastEvidenceTestsPassed": 43,
+    "navigationCancelTestsPassed": 7,
+    "currentWindowPassed": false,
+    "currentPackagePassed": false,
+    "freshFullPassed": false,
+    "latestClosingChangesRetested": false
+  },
+  "remaining": "Read docs/verification/WB-04b-暂停与接续-20261005.md"
+}

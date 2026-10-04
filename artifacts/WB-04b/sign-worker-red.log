@@ -1,0 +1,57 @@
+FFFFF
+======================================================================
+FAIL: test_manifest_wire_digest_and_unknown_keys_are_rejected (__main__.SignatureWorkerTests.test_manifest_wire_digest_and_unknown_keys_are_rejected) (extra={'manifestSha256': '0000000000000000000000000000000000000000000000000000000000000000'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 42, in test_manifest_wire_digest_and_unknown_keys_are_rejected
+    self.call(request)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 24, in call
+    self.assertTrue(callable(getattr(worker, 'case_signature', None)),
+AssertionError: False is not true : worker must dispatch the pure signing job
+
+======================================================================
+FAIL: test_manifest_wire_digest_and_unknown_keys_are_rejected (__main__.SignatureWorkerTests.test_manifest_wire_digest_and_unknown_keys_are_rejected) (extra={'target': 'C:\\outside'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 42, in test_manifest_wire_digest_and_unknown_keys_are_rejected
+    self.call(request)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 24, in call
+    self.assertTrue(callable(getattr(worker, 'case_signature', None)),
+AssertionError: False is not true : worker must dispatch the pure signing job
+
+======================================================================
+FAIL: test_manifest_wire_digest_and_unknown_keys_are_rejected (__main__.SignatureWorkerTests.test_manifest_wire_digest_and_unknown_keys_are_rejected) (extra={'manifestBase64': 'invalid!'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 42, in test_manifest_wire_digest_and_unknown_keys_are_rejected
+    self.call(request)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 24, in call
+    self.assertTrue(callable(getattr(worker, 'case_signature', None)),
+AssertionError: False is not true : worker must dispatch the pure signing job
+
+======================================================================
+FAIL: test_second_signature_is_named_refusal (__main__.SignatureWorkerTests.test_second_signature_is_named_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 46, in test_second_signature_is_named_refusal
+    first = self.call(request)
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 24, in call
+    self.assertTrue(callable(getattr(worker, 'case_signature', None)),
+AssertionError: False is not true : worker must dispatch the pure signing job
+
+======================================================================
+FAIL: test_worker_prepares_one_record_and_line (__main__.SignatureWorkerTests.test_worker_prepares_one_record_and_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 30, in test_worker_prepares_one_record_and_line
+    result = self.call(request)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 24, in call
+    self.assertTrue(callable(getattr(worker, 'case_signature', None)),
+AssertionError: False is not true : worker must dispatch the pure signing job
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.021s
+
+FAILED (failures=5)

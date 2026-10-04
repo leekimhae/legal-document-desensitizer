@@ -57,7 +57,7 @@ _ENGINE_MESSAGE = "操作未能完成。"
 # output directory to write to, both pinned by identity, and an opaque `input`
 # carrying the stage's own vocabulary.  The host checks the two identities and
 # the two paths; what `input` may contain is this module's business.
-_CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
+_CASE_METHODS = ("sensitive.signature", "sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
                  "sensitive.manual", "sensitive.region-plan", "sensitive.region-final-plan",
                  "sensitive.region-render", "sensitive.publish-safe-text")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
@@ -216,6 +216,19 @@ def _validate(value):
         params = value["params"]
         if value["method"] == "core.status":
             if params:
+                raise ProtocolError()
+        elif value['method'] == 'sensitive.signature':
+            if set(params) != {'manifestBase64', 'manifestSha256', 'report', 'materialReadings',
+                               'reviewer', 'signedAt', 'correlationId', 'ledgerBase64'} \
+                    or type(params['manifestBase64']) is not str \
+                    or type(params['manifestSha256']) is not str \
+                    or not _HASH.fullmatch(params['manifestSha256']) \
+                    or type(params['materialReadings']) is not list \
+                    or type(params['reviewer']) is not str \
+                    or type(params['signedAt']) is not str \
+                    or type(params['correlationId']) is not str \
+                    or (params['report'] is not None and type(params['report']) is not dict) \
+                    or (params['ledgerBase64'] is not None and type(params['ledgerBase64']) is not str):
                 raise ProtocolError()
         elif value["method"] in _CASE_METHODS:
             if (set(params) != _CASE_PARAMS
@@ -1052,6 +1065,34 @@ def case_vault_seal(request, cwd, secret):
             "_container": envelope}
 
 
+def case_signature(request):
+    """Pure signature calculation; paths and write authority never enter it."""
+    import base64
+    import binascii
+    from desensitizer_core.sensitive import signature
+    params = request['params']
+    keys = {'manifestBase64', 'manifestSha256', 'report', 'materialReadings',
+            'reviewer', 'signedAt', 'correlationId', 'ledgerBase64'}
+    try:
+        if type(params) is not dict or set(params) != keys:
+            raise ValueError('shape')
+        manifest = base64.b64decode(params['manifestBase64'], validate=True)
+        ledger = None if params['ledgerBase64'] is None else base64.b64decode(
+            params['ledgerBase64'], validate=True)
+        if hashlib.sha256(manifest).hexdigest() != params['manifestSha256']:
+            raise ValueError('binding')
+        document, _ = signature.record_from_snapshot(manifest, params['report'],
+            params['materialReadings'], params['reviewer'], params['signedAt'],
+            params['correlationId'])
+        prepared = signature.prepare_append([document], ledger)
+        return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False,
+                'receipt': {'record': document, 'line': prepared['line']}}
+    except signature.SignatureError as error:
+        raise EngineError(error.code) from None
+    except (ValueError, TypeError, KeyError, binascii.Error, RecursionError):
+        raise EngineError('SENSITIVE_SIGN_INPUT_INVALID') from None
+
+
 def _dispatch_case(request, cwd, control):
     """Route one case method to its implementation.
 
@@ -1060,6 +1101,8 @@ def _dispatch_case(request, cwd, control):
     secret was used" on the same code path.
     """
     method = request["method"]
+    if method == 'sensitive.signature':
+        return case_signature(request)
     if method == "sensitive.scan":
         return case_scan(request, cwd)
     if method == "sensitive.resolve":

@@ -45,6 +45,7 @@ import { RELEASE_CODES } from '../../desktop/shared/release-allowlist-contract.t
 import { AGENT_INDEX_CODES } from '../../desktop/shared/agent-index-contract.ts';
 import { AGENT_ACCESS_CODES } from '../../desktop/shared/agent-access-contract.ts';
 import { safeMarkdownCodeSchema } from '../../desktop/shared/safe-markdown-contract.ts';
+import { SENSITIVE_SIGN_CODES } from '../../desktop/shared/sensitive-contract.ts';
 import { pathCodes } from '../../desktop/electron/paths/native-broker.ts';
 
 const ROOT = resolve('.');
@@ -84,6 +85,8 @@ const requests = {
   'access.grant': { action: 'access.grant', workspaceId: CASE, ttlMs: 60_000, clientToken: UUID },
   'access.read': { action: 'access.read', workspaceId: CASE, grantId: UUID, path: VERSION_PATH },
   'access.revoke': { action: 'access.revoke', workspaceId: CASE, grantId: UUID, clientToken: UUID },
+  'release.sign': { action: 'release.sign', workspaceId: CASE, releaseId: UUID,
+    manifestSha256: DIGEST, safetyReportDigest: 'b'.repeat(64), reviewer: 'lawyer.01', clientToken: UUID },
 };
 const envelope = (action) => ({ protocolVersion: 1, requestId: UUID, ...requests[action] });
 const parses = (value) => releaseRequestSchema.safeParse(value).success;
@@ -127,11 +130,13 @@ const results = {
   'access.grant': ok({ grantId: UUID2, releaseId: UUID, manifestSha256: DIGEST, ttlMs: 60_000 }),
   'access.read': ok(material),
   'access.revoke': ok({ revoked: true }),
+  'release.sign': ok({ releaseId: UUID, manifestSha256: DIGEST, safetyReportDigest: 'b'.repeat(64),
+    reviewer: 'lawyer.01', signedAt: '2026-10-04T01:00:00Z', recordDigest: 'c'.repeat(32) }),
 };
-const UNWIRED = ['release.sign', 'recovery.warning', 'recovery.confirm', 'recovery.run',
+const UNWIRED = ['recovery.warning', 'recovery.confirm', 'recovery.run',
   'audit.read', 'audit.verify'];
 
-test('the wired set is exactly the eight 04a actions', () => {
+test('the wired set is eight 04a actions plus the implemented signing action', () => {
   assert.equal(RELEASE_CHANNEL_ACTIONS.length, 14);
   assert.equal(new Set(RELEASE_CHANNEL_ACTIONS).size, 14, 'the action table repeats a name');
   assert.deepEqual([...RELEASE_WIRED_ACTIONS], Object.keys(requests));
@@ -235,7 +240,7 @@ test('the refusal vocabulary is a closed set, in both directions', () => {
   // `SENSITIVE_PUBLISH_*` or `SENSITIVE_ACCESS_*` refusal would have reached the
   // lawyer as INVALID_RESPONSE.
   const families = [...PUBLISH_CODES, ...RELEASE_CODES, ...AGENT_INDEX_CODES, ...AGENT_ACCESS_CODES,
-    ...safeMarkdownCodeSchema.options];
+    ...safeMarkdownCodeSchema.options, ...SENSITIVE_SIGN_CODES];
   assert.ok(families.length > 0);
   for (const code of families) assert.ok(admitted.has(code), `${code} must be admitted`);
   // The other direction: nothing is admitted that the lawyer cannot be told.  A
@@ -267,7 +272,7 @@ test('the refusal vocabulary is a closed set, in both directions', () => {
   // arm for a family nothing can raise would be a placeholder, which is what this
   // whole step is measured against.  Written as a test so the omission is a
   // decision a reader can see.
-  for (const code of ['SENSITIVE_SIGN_ALREADY_SIGNED', 'SENSITIVE_RECOVERY_GRANT_SPENT',
+  for (const code of ['SENSITIVE_RECOVERY_GRANT_SPENT',
     'SENSITIVE_AUDIT_INPUT_INVALID']) {
     assert.ok(!admitted.has(code), `${code} belongs to WB-04b and must not be admitted yet`);
   }

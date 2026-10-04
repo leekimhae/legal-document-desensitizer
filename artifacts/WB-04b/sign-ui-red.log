@@ -1,0 +1,209 @@
+✖ publish stage exposes plan, version action, Agent reading and explicit recovery (405.8846ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 518.8022
+
+✖ failing tests:
+
+test at tests\product\release-panel.test.mjs:10:1
+✖ publish stage exposes plan, version action, Agent reading and explicit recovery (405.8846ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /action: 'release.sign'/. Input:
+  
+  "import { useEffect, useRef, useState } from 'react';\n" +
+    "import { z } from 'zod';\n" +
+    "import type { CaseRequest } from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/case-contract.ts';\n" +
+    "import { reviewReadinessSchema } from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/review-readiness-contract.ts';\n" +
+    'import { workspaceResponseSchema, type WorkspaceSummary }\n' +
+    "  from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/workspace-contract.ts';\n" +
+    "import { readCaseAction } from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/renderer/src/case-read-retry.ts';\n" +
+    'import { publishedMaterialPath, publicationStatusLabel,\n' +
+    "  type PublicationObservation } from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/renderer/src/publication-view.ts';\n" +
+    '\n' +
+    '\n' +
+    '// Preload validates the complete release:v1 contract, including action/response\n' +
+    '// pairing. This renderer projection reads only fields it displays, so the Node\n' +
+    '// publish contracts (which use Buffer and process) never enter the web bundle.\n' +
+    'const pointer = z.object({ releaseId: z.string().uuid(), manifestSha256: z.string() });\n' +
+    'const planView = z.object({ publishable: z.boolean(), releaseId: z.string().uuid().nullable(),\n' +
+    '  planDigest: z.string().nullable(), blockers: z.array(z.string()) });\n' +
+    'const statusView = z.object({ current: pointer.nullable(), versions: z.array(z.string().uuid()),\n' +
+    '  unclaimed: z.array(z.string().uuid()), issues: z.array(z.string()) });\n' +
+    'const publishedView = z.object({ current: pointer });\n' +
+    'const rollbackView = z.object({ current: pointer, previousReleaseId: z.string().uuid().nullable() });\n' +
+    'const recoverView = z.object({ pointerRepaired: z.boolean() });\n' +
+    'const grantView = z.object({ grantId: z.string().uuid(), releaseId: z.string().uuid(),\n' +
+    '  ttlMs: z.number().int().positive() });\n' +
+    'const readView = z.union([z.object({ text: z.string() }),\n' +
+    '  z.object({ heading: z.string().nullable(), paragraphs: z.array(z.string()) })]);\n' +
+    'const revokeView = z.object({ revoked: z.literal(true) });\n' +
+    "const responseView = z.discriminatedUnion('ok', [\n" +
+    '  z.object({ requestId: z.string().uuid(), ok: z.literal(true), result: z.unknown() }),\n' +
+    '  z.object({ requestId: z.string().uuid(), ok: z.literal(false),\n' +
+    '    error: z.object({ code: z.string(), message: z.string(),\n' +
+    '      blockers: z.array(z.string()).optional() }) }),\n' +
+    ']);\n' +
+    'type Status = z.infer<typeof statusView>;\n' +
+    'type Plan = z.infer<typeof planView>;\n' +
+    'type Readiness = ReturnType<typeof reviewReadinessSchema.parse>;\n' +
+    'type Grant = z.infer<typeof grantView>;\n' +
+    'type ReadResult = z.infer<typeof readView>;\n' +
+    "type Tab = 'publish' | 'sign' | 'access' | 'recover';\n" +
+    '\n' +
+    'const envelope = (workspaceId: string) => ({ protocolVersion: 1 as const,\n' +
+    '  requestId: crypto.randomUUID(), workspaceId });\n' +
+    '\n' +
+    'export async function ask<T>(request: { requestId: string; action: string; [key: string]: unknown },\n' +
+    '  schema: { parse(value: unknown): T }): Promise<T> {\n' +
+    "  const retryable = request.action === 'release.plan' || request.action === 'release.status';\n" +
+    '  for (let attempt = 0; attempt < (retryable ? 4 : 1); attempt += 1) {\n' +
+    '    const current = attempt ? { ...request, requestId: crypto.randomUUID() } : request;\n' +
+    '    const answer = responseView.parse(await window.caseRelease.request(current));\n' +
+    '    if (answer.requestId !== current.requestId)\n' +
+    "      throw new Error('应答与请求不一致（INVALID_RESPONSE）');\n" +
+    '    if (answer.ok) return schema.parse(answer.result);\n' +
+    "    if (!retryable || answer.error.code !== 'BUSY' || attempt === 3)\n" +
+    '      throw new Error(`${answer.error.message}（${answer.error.code}）${answer.error.blockers?.length\n' +
+    "        ? `；阻断项：${answer.error.blockers.join('、')}` : ''}`);\n" +
+    '    await new Promise((done) => setTimeout(done, 500 * (attempt + 1)));\n' +
+    '  }\n' +
+    "  throw new Error('不可达的发布读取状态');\n" +
+    '}\n' +
+    '\n' +
+    'async function readReadiness(workspaceId: string): Promise<Readiness> {\n' +
+    "  const request: CaseRequest = { ...envelope(workspaceId), action: 'review.readiness',\n" +
+    '    expectedPreviewDigest: null };\n' +
+    '  const answer = await readCaseAction(request, (input) => window.caseActions.request(input));\n' +
+    '  if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);\n' +
+    '  return reviewReadinessSchema.parse(answer.result);\n' +
+    '}\n' +
+    '\n' +
+    'export function ReleasePanel({ workspace, disabled, onBusyChange }: {\n' +
+    '  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;\n' +
+    '}): React.JSX.Element {\n' +
+    '  const workspaceId = workspace?.workspaceId;\n' +
+    '  const current = useRef(workspaceId);\n' +
+    '  current.current = workspaceId;\n' +
+    '  const running = useRef(false);\n' +
+    '  const [busy, setBusy] = useState(false);\n' +
+    "  const [tab, setTab] = useState<Tab>('publish');\n" +
+    '  const [status, setStatus] = useState<Status | null>(null);\n' +
+    "  const [observation, setObservation] = useState<PublicationObservation>('unread');\n" +
+    '  const [readiness, setReadiness] = useState<Readiness | null>(null);\n' +
+    '  const [plan, setPlan] = useState<Plan | null>(null);\n' +
+    '  const [grant, setGrant] = useState<Grant | null>(null);\n' +
+    '  const [materials, setMaterials] = useState<Array<{ materialId: string; name: string; path: string }>>([]);\n' +
+    "  const [readPath, setReadPath] = useState('AGENTS.md');\n" +
+    '  const [readResult, setReadResult] = useState<ReadResult | null>(null);\n' +
+    "  const [selectedVersion, setSelectedVersion] = useState('');\n" +
+    "  const [reviewer, setReviewer] = useState('');\n" +
+    "  const [error, setError] = useState('');\n" +
+    "  const [message, setMessage] = useState('');\n" +
+    '  const locked = busy || disabled || !workspaceId;\n' +
+    '\n' +
+    '  useEffect(() => {\n' +
+    "    setStatus(null); setObservation('unread'); setReadiness(null); setPlan(null); setGrant(null);\n" +
+    "    setReadResult(null); setMaterials([]); setSelectedVersion(''); setMessage(''); setError('');\n" +
+    '  }, [workspaceId]);\n' +
+    '\n' +
+    '  async function perform(work: (id: string) => Promise<void>) {\n' +
+    '    if (locked || !workspaceId || running.current) return;\n' +
+    "    running.current = true; setBusy(true); onBusyChange(true); setError(''); setMessage('');\n" +
+    '    try { await work(workspaceId); }\n' +
+    '    catch (cause) { if (current.current === workspaceId)\n' +
+    "      setError(cause instanceof Error ? cause.message : '操作失败'); }\n" +
+    '    finally { running.current = false; setBusy(false); onBusyChange(false); }\n' +
+    '  }\n' +
+    '\n' +
+    '  function beginPointerWrite() {\n' +
+    "    setStatus(null); setObservation('uncertain'); setGrant(null);\n" +
+    '    setReadResult(null); setMaterials([]);\n' +
+    '  }\n' +
+    '\n' +
+    '  const refresh = () => perform(async (id) => {\n' +
+    "    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);\n" +
+    '    if (current.current === id) {\n' +
+    "      setStatus(next); setObservation('observed'); setSelectedVersion(next.unclaimed[0] ?? '');\n" +
+    "      setMessage('已读取当前发布状态。');\n" +
+    '    }\n' +
+    '  });\n' +
+    '  const inspectPlan = () => perform(async (id) => {\n' +
+    '    setPlan(null);\n' +
+    '    const fresh = await readReadiness(id);\n' +
+    "    const next = await ask({ ...envelope(id), action: 'release.plan',\n" +
+    '      expectedPreviewDigest: fresh.previewDigest }, planView);\n' +
+    '    if (current.current === id) {\n' +
+    '      setReadiness(fresh); setPlan(next);\n' +
+    "      setMessage(next.publishable ? '计划已生成。发布时会重新核验全部输入。' :\n" +
+    "        '当前有阻断项，请回到律师复核步骤处理。');\n" +
+    '    }\n' +
+    '  });\n' +
+    '  const publish = () => perform(async (id) => {\n' +
+    '    if (!plan?.publishable || !plan.releaseId || !plan.planDigest || !readiness ||\n' +
+    '        !reviewer.trim()) return;\n' +
+    "    if (!window.confirm('确认发布当前已复核的安全材料？发布后 Agent 可按授权读取。')) return;\n" +
+    '    beginPointerWrite();\n' +
+    "    const result = await ask({ ...envelope(id), action: 'release.publish',\n" +
+    '      releaseId: plan.releaseId, planDigest: plan.planDigest,\n' +
+    '      expectedPreviewDigest: readiness.previewDigest, reviewer: reviewer.trim(),\n' +
+    '      clientToken: crypto.randomUUID() }, publishedView);\n' +
+    "    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);\n" +
+    '    if (current.current === id) {\n' +
+    "      setStatus(next); setObservation('observed'); setPlan(null); setGrant(null); setReadResult(null); setMaterials([]);\n" +
+    '      setMessage(`已发布版本 ${result.current.releaseId}。`);\n' +
+    '    }\n' +
+    '  });\n' +
+    '  const rollback = () => perform(async (id) => {\n' +
+    '    if (!selectedVersion || selectedVersion === status?.current?.releaseId ||\n' +
+    '        status?.unclaimed.includes(selectedVersion)) return;\n' +
+    '    if (!window.confirm(`确认回退到已发布版本 ${selectedVersion}？`)) return;\n' +
+    '    beginPointerWrite();\n' +
+    "    const result = await ask({ ...envelope(id), action: 'release.rollback',\n" +
+    '      releaseId: selectedVersion, clientToken: crypto.randomUUID() },\n' +
+    '    rollbackView);\n' +
+    "    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);\n" +
+    '    if (current.current === id) {\n' +
+    "      setStatus(next); setObservation('observed'); setGrant(null); setReadResult(null); setMaterials([]);\n" +
+    '      setMessage(`当前版本已切换为 ${result.current.releaseId}。`);\n' +
+    '    }\n' +
+    '  });\n' +
+    '  const recover = (adopt: boolean) => perform(async (id) => {\n' +
+    '    if (adopt && !status?.unclaimed.includes(selectedVersion)) return;\n' +
+    '    const explanation = adopt ? `认领候选版本 ${selectedVersion} 为当前发布` :\n' +
+    "      '清理旧暂存和中断文件；已形成的版本目录仍保留';\n" +
+    '    if (!window.confirm(`确认${explanation}？`)) return;\n' +
+    '    beginPointerWrite();\n' +
+    '    let result: z.infer<typeof recoverView>;\n' +
+    '    if (adopt) {\n' +
+    '      const fresh = await readReadiness(id);\n' +
+    "      result = await ask({ ...envelope(id), action: 'release.recover', adopt: true,\n" +
+    '        releaseId: selectedVersion, expectedPreviewDigest: fresh.previewDigest,\n' +
+    '        clientToken: crypto.randomUUID() }, recoverView);\n' +
+    '    } else {\n' +
+    "      result = await ask({ ...envelope(id), action: 'release.recover', adopt: false,\n" +
+    '        expectedPreviewDigest: null, clientToken: crypto.randomUUID() },\n' +
+    '      recoverView);\n' +
+    '    }\n' +
+    "    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);\n" +
+    '    if (current.current === id) {\n' +
+    "      setStatus(next); setObservation('observed'); setPlan(null); setGrant(null); setReadResult(null); setMaterials([]);\n" +
+    "      setMessage(result.pointerRepaired ? '候选版本已认领；当前指针已更新。' :\n" +
+    "        '清理完成；当前指针没有改变。');\n" +
+    '    }\n' +
+    '  });\n' +
+    '  const grantAccess = () => perform(asyn'... 6924 more characters
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-panel.test.mjs:39:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "import { useEffect, useRef, useState } from 'react';\nimport { z } from 'zod';\nimport type { CaseRequest } from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/case-contract.ts';\nimport { reviewReadinessSchema } from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/review-readiness-contract.ts';\nimport { workspaceResponseSchema, type WorkspaceSummary }\n  from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/workspace-contract.ts';\nimport { readCaseAction } from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/renderer/src/case-read-retry.ts';\nimport { publishedMaterialPath, publicationStatusLabel,\n  type PublicationObservation } from 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/renderer/src/publication-view.ts';\n\n\n// Preload validates the complete release:v1 contract, including action/response\n// pairing. This renderer projection reads only fields it displays, so the Node\n// publish contracts (which use Buffer and process) never enter the web bundle.\nconst pointer = z.object({ releaseId: z.string().uuid(), manifestSha256: z.string() });\nconst planView = z.object({ publishable: z.boolean(), releaseId: z.string().uuid().nullable(),\n  planDigest: z.string().nullable(), blockers: z.array(z.string()) });\nconst statusView = z.object({ current: pointer.nullable(), versions: z.array(z.string().uuid()),\n  unclaimed: z.array(z.string().uuid()), issues: z.array(z.string()) });\nconst publishedView = z.object({ current: pointer });\nconst rollbackView = z.object({ current: pointer, previousReleaseId: z.string().uuid().nullable() });\nconst recoverView = z.object({ pointerRepaired: z.boolean() });\nconst grantView = z.object({ grantId: z.string().uuid(), releaseId: z.string().uuid(),\n  ttlMs: z.number().int().positive() });\nconst readView = z.union([z.object({ text: z.string() }),\n  z.object({ heading: z.string().nullable(), paragraphs: z.array(z.string()) })]);\nconst revokeView = z.object({ revoked: z.literal(true) });\nconst responseView = z.discriminatedUnion('ok', [\n  z.object({ requestId: z.string().uuid(), ok: z.literal(true), result: z.unknown() }),\n  z.object({ requestId: z.string().uuid(), ok: z.literal(false),\n    error: z.object({ code: z.string(), message: z.string(),\n      blockers: z.array(z.string()).optional() }) }),\n]);\ntype Status = z.infer<typeof statusView>;\ntype Plan = z.infer<typeof planView>;\ntype Readiness = ReturnType<typeof reviewReadinessSchema.parse>;\ntype Grant = z.infer<typeof grantView>;\ntype ReadResult = z.infer<typeof readView>;\ntype Tab = 'publish' | 'sign' | 'access' | 'recover';\n\nconst envelope = (workspaceId: string) => ({ protocolVersion: 1 as const,\n  requestId: crypto.randomUUID(), workspaceId });\n\nexport async function ask<T>(request: { requestId: string; action: string; [key: string]: unknown },\n  schema: { parse(value: unknown): T }): Promise<T> {\n  const retryable = request.action === 'release.plan' || request.action === 'release.status';\n  for (let attempt = 0; attempt < (retryable ? 4 : 1); attempt += 1) {\n    const current = attempt ? { ...request, requestId: crypto.randomUUID() } : request;\n    const answer = responseView.parse(await window.caseRelease.request(current));\n    if (answer.requestId !== current.requestId)\n      throw new Error('应答与请求不一致（INVALID_RESPONSE）');\n    if (answer.ok) return schema.parse(answer.result);\n    if (!retryable || answer.error.code !== 'BUSY' || attempt === 3)\n      throw new Error(`${answer.error.message}（${answer.error.code}）${answer.error.blockers?.length\n        ? `；阻断项：${answer.error.blockers.join('、')}` : ''}`);\n    await new Promise((done) => setTimeout(done, 500 * (attempt + 1)));\n  }\n  throw new Error('不可达的发布读取状态');\n}\n\nasync function readReadiness(workspaceId: string): Promise<Readiness> {\n  const request: CaseRequest = { ...envelope(workspaceId), action: 'review.readiness',\n    expectedPreviewDigest: null };\n  const answer = await readCaseAction(request, (input) => window.caseActions.request(input));\n  if (!answer.ok) throw new Error(`${answer.error.message}（${answer.error.code}）`);\n  return reviewReadinessSchema.parse(answer.result);\n}\n\nexport function ReleasePanel({ workspace, disabled, onBusyChange }: {\n  workspace: WorkspaceSummary | null; disabled: boolean; onBusyChange: (busy: boolean) => void;\n}): React.JSX.Element {\n  const workspaceId = workspace?.workspaceId;\n  const current = useRef(workspaceId);\n  current.current = workspaceId;\n  const running = useRef(false);\n  const [busy, setBusy] = useState(false);\n  const [tab, setTab] = useState<Tab>('publish');\n  const [status, setStatus] = useState<Status | null>(null);\n  const [observation, setObservation] = useState<PublicationObservation>('unread');\n  const [readiness, setReadiness] = useState<Readiness | null>(null);\n  const [plan, setPlan] = useState<Plan | null>(null);\n  const [grant, setGrant] = useState<Grant | null>(null);\n  const [materials, setMaterials] = useState<Array<{ materialId: string; name: string; path: string }>>([]);\n  const [readPath, setReadPath] = useState('AGENTS.md');\n  const [readResult, setReadResult] = useState<ReadResult | null>(null);\n  const [selectedVersion, setSelectedVersion] = useState('');\n  const [reviewer, setReviewer] = useState('');\n  const [error, setError] = useState('');\n  const [message, setMessage] = useState('');\n  const locked = busy || disabled || !workspaceId;\n\n  useEffect(() => {\n    setStatus(null); setObservation('unread'); setReadiness(null); setPlan(null); setGrant(null);\n    setReadResult(null); setMaterials([]); setSelectedVersion(''); setMessage(''); setError('');\n  }, [workspaceId]);\n\n  async function perform(work: (id: string) => Promise<void>) {\n    if (locked || !workspaceId || running.current) return;\n    running.current = true; setBusy(true); onBusyChange(true); setError(''); setMessage('');\n    try { await work(workspaceId); }\n    catch (cause) { if (current.current === workspaceId)\n      setError(cause instanceof Error ? cause.message : '操作失败'); }\n    finally { running.current = false; setBusy(false); onBusyChange(false); }\n  }\n\n  function beginPointerWrite() {\n    setStatus(null); setObservation('uncertain'); setGrant(null);\n    setReadResult(null); setMaterials([]);\n  }\n\n  const refresh = () => perform(async (id) => {\n    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);\n    if (current.current === id) {\n      setStatus(next); setObservation('observed'); setSelectedVersion(next.unclaimed[0] ?? '');\n      setMessage('已读取当前发布状态。');\n    }\n  });\n  const inspectPlan = () => perform(async (id) => {\n    setPlan(null);\n    const fresh = await readReadiness(id);\n    const next = await ask({ ...envelope(id), action: 'release.plan',\n      expectedPreviewDigest: fresh.previewDigest }, planView);\n    if (current.current === id) {\n      setReadiness(fresh); setPlan(next);\n      setMessage(next.publishable ? '计划已生成。发布时会重新核验全部输入。' :\n        '当前有阻断项，请回到律师复核步骤处理。');\n    }\n  });\n  const publish = () => perform(async (id) => {\n    if (!plan?.publishable || !plan.releaseId || !plan.planDigest || !readiness ||\n        !reviewer.trim()) return;\n    if (!window.confirm('确认发布当前已复核的安全材料？发布后 Agent 可按授权读取。')) return;\n    beginPointerWrite();\n    const result = await ask({ ...envelope(id), action: 'release.publish',\n      releaseId: plan.releaseId, planDigest: plan.planDigest,\n      expectedPreviewDigest: readiness.previewDigest, reviewer: reviewer.trim(),\n      clientToken: crypto.randomUUID() }, publishedView);\n    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);\n    if (current.current === id) {\n      setStatus(next); setObservation('observed'); setPlan(null); setGrant(null); setReadResult(null); setMaterials([]);\n      setMessage(`已发布版本 ${result.current.releaseId}。`);\n    }\n  });\n  const rollback = () => perform(async (id) => {\n    if (!selectedVersion || selectedVersion === status?.current?.releaseId ||\n        status?.unclaimed.includes(selectedVersion)) return;\n    if (!window.confirm(`确认回退到已发布版本 ${selectedVersion}？`)) return;\n    beginPointerWrite();\n    const result = await ask({ ...envelope(id), action: 'release.rollback',\n      releaseId: selectedVersion, clientToken: crypto.randomUUID() },\n    rollbackView);\n    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);\n    if (current.current === id) {\n      setStatus(next); setObservation('observed'); setGrant(null); setReadResult(null); setMaterials([]);\n      setMessage(`当前版本已切换为 ${result.current.releaseId}。`);\n    }\n  });\n  const recover = (adopt: boolean) => perform(async (id) => {\n    if (adopt && !status?.unclaimed.includes(selectedVersion)) return;\n    const explanation = adopt ? `认领候选版本 ${selectedVersion} 为当前发布` :\n      '清理旧暂存和中断文件；已形成的版本目录仍保留';\n    if (!window.confirm(`确认${explanation}？`)) return;\n    beginPointerWrite();\n    let result: z.infer<typeof recoverView>;\n    if (adopt) {\n      const fresh = await readReadiness(id);\n      result = await ask({ ...envelope(id), action: 'release.recover', adopt: true,\n        releaseId: selectedVersion, expectedPreviewDigest: fresh.previewDigest,\n        clientToken: crypto.randomUUID() }, recoverView);\n    } else {\n      result = await ask({ ...envelope(id), action: 'release.recover', adopt: false,\n        expectedPreviewDigest: null, clientToken: crypto.randomUUID() },\n      recoverView);\n    }\n    const next = await ask({ ...envelope(id), action: 'release.status' }, statusView);\n    if (current.current === id) {\n      setStatus(next); setObservation('observed'); setPlan(null); setGrant(null); setReadResult(null); setMaterials([]);\n      setMessage(result.pointerRepaired ? '候选版本已认领；当前指针已更新。' :\n        '清理完成；当前指针没有改变。');\n    }\n  });\n  const grantAccess = () => perform(asyn"... 6924 more characters,
+    expected: /action: 'release.sign'/,
+    operator: 'match',
+    diff: 'simple'
+  }

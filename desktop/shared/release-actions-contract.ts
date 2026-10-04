@@ -15,9 +15,8 @@ import { AGENT_ACCESS_CODES, AGENT_ACCESS_MESSAGES, agentAccessMaterialSchema }
 
 // WB-04a.  The shapes of the eight `release:v1` actions this step wires -
 // `release.plan` / `publish` / `status` / `rollback` / `recover` and
-// `access.grant` / `read` / `revoke`.  The other six declared names
-// (`release.sign`, `recovery.warning` / `confirm` / `run`, `audit.read` /
-// `verify`) stay unwired: they belong to WB-04b and are refused here by the
+// `access.grant` / `read` / `revoke`. WB-04b adds the controlled signing branch.
+// The five recovery/audit names stay unwired and are refused by the
 // request union, exactly as `case-contract.ts` refuses a name it does not carry.
 //
 // Why this file exists beside `release-contract.ts`.  That file is the channel:
@@ -283,6 +282,8 @@ export const releaseRollbackViewSchema = z.strictObject({
  *  behind, and the state the adoption gate decides about. */
 export const releaseStatusViewSchema = z.strictObject({
   current: releasePointerViewSchema.nullable(),
+  signing: z.strictObject({ releaseId: uuidSchema, manifestSha256: digestSchema,
+    safetyReportDigest: digestSchema }).nullable().optional(),
   versions: z.array(uuidSchema).max(RELEASE_LIST_MAX),
   unclaimed: z.array(uuidSchema).max(RELEASE_LIST_MAX),
   issues: z.array(releaseIssueSchema).max(RELEASE_LIST_MAX),
@@ -292,6 +293,9 @@ export const releaseStatusViewSchema = z.strictObject({
   // versions that are on it, and a version cannot be both current and unclaimed.
   if (view.current !== null && !view.versions.includes(view.current.releaseId))
     invalid('The current version is one of the versions on disk');
+  if (view.signing && (view.signing.releaseId !== view.current?.releaseId ||
+      view.signing.manifestSha256 !== view.current?.manifestSha256))
+    invalid('Signing metadata binds the current published manifest');
   for (const releaseId of view.unclaimed) {
     if (!view.versions.includes(releaseId))
       invalid('An unclaimed candidate is one of the versions on disk');
@@ -366,9 +370,16 @@ export const accessReadResultSchema = z.union([agentAccessMaterialSchema,
 export const accessRevokeViewSchema = z.strictObject({ revoked: z.literal(true) });
 
 // ---- 结果联合 --------------------------------------------------------------
-/** Every result a 04a action may answer with. Publish and rollback share the
+/** Every currently wired release action's result. Publish and rollback share the
  * current pointer fact, while only publish reports its eight checkpoints. */
-export const releaseResultSchema = z.union([releasePlanViewSchema, releasePublishedSchema,
+export const releaseSignedSchema = z.strictObject({
+  releaseId: uuidSchema, manifestSha256: digestSchema, safetyReportDigest: digestSchema,
+  reviewer: releaseReviewerSchema,
+  signedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$/u),
+  recordDigest: z.string().regex(/^[a-f0-9]{32}$/u),
+});
+
+export const releaseResultSchema = z.union([releaseSignedSchema, releasePlanViewSchema, releasePublishedSchema,
   releaseRollbackViewSchema,
   releaseStatusViewSchema, releaseRecoverViewSchema, accessGrantViewSchema,
   accessReadResultSchema, accessRevokeViewSchema]);
@@ -378,5 +389,5 @@ export const releaseResultSchema = z.union([releasePlanViewSchema, releasePublis
  *  Written as data so the channel test can assert it, and so the four write
  *  actions cannot drift apart one at a time. */
 export const RELEASE_WRITE_ACTIONS = Object.freeze(['release.publish', 'release.rollback',
-  'release.recover', 'access.grant', 'access.revoke'] as const);
+  'release.recover', 'access.grant', 'access.revoke', 'release.sign'] as const);
 export const RELEASE_PROVENANCE_KEYS = PUBLISH_PROVENANCE_KEYS;

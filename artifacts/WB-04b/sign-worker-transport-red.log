@@ -1,0 +1,16 @@
+.E..
+======================================================================
+ERROR: test_request_parser_routes_only_closed_pure_signature_params (__main__.SignatureWorkerTests.test_request_parser_routes_only_closed_pure_signature_params)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_worker.py", line 41, in test_request_parser_routes_only_closed_pure_signature_params
+    self.assertEqual(worker._validate(request), request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sidecar_worker.py", line 300, in _validate
+    raise ProtocolError()
+desensitizer_core.sidecar_worker.ProtocolError: PROTOCOL_ERROR
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.026s
+
+FAILED (errors=1)

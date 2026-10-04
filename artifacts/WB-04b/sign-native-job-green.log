@@ -1,0 +1,25 @@
+✔ signature append uses expected pre-state and preserves winner on stale CAS (127.7823ms)
+✔ artifact writer rejects other paths before I/O (0.2695ms)
+✖ pure signing job uses the real host with no material or ledger file ACL (66336.8522ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66672.5484
+
+✖ failing tests:
+
+test at tests\product\release-sign-engine-session.test.mjs:38:1
+✖ pure signing job uses the real host with no material or ledger file ACL (66336.8522ms)
+  Error: 响应格式不符合约定。
+      at runSignatureCalculation (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-sign-engine-session.ts:67:11)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-engine-session.test.mjs:53:18)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'INVALID_RESPONSE',
+    jobId: undefined
+  }

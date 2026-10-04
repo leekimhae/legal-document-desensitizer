@@ -31,6 +31,9 @@ import { createReleaseAccessController, type ReleaseAccessDeps }
   from './release-access-controller.ts';
 import { issueReleaseAccessBinding, readReleaseBoundary,
   runReleaseAccessMaterialJob } from './release-access-engine-session.ts';
+import { createReleaseSignController, type ReleaseSignDeps } from './release-sign-controller.ts';
+import { runReleaseSignJob, readPublishedSigningBinding } from './release-sign-job.ts';
+import { signRequestDigest } from './release-sign-intent.ts';
 
 export interface ReleaseControllerOptions {
   store: WorkspaceStore;
@@ -50,6 +53,7 @@ export interface ReleaseControllerOptions {
   accessIssue?: ReleaseAccessDeps['issue'];
   accessRead?: ReleaseAccessDeps['read'];
   accessBoundary?: ReleaseAccessDeps['readBoundary'];
+  signJob?: ReleaseSignDeps['signJob'];
 }
 
 export interface ReleaseController {
@@ -86,9 +90,14 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
     signal: AbortSignal) => runReleaseRollbackJob({ store: deps.store,
       installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot }, input, signal));
   const rollback = createReleaseRollbackController({ store: deps.store, rollbackJob });
-  const statusJob = deps.statusJob ?? ((workspaceId: string, signal: AbortSignal) =>
-    runReleaseStatusJob({ store: deps.store, installRoot: deps.installRoot,
-      recoveryRoot: deps.recoveryRoot }, workspaceId, signal));
+  const statusJob = deps.statusJob ?? (async (workspaceId: string, signal: AbortSignal) => {
+    const reading = await runReleaseStatusJob({ store: deps.store, installRoot: deps.installRoot,
+      recoveryRoot: deps.recoveryRoot }, workspaceId, signal);
+    return { ...reading, signing: await readPublishedSigningBinding(deps.store, workspaceId, reading.current) };
+  });
+  const sign = createReleaseSignController({ signJob: deps.signJob ?? ((input, signal) =>
+    runReleaseSignJob({ store: deps.store, installRoot: deps.installRoot,
+      recoveryRoot: deps.recoveryRoot, caseController: deps.caseController }, input, signal)) });
   const recoverJob = deps.recoverJob ?? ((input: ReleaseRecoverJobInput,
     signal: AbortSignal) => runReleaseRecoverJob({ store: deps.store,
       installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot }, input, signal));
@@ -157,11 +166,11 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
         return releaseFailure(input.requestId, 'WORKSPACE_CONFLICT');
       if (!alive()) return releaseFailure(input.requestId, 'FORBIDDEN');
       if (isolationFailed) return releaseFailure(input.requestId, 'ISOLATION_REQUIRED');
-      const intentKey = input.action === 'release.publish' || input.action === 'release.rollback'
+      const intentKey = input.action === 'release.publish' || input.action === 'release.rollback' || input.action === 'release.sign'
         ? `${input.workspaceId}\0${input.clientToken}` : null;
       if (intentKey !== null &&
-          (input.action === 'release.publish' || input.action === 'release.rollback')) {
-        const digest = releaseIntentRequestDigest(input);
+          (input.action === 'release.publish' || input.action === 'release.rollback' || input.action === 'release.sign')) {
+        const digest = input.action === 'release.sign' ? signRequestDigest(input) : releaseIntentRequestDigest(input);
         const active = activeIntents.get(intentKey);
         if (active !== undefined) return releaseFailure(input.requestId,
           active === digest ? 'DUPLICATE_IN_FLIGHT' : 'IDEMPOTENCY_TOKEN_REUSED');
@@ -187,13 +196,15 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
           result = await access.read(input, controller.signal);
         else if (input.action === 'access.revoke')
           result = await access.revoke(input);
-        else {
+        else if (input.action === 'release.sign')
+          result = await sign.sign(input, alive, controller.signal);
+        else if (input.action === 'release.status') {
           const reading = releaseStatusViewSchema.safeParse(
             await statusJob(input.workspaceId, controller.signal));
           if (!reading.success) return releaseFailure(input.requestId, 'INVALID_RESPONSE');
           result = { protocolVersion: 1, requestId: input.requestId, ok: true,
             result: reading.data };
-        }
+        } else return releaseFailure(id, 'INVALID_REQUEST');
         const response = releaseResponseSchema.safeParse(result);
         if ((input.action === 'release.publish' && publish.wasApplied(result) ||
              input.action === 'release.rollback' && rollback.wasApplied(result) ||

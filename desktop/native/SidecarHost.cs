@@ -288,7 +288,17 @@ public static class SidecarHost {
         foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
         if(!(p["input"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
     }
-    static bool IsCaseMethod(string method){return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";}
+    static bool IsCaseMethod(string method){return method=="sensitive.signature"||method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";}
+    static void ValidateSignatureParams(Dictionary<string,object> p){
+        if(p.Count!=8)Fail("HOST_PROTOCOL");
+        Keys(p,"manifestBase64","manifestSha256","report","materialReadings","reviewer","signedAt","correlationId","ledgerBase64");
+        if(!Regex.IsMatch(Text(p,"manifestSha256"),"^[a-f0-9]{64}$")||
+           Text(p,"manifestBase64").Length>1048576||
+           Text(p,"reviewer").Length>64||Text(p,"signedAt").Length>30)Fail("HOST_PROTOCOL");
+        Uuid(Text(p,"correlationId"));List(p,"materialReadings",1,4096);
+        if(p["report"]!=null&&!(p["report"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
+        if(p["ledgerBase64"]!=null&&(!(p["ledgerBase64"] is string)||((string)p["ledgerBase64"]).Length>1048576))Fail("HOST_PROTOCOL");
+    }
     static void ValidateSafeTextParams(Dictionary<string,object> p){
         var input=Child(p,"input");
         if(input.Count!=5)Fail("HOST_PROTOCOL");
@@ -414,6 +424,7 @@ public static class SidecarHost {
         else if(method=="core.status"){if(p.Count!=0)Fail("HOST_PROTOCOL");}
         else if(method=="document.convert")ValidateDocumentParams(p,false);
         else if(method=="document.pdf-sample")ValidateDocumentParams(p,true);
+        else if(method=="sensitive.signature")ValidateSignatureParams(p);
         else if(IsCaseMethod(method)){
             ValidateCaseParams(p);
             if(method=="sensitive.publish-safe-text")ValidateSafeTextParams(p);

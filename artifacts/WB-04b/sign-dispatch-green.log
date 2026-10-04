@@ -1,0 +1,24 @@
+✔ release.status reads the current and unclaimed version facts through one read-only job (10.7347ms)
+✔ release.sign dispatches to signing and never to the status fallback (4.2616ms)
+✔ status carries a genuine unclaimed candidate and bounded engine issue (3.6709ms)
+✔ status rejects a different case and a blocked session before starting a worker (3.2938ms)
+✔ status refuses a stale epoch, malformed receipt and named engine failure (10.3136ms)
+✔ 04b actions fail closed without entering the status job (4.2216ms)
+✔ access grant, boundary read, material read and revoke use the release channel (6.6136ms)
+✔ release.plan uses the case-locked witness and safe-input snapshot (7.3728ms)
+✔ release.publish routes the issued plan through lock preflight before the writer (24.7859ms)
+✔ publication lock and issued-plan failures keep their named release code (6.5568ms)
+✔ adoption returns every current readiness blocker before starting recovery (4.1564ms)
+✔ adoption preserves trusted case and engine refusal codes before recovery (6.0421ms)
+✔ adoption does not trust an arbitrary error carrying a public code (3.5567ms)
+✔ cancelling an active release plan aborts its read-only worker signal (31.1811ms)
+✔ an active pointer intent refuses a duplicate or different-content token before another lock (4.4016ms)
+✔ failed inspector ACL cleanup keeps the case session blocked from switching (3.1992ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 458.3082

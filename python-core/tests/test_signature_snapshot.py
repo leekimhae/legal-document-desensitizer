@@ -36,6 +36,15 @@ class SnapshotTests(_Base):
         self.assertEqual(actual, expected)
         self.assertEqual(screened.as_receipt(), receipt.as_receipt())
 
+    def test_actual_publisher_index_name_is_signable_but_other_unicode_paths_are_not(self):
+        directory, manifest, report = self.fixture(files=[('案件材料索引.md', '合成索引')])
+        raw = (directory / signature.MANIFEST_NAME).read_bytes()
+        document, _ = self.produce(raw, report, manifest['entries'])
+        self.assertEqual(document['materialCount'], 1)
+        directory, manifest, report = self.fixture(files=[('原始姓名.md', '合成')], name='invalid')
+        with self.assertRaises(signature.SignatureError):
+            self.produce((directory / signature.MANIFEST_NAME).read_bytes(), report, manifest['entries'])
+
     def test_material_readings_cannot_repeat_omit_or_change_a_material(self):
         _, _, raw, report, readings = self.snapshot()
         for changed in (readings[:-1], readings + readings[:1],
@@ -62,6 +71,12 @@ class SnapshotTests(_Base):
             with self.subTest(code=code), self.assertRaises(signature.SignatureError) as caught:
                 self.produce(raw, supplied, readings, reviewer)
             self.assertEqual(caught.exception.code, code)
+
+    def test_self_consistent_blocked_report_is_refused_in_pure_path(self):
+        directory, manifest, report = self.fixture(converged=False)
+        with self.assertRaises(signature.SignatureError) as caught:
+            self.produce((directory / signature.MANIFEST_NAME).read_bytes(), report, manifest['entries'])
+        self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_REPORT_BLOCKED')
 
     def prepare(self, records, ledger):
         self.assertTrue(callable(getattr(signature, 'prepare_append', None)),

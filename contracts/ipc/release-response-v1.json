@@ -21,6 +21,44 @@
             {
               "type": "object",
               "properties": {
+                "releaseId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "manifestSha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "safetyReportDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "reviewer": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._-]{1,64}$"
+                },
+                "signedAt": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+                },
+                "recordDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                }
+              },
+              "required": [
+                "releaseId",
+                "manifestSha256",
+                "safetyReportDigest",
+                "reviewer",
+                "signedAt",
+                "recordDigest"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
                 "publishable": {
                   "type": "boolean"
                 },
@@ -209,6 +247,36 @@
                       "required": [
                         "releaseId",
                         "manifestSha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "signing": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "releaseId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                        },
+                        "manifestSha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "safetyReportDigest": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "releaseId",
+                        "manifestSha256",
+                        "safetyReportDigest"
                       ],
                       "additionalProperties": false
                     },
@@ -849,6 +917,26 @@
                         "SENSITIVE_PUBLISH_SAFE_TEXT_CHANGED"
                       ]
                     }
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_SIGN_INPUT_INVALID",
+                    "SENSITIVE_SIGN_FIELD_UNKNOWN",
+                    "SENSITIVE_SIGN_REVIEWER_INVALID",
+                    "SENSITIVE_SIGN_CORRELATION_INVALID",
+                    "SENSITIVE_SIGN_TIME_INVALID",
+                    "SENSITIVE_SIGN_MANIFEST_INVALID",
+                    "SENSITIVE_SIGN_REPORT_ABSENT",
+                    "SENSITIVE_SIGN_REPORT_DRIFT",
+                    "SENSITIVE_SIGN_REPORT_BLOCKED",
+                    "SENSITIVE_SIGN_MATERIAL_MISSING",
+                    "SENSITIVE_SIGN_MATERIAL_MISMATCH",
+                    "SENSITIVE_SIGN_ALREADY_SIGNED",
+                    "SENSITIVE_SIGN_LEDGER_INVALID",
+                    "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+                    "SENSITIVE_SIGN_WRITE_FAILED"
                   ]
                 }
               ]

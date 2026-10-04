@@ -1,0 +1,35 @@
+✔ sign request admits exactly the approved scalar binding (2.4996ms)
+✔ sign returns fixed metadata bound to request, never document or ledger (2.5034ms)
+✔ existing signature refusals remain named channel responses (0.9554ms)
+✖ sign controller checks liveness, cancellation and the exact job answer (0.7512ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 250.8726
+
+✖ failing tests:
+
+test at tests\product\release-sign-controller.test.mjs:43:1
+✖ sign controller checks liveness, cancellation and the exact job answer (0.7512ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-controller.test.mjs:44:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

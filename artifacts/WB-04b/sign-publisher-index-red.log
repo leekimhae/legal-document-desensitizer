@@ -1,0 +1,19 @@
+E.......
+======================================================================
+ERROR: test_actual_publisher_index_name_is_signable_but_other_unicode_paths_are_not (__main__.SnapshotTests.test_actual_publisher_index_name_is_signable_but_other_unicode_paths_are_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_snapshot.py", line 42, in test_actual_publisher_index_name_is_signable_but_other_unicode_paths_are_not
+    document, _ = self.produce(raw, report, manifest['entries'])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_snapshot.py", line 28, in produce
+    return signature.record_from_snapshot(raw, report, readings, reviewer,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\signature.py", line 689, in record_from_snapshot
+    raise SignatureError('SENSITIVE_SIGN_MATERIAL_MISMATCH')
+desensitizer_core.sensitive.signature.SignatureError: SENSITIVE_SIGN_MATERIAL_MISMATCH
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.049s
+
+FAILED (errors=1)

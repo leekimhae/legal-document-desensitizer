@@ -214,6 +214,33 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
     expectedBytes: before.bytes.length, expectedDigest: normalizedDigest(before.bytes) });
 }
 
+/** Fixed signing product; the caller holds the case lock and supplies the
+ * pre-state judged by the engine. Re-reading must not silently refresh a stale
+ * CAS expectation. Idempotency lines retain the existing appendLine writer. */
+export async function appendArtifactLine(broker: NativePathBroker, caseRoot: string,
+  relativeArtifact: string, line: string, expectedBytes: number | null,
+  expectedDigest: string | null): Promise<void> {
+  if (relativeArtifact !== '04_审计与恢复/release-signatures.jsonl')
+    throw new PathError('PATH_DENIED');
+  if (!line.endsWith('\n') || line.split('\n').length !== 2 ||
+      Buffer.byteLength(line) > 1_048_576 ||
+      (expectedBytes === null) !== (expectedDigest === null))
+    throw new PathError('PATH_INVALID');
+  const path = join(caseRoot, ...relativeArtifact.split('/'));
+  const root = await broker.inspect(caseRoot);
+  const fence = { anchor: caseRoot, anchorIdentity: root.identity };
+  const present = await exists(path);
+  if (expectedBytes === null) {
+    if (present) throw new PathError('PATH_CHANGED');
+    await broker.writeNew(path, Buffer.from(line, 'utf8'), fence);
+    return;
+  }
+  if (!present) throw new PathError('PATH_CHANGED');
+  const info = await broker.inspect(path, fence);
+  await broker.append(path, Buffer.from(line, 'utf8'), { ...fence,
+    identity: info.identity, expectedBytes, expectedDigest: expectedDigest! });
+}
+
 /** The whole of §4.7.4.2 for a `replace` product, inside the case's single-writer
  *  critical section.  Order matters and is the design's: the `pending` line is
  *  written *before* the product changes, so a crash between the two leaves a line

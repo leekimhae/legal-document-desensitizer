@@ -58,6 +58,21 @@ test('release.status reads the current and unclaimed version facts through one r
   assert.deepEqual(answer.result.unclaimed, []);
 });
 
+test('release.sign dispatches to signing and never to the status fallback', async () => {
+  let signed = 0, inspected = 0;
+  const input = { ...request('release.sign'), releaseId: RELEASE, manifestSha256: DIGEST,
+    safetyReportDigest: 'b'.repeat(64), reviewer: 'lawyer-001', clientToken: randomUUID() };
+  const result = { releaseId: RELEASE, manifestSha256: DIGEST, safetyReportDigest: 'b'.repeat(64),
+    reviewer: 'lawyer-001', signedAt: '2026-10-04T01:00:00Z', recordDigest: 'c'.repeat(32) };
+  const { controller } = await fixture(async () => { inspected++; return view; }, undefined,
+    undefined, undefined, { signJob: async received => { signed++; assert.deepEqual(received, input); return result; } });
+  const answer = await controller.handle(input, () => true);
+  assert.equal(answer.ok, true);
+  assert.deepEqual(answer.result, result);
+  assert.equal(signed, 1);
+  assert.equal(inspected, 0);
+});
+
 test('status carries a genuine unclaimed candidate and bounded engine issue', async () => {
   const candidate = randomUUID();
   const reading = { ...view, versions: [...view.versions, candidate],

@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "status": "signing-implemented-targeted-validation",
+  "capturedAt": "2026-10-04T12:09:55.825Z",
+  "baseCommit": "0b1ec9c4b2979d102a2cb79a834d39751d475daa",
+  "formalAcceptanceStarted": false,
+  "fullRegressionStarted": false,
+  "productionReady": false,
+  "scope": "Development iterations, not formal same-source whole-product acceptance; real readiness/window/package/recovery/audit pending",
+  "sourceSnapshot": [
+    {
+      "path": "contracts/ipc/release-request-v1.json",
+      "bytes": 11608,
+      "sha256": "019eb0e5d7f190fed8e13227ca5547fd89981acba79fdd7ce2c43890e26bea33"
+    },
+    {
+      "path": "contracts/ipc/release-response-v1.json",
+      "bytes": 37667,
+      "sha256": "ce61ce1ff5a4234fe769343326b598eebc2202e9d65653d9d33fa73ffd28ab68"
+    },
+    {
+      "path": "contracts/ipc/sidecar-message-v1.json",
+      "bytes": 124895,
+      "sha256": "745c27ae35cbaeb3e2cd1a58ad0ae5a79c57d627fdfc2321a26e10a46efe95b9"
+    },
+    {
+      "path": "desktop/electron/case/commit-store.ts",
+      "bytes": 25205,
+      "sha256": "cd9363c1b1b7f61107b1e5c9c501f0033ed4cf9e45881126ee95a3c2409d0ef9"
+    },
+    {
+      "path": "desktop/electron/release/release-controller.ts",
+      "bytes": 13481,
+      "sha256": "d5ca34cf90e4d7299ff91a16504f0109fa71fbc19e4149158530d4f506bb916d"
+    },
+    {
+      "path": "desktop/electron/release/release-sign-controller.ts",
+      "bytes": 1730,
+      "sha256": "1f898312847f7b6531361fac8d72a13844f522fd63ba3146885a83b390351841"
+    },
+    {
+      "path": "desktop/electron/release/release-sign-engine-session.ts",
+      "bytes": 4391,
+      "sha256": "7dd473eb83e34f43399f4816dcad7fdc505fcdc05209f3734453b6ca26bec5a0"
+    },
+    {
+      "path": "desktop/electron/release/release-sign-intent.ts",
+      "bytes": 8803,
+      "sha256": "be58e757d19fa2a76aee4468fb2824ec899edab4b3b1bd19afdfaf9b48b58e5e"
+    },
+    {
+      "path": "desktop/electron/release/release-sign-job.ts",
+      "bytes": 6984,
+      "sha256": "61b8d25018722bf47fef2d6ae00386700f25a359e005e7a1b0a57b53073faa98"
+    },
+    {
+      "path": "desktop/native/SidecarHost.cs",
+      "bytes": 82389,
+      "sha256": "98465c215bca9b5b79075fa51cab4c4b68ecc55d2586ce54d11ee3f8ea14155d"
+    },
+    {
+      "path": "desktop/renderer/src/ReleasePanel.tsx",
+      "bytes": 19480,
+      "sha256": "aa80bf5eecebc6ec4f97e0a7806e21ec3666504694cf48605af349be8fdcd46b"
+    },
+    {
+      "path": "desktop/shared/release-actions-contract.ts",
+      "bytes": 24812,
+      "sha256": "cf0d9d4ab338c3481b4a44b41904becbc2dff55d99ec54398bc8b01cfdde2f0d"
+    },
+    {
+      "path": "desktop/shared/release-contract.ts",
+      "bytes": 14178,
+      "sha256": "fff488a6384c312a8a2114ebfe698693c2745a033b4c834a4ede5839d703060d"
+    },
+    {
+      "path": "desktop/shared/sidecar-contract.ts",
+      "bytes": 17265,
+      "sha256": "227558988380b157311293fbfbc0ad20793ace9f49f1128b06caea9794b69bc5"
+    },
+    {
+      "path": "python-core/desensitizer_core/sensitive/signature.py",
+      "bytes": 48610,
+      "sha256": "c83085baee4c42f1b4f893f7299ffab1beff5291307762ea2dd54072263cefe1"
+    },
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "bytes": 111383,
+      "sha256": "237db820ba7c492f9deff91aacfcaa841c900b4a5101fb5e1f85d0f3d3253be9"
+    },
+    {
+      "path": "python-core/tests/test_signature_snapshot.py",
+      "bytes": 6505,
+      "sha256": "364b45940aaf80fefe3ae6ed24bc4307ec09dc9ef953dc649758ad67c53291fa"
+    },
+    {
+      "path": "python-core/tests/test_signature_worker.py",
+      "bytes": 2891,
+      "sha256": "dfd6e8d7d3d58c3b20ba6cd0403467f86239b2cd2fe7541861d8150059fb8502"
+    },
+    {
+      "path": "tests/product/release-ipc-contract.test.mjs",
+      "bytes": 34375,
+      "sha256": "9272f25c921c232e177b06b8f38d5ce34fe51a0bb01768d980ee7f5293dc719d"
+    },
+    {
+      "path": "tests/product/release-panel.test.mjs",
+      "bytes": 3851,
+      "sha256": "d683d13463b42d8c3a8a654986da0d36a65556550ed32523358bd67c4f094f15"
+    },
+    {
+      "path": "tests/product/release-sign-controller.test.mjs",
+      "bytes": 3954,
+      "sha256": "cc9181c7244075d761f0c23485d8d4e5968ceb4eeee01cc12f3f2ff0fc12057d"
+    },
+    {
+      "path": "tests/product/release-sign-engine-session.test.mjs",
+      "bytes": 3135,
+      "sha256": "6df44e1428c2fa51c7dafad72c6269be618396298d4a37f5e089e836ee6c556b"
+    },
+    {
+      "path": "tests/product/release-sign-intent.test.mjs",
+      "bytes": 5000,
+      "sha256": "d2a61aa8d3c9728b09898026972776f6092f1058b7eb457a16f7bd1cc43bd091"
+    },
+    {
+      "path": "tests/product/release-sign-job.test.mjs",
+      "bytes": 7610,
+      "sha256": "44bf202149503c0537c5c72d7c340867ab8b6d540a94ced2174c17b67567a759"
+    },
+    {
+      "path": "tests/product/release-sign-process-restart.test.mjs",
+      "bytes": 3579,
+      "sha256": "1404c650ec1e847e02c42388f6d5d6165357c8bbbc7006071b3839f4ba7a8717"
+    },
+    {
+      "path": "tests/product/release-status-controller.test.mjs",
+      "bytes": 22493,
+      "sha256": "1d2c38ca54dad3a3c6096c4b881b113d8131b992267107acf3537dc2f0f684c0"
+    },
+    {
+      "path": "tools/regression/categories.mjs",
+      "bytes": 23368,
+      "sha256": "8265f9535b503c00cdb8e29cc2a0e5655590d78f9879868ef37e82c90f7fab39"
+    }
+  ],
+  "checks": [
+    {
+      "path": "artifacts/WB-04b/sign-original-current.log",
+      "observedParentExitCode": 0,
+      "sha256": "f6ce69adf0879873173eb39f971331a03463b643e160e5cd71ddd141e9bc928d"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-snapshot-current.log",
+      "observedParentExitCode": 0,
+      "sha256": "6634e2c402c6e028b5e0b766d9e777ea5dc5903c3608205b502492b564f676d8"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-worker-current.log",
+      "observedParentExitCode": 0,
+      "sha256": "93d9d365c43cf9fad5d6a171dfa7344002bcb75559e11cccb78f389921ad0385"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-aud0918-probes-current.log",
+      "observedParentExitCode": 0,
+      "sha256": "aa868a1e1075c287819f8abc8ff9994ca07105a3ccd15839c75c74b079468758"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-ipc-contract-green.log",
+      "observedParentExitCode": 0,
+      "sha256": "32e2dc51c75160608e46eb945811cded3964fd91f4faddb463ad8e630fb304a6"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-controller-final-green.log",
+      "observedParentExitCode": 0,
+      "sha256": "76a44e87ef30d5f68247613148068b42636c7311e4478444b0114674d87d7b41"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-dispatch-green.log",
+      "observedParentExitCode": 0,
+      "sha256": "cb4b8e4993cd800df645e488b1bf3b9475f7754671cce1587935a8db1ff143a2"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-cas-native-green.log",
+      "observedParentExitCode": 0,
+      "sha256": "9e6bde26c5e61c506e2e940f972285a99087df7fc61f80bf533948c997affdc1"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-intent-retest.log",
+      "observedParentExitCode": 0,
+      "sha256": "a4856ae58db98603e177031ae630bd125a31f50b91b7fcd2fad592111104b571"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-process-restart.log",
+      "observedParentExitCode": 0,
+      "sha256": "85fba82fa12e01f49cdc8bd942f138e88ef52eebbcfc3cd0fcfcddfe9edbadc6"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-main-native-current.log",
+      "observedParentExitCode": 0,
+      "sha256": "57c26d341559f61474ef3077860e3bd9199c6c1a5f464db3aacceffb7fc70917"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-typecheck-node-final.log",
+      "observedParentExitCode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-typecheck-web.log",
+      "observedParentExitCode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-lint-final.log",
+      "observedParentExitCode": 0,
+      "sha256": "0af152361d06c10431b87f79d3cb609cec51c6fc700839ee0a41a45a34d794b1"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-schema-check.log",
+      "observedParentExitCode": 0,
+      "sha256": "163789380abf9d603eebefa5288b0e9adf583020b62a33796c4f5e9e68149e88"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-navigation-final.log",
+      "observedParentExitCode": 0,
+      "sha256": "2dd08a70ae6792efdacd2d28395cd3f2f7e4320b822440fb5e271741ad304cc6"
+    },
+    {
+      "path": "artifacts/WB-04b/sign-ui-ask-write-green.log",
+      "observedParentExitCode": 0,
+      "sha256": "d280a0b824dc6aad3143107a5ef74291b6c368518c98d53b28904b286a2c52f0"
+    }
+  ],
+  "expectedFaultInjection": {
+    "firstPid": 2944,
+    "actualExit": 23,
+    "retryPid": 16004,
+    "retryExit": 0,
+    "duplicateLines": 0
+  },
+  "nativeExecutable": {
+    "path": "out/native/SidecarHost.exe",
+    "sha256": "d6de0b4a97989bcdde8e71d0860cf2525b1049364826b391d68624f198a1c527"
+  },
+  "lintWarnings": 50,
+  "newSigningLintWarnings": 0
+}

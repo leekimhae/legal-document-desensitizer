@@ -680,7 +680,8 @@ def record_from_snapshot(manifest_bytes, report, material_readings, reviewer,
     for reading in material_readings:
         if not isinstance(reading, dict) or set(reading) != set(MATERIAL_KEYS) \
                 or type(reading['path']) is not str \
-                or not MATERIAL_PATH_PATTERN.fullmatch(reading['path']) \
+                or (reading['path'] != '案件材料索引.md' \
+                    and not MATERIAL_PATH_PATTERN.fullmatch(reading['path'])) \
                 or type(reading['byteSize']) is not int \
                 or not 0 <= reading['byteSize'] <= MAX_MATERIAL_BYTES \
                 or type(reading['digest']) is not str \

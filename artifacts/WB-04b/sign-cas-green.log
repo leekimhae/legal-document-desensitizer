@@ -1,0 +1,24 @@
+✖ signature append uses expected pre-state and preserves winner on stale CAS (105.9749ms)
+✔ artifact writer rejects other paths before I/O (1.008ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 308.6476
+
+✖ failing tests:
+
+test at tests\product\release-sign-engine-session.test.mjs:12:1
+✖ signature append uses expected pre-state and preserves winner on stale CAS (105.9749ms)
+  Error: PATH_IO
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:40:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_IO'
+  }

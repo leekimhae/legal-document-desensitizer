@@ -36,7 +36,6 @@ test('publish stage exposes plan, version action, Agent reading and explicit rec
   for (const label of ['发布', '签署', '授权读取', '恢复', '检查发布计划',
     '发布当前计划']) assert.match(markup, new RegExp(label));
   assert.match(markup, /disabled=""/);
-  assert.match(text, /签署功能将在 WB-04b 接通后开放/);
   assert.equal((text.match(/beginPointerWrite\(\);/g) ?? []).length, 3);
   assert.match(text, /publishedMaterialPath\(grant.releaseId, materialId\)/);
   assert.doesNotMatch(text, /documents\/\$\{item.materialId\}/);
@@ -57,9 +56,12 @@ test('publish stage exposes plan, version action, Agent reading and explicit rec
     assert.equal(calls.length, 2);
     assert.notEqual(calls[0].requestId, calls[1].requestId);
     calls.length = 0;
-    await assert.rejects(ask({ action: 'release.publish', requestId: randomUUID() },
-      { parse: (value) => value }), /BUSY/);
-    assert.equal(calls.length, 1, 'a write cannot be retried by the renderer');
+    for (const action of ['release.publish', 'release.sign']) {
+      calls.length = 0;
+      await assert.rejects(ask({ action, requestId: randomUUID() },
+        { parse: (value) => value }), /BUSY/);
+      assert.equal(calls.length, 1, 'a write cannot be retried by the renderer');
+    }
     globalThis.window.caseRelease.request = async (input) => ({ protocolVersion: 1,
       requestId: input.requestId, ok: false,
       error: { code: 'SENSITIVE_RELEASE_PLAN_STALE', message: '发布计划已变化',

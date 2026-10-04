@@ -129,7 +129,18 @@ export const agentMaterialParamsSchema=z.strictObject({
 const agentMaterialRequest=z.strictObject({...identity,type:z.literal('request'),
   method:z.literal('agent.read-material'),params:agentMaterialParamsSchema,
   timeoutMs:z.number().int().min(1).max(1800000)});
-export const sidecarRequestSchema = z.discriminatedUnion('method',[statusRequest,convertRequest,sampleRequest,
+export const signatureParamsSchema = z.strictObject({
+  manifestBase64: z.string().min(1).max(MAX_FRAME_BYTES),
+  manifestSha256: digest, report: z.record(z.string(), z.unknown()).nullable(),
+  materialReadings: z.array(z.strictObject({ path: z.string().min(1).max(1024),
+    byteSize: z.number().int().min(0).max(1_048_576), digest })).min(1).max(4096),
+  reviewer: z.string().min(1).max(64), signedAt: z.string().min(20).max(30),
+  correlationId: uuidSchema, ledgerBase64: z.string().max(MAX_FRAME_BYTES).nullable(),
+});
+const signatureRequest = z.strictObject({ ...identity, type: z.literal('request'),
+  method: z.literal('sensitive.signature'), params: signatureParamsSchema,
+  timeoutMs: z.number().int().min(1).max(600_000) });
+export const sidecarRequestSchema = z.discriminatedUnion('method',[signatureRequest,statusRequest,convertRequest,sampleRequest,
   mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest,
   finalRegionRequest,renderRegionRequest,safeTextRequest,
   inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest,publishPlanRequest,

@@ -16,7 +16,11 @@ const pointer = z.object({ releaseId: z.string().uuid(), manifestSha256: z.strin
 const planView = z.object({ publishable: z.boolean(), releaseId: z.string().uuid().nullable(),
   planDigest: z.string().nullable(), blockers: z.array(z.string()) });
 const statusView = z.object({ current: pointer.nullable(), versions: z.array(z.string().uuid()),
+  signing: z.object({ releaseId: z.string().uuid(), manifestSha256: z.string(),
+    safetyReportDigest: z.string() }).nullable().optional(),
   unclaimed: z.array(z.string().uuid()), issues: z.array(z.string()) });
+const signedView = z.object({ releaseId: z.string().uuid(), manifestSha256: z.string(),
+  safetyReportDigest: z.string(), reviewer: z.string(), signedAt: z.string(), recordDigest: z.string() });
 const publishedView = z.object({ current: pointer });
 const rollbackView = z.object({ current: pointer, previousReleaseId: z.string().uuid().nullable() });
 const recoverView = z.object({ pointerRepaired: z.boolean() });
@@ -85,11 +89,13 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const [readResult, setReadResult] = useState<ReadResult | null>(null);
   const [selectedVersion, setSelectedVersion] = useState('');
   const [reviewer, setReviewer] = useState('');
+  const signIntent = useRef<{ key: string; token: string } | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const locked = busy || disabled || !workspaceId;
 
   useEffect(() => {
+    signIntent.current = null;
     setStatus(null); setObservation('unread'); setReadiness(null); setPlan(null); setGrant(null);
     setReadResult(null); setMaterials([]); setSelectedVersion(''); setMessage(''); setError('');
   }, [workspaceId]);
@@ -140,6 +146,16 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
       setStatus(next); setObservation('observed'); setPlan(null); setGrant(null); setReadResult(null); setMaterials([]);
       setMessage(`已发布版本 ${result.current.releaseId}。`);
     }
+  });
+  const signRelease = () => perform(async (id) => {
+    const binding = status?.signing;
+    if (!binding || !reviewer.trim()) return;
+    const fields = { ...binding, reviewer: reviewer.trim() };
+    const key = JSON.stringify({ workspaceId: id, ...fields });
+    if (signIntent.current?.key !== key) signIntent.current = { key, token: crypto.randomUUID() };
+    const result = await ask({ ...envelope(id), action: 'release.sign', ...fields,
+      clientToken: signIntent.current.token }, signedView);
+    if (current.current === id) setMessage(`版本 ${result.releaseId} 已签署；复核人标识 ${result.reviewer}；记录摘要 ${result.recordDigest}。`);
   });
   const rollback = () => perform(async (id) => {
     if (!selectedVersion || selectedVersion === status?.current?.releaseId ||
@@ -257,7 +273,15 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
         </div>
       </div> : null}
       {tab === 'sign' ? <div className="release-tab-panel" data-release-tab="sign">
-        <p>签署功能将在 WB-04b 接通后开放。</p>
+        <p>签署记录绑定当前版本、清单、安全报告与有效复核状态。复核人填写标识，不填写姓名。</p>
+        <button type="button" disabled={locked} onClick={refresh}>读取当前版本</button>
+        <dl><dt>发布版本</dt><dd>{status?.signing?.releaseId ?? '尚未读取可签署版本'}</dd>
+          <dt>清单摘要</dt><dd>{status?.signing?.manifestSha256 ?? '—'}</dd>
+          <dt>安全报告摘要</dt><dd>{status?.signing?.safetyReportDigest ?? '—'}</dd></dl>
+        <label>复核人标识<input value={reviewer} disabled={locked}
+          onChange={(event) => setReviewer(event.target.value)} autoComplete="off" /></label>
+        <button type="button" disabled={locked || !status?.signing || !reviewer.trim()}
+          onClick={signRelease}>签署当前版本</button>
       </div> : null}
       {tab === 'access' ? <div className="release-tab-panel" data-release-tab="access">
         <p>授权固定在签发时的当前版本；发布或回退后需重新授权。</p>

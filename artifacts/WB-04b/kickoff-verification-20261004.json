@@ -1,0 +1,55 @@
+{
+  "task": "WB-04b",
+  "status": "prepared-awaiting-plan-review",
+  "capturedAt": "2026-10-04T09:40:51.371Z",
+  "baselineHead": "35d4d820b615da97ac613696be77c6c86058d432",
+  "productSourceModified": false,
+  "nativeAcceptanceStarted": false,
+  "fullRegressionStarted": false,
+  "pending": [
+    "written-implementation-plan-review",
+    "audit.verify-target-selection"
+  ],
+  "recommendedExecution": "current session serial",
+  "checks": [
+    {
+      "name": "engine-baseline",
+      "cases": 179,
+      "path": "artifacts/WB-04b/baseline-20261004.json",
+      "exitCode": 0,
+      "sha256": "c724306b6b8d06f4fe730e34f7753cd4037a3054a34d5919b9174dc5cda0ec7c",
+      "actualExitBasis": "Actual Codex exec_command exit_code 0 in this turn"
+    },
+    {
+      "name": "release-ipc-baseline",
+      "cases": 23,
+      "path": "artifacts/WB-04b/release-ipc-baseline-20261004.log",
+      "exitCode": 0,
+      "sha256": "b51570b8a3a54930e211d2da476cdec43d94c69f08883187c4627bef03ef4a11",
+      "actualExitBasis": "Actual Codex exec_command exit_code 0 in this turn"
+    },
+    {
+      "name": "kickoff-contract",
+      "cases": 4,
+      "path": "artifacts/WB-04b/kickoff-contract-final-20261004.log",
+      "exitCode": 0,
+      "sha256": "cf2cbea278f473f865c7b2de5248e3dff5c15d96df822561a19c6760000ecb70",
+      "actualExitBasis": "Actual Codex exec_command exit_code 0 in this turn"
+    },
+    {
+      "name": "navigation",
+      "cases": 3,
+      "path": "artifacts/WB-04b/navigation-20261004.log",
+      "exitCode": 0,
+      "sha256": "e8d11aa6935153faa19306c11b6694f07fde7cf4abf4d821b127fa745a841693",
+      "actualExitBasis": "Actual Codex exec_command exit_code 0 in this turn"
+    }
+  ],
+  "documentSha256": {
+    "docs/项目导航.md": "254e6ea6ff425d1d994a264c8a04c4dbba64f4d1cf10f3bf09f94a688c8d140b",
+    "docs/操作日志.md": "9c1bd166e3bbed45891ffcb180d5b2677187ec9ef39a3624502995e71d9e0be3",
+    "docs/WB-04-发布签署恢复与Agent读取设计与验收矩阵.md": "ed8c443e73fb26c1744b515a367a7f7ddd73370881bf4e9499592ad4d48baa5f",
+    "docs/verification/WB-04b-验收.md": "f4fc72a34fc9490331d38b90b2a3d9b28e0e785a5cb280f88b611fed22989ed7",
+    "docs/superpowers/plans/2026-10-04-wb04b.md": "838f7479388869725dfa56c7c19b0e7ba3d2f6def903f775ef14136b01281c68"
+  }
+}

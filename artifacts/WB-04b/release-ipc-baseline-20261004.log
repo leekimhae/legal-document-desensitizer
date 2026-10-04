@@ -1,0 +1,31 @@
+✔ stale release refusals may carry ordered named readiness blockers only (3.6986ms)
+✔ an adoption intent names the exact unclaimed release it may make current (0.7338ms)
+✔ the wired set is exactly the eight 04a actions (0.1206ms)
+✔ every wired action parses its own request and nothing else (3.3934ms)
+✔ unknown actions and unwired names are refused by the request schema (0.3083ms)
+✔ an unknown field is refused for every wired action, and a missing one too (0.3881ms)
+✔ a workspace identifier that cannot be the active case is refused (0.9935ms)
+✔ the refusal vocabulary is a closed set, in both directions (2.1678ms)
+✔ the path family equals the codes the path implementation actually raises (0.5533ms)
+✔ a refusal is admissible for every action, and never carries a result (0.7145ms)
+✔ a response belonging to another action is refused (3.4961ms)
+✔ rollback reports the version it replaced without invented publish checkpoints (0.1068ms)
+✔ the plan view binds a one-time release ID and digest exactly when publishable (0.4039ms)
+✔ publish must return the release ID issued by its plan alongside that plan digest (0.2194ms)
+✔ plan, publish and explicit adoption bind the lawyer-confirmed preview digest (0.2362ms)
+✔ the status view can hold an old current version and an unclaimed candidate at once (0.3454ms)
+✔ the recovery report does not equate "nothing repaired" with "nothing published" (0.1877ms)
+✔ the recovery actions are the engine’s `action:object` strings, not any string (0.2811ms)
+✔ a left-unrecognised name may be any file name the filesystem allows (0.2839ms)
+✔ the checkpoint list is the publish pin, not a second list (0.1045ms)
+✔ access.read admits one material or a Main-mediated root marker, never a query result (0.7038ms)
+✔ the granted lease and the reviewer field are bounded where the design says (0.3765ms)
+✔ a read request may name the release’s own files and nothing outside it (0.4891ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 278.4914

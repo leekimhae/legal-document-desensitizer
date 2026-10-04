@@ -1,0 +1,52 @@
+✖ M7 crosses limit using only one new overlap (0.8885ms)
+✔ M7 single failure declaration remains strict (0.4304ms)
+✖ M7 diagnostic fits independent one-line contract (0.108ms)
+✔ only M7 fixture bytes change from saved runner (0.3296ms)
+✔ fresh bound sources stay byte-equivalent (2.6769ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.2286
+
+✖ failing tests:
+
+test at artifacts\WB-04\mutation-fixture-contract-tests-20261004-a5.mjs:16:1
+✖ M7 crosses limit using only one new overlap (0.8885ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  12 !== 7
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04/mutation-fixture-contract-tests-20261004-a5.mjs:16:96)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 12,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-04\mutation-fixture-contract-tests-20261004-a5.mjs:18:1
+✖ M7 diagnostic fits independent one-line contract (0.108ms)
+  AssertionError [ERR_ASSERTION]: actual diagnostic length 548
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04/mutation-fixture-contract-tests-20261004-a5.mjs:18:186)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

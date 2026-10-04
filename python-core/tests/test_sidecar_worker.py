@@ -118,6 +118,52 @@ class WorkerTests(unittest.TestCase):
         from desensitizer_core import sidecar_worker
         return sidecar_worker
 
+    def test_agent_material_reads_only_bound_document_without_pointer(self):
+        worker = self.worker()
+        release_id, document_id = str(uuid.uuid4()), str(uuid.uuid4())
+        relative = 'documents/%s.md' % document_id
+        document = self.case / '02_Agent脱敏材料' / 'versions' / release_id / 'documents' / (document_id + '.md')
+        document.parent.mkdir(parents=True)
+        body = '# 安全标题\n\n第一段\n第二行\n'
+        document.write_text(body, encoding='utf-8')
+        raw = document.read_bytes()
+        params = {'filePath': str(document), 'fileIdentity': native_identity(document),
+                  'relativePath': relative, 'sourceSha256': hashlib.sha256(raw).hexdigest(),
+                  'sourceBytes': len(raw), 'releaseId': release_id}
+        request = {**self.request, 'method': 'agent.read-material', 'params': params}
+        self.assertEqual(worker._validate(request), request)
+        result = worker._bound_agent_material(request)
+        self.assertEqual(result['engine'], 'agent')
+        self.assertEqual(result['operation'], 'read-material')
+        self.assertEqual(result['material']['documentId'], document_id)
+        self.assertEqual(result['material']['path'], relative)
+        self.assertEqual(result['material']['heading'], '安全标题')
+        self.assertEqual(result['material']['paragraphs'], ['第一段\n第二行'])
+        self.assertNotIn(str(document), json.dumps(result, ensure_ascii=False))
+        selected = (Path(self.temp.name) / 'lawyer-selected-root' /
+                    '02_Agent脱敏材料' / 'versions' / release_id /
+                    'documents' / (document_id + '.md'))
+        selected.parent.mkdir(parents=True)
+        selected.write_bytes(raw)
+        selected_params = {**params, 'filePath': str(selected),
+                           'fileIdentity': native_identity(selected)}
+        self.assertEqual(worker._bound_agent_material({**request,
+                         'params': selected_params})['material'], result['material'])
+        code, events = self.complete(request)
+        self.assertEqual(code, 0, events)
+        self.assertEqual(events[-1]['result'], result)
+        for patch in ({'relativePath': 'current.json'},
+                      {'relativePath': '../current.json'},
+                      {'releaseId': str(uuid.uuid4())},
+                      {'filePath': str(self.source)},
+                      {'fileIdentity': '00000000:0000000000000000'},
+                      {'sourceSha256': 'a' * 64},
+                      {'sourceBytes': len(raw) + 1}):
+            with self.subTest(patch=patch):
+                with self.assertRaises((worker.ProtocolError, worker.EngineError,
+                                        worker.WorkerError)):
+                    worker._bound_agent_material({**request, 'params': {**params, **patch}})
+
     def test_worker_entrypoint_exists(self):
         self.assertTrue(WORKER.is_file(), "controlled protocol worker is not implemented")
 
@@ -894,6 +940,32 @@ class WorkerTests(unittest.TestCase):
             self.assertEqual(events[-1]['type'], 'error')
             self.assertNotIn(str(root), json.dumps(events, ensure_ascii=False))
         self.assertEqual(list(root.iterdir()), [])
+
+    def test_publish_adoption_requires_the_named_candidate(self):
+        worker = self.worker()
+        _, discard = self.publish_request('publish.recover', adopt=False)
+        release_id = str(uuid.uuid4())
+        adoption = {**discard, 'params': {**discard['params'],
+                                           'adopt': True, 'releaseId': release_id,
+                                           'expectedPointerSha256': 'a' * 64,
+                                           'expectedManifestSha256': 'b' * 64}}
+        self.assertEqual(worker._validate(adoption), adoption)
+        for invalid in (
+            {**adoption, 'params': {key: value for key, value in adoption['params'].items()
+                                    if key != 'releaseId'}},
+            {**adoption, 'params': {**adoption['params'], 'releaseId': 'outside'}},
+            {**adoption, 'params': {key: value for key, value in adoption['params'].items()
+                                    if key != 'expectedPointerSha256'}},
+            {**adoption, 'params': {**adoption['params'],
+                                    'expectedPointerSha256': 'outside'}},
+            {**adoption, 'params': {key: value for key, value in adoption['params'].items()
+                                    if key != 'expectedManifestSha256'}},
+            {**adoption, 'params': {**adoption['params'], 'expectedManifestSha256': None}},
+            {**adoption, 'params': {**adoption['params'], 'expectedManifestSha256': 'outside'}},
+            {**discard, 'params': {**discard['params'], 'releaseId': release_id}},
+        ):
+            with self.assertRaises(worker.ProtocolError):
+                worker._validate(invalid)
 
     def test_publish_receipt_cannot_embed_local_paths_even_as_keys(self):
         worker = self.worker()

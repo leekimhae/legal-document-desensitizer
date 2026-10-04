@@ -1,0 +1,16 @@
+✔ observed PowerShell trailing zeros roundtrip preserves exact fractional instant (0.8371ms)
+✔ unchanged raw timestamp remains accepted (0.0909ms)
+✔ changed microsecond is rejected despite same Date millisecond (1.1316ms)
+✔ changed second is rejected (0.1976ms)
+✔ changed zone is rejected even if same UTC instant (0.1224ms)
+✔ non-time string fields cannot use representation allowance (0.2728ms)
+✔ exit codes remain strictly typed (0.1317ms)
+✔ invalid representation is rejected (0.1031ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.4194

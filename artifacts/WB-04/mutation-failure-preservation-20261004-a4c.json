@@ -1,0 +1,44 @@
+{
+  "task": "WB-04a",
+  "capturedAt": "2026-10-04T08:30:12.572Z",
+  "records": [
+    {
+      "source": "artifacts/WB-04/final-gates-progress.json",
+      "path": "artifacts/WB-04/final-gates-failure-20261004-a4c.json",
+      "sha256": "f228a76d9fb2820ce9964918465ebe4a944463326ea472a6103f8394099c8552"
+    },
+    {
+      "source": "artifacts/T09.1/full-regression-acceptance.json",
+      "path": "artifacts/WB-04/full-regression-passed-20261004-a4c.json",
+      "sha256": "5cd035005e208e437bbb66825cd301ff21be3784ef5e9fb070cc8a448ebaf58c"
+    },
+    {
+      "source": "artifacts/T09.1/full-regression-mutations.json",
+      "path": "artifacts/WB-04/full-regression-mutations-failure-20261004-a4c.json",
+      "sha256": "a6f6a01cbd32938b13ab83d625ad6fd34777ade1194b98427e22d7920eebc5e3"
+    },
+    {
+      "source": "tools/regression/run-full-regression-mutations.mjs",
+      "path": "artifacts/WB-04/mutation-runner-before-20261004-a5.snapshot",
+      "sha256": "180ee54adab9511e57cdea01b1c1bcb5c19c75315fdeec2c2eb0f86ca5bf13a2"
+    }
+  ],
+  "originalSourceCount": 204,
+  "mutationRunnerPreviouslyFrozen": false,
+  "baselineOverlap": [
+    "python-core/tests/test_publish_sealed_package_worker.py",
+    "tests/product/secret-prompt-contract.test.mjs",
+    "python-core/tests/test_pdf_quality.py",
+    "tests/product/crash-recovery.test.mjs",
+    "tests/product/release-safe-text-case.test.mjs",
+    "tests/product/release-safe-text-package.test.mjs"
+  ],
+  "sourceCandidate": {
+    "path": "artifacts/WB-04/workspace-test-candidate-20261004-a4.json",
+    "sha256": "9f0ec825bc71dffa507434d7361fd369c84ca88d9bf3483c87cc5c131f49502f"
+  },
+  "producer": {
+    "path": "artifacts/WB-04/final-producer-exit-20261004-a4c.json",
+    "sha256": "325cd0cc8a9ec57081f3f030be69419982ac71df3ebcd7f85b3d4f8faa5de293"
+  }
+}

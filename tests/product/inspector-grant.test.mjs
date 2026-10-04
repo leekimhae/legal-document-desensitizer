@@ -17,11 +17,20 @@ class RecordingBroker {
   grants = [];
   revokes = [];
   recovered = [];
+  locks = [];
   async inspect(path) {
     const value = await stat(path);
     return { identity: identity(path), directory: value.isDirectory(), readonly: false, bytes: value.size };
   }
-  async lock() {}
+  async lock(path, scope, release = false) { this.locks.push({ path, scope, release }); }
+  async read(path, check) {
+    assert.equal(check.anchor, join(path, '..', '..'));
+    assert.equal(check.anchorIdentity, identity(check.anchor));
+    assert.equal(check.maxBytes, 1024 * 1024);
+    const bytes = await readFile(path);
+    assert.ok(bytes.length <= check.maxBytes);
+    return bytes;
+  }
   async checkAclAbsent() {}
   async acl(path, sid, access, revoke, check) {
     (revoke ? this.revokes : this.grants).push({ path, sid, access, check });
@@ -93,6 +102,27 @@ test('inspector grant does not invent absent journal or ledger ACL targets', asy
   assert.deepEqual(grant.inspector.existing, []);
   await f.service.revoke(lease.id, f.binding);
   assert.deepEqual(f.broker.recovered, []);
+});
+
+test('oversized inspector plan refuses a journal and ACEs and releases its mutex', async t => {
+  const f = await fixture(t);
+  const lease = await f.service.grantInspector(f.binding);
+  const grant = f.service.grants.get(lease.id);
+  // A bounded resource-count fixture with long multibyte Windows paths tests
+  // the writer independently of Native filesystem path-length availability.
+  const anchor = 'C:\\' + '案'.repeat(450);
+  grant.inspector.versions = Array.from({ length: 512 }, () => {
+    const path = join(anchor, 'versions', randomUUID());
+    return { path, anchor, identity: identity(path), anchorIdentity: identity(anchor) };
+  });
+  await assert.rejects(f.service.applyAcl(lease.id, f.binding,
+    'S-1-15-2-121-221-321-421-521-621-721'), { code: 'PATH_LIMIT' });
+  assert.deepEqual(f.broker.grants, []);
+  await assert.rejects(readFile(join(f.caseRoot, '04_审计与恢复/.path-lease.json')), { code: 'ENOENT' });
+  assert.deepEqual(f.broker.locks.slice(-2), [
+    { path: f.caseRoot, scope: 'acl', release: false },
+    { path: f.caseRoot, scope: 'acl', release: true },
+  ]);
 });
 
 async function writeLease(path, payload) {

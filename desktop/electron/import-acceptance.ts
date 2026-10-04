@@ -108,8 +108,9 @@ async function run(): Promise<void> {
     const reopened = makeWindow(); await loaded(reopened); await click(reopened, 'open-workspace'); await count(reopened, 2);
     checks.reopenRestoresVerifiedRecords = true;
     await execute(reopened, `location.hash='review'; true`); await until(reopened, `!!document.querySelector('[data-panel="review"]')`);
-    await execute(reopened, `location.hash='publish'; true`); await until(reopened, `document.querySelector('[data-stage]')?.dataset.stage==='publish'`);
-    assert.equal(await execute(reopened, `document.querySelector('[data-action="stage-action"]').disabled`), true);
+    await execute(reopened, `location.hash='publish'; true`);
+    await until(reopened, `!!document.querySelector('[data-release-panel]') && document.querySelector('nav a[aria-current="step"]')?.getAttribute('href')==='#publish'`);
+    assert.equal(await execute(reopened, `[...document.querySelectorAll('[data-release-tab="publish"] button')].find(button=>button.textContent.includes('发布当前计划'))?.disabled === true`), true);
     await execute(reopened, `location.hash='import'; true`); await count(reopened, 2);
     await capture(reopened, 'reopened-1920x1080.png', 1920, 1080); checks.laterStagesUnavailable = true;
     const lock = join(caseRoot, '00_任务配置/.import-lock'); await mkdir(lock);

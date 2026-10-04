@@ -1,0 +1,110 @@
+{
+  "task": "WB-04a",
+  "revision": "R3",
+  "status": "passed",
+  "capturedAt": "2026-10-03T14:43:08.429Z",
+  "resumedPid": 25780,
+  "sourceCount": 200,
+  "retainedActualGates": 10,
+  "previousCoordinatorActualExitCode": 1,
+  "candidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+  "retainedLogSha256": {
+    "artifacts/WB-04/workspace-status-adoption-matrix-20261003-r3.log": "2895eab44847cad5137bd310270a4af96f017debb1395dda03dad408f049a13b",
+    "artifacts/WB-04/workspace-status-publish-rollback-window-20261003-r3.log": "19bdbe536455139a7c8f89f18b0cd9abf4b8fdd4bb52457104506fe6687aef8c",
+    "artifacts/WB-04/workspace-status-discard-restart-window-20261003-r3.log": "e3b98fba9ab61dc1b8ac32422b25f86cd90688041507baa6947ddd668ade4bb4",
+    "artifacts/WB-04/workspace-status-portable-current-board-and-mutations-20261003-r3.log": "2e6ae07c7491e091277d34ec61625db219f9fbed45d21cf7b25507589e75ca42",
+    "artifacts/WB-04/workspace-status-portable-full-20261003-r3.log": "1312ea2b81c71ec232474e0a01b5f6df4c2d2be3c8aa21521f736b3c622f8d98",
+    "artifacts/WB-04/workspace-status-independent-model-integrity-20261003-r3.log": "ee57b4ed8b950147f608e740772ab6b12407253b20f378ab5d6fb94c4990e9d4",
+    "artifacts/WB-04/workspace-status-legacy-packaged-journey-20261003-r3.log": "11d9cfa6f880315bbb75ccd324613cfc5ec03189465c4f4c219fee58e9a5a0ac",
+    "artifacts/WB-04/workspace-status-packaged-publication-ipc-20261003-r3.log": "e98201532522300bdf33522a773cec0c26af980a1a9d9a67461ce595de33773c",
+    "artifacts/WB-04/workspace-status-packaged-ipc-evidence-20261003-r3.log": "b381e1b22443cccfa55627821d56c103a5fd28628e8b05b0e46cbb637dbef476",
+    "artifacts/WB-04/workspace-status-cancel-matrix-20261003-r3-r1.log": "0c8dc20ab0f6dcc5e2395c453df355d11a8f4d29955ca8e955ff2596128aeea9"
+  },
+  "coordinatorExitCode": 1,
+  "failedStepExitCode": 1,
+  "failureManifest": {
+    "path": "artifacts/WB-04/workspace-status-summary-failure-20261003-r3-r2.json",
+    "sha256": "fc7416859b9898cae66577ce7b8dd4c99fd655a210f88b8dcc8df166ac385429"
+  },
+  "summary": {
+    "status": "passed",
+    "runId": "0399d71d-1119-4c83-be3e-792a0575a5e1",
+    "reportPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-0399d71d-1119-4c83-be3e-792a0575a5e1.json",
+    "checkpointCount": 8,
+    "cleanup": {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-5RWXwO",
+      "absent": true,
+      "nativeJournalCount": 0,
+      "caseLeaseCount": 0,
+      "preserved": false
+    },
+    "failure": null
+  },
+  "report": {
+    "path": "artifacts/WB-04/cancel-matrix-0399d71d-1119-4c83-be3e-792a0575a5e1.json",
+    "sha256": "b87970d4090d8eee2cc125ff7cedf46f2a1fd1ca59733a2c24d9e1f93561af27",
+    "status": "passed",
+    "sourceVerified": true,
+    "outcomeOk": true,
+    "physicallyAbsent": true,
+    "nativeJournalCount": 0,
+    "caseLeaseCount": 0,
+    "checkpoints": 8,
+    "firstPublication": 2,
+    "phases": 26
+  },
+  "receipt": {
+    "path": "artifacts/WB-04/producer-exit-cancel-0399d71d-1119-4c83-be3e-792a0575a5e1.json",
+    "sha256": "db07fd0501c057915ab66d2570911277b421eaa48e36d3c22985f4e2477dd231"
+  },
+  "originalRunnerBindings": [
+    {
+      "path": ".runtime/workspace-status-background-chain-20261003-r3.ps1",
+      "sha256": "a4aad87f919f3a7c95769176592d1e78fce367a2a479f940f34d4194eea18ef9"
+    },
+    {
+      "path": ".runtime/workspace-status-ordered-gates-20261003-r3.ps1",
+      "sha256": "a2d158fd5bf661f5acaa539f6c0367c1cfc5036442adf6d45de12ce1fa2b07a3"
+    },
+    {
+      "path": ".runtime/workspace-status-ordered-reconcile-20261003-r3.mjs",
+      "sha256": "d34f4091ca6d742e6afe1766933274feeaa002c0dfd4e778a7cef2b7ec5b9540"
+    },
+    {
+      "path": ".runtime/workspace-status-final-adoption-20261003-r3.mjs",
+      "sha256": "5a89c5719712dc6e7ec27272ac04264f9c75ed74c741a76db291419a5f8471fb"
+    },
+    {
+      "path": ".runtime/workspace-status-final-gates-20261003-r3.ps1",
+      "sha256": "32337f49290813ac6add5458175b98f9cc5b67567c8a8e3264aad12370e81e0a"
+    },
+    {
+      "path": ".runtime/wb04a-candidate-preflight-20261003-r3.mjs",
+      "sha256": "3f8234d7e226b149d69cb8560bbccae02025d7b8b45024d67e68cd61c328de55"
+    },
+    {
+      "path": ".runtime/wb04a-formal-report-path.mjs",
+      "sha256": "f9b08891f96951d9f925c0f5b87c72733daa08755f45aaaa0e4bb155412e3ae2"
+    },
+    {
+      "path": ".runtime/wb04a-fresh-authority-binding.mjs",
+      "sha256": "12f04162716f6b8fde2ffa36bb24d3d64ce623afd097aeae377194de35bea15e"
+    },
+    {
+      "path": ".runtime/wb04a-closeout-evidence-20261003-r3.mjs",
+      "sha256": "a0855543f20f04ba64ee45fd95a10a88bdf4a8df202becbb11caab83bda5e665"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-boundary-20261003-r3-r1.mjs",
+      "sha256": "08ee21a782e7c454c31bd86e990e600c79d6ca4ba42572212d9b41c1d7b372cc"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-ordered-20261003-r3-r1.ps1",
+      "sha256": "58d355b4976d2308519372400cfe704509a055a4e5a79cf28d93b4e44277614b"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-driver-20261003-r3-r1.ps1",
+      "sha256": "39c74d89d950755186de4fa91d19e0b61371115d000c4bfdccd0a69dd46d0748"
+    }
+  ]
+}

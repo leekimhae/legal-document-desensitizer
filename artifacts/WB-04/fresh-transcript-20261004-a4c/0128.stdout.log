@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: each refusal vocabulary is the same set on both sides of the language boundary
+ok 1 - each refusal vocabulary is the same set on both sides of the language boundary
+  ---
+  duration_ms: 96.8605
+  type: 'test'
+  ...
+# Subtest: every refusal the three case ops can name is already in the channel’s closed set
+ok 2 - every refusal the three case ops can name is already in the channel’s closed set
+  ---
+  duration_ms: 89.8558
+  type: 'test'
+  ...
+# Subtest: the classifier separates the worker’s voice from the transport’s
+ok 3 - the classifier separates the worker’s voice from the transport’s
+  ---
+  duration_ms: 0.7898
+  type: 'test'
+  ...
+# Subtest: §598 fixes which terminal state a refusal leaves behind
+ok 4 - §598 fixes which terminal state a refusal leaves behind
+  ---
+  duration_ms: 0.0934
+  type: 'test'
+  ...
+# Subtest: the controller re-checks an engine code before sending it
+ok 5 - the controller re-checks an engine code before sending it
+  ---
+  duration_ms: 0.6912
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 510.2576

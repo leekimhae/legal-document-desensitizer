@@ -1,0 +1,38 @@
+{
+  "task": "WB-04a",
+  "revision": "R3",
+  "status": "passed",
+  "scope": "Official Native recovery of exactly one interrupted synthetic cancellation job. Original partial root retained; this is not a cancel-matrix pass.",
+  "startedAt": "2026-10-03T07:02:03.943Z",
+  "completedAt": "2026-10-03T07:02:30.419Z",
+  "interruption": {
+    "path": "artifacts/WB-04/workspace-status-interruption-20261003-r3-r1.json",
+    "sha256": "f7e745ed1c96f0ce82da96035b6e20c562b4b211eddfa3fbb17ba4275df183da"
+  },
+  "root": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-UmJEK4",
+  "journalBackup": {
+    "path": "artifacts/WB-04/interrupted-native-journal-20261003-r3-r1.json",
+    "sha256": "052d306ae0d238ef5da144218ed5978c1be02bd9639c232adf4555272d1acebf"
+  },
+  "native": {
+    "actualExitCode": 0,
+    "timedOut": false,
+    "journalsBefore": 1,
+    "events": [
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "event": "recovered",
+        "jobs": 1
+      }
+    ]
+  },
+  "cleanup": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-UmJEK4",
+    "absent": false,
+    "preserved": true,
+    "nativeJournalCount": 0,
+    "caseLeaseCount": 0
+  },
+  "failure": null
+}

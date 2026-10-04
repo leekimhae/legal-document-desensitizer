@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: region.render refuses without a current scan and creates no image product
+ok 1 - region.render refuses without a current scan and creates no image product
+  ---
+  duration_ms: 470.413
+  type: 'test'
+  ...
+# Subtest: region.plan refuses when no verified OCR source is bound to the case
+ok 2 - region.plan refuses when no verified OCR source is bound to the case
+  ---
+  duration_ms: 368.5581
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1168.7548

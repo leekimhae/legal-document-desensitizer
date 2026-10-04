@@ -18,6 +18,7 @@ if(a.Length>3)t.GetField("Method",f).SetValue(null,a[3]);
 if(a.Length>4){t.GetField("PublishRollbackTarget",f).SetValue(null,a[4]);t.GetField("PublishTarget",f).SetValue(null,a[4]);}
 if(a.Length>5)t.GetField("SafeTextTarget",f).SetValue(null,a[5]);
 if(a.Length>6)t.GetField("SafeTextContext",f).SetValue(null,a[6]);
+if(a.Length>7)t.GetField("PublishMaterialCount",f).SetValue(null,int.Parse(a[7]));
 var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2]); try{t.GetMethod(a[1],f).Invoke(null,new object[]{v});Console.Write("OK");}catch(TargetInvocationException e){Console.Write(e.InnerException.Message);}return 0;} }`);
   const compiler=join(process.env.SystemRoot??'C:\\Windows','Microsoft.NET/Framework64/v4.0.30319/csc.exe');
   for(const [name,sources] of [['host.exe',[resolve('desktop/native/SidecarHost.cs'),join(validator,'Integrity.cs')]],['harness.exe',[join(validator,'Harness.cs')]]]){
@@ -26,7 +27,7 @@ var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2]); t
   }
 });
 after(()=>{if(validator)rmSync(validator,{recursive:true,force:true});});
-function validate(method,value,wireMethod,rollbackTarget,safeTextTarget,safeTextContext){const args=[join(validator,'host.exe'),method,JSON.stringify(value)];if(wireMethod)args.push(wireMethod);if(rollbackTarget||safeTextTarget)args.push(rollbackTarget??'');if(safeTextTarget)args.push(safeTextTarget);if(safeTextContext)args.push(safeTextContext);const result=spawnSync(join(validator,'harness.exe'),args,{encoding:'utf8',windowsHide:true});assert.equal(result.status,0,result.stderr);return result.stdout;}
+function validate(method,value,wireMethod,rollbackTarget,safeTextTarget,safeTextContext,materialCount){const args=[join(validator,'host.exe'),method,JSON.stringify(value)];if(wireMethod)args.push(wireMethod);if(rollbackTarget||safeTextTarget)args.push(rollbackTarget??'');if(safeTextTarget)args.push(safeTextTarget);if(safeTextContext)args.push(safeTextContext);if(materialCount!==undefined){while(args.length<7)args.push('');args.push(String(materialCount));}const result=spawnSync(join(validator,'harness.exe'),args,{encoding:'utf8',windowsHide:true});assert.equal(result.status,0,result.stderr);return result.stdout;}
 function frame(value) { const body = Buffer.from(JSON.stringify(value)); const head = Buffer.alloc(4); head.writeUInt32BE(body.length); return Buffer.concat([head, body]); }
 async function run(bytes) {
   const child = spawn(exe, [], { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -72,6 +73,38 @@ test('native host validates PDF sample requests and result envelopes independent
     assert.equal(validate('WorkerFrame',{...frame,result:{...frame.result,...patch}},'document.pdf-sample'),'HOST_PROTOCOL');
 });
 
+test('native host confines Agent material frames to one bound document',()=>{
+  const id='11111111-1111-4111-8111-111111111111';
+  const documentId='22222222-2222-4222-8222-222222222222';
+  const releaseId='33333333-3333-4333-8333-333333333333';
+  const relativePath=`documents/${documentId}.md`;
+  const params={filePath:`C:\\${id}\\02_Agent脱敏材料\\versions\\${releaseId}\\documents\\${documentId}.md`,
+    fileIdentity:'00000001:0000000000000001',relativePath,
+    sourceSha256:'a'.repeat(64),sourceBytes:30,releaseId};
+  const request={protocolVersion:1,type:'request',jobId:id,requestId:id,caseId:id,
+    method:'agent.read-material',params,timeoutMs:30000};
+  assert.equal(validate('ValidateRequest',request),'OK');
+  assert.equal(validate('ValidateRequest',{...request,params:{...params,
+    filePath:`C:\\lawyer-selected-root\\02_Agent脱敏材料\\versions\\${releaseId}\\documents\\${documentId}.md`,
+  }}),'OK');
+  for(const patch of [{relativePath:'current.json'},{relativePath:'../current.json'},
+    {fileIdentity:'bad'},{sourceSha256:'bad'},{sourceBytes:-1},
+    {filePath:'C:\\private\\document.md'},{extra:'private'}])
+    assert.equal(validate('ValidateRequest',{...request,params:{...params,...patch}}),'HOST_PROTOCOL');
+  assert.equal(validate('WorkerFrame',{protocolVersion:1,type:'progress',
+    jobId:id,requestId:id,caseId:id,sequence:1,stage:'complete',percent:100},
+  'agent.read-material'),'OK');
+  const material={documentId,path:relativePath,digest:'a'.repeat(64),byteSize:30,
+    heading:'安全标题',paragraphs:['安全正文']};
+  const result={protocolVersion:1,type:'result',jobId:id,requestId:id,caseId:id,sequence:1,
+    result:{engine:'agent',state:'complete',operation:'read-material',material,productionReady:false}};
+  assert.equal(validate('WorkerFrame',result,'agent.read-material'),'OK');
+  for(const patch of [{engine:'publish'},{productionReady:true},{filePath:params.filePath},
+    {material:{...material,path:'current.json'}},{material:{...material,digest:'bad'}}])
+    assert.equal(validate('WorkerFrame',{...result,result:{...result.result,...patch}},'agent.read-material'),
+      'HOST_PROTOCOL');
+});
+
 test('native host closes publisher request and result shapes and checkpoint stages',()=>{
   const id='11111111-1111-4111-8111-111111111111';
   const common={rootPath:'C:\\case\\02_Agent脱敏材料',rootIdentity:'00000001:0000000000000002',rootKey:'a'.repeat(64)};
@@ -107,6 +140,20 @@ test('native host closes publisher request and result shapes and checkpoint stag
   const recover={protocolVersion:1,type:'request',jobId:id,requestId:id,caseId:id,method:'publish.recover',
     params:{...common,adopt:'false'},timeoutMs:30000};
   assert.equal(validate('ValidateRequest',recover),'HOST_PROTOCOL');
+  const adoption={...recover,params:{...common,adopt:true,releaseId:id,
+    expectedPointerSha256:'a'.repeat(64),expectedManifestSha256:'b'.repeat(64)}};
+  assert.equal(validate('ValidateRequest',adoption),'OK');
+  for(const invalid of [{...adoption,params:{...common,adopt:true}},
+    {...adoption,params:{...common,adopt:true,releaseId:id,expectedPointerSha256:'a'.repeat(64)}},
+    {...adoption,params:{...adoption.params,expectedManifestSha256:null}},
+    {...adoption,params:{...adoption.params,expectedManifestSha256:'wrong'}},
+    {...adoption,params:{...common,adopt:false,releaseId:id}},
+    {...adoption,params:{...common,adopt:true,releaseId:'outside',
+      expectedPointerSha256:'a'.repeat(64),expectedManifestSha256:'b'.repeat(64)}},
+    {...adoption,params:{...common,adopt:true,releaseId:id}},
+    {...adoption,params:{...common,adopt:true,releaseId:id,
+      expectedPointerSha256:'outside',expectedManifestSha256:'b'.repeat(64)}}])
+    assert.equal(validate('ValidateRequest',invalid),'HOST_PROTOCOL');
   assert.equal(validate('ValidateRequest',{...recover,method:'publish.rollback',
     params:{...common,releaseId:'11111111-1111-1111-8111-111111111111'}}),'HOST_PROTOCOL');
   for(const [method,stage] of [['publish.inspect','recovered'],['publish.recover','recovered'],
@@ -152,6 +199,36 @@ test('native host binds sealed publisher references and all publish checkpoints'
     assert.equal(validate('WorkerFrame',progress,'publish.publish'),
       stage==='recovered'?'HOST_PROTOCOL':'OK');
   }
+});
+
+test('native host binds read-only plan to sealed files and size receipt',()=>{
+  const id='11111111-1111-4111-8111-111111111111';
+  const job='22222222-2222-4222-8222-222222222222';
+  const digest='a'.repeat(64),identity='00000001:0000000000000001';
+  const safeText={packagePath:`C:\\case\\02_解析中间产物\\${job}\\publish-safe-text`,
+    packageIdentity:identity,contextDigest:digest,files:[
+      {name:`documents/${id}.md`,bytes:10,sha256:digest,identity},
+      {name:'safety-report.json',bytes:90,sha256:digest,identity}]};
+  const params={releaseId:id,safeText,safePages:[{sha256:digest,bytes:33,identity}]};
+  const request={protocolVersion:1,type:'request',jobId:id,requestId:id,caseId:id,
+    method:'publish.plan',params,timeoutMs:30000};
+  assert.equal(validate('ValidateRequest',request),'OK');
+  for(const extra of [{rootPath:'C:\\external\\02_Agent脱敏材料'},
+    {rootIdentity:identity},{rootKey:digest},{sourcePlanDigest:digest},
+    {rawOcrPath:'C:\\case\\raw.txt'}])
+    assert.equal(validate('ValidateRequest',{...request,params:{...params,...extra}}),'HOST_PROTOCOL');
+  const receipt={releaseId:id,sourcePlanDigest:digest,indexDigest:digest,
+    reportDigest:digest,candidateContentDigest:digest,manifestDigest:digest,materialByteSizes:[10,33],reportBytes:90,indexBytes:100};
+  const result={protocolVersion:1,type:'result',jobId:id,requestId:id,caseId:id,sequence:1,
+    result:{engine:'publish',state:'complete',operation:'plan',receipt,productionReady:false}};
+  assert.equal(validate('WorkerFrame',result,'publish.plan',id,undefined,undefined,2),'OK');
+  for(const bad of [{...receipt,releaseId:job},{...receipt,materialByteSizes:[10]},
+    {...receipt,candidateContentDigest:null},{...receipt,candidateContentDigest:'wrong'},
+    {...receipt,manifestDigest:undefined},{...receipt,manifestDigest:null},{...receipt,manifestDigest:'wrong'},
+    {...receipt,materialByteSizes:[10,-1]},{...receipt,indexBytes:1_048_577},
+    {...receipt,rootPath:'C:\\case\\raw'}])
+    assert.equal(validate('WorkerFrame',{...result,result:{...result.result,receipt:bad}},
+      'publish.plan',id,undefined,undefined,2),'HOST_PROTOCOL');
 });
 
 test('native host binds safe-text result to its request and fixed case-relative files',()=>{
@@ -203,4 +280,30 @@ test('native host accepts only fixed safe PDF sample error frames',()=>{
   const frame={protocolVersion:1,type:'error',jobId:id,requestId:id,caseId:id,sequence:1,
     error:{code:'INVALID_PDF',message:messages.INVALID_PDF}};
   assert.equal(validate('WorkerFrame',frame,'document.convert'),'HOST_PROTOCOL');
+});
+
+test('history witness input and recorded receipt stay closed in the Native validator',()=>{
+  const id='11111111-1111-4111-8111-111111111111',old='22222222-2222-4222-8222-222222222222';
+  const common={rootPath:'C:\\case\\02_Agent脱敏材料',rootIdentity:'12345678:0123456789abcdef',rootKey:'a'.repeat(64)};
+  const witness={releaseId:old,manifestSha256:'b'.repeat(64),expectedPointerSha256:'c'.repeat(64),previousReleaseId:null};
+  const frame={protocolVersion:1,type:'request',jobId:id,requestId:id,caseId:id,method:'publish.recover',timeoutMs:30000};
+  for(const adopt of [false,true]){
+    const params={...common,adopt,publishedWitness:witness,...(adopt?{releaseId:id,
+      expectedPointerSha256:'c'.repeat(64),expectedManifestSha256:'d'.repeat(64)}:{})};
+    assert.equal(validate('ValidateRequest',{...frame,params}),'OK');
+    for(const bad of [null,{...witness,extra:true},{...witness,expectedPointerSha256:null},
+      {...witness,previousReleaseId:'v1'},{...witness,manifestSha256:'A'.repeat(64)}]){
+      assert.equal(validate('ValidateRequest',{...frame,params:{...params,publishedWitness:bad}}),'HOST_PROTOCOL');
+    }
+  }
+  const receipt={pointerRepaired:false,current:{releaseId:old,manifestSha256:'b'.repeat(64)},
+    actions:[`recorded-publication:${old}`],unreferenced:[]};
+  const result={protocolVersion:1,type:'result',jobId:id,requestId:id,caseId:id,sequence:1,
+    result:{engine:'publish',state:'complete',operation:'recover',receipt,productionReady:false}};
+  assert.equal(validate('WorkerFrame',result,'publish.recover'),'OK');
+  for(const action of ['recorded-publication','recorded-publication:v1',`recorded-publication:${old}:extra`,
+    'recorded-publication:C:\\case','recorded-publication:../history']){
+    assert.equal(validate('WorkerFrame',{...result,result:{...result.result,
+      receipt:{...receipt,actions:[action]}}},'publish.recover'),'HOST_PROTOCOL');
+  }
 });

@@ -15,9 +15,10 @@ export async function exists(path: string): Promise<boolean> {
 export async function writeRecord(path: string, payload: unknown, mode: 'create'|'replace' = 'create'): Promise<void> {
   await atomicWrite(path,encode({payload,sha256:digest(JSON.stringify(payload))}),mode);
 }
-export async function readRecord<T>(path: string, schema: z.ZodType<T>): Promise<T> {
+export async function readRecord<T>(path: string, schema: z.ZodType<T>,
+  readBytes: (path: string) => Promise<Buffer> = readPlainFile): Promise<T> {
   try {
-    const value=z.strictObject({payload:z.unknown(),sha256:z.string().regex(/^[a-f0-9]{64}$/)}).parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await readPlainFile(path))));
+    const value=z.strictObject({payload:z.unknown(),sha256:z.string().regex(/^[a-f0-9]{64}$/)}).parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await readBytes(path))));
     if(digest(JSON.stringify(value.payload))!==value.sha256)recoveryFailed();
     return schema.parse(value.payload);
   } catch { recoveryFailed(); }

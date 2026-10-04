@@ -1,0 +1,73 @@
+{
+  "task": "WB-04a stable final acceptance",
+  "status": "failed",
+  "startedAt": "2026-10-03T09:47:56.6482848+08:00",
+  "orderedGatesStartedAt": "2026-10-01T15:17:57.9899194+08:00",
+  "steps": [
+    {
+      "name": "refresh-workspace-window",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:47:56.9399897+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-workspace-window.log",
+      "completedAt": "2026-10-03T09:48:04.0873803+08:00"
+    },
+    {
+      "name": "refresh-import-window",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:04.3720775+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-import-window.log",
+      "completedAt": "2026-10-03T09:48:13.2247756+08:00"
+    },
+    {
+      "name": "refresh-path-grants",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:13.4985754+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-path-grants.log",
+      "completedAt": "2026-10-03T09:48:20.9579775+08:00"
+    },
+    {
+      "name": "refresh-agent-policy",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:21.2446205+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-agent-policy.log",
+      "completedAt": "2026-10-03T09:48:23.2208356+08:00"
+    },
+    {
+      "name": "refresh-recovery-window",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:23.5053536+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-recovery-window.log",
+      "completedAt": "2026-10-03T09:48:28.0533261+08:00"
+    },
+    {
+      "name": "refresh-document-service",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:28.3388988+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-document-service.log",
+      "completedAt": "2026-10-03T09:54:42.1247300+08:00"
+    },
+    {
+      "name": "refresh-mineru-service",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:54:42.4107408+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-mineru-service.log",
+      "completedAt": "2026-10-03T10:01:31.9208782+08:00"
+    },
+    {
+      "name": "refresh-mineru-ocr",
+      "status": "passed",
+      "startedAt": "2026-10-03T10:01:32.2288375+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-mineru-ocr.log",
+      "completedAt": "2026-10-03T10:10:59.0829510+08:00"
+    }
+  ],
+  "failure": "WB04A_STOP_AFTER_GATE"
+}

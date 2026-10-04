@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: the snapshot answers with both readings from one moment
+ok 1 - the snapshot answers with both readings from one moment
+  ---
+  duration_ms: 1617.8433
+  type: 'test'
+  ...
+# Subtest: a snapshot is wholly old or wholly new, and a contended read is refused by name
+ok 2 - a snapshot is wholly old or wholly new, and a contended read is refused by name
+  ---
+  duration_ms: 12516.6259
+  type: 'test'
+  ...
+# Subtest: a refused or abandoned read leaves no lock behind
+ok 3 - a refused or abandoned read leaves no lock behind
+  ---
+  duration_ms: 3426.7267
+  type: 'test'
+  ...
+# Subtest: a case switch between requests does not show the previous case
+ok 4 - a case switch between requests does not show the previous case
+  ---
+  duration_ms: 2404.6479
+  type: 'test'
+  ...
+# Subtest: a read holds the case lock, and a write arriving meanwhile is refused without changing state
+ok 5 - a read holds the case lock, and a write arriving meanwhile is refused without changing state
+  ---
+  duration_ms: 989.7631
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31126.2953

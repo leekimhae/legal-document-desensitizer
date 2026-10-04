@@ -1,0 +1,47 @@
+✔ the artifact exists, aggregates its own status, and names its failures in both directions (1.0112ms)
+✔ the task book row is recorded verbatim, and the axes it names are the ones the artifact binds (0.9936ms)
+✔ the check table is unique, self-describing, and partitioned into axes and contract checks (0.332ms)
+✔ the three deliverables are on disk under each release folder, and the manifest lists them (2.1379ms)
+✔ the final NOTICE is a document the draft was not, and no shipped file carries a placeholder (1.5854ms)
+✔ the archive on disk is the one the documents name, re-read by a third reader (34.9843ms)
+✔ the portable manifest inside the archive accounts for every entry but itself, and its digests reproduce (118.4634ms)
+✔ every licence text the manifest claims to have read is in the archive, and the summary recounts the rows (16.0243ms)
+✔ every residue hit resolves to a component, and none of them is this project's (0.3226ms)
+✔ the T00.2 gates hold, the weights directory is exactly the declared set, and the versions agree (0.2706ms)
+✔ the pin restates the declarations, and its per-profile readings are the delivered ones (1.4588ms)
+✔ every source this板块 binds is on disk at the digest the artifact recorded (2.3409ms)
+✔ no reading carries an absolute path or corpus content (0.366ms)
+✖ the mutation report shows the board would have gone red, on a tree it put back (1.7057ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1671.6827
+
+✖ failing tests:
+
+test at tests\product\release-manifest-contract.test.mjs:481:1
+✖ the mutation report shows the board would have gone red, on a tree it put back (1.7057ms)
+  AssertionError [ERR_ASSERTION]: releases/portable/release-core-0.1.0/THIRD_PARTY_NOTICES.md: the report's digest is not the file on disk
+  + actual - expected
+  
+  + 'cd636e9df5a17c0d25685a8a7a6dd00a64a837fa5869ccc5c71ad38ee1349258'
+  - '0106df5685178496ee063c18d6d21727022c6c4afa4e46b1c2d091285a5ce6a2'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-manifest-contract.test.mjs:511:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'cd636e9df5a17c0d25685a8a7a6dd00a64a837fa5869ccc5c71ad38ee1349258',
+    expected: '0106df5685178496ee063c18d6d21727022c6c4afa4e46b1c2d091285a5ce6a2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

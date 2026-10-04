@@ -12,7 +12,8 @@ test('T02.1 real window evidence matches current sources and screenshot bytes', 
   for (const value of Object.values(evidence.checks)) assert.equal(value, true);
   for (const file of ['desktop/electron/workspace/atomic-file.ts', 'desktop/electron/workspace/layout.ts',
     'desktop/electron/workspace/workspace-store.ts', 'desktop/electron/workspace/workspace-controller.ts', 'desktop/electron/workspace/register.ts',
-    'desktop/shared/workspace-contract.ts', 'desktop/shared/workspace-client.ts', 'desktop/renderer/src/WorkspacePanel.tsx']) assert.ok(evidence.sourceSha256[file], file);
+    'desktop/shared/workspace-contract.ts', 'desktop/shared/workspace-client.ts', 'desktop/renderer/src/WorkspacePanel.tsx',
+    'desktop/electron/workspace-acceptance.ts']) assert.ok(evidence.sourceSha256[file], file);
   for (const [file, sha256] of Object.entries(evidence.sourceSha256)) {
     const bytes = (await readFile(new URL(file, root), 'utf8')).replace(/\r\n/g, '\n');
     assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, `${file}: stale acceptance`);

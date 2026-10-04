@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: the T08.1 status is the aggregate of its own checks, never a written-in conclusion
+ok 1 - the T08.1 status is the aggregate of its own checks, never a written-in conclusion
+  ---
+  duration_ms: 3.079
+  type: 'test'
+  ...
+# Subtest: the three requirements are each pinned by named checks, in more than one way
+ok 2 - the three requirements are each pinned by named checks, in more than one way
+  ---
+  duration_ms: 1.026
+  type: 'test'
+  ...
+# Subtest: the battery is graded against its own declarations, case by case
+ok 3 - the battery is graded against its own declarations, case by case
+  ---
+  duration_ms: 0.8901
+  type: 'test'
+  ...
+# Subtest: every refusal code the layer can report is accounted for, reachable or constructive
+ok 4 - every refusal code the layer can report is accounted for, reachable or constructive
+  ---
+  duration_ms: 1.3888
+  type: 'test'
+  ...
+# Subtest: the contract the artifact quotes is the pinned one, and the pin is valid
+ok 5 - the contract the artifact quotes is the pinned one, and the pin is valid
+  ---
+  duration_ms: 3.5966
+  type: 'test'
+  ...
+# Subtest: the token grammar in the artifact is the one both languages implement
+ok 6 - the token grammar in the artifact is the one both languages implement
+  ---
+  duration_ms: 0.6958
+  type: 'test'
+  ...
+# Subtest: the evidence is bound to the current engine sources
+ok 7 - the evidence is bound to the current engine sources
+  ---
+  duration_ms: 3.2127
+  type: 'test'
+  ...
+# Subtest: the artifact records its limitations, its handovers, and nothing secret
+ok 8 - the artifact records its limitations, its handovers, and nothing secret
+  ---
+  duration_ms: 0.6782
+  type: 'test'
+  ...
+# Subtest: the mutation record is present, declares before it breaks, and includes a control
+ok 9 - the mutation record is present, declares before it breaks, and includes a control
+  ---
+  duration_ms: 0.5837
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 189.9996

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the case channel carries exactly the design table, and says which names it answers
+ok 1 - the case channel carries exactly the design table, and says which names it answers
+  ---
+  duration_ms: 149.4204
+  type: 'test'
+  ...
+# Subtest: the eighteen new codes are the design table, name by name
+ok 2 - the eighteen new codes are the design table, name by name
+  ---
+  duration_ms: 2.2682
+  type: 'test'
+  ...
+# Subtest: every request is strict, bounded, and refuses an action name it does not carry
+ok 3 - every request is strict, bounded, and refuses an action name it does not carry
+  ---
+  duration_ms: 4.192
+  type: 'test'
+  ...
+# Subtest: resolve.receipt is a strict case-bound read of the existing resolution shape
+ok 4 - resolve.receipt is a strict case-bound read of the existing resolution shape
+  ---
+  duration_ms: 1.2573
+  type: 'test'
+  ...
+# Subtest: task.status keeps the queried id and the envelope id apart
+ok 5 - task.status keeps the queried id and the envelope id apart
+  ---
+  duration_ms: 0.8711
+  type: 'test'
+  ...
+# Subtest: a response that belongs to another action is refused in both directions
+ok 6 - a response that belongs to another action is refused in both directions
+  ---
+  duration_ms: 1.3174
+  type: 'test'
+  ...
+# Subtest: scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2)
+ok 7 - scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2)
+  ---
+  duration_ms: 2.998
+  type: 'test'
+  ...
+# Subtest: the case and release contracts are pinned, and the pin set is closed in both directions
+ok 8 - the case and release contracts are pinned, and the pin set is closed in both directions
+  ---
+  duration_ms: 3.4468
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 250.1045

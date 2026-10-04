@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {verifySourceCandidate} from '../../.runtime/wb04a-closeout-evidence-20261004-a4b.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const parse=b=>JSON.parse(b.toString().replace(/^\uFEFF/u,''));
+const bytes=await readFile('artifacts/WB-04/workspace-status-candidate-20261003-r3.json'),candidate=parse(bytes);
+const overlayBytes=await readFile('artifacts/WB-04/workspace-test-candidate-20261004-a4.json'),overlay=parse(overlayBytes);
+const context={previousBytes:await readFile(candidate.previousCandidate.path),extensionBytes:await readFile(candidate.extensionBaseline.path),testOverlayBytes:overlayBytes,
+ currentRawSha256:Object.fromEntries(await Promise.all(Object.keys(candidate.hashes).map(async p=>[p,sha(await readFile(p))])))};
+assert.deepEqual(verifySourceCandidate(bytes,sha(bytes),context),candidate);
+const changed=overlay.changes.find(c=>Object.hasOwn(candidate.hashes,c.path));
+assert.throws(()=>verifySourceCandidate(bytes,sha(bytes),{...context,currentRawSha256:{...context.currentRawSha256,[changed.path]:changed.before}}),/Current source under explicit test overlay/u);
+assert.throws(()=>verifySourceCandidate(bytes,sha(bytes),{...context,testOverlayBytes:Buffer.concat([overlayBytes,Buffer.from('\n')])}),/Current test overlay changed/u);
+const untouched=Object.keys(candidate.hashes).find(p=>p.startsWith('desktop/native/'));
+assert.throws(()=>verifySourceCandidate(bytes,sha(bytes),{...context,currentRawSha256:{...context.currentRawSha256,[untouched]:'0'.repeat(64)}}),/Current source under explicit test overlay/u);
+assert.throws(()=>verifySourceCandidate(bytes,sha(bytes),{...context,testOverlayBytes:undefined}),/Current source under explicit test overlay/u);
+const source=await readFile('.runtime/wb04a-closeout-evidence-20261004-a4b.mjs','utf8');
+assert.ok(source.includes("trim().split('\\n').map(parse)"),'Transcript parser must split actual newline escapes');
+console.log(JSON.stringify({status:'passed',checks:6,currentOverlayRequired:true,originalProductDriftRejected:true}));

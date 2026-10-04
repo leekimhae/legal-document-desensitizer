@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation
+ok 1 - sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation
+  ---
+  duration_ms: 3.1208
+  type: 'test'
+  ...
+# Subtest: coalesced messages preserve order and strict UTF-8 Chinese errors round-trip
+ok 2 - coalesced messages preserve order and strict UTF-8 Chinese errors round-trip
+  ---
+  duration_ms: 1.4443
+  type: 'test'
+  ...
+# Subtest: Agent material conversation admits worker completion after checking
+ok 3 - Agent material conversation admits worker completion after checking
+  ---
+  duration_ms: 1.5874
+  type: 'test'
+  ...
+# Subtest: a named sensitive-engine refusal crosses the worker frame unchanged
+ok 4 - a named sensitive-engine refusal crosses the worker frame unchanged
+  ---
+  duration_ms: 0.7901
+  type: 'test'
+  ...
+# Subtest: invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder
+ok 5 - invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder
+  ---
+  duration_ms: 0.9526
+  type: 'test'
+  ...
+# Subtest: unapproved payloads cannot be encoded for a sidecar
+ok 6 - unapproved payloads cannot be encoded for a sidecar
+  ---
+  duration_ms: 0.1827
+  type: 'test'
+  ...
+# Subtest: publish sidecar methods require pinned root, a closed operation and no frame SID
+ok 7 - publish sidecar methods require pinned root, a closed operation and no frame SID
+  ---
+  duration_ms: 8.3251
+  type: 'test'
+  ...
+# Subtest: publish inspection accepts its complete progress stage before the terminal receipt
+ok 8 - publish inspection accepts its complete progress stage before the terminal receipt
+  ---
+  duration_ms: 0.4028
+  type: 'test'
+  ...
+# Subtest: publish recovery and rollback accept only their ordered progress stages
+ok 9 - publish recovery and rollback accept only their ordered progress stages
+  ---
+  duration_ms: 0.439
+  type: 'test'
+  ...
+# Subtest: sealed publication accepts the engine checkpoints in order before its terminal receipt
+ok 10 - sealed publication accepts the engine checkpoints in order before its terminal receipt
+  ---
+  duration_ms: 2.2389
+  type: 'test'
+  ...
+# Subtest: case safe-text method has a closed small-frame reference and body-free receipt
+ok 11 - case safe-text method has a closed small-frame reference and body-free receipt
+  ---
+  duration_ms: 2.1925
+  type: 'test'
+  ...
+# Subtest: conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages
+ok 12 - conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages
+  ---
+  duration_ms: 0.4982
+  type: 'test'
+  ...
+# Subtest: progress cannot regress and cancellation prevents later success
+ok 13 - progress cannot regress and cancellation prevents later success
+  ---
+  duration_ms: 0.6925
+  type: 'test'
+  ...
+# Subtest: sidecar deadline emits timeout cancellation and demands termination after its grace period
+ok 14 - sidecar deadline emits timeout cancellation and demands termination after its grace period
+  ---
+  duration_ms: 0.2076
+  type: 'test'
+  ...
+# Subtest: cancellation drains in-flight progress and accepts an error while preserving the local cancellation result
+ok 15 - cancellation drains in-flight progress and accepts an error while preserving the local cancellation result
+  ---
+  duration_ms: 0.1061
+  type: 'test'
+  ...
+# Subtest: wire error codes cannot be paired with a contradictory fixed message
+ok 16 - wire error codes cannot be paired with a contradictory fixed message
+  ---
+  duration_ms: 0.2785
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 273.6489

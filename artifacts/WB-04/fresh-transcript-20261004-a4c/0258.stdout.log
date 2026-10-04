@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: empty before-engine timeout is durable and its router remains available
+ok 1 - empty before-engine timeout is durable and its router remains available
+  ---
+  duration_ms: 3067.2983
+  type: 'test'
+  ...
+# Subtest: record and public summary admit only cancelled or timed-out empty before-engine routes
+ok 2 - record and public summary admit only cancelled or timed-out empty before-engine routes
+  ---
+  duration_ms: 1.0626
+  type: 'test'
+  ...
+# Subtest: route provenance validates UTC time nonnegative duration and exact engine-version binding
+ok 3 - route provenance validates UTC time nonnegative duration and exact engine-version binding
+  ---
+  duration_ms: 0.7787
+  type: 'test'
+  ...
+# Subtest: route history puts later completion before earlier random UUID and uses deterministic tie break
+ok 4 - route history puts later completion before earlier random UUID and uses deterministic tie break
+  ---
+  duration_ms: 2785.9353
+  type: 'test'
+  ...
+# Subtest: startup recovery removes abandoned region input but preserves completed job files
+ok 5 - startup recovery removes abandoned region input but preserves completed job files
+  ---
+  duration_ms: 1428.4654
+  type: 'test'
+  ...
+# Subtest: strict route schemas reject impossible states, paths, unknown fields and duplicate engines
+ok 6 - strict route schemas reject impossible states, paths, unknown fields and duplicate engines
+  ---
+  duration_ms: 0.728
+  type: 'test'
+  ...
+# Subtest: write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts
+ok 7 - write-new record persistence lists safe summaries and refuses overwrite or tampered artifacts
+  ---
+  duration_ms: 3507.5879
+  type: 'test'
+  ...
+# Subtest: record reads reject cross material/source, missing child jobs and extra files
+ok 8 - record reads reject cross material/source, missing child jobs and extra files
+  ---
+  duration_ms: 2549.4719
+  type: 'test'
+  ...
+# Subtest: failed records may omit preflight identities but reject missing non-null child directories
+ok 9 - failed records may omit preflight identities but reject missing non-null child directories
+  ---
+  duration_ms: 2401.4782
+  type: 'test'
+  ...
+# Subtest: completed OCR requires a bound Main receipt and revalidates every asset hash
+ok 10 - completed OCR requires a bound Main receipt and revalidates every asset hash
+  ---
+  duration_ms: 2777.0223
+  type: 'test'
+  ...
+# Subtest: forced MarkItDown preserves validated handoff quality reasons without an artifact
+ok 11 - forced MarkItDown preserves validated handoff quality reasons without an artifact
+  ---
+  duration_ms: 1511.1219
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20257.7686

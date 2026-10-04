@@ -1,0 +1,181 @@
+{
+  "task": "WB-04a",
+  "capturedAt": "2026-10-03T02:17:55.001Z",
+  "status": "controlled-stop-for-confirmed-workspace-status-defect",
+  "reason": "Two static unpublished labels contradict the independently confirmed current release. No frozen source changed while Native acceptance was running.",
+  "sourceCandidate": {
+    "path": "artifacts/WB-04/packaged-ui-alignment-candidate-20261003-r2.json",
+    "sha256": "19569ea483311185559e63ed847b57223b78c1271ea174d6c647fa6e1e600ebf"
+  },
+  "actualFinalScriptExit": 1,
+  "exitProvenance": "Codex tool session 40364 completed with exit_code 1 after WB04A_STOP_AFTER_GATE",
+  "orderedPassed": 13,
+  "finalCompletedPassed": 8,
+  "finalRemaining": 17,
+  "fullFreshNotStarted": true,
+  "nativeProcessesAbsent": true,
+  "productComplete": false,
+  "wb04bStarted": false,
+  "pushed": false,
+  "extensionBaseline": "artifacts/WB-04/workspace-status-extension-baseline-20261003-r3.json",
+  "defectRed": "artifacts/WB-04/workspace-publication-status-red-20261003-r3.log",
+  "finalMasterLog": "artifacts/WB-04/current-final-foreground-20261003.log",
+  "files": [
+    {
+      "path": "artifacts/WB-04/adoption-ordered-gates-progress.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-adoption-ordered-gates-progress.json",
+      "bytes": 6890,
+      "sha256": "a871910bdda01607d5caa92e6a0950206e32ec1042c2fde07b284653206beaaa"
+    },
+    {
+      "path": "artifacts/WB-04/final-gates-progress.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-final-gates-progress.json",
+      "bytes": 2527,
+      "sha256": "a5df2fc67e8d2a01bea15129a1642b7111616e65df6195e58037490d250e57c4"
+    },
+    {
+      "path": "artifacts/WB-04/adoption-matrix.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-adoption-matrix.json",
+      "bytes": 38807,
+      "sha256": "b994504edbab61b78dfef0e64de88eb43ead795f1aa61926ed0e7bb517a8a733"
+    },
+    {
+      "path": "artifacts/WB-04/cancel-matrix.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-cancel-matrix.json",
+      "bytes": 165149,
+      "sha256": "c515851f6160f97cdad72e8a4a06ac59da7f804ce76f4ad1b2f21671cedc836f"
+    },
+    {
+      "path": "artifacts/WB-04/release-ipc-window-a41577e3-79db-429a-8ab4-76dc8017c8b4.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-release-ipc-window-a41577e3-79db-429a-8ab4-76dc8017c8b4.json",
+      "bytes": 73845,
+      "sha256": "5a67e5118dd7ac24e014692212ac5313f008ec0c13e414193cf12dd6805bff97"
+    },
+    {
+      "path": "artifacts/WB-04/release-discard-window-dd92630e-3981-435c-a151-504de1f5fde4.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-release-discard-window-dd92630e-3981-435c-a151-504de1f5fde4.json",
+      "bytes": 32340,
+      "sha256": "2cd10d82dde1c3eedc50364c245aa6b5809c81f8f46f64dabda0a4e9146f6233"
+    },
+    {
+      "path": "artifacts/WB-04/packaged-release-ipc.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-packaged-release-ipc.json",
+      "bytes": 89049,
+      "sha256": "6bcc64df346b93e8530625aa0ce49e31e3b63f96f05972646094d668dd589e96"
+    },
+    {
+      "path": "artifacts/T09.3/portable-acceptance.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T09.3-portable-acceptance.json",
+      "bytes": 41222,
+      "sha256": "22ac81794e43feab28241dedb7fe351dd7d34de33a5ded9009af1622cbd011e0"
+    },
+    {
+      "path": "artifacts/T09.3/portable-mutations.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T09.3-portable-mutations.json",
+      "bytes": 22538,
+      "sha256": "5be016b83858fa0e24289541e254d1b3ac82fb4bc4366c4d7b517827860efa1e"
+    },
+    {
+      "path": "artifacts/T09.4/journey-acceptance.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T09.4-journey-acceptance.json",
+      "bytes": 11221,
+      "sha256": "95d88edfc489fb91a31a052489f7e7a26246399ae29d259a828193744d2cfe21"
+    },
+    {
+      "path": "artifacts/WB-04/packaged-release-ui.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-packaged-release-ui.json",
+      "bytes": 272532,
+      "sha256": "061e1a3e36d63d412deda851e6c51810490d819b33f7747b80ca58712ff4e7ef"
+    },
+    {
+      "path": "artifacts/WB-04/resume-portable-rebuild.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-resume-portable-rebuild.json",
+      "bytes": 475,
+      "sha256": "65b9880f5fb5fe718ba2da8db18a3ebbae41b00d5b59a7a52fb74259e912bdc4"
+    },
+    {
+      "path": "artifacts/WB-04/resume-package-model-compare.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-WB-04-resume-package-model-compare.json",
+      "bytes": 331,
+      "sha256": "d69182501952cbc3e9b227ea10288da76a6c5653f25b3f2d476389bfe28073d3"
+    },
+    {
+      "path": "artifacts/T09.4/session-first.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T09.4-session-first.json",
+      "bytes": 10146,
+      "sha256": "d783b1e0695676d70156a75a6c4e04f696164ba9cd75cfd1678fefbc18a5fbdc"
+    },
+    {
+      "path": "artifacts/T09.4/session-restart-before-publish.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T09.4-session-restart-before-publish.json",
+      "bytes": 9185,
+      "sha256": "310dfab975209bf706fc4704931e86fb9c7e977d7d9bc493ae4e36f122032762"
+    },
+    {
+      "path": "artifacts/T09.4/session-restart-after-publish.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T09.4-session-restart-after-publish.json",
+      "bytes": 9185,
+      "sha256": "f81770fbc40ea20e8b3f13be7aac96295224078e82673ed55e6be9461e0f8f99"
+    },
+    {
+      "path": "artifacts/T09.4/engine-review-publish.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T09.4-engine-review-publish.json",
+      "bytes": 4858,
+      "sha256": "e05fc7eaac205c5ad958038dabc2ad04a072226f1f85f16e1894b7f110ea87ee"
+    },
+    {
+      "path": "artifacts/T09.4/engine-agent-read.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T09.4-engine-agent-read.json",
+      "bytes": 7203,
+      "sha256": "19e44821098129db426aadef6255bcf824114dfa00aade5d4c62ecb200b0d952"
+    },
+    {
+      "path": "artifacts/T02.1/workspace-acceptance.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T02.1-workspace-acceptance.json",
+      "bytes": 3021,
+      "sha256": "0b123db5602b8db4fbfcebc3e299a625f6b08d89e7a50f216c20772842e3e0cf"
+    },
+    {
+      "path": "artifacts/T02.2/import-acceptance.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T02.2-import-acceptance.json",
+      "bytes": 4501,
+      "sha256": "a2277b4308dcbd495bcd8ccc64d59f765a7932ac10949ba7cb4da70dba0e9b3d"
+    },
+    {
+      "path": "artifacts/T02.3/path-grants-acceptance.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T02.3-path-grants-acceptance.json",
+      "bytes": 10496,
+      "sha256": "f457a73fe2bad8e47e272c835f0e5bf0bb0170c24e38cf687b46ca1ec6a48a1e"
+    },
+    {
+      "path": "artifacts/T02.4/policy-acceptance.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T02.4-policy-acceptance.json",
+      "bytes": 2018,
+      "sha256": "959a3a9ffe69d7be2947bee7c00d8aaa5ee0f6c516d9e1b7cbf5d3d9e954431a"
+    },
+    {
+      "path": "artifacts/T02.5/recovery-window.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T02.5-recovery-window.json",
+      "bytes": 3523,
+      "sha256": "073c73e49e045fd118104341ace036a7639b6243a3ddaf3bf0c5b9137e8bfde2"
+    },
+    {
+      "path": "artifacts/T03.2/sidecar-service-acceptance.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T03.2-sidecar-service-acceptance.json",
+      "bytes": 12391,
+      "sha256": "6297491fd470e58613a191105f79a61a4e57a5d21e5ee6fc2d860b8946988976"
+    },
+    {
+      "path": "artifacts/T04.2/mineru-service.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T04.2-mineru-service.json",
+      "bytes": 11476,
+      "sha256": "65ad959f2f1502b8f51574fe807ac82cb2078f8d1dfa223bdba5fdfaee8a8877"
+    },
+    {
+      "path": "artifacts/T04.3/ocr-acceptance.json",
+      "snapshot": "artifacts/WB-04/r2-checkpoint-T04.3-ocr-acceptance.json",
+      "bytes": 17699,
+      "sha256": "db29e0690bd76722adccd3aa5b0397261d78abc71dccb5fff82b84d013eac7a4"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: the T05.4 status is the aggregate of its own checks, never a written-in conclusion
+ok 1 - the T05.4 status is the aggregate of its own checks, never a written-in conclusion
+  ---
+  duration_ms: 2.6423
+  type: 'test'
+  ...
+# Subtest: the three deliverables are re-derived from the corpus rather than read back
+ok 2 - the three deliverables are re-derived from the corpus rather than read back
+  ---
+  duration_ms: 1.277
+  type: 'test'
+  ...
+# Subtest: every probe declares its own outcome, and the three deliverables each have one
+ok 3 - every probe declares its own outcome, and the three deliverables each have one
+  ---
+  duration_ms: 0.7647
+  type: 'test'
+  ...
+# Subtest: the evidence is bound to the current engine sources and to the corpus it measured
+ok 4 - the evidence is bound to the current engine sources and to the corpus it measured
+  ---
+  duration_ms: 7.2489
+  type: 'test'
+  ...
+# Subtest: the artifact records its limitations and no corpus content
+ok 5 - the artifact records its limitations and no corpus content
+  ---
+  duration_ms: 0.9271
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188.6349

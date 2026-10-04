@@ -10,8 +10,8 @@ import { AGENT_INDEX_CODES, AGENT_INDEX_MESSAGES } from './agent-index-contract.
 import { safeMarkdownCodeSchema, safeMarkdownMessages } from './safe-markdown-contract.ts';
 import { REVIEW_READINESS_BLOCKERS, reviewReadinessBlockerSchema }
   from './review-readiness-contract.ts';
-import { AGENT_ACCESS_CODES, AGENT_ACCESS_MESSAGES, agentAccessMaterialSchema,
-  agentAccessResultSchema } from './agent-access-contract.ts';
+import { AGENT_ACCESS_CODES, AGENT_ACCESS_MESSAGES, agentAccessMaterialSchema }
+  from './agent-access-contract.ts';
 
 // WB-04a.  The shapes of the eight `release:v1` actions this step wires -
 // `release.plan` / `publish` / `status` / `rollback` / `recover` and
@@ -138,16 +138,15 @@ function blockersAreOrdered(blockers: readonly string[]): boolean {
     < REVIEW_READINESS_BLOCKERS.indexOf(blocker as never));
 }
 
-/** The seven recovery actions the engine reports (`atomic_release.py:211-217`),
- *  split by whether they name something.  Five are appended as
- *  `action:object` (`:1378-1403`) and two as the bare name (`:1406`, `:1412`), so
- *  a schema that accepted "one of seven strings" would reject every real answer -
- *  measured on the board, which is how this was found. */
+/** Recovery reports named filesystem cleanup, pointer repair and publication
+ * history bookkeeping. Bare actions carry no object; recorded-publication carries
+ * an exact release UUID, while filesystem objects retain their component rules. */
 export const RELEASE_RECOVER_ACTIONS = Object.freeze(['removed-staging', 'removed-stray',
   'repaired-pointer', 'cleared-journal', 'left-unrecognised', 'kept-unreferenced',
-  'nothing-to-do'] as const);
+  'recorded-publication', 'nothing-to-do'] as const);
 export const RELEASE_RECOVER_ACTIONS_WITH_OBJECT = Object.freeze(['removed-staging',
-  'removed-stray', 'repaired-pointer', 'left-unrecognised', 'kept-unreferenced'] as const);
+  'removed-stray', 'repaired-pointer', 'left-unrecognised', 'kept-unreferenced',
+  'recorded-publication'] as const);
 export const RELEASE_RECOVER_ACTIONS_BARE = Object.freeze(['cleared-journal',
   'nothing-to-do'] as const);
 /** The named object is a staging-directory name, a stray name, a version id or a
@@ -159,9 +158,9 @@ export const RELEASE_RECOVER_ACTIONS_BARE = Object.freeze(['cleared-journal',
  *  path component at 255 characters and forbids these nine characters, and that
  *  is what is enforced here: stricter than "any string", looser than a guess. */
 export const RELEASE_RECOVER_OBJECT_MAX_CHARS = 255;
-/** Longest action name (`left-unrecognised`, 17) + the separator + the component
- *  limit.  Derived so the two bounds cannot drift apart. */
-export const RELEASE_RECOVER_ACTION_MAX_CHARS = 18 + RELEASE_RECOVER_OBJECT_MAX_CHARS;
+/** Derive the bound from the closed vocabulary and filesystem component limit. */
+export const RELEASE_RECOVER_ACTION_MAX_CHARS = Math.max(...RELEASE_RECOVER_ACTIONS_WITH_OBJECT.map(action => action.length))
+  + 1 + RELEASE_RECOVER_OBJECT_MAX_CHARS;
 const RECOVER_OBJECT_PATTERN = /^[^/\\:*?"<>|\u0000-\u001f]+$/;
 export const releaseRecoverActionSchema = z.string().min(1).max(RELEASE_RECOVER_ACTION_MAX_CHARS)
   .refine((value) => {
@@ -169,6 +168,7 @@ export const releaseRecoverActionSchema = z.string().min(1).max(RELEASE_RECOVER_
     if ((RELEASE_RECOVER_ACTIONS_BARE as readonly string[]).includes(action))
       return rest.length === 0;
     if (!(RELEASE_RECOVER_ACTIONS_WITH_OBJECT as readonly string[]).includes(action)) return false;
+    if (action === 'recorded-publication') return rest.length === 1 && uuidSchema.safeParse(rest[0]).success;
     return rest.length === 1 && rest[0].length > 0
       && rest[0].length <= RELEASE_RECOVER_OBJECT_MAX_CHARS
       && RECOVER_OBJECT_PATTERN.test(rest[0]);
@@ -248,9 +248,7 @@ export const releasePlanViewSchema = z.strictObject({
 });
 
 // ---- 2. release.publish / 4. release.rollback ------------------------------
-/** Both answer with the pointer they made current: publish switches onto the new
- *  version, rollback switches onto an older one, and the reading a caller needs is
- *  the same in both cases. */
+/** Publish reports the checkpoints reached while creating a new version. */
 export const releasePublishedSchema = z.strictObject({
   current: releasePointerViewSchema,
   /** The eight checkpoints the engine prints (`atomic_release.py:159-167`),
@@ -267,6 +265,13 @@ export const releasePublishedSchema = z.strictObject({
     (name) => (PUBLISH_CHECKPOINTS as readonly string[]).indexOf(name));
   if (positions.some((position, index) => index > 0 && position <= positions[index - 1]))
     ctx.addIssue({ code: 'custom', message: 'Checkpoints are reached in order, once each' });
+});
+
+/** Rollback switches onto an existing, previously published version. The engine
+ * reports the version it left; no publish checkpoint is run on that path. */
+export const releaseRollbackViewSchema = z.strictObject({
+  current: releasePointerViewSchema,
+  previousReleaseId: uuidSchema.nullable(),
 });
 
 // ---- 3. release.status -----------------------------------------------------
@@ -336,30 +341,35 @@ export const accessGrantViewSchema = z.strictObject({
   ttlMs: z.number().int().min(1).max(RELEASE_TTL_MAX_MS),
 });
 
-/** One controlled read's answer.  The two arms are the engine's two per-request
- *  read results, imported rather than restated: a material's view
+/** One controlled read's answer. The engine owns a material's view
  *  (`agent_access.read_material`, `agent_access.py:951`; its row shape is
  *  `MATERIAL_KEYS`) and a scoped search's result (`agent_access.py:1027`).
  *
+ *  A path-only request has no query, so the engine's search result is not a
+ *  valid response to `access.read`. The two mutable root markers are mediated by Main, which checks the fixed
+ *  version around the read. The AppContainer has no direct ACL for them.
  *  The whole-release view (`agentAccessSchema`, the engine's `read_published`)
  *  is deliberately **not** an arm: it is an acceptance board's reading of a
  *  published tree - it carries the probe findings and the release bookkeeping -
  *  and letting "read one path" answer with it would give one name to two
- *  different questions.  Whether the product exposes the search arm is settled in
- *  the engine unit; it is admissible here so that a search answer cannot arrive
- *  as `INVALID_RESPONSE` if it does. */
-export const accessReadResultSchema = z.union([agentAccessMaterialSchema, agentAccessResultSchema]);
+ *  different questions. */
+export const accessReadBoundarySchema = z.strictObject({
+  path: z.enum(['AGENTS.md', 'current.json']),
+  text: z.string().max(65_536),
+  sha256: digestSchema,
+});
+export const accessReadResultSchema = z.union([agentAccessMaterialSchema,
+  accessReadBoundarySchema]);
 
 /** A revoke answers with the fact, not with a count: "the lease is gone" is the
  *  reading, and a cleanup that failed raises `PATH_RECOVERY` instead (§4.2.2). */
 export const accessRevokeViewSchema = z.strictObject({ revoked: z.literal(true) });
 
 // ---- 结果联合 --------------------------------------------------------------
-/** Every result a 04a action may answer with.  `release.publish` and
- *  `release.rollback` share a member on purpose: they make the same kind of fact
- *  true, and two identical shapes under two names would be two spellings of one
- *  reading - `matchesReleaseResponse` is what keeps them apart on the wire. */
+/** Every result a 04a action may answer with. Publish and rollback share the
+ * current pointer fact, while only publish reports its eight checkpoints. */
 export const releaseResultSchema = z.union([releasePlanViewSchema, releasePublishedSchema,
+  releaseRollbackViewSchema,
   releaseStatusViewSchema, releaseRecoverViewSchema, accessGrantViewSchema,
   accessReadResultSchema, accessRevokeViewSchema]);
 

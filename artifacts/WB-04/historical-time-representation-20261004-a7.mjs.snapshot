@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+const iso=/^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\.(\d+)(Z|[+-]\d\d:\d\d)$/u;
+export function assertHistoricalField(key,actual,expected){
+ if(['startedAt','completedAt'].includes(key)&&typeof actual==='string'&&typeof expected==='string'){
+  const a=iso.exec(actual),b=iso.exec(expected);
+  if(a&&b){assert.equal(a[1],b[1],'Historical second changed');assert.equal(a[3],b[3],'Historical timezone changed');assert.equal(a[2].replace(/0+$/u,'')||'0',b[2].replace(/0+$/u,'')||'0','Historical fractional instant changed');return;}
+ }
+ assert.deepEqual(actual,expected,'Original step changed: '+key);
+}
+
+export function assertHistoricalRecords(actual,expected,message){assert.equal(actual.length,expected.length,message);for(let i=0;i<actual.length;i++){assert.deepEqual(Object.keys(actual[i]).sort(),Object.keys(expected[i]).sort(),message+' field set changed');for(const key of Object.keys(expected[i]))assertHistoricalField(key,actual[i][key],expected[i][key]);}}

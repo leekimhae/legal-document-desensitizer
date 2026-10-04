@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: the T06.4 status is the aggregate of its own checks, never a written-in conclusion
+ok 1 - the T06.4 status is the aggregate of its own checks, never a written-in conclusion
+  ---
+  duration_ms: 3.5294
+  type: 'test'
+  ...
+# Subtest: the ledger, the trail and every measurement are re-derived from the fixture
+ok 2 - the ledger, the trail and every measurement are re-derived from the fixture
+  ---
+  duration_ms: 31.582
+  type: 'test'
+  ...
+# Subtest: the two languages answer the same bad inputs the same way
+ok 3 - the two languages answer the same bad inputs the same way
+  ---
+  duration_ms: 0.9759
+  type: 'test'
+  ...
+# Subtest: the mutation table is an attribution rather than a body count
+ok 4 - the mutation table is an attribution rather than a body count
+  ---
+  duration_ms: 0.7529
+  type: 'test'
+  ...
+# Subtest: the evidence is bound to the current engine, mirror, pins and fixture
+ok 5 - the evidence is bound to the current engine, mirror, pins and fixture
+  ---
+  duration_ms: 4.7568
+  type: 'test'
+  ...
+# Subtest: the artifact records its limitations and no case content
+ok 6 - the artifact records its limitations and no case content
+  ---
+  duration_ms: 1.6382
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 247.2794

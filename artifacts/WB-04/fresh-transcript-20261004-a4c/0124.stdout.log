@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: the checked-in pin is what both implementations print
+ok 1 - the checked-in pin is what both implementations print
+  ---
+  duration_ms: 1.2624
+  type: 'test'
+  ...
+# Subtest: a stop belongs to exactly one stage and a guard to none of them
+ok 2 - a stop belongs to exactly one stage and a guard to none of them
+  ---
+  duration_ms: 0.2022
+  type: 'test'
+  ...
+# Subtest: the engine and this file answer one name and one version number the same way
+ok 3 - the engine and this file answer one name and one version number the same way
+  ---
+  duration_ms: 0.4535
+  type: 'test'
+  ...
+# Subtest: the two order rules disagree about a name the corpus carries
+ok 4 - the two order rules disagree about a name the corpus carries
+  ---
+  duration_ms: 0.1434
+  type: 'test'
+  ...
+# Subtest: the three shapes refuse the lies they are written against
+ok 5 - the three shapes refuse the lies they are written against
+  ---
+  duration_ms: 3.9889
+  type: 'test'
+  ...
+# Subtest: the corpus is what its generator produces
+ok 6 - the corpus is what its generator produces
+  ---
+  duration_ms: 291.3811
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 706.8135

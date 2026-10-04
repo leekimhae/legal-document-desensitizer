@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: policy accepts only fixed, reviewed public artifacts and approved sanitized images
+ok 1 - policy accepts only fixed, reviewed public artifacts and approved sanitized images
+  ---
+  duration_ms: 85.9956
+  type: 'test'
+  ...
+# Subtest: published safe PNG digest names are eligible without widening image paths
+ok 2 - published safe PNG digest names are eligible without widening image paths
+  ---
+  duration_ms: 0.3377
+  type: 'test'
+  ...
+# Subtest: private classes, unknown properties and missing approval never become eligible by renaming
+ok 3 - private classes, unknown properties and missing approval never become eligible by renaming
+  ---
+  duration_ms: 2.1744
+  type: 'test'
+  ...
+# Subtest: paths deny traversal, encoded aliases, unknown control files and private filenames
+ok 4 - paths deny traversal, encoded aliases, unknown control files and private filenames
+  ---
+  duration_ms: 0.4071
+  type: 'test'
+  ...
+# Subtest: plans require one release, mandatory control files, unique targets and bounded declarations
+ok 5 - plans require one release, mandatory control files, unique targets and bounded declarations
+  ---
+  duration_ms: 15.5176
+  type: 'test'
+  ...
+# Subtest: Agent reads are limited to root control files and the current release
+ok 6 - Agent reads are limited to root control files and the current release
+  ---
+  duration_ms: 0.8427
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 193.8204

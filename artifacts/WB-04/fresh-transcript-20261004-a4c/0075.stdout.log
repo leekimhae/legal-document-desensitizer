@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: only independently observed durable publication supplies the history witness
+ok 1 - only independently observed durable publication supplies the history witness
+  ---
+  duration_ms: 20.5238
+  type: 'test'
+  ...
+# Subtest: explicit abandoned publication cannot supply a history repair witness
+ok 2 - explicit abandoned publication cannot supply a history repair witness
+  ---
+  duration_ms: 9.0916
+  type: 'test'
+  ...
+# Subtest: a later non-edge publication settlement cannot replace the real adoption predecessor
+ok 3 - a later non-edge publication settlement cannot replace the real adoption predecessor
+  ---
+  duration_ms: 27.9601
+  type: 'test'
+  ...
+# Subtest: history witness stays internal and closed for discard and guarded adoption
+ok 4 - history witness stays internal and closed for discard and guarded adoption
+  ---
+  duration_ms: 3.006
+  type: 'test'
+  ...
+# Subtest: history bookkeeping action is reported with an exact UUID and no new path capability
+ok 5 - history bookkeeping action is reported with an exact UUID and no new path capability
+  ---
+  duration_ms: 0.4047
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 318.8374

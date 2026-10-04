@@ -18,7 +18,7 @@ export function renderAgentInstructions(): string {
 
 ## 允许列表
 
-<release-id> 和 <artifact-id> 均为小写 UUID v4；路径、大小写及层级必须严格匹配，不使用原始文件名。
+<release-id>、文书与表格的 <artifact-id> 均为小写 UUID v4；PNG 图片名称可为小写 UUID v4 或 64 位小写十六进制 SHA-256。路径、大小写及层级必须严格匹配，不使用原始文件名。
 
 | 相对路径 | 格式 | 单文件上限（字节） |
 |---|---|---|
@@ -39,4 +39,15 @@ JSON 仅用于生成的指针、清单、安全报告和脱敏表格，不代表
 
 本模板不替代允许列表校验器、实际脱敏与秘密扫描、操作系统路径权限或律师复核。
 `;
+}
+
+/** Compatibility with the exact previously generated template. The access
+ * policy already allowed image SHA-256 names; no permission is expanded here. */
+export function generatedAgentInstructionText(input: string): string | null {
+  const text = input.replace(/\r\n/g, '\n');
+  const current = renderAgentInstructions();
+  const legacy = current.replace(
+    '<release-id>、文书与表格的 <artifact-id> 均为小写 UUID v4；PNG 图片名称可为小写 UUID v4 或 64 位小写十六进制 SHA-256。路径、大小写及层级必须严格匹配，不使用原始文件名。',
+    '<release-id> 和 <artifact-id> 均为小写 UUID v4；路径、大小写及层级必须严格匹配，不使用原始文件名。');
+  return text === current || text === legacy ? text : null;
 }

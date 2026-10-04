@@ -32,7 +32,7 @@ import { sensitiveRegionCodeSchema, sensitiveRegionDocumentIdSchema,
   sensitiveRegionMessages, sensitiveRegionPlanSchema, SENSITIVE_REGION_MAX_PAGES } from './region-contract.ts';
 import { finalRegionPlanSchema } from './final-region-contract.ts';
 import { regionPageResultSchema, regionRenderResultSchema } from './region-render-contract.ts';
-import { reviewReadinessSchema } from './review-readiness-contract.ts';
+import { previewConfirmationSchema, reviewReadinessSchema } from './review-readiness-contract.ts';
 
 // WB-02.  The two new channels exist because P05/P06 share one "case as it now
 // stands" and one set of staleness rules, while P07/P08 share one version
@@ -49,7 +49,7 @@ export const CASE_CHANNEL_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set
   'scan.receipt', 'resolve.run', 'resolve.receipt', 'resolve.decide', 'vault.seal', 'vault.verify', 'review.list',
   'review.preview', 'review.decide', 'decisions.state', 'review.snapshot', 'batch.plan', 'batch.apply', 'manual.plan',
   'manual.apply', 'manual.revoke', 'manual.state', 'region.plan', 'region.final-plan',
-  'region.render', 'region.page', 'review.readiness', 'task.status'] as const;
+  'region.render', 'region.page', 'review.readiness', 'review.confirm-preview', 'task.status'] as const;
 export type CaseChannelAction = typeof CASE_CHANNEL_ACTIONS[number];
 export const caseChannelActionSchema = z.enum(CASE_CHANNEL_ACTIONS);
 
@@ -67,13 +67,15 @@ export const CASE_WIRED_ACTIONS = ['policy.catalog', 'policy.get', 'policy.set',
   // optional decoration - without it `batch.apply` has nothing to name.
   'review.decide', 'batch.plan', 'batch.apply',
   'manual.plan', 'manual.apply', 'manual.revoke', 'manual.state', 'region.plan',
-  'region.final-plan', 'region.render', 'region.page', 'review.readiness'] as const;
+  'region.final-plan', 'region.render', 'region.page', 'review.readiness',
+  'review.confirm-preview'] as const;
 /** The actions that write, and therefore owe a `clientToken` and the digest of
  *  what they read (§4.7.1).  `review.decide` and `batch.apply` write an
  *  *append-files* product rather than replacing one artifact; the requirement is
  *  the same and so is the code that enforces it. */
 export const CASE_WRITE_ACTIONS = ['policy.set', 'scan.run', 'resolve.run', 'resolve.decide', 'vault.seal',
-  'review.decide', 'batch.apply', 'manual.apply', 'manual.revoke', 'region.render'] as const;
+  'review.decide', 'batch.apply', 'manual.apply', 'manual.revoke', 'region.render',
+  'review.confirm-preview'] as const;
 
 // ---- 信封字段 --------------------------------------------------------------
 export const clientTokenSchema = uuidSchema;
@@ -323,6 +325,9 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
     page: z.number().int().min(1).max(SENSITIVE_REGION_MAX_PAGES) }),
   z.strictObject({ ...base, action: z.literal('review.readiness'), workspaceId: caseWorkspaceIdSchema,
     expectedPreviewDigest: digestSchema.nullable() }),
+  z.strictObject({ ...base, action: z.literal('review.confirm-preview'),
+    workspaceId: caseWorkspaceIdSchema, expectedPreviewDigest: digestSchema,
+    clientToken: clientTokenSchema }),
   // 15. resolve.decide - the lawyer's own partition, run through the engine and
   //     committed as the case's new resolution receipt.
   //
@@ -393,7 +398,7 @@ export const caseResultSchema = z.union([sensitiveCategoryCatalogSchema, casePol
   // hand back to `batch.apply` - including the `scopeDigest` that names it.
   sensitiveBatchPlanSchema, sensitiveManualPlanSchema, sensitiveManualDraftSchema,
   sensitiveRegionPlanSchema, finalRegionPlanSchema, regionRenderResultSchema,
-  regionPageResultSchema, reviewReadinessSchema]);
+  regionPageResultSchema, reviewReadinessSchema, previewConfirmationSchema]);
 export const caseResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), result: caseResultSchema }),
   z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false),
@@ -445,6 +450,10 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
     case 'region.render': return regionRenderResultSchema.safeParse(result).success;
     case 'region.page': return regionPageResultSchema.safeParse(result).success;
     case 'review.readiness': return reviewReadinessSchema.safeParse(result).success;
+    case 'review.confirm-preview': {
+      const confirmed = previewConfirmationSchema.safeParse(result);
+      return confirmed.success && confirmed.data.previewDigest === input.expectedPreviewDigest;
+    }
   }
 }
 

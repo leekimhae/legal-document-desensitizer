@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: plan job is removed by native identity while the case lock is held
+ok 1 - plan job is removed by native identity while the case lock is held
+  ---
+  duration_ms: 1.1566
+  type: 'test'
+  ...
+# Subtest: plan cleanup refuses a path outside the fixed internal job layout
+ok 2 - plan cleanup refuses a path outside the fixed internal job layout
+  ---
+  duration_ms: 0.4888
+  type: 'test'
+  ...
+# Subtest: changed job identity cannot trigger removal
+ok 3 - changed job identity cannot trigger removal
+  ---
+  duration_ms: 0.1774
+  type: 'test'
+  ...
+# Subtest: a rejected safe text package removes its allocated job before returning the refusal
+ok 4 - a rejected safe text package removes its allocated job before returning the refusal
+  ---
+  duration_ms: 0.1863
+  type: 'test'
+  ...
+# Subtest: a failed cleanup overrides a package refusal with isolation required
+ok 5 - a failed cleanup overrides a package refusal with isolation required
+  ---
+  duration_ms: 0.1724
+  type: 'test'
+  ...
+# Subtest: a verified job remains available for the publication callback to consume
+ok 6 - a verified job remains available for the publication callback to consume
+  ---
+  duration_ms: 0.0842
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.7146

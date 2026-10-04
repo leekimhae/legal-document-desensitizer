@@ -1,0 +1,43 @@
+{
+  "input": {
+    "text": "合成中文𠮷"
+  },
+  "rows": [
+    {
+      "name": "inherited",
+      "status": 0,
+      "metadata": {
+        "encoding": "gbk",
+        "isolated": 1,
+        "ignoreEnvironment": 1,
+        "utf8Mode": 0,
+        "text": "鍚堟垚涓\udcad鏂囸牣\udcb7"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "regression-env",
+      "status": 0,
+      "metadata": {
+        "encoding": "utf-8",
+        "isolated": 1,
+        "ignoreEnvironment": 1,
+        "utf8Mode": 1,
+        "text": "合成中文𠮷"
+      },
+      "stderr": ""
+    },
+    {
+      "name": "explicit-utf8",
+      "status": 0,
+      "metadata": {
+        "encoding": "utf-8",
+        "isolated": 1,
+        "ignoreEnvironment": 1,
+        "utf8Mode": 1,
+        "text": "合成中文𠮷"
+      },
+      "stderr": ""
+    }
+  ]
+}

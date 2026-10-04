@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: publisher grant owns only its parent, publication and exact dynamic artifacts
+ok 1 - publisher grant owns only its parent, publication and exact dynamic artifacts
+  ---
+  duration_ms: 1115.0408
+  type: 'test'
+  ...
+# Subtest: rollback grant admits only an existing named version without parent tree write
+ok 2 - rollback grant admits only an existing named version without parent tree write
+  ---
+  duration_ms: 849.621
+  type: 'test'
+  ...
+# Subtest: recovery lease reads every existing version once when adopt is false
+ok 3 - recovery lease reads every existing version once when adopt is false
+  ---
+  duration_ms: 751.261
+  type: 'test'
+  ...
+# Subtest: recovery lease reads every existing version once when adopt is true
+ok 4 - recovery lease reads every existing version once when adopt is true
+  ---
+  duration_ms: 844.7347
+  type: 'test'
+  ...
+# Subtest: recovery grant names old staging and next files, then clears their ACLs
+ok 5 - recovery grant names old staging and next files, then clears their ACLs
+  ---
+  duration_ms: 828.8859
+  type: 'test'
+  ...
+# Subtest: recovery lease restores after restart from a scoped staging scan
+ok 6 - recovery lease restores after restart from a scoped staging scan
+  ---
+  duration_ms: 680.5439
+  type: 'test'
+  ...
+# Subtest: recovery lease recovers version reads omitted from a rechecksummed journal
+ok 7 - recovery lease recovers version reads omitted from a rechecksummed journal
+  ---
+  duration_ms: 686.7335
+  type: 'test'
+  ...
+# Subtest: large recovery lease remains readable after restart without widening ordinary record reads
+ok 8 - large recovery lease remains readable after restart without widening ordinary record reads
+  ---
+  duration_ms: 11487.6431
+  type: 'test'
+  ...
+# Subtest: path lease byte budget rejects multibyte overflow before producing a journal
+ok 9 - path lease byte budget rejects multibyte overflow before producing a journal
+  ---
+  duration_ms: 11.8268
+  type: 'test'
+  ...
+# Subtest: recovery version reads refuse a junction outside the publication root
+ok 10 - recovery version reads refuse a junction outside the publication root
+  ---
+  duration_ms: 763.5368
+  type: 'test'
+  ...
+# Subtest: recovery version reads refuse replacement after the Main snapshot
+ok 11 - recovery version reads refuse replacement after the Main snapshot
+  ---
+  duration_ms: 702.9006
+  type: 'test'
+  ...
+# Subtest: publisher may read only the safe pages named by Main, with no case subtree grant
+ok 12 - publisher may read only the safe pages named by Main, with no case subtree grant
+  ---
+  duration_ms: 1004.9492
+  type: 'test'
+  ...
+# Subtest: publisher safe-text grant names exact files and never inherits onto later private files
+ok 13 - publisher safe-text grant names exact files and never inherits onto later private files
+  ---
+  duration_ms: 1714.7054
+  type: 'test'
+  ...
+# Subtest: planner ACL grants only named safe text and page reads, with no publication reach
+ok 14 - planner ACL grants only named safe text and page reads, with no publication reach
+  ---
+  duration_ms: 962.1984
+  type: 'test'
+  ...
+# Subtest: publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory
+ok 15 - publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory
+  ---
+  duration_ms: 759.3915
+  type: 'test'
+  ...
+# Subtest: publisher live revoke isolates selected safe page after it is renamed
+ok 16 - publisher live revoke isolates selected safe page after it is renamed
+  ---
+  duration_ms: 832.0815
+  type: 'test'
+  ...
+# Subtest: publisher live revoke isolates selected safe page after it is replaced
+ok 17 - publisher live revoke isolates selected safe page after it is replaced
+  ---
+  duration_ms: 782.8725
+  type: 'test'
+  ...
+# Subtest: module capabilities expose only selected input files and one job output directory
+ok 18 - module capabilities expose only selected input files and one job output directory
+  ---
+  duration_ms: 842.6531
+  type: 'test'
+  ...
+# Subtest: module lease renewal starts a fresh bounded execution window without reviving dead grants
+ok 19 - module lease renewal starts a fresh bounded execution window without reviving dead grants
+  ---
+  duration_ms: 1020.6776
+  type: 'test'
+  ...
+# Subtest: publisher renewal extends only a live grant with the original Main binding
+ok 20 - publisher renewal extends only a live grant with the original Main binding
+  ---
+  duration_ms: 895.5556
+  type: 'test'
+  ...
+# Subtest: Agent grant is read-only, disjoint and revocable; links cannot broaden it
+ok 21 - Agent grant is read-only, disjoint and revocable; links cannot broaden it
+  ---
+  duration_ms: 736.4967
+  type: 'test'
+  ...
+# Subtest: Agent material reference is bound to one listed document and live pointer
+ok 22 - Agent material reference is bound to one listed document and live pointer
+  ---
+  duration_ms: 809.9135
+  type: 'test'
+  ...
+# Subtest: Agent ACL names only committed files and gives version directories no inheritable read
+ok 23 - Agent ACL names only committed files and gives version directories no inheritable read
+  ---
+  duration_ms: 898.8151
+  type: 'test'
+  ...
+# Subtest: Agent file renamed during ACL lease retains journal until identity is restored
+ok 24 - Agent file renamed during ACL lease retains journal until identity is restored
+  ---
+  duration_ms: 823.8306
+  type: 'test'
+  ...
+# Subtest: Agent file replaced during ACL lease retains journal until identity is restored
+ok 25 - Agent file replaced during ACL lease retains journal until identity is restored
+  ---
+  duration_ms: 823.8026
+  type: 'test'
+  ...
+# Subtest: uncommitted inputs and reused job directories cannot obtain module grants
+ok 26 - uncommitted inputs and reused job directories cannot obtain module grants
+  ---
+  duration_ms: 1212.2397
+  type: 'test'
+  ...
+# Subtest: unresolved ACL journals block new grants and invalid SID identities cannot change permissions
+ok 27 - unresolved ACL journals block new grants and invalid SID identities cannot change permissions
+  ---
+  duration_ms: 873.871
+  type: 'test'
+  ...
+# Subtest: concurrent grants cannot reuse one AppContainer SID across cases
+ok 28 - concurrent grants cannot reuse one AppContainer SID across cases
+  ---
+  duration_ms: 937.8261
+  type: 'test'
+  ...
+# Subtest: Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes
+ok 29 - Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes
+  ---
+  duration_ms: 714.0723
+  type: 'test'
+  ...
+# Subtest: current-release reads reject pointer changes and unlisted linked version paths
+ok 30 - current-release reads reject pointer changes and unlisted linked version paths
+  ---
+  duration_ms: 801.8165
+  type: 'test'
+  ...
+# Subtest: Agent Main read rejects same-byte replacement with a new native file identity
+ok 31 - Agent Main read rejects same-byte replacement with a new native file identity
+  ---
+  duration_ms: 788.4353
+  type: 'test'
+  ...
+# Subtest: Agent grant rejects manifest paths outside the Agent data policy before any direct ACL
+ok 32 - Agent grant rejects manifest paths outside the Agent data policy before any direct ACL
+  ---
+  duration_ms: 760.5576
+  type: 'test'
+  ...
+# Subtest: cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry
+ok 33 - cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry
+  ---
+  duration_ms: 1126.6309
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39155.6299

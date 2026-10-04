@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: critical controls perform real click and React-compatible input/change with DOM receipts
+ok 1 - critical controls perform real click and React-compatible input/change with DOM receipts
+  ---
+  duration_ms: 2.8794
+  type: 'test'
+  ...
+# Subtest: disabled or absent controls cannot produce a success receipt
+ok 2 - disabled or absent controls cannot produce a success receipt
+  ---
+  duration_ms: 0.4865
+  type: 'test'
+  ...
+# Subtest: UI wait gives success priority, retains named real refusal, and respects true timeout
+ok 3 - UI wait gives success priority, retains named real refusal, and respects true timeout
+  ---
+  duration_ms: 0.4802
+  type: 'test'
+  ...
+# Subtest: revocation wait reads shared status outside the access tab and rejects unrelated text
+ok 4 - revocation wait reads shared status outside the access tab and rejects unrelated text
+  ---
+  duration_ms: 6.403
+  type: 'test'
+  ...
+# Subtest: revocation evidence includes shared status while proving the read control is absent
+ok 5 - revocation evidence includes shared status while proving the read control is absent
+  ---
+  duration_ms: 1.2267
+  type: 'test'
+  ...
+# Subtest: final publication snapshot records actual workspace card fields rather than expected strings
+ok 6 - final publication snapshot records actual workspace card fields rather than expected strings
+  ---
+  duration_ms: 1.7609
+  type: 'test'
+  ...
+# Subtest: repeated status controls wait for this click rather than reuse an earlier successful reply
+ok 7 - repeated status controls wait for this click rather than reuse an earlier successful reply
+  ---
+  duration_ms: 0.7622
+  type: 'test'
+  ...
+# Subtest: native confirmation shim approves only the actual publication prompt and records its answer
+ok 8 - native confirmation shim approves only the actual publication prompt and records its answer
+  ---
+  duration_ms: 1.0289
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.8275

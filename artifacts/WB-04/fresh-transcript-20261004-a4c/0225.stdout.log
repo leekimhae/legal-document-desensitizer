@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: reopening rolls back an interrupted configuration and permits retry of the same revision
+ok 1 - reopening rolls back an interrupted configuration and permits retry of the same revision
+  ---
+  duration_ms: 874.147
+  type: 'test'
+  ...
+# Subtest: interrupted import removes uncommitted copies while retaining earlier receipts and permits retry
+ok 2 - interrupted import removes uncommitted copies while retaining earlier receipts and permits retry
+  ---
+  duration_ms: 1644.9026
+  type: 'test'
+  ...
+# Subtest: interrupted creation never exposes an incomplete publication and startup finishes it idempotently
+ok 3 - interrupted creation never exposes an incomplete publication and startup finishes it idempotently
+  ---
+  duration_ms: 500.1037
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:journal
+ok 4 - real process termination and fresh-process recovery: creation:journal
+  ---
+  duration_ms: 1729.9762
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:configuration
+ok 5 - real process termination and fresh-process recovery: creation:configuration
+  ---
+  duration_ms: 1713.3706
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:staged
+ok 6 - real process termination and fresh-process recovery: creation:staged
+  ---
+  duration_ms: 1722.3206
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:published
+ok 7 - real process termination and fresh-process recovery: creation:published
+  ---
+  duration_ms: 1744.573
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:journal
+ok 8 - real configuration crash selects only its committed revision: configuration:journal
+  ---
+  duration_ms: 1803.3506
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:version:flushed
+ok 9 - real configuration crash selects only its committed revision: configuration:version:flushed
+  ---
+  duration_ms: 1805.2139
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:version:promoted
+ok 10 - real configuration crash selects only its committed revision: configuration:version:promoted
+  ---
+  duration_ms: 1914.637
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:pointer:flushed
+ok 11 - real configuration crash selects only its committed revision: configuration:pointer:flushed
+  ---
+  duration_ms: 1925.4352
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:pointer:promoted
+ok 12 - real configuration crash selects only its committed revision: configuration:pointer:promoted
+  ---
+  duration_ms: 1902.8443
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:journal
+ok 13 - real import crash retains receipts and removes only uncommitted copies: import:journal
+  ---
+  duration_ms: 1909.0032
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:mkdir
+ok 14 - real import crash retains receipts and removes only uncommitted copies: import:mkdir
+  ---
+  duration_ms: 1870.1082
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:directory
+ok 15 - real import crash retains receipts and removes only uncommitted copies: import:directory
+  ---
+  duration_ms: 2125.3911
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:copy:flushed
+ok 16 - real import crash retains receipts and removes only uncommitted copies: import:copy:flushed
+  ---
+  duration_ms: 1950.9043
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:copy:promoted
+ok 17 - real import crash retains receipts and removes only uncommitted copies: import:copy:promoted
+  ---
+  duration_ms: 1947.5634
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:receipt:flushed
+ok 18 - real import crash retains receipts and removes only uncommitted copies: import:receipt:flushed
+  ---
+  duration_ms: 2006.3992
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:receipt:promoted
+ok 19 - real import crash retains receipts and removes only uncommitted copies: import:receipt:promoted
+  ---
+  duration_ms: 2094.6623
+  type: 'test'
+  ...
+# Subtest: recovery itself can be killed after rollback and safely repeated
+ok 20 - recovery itself can be killed after rollback and safely repeated
+  ---
+  duration_ms: 1991.3632
+  type: 'test'
+  ...
+# Subtest: a live ACL lease cannot be recovered; a dead broker lease is actually revoked by a fresh process
+ok 21 - a live ACL lease cannot be recovered; a dead broker lease is actually revoked by a fresh process
+  ---
+  duration_ms: 1579.1619
+  type: 'test'
+  ...
+# Subtest: a moved Agent file keeps the crash journal and blocks recovery
+ok 22 - a moved Agent file keeps the crash journal and blocks recovery
+  ---
+  duration_ms: 1591.3561
+  type: 'test'
+  ...
+# Subtest: planner crash recovery revokes named case-only ACLs and retains drifted journals
+ok 23 - planner crash recovery revokes named case-only ACLs and retains drifted journals
+  ---
+  duration_ms: 1783.6206
+  type: 'test'
+  ...
+# Subtest: publisher ACL journal recovers exact replaced files and committed version after a killed job
+ok 24 - publisher ACL journal recovers exact replaced files and committed version after a killed job
+  ---
+  duration_ms: 1563.0555
+  type: 'test'
+  ...
+# Subtest: rollback crash recovery revokes its named version read and refuses a forged sibling
+ok 25 - rollback crash recovery revokes its named version read and refuses a forged sibling
+  ---
+  duration_ms: 1579.3984
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: complete
+ok 26 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: complete
+  ---
+  duration_ms: 2529.0889
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: one-version-omitted
+ok 27 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: one-version-omitted
+  ---
+  duration_ms: 2522.9946
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: legacy-version-targets-omitted
+ok 28 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: legacy-version-targets-omitted
+  ---
+  duration_ms: 2528.5553
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: logs-and-versions-omitted
+ok 29 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: logs-and-versions-omitted
+  ---
+  duration_ms: 2572.1117
+  type: 'test'
+  ...
+# Subtest: publisher crash recovery revokes exact safe page and noninheriting case anchors
+ok 30 - publisher crash recovery revokes exact safe page and noninheriting case anchors
+  ---
+  duration_ms: 1379.1332
+  type: 'test'
+  ...
+# Subtest: rechecksummed safe-page ACL lease cannot redirect recovery to an invented page
+ok 31 - rechecksummed safe-page ACL lease cannot redirect recovery to an invented page
+  ---
+  duration_ms: 1475.858
+  type: 'test'
+  ...
+# Subtest: rechecksummed legal safe-page name cannot leave the originally granted SID behind
+ok 32 - rechecksummed legal safe-page name cannot leave the originally granted SID behind
+  ---
+  duration_ms: 1384.9201
+  type: 'test'
+  ...
+# Subtest: publisher ACL recovery releases stable grants when an old safe page is deleted
+ok 33 - publisher ACL recovery releases stable grants when an old safe page is deleted
+  ---
+  duration_ms: 1373.3168
+  type: 'test'
+  ...
+# Subtest: publisher ACL recovery releases stable grants when an old safe page is replaced
+ok 34 - publisher ACL recovery releases stable grants when an old safe page is replaced
+  ---
+  duration_ms: 1395.0296
+  type: 'test'
+  ...
+# Subtest: rechecksummed publisher ACL journal cannot name an outside parent
+ok 35 - rechecksummed publisher ACL journal cannot name an outside parent
+  ---
+  duration_ms: 1509.6913
+  type: 'test'
+  ...
+# Subtest: publisher recovery accepts atomically replaced journal and ledger identities
+ok 36 - publisher recovery accepts atomically replaced journal and ledger identities
+  ---
+  duration_ms: 1382.8642
+  type: 'test'
+  ...
+# Subtest: corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations
+ok 37 - corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations
+  ---
+  duration_ms: 1701.8447
+  type: 'test'
+  ...
+# Subtest: links or directory replacement in uncommitted copies block recovery without touching outside files
+ok 38 - links or directory replacement in uncommitted copies block recovery without touching outside files
+  ---
+  duration_ms: 3183.2102
+  type: 'test'
+  ...
+# Subtest: a normal replacement directory cannot be mistaken for the interrupted import batch
+ok 39 - a normal replacement directory cannot be mistaken for the interrupted import batch
+  ---
+  duration_ms: 1604.9322
+  type: 'test'
+  ...
+# Subtest: module ACL recovery accepts canonical Windows casing, removes inherited permissions and preserves partial output
+ok 40 - module ACL recovery accepts canonical Windows casing, removes inherited permissions and preserves partial output
+  ---
+  duration_ms: 1728.1803
+  type: 'test'
+  ...
+# Subtest: a directory disguised as an abandoned creation temporary file is never recursively deleted
+ok 41 - a directory disguised as an abandoned creation temporary file is never recursively deleted
+  ---
+  duration_ms: 174.1574
+  type: 'test'
+  ...
+# Subtest: an import interrupted before directory identity is durable cannot delete newly added content
+ok 42 - an import interrupted before directory identity is durable cannot delete newly added content
+  ---
+  duration_ms: 878.3668
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72934.8071

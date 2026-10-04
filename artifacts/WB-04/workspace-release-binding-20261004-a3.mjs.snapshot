@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+const result=spawnSync(process.execPath,['.runtime/workspace-release-binding-20261004-a2.mjs','--check'],{encoding:'utf8',timeout:20000});
+assert.equal(result.error,undefined);assert.equal(result.signal,null);assert.equal(result.status,0,result.stderr);
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const manifest=JSON.parse((await readFile('artifacts/WB-04/workspace-release-runner-snapshots-20261004-a3.json','utf8')).replace(/^\uFEFF/u,''));
+for(const r of manifest.records){assert.equal(sha(await readFile(r.source)),r.sha256,'A3 runner drift');assert.equal(sha(await readFile(r.path)),r.sha256,'A3 snapshot drift');}
+console.log(JSON.stringify({status:'passed',sourceCount:203,generatedOutputInputs:1,priorCandidatePreserved:true}));

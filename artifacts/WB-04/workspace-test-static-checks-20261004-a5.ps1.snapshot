@@ -1,0 +1,35 @@
+$ErrorActionPreference='Stop'
+$PSNativeCommandUseErrorActionPreference=$false
+[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Console]::OutputEncoding
+$env:pnpm_config_verify_deps_before_run='warn'
+$taskGuard='.runtime/workspace-test-binding-20261004-a5.mjs'
+$taskOutput='artifacts/WB-04/test-static-checks-20261004-a5.json'
+if(Test-Path -LiteralPath $taskOutput){throw 'Static receipt already exists'}
+& node $taskGuard --check
+if($LASTEXITCODE -ne 0){throw 'Current test overlay failed'}
+$taskOverlay='artifacts/WB-04/workspace-mutation-candidate-20261004-a5.json'
+$taskOverlaySha=(Get-FileHash -LiteralPath $taskOverlay).Hash.ToLowerInvariant()
+$taskReceipt=[ordered]@{task='WB-04a';status='running';startedAt=(Get-Date).ToString('o');testPolicyOverlay=[ordered]@{path=$taskOverlay;sha256=$taskOverlaySha};steps=@()}
+function Save-Static {$taskReceipt | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $taskOutput -Encoding utf8}
+function Run-Static([string]$Name,[scriptblock]$Action){
+ $taskLog='artifacts/WB-04/test-static-'+$Name+'-20261004-a5.log'
+ if(Test-Path -LiteralPath $taskLog){throw 'Static log already exists'}
+ $taskStep=[ordered]@{name=$Name;status='running';startedAt=(Get-Date).ToString('o');log=$taskLog;exitCode=$null}
+ $taskReceipt.steps+=$taskStep;Save-Static
+ & $Action *> $taskLog
+ $taskStep.exitCode=$LASTEXITCODE
+ $taskStep.logSha256=(Get-FileHash -LiteralPath $taskLog).Hash.ToLowerInvariant()
+ $taskStep.completedAt=(Get-Date).ToString('o')
+ if(-not (($taskStep.exitCode -is [int] -or $taskStep.exitCode -is [long]) -and $taskStep.exitCode -eq 0)){$taskStep.status='failed';Save-Static;throw ($Name+' failed')}
+ $taskStep.status='passed';Save-Static
+ Write-Output ($Name+' actual exit 0')
+}
+try{
+ Run-Static 'lint' {pnpm lint}
+ Run-Static 'typecheck' {pnpm typecheck}
+ Run-Static 'diff-check' {git -c core.safecrlf=false diff --check}
+ & node $taskGuard --check
+ if($LASTEXITCODE -ne 0){throw 'Source changed during static checks'}
+ $taskReceipt.status='passed';$taskReceipt.completedAt=(Get-Date).ToString('o');Save-Static;exit 0
+}catch{$taskReceipt.status='failed';$taskReceipt.failure=$_.Exception.Message;Save-Static;Write-Error $_;exit 1}

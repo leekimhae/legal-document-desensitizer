@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.3",
+  "generatedAt": "2026-10-01T10:52:12.885Z",
+  "role": "mutation-attribution-report",
+  "control": {
+    "failedChecksBeforeAnyMutation": [],
+    "failedChecksAfterAllMutations": [],
+    "checkCount": 32,
+    "clean": true
+  },
+  "mutations": [
+    {
+      "id": "M1-the-manifest-states-digests-that-are-not-the-payloads",
+      "kind": "packager",
+      "what": "把清单里每个条目的 sha256 首字符翻一位，得到一串长度正确、看起来合理、但与包里那份载荷不符的摘要——这是「拿摘要当证据」最容易造出来的那种假证据",
+      "declared": [
+        "the-archives-payload-reproduces-every-digest-the-manifest-states",
+        "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion",
+        "the-launcher-verifies-the-extracted-tree-against-the-manifest",
+        "the-manifest-reproduces-the-tree-it-was-built-from"
+      ],
+      "observed": [
+        "the-archives-payload-reproduces-every-digest-the-manifest-states",
+        "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion",
+        "the-launcher-verifies-the-extracted-tree-against-the-manifest",
+        "the-manifest-reproduces-the-tree-it-was-built-from"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "the-archives-payload-reproduces-every-digest-the-manifest-states": "444 条里有 0 条读不出来、0 条 CRC 不符、444 条摘要不符",
+        "the-manifest-reproduces-the-tree-it-was-built-from": "有 366 个条目与盘上不同、修改时间又早于压缩包，说明这个包不是从这棵树打出来的：.runtime/python/LICENSE.txt、.runtime/python/_asyncio.pyd、.runtime/python/_bz2.pyd、.runtime/python/_ctypes.pyd、.runtime/python/_decimal.pyd、.runtime/python/_elementtree.pyd、.runtime/python/_hashlib.pyd、.runtime/python/_lzma.pyd、.runtime/python/_msi.pyd、.runtime/python/_multiprocessing.pyd、.runtime/python/_overlapped.pyd、.runtime/python/_queue.pyd、.runtime/python/_socket.pyd、.runtime/python/_sqlite3.pyd、.runtime/python/_ssl.pyd、.runtime/python/_uuid.pyd、.runtime/python/_wmi.pyd、.runtime/python/_zoneinfo.pyd、.runtime/python/libcrypto-3.dll、.runtime/python/libffi-8.dll、.runtime/python/libssl-3.dll、.runtime/python/pyexpat.pyd、.runtime/python/python.cat、.runtime/python/python.exe、.runtime/python/python3.dll、.runtime/python/python312._pth、.runtime/python/python312.dll、.runtime/python/python312.zip、.runtime/python/pythonw.exe、.runtime/python/select.pyd、.runtime/python/sqlite3.dll、.runtime/python/unicodedata.pyd、.runtime/python/vcruntime140.dll、.runtime/python/vcruntime140_1.dll、.runtime/python/winsound.pyd、node_modules/zod/LICENSE、node_modules/zod/README.md、node_modules/zod/compile.cjs、node_modules/zod/compile.js、node_modules/zod/index.cjs、node_modules/zod/index.js、node_modules/zod/locales/index.cjs、node_modules/zod/locales/index.js、node_modules/zod/locales/package.json、node_modules/zod/mini/index.cjs、node_modules/zod/mini/index.js、node_modules/zod/mini/package.json、node_modules/zod/package.json、node_modules/zod/v3/ZodError.cjs、node_modules/zod/v3/ZodError.js、node_modules/zod/v3/errors.cjs、node_modules/zod/v3/errors.js、node_modules/zod/v3/external.cjs、node_modules/zod/v3/external.js、node_modules/zod/v3/helpers/enumUtil.cjs、node_modules/zod/v3/helpers/enumUtil.js、node_modules/zod/v3/helpers/errorUtil.cjs、node_modules/zod/v3/helpers/errorUtil.js、node_modules/zod/v3/helpers/parseUtil.cjs、node_modules/zod/v3/helpers/parseUtil.js、node_modules/zod/v3/helpers/partialUtil.cjs、node_modules/zod/v3/helpers/partialUtil.js、node_modules/zod/v3/helpers/typeAliases.cjs、node_modules/zod/v3/helpers/typeAliases.js、node_modules/zod/v3/helpers/util.cjs、node_modules/zod/v3/helpers/util.js、node_modules/zod/v3/index.cjs、node_modules/zod/v3/index.js、node_modules/zod/v3/locales/en.cjs、node_modules/zod/v3/locales/en.js、node_modules/zod/v3/package.json、node_modules/zod/v3/standard-schema.cjs、node_modules/zod/v3/standard-schema.js、node_modules/zod/v3/types.cjs、node_modules/zod/v3/types.js、node_modules/zod/v4-mini/index.cjs、node_modules/zod/v4-mini/index.js、node_modules/zod/v4-mini/package.json、node_modules/zod/v4/classic/checks.cjs、node_modules/zod/v4/classic/checks.js、node_modules/zod/v4/classic/coerce.cjs、node_modules/zod/v4/classic/coerce.js、node_modules/zod/v4/classic/compat.cjs、node_modules/zod/v4/classic/compat.js、node_modules/zod/v4/classic/deep-partial.cjs、node_modules/zod/v4/classic/deep-partial.js、node_modules/zod/v4/classic/errors.cjs、node_modules/zod/v4/classic/errors.js、node_modules/zod/v4/classic/external.cjs、node_modules/zod/v4/classic/external.js、node_modules/zod/v4/classic/from-json-schema.cjs、node_modules/zod/v4/classic/from-json-schema.js、node_modules/zod/v4/classic/in-out.cjs、node_modules/zod/v4/classic/in-out.js、node_modules/zod/v4/classic/index.cjs、node_modules/zod/v4/classic/index.js、node_modules/zod/v4/classic/iso.cjs、node_modules/zod/v4/classic/iso.js、node_modules/zod/v4/classic/package.json、node_modules/zod/v4/classic/parse.cjs、node_modules/zod/v4/classic/parse.js、node_modules/zod/v4/classic/schemas.cjs、node_modules/zod/v4/classic/schemas.js、node_modules/zod/v4/core/api.cjs、node_modules/zod/v4/core/api.js、node_modules/zod/v4/core/checks.cjs、node_modules/zod/v4/core/checks.js、node_modules/zod/v4/core/compile.cjs、node_modules/zod/v4/core/compile.js、node_modules/zod/v4/core/core.cjs、node_modules/zod/v4/core/core.js、node_modules/zod/v4/core/doc.cjs、node_modules/zod/v4/core/doc.js、node_modules/zod/v4/core/errors.cjs、node_modules/zod/v4/core/errors.js、node_modules/zod/v4/core/index.cjs、node_modules/zod/v4/core/index.js、node_modules/zod/v4/core/json-schema-generator.cjs、node_modules/zod/v4/core/json-schema-generator.js、node_modules/zod/v4/core/json-schema-processors.cjs、node_modules/zod/v4/core/json-schema-processors.js、node_modules/zod/v4/core/json-schema.cjs、node_modules/zod/v4/core/json-schema.js、node_modules/zod/v4/core/memoizer.cjs、node_modules/zod/v4/core/memoizer.js、node_modules/zod/v4/core/package.json、node_modules/zod/v4/core/parse.cjs、node_modules/zod/v4/core/parse.js、node_modules/zod/v4/core/regexes.cjs、node_modules/zod/v4/core/regexes.js、node_modules/zod/v4/core/registries.cjs、node_modules/zod/v4/core/registries.js、node_modules/zod/v4/core/schemas.cjs、node_modules/zod/v4/core/schemas.js、node_modules/zod/v4/core/standard-schema.cjs、node_modules/zod/v4/core/standard-schema.js、node_modules/zod/v4/core/to-json-schema.cjs、node_modules/zod/v4/core/to-json-schema.js、node_modules/zod/v4/core/util.cjs、node_modules/zod/v4/core/util.js、node_modules/zod/v4/core/versions.cjs、node_modules/zod/v4/core/versions.js、node_modules/zod/v4/core/visit.cjs、node_modules/zod/v4/core/visit.js、node_modules/zod/v4/index.cjs、node_modules/zod/v4/index.js、node_modules/zod/v4/locales/ar.cjs、node_modules/zod/v4/locales/ar.js、node_modules/zod/v4/locales/az.cjs、node_modules/zod/v4/locales/az.js、node_modules/zod/v4/locales/be.cjs、node_modules/zod/v4/locales/be.js、node_modules/zod/v4/locales/bg.cjs、node_modules/zod/v4/locales/bg.js、node_modules/zod/v4/locales/bn.cjs、node_modules/zod/v4/locales/bn.js、node_modules/zod/v4/locales/ca.cjs、node_modules/zod/v4/locales/ca.js、node_modules/zod/v4/locales/ckb.cjs、node_modules/zod/v4/locales/ckb.js、node_modules/zod/v4/locales/cs.cjs、node_modules/zod/v4/locales/cs.js、node_modules/zod/v4/locales/da.cjs、node_modules/zod/v4/locales/da.js、node_modules/zod/v4/locales/de.cjs、node_modules/zod/v4/locales/de.js、node_modules/zod/v4/locales/el.cjs、node_modules/zod/v4/locales/el.js、node_modules/zod/v4/locales/en.cjs、node_modules/zod/v4/locales/en.js、node_modules/zod/v4/locales/eo.cjs、node_modules/zod/v4/locales/eo.js、node_modules/zod/v4/locales/es.cjs、node_modules/zod/v4/locales/es.js、node_modules/zod/v4/locales/fa.cjs、node_modules/zod/v4/locales/fa.js、node_modules/zod/v4/locales/fi.cjs、node_modules/zod/v4/locales/fi.js、node_modules/zod/v4/locales/fr-CA.cjs、node_modules/zod/v4/locales/fr-CA.js、node_modules/zod/v4/locales/fr.cjs、node_modules/zod/v4/locales/fr.js、node_modules/zod/v4/locales/gu.cjs、node_modules/zod/v4/locales/gu.js、node_modules/zod/v4/locales/he.cjs、node_modules/zod/v4/locales/he.js、node_modules/zod/v4/locales/hi.cjs、node_modules/zod/v4/locales/hi.js、node_modules/zod/v4/locales/hr.cjs、node_modules/zod/v4/locales/hr.js、node_modules/zod/v4/locales/hu.cjs、node_modules/zod/v4/locales/hu.js、node_modules/zod/v4/locales/hy.cjs、node_modules/zod/v4/locales/hy.js、node_modules/zod/v4/locales/id.cjs、node_modules/zod/v4/locales/id.js、node_modules/zod/v4/locales/index.cjs、node_modules/zod/v4/locales/index.js、node_modules/zod/v4/locales/is.cjs、node_modules/zod/v4/locales/is.js、node_modules/zod/v4/locales/it.cjs、node_modules/zod/v4/locales/it.js、node_modules/zod/v4/locales/ja.cjs、node_modules/zod/v4/locales/ja.js、node_modules/zod/v4/locales/ka.cjs、node_modules/zod/v4/locales/ka.js、node_modules/zod/v4/locales/kh.cjs、node_modules/zod/v4/locales/kh.js、node_modules/zod/v4/locales/km.cjs、node_modules/zod/v4/locales/km.js、node_modules/zod/v4/locales/kn.cjs、node_modules/zod/v4/locales/kn.js、node_modules/zod/v4/locales/ko.cjs、node_modules/zod/v4/locales/ko.js、node_modules/zod/v4/locales/lt.cjs、node_modules/zod/v4/locales/lt.js、node_modules/zod/v4/locales/mk.cjs、node_modules/zod/v4/locales/mk.js、node_modules/zod/v4/locales/ms.cjs、node_modules/zod/v4/locales/ms.js、node_modules/zod/v4/locales/ne.cjs、node_modules/zod/v4/locales/ne.js、node_modules/zod/v4/locales/nl.cjs、node_modules/zod/v4/locales/nl.js、node_modules/zod/v4/locales/nn.cjs、node_modules/zod/v4/locales/nn.js、node_modules/zod/v4/locales/no.cjs、node_modules/zod/v4/locales/no.js、node_modules/zod/v4/locales/ota.cjs、node_modules/zod/v4/locales/ota.js、node_modules/zod/v4/locales/package.json、node_modules/zod/v4/locales/pl.cjs、node_modules/zod/v4/locales/pl.js、node_modules/zod/v4/locales/ps.cjs、node_modules/zod/v4/locales/ps.js、node_modules/zod/v4/locales/pt-BR.cjs、node_modules/zod/v4/locales/pt-BR.js、node_modules/zod/v4/locales/pt.cjs、node_modules/zod/v4/locales/pt.js、node_modules/zod/v4/locales/ro.cjs、node_modules/zod/v4/locales/ro.js、node_modules/zod/v4/locales/ru.cjs、node_modules/zod/v4/locales/ru.js、node_modules/zod/v4/locales/sk.cjs、node_modules/zod/v4/locales/sk.js、node_modules/zod/v4/locales/sl.cjs、node_modules/zod/v4/locales/sl.js、node_modules/zod/v4/locales/sv.cjs、node_modules/zod/v4/locales/sv.js、node_modules/zod/v4/locales/ta.cjs、node_modules/zod/v4/locales/ta.js、node_modules/zod/v4/locales/th.cjs、node_modules/zod/v4/locales/th.js、node_modules/zod/v4/locales/tk.cjs、node_modules/zod/v4/locales/tk.js、node_modules/zod/v4/locales/tr.cjs、node_modules/zod/v4/locales/tr.js、node_modules/zod/v4/locales/ua.cjs、node_modules/zod/v4/locales/ua.js、node_modules/zod/v4/locales/uk.cjs、node_modules/zod/v4/locales/uk.js、node_modules/zod/v4/locales/ur.cjs、node_modules/zod/v4/locales/ur.js、node_modules/zod/v4/locales/uz.cjs、node_modules/zod/v4/locales/uz.js、node_modules/zod/v4/locales/vi.cjs、node_modules/zod/v4/locales/vi.js、node_modules/zod/v4/locales/yo.cjs、node_modules/zod/v4/locales/yo.js、node_modules/zod/v4/locales/zh-CN.cjs、node_modules/zod/v4/locales/zh-CN.js、node_modules/zod/v4/locales/zh-TW.cjs、node_modules/zod/v4/locales/zh-TW.js、node_modules/zod/v4/mini/checks.cjs、node_modules/zod/v4/mini/checks.js、node_modules/zod/v4/mini/coerce.cjs、node_modules/zod/v4/mini/coerce.js、node_modules/zod/v4/mini/deep-partial.cjs、node_modules/zod/v4/mini/deep-partial.js、node_modules/zod/v4/mini/external.cjs、node_modules/zod/v4/mini/external.js、node_modules/zod/v4/mini/in-out.cjs、node_modules/zod/v4/mini/in-out.js、node_modules/zod/v4/mini/index.cjs、node_modules/zod/v4/mini/index.js、node_modules/zod/v4/mini/iso.cjs、node_modules/zod/v4/mini/iso.js、node_modules/zod/v4/mini/package.json、node_modules/zod/v4/mini/parse.cjs、node_modules/zod/v4/mini/parse.js、node_modules/zod/v4/mini/schemas.cjs、node_modules/zod/v4/mini/schemas.js、node_modules/zod/v4/package.json、out/main/chunks/acceptance-material-DlOrjlWm.js、out/main/chunks/acceptance-ocr-DMp-5Rvf.js、out/main/chunks/secret-prompt-BVIqerou.js、out/main/chunks/window-CeLRP_aR.js、out/main/index.js、out/native/MineruHost.exe、out/native/PathBroker.exe、out/native/SecretPrompt.exe、out/native/SidecarHost.exe、out/preload/index.js、out/renderer/assets/index-Bd5Y4EMa.js、out/renderer/assets/index-DYJmCpVo.css、out/renderer/assets/styles-B28SqUai.css、out/renderer/assets/styles-BGin9uzb.js、out/renderer/index.html、python-core/desensitizer_core/__main__.py、python-core/desensitizer_core/markitdown_adapter.py、python-core/desensitizer_core/markitdown_runtime.py、python-core/desensitizer_core/mineru_adapter.py、python-core/desensitizer_core/mineru_ocr.py、python-core/desensitizer_core/mineru_scored.py、python-core/desensitizer_core/mineru_worker.py、python-core/desensitizer_core/ocr_quality.py、python-core/desensitizer_core/publish/__init__.py、python-core/desensitizer_core/publish/agent_access.py、python-core/desensitizer_core/publish/agent_index.py、python-core/desensitizer_core/publish/atomic_release.py、python-core/desensitizer_core/publish/final_text.py、python-core/desensitizer_core/publish/release_allowlist.py、python-core/desensitizer_core/publish/safe_markdown.py、python-core/desensitizer_core/publish/windows_acl.py、python-core/desensitizer_core/sensitive/__init__.py、python-core/desensitizer_core/sensitive/audit.py、python-core/desensitizer_core/sensitive/batch.py、python-core/desensitizer_core/sensitive/categories.py、python-core/desensitizer_core/sensitive/container.py、python-core/desensitizer_core/sensitive/context.py、python-core/desensitizer_core/sensitive/decisions.py、python-core/desensitizer_core/sensitive/folding.py、python-core/desensitizer_core/sensitive/manual.py、python-core/desensitizer_core/sensitive/passphrase.py、python-core/desensitizer_core/sensitive/preview.py、python-core/desensitizer_core/sensitive/recovery.py、python-core/desensitizer_core/sensitive/regions.py、python-core/desensitizer_core/sensitive/resolution.py、python-core/desensitizer_core/sensitive/review.py、python-core/desensitizer_core/sensitive/rules/__init__.py、python-core/desensitizer_core/sensitive/rules/_checks.py、python-core/desensitizer_core/sensitive/rules/_claim.py、python-core/desensitizer_core/sensitive/rules/_entity.py、python-core/desensitizer_core/sensitive/rules/_evidence.py、python-core/desensitizer_core/sensitive/rules/_lexicon.py、python-core/desensitizer_core/sensitive/rules/account.py、python-core/desensitizer_core/sensitive/rules/address.py、python-core/desensitizer_core/sensitive/rules/bank_card.py、python-core/desensitizer_core/sensitive/rules/case_number.py、python-core/desensitizer_core/sensitive/rules/court.py、python-core/desensitizer_core/sensitive/rules/credit_code.py、python-core/desensitizer_core/sensitive/rules/email.py、python-core/desensitizer_core/sensitive/rules/id_card.py、python-core/desensitizer_core/sensitive/rules/name.py、python-core/desensitizer_core/sensitive/rules/organization.py、python-core/desensitizer_core/sensitive/rules/phone.py、python-core/desensitizer_core/sensitive/rules/plate.py、python-core/desensitizer_core/sensitive/scan.py、python-core/desensitizer_core/sensitive/signature.py、python-core/desensitizer_core/sensitive/source_binding.py、python-core/desensitizer_core/sensitive/vault.py、python-core/desensitizer_core/sensitive/verify.py、python-core/desensitizer_core/sidecar_worker.py、references/licenses/T00.2-license-baseline.json、references/markitdown/runtime-lock.json、references/runtime/python-3.12.10-embed-amd64.files.json；声明由打包器生成的 4 个可列条目里有 0 个没有出现在清单里：（无）",
+        "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion": "启动脚本没有走到自己的结论行（退出码 1）：这不是「没有失败」而是「没有测量」",
+        "the-launcher-verifies-the-extracted-tree-against-the-manifest": "启动脚本的自述与清单不符：结论 PORTABLE-SELF-CHECK-FAILED，0 个键没有给出（无），计数 {\"declaredEntries\":445,\"declaredBytes\":413988803,\"countedEntries\":445,\"countedBytes\":413988803,\"verifiedEntries\":0,\"missingEntries\":0,\"mismatchedEntries\":444,\"manifestBytes\":88367}"
+      }
+    },
+    {
+      "id": "M2-the-machine-declaration-is-flipped",
+      "kind": "profile",
+      "what": "把声明要读的机器类型从 AMD64 改成 ARM64，于是「包内每个 .exe 都是 64 位 AMD64」这句话从一个实测结论变成一句没人验证过的声明",
+      "declared": [
+        "every-shipped-executable-is-a-64-bit-amd64-image",
+        "the-declared-expectations-are-exactly-what-was-observed"
+      ],
+      "observed": [
+        "every-shipped-executable-is-a-64-bit-amd64-image",
+        "the-declared-expectations-are-exactly-what-was-observed"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "every-shipped-executable-is-a-64-bit-amd64-image": "有 7 个 .exe 的架构读数不是 ARM64／64 位、0 个 PE 头读不出来，或一个 .exe 都没读到",
+        "the-declared-expectations-are-exactly-what-was-observed": "有 1 条读数与声明不符：pe-machine（声明 {\"machine\":\"ARM64\",\"bits\":64}，实测 {\"count\":7,\"unreadable\":0,\"machines\":[\"AMD64/64\"]}）"
+      }
+    },
+    {
+      "id": "M3-a-required-seam-names-a-path-the-archive-does-not-have",
+      "kind": "profile",
+      "what": "把一处必需接缝的路径改成一个不存在的文件名，于是接缝清单里有一项无论压缩包里有什么都不会被满足",
+      "declared": [
+        "every-required-seam-is-present-in-the-archive"
+      ],
+      "observed": [
+        "every-required-seam-is-present-in-the-archive"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "every-required-seam-is-present-in-the-archive": "有 1 处接缝缺失：python-core/desensitizer_core/sensitive/categories-renamed.py"
+      }
+    },
+    {
+      "id": "M4-the-launcher-stops-recognising-its-own-conclusion",
+      "kind": "launcher",
+      "what": "把启动脚本自检通过时的结论字符串换掉，于是它做的事没变，但它自己的结论行与它自己判定的那一句不再同名",
+      "declared": [
+        "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion",
+        "the-launcher-verifies-the-extracted-tree-against-the-manifest"
+      ],
+      "observed": [
+        "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion",
+        "the-launcher-verifies-the-extracted-tree-against-the-manifest"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion": "启动脚本没有走到自己的结论行（退出码 1）：这不是「没有失败」而是「没有测量」",
+        "the-launcher-verifies-the-extracted-tree-against-the-manifest": "启动脚本的自述与清单不符：结论 PORTABLE-SELF-CHECK-SKIPPED，0 个键没有给出（无），计数 {\"declaredEntries\":445,\"declaredBytes\":413988808,\"countedEntries\":445,\"countedBytes\":413988808,\"verifiedEntries\":444,\"missingEntries\":0,\"mismatchedEntries\":0,\"manifestBytes\":88367}"
+      }
+    },
+    {
+      "id": "M5-the-smoke-marker-can-never-match",
+      "kind": "harness",
+      "what": "把启动读数要找的那行就绪标记换成一句这个构建永远不会打印的话，于是「应用起来了」只剩一个退出码，没有任何东西证明它真的报过到",
+      "declared": [
+        "the-extracted-package-starts-the-application"
+      ],
+      "observed": [
+        "the-extracted-package-starts-the-application"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "the-extracted-package-starts-the-application": "从解压目录启动应用 3 次都没有得到就绪标记（各次退出码 0、0、0）；0 次带 GPU 进程签名：{\"event\":\"t01.1-ready\",\"mode\":\"production\"}"
+      }
+    },
+    {
+      "id": "M6-the-dependency-scan-looks-at-no-files",
+      "kind": "harness",
+      "what": "让压缩包内应用产物的依赖扫描去扫一个空清单，于是「这个包带齐了它导入的每个包」这句话变成在零个文件上成立",
+      "declared": [
+        "the-archive-carries-every-package-the-app-imports"
+      ],
+      "observed": [
+        "the-archive-carries-every-package-the-app-imports"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "the-archive-carries-every-package-the-app-imports": "应用产物的依赖在包里对不上：扫了 0 个文件（应有 8 个），导入的是 []、声明的是 [\"zod\"]、闭包解析到 []；0 个模块找不到（无），0 个相对导入跟不下去（无）"
+      }
+    }
+  ],
+  "disagreements": [],
+  "restored": true,
+  "unrestored": [],
+  "sourceSha256": {
+    "tools/portable/build-portable.mjs": "81e76b378fb240fde55672c35c600277c51be92eff3b27872d5c7b31c1b56422",
+    "tools/portable/portable-start.mjs": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
+    "tools/portable/profile.mjs": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+    "tools/portable/run-portable-acceptance.mjs": "941c16744d051f3fdeaf83429ddfc8a162146f6f12eb55f75886f42105ac3cfb"
+  },
+  "status": "passed"
+}

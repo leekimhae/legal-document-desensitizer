@@ -62,10 +62,15 @@ _CASE_METHODS = ("sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
                  "sensitive.region-render", "sensitive.publish-safe-text")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
-_PUBLISH_METHODS = ("publish.inspect", "publish.recover", "publish.rollback", "publish.publish")
+_PUBLISH_METHODS = ("publish.inspect", "publish.recover", "publish.rollback", "publish.publish",
+                    "publish.plan")
 _PUBLISH_PARAMS = frozenset(("rootPath", "rootIdentity", "rootKey"))
 _PUBLISH_FILE = re.compile(r"documents/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.md\Z")
 _PUBLISH_FILE_BUDGET = 1_048_576
+_AGENT_METHOD = "agent.read-material"
+_WINDOWS_RENAME_RETRY = os.name == "nt"
+_WINDOWS_RENAME_WINERRORS = frozenset((5, 32, 33))
+_WINDOWS_RENAME_RETRY_DELAYS = (0.01, 0.02, 0.03, 0.04, 0.05)
 _SECRET_LABEL = b"SEN1"
 # The readings a case-level scan receipt carries about the *run* rather than about
 # any one document.  Taken from the engine's own per-text receipt rather than
@@ -148,11 +153,14 @@ def _uuid(value):
 def _validate_sealed_publish_params(request):
     """Keep the publisher frame to digest and native-identity references only."""
     params = request["params"]
-    if (set(params) != _PUBLISH_PARAMS | {"releaseId", "sourcePlanDigest", "indexDigest",
-                                         "reportDigest", "safeText", "safePages"}
+    planned = request["method"] == "publish.plan"
+    expected = ({"releaseId", "safeText", "safePages"} if planned else
+                _PUBLISH_PARAMS | {"releaseId", "sourcePlanDigest", "indexDigest",
+                                   "reportDigest", "safeText", "safePages"})
+    if (set(params) != expected
             or not _uuid(params["releaseId"])
-            or any(type(params[key]) is not str or not _HASH.fullmatch(params[key])
-                   for key in ("sourcePlanDigest", "indexDigest", "reportDigest"))):
+            or (not planned and any(type(params[key]) is not str or not _HASH.fullmatch(params[key])
+                                    for key in ("sourcePlanDigest", "indexDigest", "reportDigest")))):
         raise ProtocolError()
     package, pages = params["safeText"], params["safePages"]
     if (type(package) is not dict or set(package) != {"packagePath", "packageIdentity",
@@ -221,21 +229,61 @@ def _validate(value):
                 raise ProtocolError()
         elif value["method"] in _PUBLISH_METHODS:
             method = value["method"]
-            expected = _PUBLISH_PARAMS | ({"adopt"} if method == "publish.recover" else
-                                          {"releaseId"} if method == "publish.rollback" else set())
-            if ((method != "publish.publish" and set(params) != expected)
-                    or type(params.get("rootPath")) is not str
-                    or not 4 <= len(params["rootPath"]) <= 1024
-                    or "\0" in params["rootPath"]
-                    or type(params.get("rootIdentity")) is not str
-                    or not _NATIVE_ID.fullmatch(params["rootIdentity"])
-                    or type(params.get("rootKey")) is not str
-                    or not _HASH.fullmatch(params["rootKey"])
-                    or (method == "publish.recover" and type(params["adopt"]) is not bool)
-                    or (method == "publish.rollback" and not _uuid(params["releaseId"]))):
-                raise ProtocolError()
-            if method == "publish.publish":
+            if method == "publish.plan":
                 _validate_sealed_publish_params(value)
+            else:
+                expected = _PUBLISH_PARAMS | ({"adopt", "releaseId", "expectedPointerSha256", "expectedManifestSha256"} if method == "publish.recover"
+                                              and params.get("adopt") is True else
+                                              {"adopt"} if method == "publish.recover" else
+                                              {"releaseId"} if method == "publish.rollback" else set())
+                if method == "publish.recover" and "publishedWitness" in params:
+                    expected = expected | {"publishedWitness"}
+                if ((method != "publish.publish" and set(params) != expected)
+                        or type(params.get("rootPath")) is not str
+                        or not 4 <= len(params["rootPath"]) <= 1024
+                        or "\0" in params["rootPath"]
+                        or type(params.get("rootIdentity")) is not str
+                        or not _NATIVE_ID.fullmatch(params["rootIdentity"])
+                        or type(params.get("rootKey")) is not str
+                        or not _HASH.fullmatch(params["rootKey"])
+                        or (method == "publish.recover" and type(params["adopt"]) is not bool)
+                        or (method == "publish.recover" and params["adopt"]
+                            and not _uuid(params["releaseId"]))
+                        or (method == "publish.recover" and params["adopt"]
+                            and params["expectedPointerSha256"] is not None
+                            and (type(params["expectedPointerSha256"]) is not str
+                                 or not _HASH.fullmatch(params["expectedPointerSha256"])))
+                        or (method == "publish.recover" and params["adopt"]
+                            and (type(params["expectedManifestSha256"]) is not str
+                                 or not _HASH.fullmatch(params["expectedManifestSha256"])))
+                        or (method == "publish.rollback" and not _uuid(params["releaseId"]))):
+                    raise ProtocolError()
+                if "publishedWitness" in params:
+                    witness = params["publishedWitness"]
+                    if (type(witness) is not dict or set(witness) != {
+                            "releaseId", "manifestSha256", "expectedPointerSha256", "previousReleaseId"}
+                            or not _uuid(witness["releaseId"])
+                            or witness["previousReleaseId"] is not None and not _uuid(witness["previousReleaseId"])
+                            or any(type(witness[key]) is not str or not _HASH.fullmatch(witness[key])
+                                   for key in ("manifestSha256", "expectedPointerSha256"))):
+                        raise ProtocolError()
+                if method == "publish.publish":
+                    _validate_sealed_publish_params(value)
+        elif value["method"] == _AGENT_METHOD:
+            if (set(params) != {"filePath", "fileIdentity", "relativePath", "sourceSha256",
+                                "sourceBytes", "releaseId"}
+                    or type(params["filePath"]) is not str
+                    or not 4 <= len(params["filePath"]) <= 1024
+                    or type(params["fileIdentity"]) is not str
+                    or not _NATIVE_ID.fullmatch(params["fileIdentity"])
+                    or type(params["relativePath"]) is not str
+                    or not _PUBLISH_FILE.fullmatch(params["relativePath"])
+                    or type(params["sourceSha256"]) is not str
+                    or not _HASH.fullmatch(params["sourceSha256"])
+                    or type(params["sourceBytes"]) is not int
+                    or not 0 <= params["sourceBytes"] <= _PUBLISH_FILE_BUDGET
+                    or not _uuid(params["releaseId"])):
+                raise ProtocolError()
         elif value["method"] in ("document.convert", "document.pdf-sample"):
             if (set(params) != {"inputPath", "outputPath", "format", "sourceSha256", "inputIdentity", "outputDirectoryIdentity"}
                     or params["format"] not in ("txt", "html", "docx", "pdf")
@@ -740,6 +788,22 @@ def _publish_document_id(release_id, source_id):
     return str(uuid.UUID(bytes=digest[:16], version=4))
 
 
+def _commit_safe_text_directory(temporary, output, control=None):
+    """Commit once, with only the bounded Windows sharing retries used by atomic writes."""
+    for attempt in range(len(_WINDOWS_RENAME_RETRY_DELAYS) + 1):
+        try:
+            os.rename(temporary, output)
+            return
+        except OSError as error:
+            if (not _WINDOWS_RENAME_RETRY
+                    or getattr(error, 'winerror', None) not in _WINDOWS_RENAME_WINERRORS
+                    or attempt == len(_WINDOWS_RENAME_RETRY_DELAYS)):
+                raise
+        time.sleep(_WINDOWS_RENAME_RETRY_DELAYS[attempt])
+        if control is not None:
+            control.check_running()
+
+
 def case_publish_safe_text(request, cwd, control=None):
     """Build only reviewed, sanitized text inside the case job's fixed output."""
     from desensitizer_core.publish import agent_index, final_text, safe_markdown
@@ -820,7 +884,7 @@ def case_publish_safe_text(request, cwd, control=None):
                       'sha256': hashlib.sha256(body).hexdigest()})
     if control is not None:
         control.check_running()
-    os.rename(temporary, output)
+    _commit_safe_text_directory(temporary, output, control)
     return {'engine': 'sensitive', 'state': 'complete', 'operation': 'publish-safe-text',
             'productionReady': False,
             'receipt': {'releaseId': release_id, 'contextDigest': plan['contextDigest'],
@@ -1020,6 +1084,50 @@ def _dispatch_case(request, cwd, control):
             secret[index] = 0
 
 
+def _bound_agent_material(request):
+    """Read exactly one Main-bound safe document; the mutable pointer stays Main-only."""
+    from desensitizer_core.publish import agent_access
+
+    params = request["params"]
+    relative = params["relativePath"]
+    if (type(relative) is not str or not _PUBLISH_FILE.fullmatch(relative)
+            or not _uuid(params["releaseId"])):
+        raise EngineError(agent_access.CODE_REQUEST_INVALID)
+    try:
+        path = _path(params["filePath"])
+        if (path.name != relative.split('/')[-1] or path.parent.name != "documents"
+                or path.parents[1].name != params["releaseId"]
+                or path.parents[2].name != "versions"
+                or path.parents[3].name != "02_Agent脱敏材料"):
+            raise EngineError(agent_access.CODE_REQUEST_INVALID)
+    except (WorkerError, IndexError, ValueError, TypeError):
+        raise EngineError(agent_access.CODE_REQUEST_INVALID) from None
+    try:
+        descriptor = _open_verified(path, params["fileIdentity"])
+        with os.fdopen(descriptor, 'rb') as stream:
+            before = os.fstat(stream.fileno())
+            body = stream.read(_PUBLISH_FILE_BUDGET + 1)
+            after = os.fstat(stream.fileno())
+    except (OSError, WorkerError):
+        raise EngineError(agent_access.CODE_READ_UNSTABLE) from None
+    if (len(body) != params["sourceBytes"] or len(body) > _PUBLISH_FILE_BUDGET
+            or (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
+            != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
+            or not hmac.compare_digest(hashlib.sha256(body).hexdigest(), params["sourceSha256"])):
+        raise EngineError(agent_access.CODE_INDEX_DRIFT)
+    try:
+        material = agent_access.material_from_bound_bytes(relative, body)
+    except agent_access.AgentAccessError as error:
+        raise EngineError(error.code) from None
+    if len(material["paragraphs"]) > agent_access.MAX_DOCUMENTS:
+        raise WorkerError("RESOURCE_LIMIT")
+    result = {"engine": "agent", "state": "complete", "operation": "read-material",
+              "material": material, "productionReady": False}
+    if len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode('utf-8')) > MAX_FRAME_BYTES - 4096:
+        raise WorkerError("RESOURCE_LIMIT")
+    return result
+
+
 def _publish_root(request, cwd):
     """Recheck the exact granted publication root before any engine I/O."""
     from desensitizer_core.publish import atomic_release
@@ -1063,7 +1171,7 @@ def _bound_safe_bytes(path, item, *, limit=_PUBLISH_FILE_BUDGET):
     return body
 
 
-def _sealed_publish_plan(request, check=None):
+def _sealed_publish_plan(request, check=None, *, compare_expected=True):
     """Read every safe source and finish all budget/provenance checks before begin()."""
     from desensitizer_core.publish import agent_index, atomic_release, release_allowlist
 
@@ -1105,14 +1213,46 @@ def _sealed_publish_plan(request, check=None):
     except (ValueError, UnicodeError, ProtocolError, TypeError, KeyError):
         raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID") from None
     if (report.get("releaseId") != params["releaseId"]
-            or report.get("reportDigest") != params["reportDigest"]
-            or source_plan["planDigest"] != params["sourcePlanDigest"]
-            or index["indexDigest"] != params["indexDigest"]):
+            or (compare_expected and (report.get("reportDigest") != params["reportDigest"]
+                                      or source_plan["planDigest"] != params["sourcePlanDigest"]
+                                      or index["indexDigest"] != params["indexDigest"]))):
         raise EngineError("SENSITIVE_RELEASE_PLAN_STALE")
     if (len(instructions.encode("utf-8")) > atomic_release.MAX_FILE_BYTES
             or len(report_body) > atomic_release.MAX_FILE_BYTES):
         raise EngineError(atomic_release.CODE_ENTRY_TOO_LARGE)
-    return package, page_dir, report, index, instructions
+    return package, page_dir, report, index, instructions, source_plan
+
+
+def _publish_sealed_plan(request, check=None):
+    """Derive a plan from pinned safe files without an external publication grant."""
+    from desensitizer_core.publish import atomic_release
+    params = request["params"]
+    _package, _pages, report, index, instructions, source = _sealed_publish_plan(
+        request, check, compare_expected=False)
+    entries = [{"path": item["name"], "byteSize": item["bytes"],
+                "digest": item["sha256"]} for item in params["safeText"]["files"]]
+    entries.extend({"path": "assets/" + item["sha256"] + ".png",
+                    "byteSize": item["bytes"], "digest": item["sha256"]}
+                   for item in params["safePages"])
+    index_body = instructions.encode("utf-8")
+    entries.append({"path": "案件材料索引.md", "byteSize": len(index_body),
+                    "digest": hashlib.sha256(index_body).hexdigest()})
+    entries.sort(key=lambda item: item["path"].encode("utf-8"))
+    receipt = {"releaseId": params["releaseId"],
+               "manifestDigest": hashlib.sha256(atomic_release.manifest_bytes(
+                   params["releaseId"], entries, {
+                       "sourcePlanDigest": source["planDigest"],
+                       "indexDigest": index["indexDigest"],
+                       "reportDigest": report["reportDigest"]})).hexdigest(),
+               "candidateContentDigest": atomic_release.content_digest(entries),
+               "sourcePlanDigest": source["planDigest"],
+               "indexDigest": index["indexDigest"],
+               "reportDigest": report["reportDigest"],
+               "materialByteSizes": [item["bytes"] for item in
+                                     params["safeText"]["files"][:-1] + params["safePages"]],
+               "reportBytes": params["safeText"]["files"][-1]["bytes"],
+               "indexBytes": len(instructions.encode("utf-8"))}
+    return _publish_receipt(receipt, "plan")
 
 
 def _publish_sealed(request, root, *, checkpoint=None, check=None):
@@ -1120,7 +1260,7 @@ def _publish_sealed(request, root, *, checkpoint=None, check=None):
     from desensitizer_core.publish import agent_index, atomic_release, windows_acl
 
     params = request["params"]
-    package, page_dir, report, expected_index, instructions = _sealed_publish_plan(request, check)
+    package, page_dir, report, expected_index, instructions, _source = _sealed_publish_plan(request, check)
     reached = []
 
     def at_checkpoint(stage):
@@ -1162,11 +1302,14 @@ def _publish_sealed(request, root, *, checkpoint=None, check=None):
          "indexDigest": params["indexDigest"], "reportDigest": params["reportDigest"]},
         checkpoint=at_checkpoint, secure_sid=sid, staging_uuid=request["jobId"],
         expected_root_key=params["rootKey"])
-    if (result["current"]["releaseId"] != params["releaseId"]
+    if (result["current"].get("schemaVersion") != 1
+            or result["current"]["releaseId"] != params["releaseId"]
             or result["current"]["manifestSha256"] != result["manifestDigest"]
             or tuple(reached) != atomic_release.CHECKPOINTS):
         raise WorkerError()
-    return _publish_receipt({"current": result["current"], "reached": reached}, "publish")
+    current = {"releaseId": result["current"]["releaseId"],
+               "manifestSha256": result["current"]["manifestSha256"]}
+    return _publish_receipt({"current": current, "reached": reached}, "publish")
 
 
 def _write_publish_candidate(path, body):
@@ -1324,7 +1467,7 @@ def _publish_recover_view(value):
     bare = {atomic_release.ACTION_CLEARED_JOURNAL, atomic_release.ACTION_NOTHING_TO_DO}
     named = {atomic_release.ACTION_REMOVED_STAGING, atomic_release.ACTION_REMOVED_STRAY,
              atomic_release.ACTION_REPAIRED_POINTER, atomic_release.ACTION_LEFT_UNRECOGNISED,
-             atomic_release.ACTION_KEPT_UNREFERENCED}
+             atomic_release.ACTION_KEPT_UNREFERENCED, atomic_release.ACTION_RECORDED_PUBLICATION}
     for action in actions:
         if type(action) is not str:
             raise WorkerError("INTERNAL_ERROR")
@@ -1335,6 +1478,8 @@ def _publish_recover_view(value):
         elif (name not in named or not sep or not obj or len(obj) > 255
               or re.search(r'[/\\:*?"<>|\x00-\x1f]', obj)):
             raise WorkerError("INTERNAL_ERROR")
+        if name == atomic_release.ACTION_RECORDED_PUBLICATION and not _uuid(obj):
+            raise WorkerError("INTERNAL_ERROR")
     if atomic_release.ACTION_NOTHING_TO_DO in actions and len(actions) != 1:
         raise WorkerError("INTERNAL_ERROR")
     if any(not _uuid(item) for item in unreferenced):
@@ -1343,7 +1488,7 @@ def _publish_recover_view(value):
             "actions": actions, "unreferenced": unreferenced}
 
 
-def _publish_recover_preflight(root, adopt):
+def _publish_recover_preflight(root, adopt, published_witness=False):
     """Bound a write's later report before the engine cleans or repairs disk."""
     from desensitizer_core.publish import atomic_release
 
@@ -1357,7 +1502,7 @@ def _publish_recover_preflight(root, adopt):
     journal = snapshot["journal"]
     upper = (len(prefixed) + len(snapshot["versions"]) + len(snapshot["strays"])
              + int(snapshot["journalStray"]) + int(snapshot["ledgerStray"])
-             + int(adopt) + int(journal is not None and journal["state"] != "idle"))
+             + int(adopt) + int(published_witness) + int(journal is not None and journal["state"] != "idle"))
     upper = max(1, upper)  # The engine substitutes nothing-to-do for an empty list.
     if upper > atomic_release.MAX_ENTRIES:
         raise EngineError(atomic_release.CODE_TOO_MANY_ENTRIES)
@@ -1369,14 +1514,19 @@ def _publish_recover_preflight(root, adopt):
 def _dispatch_publish(request, cwd, *, checkpoint=None, check=None):
     from desensitizer_core.publish import atomic_release, windows_acl
 
-    root = _publish_root(request, cwd)
     method, params = request["method"], request["params"]
+    if method == "publish.plan":
+        package, _pages = _sealed_package_root(request)
+        if not _same_path(package.parents[2], _path(str(cwd))):
+            raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+        return _publish_sealed_plan(request, check)
+    root = _publish_root(request, cwd)
     if method == "publish.inspect":
         return _publish_receipt(_publish_status(atomic_release.inspect(str(root)), root), "inspect")
     if method == "publish.publish":
         return _publish_sealed(request, root, checkpoint=checkpoint, check=check)
     if method == "publish.recover":
-        _publish_recover_preflight(root, params["adopt"])
+        _publish_recover_preflight(root, params["adopt"], "publishedWitness" in params)
     else:
         # The engine accepts older textual version names, but this wire surface
         # promises UUIDs.  Refuse before switch rather than discovering an
@@ -1389,7 +1539,12 @@ def _dispatch_publish(request, cwd, *, checkpoint=None, check=None):
     sid = windows_acl.current_appcontainer_sid()
     if method == "publish.recover":
         value = atomic_release.recover(str(root), adopt=params["adopt"],
-                                       secure_sid=sid, expected_root_key=params["rootKey"])
+                                       to=params.get("releaseId"),
+                                       **({"expected_pointer_sha256": params["expectedPointerSha256"],
+                                           "expected_manifest_sha256": params["expectedManifestSha256"]}
+                                          if params["adopt"] else {}),
+                                       secure_sid=sid, expected_root_key=params["rootKey"],
+                                       published_witness=params.get("publishedWitness"))
     else:
         value = atomic_release.rollback(str(root), to=params["releaseId"],
                                         secure_sid=sid, expected_root_key=params["rootKey"])
@@ -1685,6 +1840,8 @@ def run_worker(input_stream, output_stream, cwd):
             return run_case(request, cwd, control, emit)
         if request["method"] in _PUBLISH_METHODS:
             return run_publish(request, cwd, control, emit)
+        if request["method"] == _AGENT_METHOD:
+            return run_agent(request, control, emit)
         if request["method"] == "core.status":
             with control.lock:
                 control.check()
@@ -1830,6 +1987,32 @@ def run_case(request, cwd, control, emit):
         if container is not None:
             _commit_case(container, Path(cwd), request, control)
         emit("result", result=result)
+        return 0
+
+
+def run_agent(request, control, emit):
+    """One bounded read with no write surface and no pointer access."""
+    completed = queue.Queue(maxsize=1)
+    def work():
+        try:
+            completed.put(("result", _bound_agent_material(request)))
+        except BaseException as error:
+            candidate = getattr(error, "code", None)
+            completed.put(("error", candidate if type(candidate) is str else "INTERNAL_ERROR"))
+    threading.Thread(target=work, daemon=True).start()
+    while True:
+        control.check_running()
+        try:
+            kind, value = completed.get(timeout=0.01)
+        except queue.Empty:
+            continue
+        if kind == "error":
+            if value in _ERRORS:
+                raise WorkerError(value)
+            raise EngineError(value)
+        control.terminal = True
+        emit("progress", stage="complete", percent=100)
+        emit("result", result=value)
         return 0
 
 

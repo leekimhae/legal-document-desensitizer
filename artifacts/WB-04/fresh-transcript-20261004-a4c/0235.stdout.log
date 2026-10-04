@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: MinerU Main only accepts bounded initialization and rejects caller paths before spawning
+ok 1 - MinerU Main only accepts bounded initialization and rejects caller paths before spawning
+  ---
+  duration_ms: 2.4139
+  type: 'test'
+  ...
+# Subtest: MinerU Main serializes model jobs and returns ready only after native cleanup
+ok 2 - MinerU Main serializes model jobs and returns ready only after native cleanup
+  ---
+  duration_ms: 8.2097
+  type: 'test'
+  ...
+# Subtest: MinerU close cancels the active job and waits for its cleanup
+ok 3 - MinerU close cancels the active job and waits for its cleanup
+  ---
+  duration_ms: 1.8763
+  type: 'test'
+  ...
+# Subtest: a clean model error remains normalized and does not disable subsequent jobs
+ok 4 - a clean model error remains normalized and does not disable subsequent jobs
+  ---
+  duration_ms: 1.3179
+  type: 'test'
+  ...
+# Subtest: all concurrent callers observe the same fixed recovery failure
+ok 5 - all concurrent callers observe the same fixed recovery failure
+  ---
+  duration_ms: 0.4144
+  type: 'test'
+  ...
+# Subtest: native integrity failures become specific errors only after successful recovery
+ok 6 - native integrity failures become specific errors only after successful recovery
+  ---
+  duration_ms: 0.9953
+  type: 'test'
+  ...
+# Subtest: Main refuses unprocessed recovery records even after a recovered event
+ok 7 - Main refuses unprocessed recovery records even after a recovered event
+  ---
+  duration_ms: 270.8007
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 584.1252

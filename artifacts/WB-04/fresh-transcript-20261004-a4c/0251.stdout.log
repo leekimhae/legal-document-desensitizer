@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: explicit discard leaves current pointer and version set unchanged
+ok 1 - explicit discard leaves current pointer and version set unchanged
+  ---
+  duration_ms: 4.6681
+  type: 'test'
+  ...
+# Subtest: discard refuses an altered pointer and a missing version after recovery
+ok 2 - discard refuses an altered pointer and a missing version after recovery
+  ---
+  duration_ms: 1.2312
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 275.3367

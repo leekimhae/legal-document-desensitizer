@@ -101,6 +101,8 @@ class SealedPublisher(unittest.TestCase):
         result = worker._dispatch_publish(self.request, self.root)
         self.assertEqual(result['operation'], 'publish')
         self.assertEqual(result['receipt']['current']['releaseId'], RELEASE_ID)
+        self.assertEqual(set(result['receipt']['current']),
+                         {'releaseId', 'manifestSha256'})
         self.assertEqual(result['receipt']['reached'], list(atomic_release.CHECKPOINTS))
         version = self.root / 'versions' / RELEASE_ID
         self.assertEqual((version / self.doc_name).read_bytes(), self.doc_body)

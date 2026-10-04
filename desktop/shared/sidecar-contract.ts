@@ -3,6 +3,7 @@ import { ERROR_MESSAGES, errorSchema, uuidSchema } from './ipc-contract.ts';
 import { ocrResultSchema } from './ocr-contract.ts';
 import { releaseRecoverViewSchema, releaseStatusViewSchema } from './release-actions-contract.ts';
 import { PUBLISH_CHECKPOINTS } from './atomic-release-contract.ts';
+import { agentAccessMaterialSchema } from './agent-access-contract.ts';
 
 export const MAX_FRAME_BYTES = 1_048_576;
 export const CANCEL_GRACE_MS = 1_000;
@@ -83,8 +84,16 @@ const publishRoot = z.strictObject({
 });
 const inspectPublishRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.inspect'),
   params:publishRoot,timeoutMs:z.number().int().min(1).max(1800000)});
+export const publicationHistoryWitnessSchema=z.strictObject({releaseId:uuidSchema,
+  manifestSha256:digest,expectedPointerSha256:digest,previousReleaseId:uuidSchema.nullable()});
+export type PublicationHistoryWitness=z.infer<typeof publicationHistoryWitnessSchema>;
 const recoverPublishRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.recover'),
-  params:publishRoot.extend({adopt:z.boolean()}),timeoutMs:z.number().int().min(1).max(1800000)});
+  params:z.discriminatedUnion('adopt',[
+    publishRoot.extend({adopt:z.literal(false),publishedWitness:publicationHistoryWitnessSchema.optional()}),
+    publishRoot.extend({adopt:z.literal(true),releaseId:uuidSchema,
+      expectedPointerSha256:digest.nullable(),expectedManifestSha256:digest,
+      publishedWitness:publicationHistoryWitnessSchema.optional()}),
+  ]),timeoutMs:z.number().int().min(1).max(1800000)});
 const rollbackPublishRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.rollback'),
   params:publishRoot.extend({releaseId:uuidSchema}),timeoutMs:z.number().int().min(1).max(1800000)});
 const safeTextBoundFileSchema=z.strictObject({
@@ -106,10 +115,25 @@ export const publishSealedRequest=z.strictObject({...identity,type:z.literal('re
     reportDigest:digest,safeText:sealedSafeTextPackageSchema,
     safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
       identity:fileIdentity})).max(1280)}),timeoutMs:z.number().int().min(1).max(1800000)});
+export const publishPlanRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.plan'),
+  params:z.strictObject({releaseId:uuidSchema,safeText:sealedSafeTextPackageSchema,
+    safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
+      identity:fileIdentity})).max(1280)}),timeoutMs:z.number().int().min(1).max(1800000)});
+const agentMaterialRelativePath=z.string().regex(/^documents\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md$/);
+export const agentMaterialParamsSchema=z.strictObject({
+  filePath:absolutePath,fileIdentity,relativePath:agentMaterialRelativePath,
+  sourceSha256:digest,sourceBytes:z.number().int().min(0).max(1_048_576),releaseId:uuidSchema,
+}).refine((params)=>params.filePath.replace(/\//g,'\\').toLowerCase().endsWith(
+  `\\versions\\${params.releaseId}\\${params.relativePath.replace(/\//g,'\\')}`),
+  'A bound material must be below its fixed release version');
+const agentMaterialRequest=z.strictObject({...identity,type:z.literal('request'),
+  method:z.literal('agent.read-material'),params:agentMaterialParamsSchema,
+  timeoutMs:z.number().int().min(1).max(1800000)});
 export const sidecarRequestSchema = z.discriminatedUnion('method',[statusRequest,convertRequest,sampleRequest,
   mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest,
   finalRegionRequest,renderRegionRequest,safeTextRequest,
-  inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest]);
+  inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest,publishPlanRequest,
+  agentMaterialRequest]);
 // The engine's receipts, carried through the boundary.  `resultPayload` is what
 // the ledger stores and the renderer sees, so the frame's copy is checked for
 // the one property that matters at this layer: it is an object, not a scalar, and
@@ -150,6 +174,12 @@ const publishSealedReceiptSchema=z.strictObject({
       items.every((item,index)=>item===PUBLISH_CHECKPOINTS[index]),
       'A successful publish reaches every engine checkpoint in order'),
 });
+export const publishPlanReceiptSchema=z.strictObject({releaseId:uuidSchema,
+  sourcePlanDigest:digest,indexDigest:digest,reportDigest:digest,candidateContentDigest:digest,
+  manifestDigest:digest,
+  materialByteSizes:z.array(z.number().int().min(0).max(1_048_576)).max(510),
+  reportBytes:z.number().int().min(1).max(1_048_576),
+  indexBytes:z.number().int().min(1).max(1_048_576)});
 // A result frame has no request method field. The operation discriminator keeps
 // the three engine operations from admitting one another's raw state.
 export const publishEngineResultSchema = z.discriminatedUnion('operation', [
@@ -160,7 +190,13 @@ export const publishEngineResultSchema = z.discriminatedUnion('operation', [
     receipt:publishRollbackReceiptSchema }),
   z.strictObject({ ...publishEngineBase, operation:z.literal('publish'),
     receipt:publishSealedReceiptSchema }),
+  z.strictObject({ ...publishEngineBase, operation:z.literal('plan'),
+    receipt:publishPlanReceiptSchema }),
 ]);
+export const agentMaterialEngineResultSchema=z.strictObject({
+  engine:z.literal('agent'),state:z.literal('complete'),operation:z.literal('read-material'),
+  material:agentAccessMaterialSchema,productionReady:z.literal(false),
+});
 export const conversionResultSchema = z.strictObject({output:z.enum(['document.md','mineru-request.json']),sha256:z.string().regex(/^[a-f0-9]{64}$/),
   bytes:z.number().int().min(0).max(32*1024*1024),sourceSha256:z.string().regex(/^[a-f0-9]{64}$/)});
 export const pdfSampleFileResultSchema=z.strictObject({output:z.literal('pdf-sample.json'),sha256:z.string().regex(/^[a-f0-9]{64}$/),
@@ -178,7 +214,7 @@ export const sidecarMessageSchema = z.discriminatedUnion('type', [
   sidecarRequestSchema,
   sidecarCancelSchema,
   z.strictObject({ ...sequenced, type: z.literal('progress'), stage: z.enum(['starting', 'checking','converting','sampling','loading-model','ready','rendering','recognizing','writing','staging-created','candidate-filled','candidate-prepared','version-committed','pointer-written','pointer-switched','instructions-written','done','recovered','complete']), percent: z.number().int().min(0).max(100) }),
-  z.strictObject({ ...sequenced, type: z.literal('result'), result: z.union([z.strictObject({ core: z.literal('ready') }),conversionResultSchema,pdfSampleFileResultSchema,mineruReadySchema,ocrResultSchema,caseEngineResultSchema,safeTextEngineResultSchema,publishEngineResultSchema]) }),
+  z.strictObject({ ...sequenced, type: z.literal('result'), result: z.union([z.strictObject({ core: z.literal('ready') }),conversionResultSchema,pdfSampleFileResultSchema,mineruReadySchema,ocrResultSchema,caseEngineResultSchema,safeTextEngineResultSchema,publishEngineResultSchema,agentMaterialEngineResultSchema]) }),
   z.strictObject({ ...sequenced, type: z.literal('error'),
     error: z.union([errorSchema, sensitiveEngineErrorSchema]) }),
 ]);

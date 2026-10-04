@@ -6,6 +6,7 @@ import { regionPageResultSchema, regionRenderResultSchema,
   type RegionManifest } from '../../shared/region-render-contract.ts';
 import { sensitiveRegionPlanSchema, type SensitiveRegionPlan } from '../../shared/region-contract.ts';
 import { readinessPreviewDigest, reviewReadinessSchema,
+  previewConfirmationSchema,
   type ReviewReadiness } from '../../shared/review-readiness-contract.ts';
 import type { WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { VerifiedSafePage } from './ImageRegionPanel';
@@ -28,17 +29,20 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange }: {
   const [safePage, setSafePage] = useState<ReturnType<typeof regionPageResultSchema.parse> | null>(null);
   const [preview, setPreview] = useState<SensitivePreview | null>(null);
   const [previewDigest, setPreviewDigest] = useState<string | null>(null);
+  const [confirmedPreviewDigest, setConfirmedPreviewDigest] = useState<string | null>(null);
   const [readiness, setReadiness] = useState<ReviewReadiness | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const workspaceId = workspace?.workspaceId;
   const currentWorkspaceId = useRef(workspaceId);
   const renderToken = useRef<string | null>(null);
+  const confirmToken = useRef<string | null>(null);
   currentWorkspaceId.current = workspaceId;
   useEffect(() => {
     setSuggestion(null); setFinalPlan(null); setRender(null); setSafePage(null);
-    setPreview(null); setPreviewDigest(null); setReadiness(null); setError(''); setBusy(false);
-    renderToken.current = null;
+    setPreview(null); setPreviewDigest(null); setConfirmedPreviewDigest(null);
+    setReadiness(null); setError(''); setBusy(false);
+    renderToken.current = null; confirmToken.current = null;
   }, [workspaceId]);
   useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
   useEffect(() => () => onBusyChange(false), [onBusyChange]);
@@ -75,7 +79,8 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange }: {
   });
   const planFinal = () => perform(async (id) => {
     setFinalPlan(null); setRender(null); setSafePage(null); setPreview(null);
-    setPreviewDigest(null); setReadiness(null); renderToken.current = null;
+    setPreviewDigest(null); setConfirmedPreviewDigest(null); setReadiness(null);
+    renderToken.current = null; confirmToken.current = null;
     const result = finalRegionPlanSchema.parse(await ask(request(id, 'region.final-plan')));
     if (current(id)) setFinalPlan(result);
   });
@@ -102,10 +107,21 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange }: {
   });
   const inspectPreview = () => perform(async (id) => {
     if (!finalPlan) return;
-    setPreview(null); setPreviewDigest(null); setReadiness(null);
+    setPreview(null); setPreviewDigest(null); setConfirmedPreviewDigest(null);
+    setReadiness(null); confirmToken.current = null;
     const result = sensitivePreviewSchema.parse(await ask(request(id, 'review.preview')));
     const digest = await readinessPreviewDigest(result, finalPlan.contextDigest);
     if (current(id)) { setPreview(result); setPreviewDigest(digest); }
+  });
+  const confirmPreview = () => perform(async (id) => {
+    if (!preview || !previewDigest) return;
+    confirmToken.current ??= crypto.randomUUID();
+    const result = previewConfirmationSchema.parse(await ask(request(id,
+      'review.confirm-preview', { expectedPreviewDigest: previewDigest,
+        clientToken: confirmToken.current })));
+    if (result.previewDigest !== previewDigest)
+      throw new Error('预览确认应答与当前预览不一致（INVALID_RESPONSE）');
+    if (current(id)) setConfirmedPreviewDigest(result.previewDigest);
   });
   const checkReadiness = () => perform(async (id) => {
     const result = reviewReadinessSchema.parse(await ask(request(id, 'review.readiness', {
@@ -129,6 +145,8 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange }: {
       <button type="button" onClick={planFinal} disabled={disabled || busy || !workspaceId}>重算最终遮挡计划</button>
       <button type="button" onClick={renderFinal} disabled={disabled || busy || !finalPlan?.publishable}>生成安全图片</button>
       <button type="button" onClick={inspectPreview} disabled={disabled || busy || !finalPlan}>核对当前文本预览</button>
+      <button type="button" onClick={confirmPreview}
+        disabled={disabled || busy || !preview || !previewDigest}>确认当前文本预览</button>
       <button type="button" onClick={checkReadiness} disabled={disabled || busy || !workspaceId}>复核就绪检查</button>
     </div>
     {busy ? <p role="status">正在核对案件盘上状态…</p> : null}
@@ -185,6 +203,8 @@ export function RegionPlanPanel({ workspace, disabled, onBusyChange }: {
         <pre>{document.agent?.text ?? '当前分组尚不能生成 Agent 文本'}</pre>
       </section>)}
       <p>{`预览摘要 ${previewDigest?.slice(0, 16)}…；复核检查会重新计算。`}</p>
+      {confirmedPreviewDigest === previewDigest
+        ? <p role="status">已记录这版文本预览的人工确认；发布前仍会核验案件变化。</p> : null}
     </div> : null}
     {readiness ? <div data-review-readiness data-ready={readiness.ready ? 'true' : 'false'}>
       <h3>{readiness.ready ? 'WB-03 复核就绪候选' : '仍有复核阻断'}</h3>

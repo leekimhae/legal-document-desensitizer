@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 1 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.5004
+  type: 'test'
+  ...
+# Subtest: region chain has margin beyond the measured 39-minute-47-second run
+ok 2 - region chain has margin beyond the measured 39-minute-47-second run
+  ---
+  duration_ms: 0.0718
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 3 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.0634
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 4 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.544
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 5 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.1065
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 6 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.0673
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.7109

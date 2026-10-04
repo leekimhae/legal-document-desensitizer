@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: the T07.5 status is the aggregate of its own checks, never a written-in conclusion
+ok 1 - the T07.5 status is the aggregate of its own checks, never a written-in conclusion
+  ---
+  duration_ms: 4.2303
+  type: 'test'
+  ...
+# Subtest: every check explains itself in one line and no two share a name
+ok 2 - every check explains itself in one line and no two share a name
+  ---
+  duration_ms: 1.1205
+  type: 'test'
+  ...
+# Subtest: a search completes holding one directory, and the internal area is shown to exist
+ok 3 - a search completes holding one directory, and the internal area is shown to exist
+  ---
+  duration_ms: 0.4958
+  type: 'test'
+  ...
+# Subtest: the boundary is by name before it is by landing, and the battery asks both
+ok 4 - the boundary is by name before it is by landing, and the battery asks both
+  ---
+  duration_ms: 0.6071
+  type: 'test'
+  ...
+# Subtest: a column is a code-point count, and the corpus carries the character that proves it
+ok 5 - a column is a code-point count, and the corpus carries the character that proves it
+  ---
+  duration_ms: 0.4857
+  type: 'test'
+  ...
+# Subtest: the ordering rule is tested where it can be tested, and that is said out loud
+ok 6 - the ordering rule is tested where it can be tested, and that is said out loud
+  ---
+  duration_ms: 0.7737
+  type: 'test'
+  ...
+# Subtest: the mutation table is an attribution and not a list of things that broke
+ok 7 - the mutation table is an attribution and not a list of things that broke
+  ---
+  duration_ms: 0.5394
+  type: 'test'
+  ...
+# Subtest: the guard that no input can provoke is observed through a mutation aimed at it
+ok 8 - the guard that no input can provoke is observed through a mutation aimed at it
+  ---
+  duration_ms: 0.6318
+  type: 'test'
+  ...
+# Subtest: the hashes are still the hashes of the files on disk
+ok 9 - the hashes are still the hashes of the files on disk
+  ---
+  duration_ms: 3.4402
+  type: 'test'
+  ...
+# Subtest: the artefact carries no release text and no path to this machine
+ok 10 - the artefact carries no release text and no path to this machine
+  ---
+  duration_ms: 0.6718
+  type: 'test'
+  ...
+# Subtest: the limits are stated rather than implied
+ok 11 - the limits are stated rather than implied
+  ---
+  duration_ms: 0.4036
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.3813

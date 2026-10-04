@@ -1,0 +1,71 @@
+{
+  "task": "WB-04a",
+  "revision": "R3",
+  "status": "failed",
+  "startedAt": "2026-10-03T15:13:00.9903961+08:00",
+  "executionPid": 24160,
+  "runnerBindings": [
+    {
+      "path": ".runtime/workspace-status-background-chain-20261003-r3.ps1",
+      "sha256": "a4aad87f919f3a7c95769176592d1e78fce367a2a479f940f34d4194eea18ef9"
+    },
+    {
+      "path": ".runtime/workspace-status-ordered-gates-20261003-r3.ps1",
+      "sha256": "a2d158fd5bf661f5acaa539f6c0367c1cfc5036442adf6d45de12ce1fa2b07a3"
+    },
+    {
+      "path": ".runtime/workspace-status-ordered-reconcile-20261003-r3.mjs",
+      "sha256": "d34f4091ca6d742e6afe1766933274feeaa002c0dfd4e778a7cef2b7ec5b9540"
+    },
+    {
+      "path": ".runtime/workspace-status-final-adoption-20261003-r3.mjs",
+      "sha256": "5a89c5719712dc6e7ec27272ac04264f9c75ed74c741a76db291419a5f8471fb"
+    },
+    {
+      "path": ".runtime/workspace-status-final-gates-20261003-r3.ps1",
+      "sha256": "32337f49290813ac6add5458175b98f9cc5b67567c8a8e3264aad12370e81e0a"
+    },
+    {
+      "path": ".runtime/wb04a-candidate-preflight-20261003-r3.mjs",
+      "sha256": "3f8234d7e226b149d69cb8560bbccae02025d7b8b45024d67e68cd61c328de55"
+    },
+    {
+      "path": ".runtime/wb04a-formal-report-path.mjs",
+      "sha256": "f9b08891f96951d9f925c0f5b87c72733daa08755f45aaaa0e4bb155412e3ae2"
+    },
+    {
+      "path": ".runtime/wb04a-fresh-authority-binding.mjs",
+      "sha256": "12f04162716f6b8fde2ffa36bb24d3d64ce623afd097aeae377194de35bea15e"
+    },
+    {
+      "path": ".runtime/wb04a-closeout-evidence-20261003-r3.mjs",
+      "sha256": "a0855543f20f04ba64ee45fd95a10a88bdf4a8df202becbb11caab83bda5e665"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-boundary-20261003-r3-r1.mjs",
+      "sha256": "08ee21a782e7c454c31bd86e990e600c79d6ca4ba42572212d9b41c1d7b372cc"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-ordered-20261003-r3-r1.ps1",
+      "sha256": "58d355b4976d2308519372400cfe704509a055a4e5a79cf28d93b4e44277614b"
+    },
+    {
+      "path": ".runtime/workspace-status-resume-driver-20261003-r3-r1.ps1",
+      "sha256": "39c74d89d950755186de4fa91d19e0b61371115d000c4bfdccd0a69dd46d0748"
+    }
+  ],
+  "interruption": "artifacts/WB-04/workspace-status-interruption-20261003-r3-r1.json",
+  "scope": "Actual continuation after preserved execution interruption: retained nine actual R3 gates, four new actual producers, strict reconciliation, final twenty-five and strict receipt. Documentation and Git remain gated review steps.",
+  "steps": [
+    {
+      "name": "resumed-ordered-thirteen-gates",
+      "status": "failed",
+      "startedAt": "2026-10-03T15:13:01.0209770+08:00",
+      "exitCode": 1,
+      "log": "artifacts/WB-04/workspace-status-ordered-resume-20261003-r3-r1.log",
+      "logSha256": "65f20aa3025d85bb0502c9df1b19f7126716b957df196e68695298ee30bc7985",
+      "completedAt": "2026-10-03T21:10:00.4430124+08:00"
+    }
+  ],
+  "failure": "resumed-ordered-thirteen-gates actual exit 1"
+}

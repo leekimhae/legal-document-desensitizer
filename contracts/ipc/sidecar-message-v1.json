@@ -1268,40 +1268,174 @@
               "const": "publish.recover"
             },
             "params": {
-              "type": "object",
-              "properties": {
-                "rootPath": {
-                  "type": "string",
-                  "minLength": 4,
-                  "maxLength": 1024,
-                  "allOf": [
-                    {
-                      "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "rootPath": {
+                      "type": "string",
+                      "minLength": 4,
+                      "maxLength": 1024,
+                      "allOf": [
+                        {
+                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                        },
+                        {
+                          "pattern": "[\\\\/]02_Agent脱敏材料$"
+                        }
+                      ]
                     },
-                    {
-                      "pattern": "[\\\\/]02_Agent脱敏材料$"
+                    "rootIdentity": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                    },
+                    "rootKey": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "adopt": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "publishedWitness": {
+                      "type": "object",
+                      "properties": {
+                        "releaseId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                        },
+                        "manifestSha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "expectedPointerSha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "previousReleaseId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "releaseId",
+                        "manifestSha256",
+                        "expectedPointerSha256",
+                        "previousReleaseId"
+                      ],
+                      "additionalProperties": false
                     }
-                  ]
+                  },
+                  "required": [
+                    "rootPath",
+                    "rootIdentity",
+                    "rootKey",
+                    "adopt"
+                  ],
+                  "additionalProperties": false
                 },
-                "rootIdentity": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
-                },
-                "rootKey": {
-                  "type": "string",
-                  "pattern": "^[a-f0-9]{64}$"
-                },
-                "adopt": {
-                  "type": "boolean"
+                {
+                  "type": "object",
+                  "properties": {
+                    "rootPath": {
+                      "type": "string",
+                      "minLength": 4,
+                      "maxLength": 1024,
+                      "allOf": [
+                        {
+                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                        },
+                        {
+                          "pattern": "[\\\\/]02_Agent脱敏材料$"
+                        }
+                      ]
+                    },
+                    "rootIdentity": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                    },
+                    "rootKey": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "adopt": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "releaseId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "expectedPointerSha256": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "expectedManifestSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "publishedWitness": {
+                      "type": "object",
+                      "properties": {
+                        "releaseId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                        },
+                        "manifestSha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "expectedPointerSha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "previousReleaseId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "releaseId",
+                        "manifestSha256",
+                        "expectedPointerSha256",
+                        "previousReleaseId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "rootPath",
+                    "rootIdentity",
+                    "rootKey",
+                    "adopt",
+                    "releaseId",
+                    "expectedPointerSha256",
+                    "expectedManifestSha256"
+                  ],
+                  "additionalProperties": false
                 }
-              },
-              "required": [
-                "rootPath",
-                "rootIdentity",
-                "rootKey",
-                "adopt"
-              ],
-              "additionalProperties": false
+              ]
             },
             "timeoutMs": {
               "type": "integer",
@@ -1576,6 +1710,247 @@
                 "reportDigest",
                 "safeText",
                 "safePages"
+              ],
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "publish.plan"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "releaseId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "safeText": {
+                  "type": "object",
+                  "properties": {
+                    "packagePath": {
+                      "type": "string",
+                      "minLength": 4,
+                      "maxLength": 1024,
+                      "allOf": [
+                        {
+                          "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                        },
+                        {
+                          "pattern": "[\\\\/]02_解析中间产物[\\\\/][a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}[\\\\/]publish-safe-text$"
+                        }
+                      ]
+                    },
+                    "packageIdentity": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                    },
+                    "contextDigest": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "files": {
+                      "minItems": 2,
+                      "maxItems": 65,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^(?:documents\\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\\.md|safety-report\\.json)$"
+                          },
+                          "bytes": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 8388608
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "identity": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "bytes",
+                          "sha256",
+                          "identity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "packagePath",
+                    "packageIdentity",
+                    "contextDigest",
+                    "files"
+                  ],
+                  "additionalProperties": false
+                },
+                "safePages": {
+                  "maxItems": 1280,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 8388608
+                      },
+                      "identity": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                      }
+                    },
+                    "required": [
+                      "sha256",
+                      "bytes",
+                      "identity"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "releaseId",
+                "safeText",
+                "safePages"
+              ],
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "agent.read-material"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "filePath": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 1024,
+                  "pattern": "^[A-Za-z]:[\\\\/][^\\u0000-\\u001f<>:\"|?*]+$"
+                },
+                "fileIdentity": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}:[0-9a-f]{16}$"
+                },
+                "relativePath": {
+                  "type": "string",
+                  "pattern": "^documents\\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\\.md$"
+                },
+                "sourceSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "sourceBytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1048576
+                },
+                "releaseId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "filePath",
+                "fileIdentity",
+                "relativePath",
+                "sourceSha256",
+                "sourceBytes",
+                "releaseId"
               ],
               "additionalProperties": false
             },
@@ -2440,7 +2815,7 @@
                           "items": {
                             "type": "string",
                             "minLength": 1,
-                            "maxLength": 273
+                            "maxLength": 276
                           }
                         },
                         "unreferenced": {
@@ -2617,8 +2992,171 @@
                     "receipt"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "engine": {
+                      "type": "string",
+                      "const": "publish"
+                    },
+                    "state": {
+                      "type": "string",
+                      "const": "complete"
+                    },
+                    "productionReady": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "operation": {
+                      "type": "string",
+                      "const": "plan"
+                    },
+                    "receipt": {
+                      "type": "object",
+                      "properties": {
+                        "releaseId": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                        },
+                        "sourcePlanDigest": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "indexDigest": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "reportDigest": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "candidateContentDigest": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "manifestDigest": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "materialByteSizes": {
+                          "maxItems": 510,
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1048576
+                          }
+                        },
+                        "reportBytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1048576
+                        },
+                        "indexBytes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1048576
+                        }
+                      },
+                      "required": [
+                        "releaseId",
+                        "sourcePlanDigest",
+                        "indexDigest",
+                        "reportDigest",
+                        "candidateContentDigest",
+                        "manifestDigest",
+                        "materialByteSizes",
+                        "reportBytes",
+                        "indexBytes"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "engine",
+                    "state",
+                    "productionReady",
+                    "operation",
+                    "receipt"
+                  ],
+                  "additionalProperties": false
                 }
               ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "engine": {
+                  "type": "string",
+                  "const": "agent"
+                },
+                "state": {
+                  "type": "string",
+                  "const": "complete"
+                },
+                "operation": {
+                  "type": "string",
+                  "const": "read-material"
+                },
+                "material": {
+                  "type": "object",
+                  "properties": {
+                    "documentId": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 240
+                    },
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "byteSize": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4194304
+                    },
+                    "heading": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "paragraphs": {
+                      "maxItems": 512,
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "documentId",
+                    "path",
+                    "digest",
+                    "byteSize",
+                    "heading",
+                    "paragraphs"
+                  ],
+                  "additionalProperties": false
+                },
+                "productionReady": {
+                  "type": "boolean",
+                  "const": false
+                }
+              },
+              "required": [
+                "engine",
+                "state",
+                "operation",
+                "material",
+                "productionReady"
+              ],
+              "additionalProperties": false
             }
           ]
         }

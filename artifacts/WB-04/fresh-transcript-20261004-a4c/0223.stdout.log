@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a half-written act that can be re-run is finished, with no second copy of anything
+ok 1 - a half-written act that can be re-run is finished, with no second copy of anything
+  ---
+  duration_ms: 2186.5354
+  type: 'test'
+  ...
+# Subtest: a batch interrupted between its records blocks, and says which refusal
+ok 2 - a batch interrupted between its records blocks, and says which refusal
+  ---
+  duration_ms: 3815.6078
+  type: 'test'
+  ...
+# Subtest: a batch interrupted between its two ledgers blocks the same way
+ok 3 - a batch interrupted between its two ledgers blocks the same way
+  ---
+  duration_ms: 3002.4588
+  type: 'test'
+  ...
+# Subtest: a fresh read then a write is refused by the gate, not by a stale digest
+ok 4 - a fresh read then a write is refused by the gate, not by a stale digest
+  ---
+  duration_ms: 3388.0276
+  type: 'test'
+  ...
+# Subtest: records without a seal are damaged, and the refusal does not wait on a digest
+ok 5 - records without a seal are damaged, and the refusal does not wait on a digest
+  ---
+  duration_ms: 1887.2504
+  type: 'test'
+  ...
+# Subtest: the readings a recovery rule needs are all on the case
+ok 6 - the readings a recovery rule needs are all on the case
+  ---
+  duration_ms: 1297.3031
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15973.3767

@@ -1,0 +1,21 @@
+ok   M1-the-manifest-states-digests-that-are-not-the-payloads [packager]
+      declared: the-archives-payload-reproduces-every-digest-the-manifest-states, the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion, the-launcher-verifies-the-extracted-tree-against-the-manifest, the-manifest-reproduces-the-tree-it-was-built-from
+      observed: the-archives-payload-reproduces-every-digest-the-manifest-states, the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion, the-launcher-verifies-the-extracted-tree-against-the-manifest, the-manifest-reproduces-the-tree-it-was-built-from
+ok   M2-the-machine-declaration-is-flipped [profile]
+      declared: every-shipped-executable-is-a-64-bit-amd64-image, the-declared-expectations-are-exactly-what-was-observed
+      observed: every-shipped-executable-is-a-64-bit-amd64-image, the-declared-expectations-are-exactly-what-was-observed
+ok   M3-a-required-seam-names-a-path-the-archive-does-not-have [profile]
+      declared: every-required-seam-is-present-in-the-archive
+      observed: every-required-seam-is-present-in-the-archive
+ok   M4-the-launcher-stops-recognising-its-own-conclusion [launcher]
+      declared: the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion, the-launcher-verifies-the-extracted-tree-against-the-manifest
+      observed: the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion, the-launcher-verifies-the-extracted-tree-against-the-manifest
+ok   M5-the-smoke-marker-can-never-match [harness]
+      declared: the-extracted-package-starts-the-application
+      observed: the-extracted-package-starts-the-application
+ok   M6-the-dependency-scan-looks-at-no-files [harness]
+      declared: the-archive-carries-every-package-the-app-imports
+      observed: the-archive-carries-every-package-the-app-imports
+clean control: before=[] after=[] over 32 checks
+restored: true
+T09.3 mutation attribution: passed (6/6 mutations landed exactly where declared) -> artifacts/T09.3/portable-mutations.json

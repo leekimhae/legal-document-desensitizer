@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "contract": "portable-delivery-v1",
+  "task": "T09.5",
+  "product": "法律文书脱敏助手",
+  "productName": "legal-redactor",
+  "appVersion": "0.1.0",
+  "shipDate": "2026-09-17",
+  "archiveRoot": "法律文书脱敏助手-便携版",
+  "deliverables": [
+    "发布清单.json",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/"
+  ],
+  "deliverableSources": [
+    {
+      "id": "release-manifest",
+      "name": "发布清单",
+      "source": {
+        "file": "docs/产品设计与分阶段任务书.md",
+        "contains": "| T09.5 | 发布清单与 NOTICE |",
+        "part": "task"
+      }
+    },
+    {
+      "id": "notice",
+      "name": "最终 NOTICE",
+      "source": {
+        "file": "docs/产品设计与分阶段任务书.md",
+        "contains": "| T09.5 | 发布清单与 NOTICE |",
+        "part": "task"
+      }
+    },
+    {
+      "id": "license-directory",
+      "name": "许可证目录",
+      "source": {
+        "file": "docs/research/T00.2-许可证审计.md",
+        "contains": "生成最终 NOTICE、许可证目录和发行清单",
+        "part": "statement"
+      }
+    }
+  ],
+  "verificationAxes": [
+    "压缩包内容",
+    "SHA-256",
+    "版本",
+    "许可证",
+    "无缓存/测试材料/秘密"
+  ],
+  "profiles": [
+    {
+      "profile": "core",
+      "releaseFolder": "releases/portable/release-core-0.1.0",
+      "archive": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+      "archiveBytes": 211138764,
+      "archiveSha256": "a4dad56784fb198ab038563b27721cca56207393a230f3b41e527c43f62d2079",
+      "entries": 436,
+      "unpackedBytes": 412322836,
+      "manifestSha256": "c88be82b85ca09c2c0d1cb58a572053596ce96c38cca66c51afcf6d01c14909c",
+      "noticeSha256": "0106df5685178496ee063c18d6d21727022c6c4afa4e46b1c2d091285a5ce6a2",
+      "licenseIndexSha256": "21de22d28b11dbdbfd278bb5fe245a9ce6e1e6897ca1570c28559f4e104e263d",
+      "components": 6,
+      "carriedLicenseTexts": 3
+    },
+    {
+      "profile": "full",
+      "releaseFolder": "releases/portable/release-full-0.1.0",
+      "archive": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+      "archiveBytes": 2385798184,
+      "archiveSha256": "ba983dfc8e5728026e0ef5655a36e90ae501828e081793bb315fbaad396e7d24",
+      "entries": 30435,
+      "unpackedBytes": 3845064487,
+      "manifestSha256": "58b7c56303e30f216274f5af01ae3ea83a0f608623eb3a7013ef34340e5b8329",
+      "noticeSha256": "484d31b5cf33c22f115daa790907edf06b37066315f4ef97fa292e7f63f71e6e",
+      "licenseIndexSha256": "b1004ed503b60eb7f880621d4ea8194daa58ea3ca7bf91b14d1a1ae0054e088a",
+      "components": 119,
+      "carriedLicenseTexts": 4
+    }
+  ],
+  "baselineGates": [
+    {
+      "id": "reference-main-source",
+      "decision": "blocked",
+      "expect": {
+        "core": "absent",
+        "full": "absent"
+      }
+    },
+    {
+      "id": "reference-format-converter",
+      "decision": "excluded",
+      "expect": {
+        "core": "absent",
+        "full": "absent"
+      }
+    },
+    {
+      "id": "markitdown",
+      "decision": "conditional",
+      "expect": {
+        "core": "absent",
+        "full": "present"
+      }
+    },
+    {
+      "id": "mineru-source",
+      "decision": "conditional",
+      "expect": {
+        "core": "absent",
+        "full": "present"
+      }
+    },
+    {
+      "id": "mineru-vlm-weights",
+      "decision": "conditional",
+      "expect": {
+        "core": "absent",
+        "full": "present"
+      }
+    },
+    {
+      "id": "mineru-pipeline-weights",
+      "decision": "blocked",
+      "expect": {
+        "core": "absent",
+        "full": "absent"
+      }
+    },
+    {
+      "id": "pipeline-repository-absent",
+      "decision": "blocked",
+      "expect": {
+        "core": "absent",
+        "full": "absent"
+      }
+    },
+    {
+      "id": "vlm-weight-directory-is-exactly-declared",
+      "decision": "conditional",
+      "expect": {
+        "core": "absent",
+        "full": "present"
+      }
+    }
+  ]
+}

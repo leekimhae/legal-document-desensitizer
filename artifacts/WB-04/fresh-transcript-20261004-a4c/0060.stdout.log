@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: quality schema accepts only internally consistent reports
+ok 1 - quality schema accepts only internally consistent reports
+  ---
+  duration_ms: 4.7509
+  type: 'test'
+  ...
+# Subtest: a result carries a report for exactly its own pages
+ok 2 - a result carries a report for exactly its own pages
+  ---
+  duration_ms: 0.8526
+  type: 'test'
+  ...
+# Subtest: the report repeats measurements and adds only the routing baseline
+ok 3 - the report repeats measurements and adds only the routing baseline
+  ---
+  duration_ms: 2.0251
+  type: 'test'
+  ...
+# Subtest: a comparison that cannot be bound to the sample fails instead of passing silently
+ok 4 - a comparison that cannot be bound to the sample fails instead of passing silently
+  ---
+  duration_ms: 0.3928
+  type: 'test'
+  ...
+# Subtest: verdicts are a fixed reading of the two measurements, never a score
+ok 5 - verdicts are a fixed reading of the two measurements, never a score
+  ---
+  duration_ms: 0.223
+  type: 'test'
+  ...
+# Subtest: scored reports keep the token-weighted mean and the weakest token
+ok 6 - scored reports keep the token-weighted mean and the weakest token
+  ---
+  duration_ms: 0.3634
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.0565

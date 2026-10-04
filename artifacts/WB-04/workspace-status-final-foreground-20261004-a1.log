@@ -1,0 +1,109 @@
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","adoptedActualGates":5,"sourceCount":200,"unknownHistoricalCountsPreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"task":"T02.1","status":"passed","checks":{"cancelCreatesNothing":true,"createWritesRealTrees":true,"narrowBridge":true,"honestBoundaryAndNoInternalPaths":true,"navigationAndReload":true,"collisionPreservesCase":true,"reopenFromNewWindow":true,"corruptionFailsSafely":true}}
+refresh-workspace-window actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"task":"T02.2","status":"passed","checks":{"narrowImportBridge":true,"keyboardFileImport":true,"originalUnchangedAndReadonlyCopy":true,"sha256SourceReceipt":true,"cancelPreservesRecords":true,"folderRejectsLinksAndDisguisedFiles":true,"sameNamesPreserved":true,"traversalRejected":true,"publishAreaEmpty":true,"reopenRestoresVerifiedRecords":true,"laterStagesUnavailable":true,"busyWorkspaceCanRetry":true,"tamperedCopyInvalidatesWorkspace":true}}
+refresh-import-window actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+refresh-path-grants retained actual prior exit 0 with current byte bindings; original times retained
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+refresh-agent-policy retained actual prior exit 0 with current byte bindings; original times retained
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"task":"T02.5","status":"passed","checks":{"startupRecoversBeforeRequests":true,"keyboardReopenRestoresCommittedMaterial":true,"uncommittedBatchRemoved":true,"noHalfPublication":true,"corruptionBlocksProcessing":true,"noPrivateErrorData":true}}
+refresh-recovery-window actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+refresh-document-service retained actual prior exit 0 with current byte bindings; original times retained
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+refresh-mineru-service retained actual prior exit 0 with current byte bindings; original times retained
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+refresh-mineru-ocr retained actual prior exit 0 with current byte bindings; original times retained
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+Host lifecycle: {"hostId":23,"step":"fallback","elapsedMs":1101377,"event":"close","exitCode":0}
+Protection refused: {"op":"lock","step":"fallback","elapsedMs":1101536,"name":"Error","code":"PATH_BUSY","scope":"workspace","release":false}
+Host lifecycle: {"hostId":25,"step":"fallback","elapsedMs":1101709,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":25,"step":"fallback","elapsedMs":1101714,"event":"close","exitCode":0}
+refresh-document-routing actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+loading-model 40
+rendering 50
+recognizing 60
+writing 90
+complete 100
+refresh-mineru-quality actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+refresh-routing-window actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+[10:21:11] mutation 9: engine written, sweeping under it
+[10:21:14] mutation 9: unit suite under the mutation
+[10:21:16] mutation 9: restored
+[10:21:19] the table
+passed: 77/77 checks, 8 caught-as-declared, 1 clean-control, guards observed: SENSITIVE_PUBLISH_CANDIDATE_DRIFT,SENSITIVE_PUBLISH_POINTER_DRIFT
+refresh-atomic-release actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+tools/sensitive/run-verify-acceptance.mjs:31:33: warning eslint(no-unused-vars): Identifier 'sensitiveIntegrityIssueCodeSchema' is imported but never used. help: Consider removing this import.
+tools/sensitive/run-recovery-acceptance.mjs:33:3: warning eslint(no-unused-vars): Identifier 'sensitiveVaultMessages' is imported but never used. help: Consider removing this import.
+tools/sensitive/run-recovery-acceptance.mjs:52:7: warning eslint(no-unused-vars): Variable 'fingerprint' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+tools/sensitive/run-audit-acceptance.mjs:711:7: warning eslint(no-unused-vars): Variable 'publish' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+tools/sensitive/run-audit-acceptance.mjs:1077:14: warning unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily. help: `SENSITIVE_AUDIT_FIELDS.map` returns a new array. Spreading it into an array expression to create a new array is redundant.
+lint actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+typecheck actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+warning: in the working copy of 'tools/portable/profile.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/portable/run-portable-acceptance.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/portable/zip-write.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/regression/run-full-regression.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/regression/test-process.mjs', LF will be replaced by CRLF the next time Git touches it
+diff-check actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+IPC JSON Schemas verified: 15 (C:\Users\29628\Desktop\2026案件脱敏软件\contracts\ipc\)
+schema actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+T00.5 architecture baseline: 7 accepted decisions, 3 rejected alternatives, 10 implementation gates
+architecture actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+T00.2 license baseline: 6 components, 2 blocked from distribution
+license-baseline actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+T00.3 security baseline: 7 sources, 16 findings, 9 blocked release gates
+security-baseline actual exit 0
+{"status":"passed","mode":"--check","baseSourceCount":200,"acceptanceExtensionCount":2,"productFreezePreserved":true}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Unbound additional source contracts/release/portable-delivery-v1.json
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.runtime/workspace-window-binding-20261004-a1.mjs:50:33 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+Exception: C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\workspace-status-final-gates-20261004-a1.ps1:113
+Line |
+ 113 |  … ess.failure=$_.Exception.Message;Save-Progress;Write-Error $_;exit 1}
+     |                                                   ~~~~~~~~~~~~~~
+     | WB04A_R3_SOURCE_DRIFT

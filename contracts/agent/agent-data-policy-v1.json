@@ -117,7 +117,7 @@
       "id": "png",
       "kind": "image",
       "path": "versions/<release-id>/assets/<artifact-id>.png",
-      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/assets/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.png$",
+      "pattern": "^versions/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/assets/(?:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|[a-f0-9]{64})\\.png$",
       "mediaType": "image/png",
       "classification": "deidentified",
       "origin": "redaction-pipeline",

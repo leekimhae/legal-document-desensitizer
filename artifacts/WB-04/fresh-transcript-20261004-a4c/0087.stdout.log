@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: adoption: a complete passing report removes its owner tree
+ok 1 - adoption: a complete passing report removes its owner tree
+  ---
+  duration_ms: 8.9924
+  type: 'test'
+  ...
+# Subtest: adoption: owned bundle cleanup failure preserves the passing case evidence
+ok 2 - adoption: owned bundle cleanup failure preserves the passing case evidence
+  ---
+  duration_ms: 5.1606
+  type: 'test'
+  ...
+# Subtest: adoption: exit 0 with wrong named refusal preserves the failed matrix
+ok 3 - adoption: exit 0 with wrong named refusal preserves the failed matrix
+  ---
+  duration_ms: 3.6953
+  type: 'test'
+  ...
+# Subtest: adoption: exit 0 with changed pointer preserves the failed matrix
+ok 4 - adoption: exit 0 with changed pointer preserves the failed matrix
+  ---
+  duration_ms: 3.6373
+  type: 'test'
+  ...
+# Subtest: adoption: exit 0 with failed positive adoption preserves the failed matrix
+ok 5 - adoption: exit 0 with failed positive adoption preserves the failed matrix
+  ---
+  duration_ms: 4.3781
+  type: 'test'
+  ...
+# Subtest: adoption: exit 0 with changed source binding preserves the failed matrix
+ok 6 - adoption: exit 0 with changed source binding preserves the failed matrix
+  ---
+  duration_ms: 5.1149
+  type: 'test'
+  ...
+# Subtest: adoption: Native recovery guard preserves the otherwise passing matrix
+ok 7 - adoption: Native recovery guard preserves the otherwise passing matrix
+  ---
+  duration_ms: 5.4703
+  type: 'test'
+  ...
+# Subtest: adoption: case lease guard preserves the otherwise passing matrix
+ok 8 - adoption: case lease guard preserves the otherwise passing matrix
+  ---
+  duration_ms: 6.7282
+  type: 'test'
+  ...
+# Subtest: cancel: a complete passing report removes its owner tree
+ok 9 - cancel: a complete passing report removes its owner tree
+  ---
+  duration_ms: 6.8283
+  type: 'test'
+  ...
+# Subtest: cancel: owned bundle cleanup failure preserves the passing case evidence
+ok 10 - cancel: owned bundle cleanup failure preserves the passing case evidence
+  ---
+  duration_ms: 4.6547
+  type: 'test'
+  ...
+# Subtest: cancel: exit 0 with wrong cancellation refusal preserves the failed matrix
+ok 11 - cancel: exit 0 with wrong cancellation refusal preserves the failed matrix
+  ---
+  duration_ms: 4.3194
+  type: 'test'
+  ...
+# Subtest: cancel: exit 0 with wrong restart pointer preserves the failed matrix
+ok 12 - cancel: exit 0 with wrong restart pointer preserves the failed matrix
+  ---
+  duration_ms: 5.2234
+  type: 'test'
+  ...
+# Subtest: cancel: exit 0 with unfinished task state preserves the failed matrix
+ok 13 - cancel: exit 0 with unfinished task state preserves the failed matrix
+  ---
+  duration_ms: 4.1891
+  type: 'test'
+  ...
+# Subtest: cancel: exit 0 with changed source binding preserves the failed matrix
+ok 14 - cancel: exit 0 with changed source binding preserves the failed matrix
+  ---
+  duration_ms: 4.4954
+  type: 'test'
+  ...
+# Subtest: cancel: Native recovery guard preserves the otherwise passing matrix
+ok 15 - cancel: Native recovery guard preserves the otherwise passing matrix
+  ---
+  duration_ms: 5.4286
+  type: 'test'
+  ...
+# Subtest: cancel: case lease guard preserves the otherwise passing matrix
+ok 16 - cancel: case lease guard preserves the otherwise passing matrix
+  ---
+  duration_ms: 6.4362
+  type: 'test'
+  ...
+# Subtest: pre-removal assessment receives measured cleanup facts and the existing failure
+ok 17 - pre-removal assessment receives measured cleanup facts and the existing failure
+  ---
+  duration_ms: 3.9784
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 169.8746

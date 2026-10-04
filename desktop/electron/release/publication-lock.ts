@@ -1,12 +1,15 @@
 import { reviewReadinessSchema, type ReviewReadiness }
   from '../../shared/review-readiness-contract.ts';
+import type { z } from 'zod';
+import { reviewReadinessBlockerSchema }
+  from '../../shared/review-readiness-contract.ts';
 
 const SHA = /^[a-f0-9]{64}$/u;
 
 export class PublicationLockError extends Error {
   readonly code = 'SENSITIVE_RELEASE_PLAN_STALE';
-  readonly blockers: readonly string[];
-  constructor(blockers: readonly string[] = []) {
+  readonly blockers: readonly z.infer<typeof reviewReadinessBlockerSchema>[];
+  constructor(blockers: readonly z.infer<typeof reviewReadinessBlockerSchema>[] = []) {
     super('SENSITIVE_RELEASE_PLAN_STALE');
     this.blockers = blockers;
   }
@@ -37,12 +40,18 @@ export type PublicationLockOutcome<T> =
 export interface PublicationLockDeps<Broker,
   Prepared extends { safeText: unknown; manifest: { renderDigest: string } }, Pages> {
   withLock: <T>(operation: (broker: Broker) => Promise<T>) => Promise<T>;
+  beforeReadinessInLock?: (broker: Broker) => Promise<void>;
   verifyPreviewWitnessInLock?: (broker: Broker) => Promise<{
     expectedPreviewDigest: string }>;
   readinessInLock: (broker: Broker, expectedPreviewDigest: string) => Promise<unknown>;
   prepareInLock: (broker: Broker, readiness: ReviewReadiness) => Promise<Prepared>;
+  /** Once a derived package exists, every exit path must remove it while the
+   * same case lock and broker are still held. */
+  cleanupPreparedInLock?: (broker: Broker, prepared: Prepared) => Promise<void>;
   bindPagesInLock: (broker: Broker, prepared: Prepared) => Promise<Pages>;
-  beforePublishInLock: (broker: Broker) => Promise<void>;
+  beforePublishInLock: (broker: Broker, snapshot: {
+    readiness: ReviewReadiness; safeText: Prepared['safeText'];
+    safePages: Pages; renderDigest: string }) => Promise<void>;
 }
 
 /** One trusted Main critical section. A caller cannot supply the just-computed
@@ -57,6 +66,7 @@ export async function runPublicationInLock<Broker,
   if (!deps.verifyPreviewWitnessInLock)
     throw new PublicationLockError(['PREVIEW_NOT_CONFIRMED']);
   return await deps.withLock(async (broker) => {
+    await deps.beforeReadinessInLock?.(broker);
     const witness = await deps.verifyPreviewWitnessInLock!(broker);
     if (!witness || !SHA.test(witness.expectedPreviewDigest))
       throw new PublicationLockError(['PREVIEW_NOT_CONFIRMED']);
@@ -69,19 +79,22 @@ export async function runPublicationInLock<Broker,
     if (!readiness.ready || readiness.blockers.length)
       throw new PublicationLockError(readiness.blockers);
     const prepared = await deps.prepareInLock(broker, readiness);
-    if (prepared.manifest.renderDigest !== readiness.renderDigest)
-      throw new PublicationLockError(['IMAGE_STALE']);
-    const safePages = await deps.bindPagesInLock(broker, prepared);
-    await deps.beforePublishInLock(broker);
-    // Package preparation can take minutes. A separate process may replace the
-    // durable confirmation while we hold this case lock, so verify it again at
-    // the last point before the publisher receives any external write access.
-    const currentWitness = await deps.verifyPreviewWitnessInLock!(broker);
-    if (!currentWitness || !SHA.test(currentWitness.expectedPreviewDigest) ||
-        currentWitness.expectedPreviewDigest !== witness.expectedPreviewDigest)
-      throw new PublicationLockError(['PREVIEW_STALE']);
-    return await publish({ readiness, safeText: prepared.safeText,
-      safePages, renderDigest: prepared.manifest.renderDigest }, broker);
+    try {
+      if (prepared.manifest.renderDigest !== readiness.renderDigest)
+        throw new PublicationLockError(['IMAGE_STALE']);
+      const safePages = await deps.bindPagesInLock(broker, prepared);
+      // Package preparation can take minutes. A separate process may replace the
+      // durable confirmation while we hold this case lock, so verify it again at
+      // the last point before the publisher receives any external write access.
+      const currentWitness = await deps.verifyPreviewWitnessInLock!(broker);
+      if (!currentWitness || !SHA.test(currentWitness.expectedPreviewDigest) ||
+          currentWitness.expectedPreviewDigest !== witness.expectedPreviewDigest)
+        throw new PublicationLockError(['PREVIEW_STALE']);
+      const snapshot = { readiness, safeText: prepared.safeText,
+        safePages, renderDigest: prepared.manifest.renderDigest };
+      await deps.beforePublishInLock(broker, snapshot);
+      return await publish(snapshot, broker);
+    } finally { await deps.cleanupPreparedInLock?.(broker, prepared); }
   });
 }
 

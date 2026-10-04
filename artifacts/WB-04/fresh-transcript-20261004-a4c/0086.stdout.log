@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: a failed window keeps the case even when native recovery is already clean
+ok 1 - a failed window keeps the case even when native recovery is already clean
+  ---
+  duration_ms: 5.7392
+  type: 'test'
+  ...
+# Subtest: a lingering case permission journal prevents successful-window tree deletion
+ok 2 - a lingering case permission journal prevents successful-window tree deletion
+  ---
+  duration_ms: 6.1858
+  type: 'test'
+  ...
+# Subtest: acceptance cleanup preserves a native recovery journal instead of erasing unfinished work
+ok 3 - acceptance cleanup preserves a native recovery journal instead of erasing unfinished work
+  ---
+  duration_ms: 3.7657
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.3807

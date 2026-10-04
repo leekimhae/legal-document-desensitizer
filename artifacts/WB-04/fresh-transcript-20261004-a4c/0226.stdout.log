@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: Agent issue rejects an unpublished pointer and a manifest digest mismatch
+ok 1 - Agent issue rejects an unpublished pointer and a manifest digest mismatch
+  ---
+  duration_ms: 18.1737
+  type: 'test'
+  ...
+# Subtest: Agent binds one release and checks that binding for every Main read
+ok 2 - Agent binds one release and checks that binding for every Main read
+  ---
+  duration_ms: 20.9976
+  type: 'test'
+  ...
+# Subtest: Agent root-file read checks the pointer again after opening the file
+ok 3 - Agent root-file read checks the pointer again after opening the file
+  ---
+  duration_ms: 11.4608
+  type: 'test'
+  ...
+# Subtest: Agent rejects a changed manifest while the pointer bytes remain fixed
+ok 4 - Agent rejects a changed manifest while the pointer bytes remain fixed
+  ---
+  duration_ms: 11.3745
+  type: 'test'
+  ...
+# Subtest: Agent rejects changed release content while the manifest and pointer remain fixed
+ok 5 - Agent rejects changed release content while the manifest and pointer remain fixed
+  ---
+  duration_ms: 11.4059
+  type: 'test'
+  ...
+# Subtest: Agent rejects a replaced version directory even when its name and pointer stay fixed
+ok 6 - Agent rejects a replaced version directory even when its name and pointer stay fixed
+  ---
+  duration_ms: 12.4349
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 302.159

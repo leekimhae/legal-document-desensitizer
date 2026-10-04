@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: T00.2 validates six reviewed components and the NOTICE draft
+ok 1 - T00.2 validates six reviewed components and the NOTICE draft
+  ---
+  duration_ms: 67.0111
+  type: 'test'
+  ...
+# Subtest: T00.2 keeps unlicensed reference source and ambiguous pipeline weights blocked
+ok 2 - T00.2 keeps unlicensed reference source and ambiguous pipeline weights blocked
+  ---
+  duration_ms: 133.4679
+  type: 'test'
+  ...
+# Subtest: T00.2 pins the reviewed software and model evidence
+ok 3 - T00.2 pins the reviewed software and model evidence
+  ---
+  duration_ms: 195.3178
+  type: 'test'
+  ...
+# Subtest: T00.2 requires MarkItDown notices and immutable evidence URLs
+ok 4 - T00.2 requires MarkItDown notices and immutable evidence URLs
+  ---
+  duration_ms: 192.1572
+  type: 'test'
+  ...
+# Subtest: T00.2 NOTICE draft is explicitly non-final and contains every component
+ok 5 - T00.2 NOTICE draft is explicitly non-final and contains every component
+  ---
+  duration_ms: 64.5811
+  type: 'test'
+  ...
+# Subtest: T00.2 NOTICE draft cannot contradict the reviewed distribution decisions
+ok 6 - T00.2 NOTICE draft cannot contradict the reviewed distribution decisions
+  ---
+  duration_ms: 65.4128
+  type: 'test'
+  ...
+# Subtest: T00.2 release gates and complete pass-through conditions fail closed
+ok 7 - T00.2 release gates and complete pass-through conditions fail closed
+  ---
+  duration_ms: 128.2045
+  type: 'test'
+  ...
+# Subtest: T00.2 evidence chain records license absence, model downloader code and model API metadata
+ok 8 - T00.2 evidence chain records license absence, model downloader code and model API metadata
+  ---
+  duration_ms: 1.0262
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 924.26

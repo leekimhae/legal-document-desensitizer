@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: a run that failed and said why is reported with its stage, exit code and error
+ok 1 - a run that failed and said why is reported with its stage, exit code and error
+  ---
+  duration_ms: 0.8908
+  type: 'test'
+  ...
+# Subtest: a run that died silently says so, rather than borrowing the failed run's words
+ok 2 - a run that died silently says so, rather than borrowing the failed run's words
+  ---
+  duration_ms: 0.1318
+  type: 'test'
+  ...
+# Subtest: a run killed by the cap names the stage it was in
+ok 3 - a run killed by the cap names the stage it was in
+  ---
+  duration_ms: 0.0896
+  type: 'test'
+  ...
+# Subtest: a verdict is still required, and is not manufactured by a zero exit code
+ok 4 - a verdict is still required, and is not manufactured by a zero exit code
+  ---
+  duration_ms: 0.0797
+  type: 'test'
+  ...
+# Subtest: a verdict followed by a crash is a failure, and is not reported as a missing verdict
+ok 5 - a verdict followed by a crash is a failure, and is not reported as a missing verdict
+  ---
+  duration_ms: 0.0897
+  type: 'test'
+  ...
+# Subtest: the last stage is the last announced one, and absent when none was announced
+ok 6 - the last stage is the last announced one, and absent when none was announced
+  ---
+  duration_ms: 0.1122
+  type: 'test'
+  ...
+# Subtest: the tail keeps the end of the output and says how much it dropped
+ok 7 - the tail keeps the end of the output and says how much it dropped
+  ---
+  duration_ms: 0.1374
+  type: 'test'
+  ...
+# Subtest: a GPU abort preserves observations without inferring the launcher or skipped checks
+ok 8 - a GPU abort preserves observations without inferring the launcher or skipped checks
+  ---
+  duration_ms: 0.181
+  type: 'test'
+  ...
+# Subtest: a GPU abort after a verdict remains failure without claiming no checks ran
+ok 9 - a GPU abort after a verdict remains failure without claiming no checks ran
+  ---
+  duration_ms: 0.1574
+  type: 'test'
+  ...
+# Subtest: a GPU fatal without child-exit lines reports missing observations, not zero GPU deaths
+ok 10 - a GPU fatal without child-exit lines reports missing observations, not zero GPU deaths
+  ---
+  duration_ms: 0.1869
+  type: 'test'
+  ...
+# Subtest: the GPU reading is null for a run that failed for its own reasons
+ok 11 - the GPU reading is null for a run that failed for its own reasons
+  ---
+  duration_ms: 0.563
+  type: 'test'
+  ...
+# Subtest: run11's real fixed-point run is recognised as a finished scenario
+ok 12 - run11's real fixed-point run is recognised as a finished scenario
+  ---
+  duration_ms: 0.4779
+  type: 'test'
+  ...
+# Subtest: the fixed-point verdict is only read when the run was that mode, both ways round
+ok 13 - the fixed-point verdict is only read when the run was that mode, both ways round
+  ---
+  duration_ms: 0.2742
+  type: 'test'
+  ...
+# Subtest: each check the fixed-point verdict declares must be exactly true
+ok 14 - each check the fixed-point verdict declares must be exactly true
+  ---
+  duration_ms: 0.2668
+  type: 'test'
+  ...
+# Subtest: a malformed fixed-point verdict is not a verdict
+ok 15 - a malformed fixed-point verdict is not a verdict
+  ---
+  duration_ms: 0.2628
+  type: 'test'
+  ...
+# Subtest: the word `partial` on its own is not a verdict
+ok 16 - the word `partial` on its own is not a verdict
+  ---
+  duration_ms: 0.0996
+  type: 'test'
+  ...
+# Subtest: a fixed-point verdict does not survive a bad exit, a kill, a missing verdict or a GPU abort
+ok 17 - a fixed-point verdict does not survive a bad exit, a kill, a missing verdict or a GPU abort
+  ---
+  duration_ms: 0.1665
+  type: 'test'
+  ...
+# Subtest: a fixed-point run is summarised as a finished scenario, never as full acceptance
+ok 18 - a fixed-point run is summarised as a finished scenario, never as full acceptance
+  ---
+  duration_ms: 0.3427
+  type: 'test'
+  ...
+# Subtest: which checks a launch owes is read off its switches, not off the records
+ok 19 - which checks a launch owes is read off its switches, not off the records
+  ---
+  duration_ms: 0.1452
+  type: 'test'
+  ...
+# Subtest: a check this launch required is still required when both records dropped it
+ok 20 - a check this launch required is still required when both records dropped it
+  ---
+  duration_ms: 0.1036
+  type: 'test'
+  ...
+# Subtest: the verdict and the artifact have to be the same run
+ok 21 - the verdict and the artifact have to be the same run
+  ---
+  duration_ms: 0.1314
+  type: 'test'
+  ...
+# Subtest: an artifact from another board is not this board's reading
+ok 22 - an artifact from another board is not this board's reading
+  ---
+  duration_ms: 0.0541
+  type: 'test'
+  ...
+# Subtest: an artifact older than the run is not reported as that run's result
+ok 23 - an artifact older than the run is not reported as that run's result
+  ---
+  duration_ms: 0.8183
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.6401

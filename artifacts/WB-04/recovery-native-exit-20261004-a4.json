@@ -1,0 +1,28 @@
+{
+  "task": "WB-04a",
+  "scope": "actual six-case recovery/rollback native test; current-source acceptance test overlay",
+  "startedAt": "2026-10-04T13:24:03.2506205+08:00",
+  "completedAt": "2026-10-04T13:32:46.6565617+08:00",
+  "exitCode": 0,
+  "log": {
+    "path": "artifacts/WB-04/recovery-native-green-20261004-a4.log",
+    "sha256": "2594ea8bb9f9b3c3cae4825d6aa3ce20e4c6b52f5c76cb9a53eed95d5eb187cb"
+  },
+  "testPolicyOverlaySha256": "9f0ec825bc71dffa507434d7361fd369c84ca88d9bf3483c87cc5c131f49502f",
+  "cleanup": {
+    "ownedPrefixRootsSame": true,
+    "before": [
+      {
+        "Name": "wb04a-adopt-witness-9T3xsg",
+        "CreationTimeUtc": "2026-09-28T07:51:55.5116913Z"
+      }
+    ],
+    "after": [
+      {
+        "Name": "wb04a-adopt-witness-9T3xsg",
+        "CreationTimeUtc": "2026-09-28T07:51:55.5116913Z"
+      }
+    ],
+    "nativeActorCount": 0
+  }
+}

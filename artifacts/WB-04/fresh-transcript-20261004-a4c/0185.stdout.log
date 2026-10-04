@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: the native prompt is built and the bridge names it
+ok 1 - the native prompt is built and the bridge names it
+  ---
+  duration_ms: 1.0186
+  type: 'test'
+  ...
+# Subtest: an unanswered prompt keeps waiting instead of answering itself
+ok 2 - an unanswered prompt keeps waiting instead of answering itself
+  ---
+  duration_ms: 4026.2074
+  type: 'test'
+  ...
+# Subtest: an answered prompt returns the typed passphrase on fd 3 and only counts on stdout
+ok 3 - an answered prompt returns the typed passphrase on fd 3 and only counts on stdout
+  ---
+  duration_ms: 109.2517
+  type: 'test'
+  ...
+# Subtest: the cancel button and the caption-bar close both read as a cancellation
+ok 4 - the cancel button and the caption-bar close both read as a cancellation
+  ---
+  duration_ms: 174.8161
+  type: 'test'
+  ...
+# Subtest: the bridge returns the typed bytes, and turns a cancellation into null
+ok 5 - the bridge returns the typed bytes, and turns a cancellation into null
+  ---
+  duration_ms: 177.4405
+  type: 'test'
+  ...
+# Subtest: the frame reader refuses a truncated or over-long frame
+ok 6 - the frame reader refuses a truncated or over-long frame
+  ---
+  duration_ms: 1.1582
+  type: 'test'
+  ...
+# Subtest: the source keeps the passphrase off stdout and pins the measured defects shut
+ok 7 - the source keeps the passphrase off stdout and pins the measured defects shut
+  ---
+  duration_ms: 0.8266
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4646.3702

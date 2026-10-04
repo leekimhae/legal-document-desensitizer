@@ -112,7 +112,7 @@ export function WorkspacePanel({ workspace, onWorkspaceChange: setWorkspace, onB
     finally { entry.settledAt = Date.now(); pending.current = false; noteWorkspaceRequestFinished(id); setBusy(false); }
   }
   return <section className="workspace-panel" aria-label="本地工作区" data-workspace-state={busy ? 'busy' : workspace ? 'ready' : 'empty'}>
-    <div className="workspace-panel-heading"><h2>本地工作区</h2><span className="task-badge">{workspace ? '已创建 · 尚未发布' : '尚未打开'}</span></div>
+    <div className="workspace-panel-heading"><h2>本地工作区</h2><span className="task-badge">{workspace ? '工作区已创建' : '尚未打开'}</span></div>
     <p className="workspace-boundary">内部材料分区保存；Agent 发布区独立创建，仅用于后续通过复核的脱敏成果。</p>
     <form onSubmit={(event) => { event.preventDefault(); void run('create'); }} className="workspace-form">
       <label htmlFor="case-label">案件代号<input id="case-label" value={caseLabel} onChange={(event) => setCaseLabel(event.target.value)} maxLength={80} disabled={busy || disabled} placeholder="建议使用不含身份信息的代号" autoComplete="off" /></label>
@@ -120,7 +120,7 @@ export function WorkspacePanel({ workspace, onWorkspaceChange: setWorkspace, onB
       <button className="secondary-button" type="button" data-action="open-workspace" disabled={busy || disabled} onClick={() => void run('open')}>打开已有工作区</button>
     </form>
     <p className="workspace-help">创建时选择发布父目录；打开时选择内部工作区的 UUID 文件夹。</p>
-    {workspace ? <div className="workspace-summary" role="status"><strong>{workspace.caseLabel}</strong><span>内部区：6 个固定分区</span><span>发布区：尚未发布</span><span>配置清单：第 {workspace.revision} 版</span><small>工作区编号：{workspace.workspaceId}</small></div> : null}
+    {workspace ? <div className="workspace-summary" role="status"><strong>{workspace.caseLabel}</strong><span>内部区：6 个固定分区</span><span>发布状态：请在“发布给 Agent”查看</span><span>配置清单：第 {workspace.revision} 版</span><small>工作区编号：{workspace.workspaceId}</small></div> : null}
     {busy ? <p role="status" className="workspace-help">正在处理工作区操作；目录选择可在系统对话框中取消。</p> : null}
     {notice ? <p role="status" className="workspace-help">{notice}</p> : null}
     {error ? <p ref={errorRef} role="alert" tabIndex={-1} className="workspace-error" data-workspace-error>{error}</p> : null}

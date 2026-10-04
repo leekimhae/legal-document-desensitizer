@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.dont_write_bytecode = True
 REPO = Path(__file__).absolute().parents[2]
@@ -74,6 +74,104 @@ class SafeTextPackage(unittest.TestCase):
         self.assertNotIn('m1', json.dumps(receipt))
         self.assertNotIn(str(self.root), json.dumps(receipt))
         self.assertNotIn('publish-safe-text.tmp', [p.name for p in self.job.iterdir()])
+
+    @staticmethod
+    def _windows_rename_error(winerror):
+        error = PermissionError(13, 'transient Windows directory rename failure')
+        error.winerror = winerror
+        return error
+
+    def _assert_transient_windows_directory_retry(self, winerror):
+        real_rename = worker.os.rename
+        attempts = []
+        control = Mock()
+
+        def transient_rename(source, target):
+            attempts.append((source, target))
+            if len(attempts) < 3:
+                raise self._windows_rename_error(winerror)
+            return real_rename(source, target)
+
+        with patch.object(worker, '_WINDOWS_RENAME_RETRY', True), \
+                patch.object(worker.os, 'rename', side_effect=transient_rename), \
+                patch.object(worker.time, 'sleep') as sleep:
+            result = worker.case_publish_safe_text(self.request, self.job, control)
+
+        self.assertEqual(result['operation'], 'publish-safe-text')
+        self.assertEqual(len(attempts), 3)
+        self.assertEqual([item.args[0] for item in sleep.call_args_list], [0.01, 0.02])
+        self.assertEqual(control.check_running.call_count, 6)
+        self.assertTrue((self.job / 'publish-safe-text').is_dir())
+        self.assertFalse((self.job / 'publish-safe-text.tmp').exists())
+
+    def test_windows_safe_text_commit_retries_access_denied(self):
+        self._assert_transient_windows_directory_retry(5)
+
+    def test_windows_safe_text_commit_retries_sharing_violation(self):
+        self._assert_transient_windows_directory_retry(32)
+
+    def test_windows_safe_text_commit_retries_lock_violation(self):
+        self._assert_transient_windows_directory_retry(33)
+
+    def test_windows_safe_text_commit_stops_after_five_busy_retries(self):
+        error = self._windows_rename_error(32)
+        with patch.object(worker, '_WINDOWS_RENAME_RETRY', True), \
+                patch.object(worker.os, 'rename', side_effect=error) as rename, \
+                patch.object(worker.time, 'sleep') as sleep:
+            with self.assertRaises(PermissionError) as caught:
+                worker.case_publish_safe_text(self.request, self.job)
+
+        self.assertIs(caught.exception, error)
+        self.assertEqual(rename.call_count, 6)
+        self.assertEqual([item.args[0] for item in sleep.call_args_list],
+                         [0.01, 0.02, 0.03, 0.04, 0.05])
+        self.assertFalse((self.job / 'publish-safe-text').exists())
+        self.assertTrue((self.job / 'publish-safe-text.tmp').is_dir())
+
+    def test_windows_safe_text_commit_checks_cancel_after_wait_before_retry(self):
+        error = self._windows_rename_error(32)
+        cancelled = worker.WorkerError('CANCELLED')
+        control = Mock()
+        control.check_running.side_effect = [None, None, None, None, cancelled]
+        with patch.object(worker, '_WINDOWS_RENAME_RETRY', True), \
+                patch.object(worker.os, 'rename', side_effect=error) as rename, \
+                patch.object(worker.time, 'sleep') as sleep:
+            with self.assertRaises(worker.WorkerError) as caught:
+                worker.case_publish_safe_text(self.request, self.job, control)
+
+        self.assertIs(caught.exception, cancelled)
+        self.assertEqual(rename.call_count, 1)
+        self.assertEqual([item.args[0] for item in sleep.call_args_list], [0.01])
+        self.assertFalse((self.job / 'publish-safe-text').exists())
+        self.assertTrue((self.job / 'publish-safe-text.tmp').is_dir())
+
+    def test_safe_text_commit_does_not_retry_an_unclassified_windows_error(self):
+        error = self._windows_rename_error(87)
+        with patch.object(worker, '_WINDOWS_RENAME_RETRY', True), \
+                patch.object(worker.os, 'rename', side_effect=error) as rename, \
+                patch.object(worker.time, 'sleep') as sleep:
+            with self.assertRaises(PermissionError) as caught:
+                worker.case_publish_safe_text(self.request, self.job)
+
+        self.assertIs(caught.exception, error)
+        self.assertEqual(rename.call_count, 1)
+        sleep.assert_not_called()
+        self.assertFalse((self.job / 'publish-safe-text').exists())
+        self.assertTrue((self.job / 'publish-safe-text.tmp').is_dir())
+
+    def test_safe_text_commit_does_not_retry_outside_windows(self):
+        error = self._windows_rename_error(32)
+        with patch.object(worker, '_WINDOWS_RENAME_RETRY', False), \
+                patch.object(worker.os, 'rename', side_effect=error) as rename, \
+                patch.object(worker.time, 'sleep') as sleep:
+            with self.assertRaises(PermissionError) as caught:
+                worker.case_publish_safe_text(self.request, self.job)
+
+        self.assertIs(caught.exception, error)
+        self.assertEqual(rename.call_count, 1)
+        sleep.assert_not_called()
+        self.assertFalse((self.job / 'publish-safe-text').exists())
+        self.assertTrue((self.job / 'publish-safe-text.tmp').is_dir())
 
     def test_stale_context_or_spoofed_index_refuses_before_output(self):
         for edit in ('context', 'source', 'path'):

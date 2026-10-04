@@ -14,7 +14,8 @@ test('the case channel carries exactly the design table, and says which names it
   const contract = await import('../../desktop/shared/case-contract.ts');
   const design = await read('docs/WB-01-接线与权限设计.md');
   const regionDesign = await read('docs/superpowers/specs/2026-09-25-wb03-safe-image-readiness-design.md');
-  const table = [...(design + regionDesign).matchAll(/`([a-z]+\.[a-z-]+)`/g)]
+  const releaseDesign = await read('docs/WB-04-发布签署恢复与Agent读取设计与验收矩阵.md');
+  const table = [...(design + regionDesign + releaseDesign).matchAll(/`([a-z]+\.[a-z-]+)`/g)]
     .map((match) => match[1]);
   // The 22 names of §4.2.1 are a subset of all dotted names in the document, so the
   // check is one-directional on purpose: everything the channel declares has to
@@ -208,7 +209,12 @@ test('the case and release contracts are pinned, and the pin set is closed in bo
   assert.equal('error' in success.properties, false, 'a success carries no refusal');
   assert.ok('result' in success.properties, 'the success arm carries the action\u2019s own shape');
   const releaseRequest = JSON.parse(await read('contracts/ipc/release-request-v1.json'));
-  assert.deepEqual(releaseRequest.oneOf.map((arm) => arm.properties.action.const),
+  assert.deepEqual(releaseRequest.oneOf.map((arm) => {
+    const variants = arm.oneOf ?? [arm];
+    const actions = variants.map((variant) => variant.properties?.action?.const);
+    assert.ok(actions.length > 0 && actions.every((action) => action === actions[0]));
+    return actions[0];
+  }),
     ['release.plan', 'release.publish', 'release.status', 'release.rollback', 'release.recover',
       'access.grant', 'access.read', 'access.revoke'],
     'the request pin carries the eight wired actions and no others');

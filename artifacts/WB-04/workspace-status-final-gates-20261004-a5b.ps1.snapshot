@@ -1,0 +1,123 @@
+$ErrorActionPreference='Stop'
+$PSNativeCommandUseErrorActionPreference=$false
+[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Console]::OutputEncoding
+$env:PYTHONUTF8='1'
+$env:PYTHONIOENCODING='utf-8'
+$env:pnpm_config_verify_deps_before_run='warn'
+$taskRepo=(Get-Location).Path
+$taskGuard='.runtime/workspace-test-binding-20261004-a5b.mjs'
+$taskStop=Join-Path $taskRepo '.runtime/wb04a-stop-after-gate'
+function Test-IntegerZero([object]$Code){return (($Code -is [int] -or $Code -is [long]) -and $Code -eq 0)}
+function Assert-Checkpoint {if(Test-Path -LiteralPath $taskStop){throw 'WB04A_STOP_AFTER_GATE'}}
+function Assert-Candidate {& node $taskGuard --check;if($LASTEXITCODE -ne 0){throw 'WB04A_R3_SOURCE_DRIFT'}}
+function Assert-Isolated {
+ $taskActors=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(electron|SidecarHost|MineruHost|PathBroker|SecretPrompt)\.exe$' -or ($_.Name -eq 'node.exe' -and $_.CommandLine -match 'tools[\\/](acceptance|portable)[\\/]run-')})
+ if($taskActors.Count){$taskActors | Select-Object ProcessId,ParentProcessId,Name,CommandLine;throw 'WB04A_COMPETING_NATIVE_ACTOR'}
+}
+Assert-Checkpoint
+Assert-Candidate
+Assert-Isolated
+$taskPrior=Get-Content -LiteralPath 'artifacts/WB-04/adoption-ordered-gates-progress.json' -Raw | ConvertFrom-Json
+if($taskPrior.revision -cne 'R3' -or $taskPrior.status -cne 'passed' -or $taskPrior.steps.Count -ne 13 -or @($taskPrior.steps | Where-Object {$_.status -cne 'passed' -or -not (Test-IntegerZero $_.exitCode) -or $_.execution -cne 'new-actual-parent-terminal'}).Count){throw 'Current R3 thirteen actual gates incomplete'}
+$taskCandidate='artifacts/WB-04/workspace-status-candidate-20261003-r3.json'
+$taskCandidateSha=(Get-FileHash -LiteralPath $taskCandidate).Hash.ToLowerInvariant()
+if($taskPrior.sourceCandidate.path -cne $taskCandidate -or $taskPrior.sourceCandidate.sha256 -cne $taskCandidateSha){throw 'R3 ordered candidate mismatch'}
+$taskCapturedCandidate=Get-Content -LiteralPath $taskCandidate -Raw | ConvertFrom-Json
+if([DateTimeOffset]::Parse($taskPrior.startedAt) -lt [DateTimeOffset]::Parse($taskCapturedCandidate.capturedAt)){throw 'R3 ordered queue predates the candidate'}
+$taskExpected=@('adoption-matrix','publish-rollback-window','discard-restart-window','portable-current-board-and-mutations','portable-full','independent-model-integrity','legacy-packaged-journey','packaged-publication-ipc','packaged-ipc-evidence','cancel-matrix','matrix-evidence','packaged-publication-controls','packaged-controls-evidence')
+$taskPreviousTime=[DateTimeOffset]::Parse($taskPrior.startedAt)
+for($taskIndex=0;$taskIndex -lt 13;$taskIndex++){
+ $taskPriorStep=$taskPrior.steps[$taskIndex]
+ if($taskPriorStep.name -cne $taskExpected[$taskIndex] -or $taskPriorStep.sourceCandidateSha256 -cne $taskCandidateSha){throw 'R3 ordered step identity mismatch'}
+ if((Get-FileHash -LiteralPath $taskPriorStep.log).Hash.ToLowerInvariant() -cne $taskPriorStep.logSha256){throw 'R3 ordered actual log drift'}
+ $taskBegin=[DateTimeOffset]::Parse($taskPriorStep.startedAt)
+ $taskEnd=[DateTimeOffset]::Parse($taskPriorStep.completedAt)
+ if($taskBegin -lt $taskPreviousTime -or $taskEnd -lt $taskBegin){throw 'R3 ordered actual step timing mismatch'}
+ $taskPreviousTime=$taskEnd
+}
+if($taskPrior.rollForward.path -cne 'artifacts/WB-04/workspace-status-roll-forward-20261003-r3.json' -or (Get-FileHash -LiteralPath $taskPrior.rollForward.path).Hash.ToLowerInvariant() -cne $taskPrior.rollForward.sha256){throw 'R3 ordered actual queue proof drift'}
+$taskRoll=Get-Content -LiteralPath $taskPrior.rollForward.path -Raw | ConvertFrom-Json
+if($taskRoll.status -cne 'passed' -or ($taskRoll.steps | ConvertTo-Json -Depth 18 -Compress) -cne ($taskPrior.steps | ConvertTo-Json -Depth 18 -Compress)){throw 'R3 canonical does not match actual queue steps'}
+& node .runtime/workspace-status-final-adoption-20261004-a4.mjs --check
+if($LASTEXITCODE -ne 0){throw 'R3 five-gate exact binding adoption failed'}
+$taskAdoption=Get-Content -LiteralPath 'artifacts/WB-04/workspace-status-final-adoption-proof-20261003-r3.json' -Raw | ConvertFrom-Json
+$taskRecord='artifacts/WB-04/final-gates-progress.json'
+$taskProgress=Get-Content -LiteralPath 'artifacts/WB-04/final-gates-failure-20261004-a4c.json' -Raw | ConvertFrom-Json -AsHashtable
+if($taskProgress.status -cne 'failed' -or $taskProgress.failure -cne 'full-regression-mutations actual exit 1' -or $taskProgress.steps.Count -ne 24){throw 'Unexpected prior final failure'}
+$taskRetained=@($taskProgress.steps[0..22])
+foreach($taskStep in $taskRetained){if($taskStep.status -cne 'passed' -or -not (Test-IntegerZero $taskStep.exitCode) -or (Get-FileHash -LiteralPath $taskStep.log).Hash.ToLowerInvariant() -cne $taskStep.logSha256){throw 'Retained actual final gate binding failure'}}
+$taskProgress.steps=$taskRetained
+$taskProgress.status='running'
+$taskProgress.Remove('failure')
+$taskProgress.resumedAt=(Get-Date).ToString('o')
+$taskProgress.retainedActualFinalGateCount=23
+$taskProgress.coordinatorManifest=[ordered]@{path='artifacts/WB-04/workspace-test-runner-snapshots-20261004-a5b.json';sha256=$env:WB04A_RUNNER_MANIFEST_SHA}
+$taskProgress.mutationFixtureOverlay=[ordered]@{path='artifacts/WB-04/workspace-mutation-candidate-20261004-a5.json';sha256='bd6f6d1f36a71b55323ecb46d595444ea29a43eaedeb2af81175b9eb2f3d4b36';sourceCount=205;retainedFullSourceCount=204;reason='Only M7 fixture isolates one expected overlap failure; actual prior full fresh retained with original times and 327 child receipts'}
+$taskProgress.previousFinalFailure='artifacts/WB-04/final-gates-failure-20261004-a4c.json'
+$taskGenerated='artifacts/WB-04/workspace-release-candidate-20261004-a2.json'
+$taskGeneratedSha=(Get-FileHash -LiteralPath $taskGenerated).Hash.ToLowerInvariant()
+$taskProgress.generatedOutputExtension=[ordered]@{path=$taskGenerated;sha256=$taskGeneratedSha;sourceCount=1;priorFailure='artifacts/WB-04/final-gates-failure-20261004-a1.json'}
+$taskTestOverlay='artifacts/WB-04/workspace-test-candidate-20261004-a4.json'
+$taskTestOverlaySha='9f0ec825bc71dffa507434d7361fd369c84ca88d9bf3483c87cc5c131f49502f'
+if((Get-FileHash -LiteralPath $taskTestOverlay).Hash.ToLowerInvariant() -cne $taskTestOverlaySha){throw 'Test overlay changed'}
+$taskProgress.testPolicyOverlay=[ordered]@{path=$taskTestOverlay;sha256=$taskTestOverlaySha;priorSourceCount=203;sourceCount=204;testPolicyChanges=7}
+$taskStaticPath='artifacts/WB-04/test-static-checks-20261004-a4.json'
+$taskStatic=Get-Content -LiteralPath $taskStaticPath -Raw | ConvertFrom-Json
+if($taskStatic.status -cne 'passed' -or $taskStatic.testPolicyOverlay.sha256 -cne $taskTestOverlaySha -or $taskStatic.steps.Count -ne 3){throw 'Current supplemental static checks incomplete'}
+foreach($taskStaticStep in $taskStatic.steps){if($taskStaticStep.status -cne 'passed' -or -not (Test-IntegerZero $taskStaticStep.exitCode) -or (Get-FileHash -LiteralPath $taskStaticStep.log).Hash.ToLowerInvariant() -cne $taskStaticStep.logSha256){throw 'Supplemental static check binding failure'}}
+$taskStaticExit=Get-Content -LiteralPath 'artifacts/WB-04/test-static-producer-exit-20261004-a4.json' -Raw | ConvertFrom-Json
+if(-not (Test-IntegerZero $taskStaticExit.exitCode)){throw 'Supplemental static producer did not exit zero'}
+$taskProgress.supplementalStaticChecks=[ordered]@{path=$taskStaticPath;sha256=(Get-FileHash -LiteralPath $taskStaticPath).Hash.ToLowerInvariant()}
+$taskCurrentStaticPath='artifacts/WB-04/test-static-checks-20261004-a5b.json'
+$taskCurrentStatic=Get-Content -LiteralPath $taskCurrentStaticPath -Raw | ConvertFrom-Json
+if($taskCurrentStatic.status -cne 'passed' -or $taskCurrentStatic.testPolicyOverlay.sha256 -cne $taskProgress.mutationFixtureOverlay.sha256 -or $taskCurrentStatic.steps.Count -ne 3){throw 'Current 205 static checks incomplete'}
+foreach($s in $taskCurrentStatic.steps){if($s.status -cne 'passed' -or -not (Test-IntegerZero $s.exitCode) -or (Get-FileHash -LiteralPath $s.log).Hash.ToLowerInvariant() -cne $s.logSha256){throw '205 static log binding failed'}}
+$taskCurrentStaticExit=Get-Content -LiteralPath 'artifacts/WB-04/test-static-producer-exit-20261004-a5b.json' -Raw | ConvertFrom-Json
+if(-not (Test-IntegerZero $taskCurrentStaticExit.exitCode)){throw '205 static parent failed'}
+$taskProgress.currentMutationStaticChecks=[ordered]@{path=$taskCurrentStaticPath;sha256=(Get-FileHash -LiteralPath $taskCurrentStaticPath).Hash.ToLowerInvariant()}
+$taskExtension='artifacts/WB-04/workspace-window-candidate-20261004-a1.json'
+$taskExtensionSha=(Get-FileHash -LiteralPath $taskExtension).Hash.ToLowerInvariant()
+$taskProgress.acceptanceExtension=[ordered]@{path=$taskExtension;sha256=$taskExtensionSha;sourceCount=2;productCandidatePreserved=$true}
+function Save-Progress {$taskProgress | ConvertTo-Json -Depth 18 | Set-Content -LiteralPath $taskRecord -Encoding utf8}
+function Adopt-Step([string]$Name){
+ Assert-Checkpoint
+ Assert-Candidate
+ Assert-Isolated
+ $taskStep=@($taskAdoption.steps | Where-Object {$_.name -ceq $Name})
+ if($taskStep.Count -ne 1 -or $taskStep[0].status -cne 'passed' -or -not (Test-IntegerZero $taskStep[0].exitCode) -or $taskStep[0].execution -cne 'adopted-current-binding-verified'){throw ('Invalid prior actual gate '+$Name)}
+ $taskProgress.steps+=$taskStep[0]
+ Save-Progress
+ Write-Output ($Name+' retained actual prior exit 0 with current byte bindings; original times retained')
+}
+function Run-Step([string]$Name,[scriptblock]$Action){
+ Assert-Checkpoint
+ Assert-Candidate
+ Assert-Isolated
+ $taskLog='artifacts/WB-04/workspace-status-final-'+$Name+'-20261004-a5b.log'
+ if(Test-Path -LiteralPath $taskLog){throw ('R3 final log exists '+$Name)}
+ $taskStep=[ordered]@{name=$Name;status='running';startedAt=(Get-Date).ToString('o');exitCode=$null;log=$taskLog;execution='new-actual-parent-terminal';sourceCandidateSha256=$taskCandidateSha;acceptanceExtensionSha256=$taskExtensionSha;generatedOutputExtensionSha256=$taskGeneratedSha;testPolicyOverlaySha256=$taskTestOverlaySha;mutationFixtureOverlaySha256=$taskProgress.mutationFixtureOverlay.sha256}
+ $taskProgress.steps+=$taskStep
+ Save-Progress
+ try{
+  & $Action *> $taskLog
+  $taskStep.exitCode=$LASTEXITCODE
+  $taskStep.logSha256=(Get-FileHash -LiteralPath $taskLog).Hash.ToLowerInvariant()
+  if(-not (Test-IntegerZero $taskStep.exitCode)){throw ($Name+' actual exit '+$taskStep.exitCode)}
+  Assert-Candidate
+  Assert-Isolated
+  $taskStep.status='passed'
+ }catch{$taskStep.status='failed';throw}
+ finally{$taskStep.completedAt=(Get-Date).ToString('o');Save-Progress}
+ Get-Content -LiteralPath $taskLog -Tail 5
+ Write-Output ($Name+' actual exit '+$taskStep.exitCode)
+ Assert-Checkpoint
+}
+try{
+ Save-Progress
+ Run-Step 'full-regression-mutations' {node tools/regression/run-full-regression-mutations.mjs}
+ Run-Step 'regression-evidence' {node --test tests/product/full-regression-acceptance-contract.test.mjs}
+ if($taskProgress.steps.Count -ne 25 -or @($taskProgress.steps | Where-Object {$_.status -cne 'passed' -or -not (Test-IntegerZero $_.exitCode)}).Count){throw 'R3 final twenty-five gates incomplete'}
+ $taskProgress.status='passed';$taskProgress.completedAt=(Get-Date).ToString('o');Save-Progress
+}catch{$taskProgress.status='failed';$taskProgress.failure=$_.Exception.Message;Save-Progress;Write-Error $_;exit 1}
+exit 0

@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: the T08.4 status is the aggregate of its own checks, never a written-in conclusion
+ok 1 - the T08.4 status is the aggregate of its own checks, never a written-in conclusion
+  ---
+  duration_ms: 3.9574
+  type: 'test'
+  ...
+# Subtest: the four clauses of the task are each carried by named checks that exist
+ok 2 - the four clauses of the task are each carried by named checks that exist
+  ---
+  duration_ms: 1.3368
+  type: 'test'
+  ...
+# Subtest: the battery is graded against its own declarations, key by key
+ok 3 - the battery is graded against its own declarations, key by key
+  ---
+  duration_ms: 1.0346
+  type: 'test'
+  ...
+# Subtest: every refusal code the layer can report is reachable, and every one is named
+ok 4 - every refusal code the layer can report is reachable, and every one is named
+  ---
+  duration_ms: 0.6523
+  type: 'test'
+  ...
+# Subtest: a signature is a claim about a release, not a copy of it
+ok 5 - a signature is a claim about a release, not a copy of it
+  ---
+  duration_ms: 0.8425
+  type: 'test'
+  ...
+# Subtest: the rule version is read out of the engine, and the artifact shows it has no entrance
+ok 6 - the rule version is read out of the engine, and the artifact shows it has no entrance
+  ---
+  duration_ms: 1.8297
+  type: 'test'
+  ...
+# Subtest: the contract the artifact quotes is the pinned one, and the pin is valid
+ok 7 - the contract the artifact quotes is the pinned one, and the pin is valid
+  ---
+  duration_ms: 4.2245
+  type: 'test'
+  ...
+# Subtest: the evidence is bound to the current engine sources
+ok 8 - the evidence is bound to the current engine sources
+  ---
+  duration_ms: 3.2879
+  type: 'test'
+  ...
+# Subtest: the vectors travel as fingerprints, not as the text they screened
+ok 9 - the vectors travel as fingerprints, not as the text they screened
+  ---
+  duration_ms: 0.711
+  type: 'test'
+  ...
+# Subtest: the control readings agree with the contract the pin declares
+ok 10 - the control readings agree with the contract the pin declares
+  ---
+  duration_ms: 0.7542
+  type: 'test'
+  ...
+# Subtest: the artifact records its limitations, its handovers, and nothing secret
+ok 11 - the artifact records its limitations, its handovers, and nothing secret
+  ---
+  duration_ms: 1.0827
+  type: 'test'
+  ...
+# Subtest: the mutation record declares before it breaks, equals its measurement, and has one control
+ok 12 - the mutation record declares before it breaks, equals its measurement, and has one control
+  ---
+  duration_ms: 0.7231
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 196.5592

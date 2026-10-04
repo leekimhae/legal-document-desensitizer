@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: the selection is drawn in the material's coordinates, paragraph by paragraph
+ok 1 - the selection is drawn in the material's coordinates, paragraph by paragraph
+  ---
+  duration_ms: 17.0595
+  type: 'test'
+  ...
+# Subtest: the token, the three scopes and the reach are printed before the rule is made
+ok 2 - the token, the three scopes and the reach are printed before the rule is made
+  ---
+  duration_ms: 5.2861
+  type: 'test'
+  ...
+# Subtest: a rule that crosses materials says so, and counts each material separately
+ok 3 - a rule that crosses materials says so, and counts each material separately
+  ---
+  duration_ms: 3.9048
+  type: 'test'
+  ...
+# Subtest: a selection across a paragraph break is one hit, drawn as the pieces it is
+ok 4 - a selection across a paragraph break is one hit, drawn as the pieces it is
+  ---
+  duration_ms: 2.3858
+  type: 'test'
+  ...
+# Subtest: the rules stay listed after a withdrawal, and the draft shows what it redacts
+ok 5 - the rules stay listed after a withdrawal, and the draft shows what it redacts
+  ---
+  duration_ms: 3.3501
+  type: 'test'
+  ...
+# Subtest: a plan or a draft the panel cannot vouch for is refused by name, never half-drawn
+ok 6 - a plan or a draft the panel cannot vouch for is refused by name, never half-drawn
+  ---
+  duration_ms: 5.4565
+  type: 'test'
+  ...
+# Subtest: the screen says what it is and what it is not
+ok 7 - the screen says what it is and what it is not
+  ---
+  duration_ms: 9.7647
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 794.5468

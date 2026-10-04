@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: pointer encoding is canonical raw v1 and a lost response replays after restart
+ok 1 - pointer encoding is canonical raw v1 and a lost response replays after restart
+  ---
+  duration_ms: 24.2072
+  type: 'test'
+  ...
+# Subtest: not-applied intent is abandoned; candidate or pending legacy journal blocks new writer
+ok 2 - not-applied intent is abandoned; candidate or pending legacy journal blocks new writer
+  ---
+  duration_ms: 22.8964
+  type: 'test'
+  ...
+# Subtest: token mismatch, truncated ledger and out-of-band pointer drift refuse without writing
+ok 3 - token mismatch, truncated ledger and out-of-band pointer drift refuse without writing
+  ---
+  duration_ms: 9.4828
+  type: 'test'
+  ...
+# Subtest: a fabricated scope cannot bypass the actual case-controller lock
+ok 4 - a fabricated scope cannot bypass the actual case-controller lock
+  ---
+  duration_ms: 0.7618
+  type: 'test'
+  ...
+# Subtest: guarded legacy adoption preserves earlier replay, including response/settlement loss
+ok 5 - guarded legacy adoption preserves earlier replay, including response/settlement loss
+  ---
+  duration_ms: 16.1524
+  type: 'test'
+  ...
+# Subtest: intent refuses pointer drift after admission and before writing its pending row
+ok 6 - intent refuses pointer drift after admission and before writing its pending row
+  ---
+  duration_ms: 5.6687
+  type: 'test'
+  ...
+# Subtest: adoption pending row must use the independently observed H6 pointer baseline
+ok 7 - adoption pending row must use the independently observed H6 pointer baseline
+  ---
+  duration_ms: 4.1976
+  type: 'test'
+  ...
+# Subtest: successful adoption stores its actual first receipt and does not duplicate a linked pointer edge
+ok 8 - successful adoption stores its actual first receipt and does not duplicate a linked pointer edge
+  ---
+  duration_ms: 27.1087
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 413.3663

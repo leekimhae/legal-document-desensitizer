@@ -81,7 +81,9 @@ async function run(): Promise<void> {
     assert.equal(denied.ok, false); assert.equal(denied.error.code, 'INVALID_REQUEST'); checks.narrowBridge = true;
     assert.doesNotMatch(await execute(window, 'document.body.innerText'), /合成内部|PRIVATE_PATH|publishRoot/);
     await until(window, `!document.querySelector('[data-action="select-files"]').disabled`);
-    assert.equal(await execute(window, `document.body.innerText.includes('尚未发布')`), true);
+    assert.equal(await execute(window, `document.querySelector('.workspace-summary')?.innerText.includes('发布状态：请在“发布给 Agent”查看')`), true);
+    assert.equal(await execute(window, `document.body.innerText.includes('工作区已创建')`), true);
+    assert.equal(await execute(window, `document.querySelector('.workspace-summary')?.innerText.includes('尚未发布')`), false);
     checks.honestBoundaryAndNoInternalPaths = true;
     await capture(window, 'workspace-1366x768.png', 1366, 768);
     await execute(window, `location.hash = 'review'; true`);

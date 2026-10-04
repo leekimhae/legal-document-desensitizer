@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const parse=b=>JSON.parse(b.toString().replace(/^\uFEFF/u,''));
+const baselinePath='artifacts/WB-04/workspace-test-extension-baseline-20261004-a4.json',baselineBytes=await readFile(baselinePath),baseline=parse(baselineBytes);
+const priorBytes=await readFile(baseline.priorCandidate.path);assert.equal(sha(priorBytes),baseline.priorCandidate.sha256);const prior=parse(priorBytes);
+const hashes={...prior.hashes},changes=[];
+for(const input of baseline.inputs){assert.equal(sha(await readFile(input.snapshot)),input.sha256);const current=sha(await readFile(input.path));if(current!==input.sha256){changes.push({path:input.path,before:input.sha256,after:current,scope:'acceptance test or file-local regression policy'});hashes[input.path]=current;}}
+for(const [p,h] of Object.entries(hashes))assert.equal(sha(await readFile(p)),h,'Undeclared source change: '+p);
+const immutableBindings=[];
+const preservation= parse(await readFile(baseline.actualFailedRun.path));
+for(const item of [...preservation.records.map(r=>({path:r.path,sha256:r.sha256})),preservation.producerReceipt,baseline.actualFailedRun]){assert.equal(sha(await readFile(item.path)),item.sha256);immutableBindings.push(item);}
+const oldRunnerManifests=[];
+for(const path of ['artifacts/WB-04/pause-handoff-20261003.json','artifacts/WB-04/workspace-window-runner-snapshots-20261004-a1.json','artifacts/WB-04/workspace-release-runner-snapshots-20261004-a2.json','artifacts/WB-04/workspace-release-runner-snapshots-20261004-a3.json'])oldRunnerManifests.push({path,sha256:sha(await readFile(path))});
+const failedFinalPath='artifacts/WB-04/final-gates-failure-20261004-a3.json';
+const candidate={task:'WB-04a',revision:'R3+A1+generated-pin+test-policy-overlay',capturedAt:new Date().toISOString(),priorCandidate:baseline.priorCandidate,baseline:{path:baselinePath,sha256:sha(baselineBytes)},failedFinal:{path:failedFinalPath,sha256:sha(await readFile(failedFinalPath)),retainedPassed:22},changes,hashes,immutableBindings,oldRunnerManifests};
+const bytes=Buffer.from(JSON.stringify(candidate,null,2)+'\n');
+await writeFile('artifacts/WB-04/workspace-test-candidate-20261004-a4.json',bytes,{flag:'wx'});
+const guardPath='.runtime/workspace-test-binding-20261004-a4.mjs',guard=await readFile(guardPath,'utf8');assert.equal(guard.split('__PINNED_CANDIDATE_SHA256__').length,2);
+await writeFile(guardPath,guard.replace('__PINNED_CANDIDATE_SHA256__',sha(bytes)));
+console.log(JSON.stringify({status:'created',sourceCount:Object.keys(hashes).length,changes:changes.map(c=>c.path),candidateSha256:sha(bytes)}));

@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: the adoption baseline runs once under the lock before any readiness witness
+ok 1 - the adoption baseline runs once under the lock before any readiness witness
+  ---
+  duration_ms: 2.3072
+  type: 'test'
+  ...
+# Subtest: a refused adoption baseline unlocks before preparation or publication
+ok 2 - a refused adoption baseline unlocks before preparation or publication
+  ---
+  duration_ms: 0.4174
+  type: 'test'
+  ...
+# Subtest: one lock spans witness, readiness, text, PNG binding and awaited publisher callback
+ok 3 - one lock spans witness, readiness, text, PNG binding and awaited publisher callback
+  ---
+  duration_ms: 0.1939
+  type: 'test'
+  ...
+# Subtest: derived safe text is removed under the lock after publication and after a late refusal
+ok 4 - derived safe text is removed under the lock after publication and after a late refusal
+  ---
+  duration_ms: 0.3166
+  type: 'test'
+  ...
+# Subtest: a preview witness changed during package preparation closes before publication
+ok 5 - a preview witness changed during package preparation closes before publication
+  ---
+  duration_ms: 0.1868
+  type: 'test'
+  ...
+# Subtest: session change before publish refuses, but a completed publish result is preserved
+ok 6 - session change before publish refuses, but a completed publish result is preserved
+  ---
+  duration_ms: 0.2603
+  type: 'test'
+  ...
+# Subtest: a completed callback with changed session is indeterminate and retains its result
+ok 7 - a completed callback with changed session is indeterminate and retains its result
+  ---
+  duration_ms: 0.3626
+  type: 'test'
+  ...
+# Subtest: a callback error after entry is indeterminate; a gate failure still rejects before entry
+ok 8 - a callback error after entry is indeterminate; a gate failure still rejects before entry
+  ---
+  duration_ms: 0.3576
+  type: 'test'
+  ...
+# Subtest: write-free plan credential preflight sees bound snapshot and rejects before publisher entry
+ok 9 - write-free plan credential preflight sees bound snapshot and rejects before publisher entry
+  ---
+  duration_ms: 0.1933
+  type: 'test'
+  ...
+# Subtest: normal callback outcome is complete; a lock exit error keeps its pointer fact
+ok 10 - normal callback outcome is complete; a lock exit error keeps its pointer fact
+  ---
+  duration_ms: 0.4233
+  type: 'test'
+  ...
+# Subtest: a returned receipt never completes without an independent matching pointer
+ok 11 - a returned receipt never completes without an independent matching pointer
+  ---
+  duration_ms: 0.3193
+  type: 'test'
+  ...
+# Subtest: a malformed callback receipt remains indeterminate with the observed pointer retained
+ok 12 - a malformed callback receipt remains indeterminate with the observed pointer retained
+  ---
+  duration_ms: 0.1241
+  type: 'test'
+  ...
+# Subtest: missing or malformed durable preview witness never reaches readiness or publication
+ok 13 - missing or malformed durable preview witness never reaches readiness or publication
+  ---
+  duration_ms: 0.1463
+  type: 'test'
+  ...
+# Subtest: readiness blockers or image binding drift close before the callback
+ok 14 - readiness blockers or image binding drift close before the callback
+  ---
+  duration_ms: 0.2379
+  type: 'test'
+  ...
+# Subtest: a readiness implementation cannot certify a different preview digest
+ok 15 - a readiness implementation cannot certify a different preview digest
+  ---
+  duration_ms: 0.1099
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.3129

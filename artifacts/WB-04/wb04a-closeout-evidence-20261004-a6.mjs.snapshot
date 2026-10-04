@@ -1,0 +1,386 @@
+import {assertHistoricalField} from './historical-time-representation-20261004-a6.mjs';
+import {verifyTranscriptRows,orderedTargets} from './acceptance-coordinator-contract-20261004-a4c.mjs';
+// R3 closeout: importing this module only exposes pure contracts. The CLI writes
+// receipts only after completed, current R3 queues and actual producer evidence.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile, lstat } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { formalReportPath } from './wb04a-formal-report-path.mjs';
+import { assertFreshAuthority, FRESH_SOURCE_PATHS } from './wb04a-fresh-authority-binding.mjs';
+import { CATEGORY_NAMES, CLOSING_CHECK, MEMBERSHIP, TEST_ROOTS } from '../tools/regression/categories.mjs';
+import { adoptionMatrixOutcome } from '../tools/acceptance/release-adoption-matrix-report.mjs';
+import { cancelMatrixOutcome } from '../tools/acceptance/release-cancel-matrix-report.mjs';
+import { reportOutcome } from '../tools/acceptance/release-ipc-window-report.mjs';
+import { discardWindowOutcome } from '../tools/acceptance/release-discard-window-report.mjs';
+import { packagedReleaseOutcome } from '../tools/portable/packaged-release-ipc-report.mjs';
+import { packagedReleaseUiOutcome } from '../tools/portable/packaged-release-ui-report.mjs';
+
+export const R3_CANDIDATE_PATH = 'artifacts/WB-04/workspace-status-candidate-20261003-r3.json';
+export const R3_CLOSEOUT_PATH = 'artifacts/WB-04/closeout-before-docs-20261004-a6.json';
+export const CANONICAL_CLOSEOUT_PATH = 'artifacts/WB-04/closeout-before-docs.json';
+export const R3_DELTA = Object.freeze(['desktop/renderer/src/WorkspacePanel.tsx',
+  'tests/product/packaged-release-ui-report.test.mjs', 'tests/product/packaged-ui-controls.test.mjs',
+  'tests/product/workspace-publication-status.test.mjs', 'tools/portable/journey/release-ui-main.mjs',
+  'tools/portable/packaged-release-ui-report.mjs']);
+export const ORDERED_NAMES = Object.freeze(['adoption-matrix', 'publish-rollback-window', 'discard-restart-window',
+  'portable-current-board-and-mutations', 'portable-full', 'independent-model-integrity', 'legacy-packaged-journey',
+  'packaged-publication-ipc', 'packaged-ipc-evidence', 'cancel-matrix', 'matrix-evidence',
+  'packaged-publication-controls', 'packaged-controls-evidence']);
+export const FINAL_NAMES = Object.freeze(['refresh-workspace-window', 'refresh-import-window', 'refresh-path-grants',
+  'refresh-agent-policy', 'refresh-recovery-window', 'refresh-document-service', 'refresh-mineru-service',
+  'refresh-mineru-ocr', 'refresh-document-routing', 'refresh-mineru-quality', 'refresh-routing-window',
+  'refresh-atomic-release', 'lint', 'typecheck', 'diff-check', 'schema', 'architecture', 'license-baseline',
+  'security-baseline', 'release-manifest', 'release-acceptance', 'release-evidence', 'full-fresh-regression',
+  'full-regression-mutations', 'regression-evidence']);
+const REUSABLE_NAMES = new Set(['refresh-path-grants', 'refresh-agent-policy', 'refresh-document-service',
+  'refresh-mineru-service', 'refresh-mineru-ocr']);
+const sha = (value) => createHash('sha256').update(value).digest('hex');
+const parse = (value) => JSON.parse(Buffer.from(value).toString('utf8').replace(/^\uFEFF/u, ''));
+const json = async (path) => parse(await readFile(path));
+const sorted = (values) => [...values].sort();
+const digestPattern = /^[a-f0-9]{64}$/u;
+const instant = (value, label) => {
+  assert.equal(typeof value, 'string', label); const stamp = Date.parse(value);
+  assert.ok(Number.isFinite(stamp), label); return stamp;
+};
+
+const ACTIVE_TEST_OVERLAY_PATH='artifacts/WB-04/workspace-test-candidate-20261004-a4.json';
+const ACTIVE_TEST_OVERLAY_SHA='9f0ec825bc71dffa507434d7361fd369c84ca88d9bf3483c87cc5c131f49502f';
+export function verifySourceCandidate(candidateBytes, expectedSha256, context) {
+  assert.equal(sha(candidateBytes), expectedSha256, 'Candidate record changed');
+  const candidate = parse(candidateBytes);
+  assert.equal(candidate.task, 'WB-04a'); assert.equal(candidate.revision, 'R3');
+  assert.equal(Object.keys(candidate.hashes).length, 200, 'R3 requires exactly 200 frozen inputs');
+  assert.deepEqual(candidate.changes.map((change) => change.path), [...R3_DELTA], 'R3 approved six deltas');
+  assert.equal(candidate.previousCandidate.path, 'artifacts/WB-04/packaged-ui-alignment-candidate-20261003-r2.json');
+  assert.equal(candidate.previousCandidate.sha256, sha(context.previousBytes), 'R2 historical candidate changed');
+  const previous = parse(context.previousBytes);
+  assert.equal(Object.keys(previous.hashes).length, 198); assert.equal(candidate.previousCandidate.sourceCount, 198);
+  assert.equal(candidate.previousCandidate.head, previous.head);
+  assert.equal(candidate.extensionBaseline.path, 'artifacts/WB-04/workspace-status-extension-baseline-20261003-r3.json');
+  assert.equal(candidate.extensionBaseline.sha256, sha(context.extensionBytes), 'Extension historical bytes changed');
+  const extension = parse(context.extensionBytes); assert.deepEqual(extension.previousCandidate, candidate.previousCandidate);
+  assert.deepEqual(extension.addedInputs.map((item) => item.path), [R3_DELTA[0], R3_DELTA[3]]);
+  const baseline = { ...previous.hashes };
+  for (const item of extension.addedInputs) {
+    assert.equal(Object.hasOwn(baseline, item.path), false);
+    assert.equal(item.previousExists, item.previousSha256 !== null);
+    if (item.previousExists) assert.match(item.previousSha256, digestPattern);
+    baseline[item.path] = item.previousSha256;
+  }
+  assert.deepEqual(sorted(Object.keys(candidate.hashes)), sorted(Object.keys(baseline)));
+  const changes = Object.entries(baseline).filter(([path, before]) => candidate.hashes[path] !== before)
+    .map(([path, before]) => ({ path, before, after: candidate.hashes[path] })).sort((x, y) => x.path.localeCompare(y.path, 'en'));
+  assert.deepEqual(changes, candidate.changes, 'Six deltas must match the preserved baseline bytes');
+  assert.deepEqual(sorted(Object.keys(context.currentRawSha256)), sorted(Object.keys(candidate.hashes)));
+  const testOverlay=context.testOverlayBytes?parse(context.testOverlayBytes):null;
+  if(testOverlay){
+    assert.equal(sha(context.testOverlayBytes),ACTIVE_TEST_OVERLAY_SHA,'Current test overlay changed');
+    assert.equal(testOverlay.priorCandidate.path,'artifacts/WB-04/workspace-release-candidate-20261004-a2.json');
+    for(const change of testOverlay.changes.filter(c=>Object.hasOwn(candidate.hashes,c.path)))assert.equal(change.before,candidate.hashes[change.path],'Overlay historical source mismatch');
+  }
+  for (const [path, expected] of Object.entries(candidate.hashes)) {
+    assert.match(expected, digestPattern, path);
+    const currentExpected=testOverlay?testOverlay.hashes[path]:expected;
+    assert.match(currentExpected,digestPattern,path);
+    assert.equal(context.currentRawSha256[path],currentExpected,'Current source under explicit test overlay: '+path);
+  }
+  return candidate;
+}
+
+export function assertReusedStep(step, context) {
+  assert.ok(context, 'Adopted gate requires independently read audit and checkpoint bytes');
+  assert.ok(REUSABLE_NAMES.has(step.name), 'Gate is outside approved R3 reuse set');
+  assert.equal(step.execution, 'adopted-current-binding-verified');
+  assert.equal(step.reuseAudit.path, 'artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json');
+  assert.equal(sha(context.auditBytes), step.reuseAudit.sha256, 'Reuse audit changed');
+  const audit = parse(context.auditBytes), checkpoint = parse(context.checkpointBytes);
+  assert.equal(audit.sourceCandidate.path, R3_CANDIDATE_PATH);
+  assert.equal(audit.sourceCandidate.sha256, context.candidateSha256);
+  assert.deepEqual(audit.historicalCheckpoint, step.historicalCheckpoint);
+  assert.equal(step.historicalCheckpoint.path, 'artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json');
+  assert.equal(sha(context.checkpointBytes), step.historicalCheckpoint.sha256, 'Original checkpoint changed');
+  const matches = audit.reports.filter((row) => row.path === step.reuseAudit.reportPath);
+  assert.equal(matches.length, 1); const row = matches[0];
+  for (const key of ['reusable', 'currentCompleteBindingPassed', 'sourceBindingsVerified', 'runtimeBindingsVerified',
+    'cleanupVerifiedWithinOriginalScope', 'cleanupSemanticsVerified', 'actualStepAndLogVerified',
+    'artifactStableAndOriginalCheckpointVerified']) assert.equal(row[key], true, 'Missing audited proof: ' + key);
+  assert.equal(step.report.path, row.path); assert.equal(step.report.sha256, row.reportSha256);
+  const originalReport = checkpoint.files.find((file) => file.path === row.path);
+  const originalFinal = checkpoint.files.find((file) => file.path === 'artifacts/WB-04/final-gates-progress.json');
+  assert.ok(originalReport); assert.ok(originalFinal);
+  assert.equal(sha(context.historicalFinalBytes), originalFinal.sha256, 'Historical final queue snapshot changed');
+  assert.equal(sha(context.historicalReportBytes), originalReport.sha256, 'Historical raw report snapshot changed');
+  assert.equal(sha(context.currentReportBytes), originalReport.sha256, 'Current adopted raw report changed');
+  assert.equal(row.reportSha256, originalReport.sha256);
+  const originalStep = parse(context.historicalFinalBytes).steps.find((item) => item.name === step.name);
+  assert.ok(originalStep); assert.equal(originalStep.status, 'passed'); assert.equal(originalStep.exitCode, 0);
+  assert.deepEqual(row.actualStep, originalStep, 'Audit must quote the complete original actual step');
+  for (const [key, value] of Object.entries(originalStep)) assertHistoricalField(key,step[key],value);
+  assert.equal(sha(context.logBytes), row.logSha256, 'Original parent log changed');
+  assert.equal(step.logSha256, row.logSha256);
+  assert.ok(row.sourceBindings.length > 0);
+  for (const binding of row.sourceBindings) {
+    assert.equal(binding.matchesExpected, true); assert.match(binding.rawSha256, digestPattern);
+    assert.equal(context.currentRawSourceSha256[binding.path], binding.rawSha256, 'Post-audit source changed: ' + binding.path);
+  }
+  for (const binding of [...row.nativeBindings, ...row.corpusAndLockBindings]) {
+    assert.notEqual(binding.matchesExpected, false, 'Audited runtime binding failed');
+    assert.match(binding.rawSha256, digestPattern);
+    assert.equal(context.currentRawRuntimeSha256[binding.path], binding.rawSha256, 'Post-audit runtime/corpus changed: ' + binding.path);
+  }
+  const adopted = instant(step.adoptedAt, 'Adoption timestamp');
+  assert.ok(adopted >= instant(originalStep.completedAt, 'Historical completion'));
+  if (audit.capturedAt) assert.ok(adopted >= instant(audit.capturedAt, 'Audit capture'));
+  return { execution: step.execution, name: step.name, startedAt: originalStep.startedAt, completedAt: originalStep.completedAt,
+    reuseAudit: step.reuseAudit, historicalCheckpoint: step.historicalCheckpoint, report: step.report,
+    cleanup: row.cleanup, cleanupVerificationBasis: row.cleanupVerificationBasis, runtimeVerificationBasis: row.runtimeVerificationBasis };
+}
+
+export function assertQueue(queue, names, expected) {
+  assert.equal(queue.revision, 'R3'); assert.equal(queue.status, 'passed');
+  assert.deepEqual(queue.sourceCandidate, { path: R3_CANDIDATE_PATH, sha256: expected.candidateSha256 });
+  assert.deepEqual(queue.steps.map((step) => step.name), [...names], 'Required gate order/count');
+  const begin = instant(queue.startedAt, 'Queue startedAt'), end = instant(queue.completedAt, 'Queue completedAt');
+  assert.ok(end >= begin); let lastActualEnd = begin;
+  for (const step of queue.steps) {
+    assert.equal(step.status, 'passed', step.name); assert.equal(step.exitCode, 0, step.name);
+    assert.match(step.logSha256, digestPattern); assert.equal(step.logSha256, expected.logSha256[step.log], 'Actual log changed: ' + step.name);
+    const started = instant(step.startedAt, step.name + ' startedAt'), completed = instant(step.completedAt, step.name + ' completedAt');
+    assert.ok(completed >= started, step.name + ' reversed times');
+    if (step.execution === 'adopted-current-binding-verified') {
+      assertReusedStep(step, expected.reuseContexts?.[step.name]);
+      const adopted = instant(step.adoptedAt, step.name + ' adoptedAt');
+      assert.ok(adopted <= end, step.name + ' adoption later than current queue completion');
+    } else {
+      assert.equal(step.execution, 'new-actual-parent-terminal', step.name + ' real execution provenance');
+      assert.equal(step.sourceCandidateSha256, expected.candidateSha256);
+      assert.ok(started >= lastActualEnd && completed <= end, step.name + ' outside sequential current execution');
+      lastActualEnd = completed;
+    }
+  }
+}
+
+export function assertOrderedRollForward(canonical, rollForwardBytes) {
+  assert.equal(canonical.rollForward.path, 'artifacts/WB-04/workspace-status-roll-forward-20261003-r3.json');
+  assert.equal(canonical.rollForward.sha256, sha(rollForwardBytes), 'Original R3 actual queue bytes changed');
+  const actual = parse(rollForwardBytes);
+  for (const key of ['revision', 'status', 'sourceCandidate', 'startedAt', 'completedAt', 'steps']) {
+    assert.deepEqual(canonical[key], actual[key], 'Canonical queue detached from actual parent execution: ' + key);
+  }
+}
+
+export function assertSourceCommit(receipt, expected) {
+  assert.equal(receipt.status, 'committed'); assert.match(receipt.head, /^[a-f0-9]{40}$/u);
+  assert.equal(receipt.head, expected.head, 'Documents require the already-existing source/evidence HEAD');
+  assert.deepEqual(receipt.sourceCandidate, expected.sourceCandidate); assert.deepEqual(receipt.closeout, expected.closeout);
+  assert.equal(expected.sourceCandidate.path, R3_CANDIDATE_PATH); assert.equal(expected.closeout.path, CANONICAL_CLOSEOUT_PATH);
+  assert.equal(expected.committedCandidateSha256, expected.sourceCandidate.sha256);
+  assert.equal(expected.committedCloseoutSha256, expected.closeout.sha256);
+  return assertCommittedSource(expected.candidate, expected);
+}
+
+export function assertCommittedSource(candidate, expected) {
+  assert.equal(Object.keys(candidate.hashes).length, 200);
+  assert.deepEqual(expected.acceptedRawSha256, candidate.hashes, 'Accepted current raw source bytes changed');
+  assert.deepEqual(sorted(Object.keys(expected.cleanBlobIds)), sorted(Object.keys(candidate.hashes)));
+  assert.deepEqual(sorted(Object.keys(expected.committedBlobIds)), sorted(Object.keys(candidate.hashes)));
+  for (const path of Object.keys(candidate.hashes)) {
+    assert.match(expected.cleanBlobIds[path], /^[a-f0-9]{40}$/u, 'Actual Git clean blob ID: ' + path);
+    assert.match(expected.committedBlobIds[path], /^[a-f0-9]{40}$/u, 'Actual committed Git blob ID: ' + path);
+    assert.equal(expected.cleanBlobIds[path], expected.committedBlobIds[path], 'Accepted source absent from cited commit: ' + path);
+  }
+  return { cleanSourceFiles: 200, acceptedRawSha256: expected.acceptedRawSha256,
+    cleanBlobIds: expected.cleanBlobIds, committedBlobIds: expected.committedBlobIds,
+    basis: 'Current accepted raw SHA256 verified separately; Git clean conversion object IDs equal the actual existing commit blobs' };
+}
+
+export function assertModel(rebuild, model, archive) {
+  assert.equal(rebuild.status, 'passed'); assert.match(rebuild.sha256, digestPattern); assert.equal(rebuild.sha256, archive.sha256);
+  assert.ok(Number.isInteger(rebuild.bytes) && rebuild.bytes > 0); assert.ok(Number.isInteger(model.bytes) && model.bytes > 0);
+  assert.equal(model.decodedBytes, model.bytes); assert.equal(model.bytes, rebuild.model.bytes);
+  assert.equal(model.actualZipCrc, model.zipHeaderCrc); assert.equal(model.actualZipCrc, rebuild.model.crc);
+  assert.equal(rebuild.archiveModelCrc, rebuild.model.crc); assert.equal(model.zipSha256, model.localSha256);
+  assert.match(model.zipSha256, digestPattern); assert.equal(model.zipSha256, rebuild.model.sha256); assert.deepEqual(model.wrongChunks, []);
+}
+
+export function assertFreshR3(report, step, expected) {
+  assert.equal(expected.categoryNames.length, 6); assert.equal(FRESH_SOURCE_PATHS.length, 5);
+  const proof = assertFreshAuthority(report, step, expected);
+  assert.ok(report.checks.every((check) => check.ok === true));
+  for (const key of ['casesFailed', 'filesPending', 'crashes']) assert.equal(report.measurements[key], 0, key);
+  assert.equal(report.measurements.casesPassed, report.measurements.casesRead);
+  return proof;
+}
+
+export async function writeReceipts(content, io = { read: async (path) => {
+  try { return await readFile(path); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+}, create: (path, value) => writeFile(path, value, { flag: 'wx' }), replace: (path, value) => writeFile(path, value) }) {
+  assert.equal(parse(content).revision, 'R3');
+  await io.create(R3_CLOSEOUT_PATH, content);
+  const previous = await io.read(CANONICAL_CLOSEOUT_PATH); let historicalCanonical = null;
+  if (previous && !Buffer.from(previous).equals(Buffer.from(content))) {
+    const path = `artifacts/WB-04/closeout-before-docs-history-${sha(previous)}.json`, existing = await io.read(path);
+    if (existing) assert.ok(Buffer.from(existing).equals(Buffer.from(previous)), 'Historical canonical bytes conflict');
+    else await io.create(path, previous);
+    historicalCanonical = { path, sha256: sha(previous) };
+  }
+  if (!previous) await io.create(CANONICAL_CLOSEOUT_PATH, content);
+  else if (!Buffer.from(previous).equals(Buffer.from(content))) await io.replace(CANONICAL_CLOSEOUT_PATH, content);
+  assert.equal(sha(await io.read(CANONICAL_CLOSEOUT_PATH)), sha(await io.read(R3_CLOSEOUT_PATH)));
+  return { path: CANONICAL_CLOSEOUT_PATH, immutablePath: R3_CLOSEOUT_PATH, sha256: sha(content), historicalCanonical };
+}
+
+async function reuseContext(step, candidateSha256) {
+  const auditBytes = await readFile(step.reuseAudit.path), audit = parse(auditBytes);
+  const checkpointBytes = await readFile(step.historicalCheckpoint.path), checkpoint = parse(checkpointBytes);
+  const row = audit.reports.find((item) => item.path === step.reuseAudit.reportPath); assert.ok(row);
+  const report = checkpoint.files.find((item) => item.path === row.path); assert.ok(report);
+  const final = checkpoint.files.find((item) => item.path === 'artifacts/WB-04/final-gates-progress.json'); assert.ok(final);
+  return { candidateSha256, auditBytes, checkpointBytes, historicalFinalBytes: await readFile(final.snapshot),
+    historicalReportBytes: await readFile(report.snapshot), currentReportBytes: await readFile(row.path), logBytes: await readFile(step.log),
+    currentRawSourceSha256: Object.fromEntries(await Promise.all(row.sourceBindings.map(async (item) => [item.path, sha(await readFile(item.path))]))),
+    currentRawRuntimeSha256: Object.fromEntries(await Promise.all([...row.nativeBindings, ...row.corpusAndLockBindings]
+      .map(async (item) => [item.path, sha(await readFile(item.path))]))) };
+}
+
+export async function captureCloseout() {
+  const candidateBytes = await readFile(R3_CANDIDATE_PATH), candidateSha256 = sha(candidateBytes), unverifiedCandidate = parse(candidateBytes);
+  const candidate = verifySourceCandidate(candidateBytes, candidateSha256, { previousBytes: await readFile(unverifiedCandidate.previousCandidate.path),
+    extensionBytes: await readFile(unverifiedCandidate.extensionBaseline.path), testOverlayBytes:await readFile(ACTIVE_TEST_OVERLAY_PATH),
+    currentRawSha256: Object.fromEntries(await Promise.all(Object.keys(unverifiedCandidate.hashes).map(async (path) => [path, sha(await readFile(path))]))) });
+  const ordered = await json('artifacts/WB-04/adoption-ordered-gates-progress.json'), final = await json('artifacts/WB-04/final-gates-progress.json');
+  assertOrderedRollForward(ordered, await readFile(ordered.rollForward.path));
+  for (const [queue, names] of [[ordered, ORDERED_NAMES], [final, FINAL_NAMES]]) {
+    const reuseContexts = {};
+    for (const step of queue.steps) if (step.execution === 'adopted-current-binding-verified') {
+      assert.equal(queue, final, 'R3 ordered gates must all be new actual executions'); reuseContexts[step.name] = await reuseContext(step, candidateSha256);
+    }
+    assertQueue(queue, names, { candidateSha256, reuseContexts,
+      logSha256: Object.fromEntries(await Promise.all(queue.steps.map(async (step) => [step.log, sha(await readFile(step.log))]))) });
+  }
+  assert.equal(final.orderedGatesStartedAt, ordered.startedAt);
+  assert.ok(instant(final.startedAt, 'Final start') >= instant(ordered.completedAt, 'Ordered completion'));
+  const formal = {}, formalSteps = { adoption: 'adoption-matrix', publication: 'publish-rollback-window', discard: 'discard-restart-window',
+    cancellation: 'cancel-matrix', packagedIpc: 'packaged-publication-ipc', packagedUi: 'packaged-publication-controls' };
+  async function add(name, path, outcome) {
+    const raw = await readFile(path), report = parse(raw), step = ordered.steps.find((item) => item.name === formalSteps[name]);
+    assert.equal(report.status, 'passed'); assert.ok(step);
+    const begin = instant(step.startedAt, name + ' step start'), end = instant(step.completedAt, name + ' step end');
+    const reportBegin = instant(report.startedAt, name + ' report start'), reportEnd = instant(report.completedAt, name + ' report end');
+    assert.ok(reportBegin >= begin && reportEnd >= reportBegin && reportEnd <= end, name + ' outside actual R3 execution');
+    const verdict = outcome(report); assert.equal(verdict.ok, true, verdict.message);
+    assert.equal(report.cleanup.absent, true); assert.equal(report.cleanup.nativeJournalCount, 0);
+    let caseLeaseEvidence;
+    if (Object.hasOwn(report.cleanup, 'caseLeaseCount')) { assert.equal(report.cleanup.caseLeaseCount, 0); caseLeaseEvidence = { count: 0, basis: 'explicit producer cleanup reading' }; }
+    else {
+      assert.equal(name, 'discard'); assert.equal(report.failure, null);
+      assert.ok(report.sourceHashes['tools/acceptance/release-window-cleanup.mjs']);
+      assert.match(await readFile('tools/acceptance/run-release-discard-window.mjs', 'utf8'), /await finishReleaseWindow\(temporary, !failure\)/u);
+      const cleanup = await readFile('tools/acceptance/release-window-cleanup.mjs', 'utf8');
+      assert.match(cleanup, /if \(passed\) assert\.equal\(caseLeaseCount, 0,/u); assert.match(cleanup, /if \(passed\) await rm\(root,/u);
+      caseLeaseEvidence = { count: 0, basis: 'bound producer zero-case-lease assertion before successful root deletion; not emitted as a report field',
+        source: 'tools/acceptance/release-window-cleanup.mjs', sha256: report.sourceHashes['tools/acceptance/release-window-cleanup.mjs'] };
+    }
+    await assert.rejects(lstat(report.cleanup.path), { code: 'ENOENT' }, name + ' owned cleanup root');
+    assert.deepEqual(report.sourceHashesAfter, report.sourceHashes);
+    for (const [source, expected] of Object.entries(report.sourceHashes)) {
+      const current = await readFile(source), normalized = /\.(?:ts|js|mjs|cjs|py|cs|json|html|css)$/iu.test(source)
+        ? Buffer.from(current.toString('utf8').replace(/\r\n?/gu, '\n')) : current;
+      assert.equal(sha(normalized), expected, 'Current formal source changed: ' + source);
+    }
+    if (name === 'cancellation' || name === 'packagedUi') {
+      assert.equal(typeof step.producerExitReceipt, 'string'); const exit = await json(step.producerExitReceipt);
+      assert.equal(exit.runId, report.runId); assert.equal(exit.exitCode, 0); assert.equal(exit.provenance, 'codex-terminal');
+      assert.equal(exit.report.sha256, sha(raw)); assert.equal(exit.log.path, step.log); assert.equal(exit.log.sha256, step.logSha256);
+      assert.equal(sha(await readFile(exit.report.path)), sha(raw));
+      if (name === 'cancellation') await assert.rejects(lstat(report.runtime.path), { code: 'ENOENT' });
+    }
+    formal[name] = { path, runId: report.runId, sha256: sha(raw), sourceCount: Object.keys(report.sourceHashes).length,
+      actualStep: step, phases: report.phases.map((phase) => ({ phase: phase.phase ?? phase.name, pid: phase.pid, exitCode: phase.exitCode,
+        signal: phase.signal, ...(Object.hasOwn(phase, 'timedOut') ? { timedOut: phase.timedOut } : {}) })), cleanup: report.cleanup, caseLeaseEvidence };
+    return report;
+  }
+  async function windowReport(stepName, prefix) {
+    const step = ordered.steps.find((item) => item.name === stepName); assert.ok(step);
+    const bytes = await readFile(step.log), text = bytes[0] === 0xff && bytes[1] === 0xfe ? bytes.subarray(2).toString('utf16le') : bytes.toString('utf8').replace(/^\uFEFF/u, '');
+    for (const line of text.trim().split(/\r?\n/u).reverse()) {
+      let summary; try { summary = JSON.parse(line); } catch { continue; }
+      if (!summary.reportPath?.includes(prefix)) continue;
+      const path = formalReportPath(summary, prefix), report = await json(path); assert.equal(report.runId, summary.runId); return path;
+    }
+    assert.fail('Missing actual completed report path for ' + stepName);
+  }
+  const adoption = await add('adoption', 'artifacts/WB-04/adoption-matrix.json', adoptionMatrixOutcome);
+  await add('publication', await windowReport('publish-rollback-window', 'release-ipc-window-'), reportOutcome);
+  await add('discard', await windowReport('discard-restart-window', 'release-discard-window-'), discardWindowOutcome);
+  const cancellation = await add('cancellation', 'artifacts/WB-04/cancel-matrix.json', cancelMatrixOutcome);
+  const ipc = await add('packagedIpc', 'artifacts/WB-04/packaged-release-ipc.json', packagedReleaseOutcome);
+  const ui = await add('packagedUi', 'artifacts/WB-04/packaged-release-ui.json', packagedReleaseUiOutcome);
+  assert.equal(ui.archive.sha256, ipc.archive.sha256);
+  const rebuild = await json('artifacts/WB-04/resume-portable-rebuild.json'), model = await json('artifacts/WB-04/resume-package-model-compare.json');
+  assertModel(rebuild, model, ui.archive);
+  const regressionBytes = await readFile('artifacts/T09.1/full-regression-acceptance.json'), regression = parse(regressionBytes);
+  const guard = spawnSync(process.execPath, ['.runtime/workspace-test-binding-20261004-a5b.mjs', '--check'], { encoding: 'utf8', timeout: 60000 });
+  assert.equal(guard.error, undefined); assert.equal(guard.signal, null); assert.equal(guard.status, 0, guard.stderr);
+  const expectedFreshSource = Object.fromEntries(await Promise.all(FRESH_SOURCE_PATHS.map(async (path) => [path, sha(Buffer.from((await readFile(path, 'utf8')).replaceAll('\r\n', '\n')))])));
+  const freshAuthority = assertFreshR3(regression, final.steps.find((step) => step.name === 'full-fresh-regression'),
+    { categoryNames: CATEGORY_NAMES, closingCheck: CLOSING_CHECK, membership: MEMBERSHIP, testRoots: TEST_ROOTS, sourceSha256: expectedFreshSource });
+  const extensionBytes=await readFile('artifacts/WB-04/workspace-window-candidate-20261004-a1.json'), acceptanceExtension=parse(extensionBytes);
+  assert.deepEqual(final.acceptanceExtension,{path:'artifacts/WB-04/workspace-window-candidate-20261004-a1.json',sha256:sha(extensionBytes),sourceCount:2,productCandidatePreserved:true});
+  for(const step of final.steps.filter(s=>s.execution==='new-actual-parent-terminal'))assert.equal(step.acceptanceExtensionSha256,sha(extensionBytes));
+  const generatedBytes=await readFile('artifacts/WB-04/workspace-release-candidate-20261004-a2.json'), generatedCandidate=parse(generatedBytes);
+  assert.deepEqual(final.generatedOutputExtension,{path:'artifacts/WB-04/workspace-release-candidate-20261004-a2.json',sha256:sha(generatedBytes),sourceCount:1,priorFailure:generatedCandidate.retainedFinal.path});
+  const retainedFinal=parse(await readFile(generatedCandidate.retainedFinal.path));assert.equal(sha(await readFile(generatedCandidate.retainedFinal.path)),generatedCandidate.retainedFinal.sha256);
+  assert.deepEqual(final.steps.slice(0,19),retainedFinal.steps.slice(0,19),'Retained original actual step records changed');
+  for(const step of final.steps.slice(19))assert.equal(step.generatedOutputExtensionSha256,sha(generatedBytes));
+  const retainedSecond=parse(await readFile('artifacts/WB-04/final-gates-failure-20261004-a2.json'));assert.deepEqual(final.steps.slice(0,21),retainedSecond.steps.slice(0,21),'Original 21 actual step records changed');
+  const testOverlayBytes=await readFile(ACTIVE_TEST_OVERLAY_PATH);assert.equal(sha(testOverlayBytes),ACTIVE_TEST_OVERLAY_SHA);const testOverlay=parse(testOverlayBytes);
+  assert.deepEqual(final.testPolicyOverlay,{path:ACTIVE_TEST_OVERLAY_PATH,sha256:ACTIVE_TEST_OVERLAY_SHA,priorSourceCount:203,sourceCount:Object.keys(testOverlay.hashes).length,testPolicyChanges:testOverlay.changes.length});
+  const priorFailed=parse(await readFile(testOverlay.failedFinal.path));assert.equal(sha(await readFile(testOverlay.failedFinal.path)),testOverlay.failedFinal.sha256);
+  assert.deepEqual(final.steps.slice(0,22),priorFailed.steps.slice(0,22),'Original 22 actual final step records changed');
+  for(const step of final.steps.slice(22))assert.equal(step.testPolicyOverlaySha256,ACTIVE_TEST_OVERLAY_SHA);
+  const staticBytes=await readFile(final.supplementalStaticChecks.path),staticReceipt=parse(staticBytes);assert.equal(sha(staticBytes),final.supplementalStaticChecks.sha256);
+  assert.equal(staticReceipt.status,'passed');assert.equal(staticReceipt.testPolicyOverlay.sha256,ACTIVE_TEST_OVERLAY_SHA);
+  assert.deepEqual(staticReceipt.steps.map(s=>s.name),['lint','typecheck','diff-check']);
+  for(const step of staticReceipt.steps){assert.equal(step.status,'passed');assert.equal(step.exitCode,0);assert.equal(sha(await readFile(step.log)),step.logSha256);}
+  assert.equal((await json('artifacts/WB-04/test-static-producer-exit-20261004-a4.json')).exitCode,0);
+  const transcriptRoot='artifacts/WB-04/fresh-transcript-20261004-a4c';
+  const transcriptIndexBytes=await readFile(transcriptRoot+'/index.jsonl'),transcriptIndex=transcriptIndexBytes.toString('utf8').trim().split('\n').map(parse);
+  const transcriptBinding=await json(transcriptRoot+'/binding.json'),transcriptExit=await json(transcriptRoot+'/producer-exit.json');
+  assert.equal(transcriptExit.exitCode,0);assert.equal(transcriptExit.records,transcriptIndex.length);
+  for(const [p,h] of Object.entries(transcriptBinding.sourceSha256))assert.equal(sha(await readFile(p)),h);
+  assert.equal(transcriptBinding.observerSha256,sha(await readFile('.runtime/regression-transcript-20261004-a4c.mjs')));
+  for(const row of transcriptIndex){assert.equal(row.status,0);assert.equal(row.error,null);assert.equal(row.signal,null);assert.equal(sha(await readFile(transcriptRoot+'/'+row.id+'.stdout.log')),row.stdoutSha256);assert.equal(sha(await readFile(transcriptRoot+'/'+row.id+'.stderr.log')),row.stderrSha256);}
+  const transcriptIdentity=verifyTranscriptRows(transcriptIndex,orderedTargets(regression.measurements.byCategory,CATEGORY_NAMES,MEMBERSHIP,CLOSING_CHECK),{root:resolve('.'),node:process.execPath,python:resolve('.runtime/python/python.exe'),closing:CLOSING_CHECK});
+  assert.deepEqual(final.coordinatorManifest,{path:'artifacts/WB-04/workspace-test-runner-snapshots-20261004-a5b.json',sha256:process.env.WB04A_RUNNER_MANIFEST_SHA});
+  const subprocessTranscript={root:transcriptRoot,indexSha256:sha(transcriptIndexBytes),records:transcriptIndex.length,identity:transcriptIdentity,producerExitCode:transcriptExit.exitCode};
+
+  const mutationBytes=await readFile('artifacts/WB-04/workspace-mutation-candidate-20261004-a5.json'),mutation=parse(mutationBytes);assert.equal(sha(mutationBytes),'bd6f6d1f36a71b55323ecb46d595444ea29a43eaedeb2af81175b9eb2f3d4b36');
+  const actualPrior=parse(await readFile('artifacts/WB-04/final-gates-failure-20261004-a4c.json'));assert.deepEqual(final.steps.slice(0,23),actualPrior.steps.slice(0,23),'Retained 23 actual records changed');
+  assert.equal(final.mutationFixtureOverlay.sha256,sha(mutationBytes));assert.equal(final.mutationFixtureOverlay.sourceCount,205);assert.equal(final.mutationFixtureOverlay.retainedFullSourceCount,204);
+  for(const s of final.steps.slice(23))assert.equal(s.mutationFixtureOverlaySha256,sha(mutationBytes));
+  assert.equal(sha(regressionBytes),mutation.retainedFull.sha256,'Fresh report must remain the actual prior full');
+  const currentStaticBytes=await readFile(final.currentMutationStaticChecks.path),currentStatic=parse(currentStaticBytes);assert.equal(sha(currentStaticBytes),final.currentMutationStaticChecks.sha256);assert.equal(currentStatic.status,'passed');assert.equal(currentStatic.testPolicyOverlay.sha256,sha(mutationBytes));assert.deepEqual(currentStatic.steps.map(s=>s.name),['lint','typecheck','diff-check']);
+  for(const s of currentStatic.steps){assert.equal(s.status,'passed');assert.equal(s.exitCode,0);assert.equal(sha(await readFile(s.log)),s.logSha256);}assert.equal((await json('artifacts/WB-04/test-static-producer-exit-20261004-a5b.json')).exitCode,0);
+  const measuredPaths = regression.measurements.byCategory.flatMap((category) => category.targets.map((target) => target.file));
+  const frozenPaths = sorted(new Set([...Object.keys(mutation.hashes), ...measuredPaths, CLOSING_CHECK, ...Object.keys(regression.sourceSha256)]
+    .filter((path) => Object.hasOwn(candidate.hashes, path) || (path !== 'README.md' && !path.startsWith('docs/') && path !== 'tests/product/project-navigation.test.mjs'))));
+  const frozenRawSha256 = Object.fromEntries(await Promise.all(frozenPaths.map(async (path) => [path, sha(await readFile(path))])));
+  const masterLogSha256 = Object.fromEntries(await Promise.all(['artifacts/WB-04/workspace-status-ordered-gates-20261003-r3.log',
+    'artifacts/WB-04/workspace-status-final-foreground-20261004-a1.log','artifacts/WB-04/workspace-status-final-foreground-20261004-a2.log','artifacts/WB-04/workspace-status-final-foreground-20261004-a3.log','artifacts/WB-04/workspace-status-final-foreground-20261004-a4c.log','artifacts/WB-04/workspace-status-final-foreground-20261004-a5b.log'].map(async (path) => [path, sha(await readFile(path))])));
+  const receipt = { revision: 'R3', scope: 'WB-04a local Windows synthetic acceptance; WB-04b unimplemented, WB-04 overall partial.',
+    historicalTimeRepresentation:{allowed:'Only trailing zeros in fractional seconds of adopted original startedAt/completedAt; original raw snapshots unchanged; seconds, zone and exact fractional instant must match',original23RecordsRetainedExactly:true}, capturedAt: new Date().toISOString(), currentSource:{path:'artifacts/WB-04/workspace-mutation-candidate-20261004-a5.json',sha256:sha(mutationBytes),sourceCount:205},mutationFixtureOverlay:final.mutationFixtureOverlay,currentMutationStaticChecks:final.currentMutationStaticChecks,retainedActualFresh:{sourceCount:204,step:actualPrior.steps[22],sha256:mutation.retainedFull.sha256}, ordered, final, formal, acceptanceExtension: final.acceptanceExtension, generatedOutputExtension:final.generatedOutputExtension, testPolicyOverlay:final.testPolicyOverlay, supplementalStaticChecks:final.supplementalStaticChecks, subprocessTranscript, coordinatorManifest:final.coordinatorManifest, sourceCandidate: { path: R3_CANDIDATE_PATH, sha256: candidateSha256, sourceCount: 200, deltaCount: 6, provenanceKind: 'preserved original R3; current test/policy deltas are explicitly overlaid' },
+    coverage: { adoption: adoption.rows.length, cancelExisting: cancellation.rows.length, cancelFirst: cancellation.firstPublicationRows.length,
+      cancellationPhases: cancellation.phases.length, actualSeedReleaseId: cancellation.seed.response.result.current.releaseId },
+    archive: ui.archive, rebuild, model, freshAuthority, masterLogSha256,
+    regression: { mode: regression.mode, measurements: regression.measurements, sourceSha256: regression.sourceSha256, plan: regression.plan,
+      measuredTestFiles: sorted(new Set(measuredPaths)), sha256: sha(regressionBytes) }, frozenRawSha256 };
+  const outputs = await writeReceipts(Buffer.from(JSON.stringify(receipt, null, 2) + '\n'));
+  console.log(JSON.stringify({ revision: 'R3', outputs, sourceCount: 200, deltaCount: 6, freshAuthority, formal: Object.fromEntries(Object.entries(formal).map(([name, value]) => [name, value.runId])) }));
+  return receipt;
+}
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await captureCloseout();

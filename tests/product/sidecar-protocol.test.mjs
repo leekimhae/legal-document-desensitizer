@@ -51,6 +51,21 @@ test('coalesced messages preserve order and strict UTF-8 Chinese errors round-tr
   stream.end();
 });
 
+test('Agent material conversation admits worker completion after checking', () => {
+  const releaseId = randomUUID(), documentId = randomUUID();
+  const input = { ...request(), method: 'agent.read-material', params: {
+    filePath: `C:\\case\\02_Agent脱敏材料\\versions\\${releaseId}\\documents\\${documentId}.md`,
+    fileIdentity: '00000001:0000000000000001',
+    relativePath: `documents/${documentId}.md`, sourceSha256: 'a'.repeat(64),
+    sourceBytes: 30, releaseId,
+  }, timeoutMs: 30_000 };
+  const conversation = new module.SidecarConversation(input);
+  for (const [index, stage] of ['starting', 'checking', 'complete'].entries()) {
+    assert.equal(conversation.accept({ ...progress(input, index + 1, (index + 1) * 25),
+      stage })?.type, 'progress', stage);
+  }
+});
+
 test('a named sensitive-engine refusal crosses the worker frame unchanged', () => {
   const stream = decoder();
   const input = request();

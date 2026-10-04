@@ -5,9 +5,11 @@ import { CASE_NEW_ERROR_CODES, caseErrorMessages, caseOwnedCodeSchema,
   from './case-contract.ts';
 import { RELEASE_04A_ACTIONS, RELEASE_PATH_CODES, RELEASE_TTL_MAX_MS, accessGrantViewSchema,
   accessReadResultSchema, accessRevokeViewSchema, releasePathCodeSchema, releasePlanViewSchema,
-  releasePublishedSchema, releasePublishCodeSchema, releasePublishMessages, releaseReadPathSchema,
+  releasePublishedSchema, releaseRollbackViewSchema, releasePublishCodeSchema, releasePublishMessages, releaseReadPathSchema,
   releaseRecoverViewSchema, releaseResultSchema, releaseReviewerSchema, releaseStatusViewSchema }
   from './release-actions-contract.ts';
+import { REVIEW_READINESS_BLOCKERS, reviewReadinessBlockerSchema }
+  from './review-readiness-contract.ts';
 
 // WB-02, second of the two new channels.  `release:v1` is where P07/P08 live:
 // planning, publishing, signing, rollback, release recovery, Agent access and the
@@ -90,7 +92,16 @@ export type ReleaseErrorCode = z.infer<typeof releaseErrorCodeSchema>;
  *  board that only widened the union and stopped would have produced exactly that
  *  bug, which is why the first run of the test file failed on it. */
 export const releaseErrorSchema = z.strictObject({ code: releaseErrorCodeSchema,
-  message: z.string().min(1).max(200) });
+  message: z.string().min(1).max(200),
+  blockers: z.array(reviewReadinessBlockerSchema).max(REVIEW_READINESS_BLOCKERS.length)
+    .optional() }).superRefine((error, ctx) => {
+  if (error.blockers === undefined) return;
+  if (error.code !== 'SENSITIVE_RELEASE_PLAN_STALE' || !error.blockers.length ||
+      error.blockers.some((blocker, index) => index > 0 &&
+        REVIEW_READINESS_BLOCKERS.indexOf(blocker)
+        <= REVIEW_READINESS_BLOCKERS.indexOf(error.blockers![index - 1])))
+    ctx.addIssue({ code: 'custom', message: 'Invalid release readiness blockers' });
+});
 export const RELEASE_INHERITED_NEW_CODES = CASE_NEW_ERROR_CODES;
 export const RELEASE_PATH_CODE_SET = RELEASE_PATH_CODES;
 
@@ -101,16 +112,17 @@ const base = { protocolVersion: z.literal(1), requestId: uuidSchema };
 // "the renderer sent something this step does not know" is a refusal about the
 // request rather than a field quietly ignored.
 export const releaseRequestSchema = z.discriminatedUnion('action', [
-  // 1. release.plan - read-only.  It recomputes the readiness and the three plans
-  //    under the case lock and answers whether a publish would be allowed.
-  z.strictObject({ ...base, action: z.literal('release.plan'), workspaceId: caseWorkspaceIdSchema }),
+  // 1. release.plan - read-only. The lawyer echoes the digest of the preview
+  //    actually inspected; Main validates a separate durable disk witness.
+  z.strictObject({ ...base, action: z.literal('release.plan'),
+    workspaceId: caseWorkspaceIdSchema, expectedPreviewDigest: digestSchema }),
   // 2. release.publish - return the one-time release ID issued with the plan
   //    digest, who asks for it, that this is one intent, and the case. Main must
   //    check the ID/digest pair against its case-locked plan record and consume it.
-  //    `expectedPreviewDigest` is a separate pending protocol decision.
+  //    The same lawyer preview digest must still match the disk witness.
   z.strictObject({ ...base, action: z.literal('release.publish'), workspaceId: caseWorkspaceIdSchema,
     releaseId: uuidSchema, planDigest: digestSchema, reviewer: releaseReviewerSchema,
-    clientToken: clientTokenSchema }),
+    expectedPreviewDigest: digestSchema, clientToken: clientTokenSchema }),
   // 3. release.status - read-only, and the action that must be able to say
   //    "there is a candidate nobody has claimed" after a restart (§3.7).
   z.strictObject({ ...base, action: z.literal('release.status'), workspaceId: caseWorkspaceIdSchema }),
@@ -123,8 +135,14 @@ export const releaseRequestSchema = z.discriminatedUnion('action', [
   //    "clean up around a candidate" and "make this candidate current" are the two
   //    answers a lawyer gives, and a default would let a caller express one while
   //    thinking the other.  §3.9's gate is what an `adopt: true` has to pass.
-  z.strictObject({ ...base, action: z.literal('release.recover'), workspaceId: caseWorkspaceIdSchema,
-    adopt: z.boolean(), clientToken: clientTokenSchema }),
+  z.discriminatedUnion('adopt', [
+    z.strictObject({ ...base, action: z.literal('release.recover'),
+      workspaceId: caseWorkspaceIdSchema, adopt: z.literal(true), releaseId: uuidSchema,
+      expectedPreviewDigest: digestSchema, clientToken: clientTokenSchema }),
+    z.strictObject({ ...base, action: z.literal('release.recover'),
+      workspaceId: caseWorkspaceIdSchema, adopt: z.literal(false),
+      expectedPreviewDigest: z.null(), clientToken: clientTokenSchema }),
+  ]),
   // 6. access.grant - a read-only lease on the version the pointer names *now*.
   z.strictObject({ ...base, action: z.literal('access.grant'), workspaceId: caseWorkspaceIdSchema,
     ttlMs: z.number().int().min(1).max(RELEASE_TTL_MAX_MS), clientToken: clientTokenSchema }),
@@ -164,18 +182,19 @@ export function matchesReleaseResponse(input: ReleaseRequest, response: ReleaseR
       return published.success && published.data.current.releaseId === input.releaseId;
     }
     case 'release.status': return releaseStatusViewSchema.safeParse(result).success;
-    case 'release.rollback': return releasePublishedSchema.safeParse(result).success;
+    case 'release.rollback': return releaseRollbackViewSchema.safeParse(result).success;
     case 'release.recover': return releaseRecoverViewSchema.safeParse(result).success;
     case 'access.grant': return accessGrantViewSchema.safeParse(result).success;
-    // Two arms, and the decision that they are the *only* two is in
-    // `release-actions-contract.ts`: replacing this with "any object" is how a
-    // search answer and a material answer would stop being distinguishable.
+    // Material and Main-mediated root markers have fixed shapes
+    // in `release-actions-contract.ts`; an arbitrary object cannot cross here.
     case 'access.read': return accessReadResultSchema.safeParse(result).success;
     case 'access.revoke': return accessRevokeViewSchema.safeParse(result).success;
   }
 }
 
-export function releaseFailure(requestId: string | null, code: ReleaseErrorCode): ReleaseResponse {
+export function releaseFailure(requestId: string | null, code: ReleaseErrorCode,
+  blockers?: readonly z.infer<typeof reviewReadinessBlockerSchema>[]): ReleaseResponse {
   return { protocolVersion: 1, requestId, ok: false,
-    error: { code, message: releaseErrorMessages[code] ?? code } };
+    error: { code, message: releaseErrorMessages[code] ?? code,
+      ...(blockers?.length ? { blockers: [...blockers] } : {}) } };
 }

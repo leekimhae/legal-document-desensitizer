@@ -32,6 +32,8 @@ const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 const hash = (bytes: string | Buffer) => createHash('sha256').update(bytes).digest('hex');
 const revisionName = (revision: number) => `${String(revision).padStart(8, '0')}.json`;
 const identitySchema=z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
+const publicationBindingSchema=z.strictObject({schemaVersion:z.literal(1),workspaceId:uuidSchema,
+  parentIdentity:identitySchema,rootIdentity:identitySchema});
 const creationSchema=z.strictObject({schemaVersion:z.literal(1),manifest:configurationManifestSchema,parentIdentity:identitySchema,stageIdentity:identitySchema.nullable()});
 const transactionSchema=z.discriminatedUnion('kind',[
   z.strictObject({schemaVersion:z.literal(1),kind:z.literal('configuration'),workspaceId:uuidSchema,previous:revisionSchema,next:configurationManifestSchema}),
@@ -124,6 +126,14 @@ export class WorkspaceStore {
     return { caseRoot: await plainDirectory(join(this.internalRoot, id)), publishRoot: manifest.publishRoot };
   }
 
+  // A missing old-case record is not evidence of a newly approved directory.
+  async publicationBinding(id: string): Promise<{parentIdentity:string;rootIdentity:string}> {
+    if(!uuidSchema.safeParse(id).success)invalid();
+    const binding=await readRecord(join(this.internalRoot,id,'00_任务配置/publication-root.json'),publicationBindingSchema);
+    if(binding.workspaceId!==id)invalid();
+    return {parentIdentity:binding.parentIdentity,rootIdentity:binding.rootIdentity};
+  }
+
   async saveConfiguration(id: string, expectedRevision: number, caseLabel: string): Promise<WorkspaceSummary> {
     return this.transaction(id,async()=>{
     const old = await this.read(id); const label = caseLabelSchema.parse(caseLabel);
@@ -200,6 +210,12 @@ export class WorkspaceStore {
       await broker.moveNew(stage,manifest.publishRoot,{identity:info.identity,anchor:parent,anchorIdentity:record.parentIdentity});
       await this.checkpoint('creation:published');
     }
+    if(!record.stageIdentity)recoveryFailed();
+    const publicationBinding={schemaVersion:1,workspaceId:id,
+      parentIdentity:record.parentIdentity,rootIdentity:record.stageIdentity};
+    await ensureFile(join(config,'publication-root.json'),json({payload:publicationBinding,
+      sha256:hash(JSON.stringify(publicationBinding))}));
+    await this.checkpoint('creation:publication-binding');
     await this.read(id);
     await cleanAtomicTemps(broker,this.creationPath(id));await removeOwned(broker,this.creationPath(id),this.internalRoot);
   }

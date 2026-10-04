@@ -1,0 +1,27 @@
+{
+  "task": "WB-04a stable final acceptance",
+  "revision": "R3",
+  "status": "failed",
+  "startedAt": "2026-10-03T23:12:41.9082214+08:00",
+  "orderedGatesStartedAt": "2026-10-03T10:41:05.2965827+08:00",
+  "sourceCandidate": {
+    "path": "artifacts/WB-04/workspace-status-candidate-20261003-r3.json",
+    "sha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a"
+  },
+  "adoptionProof": "artifacts/WB-04/workspace-status-final-adoption-proof-20261003-r3.json",
+  "scope": "Twenty new actual gates plus five prior actual exit0 service gates with unchanged byte bindings; true full fresh regression required",
+  "steps": [
+    {
+      "name": "refresh-workspace-window",
+      "status": "failed",
+      "startedAt": "2026-10-03T23:12:42.4628458+08:00",
+      "exitCode": 1,
+      "log": "artifacts/WB-04/workspace-status-final-refresh-workspace-window-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "12866965b9d1519ca43ce2e324291c66f79b864a966d4d1e2ef73d77e5001853",
+      "completedAt": "2026-10-03T23:12:44.0626992+08:00"
+    }
+  ],
+  "failure": "refresh-workspace-window actual exit 1"
+}

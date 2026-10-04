@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: the vocabulary is closed: two acts, two methods, five axes, five request keys
+ok 1 - the vocabulary is closed: two acts, two methods, five axes, five request keys
+  ---
+  duration_ms: 0.9133
+  type: 'test'
+  ...
+# Subtest: every refusal has a name, and a name nobody declared is not a name
+ok 2 - every refusal has a name, and a name nobody declared is not a name
+  ---
+  duration_ms: 0.7526
+  type: 'test'
+  ...
+# Subtest: the pin is a rule, not a description of itself
+ok 3 - the pin is a rule, not a description of itself
+  ---
+  duration_ms: 1.5739
+  type: 'test'
+  ...
+# Subtest: an actor, a time and a batch name are shapes rather than free text
+ok 4 - an actor, a time and a batch name are shapes rather than free text
+  ---
+  duration_ms: 0.6599
+  type: 'test'
+  ...
+# Subtest: a request is refused by hand, in the engine's own order, rather than by a schema
+ok 5 - a request is refused by hand, in the engine's own order, rather than by a schema
+  ---
+  duration_ms: 4.2111
+  type: 'test'
+  ...
+# Subtest: the plan is an enumeration: its counts are its lists' lengths, and matched is changed plus in force
+ok 6 - the plan is an enumeration: its counts are its lists' lengths, and matched is changed plus in force
+  ---
+  duration_ms: 19.8569
+  type: 'test'
+  ...
+# Subtest: the plan writes nothing, and confirmation is bound to the scope it was shown
+ok 7 - the plan writes nothing, and confirmation is bound to the scope it was shown
+  ---
+  duration_ms: 3.0543
+  type: 'test'
+  ...
+# Subtest: a merge is what makes one token legal for two entities, and only a merge does
+ok 8 - a merge is what makes one token legal for two entities, and only a merge does
+  ---
+  duration_ms: 9.1124
+  type: 'test'
+  ...
+# Subtest: the ledger names the decisions it produced, and carries no value it changed
+ok 9 - the ledger names the decisions it produced, and carries no value it changed
+  ---
+  duration_ms: 8.8315
+  type: 'test'
+  ...
+# Subtest: the structure check reads the chain as strings, and that is the boundary
+ok 10 - the structure check reads the chain as strings, and that is the boundary
+  ---
+  duration_ms: 9.3768
+  type: 'test'
+  ...
+# Subtest: the case reaches ready through the batch path, and what is not settled keeps it blocked
+ok 11 - the case reaches ready through the batch path, and what is not settled keeps it blocked
+  ---
+  duration_ms: 14.7746
+  type: 'test'
+  ...
+# Subtest: an act nobody took writes nothing, and an act the case cannot hold is refused
+ok 12 - an act nobody took writes nothing, and an act the case cannot hold is refused
+  ---
+  duration_ms: 1.1677
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 283.0894

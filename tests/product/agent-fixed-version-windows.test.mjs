@@ -99,7 +99,7 @@ test('old Agent SID cannot open new release bytes even when revoke reports PATH_
     await service.applyAcl(grant.id, binding, sid);
     assert.deepEqual(await probe(), {
       publicationList: false, versionsList: false,
-      boundList: true, nextList: false,
+      boundList: false, nextList: false,
       pointerRead: false, instructionsRead: false,
       boundRead: true, nextRead: false, siblingRead: false,
       boundWrite: false, boundDelete: false,
@@ -107,16 +107,11 @@ test('old Agent SID cannot open new release bytes even when revoke reports PATH_
     });
     for (const path of [publication, versions, oldVersion]) {
       const entries = aclEntries(path, sid);
-      // Native directory `read` emits a child-directory ACE plus an
-      // inherit-only child-file ACE; the two ancestor anchors emit one each.
-      assert.equal(entries.length, path === oldVersion ? 2 : 1, path);
-      if (path !== oldVersion)
-        assert.ok(entries.every(line => !line.includes('(CI)') && !line.includes('(OI)')), path);
-      else {
-        assert.ok(entries.some(line => line.includes('(CI)(RX)')));
-        assert.ok(entries.some(line => line.includes('(OI)(IO)(R)')));
-      }
+      // Agent traversal uses anchors; only manifest-listed files are readable.
+      assert.equal(entries.length, 1, path);
+      assert.ok(entries.every(line => !line.includes('(CI)') && !line.includes('(OI)')), path);
     }
+    assert.equal(aclEntries(oldFile, sid).length, 1);
     for (const path of [pointer, instructions, nextVersion, nextFile, sibling])
       assert.deepEqual(aclEntries(path, sid), [], path);
     await writeFile(pointer, JSON.stringify({ schemaVersion: 1, releaseId: nextId,
@@ -128,7 +123,7 @@ test('old Agent SID cannot open new release bytes even when revoke reports PATH_
     denyOldCleanup = true;
     await assert.rejects(service.revoke(grant.id, binding), { code: 'PATH_RECOVERY' });
     for (const path of [publication, versions, oldVersion])
-      assert.equal(aclEntries(path, sid).length, path === oldVersion ? 2 : 1,
+      assert.equal(aclEntries(path, sid).length, 1,
         `failed revoke lost old reach: ${path}`);
     assert.equal((await probe()).nextRead, false);
     denyOldCleanup = false;
@@ -242,10 +237,12 @@ test('renamed Agent version retains its SID ACE and revoke must keep recovery ev
     grant = await service.grantAgent(binding);
     await service.applyAcl(grant.id, binding, sid);
     await rename(version, moved); movedNow = true;
-    assert.equal(aclEntries(moved, sid).length, 2);
+    assert.equal(aclEntries(moved, sid).length, 1);
+    assert.equal(aclEntries(join(moved, 'manifest.json'), sid).length, 1);
     await assert.rejects(service.revoke(grant.id, binding), { code: 'PATH_RECOVERY' });
-    assert.equal(JSON.parse(await readFile(journal)).payload.schemaVersion, 5);
-    assert.equal(aclEntries(moved, sid).length, 2);
+    assert.equal(JSON.parse(await readFile(journal)).payload.schemaVersion, 7);
+    assert.equal(aclEntries(moved, sid).length, 1);
+    assert.equal(aclEntries(join(moved, 'manifest.json'), sid).length, 1);
     await rename(moved, version); movedNow = false;
     await service.revoke(grant.id, binding); grant = undefined;
     assert.deepEqual(aclEntries(version, sid), []);

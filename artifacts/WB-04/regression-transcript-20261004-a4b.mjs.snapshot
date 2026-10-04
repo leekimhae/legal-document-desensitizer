@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import childProcess from 'node:child_process';
+import {syncBuiltinESMExports} from 'node:module';
+import {createHash} from 'node:crypto';
+import {mkdirSync,writeFileSync,appendFileSync,readFileSync,existsSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const name=process.env.WB04A_TRANSCRIPT_NAME;
+assert.ok(['fresh-transcript-20261004-a4b','fresh-transcript-probe-20261004-a4c'].includes(name),'An explicit owned transcript directory is required');
+const root=resolve('artifacts/WB-04',name);
+assert.equal(existsSync(root),false,'Transcript directory must be fresh');
+mkdirSync(root);
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const binding={capturedAt:new Date().toISOString(),pid:process.pid,
+ observerSha256:sha(readFileSync(fileURLToPath(import.meta.url))),
+ sourceSha256:Object.fromEntries(['tools/regression/run-full-regression.mjs','tools/regression/categories.mjs','tools/regression/test-process.mjs'].map(p=>[p,sha(readFileSync(p))]))};
+writeFileSync(join(root,'binding.json'),JSON.stringify(binding,null,2)+'\n',{flag:'wx'});
+const actualSpawn=childProcess.spawnSync;
+let count=0;
+childProcess.spawnSync=function(...args){
+ const startedAt=new Date().toISOString(),started=Date.now();
+ const result=actualSpawn.apply(this,args);
+ const id=String(++count).padStart(4,'0'),stdout=result.stdout??'',stderr=result.stderr??'';
+ writeFileSync(join(root,id+'.stdout.log'),stdout,{flag:'wx'});
+ writeFileSync(join(root,id+'.stderr.log'),stderr,{flag:'wx'});
+ appendFileSync(join(root,'index.jsonl'),JSON.stringify({id,command:args[0],arguments:args[1],cwd:args[2]?.cwd??process.cwd(),startedAt,completedAt:new Date().toISOString(),durationMs:Date.now()-started,
+  status:result.status,signal:result.signal,error:result.error?.code??null,pid:result.pid,
+  stdoutSha256:sha(stdout),stderrSha256:sha(stderr)})+'\n');
+ return result; // Preserve the actual result object, including its error and exit.
+};
+syncBuiltinESMExports();
+process.on('exit',code=>writeFileSync(join(root,'producer-exit.json'),JSON.stringify({completedAt:new Date().toISOString(),pid:process.pid,exitCode:code,records:count},null,2)+'\n',{flag:'wx'}));

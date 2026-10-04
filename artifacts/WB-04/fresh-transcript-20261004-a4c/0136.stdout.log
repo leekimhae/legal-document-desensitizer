@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout
+ok 1 - workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout
+  ---
+  duration_ms: 2.8862
+  type: 'test'
+  ...
+# Subtest: valid status request returns a schema-bound result with its correlation ID
+ok 2 - valid status request returns a schema-bound result with its correlation ID
+  ---
+  duration_ms: 3.6123
+  type: 'test'
+  ...
+# Subtest: malformed, unknown and version-mismatched requests never execute handlers
+ok 3 - malformed, unknown and version-mismatched requests never execute handlers
+  ---
+  duration_ms: 0.6553
+  type: 'test'
+  ...
+# Subtest: invalid handler output and exceptions cannot leak private details
+ok 4 - invalid handler output and exceptions cannot leak private details
+  ---
+  duration_ms: 2.4308
+  type: 'test'
+  ...
+# Subtest: timeout aborts work once and discards a late successful result
+ok 5 - timeout aborts work once and discards a late successful result
+  ---
+  duration_ms: 35.8156
+  type: 'test'
+  ...
+# Subtest: cancellation settles the target and separately acknowledges whether it was active
+ok 6 - cancellation settles the target and separately acknowledges whether it was active
+  ---
+  duration_ms: 15.031
+  type: 'test'
+  ...
+# Subtest: a window cannot cancel another window request even if it knows the ID
+ok 7 - a window cannot cancel another window request even if it knows the ID
+  ---
+  duration_ms: 0.6257
+  type: 'test'
+  ...
+# Subtest: duplicate IDs never execute again, including after cancellation and completion
+ok 8 - duplicate IDs never execute again, including after cancellation and completion
+  ---
+  duration_ms: 0.5328
+  type: 'test'
+  ...
+# Subtest: closing a document aborts pending work and blocks new calls
+ok 9 - closing a document aborts pending work and blocks new calls
+  ---
+  duration_ms: 0.8001
+  type: 'test'
+  ...
+# Subtest: cancelled but uncooperative handlers still occupy execution slots
+ok 10 - cancelled but uncooperative handlers still occupy execution slots
+  ---
+  duration_ms: 13.7719
+  type: 'test'
+  ...
+# Subtest: request-ID budget rejects excess traffic without evicting replay protection
+ok 11 - request-ID budget rejects excess traffic without evicting replay protection
+  ---
+  duration_ms: 51.4033
+  type: 'test'
+  ...
+# Subtest: document replacement does not release execution capacity still held by old handlers
+ok 12 - document replacement does not release execution capacity still held by old handlers
+  ---
+  duration_ms: 9.6042
+  type: 'test'
+  ...
+# Subtest: admitted work remains cancellable after request-ID capacity and no-op cancel traffic
+ok 13 - admitted work remains cancellable after request-ID capacity and no-op cancel traffic
+  ---
+  duration_ms: 55.13
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 371.2185

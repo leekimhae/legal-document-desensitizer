@@ -1,0 +1,3361 @@
+{
+  "task": "WB-04a",
+  "scope": "real baseline publication, eight old-version cancellation/restarts, and two isolated first-publication discard/restarts",
+  "runId": "47925d48-e682-492f-9356-fbfbdb65b59a",
+  "startedAt": "2026-10-02T06:18:53.163Z",
+  "completedAt": "2026-10-02T12:52:36.130Z",
+  "status": "passed",
+  "failure": null,
+  "engineContract": {
+    "checkpoints": [
+      "staging-created",
+      "candidate-filled",
+      "candidate-prepared",
+      "version-committed",
+      "pointer-written",
+      "pointer-switched",
+      "instructions-written",
+      "done"
+    ],
+    "codes": [
+      "SENSITIVE_PUBLISH_ROOT_INVALID",
+      "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+      "SENSITIVE_PUBLISH_STAGING_INVALID",
+      "SENSITIVE_PUBLISH_CANDIDATE_INVALID",
+      "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE",
+      "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES",
+      "SENSITIVE_PUBLISH_LEDGER_INVALID",
+      "SENSITIVE_PUBLISH_VERSION_EXISTS",
+      "SENSITIVE_PUBLISH_POINTER_INVALID",
+      "SENSITIVE_PUBLISH_ALREADY_CURRENT",
+      "SENSITIVE_PUBLISH_JOURNAL_INVALID",
+      "SENSITIVE_PUBLISH_POINTER_DANGLING",
+      "SENSITIVE_PUBLISH_NO_VERSION",
+      "SENSITIVE_PUBLISH_CANDIDATE_DRIFT",
+      "SENSITIVE_PUBLISH_POINTER_DRIFT"
+    ],
+    "contentDigestExcludes": [
+      "manifest.json"
+    ],
+    "guardCodes": [
+      "SENSITIVE_PUBLISH_CANDIDATE_DRIFT",
+      "SENSITIVE_PUBLISH_POINTER_DRIFT"
+    ],
+    "journalKeys": [
+      "schemaVersion",
+      "releaseVersion",
+      "state",
+      "releaseId",
+      "staging"
+    ],
+    "journalName": ".CaseRedactor.publish-state.json",
+    "journalNameRule": "insert-rootKey-before-json-extension",
+    "journalStates": [
+      "idle",
+      "staging",
+      "committed"
+    ],
+    "journalStray": ".CaseRedactor.publish-state.json.next",
+    "layout": [
+      {
+        "directory": "documents",
+        "extensions": [
+          ".md"
+        ]
+      },
+      {
+        "directory": "tables",
+        "extensions": [
+          ".json"
+        ]
+      },
+      {
+        "directory": "assets",
+        "extensions": [
+          ".png"
+        ]
+      }
+    ],
+    "ledgerEntryKeys": [
+      "kind",
+      "releaseId",
+      "previousReleaseId",
+      "manifestDigest"
+    ],
+    "ledgerKeys": [
+      "schemaVersion",
+      "releaseVersion",
+      "entries"
+    ],
+    "ledgerKinds": [
+      "published",
+      "rolled-back"
+    ],
+    "ledgerName": ".CaseRedactor.release-ledger.json",
+    "ledgerRule": "append-only-beside-the-root-never-inside-it",
+    "ledgerStray": ".CaseRedactor.release-ledger.json.next",
+    "manifestCountKeys": [
+      "entryCount",
+      "byteCount"
+    ],
+    "manifestEntryKeys": [
+      "path",
+      "byteSize",
+      "digest"
+    ],
+    "manifestKeys": [
+      "schemaVersion",
+      "releaseVersion",
+      "releaseId",
+      "entries",
+      "counts",
+      "contentDigest",
+      "provenance"
+    ],
+    "manifestName": "manifest.json",
+    "maxEntries": 512,
+    "maxFileBytes": 1048576,
+    "messages": {
+      "SENSITIVE_PUBLISH_ALREADY_CURRENT": "这个版本就是当前版本，没有可切换的东西",
+      "SENSITIVE_PUBLISH_CANDIDATE_DRIFT": "校验过的候选与正在提交的候选不是同一棵树",
+      "SENSITIVE_PUBLISH_CANDIDATE_INVALID": "候选不是一份本层能交出去的版本",
+      "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE": "单份文件超过字节上限",
+      "SENSITIVE_PUBLISH_JOURNAL_INVALID": "恢复日志不是本层认识的文档",
+      "SENSITIVE_PUBLISH_LEDGER_INVALID": "发布台账不是本层认识的文档",
+      "SENSITIVE_PUBLISH_NO_VERSION": "没有可以回退到的版本",
+      "SENSITIVE_PUBLISH_POINTER_DANGLING": "指针指向的东西不是本层能背书的版本",
+      "SENSITIVE_PUBLISH_POINTER_DRIFT": "写出去的指针与读回来的指针不是同一份",
+      "SENSITIVE_PUBLISH_POINTER_INVALID": "当前的指针不是本层认识的文档",
+      "SENSITIVE_PUBLISH_RELEASE_ID_INVALID": "版本号不是本层认识的一个名字",
+      "SENSITIVE_PUBLISH_ROOT_INVALID": "发布区不是一个本层能按路径写进去的地方",
+      "SENSITIVE_PUBLISH_STAGING_INVALID": "暂存区与版本目录不在同一个卷上，或建不出来",
+      "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES": "条目数超过上限",
+      "SENSITIVE_PUBLISH_VERSION_EXISTS": "这个版本号已经发布过了，本层不覆盖它"
+    },
+    "nameRule": "nfkc-then-ascii-lowercase",
+    "pathCase": "insensitive",
+    "pathOrder": "utf8-bytes",
+    "pointerKeys": [
+      "schemaVersion",
+      "releaseId",
+      "manifestSha256"
+    ],
+    "pointerName": "current.json",
+    "pointerNextName": "current.json.next",
+    "pointerRule": "single-file-replace-never-truncate",
+    "pointerUnpublished": {
+      "manifestSha256": null,
+      "releaseId": null,
+      "schemaVersion": 1
+    },
+    "provenanceKeys": [
+      "sourcePlanDigest",
+      "indexDigest",
+      "reportDigest"
+    ],
+    "recoveryRule": "abstain-unless-exactly-one-candidate",
+    "releaseIdMaxLength": 64,
+    "releaseIdRule": "one-component-ascii-name-not-a-device",
+    "releaseVersion": "atomic-release-v1",
+    "rollbackRule": "target-is-named-never-inferred",
+    "rootFiles": [
+      "案件材料索引.md",
+      "safety-report.json"
+    ],
+    "rootInstructionsName": "AGENTS.md",
+    "rootScopeRule": "sha256-of-normcase-realpath-with-forward-slashes",
+    "rootStrays": [
+      "current.json.next",
+      "AGENTS.md.next"
+    ],
+    "schemaVersion": 1,
+    "stageCodes": {
+      "commit": [
+        "SENSITIVE_PUBLISH_VERSION_EXISTS"
+      ],
+      "recover": [
+        "SENSITIVE_PUBLISH_JOURNAL_INVALID",
+        "SENSITIVE_PUBLISH_POINTER_DANGLING",
+        "SENSITIVE_PUBLISH_NO_VERSION"
+      ],
+      "stage": [
+        "SENSITIVE_PUBLISH_ROOT_INVALID",
+        "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+        "SENSITIVE_PUBLISH_STAGING_INVALID",
+        "SENSITIVE_PUBLISH_CANDIDATE_INVALID",
+        "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE",
+        "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES",
+        "SENSITIVE_PUBLISH_LEDGER_INVALID"
+      ],
+      "switch": [
+        "SENSITIVE_PUBLISH_POINTER_INVALID",
+        "SENSITIVE_PUBLISH_ALREADY_CURRENT"
+      ]
+    },
+    "stages": [
+      "stage",
+      "commit",
+      "switch",
+      "recover"
+    ],
+    "stagingNameRule": "stagingPrefix-rootKey-uuid",
+    "stagingPrefix": ".CaseRedactor.publish-staging-",
+    "stagingRule": "sibling-of-the-root-on-the-same-volume",
+    "stopCodes": [
+      "SENSITIVE_PUBLISH_ROOT_INVALID",
+      "SENSITIVE_PUBLISH_RELEASE_ID_INVALID",
+      "SENSITIVE_PUBLISH_STAGING_INVALID",
+      "SENSITIVE_PUBLISH_CANDIDATE_INVALID",
+      "SENSITIVE_PUBLISH_ENTRY_TOO_LARGE",
+      "SENSITIVE_PUBLISH_TOO_MANY_ENTRIES",
+      "SENSITIVE_PUBLISH_LEDGER_INVALID",
+      "SENSITIVE_PUBLISH_VERSION_EXISTS",
+      "SENSITIVE_PUBLISH_POINTER_INVALID",
+      "SENSITIVE_PUBLISH_ALREADY_CURRENT",
+      "SENSITIVE_PUBLISH_JOURNAL_INVALID",
+      "SENSITIVE_PUBLISH_POINTER_DANGLING",
+      "SENSITIVE_PUBLISH_NO_VERSION"
+    ],
+    "versionRule": "one-rename-onto-a-name-that-does-not-exist",
+    "versionsDirectory": "versions"
+  },
+  "runtime": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-yVE4pA\\checkpoint-runtime",
+    "originalWorkerSha256": "9923fb910e45c3b21814f18f0515cea6b0449111126be13690bc8b238f90b210",
+    "pausedWorkerSha256": "76f911928365f0d7a53c4b0521c9165af58eed093bdcbdf4e0117b1e905867a1",
+    "integritySha256": "d8e8b20d8e31e707685002435b8cff736862e36720abafd291640015332102b1",
+    "nativeHostSha256": "e1d1478c3eae71a021b3ed68e10928aa6a12c7c5b40fb02175998c42281ed90b",
+    "sourceHashes": {
+      "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+      "python-core/desensitizer_core/markitdown_runtime.py": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
+      "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+      "python-core/desensitizer_core/publish/agent_access.py": "2aa77c258936233f4b33fe5e2ac4dcecbf2d2ef7eaa57fd4eb4709e0b3e00feb",
+      "python-core/desensitizer_core/publish/agent_index.py": "4666b1ca167a470fc57e9a8cf9e5697e53e1433b6c0fb886a537ca52f8aeffd3",
+      "python-core/desensitizer_core/publish/atomic_release.py": "e63229f29b89598790400f28f2cbe524c8d49dcadd15d9e6642a01fc573865f0",
+      "python-core/desensitizer_core/publish/final_text.py": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+      "python-core/desensitizer_core/publish/release_allowlist.py": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+      "python-core/desensitizer_core/publish/safe_markdown.py": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+      "python-core/desensitizer_core/publish/windows_acl.py": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+      "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+      "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
+      "python-core/desensitizer_core/sensitive/batch.py": "ce95329cd0fedbe5763022150d2afe77e051222e296945e5c3263221602dda09",
+      "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+      "python-core/desensitizer_core/sensitive/container.py": "9207e1d410c732c3cc5e7cad756953a0f32022b01496acbf2c77b624ad8684f9",
+      "python-core/desensitizer_core/sensitive/context.py": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+      "python-core/desensitizer_core/sensitive/decisions.py": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
+      "python-core/desensitizer_core/sensitive/folding.py": "5e975f9a88f0dd856f46133916fddd0a102294a3de6a020c308ac9316b2e78c8",
+      "python-core/desensitizer_core/sensitive/manual.py": "235dc86fa3f4d7885b0df4c6e7eae26e389bde0c54832a95c61f0c222e80241a",
+      "python-core/desensitizer_core/sensitive/passphrase.py": "583c0111806694302a69bbd5c5fc882063681b5ca54f2a9a28a932f6f52eab85",
+      "python-core/desensitizer_core/sensitive/preview.py": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
+      "python-core/desensitizer_core/sensitive/recovery.py": "220a00f892a097b6550aaf3fce83fb5d64db0232701adac5eae6cda2049975dc",
+      "python-core/desensitizer_core/sensitive/regions.py": "31e93dcb883c85760efad8281287ddafb047983bea333b83c762de8791a4db28",
+      "python-core/desensitizer_core/sensitive/resolution.py": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
+      "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
+      "python-core/desensitizer_core/sensitive/rules/__init__.py": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+      "python-core/desensitizer_core/sensitive/rules/_checks.py": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+      "python-core/desensitizer_core/sensitive/rules/_claim.py": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+      "python-core/desensitizer_core/sensitive/rules/_entity.py": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+      "python-core/desensitizer_core/sensitive/rules/_evidence.py": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+      "python-core/desensitizer_core/sensitive/rules/_lexicon.py": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+      "python-core/desensitizer_core/sensitive/rules/account.py": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7",
+      "python-core/desensitizer_core/sensitive/rules/address.py": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+      "python-core/desensitizer_core/sensitive/rules/bank_card.py": "35ee2bb3a13d67e3a5472ec89fcd3a4e01e07c6d3cf119d2281db0c34fe697c4",
+      "python-core/desensitizer_core/sensitive/rules/case_number.py": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+      "python-core/desensitizer_core/sensitive/rules/court.py": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+      "python-core/desensitizer_core/sensitive/rules/credit_code.py": "a273c3d97aec57d0985a9828367fbc46adf0a5aa4138be7a3886733b8701d208",
+      "python-core/desensitizer_core/sensitive/rules/email.py": "1be8a4a84598d57bfe6f7bd1cb00a8f511b090428b39b50d6d200e6610f5f788",
+      "python-core/desensitizer_core/sensitive/rules/id_card.py": "51c7f7117927a3f7e686e9af6b46302812679871976e0fc14f618a6038ede14c",
+      "python-core/desensitizer_core/sensitive/rules/name.py": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+      "python-core/desensitizer_core/sensitive/rules/organization.py": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+      "python-core/desensitizer_core/sensitive/rules/phone.py": "6c44365a141dd29337b3d93b95a12662a840418d18a117ad0d95a2a7ae99939c",
+      "python-core/desensitizer_core/sensitive/rules/plate.py": "1bdd2ab88c0dc7fb3b5f07bffb01c0fc55fc12810ec042ada1e2361e1043b5a3",
+      "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+      "python-core/desensitizer_core/sensitive/signature.py": "51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e",
+      "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+      "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+      "python-core/desensitizer_core/sensitive/verify.py": "7465b7a1f3ad069bd5f6c3ffaa8ea9a45a83ddd2edb450eebf72775a7fd037e3",
+      "python-core/desensitizer_core/sidecar_worker.py": "76f911928365f0d7a53c4b0521c9165af58eed093bdcbdf4e0117b1e905867a1",
+      "references/markitdown/runtime-lock.json": "b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a",
+      "references/runtime/python-3.12.10-embed-amd64.files.json": "ed947b54a7fe77313b133ab0ece66b85994f3ee48a3485441573545e210891a4"
+    },
+    "pauseSeconds": 3,
+    "boundary": "Only a scheduling pause after the actual engine checkpoint; no simulated writes or receipts."
+  },
+  "phases": [
+    {
+      "phase": "prepare-first-3",
+      "pid": 6572,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-prepare-first-3-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "7437193a220f726f2a6807dd21ac2d24163d0180a22b526207849b178175a825",
+      "budgetMs": 1606040,
+      "reviewedCasePrepared": true,
+      "proofPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-prepare-a007d54c-cfe2-4f4b-8018-72246677e3bc.json",
+      "proofSha256": "ce9f79c47a03f2466b89228f5a37d72c09e36f76dc94c5c1a1314b16ce6bae26"
+    },
+    {
+      "phase": "first-cancel-3",
+      "pid": 7112,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-first-cancel-3-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "72466bfdfcb65d329eb5025c177540a5169a7f5b69cf6fbd9af75ea0d02f130e",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "first-observe-3",
+      "pid": 26416,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-first-observe-3-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "first-discarded-restart-3",
+      "pid": 27628,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-first-discarded-restart-3-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "fe246ca5bf5b9c72967702263ea3542e696ff923465874ce6cf9310578e9e775",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "prepare-first-4",
+      "pid": 22816,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-prepare-first-4-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "43d0d00b4f5655463397548b19b109f0da267c061977724a3a47a8051022a455",
+      "budgetMs": 1606040,
+      "reviewedCasePrepared": true,
+      "proofPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-prepare-724cc759-4c33-4a1b-affa-c19cfe8a454c.json",
+      "proofSha256": "6afde747fe969552f204d75a06fd98a7d4e2c084783120bddc3c43851e9e4489"
+    },
+    {
+      "phase": "first-cancel-4",
+      "pid": 9180,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-first-cancel-4-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "0515cc2114aa4aace18f16e9731c1877c6e63df233ac1f1f83732ecbf33b23a1",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "first-observe-4",
+      "pid": 5148,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-first-observe-4-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "first-discarded-restart-4",
+      "pid": 28488,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-first-discarded-restart-4-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "fe246ca5bf5b9c72967702263ea3542e696ff923465874ce6cf9310578e9e775",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "prepare",
+      "pid": 16828,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-prepare-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "8c4ef5d42c0e5b51c8a8b2fa5970d391d19c32fdcce944d1a3673b00734f54da",
+      "budgetMs": 1606040,
+      "reviewedCasePrepared": true,
+      "proofPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-prepare-47925d48-e682-492f-9356-fbfbdb65b59a.json",
+      "proofSha256": "a2d52484719300a0da8154bf63c71fee5e40ed75b45d24f5814009163077ec67"
+    },
+    {
+      "phase": "seed",
+      "pid": 29668,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-seed-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "774a84a23830fcfec5bf3c39046085b582a646fa296467666637c7b7d1190e84",
+      "budgetMs": 4100000
+    },
+    {
+      "phase": "cancel-0",
+      "pid": 25812,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-cancel-0-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "6021b32b1cd291d2546071d200b06ee940383176ef76cfae6aa67c8229137b22",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "observe-0",
+      "pid": 24472,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-observe-0-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "cancel-1",
+      "pid": 16620,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-cancel-1-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "fc1f49d9ab1d42edbe680a46f05225fa3d085c3679d255dfe9a35ebf5fa03fcc",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "observe-1",
+      "pid": 6480,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-observe-1-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "cancel-2",
+      "pid": 512,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-cancel-2-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "b90ed3cb7de4b36a1125354e3800af54cfbb8400e73e4e09843e000f71c57181",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "observe-2",
+      "pid": 27764,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-observe-2-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "cancel-3",
+      "pid": 29512,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-cancel-3-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "7558f578f707c79ecb959b00eddc4eea192800ec5d8445c9c811efb0e3648f13",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "observe-3",
+      "pid": 23612,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-observe-3-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "cancel-4",
+      "pid": 9668,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-cancel-4-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "b3f992f3a69b35fc1d8c039f203e1c2fe02ec892fabbe880d6838cf03c07a93e",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "observe-4",
+      "pid": 2716,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-observe-4-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "cancel-5",
+      "pid": 7412,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-cancel-5-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "217b8fb0002b9382b847702f8d4a41ed9c583139014bf1625b4181fd8029aa50",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "observe-5",
+      "pid": 22684,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-observe-5-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "cancel-6",
+      "pid": 27504,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-cancel-6-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "32f2cb4cdd0e054bd206282a800ab052d0cdbebd1bef8fc9aa731255f010cc19",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "observe-6",
+      "pid": 27040,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-observe-6-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "3ed822f69b4b2c57b77680386983f77621707a1a04e1b59a12b4ceda39efa2c2",
+      "budgetMs": 1800000
+    },
+    {
+      "phase": "cancel-7",
+      "pid": 3612,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-cancel-7-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "7724bf09f36282475b5661a199d71331d8e23d0f43de9a04ccb976af80949a32",
+      "budgetMs": 3800000
+    },
+    {
+      "phase": "observe-7",
+      "pid": 26136,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-observe-7-47925d48-e682-492f-9356-fbfbdb65b59a.log",
+      "logSha256": "1305cc5c9be516e0af1bd24a86cd186e2238463bcb988d601af4692b7395e6a7",
+      "budgetMs": 1800000
+    }
+  ],
+  "seed": {
+    "runId": "47925d48-e682-492f-9356-fbfbdb65b59a",
+    "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+    "pid": 29668,
+    "confirmed": {
+      "protocolVersion": 1,
+      "requestId": "7b9916cc-6db7-43fe-906d-16926f08d65b",
+      "ok": true,
+      "result": {
+        "previewDigest": "ab1b684b092ffa9b8cabb53ac0e4b99a06ae8d1dd41b1c7f46ea4ef9a91c4754",
+        "contextDigest": "a0e70c50b09161acc1d04abb49ad8fa1d60419d9238cd488d2d6e43aa68b69f8",
+        "renderDigest": "b40f9540f8a69d709aecee6a50ecb87369c02044549a110236baa17c61b7626d"
+      }
+    },
+    "planned": {
+      "protocolVersion": 1,
+      "requestId": "4e63a5d9-9314-4fa1-8a0d-662006b935b4",
+      "ok": true,
+      "result": {
+        "publishable": true,
+        "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+        "planDigest": "0c10ae786060991fbea48ffa6f7e81a5b2a3c6c96e030dfc1f75bb56c4ba53c9",
+        "provenance": {
+          "sourcePlanDigest": "7a2d927ffb778fcdf51057673e8042a41dd55d963d924d008f1230d2095fed16",
+          "indexDigest": "f1bb27c057003861f6aa278b947318826b4c5b65a06559fa1246b275af3c641c",
+          "reportDigest": "523d5698d408fb0f3be81564b7057035f7b5ee80e22b39a8a948f8bb0c97a285"
+        },
+        "blockers": []
+      }
+    },
+    "response": {
+      "protocolVersion": 1,
+      "requestId": "1dc2fb81-3c39-41ea-bcec-c6e07e82f05f",
+      "ok": true,
+      "result": {
+        "current": {
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+        },
+        "reached": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared",
+          "version-committed",
+          "pointer-written",
+          "pointer-switched",
+          "instructions-written",
+          "done"
+        ]
+      }
+    },
+    "statusAnswer": {
+      "protocolVersion": 1,
+      "requestId": "7575700f-2041-4b06-a718-f19c20b9abbc",
+      "ok": true,
+      "result": {
+        "current": {
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+        },
+        "versions": [
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+        ],
+        "unclaimed": [],
+        "issues": []
+      }
+    },
+    "before": {
+      "publishedRelations": {},
+      "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+      "pointer": {
+        "schemaVersion": 1,
+        "releaseId": null,
+        "manifestSha256": null
+      },
+      "versions": {},
+      "stagingCount": 0,
+      "derivedPackageCount": 0,
+      "nativeJournalCount": 0,
+      "caseLeaseAbsent": true
+    },
+    "facts": {
+      "publishedRelations": {
+        "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "previousReleaseId": null
+        }
+      },
+      "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+      "pointer": {
+        "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+        "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+        "schemaVersion": 1
+      },
+      "versions": {
+        "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+      },
+      "stagingCount": 0,
+      "derivedPackageCount": 0,
+      "nativeJournalCount": 0,
+      "caseLeaseAbsent": true
+    },
+    "job": {
+      "jobId": "bf5ab61a-f20e-4287-b5b5-859d092ce936",
+      "triggered": 0,
+      "stages": [
+        "staging-created",
+        "candidate-filled",
+        "candidate-prepared",
+        "version-committed",
+        "pointer-written",
+        "pointer-switched",
+        "instructions-written",
+        "done"
+      ],
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "bf5ab61a-f20e-4287-b5b5-859d092ce936",
+          "event": "prepared",
+          "sid": "S-1-15-2-2782162035-3265645580-2074546304-584198506-2920127979-3253197194-1783097636"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "bf5ab61a-f20e-4287-b5b5-859d092ce936",
+          "event": "started",
+          "pid": 15232
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "bf5ab61a-f20e-4287-b5b5-859d092ce936",
+          "event": "exited",
+          "exitCode": 0,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "bf5ab61a-f20e-4287-b5b5-859d092ce936",
+          "event": "cleaned",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        }
+      ]
+    }
+  },
+  "firstPublicationRows": [
+    {
+      "index": 3,
+      "checkpoint": "version-committed",
+      "releaseId": "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5",
+      "workspaceId": "9033d93e-25cf-409a-9f55-fe73c82e312e",
+      "before": {
+        "publishedRelations": {},
+        "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+        "pointer": {
+          "schemaVersion": 1,
+          "releaseId": null,
+          "manifestSha256": null
+        },
+        "versions": {},
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {},
+        "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+        "pointer": {
+          "schemaVersion": 1,
+          "releaseId": null,
+          "manifestSha256": null
+        },
+        "versions": {
+          "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5": "263b76fbf82595c32cbd3d97dffb5810446260a71f6d9cabad697683be251ab2"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "b7636a38-8f7f-4300-a6d7-a71d5912a899",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "21dbf616-d15f-4d46-a4bc-2e014e3a7b4b",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared",
+          "version-committed"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "21dbf616-d15f-4d46-a4bc-2e014e3a7b4b",
+            "event": "prepared",
+            "sid": "S-1-15-2-1447951782-1334294231-4280979109-2543535516-2293145623-1092281242-2342656752"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "21dbf616-d15f-4d46-a4bc-2e014e3a7b4b",
+            "event": "started",
+            "pid": 19532
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "21dbf616-d15f-4d46-a4bc-2e014e3a7b4b",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "21dbf616-d15f-4d46-a4bc-2e014e3a7b4b",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 7112,
+      "restart": {
+        "pid": 26416,
+        "status": {
+          "current": null,
+          "versions": [
+            "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5"
+          ],
+          "unclaimed": [
+            "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5"
+          ],
+          "issues": [
+            "journal:in-flight"
+          ]
+        },
+        "before": "49b4e18adfe1a0448a0bc58260edb76e2494abd464aa88e5f87b19a25ef303ad",
+        "after": "49b4e18adfe1a0448a0bc58260edb76e2494abd464aa88e5f87b19a25ef303ad",
+        "facts": {
+          "publishedRelations": {},
+          "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+          "pointer": {
+            "schemaVersion": 1,
+            "releaseId": null,
+            "manifestSha256": null
+          },
+          "versions": {
+            "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5": "263b76fbf82595c32cbd3d97dffb5810446260a71f6d9cabad697683be251ab2"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "49b4e18adfe1a0448a0bc58260edb76e2494abd464aa88e5f87b19a25ef303ad",
+        "after": "49b4e18adfe1a0448a0bc58260edb76e2494abd464aa88e5f87b19a25ef303ad",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "128d1c11-f77e-4d88-934d-211d70597ce0",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": null,
+            "actions": [
+              "kept-unreferenced:8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5",
+              "cleared-journal"
+            ],
+            "unreferenced": [
+              "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5"
+            ]
+          }
+        },
+        "before": {
+          "publishedRelations": {},
+          "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+          "pointer": {
+            "schemaVersion": 1,
+            "releaseId": null,
+            "manifestSha256": null
+          },
+          "versions": {
+            "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5": "263b76fbf82595c32cbd3d97dffb5810446260a71f6d9cabad697683be251ab2"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {},
+          "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+          "pointer": {
+            "schemaVersion": 1,
+            "releaseId": null,
+            "manifestSha256": null
+          },
+          "versions": {
+            "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5": "263b76fbf82595c32cbd3d97dffb5810446260a71f6d9cabad697683be251ab2"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "discardedRestart": {
+        "pid": 27628,
+        "status": {
+          "current": null,
+          "versions": [
+            "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5"
+          ],
+          "unclaimed": [
+            "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5"
+          ],
+          "issues": []
+        },
+        "before": "025997670cb097447c877984c374a370626ac3ea8f73ba5f676e05d0c3449692",
+        "after": "025997670cb097447c877984c374a370626ac3ea8f73ba5f676e05d0c3449692",
+        "facts": {
+          "publishedRelations": {},
+          "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+          "pointer": {
+            "schemaVersion": 1,
+            "releaseId": null,
+            "manifestSha256": null
+          },
+          "versions": {
+            "8ea9ed2e-c1ec-4b69-a6b5-d0b0da95d0e5": "263b76fbf82595c32cbd3d97dffb5810446260a71f6d9cabad697683be251ab2"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    },
+    {
+      "index": 4,
+      "checkpoint": "pointer-written",
+      "releaseId": "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed",
+      "workspaceId": "0f6de7d4-01ad-4c46-9ccd-00631c8454fc",
+      "before": {
+        "publishedRelations": {},
+        "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+        "pointer": {
+          "schemaVersion": 1,
+          "releaseId": null,
+          "manifestSha256": null
+        },
+        "versions": {},
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {},
+        "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+        "pointer": {
+          "schemaVersion": 1,
+          "releaseId": null,
+          "manifestSha256": null
+        },
+        "versions": {
+          "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed": "6fc868c2bbac6b218bb58564effdbed1b7ca639ff643153ef326d260cd4db63c"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "d964029d-c111-4490-b474-2e2b278277cd",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "fc70d7e5-5a45-4a3b-b769-071eb2a73d70",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared",
+          "version-committed",
+          "pointer-written"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "fc70d7e5-5a45-4a3b-b769-071eb2a73d70",
+            "event": "prepared",
+            "sid": "S-1-15-2-1608972967-2860312252-4007582950-547778163-543937214-3614590684-1279329702"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "fc70d7e5-5a45-4a3b-b769-071eb2a73d70",
+            "event": "started",
+            "pid": 9524
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "fc70d7e5-5a45-4a3b-b769-071eb2a73d70",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "fc70d7e5-5a45-4a3b-b769-071eb2a73d70",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 9180,
+      "restart": {
+        "pid": 5148,
+        "status": {
+          "current": null,
+          "versions": [
+            "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed"
+          ],
+          "unclaimed": [
+            "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed"
+          ],
+          "issues": [
+            "stray:current.json.next",
+            "journal:in-flight"
+          ]
+        },
+        "before": "ed1ff92b375b024177d1cbd69005bb92b418476c98e3e417d3df859c49a74a91",
+        "after": "ed1ff92b375b024177d1cbd69005bb92b418476c98e3e417d3df859c49a74a91",
+        "facts": {
+          "publishedRelations": {},
+          "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+          "pointer": {
+            "schemaVersion": 1,
+            "releaseId": null,
+            "manifestSha256": null
+          },
+          "versions": {
+            "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed": "6fc868c2bbac6b218bb58564effdbed1b7ca639ff643153ef326d260cd4db63c"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "ed1ff92b375b024177d1cbd69005bb92b418476c98e3e417d3df859c49a74a91",
+        "after": "ed1ff92b375b024177d1cbd69005bb92b418476c98e3e417d3df859c49a74a91",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "f9bbde3e-6e26-4582-910f-f8dcff88e494",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": null,
+            "actions": [
+              "removed-stray:current.json.next",
+              "kept-unreferenced:6504a8aa-dc19-4113-a6de-1a6e5d30d8ed",
+              "cleared-journal"
+            ],
+            "unreferenced": [
+              "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed"
+            ]
+          }
+        },
+        "before": {
+          "publishedRelations": {},
+          "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+          "pointer": {
+            "schemaVersion": 1,
+            "releaseId": null,
+            "manifestSha256": null
+          },
+          "versions": {
+            "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed": "6fc868c2bbac6b218bb58564effdbed1b7ca639ff643153ef326d260cd4db63c"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {},
+          "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+          "pointer": {
+            "schemaVersion": 1,
+            "releaseId": null,
+            "manifestSha256": null
+          },
+          "versions": {
+            "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed": "6fc868c2bbac6b218bb58564effdbed1b7ca639ff643153ef326d260cd4db63c"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "discardedRestart": {
+        "pid": 28488,
+        "status": {
+          "current": null,
+          "versions": [
+            "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed"
+          ],
+          "unclaimed": [
+            "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed"
+          ],
+          "issues": []
+        },
+        "before": "399b8e9533892cda373423b4bf8f4b383c356a7139730f02c29f036b496092cc",
+        "after": "399b8e9533892cda373423b4bf8f4b383c356a7139730f02c29f036b496092cc",
+        "facts": {
+          "publishedRelations": {},
+          "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+          "pointer": {
+            "schemaVersion": 1,
+            "releaseId": null,
+            "manifestSha256": null
+          },
+          "versions": {
+            "6504a8aa-dc19-4113-a6de-1a6e5d30d8ed": "6fc868c2bbac6b218bb58564effdbed1b7ca639ff643153ef326d260cd4db63c"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "checkpoint": "staging-created",
+      "releaseId": "6ea1064e-b59a-436b-a58a-50c2724caeb8",
+      "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+      "before": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 1,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "210eda1b-69c1-4ee9-a40c-77ee09a93f25",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "267b8dd9-b2c5-4f12-9b3f-b6a3f3d4b282",
+        "triggered": 1,
+        "stages": [
+          "staging-created"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "267b8dd9-b2c5-4f12-9b3f-b6a3f3d4b282",
+            "event": "prepared",
+            "sid": "S-1-15-2-4115006892-3185753374-1951088104-1879730189-1042285355-4266065247-1078539491"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "267b8dd9-b2c5-4f12-9b3f-b6a3f3d4b282",
+            "event": "started",
+            "pid": 8984
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "267b8dd9-b2c5-4f12-9b3f-b6a3f3d4b282",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "267b8dd9-b2c5-4f12-9b3f-b6a3f3d4b282",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 25812,
+      "restart": {
+        "pid": 24472,
+        "status": {
+          "current": {
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+          },
+          "versions": [
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          ],
+          "unclaimed": [],
+          "issues": [
+            "staging:unpublished-candidate",
+            "journal:in-flight"
+          ]
+        },
+        "before": "058fefb86b518ee55be70ecc5e391704f763202174b340433ce37b20fb318a8f",
+        "after": "058fefb86b518ee55be70ecc5e391704f763202174b340433ce37b20fb318a8f",
+        "facts": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 1,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "058fefb86b518ee55be70ecc5e391704f763202174b340433ce37b20fb318a8f",
+        "after": "058fefb86b518ee55be70ecc5e391704f763202174b340433ce37b20fb318a8f",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "104f1644-1515-49de-b4f8-b7862c4fc399",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": {
+              "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+            },
+            "actions": [
+              "removed-staging:.CaseRedactor.publish-staging-79046d6e60fba75fbe637a849e7026bff0737f6bd36fc163a51fae90fb10ac05-267b8dd9-b2c5-4f12-9b3f-b6a3f3d4b282",
+              "cleared-journal"
+            ],
+            "unreferenced": []
+          }
+        },
+        "before": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 1,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    },
+    {
+      "index": 1,
+      "checkpoint": "candidate-filled",
+      "releaseId": "dc301c71-2981-4b1d-8238-1adde4fcf9e2",
+      "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+      "before": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 1,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "1408ed1d-4dcc-4e97-b5e6-ed305ce26cc4",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "5b702b83-8874-469a-859a-9f69638da850",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "5b702b83-8874-469a-859a-9f69638da850",
+            "event": "prepared",
+            "sid": "S-1-15-2-2321149932-4199532006-4168932511-3611121496-2561073714-2364118747-3004089878"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "5b702b83-8874-469a-859a-9f69638da850",
+            "event": "started",
+            "pid": 7640
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "5b702b83-8874-469a-859a-9f69638da850",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "5b702b83-8874-469a-859a-9f69638da850",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 16620,
+      "restart": {
+        "pid": 6480,
+        "status": {
+          "current": {
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+          },
+          "versions": [
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          ],
+          "unclaimed": [],
+          "issues": [
+            "staging:unpublished-candidate",
+            "journal:in-flight"
+          ]
+        },
+        "before": "51f035f81b8436fd9a7ca412b11289bc529e78d86e0ccf9403e2f88a38ebff14",
+        "after": "51f035f81b8436fd9a7ca412b11289bc529e78d86e0ccf9403e2f88a38ebff14",
+        "facts": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 1,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "51f035f81b8436fd9a7ca412b11289bc529e78d86e0ccf9403e2f88a38ebff14",
+        "after": "51f035f81b8436fd9a7ca412b11289bc529e78d86e0ccf9403e2f88a38ebff14",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "47f0795e-c98f-4658-989b-d19e7bbf3e94",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": {
+              "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+            },
+            "actions": [
+              "removed-staging:.CaseRedactor.publish-staging-79046d6e60fba75fbe637a849e7026bff0737f6bd36fc163a51fae90fb10ac05-5b702b83-8874-469a-859a-9f69638da850",
+              "cleared-journal"
+            ],
+            "unreferenced": []
+          }
+        },
+        "before": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 1,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    },
+    {
+      "index": 2,
+      "checkpoint": "candidate-prepared",
+      "releaseId": "d7d2de70-a770-4870-b1f3-7913d053801d",
+      "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+      "before": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 1,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "5d8f4ec6-8fd8-434e-844a-79226cbbce61",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "831e88a3-6a64-42c7-8836-1adb567d3e2d",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "831e88a3-6a64-42c7-8836-1adb567d3e2d",
+            "event": "prepared",
+            "sid": "S-1-15-2-2412800393-541270283-2042064133-2563029750-502631477-1331054394-506848972"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "831e88a3-6a64-42c7-8836-1adb567d3e2d",
+            "event": "started",
+            "pid": 20888
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "831e88a3-6a64-42c7-8836-1adb567d3e2d",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "831e88a3-6a64-42c7-8836-1adb567d3e2d",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 512,
+      "restart": {
+        "pid": 27764,
+        "status": {
+          "current": {
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+          },
+          "versions": [
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          ],
+          "unclaimed": [],
+          "issues": [
+            "staging:unpublished-candidate",
+            "journal:in-flight"
+          ]
+        },
+        "before": "c342a69f3e96322cf59824cef3b3b01aeb86f053031c4ba09638f616d1733d3a",
+        "after": "c342a69f3e96322cf59824cef3b3b01aeb86f053031c4ba09638f616d1733d3a",
+        "facts": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 1,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "c342a69f3e96322cf59824cef3b3b01aeb86f053031c4ba09638f616d1733d3a",
+        "after": "c342a69f3e96322cf59824cef3b3b01aeb86f053031c4ba09638f616d1733d3a",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "392163b3-8639-40fd-974a-d2cbcdfd20df",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": {
+              "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+            },
+            "actions": [
+              "removed-staging:.CaseRedactor.publish-staging-79046d6e60fba75fbe637a849e7026bff0737f6bd36fc163a51fae90fb10ac05-831e88a3-6a64-42c7-8836-1adb567d3e2d",
+              "cleared-journal"
+            ],
+            "unreferenced": []
+          }
+        },
+        "before": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 1,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    },
+    {
+      "index": 3,
+      "checkpoint": "version-committed",
+      "releaseId": "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+      "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+      "before": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "69033683-7e28-46e0-a564-8810bceaf1fd",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "2a42b511-5e89-4ff0-8633-cb86ccb0cee2",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared",
+          "version-committed"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "2a42b511-5e89-4ff0-8633-cb86ccb0cee2",
+            "event": "prepared",
+            "sid": "S-1-15-2-3621987887-3662966506-2313564223-4097922129-2907480840-256218760-496984916"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "2a42b511-5e89-4ff0-8633-cb86ccb0cee2",
+            "event": "started",
+            "pid": 23340
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "2a42b511-5e89-4ff0-8633-cb86ccb0cee2",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "2a42b511-5e89-4ff0-8633-cb86ccb0cee2",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 29512,
+      "restart": {
+        "pid": 23612,
+        "status": {
+          "current": {
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+          },
+          "versions": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          ],
+          "unclaimed": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075"
+          ],
+          "issues": [
+            "journal:in-flight"
+          ]
+        },
+        "before": "a0ccf6b7ccad67940dfc66880dd7ace5bb5c7ff7167bd5a7d7c15a93145b089d",
+        "after": "a0ccf6b7ccad67940dfc66880dd7ace5bb5c7ff7167bd5a7d7c15a93145b089d",
+        "facts": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "a0ccf6b7ccad67940dfc66880dd7ace5bb5c7ff7167bd5a7d7c15a93145b089d",
+        "after": "a0ccf6b7ccad67940dfc66880dd7ace5bb5c7ff7167bd5a7d7c15a93145b089d",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "863761c6-fb04-451a-a27a-d495b72b1c74",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": {
+              "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+            },
+            "actions": [
+              "kept-unreferenced:0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "cleared-journal"
+            ],
+            "unreferenced": [
+              "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075"
+            ]
+          }
+        },
+        "before": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    },
+    {
+      "index": 4,
+      "checkpoint": "pointer-written",
+      "releaseId": "a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+      "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+      "before": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "e5ac8cf6-6b6c-4823-bc7c-2749f28f734c",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "55cccf87-5c23-4945-b960-88288bf41fa8",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared",
+          "version-committed",
+          "pointer-written"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "55cccf87-5c23-4945-b960-88288bf41fa8",
+            "event": "prepared",
+            "sid": "S-1-15-2-3563703404-1035410930-234636805-1736550823-1617733254-1380768806-1574580312"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "55cccf87-5c23-4945-b960-88288bf41fa8",
+            "event": "started",
+            "pid": 23476
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "55cccf87-5c23-4945-b960-88288bf41fa8",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "55cccf87-5c23-4945-b960-88288bf41fa8",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 9668,
+      "restart": {
+        "pid": 2716,
+        "status": {
+          "current": {
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+          },
+          "versions": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          ],
+          "unclaimed": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086"
+          ],
+          "issues": [
+            "stray:current.json.next",
+            "journal:in-flight"
+          ]
+        },
+        "before": "b818b492c615d36420bcecaef7187617c214229ce42821f3c6b3e5346516fc22",
+        "after": "b818b492c615d36420bcecaef7187617c214229ce42821f3c6b3e5346516fc22",
+        "facts": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "b818b492c615d36420bcecaef7187617c214229ce42821f3c6b3e5346516fc22",
+        "after": "b818b492c615d36420bcecaef7187617c214229ce42821f3c6b3e5346516fc22",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "541b86fa-23b7-467c-978e-02c1062373fa",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": {
+              "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af"
+            },
+            "actions": [
+              "removed-stray:current.json.next",
+              "kept-unreferenced:0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "kept-unreferenced:a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+              "cleared-journal"
+            ],
+            "unreferenced": [
+              "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "a193ed12-7eb6-402f-8d67-21d8ffd1f086"
+            ]
+          }
+        },
+        "before": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+          "pointer": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    },
+    {
+      "index": 5,
+      "checkpoint": "pointer-switched",
+      "releaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+      "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+      "before": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "bc25e1ebd7184700f91e2e1ff036155d4efa9f9790b6ce662d78a6b53adc67f8",
+        "pointer": {
+          "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+          "releaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          }
+        },
+        "pointerSha256": "5cbe3c134db909e8c24b845436cf81bf4b9fb5d15021085355fd5cf757066b88",
+        "pointer": {
+          "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+          "releaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+          "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "b0e7530d-b304-4c82-b9ff-003deb86f531",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "1bf075be-fea2-475e-a808-16fb8a47b8eb",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared",
+          "version-committed",
+          "pointer-written",
+          "pointer-switched"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "1bf075be-fea2-475e-a808-16fb8a47b8eb",
+            "event": "prepared",
+            "sid": "S-1-15-2-3287015361-1669237569-4009183193-588611570-3163143468-2513436341-3295812198"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "1bf075be-fea2-475e-a808-16fb8a47b8eb",
+            "event": "started",
+            "pid": 6948
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "1bf075be-fea2-475e-a808-16fb8a47b8eb",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "1bf075be-fea2-475e-a808-16fb8a47b8eb",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 7412,
+      "restart": {
+        "pid": 22684,
+        "status": {
+          "current": {
+            "releaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+            "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696"
+          },
+          "versions": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          ],
+          "unclaimed": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086"
+          ],
+          "issues": [
+            "journal:in-flight"
+          ]
+        },
+        "before": "407b96ceaf79b178afd524e4b027ddf7f0743d051792ca01b976ceda5bdafd11",
+        "after": "407b96ceaf79b178afd524e4b027ddf7f0743d051792ca01b976ceda5bdafd11",
+        "facts": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "5cbe3c134db909e8c24b845436cf81bf4b9fb5d15021085355fd5cf757066b88",
+          "pointer": {
+            "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+            "releaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "407b96ceaf79b178afd524e4b027ddf7f0743d051792ca01b976ceda5bdafd11",
+        "after": "407b96ceaf79b178afd524e4b027ddf7f0743d051792ca01b976ceda5bdafd11",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "95bd1ae4-1f8f-4ec2-b1ad-da9cdb5f2452",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": {
+              "releaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+              "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696"
+            },
+            "actions": [
+              "recorded-publication:9eb291e6-bd69-4538-b63b-4027393b6cdb",
+              "kept-unreferenced:0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "kept-unreferenced:a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+              "kept-unreferenced:f5bf473f-a445-4712-8673-8e9812c7f2dc",
+              "cleared-journal"
+            ],
+            "unreferenced": [
+              "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+              "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            ]
+          }
+        },
+        "before": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            }
+          },
+          "pointerSha256": "5cbe3c134db909e8c24b845436cf81bf4b9fb5d15021085355fd5cf757066b88",
+          "pointer": {
+            "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+            "releaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            },
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+              "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+              "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            }
+          },
+          "pointerSha256": "5cbe3c134db909e8c24b845436cf81bf4b9fb5d15021085355fd5cf757066b88",
+          "pointer": {
+            "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+            "releaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    },
+    {
+      "index": 6,
+      "checkpoint": "instructions-written",
+      "releaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+      "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+      "before": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          },
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+            "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+            "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          }
+        },
+        "pointerSha256": "5cbe3c134db909e8c24b845436cf81bf4b9fb5d15021085355fd5cf757066b88",
+        "pointer": {
+          "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+          "releaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+          "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          },
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+            "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+            "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          }
+        },
+        "pointerSha256": "4aff80e2a0074d2123ba72c93669001b214ff06c5a007c154285b3de1c648149",
+        "pointer": {
+          "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+          "releaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+          "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+          "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "1c8d89f0-6c72-419e-9e17-c1f15e3ed9ca",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "a2a1a27d-2105-4bb7-91ad-2209b71bebf5",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared",
+          "version-committed",
+          "pointer-written",
+          "pointer-switched",
+          "instructions-written"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "a2a1a27d-2105-4bb7-91ad-2209b71bebf5",
+            "event": "prepared",
+            "sid": "S-1-15-2-564099886-2447338558-1273103926-2253435172-4171913824-741753011-2154977655"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "a2a1a27d-2105-4bb7-91ad-2209b71bebf5",
+            "event": "started",
+            "pid": 17508
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "a2a1a27d-2105-4bb7-91ad-2209b71bebf5",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "a2a1a27d-2105-4bb7-91ad-2209b71bebf5",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 27504,
+      "restart": {
+        "pid": 27040,
+        "status": {
+          "current": {
+            "releaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+            "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4"
+          },
+          "versions": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          ],
+          "unclaimed": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086"
+          ],
+          "issues": [
+            "journal:in-flight"
+          ]
+        },
+        "before": "dcc213518acbbcb48216b3764f1d8429de436baf26951035ecc36fbcc0bdfb99",
+        "after": "dcc213518acbbcb48216b3764f1d8429de436baf26951035ecc36fbcc0bdfb99",
+        "facts": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            },
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+              "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+              "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            }
+          },
+          "pointerSha256": "4aff80e2a0074d2123ba72c93669001b214ff06c5a007c154285b3de1c648149",
+          "pointer": {
+            "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+            "releaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "interruptionGate": {
+        "code": "IDEMPOTENCY_INDETERMINATE",
+        "before": "dcc213518acbbcb48216b3764f1d8429de436baf26951035ecc36fbcc0bdfb99",
+        "after": "dcc213518acbbcb48216b3764f1d8429de436baf26951035ecc36fbcc0bdfb99",
+        "nativeJobsStarted": 0
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "ac3f2229-9cfb-43ae-83e9-08aa8d255bab",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": {
+              "releaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+              "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4"
+            },
+            "actions": [
+              "recorded-publication:c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+              "kept-unreferenced:0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "kept-unreferenced:9eb291e6-bd69-4538-b63b-4027393b6cdb",
+              "kept-unreferenced:a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+              "kept-unreferenced:f5bf473f-a445-4712-8673-8e9812c7f2dc",
+              "cleared-journal"
+            ],
+            "unreferenced": [
+              "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+              "a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+              "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            ]
+          }
+        },
+        "before": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            },
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+              "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+              "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            }
+          },
+          "pointerSha256": "4aff80e2a0074d2123ba72c93669001b214ff06c5a007c154285b3de1c648149",
+          "pointer": {
+            "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+            "releaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            },
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+              "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+              "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            },
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": {
+              "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+              "previousReleaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb"
+            }
+          },
+          "pointerSha256": "4aff80e2a0074d2123ba72c93669001b214ff06c5a007c154285b3de1c648149",
+          "pointer": {
+            "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+            "releaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    },
+    {
+      "index": 7,
+      "checkpoint": "done",
+      "releaseId": "18a04a49-4225-4b20-94d6-2bf86898f80c",
+      "workspaceId": "f93ee0a3-0890-4f4e-8bcf-6e2c2c659959",
+      "before": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          },
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+            "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+            "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          },
+          "c82f75c5-b9fa-4351-ab3c-f61cef39349a": {
+            "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+            "previousReleaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb"
+          }
+        },
+        "pointerSha256": "4aff80e2a0074d2123ba72c93669001b214ff06c5a007c154285b3de1c648149",
+        "pointer": {
+          "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+          "releaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+          "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+          "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "after": {
+        "publishedRelations": {
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+            "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+            "previousReleaseId": null
+          },
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+            "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+            "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          },
+          "c82f75c5-b9fa-4351-ab3c-f61cef39349a": {
+            "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+            "previousReleaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb"
+          },
+          "18a04a49-4225-4b20-94d6-2bf86898f80c": {
+            "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60",
+            "previousReleaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a"
+          }
+        },
+        "pointerSha256": "7accf8f52065ae617a306f6870fb34708693761c2b276afbdd5adeaa6b0f5f1b",
+        "pointer": {
+          "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60",
+          "releaseId": "18a04a49-4225-4b20-94d6-2bf86898f80c",
+          "schemaVersion": 1
+        },
+        "versions": {
+          "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+          "18a04a49-4225-4b20-94d6-2bf86898f80c": "ec5d13bf9c55dbe72482c44daee927d0dbd5ce7b5e2b847f4a345add1420f850",
+          "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+          "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+          "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+          "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+        },
+        "stagingCount": 0,
+        "derivedPackageCount": 0,
+        "nativeJournalCount": 0,
+        "caseLeaseAbsent": true
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "7fc83815-187b-4509-a1e3-4004d30b3a27",
+        "ok": false,
+        "error": {
+          "code": "ISOLATION_REQUIRED",
+          "message": "缺少必要的进程隔离。"
+        }
+      },
+      "job": {
+        "jobId": "6cd805f8-356d-431f-86c6-94831000e459",
+        "triggered": 1,
+        "stages": [
+          "staging-created",
+          "candidate-filled",
+          "candidate-prepared",
+          "version-committed",
+          "pointer-written",
+          "pointer-switched",
+          "instructions-written",
+          "done"
+        ],
+        "events": [
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "6cd805f8-356d-431f-86c6-94831000e459",
+            "event": "prepared",
+            "sid": "S-1-15-2-2650199531-2713261011-594184725-1005457230-2911616183-3832778464-2589788425"
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "6cd805f8-356d-431f-86c6-94831000e459",
+            "event": "started",
+            "pid": 26252
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "6cd805f8-356d-431f-86c6-94831000e459",
+            "event": "exited",
+            "exitCode": 2,
+            "stderrBytes": 0,
+            "treeReaped": true
+          },
+          {
+            "protocolVersion": 1,
+            "type": "host",
+            "jobId": "6cd805f8-356d-431f-86c6-94831000e459",
+            "event": "cleaned",
+            "runtimeAclRemoved": true,
+            "profileDeleted": true
+          }
+        ]
+      },
+      "cancelPid": 3612,
+      "restart": {
+        "pid": 26136,
+        "status": {
+          "current": {
+            "releaseId": "18a04a49-4225-4b20-94d6-2bf86898f80c",
+            "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60"
+          },
+          "versions": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "18a04a49-4225-4b20-94d6-2bf86898f80c",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+          ],
+          "unclaimed": [
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086"
+          ],
+          "issues": []
+        },
+        "before": "2bb1d948c245ccf9d2b1f1829d30c9f37dd70e60c3e4d2c38e048eb689f38240",
+        "after": "2bb1d948c245ccf9d2b1f1829d30c9f37dd70e60c3e4d2c38e048eb689f38240",
+        "facts": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            },
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+              "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+              "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            },
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": {
+              "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+              "previousReleaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb"
+            },
+            "18a04a49-4225-4b20-94d6-2bf86898f80c": {
+              "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60",
+              "previousReleaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a"
+            }
+          },
+          "pointerSha256": "7accf8f52065ae617a306f6870fb34708693761c2b276afbdd5adeaa6b0f5f1b",
+          "pointer": {
+            "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60",
+            "releaseId": "18a04a49-4225-4b20-94d6-2bf86898f80c",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "18a04a49-4225-4b20-94d6-2bf86898f80c": "ec5d13bf9c55dbe72482c44daee927d0dbd5ce7b5e2b847f4a345add1420f850",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      },
+      "discard": {
+        "response": {
+          "protocolVersion": 1,
+          "requestId": "03902180-8aec-4db2-a33c-51edbb0808bc",
+          "ok": true,
+          "result": {
+            "pointerRepaired": false,
+            "current": {
+              "releaseId": "18a04a49-4225-4b20-94d6-2bf86898f80c",
+              "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60"
+            },
+            "actions": [
+              "kept-unreferenced:0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "kept-unreferenced:9eb291e6-bd69-4538-b63b-4027393b6cdb",
+              "kept-unreferenced:a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+              "kept-unreferenced:c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+              "kept-unreferenced:f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            ],
+            "unreferenced": [
+              "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075",
+              "9eb291e6-bd69-4538-b63b-4027393b6cdb",
+              "a193ed12-7eb6-402f-8d67-21d8ffd1f086",
+              "c82f75c5-b9fa-4351-ab3c-f61cef39349a",
+              "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            ]
+          }
+        },
+        "before": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            },
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+              "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+              "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            },
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": {
+              "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+              "previousReleaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb"
+            },
+            "18a04a49-4225-4b20-94d6-2bf86898f80c": {
+              "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60",
+              "previousReleaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a"
+            }
+          },
+          "pointerSha256": "7accf8f52065ae617a306f6870fb34708693761c2b276afbdd5adeaa6b0f5f1b",
+          "pointer": {
+            "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60",
+            "releaseId": "18a04a49-4225-4b20-94d6-2bf86898f80c",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "18a04a49-4225-4b20-94d6-2bf86898f80c": "ec5d13bf9c55dbe72482c44daee927d0dbd5ce7b5e2b847f4a345add1420f850",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        },
+        "after": {
+          "publishedRelations": {
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": {
+              "manifestSha256": "833e7102601e3b9c4ba8382152f66fb3a7e8cddea7b491ec61c68f8344d019af",
+              "previousReleaseId": null
+            },
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": {
+              "manifestSha256": "5351a7cfd93b7b258dbda2a76236316636bbe3d443dbc62ee0937cf3e34d5696",
+              "previousReleaseId": "f5bf473f-a445-4712-8673-8e9812c7f2dc"
+            },
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": {
+              "manifestSha256": "531f9aad7d1f2973b245e82ea9fdb2258531b7eac4f62ddbc17a3891fc5581c4",
+              "previousReleaseId": "9eb291e6-bd69-4538-b63b-4027393b6cdb"
+            },
+            "18a04a49-4225-4b20-94d6-2bf86898f80c": {
+              "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60",
+              "previousReleaseId": "c82f75c5-b9fa-4351-ab3c-f61cef39349a"
+            }
+          },
+          "pointerSha256": "7accf8f52065ae617a306f6870fb34708693761c2b276afbdd5adeaa6b0f5f1b",
+          "pointer": {
+            "manifestSha256": "e66735a537987eeaba34ff9ef1d735736b44fd381097031de448114a7817cf60",
+            "releaseId": "18a04a49-4225-4b20-94d6-2bf86898f80c",
+            "schemaVersion": 1
+          },
+          "versions": {
+            "0d6a77e7-c3dd-4075-bcd2-ae3fceea0075": "aa8f0a66fe389617b5ba465ffb2e5a4f00606d71c8f9aaa5402b827cfb5c461f",
+            "18a04a49-4225-4b20-94d6-2bf86898f80c": "ec5d13bf9c55dbe72482c44daee927d0dbd5ce7b5e2b847f4a345add1420f850",
+            "9eb291e6-bd69-4538-b63b-4027393b6cdb": "81dba0bbdbb18d440c8afdbfb1dfff017e726dd094aa9190b84971874de3445e",
+            "a193ed12-7eb6-402f-8d67-21d8ffd1f086": "adaddf94a98063400fecab7f96109ca38e418456d175c23f699347f357a6a7d4",
+            "c82f75c5-b9fa-4351-ab3c-f61cef39349a": "4485cfd66cae5e029e443a3864e59c5183603d6809d77eca91200c5c136c33fd",
+            "f5bf473f-a445-4712-8673-8e9812c7f2dc": "ec9f554c7251dcf89d53ebaf9a4e220b849f58118c127f0edfa30c405e7bb51d"
+          },
+          "stagingCount": 0,
+          "derivedPackageCount": 0,
+          "nativeJournalCount": 0,
+          "caseLeaseAbsent": true
+        }
+      }
+    }
+  ],
+  "compiledSha256": "c517dd9d87bfe8f493830dd787bb9d518618a585757394b7563a04b377c5ccfa",
+  "sourceHashes": {
+    "desktop/electron/case/append-store.ts": "c03acc6b2e405aeb3e7fd6f19d099a93a1818a2567780d573d01211820136cbf",
+    "desktop/electron/case/case-controller.ts": "b8cf2b474b9f64778f31ab1129f09e278d93eb73c096bee36f6512dd4cd0abfa",
+    "desktop/electron/case/commit-container.ts": "b78c5a8a623ee68c5acc758c5b0cd608007f2cfb7f3e12d89111d740534acf45",
+    "desktop/electron/case/commit-store.ts": "e9ac093e88f22e883b4ace0d15349c1ddd62c5430bbf086e8bb3a737e8b8c225",
+    "desktop/electron/case/engine-session.ts": "16912702c4f80b70dc62f30edef360245447358911781fe8c7f38628fb856625",
+    "desktop/electron/case/idempotency-ledger.ts": "78ce5067d9e70c7e53fe40ba8a7362de2e32081ce01714b9c22db898e7bcaa4f",
+    "desktop/electron/case/passphrase-record.ts": "d3f54f483ec807e785b45c294c1cb68d1f7239ea51c86fae235787fa6fad597c",
+    "desktop/electron/case/region-artifact-store.ts": "062f3843c9aa712b10cc3a3262bd955d68e6a233bef485cc38ba2d691070aa79",
+    "desktop/electron/case/region-input-stage.ts": "6d4fb16a324da12b169cdee9050153cae9aec24ec871b63ef6eee00e3d548673",
+    "desktop/electron/case/register.ts": "77088f59598d2512b02600a6041b8a1e8237dd1e8422a13431b60d9ab22156fb",
+    "desktop/electron/case/review-readiness.ts": "ec53624a299e5dde94118dfc3a8cc5aee21529afd464130c1bb90ea1d7789a87",
+    "desktop/electron/case/review-salt.ts": "ab07b3fd8635aab8fb273507c697af6a01d8fc5387e801ad063e82101405ad7b",
+    "desktop/electron/case/session-registry.ts": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+    "desktop/electron/import/collect-sources.ts": "7a0379599e3be2a5ddac5240f8e1722a8e7807ad2c9e0bdb27d323ec4d88d429",
+    "desktop/electron/import/file-kind.ts": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
+    "desktop/electron/import/import-recovery.ts": "0ee93ec0048e61a10a0a40d9b983f21fea872a464406efad7f1f9001056718c3",
+    "desktop/electron/import/import-store.ts": "09df55dabf20cfd18bedf1ed9316999f587517d24a0e5a69546e0280f58d507f",
+    "desktop/electron/import/source-copy.ts": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+    "desktop/electron/import/source-path.ts": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
+    "desktop/electron/ipc/dispatcher.ts": "0c82a590a2102f7786a83f16baeafe4fae8aa2e458ce5c52e02731c196597bc3",
+    "desktop/electron/ipc/register.ts": "e717d5cc6cdbde8df2a35bf68ee0e1038dadcb7c24fb01929d03b9ffeb50915b",
+    "desktop/electron/ipc/sender.ts": "6b5d0b5feed0c10f70ec1d5138aeab52fac6dba98b8db31a0a09a26c91b4d4b0",
+    "desktop/electron/ipc/sidecar-codec.ts": "409b7587cc6e04fbde613358a79678694d45c863238afdd494550a004716c510",
+    "desktop/electron/ipc/strict-json.ts": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/electron/paths/path-grant-service.ts": "44b3376ee623661f3b534cf67146efcfeef42903b08faa8f3211d98fc7208e5d",
+    "desktop/electron/paths/path-recovery.ts": "93067358c49a8e0849b460b6ed78444faf7cb6289f6deacef7d9794e8b1c8a29",
+    "desktop/electron/paths/publisher-paths.ts": "74a200e1952640606f566b09106c947ce986005e4cdebfbcf4998da4169fd930",
+    "desktop/electron/release-cancel-matrix-acceptance.ts": "5db69fc72253fe6d4486ff1800a921db5692b98848e3920fe417616ada718fa1",
+    "desktop/electron/release-ipc-acceptance-budget.ts": "0d504be8d6c6fe606cfd36127771b016c4eaf13601686694db1dcd1c8317801b",
+    "desktop/electron/release-ipc-acceptance.ts": "df419cffca94f23d5b963e46f41a46277c508680db98cf60da4de54596d5b235",
+    "desktop/electron/release/plan-job-cleanup.ts": "59b332555919dc37cef8adf662a3f043303a9587b2790018c28135cd6d74a1fa",
+    "desktop/electron/release/publication-lock.ts": "9455eab7574455cde5b9229da04443e80d25dab4160122c35881bc652bed134c",
+    "desktop/electron/release/register.ts": "75dedd910d7b3375ccbbaeace0f9cea28ee8d7920e3c8715e9c990c74116c0d9",
+    "desktop/electron/release/release-access-controller.ts": "693ba5a5ff5b14a35c04d069287f6ec58f8246be6405552c88d91e5b5ef1a86c",
+    "desktop/electron/release/release-access-engine-session.ts": "0f9af9c8a84a502da5d5b8f4832ffef5f75857b0384e4e70024e0bae196f5742",
+    "desktop/electron/release/release-adoption-controller.ts": "4855648519962cc769b53c57169b10fd968624a3426be131fbf30b827fde7e74",
+    "desktop/electron/release/release-adoption-gate.ts": "fae0a048448a5556fc67ed59c05870c4cc3caec857fefee4eda91c418c4c712b",
+    "desktop/electron/release/release-adoption-io.ts": "233f71855530e16e633f0e577e5fae0ae96a6703b57e09ea5784b75b16f6bd35",
+    "desktop/electron/release/release-controller.ts": "40f773d3e3fd7d07536dbef3f979cdfcc73f2cdb2165dd13ed555ec48dae284c",
+    "desktop/electron/release/release-discard-controller.ts": "3e264f96aae3120b6deaa46c6b069135b7fd95f55261a844bb89c057ff556b34",
+    "desktop/electron/release/release-engine-session.ts": "a528cf43e9055b7041b3940a1cad0aa4c1a7d7522b573d36bafd8a62903e12e6",
+    "desktop/electron/release/release-plan-controller.ts": "925cf321b6ca71eafe220465e64c735948ad9d1b76dc518725aa84cee59c9a6b",
+    "desktop/electron/release/release-pointer-intent.ts": "a16c0b48c6270036a992639be9a5ace80bf6c24f1825557f9e55b6c42703bd72",
+    "desktop/electron/release/release-publish-controller.ts": "abe790fb87a6092546ca791820178cb7ffb48c266cf97595ef32c355b352497f",
+    "desktop/electron/release/release-recover-engine-session.ts": "2e16c8c1bc97fe3e44a3fb19c6beafc823b32df9529abe72dcb5e07d358e62dc",
+    "desktop/electron/release/release-rollback-controller.ts": "9e98bb1539e05ca227c9c6859d140176cb22d523180ac5aa937f94c55a2a040d",
+    "desktop/electron/release/release-rollback-engine-session.ts": "00be540f3b796050a8e16eb1adcec178dd87d15a6bcc3428a53bf7b2982c6b09",
+    "desktop/electron/release/safe-page-package.ts": "5dc87251f2bc33d6a4a31125a771411b21cca2ac79451c031f766742d5230b82",
+    "desktop/electron/release/safe-text-package.ts": "7732944fbbf3fd03603a5286dacd4554edaa2dc52e04bc46760eda40a1c2feb5",
+    "desktop/electron/review/batch-journal-store.ts": "397b1418ab464fd8f76ad3407b459a52c947004f08c67e55f0ba09a29a7c8f9a",
+    "desktop/electron/review/batch-journal.ts": "ae4a738d25c7df93f104b7e45a17425d2bd9b02527c18d1ddd2e1c70134167a2",
+    "desktop/electron/review/decision-generation-witness.ts": "ea231e4893b537229e0dbcd32ebd3e5643bc07c4d2105d08703ddb92bafa0b27",
+    "desktop/electron/review/decision-journal-store.ts": "1dd0f54e077292d8407764570457058ed9b02d02b2e05bc495848322970e9b8b",
+    "desktop/electron/review/decision-journal.ts": "498998efe4aa981af79b93a99f78508e15615cbda5d5ddd9b2c6837517428d15",
+    "desktop/electron/review/manual-journal-store.ts": "fbcb3aae8468bed7ba89c84fe0e008c76cec752be67e7fc29d8d43e3a7f47ac4",
+    "desktop/electron/security.ts": "79311eb3fc3270fe97ed327ea646fb88d551506fb8a51bd2baa3cd20b25b780a",
+    "desktop/electron/sidecar/document-routing-service.ts": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+    "desktop/electron/sidecar/host-transport.ts": "5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4",
+    "desktop/electron/sidecar/lifetime.ts": "86bd911ed4d50480767c7dabd189c53d7dc351183a5d282c35cd07a2ad3fb9a2",
+    "desktop/electron/sidecar/mineru-handoff.ts": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+    "desktop/electron/sidecar/mineru-ocr-service.ts": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+    "desktop/electron/sidecar/mineru-service.ts": "70c94483f0d042e430d189bf0ee01ab1a7e11f6029d96598c80b080ccc27d2e4",
+    "desktop/electron/sidecar/ocr-quality-report.ts": "52e421b843c44c07a53080f2ab4c0403f8186a6edbc02b7e7647f77f570db4ab",
+    "desktop/electron/sidecar/route-record-store.ts": "c1649f01ceddaeee0b1dea1db6a57836193473bb5c63882515ed054752c670e1",
+    "desktop/electron/sidecar/service.ts": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+    "desktop/electron/sidecar/supervisor.ts": "1fe7156575005d740cd9170d396ea1fa31b8ed99d765eaf8778d340ae792a413",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+    "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+    "desktop/electron/workspace/recovery-io.ts": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+    "desktop/electron/workspace/register.ts": "3de2ac1fdb15210b5d4d93116ecb06df3fd0f7b2a7afff3d80daf1aaafd91ffc",
+    "desktop/electron/workspace/switch-steps.ts": "23ad2d212e7a690fbb3d78f9305f7d6e7c6f699b0705a05472328066578151e2",
+    "desktop/electron/workspace/workspace-controller.ts": "d91f8d80025eb94b8a20e406ceb230e9f10b0b8ee90f654b9a8dfa30b38cfc46",
+    "desktop/electron/workspace/workspace-store.ts": "a4d32ec6e6dc1aaade899d1f27da56724a9fb4cf8c67f030589f2e1b1f12486d",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "desktop/native/SidecarHost.cs": "68e79f2ce2b928a4f1df895c9605a4448896d781a138ed2c89666f4bdb15c140",
+    "desktop/shared/agent-access-contract.ts": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+    "desktop/shared/agent-index-contract.ts": "010fa1e4f533f3481e4788d95d18f5fd9428a9900c190c2ea3037ed93ee82e93",
+    "desktop/shared/agent-instructions.ts": "ecd3d6e0a4c25b798c23c1d0b7b19b0c58ee90d182b9c133c2ddab3bdde59a86",
+    "desktop/shared/agent-policy.ts": "e16f984725f5b39c5ed961d34fe474e459cdb3d695aeeea992dc301e95d87ef6",
+    "desktop/shared/atomic-release-contract.ts": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
+    "desktop/shared/batch-contract.ts": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
+    "desktop/shared/case-contract.ts": "8bc88d6ab66996f1085a50092989d243524a5666c9b03705df3d2c9801f0052f",
+    "desktop/shared/decision-contract.ts": "030e57eab0ffa4b96a26fc64dfffcee33a03ea91bf33b06ea84ca3d25a443e2c",
+    "desktop/shared/final-region-contract.ts": "eb2370cd267a1c1c4fb0eaca93ce40c8957b5a5bf62135997f539d2855813551",
+    "desktop/shared/import-contract.ts": "049136411ea8e20cebdc27651f281ae103385a7ce74840aae2e2b5d8534ab074",
+    "desktop/shared/ipc-contract.ts": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+    "desktop/shared/manual-contract.ts": "1ee0825f137bd7a9f7503acf5371be17fc898b3e96d7433d91b6e8f496dd8aa3",
+    "desktop/shared/ocr-contract.ts": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+    "desktop/shared/pdf-routing-contract.ts": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+    "desktop/shared/preview-contract.ts": "2020cb46aefe31781e013f6df5609f656b8a53a875ebf6525c9093c587ee30be",
+    "desktop/shared/region-contract.ts": "d496cbd848eed153e66233d3092b51a92063e9ea09ce314d8e4fd016a531637a",
+    "desktop/shared/region-render-contract.ts": "fff8cd3429cef08608c68ad10a16829eff214e79272084959272c47d22c91111",
+    "desktop/shared/release-actions-contract.ts": "e20da71be1b85597b919d392277a190a851cd4394b3fd08f3f0e3953cfca7fd1",
+    "desktop/shared/release-allowlist-contract.ts": "398353ca6fdca3b5bef33a8369c8079e17d8f8ab3ae02b42dc99a79654f80e6b",
+    "desktop/shared/release-contract.ts": "f70cc6b47d7cc84a5231a953c27d89da66b2e100be58b245b41a2b2ed403434b",
+    "desktop/shared/review-context.ts": "be63a9fa377866385f75b347617ed1d57ed547166105f9cb3421597c6fecd458",
+    "desktop/shared/review-contract.ts": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
+    "desktop/shared/review-readiness-contract.ts": "c6ff2b5707197aac18e7905713d19b997a992bf644f64ba908c79457f2ee2077",
+    "desktop/shared/routing-contract.ts": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+    "desktop/shared/safe-markdown-contract.ts": "2e59afaf247a8c3b72928ad2e5d7399586196df510ea4943d71adc6dba33d63a",
+    "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b",
+    "desktop/shared/sidecar-contract.ts": "bda7db0d8abbbe72c0ed96af954f783073382c9663ef5b2791a8b4e6f5ba0689",
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+    "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
+    "out/main/release-ipc-acceptance.js": "32cd94bcac3dd19a2731bd3332270dd4fc0c78ab33d8c5ee8d8963c136b890ad",
+    "out/native/PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+    "out/native/SidecarHost.exe": "10f1a78af8b2ffe5052583b653015b3642fb37dbcad836632d3dfe811f051238",
+    "out/native/SidecarIntegrity.cs": "adc786f869929844424db925456ded59a8c53e80bdbc3398361f7cbdd6f0b665",
+    "out/preload/index.js": "4872c2e90384ee7ab10cc05f011c876948b23e83eba46c05f8e02c72d54a0d67",
+    "out/renderer/assets/error-boundary-acceptance-OU9u3YCY.js": "f4d88bddf8a657a83a5403fbea5493b2f28aa207e97738b9d781b400a27411a8",
+    "out/renderer/assets/index-Bd5Y4EMa.js": "7736df4baccd060ea93d5fa5be62a6fadfb45a5bac6cc366802a8e7bd5e0ee9c",
+    "out/renderer/assets/index-DYJmCpVo.css": "5ee4647a0937c3051a87302eea6f85de4dd79bf81b9702a38572612d829a6fe2",
+    "out/renderer/assets/styles-B28SqUai.css": "dade5eba2acb1a77f9ec889448fb44dff9cd535762478137334de58a92c0dfeb",
+    "out/renderer/assets/styles-BGin9uzb.js": "14a8641ac812f6e94fb24b4431f5d463cc7f1254fccd07c1fef22dbbde11499d",
+    "out/renderer/index.html": "79faccbd4e11d152b810ee2743d67b62438493504d295f9d2b048e49c612de9c",
+    "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+    "python-core/desensitizer_core/markitdown_runtime.py": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "python-core/desensitizer_core/publish/agent_access.py": "2aa77c258936233f4b33fe5e2ac4dcecbf2d2ef7eaa57fd4eb4709e0b3e00feb",
+    "python-core/desensitizer_core/publish/agent_index.py": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+    "python-core/desensitizer_core/publish/atomic_release.py": "e63229f29b89598790400f28f2cbe524c8d49dcadd15d9e6642a01fc573865f0",
+    "python-core/desensitizer_core/publish/final_text.py": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+    "python-core/desensitizer_core/publish/release_allowlist.py": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+    "python-core/desensitizer_core/publish/safe_markdown.py": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+    "python-core/desensitizer_core/publish/windows_acl.py": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+    "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+    "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
+    "python-core/desensitizer_core/sensitive/batch.py": "ce95329cd0fedbe5763022150d2afe77e051222e296945e5c3263221602dda09",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/container.py": "9207e1d410c732c3cc5e7cad756953a0f32022b01496acbf2c77b624ad8684f9",
+    "python-core/desensitizer_core/sensitive/context.py": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+    "python-core/desensitizer_core/sensitive/decisions.py": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
+    "python-core/desensitizer_core/sensitive/folding.py": "7307eae1e1a38e2bd8cd01b31af0fe49094357a8cdb505c363dbb148d808947d",
+    "python-core/desensitizer_core/sensitive/manual.py": "235dc86fa3f4d7885b0df4c6e7eae26e389bde0c54832a95c61f0c222e80241a",
+    "python-core/desensitizer_core/sensitive/passphrase.py": "583c0111806694302a69bbd5c5fc882063681b5ca54f2a9a28a932f6f52eab85",
+    "python-core/desensitizer_core/sensitive/preview.py": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
+    "python-core/desensitizer_core/sensitive/recovery.py": "220a00f892a097b6550aaf3fce83fb5d64db0232701adac5eae6cda2049975dc",
+    "python-core/desensitizer_core/sensitive/regions.py": "31e93dcb883c85760efad8281287ddafb047983bea333b83c762de8791a4db28",
+    "python-core/desensitizer_core/sensitive/resolution.py": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
+    "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
+    "python-core/desensitizer_core/sensitive/rules/__init__.py": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+    "python-core/desensitizer_core/sensitive/rules/_checks.py": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+    "python-core/desensitizer_core/sensitive/rules/_claim.py": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+    "python-core/desensitizer_core/sensitive/rules/_entity.py": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+    "python-core/desensitizer_core/sensitive/rules/_evidence.py": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+    "python-core/desensitizer_core/sensitive/rules/_lexicon.py": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+    "python-core/desensitizer_core/sensitive/rules/account.py": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7",
+    "python-core/desensitizer_core/sensitive/rules/address.py": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+    "python-core/desensitizer_core/sensitive/rules/bank_card.py": "928b7a3b8104245a92d3764374a371cf481876ede0a089739ddf7815025930c6",
+    "python-core/desensitizer_core/sensitive/rules/case_number.py": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+    "python-core/desensitizer_core/sensitive/rules/court.py": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+    "python-core/desensitizer_core/sensitive/rules/credit_code.py": "ccd8e560186e1c86206b11b072721e1b1bb21c6ad5fe12d823c3314aa23871ce",
+    "python-core/desensitizer_core/sensitive/rules/email.py": "e3440178e38a3834cbd0bb8d5239132177b286ad948f9422c645bf9a5a9519be",
+    "python-core/desensitizer_core/sensitive/rules/id_card.py": "6904f509920304eb16f30842c57aa29dfa06604255c54ec95a8fe4420e7fd48e",
+    "python-core/desensitizer_core/sensitive/rules/name.py": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+    "python-core/desensitizer_core/sensitive/rules/organization.py": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+    "python-core/desensitizer_core/sensitive/rules/phone.py": "c71b9b721bc31a24a25c5760a54e102b416db99831ecfae24d6fa988c3bb9683",
+    "python-core/desensitizer_core/sensitive/rules/plate.py": "c87acd3a2bf662b5ecf6c036134f57ff1699e657a52b9dd1f7a25334a8c479d8",
+    "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+    "python-core/desensitizer_core/sensitive/signature.py": "51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e",
+    "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+    "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+    "python-core/desensitizer_core/sensitive/verify.py": "7465b7a1f3ad069bd5f6c3ffaa8ea9a45a83ddd2edb450eebf72775a7fd037e3",
+    "python-core/desensitizer_core/sidecar_worker.py": "9923fb910e45c3b21814f18f0515cea6b0449111126be13690bc8b238f90b210",
+    "references/markitdown/runtime-lock.json": "fde31056d881db8a60773defa89e5bad5ca952a4b12e6993b231fa9e5b8241a9",
+    "references/runtime/python-3.12.10-embed-amd64.files.json": "e20ad48ff9a9e2e2652ffd61db4818dafdee4f827ce8d395dffd22a16e3c551f",
+    "tools/acceptance/release-cancel-matrix-report.mjs": "b618e57e8600c4539a402d2de0a69b098a382da929b7f10270f4812453402e40",
+    "tools/acceptance/release-checkpoint-runtime.mjs": "8b728947c9106c14103f15ab61c9120947eb0f18c446a01e924c14c9cfc84205",
+    "tools/acceptance/release-matrix-cleanup.mjs": "d8dc0e0ac876888e1694b8abf9b1f1de2bc3d75ab7e365f21f21130a7b06b6c1",
+    "tools/acceptance/release-window-cleanup.mjs": "2708f818951a4ee8cae680e4b76e8ad81043c3a6bbdb31ba9fbddc1b783b7c3a",
+    "tools/acceptance/run-release-cancel-matrix.mjs": "b312a1e5cdcd59c1767009639cf061d2b8d947f33aa05b69c4275a792c1644a1",
+    "tools/review/atomic_release_harness.py": "8e4de60c25edb15ca082d6630b95098674631190656fa4a4fb4deef88c5be88d"
+  },
+  "sourceHashesAfter": {
+    "desktop/electron/case/append-store.ts": "c03acc6b2e405aeb3e7fd6f19d099a93a1818a2567780d573d01211820136cbf",
+    "desktop/electron/case/case-controller.ts": "b8cf2b474b9f64778f31ab1129f09e278d93eb73c096bee36f6512dd4cd0abfa",
+    "desktop/electron/case/commit-container.ts": "b78c5a8a623ee68c5acc758c5b0cd608007f2cfb7f3e12d89111d740534acf45",
+    "desktop/electron/case/commit-store.ts": "e9ac093e88f22e883b4ace0d15349c1ddd62c5430bbf086e8bb3a737e8b8c225",
+    "desktop/electron/case/engine-session.ts": "16912702c4f80b70dc62f30edef360245447358911781fe8c7f38628fb856625",
+    "desktop/electron/case/idempotency-ledger.ts": "78ce5067d9e70c7e53fe40ba8a7362de2e32081ce01714b9c22db898e7bcaa4f",
+    "desktop/electron/case/passphrase-record.ts": "d3f54f483ec807e785b45c294c1cb68d1f7239ea51c86fae235787fa6fad597c",
+    "desktop/electron/case/region-artifact-store.ts": "062f3843c9aa712b10cc3a3262bd955d68e6a233bef485cc38ba2d691070aa79",
+    "desktop/electron/case/region-input-stage.ts": "6d4fb16a324da12b169cdee9050153cae9aec24ec871b63ef6eee00e3d548673",
+    "desktop/electron/case/register.ts": "77088f59598d2512b02600a6041b8a1e8237dd1e8422a13431b60d9ab22156fb",
+    "desktop/electron/case/review-readiness.ts": "ec53624a299e5dde94118dfc3a8cc5aee21529afd464130c1bb90ea1d7789a87",
+    "desktop/electron/case/review-salt.ts": "ab07b3fd8635aab8fb273507c697af6a01d8fc5387e801ad063e82101405ad7b",
+    "desktop/electron/case/session-registry.ts": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+    "desktop/electron/import/collect-sources.ts": "7a0379599e3be2a5ddac5240f8e1722a8e7807ad2c9e0bdb27d323ec4d88d429",
+    "desktop/electron/import/file-kind.ts": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
+    "desktop/electron/import/import-recovery.ts": "0ee93ec0048e61a10a0a40d9b983f21fea872a464406efad7f1f9001056718c3",
+    "desktop/electron/import/import-store.ts": "09df55dabf20cfd18bedf1ed9316999f587517d24a0e5a69546e0280f58d507f",
+    "desktop/electron/import/source-copy.ts": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+    "desktop/electron/import/source-path.ts": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
+    "desktop/electron/ipc/dispatcher.ts": "0c82a590a2102f7786a83f16baeafe4fae8aa2e458ce5c52e02731c196597bc3",
+    "desktop/electron/ipc/register.ts": "e717d5cc6cdbde8df2a35bf68ee0e1038dadcb7c24fb01929d03b9ffeb50915b",
+    "desktop/electron/ipc/sender.ts": "6b5d0b5feed0c10f70ec1d5138aeab52fac6dba98b8db31a0a09a26c91b4d4b0",
+    "desktop/electron/ipc/sidecar-codec.ts": "409b7587cc6e04fbde613358a79678694d45c863238afdd494550a004716c510",
+    "desktop/electron/ipc/strict-json.ts": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/electron/paths/path-grant-service.ts": "44b3376ee623661f3b534cf67146efcfeef42903b08faa8f3211d98fc7208e5d",
+    "desktop/electron/paths/path-recovery.ts": "93067358c49a8e0849b460b6ed78444faf7cb6289f6deacef7d9794e8b1c8a29",
+    "desktop/electron/paths/publisher-paths.ts": "74a200e1952640606f566b09106c947ce986005e4cdebfbcf4998da4169fd930",
+    "desktop/electron/release-cancel-matrix-acceptance.ts": "5db69fc72253fe6d4486ff1800a921db5692b98848e3920fe417616ada718fa1",
+    "desktop/electron/release-ipc-acceptance-budget.ts": "0d504be8d6c6fe606cfd36127771b016c4eaf13601686694db1dcd1c8317801b",
+    "desktop/electron/release-ipc-acceptance.ts": "df419cffca94f23d5b963e46f41a46277c508680db98cf60da4de54596d5b235",
+    "desktop/electron/release/plan-job-cleanup.ts": "59b332555919dc37cef8adf662a3f043303a9587b2790018c28135cd6d74a1fa",
+    "desktop/electron/release/publication-lock.ts": "9455eab7574455cde5b9229da04443e80d25dab4160122c35881bc652bed134c",
+    "desktop/electron/release/register.ts": "75dedd910d7b3375ccbbaeace0f9cea28ee8d7920e3c8715e9c990c74116c0d9",
+    "desktop/electron/release/release-access-controller.ts": "693ba5a5ff5b14a35c04d069287f6ec58f8246be6405552c88d91e5b5ef1a86c",
+    "desktop/electron/release/release-access-engine-session.ts": "0f9af9c8a84a502da5d5b8f4832ffef5f75857b0384e4e70024e0bae196f5742",
+    "desktop/electron/release/release-adoption-controller.ts": "4855648519962cc769b53c57169b10fd968624a3426be131fbf30b827fde7e74",
+    "desktop/electron/release/release-adoption-gate.ts": "fae0a048448a5556fc67ed59c05870c4cc3caec857fefee4eda91c418c4c712b",
+    "desktop/electron/release/release-adoption-io.ts": "233f71855530e16e633f0e577e5fae0ae96a6703b57e09ea5784b75b16f6bd35",
+    "desktop/electron/release/release-controller.ts": "40f773d3e3fd7d07536dbef3f979cdfcc73f2cdb2165dd13ed555ec48dae284c",
+    "desktop/electron/release/release-discard-controller.ts": "3e264f96aae3120b6deaa46c6b069135b7fd95f55261a844bb89c057ff556b34",
+    "desktop/electron/release/release-engine-session.ts": "a528cf43e9055b7041b3940a1cad0aa4c1a7d7522b573d36bafd8a62903e12e6",
+    "desktop/electron/release/release-plan-controller.ts": "925cf321b6ca71eafe220465e64c735948ad9d1b76dc518725aa84cee59c9a6b",
+    "desktop/electron/release/release-pointer-intent.ts": "a16c0b48c6270036a992639be9a5ace80bf6c24f1825557f9e55b6c42703bd72",
+    "desktop/electron/release/release-publish-controller.ts": "abe790fb87a6092546ca791820178cb7ffb48c266cf97595ef32c355b352497f",
+    "desktop/electron/release/release-recover-engine-session.ts": "2e16c8c1bc97fe3e44a3fb19c6beafc823b32df9529abe72dcb5e07d358e62dc",
+    "desktop/electron/release/release-rollback-controller.ts": "9e98bb1539e05ca227c9c6859d140176cb22d523180ac5aa937f94c55a2a040d",
+    "desktop/electron/release/release-rollback-engine-session.ts": "00be540f3b796050a8e16eb1adcec178dd87d15a6bcc3428a53bf7b2982c6b09",
+    "desktop/electron/release/safe-page-package.ts": "5dc87251f2bc33d6a4a31125a771411b21cca2ac79451c031f766742d5230b82",
+    "desktop/electron/release/safe-text-package.ts": "7732944fbbf3fd03603a5286dacd4554edaa2dc52e04bc46760eda40a1c2feb5",
+    "desktop/electron/review/batch-journal-store.ts": "397b1418ab464fd8f76ad3407b459a52c947004f08c67e55f0ba09a29a7c8f9a",
+    "desktop/electron/review/batch-journal.ts": "ae4a738d25c7df93f104b7e45a17425d2bd9b02527c18d1ddd2e1c70134167a2",
+    "desktop/electron/review/decision-generation-witness.ts": "ea231e4893b537229e0dbcd32ebd3e5643bc07c4d2105d08703ddb92bafa0b27",
+    "desktop/electron/review/decision-journal-store.ts": "1dd0f54e077292d8407764570457058ed9b02d02b2e05bc495848322970e9b8b",
+    "desktop/electron/review/decision-journal.ts": "498998efe4aa981af79b93a99f78508e15615cbda5d5ddd9b2c6837517428d15",
+    "desktop/electron/review/manual-journal-store.ts": "fbcb3aae8468bed7ba89c84fe0e008c76cec752be67e7fc29d8d43e3a7f47ac4",
+    "desktop/electron/security.ts": "79311eb3fc3270fe97ed327ea646fb88d551506fb8a51bd2baa3cd20b25b780a",
+    "desktop/electron/sidecar/document-routing-service.ts": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+    "desktop/electron/sidecar/host-transport.ts": "5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4",
+    "desktop/electron/sidecar/lifetime.ts": "86bd911ed4d50480767c7dabd189c53d7dc351183a5d282c35cd07a2ad3fb9a2",
+    "desktop/electron/sidecar/mineru-handoff.ts": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+    "desktop/electron/sidecar/mineru-ocr-service.ts": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+    "desktop/electron/sidecar/mineru-service.ts": "70c94483f0d042e430d189bf0ee01ab1a7e11f6029d96598c80b080ccc27d2e4",
+    "desktop/electron/sidecar/ocr-quality-report.ts": "52e421b843c44c07a53080f2ab4c0403f8186a6edbc02b7e7647f77f570db4ab",
+    "desktop/electron/sidecar/route-record-store.ts": "c1649f01ceddaeee0b1dea1db6a57836193473bb5c63882515ed054752c670e1",
+    "desktop/electron/sidecar/service.ts": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+    "desktop/electron/sidecar/supervisor.ts": "1fe7156575005d740cd9170d396ea1fa31b8ed99d765eaf8778d340ae792a413",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+    "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+    "desktop/electron/workspace/recovery-io.ts": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+    "desktop/electron/workspace/register.ts": "3de2ac1fdb15210b5d4d93116ecb06df3fd0f7b2a7afff3d80daf1aaafd91ffc",
+    "desktop/electron/workspace/switch-steps.ts": "23ad2d212e7a690fbb3d78f9305f7d6e7c6f699b0705a05472328066578151e2",
+    "desktop/electron/workspace/workspace-controller.ts": "d91f8d80025eb94b8a20e406ceb230e9f10b0b8ee90f654b9a8dfa30b38cfc46",
+    "desktop/electron/workspace/workspace-store.ts": "a4d32ec6e6dc1aaade899d1f27da56724a9fb4cf8c67f030589f2e1b1f12486d",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "desktop/native/SidecarHost.cs": "68e79f2ce2b928a4f1df895c9605a4448896d781a138ed2c89666f4bdb15c140",
+    "desktop/shared/agent-access-contract.ts": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+    "desktop/shared/agent-index-contract.ts": "010fa1e4f533f3481e4788d95d18f5fd9428a9900c190c2ea3037ed93ee82e93",
+    "desktop/shared/agent-instructions.ts": "ecd3d6e0a4c25b798c23c1d0b7b19b0c58ee90d182b9c133c2ddab3bdde59a86",
+    "desktop/shared/agent-policy.ts": "e16f984725f5b39c5ed961d34fe474e459cdb3d695aeeea992dc301e95d87ef6",
+    "desktop/shared/atomic-release-contract.ts": "5782b65261df11534fc54003bbab7c3b1a6a8feb9bd953632bacf3c653392e5b",
+    "desktop/shared/batch-contract.ts": "89c7bfbd331769688331fea147eb05f97baa7aee057a7a2d768f8057289272c0",
+    "desktop/shared/case-contract.ts": "8bc88d6ab66996f1085a50092989d243524a5666c9b03705df3d2c9801f0052f",
+    "desktop/shared/decision-contract.ts": "030e57eab0ffa4b96a26fc64dfffcee33a03ea91bf33b06ea84ca3d25a443e2c",
+    "desktop/shared/final-region-contract.ts": "eb2370cd267a1c1c4fb0eaca93ce40c8957b5a5bf62135997f539d2855813551",
+    "desktop/shared/import-contract.ts": "049136411ea8e20cebdc27651f281ae103385a7ce74840aae2e2b5d8534ab074",
+    "desktop/shared/ipc-contract.ts": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+    "desktop/shared/manual-contract.ts": "1ee0825f137bd7a9f7503acf5371be17fc898b3e96d7433d91b6e8f496dd8aa3",
+    "desktop/shared/ocr-contract.ts": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+    "desktop/shared/pdf-routing-contract.ts": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
+    "desktop/shared/preview-contract.ts": "2020cb46aefe31781e013f6df5609f656b8a53a875ebf6525c9093c587ee30be",
+    "desktop/shared/region-contract.ts": "d496cbd848eed153e66233d3092b51a92063e9ea09ce314d8e4fd016a531637a",
+    "desktop/shared/region-render-contract.ts": "fff8cd3429cef08608c68ad10a16829eff214e79272084959272c47d22c91111",
+    "desktop/shared/release-actions-contract.ts": "e20da71be1b85597b919d392277a190a851cd4394b3fd08f3f0e3953cfca7fd1",
+    "desktop/shared/release-allowlist-contract.ts": "398353ca6fdca3b5bef33a8369c8079e17d8f8ab3ae02b42dc99a79654f80e6b",
+    "desktop/shared/release-contract.ts": "f70cc6b47d7cc84a5231a953c27d89da66b2e100be58b245b41a2b2ed403434b",
+    "desktop/shared/review-context.ts": "be63a9fa377866385f75b347617ed1d57ed547166105f9cb3421597c6fecd458",
+    "desktop/shared/review-contract.ts": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
+    "desktop/shared/review-readiness-contract.ts": "c6ff2b5707197aac18e7905713d19b997a992bf644f64ba908c79457f2ee2077",
+    "desktop/shared/routing-contract.ts": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+    "desktop/shared/safe-markdown-contract.ts": "2e59afaf247a8c3b72928ad2e5d7399586196df510ea4943d71adc6dba33d63a",
+    "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b",
+    "desktop/shared/sidecar-contract.ts": "bda7db0d8abbbe72c0ed96af954f783073382c9663ef5b2791a8b4e6f5ba0689",
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+    "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
+    "out/main/release-ipc-acceptance.js": "32cd94bcac3dd19a2731bd3332270dd4fc0c78ab33d8c5ee8d8963c136b890ad",
+    "out/native/PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+    "out/native/SidecarHost.exe": "10f1a78af8b2ffe5052583b653015b3642fb37dbcad836632d3dfe811f051238",
+    "out/native/SidecarIntegrity.cs": "adc786f869929844424db925456ded59a8c53e80bdbc3398361f7cbdd6f0b665",
+    "out/preload/index.js": "4872c2e90384ee7ab10cc05f011c876948b23e83eba46c05f8e02c72d54a0d67",
+    "out/renderer/assets/error-boundary-acceptance-OU9u3YCY.js": "f4d88bddf8a657a83a5403fbea5493b2f28aa207e97738b9d781b400a27411a8",
+    "out/renderer/assets/index-Bd5Y4EMa.js": "7736df4baccd060ea93d5fa5be62a6fadfb45a5bac6cc366802a8e7bd5e0ee9c",
+    "out/renderer/assets/index-DYJmCpVo.css": "5ee4647a0937c3051a87302eea6f85de4dd79bf81b9702a38572612d829a6fe2",
+    "out/renderer/assets/styles-B28SqUai.css": "dade5eba2acb1a77f9ec889448fb44dff9cd535762478137334de58a92c0dfeb",
+    "out/renderer/assets/styles-BGin9uzb.js": "14a8641ac812f6e94fb24b4431f5d463cc7f1254fccd07c1fef22dbbde11499d",
+    "out/renderer/index.html": "79faccbd4e11d152b810ee2743d67b62438493504d295f9d2b048e49c612de9c",
+    "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+    "python-core/desensitizer_core/markitdown_runtime.py": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "python-core/desensitizer_core/publish/agent_access.py": "2aa77c258936233f4b33fe5e2ac4dcecbf2d2ef7eaa57fd4eb4709e0b3e00feb",
+    "python-core/desensitizer_core/publish/agent_index.py": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+    "python-core/desensitizer_core/publish/atomic_release.py": "e63229f29b89598790400f28f2cbe524c8d49dcadd15d9e6642a01fc573865f0",
+    "python-core/desensitizer_core/publish/final_text.py": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+    "python-core/desensitizer_core/publish/release_allowlist.py": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+    "python-core/desensitizer_core/publish/safe_markdown.py": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+    "python-core/desensitizer_core/publish/windows_acl.py": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+    "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+    "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
+    "python-core/desensitizer_core/sensitive/batch.py": "ce95329cd0fedbe5763022150d2afe77e051222e296945e5c3263221602dda09",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/container.py": "9207e1d410c732c3cc5e7cad756953a0f32022b01496acbf2c77b624ad8684f9",
+    "python-core/desensitizer_core/sensitive/context.py": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+    "python-core/desensitizer_core/sensitive/decisions.py": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
+    "python-core/desensitizer_core/sensitive/folding.py": "7307eae1e1a38e2bd8cd01b31af0fe49094357a8cdb505c363dbb148d808947d",
+    "python-core/desensitizer_core/sensitive/manual.py": "235dc86fa3f4d7885b0df4c6e7eae26e389bde0c54832a95c61f0c222e80241a",
+    "python-core/desensitizer_core/sensitive/passphrase.py": "583c0111806694302a69bbd5c5fc882063681b5ca54f2a9a28a932f6f52eab85",
+    "python-core/desensitizer_core/sensitive/preview.py": "21d6a95be3cc12e3ef12aba43dccce017bb6d3ac39639e5507bc4d6e5767171f",
+    "python-core/desensitizer_core/sensitive/recovery.py": "220a00f892a097b6550aaf3fce83fb5d64db0232701adac5eae6cda2049975dc",
+    "python-core/desensitizer_core/sensitive/regions.py": "31e93dcb883c85760efad8281287ddafb047983bea333b83c762de8791a4db28",
+    "python-core/desensitizer_core/sensitive/resolution.py": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
+    "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
+    "python-core/desensitizer_core/sensitive/rules/__init__.py": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+    "python-core/desensitizer_core/sensitive/rules/_checks.py": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+    "python-core/desensitizer_core/sensitive/rules/_claim.py": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+    "python-core/desensitizer_core/sensitive/rules/_entity.py": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+    "python-core/desensitizer_core/sensitive/rules/_evidence.py": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+    "python-core/desensitizer_core/sensitive/rules/_lexicon.py": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+    "python-core/desensitizer_core/sensitive/rules/account.py": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7",
+    "python-core/desensitizer_core/sensitive/rules/address.py": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+    "python-core/desensitizer_core/sensitive/rules/bank_card.py": "928b7a3b8104245a92d3764374a371cf481876ede0a089739ddf7815025930c6",
+    "python-core/desensitizer_core/sensitive/rules/case_number.py": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+    "python-core/desensitizer_core/sensitive/rules/court.py": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+    "python-core/desensitizer_core/sensitive/rules/credit_code.py": "ccd8e560186e1c86206b11b072721e1b1bb21c6ad5fe12d823c3314aa23871ce",
+    "python-core/desensitizer_core/sensitive/rules/email.py": "e3440178e38a3834cbd0bb8d5239132177b286ad948f9422c645bf9a5a9519be",
+    "python-core/desensitizer_core/sensitive/rules/id_card.py": "6904f509920304eb16f30842c57aa29dfa06604255c54ec95a8fe4420e7fd48e",
+    "python-core/desensitizer_core/sensitive/rules/name.py": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+    "python-core/desensitizer_core/sensitive/rules/organization.py": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+    "python-core/desensitizer_core/sensitive/rules/phone.py": "c71b9b721bc31a24a25c5760a54e102b416db99831ecfae24d6fa988c3bb9683",
+    "python-core/desensitizer_core/sensitive/rules/plate.py": "c87acd3a2bf662b5ecf6c036134f57ff1699e657a52b9dd1f7a25334a8c479d8",
+    "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+    "python-core/desensitizer_core/sensitive/signature.py": "51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e",
+    "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+    "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+    "python-core/desensitizer_core/sensitive/verify.py": "7465b7a1f3ad069bd5f6c3ffaa8ea9a45a83ddd2edb450eebf72775a7fd037e3",
+    "python-core/desensitizer_core/sidecar_worker.py": "9923fb910e45c3b21814f18f0515cea6b0449111126be13690bc8b238f90b210",
+    "references/markitdown/runtime-lock.json": "fde31056d881db8a60773defa89e5bad5ca952a4b12e6993b231fa9e5b8241a9",
+    "references/runtime/python-3.12.10-embed-amd64.files.json": "e20ad48ff9a9e2e2652ffd61db4818dafdee4f827ce8d395dffd22a16e3c551f",
+    "tools/acceptance/release-cancel-matrix-report.mjs": "b618e57e8600c4539a402d2de0a69b098a382da929b7f10270f4812453402e40",
+    "tools/acceptance/release-checkpoint-runtime.mjs": "8b728947c9106c14103f15ab61c9120947eb0f18c446a01e924c14c9cfc84205",
+    "tools/acceptance/release-matrix-cleanup.mjs": "d8dc0e0ac876888e1694b8abf9b1f1de2bc3d75ab7e365f21f21130a7b06b6c1",
+    "tools/acceptance/release-window-cleanup.mjs": "2708f818951a4ee8cae680e4b76e8ad81043c3a6bbdb31ba9fbddc1b783b7c3a",
+    "tools/acceptance/run-release-cancel-matrix.mjs": "b312a1e5cdcd59c1767009639cf061d2b8d947f33aa05b69c4275a792c1644a1",
+    "tools/review/atomic_release_harness.py": "8e4de60c25edb15ca082d6630b95098674631190656fa4a4fb4deef88c5be88d"
+  },
+  "cleanup": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-yVE4pA",
+    "absent": true,
+    "nativeJournalCount": 0,
+    "caseLeaseCount": 0,
+    "preserved": false
+  }
+}

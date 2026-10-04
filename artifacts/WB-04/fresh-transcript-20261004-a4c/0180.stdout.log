@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: the T05.2 status is the aggregate of its own checks, never a written-in conclusion
+ok 1 - the T05.2 status is the aggregate of its own checks, never a written-in conclusion
+  ---
+  duration_ms: 2.7032
+  type: 'test'
+  ...
+# Subtest: the hand-over measurement is recomputed from the two corpus files
+ok 2 - the hand-over measurement is recomputed from the two corpus files
+  ---
+  duration_ms: 1.4873
+  type: 'test'
+  ...
+# Subtest: the corpus measurements are recomputed rather than repeated
+ok 3 - the corpus measurements are recomputed rather than repeated
+  ---
+  duration_ms: 1.3266
+  type: 'test'
+  ...
+# Subtest: every probe declares its own outcome, and none was left unmatched
+ok 4 - every probe declares its own outcome, and none was left unmatched
+  ---
+  duration_ms: 0.4383
+  type: 'test'
+  ...
+# Subtest: the evidence is bound to the current engine sources and to all three corpora
+ok 5 - the evidence is bound to the current engine sources and to all three corpora
+  ---
+  duration_ms: 3.8066
+  type: 'test'
+  ...
+# Subtest: the artifact records its limitations and no corpus content
+ok 6 - the artifact records its limitations and no corpus content
+  ---
+  duration_ms: 1.2764
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 182.5411

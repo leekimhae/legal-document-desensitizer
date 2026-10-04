@@ -1,0 +1,203 @@
+Host lifecycle: {"hostId":1,"step":null,"elapsedMs":785,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":1,"step":null,"elapsedMs":789,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":2,"step":null,"elapsedMs":824,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":2,"step":null,"elapsedMs":828,"event":"close","exitCode":0}
+Protection refused: {"op":"lock","step":null,"elapsedMs":940,"name":"Error","code":"PATH_BUSY","scope":"workspace","release":false}
+Host lifecycle: {"hostId":3,"step":null,"elapsedMs":1114,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":3,"step":null,"elapsedMs":1119,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":4,"step":null,"elapsedMs":1986,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":5,"step":null,"elapsedMs":1987,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":4,"step":null,"elapsedMs":1991,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":5,"step":null,"elapsedMs":1992,"event":"close","exitCode":0}
+Protection refused: {"op":"lock","step":null,"elapsedMs":2150,"name":"Error","code":"PATH_BUSY","scope":"workspace","release":false}
+Host lifecycle: {"hostId":6,"step":null,"elapsedMs":2317,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":6,"step":null,"elapsedMs":2322,"event":"close","exitCode":0}
+Starting textAuto
+Host lifecycle: {"hostId":7,"step":"textAuto","elapsedMs":42040,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":7,"step":"textAuto","elapsedMs":42185,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress sampling
+Worker: progress writing
+Worker: result 
+Host lifecycle: {"hostId":7,"step":"textAuto","elapsedMs":46353,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":7,"step":"textAuto","elapsedMs":73798,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":7,"step":"textAuto","elapsedMs":73803,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":8,"step":"textAuto","elapsedMs":103290,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":8,"step":"textAuto","elapsedMs":103425,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress converting
+Worker: result 
+Host lifecycle: {"hostId":8,"step":"textAuto","elapsedMs":104819,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":8,"step":"textAuto","elapsedMs":132510,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":8,"step":"textAuto","elapsedMs":132515,"event":"close","exitCode":0}
+textAuto succeeded markitdown ok
+Starting scanAuto
+Host lifecycle: {"hostId":9,"step":"scanAuto","elapsedMs":162491,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":9,"step":"scanAuto","elapsedMs":162620,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress sampling
+Worker: progress writing
+Worker: result 
+Host lifecycle: {"hostId":9,"step":"scanAuto","elapsedMs":163824,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":9,"step":"scanAuto","elapsedMs":191568,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":9,"step":"scanAuto","elapsedMs":191574,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":10,"step":"scanAuto","elapsedMs":191825,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":10,"step":"scanAuto","elapsedMs":191830,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":11,"step":"scanAuto","elapsedMs":252231,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":11,"step":"scanAuto","elapsedMs":252366,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress loading-model
+Worker: progress rendering
+Worker: progress recognizing
+Worker: progress writing
+Worker: progress complete
+Worker: result 
+Host lifecycle: {"hostId":11,"step":"scanAuto","elapsedMs":442801,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":11,"step":"scanAuto","elapsedMs":485126,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":11,"step":"scanAuto","elapsedMs":485134,"event":"close","exitCode":0}
+scanAuto succeeded mineru ok
+Starting forceMarkitdown
+Host lifecycle: {"hostId":12,"step":"forceMarkitdown","elapsedMs":516830,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":12,"step":"forceMarkitdown","elapsedMs":516966,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress converting
+Worker: result 
+Host lifecycle: {"hostId":12,"step":"forceMarkitdown","elapsedMs":520268,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":12,"step":"forceMarkitdown","elapsedMs":549173,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":12,"step":"forceMarkitdown","elapsedMs":549179,"event":"close","exitCode":0}
+forceMarkitdown succeeded markitdown ok
+Starting forceMineru
+Host lifecycle: {"hostId":13,"step":"forceMineru","elapsedMs":550032,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":13,"step":"forceMineru","elapsedMs":550037,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":14,"step":"forceMineru","elapsedMs":607306,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":14,"step":"forceMineru","elapsedMs":607443,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress loading-model
+Worker: progress rendering
+Worker: progress recognizing
+Worker: progress writing
+Worker: progress complete
+Worker: result 
+Host lifecycle: {"hostId":14,"step":"forceMineru","elapsedMs":797551,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":14,"step":"forceMineru","elapsedMs":845596,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":14,"step":"forceMineru","elapsedMs":845605,"event":"close","exitCode":0}
+forceMineru succeeded mineru ok
+Starting retry
+Host lifecycle: {"hostId":15,"step":"retry","elapsedMs":877787,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":15,"step":"retry","elapsedMs":877925,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress sampling
+Worker: progress writing
+Worker: result 
+Host lifecycle: {"hostId":15,"step":"retry","elapsedMs":881149,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":15,"step":"retry","elapsedMs":910744,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":15,"step":"retry","elapsedMs":910750,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":16,"step":"retry","elapsedMs":942249,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":16,"step":"retry","elapsedMs":942387,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress converting
+Worker: result 
+Host lifecycle: {"hostId":16,"step":"retry","elapsedMs":943799,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":16,"step":"retry","elapsedMs":973153,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":16,"step":"retry","elapsedMs":973158,"event":"close","exitCode":0}
+retry succeeded markitdown ok
+Starting fallback
+Host lifecycle: {"hostId":17,"step":"fallback","elapsedMs":1005719,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":17,"step":"fallback","elapsedMs":1005858,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress sampling
+Worker: progress writing
+Worker: result 
+Host lifecycle: {"hostId":17,"step":"fallback","elapsedMs":1007092,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":17,"step":"fallback","elapsedMs":1036542,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":17,"step":"fallback","elapsedMs":1036547,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":18,"step":"fallback","elapsedMs":1036812,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":18,"step":"fallback","elapsedMs":1036817,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":19,"step":"fallback","elapsedMs":1068165,"event":"prepared"}
+Native: prepared
+Host lifecycle: {"hostId":19,"step":"fallback","elapsedMs":1068301,"event":"started"}
+Native: started
+Worker: progress starting
+Worker: progress checking
+Worker: progress converting
+Worker: result 
+Host lifecycle: {"hostId":19,"step":"fallback","elapsedMs":1069717,"event":"exited"}
+Native: exited
+Host lifecycle: {"hostId":19,"step":"fallback","elapsedMs":1099306,"event":"cleaned"}
+Native: cleaned
+Host lifecycle: {"hostId":19,"step":"fallback","elapsedMs":1099311,"event":"close","exitCode":0}
+fallback failed null INVALID_RESPONSE
+Host lifecycle: {"hostId":20,"step":"fallback","elapsedMs":1100001,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":21,"step":"fallback","elapsedMs":1100003,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":20,"step":"fallback","elapsedMs":1100006,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":21,"step":"fallback","elapsedMs":1100009,"event":"close","exitCode":0}
+Protection refused: {"op":"lock","step":"fallback","elapsedMs":1100162,"name":"Error","code":"PATH_BUSY","scope":"workspace","release":false}
+Host lifecycle: {"hostId":22,"step":"fallback","elapsedMs":1100336,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":22,"step":"fallback","elapsedMs":1100341,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":23,"step":"fallback","elapsedMs":1101372,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":24,"step":"fallback","elapsedMs":1101372,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":24,"step":"fallback","elapsedMs":1101376,"event":"close","exitCode":0}
+Host lifecycle: {"hostId":23,"step":"fallback","elapsedMs":1101377,"event":"close","exitCode":0}
+Protection refused: {"op":"lock","step":"fallback","elapsedMs":1101536,"name":"Error","code":"PATH_BUSY","scope":"workspace","release":false}
+Host lifecycle: {"hostId":25,"step":"fallback","elapsedMs":1101709,"event":"recovered"}
+Native: recovered
+Host lifecycle: {"hostId":25,"step":"fallback","elapsedMs":1101714,"event":"close","exitCode":0}

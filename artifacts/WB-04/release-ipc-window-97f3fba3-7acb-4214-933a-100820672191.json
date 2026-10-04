@@ -1,0 +1,1867 @@
+{
+  "task": "WB-04a",
+  "scope": "release.plan and release.publish real Electron window",
+  "runId": "97f3fba3-7acb-4214-933a-100820672191",
+  "startedAt": "2026-10-03T04:29:52.190Z",
+  "completedAt": "2026-10-03T05:39:13.893Z",
+  "status": "passed",
+  "diagnosticOnly": false,
+  "privateRuntime": null,
+  "boundary": "Renderer -> preload -> IPC -> Main -> SidecarHost -> Python",
+  "coverage": {
+    "implemented": [
+      "release.plan",
+      "release.publish",
+      "release.status",
+      "release.rollback",
+      "access.grant",
+      "access.read",
+      "access.revoke"
+    ],
+    "excluded": [
+      "checkpoint interruption",
+      "out-of-band source tamper"
+    ]
+  },
+  "phases": [
+    {
+      "phase": "publish",
+      "pid": 12532,
+      "exitCode": 0,
+      "checks": {
+        "workspaceCreatedThroughRenderer": true,
+        "reviewAndSafePageCompleted": true,
+        "unconfirmedPreviewBlocks": true,
+        "lawyerConfirmedPreview": true,
+        "planFromSidecar": true,
+        "planJobCleaned": true,
+        "staleDigestZeroWrite": true,
+        "publishedThroughSidecar": true,
+        "sameIntentPublicationReplay": true,
+        "publicationReplayPreservesGrant": true,
+        "windowScreenshot": true,
+        "caseSwitchRejectsOldCase": true
+      },
+      "readings": {
+        "pid": 12532,
+        "unconfirmedPlan": {
+          "ok": true,
+          "code": null
+        },
+        "plan": {
+          "releaseId": "b213b2bc-ce69-42d3-84c2-bea5c1c28e37",
+          "planDigest": "018d72ecf7b979b20c99a631d7b202237491ed90c441d3f7522d35ea7c3cb127",
+          "provenance": {
+            "sourcePlanDigest": "e7d3f20d4e35ee60624282a8a786689825fef581d8ac752cc2b22b2ee4936aa0",
+            "indexDigest": "00247c209a90be97697e337b1007ee7f8428b2276745f48e45e84c29b64caaa8",
+            "reportDigest": "fb42e1505106a888aa6ad1d4559b1ea99083f985672094c540cfa99534158596"
+          },
+          "previewDigest": "805a2c084a2adb12626fb71558e2cab00f1e400187ed12ffc76e33be58a6c621"
+        },
+        "published": {
+          "current": {
+            "releaseId": "b213b2bc-ce69-42d3-84c2-bea5c1c28e37",
+            "manifestSha256": "f51638ea325e19e6df3fbd5aade56ef9e5925a060b6c92353311e0bd5c183345"
+          },
+          "pointerSha256": "e473670194e74a45cd98ef8aec4cfd82fb00deca5b770d272f422fd47f8caf47",
+          "entries": [
+            {
+              "path": "assets/5e80c3143d93cdf6da8b64a0dff066effbd030df28ef0c8baeec7c9acde602c6.png",
+              "sha256": "5e80c3143d93cdf6da8b64a0dff066effbd030df28ef0c8baeec7c9acde602c6"
+            },
+            {
+              "path": "documents/b2bfa9d1-37c8-49dd-aae6-eccf8072af0f.md",
+              "sha256": "0be5561de72cc34fbb8973dc98b8bf16e3578c043a25c904b8dd14dfef87427b"
+            },
+            {
+              "path": "safety-report.json",
+              "sha256": "c67e62481e0170816c7cfadd983efd8e9b2067588c92e36bc2b5525138be8c09"
+            },
+            {
+              "path": "案件材料索引.md",
+              "sha256": "55e550c645cfc858517e609982ea5174683c15072a8881f2ab8ee30b48186e62"
+            }
+          ]
+        },
+        "screenshot": {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-publish-97f3fba3-7acb-4214-933a-100820672191.png",
+          "sha256": "48b6fcfc73e208d1d8f1dfeacccb0c5a0e14205a684a627ee203af6760c99021",
+          "windowId": 1,
+          "webContentsId": 1
+        },
+        "switchRefusal": "WORKSPACE_CONFLICT"
+      },
+      "boundaryTimeline": [
+        {
+          "callId": "759bdfbb-5698-429c-a1aa-734d6b355b6a",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 32016
+        },
+        {
+          "callId": "759bdfbb-5698-429c-a1aa-734d6b355b6a",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 32122,
+          "code": "OK"
+        },
+        {
+          "callId": "d2c064cb-2607-4172-b035-6493cbb2c2ef",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 89429
+        },
+        {
+          "callId": "d2c064cb-2607-4172-b035-6493cbb2c2ef",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 89528,
+          "code": "OK"
+        },
+        {
+          "callId": "74059bc9-950f-48e0-81bb-f97fc191644c",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 149551
+        },
+        {
+          "callId": "74059bc9-950f-48e0-81bb-f97fc191644c",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 149653,
+          "code": "OK"
+        },
+        {
+          "callId": "f03db40f-74eb-43cd-bbae-76c0c64a418e",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 205893
+        },
+        {
+          "callId": "f03db40f-74eb-43cd-bbae-76c0c64a418e",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 205999,
+          "code": "OK"
+        },
+        {
+          "callId": "5721e790-bbb8-48c7-91b3-ff85169d648f",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 263978
+        },
+        {
+          "callId": "5721e790-bbb8-48c7-91b3-ff85169d648f",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 264078,
+          "code": "OK"
+        },
+        {
+          "callId": "5e1d9d4f-f4e4-4c39-bc54-e4b022d1699b",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 320746
+        },
+        {
+          "callId": "5e1d9d4f-f4e4-4c39-bc54-e4b022d1699b",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 320849,
+          "code": "OK"
+        },
+        {
+          "callId": "acfcb33d-bbe6-4d64-bdcf-2847a43bfbd7",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 377517
+        },
+        {
+          "callId": "acfcb33d-bbe6-4d64-bdcf-2847a43bfbd7",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 377621,
+          "code": "OK"
+        },
+        {
+          "callId": "beb7ea57-ae99-4699-a4a9-4727d89fe5aa",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 435666
+        },
+        {
+          "callId": "beb7ea57-ae99-4699-a4a9-4727d89fe5aa",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 435768,
+          "code": "OK"
+        },
+        {
+          "callId": "d3ad7607-fe58-4e96-90c7-7a050c3bb62b",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 491892
+        },
+        {
+          "callId": "d3ad7607-fe58-4e96-90c7-7a050c3bb62b",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 491995,
+          "code": "OK"
+        },
+        {
+          "callId": "339d15b2-47ee-4589-ae4a-312ca2d87376",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 550019
+        },
+        {
+          "callId": "339d15b2-47ee-4589-ae4a-312ca2d87376",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 550119,
+          "code": "OK"
+        },
+        {
+          "callId": "8fd0b2cb-e150-4922-a432-6fb97a3cf45b",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 606096
+        },
+        {
+          "callId": "8fd0b2cb-e150-4922-a432-6fb97a3cf45b",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 606203,
+          "code": "OK"
+        },
+        {
+          "callId": "e95801a4-0f59-4d99-9533-7c49a4d99f76",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 664372
+        },
+        {
+          "callId": "e95801a4-0f59-4d99-9533-7c49a4d99f76",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 664477,
+          "code": "OK"
+        },
+        {
+          "callId": "3f5b7ce4-a19a-4b05-b7ef-f29c28292bbb",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 720736
+        },
+        {
+          "callId": "3f5b7ce4-a19a-4b05-b7ef-f29c28292bbb",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 720845,
+          "code": "OK"
+        },
+        {
+          "callId": "50d32510-eb4a-4e17-88f7-ce522b4f3004",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 751080
+        },
+        {
+          "callId": "a5f44dbf-874c-4f42-b79b-1664981980dc",
+          "operation": "case.withReleasePlanSnapshot",
+          "phase": "entry",
+          "elapsedMs": 751081
+        },
+        {
+          "callId": "a5f44dbf-874c-4f42-b79b-1664981980dc",
+          "operation": "case.withReleasePlanSnapshot",
+          "phase": "error",
+          "elapsedMs": 751263,
+          "code": "SENSITIVE_RELEASE_PLAN_STALE"
+        },
+        {
+          "callId": "93218b76-471b-419f-9350-87eb80e141de",
+          "operation": "case.handle.review.readiness",
+          "phase": "entry",
+          "elapsedMs": 751263
+        },
+        {
+          "callId": "913c57e1-a438-4db7-8a81-bac72fbf2108",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 781532
+        },
+        {
+          "callId": "913c57e1-a438-4db7-8a81-bac72fbf2108",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 781636,
+          "code": "OK"
+        },
+        {
+          "callId": "1cfffd94-5253-4326-a4d2-c19361012e36",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 837889
+        },
+        {
+          "callId": "1cfffd94-5253-4326-a4d2-c19361012e36",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 838005,
+          "code": "OK"
+        },
+        {
+          "callId": "93218b76-471b-419f-9350-87eb80e141de",
+          "operation": "case.handle.review.readiness",
+          "phase": "exit",
+          "elapsedMs": 865369,
+          "code": "OK"
+        },
+        {
+          "callId": "50d32510-eb4a-4e17-88f7-ce522b4f3004",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 865370,
+          "code": "OK"
+        },
+        {
+          "callId": "c8dff5cf-a194-4cf2-b4a9-2f784c2439ff",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 895449
+        },
+        {
+          "callId": "c8dff5cf-a194-4cf2-b4a9-2f784c2439ff",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 895554,
+          "code": "OK"
+        },
+        {
+          "callId": "39de30ed-374e-406a-b9ac-8992ba2e69b6",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 951712
+        },
+        {
+          "callId": "39de30ed-374e-406a-b9ac-8992ba2e69b6",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 951816,
+          "code": "OK"
+        },
+        {
+          "callId": "6c1762ab-c8a3-4835-afd3-b199b8890ff9",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 979780
+        },
+        {
+          "callId": "bbf057cf-3b10-45e8-8930-f1106758ae11",
+          "operation": "case.withReleasePlanSnapshot",
+          "phase": "entry",
+          "elapsedMs": 979780
+        },
+        {
+          "callId": "bbf057cf-3b10-45e8-8930-f1106758ae11",
+          "operation": "case.withReleasePlanSnapshot",
+          "phase": "error",
+          "elapsedMs": 979889,
+          "code": "BUSY"
+        },
+        {
+          "callId": "6c1762ab-c8a3-4835-afd3-b199b8890ff9",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 979889,
+          "code": "BUSY"
+        },
+        {
+          "callId": "e33fdd4a-9827-4d6d-9944-72b991817f52",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 980405
+        },
+        {
+          "callId": "544523f9-49a1-4e4e-97b2-36cff2be4dca",
+          "operation": "case.withReleasePlanSnapshot",
+          "phase": "entry",
+          "elapsedMs": 980405
+        },
+        {
+          "callId": "9bc9a05b-dfed-48f0-8eec-1c6c4e67ffdc",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1010719
+        },
+        {
+          "callId": "9bc9a05b-dfed-48f0-8eec-1c6c4e67ffdc",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1010820,
+          "code": "OK"
+        },
+        {
+          "callId": "6f6d1afb-42ba-4a3f-b454-d9a02e63c512",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1067100
+        },
+        {
+          "callId": "6f6d1afb-42ba-4a3f-b454-d9a02e63c512",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1067206,
+          "code": "OK"
+        },
+        {
+          "callId": "eb7fb0a4-869b-474b-9d28-3b2e7e33ae7a",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1125170
+        },
+        {
+          "callId": "eb7fb0a4-869b-474b-9d28-3b2e7e33ae7a",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1125282,
+          "code": "OK"
+        },
+        {
+          "callId": "51c68564-dca2-41b8-8d98-87c5a64e9c31",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1181781
+        },
+        {
+          "callId": "51c68564-dca2-41b8-8d98-87c5a64e9c31",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1181885,
+          "code": "OK"
+        },
+        {
+          "callId": "8f906c62-1fa0-44d1-9d43-8985056e8f25",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1239092
+        },
+        {
+          "callId": "8f906c62-1fa0-44d1-9d43-8985056e8f25",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1239198,
+          "code": "OK"
+        },
+        {
+          "callId": "ab4b2ab2-7783-4ead-8e85-730b6e460d4e",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1296237
+        },
+        {
+          "callId": "ab4b2ab2-7783-4ead-8e85-730b6e460d4e",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1296343,
+          "code": "OK"
+        },
+        {
+          "callId": "1aec57ea-3cf2-4fc1-a7f0-efc90e750128",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1352741
+        },
+        {
+          "callId": "1aec57ea-3cf2-4fc1-a7f0-efc90e750128",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1352848,
+          "code": "OK"
+        },
+        {
+          "callId": "0dc9b00f-9d29-4500-a267-a32280833adf",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1410683
+        },
+        {
+          "callId": "0dc9b00f-9d29-4500-a267-a32280833adf",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1410786,
+          "code": "OK"
+        },
+        {
+          "callId": "9dc769a9-5e52-40c2-97bf-7bcb47110ace",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1467188
+        },
+        {
+          "callId": "9dc769a9-5e52-40c2-97bf-7bcb47110ace",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1467294,
+          "code": "OK"
+        },
+        {
+          "callId": "39821314-acda-4fa3-b074-647a9a54c1ec",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1526714
+        },
+        {
+          "callId": "39821314-acda-4fa3-b074-647a9a54c1ec",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1526819,
+          "code": "OK"
+        },
+        {
+          "callId": "35c2e065-6fa6-4f3a-861b-6dc631e8c213",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1584922
+        },
+        {
+          "callId": "35c2e065-6fa6-4f3a-861b-6dc631e8c213",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1585044,
+          "code": "OK"
+        },
+        {
+          "callId": "e20619d6-a23b-4677-b9e9-8551c7e046cc",
+          "operation": "path-grant.grantPlanner",
+          "phase": "entry",
+          "elapsedMs": 1613989
+        },
+        {
+          "callId": "e20619d6-a23b-4677-b9e9-8551c7e046cc",
+          "operation": "path-grant.grantPlanner",
+          "phase": "exit",
+          "elapsedMs": 1614098,
+          "code": "OK"
+        },
+        {
+          "callId": "c2f6daae-1f43-4368-afb6-209d3a7c84d7",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1643430
+        },
+        {
+          "callId": "c2f6daae-1f43-4368-afb6-209d3a7c84d7",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1643566,
+          "code": "OK"
+        },
+        {
+          "callId": "544523f9-49a1-4e4e-97b2-36cff2be4dca",
+          "operation": "case.withReleasePlanSnapshot",
+          "phase": "exit",
+          "elapsedMs": 1672080,
+          "code": "OK"
+        },
+        {
+          "callId": "e33fdd4a-9827-4d6d-9944-72b991817f52",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1672080,
+          "code": "OK"
+        },
+        {
+          "callId": "13292f2b-fa01-4ff1-880e-e2dcc906db3b",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1672084
+        },
+        {
+          "callId": "13292f2b-fa01-4ff1-880e-e2dcc906db3b",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1672294,
+          "code": "SENSITIVE_RELEASE_PLAN_STALE"
+        },
+        {
+          "callId": "68212bb1-8a20-4336-8176-dd4b8c420450",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1672296
+        },
+        {
+          "callId": "1ec4e4ca-0e65-4ba9-8b6c-3bf6a5b67d66",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1703889
+        },
+        {
+          "callId": "1ec4e4ca-0e65-4ba9-8b6c-3bf6a5b67d66",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1703997,
+          "code": "OK"
+        },
+        {
+          "callId": "48934cd6-8ca1-4072-87f7-60d26ca30eef",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1763336
+        },
+        {
+          "callId": "48934cd6-8ca1-4072-87f7-60d26ca30eef",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1763461,
+          "code": "OK"
+        },
+        {
+          "callId": "d6d06c64-5511-4743-8b6e-9969d9e9bb81",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1823623
+        },
+        {
+          "callId": "d6d06c64-5511-4743-8b6e-9969d9e9bb81",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1823725,
+          "code": "OK"
+        },
+        {
+          "callId": "865d498f-095c-4a75-8532-0c91e2c77f6e",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1882121
+        },
+        {
+          "callId": "865d498f-095c-4a75-8532-0c91e2c77f6e",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1882231,
+          "code": "OK"
+        },
+        {
+          "callId": "36669d28-d9bd-4a77-afcf-10ab7941729d",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1942956
+        },
+        {
+          "callId": "36669d28-d9bd-4a77-afcf-10ab7941729d",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1943066,
+          "code": "OK"
+        },
+        {
+          "callId": "291bae77-7c94-432b-8f00-83849201f02b",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 2001318
+        },
+        {
+          "callId": "291bae77-7c94-432b-8f00-83849201f02b",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 2001428,
+          "code": "OK"
+        },
+        {
+          "callId": "323c9730-07f4-4b78-8ba0-ab9ca632d566",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 2061423
+        },
+        {
+          "callId": "323c9730-07f4-4b78-8ba0-ab9ca632d566",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 2061529,
+          "code": "OK"
+        },
+        {
+          "callId": "7d3d409e-b1e0-43d4-b7b2-03e41ea37de1",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 2120812
+        },
+        {
+          "callId": "7d3d409e-b1e0-43d4-b7b2-03e41ea37de1",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 2120922,
+          "code": "OK"
+        },
+        {
+          "callId": "b1b088a1-bf13-497d-8952-2c7b7384b0b7",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 2180717
+        },
+        {
+          "callId": "b1b088a1-bf13-497d-8952-2c7b7384b0b7",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 2180828,
+          "code": "OK"
+        },
+        {
+          "callId": "9a06e16d-c688-4531-9aee-6fb756101dba",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 2240168
+        },
+        {
+          "callId": "9a06e16d-c688-4531-9aee-6fb756101dba",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 2240282,
+          "code": "OK"
+        },
+        {
+          "callId": "647c9f72-71a9-4eb1-97b6-f77d24772ff0",
+          "operation": "path-grant.grantPlanner",
+          "phase": "entry",
+          "elapsedMs": 2268863
+        },
+        {
+          "callId": "647c9f72-71a9-4eb1-97b6-f77d24772ff0",
+          "operation": "path-grant.grantPlanner",
+          "phase": "exit",
+          "elapsedMs": 2268971,
+          "code": "OK"
+        },
+        {
+          "callId": "a1a9c374-7abe-4b91-b521-f5e833ed75f5",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 2298431
+        },
+        {
+          "callId": "a1a9c374-7abe-4b91-b521-f5e833ed75f5",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 2298559,
+          "code": "OK"
+        },
+        {
+          "callId": "f861341f-8e13-46c1-9a4d-edcbff982f34",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 2356687
+        },
+        {
+          "callId": "f861341f-8e13-46c1-9a4d-edcbff982f34",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 2356823,
+          "code": "OK"
+        },
+        {
+          "callId": "68212bb1-8a20-4336-8176-dd4b8c420450",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 2385780,
+          "code": "OK"
+        },
+        {
+          "callId": "9145ee8e-8dc6-447e-a98a-e67afa4785ed",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 2385783
+        },
+        {
+          "callId": "9145ee8e-8dc6-447e-a98a-e67afa4785ed",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 2386007,
+          "code": "OK"
+        },
+        {
+          "callId": "9001fc6f-ea0d-40e9-a632-bd1911c908dc",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 2386021
+        },
+        {
+          "callId": "9001fc6f-ea0d-40e9-a632-bd1911c908dc",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 2386225,
+          "code": "OK"
+        },
+        {
+          "callId": "dfafd0af-2f91-41e0-a886-01783ae62ea4",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 2386237
+        },
+        {
+          "callId": "dfafd0af-2f91-41e0-a886-01783ae62ea4",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 2386461,
+          "code": "OK"
+        },
+        {
+          "callId": "4c6cec90-bac7-4111-af84-1d8f1894f0a9",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 2386851
+        },
+        {
+          "callId": "4c6cec90-bac7-4111-af84-1d8f1894f0a9",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 2386851,
+          "code": "WORKSPACE_CONFLICT"
+        }
+      ],
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-publish-97f3fba3-7acb-4214-933a-100820672191.json",
+      "artifactSha256": "3c2c37331ccecb8ab6304079f096cf79b6098a58eb462cb2ae82e7c4eaba0a91",
+      "childOutputPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-publish-child-97f3fba3-7acb-4214-933a-100820672191.log",
+      "childOutputSha256": "c9b768638dbe0ec08bbc30aae23878bed2917a37a992e9197ecb27ec129eac28"
+    },
+    {
+      "phase": "restart",
+      "pid": 24024,
+      "exitCode": 0,
+      "checks": {
+        "openedAfterRestart": true,
+        "publicationReplayAfterRestart": true,
+        "statusMatchesPointer": true,
+        "publishedManifestBytesVerified": true,
+        "confirmationPersists": true,
+        "planJobCleaned": true,
+        "grantBoundToCurrent": true,
+        "mainReadsBoundaryMarkers": true,
+        "materialReadFromAppContainer": true,
+        "revokedGrantRefused": true,
+        "versionChangeRevokesGrant": true,
+        "rollbackThroughSidecar": true,
+        "sameIntentRollbackReplay": true,
+        "rollbackReplayPreservesGrant": true,
+        "rollbackRevokesGrant": true,
+        "versionsPreservedAfterRollback": true,
+        "windowScreenshot": true,
+        "caseSwitchRevokesGrant": true
+      },
+      "readings": {
+        "pid": 24024,
+        "status": {
+          "current": {
+            "releaseId": "b213b2bc-ce69-42d3-84c2-bea5c1c28e37",
+            "manifestSha256": "f51638ea325e19e6df3fbd5aade56ef9e5925a060b6c92353311e0bd5c183345"
+          },
+          "versions": [
+            "b213b2bc-ce69-42d3-84c2-bea5c1c28e37"
+          ],
+          "unclaimed": [],
+          "issues": []
+        },
+        "version": {
+          "pointerSha256": "e473670194e74a45cd98ef8aec4cfd82fb00deca5b770d272f422fd47f8caf47",
+          "entries": [
+            {
+              "path": "assets/5e80c3143d93cdf6da8b64a0dff066effbd030df28ef0c8baeec7c9acde602c6.png",
+              "sha256": "5e80c3143d93cdf6da8b64a0dff066effbd030df28ef0c8baeec7c9acde602c6"
+            },
+            {
+              "path": "documents/b2bfa9d1-37c8-49dd-aae6-eccf8072af0f.md",
+              "sha256": "0be5561de72cc34fbb8973dc98b8bf16e3578c043a25c904b8dd14dfef87427b"
+            },
+            {
+              "path": "safety-report.json",
+              "sha256": "c67e62481e0170816c7cfadd983efd8e9b2067588c92e36bc2b5525138be8c09"
+            },
+            {
+              "path": "案件材料索引.md",
+              "sha256": "55e550c645cfc858517e609982ea5174683c15072a8881f2ab8ee30b48186e62"
+            }
+          ]
+        },
+        "grant": {
+          "releaseId": "b213b2bc-ce69-42d3-84c2-bea5c1c28e37",
+          "manifestSha256": "f51638ea325e19e6df3fbd5aade56ef9e5925a060b6c92353311e0bd5c183345",
+          "ttlMs": 600000
+        },
+        "material": {
+          "path": "versions/b213b2bc-ce69-42d3-84c2-bea5c1c28e37/documents/b2bfa9d1-37c8-49dd-aae6-eccf8072af0f.md",
+          "digest": "0be5561de72cc34fbb8973dc98b8bf16e3578c043a25c904b8dd14dfef87427b",
+          "byteSize": 65
+        },
+        "transitions": {
+          "published": {
+            "current": {
+              "releaseId": "b1c91fcd-b539-40cc-ad6f-12ba657f79bc",
+              "manifestSha256": "ebbc816e19421cd28a99513b8cf601bbf557c7b79e8c8e6361f34d670f120949"
+            },
+            "reached": [
+              "staging-created",
+              "candidate-filled",
+              "candidate-prepared",
+              "version-committed",
+              "pointer-written",
+              "pointer-switched",
+              "instructions-written",
+              "done"
+            ]
+          },
+          "rollback": {
+            "current": {
+              "releaseId": "b213b2bc-ce69-42d3-84c2-bea5c1c28e37",
+              "manifestSha256": "f51638ea325e19e6df3fbd5aade56ef9e5925a060b6c92353311e0bd5c183345"
+            },
+            "previousReleaseId": "b1c91fcd-b539-40cc-ad6f-12ba657f79bc"
+          },
+          "statusAfterRollback": {
+            "current": {
+              "releaseId": "b213b2bc-ce69-42d3-84c2-bea5c1c28e37",
+              "manifestSha256": "f51638ea325e19e6df3fbd5aade56ef9e5925a060b6c92353311e0bd5c183345"
+            },
+            "versions": [
+              "b1c91fcd-b539-40cc-ad6f-12ba657f79bc",
+              "b213b2bc-ce69-42d3-84c2-bea5c1c28e37"
+            ],
+            "unclaimed": [],
+            "issues": []
+          },
+          "refusedAfterPublish": "PATH_REVOKED",
+          "refusedAfterRollback": "PATH_REVOKED",
+          "publishLeaseElapsedMs": 703088,
+          "rollbackLeaseElapsedMs": 58741,
+          "leaseTtlMs": 840000,
+          "versionsBefore": [
+            "b213b2bc-ce69-42d3-84c2-bea5c1c28e37"
+          ],
+          "versionsAfterPublish": [
+            "b1c91fcd-b539-40cc-ad6f-12ba657f79bc",
+            "b213b2bc-ce69-42d3-84c2-bea5c1c28e37"
+          ],
+          "versionsAfterRollback": [
+            "b1c91fcd-b539-40cc-ad6f-12ba657f79bc",
+            "b213b2bc-ce69-42d3-84c2-bea5c1c28e37"
+          ]
+        },
+        "screenshot": {
+          "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-restart-97f3fba3-7acb-4214-933a-100820672191.png",
+          "sha256": "12276f8f652bf6e0995acc11429ffed966f4138d903e11e66cddc9590d35fc57",
+          "windowId": 1,
+          "webContentsId": 1
+        }
+      },
+      "boundaryTimeline": [
+        {
+          "callId": "8791b789-dfec-424f-bd0c-733feecd4444",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 515
+        },
+        {
+          "callId": "8791b789-dfec-424f-bd0c-733feecd4444",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 664,
+          "code": "OK"
+        },
+        {
+          "callId": "d418291f-a553-4b48-b2f9-000085f78663",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 681
+        },
+        {
+          "callId": "e1194957-1a9b-4847-a357-8f058b1e4fe9",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 30481
+        },
+        {
+          "callId": "e1194957-1a9b-4847-a357-8f058b1e4fe9",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 30616,
+          "code": "OK"
+        },
+        {
+          "callId": "d418291f-a553-4b48-b2f9-000085f78663",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 59022,
+          "code": "OK"
+        },
+        {
+          "callId": "66651a62-7107-42a8-90c3-56ee47019e3f",
+          "operation": "case.handle.review.readiness",
+          "phase": "entry",
+          "elapsedMs": 59025
+        },
+        {
+          "callId": "f27854e6-c170-40db-9a17-6e5d0f089c3f",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 90798
+        },
+        {
+          "callId": "f27854e6-c170-40db-9a17-6e5d0f089c3f",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 90906,
+          "code": "OK"
+        },
+        {
+          "callId": "d382c4fa-22a7-45fa-9e19-d7aa7e5082fa",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 149355
+        },
+        {
+          "callId": "d382c4fa-22a7-45fa-9e19-d7aa7e5082fa",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 149470,
+          "code": "OK"
+        },
+        {
+          "callId": "66651a62-7107-42a8-90c3-56ee47019e3f",
+          "operation": "case.handle.review.readiness",
+          "phase": "exit",
+          "elapsedMs": 178043,
+          "code": "OK"
+        },
+        {
+          "callId": "33e58858-5ec9-4166-944b-751ce52fcbc0",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 178049
+        },
+        {
+          "callId": "9541c33b-b99d-4056-ad55-0c0554c4946c",
+          "operation": "case.withReleasePlanSnapshot",
+          "phase": "entry",
+          "elapsedMs": 178049
+        },
+        {
+          "callId": "711338e0-6284-45f9-a1bf-7b5e04904689",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 209741
+        },
+        {
+          "callId": "711338e0-6284-45f9-a1bf-7b5e04904689",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 209846,
+          "code": "OK"
+        },
+        {
+          "callId": "e61f2e23-32ec-4b58-bbad-58751e0f4820",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 268282
+        },
+        {
+          "callId": "e61f2e23-32ec-4b58-bbad-58751e0f4820",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 268395,
+          "code": "OK"
+        },
+        {
+          "callId": "8a11a05f-3afb-4792-b218-79351ba406a4",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 328505
+        },
+        {
+          "callId": "8a11a05f-3afb-4792-b218-79351ba406a4",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 328617,
+          "code": "OK"
+        },
+        {
+          "callId": "6147ba32-31a9-41b1-855f-1d75aa6f7267",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 386980
+        },
+        {
+          "callId": "6147ba32-31a9-41b1-855f-1d75aa6f7267",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 387089,
+          "code": "OK"
+        },
+        {
+          "callId": "dad1122b-97c2-454a-a30e-5fd464bd1c20",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 448379
+        },
+        {
+          "callId": "dad1122b-97c2-454a-a30e-5fd464bd1c20",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 448489,
+          "code": "OK"
+        },
+        {
+          "callId": "4966dece-2099-4439-95ed-b37d7938d4f5",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 510116
+        },
+        {
+          "callId": "4966dece-2099-4439-95ed-b37d7938d4f5",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 510236,
+          "code": "OK"
+        },
+        {
+          "callId": "27cce5d2-0a91-466f-abde-853bd96e1daa",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 572611
+        },
+        {
+          "callId": "27cce5d2-0a91-466f-abde-853bd96e1daa",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 572748,
+          "code": "OK"
+        },
+        {
+          "callId": "f16425e4-9b1f-445d-a1c3-4b0a1e0e24ad",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 632359
+        },
+        {
+          "callId": "f16425e4-9b1f-445d-a1c3-4b0a1e0e24ad",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 632472,
+          "code": "OK"
+        },
+        {
+          "callId": "c738f672-c385-4cb6-a444-fb3c728fe7dd",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 690345
+        },
+        {
+          "callId": "c738f672-c385-4cb6-a444-fb3c728fe7dd",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 690461,
+          "code": "OK"
+        },
+        {
+          "callId": "ba2b7c15-58a6-4dbd-96d8-5544404c0eeb",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 749876
+        },
+        {
+          "callId": "ba2b7c15-58a6-4dbd-96d8-5544404c0eeb",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 749991,
+          "code": "OK"
+        },
+        {
+          "callId": "556e9421-b4aa-4d4c-9f50-d6fae49e3c80",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 808137
+        },
+        {
+          "callId": "556e9421-b4aa-4d4c-9f50-d6fae49e3c80",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 808258,
+          "code": "OK"
+        },
+        {
+          "callId": "d2d09be8-a3f7-41f9-827f-32e787f083e3",
+          "operation": "path-grant.grantPlanner",
+          "phase": "entry",
+          "elapsedMs": 836982
+        },
+        {
+          "callId": "d2d09be8-a3f7-41f9-827f-32e787f083e3",
+          "operation": "path-grant.grantPlanner",
+          "phase": "exit",
+          "elapsedMs": 837090,
+          "code": "OK"
+        },
+        {
+          "callId": "93d541bc-e997-4c3d-b1d0-126b0b68dea4",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 866204
+        },
+        {
+          "callId": "93d541bc-e997-4c3d-b1d0-126b0b68dea4",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 866364,
+          "code": "OK"
+        },
+        {
+          "callId": "9541c33b-b99d-4056-ad55-0c0554c4946c",
+          "operation": "case.withReleasePlanSnapshot",
+          "phase": "exit",
+          "elapsedMs": 894694,
+          "code": "OK"
+        },
+        {
+          "callId": "33e58858-5ec9-4166-944b-751ce52fcbc0",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 894694,
+          "code": "OK"
+        },
+        {
+          "callId": "7a3938ff-dd47-4067-bf44-3218584196aa",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 894696
+        },
+        {
+          "callId": "7a3938ff-dd47-4067-bf44-3218584196aa",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 895001,
+          "code": "OK"
+        },
+        {
+          "callId": "7c2fca60-4462-4654-a525-b76cf7aace52",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 895003
+        },
+        {
+          "callId": "7c2fca60-4462-4654-a525-b76cf7aace52",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 895317,
+          "code": "OK"
+        },
+        {
+          "callId": "f66f91ac-9625-496f-bd6a-6919d6830c23",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 895318
+        },
+        {
+          "callId": "f66f91ac-9625-496f-bd6a-6919d6830c23",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 895616,
+          "code": "OK"
+        },
+        {
+          "callId": "1262bc1b-24a6-4450-94d1-60c981078bcd",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 895617
+        },
+        {
+          "callId": "286d7474-e2a3-498b-bed1-2c1409b09119",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 925359
+        },
+        {
+          "callId": "286d7474-e2a3-498b-bed1-2c1409b09119",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 925469,
+          "code": "OK"
+        },
+        {
+          "callId": "1262bc1b-24a6-4450-94d1-60c981078bcd",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 953823,
+          "code": "OK"
+        },
+        {
+          "callId": "5221b948-7972-46de-b176-7a7c713ab064",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 953824
+        },
+        {
+          "callId": "5221b948-7972-46de-b176-7a7c713ab064",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 953825,
+          "code": "OK"
+        },
+        {
+          "callId": "4fab88a6-7e0a-4047-9601-9c2d5ff95d3f",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 953826
+        },
+        {
+          "callId": "4fab88a6-7e0a-4047-9601-9c2d5ff95d3f",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 953826,
+          "code": "PATH_REVOKED"
+        },
+        {
+          "callId": "c17f2be8-a125-4c50-acb0-5639d2d503cd",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 953827
+        },
+        {
+          "callId": "c17f2be8-a125-4c50-acb0-5639d2d503cd",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 954047,
+          "code": "OK"
+        },
+        {
+          "callId": "d43d9503-4d2a-4fca-91c6-4441e3e8920e",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 954048
+        },
+        {
+          "callId": "1ce0b7f7-024c-43b2-8905-22e1428c2144",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 985373
+        },
+        {
+          "callId": "1ce0b7f7-024c-43b2-8905-22e1428c2144",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 985477,
+          "code": "OK"
+        },
+        {
+          "callId": "a1efc1e7-b1b0-423d-973c-a49fb5470b35",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1042960
+        },
+        {
+          "callId": "a1efc1e7-b1b0-423d-973c-a49fb5470b35",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1043073,
+          "code": "OK"
+        },
+        {
+          "callId": "737ac215-409c-4e44-b55e-3a2c5adc32ed",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1102504
+        },
+        {
+          "callId": "737ac215-409c-4e44-b55e-3a2c5adc32ed",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1102615,
+          "code": "OK"
+        },
+        {
+          "callId": "ffde880f-1af6-4d5e-a5c7-71077339e733",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1161157
+        },
+        {
+          "callId": "ffde880f-1af6-4d5e-a5c7-71077339e733",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1161268,
+          "code": "OK"
+        },
+        {
+          "callId": "b93b0cb7-e6bb-4035-87a2-d79d0e5d9d4e",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1220187
+        },
+        {
+          "callId": "b93b0cb7-e6bb-4035-87a2-d79d0e5d9d4e",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1220297,
+          "code": "OK"
+        },
+        {
+          "callId": "c7187b18-a568-4f0b-8576-859bc0151149",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1278607
+        },
+        {
+          "callId": "c7187b18-a568-4f0b-8576-859bc0151149",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1278717,
+          "code": "OK"
+        },
+        {
+          "callId": "82b28654-5a29-4827-b48e-a2eb84833ce6",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1337927
+        },
+        {
+          "callId": "82b28654-5a29-4827-b48e-a2eb84833ce6",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1338033,
+          "code": "OK"
+        },
+        {
+          "callId": "9d6cfe11-e301-488e-9d73-7e670e8495de",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1395529
+        },
+        {
+          "callId": "9d6cfe11-e301-488e-9d73-7e670e8495de",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1395637,
+          "code": "OK"
+        },
+        {
+          "callId": "cc6e66da-e1f8-43b1-bae9-d53cfa2fc4f5",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1454052
+        },
+        {
+          "callId": "cc6e66da-e1f8-43b1-bae9-d53cfa2fc4f5",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1454162,
+          "code": "OK"
+        },
+        {
+          "callId": "c5af58d9-611f-4ad4-9eae-ca6fd60d2efd",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1512345
+        },
+        {
+          "callId": "c5af58d9-611f-4ad4-9eae-ca6fd60d2efd",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1512459,
+          "code": "OK"
+        },
+        {
+          "callId": "b90cf0b3-4c4e-4902-a53c-c76ecf29dc9a",
+          "operation": "path-grant.grantPlanner",
+          "phase": "entry",
+          "elapsedMs": 1540774
+        },
+        {
+          "callId": "b90cf0b3-4c4e-4902-a53c-c76ecf29dc9a",
+          "operation": "path-grant.grantPlanner",
+          "phase": "exit",
+          "elapsedMs": 1540882,
+          "code": "OK"
+        },
+        {
+          "callId": "3e89bb07-8ed1-40d5-b9aa-aa265882678f",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1570163
+        },
+        {
+          "callId": "3e89bb07-8ed1-40d5-b9aa-aa265882678f",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1570296,
+          "code": "OK"
+        },
+        {
+          "callId": "2204ecc2-8ae5-4af6-bee0-f4c350938b77",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1628245
+        },
+        {
+          "callId": "2204ecc2-8ae5-4af6-bee0-f4c350938b77",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1628408,
+          "code": "OK"
+        },
+        {
+          "callId": "d43d9503-4d2a-4fca-91c6-4441e3e8920e",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1657132,
+          "code": "OK"
+        },
+        {
+          "callId": "39e229ef-9718-4555-967b-156886522d1f",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1657135
+        },
+        {
+          "callId": "39e229ef-9718-4555-967b-156886522d1f",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1657135,
+          "code": "PATH_REVOKED"
+        },
+        {
+          "callId": "6c75a83a-ed54-4165-aa4e-1539749439c0",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1657136
+        },
+        {
+          "callId": "6c75a83a-ed54-4165-aa4e-1539749439c0",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1657355,
+          "code": "OK"
+        },
+        {
+          "callId": "5602d574-4b61-43f4-92c3-38a86b84f7c5",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1657356
+        },
+        {
+          "callId": "090a973f-9b30-48f3-8ab7-957a9f1a72e1",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1686831
+        },
+        {
+          "callId": "090a973f-9b30-48f3-8ab7-957a9f1a72e1",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1686953,
+          "code": "OK"
+        },
+        {
+          "callId": "5602d574-4b61-43f4-92c3-38a86b84f7c5",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1715408,
+          "code": "OK"
+        },
+        {
+          "callId": "622ce39e-04cf-49b0-806b-981104c22acf",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1715409
+        },
+        {
+          "callId": "622ce39e-04cf-49b0-806b-981104c22acf",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1715632,
+          "code": "OK"
+        },
+        {
+          "callId": "a712646b-c9ec-4f5d-a76f-394f2fa20faa",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1715647
+        },
+        {
+          "callId": "a712646b-c9ec-4f5d-a76f-394f2fa20faa",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1715861,
+          "code": "OK"
+        },
+        {
+          "callId": "9ada9dfb-7c2b-4b03-95d4-c8cf319d5ac8",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1715875
+        },
+        {
+          "callId": "9ada9dfb-7c2b-4b03-95d4-c8cf319d5ac8",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1716094,
+          "code": "OK"
+        },
+        {
+          "callId": "277b8f2e-8782-4e4a-8c96-d36a669a568d",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1716095
+        },
+        {
+          "callId": "277b8f2e-8782-4e4a-8c96-d36a669a568d",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1716095,
+          "code": "PATH_REVOKED"
+        },
+        {
+          "callId": "6761d582-3a96-4f0d-9f62-3c2c122c4328",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1716096
+        },
+        {
+          "callId": "8c38cabe-c73d-4fc4-98c5-d91d8514584d",
+          "operation": "path-grant.applyAcl",
+          "phase": "entry",
+          "elapsedMs": 1745515
+        },
+        {
+          "callId": "8c38cabe-c73d-4fc4-98c5-d91d8514584d",
+          "operation": "path-grant.applyAcl",
+          "phase": "exit",
+          "elapsedMs": 1745658,
+          "code": "OK"
+        },
+        {
+          "callId": "6761d582-3a96-4f0d-9f62-3c2c122c4328",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1773545,
+          "code": "OK"
+        },
+        {
+          "callId": "eb0346d4-45f3-4f26-997d-7d9e3816113d",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1773574
+        },
+        {
+          "callId": "eb0346d4-45f3-4f26-997d-7d9e3816113d",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1773877,
+          "code": "OK"
+        },
+        {
+          "callId": "7c9a4027-72d2-4a48-8460-27c4969cc639",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1774127
+        },
+        {
+          "callId": "7c9a4027-72d2-4a48-8460-27c4969cc639",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1774127,
+          "code": "WORKSPACE_CONFLICT"
+        },
+        {
+          "callId": "765c7366-43cd-4bb4-aac7-50bf749c97d2",
+          "operation": "release.handle",
+          "phase": "entry",
+          "elapsedMs": 1774236
+        },
+        {
+          "callId": "765c7366-43cd-4bb4-aac7-50bf749c97d2",
+          "operation": "release.handle",
+          "phase": "exit",
+          "elapsedMs": 1774236,
+          "code": "PATH_REVOKED"
+        }
+      ],
+      "artifactPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-restart-97f3fba3-7acb-4214-933a-100820672191.json",
+      "artifactSha256": "839fccc743d64d7ed4aaac0128f868a8f7125af1c12fe9436156c702f1aa7a61",
+      "childOutputPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-restart-child-97f3fba3-7acb-4214-933a-100820672191.log",
+      "childOutputSha256": "06612edacda74a9f551183df182aa634458817294d5909a527a00751619870de"
+    }
+  ],
+  "sourceHashes": {
+    "contracts/ipc/release-request-v1.json": "b1743148d2b4ad9e1f3373d00d1838ef6c296371952f707a5a43c622f8a0c6cc",
+    "contracts/ipc/release-response-v1.json": "16ff3c6db5b66aed2fad680774ed63c69c61d600d5a236b051058a2ee6167494",
+    "contracts/ipc/sidecar-message-v1.json": "b6515fc1d97475e4b73e558e353dda46af527af47b5c4253b47e35ad42a726b5",
+    "desktop/electron.vite.config.ts": "f950f441056f84a3e30e3e84798a75e2eebf5cd22c5f7d9734cfa273e4b82f27",
+    "desktop/electron/case/acceptance-material.ts": "b9b9bd513ef586cb4c5503ae8719f001b32c882218f9532df145a067634e8753",
+    "desktop/electron/case/acceptance-ocr.ts": "a2b7b9c0c9b5ac066eb16791b98845f6c22cade7d10a0c4b941c771e54278d94",
+    "desktop/electron/case/case-controller.ts": "b8cf2b474b9f64778f31ab1129f09e278d93eb73c096bee36f6512dd4cd0abfa",
+    "desktop/electron/case/commit-container.ts": "b78c5a8a623ee68c5acc758c5b0cd608007f2cfb7f3e12d89111d740534acf45",
+    "desktop/electron/case/commit-store.ts": "e9ac093e88f22e883b4ace0d15349c1ddd62c5430bbf086e8bb3a737e8b8c225",
+    "desktop/electron/case/idempotency-ledger.ts": "78ce5067d9e70c7e53fe40ba8a7362de2e32081ce01714b9c22db898e7bcaa4f",
+    "desktop/electron/case/region-artifact-store.ts": "062f3843c9aa712b10cc3a3262bd955d68e6a233bef485cc38ba2d691070aa79",
+    "desktop/electron/case/session-registry.ts": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/electron/paths/path-grant-service.ts": "44b3376ee623661f3b534cf67146efcfeef42903b08faa8f3211d98fc7208e5d",
+    "desktop/electron/preload.ts": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+    "desktop/electron/release-ipc-acceptance-budget.ts": "0d504be8d6c6fe606cfd36127771b016c4eaf13601686694db1dcd1c8317801b",
+    "desktop/electron/release-ipc-acceptance.ts": "df419cffca94f23d5b963e46f41a46277c508680db98cf60da4de54596d5b235",
+    "desktop/electron/release/plan-job-cleanup.ts": "59b332555919dc37cef8adf662a3f043303a9587b2790018c28135cd6d74a1fa",
+    "desktop/electron/release/publication-lock.ts": "9455eab7574455cde5b9229da04443e80d25dab4160122c35881bc652bed134c",
+    "desktop/electron/release/register.ts": "75dedd910d7b3375ccbbaeace0f9cea28ee8d7920e3c8715e9c990c74116c0d9",
+    "desktop/electron/release/release-access-controller.ts": "693ba5a5ff5b14a35c04d069287f6ec58f8246be6405552c88d91e5b5ef1a86c",
+    "desktop/electron/release/release-access-engine-session.ts": "0f9af9c8a84a502da5d5b8f4832ffef5f75857b0384e4e70024e0bae196f5742",
+    "desktop/electron/release/release-adoption-controller.ts": "4855648519962cc769b53c57169b10fd968624a3426be131fbf30b827fde7e74",
+    "desktop/electron/release/release-adoption-gate.ts": "fae0a048448a5556fc67ed59c05870c4cc3caec857fefee4eda91c418c4c712b",
+    "desktop/electron/release/release-adoption-io.ts": "233f71855530e16e633f0e577e5fae0ae96a6703b57e09ea5784b75b16f6bd35",
+    "desktop/electron/release/release-controller.ts": "40f773d3e3fd7d07536dbef3f979cdfcc73f2cdb2165dd13ed555ec48dae284c",
+    "desktop/electron/release/release-discard-controller.ts": "3e264f96aae3120b6deaa46c6b069135b7fd95f55261a844bb89c057ff556b34",
+    "desktop/electron/release/release-engine-session.ts": "a528cf43e9055b7041b3940a1cad0aa4c1a7d7522b573d36bafd8a62903e12e6",
+    "desktop/electron/release/release-plan-controller.ts": "925cf321b6ca71eafe220465e64c735948ad9d1b76dc518725aa84cee59c9a6b",
+    "desktop/electron/release/release-pointer-intent.ts": "a16c0b48c6270036a992639be9a5ace80bf6c24f1825557f9e55b6c42703bd72",
+    "desktop/electron/release/release-publish-controller.ts": "abe790fb87a6092546ca791820178cb7ffb48c266cf97595ef32c355b352497f",
+    "desktop/electron/release/release-recover-engine-session.ts": "2e16c8c1bc97fe3e44a3fb19c6beafc823b32df9529abe72dcb5e07d358e62dc",
+    "desktop/electron/release/release-rollback-controller.ts": "9e98bb1539e05ca227c9c6859d140176cb22d523180ac5aa937f94c55a2a040d",
+    "desktop/electron/release/release-rollback-engine-session.ts": "00be540f3b796050a8e16eb1adcec178dd87d15a6bcc3428a53bf7b2982c6b09",
+    "desktop/electron/release/safe-page-package.ts": "5dc87251f2bc33d6a4a31125a771411b21cca2ac79451c031f766742d5230b82",
+    "desktop/electron/release/safe-text-package.ts": "7732944fbbf3fd03603a5286dacd4554edaa2dc52e04bc46760eda40a1c2feb5",
+    "desktop/electron/sidecar/host-transport.ts": "5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/workspace/recovery-io.ts": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "desktop/native/SidecarHost.cs": "68e79f2ce2b928a4f1df895c9605a4448896d781a138ed2c89666f4bdb15c140",
+    "desktop/renderer/src/ImageRegionPanel.tsx": "12f928eb3038fee73f0928638a6463ece4d6c9234ab2c57d48fbd2bcedd3a2c8",
+    "desktop/renderer/src/RegionPlanPanel.tsx": "843809604316bcfc3594101d4917d97d5f1e25c3d3cd0add10e2f7c1d20efea7",
+    "desktop/renderer/src/ReleasePanel.tsx": "f603882e93eaea7d3af11cbcd816d9d299ebe0f47086d088a42b03ea197eee71",
+    "desktop/renderer/src/publication-view.ts": "743894d020a798549ac12c33b67a8114882b6625591cb5e17577c89112bbda9d",
+    "desktop/renderer/src/release.css": "b89a48f3b4f333069b5a0c31a5b0a5a92bc7fb1719b62548ef40ed19f0844208",
+    "desktop/renderer/src/shell-model.ts": "7346e0dfa8d5ef0f79c04878fe150d4299ea87c0403537d309b559ccec1780f8",
+    "desktop/shared/agent-access-contract.ts": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+    "desktop/shared/agent-instructions.ts": "ecd3d6e0a4c25b798c23c1d0b7b19b0c58ee90d182b9c133c2ddab3bdde59a86",
+    "desktop/shared/release-actions-contract.ts": "e20da71be1b85597b919d392277a190a851cd4394b3fd08f3f0e3953cfca7fd1",
+    "desktop/shared/release-contract.ts": "f70cc6b47d7cc84a5231a953c27d89da66b2e100be58b245b41a2b2ed403434b",
+    "desktop/shared/sidecar-contract.ts": "bda7db0d8abbbe72c0ed96af954f783073382c9663ef5b2791a8b4e6f5ba0689",
+    "out/main/chunks/acceptance-material-DlOrjlWm.js": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03",
+    "out/main/chunks/acceptance-ocr-DMp-5Rvf.js": "a1884ff025234386f9e27a7ffe016749c31b9eba7c3a526cdc8a75458b45a3fc",
+    "out/main/chunks/secret-prompt-BVIqerou.js": "7c164d853d2dff9285cd8c5089e189a7b7e411125f939096af9f1c0e914ff9a1",
+    "out/main/chunks/window-CeLRP_aR.js": "63dc979e42136416a7753f314fd370a9762329585fac7305dce7de15ca479b34",
+    "out/main/release-ipc-acceptance.js": "32cd94bcac3dd19a2731bd3332270dd4fc0c78ab33d8c5ee8d8963c136b890ad",
+    "out/native/PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+    "out/native/SidecarHost.exe": "10f1a78af8b2ffe5052583b653015b3642fb37dbcad836632d3dfe811f051238",
+    "out/preload/index.js": "4872c2e90384ee7ab10cc05f011c876948b23e83eba46c05f8e02c72d54a0d67",
+    "out/renderer/assets/error-boundary-acceptance-OU9u3YCY.js": "f4d88bddf8a657a83a5403fbea5493b2f28aa207e97738b9d781b400a27411a8",
+    "out/renderer/assets/index-DHg_iDzs.js": "ac1fcfc07e00d09b4689b2168c644e0c2026ddc2fefe0798448cb99187f0d001",
+    "out/renderer/assets/index-DYJmCpVo.css": "5ee4647a0937c3051a87302eea6f85de4dd79bf81b9702a38572612d829a6fe2",
+    "out/renderer/assets/styles-B28SqUai.css": "dade5eba2acb1a77f9ec889448fb44dff9cd535762478137334de58a92c0dfeb",
+    "out/renderer/assets/styles-BGin9uzb.js": "14a8641ac812f6e94fb24b4431f5d463cc7f1254fccd07c1fef22dbbde11499d",
+    "out/renderer/index.html": "4497487228bf1b4d7ba61fff35b8e9086c230ea072df08863477f402ee97daf6",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "python-core/desensitizer_core/publish/agent_access.py": "2aa77c258936233f4b33fe5e2ac4dcecbf2d2ef7eaa57fd4eb4709e0b3e00feb",
+    "python-core/desensitizer_core/publish/agent_index.py": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+    "python-core/desensitizer_core/publish/atomic_release.py": "e63229f29b89598790400f28f2cbe524c8d49dcadd15d9e6642a01fc573865f0",
+    "python-core/desensitizer_core/publish/final_text.py": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+    "python-core/desensitizer_core/publish/release_allowlist.py": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+    "python-core/desensitizer_core/publish/safe_markdown.py": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+    "python-core/desensitizer_core/publish/windows_acl.py": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+    "python-core/desensitizer_core/sidecar_worker.py": "9923fb910e45c3b21814f18f0515cea6b0449111126be13690bc8b238f90b210",
+    "templates/agent/AGENTS.md": "f7abc7895157922f1c331f825065ad2f345c4c4db88ab4fc087f8cef741d0b34",
+    "tools/acceptance/release-checkpoint-runtime.mjs": "8b728947c9106c14103f15ab61c9120947eb0f18c446a01e924c14c9cfc84205",
+    "tools/acceptance/release-ipc-index.js": "7321b03f9aedcb3d7aa0441ceb2061f8020ee5bbb8aaab852779028f7550bc95",
+    "tools/acceptance/release-ipc-window-report.mjs": "b6584be939af508aaaae95ef4e81c0848df925f8d4daca418ac94b4b49295656",
+    "tools/acceptance/release-window-cleanup.mjs": "2708f818951a4ee8cae680e4b76e8ad81043c3a6bbdb31ba9fbddc1b783b7c3a",
+    "tools/acceptance/run-release-ipc-window.mjs": "4e2cd5e501e3fc49231a5e754e6755cf705ba6a4f55ed270c21fdcb1b6ee07c2"
+  },
+  "sourceHashesAfter": {
+    "contracts/ipc/release-request-v1.json": "b1743148d2b4ad9e1f3373d00d1838ef6c296371952f707a5a43c622f8a0c6cc",
+    "contracts/ipc/release-response-v1.json": "16ff3c6db5b66aed2fad680774ed63c69c61d600d5a236b051058a2ee6167494",
+    "contracts/ipc/sidecar-message-v1.json": "b6515fc1d97475e4b73e558e353dda46af527af47b5c4253b47e35ad42a726b5",
+    "desktop/electron.vite.config.ts": "f950f441056f84a3e30e3e84798a75e2eebf5cd22c5f7d9734cfa273e4b82f27",
+    "desktop/electron/case/acceptance-material.ts": "b9b9bd513ef586cb4c5503ae8719f001b32c882218f9532df145a067634e8753",
+    "desktop/electron/case/acceptance-ocr.ts": "a2b7b9c0c9b5ac066eb16791b98845f6c22cade7d10a0c4b941c771e54278d94",
+    "desktop/electron/case/case-controller.ts": "b8cf2b474b9f64778f31ab1129f09e278d93eb73c096bee36f6512dd4cd0abfa",
+    "desktop/electron/case/commit-container.ts": "b78c5a8a623ee68c5acc758c5b0cd608007f2cfb7f3e12d89111d740534acf45",
+    "desktop/electron/case/commit-store.ts": "e9ac093e88f22e883b4ace0d15349c1ddd62c5430bbf086e8bb3a737e8b8c225",
+    "desktop/electron/case/idempotency-ledger.ts": "78ce5067d9e70c7e53fe40ba8a7362de2e32081ce01714b9c22db898e7bcaa4f",
+    "desktop/electron/case/region-artifact-store.ts": "062f3843c9aa712b10cc3a3262bd955d68e6a233bef485cc38ba2d691070aa79",
+    "desktop/electron/case/session-registry.ts": "553fb3d1b176166635282df2957c27243005b4bda60cd19b32bde6d4d1c84e94",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/electron/paths/path-grant-service.ts": "44b3376ee623661f3b534cf67146efcfeef42903b08faa8f3211d98fc7208e5d",
+    "desktop/electron/preload.ts": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+    "desktop/electron/release-ipc-acceptance-budget.ts": "0d504be8d6c6fe606cfd36127771b016c4eaf13601686694db1dcd1c8317801b",
+    "desktop/electron/release-ipc-acceptance.ts": "df419cffca94f23d5b963e46f41a46277c508680db98cf60da4de54596d5b235",
+    "desktop/electron/release/plan-job-cleanup.ts": "59b332555919dc37cef8adf662a3f043303a9587b2790018c28135cd6d74a1fa",
+    "desktop/electron/release/publication-lock.ts": "9455eab7574455cde5b9229da04443e80d25dab4160122c35881bc652bed134c",
+    "desktop/electron/release/register.ts": "75dedd910d7b3375ccbbaeace0f9cea28ee8d7920e3c8715e9c990c74116c0d9",
+    "desktop/electron/release/release-access-controller.ts": "693ba5a5ff5b14a35c04d069287f6ec58f8246be6405552c88d91e5b5ef1a86c",
+    "desktop/electron/release/release-access-engine-session.ts": "0f9af9c8a84a502da5d5b8f4832ffef5f75857b0384e4e70024e0bae196f5742",
+    "desktop/electron/release/release-adoption-controller.ts": "4855648519962cc769b53c57169b10fd968624a3426be131fbf30b827fde7e74",
+    "desktop/electron/release/release-adoption-gate.ts": "fae0a048448a5556fc67ed59c05870c4cc3caec857fefee4eda91c418c4c712b",
+    "desktop/electron/release/release-adoption-io.ts": "233f71855530e16e633f0e577e5fae0ae96a6703b57e09ea5784b75b16f6bd35",
+    "desktop/electron/release/release-controller.ts": "40f773d3e3fd7d07536dbef3f979cdfcc73f2cdb2165dd13ed555ec48dae284c",
+    "desktop/electron/release/release-discard-controller.ts": "3e264f96aae3120b6deaa46c6b069135b7fd95f55261a844bb89c057ff556b34",
+    "desktop/electron/release/release-engine-session.ts": "a528cf43e9055b7041b3940a1cad0aa4c1a7d7522b573d36bafd8a62903e12e6",
+    "desktop/electron/release/release-plan-controller.ts": "925cf321b6ca71eafe220465e64c735948ad9d1b76dc518725aa84cee59c9a6b",
+    "desktop/electron/release/release-pointer-intent.ts": "a16c0b48c6270036a992639be9a5ace80bf6c24f1825557f9e55b6c42703bd72",
+    "desktop/electron/release/release-publish-controller.ts": "abe790fb87a6092546ca791820178cb7ffb48c266cf97595ef32c355b352497f",
+    "desktop/electron/release/release-recover-engine-session.ts": "2e16c8c1bc97fe3e44a3fb19c6beafc823b32df9529abe72dcb5e07d358e62dc",
+    "desktop/electron/release/release-rollback-controller.ts": "9e98bb1539e05ca227c9c6859d140176cb22d523180ac5aa937f94c55a2a040d",
+    "desktop/electron/release/release-rollback-engine-session.ts": "00be540f3b796050a8e16eb1adcec178dd87d15a6bcc3428a53bf7b2982c6b09",
+    "desktop/electron/release/safe-page-package.ts": "5dc87251f2bc33d6a4a31125a771411b21cca2ac79451c031f766742d5230b82",
+    "desktop/electron/release/safe-text-package.ts": "7732944fbbf3fd03603a5286dacd4554edaa2dc52e04bc46760eda40a1c2feb5",
+    "desktop/electron/sidecar/host-transport.ts": "5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/workspace/recovery-io.ts": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "desktop/native/SidecarHost.cs": "68e79f2ce2b928a4f1df895c9605a4448896d781a138ed2c89666f4bdb15c140",
+    "desktop/renderer/src/ImageRegionPanel.tsx": "12f928eb3038fee73f0928638a6463ece4d6c9234ab2c57d48fbd2bcedd3a2c8",
+    "desktop/renderer/src/RegionPlanPanel.tsx": "843809604316bcfc3594101d4917d97d5f1e25c3d3cd0add10e2f7c1d20efea7",
+    "desktop/renderer/src/ReleasePanel.tsx": "f603882e93eaea7d3af11cbcd816d9d299ebe0f47086d088a42b03ea197eee71",
+    "desktop/renderer/src/publication-view.ts": "743894d020a798549ac12c33b67a8114882b6625591cb5e17577c89112bbda9d",
+    "desktop/renderer/src/release.css": "b89a48f3b4f333069b5a0c31a5b0a5a92bc7fb1719b62548ef40ed19f0844208",
+    "desktop/renderer/src/shell-model.ts": "7346e0dfa8d5ef0f79c04878fe150d4299ea87c0403537d309b559ccec1780f8",
+    "desktop/shared/agent-access-contract.ts": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+    "desktop/shared/agent-instructions.ts": "ecd3d6e0a4c25b798c23c1d0b7b19b0c58ee90d182b9c133c2ddab3bdde59a86",
+    "desktop/shared/release-actions-contract.ts": "e20da71be1b85597b919d392277a190a851cd4394b3fd08f3f0e3953cfca7fd1",
+    "desktop/shared/release-contract.ts": "f70cc6b47d7cc84a5231a953c27d89da66b2e100be58b245b41a2b2ed403434b",
+    "desktop/shared/sidecar-contract.ts": "bda7db0d8abbbe72c0ed96af954f783073382c9663ef5b2791a8b4e6f5ba0689",
+    "out/main/chunks/acceptance-material-DlOrjlWm.js": "7571c1ae91dbe8dd4d73e05a4b8e2482d0805b6678d2806be22a561c0719fc03",
+    "out/main/chunks/acceptance-ocr-DMp-5Rvf.js": "a1884ff025234386f9e27a7ffe016749c31b9eba7c3a526cdc8a75458b45a3fc",
+    "out/main/chunks/secret-prompt-BVIqerou.js": "7c164d853d2dff9285cd8c5089e189a7b7e411125f939096af9f1c0e914ff9a1",
+    "out/main/chunks/window-CeLRP_aR.js": "63dc979e42136416a7753f314fd370a9762329585fac7305dce7de15ca479b34",
+    "out/main/release-ipc-acceptance.js": "32cd94bcac3dd19a2731bd3332270dd4fc0c78ab33d8c5ee8d8963c136b890ad",
+    "out/native/PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+    "out/native/SidecarHost.exe": "10f1a78af8b2ffe5052583b653015b3642fb37dbcad836632d3dfe811f051238",
+    "out/preload/index.js": "4872c2e90384ee7ab10cc05f011c876948b23e83eba46c05f8e02c72d54a0d67",
+    "out/renderer/assets/error-boundary-acceptance-OU9u3YCY.js": "f4d88bddf8a657a83a5403fbea5493b2f28aa207e97738b9d781b400a27411a8",
+    "out/renderer/assets/index-DHg_iDzs.js": "ac1fcfc07e00d09b4689b2168c644e0c2026ddc2fefe0798448cb99187f0d001",
+    "out/renderer/assets/index-DYJmCpVo.css": "5ee4647a0937c3051a87302eea6f85de4dd79bf81b9702a38572612d829a6fe2",
+    "out/renderer/assets/styles-B28SqUai.css": "dade5eba2acb1a77f9ec889448fb44dff9cd535762478137334de58a92c0dfeb",
+    "out/renderer/assets/styles-BGin9uzb.js": "14a8641ac812f6e94fb24b4431f5d463cc7f1254fccd07c1fef22dbbde11499d",
+    "out/renderer/index.html": "4497487228bf1b4d7ba61fff35b8e9086c230ea072df08863477f402ee97daf6",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "python-core/desensitizer_core/publish/agent_access.py": "2aa77c258936233f4b33fe5e2ac4dcecbf2d2ef7eaa57fd4eb4709e0b3e00feb",
+    "python-core/desensitizer_core/publish/agent_index.py": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee",
+    "python-core/desensitizer_core/publish/atomic_release.py": "e63229f29b89598790400f28f2cbe524c8d49dcadd15d9e6642a01fc573865f0",
+    "python-core/desensitizer_core/publish/final_text.py": "55013301a6b99c56dca1568e93437394ca712e002749ae42a63e48e2984d4952",
+    "python-core/desensitizer_core/publish/release_allowlist.py": "facce451ac6bcab9a5790bec157a34ce8b0454a16316b0beee12467529a45788",
+    "python-core/desensitizer_core/publish/safe_markdown.py": "79efee34354d8a2dd7b02bcda89f121e49e8c340cd27c7585070a3f76f709c9d",
+    "python-core/desensitizer_core/publish/windows_acl.py": "933473267c0a7f80e46e7ab9277c8ece1f62b1cc6b7eb5bd572c6b143178d15b",
+    "python-core/desensitizer_core/sidecar_worker.py": "9923fb910e45c3b21814f18f0515cea6b0449111126be13690bc8b238f90b210",
+    "templates/agent/AGENTS.md": "f7abc7895157922f1c331f825065ad2f345c4c4db88ab4fc087f8cef741d0b34",
+    "tools/acceptance/release-checkpoint-runtime.mjs": "8b728947c9106c14103f15ab61c9120947eb0f18c446a01e924c14c9cfc84205",
+    "tools/acceptance/release-ipc-index.js": "7321b03f9aedcb3d7aa0441ceb2061f8020ee5bbb8aaab852779028f7550bc95",
+    "tools/acceptance/release-ipc-window-report.mjs": "b6584be939af508aaaae95ef4e81c0848df925f8d4daca418ac94b4b49295656",
+    "tools/acceptance/release-window-cleanup.mjs": "2708f818951a4ee8cae680e4b76e8ad81043c3a6bbdb31ba9fbddc1b783b7c3a",
+    "tools/acceptance/run-release-ipc-window.mjs": "4e2cd5e501e3fc49231a5e754e6755cf705ba6a4f55ed270c21fdcb1b6ee07c2"
+  },
+  "cleanup": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-FizKqC",
+    "absent": true,
+    "preserved": false,
+    "nativeJournalCount": 0,
+    "caseLeaseCount": 0
+  },
+  "failure": null
+}

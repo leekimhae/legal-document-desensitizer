@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: aggregate verification permits the measured engine suite without relaxing board limits
+ok 1 - aggregate verification permits the measured engine suite without relaxing board limits
+  ---
+  duration_ms: 2.1911
+  type: 'test'
+  ...
+# Subtest: aggregate verification isolates files that share a native resource
+ok 2 - aggregate verification isolates files that share a native resource
+  ---
+  duration_ms: 1232.6995
+  type: 'test'
+  ...
+# Subtest: regression subprocess output has countable failures and lossless Unicode
+ok 3 - regression subprocess output has countable failures and lossless Unicode
+  ---
+  duration_ms: 187.9464
+  type: 'test'
+  ...
+# Subtest: binding audit distinguishes normalized source from byte-exact runtime locks
+ok 4 - binding audit distinguishes normalized source from byte-exact runtime locks
+  ---
+  duration_ms: 2966.3027
+  type: 'test'
+  ...
+# Subtest: the finishing entry point supplies UTF-8 even from a legacy-codepage shell
+ok 5 - the finishing entry point supplies UTF-8 even from a legacy-codepage shell
+  ---
+  duration_ms: 168.7473
+  type: 'test'
+  ...
+# Subtest: a run of items that all succeed exits zero and logs each one
+ok 6 - a run of items that all succeed exits zero and logs each one
+  ---
+  duration_ms: 150.2944
+  type: 'test'
+  ...
+# Subtest: an item that exits non-zero makes the outer process exit non-zero and records why
+ok 7 - an item that exits non-zero makes the outer process exit non-zero and records why
+  ---
+  duration_ms: 151.5759
+  type: 'test'
+  ...
+# Subtest: an item whose executable does not exist is a launch failure, not a failed board
+ok 8 - an item whose executable does not exist is a launch failure, not a failed board
+  ---
+  duration_ms: 83.5735
+  type: 'test'
+  ...
+# Subtest: an item that outlives its bound is killed as a tree, and the tree really stops
+ok 9 - an item that outlives its bound is killed as a tree, and the tree really stops
+  ---
+  duration_ms: 6767.1613
+  type: 'test'
+  ...
+# Subtest: a resumed run reuses a reading it already has, and re-takes one whose command moved
+ok 10 - a resumed run reuses a reading it already has, and re-takes one whose command moved
+  ---
+  duration_ms: 508.6115
+  type: 'test'
+  ...
+# Subtest: one entry point per artifact: an item another already took is skipped, not repeated
+ok 11 - one entry point per artifact: an item another already took is skipped, not repeated
+  ---
+  duration_ms: 1452.0252
+  type: 'test'
+  ...
+# Subtest: the deduplicated plan still takes every artifact the board plan takes
+ok 12 - the deduplicated plan still takes every artifact the board plan takes
+  ---
+  duration_ms: 151.8368
+  type: 'test'
+  ...
+# Subtest: the resume plan takes everything the other two plans take, plus both T09.1 records
+ok 13 - the resume plan takes everything the other two plans take, plus both T09.1 records
+  ---
+  duration_ms: 224.7919
+  type: 'test'
+  ...
+# Subtest: a recorded run that did not finish is never reused, even when its artifact looks current
+ok 14 - a recorded run that did not finish is never reused, even when its artifact looks current
+  ---
+  duration_ms: 3148.3016
+  type: 'test'
+  ...
+# Subtest: the finishing plan stops the chain when an item did not fully pass
+ok 15 - the finishing plan stops the chain when an item did not fully pass
+  ---
+  duration_ms: 4551.0364
+  type: 'test'
+  ...
+# Subtest: a single board can be asked for by name even when the default plan covers it
+ok 16 - a single board can be asked for by name even when the default plan covers it
+  ---
+  duration_ms: 1495.0864
+  type: 'test'
+  ...
+# Subtest: a command line the runner does not understand fails before anything is run
+ok 17 - a command line the runner does not understand fails before anything is run
+  ---
+  duration_ms: 78.1614
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23404.5484

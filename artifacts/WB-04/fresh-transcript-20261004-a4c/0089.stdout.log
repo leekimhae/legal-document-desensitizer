@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: packaged IPC refuses bounded recovery IO omitted from both snapshots
+ok 1 - packaged IPC refuses bounded recovery IO omitted from both snapshots
+  ---
+  duration_ms: 1.6427
+  type: 'test'
+  ...
+# Subtest: packaged IPC refuses a region artifact source omitted from both snapshots
+ok 2 - packaged IPC refuses a region artifact source omitted from both snapshots
+  ---
+  duration_ms: 0.2211
+  type: 'test'
+  ...
+# Subtest: requires one real OCR case and successful delivered publication/restart IPC phases
+ok 3 - requires one real OCR case and successful delivered publication/restart IPC phases
+  ---
+  duration_ms: 0.7313
+  type: 'test'
+  ...
+# Subtest: two copies of one displayed page cannot prove the complete scan
+ok 4 - two copies of one displayed page cannot prove the complete scan
+  ---
+  duration_ms: 0.1008
+  type: 'test'
+  ...
+# Subtest: losing a source page in both OCR and display cannot pass the two-page journey
+ok 5 - losing a source page in both OCR and display cannot pass the two-page journey
+  ---
+  duration_ms: 0.1041
+  type: 'test'
+  ...
+# Subtest: requires the delivered publication page to display the same current version in both processes
+ok 6 - requires the delivered publication page to display the same current version in both processes
+  ---
+  duration_ms: 0.1951
+  type: 'test'
+  ...
+# Subtest: pins the actual imported positive fixture and requires every OCR page to be safely displayed
+ok 7 - pins the actual imported positive fixture and requires every OCR page to be safely displayed
+  ---
+  duration_ms: 0.6637
+  type: 'test'
+  ...
+# Subtest: a genuine imported fixture and successful two-page MinerU result may enter publication
+ok 8 - a genuine imported fixture and successful two-page MinerU result may enter publication
+  ---
+  duration_ms: 1.3231
+  type: 'test'
+  ...
+# Subtest: first gate rejects FORBIDDEN business route with exit 0 and successful summary before publication and retains the original receipt
+ok 9 - first gate rejects FORBIDDEN business route with exit 0 and successful summary before publication and retains the original receipt
+  ---
+  duration_ms: 0.9541
+  type: 'test'
+  ...
+# Subtest: first gate rejects wrong actual engine before publication and retains the original receipt
+ok 10 - first gate rejects wrong actual engine before publication and retains the original receipt
+  ---
+  duration_ms: 0.4139
+  type: 'test'
+  ...
+# Subtest: first gate rejects missing actual OCR job before publication and retains the original receipt
+ok 11 - first gate rejects missing actual OCR job before publication and retains the original receipt
+  ---
+  duration_ms: 0.3164
+  type: 'test'
+  ...
+# Subtest: first gate rejects lost actual OCR page before publication and retains the original receipt
+ok 12 - first gate rejects lost actual OCR page before publication and retains the original receipt
+  ---
+  duration_ms: 0.3184
+  type: 'test'
+  ...
+# Subtest: first gate rejects duplicate actual quality page before publication and retains the original receipt
+ok 13 - first gate rejects duplicate actual quality page before publication and retains the original receipt
+  ---
+  duration_ms: 0.3231
+  type: 'test'
+  ...
+# Subtest: first gate rejects wrong actual imported SHA before publication and retains the original receipt
+ok 14 - first gate rejects wrong actual imported SHA before publication and retains the original receipt
+  ---
+  duration_ms: 0.2486
+  type: 'test'
+  ...
+# Subtest: first gate rejects wrong actual imported byte count before publication and retains the original receipt
+ok 15 - first gate rejects wrong actual imported byte count before publication and retains the original receipt
+  ---
+  duration_ms: 0.2477
+  type: 'test'
+  ...
+# Subtest: first gate rejects an extra unaccounted actual route before publication and retains the original receipt
+ok 16 - first gate rejects an extra unaccounted actual route before publication and retains the original receipt
+  ---
+  duration_ms: 0.3078
+  type: 'test'
+  ...
+# Subtest: first gate rejects failed summarized route before publication and retains the original receipt
+ok 17 - first gate rejects failed summarized route before publication and retains the original receipt
+  ---
+  duration_ms: 0.3164
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.3632

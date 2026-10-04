@@ -1,0 +1,29 @@
+✖ opened creation summary does not claim an existing release is unpublished (5.3499ms)
+✔ an unopened workspace still displays its empty state (0.4884ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.3237
+
+✖ failing tests:
+
+test at artifacts\WB-04\workspace-publication-status.test.mjs:35:1
+✖ opened creation summary does not claim an existing release is unpublished (5.3499ms)
+  AssertionError [ERR_ASSERTION]: creation metadata must not be shown as current publication state
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04/workspace-publication-status.test.mjs:39:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="workspace-panel" aria-label="本地工作区" data-workspace-state="busy"><div class="workspace-panel-heading"><h2>本地工作区</h2><span class="task-badge">已创建 · 尚未发布</span></div><p class="workspace-boundary">内部材料分区保存；Agent 发布区独立创建，仅用于后续通过复核的脱敏成果。</p><form class="workspace-form"><label for="case-label">案件代号<input id="case-label" maxLength="80" disabled="" placeholder="建议使用不含身份信息的代号" autoComplete="off" value=""/></label><button class="primary-button" type="submit" data-action="create-workspace" disabled="">创建工作区</button><button class="secondary-button" type="button" data-action="open-workspace" disabled="">打开已有工作区</button></form><p class="workspace-help">创建时选择发布父目录；打开时选择内部工作区的 UUID 文件夹。</p><div class="workspace-summary" role="status"><strong>已发布案件的工作区</strong><span>内部区：6 个固定分区</span><span>发布区：尚未发布</span><span>配置清单：第 1 版</span><small>工作区编号：c3334558-1cb0-4b2b-87c1-a46d34dc5839</small></div><p role="status" class="workspace-help">正在处理工作区操作；目录选择可在系统对话框中取消。</p></section>',
+    expected: /尚未发布/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

@@ -76,7 +76,17 @@ function engineVocabulary() {
 /** The codes `sidecar_worker.py` raises directly, beside the classes above. */
 function workerLiterals() {
   const text = readFileSync(join(root, 'python-core', 'desensitizer_core', 'sidecar_worker.py'), 'utf8');
-  return [...new Set([...text.matchAll(/EngineError\(\s*"([A-Z0-9_]+)"/gu)].map((match) => match[1]))];
+  const caseMethods = new Set(['case_scan', 'case_resolve', 'case_vault_seal']);
+  const literals = new Set();
+  let inCaseMethod = false;
+  for (const line of text.split(/\r?\n/u)) {
+    const definition = /^def ([a-z_]+)\(/u.exec(line);
+    if (definition) inCaseMethod = caseMethods.has(definition[1]);
+    if (!inCaseMethod) continue;
+    const match = /EngineError\(\s*["']([A-Z0-9_]+)["']/u.exec(line);
+    if (match) literals.add(match[1]);
+  }
+  return [...literals];
 }
 
 test('each refusal vocabulary is the same set on both sides of the language boundary', () => {

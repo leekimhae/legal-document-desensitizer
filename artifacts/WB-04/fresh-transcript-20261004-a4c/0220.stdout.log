@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: a case nobody has resolved refuses by name, and the reads write nothing
+ok 1 - a case nobody has resolved refuses by name, and the reads write nothing
+  ---
+  duration_ms: 930.722
+  type: 'test'
+  ...
+# Subtest: resolve.receipt refuses a damaged committed grouping by name
+ok 2 - resolve.receipt refuses a damaged committed grouping by name
+  ---
+  duration_ms: 494.32
+  type: 'test'
+  ...
+# Subtest: a damaged salt refuses decisions.state even when there is no trail
+ok 3 - a damaged salt refuses decisions.state even when there is no trail
+  ---
+  duration_ms: 2330.4653
+  type: 'test'
+  ...
+# Subtest: an absent salt with no trail answers the empty state, and creates nothing
+ok 4 - an absent salt with no trail answers the empty state, and creates nothing
+  ---
+  duration_ms: 757.1329
+  type: 'test'
+  ...
+# Subtest: a present salt is the one the state is folded under, and survives a restart
+ok 5 - a present salt is the one the state is folded under, and survives a restart
+  ---
+  duration_ms: 1070.0772
+  type: 'test'
+  ...
+# Subtest: review.list answers the receipt and names a filter that points nowhere
+ok 6 - review.list answers the receipt and names a filter that points nowhere
+  ---
+  duration_ms: 1288.7624
+  type: 'test'
+  ...
+# Subtest: review.preview builds the panes from the case’s own documents
+ok 7 - review.preview builds the panes from the case’s own documents
+  ---
+  duration_ms: 1185.5781
+  type: 'test'
+  ...
+# Subtest: an unwired review action is still refused at the door
+ok 8 - an unwired review action is still refused at the door
+  ---
+  duration_ms: 438.1279
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8916.3325

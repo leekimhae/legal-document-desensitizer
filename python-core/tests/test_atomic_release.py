@@ -356,14 +356,19 @@ class AtomicReleaseTest(unittest.TestCase):
                          os.path.dirname(self.root))
 
     def test_the_root_note_names_no_version_and_is_written_once(self):
+        template = os.path.abspath(os.path.join(
+            os.path.dirname(__file__), '..', '..', 'templates', 'agent', 'AGENTS.md'))
+        with open(template, 'r', encoding='utf-8') as handle:
+            self.assertEqual(ar.ROOT_INSTRUCTIONS_TEXT, handle.read(),
+                             'publisher root note must match the Main read policy')
         first = ar.publish(self.root, 'v1', fill_candidate)
         self.assertTrue(first['wroteInstructions'])
         second = ar.publish(self.root, 'v2', fill_candidate)
         self.assertFalse(second['wroteInstructions'], 'the same text is not rewritten')
         with open(os.path.join(self.root, ar.ROOT_INSTRUCTIONS), 'rb') as handle:
             text = handle.read().decode('utf-8')
-        self.assertNotIn('v1', text)
-        self.assertNotIn('v2', text)
+        self.assertNotIn('versions/v1/', text)
+        self.assertNotIn('versions/v2/', text)
         self.assertIn(ar.POINTER_NAME, text)
 
     def test_a_published_version_is_never_overwritten(self):
@@ -511,6 +516,20 @@ class AtomicReleaseTest(unittest.TestCase):
         with self.assertRaises(ar.AtomicReleaseError) as caught:
             ar.rollback(self.root, to='v9')
         self.assertEqual(caught.exception.code, ar.CODE_NO_VERSION)
+
+    def test_rollback_cannot_publish_an_unclaimed_candidate(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v2')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v2')
+        ar.commit(self.root, started['stagingPath'], 'v2', prepared['manifestDigest'])
+        pointer = snapshot(os.path.join(self.root, ar.POINTER_NAME))
+        ledger = snapshot(ar._ledger_path(self.root))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.rollback(self.root, to='v2')
+        self.assertEqual(caught.exception.code, ar.CODE_NO_VERSION)
+        self.assertEqual(snapshot(os.path.join(self.root, ar.POINTER_NAME)), pointer)
+        self.assertEqual(snapshot(ar._ledger_path(self.root)), ledger)
 
     def test_going_back_without_saying_where_to_is_refused(self):
         ar.publish(self.root, 'v1', fill_candidate)
@@ -974,6 +993,121 @@ class AtomicReleaseTest(unittest.TestCase):
         with open(pointer_path, 'rb') as stream:
             self.assertEqual(stream.read(), before_pointer)
         self.assertEqual(sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR))), before_versions)
+
+    def test_explicit_adoption_selects_a_named_candidate_beside_an_old_current(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v2')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v2')
+        ar.commit(self.root, started['stagingPath'], 'v2', prepared['manifestDigest'])
+        ar._write_journal(self.root, {'state': 'committed', 'releaseId': 'v2', 'staging': None})
+        before_versions = sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR)))
+        try:
+            result = ar.recover(self.root, adopt=True, to='v2')
+        except TypeError as error:
+            self.fail('recover must accept the lawyer-selected candidate: %s' % error)
+        self.assertTrue(result['pointerRepaired'])
+        self.assertEqual(result['current']['releaseId'], 'v2')
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR))), before_versions)
+        self.assertIn('%s:v2' % ar.ACTION_REPAIRED_POINTER, result['actions'])
+
+    def test_explicit_adoption_checks_pointer_bytes_before_any_cleanup(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v2')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v2')
+        ar.commit(self.root, started['stagingPath'], 'v2', prepared['manifestDigest'])
+        pointer_before = snapshot(os.path.join(self.root, ar.POINTER_NAME))
+        journal_before = snapshot(ar._journal_path(self.root))
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.recover(self.root, adopt=True, to='v2',
+                       expected_pointer_sha256='0' * 64)
+        self.assertEqual(caught.exception.code, ar.CODE_POINTER_DRIFT)
+        self.assertEqual(snapshot(os.path.join(self.root, ar.POINTER_NAME)), pointer_before)
+        self.assertEqual(snapshot(ar._journal_path(self.root)), journal_before)
+
+    def _candidate_with_current(self):
+        ar.publish(self.root, 'v1', fill_candidate)
+        started = ar.begin(self.root, 'v2')
+        fill_candidate(started['stagingPath'])
+        prepared = ar.prepare(started['stagingPath'], 'v2')
+        ar.commit(self.root, started['stagingPath'], 'v2', prepared['manifestDigest'])
+        ar._write_journal(self.root, {'state': 'committed', 'releaseId': 'v2', 'staging': None})
+        pointer = os.path.join(self.root, ar.POINTER_NAME)
+        return prepared, pointer, ar._read_bytes(pointer)
+
+    def test_adoption_manifest_witness_matches_the_selected_version(self):
+        prepared, pointer, before = self._candidate_with_current()
+        result = ar.recover(self.root, adopt=True, to='v2',
+                            expected_pointer_sha256=hashlib.sha256(before).hexdigest(),
+                            expected_manifest_sha256=prepared['manifestDigest'])
+        self.assertTrue(result['pointerRepaired'])
+        self.assertEqual(result['current']['releaseId'], 'v2')
+        self.assertEqual(result['current']['manifestSha256'], prepared['manifestDigest'])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, ar.VERSIONS_DIR))), ['v1', 'v2'])
+
+    def test_adoption_wrong_manifest_witness_refuses_before_cleanup(self):
+        _prepared, _pointer, before_pointer = self._candidate_with_current()
+        before = snapshot(self.root)
+        with self.assertRaises(ar.AtomicReleaseError) as caught:
+            ar.recover(self.root, adopt=True, to='v2',
+                       expected_pointer_sha256=hashlib.sha256(before_pointer).hexdigest(),
+                       expected_manifest_sha256='0' * 64)
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_DRIFT)
+        self.assertEqual(snapshot(self.root), before)
+
+    def test_adoption_pointer_change_at_switch_is_preserved(self):
+        _prepared, pointer, before = self._candidate_with_current()
+        foreign = before + b'\n'
+        original_switch = ar.switch
+        def changed(*args, **kwargs):
+            write_bytes(pointer, foreign)
+            return original_switch(*args, **kwargs)
+        with patch.object(ar, 'switch', side_effect=changed):
+            with self.assertRaises(ar.AtomicReleaseError) as caught:
+                ar.recover(self.root, adopt=True, to='v2',
+                           expected_pointer_sha256=hashlib.sha256(before).hexdigest())
+        self.assertEqual(caught.exception.code, ar.CODE_POINTER_DRIFT)
+        self.assertEqual(ar._read_bytes(pointer), foreign)
+        self.assertTrue(os.path.isdir(os.path.join(self.root, ar.VERSIONS_DIR, 'v2')))
+
+    def test_adoption_pointer_change_after_flush_is_preserved(self):
+        _prepared, pointer, before = self._candidate_with_current()
+        foreign = before + b'\n'
+        original_write = ar._write_by_single_rename
+        def changed(target, data, *args, **kwargs):
+            if target == pointer:
+                callback = kwargs.get('checkpoint')
+                def after_flush(stage):
+                    if stage == 'pointer-written':
+                        write_bytes(pointer, foreign)
+                    if callback is not None:
+                        callback(stage)
+                kwargs['checkpoint'] = after_flush
+            return original_write(target, data, *args, **kwargs)
+        with patch.object(ar, '_write_by_single_rename', side_effect=changed):
+            with self.assertRaises(ar.AtomicReleaseError) as caught:
+                ar.recover(self.root, adopt=True, to='v2',
+                           expected_pointer_sha256=hashlib.sha256(before).hexdigest())
+        self.assertEqual(caught.exception.code, ar.CODE_POINTER_DRIFT)
+        self.assertEqual(ar._read_bytes(pointer), foreign)
+        self.assertTrue(os.path.isdir(os.path.join(self.root, ar.VERSIONS_DIR, 'v2')))
+
+    def test_adoption_manifest_change_at_switch_does_not_move_the_pointer(self):
+        prepared, pointer, before = self._candidate_with_current()
+        manifest = os.path.join(self.root, ar.VERSIONS_DIR, 'v2', ar.MANIFEST_NAME)
+        original_switch = ar.switch
+        def changed(*args, **kwargs):
+            write_bytes(manifest, ar._read_bytes(manifest) + b'\n')
+            return original_switch(*args, **kwargs)
+        with patch.object(ar, 'switch', side_effect=changed):
+            with self.assertRaises(ar.AtomicReleaseError) as caught:
+                ar.recover(self.root, adopt=True, to='v2',
+                           expected_pointer_sha256=hashlib.sha256(before).hexdigest(),
+                           expected_manifest_sha256=prepared['manifestDigest'])
+        self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_DRIFT)
+        self.assertEqual(ar._read_bytes(pointer), before)
+        self.assertTrue(os.path.isfile(manifest))
 
     def test_explicit_discard_never_guesses_between_two_unclaimed_versions(self):
         ar.publish(self.root, 'v1', fill_candidate)

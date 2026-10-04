@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: two writers racing the same append: the loser is refused, and its refusal is not corruption
+ok 1 - two writers racing the same append: the loser is refused, and its refusal is not corruption
+  ---
+  duration_ms: 400.7987
+  type: 'test'
+  ...
+# Subtest: a torn append is a named truncation, and is never repaired or absorbed
+ok 2 - a torn append is a named truncation, and is never repaired or absorbed
+  ---
+  duration_ms: 588.2245
+  type: 'test'
+  ...
+# Subtest: an append landing while a reader parses never yields a torn read
+ok 3 - an append landing while a reader parses never yields a torn read
+  ---
+  duration_ms: 202.1511
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1471.7978

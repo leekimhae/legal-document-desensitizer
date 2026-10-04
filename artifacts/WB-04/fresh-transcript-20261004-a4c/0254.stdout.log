@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: real isolated rollback switches to a previously published inheriting version
+ok 1 - real isolated rollback switches to a previously published inheriting version
+  ---
+  duration_ms: 65279.8108
+  type: 'test'
+  ...
+# Subtest: real isolated rollback switches to a previously published protected version
+ok 2 - real isolated rollback switches to a previously published protected version
+  ---
+  duration_ms: 65429.3189
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131084.6985

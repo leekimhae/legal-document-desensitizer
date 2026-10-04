@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdtemp, mkdir, readFile, writeFile, rm, readdir, unlink } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, readdir } from 'node:fs/promises';
 import { dirname, join, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importSelected } from '../../desktop/electron/import/import-store.ts';
 import { PathGrantService } from '../../desktop/electron/paths/path-grant-service.ts';
+import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 import { seedSyntheticAgentRelease } from './synthetic-agent-release.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -40,14 +41,15 @@ try {
   const material=result.documents[0]; const caseRoot=join(internal,workspace.workspaceId);const source=join(caseRoot,'01_原始材料',result.lastBatch.batchId,material.materialId+'.txt');
   const jobId=randomUUID(),owner=randomUUID();const binding={owner,workspaceId:workspace.workspaceId,jobId};
   service=new PathGrantService(store);const moduleGrant=await service.grantModule(binding,[material.materialId]);
-  const publishRoot=join(parent,'02_Agent脱敏材料'),releaseId=randomUUID();
+  const publishRoot=join(parent,'02_Agent脱敏材料'),releaseId=randomUUID(),documentId=randomUUID();
   const version=join(publishRoot,'versions',releaseId);
-  const {manifestSha256}=await seedSyntheticAgentRelease(version,releaseId);
+  const {manifestSha256}=await seedSyntheticAgentRelease(version,releaseId,
+    {[`documents/${documentId}.md`]:'synthetic approved document'});
+  await writeFile(join(publishRoot,'AGENTS.md'),'synthetic instructions\n');
   await writeFile(join(publishRoot,'current.json'),JSON.stringify({schemaVersion:1,releaseId,
     manifestSha256})+'\n');
   const agentBinding={owner:randomUUID(),workspaceId:workspace.workspaceId};const agentGrant=await service.grantAgent(agentBinding);
-  const output=join(caseRoot,'02_解析中间产物',jobId),publication=join(version,'synthetic.txt');
-  await writeFile(publication,'synthetic safe publication');
+  const output=join(caseRoot,'02_解析中间产物',jobId),publication=join(version,'案件材料索引.md');
   const other=join(internal,'other-case.txt'),mapping=join(caseRoot,'03_实体与映射','mapping.txt'),config=join(caseRoot,'00_任务配置','current.json');await writeFile(other,'other');await writeFile(mapping,'mapping');
   const paths=[source,output,publication,other,mapping,config];
   worker=harness();let profile=await worker.request({op:'create'});
@@ -59,22 +61,91 @@ try {
   worker=harness();profile=await worker.request({op:'create'});await service.applyAcl(agentGrant.id,agentBinding,profile.sid);
   probe=(await worker.request({op:'probe',mode:'agent',paths})).result;
   for(const [name,value] of Object.entries(probe))assert.equal(value,name==='publicationRead',`agent ${name}`);
-  evidence.checks.agent=probe;await service.revoke(agentGrant.id,agentBinding);evidence.checks.agentCleanup=await worker.request({op:'close'});await worker.end();worker=undefined;
+  evidence.checks.agent=probe;
+  const document=join(version,'documents',`${documentId}.md`);
+  const documentProbe=(await worker.request({op:'probe',mode:'agent-document',paths:[source,output,document,other,mapping,config]})).result;
+  assert.equal(documentProbe.publicationRead,true,'a listed nested document remains readable');
+  evidence.checks.agentDocument=documentProbe;
+  const late=join(version,'late-private.txt');await writeFile(late,'synthetic late private');
+  const lateProbe=(await worker.request({op:'probe',mode:'agent-late',paths:[source,output,late,other,mapping,config]})).result;
+  assert.equal(lateProbe.publicationRead,false,'a file created after grant must not inherit read');
+  evidence.checks.agentLateFile=lateProbe;
+  const lateDocument=join(version,'documents','late-private.md');
+  await writeFile(lateDocument,'synthetic late nested private');
+  const lateDocumentProbe=(await worker.request({op:'probe',mode:'agent-late-document',paths:[source,output,lateDocument,other,mapping,config]})).result;
+  assert.equal(lateDocumentProbe.publicationRead,false,'a late nested file must not inherit read');
+  evidence.checks.agentLateDocument=lateDocumentProbe;
+  for(const [label,path] of [['instructions',join(publishRoot,'AGENTS.md')],
+                              ['pointer',join(publishRoot,'current.json')]]){
+    const direct=(await worker.request({op:'probe',mode:`agent-${label}`,paths:[source,output,path,other,mapping,config]})).result;
+    assert.equal(direct.publicationRead,false,`${label} must be read through Main`);
+    evidence.checks[`agentDirect${label}`]=direct;
+  }
+  const otherRelease=randomUUID(),otherVersion=join(publishRoot,'versions',otherRelease);
+  await seedSyntheticAgentRelease(otherVersion,otherRelease);
+  const crossProbe=(await worker.request({op:'probe',mode:'agent-other-version',paths:[source,output,join(otherVersion,'案件材料索引.md'),other,mapping,config]})).result;
+  assert.equal(crossProbe.publicationRead,false,'a different release must not be directly readable');
+  evidence.checks.agentOtherVersion=crossProbe;
+  await service.revoke(agentGrant.id,agentBinding);evidence.checks.agentCleanup=await worker.request({op:'close'});await worker.end();worker=undefined;
   // A separate fresh process SID proves that expiry removes OS access without
   // another service operation triggering cleanup. The probe itself has no capabilities.
   worker=harness();profile=await worker.request({op:'create'});
-  await unlink(publication);const expiryGrant=await service.grantAgent(agentBinding,2000);await writeFile(publication,'synthetic safe publication');
+  const expiryGrant=await service.grantAgent(agentBinding,2000);
   await service.applyAcl(expiryGrant.id,agentBinding,profile.sid);
   probe=(await worker.request({op:'probe',mode:'agent',paths})).result;assert.equal(probe.publicationRead,true);
   await new Promise(resolve=>setTimeout(resolve,2200));
   const expired=(await worker.request({op:'probe',mode:'expired',paths})).result;assert.ok(Object.values(expired).every(value=>value===false));
   evidence.checks.expiry=expired;evidence.checks.expiryCleanup=await worker.request({op:'close'});await worker.end();worker=undefined;
+  const plannerReleaseId=randomUUID(),caseJobId=randomUUID();
+  const packagePath=join(caseRoot,'02_解析中间产物',caseJobId,'publish-safe-text');
+  const safeDocName=`documents/${randomUUID()}.md`,safeDoc=join(packagePath,...safeDocName.split('/'));
+  const safeReport=join(packagePath,'safety-report.json');
+  await mkdir(join(packagePath,'documents'),{recursive:true});
+  const safeDocBytes=Buffer.from('synthetic safe planner text'),safeReportBytes=Buffer.from('{"safe":true}\n');
+  await writeFile(safeDoc,safeDocBytes);await writeFile(safeReport,safeReportBytes);
+  const pageBytes=Buffer.from('synthetic safe planner page'),pageDigest=hash(pageBytes);
+  const safePage=join(caseRoot,'05_发布暂存','regions','pages',`${pageDigest}.png`);
+  await mkdir(dirname(safePage),{recursive:true});await writeFile(safePage,pageBytes);
+  const broker=new NativePathBroker();let safeText;
+  try{
+    const ref=async(name,bytes)=>({name,bytes:bytes.length,sha256:hash(bytes),
+      identity:(await broker.inspect(join(packagePath,...name.split('/')))).identity});
+    safeText={packagePath,packageIdentity:(await broker.inspect(packagePath)).identity,
+      releaseId:plannerReleaseId,contextDigest:'a'.repeat(64),reportDigest:'b'.repeat(64),
+      files:[await ref(safeDocName,safeDocBytes),await ref('safety-report.json',safeReportBytes)]};
+  }finally{await broker.close();}
+  const plannerBinding={owner:randomUUID(),workspaceId:workspace.workspaceId,jobId:randomUUID()};
+  const plannerGrant=await service.grantPlanner(plannerBinding,plannerReleaseId,300000,[pageDigest],safeText);
+  worker=harness();profile=await worker.request({op:'create'});
+  await service.applyAcl(plannerGrant.id,plannerBinding,profile.sid);
+  for(const [label,path] of [['document',safeDoc],['report',safeReport],['page',safePage]]){
+    const result=(await worker.request({op:'probe',mode:`planner-${label}`,
+      paths:[source,output,path,other,mapping,config]})).result;
+    assert.equal(result.publicationRead,true,`${label} must be readable`);
+    assert.equal(result.publicationWrite,false,`${label} must not be writable`);
+    evidence.checks[`planner${label}`]=result;
+  }
+  const latePlanner=join(packagePath,'documents','late-private.md');
+  await writeFile(latePlanner,'synthetic private late text');
+  const latePlannerProbe=(await worker.request({op:'probe',mode:'planner-late',
+    paths:[source,output,latePlanner,other,mapping,config]})).result;
+  assert.equal(latePlannerProbe.publicationRead,false);
+  evidence.checks.plannerLate=latePlannerProbe;
+  await writeFile(join(publishRoot,'module.txt'),'synthetic existing publication file');
+  const external=(await worker.request({op:'probe',mode:'planner-external',
+    paths:[source,publishRoot,join(publishRoot,'current.json'),other,mapping,config]})).result;
+  assert.equal(external.publicationRead,false);
+  assert.equal(external.publicationWrite,false);
+  assert.equal(external.outputWrite,false,'planner must not create in publication root');
+  evidence.checks.plannerExternal=external;
+  await service.revoke(plannerGrant.id,plannerBinding);
+  evidence.checks.plannerCleanup=await worker.request({op:'close'});await worker.end();worker=undefined;
   assert.deepEqual(await readdir(join(caseRoot,'04_审计与恢复')),[]);evidence.journalRemoved=true;
   await service.close();service=undefined;
   const sources=['desktop/native/PathBroker.cs','desktop/electron/paths/native-broker.ts','desktop/electron/paths/path-grant-service.ts','desktop/electron/import/import-store.ts','desktop/electron/import/source-path.ts','desktop/electron/import/source-copy.ts','desktop/electron/workspace/layout.ts','tools/windows/build-path-broker.mjs','tools/windows/path-acl-harness.ps1','tools/windows/AppContainerHarness.cs','python-core/tests/path_grants_probe.py','tools/acceptance/run-path-grants.mjs','tools/acceptance/synthetic-agent-release.mjs'];
   evidence.sourceSha256=Object.fromEntries(await Promise.all(sources.map(async(file)=>[file,hash((await readFile(join(root,file),'utf8')).replace(/\r\n/g,'\n'))])));
   evidence.nativeBinarySha256=hash(await readFile(join(root,'out/native/PathBroker.exe')));
-  evidence.scope='Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. Agent access is limited to the version bound at issuance, not the publication root. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.';
+  evidence.scope='Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. Agent reads only manifest-listed files; planner reads only named safe text and PNG files. Later files and the external publication root remain inaccessible to planner. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.';
 } catch(error) {failures.push(error);} finally {
   const cleanupErrors=[];
   if(worker)try{await worker.end();}catch(error){cleanupErrors.push(error);}

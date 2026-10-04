@@ -1,0 +1,38 @@
+{
+  "task": "WB-04a",
+  "scope": "actual official refresh of three previously stale legacy boards",
+  "status": "passed",
+  "completedAt": "2026-10-04T13:20:26.6689828+08:00",
+  "steps": [
+    {
+      "name": "ipc-window",
+      "startedAt": "2026-10-04T13:18:43.3185491+08:00",
+      "completedAt": "2026-10-04T13:18:46.7213191+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/legacy-refresh-ipc-window-20261004-a4.log",
+      "logSha256": "d280835d58ec0c9636377b85c52d91f9a4bab172a9aeeb82d18ac5d5743056b5",
+      "board": "artifacts/T01.3/ipc-acceptance.json",
+      "boardSha256": "6e2f29cf61242b163ac06d727e3174da917d272a6f9f26c9331c2a5f88a52298"
+    },
+    {
+      "name": "sidecar-native-tree",
+      "startedAt": "2026-10-04T13:18:46.7394132+08:00",
+      "completedAt": "2026-10-04T13:19:52.6130628+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/legacy-refresh-sidecar-native-tree-20261004-a4.log",
+      "logSha256": "4f042d22c2f0f0f73ff74d3a9d9c6f3ed76564fc4554320cc7a430b28e5979d5",
+      "board": "artifacts/T03.2/native-tree-acceptance.json",
+      "boardSha256": "9d6efdb75856ad80572eb83727e840c15a06c8cb729e17b10a103e09ff2ef273"
+    },
+    {
+      "name": "mineru-native-tree",
+      "startedAt": "2026-10-04T13:19:52.6175826+08:00",
+      "completedAt": "2026-10-04T13:20:26.6664543+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/legacy-refresh-mineru-native-tree-20261004-a4.log",
+      "logSha256": "4f042d22c2f0f0f73ff74d3a9d9c6f3ed76564fc4554320cc7a430b28e5979d5",
+      "board": "artifacts/T04.2/native-tree.json",
+      "boardSha256": "ddafe2bc86da833e1b2e5498ba3f48a336d255eb2420d4cffe11ee2357040350"
+    }
+  ]
+}

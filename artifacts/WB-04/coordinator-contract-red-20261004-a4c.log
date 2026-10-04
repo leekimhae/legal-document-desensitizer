@@ -1,0 +1,93 @@
+✔ manifest accepts exactly anchored helpers (1.3261ms)
+✔ empty record rewrite is refused (0.6738ms)
+✔ paired helper and snapshot rewrite is refused (0.5962ms)
+✔ wrong record identity is refused even with supplied hash (0.3464ms)
+✔ successful targets plus separate closing invocation accepted (0.2671ms)
+✔ missing closing invocation refused (0.1165ms)
+✔ wrong target argument refused (0.2376ms)
+✔ wrong demo cwd refused (0.2595ms)
+✔ failed closing invocation refused (0.2417ms)
+✔ duplicate transcript identity refused (0.2277ms)
+✖ execution membership order survives sorted report and category overlap (0.3797ms)
+✖ missing category target is refused (0.1571ms)
+✖ undeclared extra target is refused (0.1245ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.4783
+
+✖ failing tests:
+
+test at artifacts\WB-04\coordinator-contract-tests-20261004-a4c.mjs:26:1
+✖ execution membership order survives sorted report and category overlap (0.3797ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  +     file: 'a'
+  -     file: 'z'
+      },
+      {
+  +     file: 'z'
+  -     file: 'a'
+      },
+      {
+        file: 'z',
+        second: true
+      }
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04/coordinator-contract-tests-20261004-a4c.mjs:26:149)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { file: 'a' }, { file: 'z' }, { file: 'z', second: true } ],
+    expected: [ { file: 'z' }, { file: 'a' }, { file: 'z', second: true } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-04\coordinator-contract-tests-20261004-a4c.mjs:27:1
+✖ missing category target is refused (0.1571ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04/coordinator-contract-tests-20261004-a4c.mjs:27:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-04\coordinator-contract-tests-20261004-a4c.mjs:28:1
+✖ undeclared extra target is refused (0.1245ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04/coordinator-contract-tests-20261004-a4c.mjs:28:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

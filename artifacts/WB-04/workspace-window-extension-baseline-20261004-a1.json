@@ -1,0 +1,24 @@
+{
+  "task": "WB-04a",
+  "revision": "R3+A1",
+  "capturedAt": "2026-10-04T01:50:46.101Z",
+  "head": "141143149599374ba820f64142a713d3ff362c8a",
+  "baseCandidate": {
+    "path": "artifacts/WB-04/workspace-status-candidate-20261003-r3.json",
+    "sha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+    "sourceCount": 200
+  },
+  "inputs": [
+    {
+      "path": "desktop/electron/workspace-acceptance.ts",
+      "sha256": "c3d207a8956bb14448c5e17bf495b9fd965d03d5688d8893c868dbf4fdac9521",
+      "snapshot": "artifacts/WB-04/workspace-window-before-workspace-acceptance.ts-20261004-a1"
+    },
+    {
+      "path": "tests/product/workspace-acceptance-contract.test.mjs",
+      "sha256": "4dc9a0dc1ce296d7b0a9fe28e8f3a4974f7d9848e619bcf303d524ef0bd6dda9",
+      "snapshot": "artifacts/WB-04/workspace-window-before-workspace-acceptance-contract.test.mjs-20261004-a1"
+    }
+  ],
+  "reason": "Acceptance-only repair: actual workspace summary and creation state, internal path refusal and all other native checks retained. No product or packaged code changed; retain prior gates only after current byte/receipt/cleanup verification."
+}

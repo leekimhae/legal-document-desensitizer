@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: T00.4 validates two reproducible scenarios, four expected failures and the Windows suite observation
+ok 1 - T00.4 validates two reproducible scenarios, four expected failures and the Windows suite observation
+  ---
+  duration_ms: 70.7757
+  type: 'test'
+  ...
+# Subtest: T00.4 fixture bytes survive Git line-ending conversion on Windows
+ok 2 - T00.4 fixture bytes survive Git line-ending conversion on Windows
+  ---
+  duration_ms: 39.3442
+  type: 'test'
+  ...
+# Subtest: T00.4 verifier refuses to execute an upstream source directory
+ok 3 - T00.4 verifier refuses to execute an upstream source directory
+  ---
+  duration_ms: 61.7674
+  type: 'test'
+  ...
+# Subtest: T00.4 verifier rejects an archive that does not match the complete observed source archive
+ok 4 - T00.4 verifier rejects an archive that does not match the complete observed source archive
+  ---
+  duration_ms: 63.6535
+  type: 'test'
+  ...
+# Subtest: T00.4 rejects a changed synthetic fixture
+ok 5 - T00.4 rejects a changed synthetic fixture
+  ---
+  duration_ms: 80.7028
+  type: 'test'
+  ...
+# Subtest: T00.4 rejects drift in commands and expected outcomes
+ok 6 - T00.4 rejects drift in commands and expected outcomes
+  ---
+  duration_ms: 283.447
+  type: 'test'
+  ...
+# Subtest: T00.4 cannot claim the full Windows suite is reproducible
+ok 7 - T00.4 cannot claim the full Windows suite is reproducible
+  ---
+  duration_ms: 72.4736
+  type: 'test'
+  ...
+# Subtest: T00.4 keeps upstream source and corpora out of this repository
+ok 8 - T00.4 keeps upstream source and corpora out of this repository
+  ---
+  duration_ms: 70.3694
+  type: 'test'
+  ...
+# Subtest: T00.4 rejects unsafe fixture paths
+ok 9 - T00.4 rejects unsafe fixture paths
+  ---
+  duration_ms: 65.534
+  type: 'test'
+  ...
+# Subtest: T00.4 report content is integrity-bound to the machine baseline
+ok 10 - T00.4 report content is integrity-bound to the machine baseline
+  ---
+  duration_ms: 78.9141
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 963.379

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: adoption recomputes plan and observes the pointer after named recovery
+ok 1 - adoption recomputes plan and observes the pointer after named recovery
+  ---
+  duration_ms: 22.9832
+  type: 'test'
+  ...
+# Subtest: pointer changes during H1 readiness cannot become the adoption baseline
+ok 2 - pointer changes during H1 readiness cannot become the adoption baseline
+  ---
+  duration_ms: 5.7028
+  type: 'test'
+  ...
+# Subtest: an adapter that omits or repeats the H1 baseline hook fails closed
+ok 3 - an adapter that omits or repeats the H1 baseline hook fails closed
+  ---
+  duration_ms: 9.5511
+  type: 'test'
+  ...
+# Subtest: changed plan and pointer refuse before any recovery job
+ok 4 - changed plan and pointer refuse before any recovery job
+  ---
+  duration_ms: 10.2085
+  type: 'test'
+  ...
+# Subtest: every stale or unprovable candidate refuses before the pointer writer
+ok 5 - every stale or unprovable candidate refuses before the pointer writer
+  ---
+  duration_ms: 27.9768
+  type: 'test'
+  ...
+# Subtest: rewritten candidate content refuses with pointer and candidate files unchanged
+ok 6 - rewritten candidate content refuses with pointer and candidate files unchanged
+  ---
+  duration_ms: 17.5233
+  type: 'test'
+  ...
+# Subtest: guarded adoption carries old independently observed durable history before replacing current
+ok 7 - guarded adoption carries old independently observed durable history before replacing current
+  ---
+  duration_ms: 14.339
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 380.4394

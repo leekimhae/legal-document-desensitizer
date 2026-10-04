@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: Main independently rejects a stale full-case context before appending
+ok 1 - Main independently rejects a stale full-case context before appending
+  ---
+  duration_ms: 2528.3189
+  type: 'test'
+  ...
+# Subtest: ordinary reads and a new write refuse deletion of the final committed decision record
+ok 2 - ordinary reads and a new write refuse deletion of the final committed decision record
+  ---
+  duration_ms: 2774.0976
+  type: 'test'
+  ...
+# Subtest: Main refuses single-sided loss of the v2 witness or audit header
+ok 3 - Main refuses single-sided loss of the v2 witness or audit header
+  ---
+  duration_ms: 4543.2837
+  type: 'test'
+  ...
+# Subtest: a decision commits through the real controller, and the ledger witnesses the tree
+ok 4 - a decision commits through the real controller, and the ledger witnesses the tree
+  ---
+  duration_ms: 2014.8615
+  type: 'test'
+  ...
+# Subtest: the second decision’s pre-state is the first decision’s product
+ok 5 - the second decision’s pre-state is the first decision’s product
+  ---
+  duration_ms: 2327.1426
+  type: 'test'
+  ...
+# Subtest: a retry with the same token is answered from the ledger and appends nothing
+ok 6 - a retry with the same token is answered from the ledger and appends nothing
+  ---
+  duration_ms: 2274.587
+  type: 'test'
+  ...
+# Subtest: a stale expected digest refuses and leaves the case exactly as it found it
+ok 7 - a stale expected digest refuses and leaves the case exactly as it found it
+  ---
+  duration_ms: 1981.7602
+  type: 'test'
+  ...
+# Subtest: a crash that finished the work but not the ledger settles as committed
+ok 8 - a crash that finished the work but not the ledger settles as committed
+  ---
+  duration_ms: 1901.5063
+  type: 'test'
+  ...
+# Subtest: a crash before the write settles as abandoned and lets the same token through
+ok 9 - a crash before the write settles as abandoned and lets the same token through
+  ---
+  duration_ms: 3028.1651
+  type: 'test'
+  ...
+# Subtest: a record whose bytes were changed is refused by name, before the ledger is asked
+ok 10 - a record whose bytes were changed is refused by name, before the ledger is asked
+  ---
+  duration_ms: 1868.053
+  type: 'test'
+  ...
+# Subtest: a batch is planned, applied, and both ledgers carry the act
+ok 11 - a batch is planned, applied, and both ledgers carry the act
+  ---
+  duration_ms: 3796.9633
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29355.3981

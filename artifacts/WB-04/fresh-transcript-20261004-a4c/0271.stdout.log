@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: lawyer can freely enable the core redaction categories
+ok 1 - lawyer can freely enable the core redaction categories
+  ---
+  duration_ms: 0.9274
+  type: 'test'
+  ...
+# Subtest: manual selection receives an editable suggested alias
+ok 2 - manual selection receives an editable suggested alias
+  ---
+  duration_ms: 0.2067
+  type: 'test'
+  ...
+# Subtest: manual forward rule affects the selection and matching text after it, not earlier text
+ok 3 - manual forward rule affects the selection and matching text after it, not earlier text
+  ---
+  duration_ms: 0.3296
+  type: 'test'
+  ...
+# Subtest: manual rule supports current-only and whole-material scopes
+ok 4 - manual rule supports current-only and whole-material scopes
+  ---
+  duration_ms: 0.1686
+  type: 'test'
+  ...
+# Subtest: multiple manual rules accumulate without restoring earlier redactions
+ok 5 - multiple manual rules accumulate without restoring earlier redactions
+  ---
+  duration_ms: 0.1148
+  type: 'test'
+  ...
+# Subtest: a partial rule cannot expose the remainder of a previously redacted entity
+ok 6 - a partial rule cannot expose the remainder of a previously redacted entity
+  ---
+  duration_ms: 0.1403
+  type: 'test'
+  ...
+# Subtest: cross-paragraph rules preserve line count and all later paragraphs
+ok 7 - cross-paragraph rules preserve line count and all later paragraphs
+  ---
+  duration_ms: 0.1252
+  type: 'test'
+  ...
+# Subtest: manual rule rejects empty selections and empty replacement text
+ok 8 - manual rule rejects empty selections and empty replacement text
+  ---
+  duration_ms: 0.2783
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.451

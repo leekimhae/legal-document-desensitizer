@@ -23,25 +23,19 @@
 
 import { createWriteStream, openSync, readSync, closeSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { deflateRawSync } from 'node:zlib';
+import { crc32 as nativeCrc32, deflateRawSync } from 'node:zlib';
 import { once } from 'node:events';
 
-const CRC_TABLE = (() => {
-  const table = new Int32Array(256);
-  for (let index = 0; index < 256; index += 1) {
-    let value = index;
-    for (let bit = 0; bit < 8; bit += 1) value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
-    table[index] = value;
-  }
-  return table;
-})();
-
 export function crc32(buffer, seed = 0) {
-  let crc = ~seed;
-  for (let index = 0; index < buffer.length; index += 1) {
-    crc = CRC_TABLE[(crc ^ buffer[index]) & 0xff] ^ (crc >>> 8);
+  // Obtain the byte count through Buffer's public API: the optimized complete
+  // composition skipped a hot checksum loop reading .length above 2 GiB,
+  // while the identical --jitless composition produced the correct checksum.
+  const bytes = Buffer.byteLength(buffer);
+  let crc = seed >>> 0;
+  for (let at = 0; at < bytes; at += CHUNK) {
+    crc = nativeCrc32(buffer.subarray(at, Math.min(at + CHUNK, bytes)), crc);
   }
-  return ~crc >>> 0;
+  return crc;
 }
 
 /** 1980-01-01 00:00:00, the earliest timestamp a DOS field can hold. */
@@ -74,18 +68,20 @@ function readWholeFile(path) {
   const size = statSync(path).size;
   const whole = Buffer.allocUnsafe(size);
   const descriptor = openSync(path, 'r');
+  let crc = 0;
   try {
     let filled = 0;
     while (filled < size) {
       const request = Math.min(CHUNK, size - filled);
       const read = readSync(descriptor, whole, filled, request, filled);
       if (read <= 0) throw new Error(`SHORT_READ ${path}: ${filled}/${size} 字节`);
+      crc = nativeCrc32(whole.subarray(filled, filled + read), crc);
       filled += read;
     }
   } finally {
     closeSync(descriptor);
   }
-  return whole;
+  return { whole, crc };
 }
 
 /**
@@ -108,11 +104,7 @@ export function digestHex(buffer) {
 }
 
 function checksum(buffer) {
-  let crc = 0;
-  for (let at = 0; at < buffer.length; at += DIGEST_CHUNK) {
-    crc = crc32(buffer.subarray(at, Math.min(at + DIGEST_CHUNK, buffer.length)), crc);
-  }
-  return crc;
+  return crc32(buffer);
 }
 
 /**
@@ -157,11 +149,11 @@ export function digestFile(path) {
  */
 export function measureFile(path, method) {
   if (method === 'deflate') {
-    const whole = readWholeFile(path);
+    const { whole, crc } = readWholeFile(path);
     const stored = deflateRawSync(whole, { level: 9 });
     return {
       bytes: whole.length,
-      crc: checksum(whole),
+      crc,
       sha256: digestHex(whole),
       method,
       stored,

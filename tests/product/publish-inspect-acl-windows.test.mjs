@@ -127,10 +127,10 @@ test('inspector lease gives a zero-capability AppContainer status reads and noth
   const workspace = await store.create(parent, '合成只读检查');
   const publication = join(parent, '02_Agent脱敏材料');
   const versions = join(publication, 'versions');
-  const candidate = join(versions, 'candidate-synthetic');
+  const candidate = join(versions, randomUUID());
   const staging = join(parent, '.CaseRedactor.publish-staging-synthetic');
   const unrelated = join(parent, 'unrelated.txt');
-  const versionChild = join(versions, 'unrelated.txt');
+  const versionChild = join(candidate, 'unrelated.txt');
   const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
   const names = await publisherPaths(publication, binding.jobId, randomUUID());
   await mkdir(candidate, { recursive: true }); await mkdir(staging);

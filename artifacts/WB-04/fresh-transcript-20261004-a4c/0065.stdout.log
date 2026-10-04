@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: ZIP metadata keeps the CRC of a buffer beyond 2 GiB after small-entry warmup
+ok 1 - ZIP metadata keeps the CRC of a buffer beyond 2 GiB after small-entry warmup
+  ---
+  duration_ms: 1957.2291
+  type: 'test'
+  ...
+# Subtest: deflated file measurement preserves CRC beyond 2 GiB after file warmup
+ok 2 - deflated file measurement preserves CRC beyond 2 GiB after file warmup
+  ---
+  duration_ms: 6611.2246
+  type: 'test'
+  ...
+# Subtest: CRC preserves standard bytes, continuation and empty-input seed
+ok 3 - CRC preserves standard bytes, continuation and empty-input seed
+  ---
+  duration_ms: 0.2161
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8811.4336

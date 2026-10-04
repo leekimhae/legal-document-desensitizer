@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
-import { verifySafeTextPackage, recheckSafeTextPackage }
+import { verifySafeTextPackage, recheckSafeTextPackage, publisherGrantSafeTextReference }
   from '../../desktop/electron/release/safe-text-package.ts';
 
 const RELEASE = '11111111-1111-4111-8111-111111111111';
@@ -55,6 +55,20 @@ test('Main binds every safe package file to a native identity and a bounded dige
   ]);
   assert.equal(JSON.stringify(reference).includes('Public fact'), false);
   await recheckSafeTextPackage(f.broker, reference);
+});
+
+test('a complete Main reference is narrowed to the exact strict planner and publisher grant fields', async (t) => {
+  const f = await fixture(t);
+  const reference = await verifySafeTextPackage(f.broker, f.output, f.outputIdentity,
+    { releaseId: RELEASE, contextDigest: CONTEXT }, f.result);
+  const grant = publisherGrantSafeTextReference(reference);
+  assert.deepEqual(Object.keys(grant).sort(),
+    ['packagePath', 'packageIdentity', 'releaseId', 'contextDigest', 'reportDigest', 'files'].sort());
+  assert.equal(grant.releaseId, reference.releaseId);
+  assert.equal(grant.reportDigest, reference.reportDigest);
+  assert.deepEqual(grant.files, reference.files);
+  assert.equal('jobIdentity' in grant, false);
+  assert.equal('documentDirectoryIdentity' in grant, false);
 });
 
 test('a changed byte, missing file, or undeclared file closes the package', async (t) => {

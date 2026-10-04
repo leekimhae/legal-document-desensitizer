@@ -1,0 +1,63 @@
+TAP version 13
+# DIAG start scan.run
+# DIAG end scan.run {"elapsedMs":64818,"ok":true}
+# DIAG start resolve.run
+# DIAG end resolve.run {"elapsedMs":64161,"ok":true}
+# DIAG start region.plan
+# DIAG end region.plan {"elapsedMs":64584,"ok":true}
+# DIAG start region.final-plan
+# DIAG end region.final-plan {"elapsedMs":127069,"ok":true}
+# DIAG start review.list
+# DIAG end review.list {"elapsedMs":414,"ok":true}
+# DIAG start decisions.state
+# DIAG end decisions.state {"elapsedMs":332,"ok":true}
+# DIAG start review.decide
+# DIAG end review.decide {"elapsedMs":728,"ok":true}
+# DIAG start decisions.state
+# DIAG end decisions.state {"elapsedMs":324,"ok":true}
+# DIAG start review.decide
+# DIAG end review.decide {"elapsedMs":721,"ok":true}
+# DIAG start region.final-plan
+# DIAG end region.final-plan {"elapsedMs":127960,"ok":true}
+# DIAG start region.render
+# DIAG end region.render {"elapsedMs":321304,"ok":true}
+# DIAG start region.render
+# DIAG end region.render {"elapsedMs":128522,"ok":true}
+# DIAG start region.render
+# DIAG end region.render {"elapsedMs":200,"ok":false,"error":{"code":"IDEMPOTENCY_TOKEN_REUSED","message":"此确认标识已用于另一次内容不同的操作，请重新发起一次新的确认。"}}
+# DIAG start region.render
+# DIAG end region.render {"elapsedMs":140,"ok":false,"error":{"code":"SENSITIVE_REGION_MANIFEST_TAMPERED","message":"安全图片清单或页面损坏，拒绝读取或复核。"}}
+# DIAG start review.readiness
+# DIAG end review.readiness {"elapsedMs":128782,"ok":true}
+# Subtest: final region plan and safe page bind sealed OCR, decisions and restart reads
+not ok 1 - final region plan and safe page bind sealed OCR, decisions and restart reads
+  ---
+  duration_ms: 1094769.8026
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\region-case-chain-diagnostic-20261004-a4b.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.runtime/region-case-chain-diagnostic-20261004-a4b.mjs:146:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1095157.6244

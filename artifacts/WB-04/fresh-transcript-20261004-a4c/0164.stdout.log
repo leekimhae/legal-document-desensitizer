@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: a row may not declare a risk that contradicts its own evidence
+ok 1 - a row may not declare a risk that contradicts its own evidence
+  ---
+  duration_ms: 7.417
+  type: 'test'
+  ...
+# Subtest: only a row with an open conflict may wait for a decision
+ok 2 - only a row with an open conflict may wait for a decision
+  ---
+  duration_ms: 0.3766
+  type: 'test'
+  ...
+# Subtest: a torn token pair is refused in both directions
+ok 3 - a torn token pair is refused in both directions
+  ---
+  duration_ms: 0.4112
+  type: 'test'
+  ...
+# Subtest: the list refuses to lose a row or scramble the documents
+ok 4 - the list refuses to lose a row or scramble the documents
+  ---
+  duration_ms: 0.9113
+  type: 'test'
+  ...
+# Subtest: the view is the union of what matched and what still awaits a decision
+ok 5 - the view is the union of what matched and what still awaits a decision
+  ---
+  duration_ms: 1.6525
+  type: 'test'
+  ...
+# Subtest: a view may not claim an awaiting row was hidden, in either spelling
+ok 6 - a view may not claim an awaiting row was hidden, in either spelling
+  ---
+  duration_ms: 0.5876
+  type: 'test'
+  ...
+# Subtest: the filter really removes clear rows, so the promise is not vacuous
+ok 7 - the filter really removes clear rows, so the promise is not vacuous
+  ---
+  duration_ms: 0.3095
+  type: 'test'
+  ...
+# Subtest: the three axes are independent and the selector is normalised to case order
+ok 8 - the three axes are independent and the selector is normalised to case order
+  ---
+  duration_ms: 0.3967
+  type: 'test'
+  ...
+# Subtest: an unconstrained selector hides nothing
+ok 9 - an unconstrained selector hides nothing
+  ---
+  duration_ms: 0.327
+  type: 'test'
+  ...
+# Subtest: a selector that could answer a different question is refused by name
+ok 10 - a selector that could answer a different question is refused by name
+  ---
+  duration_ms: 0.6794
+  type: 'test'
+  ...
+# Subtest: the projection refuses a receipt it could not render honestly
+ok 11 - the projection refuses a receipt it could not render honestly
+  ---
+  duration_ms: 0.5583
+  type: 'test'
+  ...
+# Subtest: the projection builds one row per occurrence and derives every level
+ok 12 - the projection builds one row per occurrence and derives every level
+  ---
+  duration_ms: 0.3187
+  type: 'test'
+  ...
+# Subtest: the pin is valid under its own schema and the awaiting levels head the vocabulary
+ok 13 - the pin is valid under its own schema and the awaiting levels head the vocabulary
+  ---
+  duration_ms: 0.5437
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 194.8105

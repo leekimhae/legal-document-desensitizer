@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: T00.3 validates seven sources, sixteen findings and nine blocked gates
+ok 1 - T00.3 validates seven sources, sixteen findings and nine blocked gates
+  ---
+  duration_ms: 69.2093
+  type: 'test'
+  ...
+# Subtest: T00.3 keeps runtime egress, URI input and dynamic downloads fail closed
+ok 2 - T00.3 keeps runtime egress, URI input and dynamic downloads fail closed
+  ---
+  duration_ms: 264.3572
+  type: 'test'
+  ...
+# Subtest: T00.3 forbids remote model code, untrusted pickle and plugin discovery
+ok 3 - T00.3 forbids remote model code, untrusted pickle and plugin discovery
+  ---
+  duration_ms: 258.6923
+  type: 'test'
+  ...
+# Subtest: T00.3 pins upstream revisions and immutable evidence identities
+ok 4 - T00.3 pins upstream revisions and immutable evidence identities
+  ---
+  duration_ms: 261.2281
+  type: 'test'
+  ...
+# Subtest: T00.3 records complete fixed model-tree inventories and both push helpers
+ok 5 - T00.3 records complete fixed model-tree inventories and both push helpers
+  ---
+  duration_ms: 1.6731
+  type: 'test'
+  ...
+# Subtest: T00.3 preserves critical command, model and prototype findings
+ok 6 - T00.3 preserves critical command, model and prototype findings
+  ---
+  duration_ms: 197.1838
+  type: 'test'
+  ...
+# Subtest: T00.3 does not mislabel the LGPL and alternative-license closure as strong copyleft
+ok 7 - T00.3 does not mislabel the LGPL and alternative-license closure as strong copyleft
+  ---
+  duration_ms: 0.5526
+  type: 'test'
+  ...
+# Subtest: T00.3 keeps every reviewed release gate blocked
+ok 8 - T00.3 keeps every reviewed release gate blocked
+  ---
+  duration_ms: 68.4552
+  type: 'test'
+  ...
+# Subtest: T00.3 records the complete npm advisory snapshot for the prototype
+ok 9 - T00.3 records the complete npm advisory snapshot for the prototype
+  ---
+  duration_ms: 70.4733
+  type: 'test'
+  ...
+# Subtest: T00.3 does not claim an unpublished image-size repair
+ok 10 - T00.3 does not claim an unpublished image-size repair
+  ---
+  duration_ms: 1.0028
+  type: 'test'
+  ...
+# Subtest: T00.3 report content is integrity-bound to the machine baseline
+ok 11 - T00.3 report content is integrity-bound to the machine baseline
+  ---
+  duration_ms: 69.6655
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1345.6508

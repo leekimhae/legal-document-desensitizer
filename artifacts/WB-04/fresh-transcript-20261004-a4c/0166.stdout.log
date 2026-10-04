@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: the checked-in pin is what both implementations print
+ok 1 - the checked-in pin is what both implementations print
+  ---
+  duration_ms: 105.2382
+  type: 'test'
+  ...
+# Subtest: the contract states the vocabulary the engine removes by
+ok 2 - the contract states the vocabulary the engine removes by
+  ---
+  duration_ms: 0.8092
+  type: 'test'
+  ...
+# Subtest: the schema is a rule and not a description of itself
+ok 3 - the schema is a rule and not a description of itself
+  ---
+  duration_ms: 11.8675
+  type: 'test'
+  ...
+# Subtest: the engine produced no report the renderer would refuse
+ok 4 - the engine produced no report the renderer would refuse
+  ---
+  duration_ms: 1.0539
+  type: 'test'
+  ...
+# Subtest: every offset is a code point, and the corpus keeps that measurable
+ok 5 - every offset is a code point, and the corpus keeps that measurable
+  ---
+  duration_ms: 0.291
+  type: 'test'
+  ...
+# Subtest: the renderer recomputes the safe text the engine computed
+ok 6 - the renderer recomputes the safe text the engine computed
+  ---
+  duration_ms: 0.5955
+  type: 'test'
+  ...
+# Subtest: applyRemovals refuses an overlap rather than guessing a deletion order
+ok 7 - applyRemovals refuses an overlap rather than guessing a deletion order
+  ---
+  duration_ms: 0.3458
+  type: 'test'
+  ...
+# Subtest: the engine refuses the one thing it must and never reaches a guard
+ok 8 - the engine refuses the one thing it must and never reaches a guard
+  ---
+  duration_ms: 122.9204
+  type: 'test'
+  ...
+# Subtest: BUG-11 CSS removals preserve reviewed text and round-trip through the desktop schema
+ok 9 - BUG-11 CSS removals preserve reviewed text and round-trip through the desktop schema
+  ---
+  duration_ms: 80.9558
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 621.7445

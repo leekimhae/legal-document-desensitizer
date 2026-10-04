@@ -1,0 +1,79 @@
+import {verifyRunnerManifest} from './acceptance-coordinator-contract-20261004-a4c.mjs';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {readFile,readdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {TEST_ROOTS,CLOSING_CHECK,MEMBERSHIP,CATEGORY_NAMES} from '../tools/regression/categories.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const parse=b=>JSON.parse(b.toString().replace(/^\uFEFF/u,''));
+const json=async p=>parse(await readFile(p));
+const git=(...a)=>execFileSync('git',['-c','core.quotepath=false',...a],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
+assert.equal(process.argv[2],'--check');
+const candidatePath='artifacts/WB-04/workspace-test-candidate-20261004-a4.json';
+const bytes=await readFile(candidatePath);
+assert.equal(sha(bytes),'9f0ec825bc71dffa507434d7361fd369c84ca88d9bf3483c87cc5c131f49502f','Test overlay candidate drift');
+const candidate=parse(bytes);
+const priorBytes=await readFile(candidate.priorCandidate.path);
+assert.equal(sha(priorBytes),candidate.priorCandidate.sha256);
+const prior=parse(priorBytes);assert.equal(Object.keys(prior.hashes).length,203);
+const baseBytes=await readFile(prior.baseCandidate.path);assert.equal(sha(baseBytes),'d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a');
+const base=parse(baseBytes);assert.equal(Object.keys(base.hashes).length,200);
+assert.equal(sha(await readFile(prior.acceptanceCandidate.path)),prior.acceptanceCandidate.sha256);
+assert.equal(sha(await readFile(prior.generatedOutput.beforeSnapshot)),prior.generatedOutput.before);
+assert.equal(sha(await readFile(prior.retainedFinal.path)),prior.retainedFinal.sha256);
+const baselineBytes=await readFile(candidate.baseline.path);assert.equal(sha(baselineBytes),candidate.baseline.sha256);
+const baseline=parse(baselineBytes);
+const expectedPaths=['python-core/tests/test_publication_history_witness.py','tools/regression/categories.mjs','tools/regression/test-process.mjs','tests/product/regression-file-budget.test.mjs','tests/product/release-recover-engine-session.test.mjs','tests/product/findings-list-window.test.mjs','tests/product/region-case-chain.test.mjs'];
+assert.deepEqual(baseline.inputs.map(i=>i.path),expectedPaths);
+assert.deepEqual(baseline.priorCandidate,candidate.priorCandidate);
+const expectedHashes={...prior.hashes};
+for(const input of baseline.inputs){
+ assert.equal(sha(await readFile(input.snapshot)),input.sha256,'Before snapshot drift');
+ if(input.previouslyFrozen)assert.equal(input.sha256,prior.hashes[input.path]);
+ const delta=candidate.changes.filter(c=>c.path===input.path);assert.ok(delta.length<=1);
+ if(delta.length){assert.equal(delta[0].before,input.sha256);assert.notEqual(delta[0].after,input.sha256);expectedHashes[input.path]=delta[0].after;}
+}
+assert.ok(candidate.changes.every(c=>expectedPaths.includes(c.path)));
+assert.deepEqual(candidate.hashes,expectedHashes,'Overlay must contain only its declared test/policy deltas');
+assert.equal(sha(await readFile(candidate.failedFinal.path)),candidate.failedFinal.sha256);
+const failed=await json(candidate.failedFinal.path);assert.equal(failed.status,'failed');assert.equal(failed.failure,'full-fresh-regression actual exit 1');assert.equal(failed.steps.length,23);
+for(const binding of candidate.immutableBindings){assert.equal(sha(await readFile(binding.path)),binding.sha256,'Historical evidence changed: '+binding.path);}
+for(const binding of candidate.oldRunnerManifests){
+ assert.equal(sha(await readFile(binding.path)),binding.sha256);
+ const manifest=await json(binding.path);
+ for(const r of manifest.frozenRunnerBindings??manifest.records){assert.equal(sha(await readFile(r.source??r.path)),r.sha256,'Old runner changed');if(r.source)assert.equal(sha(await readFile(r.path)),r.sha256,'Old runner snapshot changed');}
+}
+for(const [p,h] of Object.entries(candidate.hashes))assert.equal(sha(await readFile(p)),h,'Current test-overlay source drift: '+p);
+
+const mutationPath='artifacts/WB-04/workspace-mutation-candidate-20261004-a5.json',mutationBytes=await readFile(mutationPath);
+assert.equal(sha(mutationBytes),'bd6f6d1f36a71b55323ecb46d595444ea29a43eaedeb2af81175b9eb2f3d4b36');
+const mutation=parse(mutationBytes);assert.deepEqual(mutation.priorCandidate,{path:candidatePath,sha256:sha(bytes)});
+assert.equal(mutation.change.path,'tools/regression/run-full-regression-mutations.mjs');
+assert.deepEqual(mutation.hashes,{...candidate.hashes,[mutation.change.path]:mutation.change.after});assert.equal(Object.keys(mutation.hashes).length,205);
+assert.equal(sha(await readFile(mutation.change.beforeSnapshot)),mutation.change.before);
+for(const [p,h]of Object.entries(mutation.hashes))assert.equal(sha(await readFile(p)),h,'Current mutation-overlay drift: '+p);
+for(const b of mutation.immutableBindings)assert.equal(sha(await readFile(b.path)),b.sha256,'Retained evidence drift: '+b.path);
+const measuredBytes=await readFile('artifacts/WB-04/retained-full-measured-binding-20261004-a5.json');assert.equal(sha(measuredBytes),'dbb286fe5951cdc64ccf45da1415483524bd9f8fd897e85306d3210043d6e714');const measured=parse(measuredBytes);
+assert.equal(sha(await readFile('artifacts/T09.1/full-regression-acceptance.json')),measured.fullSha256,'Actual passed full report changed');
+assert.equal(measured.fullSha256,mutation.retainedFull.sha256);assert.deepEqual(measured.membership,MEMBERSHIP);assert.deepEqual(measured.categoryNames,CATEGORY_NAMES);assert.equal(measured.closingCheck,CLOSING_CHECK);
+assert.equal(Object.hasOwn(measured.rawSha256,mutation.change.path),false);
+for(const [p,h]of Object.entries(measured.rawSha256))assert.equal(sha(await readFile(p)),h,'Measured test changed: '+p);
+for(const [p,h]of Object.entries(mutation.retainedFull.sourceSha256))assert.equal(sha(Buffer.from((await readFile(p,'utf8')).replaceAll('\r\n','\n'))),h,'Full source binding changed: '+p);
+const discovered=[];async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())await walk(p);else if(e.isFile()&&(e.name.endsWith('.test.mjs')||/^test_.+\.py$/.test(e.name)))discovered.push(p.replaceAll('\\','/'));}}
+for(const root of TEST_ROOTS)await walk(root);assert.deepEqual(discovered.sort(),measured.discovered,'Regression discovery changed');
+const roots=['desktop','python-core','tests','tools','templates','contracts','references','.gitattributes','package.json','pnpm-lock.yaml'];
+for(const p of new Set([...git('diff','--name-only','-z','--',...roots).split('\0'),...git('diff','--cached','--name-only','-z','--',...roots).split('\0'),...git('diff','--name-only','-z',base.head,'HEAD','--',...roots).split('\0'),...git('ls-files','--others','--exclude-standard','-z','--',...roots).split('\0')].filter(Boolean)))assert.ok(Object.hasOwn(mutation.hashes,p),'Unbound additional source '+p);
+async function checkManifest(path,expectedSha,expectedSources){
+ const bytes=await readFile(path),manifest=parse(bytes),rawHashes={};
+ for(const r of manifest.records){rawHashes[r.source]=sha(await readFile(r.source));rawHashes[r.path]=sha(await readFile(r.path));}
+ verifyRunnerManifest(bytes,expectedSha,expectedSources,rawHashes);
+}
+await checkManifest('artifacts/WB-04/workspace-test-runner-snapshots-20261004-a4.json','bb4f96eeb2e43decdd0b2414e95b33b02c9fe6f816068e71ab0a19b036f6dff1',[".runtime/workspace-status-final-adoption-20261004-a4.mjs",".runtime/workspace-test-retained-20261004-a4.mjs",".runtime/workspace-status-final-gates-20261004-a4.ps1",".runtime/workspace-test-static-checks-20261004-a4.ps1",".runtime/wb04a-closeout-evidence-20261004-a4.mjs",".runtime/workspace-test-binding-20261004-a4.mjs",".runtime/regression-transcript-20261004-a4.mjs",".runtime/workspace-test-candidate-create-20261004-a4.mjs"]);
+await checkManifest('artifacts/WB-04/workspace-test-runner-snapshots-20261004-a4b.json','9244b04ab07c1a8a184a446845e3761439aaad65e9e2114e3aeb464ac78ef766',[".runtime/workspace-test-binding-20261004-a4b.mjs",".runtime/workspace-status-final-gates-20261004-a4b.ps1",".runtime/wb04a-closeout-evidence-20261004-a4b.mjs",".runtime/regression-transcript-20261004-a4b.mjs",".runtime/acceptance-coordinator-contract-20261004-a4b.mjs"]);
+assert.equal(sha(await readFile('.runtime/reviewed-bootstrap-20261004-a4b.mjs')),'bdccc7446a4d8ddf70c81aee35a3b671d2d1847105efbe34e0a7a1cc86fa5551');
+assert.equal(sha(await readFile('artifacts/WB-04/reviewed-bootstrap-20261004-a4b.mjs.snapshot')),'bdccc7446a4d8ddf70c81aee35a3b671d2d1847105efbe34e0a7a1cc86fa5551');
+await checkManifest('artifacts/WB-04/workspace-test-runner-snapshots-20261004-a4c.json','0d800e6e89e6eb5dd11725617db033b1d47e8ae26567b3164229af1e4e8561d9',[".runtime/workspace-test-binding-20261004-a4c.mjs",".runtime/workspace-status-final-gates-20261004-a4c.ps1",".runtime/wb04a-closeout-evidence-20261004-a4c.mjs",".runtime/regression-transcript-20261004-a4c.mjs",".runtime/acceptance-coordinator-contract-20261004-a4c.mjs"]);
+assert.equal(sha(await readFile('.runtime/reviewed-bootstrap-20261004-a4c.mjs')),'754b722a481c5304ff76aeb6cba5f78f0ba5a4543fe80b312011f9adde466c3f');
+await checkManifest('artifacts/WB-04/workspace-test-runner-snapshots-20261004-a5.json',process.env.WB04A_RUNNER_MANIFEST_SHA,[".runtime/workspace-test-binding-20261004-a5.mjs",".runtime/workspace-status-final-gates-20261004-a5.ps1",".runtime/wb04a-closeout-evidence-20261004-a5.mjs",".runtime/workspace-test-static-checks-20261004-a5.ps1"]);
+console.log(JSON.stringify({retainedFullSourceCount:204,currentSourceCount:205,measuredFiles:discovered.length,status:'passed',sourceCount:Object.keys(candidate.hashes).length,testPolicyChanges:candidate.changes.length,originalCandidatePreserved:true}));

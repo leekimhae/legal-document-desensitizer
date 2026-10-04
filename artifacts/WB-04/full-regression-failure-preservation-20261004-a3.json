@@ -1,0 +1,205 @@
+{
+  "task": "WB-04a",
+  "capturedAt": "2026-10-04T04:37:27.488Z",
+  "status": "failed",
+  "actualExitCode": 1,
+  "records": [
+    {
+      "source": "artifacts/WB-04/final-gates-progress.json",
+      "path": "artifacts/WB-04/final-gates-failure-20261004-a3.json",
+      "sha256": "7fda4485adb32b72daa969fe8d8544bfe8eee703b726c1f87ff331e96943e803"
+    },
+    {
+      "source": "artifacts/T09.1/full-regression-acceptance.json",
+      "path": "artifacts/WB-04/full-regression-failure-20261004-a3.json",
+      "sha256": "d6a5d981682e486b8f030a6956828b78c6561cdb3cc614a7bbab229680f009ed"
+    },
+    {
+      "source": "artifacts/T01.3/ipc-acceptance.json",
+      "path": "artifacts/WB-04/ipc-board-before-20261004-a4.json",
+      "sha256": "8ba7840fb2c44117dcd9fdbe56f3ecd2143b3c6386c4f0bcc336be484a1a70e0"
+    },
+    {
+      "source": "artifacts/T03.2/native-tree-acceptance.json",
+      "path": "artifacts/WB-04/sidecar-board-before-20261004-a4.json",
+      "sha256": "7b893056902550332feda41756f4532f6937def46d9b9b23f4119247ebf20f78"
+    },
+    {
+      "source": "artifacts/T04.2/native-tree.json",
+      "path": "artifacts/WB-04/mineru-native-board-before-20261004-a4.json",
+      "sha256": "23dfc93ff2301efa8f5130ff44bb29494eabdd7dbda69dcb88f67c2acc39d3e3"
+    },
+    {
+      "source": "artifacts/T06.1/findings-window.json",
+      "path": "artifacts/WB-04/findings-board-before-20261004-a4.json",
+      "sha256": "d0d0d79c4f49acb7084fdde7852e7a702e3310413721cbd3c967c878abf10b06"
+    }
+  ],
+  "producerReceipt": {
+    "path": "artifacts/WB-04/final-producer-exit-20261004-a3.json",
+    "sha256": "e6fa60bc58c9021bcc013902beba34dac5962c5456d6505d1e1dcabf22f2fa55"
+  },
+  "failedFiles": [
+    {
+      "file": "python-core/tests/test_publication_history_witness.py",
+      "root": "python",
+      "channel": "open",
+      "kind": "python-unittest",
+      "target": "python-core/tests",
+      "measuredAt": "2026-10-04T02:31:15.954Z",
+      "timedOut": false,
+      "status": 1,
+      "crash": true,
+      "budgetMs": 480000,
+      "tests": 0,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 124,
+      "red": [
+        "python-core/tests/test_publication_history_witness.py"
+      ]
+    },
+    {
+      "file": "tests/product/ipc-acceptance-contract.test.mjs",
+      "root": "product",
+      "channel": "open",
+      "kind": "node-test",
+      "target": "tests/product",
+      "measuredAt": "2026-10-04T02:33:27.211Z",
+      "timedOut": false,
+      "status": 1,
+      "crash": false,
+      "budgetMs": 480000,
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 434,
+      "red": [
+        "tests/product/ipc-acceptance-contract.test.mjs"
+      ]
+    },
+    {
+      "file": "tests/product/sidecar-native-acceptance-contract.test.mjs",
+      "root": "product",
+      "channel": "open",
+      "kind": "node-test",
+      "target": "tests/product",
+      "measuredAt": "2026-10-04T02:34:30.611Z",
+      "timedOut": false,
+      "status": 1,
+      "crash": false,
+      "budgetMs": 480000,
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 155,
+      "red": [
+        "tests/product/sidecar-native-acceptance-contract.test.mjs"
+      ]
+    },
+    {
+      "file": "tests/product/mineru-adapter.test.mjs",
+      "root": "product",
+      "channel": "open",
+      "kind": "node-test",
+      "target": "tests/product",
+      "measuredAt": "2026-10-04T03:08:28.258Z",
+      "timedOut": false,
+      "status": 1,
+      "crash": false,
+      "budgetMs": 480000,
+      "tests": 3,
+      "pass": 2,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 4156,
+      "red": [
+        "tests/product/mineru-adapter.test.mjs"
+      ]
+    },
+    {
+      "file": "tests/product/findings-list-window.test.mjs",
+      "root": "product",
+      "channel": "open",
+      "kind": "node-test",
+      "target": "tests/product",
+      "measuredAt": "2026-10-04T03:42:51.694Z",
+      "timedOut": false,
+      "status": 1,
+      "crash": false,
+      "budgetMs": 480000,
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 4383,
+      "red": [
+        "tests/product/findings-list-window.test.mjs"
+      ]
+    },
+    {
+      "file": "tests/product/region-case-chain.test.mjs",
+      "root": "product",
+      "channel": "open",
+      "kind": "node-test",
+      "target": "tests/product",
+      "measuredAt": "2026-10-04T04:16:58.463Z",
+      "timedOut": false,
+      "status": 1,
+      "crash": false,
+      "budgetMs": 2700000,
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 1090639,
+      "red": [
+        "tests/product/region-case-chain.test.mjs"
+      ]
+    }
+  ],
+  "timedOutFiles": [
+    {
+      "file": "tests/product/release-recover-engine-session.test.mjs",
+      "root": "product",
+      "channel": "open",
+      "kind": "node-test",
+      "target": "tests/product",
+      "measuredAt": null,
+      "timedOut": true,
+      "status": null,
+      "crash": false,
+      "budgetMs": 480000,
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 480007,
+      "red": []
+    }
+  ],
+  "unclaimed": [
+    "tests/product/workspace-publication-status.test.mjs"
+  ],
+  "sourceGuard": {
+    "status": "passed",
+    "inputs": 203
+  },
+  "nativeActorsAfterExit": 0,
+  "ownedResidue": {
+    "root": "wb04a-adopt-job-YOFsEd",
+    "jobId": "17d0351f-ffc0-409f-87a8-0fbe7a73bb7e",
+    "recoveryPending": true
+  },
+  "historicalRootPreserved": "wb04a-adopt-witness-9T3xsg"
+}

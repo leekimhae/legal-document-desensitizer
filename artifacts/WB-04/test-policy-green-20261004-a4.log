@@ -1,0 +1,322 @@
+TAP version 13
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 1 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.5766
+  type: 'test'
+  ...
+# Subtest: region chain has margin beyond the measured 39-minute-47-second run
+ok 2 - region chain has margin beyond the measured 39-minute-47-second run
+  ---
+  duration_ms: 0.0865
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 3 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.0667
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 4 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.8543
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 5 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.2112
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 6 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.1388
+  type: 'test'
+  ...
+# Subtest: a physically verified current PNG yields the actual ready schema and render digest
+ok 7 - a physically verified current PNG yields the actual ready schema and render digest
+  ---
+  duration_ms: 21.4619
+  type: 'test'
+  ...
+# Subtest: no committed render is incomplete and cannot claim a render digest
+ok 8 - no committed render is incomplete and cannot claim a render digest
+  ---
+  duration_ms: 2.5043
+  type: 'test'
+  ...
+# Subtest: an existing manifest with a missing PNG becomes an image blocker without a render witness
+ok 9 - an existing manifest with a missing PNG becomes an image blocker without a render witness
+  ---
+  duration_ms: 2.7543
+  type: 'test'
+  ...
+# Subtest: an existing manifest with a drift PNG becomes an image blocker without a render witness
+ok 10 - an existing manifest with a drift PNG becomes an image blocker without a render witness
+  ---
+  duration_ms: 2.5224
+  type: 'test'
+  ...
+# Subtest: unknown input failure continues to throw rather than becoming incomplete readiness
+ok 11 - unknown input failure continues to throw rather than becoming incomplete readiness
+  ---
+  duration_ms: 1.4427
+  type: 'test'
+  ...
+# Subtest: isolation failure continues to throw rather than becoming incomplete readiness
+ok 12 - isolation failure continues to throw rather than becoming incomplete readiness
+  ---
+  duration_ms: 1.1799
+  type: 'test'
+  ...
+# Subtest: path recovery failure continues to throw rather than becoming incomplete readiness
+ok 13 - path recovery failure continues to throw rather than becoming incomplete readiness
+  ---
+  duration_ms: 0.9901
+  type: 'test'
+  ...
+# Subtest: a verified manifest from another workspace cannot become ready
+ok 14 - a verified manifest from another workspace cannot become ready
+  ---
+  duration_ms: 1.0965
+  type: 'test'
+  ...
+# Subtest: a foreign-workspace manifest with a missing PNG remains a hard refusal
+ok 15 - a foreign-workspace manifest with a missing PNG remains a hard refusal
+  ---
+  duration_ms: 1.1207
+  type: 'test'
+  ...
+# Subtest: a foreign-workspace manifest with a drift PNG remains a hard refusal
+ok 16 - a foreign-workspace manifest with a drift PNG remains a hard refusal
+  ---
+  duration_ms: 1.4401
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_RECOVERY from root-inspect
+ok 17 - the real manifest verifier preserves PATH_RECOVERY from root-inspect
+  ---
+  duration_ms: 1.0855
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_RECOVERY from root-inspect into an image blocker
+ok 18 - readiness cannot turn broker PATH_RECOVERY from root-inspect into an image blocker
+  ---
+  duration_ms: 1.0641
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_RECOVERY from page-inspect
+ok 19 - the real manifest verifier preserves PATH_RECOVERY from page-inspect
+  ---
+  duration_ms: 1.1948
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_RECOVERY from page-inspect into an image blocker
+ok 20 - readiness cannot turn broker PATH_RECOVERY from page-inspect into an image blocker
+  ---
+  duration_ms: 1.4683
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_RECOVERY from readPrefix
+ok 21 - the real manifest verifier preserves PATH_RECOVERY from readPrefix
+  ---
+  duration_ms: 1.0397
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_RECOVERY from readPrefix into an image blocker
+ok 22 - readiness cannot turn broker PATH_RECOVERY from readPrefix into an image blocker
+  ---
+  duration_ms: 0.956
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_RECOVERY from hash
+ok 23 - the real manifest verifier preserves PATH_RECOVERY from hash
+  ---
+  duration_ms: 0.8937
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_RECOVERY from hash into an image blocker
+ok 24 - readiness cannot turn broker PATH_RECOVERY from hash into an image blocker
+  ---
+  duration_ms: 0.9681
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_PROTOCOL from root-inspect
+ok 25 - the real manifest verifier preserves PATH_PROTOCOL from root-inspect
+  ---
+  duration_ms: 0.845
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_PROTOCOL from root-inspect into an image blocker
+ok 26 - readiness cannot turn broker PATH_PROTOCOL from root-inspect into an image blocker
+  ---
+  duration_ms: 0.9415
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_PROTOCOL from page-inspect
+ok 27 - the real manifest verifier preserves PATH_PROTOCOL from page-inspect
+  ---
+  duration_ms: 0.8355
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_PROTOCOL from page-inspect into an image blocker
+ok 28 - readiness cannot turn broker PATH_PROTOCOL from page-inspect into an image blocker
+  ---
+  duration_ms: 0.9659
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_PROTOCOL from readPrefix
+ok 29 - the real manifest verifier preserves PATH_PROTOCOL from readPrefix
+  ---
+  duration_ms: 0.8653
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_PROTOCOL from readPrefix into an image blocker
+ok 30 - readiness cannot turn broker PATH_PROTOCOL from readPrefix into an image blocker
+  ---
+  duration_ms: 0.8566
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_PROTOCOL from hash
+ok 31 - the real manifest verifier preserves PATH_PROTOCOL from hash
+  ---
+  duration_ms: 1.1051
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_PROTOCOL from hash into an image blocker
+ok 32 - readiness cannot turn broker PATH_PROTOCOL from hash into an image blocker
+  ---
+  duration_ms: 2.1389
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_BUSY from root-inspect
+ok 33 - the real manifest verifier preserves PATH_BUSY from root-inspect
+  ---
+  duration_ms: 1.2799
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_BUSY from root-inspect into an image blocker
+ok 34 - readiness cannot turn broker PATH_BUSY from root-inspect into an image blocker
+  ---
+  duration_ms: 1.0877
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_BUSY from page-inspect
+ok 35 - the real manifest verifier preserves PATH_BUSY from page-inspect
+  ---
+  duration_ms: 0.7776
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_BUSY from page-inspect into an image blocker
+ok 36 - readiness cannot turn broker PATH_BUSY from page-inspect into an image blocker
+  ---
+  duration_ms: 1.0614
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_BUSY from readPrefix
+ok 37 - the real manifest verifier preserves PATH_BUSY from readPrefix
+  ---
+  duration_ms: 0.743
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_BUSY from readPrefix into an image blocker
+ok 38 - readiness cannot turn broker PATH_BUSY from readPrefix into an image blocker
+  ---
+  duration_ms: 0.8144
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves PATH_BUSY from hash
+ok 39 - the real manifest verifier preserves PATH_BUSY from hash
+  ---
+  duration_ms: 0.7767
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker PATH_BUSY from hash into an image blocker
+ok 40 - readiness cannot turn broker PATH_BUSY from hash into an image blocker
+  ---
+  duration_ms: 0.871
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves unknown Error from root-inspect
+ok 41 - the real manifest verifier preserves unknown Error from root-inspect
+  ---
+  duration_ms: 0.7959
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker unknown Error from root-inspect into an image blocker
+ok 42 - readiness cannot turn broker unknown Error from root-inspect into an image blocker
+  ---
+  duration_ms: 0.9393
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves unknown Error from page-inspect
+ok 43 - the real manifest verifier preserves unknown Error from page-inspect
+  ---
+  duration_ms: 0.7583
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker unknown Error from page-inspect into an image blocker
+ok 44 - readiness cannot turn broker unknown Error from page-inspect into an image blocker
+  ---
+  duration_ms: 0.9977
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves unknown Error from readPrefix
+ok 45 - the real manifest verifier preserves unknown Error from readPrefix
+  ---
+  duration_ms: 0.7403
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker unknown Error from readPrefix into an image blocker
+ok 46 - readiness cannot turn broker unknown Error from readPrefix into an image blocker
+  ---
+  duration_ms: 0.7356
+  type: 'test'
+  ...
+# Subtest: the real manifest verifier preserves unknown Error from hash
+ok 47 - the real manifest verifier preserves unknown Error from hash
+  ---
+  duration_ms: 0.7241
+  type: 'test'
+  ...
+# Subtest: readiness cannot turn broker unknown Error from hash into an image blocker
+ok 48 - readiness cannot turn broker unknown Error from hash into an image blocker
+  ---
+  duration_ms: 0.8188
+  type: 'test'
+  ...
+# Subtest: PATH_IO with an owned PNG present preserves the original refusal
+ok 49 - PATH_IO with an owned PNG present preserves the original refusal
+  ---
+  duration_ms: 6.9077
+  type: 'test'
+  ...
+# Subtest: PATH_IO with an owned PNG truly absent yields IMAGE_STALE
+ok 50 - PATH_IO with an owned PNG truly absent yields IMAGE_STALE
+  ---
+  duration_ms: 5.193
+  type: 'test'
+  ...
+# Subtest: opened creation summary does not claim an existing release is unpublished
+ok 51 - opened creation summary does not claim an existing release is unpublished
+  ---
+  duration_ms: 7.0106
+  type: 'test'
+  ...
+# Subtest: an unopened workspace still displays its empty state
+ok 52 - an unopened workspace still displays its empty state
+  ---
+  duration_ms: 0.4919
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 656.0808

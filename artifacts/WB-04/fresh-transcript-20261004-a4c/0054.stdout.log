@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: preload permits only named API calls and rejects extra fields before sending
+ok 1 - preload permits only named API calls and rejects extra fields before sending
+  ---
+  duration_ms: 3.9243
+  type: 'test'
+  ...
+# Subtest: malformed, mismatched and thrown responses become safe typed errors
+ok 2 - malformed, mismatched and thrown responses become safe typed errors
+  ---
+  duration_ms: 0.5973
+  type: 'test'
+  ...
+# Subtest: preload times out a silent transport and sends bounded best-effort cancellation
+ok 3 - preload times out a silent transport and sends bounded best-effort cancellation
+  ---
+  duration_ms: 110.7603
+  type: 'test'
+  ...
+# Subtest: Renderer AbortSignal cancels through the actual bridge and dispatcher
+ok 4 - Renderer AbortSignal cancels through the actual bridge and dispatcher
+  ---
+  duration_ms: 14.2391
+  type: 'test'
+  ...
+# Subtest: pre-aborted requests perform no IPC and bad renderer responses are rejected
+ok 5 - pre-aborted requests perform no IPC and bad renderer responses are rejected
+  ---
+  duration_ms: 0.4497
+  type: 'test'
+  ...
+# Subtest: renderer deadline works even when a broken bridge never responds
+ok 6 - renderer deadline works even when a broken bridge never responds
+  ---
+  duration_ms: 270.3975
+  type: 'test'
+  ...
+# Subtest: successful calls remove AbortSignal listeners and never send late cancellation
+ok 7 - successful calls remove AbortSignal listeners and never send late cancellation
+  ---
+  duration_ms: 16.4541
+  type: 'test'
+  ...
+# Subtest: aborting a silent bridge clears the renderer deadline timer immediately
+ok 8 - aborting a silent bridge clears the renderer deadline timer immediately
+  ---
+  duration_ms: 1.6197
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1287.7672

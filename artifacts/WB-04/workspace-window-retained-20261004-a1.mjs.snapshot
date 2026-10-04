@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { formalReportPath } from './wb04a-formal-report-path.mjs';
+import { adoptionMatrixOutcome } from '../tools/acceptance/release-adoption-matrix-report.mjs';
+import { cancelMatrixOutcome } from '../tools/acceptance/release-cancel-matrix-report.mjs';
+import { reportOutcome } from '../tools/acceptance/release-ipc-window-report.mjs';
+import { discardWindowOutcome } from '../tools/acceptance/release-discard-window-report.mjs';
+import { packagedReleaseOutcome } from '../tools/portable/packaged-release-ipc-report.mjs';
+import { packagedReleaseUiOutcome } from '../tools/portable/packaged-release-ui-report.mjs';
+
+const sha = b => createHash('sha256').update(b).digest('hex');
+const json = async p => JSON.parse((await readFile(p,'utf8')).replace(/^\uFEFF/u,''));
+const currentPath='artifacts/WB-04/adoption-ordered-gates-progress.json';
+const rollPath='artifacts/WB-04/workspace-status-roll-forward-20261003-r3.json';
+const candidatePath='artifacts/WB-04/workspace-status-candidate-20261003-r3.json';
+const checkpointPath='artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json';
+const roll=await json(rollPath), candidate=await json(candidatePath), checkpoint=await json(checkpointPath);
+const guard=spawnSync(process.execPath,['.runtime/workspace-window-binding-20261004-a1.mjs','--check'],{encoding:'utf8'});
+assert.equal(guard.error,undefined);assert.equal(guard.signal,null);assert.equal(guard.status,0,guard.stderr);
+assert.equal(roll.revision,'R3');assert.equal(roll.status,'passed');assert.equal(candidate.revision,'R3');
+assert.equal(Object.keys(candidate.hashes).length,200);
+assert.equal(roll.sourceCandidate.path,candidatePath);assert.equal(roll.sourceCandidate.sha256,sha(await readFile(candidatePath)));
+const names=['adoption-matrix','publish-rollback-window','discard-restart-window','portable-current-board-and-mutations','portable-full','independent-model-integrity','legacy-packaged-journey','packaged-publication-ipc','packaged-ipc-evidence','cancel-matrix','matrix-evidence','packaged-publication-controls','packaged-controls-evidence'];
+assert.deepEqual(roll.steps.map(s=>s.name),names);
+let previous=Date.parse(roll.startedAt);
+for(const step of roll.steps){
+ assert.equal(step.status,'passed');assert.equal(step.exitCode,0);
+ assert.equal(step.execution,'new-actual-parent-terminal');assert.equal(step.sourceCandidateSha256,roll.sourceCandidate.sha256);
+ assert.equal(step.logSha256,sha(await readFile(step.log)));
+ const begin=Date.parse(step.startedAt),end=Date.parse(step.completedAt);
+ assert.ok(Number.isFinite(begin)&&Number.isFinite(end)&&begin>=previous&&end>=begin,step.name+' timing');previous=end;
+}
+async function report(name,path,outcome){
+ const bytes=await readFile(path), r=JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/u,''));
+ const step=roll.steps.find(s=>s.name===name);assert.ok(step);
+ assert.equal(r.status,'passed');const result=outcome(r);assert.equal(result.ok,true,result.message);
+ assert.ok(Date.parse(r.startedAt)>=Date.parse(step.startedAt)&&Date.parse(r.completedAt)<=Date.parse(step.completedAt));
+ assert.equal(r.cleanup.absent,true);assert.equal(r.cleanup.nativeJournalCount,0);assert.equal(existsSync(r.cleanup.path),false);
+ if(Object.hasOwn(r.cleanup,'caseLeaseCount'))assert.equal(r.cleanup.caseLeaseCount,0);
+ else assert.equal(name,'discard-restart-window','Unexpected omitted lease reading');
+ assert.deepEqual(r.sourceHashesAfter,r.sourceHashes);
+ for(const [p,expected] of Object.entries(r.sourceHashes)){
+  const b=await readFile(p);const current=/\.(?:ts|js|mjs|cjs|py|cs|json|html|css)$/iu.test(p)?Buffer.from(b.toString('utf8').replace(/\r\n?/gu,'\n')):b;
+  assert.equal(sha(current),expected,'Current formal source '+p);
+ }
+ if(['cancel-matrix','packaged-publication-controls'].includes(name)){
+  const kind=name==='cancel-matrix'?'cancel':'ui';
+  const receiptPath=`artifacts/WB-04/producer-exit-${kind}-${r.runId}.json`;
+  const receipt=await json(receiptPath);assert.equal(step.producerExitReceipt,receiptPath);
+  assert.equal(receipt.exitCode,step.exitCode);assert.equal(receipt.provenance,'codex-terminal');assert.equal(receipt.runId,r.runId);
+  assert.equal(receipt.report.path,`artifacts/WB-04/${kind==='cancel'?'cancel-matrix':'packaged-release-ui'}-${r.runId}.json`);
+  assert.equal(receipt.report.sha256,sha(await readFile(receipt.report.path)));assert.deepEqual(await json(receipt.report.path),r);
+  assert.equal(receipt.log.path,step.log);assert.equal(receipt.log.sha256,step.logSha256);
+ }
+ return {path,runId:r.runId,sha256:sha(bytes),r};
+}
+async function windowPath(name,prefix){
+ const step=roll.steps.find(s=>s.name===name);
+ const summaries=(await readFile(step.log,'utf8')).trim().split(/\r?\n/u).flatMap(line=>{try{return [JSON.parse(line)]}catch{return []}});
+ const actual=summaries.filter(s=>s.reportPath?.includes(prefix));assert.equal(actual.length,1);
+ const path=formalReportPath(actual[0],prefix);assert.equal((await json(path)).runId,actual[0].runId);return path;
+}
+const formal=[];
+formal.push(await report('adoption-matrix','artifacts/WB-04/adoption-matrix.json',adoptionMatrixOutcome));
+formal.push(await report('publish-rollback-window',await windowPath('publish-rollback-window','release-ipc-window-'),reportOutcome));
+formal.push(await report('discard-restart-window',await windowPath('discard-restart-window','release-discard-window-'),discardWindowOutcome));
+formal.push(await report('cancel-matrix','artifacts/WB-04/cancel-matrix.json',cancelMatrixOutcome));
+const ipc=await report('packaged-publication-ipc','artifacts/WB-04/packaged-release-ipc.json',packagedReleaseOutcome);formal.push(ipc);
+const ui=await report('packaged-publication-controls','artifacts/WB-04/packaged-release-ui.json',packagedReleaseUiOutcome);formal.push(ui);
+assert.equal(ipc.r.archive.sha256,ui.r.archive.sha256);
+const rebuild=await json('artifacts/WB-04/resume-portable-rebuild.json'), model=await json('artifacts/WB-04/resume-package-model-compare.json');
+assert.equal(rebuild.status,'passed');assert.equal(rebuild.sha256,ui.r.archive.sha256);
+assert.equal(model.zipSha256,model.localSha256);assert.equal(model.actualZipCrc,model.zipHeaderCrc);assert.deepEqual(model.wrongChunks,[]);
+assert.equal(model.zipSha256,rebuild.model.sha256);
+const canonical=await json(currentPath);
+assert.deepEqual(canonical.steps,roll.steps,'Retained original queue changed');
+assert.equal(canonical.status,'passed');
+assert.equal(canonical.rollForward.sha256,sha(await readFile(rollPath)));
+assert.deepEqual(canonical.formal,formal.map(({r,...item})=>item));
+console.log(JSON.stringify({status:'passed',retainedActualGates:13,sourceCount:200,acceptanceOnlyExtension:2,currentFormalSourceBindings:true,originalEvidenceUnmodified:true}));

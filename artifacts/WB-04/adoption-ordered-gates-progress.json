@@ -1,0 +1,260 @@
+{
+  "task": "WB-04a",
+  "revision": "R3",
+  "status": "passed",
+  "startedAt": "2026-10-03T10:41:05.2965827+08:00",
+  "executionPid": 25780,
+  "sourceCandidate": {
+    "path": "artifacts/WB-04/workspace-status-candidate-20261003-r3.json",
+    "sha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a"
+  },
+  "historicalCheckpoint": {
+    "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+    "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+  },
+  "scope": "All 13 actual ordered gates reexecuted because four native reports also bind the replaced renderer artifacts",
+  "steps": [
+    {
+      "name": "adoption-matrix",
+      "status": "passed",
+      "startedAt": "2026-10-03T10:41:05.7739725+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-adoption-matrix-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "2895eab44847cad5137bd310270a4af96f017debb1395dda03dad408f049a13b",
+      "completedAt": "2026-10-03T12:29:51.6315026+08:00"
+    },
+    {
+      "name": "publish-rollback-window",
+      "status": "passed",
+      "startedAt": "2026-10-03T12:29:52.0952067+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-publish-rollback-window-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "19bdbe536455139a7c8f89f18b0cd9abf4b8fdd4bb52457104506fe6687aef8c",
+      "completedAt": "2026-10-03T13:39:14.430419+08:00"
+    },
+    {
+      "name": "discard-restart-window",
+      "status": "passed",
+      "startedAt": "2026-10-03T13:39:14.9383934+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-discard-restart-window-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "e3b98fba9ab61dc1b8ac32422b25f86cd90688041507baa6947ddd668ade4bb4",
+      "completedAt": "2026-10-03T13:46:05.8764858+08:00"
+    },
+    {
+      "name": "portable-current-board-and-mutations",
+      "status": "passed",
+      "startedAt": "2026-10-03T13:46:06.3582841+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-portable-current-board-and-mutations-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "2e6ae07c7491e091277d34ec61625db219f9fbed45d21cf7b25507589e75ca42",
+      "completedAt": "2026-10-03T13:53:56.8569781+08:00"
+    },
+    {
+      "name": "portable-full",
+      "status": "passed",
+      "startedAt": "2026-10-03T13:53:57.2818538+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-portable-full-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "1312ea2b81c71ec232474e0a01b5f6df4c2d2be3c8aa21521f736b3c622f8d98",
+      "completedAt": "2026-10-03T13:55:33.4783634+08:00"
+    },
+    {
+      "name": "independent-model-integrity",
+      "status": "passed",
+      "startedAt": "2026-10-03T13:55:33.9152522+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-independent-model-integrity-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "ee57b4ed8b950147f608e740772ab6b12407253b20f378ab5d6fb94c4990e9d4",
+      "completedAt": "2026-10-03T13:55:47.8534209+08:00"
+    },
+    {
+      "name": "legacy-packaged-journey",
+      "status": "passed",
+      "startedAt": "2026-10-03T13:55:48.2906324+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-legacy-packaged-journey-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "11d9cfa6f880315bbb75ccd324613cfc5ec03189465c4f4c219fee58e9a5a0ac",
+      "completedAt": "2026-10-03T14:01:18.2974244+08:00"
+    },
+    {
+      "name": "packaged-publication-ipc",
+      "status": "passed",
+      "startedAt": "2026-10-03T14:01:18.777068+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-packaged-publication-ipc-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "e98201532522300bdf33522a773cec0c26af980a1a9d9a67461ce595de33773c",
+      "completedAt": "2026-10-03T14:16:21.7782973+08:00"
+    },
+    {
+      "name": "packaged-ipc-evidence",
+      "status": "passed",
+      "startedAt": "2026-10-03T14:16:22.2602576+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-packaged-ipc-evidence-20261003-r3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "b381e1b22443cccfa55627821d56c103a5fd28628e8b05b0e46cbb637dbef476",
+      "completedAt": "2026-10-03T14:16:24.7015406+08:00"
+    },
+    {
+      "name": "cancel-matrix",
+      "status": "passed",
+      "startedAt": "2026-10-03T15:13:02.4903246+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-cancel-matrix-20261003-r3-r1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "0c8dc20ab0f6dcc5e2395c453df355d11a8f4d29955ca8e955ff2596128aeea9",
+      "completedAt": "2026-10-03T21:10:00.2310868+08:00",
+      "runId": "0399d71d-1119-4c83-be3e-792a0575a5e1",
+      "producerExitReceipt": "artifacts/WB-04/producer-exit-cancel-0399d71d-1119-4c83-be3e-792a0575a5e1.json"
+    },
+    {
+      "name": "matrix-evidence",
+      "status": "passed",
+      "startedAt": "2026-10-03T22:43:09.0472838+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-matrix-evidence-20261003-r3-r2.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "d176bbdcb8186a83bebe3023bdc87b5e97678f7e51fc2d0b97184b1403b02ec1",
+      "completedAt": "2026-10-03T22:43:09.8703414+08:00"
+    },
+    {
+      "name": "packaged-publication-controls",
+      "status": "passed",
+      "startedAt": "2026-10-03T22:43:10.3733577+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-packaged-publication-controls-20261003-r3-r2.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "0cae913509af361e3aa53b2fb3ee381b00b4762bcd5e8dd6080dfbbbfec4ae10",
+      "runId": "092102f8-7f7f-4211-9eb2-1498425c44af",
+      "producerExitReceipt": "artifacts/WB-04/producer-exit-ui-092102f8-7f7f-4211-9eb2-1498425c44af.json",
+      "completedAt": "2026-10-03T22:58:51.2084866+08:00"
+    },
+    {
+      "name": "packaged-controls-evidence",
+      "status": "passed",
+      "startedAt": "2026-10-03T22:58:51.6858270+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-packaged-controls-evidence-20261003-r3-r2.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "logSha256": "fdd90f0a25a09297e27c106c811c532e37a479ecb39b24d7a16811d07167d975",
+      "completedAt": "2026-10-03T22:58:54.2104069+08:00"
+    }
+  ],
+  "resumedAt": "2026-10-03T14:43:08.429Z",
+  "retainedGateCount": 10,
+  "previousExecution": {
+    "pid": 19692,
+    "actualExitCode": null,
+    "interruptedGate": "cancel-matrix",
+    "interruption": {
+      "path": "artifacts/WB-04/workspace-status-interruption-20261003-r3-r1.json",
+      "sha256": "f7e745ed1c96f0ce82da96035b6e20c562b4b211eddfa3fbb17ba4275df183da"
+    }
+  },
+  "interruptionRecovery": {
+    "path": "artifacts/WB-04/workspace-status-native-recovery-20261003-r3-r1.json",
+    "sha256": "16e668da696203cfc1ee737d6828e07e723bd92a3e55d8801ea593a28a4e8b4b"
+  },
+  "summaryFailureRecovery": {
+    "failureManifest": {
+      "path": "artifacts/WB-04/workspace-status-summary-failure-20261003-r3-r2.json",
+      "sha256": "fc7416859b9898cae66577ce7b8dd4c99fd655a210f88b8dcc8df166ac385429"
+    },
+    "coordinatorExitCode": 1,
+    "priorExecutionPid": 24936,
+    "actualProducerExitCode": 0,
+    "actualProducerNotRerun": true,
+    "preflight": {
+      "path": "artifacts/WB-04/workspace-status-summary-resume-preflight-20261003-r3-r2.json",
+      "sha256": "b79d48fb16d478ad8552769c39279223d04d6e9fdf79c82a09d206c72bfb9638"
+    }
+  },
+  "completedAt": "2026-10-03T15:12:40.250Z",
+  "completionRecovery": {
+    "priorCoordinatorActualExitCode": 1,
+    "actualProducerReruns": 0,
+    "actualProducerExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "failureManifest": {
+      "path": "artifacts/WB-04/workspace-status-integer-failure-20261003-r3-r3.json",
+      "sha256": "20ff7bd474c089a0e5b904247766179bb64fc0fb182ef7cd179b352eaa186bb2"
+    },
+    "reason": "PowerShell deserialized valid JSON integer exits as Int64; strict JSON integer validation accepted every original numeric exit 0.",
+    "proof": {
+      "path": "artifacts/WB-04/workspace-status-integer-completion-proof-20261003-r3-r3.json",
+      "sha256": "9bdbae69e600ce851c05b4647b557800b5778fd2393b594851a394ab5d4c82c7"
+    }
+  },
+  "reconciledAt": "2026-10-03T15:12:40.888Z",
+  "rollForward": {
+    "path": "artifacts/WB-04/workspace-status-roll-forward-20261003-r3.json",
+    "sha256": "bff0c66e5a1fbfb25c94d731791f16e5c3a2e73e0eccbcd98eea6c4dd97ea89e"
+  },
+  "formal": [
+    {
+      "path": "artifacts/WB-04/adoption-matrix.json",
+      "runId": "1a4b8cfe-1733-497d-9d68-b034bcc92dfc",
+      "sha256": "966e06c0f27e5d99d6152c3aa150332409dbe9ed9fe435326ab7719ef4bb9c19"
+    },
+    {
+      "path": "artifacts/WB-04/release-ipc-window-97f3fba3-7acb-4214-933a-100820672191.json",
+      "runId": "97f3fba3-7acb-4214-933a-100820672191",
+      "sha256": "ffd0dfa588a73e1aae730c339fd9aad3d1bc6af5ad48319c7dd7701e371bf150"
+    },
+    {
+      "path": "artifacts/WB-04/release-discard-window-335daed4-1e6a-460b-9307-f3d17b5c6a0b.json",
+      "runId": "335daed4-1e6a-460b-9307-f3d17b5c6a0b",
+      "sha256": "d2112ab46067082038b1b6d17c3654b38f1a00fbb4594514b8821f999ec14c5e"
+    },
+    {
+      "path": "artifacts/WB-04/cancel-matrix.json",
+      "runId": "0399d71d-1119-4c83-be3e-792a0575a5e1",
+      "sha256": "b87970d4090d8eee2cc125ff7cedf46f2a1fd1ca59733a2c24d9e1f93561af27"
+    },
+    {
+      "path": "artifacts/WB-04/packaged-release-ipc.json",
+      "runId": "7c04a0fa-0203-4e16-a5e1-8dc762dfce0d",
+      "sha256": "2cbf85f85bde21c35bdab7efcfcea7ad7fcbfb14f0c392cbeaa9394b074117b0"
+    },
+    {
+      "path": "artifacts/WB-04/packaged-release-ui.json",
+      "runId": "092102f8-7f7f-4211-9eb2-1498425c44af",
+      "sha256": "c3fd8f8cb16c9c0d5e1e9d4ef074fa4500aebd371c2f0b99ce17976953877174"
+    }
+  ]
+}

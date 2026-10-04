@@ -5,6 +5,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { join, resolve } from 'node:path';
+import { waitForHostEvent } from './native-host-event-wait.mjs';
 const repo=resolve('.'),root=join(repo,'.runtime/t042-native-fixture'),recovery=join(root,'recovery');
 mkdirSync(recovery,{recursive:true});
 const python=join(root,'.runtime/mineru-3.4.5-cpu/python');mkdirSync(resolve(python,'..'),{recursive:true});
@@ -64,7 +65,7 @@ for(const [name,files] of [['MineruHost',[join(repo,'desktop/native/SidecarHost.
   assert.equal(built.status,0,built.stdout+built.stderr);
 }
 writeFileSync(join(repo,'.runtime/t042-native-ungranted-secret.txt'),'UNGRANTED_SYNTHETIC_CONTENT');
-const rows=[],sourceSha256=Object.fromEntries(['desktop/native/SidecarHost.cs','tools/acceptance/run-mineru-native-tree.mjs'].map(p=>[p,hash(readFileSync(p,'utf8').replace(/\r\n/g,'\n'))]));
+const rows=[],sourceSha256=Object.fromEntries(['desktop/native/SidecarHost.cs','tools/acceptance/run-mineru-native-tree.mjs','tools/acceptance/native-host-event-wait.mjs'].map(p=>[p,hash(readFileSync(p,'utf8').replace(/\r\n/g,'\n'))]));
 function save(){mkdirSync(join(repo,'artifacts/T04.2'),{recursive:true});writeFileSync(join(repo,'artifacts/T04.2/native-tree.json'),JSON.stringify({task:'T04.2',status:rows.length===5?'passed':'running',syntheticOnly:true,sourceSha256,rows},null,2)+'\n');}
 function host(){
  const child=spawn(join(root,'MineruHost.exe'),[],{windowsHide:true,stdio:'pipe'});let bytes=Buffer.alloc(0),errors='';const events=[];
@@ -72,7 +73,7 @@ function host(){
  child.stdout.on('data',chunk=>{bytes=Buffer.concat([bytes,chunk]);while(bytes.length>=4&&bytes.length>=bytes.readUInt32BE()+4){const n=bytes.readUInt32BE();assert.ok(n<=1048576);events.push(JSON.parse(bytes.subarray(4,4+n)));bytes=bytes.subarray(4+n);}});
  const done=new Promise((res,rej)=>{child.on('error',rej);child.on('close',code=>{assert.equal(errors,'');res(code);});});
  function send(d){const b=Buffer.from(JSON.stringify({protocolVersion:1,...d})),h=Buffer.alloc(4);h.writeUInt32BE(b.length);child.stdin.write(Buffer.concat([h,b]));}
- async function wait(name){for(let i=0;i<600;i++){const e=events.find(x=>x.event===name);if(e)return e;if(!['failed','cleaned'].includes(name)&&events.some(x=>x.event==='failed'))throw Error(JSON.stringify(events));await new Promise(r=>setTimeout(r,50));}child.kill();throw Error(`Timeout ${name}`);}
+ function wait(name){return waitForHostEvent({events,name,timeoutMs:30000,pollMs:50,terminate:()=>child.kill()});}
  return {child,events,done,send,wait};
 }
 async function recover(){const h=host();h.send({type:'host.recover',installRoot:root,recoveryRoot:recovery});await h.wait('recovered');assert.equal(await h.done,0);return h.events.find(e=>e.event==='recovered').jobs;}

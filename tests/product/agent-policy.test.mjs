@@ -27,6 +27,17 @@ test('policy accepts only fixed, reviewed public artifacts and approved sanitize
   assert.equal(plan.artifacts[0].relativePath,'AGENTS.md');assert.ok(Object.isFrozen(plan.artifacts));
 });
 
+test('published safe PNG digest names are eligible without widening image paths',async()=>{
+  const {classifyAgentPath,evaluateAgentArtifact}=await import('../../desktop/shared/agent-policy.ts');
+  const digest='a'.repeat(64);
+  const path=prefix+`assets/${digest}.png`;
+  assert.equal(classifyAgentPath(path)?.id,'png');
+  assert.equal(evaluateAgentArtifact(approved(path,{kind:'image',mediaType:'image/png',
+    imageApproval:'approved',sha256:digest})).allowed,true);
+  for(const bad of [digest.toUpperCase(),digest.slice(1),digest+'0',`${digest}.exe`])
+    assert.equal(classifyAgentPath(prefix+`assets/${bad}.png`),null,bad);
+});
+
 test('private classes, unknown properties and missing approval never become eligible by renaming',async()=>{
   const {evaluateAgentArtifact}=await import('../../desktop/shared/agent-policy.ts');
   for(const patch of [{classification:'raw'},{classification:'ocr'},{classification:'mapping'},{classification:'secret'},

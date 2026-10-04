@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: grant binds the issued version; material read uses that exact binding
+ok 1 - grant binds the issued version; material read uses that exact binding
+  ---
+  duration_ms: 2.6617
+  type: 'test'
+  ...
+# Subtest: a lease expiring during a physical read returns no material or marker
+ok 2 - a lease expiring during a physical read returns no material or marker
+  ---
+  duration_ms: 0.3479
+  type: 'test'
+  ...
+# Subtest: revoke during an in-flight read prevents its answer from escaping
+ok 3 - revoke during an in-flight read prevents its answer from escaping
+  ---
+  duration_ms: 1.8909
+  type: 'test'
+  ...
+# Subtest: revoke reports recovery failure when an in-flight physical cleanup fails
+ok 4 - revoke reports recovery failure when an in-flight physical cleanup fails
+  ---
+  duration_ms: 0.5249
+  type: 'test'
+  ...
+# Subtest: version switch, expiry, revoke and case invalidation reject before a material returns
+ok 5 - version switch, expiry, revoke and case invalidation reject before a material returns
+  ---
+  duration_ms: 0.7393
+  type: 'test'
+  ...
+# Subtest: root markers are Main-mediated and still bind the original version
+ok 6 - root markers are Main-mediated and still bind the original version
+  ---
+  duration_ms: 0.8237
+  type: 'test'
+  ...
+# Subtest: a different version never reaches a material read job
+ok 7 - a different version never reaches a material read job
+  ---
+  duration_ms: 0.1586
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 242.5951

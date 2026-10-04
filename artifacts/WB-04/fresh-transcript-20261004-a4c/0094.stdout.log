@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: current Region UI named refusal rejects immediately with its original code and message
+ok 1 - current Region UI named refusal rejects immediately with its original code and message
+  ---
+  duration_ms: 1.2919
+  type: 'test'
+  ...
+# Subtest: success is checked before a stale Region panel alert
+ok 2 - success is checked before a stale Region panel alert
+  ---
+  duration_ms: 0.1646
+  type: 'test'
+  ...
+# Subtest: a genuinely busy renderer without an alert continues until success
+ok 3 - a genuinely busy renderer without an alert continues until success
+  ---
+  duration_ms: 0.1277
+  type: 'test'
+  ...
+# Subtest: a genuinely unmet condition still rejects at the original budget
+ok 4 - a genuinely unmet condition still rejects at the original budget
+  ---
+  duration_ms: 0.1411
+  type: 'test'
+  ...
+# Subtest: a renderer failure while reading an alert is propagated without a timeout substitution
+ok 5 - a renderer failure while reading an alert is propagated without a timeout substitution
+  ---
+  duration_ms: 0.1431
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80.2491

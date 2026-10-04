@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: stale release refusals may carry ordered named readiness blockers only
+ok 1 - stale release refusals may carry ordered named readiness blockers only
+  ---
+  duration_ms: 3.6312
+  type: 'test'
+  ...
+# Subtest: an adoption intent names the exact unclaimed release it may make current
+ok 2 - an adoption intent names the exact unclaimed release it may make current
+  ---
+  duration_ms: 0.7231
+  type: 'test'
+  ...
+# Subtest: the wired set is exactly the eight 04a actions
+ok 3 - the wired set is exactly the eight 04a actions
+  ---
+  duration_ms: 0.1163
+  type: 'test'
+  ...
+# Subtest: every wired action parses its own request and nothing else
+ok 4 - every wired action parses its own request and nothing else
+  ---
+  duration_ms: 3.2819
+  type: 'test'
+  ...
+# Subtest: unknown actions and unwired names are refused by the request schema
+ok 5 - unknown actions and unwired names are refused by the request schema
+  ---
+  duration_ms: 0.3002
+  type: 'test'
+  ...
+# Subtest: an unknown field is refused for every wired action, and a missing one too
+ok 6 - an unknown field is refused for every wired action, and a missing one too
+  ---
+  duration_ms: 0.6439
+  type: 'test'
+  ...
+# Subtest: a workspace identifier that cannot be the active case is refused
+ok 7 - a workspace identifier that cannot be the active case is refused
+  ---
+  duration_ms: 1.4899
+  type: 'test'
+  ...
+# Subtest: the refusal vocabulary is a closed set, in both directions
+ok 8 - the refusal vocabulary is a closed set, in both directions
+  ---
+  duration_ms: 2.1553
+  type: 'test'
+  ...
+# Subtest: the path family equals the codes the path implementation actually raises
+ok 9 - the path family equals the codes the path implementation actually raises
+  ---
+  duration_ms: 0.5867
+  type: 'test'
+  ...
+# Subtest: a refusal is admissible for every action, and never carries a result
+ok 10 - a refusal is admissible for every action, and never carries a result
+  ---
+  duration_ms: 0.6555
+  type: 'test'
+  ...
+# Subtest: a response belonging to another action is refused
+ok 11 - a response belonging to another action is refused
+  ---
+  duration_ms: 3.2741
+  type: 'test'
+  ...
+# Subtest: rollback reports the version it replaced without invented publish checkpoints
+ok 12 - rollback reports the version it replaced without invented publish checkpoints
+  ---
+  duration_ms: 0.0863
+  type: 'test'
+  ...
+# Subtest: the plan view binds a one-time release ID and digest exactly when publishable
+ok 13 - the plan view binds a one-time release ID and digest exactly when publishable
+  ---
+  duration_ms: 0.3825
+  type: 'test'
+  ...
+# Subtest: publish must return the release ID issued by its plan alongside that plan digest
+ok 14 - publish must return the release ID issued by its plan alongside that plan digest
+  ---
+  duration_ms: 0.2206
+  type: 'test'
+  ...
+# Subtest: plan, publish and explicit adoption bind the lawyer-confirmed preview digest
+ok 15 - plan, publish and explicit adoption bind the lawyer-confirmed preview digest
+  ---
+  duration_ms: 0.2547
+  type: 'test'
+  ...
+# Subtest: the status view can hold an old current version and an unclaimed candidate at once
+ok 16 - the status view can hold an old current version and an unclaimed candidate at once
+  ---
+  duration_ms: 0.3436
+  type: 'test'
+  ...
+# Subtest: the recovery report does not equate "nothing repaired" with "nothing published"
+ok 17 - the recovery report does not equate "nothing repaired" with "nothing published"
+  ---
+  duration_ms: 0.1873
+  type: 'test'
+  ...
+# Subtest: the recovery actions are the engine’s `action:object` strings, not any string
+ok 18 - the recovery actions are the engine’s `action:object` strings, not any string
+  ---
+  duration_ms: 0.2898
+  type: 'test'
+  ...
+# Subtest: a left-unrecognised name may be any file name the filesystem allows
+ok 19 - a left-unrecognised name may be any file name the filesystem allows
+  ---
+  duration_ms: 0.2617
+  type: 'test'
+  ...
+# Subtest: the checkpoint list is the publish pin, not a second list
+ok 20 - the checkpoint list is the publish pin, not a second list
+  ---
+  duration_ms: 0.0948
+  type: 'test'
+  ...
+# Subtest: access.read admits one material or a Main-mediated root marker, never a query result
+ok 21 - access.read admits one material or a Main-mediated root marker, never a query result
+  ---
+  duration_ms: 0.7039
+  type: 'test'
+  ...
+# Subtest: the granted lease and the reviewer field are bounded where the design says
+ok 22 - the granted lease and the reviewer field are bounded where the design says
+  ---
+  duration_ms: 0.3618
+  type: 'test'
+  ...
+# Subtest: a read request may name the release’s own files and nothing outside it
+ok 23 - a read request may name the release’s own files and nothing outside it
+  ---
+  duration_ms: 0.5008
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 280.3727

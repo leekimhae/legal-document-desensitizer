@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: release.status reads the current and unclaimed version facts through one read-only job
+ok 1 - release.status reads the current and unclaimed version facts through one read-only job
+  ---
+  duration_ms: 12.8619
+  type: 'test'
+  ...
+# Subtest: status carries a genuine unclaimed candidate and bounded engine issue
+ok 2 - status carries a genuine unclaimed candidate and bounded engine issue
+  ---
+  duration_ms: 4.8988
+  type: 'test'
+  ...
+# Subtest: status rejects a different case and a blocked session before starting a worker
+ok 3 - status rejects a different case and a blocked session before starting a worker
+  ---
+  duration_ms: 4.0259
+  type: 'test'
+  ...
+# Subtest: status refuses a stale epoch, malformed receipt and named engine failure
+ok 4 - status refuses a stale epoch, malformed receipt and named engine failure
+  ---
+  duration_ms: 11.5861
+  type: 'test'
+  ...
+# Subtest: 04b actions fail closed without entering the status job
+ok 5 - 04b actions fail closed without entering the status job
+  ---
+  duration_ms: 4.4594
+  type: 'test'
+  ...
+# Subtest: access grant, boundary read, material read and revoke use the release channel
+ok 6 - access grant, boundary read, material read and revoke use the release channel
+  ---
+  duration_ms: 7.533
+  type: 'test'
+  ...
+# Subtest: release.plan uses the case-locked witness and safe-input snapshot
+ok 7 - release.plan uses the case-locked witness and safe-input snapshot
+  ---
+  duration_ms: 5.021
+  type: 'test'
+  ...
+# Subtest: release.publish routes the issued plan through lock preflight before the writer
+ok 8 - release.publish routes the issued plan through lock preflight before the writer
+  ---
+  duration_ms: 25.6315
+  type: 'test'
+  ...
+# Subtest: publication lock and issued-plan failures keep their named release code
+ok 9 - publication lock and issued-plan failures keep their named release code
+  ---
+  duration_ms: 6.9106
+  type: 'test'
+  ...
+# Subtest: adoption returns every current readiness blocker before starting recovery
+ok 10 - adoption returns every current readiness blocker before starting recovery
+  ---
+  duration_ms: 4.3428
+  type: 'test'
+  ...
+# Subtest: adoption preserves trusted case and engine refusal codes before recovery
+ok 11 - adoption preserves trusted case and engine refusal codes before recovery
+  ---
+  duration_ms: 6.5738
+  type: 'test'
+  ...
+# Subtest: adoption does not trust an arbitrary error carrying a public code
+ok 12 - adoption does not trust an arbitrary error carrying a public code
+  ---
+  duration_ms: 4.4412
+  type: 'test'
+  ...
+# Subtest: cancelling an active release plan aborts its read-only worker signal
+ok 13 - cancelling an active release plan aborts its read-only worker signal
+  ---
+  duration_ms: 43.2666
+  type: 'test'
+  ...
+# Subtest: an active pointer intent refuses a duplicate or different-content token before another lock
+ok 14 - an active pointer intent refuses a duplicate or different-content token before another lock
+  ---
+  duration_ms: 3.5854
+  type: 'test'
+  ...
+# Subtest: failed inspector ACL cleanup keeps the case session blocked from switching
+ok 15 - failed inspector ACL cleanup keeps the case session blocked from switching
+  ---
+  duration_ms: 3.3044
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 481.0778

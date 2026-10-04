@@ -66,7 +66,7 @@ import { cpus } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { nodeTestArguments, testEnvironment } from './test-process.mjs';
+import { nodeTestArguments, regressionFileBudget, testEnvironment } from './test-process.mjs';
 import {
   CATEGORY_NAMES, CLOSING_CHECK, KNOWN_RED_REGISTER, MALICIOUS_KINDS, MEMBERSHIP, TEST_ROOTS,
 } from './categories.mjs';
@@ -109,16 +109,6 @@ const redo = process.argv.includes('--redo');
  *  here, because otherwise the limit would have been enough.  The window still
  *  bounds the whole invocation; this only lifts the bound on one file. */
 const targetTimeoutMs = Number(argument('target-timeout-ms', '480000'));
-// Native case chains have measured durations above the ordinary 8-minute
-// bound. Keep that short bound for ordinary files and record each exception in
-// its target, so a full run cannot turn a known long chain into a timeout.
-const LONG_FILE_BUDGETS = new Map([
-  ['tests/product/case-controller-chain.test.mjs', 15 * 60 * 1000],
-  ['tests/product/case-engine-integration.test.mjs', 30 * 60 * 1000],
-  ['tests/product/decision-regroup.test.mjs', 15 * 60 * 1000],
-  ['tests/product/manual-case-chain.test.mjs', 15 * 60 * 1000],
-  ['tests/product/region-case-chain.test.mjs', 40 * 60 * 1000],
-]);
 /** The deadline this run keeps for itself.  0 means "no deadline"; a caller
  *  that knows its own window (600s is the ceiling on one foreground command)
  *  passes it, so the run ends by writing down where it got to. */
@@ -808,10 +798,11 @@ if (!planOnly) {
     // Stop before the outer window closes rather than being killed by it: the
     // one ending that loses the most is the one that cannot write anything.
     if (remaining !== Infinity && remaining - reserveMs < neededMs()) { stoppedEarly = true; break; }
-    const requestedBudget = Math.max(targetTimeoutMs, LONG_FILE_BUDGETS.get(item.file) ?? 0);
+    const requestedBudget = regressionFileBudget(item.file, targetTimeoutMs);
     if (remaining !== Infinity && remaining - reserveMs < requestedBudget) { stoppedEarly = true; break; }
     const budget = remaining === Infinity ? requestedBudget
-      : Math.max(minimumStartMs, Math.min(requestedBudget, remaining - reserveMs));
+      : Math.max(minimumStartMs, regressionFileBudget(item.file,
+        targetTimeoutMs, remaining - reserveMs));
     const label = `${item.name}/${item.file.split('/').pop()}`;
     console.log(`  ${label} — starting (budget ${Math.round(budget / 1000)}s)`);
     const target = measureFile(item.file, budget);

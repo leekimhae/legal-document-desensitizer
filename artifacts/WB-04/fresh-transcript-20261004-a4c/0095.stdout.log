@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: packaged IPC positive fixture is bound, raster-only and fits the existing region budget
+ok 1 - packaged IPC positive fixture is bound, raster-only and fits the existing region budget
+  ---
+  duration_ms: 4.4271
+  type: 'test'
+  ...
+# Subtest: the positive scan is individually allowed by the synthetic-only OCR policy
+ok 2 - the positive scan is individually allowed by the synthetic-only OCR policy
+  ---
+  duration_ms: 0.7177
+  type: 'test'
+  ...
+# Subtest: Git preserves the hash-bound scan bytes on Windows instead of converting its PDF line endings
+ok 3 - Git preserves the hash-bound scan bytes on Windows instead of converting its PDF line endings
+  ---
+  duration_ms: 153.5202
+  type: 'test'
+  ...
+# Subtest: Git preserves exact bytes of WB-04 child output and original receipt records
+ok 4 - Git preserves exact bytes of WB-04 child output and original receipt records
+  ---
+  duration_ms: 48.4787
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 294.2674

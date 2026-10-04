@@ -41,8 +41,9 @@ test('mounted lawyer panel offers final plan, safe page and read-only readiness'
   assert.match(markup, /重算最终遮挡计划/);
   assert.match(markup, /生成安全图片/);
   assert.match(markup, /核对当前文本预览/);
+  assert.match(markup, /确认当前文本预览/);
   assert.match(markup, /复核就绪检查/);
   assert.match(markup, /实际发布仍由下一阶段控制/);
   assert.doesNotMatch(markup, /图片材料目前不能生成/);
-  assert.equal((markup.match(/disabled=""/g) ?? []).length, 5);
+  assert.equal((markup.match(/disabled=""/g) ?? []).length, 6);
 });

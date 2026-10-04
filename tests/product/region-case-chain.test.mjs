@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { commitContainerSchema } from '../../desktop/electron/case/commit-container.ts';
@@ -9,6 +9,7 @@ import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
 import { reviewContextDigest } from '../../desktop/shared/review-context.ts';
 import { RouteRecordStore } from '../../desktop/electron/sidecar/route-record-store.ts';
 import { qualityReport } from './fixtures/ocr-quality.mjs';
+import { recoverCaseEngineTestJobs } from './fixtures/case-engine-recovery.mjs';
 import { defaultPolicy, digestOf, grantRecoveryRoot, host, makeCase, makeController,
   prepareSid, root, scanRequest, send, sha256 } from './fixtures/case-engine-chain.mjs';
 
@@ -22,12 +23,18 @@ const successful = async (controller, input) => {
 
 test('final region plan and safe page bind sealed OCR, decisions and restart reads', {
   skip: process.platform !== 'win32' || !existsSync(host), timeout: 3_600_000,
-}, async () => {
+}, async (t) => {
   const fixture = JSON.parse(await readFile('tests/product/fixtures/region-materials.json', 'utf8'))
     .cases[0].materials[0];
   const info = await makeCase('OCR 区域接线', { extension: '.pdf',
     sourceBytes: await readFile('tests/fixtures/T03.4/text-short.pdf') });
   const recoveryRoot = join(info.base, 'recovery');
+  t.after(async () => {
+    recoverCaseEngineTestJobs(root, recoveryRoot);
+    await info.store.recover();
+    await rm(info.base, { recursive: true, force: true });
+    assert.equal(existsSync(info.base), false, 'completed region fixture must not remain');
+  });
   await mkdir(recoveryRoot, { recursive: true });
   grantRecoveryRoot(recoveryRoot, prepareSid(randomUUID(), root, recoveryRoot));
   const source = (await new RouteRecordStore(info.store).inputs(info.workspaceId))[0];
@@ -133,8 +140,15 @@ test('final region plan and safe page bind sealed OCR, decisions and restart rea
     const corruptedReadiness = await send(controller, request(info, 'review.readiness', {
       expectedPreviewDigest: null,
     }));
-    assert.equal(corruptedReadiness.ok, false);
-    assert.equal(corruptedReadiness.error.code, 'SENSITIVE_REGION_MANIFEST_TAMPERED');
+    assert.equal(corruptedReadiness.ok, true);
+    assert.equal(corruptedReadiness.result.ready, false);
+    assert.deepEqual(corruptedReadiness.result.blockers, ['PREVIEW_NOT_CONFIRMED', 'IMAGE_STALE']);
+    assert.equal(corruptedReadiness.result.renderDigest, null, 'a damaged safe image cannot supply a render witness');
+    const corruptedPage = await send(controller, request(info, 'region.page', {
+      renderDigest: render.renderDigest, documentId: info.materialId, page: 1,
+    }));
+    assert.equal(corruptedPage.ok, false);
+    assert.equal(corruptedPage.error.code, 'SENSITIVE_REGION_MANIFEST_TAMPERED');
   } finally { await writeFile(storedPage, storedBytes); }
   const readSafe = async (owner) => await successful(owner, request(info, 'region.page', {
     renderDigest: render.renderDigest, documentId: info.materialId, page: 1,
@@ -153,6 +167,20 @@ test('final region plan and safe page bind sealed OCR, decisions and restart rea
   assert.equal(ready.ready, true);
   assert.deepEqual(ready.blockers, []);
   assert.equal(ready.contextDigest, unconfirmed.contextDigest);
+  await assert.rejects(() => controller.readPublicationPreviewWitness(info.workspaceId),
+    (error) => error.code === 'SENSITIVE_RELEASE_PLAN_STALE'
+      && error.blockers.includes('PREVIEW_NOT_CONFIRMED'));
+  const confirmationToken = randomUUID();
+  const confirmed = await successful(controller, request(info, 'review.confirm-preview', {
+    expectedPreviewDigest: ready.previewDigest, clientToken: confirmationToken,
+  }));
+  assert.deepEqual(confirmed, { previewDigest: ready.previewDigest,
+    contextDigest: ready.contextDigest, renderDigest: ready.renderDigest });
+  assert.deepEqual(await successful(controller, request(info, 'review.confirm-preview', {
+    expectedPreviewDigest: ready.previewDigest, clientToken: confirmationToken,
+  })), confirmed);
+  assert.deepEqual(await (await makeController(info)).readPublicationPreviewWitness(info.workspaceId),
+    { expectedPreviewDigest: ready.previewDigest });
   const pagePath = join(directory, pages[0].image.path);
   const originalPage = await readFile(pagePath);
   await writeFile(pagePath, Buffer.concat([originalPage, Buffer.from([0])]));
@@ -172,6 +200,9 @@ test('final region plan and safe page bind sealed OCR, decisions and restart rea
     assert.ok(changedReadiness.blockers.includes('OCR_SOURCE_CHANGED'));
     assert.ok(changedReadiness.blockers.includes('IMAGE_STALE'));
     assert.ok(changedReadiness.blockers.includes('PREVIEW_STALE'));
+    await assert.rejects(() => controller.readPublicationPreviewWitness(info.workspaceId),
+      (error) => error.code === 'SENSITIVE_RELEASE_PLAN_STALE'
+        && error.blockers.includes('PREVIEW_STALE'));
   } finally { await writeFile(pagePath, originalPage); }
   const restored = await successful(controller, request(info, 'region.plan'));
   assert.equal(restored.regionDigest, plan.regionDigest,

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "task": "T02.5",
+  "status": "passed",
+  "capturedAt": "2026-10-03T01:48:27.690Z",
+  "checks": {
+    "startupRecoversBeforeRequests": true,
+    "keyboardReopenRestoresCommittedMaterial": true,
+    "uncommittedBatchRemoved": true,
+    "noHalfPublication": true,
+    "corruptionBlocksProcessing": true,
+    "noPrivateErrorData": true
+  },
+  "screenshots": [
+    {
+      "file": "recovered-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "cf0d19c873242a5c801a87ff8ac937c603b16b9344a2d8ca358c6578923d909e"
+    },
+    {
+      "file": "recovery-blocked-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "1a00d062a090b88b8d2235799fb32a4239a1401e10738e3c2d3d12cf248db057"
+    }
+  ],
+  "sourceSha256": {
+    "desktop/electron/workspace/workspace-store.ts": "a4d32ec6e6dc1aaade899d1f27da56724a9fb4cf8c67f030589f2e1b1f12486d",
+    "desktop/electron/workspace/recovery-io.ts": "d82f7167a314870946a9067313ca3c5eb0db6aadf5720531753d61bc34042163",
+    "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+    "desktop/electron/workspace/workspace-controller.ts": "d91f8d80025eb94b8a20e406ceb230e9f10b0b8ee90f654b9a8dfa30b38cfc46",
+    "desktop/electron/workspace/register.ts": "3de2ac1fdb15210b5d4d93116ecb06df3fd0f7b2a7afff3d80daf1aaafd91ffc",
+    "desktop/electron/import/import-store.ts": "09df55dabf20cfd18bedf1ed9316999f587517d24a0e5a69546e0280f58d507f",
+    "desktop/electron/import/import-recovery.ts": "0ee93ec0048e61a10a0a40d9b983f21fea872a464406efad7f1f9001056718c3",
+    "desktop/electron/import/source-copy.ts": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+    "desktop/electron/paths/path-recovery.ts": "93067358c49a8e0849b460b6ed78444faf7cb6289f6deacef7d9794e8b1c8a29",
+    "desktop/electron/paths/path-grant-service.ts": "44b3376ee623661f3b534cf67146efcfeef42903b08faa8f3211d98fc7208e5d",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
+    "desktop/electron/recovery-acceptance.ts": "4184d79255d5df1a476f7f83767163f5c0c9d29ecf094fb947a25626b45592e6",
+    "desktop/electron.vite.config.ts": "f950f441056f84a3e30e3e84798a75e2eebf5cd22c5f7d9734cfa273e4b82f27",
+    "tools/acceptance/recovery-child.mjs": "f0141412f2ced6c98d748a0b01b9a853abe3142fa98f347a4fa46caed04855af",
+    "tools/acceptance/synthetic-agent-release.mjs": "1b0ec1594aa0192e664cfd24cc675dee3a033abafa53708e4209905eb245da6d",
+    "tools/acceptance/recovery-process.mjs": "7d74691f97319a00b39e5764e9c1dacbec99aba8c411e133f56923d7c1453915",
+    "tools/acceptance/recovery-index.js": "6909526704bf50e9f242e374e34b6873610a153d317cceffeab2a7858c25851e",
+    "tools/acceptance/run-recovery-window.mjs": "c2846267a57fa0ed5854c717e4844297ea2c5c77e760264a715e675cd3d47481",
+    "tests/product/crash-recovery.test.mjs": "4ba3ca9718eb30792b96d6813fbe10745f917880400b9777ecc0cdc61bce685e"
+  },
+  "boundary": "A Node worker was forcibly terminated during production import. A fresh real Electron Main startup recovered the synthetic workspace; production renderer, preload, IPC and controller handled keyboard reopen. Native picker selection only was substituted. No actual legal documents or complete P07 release pipeline used."
+}

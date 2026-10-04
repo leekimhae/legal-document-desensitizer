@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {join,resolve} from 'node:path';
+import {nodeTestArguments} from '../tools/regression/test-process.mjs';
+export function verifyRunnerManifest(bytes, expectedSha, expectedSources, rawHashes) {
+ assert.match(expectedSha??'',/^[a-f0-9]{64}$/u,'Independent manifest digest required');
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),expectedSha,'Runner manifest drift');
+ const manifest=JSON.parse(bytes);
+ assert.deepEqual(manifest.records.map(r=>r.source),expectedSources,'Exact runner identity/order required');
+ assert.equal(new Set(manifest.records.map(r=>r.path)).size,expectedSources.length);
+ for(const row of manifest.records){assert.equal(rawHashes[row.source],row.sha256);assert.equal(rawHashes[row.path],row.sha256);}
+ return manifest;
+}
+export function verifyTranscriptRows(rows, targets, context) {
+ assert.equal(rows.length,targets.length+1,'Measured targets plus one closing invocation required');
+ const invocations=[...targets,{file:context.closing,root:'product',closing:true}];
+ let previous=-Infinity;
+ for(let i=0;i<rows.length;i++){
+  const row=rows[i],target=invocations[i],python=target.root==='python',demo=target.root==='demo';
+  assert.equal(row.id,String(i+1).padStart(4,'0'),'Transcript sequence');
+  assert.equal(resolve(row.command),resolve(python?context.python:context.node),'Invocation executable');
+  assert.deepEqual(row.arguments,python?['-B',target.file]:nodeTestArguments([demo?target.file.replace('demo/',''):target.file]),'Invocation arguments');
+  assert.equal(resolve(row.cwd),resolve(demo?join(context.root,'demo'):context.root),'Invocation cwd');
+  assert.equal(row.status,0);assert.equal(row.error,null);assert.equal(row.signal,null);
+  const start=Date.parse(row.startedAt),end=Date.parse(row.completedAt);
+  assert.ok(Number.isFinite(start)&&Number.isFinite(end)&&end>=start&&start>=previous,'Serial invocation times');previous=end;
+  if(!target.closing){assert.equal(target.status,0);assert.equal(target.timedOut,false);assert.ok(Date.parse(target.measuredAt)>=end,'Measured timestamp follows invocation');}
+ }
+ return {records:rows.length,measuredTargets:targets.length,closingInvocation:rows.at(-1)};
+}
+
+export function orderedTargets(byCategory,names,membership,closing){
+ assert.deepEqual(byCategory.map(c=>c.name),names,'Complete category order');
+ return names.flatMap((name,index)=>{
+  const targets=byCategory[index].targets,files=membership[name].filter(f=>f!==closing);
+  assert.equal(new Set(files).size,files.length,'No duplicate target within category');
+  assert.deepEqual(targets.map(t=>t.file).sort(),[...files].sort(),'Exact measured membership');
+  return files.map(file=>{const found=targets.filter(t=>t.file===file);assert.equal(found.length,1);return found[0];});
+ });
+}

@@ -1,0 +1,19 @@
+T09.1 mutations: backups under the run-time scratch directory (tree bound)
+ok   M1-dropped-malicious-witness: 声明 1 条、实测 1 条，逐条相同
+ok   M2-file-claimed-by-nobody: 声明 1 条、实测 1 条，逐条相同
+ok   M3-category-renamed: 声明 1 条、实测 1 条，逐条相同
+ok   M4-category-emptied: 声明 3 条、实测 3 条，逐条相同
+ok   M5-register-grows-by-one: 声明 2 条、实测 2 条，逐条相同
+ok   M6-six-names-reordered: 声明 1 条、实测 1 条，逐条相同
+FAIL M7-overlap-over-the-limit: 声明 1 条、实测 2 条
+       未被预料到的失败：every-check-explains-itself-in-one-line
+         └ 1 条检查没有自述清楚，失败时在产物上会读成成功句：the-overlap-between-categories-is-declared-and-small（失败、548 字）
+ok   M8-selector-points-nowhere: 声明 1 条、实测 1 条，逐条相同
+ok   M9-status-forged-green: 声明 2 条、实测 2 条，逐条相同
+ok   M10-check-without-a-sentence: 声明 1 条、实测 1 条，逐条相同
+ok   M11-local-path-in-the-artifact: 声明 1 条、实测 1 条，逐条相同
+ok   M12-a-reading-removed: 声明 2 条、实测 2 条，逐条相同
+ok   M13-a-timeout-that-kept-its-reading: 声明 2 条、实测 2 条，逐条相同
+ok   M14-source-fingerprint-tampered: 声明 1 条、实测 1 条，逐条相同
+ok   M15-a-timeout-left-in-a-full-artefact: 声明 2 条、实测 2 条，逐条相同
+T09.1 mutations: failed — 对照 0 条红，15 处变异，1 处与声明不符，回写完好

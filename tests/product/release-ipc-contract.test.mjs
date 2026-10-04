@@ -54,17 +54,33 @@ const DIGEST = 'a'.repeat(64);
 const CASE = 'case-2026-001';
 const VERSION_PATH = `versions/${UUID}/documents/${UUID2}.md`;
 
+test('stale release refusals may carry ordered named readiness blockers only', () => {
+  const blocked = releaseFailure(UUID, 'SENSITIVE_RELEASE_PLAN_STALE',
+    ['PREVIEW_STALE', 'IMAGE_STALE']);
+  assert.equal(releaseResponseSchema.safeParse(blocked).success, true);
+  assert.deepEqual(blocked.error.blockers, ['PREVIEW_STALE', 'IMAGE_STALE']);
+  for (const error of [
+    { ...blocked.error, code: 'PATH_CHANGED' },
+    { ...blocked.error, blockers: ['IMAGE_STALE', 'PREVIEW_STALE'] },
+    { ...blocked.error, blockers: ['PREVIEW_STALE', 'PREVIEW_STALE'] },
+    { ...blocked.error, blockers: ['UNKNOWN_BLOCKER'] },
+  ]) assert.equal(releaseResponseSchema.safeParse({ ...blocked, error }).success, false);
+});
+
 /** A minimal valid request per action.  Written out rather than derived: a
  *  factory that computed the fields from the schema would agree with the schema
  *  by construction, which is the one thing this board must not do. */
 const requests = {
-  'release.plan': { action: 'release.plan', workspaceId: CASE },
+  'release.plan': { action: 'release.plan', workspaceId: CASE,
+    expectedPreviewDigest: DIGEST },
   'release.publish': { action: 'release.publish', workspaceId: CASE, releaseId: UUID,
-    planDigest: DIGEST, reviewer: 'lawyer.01', clientToken: UUID },
+    planDigest: DIGEST, expectedPreviewDigest: DIGEST,
+    reviewer: 'lawyer.01', clientToken: UUID },
   'release.status': { action: 'release.status', workspaceId: CASE },
   'release.rollback': { action: 'release.rollback', workspaceId: CASE, releaseId: UUID,
     clientToken: UUID },
-  'release.recover': { action: 'release.recover', workspaceId: CASE, adopt: false, clientToken: UUID },
+  'release.recover': { action: 'release.recover', workspaceId: CASE, adopt: false,
+    expectedPreviewDigest: null, clientToken: UUID },
   'access.grant': { action: 'access.grant', workspaceId: CASE, ttlMs: 60_000, clientToken: UUID },
   'access.read': { action: 'access.read', workspaceId: CASE, grantId: UUID, path: VERSION_PATH },
   'access.revoke': { action: 'access.revoke', workspaceId: CASE, grantId: UUID, clientToken: UUID },
@@ -72,6 +88,14 @@ const requests = {
 const envelope = (action) => ({ protocolVersion: 1, requestId: UUID, ...requests[action] });
 const parses = (value) => releaseRequestSchema.safeParse(value).success;
 const answers = (value) => releaseResponseSchema.safeParse(value).success;
+
+test('an adoption intent names the exact unclaimed release it may make current', () => {
+  const intent = { protocolVersion: 1, requestId: UUID,
+    action: 'release.recover', workspaceId: CASE, adopt: true,
+    expectedPreviewDigest: DIGEST, clientToken: UUID };
+  assert.equal(parses(intent), false);
+  assert.equal(parses({ ...intent, releaseId: UUID2 }), true);
+});
 
 const ok = (result) => ({ protocolVersion: 1, requestId: UUID, ok: true, result });
 
@@ -94,7 +118,7 @@ const results = {
   'release.plan': ok(planView([])),
   'release.publish': ok({ current: pointer, reached: [...PUBLISH_CHECKPOINTS] }),
   'release.status': ok({ current: pointer, versions: [UUID, UUID2], unclaimed: [UUID2], issues: [] }),
-  'release.rollback': ok({ current: pointer, reached: ['pointer-written', 'pointer-switched'] }),
+  'release.rollback': ok({ current: pointer, previousReleaseId: UUID2 }),
   // The engine's own strings: `recover` appends `action:object` for the five
   // actions that name something and the bare name for the two that cannot
   // (`atomic_release.py:1378-1412`).
@@ -118,11 +142,9 @@ test('the wired set is exactly the eight 04a actions', () => {
 });
 
 test('every wired action parses its own request and nothing else', () => {
-  // Two read actions carry the same single field, so a payload cannot tell them
-  // apart at this layer - the action name is the whole difference.  Naming that
-  // pair is the point: a reader should see it is known, and the case below fails
-  // if a *third* action ever joins it.
-  const ambiguous = [['release.plan', 'release.status'].sort().join('|')];
+  // Preview confirmation is now a mandatory plan input, so all eight request
+  // branches have distinct field sets and their discriminators remain pinned.
+  const ambiguous = [];
   const fields = Object.fromEntries(RELEASE_WIRED_ACTIONS.map((action) =>
     [action, Object.keys(requests[action]).sort().join(',')]));
   const collisions = [];
@@ -289,19 +311,23 @@ test('a response belonging to another action is refused', () => {
       `${action}: its own answer must match`);
     for (const other of RELEASE_WIRED_ACTIONS) {
       if (other === action) continue;
-      // publish and rollback share a member on purpose; the matcher cannot tell
-      // those two apart and is not asked to - what it must refuse is a payload of
-      // a *different kind*, which is every other pair here.
-      if (results[other].result.current && results[action].result.current) continue;
       assert.ok(!matchesReleaseResponse(envelope(action), results[other]),
         `${action} must not accept ${other}\u2019s answer`);
     }
     assert.ok(!matchesReleaseResponse(envelope(action),
       { ...results[action], requestId: UUID2 }), 'a mismatched requestId is refused');
   }
-  assert.deepEqual(Object.keys(results['release.rollback'].result).sort(),
+  assert.notDeepEqual(Object.keys(results['release.rollback'].result).sort(),
     Object.keys(results['release.publish'].result).sort(),
-    'publish and rollback answer with the same shape');
+    'rollback does not invent publish checkpoints');
+});
+
+test('rollback reports the version it replaced without invented publish checkpoints', () => {
+  const input = envelope('release.rollback');
+  assert.ok(matchesReleaseResponse(input,
+    ok({ current: pointer, previousReleaseId: UUID2 })));
+  assert.ok(!matchesReleaseResponse(input,
+    ok({ current: pointer, reached: [] })));
 });
 
 test('the plan view binds a one-time release ID and digest exactly when publishable', () => {
@@ -352,6 +378,26 @@ test('publish must return the release ID issued by its plan alongside that plan 
   assert.ok(matchesReleaseResponse(envelope('release.publish'), results['release.publish']));
   assert.ok(!matchesReleaseResponse({ ...envelope('release.publish'), releaseId: UUID2 },
     results['release.publish']), 'a publish reply cannot switch to another release ID');
+});
+
+test('plan, publish and explicit adoption bind the lawyer-confirmed preview digest', () => {
+  for (const action of ['release.plan', 'release.publish']) {
+    const { expectedPreviewDigest: _missing, ...withoutDigest } = envelope(action);
+    assert.ok(!parses(withoutDigest), `${action} requires the preview digest`);
+    for (const expectedPreviewDigest of [null, '', 'not-a-digest', 'A'.repeat(64)])
+      assert.ok(!parses({ ...envelope(action), expectedPreviewDigest }),
+        `${action} rejects an invalid preview digest`);
+  }
+  assert.ok(parses({ ...envelope('release.recover'), adopt: true, releaseId: UUID,
+    expectedPreviewDigest: DIGEST }), 'adoption carries the confirmed digest');
+  assert.ok(!parses({ ...envelope('release.recover'), adopt: true, releaseId: UUID }),
+    'adoption cannot omit confirmation');
+  assert.ok(!parses({ ...envelope('release.recover'), adopt: true, releaseId: UUID,
+    expectedPreviewDigest: null }), 'adoption cannot use a null digest');
+  assert.ok(parses(envelope('release.recover')),
+    'discard states its lack of adoption digest explicitly');
+  assert.ok(!parses({ ...envelope('release.recover'), adopt: false,
+    expectedPreviewDigest: DIGEST }), 'discard cannot carry an adoption digest');
 });
 
 test('the status view can hold an old current version and an unclaimed candidate at once', () => {
@@ -413,15 +459,16 @@ test('the recovery report does not equate "nothing repaired" with "nothing publi
 
 test('the recovery actions are the engine\u2019s `action:object` strings, not any string', () => {
   // The two groups are the engine's own split, and they have to *partition* the
-  // seven names: a name that drifts from one list to the other would silently
+  // closed names: a name that drifts from one list to the other would silently
   // change which strings are legal.
   assert.deepEqual([...RELEASE_RECOVER_ACTIONS_WITH_OBJECT, ...RELEASE_RECOVER_ACTIONS_BARE].sort(),
-    [...RELEASE_RECOVER_ACTIONS].sort(), 'the two groups partition the seven actions');
+    [...RELEASE_RECOVER_ACTIONS].sort(), 'the two groups partition the closed actions');
   // Every shape below is a string the engine actually appends.
   const legal = [`removed-staging:.CaseRedactor.publish-staging-${UUID}`,
     'removed-stray:current.json.next', 'removed-stray:.CaseRedactor.publish-state.json.next',
     'removed-stray:.CaseRedactor.release-ledger.json.next', 'left-unrecognised:something',
-    `repaired-pointer:${UUID}`, `kept-unreferenced:${UUID2}`, 'cleared-journal', 'nothing-to-do'];
+    `repaired-pointer:${UUID}`, `kept-unreferenced:${UUID2}`, `recorded-publication:${UUID}`,
+    'cleared-journal', 'nothing-to-do'];
   for (const action of legal) {
     assert.ok(releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: null,
       actions: [action], unreferenced: [] }).success, `${action} is a legal action`);
@@ -429,9 +476,10 @@ test('the recovery actions are the engine\u2019s `action:object` strings, not an
   const illegal = [
     // The five that name something must name it...
     'repaired-pointer', 'removed-staging', 'removed-stray', 'left-unrecognised', 'kept-unreferenced',
+    'recorded-publication', 'recorded-publication:outside',
     // ...the two that cannot, must not...
     'cleared-journal:extra', 'nothing-to-do:extra',
-    // ...and nothing outside the seven is an action of this layer.
+    // ...and nothing outside the vocabulary is an action of this layer.
     `discarded-candidate:${UUID}`, 'restored-pointer', '',
     // Bounded, so a damaged listing cannot answer with an unbounded string.
     `kept-unreferenced:${'x'.repeat(300)}`,
@@ -476,7 +524,7 @@ test('a left-unrecognised name may be any file name the filesystem allows', () =
       actions: [action], unreferenced: [] }).success,
     `${action.slice(0, 45)}\u2026 must be refused (${action.length} chars)`);
   }
-  // The action *name* stays a closed set: a name outside the seven is refused no
+  // The action *name* stays a closed set: a name outside the vocabulary is refused no
   // matter how well-formed the object is.
   for (const action of ['restored-pointer:abc', 'discarded-candidate:abc', 'left-unrecognized:abc']) {
     assert.ok(!releaseRecoverViewSchema.safeParse({ pointerRepaired: false, current: null,
@@ -495,9 +543,11 @@ test('the checkpoint list is the publish pin, not a second list', () => {
     reached: ['finished'] }).success, 'an invented checkpoint is refused');
 });
 
-test('a material read and a search result are the only two answers to access.read', () => {
+test('access.read admits one material or a Main-mediated root marker, never a query result', () => {
   assert.ok(answers(ok(material)));
-  assert.ok(answers(ok(searchResult)));
+  assert.ok(!answers(ok(searchResult)), 'a path-only request cannot carry a query result');
+  assert.ok(answers(ok({ path: 'current.json', text: '{}\n', sha256: DIGEST })));
+  assert.ok(answers(ok({ path: 'AGENTS.md', text: '# Agent\n', sha256: DIGEST })));
   // The whole-release view (`agentAccessSchema`, the engine's `read_published`) is
   // deliberately not an arm: one read of one path must not answer with a whole
   // audit of the tree.

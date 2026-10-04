@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: a listing in flight refuses a concurrent open with the same BUSY the window saw
+ok 1 - a listing in flight refuses a concurrent open with the same BUSY the window saw
+  ---
+  duration_ms: 687.1044
+  type: 'test'
+  ...
+# Subtest: the guard is shared: create is refused too, while a listing is in flight
+ok 2 - the guard is shared: create is refused too, while a listing is in flight
+  ---
+  duration_ms: 463.2945
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1531.6822

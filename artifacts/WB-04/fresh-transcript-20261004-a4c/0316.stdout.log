@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: no shape the renderer, the Agent or the publication reads carries the value
+ok 1 - no shape the renderer, the Agent or the publication reads carries the value
+  ---
+  duration_ms: 32.1273
+  type: 'test'
+  ...
+# Subtest: a full review cycle leaves the value in exactly one file, and the fingerprint in the trail
+ok 2 - a full review cycle leaves the value in exactly one file, and the fingerprint in the trail
+  ---
+  duration_ms: 3463.4833
+  type: 'test'
+  ...
+# Subtest: a review cycle does not touch the sections a publication copies
+ok 3 - a review cycle does not touch the sections a publication copies
+  ---
+  duration_ms: 3033.974
+  type: 'test'
+  ...
+# Subtest: no action the renderer or the Agent may call hands back the value
+ok 4 - no action the renderer or the Agent may call hands back the value
+  ---
+  duration_ms: 6373.1505
+  type: 'test'
+  ...
+# Subtest: a restore that copies the case replays its decisions, so the salt travelled with it
+ok 5 - a restore that copies the case replays its decisions, so the salt travelled with it
+  ---
+  duration_ms: 4050.12
+  type: 'test'
+  ...
+# Subtest: a restored trail without its salt is refused, and nothing is created to cover for it
+ok 6 - a restored trail without its salt is refused, and nothing is created to cover for it
+  ---
+  duration_ms: 2002.6318
+  type: 'test'
+  ...
+# Subtest: the review salt is in no grant a job is given, and the passphrase record is
+ok 7 - the review salt is in no grant a job is given, and the passphrase record is
+  ---
+  duration_ms: 1.053
+  type: 'test'
+  ...
+# Subtest: a salt without a trail is a case nobody decided in, and the first write keeps that salt
+ok 8 - a salt without a trail is a case nobody decided in, and the first write keeps that salt
+  ---
+  duration_ms: 1606.6085
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20960.7509

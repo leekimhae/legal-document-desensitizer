@@ -21,13 +21,18 @@
           "minLength": 1,
           "maxLength": 64,
           "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "expectedPreviewDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "required": [
         "protocolVersion",
         "requestId",
         "action",
-        "workspaceId"
+        "workspaceId",
+        "expectedPreviewDigest"
       ],
       "additionalProperties": false
     },
@@ -64,6 +69,10 @@
           "type": "string",
           "pattern": "^[A-Za-z0-9._-]{1,64}$"
         },
+        "expectedPreviewDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
         "clientToken": {
           "type": "string",
           "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
@@ -77,6 +86,7 @@
         "releaseId",
         "planDigest",
         "reviewer",
+        "expectedPreviewDigest",
         "clientToken"
       ],
       "additionalProperties": false
@@ -152,43 +162,102 @@
       "additionalProperties": false
     },
     {
-      "type": "object",
-      "properties": {
-        "protocolVersion": {
-          "type": "number",
-          "const": 1
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "action": {
+              "type": "string",
+              "const": "release.recover"
+            },
+            "workspaceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            },
+            "adopt": {
+              "type": "boolean",
+              "const": true
+            },
+            "releaseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "expectedPreviewDigest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "clientToken": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "action",
+            "workspaceId",
+            "adopt",
+            "releaseId",
+            "expectedPreviewDigest",
+            "clientToken"
+          ],
+          "additionalProperties": false
         },
-        "requestId": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-        },
-        "action": {
-          "type": "string",
-          "const": "release.recover"
-        },
-        "workspaceId": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 64,
-          "pattern": "^[A-Za-z0-9_.-]+$"
-        },
-        "adopt": {
-          "type": "boolean"
-        },
-        "clientToken": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "action": {
+              "type": "string",
+              "const": "release.recover"
+            },
+            "workspaceId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            },
+            "adopt": {
+              "type": "boolean",
+              "const": false
+            },
+            "expectedPreviewDigest": {
+              "type": "null"
+            },
+            "clientToken": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "action",
+            "workspaceId",
+            "adopt",
+            "expectedPreviewDigest",
+            "clientToken"
+          ],
+          "additionalProperties": false
         }
-      },
-      "required": [
-        "protocolVersion",
-        "requestId",
-        "action",
-        "workspaceId",
-        "adopt",
-        "clientToken"
-      ],
-      "additionalProperties": false
+      ]
     },
     {
       "type": "object",

@@ -1,0 +1,29 @@
+**********************
+PowerShell transcript start
+Start time: 20261003151301
+Username: LEE\29628
+RunAs User: LEE\29628
+Configuration Name: 
+Machine: LEE (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -NoProfile -File C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\workspace-status-resume-driver-20261003-r3-r1.ps1
+Process ID: 24160
+PSVersion: 7.6.5
+PSEdition: Core
+GitCommitId: 7.6.5
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Line |
+  65 |  … ess.failure=$_.Exception.Message;Save-Progress;Write-Error $_;exit 1}
+     |                                                   ~~~~~~~~~~~~~~
+     | Actual producer summary missing or ambiguous
+PS>TerminatingError(): "resumed-ordered-thirteen-gates actual exit 1"
+PS>TerminatingError(workspace-status-resume-driver-20261003-r3-r1.ps1): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: resumed-ordered-thirteen-gates actual exit 1"
+**********************
+PowerShell transcript end
+End time: 20261003211000
+**********************

@@ -8,10 +8,10 @@
 //   * PROFILES says which files on this machine are *packaged*; the packager
 //     walks those roots and the acceptance re-walks them, so "the archive is
 //     complete" is a comparison and not a sentence.
-//   * EXCLUSIONS says what is deliberately left out.  A rule that never bites
-//     anything is decoration, so EXPECTED_BITING_EXCLUSIONS names the rules that
-//     are supposed to match something on this disk, and both directions of that
-//     set are checked.
+//   * EXCLUSIONS says what is deliberately left out. EXPECTED_BITING_EXCLUSIONS
+//     names the rules that the normal source tree must exercise, and both
+//     directions of that set are checked. Optional residues remain covered by
+//     targeted selection tests.
 //   * REQUIREMENTS says what the package needs from a machine.  A hardware
 //     requirement is the easiest sentence in software to write and the hardest
 //     to falsify, so every entry has to name where its number came from, and an
@@ -262,12 +262,12 @@ export const EXCLUSIONS = [
  * Measured in both directions: a rule that bites but is not declared means
  * somebody added a rule without saying what it was for; a rule declared here
  * that no longer bites means this list is out of date or the tree changed.
+ * `build-log` stays an exclusion but is not expected to bite: Electron may leave
+ * `debug.log` after a diagnostic run, while a clean dependency install has none.
  */
 export const EXPECTED_BITING_EXCLUSIONS = [
   'python-cache',
-  'diagnostics',
   'acceptance-entrypoints',
-  'build-log',
   'dependency-types',
 ];
 

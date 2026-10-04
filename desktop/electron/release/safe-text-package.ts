@@ -152,3 +152,10 @@ export function publisherSafeTextReference(reference: SafeTextPackageReference) 
     files: reference.files.map(({ name, bytes, sha256, identity }) =>
       ({ name, bytes, sha256, identity })) };
 }
+
+/** The grant validator uses a strict schema. Keep Main-only job and documents
+ * identities in the internal reference; pass only its named grant fields. */
+export function publisherGrantSafeTextReference(reference: SafeTextPackageReference) {
+  return { ...publisherSafeTextReference(reference),
+    releaseId: reference.releaseId, reportDigest: reference.reportDigest };
+}

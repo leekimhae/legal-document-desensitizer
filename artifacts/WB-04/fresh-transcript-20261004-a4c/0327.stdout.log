@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: the regression artefact is a completed run and its status is derived from its own checks
+ok 1 - the regression artefact is a completed run and its status is derived from its own checks
+  ---
+  duration_ms: 0.5986
+  type: 'test'
+  ...
+# Subtest: every regression check explains itself in one line and a failed one says so
+ok 2 - every regression check explains itself in one line and a failed one says so
+  ---
+  duration_ms: 0.1327
+  type: 'test'
+  ...
+# Subtest: the six category names in the artefact are the task book T09.1 row own words, in order
+ok 3 - the six category names in the artefact are the task book T09.1 row own words, in order
+  ---
+  duration_ms: 1.4165
+  type: 'test'
+  ...
+# Subtest: every member file of a category has exactly one reading, and no reading is a stranger
+ok 4 - every member file of a category has exactly one reading, and no reading is a stranger
+  ---
+  duration_ms: 0.3049
+  type: 'test'
+  ...
+# Subtest: measured long case chains receive bounded time and finish with real readings
+ok 5 - measured long case chains receive bounded time and finish with real readings
+  ---
+  duration_ms: 0.1702
+  type: 'test'
+  ...
+# Subtest: the artefact is still true of the test files that exist now
+ok 6 - the artefact is still true of the test files that exist now
+  ---
+  duration_ms: 4.8854
+  type: 'test'
+  ...
+# Subtest: every category was executed, read something, and is green or a declared red
+ok 7 - every category was executed, read something, and is green or a declared red
+  ---
+  duration_ms: 0.4968
+  type: 'test'
+  ...
+# Subtest: the runs that produced the readings were allowed to finish, and a timeout took no reading
+ok 8 - the runs that produced the readings were allowed to finish, and a timeout took no reading
+  ---
+  duration_ms: 0.6224
+  type: 'test'
+  ...
+# Subtest: the red set is exactly the declared register, and the register stays small
+ok 9 - the red set is exactly the declared register, and the register stays small
+  ---
+  duration_ms: 0.3127
+  type: 'test'
+  ...
+# Subtest: no suite was cancelled or skipped into a green
+ok 10 - no suite was cancelled or skipped into a green
+  ---
+  duration_ms: 0.2016
+  type: 'test'
+  ...
+# Subtest: the malicious-input category keeps a witness for each kind the task book lists
+ok 11 - the malicious-input category keeps a witness for each kind the task book lists
+  ---
+  duration_ms: 1.0162
+  type: 'test'
+  ...
+# Subtest: the artefact carries counts, fingerprints and check ids, never case content or a local path
+ok 12 - the artefact carries counts, fingerprints and check ids, never case content or a local path
+  ---
+  duration_ms: 4.4644
+  type: 'test'
+  ...
+# Subtest: the artefact is bound to the partition, the runner and the task book that produced it
+ok 13 - the artefact is bound to the partition, the runner and the task book that produced it
+  ---
+  duration_ms: 2.3657
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103.018

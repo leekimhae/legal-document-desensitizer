@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the checked-in pin is what both implementations print
+ok 1 - the checked-in pin is what both implementations print
+  ---
+  duration_ms: 116.2477
+  type: 'test'
+  ...
+# Subtest: the contract states the vocabulary the engine works by
+ok 2 - the contract states the vocabulary the engine works by
+  ---
+  duration_ms: 0.3035
+  type: 'test'
+  ...
+# Subtest: the order the contract prints is the order the corpus can refute
+ok 3 - the order the contract prints is the order the corpus can refute
+  ---
+  duration_ms: 0.2131
+  type: 'test'
+  ...
+# Subtest: the answer schema is a rule and not a description of itself
+ok 4 - the answer schema is a rule and not a description of itself
+  ---
+  duration_ms: 1.0396
+  type: 'test'
+  ...
+# Subtest: the shape of a request is read the same way before any disk is touched
+ok 5 - the shape of a request is read the same way before any disk is touched
+  ---
+  duration_ms: 0.357
+  type: 'test'
+  ...
+# Subtest: the index schema is a rule and not a description of itself
+ok 6 - the index schema is a rule and not a description of itself
+  ---
+  duration_ms: 5.9376
+  type: 'test'
+  ...
+# Subtest: the note rule is a rule and not a description of itself
+ok 7 - the note rule is a rule and not a description of itself
+  ---
+  duration_ms: 1.6062
+  type: 'test'
+  ...
+# Subtest: the engine refuses nothing it accepts and reaches no guard
+ok 8 - the engine refuses nothing it accepts and reaches no guard
+  ---
+  duration_ms: 1971.0028
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2472.6265

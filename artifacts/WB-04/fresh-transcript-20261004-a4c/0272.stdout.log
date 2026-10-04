@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: offline HTML embeds its assets and authorizes only the exact embedded script
+ok 1 - offline HTML embeds its assets and authorizes only the exact embedded script
+  ---
+  duration_ms: 2.4519
+  type: 'test'
+  ...
+# Subtest: literal closing script markup cannot escape the standalone script
+ok 2 - literal closing script markup cannot escape the standalone script
+  ---
+  duration_ms: 0.9029
+  type: 'test'
+  ...
+# Subtest: Windows PowerShell packaging preserves Chinese paths with UTF-8 BOM
+ok 3 - Windows PowerShell packaging preserves Chinese paths with UTF-8 BOM
+  ---
+  duration_ms: 3.2811
+  type: 'test'
+  ...
+# Subtest: offline bundle rejects unresolved stylesheet dependencies and HTML breakouts
+ok 4 - offline bundle rejects unresolved stylesheet dependencies and HTML breakouts
+  ---
+  duration_ms: 0.927
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.5212

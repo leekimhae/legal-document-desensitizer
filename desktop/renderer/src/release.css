@@ -1,0 +1,13 @@
+.release-panel { align-items: start; }
+.release-workspace { display: grid; gap: 1rem; min-width: 0; }
+.release-tabs, .release-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.release-tabs button[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.release-tab-panel { display: grid; gap: .75rem; min-width: 0; }
+.release-tab-panel label { display: grid; gap: .35rem; }
+.release-tab-panel input, .release-tab-panel select { width: 100%; min-width: 0; }
+.release-tab-panel ul { margin: 0; padding-left: 1.5rem; }
+.release-tab-panel li { overflow-wrap: anywhere; }
+.release-rollback { display: grid; gap: .5rem; padding-top: .75rem; border-top: 1px solid currentColor; }
+.release-read-result { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; }
+.release-error { color: #9b1c1c; font-weight: 600; }
+.release-footnote { font-size: .875rem; opacity: .8; }

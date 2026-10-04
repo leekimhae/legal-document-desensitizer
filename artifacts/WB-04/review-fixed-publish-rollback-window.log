@@ -1,0 +1,340 @@
+
+[wb04a-release +106ms] publish trusted window
+[wb04a-release +572ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1121ms] case request policy.get attempt 1
+[wb04a-release +1302ms] case answer policy.get OK 181ms
+[wb04a-release +1302ms] case request policy.set attempt 1
+[wb04a-release +1434ms] case answer policy.set OK 132ms
+[wb04a-release +1434ms] case request scan.run attempt 1
+[wb04a-release +1532ms] case answer scan.run BUSY 98ms
+[wb04a-release +2043ms] case request scan.run attempt 2
+[wb04a-boundary +29178ms] path-grant.applyAcl entry
+[wb04a-boundary +29271ms] path-grant.applyAcl exit OK
+[wb04a-release +54523ms] case answer scan.run OK 52480ms
+[wb04a-release +54523ms] case request resolve.run attempt 1
+[wb04a-boundary +95922ms] path-grant.applyAcl entry
+[wb04a-boundary +96035ms] path-grant.applyAcl exit OK
+[wb04a-release +139738ms] case answer resolve.run OK 85215ms
+[wb04a-release +140178ms] case request review.list attempt 1
+[wb04a-release +140555ms] case answer review.list OK 377ms
+[wb04a-release +140555ms] case request decisions.state attempt 1
+[wb04a-release +140853ms] case answer decisions.state OK 298ms
+[wb04a-release +140854ms] case request review.decide attempt 1
+[wb04a-release +141381ms] case answer review.decide OK 527ms
+[wb04a-release +141382ms] case request decisions.state attempt 1
+[wb04a-release +141689ms] case answer decisions.state OK 307ms
+[wb04a-release +141690ms] case request review.decide attempt 1
+[wb04a-release +142339ms] case answer review.decide OK 649ms
+[wb04a-boundary +182302ms] path-grant.applyAcl entry
+[wb04a-boundary +182398ms] path-grant.applyAcl exit OK
+[wb04a-boundary +253760ms] path-grant.applyAcl entry
+[wb04a-boundary +253884ms] path-grant.applyAcl exit OK
+[wb04a-boundary +320375ms] path-grant.applyAcl entry
+[wb04a-boundary +320470ms] path-grant.applyAcl exit OK
+[wb04a-boundary +382491ms] path-grant.applyAcl entry
+[wb04a-boundary +382597ms] path-grant.applyAcl exit OK
+[wb04a-boundary +443470ms] path-grant.applyAcl entry
+[wb04a-boundary +443571ms] path-grant.applyAcl exit OK
+[wb04a-boundary +506048ms] path-grant.applyAcl entry
+[wb04a-boundary +506148ms] path-grant.applyAcl exit OK
+[wb04a-boundary +581641ms] path-grant.applyAcl entry
+[wb04a-boundary +581767ms] path-grant.applyAcl exit OK
+[wb04a-boundary +643988ms] path-grant.applyAcl entry
+[wb04a-boundary +644093ms] path-grant.applyAcl exit OK
+[wb04a-boundary +704247ms] path-grant.applyAcl entry
+[wb04a-boundary +704346ms] path-grant.applyAcl exit OK
+[wb04a-release +734716ms] case request region.final-plan attempt 1
+[wb04a-release +734853ms] case answer region.final-plan BUSY 137ms
+[wb04a-release +735356ms] case request region.final-plan attempt 2
+[wb04a-boundary +766180ms] path-grant.applyAcl entry
+[wb04a-boundary +766280ms] path-grant.applyAcl exit OK
+[wb04a-boundary +826084ms] path-grant.applyAcl entry
+[wb04a-boundary +826189ms] path-grant.applyAcl exit OK
+[wb04a-release +855332ms] case answer region.final-plan OK 119976ms
+[wb04a-release +856440ms] case request review.preview attempt 1
+[wb04a-release +857471ms] case answer review.preview OK 1031ms
+[wb04a-release +857472ms] unconfirmed preview blocks release plan
+[wb04a-release +857472ms] release request release.plan attempt 1
+[wb04a-boundary +857473ms] release.handle entry
+[wb04a-boundary +857473ms] case.withReleasePlanSnapshot entry
+[wb04a-boundary +857562ms] case.withReleasePlanSnapshot error BUSY
+[wb04a-boundary +857563ms] release.handle exit BUSY
+[wb04a-release +857564ms] release answer release.plan BUSY
+[wb04a-release +858071ms] release request release.plan attempt 2
+[wb04a-boundary +858074ms] release.handle entry
+[wb04a-boundary +858074ms] case.withReleasePlanSnapshot entry
+[wb04a-boundary +858250ms] case.withReleasePlanSnapshot error SENSITIVE_RELEASE_PLAN_STALE
+[wb04a-boundary +858250ms] case.handle.review.readiness entry
+[wb04a-boundary +890716ms] path-grant.applyAcl entry
+[wb04a-boundary +890813ms] path-grant.applyAcl exit OK
+[wb04a-boundary +950541ms] path-grant.applyAcl entry
+[wb04a-boundary +950675ms] path-grant.applyAcl exit OK
+[wb04a-boundary +981300ms] case.handle.review.readiness exit OK
+[wb04a-boundary +981300ms] release.handle exit OK
+[wb04a-release +981301ms] release answer release.plan ok
+[wb04a-boundary +1011979ms] path-grant.applyAcl entry
+[wb04a-boundary +1012079ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1071650ms] path-grant.applyAcl entry
+[wb04a-boundary +1071765ms] path-grant.applyAcl exit OK
+[wb04a-release +1101438ms] plan through sealed publisher worker
+[wb04a-release +1101438ms] release request release.plan attempt 1
+[wb04a-boundary +1101438ms] release.handle entry
+[wb04a-boundary +1101438ms] case.withReleasePlanSnapshot entry
+[wb04a-boundary +1101540ms] case.withReleasePlanSnapshot error BUSY
+[wb04a-boundary +1101540ms] release.handle exit BUSY
+[wb04a-release +1101541ms] release answer release.plan BUSY
+[wb04a-release +1102055ms] release request release.plan attempt 2
+[wb04a-boundary +1102056ms] release.handle entry
+[wb04a-boundary +1102056ms] case.withReleasePlanSnapshot entry
+[wb04a-boundary +1133729ms] path-grant.applyAcl entry
+[wb04a-boundary +1133840ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1192927ms] path-grant.applyAcl entry
+[wb04a-boundary +1193059ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1254104ms] path-grant.applyAcl entry
+[wb04a-boundary +1254248ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1315021ms] path-grant.applyAcl entry
+[wb04a-boundary +1315125ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1375910ms] path-grant.applyAcl entry
+[wb04a-boundary +1376014ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1436610ms] path-grant.applyAcl entry
+[wb04a-boundary +1436723ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1496277ms] path-grant.applyAcl entry
+[wb04a-boundary +1496380ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1556862ms] path-grant.applyAcl entry
+[wb04a-boundary +1556977ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1616163ms] path-grant.applyAcl entry
+[wb04a-boundary +1616266ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1676667ms] path-grant.applyAcl entry
+[wb04a-boundary +1676774ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1736558ms] path-grant.applyAcl entry
+[wb04a-boundary +1736670ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1765093ms] path-grant.grantPlanner entry
+[wb04a-boundary +1765193ms] path-grant.grantPlanner exit OK
+[wb04a-boundary +1795264ms] path-grant.applyAcl entry
+[wb04a-boundary +1795402ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1825183ms] case.withReleasePlanSnapshot exit OK
+[wb04a-boundary +1825183ms] release.handle exit OK
+[wb04a-release +1825184ms] release answer release.plan ok
+[wb04a-release +1825186ms] release request release.publish attempt 1
+[wb04a-boundary +1825187ms] release.handle entry
+[wb04a-boundary +1825383ms] release.handle exit SENSITIVE_RELEASE_PLAN_STALE
+[wb04a-release +1825384ms] release answer release.publish SENSITIVE_RELEASE_PLAN_STALE
+[wb04a-release +1825384ms] publish exact current plan
+[wb04a-release +1825384ms] release request release.publish attempt 1
+[wb04a-boundary +1825385ms] release.handle entry
+[wb04a-boundary +1857244ms] path-grant.applyAcl entry
+[wb04a-boundary +1857343ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1916332ms] path-grant.applyAcl entry
+[wb04a-boundary +1916451ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1976815ms] path-grant.applyAcl entry
+[wb04a-boundary +1976914ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2036892ms] path-grant.applyAcl entry
+[wb04a-boundary +2037007ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2096806ms] path-grant.applyAcl entry
+[wb04a-boundary +2096943ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2156562ms] path-grant.applyAcl entry
+[wb04a-boundary +2156669ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2217389ms] path-grant.applyAcl entry
+[wb04a-boundary +2217495ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2277877ms] path-grant.applyAcl entry
+[wb04a-boundary +2277986ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2339228ms] path-grant.applyAcl entry
+[wb04a-boundary +2339338ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2400189ms] path-grant.applyAcl entry
+[wb04a-boundary +2400298ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2429732ms] path-grant.grantPlanner entry
+[wb04a-boundary +2429832ms] path-grant.grantPlanner exit OK
+[wb04a-boundary +2460149ms] path-grant.applyAcl entry
+[wb04a-boundary +2460277ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2519682ms] path-grant.applyAcl entry
+[wb04a-boundary +2519826ms] path-grant.applyAcl exit OK
+[wb04a-boundary +2549532ms] release.handle exit OK
+[wb04a-release +2549533ms] release answer release.publish ok
+[wb04a-release +2549535ms] release request access.grant attempt 1
+[wb04a-boundary +2549537ms] release.handle entry
+[wb04a-boundary +2549756ms] release.handle exit OK
+[wb04a-release +2549757ms] release answer access.grant ok
+[wb04a-release +2549769ms] release request release.publish attempt 1
+[wb04a-boundary +2549769ms] release.handle entry
+[wb04a-boundary +2549956ms] release.handle exit OK
+[wb04a-release +2549956ms] release answer release.publish ok
+[wb04a-release +2549969ms] release request access.read attempt 1
+[wb04a-boundary +2549969ms] release.handle entry
+[wb04a-boundary +2550184ms] release.handle exit OK
+[wb04a-release +2550187ms] release answer access.read ok
+[wb04a-release +2550251ms] switch case and reject old release request
+[wb04a-release +2550530ms] release request release.status attempt 1
+[wb04a-boundary +2550530ms] release.handle entry
+[wb04a-boundary +2550531ms] release.handle exit WORKSPACE_CONFLICT
+[wb04a-release +2550531ms] release answer release.status WORKSPACE_CONFLICT
+{"task":"WB-04a","phase":"publish","runId":"a41577e3-79db-429a-8ab4-76dc8017c8b4","status":"passed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"unconfirmedPreviewBlocks":true,"lawyerConfirmedPreview":true,"planFromSidecar":true,"planJobCleaned":true,"staleDigestZeroWrite":true,"publishedThroughSidecar":true,"sameIntentPublicationReplay":true,"publicationReplayPreservesGrant":true,"windowScreenshot":true,"caseSwitchRejectsOldCase":true}}
+
+[wb04a-release +111ms] restart trusted window
+[wb04a-release +301ms] open published case after process restart
+[wb04a-release +510ms] release request release.publish attempt 1
+[wb04a-boundary +511ms] release.handle entry
+[wb04a-boundary +637ms] release.handle exit OK
+[wb04a-release +638ms] release answer release.publish ok
+[wb04a-release +649ms] release request release.status attempt 1
+[wb04a-boundary +649ms] release.handle entry
+[wb04a-boundary +25418ms] path-grant.applyAcl entry
+[wb04a-boundary +25526ms] path-grant.applyAcl exit OK
+[wb04a-boundary +49024ms] release.handle exit OK
+[wb04a-release +49025ms] release answer release.status ok
+[wb04a-release +49027ms] case request review.readiness attempt 1
+[wb04a-boundary +49028ms] case.handle.review.readiness entry
+[wb04a-boundary +75298ms] path-grant.applyAcl entry
+[wb04a-boundary +75396ms] path-grant.applyAcl exit OK
+[wb04a-boundary +123971ms] path-grant.applyAcl entry
+[wb04a-boundary +124075ms] path-grant.applyAcl exit OK
+[wb04a-boundary +151241ms] case.handle.review.readiness exit OK
+[wb04a-release +151250ms] case answer review.readiness OK 102223ms
+[wb04a-release +151250ms] release request release.plan attempt 1
+[wb04a-boundary +151251ms] release.handle entry
+[wb04a-boundary +151251ms] case.withReleasePlanSnapshot entry
+[wb04a-boundary +193421ms] path-grant.applyAcl entry
+[wb04a-boundary +193534ms] path-grant.applyAcl exit OK
+[wb04a-boundary +268410ms] path-grant.applyAcl entry
+[wb04a-boundary +268552ms] path-grant.applyAcl exit OK
+[wb04a-boundary +343867ms] path-grant.applyAcl entry
+[wb04a-boundary +343977ms] path-grant.applyAcl exit OK
+[wb04a-boundary +423008ms] path-grant.applyAcl entry
+[wb04a-boundary +423140ms] path-grant.applyAcl exit OK
+[wb04a-boundary +499794ms] path-grant.applyAcl entry
+[wb04a-boundary +499919ms] path-grant.applyAcl exit OK
+[wb04a-boundary +574935ms] path-grant.applyAcl entry
+[wb04a-boundary +575062ms] path-grant.applyAcl exit OK
+[wb04a-boundary +650993ms] path-grant.applyAcl entry
+[wb04a-boundary +651112ms] path-grant.applyAcl exit OK
+[wb04a-boundary +722373ms] path-grant.applyAcl entry
+[wb04a-boundary +722475ms] path-grant.applyAcl exit OK
+[wb04a-boundary +784982ms] path-grant.applyAcl entry
+[wb04a-boundary +785088ms] path-grant.applyAcl exit OK
+[wb04a-boundary +849823ms] path-grant.applyAcl entry
+[wb04a-boundary +849926ms] path-grant.applyAcl exit OK
+[wb04a-boundary +913551ms] path-grant.applyAcl entry
+[wb04a-boundary +913657ms] path-grant.applyAcl exit OK
+[wb04a-boundary +944949ms] path-grant.grantPlanner entry
+[wb04a-boundary +945058ms] path-grant.grantPlanner exit OK
+[wb04a-boundary +976111ms] path-grant.applyAcl entry
+[wb04a-boundary +976268ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1006941ms] case.withReleasePlanSnapshot exit OK
+[wb04a-boundary +1006942ms] release.handle exit OK
+[wb04a-release +1006943ms] release answer release.plan ok
+[wb04a-release +1006944ms] grant read lease bound to published version
+[wb04a-release +1006944ms] release request access.grant attempt 1
+[wb04a-boundary +1006945ms] release.handle entry
+[wb04a-boundary +1007244ms] release.handle exit OK
+[wb04a-release +1007245ms] release answer access.grant ok
+[wb04a-release +1007245ms] read mutable boundary files through Main
+[wb04a-release +1007245ms] release request access.read attempt 1
+[wb04a-boundary +1007245ms] release.handle entry
+[wb04a-boundary +1007557ms] release.handle exit OK
+[wb04a-release +1007558ms] release answer access.read ok
+[wb04a-release +1007559ms] release request access.read attempt 1
+[wb04a-boundary +1007560ms] release.handle entry
+[wb04a-boundary +1007844ms] release.handle exit OK
+[wb04a-release +1007845ms] release answer access.read ok
+[wb04a-release +1007845ms] read one sealed material through AppContainer
+[wb04a-release +1007845ms] release request access.read attempt 1
+[wb04a-boundary +1007846ms] release.handle entry
+[wb04a-boundary +1040138ms] path-grant.applyAcl entry
+[wb04a-boundary +1040289ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1072795ms] release.handle exit OK
+[wb04a-release +1072796ms] release answer access.read ok
+[wb04a-release +1072796ms] revoke and reject former lease
+[wb04a-release +1072796ms] release request access.revoke attempt 1
+[wb04a-boundary +1072797ms] release.handle entry
+[wb04a-boundary +1072797ms] release.handle exit OK
+[wb04a-release +1072798ms] release answer access.revoke ok
+[wb04a-release +1072798ms] release request access.read attempt 1
+[wb04a-boundary +1072798ms] release.handle entry
+[wb04a-boundary +1072799ms] release.handle exit PATH_REVOKED
+[wb04a-release +1072799ms] release answer access.read PATH_REVOKED
+[wb04a-release +1072800ms] publish another version and revoke the former version lease
+[wb04a-release +1072800ms] release request access.grant attempt 1
+[wb04a-boundary +1072800ms] release.handle entry
+[wb04a-boundary +1073013ms] release.handle exit OK
+[wb04a-release +1073013ms] release answer access.grant ok
+[wb04a-release +1073013ms] release request release.publish attempt 1
+[wb04a-boundary +1073014ms] release.handle entry
+[wb04a-boundary +1106915ms] path-grant.applyAcl entry
+[wb04a-boundary +1107042ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1171179ms] path-grant.applyAcl entry
+[wb04a-boundary +1171289ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1236142ms] path-grant.applyAcl entry
+[wb04a-boundary +1236260ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1300023ms] path-grant.applyAcl entry
+[wb04a-boundary +1300135ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1364913ms] path-grant.applyAcl entry
+[wb04a-boundary +1365017ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1429269ms] path-grant.applyAcl entry
+[wb04a-boundary +1429375ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1495417ms] path-grant.applyAcl entry
+[wb04a-boundary +1495553ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1559349ms] path-grant.applyAcl entry
+[wb04a-boundary +1559473ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1624187ms] path-grant.applyAcl entry
+[wb04a-boundary +1624304ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1688116ms] path-grant.applyAcl entry
+[wb04a-boundary +1688254ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1722855ms] path-grant.grantPlanner entry
+[wb04a-boundary +1722980ms] path-grant.grantPlanner exit OK
+[wb04a-boundary +1754134ms] path-grant.applyAcl entry
+[wb04a-boundary +1754279ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1819336ms] path-grant.applyAcl entry
+[wb04a-boundary +1819478ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1850527ms] release.handle exit OK
+[wb04a-release +1850528ms] release answer release.publish ok
+[wb04a-release +1850530ms] release request access.read attempt 1
+[wb04a-boundary +1850531ms] release.handle entry
+[wb04a-boundary +1850531ms] release.handle exit PATH_REVOKED
+[wb04a-release +1850531ms] release answer access.read PATH_REVOKED
+[wb04a-release +1850532ms] rollback through the original Main and revoke the second version lease
+[wb04a-release +1850532ms] release request access.grant attempt 1
+[wb04a-boundary +1850532ms] release.handle entry
+[wb04a-boundary +1850752ms] release.handle exit OK
+[wb04a-release +1850752ms] release answer access.grant ok
+[wb04a-release +1850752ms] release request release.rollback attempt 1
+[wb04a-boundary +1850753ms] release.handle entry
+[wb04a-boundary +1883068ms] path-grant.applyAcl entry
+[wb04a-boundary +1883197ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1915517ms] release.handle exit OK
+[wb04a-release +1915518ms] release answer release.rollback ok
+[wb04a-release +1915518ms] release request access.grant attempt 1
+[wb04a-boundary +1915518ms] release.handle entry
+[wb04a-boundary +1915729ms] release.handle exit OK
+[wb04a-release +1915730ms] release answer access.grant ok
+[wb04a-release +1915743ms] release request release.rollback attempt 1
+[wb04a-boundary +1915744ms] release.handle entry
+[wb04a-boundary +1915939ms] release.handle exit OK
+[wb04a-release +1915939ms] release answer release.rollback ok
+[wb04a-release +1915951ms] release request access.read attempt 1
+[wb04a-boundary +1915951ms] release.handle entry
+[wb04a-boundary +1916161ms] release.handle exit OK
+[wb04a-release +1916162ms] release answer access.read ok
+[wb04a-release +1916162ms] release request access.read attempt 1
+[wb04a-boundary +1916162ms] release.handle entry
+[wb04a-boundary +1916163ms] release.handle exit PATH_REVOKED
+[wb04a-release +1916163ms] release answer access.read PATH_REVOKED
+[wb04a-release +1916163ms] release request release.status attempt 1
+[wb04a-boundary +1916163ms] release.handle entry
+[wb04a-boundary +1949020ms] path-grant.applyAcl entry
+[wb04a-boundary +1949164ms] path-grant.applyAcl exit OK
+[wb04a-boundary +1980586ms] release.handle exit OK
+[wb04a-release +1980586ms] release answer release.status ok
+[wb04a-release +1980630ms] switch case and reject old active lease
+[wb04a-release +1980630ms] release request access.grant attempt 1
+[wb04a-boundary +1980631ms] release.handle entry
+[wb04a-boundary +1980940ms] release.handle exit OK
+[wb04a-release +1980940ms] release answer access.grant ok
+[wb04a-release +1981181ms] release request access.read attempt 1
+[wb04a-boundary +1981181ms] release.handle entry
+[wb04a-boundary +1981181ms] release.handle exit WORKSPACE_CONFLICT
+[wb04a-release +1981181ms] release answer access.read WORKSPACE_CONFLICT
+[wb04a-release +1981287ms] release request access.read attempt 1
+[wb04a-boundary +1981287ms] release.handle entry
+[wb04a-boundary +1981288ms] release.handle exit PATH_REVOKED
+[wb04a-release +1981288ms] release answer access.read PATH_REVOKED
+{"task":"WB-04a","phase":"restart","runId":"a41577e3-79db-429a-8ab4-76dc8017c8b4","status":"passed","checks":{"openedAfterRestart":true,"publicationReplayAfterRestart":true,"statusMatchesPointer":true,"publishedManifestBytesVerified":true,"confirmationPersists":true,"planJobCleaned":true,"grantBoundToCurrent":true,"mainReadsBoundaryMarkers":true,"materialReadFromAppContainer":true,"revokedGrantRefused":true,"versionChangeRevokesGrant":true,"rollbackThroughSidecar":true,"sameIntentRollbackReplay":true,"rollbackReplayPreservesGrant":true,"rollbackRevokesGrant":true,"versionsPreservedAfterRollback":true,"windowScreenshot":true,"caseSwitchRevokesGrant":true}}
+{"task":"WB-04a","runId":"a41577e3-79db-429a-8ab4-76dc8017c8b4","status":"passed","phaseCount":2,"cleanup":{"path":"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-F9fOvA","absent":true,"preserved":false,"nativeJournalCount":0,"caseLeaseCount":0},"reportPath":"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-ipc-window-a41577e3-79db-429a-8ab4-76dc8017c8b4.json","failure":null}

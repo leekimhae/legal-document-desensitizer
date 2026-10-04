@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: import action is scoped to active case, validates both sides and survives a real disk reopen
+ok 1 - import action is scoped to active case, validates both sides and survives a real disk reopen
+  ---
+  duration_ms: 1816.0658
+  type: 'test'
+  ...
+# Subtest: window invalidation while picking files cannot start an import
+ok 2 - window invalidation while picking files cannot start an import
+  ---
+  duration_ms: 581.6217
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2781.2107

@@ -601,9 +601,14 @@ def read_document(path):
             raw = handle.read()
     except OSError:
         raise AgentAccessError(CODE_NOT_IN_RELEASE, '`%s` 读不出来' % os.path.basename(path))
+    return _document_from_bytes(raw, os.path.basename(path))
+
+
+def _document_from_bytes(raw, name):
+    """The shared section parser for disk reads and Main-bound byte reads."""
     if len(raw) > MAX_TEXT_BYTES:
         raise AgentAccessError(CODE_TEXT_TOO_LARGE,
-                               '`%s` 有 %d 字节' % (os.path.basename(path), len(raw)))
+                               '`%s` 有 %d 字节' % (name, len(raw)))
     try:
         text = raw.decode('utf-8')
     except UnicodeDecodeError:
@@ -611,6 +616,20 @@ def read_document(path):
     heading, paragraphs = _split_sections(text)
     return {'text': text, 'heading': heading, 'paragraphs': paragraphs,
             'byteSize': len(raw), 'digest': _digest_bytes(raw)}
+
+
+def material_from_bound_bytes(relative, raw):
+    """Parse a version-pinned document without opening the mutable release pointer.
+
+    Main verifies pointer and manifest around the read. This pure function keeps
+    the Agent material row and paragraph rules identical to `read_material`.
+    """
+    if type(relative) is not str or not _is_material_path(relative) or type(raw) is not bytes:
+        raise AgentAccessError(CODE_REQUEST_INVALID, '材料请求不是具名 Markdown 字节')
+    document = _document_from_bytes(raw, relative)
+    return {'documentId': _document_id(relative), 'path': relative,
+            'digest': document['digest'], 'byteSize': document['byteSize'],
+            'heading': document['heading'], 'paragraphs': document['paragraphs']}
 
 
 def resolve(root, request):

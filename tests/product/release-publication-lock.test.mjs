@@ -5,6 +5,24 @@ import { runPublicationInLock, runPublicationWithOutcome }
 
 const DIGEST = 'a'.repeat(64);
 
+test('the adoption baseline runs once under the lock before any readiness witness', async () => {
+  const f = fixture({ beforeReadinessInLock: async () => {
+    assert.equal(f.isLocked(), true); f.steps.push('baseline');
+  } });
+  assert.equal(await runPublicationInLock(f.deps, async () => 'complete'), 'complete');
+  assert.deepEqual(f.steps.slice(0, 4), ['lock', 'baseline', 'witness', 'readiness']);
+  assert.equal(f.steps.filter((step) => step === 'baseline').length, 1);
+});
+
+test('a refused adoption baseline unlocks before preparation or publication', async () => {
+  const f = fixture({ beforeReadinessInLock: async () => {
+    throw Object.assign(Error('drift'), { code: 'SENSITIVE_PUBLISH_POINTER_DRIFT' });
+  } });
+  await assert.rejects(runPublicationInLock(f.deps, async () => { throw Error('must not publish'); }),
+    (error) => error.code === 'SENSITIVE_PUBLISH_POINTER_DRIFT');
+  assert.deepEqual(f.steps, ['lock', 'unlock']);
+});
+
 function fixture(override = {}) {
   const steps = [];
   let locked = false;
@@ -64,8 +82,31 @@ test('one lock spans witness, readiness, text, PNG binding and awaited publisher
   });
   assert.equal(result, 'committed');
   assert.deepEqual(f.steps, ['lock', 'witness', 'readiness', 'prepare', 'pages',
-    'session-check', 'witness',
+    'witness', 'session-check',
     'publish-start', 'publish-end', 'unlock']);
+});
+
+test('derived safe text is removed under the lock after publication and after a late refusal', async () => {
+  for (const refuse of [false, true]) {
+    const f = fixture({
+      cleanupPreparedInLock: async (broker, prepared) => {
+        assert.equal(f.isLocked(), true);
+        assert.equal(broker.marker, 'same-broker');
+        assert.equal(prepared.safeText.files[0].name, 'safety-report.json');
+        f.steps.push('cleanup');
+      },
+      ...(refuse ? { beforePublishInLock: async () => {
+        f.steps.push('refuse');
+        throw Object.assign(Error('stale'), { code: 'SENSITIVE_RELEASE_PLAN_STALE' });
+      } } : {}),
+    });
+    if (refuse) await assert.rejects(runPublicationInLock(f.deps, async () => {
+      throw Error('publisher must not run');
+    }), (error) => error.code === 'SENSITIVE_RELEASE_PLAN_STALE');
+    else assert.equal(await runPublicationInLock(f.deps, async () => 'committed'), 'committed');
+    assert.equal(f.steps.at(-2), 'cleanup');
+    assert.equal(f.steps.at(-1), 'unlock');
+  }
 });
 
 test('a preview witness changed during package preparation closes before publication', async () => {
@@ -152,6 +193,24 @@ test('a callback error after entry is indeterminate; a gate failure still reject
       observeCurrentPointerInLock: async () => null },
     async () => { called = true; }), (error) => error.code === 'CANCELLED');
   assert.equal(called, false);
+});
+
+test('write-free plan credential preflight sees bound snapshot and rejects before publisher entry', async () => {
+  const released = '22222222-2222-4222-8222-222222222222';
+  let observed = false;
+  let published = false;
+  const f = fixture({ beforePublishInLock: async (_broker, snapshot) => {
+    assert.equal(snapshot.readiness.previewDigest, DIGEST);
+    assert.equal(snapshot.safePages[0].sha256, DIGEST);
+    throw Object.assign(Error('stale plan'), { code: 'SENSITIVE_RELEASE_PLAN_STALE' });
+  } });
+  await assert.rejects(runPublicationWithOutcome(f.deps,
+    { releaseId: released, isSessionCurrent: () => true,
+      observeCurrentPointerInLock: async () => { observed = true; return null; } },
+    async () => { published = true; }),
+  (error) => error.code === 'SENSITIVE_RELEASE_PLAN_STALE');
+  assert.equal(published, false);
+  assert.equal(observed, false);
 });
 
 test('normal callback outcome is complete; a lock exit error keeps its pointer fact', async () => {

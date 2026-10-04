@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: readers only see complete old/new JSON; immutable targets cannot be replaced; failed writes leave no temp
+ok 1 - readers only see complete old/new JSON; immutable targets cannot be replaced; failed writes leave no temp
+  ---
+  duration_ms: 1018.7702
+  type: 'test'
+  ...
+# Subtest: failed flush never commits new bytes and removes its temporary file
+ok 2 - failed flush never commits new bytes and removes its temporary file
+  ---
+  duration_ms: 85.8037
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1307.2613

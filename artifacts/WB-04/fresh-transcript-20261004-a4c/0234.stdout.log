@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: OCR Python normalization and real PDFium rotation/crop regressions
+ok 1 - OCR Python normalization and real PDFium rotation/crop regressions
+  ---
+  duration_ms: 8762.7388
+  type: 'test'
+  ...
+# Subtest: OCR provenance validates pixel and PDF coordinate correspondence
+ok 2 - OCR provenance validates pixel and PDF coordinate correspondence
+  ---
+  duration_ms: 5.1295
+  type: 'test'
+  ...
+# Subtest: Main verifies OCR image hashes and rejects unlisted artifacts before completion
+ok 3 - Main verifies OCR image hashes and rejects unlisted artifacts before completion
+  ---
+  duration_ms: 191.4018
+  type: 'test'
+  ...
+# Subtest: Main counts manifest bytes in the aggregate artifact limit before reading assets
+ok 4 - Main counts manifest bytes in the aggregate artifact limit before reading assets
+  ---
+  duration_ms: 1.1714
+  type: 'test'
+  ...
+# Subtest: Main rejects a crop whose matching hash hides dimensions inconsistent with its pixel region
+ok 5 - Main rejects a crop whose matching hash hides dimensions inconsistent with its pixel region
+  ---
+  duration_ms: 105.1987
+  type: 'test'
+  ...
+# Subtest: cancellation during post-exit cleanup prevents the Main completion receipt
+ok 6 - cancellation during post-exit cleanup prevents the Main completion receipt
+  ---
+  duration_ms: 91.6623
+  type: 'test'
+  ...
+# Subtest: OCR protocol binds results to the requested source and rejects init results
+ok 7 - OCR protocol binds results to the requested source and rejects init results
+  ---
+  duration_ms: 3.4753
+  type: 'test'
+  ...
+# Subtest: OCR table structure rejects executable HTML and keeps its original region
+ok 8 - OCR table structure rejects executable HTML and keeps its original region
+  ---
+  duration_ms: 0.7691
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9414.2732

@@ -20,7 +20,7 @@ export const stages = [
     title: '受控发布给 Agent', description: '在安全检查通过后，仅发布经律师确认的脱敏材料。',
     detail: '原始材料与映射表保留在内部区，Agent 不得读取。切换到本页不会执行发布。',
     empty: '等待律师复核', hint: '没有可发布版本，尚未向 Agent 提供任何材料。', action: '发布材料',
-    prerequisite: '须先完成律师复核及安全检查；发布能力尚未开放', available: false },
+    prerequisite: '须先完成律师复核、确认预览并通过安全检查', available: true },
 ] as const;
 
 export function stageFromHash(hash: string): (typeof stages)[number] {

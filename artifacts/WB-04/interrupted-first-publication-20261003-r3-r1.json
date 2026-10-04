@@ -1,0 +1,89 @@
+{
+  "index": 3,
+  "checkpoint": "version-committed",
+  "releaseId": "0a640846-f658-4072-9220-e8dc09036395",
+  "workspaceId": "b5b40327-2cb6-4e6f-b562-b354588e308f",
+  "before": {
+    "publishedRelations": {},
+    "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+    "pointer": {
+      "schemaVersion": 1,
+      "releaseId": null,
+      "manifestSha256": null
+    },
+    "versions": {},
+    "stagingCount": 0,
+    "derivedPackageCount": 0,
+    "nativeJournalCount": 0,
+    "caseLeaseAbsent": true
+  },
+  "after": {
+    "publishedRelations": {},
+    "pointerSha256": "ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097",
+    "pointer": {
+      "schemaVersion": 1,
+      "releaseId": null,
+      "manifestSha256": null
+    },
+    "versions": {
+      "0a640846-f658-4072-9220-e8dc09036395": "4148f7bb64a8db0437d6745748a3da8e708ae1f90ad8cff0a02d94dc41a8033d"
+    },
+    "stagingCount": 0,
+    "derivedPackageCount": 0,
+    "nativeJournalCount": 0,
+    "caseLeaseAbsent": true
+  },
+  "response": {
+    "protocolVersion": 1,
+    "requestId": "a5037bc0-a2af-4992-aa8e-94fce0d6f686",
+    "ok": false,
+    "error": {
+      "code": "ISOLATION_REQUIRED",
+      "message": "缺少必要的进程隔离。"
+    }
+  },
+  "job": {
+    "jobId": "1723a64c-8de2-4c6f-abf9-bbc19bbd3997",
+    "triggered": 1,
+    "stages": [
+      "staging-created",
+      "candidate-filled",
+      "candidate-prepared",
+      "version-committed"
+    ],
+    "events": [
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "1723a64c-8de2-4c6f-abf9-bbc19bbd3997",
+        "event": "prepared",
+        "sid": "S-1-15-2-331149453-753438382-1061002724-1977363793-3906309388-3079812326-2354469280"
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "1723a64c-8de2-4c6f-abf9-bbc19bbd3997",
+        "event": "started",
+        "pid": 25716
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "1723a64c-8de2-4c6f-abf9-bbc19bbd3997",
+        "event": "exited",
+        "exitCode": 2,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "1723a64c-8de2-4c6f-abf9-bbc19bbd3997",
+        "event": "cleaned",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      }
+    ]
+  },
+  "cancelPid": 16228
+}

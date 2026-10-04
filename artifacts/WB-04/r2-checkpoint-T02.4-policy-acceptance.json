@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "task": "T02.4",
+  "status": "passed",
+  "capturedAt": "2026-10-03T01:48:21.450Z",
+  "checks": {
+    "validDeclarationsEligible": true,
+    "unknownPathRejected": true,
+    "rawDataRejected": true,
+    "missingReviewRejected": true,
+    "privateFieldRejected": true,
+    "duplicateRejected": true,
+    "otherReleaseRejected": true,
+    "generatedInstructionsReadable": true,
+    "unknownDiskFileDenied": true,
+    "modifiedInstructionsDenied": true,
+    "pointerProjectionSafe": true,
+    "changedPointerDenied": true
+  },
+  "sourceSha256": {
+    "desktop/shared/agent-policy.ts": "e16f984725f5b39c5ed961d34fe474e459cdb3d695aeeea992dc301e95d87ef6",
+    "desktop/shared/agent-instructions.ts": "ecd3d6e0a4c25b798c23c1d0b7b19b0c58ee90d182b9c133c2ddab3bdde59a86",
+    "desktop/electron/paths/path-grant-service.ts": "44b3376ee623661f3b534cf67146efcfeef42903b08faa8f3211d98fc7208e5d",
+    "tools/agent/export-policy.mjs": "054bb0808eb04ba5eca9f1895c79773e78fa4b44b9d565bee416529bf973873a",
+    "tools/agent/check-publication-plan.mjs": "22a056d02e6c33ccf6a01034bcd9bd776c1ae92b7332118c79cc872c1853bac1",
+    "tools/acceptance/run-agent-policy.mjs": "3e08c8e8fb6475ead7eafeb3ce6e277af07360066c009348dc783900669be4cf",
+    "tools/acceptance/synthetic-agent-release.mjs": "1b0ec1594aa0192e664cfd24cc675dee3a033abafa53708e4209905eb245da6d",
+    "contracts/agent/agent-data-policy-v1.json": "2bee0c1d8a82c6875f11dca54f185c6be280df809badb63841cccd7eafa7fb6a",
+    "contracts/agent/publication-plan-v1.schema.json": "a8b297b39bec3d5d3b73cb5f94befb85a16cc8cda0fe36f797334c74f8b2f216",
+    "templates/agent/AGENTS.md": "f7abc7895157922f1c331f825065ad2f345c4c4db88ab4fc087f8cef741d0b34",
+    "tests/fixtures/T02.4/publication-plan.json": "79cdb4688b0a94bff20c52e5eae677c543e2e693c6b2ab81939b5dc74f06a614"
+  },
+  "scope": "Declarations and Main read API only. Does not attest to byte sanitization, publish material, grant an external Agent access or implement crash recovery.",
+  "temporaryRemoved": true
+}

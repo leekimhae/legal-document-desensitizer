@@ -1,0 +1,53 @@
+{
+  "task": "WB-04a",
+  "revision": "R3",
+  "status": "waiting-for-actual-ordered-parent",
+  "startedAt": "2026-10-03T11:10:39.4301573+08:00",
+  "executionPid": 21388,
+  "orderedParent": {
+    "pid": 19692,
+    "creationDate": "2026-10-03T10:41:04.5206700+08:00",
+    "actualExitCode": null,
+    "exitProvenance": "Retained native Process handle opened while the bound ordered parent was alive"
+  },
+  "runnerBindings": [
+    {
+      "path": ".runtime/workspace-status-background-chain-20261003-r3.ps1",
+      "sha256": "a4aad87f919f3a7c95769176592d1e78fce367a2a479f940f34d4194eea18ef9"
+    },
+    {
+      "path": ".runtime/workspace-status-ordered-gates-20261003-r3.ps1",
+      "sha256": "a2d158fd5bf661f5acaa539f6c0367c1cfc5036442adf6d45de12ce1fa2b07a3"
+    },
+    {
+      "path": ".runtime/workspace-status-ordered-reconcile-20261003-r3.mjs",
+      "sha256": "d34f4091ca6d742e6afe1766933274feeaa002c0dfd4e778a7cef2b7ec5b9540"
+    },
+    {
+      "path": ".runtime/workspace-status-final-adoption-20261003-r3.mjs",
+      "sha256": "5a89c5719712dc6e7ec27272ac04264f9c75ed74c741a76db291419a5f8471fb"
+    },
+    {
+      "path": ".runtime/workspace-status-final-gates-20261003-r3.ps1",
+      "sha256": "32337f49290813ac6add5458175b98f9cc5b67567c8a8e3264aad12370e81e0a"
+    },
+    {
+      "path": ".runtime/wb04a-candidate-preflight-20261003-r3.mjs",
+      "sha256": "3f8234d7e226b149d69cb8560bbccae02025d7b8b45024d67e68cd61c328de55"
+    },
+    {
+      "path": ".runtime/wb04a-formal-report-path.mjs",
+      "sha256": "f9b08891f96951d9f925c0f5b87c72733daa08755f45aaaa0e4bb155412e3ae2"
+    },
+    {
+      "path": ".runtime/wb04a-fresh-authority-binding.mjs",
+      "sha256": "12f04162716f6b8fde2ffa36bb24d3d64ce623afd097aeae377194de35bea15e"
+    },
+    {
+      "path": ".runtime/wb04a-closeout-evidence-20261003-r3.mjs",
+      "sha256": "a0855543f20f04ba64ee45fd95a10a88bdf4a8df202becbb11caab83bda5e665"
+    }
+  ],
+  "scope": "Continue actual ordered acceptance into final regression and strict closeout receipt; document writing and Git commits remain gated review steps",
+  "steps": []
+}

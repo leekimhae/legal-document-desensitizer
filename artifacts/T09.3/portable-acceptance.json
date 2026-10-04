@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.3",
   "status": "passed",
-  "generatedAt": "2026-09-18T00:29:12.981Z",
-  "elapsedMs": 64053,
+  "generatedAt": "2026-10-03T05:53:56.373Z",
+  "elapsedMs": 57521,
   "plan": {
     "taskCellFromTaskBook": "应用与固定运行时封装，解压即可启动，文档说明体积和硬件需求",
     "deliverablesFromTaskBook": [
@@ -184,9 +184,7 @@
     ],
     "expectedBitingExclusionIds": [
       "python-cache",
-      "diagnostics",
       "acceptance-entrypoints",
-      "build-log",
       "dependency-types"
     ],
     "forbiddenPatternIds": [
@@ -332,7 +330,7 @@
   },
   "environment": {
     "platform": "win32",
-    "node": "v22.22.2",
+    "node": "v24.19.0",
     "channel": "open",
     "osVersion": "Windows 11 Home",
     "osRelease": "10.0.26200",
@@ -344,10 +342,10 @@
   },
   "archive": {
     "path": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
-    "bytes": 211138764,
-    "sha256": "a4dad56784fb198ab038563b27721cca56207393a230f3b41e527c43f62d2079",
-    "unpackedBytes": 412322836,
-    "entries": 436,
+    "bytes": 211512433,
+    "sha256": "9f30cfb7a1cb404872e5b47c6f256618929d770d22a895d6213c19cb8522d02c",
+    "unpackedBytes": 413988820,
+    "entries": 445,
     "profile": "core",
     "appVersion": "0.1.0",
     "runtime": {
@@ -355,13 +353,13 @@
       "python": "3.12.10",
       "pythonLockArtifact": "python-3.12.10-embed-amd64.zip"
     },
-    "manifestBytes": 86540,
-    "manifestEntries": 435,
+    "manifestBytes": 88367,
+    "manifestEntries": 444,
     "exclusionsBiting": {
-      "python-cache": 3,
-      "diagnostics": 1,
-      "acceptance-entrypoints": 11,
-      "build-log": 1,
+      "python-cache": 5,
+      "diagnostics": 0,
+      "acceptance-entrypoints": 15,
+      "build-log": 0,
       "os-junk": 0,
       "editor-backup": 0,
       "vcs": 0,
@@ -373,15 +371,15 @@
     {
       "id": "core",
       "built": true,
-      "entries": 436,
-      "unpackedBytes": 412322836,
+      "entries": 445,
+      "unpackedBytes": 413988820,
       "measured": true
     },
     {
       "id": "full",
       "built": false,
-      "entries": 30435,
-      "unpackedBytes": 3845064487,
+      "entries": 30444,
+      "unpackedBytes": 3846730542,
       "measured": true
     }
   ],
@@ -413,7 +411,7 @@
         "bits": 64
       },
       "observed": {
-        "count": 6,
+        "count": 7,
         "unreadable": 0,
         "machines": [
           "AMD64/64"
@@ -429,12 +427,12 @@
       "subject": "整包解压后占用的磁盘字节数（逐条目累加，与被测压缩包自己的清单同源）",
       "probe": "unpacked-bytes",
       "declared": {
-        "unpackedBytes": 412322836
+        "unpackedBytes": 413988820
       },
       "observed": {
-        "unpackedBytes": 412322836,
-        "manifestBytes": 86540,
-        "extractedFiles": 436
+        "unpackedBytes": 413988820,
+        "manifestBytes": 88367,
+        "extractedFiles": 445
       },
       "agrees": true,
       "satisfied": true
@@ -471,7 +469,7 @@
     }
   ],
   "payload": {
-    "verified": 435,
+    "verified": 444,
     "unreadable": [],
     "crcMismatch": [],
     "digestMismatch": [],
@@ -510,6 +508,14 @@
         "bits": 64
       },
       {
+        "path": "out/native/SecretPrompt.exe",
+        "machine": 34404,
+        "name": "AMD64",
+        "magic": 523,
+        "flavour": "PE32+",
+        "bits": 64
+      },
+      {
         "path": "out/native/SidecarHost.exe",
         "machine": 34404,
         "name": "AMD64",
@@ -535,8 +541,8 @@
     "importedFromOut": [
       "zod"
     ],
-    "scannedFiles": 5,
-    "scannedExpected": 5,
+    "scannedFiles": 8,
+    "scannedExpected": 8,
     "closure": [
       "zod"
     ],
@@ -552,15 +558,15 @@
     ]
   },
   "purity": {
-    "secondArchiveSha256": "a4dad56784fb198ab038563b27721cca56207393a230f3b41e527c43f62d2079",
-    "identicalEntries": 436,
+    "secondArchiveSha256": "9f30cfb7a1cb404872e5b47c6f256618929d770d22a895d6213c19cb8522d02c",
+    "identicalEntries": 445,
     "differingEntries": [],
     "movedSources": [],
     "unexplained": [],
     "nameOrderAgrees": true
   },
   "tree": {
-    "confirmedOnDisk": 357,
+    "confirmedOnDisk": 366,
     "composedInManifest": [
       "package.json",
       "start-portable.cmd",
@@ -578,7 +584,7 @@
     "composedMustBeAbsent": [
       "便携清单.json"
     ],
-    "listedBytesWithoutManifest": 412236296,
+    "listedBytesWithoutManifest": 413900453,
     "drifted": [
       {
         "path": "runtime/electron/LICENSE",
@@ -877,7 +883,7 @@
         "why": "missing"
       }
     ],
-    "archiveMtimeMs": 1789691301093.5613
+    "archiveMtimeMs": 1791006790165.9102
   },
   "launcher": {
     "source": "tools/portable/portable-start.mjs",
@@ -909,6 +915,7 @@
       "tools/portable/walk.mjs",
       "tools/portable/deps.mjs",
       "tools/portable/zip-write.mjs",
+      "tools/portable/windows-powershell.mjs",
       "tools/portable/zip-read.mjs",
       "tools/portable/build-portable.mjs",
       "tools/portable/portable-start.mjs",
@@ -925,14 +932,14 @@
       "appVersion": "0.1.0",
       "rootIsLauncherParent": true,
       "counts": {
-        "declaredEntries": 436,
-        "declaredBytes": 412322836,
-        "countedEntries": 436,
-        "countedBytes": 412322836,
-        "verifiedEntries": 435,
+        "declaredEntries": 445,
+        "declaredBytes": 413988820,
+        "countedEntries": 445,
+        "countedBytes": 413988820,
+        "verifiedEntries": 444,
         "missingEntries": 0,
         "mismatchedEntries": 0,
-        "manifestBytes": 86540
+        "manifestBytes": 88367
       },
       "runtime": {
         "electron": {
@@ -963,7 +970,7 @@
           ],
           "enabledCount": 1,
           "disabledCount": 11,
-          "elapsedMs": 0.102
+          "elapsedMs": 0.105
         },
         "stderrBytes": 0,
         "stderrTail": "",
@@ -1011,27 +1018,27 @@
     {
       "id": "every-source-this-board-binds-is-on-disk",
       "passed": true,
-      "detail": "本板块绑定的 9 份源（打包器、读包器、启动脚本、验收台）与产品契约测试都在盘上，摘要已随产物记录"
+      "detail": "本板块绑定的 10 份源（打包器、读包器、启动脚本、验收台）与产品契约测试都在盘上，摘要已随产物记录"
     },
     {
       "id": "every-declared-exclusion-rule-bites-a-real-file-and-nothing-else-does",
       "passed": true,
-      "detail": "5 条排除规则各自咬到真文件：acceptance-entrypoints×11，build-log×1，dependency-types×570，diagnostics×1，python-cache×3；另有 4 条在本次树上没有命中"
+      "detail": "3 条排除规则各自咬到真文件：acceptance-entrypoints×15，dependency-types×570，python-cache×5；另有 6 条在本次树上没有命中"
     },
     {
       "id": "the-archive-carries-every-file-the-built-profile-selects",
       "passed": true,
-      "detail": "清单点名的 436 个条目在压缩包里全都能读出来（选择集 430 + 生成 6）"
+      "detail": "清单点名的 445 个条目在压缩包里全都能读出来（选择集 439 + 生成 6）"
     },
     {
       "id": "the-archive-carries-nothing-the-profile-did-not-select",
       "passed": true,
-      "detail": "压缩包的 436 个条目全部由选择集或清单点名，没有多带一个文件"
+      "detail": "压缩包的 445 个条目全部由选择集或清单点名，没有多带一个文件"
     },
     {
       "id": "no-archive-entry-matches-a-forbidden-pattern",
       "passed": true,
-      "detail": "178 个条目逐条过了 5 类禁忌形状（解释器缓存、测试语料、密钥、工作区残留、系统残留），一个都没命中；另有 258 个条目属于声明允许的依赖目录 node_modules/zod/，按名字放行"
+      "detail": "187 个条目逐条过了 5 类禁忌形状（解释器缓存、测试语料、密钥、工作区残留、系统残留），一个都没命中；另有 258 个条目属于声明允许的依赖目录 node_modules/zod/，按名字放行"
     },
     {
       "id": "every-required-seam-is-present-in-the-archive",
@@ -1041,47 +1048,47 @@
     {
       "id": "the-manifest-lists-every-entry-except-itself-and-the-counts-agree",
       "passed": true,
-      "detail": "清单声明 436 个条目，等于它列的 435 条加它自己（便携清单.json 的摘要无法列在自己里）"
+      "detail": "清单声明 445 个条目，等于它列的 444 条加它自己（便携清单.json 的摘要无法列在自己里）"
     },
     {
       "id": "the-archives-payload-reproduces-every-digest-the-manifest-states",
       "passed": true,
-      "detail": "用与写包器不同的读法重算了 435 个条目的 CRC 与 SHA-256，逐条与清单相同"
+      "detail": "用与写包器不同的读法重算了 444 个条目的 CRC 与 SHA-256，逐条与清单相同"
     },
     {
       "id": "the-declared-byte-total-is-the-sum-of-the-archives-entries",
       "passed": true,
-      "detail": "清单声明 412322836 字节，等于压缩包里 435 个条目的 412236296 字节加清单自身的 86540 字节，也与逐条目求和 412322836 相同；压缩包 211138764 字节"
+      "detail": "清单声明 413988820 字节，等于压缩包里 444 个条目的 413900453 字节加清单自身的 88367 字节，也与逐条目求和 413988820 相同；压缩包 211512433 字节"
     },
     {
       "id": "the-summary-the-packager-prints-is-the-archive-it-writes",
       "passed": true,
-      "detail": "用同一份输入清单、只把压缩关掉再算一遍，条目数与字节数逐项相同（436 条目、412322836 字节），所以摘要不会因为省掉压缩而说谎"
+      "detail": "用同一份输入清单、只把压缩关掉再算一遍，条目数与字节数逐项相同（445 条目、413988820 字节），所以摘要不会因为省掉压缩而说谎"
     },
     {
       "id": "the-compression-policy-is-the-one-that-shipped",
       "passed": true,
-      "detail": "存而不压的家族恰好是政策声明的那 2 个（.pak、.zip），每个家族的文件数与字节数也与实测记录相同；其余 377 个条目都压过"
+      "detail": "存而不压的家族恰好是政策声明的那 2 个（.pak、.zip），每个家族的文件数与字节数也与实测记录相同；其余 386 个条目都压过"
     },
     {
       "id": "every-shipped-executable-is-a-64-bit-amd64-image",
       "passed": true,
-      "detail": "压缩包载荷里 6 个 .exe 的 PE 头都写着 AMD64／PE32+（python.exe、pythonw.exe、MineruHost.exe、PathBroker.exe、SidecarHost.exe、electron.exe）"
+      "detail": "压缩包载荷里 7 个 .exe 的 PE 头都写着 AMD64／PE32+（python.exe、pythonw.exe、MineruHost.exe、PathBroker.exe、SecretPrompt.exe、SidecarHost.exe、electron.exe）"
     },
     {
       "id": "the-manifest-reproduces-the-tree-it-was-built-from",
       "passed": true,
-      "detail": "清单里能从盘上找到对应文件的 357 个条目与盘上逐字节相同，另有 4 个由打包器现场生成的文件（package.json、start-portable.cmd、自检.cmd、使用说明.txt）盘上没有对应文件，按声明计入；声明的 5 个生成文件里唯一不在清单里的是 便携清单.json，即清单自己——它列出除自己以外的每一条，所以这个缺席是要求而不是缺陷；其中 74 个文件在打包之后被改动（另一写者，全部晚于压缩包）：runtime/electron/LICENSE、runtime/electron/LICENSES.chromium.html、runtime/electron/chrome_100_percent.pak、runtime/electron/chrome_200_percent.pak、runtime/electron/d3dcompiler_47.dll、runtime/electron/dxcompiler.dll、runtime/electron/dxil.dll、runtime/electron/electron.exe、runtime/electron/ffmpeg.dll、runtime/electron/icudtl.dat、runtime/electron/locales/af.pak、runtime/electron/locales/am.pak、runtime/electron/locales/ar.pak、runtime/electron/locales/bg.pak、runtime/electron/locales/bn.pak、runtime/electron/locales/ca.pak、runtime/electron/locales/cs.pak、runtime/electron/locales/da.pak、runtime/electron/locales/de.pak、runtime/electron/locales/el.pak、runtime/electron/locales/en-GB.pak、runtime/electron/locales/en-US.pak、runtime/electron/locales/es-419.pak、runtime/electron/locales/es.pak、runtime/electron/locales/et.pak、runtime/electron/locales/fa.pak、runtime/electron/locales/fi.pak、runtime/electron/locales/fil.pak、runtime/electron/locales/fr.pak、runtime/electron/locales/gu.pak、runtime/electron/locales/he.pak、runtime/electron/locales/hi.pak、runtime/electron/locales/hr.pak、runtime/electron/locales/hu.pak、runtime/electron/locales/id.pak、runtime/electron/locales/it.pak、runtime/electron/locales/ja.pak、runtime/electron/locales/kn.pak、runtime/electron/locales/ko.pak、runtime/electron/locales/lt.pak、runtime/electron/locales/lv.pak、runtime/electron/locales/ml.pak、runtime/electron/locales/mr.pak、runtime/electron/locales/ms.pak、runtime/electron/locales/nb.pak、runtime/electron/locales/nl.pak、runtime/electron/locales/pl.pak、runtime/electron/locales/pt-BR.pak、runtime/electron/locales/pt-PT.pak、runtime/electron/locales/ro.pak、runtime/electron/locales/ru.pak、runtime/electron/locales/sk.pak、runtime/electron/locales/sl.pak、runtime/electron/locales/sr.pak、runtime/electron/locales/sv.pak、runtime/electron/locales/sw.pak、runtime/electron/locales/ta.pak、runtime/electron/locales/te.pak、runtime/electron/locales/th.pak、runtime/electron/locales/tr.pak、runtime/electron/locales/uk.pak、runtime/electron/locales/ur.pak、runtime/electron/locales/vi.pak、runtime/electron/locales/zh-CN.pak、runtime/electron/locales/zh-TW.pak、runtime/electron/resources.pak、runtime/electron/resources/default_app.asar、runtime/electron/snapshot_blob.bin、runtime/electron/v8_context_snapshot.bin、runtime/electron/version、runtime/electron/vk_swiftshader.dll、runtime/electron/vk_swiftshader_icd.json、runtime/electron/vulkan-1.dll、tools/portable-start.mjs"
+      "detail": "清单里能从盘上找到对应文件的 366 个条目与盘上逐字节相同，另有 4 个由打包器现场生成的文件（package.json、start-portable.cmd、自检.cmd、使用说明.txt）盘上没有对应文件，按声明计入；声明的 5 个生成文件里唯一不在清单里的是 便携清单.json，即清单自己——它列出除自己以外的每一条，所以这个缺席是要求而不是缺陷；其中 74 个文件在打包之后被改动（另一写者，全部晚于压缩包）：runtime/electron/LICENSE、runtime/electron/LICENSES.chromium.html、runtime/electron/chrome_100_percent.pak、runtime/electron/chrome_200_percent.pak、runtime/electron/d3dcompiler_47.dll、runtime/electron/dxcompiler.dll、runtime/electron/dxil.dll、runtime/electron/electron.exe、runtime/electron/ffmpeg.dll、runtime/electron/icudtl.dat、runtime/electron/locales/af.pak、runtime/electron/locales/am.pak、runtime/electron/locales/ar.pak、runtime/electron/locales/bg.pak、runtime/electron/locales/bn.pak、runtime/electron/locales/ca.pak、runtime/electron/locales/cs.pak、runtime/electron/locales/da.pak、runtime/electron/locales/de.pak、runtime/electron/locales/el.pak、runtime/electron/locales/en-GB.pak、runtime/electron/locales/en-US.pak、runtime/electron/locales/es-419.pak、runtime/electron/locales/es.pak、runtime/electron/locales/et.pak、runtime/electron/locales/fa.pak、runtime/electron/locales/fi.pak、runtime/electron/locales/fil.pak、runtime/electron/locales/fr.pak、runtime/electron/locales/gu.pak、runtime/electron/locales/he.pak、runtime/electron/locales/hi.pak、runtime/electron/locales/hr.pak、runtime/electron/locales/hu.pak、runtime/electron/locales/id.pak、runtime/electron/locales/it.pak、runtime/electron/locales/ja.pak、runtime/electron/locales/kn.pak、runtime/electron/locales/ko.pak、runtime/electron/locales/lt.pak、runtime/electron/locales/lv.pak、runtime/electron/locales/ml.pak、runtime/electron/locales/mr.pak、runtime/electron/locales/ms.pak、runtime/electron/locales/nb.pak、runtime/electron/locales/nl.pak、runtime/electron/locales/pl.pak、runtime/electron/locales/pt-BR.pak、runtime/electron/locales/pt-PT.pak、runtime/electron/locales/ro.pak、runtime/electron/locales/ru.pak、runtime/electron/locales/sk.pak、runtime/electron/locales/sl.pak、runtime/electron/locales/sr.pak、runtime/electron/locales/sv.pak、runtime/electron/locales/sw.pak、runtime/electron/locales/ta.pak、runtime/electron/locales/te.pak、runtime/electron/locales/th.pak、runtime/electron/locales/tr.pak、runtime/electron/locales/uk.pak、runtime/electron/locales/ur.pak、runtime/electron/locales/vi.pak、runtime/electron/locales/zh-CN.pak、runtime/electron/locales/zh-TW.pak、runtime/electron/resources.pak、runtime/electron/resources/default_app.asar、runtime/electron/snapshot_blob.bin、runtime/electron/v8_context_snapshot.bin、runtime/electron/version、runtime/electron/vk_swiftshader.dll、runtime/electron/vk_swiftshader_icd.json、runtime/electron/vulkan-1.dll、tools/portable-start.mjs"
     },
     {
       "id": "two-builds-of-one-input-list-produce-one-archive",
       "passed": true,
-      "detail": "同一棵树连打两次：436 个条目逐字节相同，整包 sha256 也相同（a4dad56784fb198a…）"
+      "detail": "同一棵树连打两次：445 个条目逐字节相同，整包 sha256 也相同（9f30cfb7a1cb4048…）"
     },
     {
       "id": "the-windows-tools-a-user-has-both-extract-the-same-tree",
       "passed": true,
-      "detail": "tar.exe 与 PowerShell Expand-Archive 各解出一棵完全相同的树：都是 436 个文件、412322836 字节（清单声明 436 个、412322836 字节）"
+      "detail": "tar.exe 与 PowerShell Expand-Archive 各解出一棵完全相同的树：都是 445 个文件、413988820 字节（清单声明 445 个、413988820 字节）"
     },
     {
       "id": "the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion",
@@ -1091,12 +1098,12 @@
     {
       "id": "the-launcher-verifies-the-extracted-tree-against-the-manifest",
       "passed": true,
-      "detail": "启动脚本在解压目录里重算 435 个条目的摘要、重推整包 412322836 字节，并确认运行时、启动命令与清单都在包内"
+      "detail": "启动脚本在解压目录里重算 444 个条目的摘要、重推整包 413988820 字节，并确认运行时、启动命令与清单都在包内"
     },
     {
       "id": "the-packaged-engine-completes-a-real-scrubbing-job",
       "passed": true,
-      "detail": "包内解释器 + 包内引擎跑完一次真实扫描：命中 1 处、类别 email、规则集 sensitive-rules-v4、目录 12 类（用时 0.102 ms）"
+      "detail": "包内解释器 + 包内引擎跑完一次真实扫描：命中 1 处、类别 email、规则集 sensitive-rules-v4、目录 12 类（用时 0.105 ms）"
     },
     {
       "id": "the-extracted-package-starts-the-application",
@@ -1111,7 +1118,7 @@
     {
       "id": "the-archive-carries-every-package-the-app-imports",
       "passed": true,
-      "detail": "压缩包里 5 个 out/**/*.js 按名字导入的包恰好是声明的 zod，包内 package.json 点名的 21 个运行时模块与它们相对导入的 239 个文件都在包里"
+      "detail": "压缩包里 8 个 out/**/*.js 按名字导入的包恰好是声明的 zod，包内 package.json 点名的 21 个运行时模块与它们相对导入的 239 个文件都在包里"
     },
     {
       "id": "the-launcher-imports-exactly-the-modules-it-declares",
@@ -1126,7 +1133,7 @@
     {
       "id": "the-document-states-the-archives-own-numbers",
       "passed": true,
-      "detail": "使用说明.txt 的 7 条事实行逐条等于压缩包自己的读数，体积数字 412322836 也出现在正文里"
+      "detail": "使用说明.txt 的 7 条事实行逐条等于压缩包自己的读数，体积数字 413988820 也出现在正文里"
     },
     {
       "id": "the-document-states-every-requirement-and-marks-the-unvalidated-ones",
@@ -1186,14 +1193,15 @@
   ],
   "temporaryRemoved": true,
   "sourceSha256": {
-    "tools/portable/profile.mjs": "bf4ab6064fbb1a7e4a4d1b7f4d5c15798c6c0e391b985d2b372ceff88c3e3cc5",
+    "tools/portable/profile.mjs": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
     "tools/portable/walk.mjs": "5b020480177cd10394f93837f8575ae27b9cec80b37285a6f9df7586ac5e9886",
     "tools/portable/deps.mjs": "e3bf623f516918af2f46249627a3a070a9b256e05480aa74420b30fd0fad7721",
-    "tools/portable/zip-write.mjs": "e2c5162ddc88af3828b0a053d035894cd1bd088cb51978108e6a9b0111fd3c36",
+    "tools/portable/zip-write.mjs": "a581917121a5badc774c04e23f025672ff985dc6016cae72d6b60c15e308f259",
+    "tools/portable/windows-powershell.mjs": "09b044445413ef30db771b722897a5178acbce1d7dd5a356670522fb8a01fb30",
     "tools/portable/zip-read.mjs": "4c6aed36508f50f206e8498fed71808b5042af706754a2a727f2c904d50f8eea",
     "tools/portable/build-portable.mjs": "81e76b378fb240fde55672c35c600277c51be92eff3b27872d5c7b31c1b56422",
     "tools/portable/portable-start.mjs": "7077ac44db5734355de8b6652180c873b8a88950a4ae90e509253adc04e63861",
-    "tools/portable/run-portable-acceptance.mjs": "afb019b41af38d881c0776f6eb94bffb005cb1d7e08ed045b392c90c69de079f",
+    "tools/portable/run-portable-acceptance.mjs": "941c16744d051f3fdeaf83429ddfc8a162146f6f12eb55f75886f42105ac3cfb",
     "tests/product/portable-package-contract.test.mjs": "4c130a5f3099cfcccf06477e07450678da24baa8091ddab741fc51af3c3f5ae1"
   }
 }

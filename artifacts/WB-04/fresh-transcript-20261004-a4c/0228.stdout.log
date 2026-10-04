@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: inspector grant captures only fixed read-only release status resources
+ok 1 - inspector grant captures only fixed read-only release status resources
+  ---
+  duration_ms: 15.6932
+  type: 'test'
+  ...
+# Subtest: inspector grant does not invent absent journal or ledger ACL targets
+ok 2 - inspector grant does not invent absent journal or ledger ACL targets
+  ---
+  duration_ms: 6.9378
+  type: 'test'
+  ...
+# Subtest: oversized inspector plan refuses a journal and ACEs and releases its mutex
+ok 3 - oversized inspector plan refuses a journal and ACEs and releases its mutex
+  ---
+  duration_ms: 26.6609
+  type: 'test'
+  ...
+# Subtest: inspector crash journal recovers only its fixed path plan
+ok 4 - inspector crash journal recovers only its fixed path plan
+  ---
+  duration_ms: 14.0112
+  type: 'test'
+  ...
+# Subtest: inspector crash journal rejects a forged sibling target before ACL mutation
+ok 5 - inspector crash journal rejects a forged sibling target before ACL mutation
+  ---
+  duration_ms: 9.134
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 296.3408

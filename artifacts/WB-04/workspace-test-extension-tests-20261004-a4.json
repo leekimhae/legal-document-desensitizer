@@ -1,0 +1,38 @@
+{
+  "task": "WB-04a",
+  "status": "passed",
+  "checks": 6,
+  "allChangesRestored": true,
+  "results": [
+    {
+      "name": "reverting only the bound test fix is rejected",
+      "actualExitCode": 1,
+      "caught": true
+    },
+    {
+      "name": "candidate-byte drift is rejected",
+      "actualExitCode": 1,
+      "caught": true
+    },
+    {
+      "name": "before-snapshot drift is rejected",
+      "actualExitCode": 1,
+      "caught": true
+    },
+    {
+      "name": "an original product input remains frozen",
+      "actualExitCode": 1,
+      "caught": true
+    },
+    {
+      "name": "new executable coordinator drift is rejected",
+      "actualExitCode": 1,
+      "caught": true
+    },
+    {
+      "name": "unknown additional source is rejected",
+      "actualExitCode": 1,
+      "caught": true
+    }
+  ]
+}

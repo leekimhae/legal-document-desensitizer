@@ -244,7 +244,7 @@ public static class Broker {
         // under it.  It is read here rather than inside the else-branch because
         // it also decides whether the tree walk below happens at all.
         string access = revoke ? null : Str(input, "access");
-        if (!revoke && access != "read" && access != "output" && access != "anchor" && access != "publish-parent" && access != "publish-list" && access != "publish-file") Fail("PATH_DENIED");
+        if (!revoke && access != "read" && access != "output" && access != "anchor" && access != "publish-parent" && access != "publish-list" && access != "publish-file" && access != "publish-staging-remove") Fail("PATH_DENIED");
         if (!revoke && !directory && access != "read" && access != "publish-file") Fail("PATH_DENIED");
         if (!revoke && directory && access == "publish-file") Fail("PATH_DENIED");
         // Granting requires a small, locked, link-free tree. Revocation must still remove
@@ -261,7 +261,7 @@ public static class Broker {
         else {
             foreach (FileSystemAccessRule rule in security.GetAccessRules(true, true, typeof(SecurityIdentifier))) if (rule.IdentityReference.Equals(sid)) Fail("PATH_COLLISION");
             FileSystemRights fileRights = FileSystemRights.Read | FileSystemRights.Synchronize;
-            if (access == "output") fileRights |= FileSystemRights.Write | FileSystemRights.Delete;
+            if (access == "output" || access == "publish-staging-remove") fileRights |= FileSystemRights.Write | FileSystemRights.Delete;
             if (access == "publish-file") fileRights |= FileSystemRights.Write | FileSystemRights.Delete;
             if (access == "anchor")
                 // No inheritable rule is added: reach stops at this directory. The
@@ -288,7 +288,9 @@ public static class Broker {
             else if (!directory) security.AddAccessRule(new FileSystemAccessRule(sid, fileRights, AccessControlType.Allow));
             else {
                 FileSystemRights directoryRights = fileRights | FileSystemRights.Traverse;
-                security.AddAccessRule(new FileSystemAccessRule(sid, directoryRights & ~FileSystemRights.Delete, AccessControlType.Allow));
+                security.AddAccessRule(new FileSystemAccessRule(sid,
+                    access == "publish-staging-remove" ? directoryRights : directoryRights & ~FileSystemRights.Delete,
+                    AccessControlType.Allow));
                 security.AddAccessRule(new FileSystemAccessRule(sid, directoryRights, InheritanceFlags.ContainerInherit, PropagationFlags.InheritOnly, AccessControlType.Allow));
                 security.AddAccessRule(new FileSystemAccessRule(sid, fileRights, InheritanceFlags.ObjectInherit, PropagationFlags.InheritOnly, AccessControlType.Allow));
             }

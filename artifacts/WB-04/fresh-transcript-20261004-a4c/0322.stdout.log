@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: native path broker locks identity and rejects traversal, links and collisions
+ok 1 - native path broker locks identity and rejects traversal, links and collisions
+  ---
+  duration_ms: 204.5251
+  type: 'test'
+  ...
+# Subtest: native operations verify the granted root identity and bounded reads
+ok 2 - native operations verify the granted root identity and bounded reads
+  ---
+  duration_ms: 100.506
+  type: 'test'
+  ...
+# Subtest: native checked chunks read a safe page above the one MiB pipe frame
+ok 3 - native checked chunks read a safe page above the one MiB pipe frame
+  ---
+  duration_ms: 133.0504
+  type: 'test'
+  ...
+# Subtest: failed ACL grants cannot revoke a pre-existing lease owned by another broker
+ok 4 - failed ACL grants cannot revoke a pre-existing lease owned by another broker
+  ---
+  duration_ms: 194.7579
+  type: 'test'
+  ...
+# Subtest: ACL revocation works for large untrusted output and does not touch junction targets
+ok 5 - ACL revocation works for large untrusted output and does not touch junction targets
+  ---
+  duration_ms: 877.4387
+  type: 'test'
+  ...
+# Subtest: an anchor grant is the directory itself and reaches nothing under it
+ok 6 - an anchor grant is the directory itself and reaches nothing under it
+  ---
+  duration_ms: 141.2742
+  type: 'test'
+  ...
+# Subtest: publisher parent create grant does not inherit into existing children
+ok 7 - publisher parent create grant does not inherit into existing children
+  ---
+  duration_ms: 171.4239
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1909.4477

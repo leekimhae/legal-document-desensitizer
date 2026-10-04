@@ -1,0 +1,24 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Original step changed: completedAt
++ actual - expected
+
++ '2026-10-03T09:54:42.12473+08:00'
+- '2026-10-03T09:54:42.1247300+08:00'
+                            ^
+
+    at assertReusedStep (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.runtime/wb04a-closeout-evidence-20261004-a5b.mjs:121:67)
+    at assertQueue (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.runtime/wb04a-closeout-evidence-20261004-a5b.mjs:154:7)
+    at captureCloseout (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.runtime/wb04a-closeout-evidence-20261004-a5b.mjs:261:5)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.runtime/wb04a-closeout-evidence-20261004-a5b.mjs:385:90 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '2026-10-03T09:54:42.12473+08:00',
+  expected: '2026-10-03T09:54:42.1247300+08:00',
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

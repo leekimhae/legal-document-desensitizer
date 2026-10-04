@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: adoption gate binds one unclaimed candidate to fresh plan and report
+ok 1 - adoption gate binds one unclaimed candidate to fresh plan and report
+  ---
+  duration_ms: 2.693
+  type: 'test'
+  ...
+# Subtest: adoption gate rejects changed plan, report, incomplete or ambiguous candidate
+ok 2 - adoption gate rejects changed plan, report, incomplete or ambiguous candidate
+  ---
+  duration_ms: 0.7571
+  type: 'test'
+  ...
+# Subtest: adoption checks the pointer as bytes immediately before the writer
+ok 3 - adoption checks the pointer as bytes immediately before the writer
+  ---
+  duration_ms: 0.1448
+  type: 'test'
+  ...
+# Subtest: a rewritten report and internally consistent manifest cannot reuse old provenance
+ok 4 - a rewritten report and internally consistent manifest cannot reuse old provenance
+  ---
+  duration_ms: 0.2211
+  type: 'test'
+  ...
+# Subtest: a rewritten index cannot reuse the approved candidate content
+ok 5 - a rewritten index cannot reuse the approved candidate content
+  ---
+  duration_ms: 0.2369
+  type: 'test'
+  ...
+# Subtest: an adoption plan without an independent candidate content digest refuses
+ok 6 - an adoption plan without an independent candidate content digest refuses
+  ---
+  duration_ms: 0.1678
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188.3672

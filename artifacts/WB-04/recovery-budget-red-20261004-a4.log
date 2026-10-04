@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 1 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.5292
+  type: 'test'
+  ...
+# Subtest: region chain has margin beyond the measured 39-minute-47-second run
+ok 2 - region chain has margin beyond the measured 39-minute-47-second run
+  ---
+  duration_ms: 0.1527
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+not ok 3 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 3.7723
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(budget('tests/product/release-recover-engine-session.test.mjs') >= caseDeadlines + 120_000)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:26:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 4 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.0846
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 5 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.0844
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 6 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.0624
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 88.6824

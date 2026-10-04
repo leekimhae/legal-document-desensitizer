@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: demo contains the four agreed workflow stages and parser choices
+ok 1 - demo contains the four agreed workflow stages and parser choices
+  ---
+  duration_ms: 0.6458
+  type: 'test'
+  ...
+# Subtest: Agent release gate excludes private artifacts
+ok 2 - Agent release gate excludes private artifacts
+  ---
+  duration_ms: 0.1577
+  type: 'test'
+  ...
+# Subtest: task book is numbered, testable, committed per task and never pushed without consent
+ok 3 - task book is numbered, testable, committed per task and never pushed without consent
+  ---
+  duration_ms: 0.3426
+  type: 'test'
+  ...
+# Subtest: task book records the completed P01 engineering foundation
+ok 4 - task book records the completed P01 engineering foundation
+  ---
+  duration_ms: 0.1026
+  type: 'test'
+  ...
+# Subtest: task book records synthetic T04.5 completion and advances to T05.1
+ok 5 - task book records synthetic T04.5 completion and advances to T05.1
+  ---
+  duration_ms: 0.6783
+  type: 'test'
+  ...
+# Subtest: task book roadmap contract rejects stale P03 status and premature P04 completion
+ok 6 - task book roadmap contract rejects stale P03 status and premature P04 completion
+  ---
+  duration_ms: 3.4584
+  type: 'test'
+  ...
+# Subtest: WebMCP stage tool validates input and supports all four stages
+ok 7 - WebMCP stage tool validates input and supports all four stages
+  ---
+  duration_ms: 0.1122
+  type: 'test'
+  ...
+# Subtest: review UI exposes category choice, manual selection, scope and undo controls
+ok 8 - review UI exposes category choice, manual selection, scope and undo controls
+  ---
+  duration_ms: 0.1655
+  type: 'test'
+  ...
+# Subtest: task book includes configurable categories and forward manual redaction
+ok 9 - task book includes configurable categories and forward manual redaction
+  ---
+  duration_ms: 0.1118
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.3306

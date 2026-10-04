@@ -35,3 +35,6 @@ tests/fixtures/T04.3/** -text -whitespace
 python-core/tests/test_sidecar_worker.py text eol=lf
 tools/regression/categories.mjs text eol=lf
 tools/sensitive/sensitive_harness.py text eol=lf
+tests/fixtures/WB-04/synthetic-small-scan.pdf binary -whitespace
+# WB-04 records bind exact child-log, receipt and screenshot bytes.
+artifacts/WB-04/** -text -whitespace

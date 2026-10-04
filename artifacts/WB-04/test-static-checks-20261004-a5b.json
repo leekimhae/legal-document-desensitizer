@@ -1,0 +1,39 @@
+{
+  "task": "WB-04a",
+  "status": "passed",
+  "startedAt": "2026-10-04T16:46:55.4427896+08:00",
+  "testPolicyOverlay": {
+    "path": "artifacts/WB-04/workspace-mutation-candidate-20261004-a5.json",
+    "sha256": "bd6f6d1f36a71b55323ecb46d595444ea29a43eaedeb2af81175b9eb2f3d4b36"
+  },
+  "steps": [
+    {
+      "name": "lint",
+      "status": "passed",
+      "startedAt": "2026-10-04T16:46:55.4497516+08:00",
+      "log": "artifacts/WB-04/test-static-lint-20261004-a5b.log",
+      "exitCode": 0,
+      "logSha256": "9a0ba83421f24fa8051cbf9a1de33e916756cea953df59c6ab1e5e734bbe3d53",
+      "completedAt": "2026-10-04T16:46:55.9632191+08:00"
+    },
+    {
+      "name": "typecheck",
+      "status": "passed",
+      "startedAt": "2026-10-04T16:46:55.9694611+08:00",
+      "log": "artifacts/WB-04/test-static-typecheck-20261004-a5b.log",
+      "exitCode": 0,
+      "logSha256": "6d56e8486d75360d2ce5374d5ca311671aa049fba4321e50c4033735fb320697",
+      "completedAt": "2026-10-04T16:47:01.0544093+08:00"
+    },
+    {
+      "name": "diff-check",
+      "status": "passed",
+      "startedAt": "2026-10-04T16:47:01.0565041+08:00",
+      "log": "artifacts/WB-04/test-static-diff-check-20261004-a5b.log",
+      "exitCode": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completedAt": "2026-10-04T16:47:01.1961391+08:00"
+    }
+  ],
+  "completedAt": "2026-10-04T16:47:01.6672655+08:00"
+}

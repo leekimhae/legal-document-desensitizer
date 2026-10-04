@@ -1,0 +1,17 @@
+{
+  "task": "WB-04a",
+  "purpose": "failure diagnosis only; unchanged assertions with action/timing observation",
+  "original": {
+    "path": "tests/product/region-case-chain.test.mjs",
+    "sha256": "67a591681300889853d398ebcfffe8f4f90ed3a090f9c9c0761abcc7756fbd48"
+  },
+  "diagnostic": {
+    "path": ".runtime/region-case-chain-diagnostic-20261004-a4b.mjs",
+    "sha256": "35a56574ccec20eb98b69144693a5f57fae0ea7e23cd3d91f0b21565cb77782d"
+  },
+  "changes": [
+    "resolve all relative imports from the original directory",
+    "observe existing send calls without changing returned values"
+  ],
+  "priorInvalidDiagnostic": "artifacts/WB-04/region-diagnostic-exit-20261004-a4.json"
+}

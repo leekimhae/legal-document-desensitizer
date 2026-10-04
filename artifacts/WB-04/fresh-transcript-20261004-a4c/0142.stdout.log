@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the pin, this side, and the engine are the same facts
+ok 1 - the pin, this side, and the engine are the same facts
+  ---
+  duration_ms: 1.37
+  type: 'test'
+  ...
+# Subtest: the bytes this side writes are the bytes the engine reads back
+ok 2 - the bytes this side writes are the bytes the engine reads back
+  ---
+  duration_ms: 174.8092
+  type: 'test'
+  ...
+# Subtest: a spelling the engine does not accept is refused by both readers, by name
+ok 3 - a spelling the engine does not accept is refused by both readers, by name
+  ---
+  duration_ms: 666.9633
+  type: 'test'
+  ...
+# Subtest: both sides agree on every boundary of the parameter table
+ok 4 - both sides agree on every boundary of the parameter table
+  ---
+  duration_ms: 1346.332
+  type: 'test'
+  ...
+# Subtest: the first seal creates the record, and nothing else does
+ok 5 - the first seal creates the record, and nothing else does
+  ---
+  duration_ms: 255.0879
+  type: 'test'
+  ...
+# Subtest: a sealed case with no record is refused, not handed a new salt
+ok 6 - a sealed case with no record is refused, not handed a new salt
+  ---
+  duration_ms: 1.2644
+  type: 'test'
+  ...
+# Subtest: a damaged record is refused by its own name, and never overwritten
+ok 7 - a damaged record is refused by its own name, and never overwritten
+  ---
+  duration_ms: 5.5296
+  type: 'test'
+  ...
+# Subtest: two racing first seals end on one salt, and it is the one on disk
+ok 8 - two racing first seals end on one salt, and it is the one on disk
+  ---
+  duration_ms: 88.3229
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2845.0595

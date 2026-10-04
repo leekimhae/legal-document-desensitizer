@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Main accepts real painted worker page, stores it by digest and verifies restart read
+ok 1 - Main accepts real painted worker page, stores it by digest and verifies restart read
+  ---
+  duration_ms: 480.6264
+  type: 'test'
+  ...
+# Subtest: Main refuses extra worker output files before copying or committing pages
+ok 2 - Main refuses extra worker output files before copying or committing pages
+  ---
+  duration_ms: 311.8987
+  type: 'test'
+  ...
+# Subtest: Main refuses a replaced worker page and a forged pixel receipt
+ok 3 - Main refuses a replaced worker page and a forged pixel receipt
+  ---
+  duration_ms: 326.7667
+  type: 'test'
+  ...
+# Subtest: Main refuses an existing content-addressed page whose bytes changed
+ok 4 - Main refuses an existing content-addressed page whose bytes changed
+  ---
+  duration_ms: 361.6622
+  type: 'test'
+  ...
+# Subtest: a committed manifest with a missing safe page cannot be read after restart
+ok 5 - a committed manifest with a missing safe page cannot be read after restart
+  ---
+  duration_ms: 426.0274
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2113.5806

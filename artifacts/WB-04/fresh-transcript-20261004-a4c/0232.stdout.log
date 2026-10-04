@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: compiled MinerU host accepts only its fixed initialized result
+ok 1 - compiled MinerU host accepts only its fixed initialized result
+  ---
+  duration_ms: 711.6115
+  type: 'test'
+  ...
+# Subtest: MinerU run rejects caller-controlled cwd and executables before launching
+ok 2 - MinerU run rejects caller-controlled cwd and executables before launching
+  ---
+  duration_ms: 268.3001
+  type: 'test'
+  ...
+# Subtest: MinerU only accepts fixed initialize requests with empty params
+ok 3 - MinerU only accepts fixed initialize requests with empty params
+  ---
+  duration_ms: 501.7894
+  type: 'test'
+  ...
+# Subtest: native OCR accepts fixed PDF parameters and rejects output and format substitution
+ok 4 - native OCR accepts fixed PDF parameters and rejects output and format substitution
+  ---
+  duration_ms: 502.9407
+  type: 'test'
+  ...
+# Subtest: native OCR result limits metadata and never permits production approval
+ok 5 - native OCR result limits metadata and never permits production approval
+  ---
+  duration_ms: 534.8598
+  type: 'test'
+  ...
+# Subtest: native OCR result bounds the quality report it forwards to the parent
+ok 6 - native OCR result bounds the quality report it forwards to the parent
+  ---
+  duration_ms: 1398.264
+  type: 'test'
+  ...
+# Subtest: MinerU loading stages and fixed errors cannot cross into ordinary host
+ok 7 - MinerU loading stages and fixed errors cannot cross into ordinary host
+  ---
+  duration_ms: 1352.2513
+  type: 'test'
+  ...
+# Subtest: recovery binds journals to an engine and retains ordinary v1 compatibility
+ok 8 - recovery binds journals to an engine and retains ordinary v1 compatibility
+  ---
+  duration_ms: 552.9905
+  type: 'test'
+  ...
+# Subtest: real synthetic interrupted prepare recovers corrupt runtime and skips another engine journal
+ok 9 - real synthetic interrupted prepare recovers corrupt runtime and skips another engine journal
+  ---
+  duration_ms: 931.0128
+  type: 'test'
+  ...
+# Subtest: wrong build-authenticated lock reports integrity and leaves a recoverable profile journal
+ok 10 - wrong build-authenticated lock reports integrity and leaves a recoverable profile journal
+  ---
+  duration_ms: 209.1791
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7576.7309

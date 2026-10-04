@@ -21,6 +21,11 @@ export const reviewReadinessSchema = z.strictObject({
     ctx.addIssue({ code: 'custom', message: 'Readiness and ordered blockers disagree' });
 });
 export type ReviewReadiness = z.infer<typeof reviewReadinessSchema>;
+/** Persisted confirmation of exactly the preview the lawyer inspected. */
+export const previewConfirmationSchema = z.strictObject({
+  previewDigest: sha, contextDigest: sha, renderDigest: sha,
+});
+export type PreviewConfirmation = z.infer<typeof previewConfirmationSchema>;
 
 export type ReadinessFacts = {
   policyDigest: string; scanDigest: string | null; resolutionDigest: string | null;

@@ -41,6 +41,7 @@ import { appInfo, buildPortable, composeArchive } from './build-portable.mjs';
 import * as P from './profile.mjs';
 import { readCentralDirectory, readEntry, peImage } from './zip-read.mjs';
 import { selectRoots } from './walk.mjs';
+import { windowsPowerShellEnvironment } from './windows-powershell.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const TASK_BOOK = P.TASK_BOOK;
@@ -116,7 +117,8 @@ const failureCode = (error) => (error && typeof error === 'object' && 'code' in 
   ? String(error.code) : String(error));
 
 function runChild(program, args, options = {}) {
-  return spawnSync(program, args, { encoding: 'utf8', windowsHide: true, ...options });
+  return spawnSync(program, args, { encoding: 'utf8', windowsHide: true, ...options,
+    ...(program === POWERSHELL ? { env: windowsPowerShellEnvironment(options.env ?? process.env) } : {}) });
 }
 
 /**
@@ -804,7 +806,9 @@ async function run() {
     biting.join('|') === expectedBiting.join('|')
       ? `${biting.length} 条排除规则各自咬到真文件：${biting.map((id) => `${id}×${bites[id]}`).join('，')}；`
         + `另有 ${Object.keys(bites).length - biting.length} 条在本次树上没有命中`
-      : `排除规则的命中与声明不符：声明 ${JSON.stringify(expectedBiting)}，实测 ${JSON.stringify(biting)}`);
+      : `排除规则命中与声明不符：声明 ${expectedBiting.length} 类、实测 ${biting.length} 类；`
+        + `未命中 ${expectedBiting.filter((id) => !biting.includes(id)).join('、') || '0'}，`
+        + `未声明 ${biting.filter((id) => !expectedBiting.includes(id)).join('、') || '0'}`);
 
   check('the-archive-carries-every-file-the-built-profile-selects', absent.length === 0,
     absent.length === 0
@@ -959,7 +963,7 @@ async function run() {
     && tarMeasured.files === manifest.declaredEntries && tarMeasured.bytes === manifest.declaredBytes
     && powershellMeasured.files === manifest.declaredEntries && powershellMeasured.bytes === manifest.declaredBytes
       ? `tar.exe 与 PowerShell Expand-Archive 各解出一棵完全相同的树：都是 ${tarMeasured.files} 个文件、${tarMeasured.bytes} 字节（清单声明 ${manifest.declaredEntries} 个、${manifest.declaredBytes} 字节）`
-      : `两个解压器给出的结果与清单不同：tar ${tarMeasured.files} 个／${tarMeasured.bytes} 字节（退出码 ${tarRun.status}），`
+      : `两个解压器结果与清单不符：tar ${tarMeasured.files} 个／${tarMeasured.bytes} 字节（退出码 ${tarRun.status}），`
         + `PowerShell ${powershellMeasured.files} 个／${powershellMeasured.bytes} 字节（退出码 ${expandRun.status}）`);
 
   check('the-launcher-runs-on-the-packaged-runtime-and-reaches-its-own-conclusion',
@@ -1286,6 +1290,7 @@ const BOUND_SOURCES = [
   'tools/portable/walk.mjs',
   'tools/portable/deps.mjs',
   'tools/portable/zip-write.mjs',
+  'tools/portable/windows-powershell.mjs',
   'tools/portable/zip-read.mjs',
   'tools/portable/build-portable.mjs',
   'tools/portable/portable-start.mjs',

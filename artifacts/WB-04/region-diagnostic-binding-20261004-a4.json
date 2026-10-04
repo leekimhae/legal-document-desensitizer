@@ -1,0 +1,16 @@
+{
+  "task": "WB-04a",
+  "purpose": "failure diagnosis only; unchanged assertions with action/timing observation",
+  "original": {
+    "path": "tests/product/region-case-chain.test.mjs",
+    "sha256": "67a591681300889853d398ebcfffe8f4f90ed3a090f9c9c0761abcc7756fbd48"
+  },
+  "diagnostic": {
+    "path": ".runtime/region-case-chain-diagnostic-20261004-a4.mjs",
+    "sha256": "c0fd1bfaea082390b3a07a53706e2dcfdadb7464452c045b24dfe965523a9d98"
+  },
+  "changes": [
+    "resolve imports from the original directory",
+    "observe existing send calls without changing returned values"
+  ]
+}

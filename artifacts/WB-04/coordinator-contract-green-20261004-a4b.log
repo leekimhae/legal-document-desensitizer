@@ -1,0 +1,39 @@
+✔ manifest accepts exactly anchored helpers (1.4474ms)
+✔ empty record rewrite is refused (0.7238ms)
+✔ paired helper and snapshot rewrite is refused (0.182ms)
+✔ wrong record identity is refused even with supplied hash (0.3845ms)
+✖ successful targets plus separate closing invocation accepted (0.289ms)
+✔ missing closing invocation refused (0.1297ms)
+✔ wrong target argument refused (0.2317ms)
+✔ wrong demo cwd refused (0.162ms)
+✔ failed closing invocation refused (0.1706ms)
+✔ duplicate transcript identity refused (0.2286ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.5015
+
+✖ failing tests:
+
+test at artifacts\WB-04\coordinator-contract-tests-20261004-a4b.mjs:18:1
+✖ successful targets plus separate closing invocation accepted (0.289ms)
+  AssertionError [ERR_ASSERTION]: Serial invocation times
+      at verifyTranscriptRows (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.runtime/acceptance-coordinator-contract-20261004-a4b.mjs:26:10)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04/coordinator-contract-tests-20261004-a4b.mjs:18:86)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

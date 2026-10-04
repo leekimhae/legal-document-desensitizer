@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: cancel refuses bounded recovery IO omitted from both snapshots
+ok 1 - cancel refuses bounded recovery IO omitted from both snapshots
+  ---
+  duration_ms: 2.9875
+  type: 'test'
+  ...
+# Subtest: unresolved publication evidence must block a new intent before another Native job
+ok 2 - unresolved publication evidence must block a new intent before another Native job
+  ---
+  duration_ms: 1.7871
+  type: 'test'
+  ...
+# Subtest: cancellation refuses a region artifact source omitted from both snapshots
+ok 3 - cancellation refuses a region artifact source omitted from both snapshots
+  ---
+  duration_ms: 0.7976
+  type: 'test'
+  ...
+# Subtest: real checkpoint readings distinguish unapplied, unclaimed and pointer-committed cancellation
+ok 4 - real checkpoint readings distinguish unapplied, unclaimed and pointer-committed cancellation
+  ---
+  duration_ms: 3.1581
+  type: 'test'
+  ...
+# Subtest: a missing native receipt, automatic recovery, lost version or skipped restart cannot pass
+ok 5 - a missing native receipt, automatic recovery, lost version or skipped restart cannot pass
+  ---
+  duration_ms: 2.8572
+  type: 'test'
+  ...
+# Subtest: empty baseline versions and a null current cannot prove preservation of an existing publication
+ok 6 - empty baseline versions and a null current cannot prove preservation of an existing publication
+  ---
+  duration_ms: 0.2959
+  type: 'test'
+  ...
+# Subtest: real seed, its native recovery, current version, and every retained old digest are required
+ok 7 - real seed, its native recovery, current version, and every retained old digest are required
+  ---
+  duration_ms: 2.7127
+  type: 'test'
+  ...
+# Subtest: first-publication committed candidates require distinct empty cases and a fresh post-discard restart
+ok 8 - first-publication committed candidates require distinct empty cases and a fresh post-discard restart
+  ---
+  duration_ms: 3.1403
+  type: 'test'
+  ...
+# Subtest: duplicate or reordered checkpoint evidence cannot substitute for all eight checkpoints
+ok 9 - duplicate or reordered checkpoint evidence cannot substitute for all eight checkpoints
+  ---
+  duration_ms: 0.5521
+  type: 'test'
+  ...
+# Subtest: cleanup preserves applied history and never promotes an unswitched candidate
+ok 10 - cleanup preserves applied history and never promotes an unswitched candidate
+  ---
+  duration_ms: 3.2011
+  type: 'test'
+  ...
+# Subtest: serial child boundaries cannot reset published history or retained versions
+ok 11 - serial child boundaries cannot reset published history or retained versions
+  ---
+  duration_ms: 0.9166
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103.9498

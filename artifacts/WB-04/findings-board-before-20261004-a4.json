@@ -1,0 +1,599 @@
+{
+  "task": "T06.1",
+  "schemaVersion": 1,
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionReady": false,
+  "capturedAt": "2026-09-25T09:59:32.781Z",
+  "screenshot": "artifacts/T06.1/findings-ui/findings.png",
+  "pinnedScreenshot": "artifacts/T06.1/findings-ui/findings-pinned.png",
+  "checks": {
+    "panelAssertionsPassed": true,
+    "everyStateKeepsTheAwaitingRowsVisible": true,
+    "everyAwaitingRowIsMarkedAsSuch": true,
+    "everyHeldRowCarriesItsReason": true,
+    "theVisibleListIsMatchesPlusHeldRows": true,
+    "onlyTheAwaitingRowsAreEverHeldBack": true,
+    "everyAwaitingRowIsHeldBySomeFilter": true,
+    "oneCleanFileCannotHideTheOtherFilesAsking": true,
+    "zeroMatchesStillShowsBothHeldRows": true,
+    "theVerifiedFilterCannotShrinkTheList": true,
+    "twoAxesAtOnceStillHoldTheAwaitingRows": true,
+    "anUnresolvedCaseIsNeverShownEmpty": true,
+    "emptyingAnAxisIsAnnouncedInsteadOfRefused": true,
+    "theThreeAxesAreOfferedInOrder": true,
+    "anUnreadableReceiptIsRefusedByName": true,
+    "theRefusalClearsOnceTheReceiptIsReadable": true,
+    "noPrivateMarkerIsRendered": true,
+    "noHorizontalOverflow": true,
+    "theListSpansThePanelAsOneColumn": true,
+    "tabOrderNavigatesTheRiskAxis": true,
+    "thePicturesShowMeasuredStates": true,
+    "everyMutationWasCaughtAsDeclared": true,
+    "theBenchIsBackToGreenAfterTheMutations": true
+  },
+  "viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "tabOrder": [
+    "unverified",
+    "verified"
+  ],
+  "panelFailure": null,
+  "scrollWidth": 1335,
+  "clientWidth": 1335,
+  "layout": {
+    "panel": {
+      "left": 128,
+      "width": 1080
+    },
+    "list": {
+      "left": 153,
+      "width": 1030
+    },
+    "row": {
+      "left": 153,
+      "width": 1030
+    }
+  },
+  "screenshotStates": {
+    "artifacts/T06.1/findings-ui/findings.png": "final-unconstrained",
+    "artifacts/T06.1/findings-ui/findings-pinned.png": "pinned-final"
+  },
+  "mutations": [
+    {
+      "id": "presentation-hides-what-the-filter-did-not-match",
+      "expected": [
+        "panelAssertionsPassed",
+        "everyStateKeepsTheAwaitingRowsVisible",
+        "everyAwaitingRowIsMarkedAsSuch",
+        "everyHeldRowCarriesItsReason",
+        "theVisibleListIsMatchesPlusHeldRows",
+        "everyAwaitingRowIsHeldBySomeFilter",
+        "oneCleanFileCannotHideTheOtherFilesAsking",
+        "zeroMatchesStillShowsBothHeldRows",
+        "twoAxesAtOnceStillHoldTheAwaitingRows",
+        "thePicturesShowMeasuredStates"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "everyStateKeepsTheAwaitingRowsVisible",
+        "everyAwaitingRowIsMarkedAsSuch",
+        "everyHeldRowCarriesItsReason",
+        "theVisibleListIsMatchesPlusHeldRows",
+        "everyAwaitingRowIsHeldBySomeFilter",
+        "oneCleanFileCannotHideTheOtherFilesAsking",
+        "zeroMatchesStillShowsBothHeldRows",
+        "twoAxesAtOnceStillHoldTheAwaitingRows",
+        "thePicturesShowMeasuredStates"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "the-held-rows-lose-their-reason",
+      "expected": [
+        "panelAssertionsPassed",
+        "everyHeldRowCarriesItsReason",
+        "everyAwaitingRowIsHeldBySomeFilter",
+        "zeroMatchesStillShowsBothHeldRows",
+        "twoAxesAtOnceStillHoldTheAwaitingRows",
+        "thePicturesShowMeasuredStates"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "everyHeldRowCarriesItsReason",
+        "everyAwaitingRowIsHeldBySomeFilter",
+        "zeroMatchesStillShowsBothHeldRows",
+        "twoAxesAtOnceStillHoldTheAwaitingRows",
+        "thePicturesShowMeasuredStates"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "the-awaiting-rows-are-no-longer-marked",
+      "expected": [
+        "panelAssertionsPassed",
+        "everyStateKeepsTheAwaitingRowsVisible",
+        "everyAwaitingRowIsMarkedAsSuch"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "everyStateKeepsTheAwaitingRowsVisible",
+        "everyAwaitingRowIsMarkedAsSuch"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "the-refusal-no-longer-takes-focus",
+      "expected": [
+        "panelAssertionsPassed",
+        "anUnreadableReceiptIsRefusedByName"
+      ],
+      "observed": [
+        "panelAssertionsPassed",
+        "anUnreadableReceiptIsRefusedByName"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "the-rows-fall-into-the-second-column",
+      "expected": [
+        "theListSpansThePanelAsOneColumn"
+      ],
+      "observed": [
+        "theListSpansThePanelAsOneColumn"
+      ],
+      "unexpected": [],
+      "verdict": "caught-as-declared"
+    },
+    {
+      "id": "control-no-op",
+      "expected": [],
+      "observed": [],
+      "unexpected": [],
+      "verdict": "clean-control"
+    }
+  ],
+  "measurements": {
+    "states": 12,
+    "zeroMatchStates": [
+      "file-d1-risk-pending"
+    ],
+    "statesWithHeldRows": [
+      "file-d1",
+      "file-d1-risk-pending",
+      "risk-pending-only",
+      "verified-only",
+      "verified-id-card",
+      "pinned-final"
+    ],
+    "heldRowsDiscovered": [
+      "d3#d3:4",
+      "d4#d4:6"
+    ]
+  },
+  "states": [
+    {
+      "label": "unconstrained",
+      "stats": {
+        "row-count": 6,
+        "matched": 6,
+        "visible": 6,
+        "hidden": 0,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 0
+      },
+      "rowIds": [
+        "d1#d1:3",
+        "d1#d1:11",
+        "d2#d2:3",
+        "d2#d2:12",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 0,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "file-d1",
+      "stats": {
+        "row-count": 6,
+        "matched": 2,
+        "visible": 4,
+        "hidden": 2,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 2
+      },
+      "rowIds": [
+        "d1#d1:3",
+        "d1#d1:11",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 2,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "file-d1-risk-pending",
+      "stats": {
+        "row-count": 6,
+        "matched": 0,
+        "visible": 2,
+        "hidden": 4,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 2
+      },
+      "rowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 2,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "risk-pending-only",
+      "stats": {
+        "row-count": 6,
+        "matched": 1,
+        "visible": 2,
+        "hidden": 4,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 1
+      },
+      "rowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [
+        "d4#d4:6"
+      ],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 1,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": "document",
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "reset-visible",
+      "stats": {
+        "row-count": 6,
+        "matched": 6,
+        "visible": 6,
+        "hidden": 0,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 0
+      },
+      "rowIds": [
+        "d1#d1:3",
+        "d1#d1:11",
+        "d2#d2:3",
+        "d2#d2:12",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 0,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": "risk",
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "verified-only",
+      "stats": {
+        "row-count": 6,
+        "matched": 4,
+        "visible": 6,
+        "hidden": 0,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 2
+      },
+      "rowIds": [
+        "d1#d1:3",
+        "d1#d1:11",
+        "d2#d2:3",
+        "d2#d2:12",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 2,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "verified-id-card",
+      "stats": {
+        "row-count": 6,
+        "matched": 2,
+        "visible": 4,
+        "hidden": 2,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 2
+      },
+      "rowIds": [
+        "d1#d1:11",
+        "d2#d2:12",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 2,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "restored",
+      "stats": {
+        "row-count": 6,
+        "matched": 6,
+        "visible": 6,
+        "hidden": 0,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 0
+      },
+      "rowIds": [
+        "d1#d1:3",
+        "d1#d1:11",
+        "d2#d2:3",
+        "d2#d2:12",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 0,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "refusal-unreadable-receipt",
+      "stats": null,
+      "rowIds": [],
+      "pinnedIds": [],
+      "awaitingRowIds": [],
+      "awaitingBadges": 0,
+      "pinnedBadges": 0,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": false,
+      "resetAxis": null,
+      "refusal": "SENSITIVE_REVIEW_INPUT_INVALID",
+      "refusalFocused": true
+    },
+    {
+      "label": "after-restore",
+      "stats": {
+        "row-count": 6,
+        "matched": 6,
+        "visible": 6,
+        "hidden": 0,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 0
+      },
+      "rowIds": [
+        "d1#d1:3",
+        "d1#d1:11",
+        "d2#d2:3",
+        "d2#d2:12",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 0,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "pinned-final",
+      "stats": {
+        "row-count": 6,
+        "matched": 2,
+        "visible": 4,
+        "hidden": 2,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 2
+      },
+      "rowIds": [
+        "d1#d1:3",
+        "d1#d1:11",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 2,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    },
+    {
+      "label": "final-unconstrained",
+      "stats": {
+        "row-count": 6,
+        "matched": 6,
+        "visible": 6,
+        "hidden": 0,
+        "pending": 2,
+        "pending-visible": 2,
+        "pending-hidden": 0,
+        "pinned": 0
+      },
+      "rowIds": [
+        "d1#d1:3",
+        "d1#d1:11",
+        "d2#d2:3",
+        "d2#d2:12",
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "pinnedIds": [],
+      "awaitingRowIds": [
+        "d3#d3:4",
+        "d4#d4:6"
+      ],
+      "awaitingBadges": 2,
+      "pinnedBadges": 0,
+      "empty": false,
+      "hiddenAlert": false,
+      "unresolved": true,
+      "resetAxis": null,
+      "refusal": null,
+      "refusalFocused": false
+    }
+  ],
+  "bridge": "scripted driving of the real renderer bundle (FindingsPanel plus the real review contract) over an engine-generated receipt; no case data, no internal paths. The engine has no IPC channel yet, so this window is the renderer measured against the same contract the harness checks on the Python side.",
+  "limitations": [
+    "界面只能产出合法选择器：三条拒绝码中，界面上可达的只有 SENSITIVE_REVIEW_INPUT_INVALID（回执不可读）；FILTER_INVALID 与 FILTER_TARGET_UNKNOWN 由桥接层触发，见 artifacts/T06.1/findings-list-acceptance.json。",
+    "引擎尚未接入 IPC 与渲染进程：本窗口以脚本化桥接驱动真实渲染包，真实数据通道属 T06.2/T06.3。",
+    "App.tsx 的「律师复核」步骤仍显示占位（shell-model 的 available:false 未改）：本轮不改动 workspace/ipc 契约，以免使 T01–T02 既有验收证据失效。",
+    "清单不做决定：确认、保留、修改与撤销属 T06.3，批量复核与影响范围预览属 T06.4。",
+    "文件轴显示合成标签与 documentId：P05 回执只带 documentId，不含文件名。",
+    "窗口尺寸 1366×900、浅色主题：未做窄屏与深色主题的视觉验收。"
+  ],
+  "sourceSha256": {
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+    "desktop/renderer/src/FindingsPanel.tsx": "65dcc90a00336f2305f125daf724190dd4aa58d19ffdae7978a9f02cdaec6ad9",
+    "desktop/renderer/src/findings.css": "e8c4ef68440ed7f84f5872ec563f944ed439e138e8ff9cfe5b025360dc72d27a",
+    "desktop/renderer/src/styles.css": "dade5eba2acb1a77f9ec889448fb44dff9cd535762478137334de58a92c0dfeb",
+    "desktop/shared/review-contract.ts": "f4eef080c61c1420bfa6609b944cd6d965579183bbde4d42ad46cab4080b1fce",
+    "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b",
+    "python-core/desensitizer_core/sensitive/review.py": "1dff4affa944ac4d05c9c72a95e570475e2cd1a4767f28925a858d7b9147c142",
+    "contracts/review/findings-list-v1.json": "5dab0683a97d6b8945b7863709e3fc7f5f2639f2330f4b09eac6cb19f374a182",
+    "tests/product/fixtures/findings-browser.tsx": "d7915a4de5ba0c84b640bd5a5f5b2f15e8d262c63fb7cb9f52748048f6435ece",
+    "tests/product/fixtures/findings-case.mjs": "824fca192df7598eaf8e66099f0a23422a1a2b550bd7602c6420e14afde8f1a0",
+    "tests/product/fixtures/findings-case-receipt.json": "49cf386de87e3f253875d2647d14a8443dea18105626cafe62610b62a35e14ee",
+    "tests/product/fixtures/findings-electron.cjs": "900ab14cf828e617b6e8f35f9bc0809ca7fb5177de9c2e9690a390a634666e81",
+    "tools/acceptance/findings-window.cjs": "6a070a804a893011a27f04ef17baeb0008b03429ab571f7a5b8bb62d92974c57",
+    "tools/acceptance/run-findings-window.mjs": "ff739629ac6bfe57bb70922c8fbd2fca22c4f27eb73268e78ac98ac224f6635b"
+  }
+}

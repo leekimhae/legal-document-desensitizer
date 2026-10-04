@@ -1,0 +1,468 @@
+{
+  "task": "WB-04a stable final acceptance",
+  "revision": "R3",
+  "status": "failed",
+  "startedAt": "2026-10-04T09:55:26.8982633+08:00",
+  "orderedGatesStartedAt": "2026-10-03T10:41:05.2965827+08:00",
+  "sourceCandidate": {
+    "path": "artifacts/WB-04/workspace-status-candidate-20261003-r3.json",
+    "sha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a"
+  },
+  "adoptionProof": "artifacts/WB-04/workspace-status-final-adoption-proof-20261003-r3.json",
+  "scope": "Twenty new actual gates plus five prior actual exit0 service gates with unchanged byte bindings; true full fresh regression required",
+  "steps": [
+    {
+      "name": "refresh-workspace-window",
+      "status": "passed",
+      "startedAt": "2026-10-04T09:55:27.3758871+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-refresh-workspace-window-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "a8d2c419057005e9ca9f47fbb5433d2a014c7e162232c0b48eafbaa5b10da8c7",
+      "completedAt": "2026-10-04T09:55:33.921046+08:00"
+    },
+    {
+      "name": "refresh-import-window",
+      "status": "passed",
+      "startedAt": "2026-10-04T09:55:34.3395682+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-refresh-import-window-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "d5aff702480da75e03dd717311eb47ec8465bc388d0cb360d613862b50e1c16f",
+      "completedAt": "2026-10-04T09:55:43.2747845+08:00"
+    },
+    {
+      "name": "refresh-path-grants",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:13.4985754+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-path-grants.log",
+      "completedAt": "2026-10-03T09:48:20.9579775+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "123b659be43c38619373e6ed44833317c876176949870065277233001f4543ee",
+      "report": {
+        "path": "artifacts/T02.3/path-grants-acceptance.json",
+        "sha256": "f457a73fe2bad8e47e272c835f0e5bf0bb0170c24e38cf687b46ca1ec6a48a1e"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T02.3/path-grants-acceptance.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.859Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-path-grants.mjs",
+        "currentProducerSha256": "72c077e31b92eb7285c71026283b9494864054684bfd0014808655f526a864fd",
+        "originalProducerScope": "Runner asserts case audit/recovery directory empty, records journalRemoved, checks explicit ACL profileDeleted/runtimeAclRestored handshakes, awaits worker and service close, and removes owned root before writing temporaryRemoved. Numeric global native/case lease counts are not recorded.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": true,
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-agent-policy",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:21.2446205+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-agent-policy.log",
+      "completedAt": "2026-10-03T09:48:23.2208356+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "13836b1bae1822f8faf3d295bc4047aad9795535a3849fe112f76ced8dbb8ebc",
+      "report": {
+        "path": "artifacts/T02.4/policy-acceptance.json",
+        "sha256": "959a3a9ffe69d7be2947bee7c00d8aaa5ee0f6c516d9e1b7cbf5d3d9e954431a"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T02.4/policy-acceptance.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.863Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-agent-policy.mjs",
+        "currentProducerSha256": "3e08c8e8fb6475ead7eafeb3ce6e277af07360066c009348dc783900669be4cf",
+        "originalProducerScope": "CLI decisions and Main read API only; owned fixture removed in producer finally before temporaryRemoved. No Native journal/profile/count assertion is claimed.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": "unknown",
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-recovery-window",
+      "status": "passed",
+      "startedAt": "2026-10-04T09:55:44.4486093+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-refresh-recovery-window-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "199f1b8a69da8352b44459ddd216b3ca4903ef98f8012816e463a47d64ba6d19",
+      "completedAt": "2026-10-04T09:55:49.1338468+08:00"
+    },
+    {
+      "name": "refresh-document-service",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:28.3388988+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-document-service.log",
+      "completedAt": "2026-10-03T09:54:42.12473+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "7f8e9ca87828fe9047e7de0fc6611bccd86cf647db17a6c8e163e1af4ff53080",
+      "report": {
+        "path": "artifacts/T03.2/sidecar-service-acceptance.json",
+        "sha256": "6297491fd470e58613a191105f79a61a4e57a5d21e5ee6fc2d860b8946988976"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T03.2/sidecar-service-acceptance.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.88Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-sidecar-service.mjs",
+        "currentProducerSha256": "932caaecccca360ae91bcc293594ad4484801b39d87971c5d5369f70c6c2146c",
+        "originalProducerScope": "Runner asserts both case and service native journal directories empty after each branch, waits for cleanup, closes service and removes owned root. Raw limitations explicitly exclude independent Windows profile registry inspection and separate crash/forced-tree tests.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": "unknown",
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-mineru-service",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:54:42.4107408+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-mineru-service.log",
+      "completedAt": "2026-10-03T10:01:31.9208782+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "220e51174a90ea03c7dbd1b90af28e8520365a314ca02755ffe7bd268327da11",
+      "report": {
+        "path": "artifacts/T04.2/mineru-service.json",
+        "sha256": "65ad959f2f1502b8f51574fe807ac82cb2078f8d1dfa223bdba5fdfaee8a8877"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T04.2/mineru-service.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.89Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-mineru-service.mjs",
+        "currentProducerSha256": "c546a4b1689fd4cda02b1a91ce814b9f73417053fa1c144c51cd712cd1e81b3f",
+        "originalProducerScope": "ready/cancel/timeout intentionally exercise host exits 0/2/2; all three modes passed with workerExited/profileMappingAbsent/journalAbsent/recoveryIdempotent, real cleaned/runtimeAclRemoved/profileDeleted and treeReaped events. The runner checks recorded worker PIDs and AppContainer mapping registry at that time, and removes its owned root after success. This audit performs no new OS probe and does not invent numeric counts.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": "unknown",
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-mineru-ocr",
+      "status": "passed",
+      "startedAt": "2026-10-03T10:01:32.2288375+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-mineru-ocr.log",
+      "completedAt": "2026-10-03T10:10:59.082951+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "6a70ce0b5fc2cd7fdff478a3a93767ae16c24d42e4e91a861824385d74f43a32",
+      "report": {
+        "path": "artifacts/T04.3/ocr-acceptance.json",
+        "sha256": "db29e0690bd76722adccd3aa5b0397261d78abc71dccb5fff82b84d013eac7a4"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T04.3/ocr-acceptance.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.895Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-mineru-ocr.mjs",
+        "currentProducerSha256": "bceb3436b46d0ca5beb74111650336a7066ee38bd99869049b44d3dc5f24a008",
+        "originalProducerScope": "ready/cancel/timeout intentionally exercise host exits 0/2/2; all three modes passed with workerExited/profileMappingAbsent/journalAbsent/recoveryIdempotent, real cleaned/runtimeAclRemoved/profileDeleted and treeReaped events. The runner checks recorded worker PIDs and AppContainer mapping registry at that time, and removes its owned root after success. This audit performs no new OS probe and does not invent numeric counts.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": "unknown",
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-document-routing",
+      "status": "passed",
+      "startedAt": "2026-10-04T09:55:50.8094676+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-refresh-document-routing-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "d07e515229e28e5c077bdb6d223fa53076f6d0a41336a1f8ffc49ec263909995",
+      "completedAt": "2026-10-04T10:14:14.6256107+08:00"
+    },
+    {
+      "name": "refresh-mineru-quality",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:14:15.0225849+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-refresh-mineru-quality-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "36522e486f3879692f325a41a13202d7dcc1635abebd4801be57f8a753536ab6",
+      "completedAt": "2026-10-04T10:20:20.1064998+08:00"
+    },
+    {
+      "name": "refresh-routing-window",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:20:20.5473073+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-refresh-routing-window-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "completedAt": "2026-10-04T10:20:23.5680176+08:00"
+    },
+    {
+      "name": "refresh-atomic-release",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:20:23.9645334+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-refresh-atomic-release-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "df0cf3fdd2c4673e5436d938c0ce4a1f9989d04eeac2fef007c279f49538b232",
+      "completedAt": "2026-10-04T10:21:19.8062584+08:00"
+    },
+    {
+      "name": "lint",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:21:20.2099995+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-lint-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "bd47faea58122debb79c3a44366dc35f040513de6097d561d6dda945f07c8b45",
+      "completedAt": "2026-10-04T10:21:21.2216767+08:00"
+    },
+    {
+      "name": "typecheck",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:21:21.6339851+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-typecheck-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "6d56e8486d75360d2ce5374d5ca311671aa049fba4321e50c4033735fb320697",
+      "completedAt": "2026-10-04T10:21:27.0402563+08:00"
+    },
+    {
+      "name": "diff-check",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:21:27.442188+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-diff-check-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "486ac7651c16709eb2f39d7d10ca127f334d1d7c931fafc889f722feb20f3608",
+      "completedAt": "2026-10-04T10:21:28.0070944+08:00"
+    },
+    {
+      "name": "schema",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:21:28.3900835+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-schema-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "163789380abf9d603eebefa5288b0e9adf583020b62a33796c4f5e9e68149e88",
+      "completedAt": "2026-10-04T10:21:29.0591547+08:00"
+    },
+    {
+      "name": "architecture",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:21:29.4923911+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-architecture-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "15acd59c8b9668bcdd20dd7c7f16a38f11e9ba25848ca7ff12e2fd985cf8a3bf",
+      "completedAt": "2026-10-04T10:21:29.9480331+08:00"
+    },
+    {
+      "name": "license-baseline",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:21:30.444615+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-license-baseline-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "360fb06e33e3cf16b2c89625a8083d7a09ab107161a1f6bac5d0cf79073b27b0",
+      "completedAt": "2026-10-04T10:21:30.9330037+08:00"
+    },
+    {
+      "name": "security-baseline",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:21:31.3455328+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-security-baseline-20261004-a1.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "logSha256": "f60990913304e4ee78bbbfcbb142a3b4813f9ac9b2e1d1d399819b9b01b96d41",
+      "completedAt": "2026-10-04T10:21:31.8377531+08:00"
+    },
+    {
+      "name": "release-manifest",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:26:03.3908435+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-release-manifest-20261004-a2.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "generatedOutputExtensionSha256": "77bc2177d923cf31470f1bd4f5fe860bae70774d3618d0965e1ecd22fd8d1d2a",
+      "logSha256": "9025f95d1460bcccccc221fc3be6637246cbb2e071cfb41b0e3621b9598919d8",
+      "completedAt": "2026-10-04T10:26:08.9462061+08:00"
+    },
+    {
+      "name": "release-acceptance",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:26:09.3567988+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-release-acceptance-20261004-a2.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "generatedOutputExtensionSha256": "77bc2177d923cf31470f1bd4f5fe860bae70774d3618d0965e1ecd22fd8d1d2a",
+      "logSha256": "e63ce5aee95a01e3a0a81b429026a90b2a599b8156aa0bebf38c290bbbe8c084",
+      "completedAt": "2026-10-04T10:26:26.8588427+08:00"
+    },
+    {
+      "name": "release-evidence",
+      "status": "passed",
+      "startedAt": "2026-10-04T10:28:36.4923315+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-release-evidence-20261004-a3.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "generatedOutputExtensionSha256": "77bc2177d923cf31470f1bd4f5fe860bae70774d3618d0965e1ecd22fd8d1d2a",
+      "logSha256": "1e443f4ce6c94d954719f606f37d4398583e928a2757c1e8dddbb0ec13e87da8",
+      "completedAt": "2026-10-04T10:31:08.2999112+08:00"
+    },
+    {
+      "name": "full-fresh-regression",
+      "status": "passed",
+      "startedAt": "2026-10-04T13:53:23.1807411+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/workspace-status-final-full-fresh-regression-20261004-a4c.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "generatedOutputExtensionSha256": "77bc2177d923cf31470f1bd4f5fe860bae70774d3618d0965e1ecd22fd8d1d2a",
+      "testPolicyOverlaySha256": "9f0ec825bc71dffa507434d7361fd369c84ca88d9bf3483c87cc5c131f49502f",
+      "logSha256": "a093cf45b8fbd54cd1564264100138fd9db39ab375379f91a3cd51c472fd91b9",
+      "completedAt": "2026-10-04T16:27:15.3220718+08:00"
+    },
+    {
+      "name": "full-regression-mutations",
+      "status": "failed",
+      "startedAt": "2026-10-04T16:27:15.8202409+08:00",
+      "exitCode": 1,
+      "log": "artifacts/WB-04/workspace-status-final-full-regression-mutations-20261004-a4c.log",
+      "execution": "new-actual-parent-terminal",
+      "sourceCandidateSha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a",
+      "acceptanceExtensionSha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+      "generatedOutputExtensionSha256": "77bc2177d923cf31470f1bd4f5fe860bae70774d3618d0965e1ecd22fd8d1d2a",
+      "testPolicyOverlaySha256": "9f0ec825bc71dffa507434d7361fd369c84ca88d9bf3483c87cc5c131f49502f",
+      "logSha256": "ff8e92edf59e1b219631d4c07f7b12f352226d7d7fdb4dfeb4c520f7a57519a6",
+      "completedAt": "2026-10-04T16:27:18.3989594+08:00"
+    }
+  ],
+  "acceptanceExtension": {
+    "path": "artifacts/WB-04/workspace-window-candidate-20261004-a1.json",
+    "sha256": "b4cc0168a091750a6a52b3420d5253e298492857f427a5511ac679a1734236bd",
+    "sourceCount": 2,
+    "productCandidatePreserved": true
+  },
+  "resumedAt": "2026-10-04T13:53:22.6927060+08:00",
+  "retainedActualFinalGateCount": 22,
+  "generatedOutputExtension": {
+    "path": "artifacts/WB-04/workspace-release-candidate-20261004-a2.json",
+    "sha256": "77bc2177d923cf31470f1bd4f5fe860bae70774d3618d0965e1ecd22fd8d1d2a",
+    "sourceCount": 1,
+    "priorFailure": "artifacts/WB-04/final-gates-failure-20261004-a1.json"
+  },
+  "mutationRefreshReason": "Official release mutation receipt still bound prior NOTICE; original failure and receipt retained.",
+  "previousFinalFailure": "artifacts/WB-04/final-gates-failure-20261004-a3.json",
+  "coordinatorManifest": {
+    "path": "artifacts/WB-04/workspace-test-runner-snapshots-20261004-a4c.json",
+    "sha256": "0d800e6e89e6eb5dd11725617db033b1d47e8ae26567b3164229af1e4e8561d9"
+  },
+  "testOverlayReason": "Explicit test bootstrap/entrypoint, current readiness assertions, owned cleanup, UTF8 and file-local regression policy; original failed fresh run retained.",
+  "testPolicyOverlay": {
+    "path": "artifacts/WB-04/workspace-test-candidate-20261004-a4.json",
+    "sha256": "9f0ec825bc71dffa507434d7361fd369c84ca88d9bf3483c87cc5c131f49502f",
+    "priorSourceCount": 203,
+    "sourceCount": 204,
+    "testPolicyChanges": 7
+  },
+  "supplementalStaticChecks": {
+    "path": "artifacts/WB-04/test-static-checks-20261004-a4.json",
+    "sha256": "d66ed16b7e8415f98688b561a7f9ed4ad5e290858b29b26e21c5a12bc0369766"
+  },
+  "failure": "full-regression-mutations actual exit 1"
+}

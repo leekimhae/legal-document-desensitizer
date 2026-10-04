@@ -46,6 +46,9 @@ const evidence={task:'T04.4',status:'running',syntheticOnly:true,productionReady
 const save=()=>writeFile(join(art,'routing-acceptance.json'),JSON.stringify(evidence,null,2)+'\n');
 
 let events=[],workerMessages=[];
+let currentStep=null;
+const hostLifecycle=[],hostIds=new WeakMap();let nextHostId=0;
+const diagnosticStart=Date.now();
 // Only the protocol-defined fields of each native host event are persisted. Raw child
 // streams are never recorded, so no case path or child output can enter the evidence.
 const nativeEventSummary=()=>events.map(item=>Object.fromEntries(Object.entries({event:item.event,pid:item.pid,exitCode:item.exitCode,stderrBytes:item.stderrBytes,
@@ -54,6 +57,16 @@ const nativeEventSummary=()=>events.map(item=>Object.fromEntries(Object.entries(
 const workerMessageSummary=()=>workerMessages;
 const emit=NativeHostTransport.prototype.emit;
 NativeHostTransport.prototype.emit=function(name,...args){
+ if(['message','fault','close'].includes(name)) {
+  if(!hostIds.has(this))hostIds.set(this,++nextHostId);
+  const payload=name==='message'?args[0]:null;
+  if(name!=='message'||payload?.event) {
+   const row={hostId:hostIds.get(this),step:currentStep,elapsedMs:Date.now()-diagnosticStart,
+    event:payload?.event??name,...(payload?.code?{code:payload.code}:{}),
+    ...(name==='close'?{exitCode:args[0]}:{})};
+   hostLifecycle.push(row);console.log('Host lifecycle:',JSON.stringify(row));
+  }
+ }
  if(name==='message'&&args[0]) {
   const payload=args[0];
   if(payload.event){events.push(payload);console.log('Native:',payload.event);}
@@ -81,11 +94,14 @@ RouteRecordStore.prototype.commit=async function(record){
 // The isolation layer reports a single fixed code upward, so the first failing native
 // step is captured here; only error names and codes are kept, never paths or messages.
 let protectionDiagnostics=[];
-const note=(op,error)=>protectionDiagnostics.push({op,name:String(error?.name??typeof error),code:typeof error?.code==='string'?error.code:null});
+const note=(op,error,args)=>{const row={op,step:currentStep,elapsedMs:Date.now()-diagnosticStart,
+ name:String(error?.name??typeof error),code:typeof error?.code==='string'?error.code:null,
+ ...(op==='lock'?{scope:args[1],release:args[2]===true}:{})};
+ protectionDiagnostics.push(row);console.log('Protection refused:',JSON.stringify(row));};
 for(const [target,op] of [[PathGrantService.prototype,'revoke'],[PathGrantService.prototype,'close'],[PathGrantService.prototype,'applyAcl'],
  [NativePathBroker.prototype,'acl'],[NativePathBroker.prototype,'lock'],[NativePathBroker.prototype,'close']]) {
  const original=target[op];
- target[op]=async function(...args){try{return await original.apply(this,args);}catch(error){note(op,error);throw error;}};
+ target[op]=async function(...args){try{return await original.apply(this,args);}catch(error){note(op,error,args);throw error;}};
 }
 function nativeHelpers(){
  const probe=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command','((Get-Process -Name PathBroker,SidecarHost,MineruHost -ErrorAction SilentlyContinue).Id) -join ","'],{encoding:'utf8',windowsHide:true});
@@ -137,7 +153,7 @@ async function removeOwnedTree(path,{strict=true}={}){
 }
 async function noLinks(path){const info=await lstat(path);assert.ok(!info.isSymbolicLink());if(info.isDirectory())for(const name of await readdir(path))await noLinks(join(path,name));}
 
-let routing,currentStep=null;
+let routing;
 try{
  // Only roots created by this runner are swept, and only under the strict name pattern.
  // The root of this run is excluded because mkdtemp already created it above.
@@ -255,6 +271,7 @@ finally{
  try{await routing?.close();}catch(error){if(evidence.status==='passed'){evidence.status='failed';process.exitCode=1;}console.error(error);}
  NativeHostTransport.prototype.emit=emit;
  evidence.nativeEvents=nativeEventSummary();evidence.workerMessages=workerMessageSummary();
+ evidence.hostLifecycle=hostLifecycle;
  if(evidence.status==='passed'){await noLinks(temporary);await removeOwnedTree(temporary);evidence.temporaryRemoved=true;}
  await save();
 }

@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: native host executable is delivered
+ok 1 - native host executable is delivered
+  ---
+  duration_ms: 0.5539
+  type: 'test'
+  ...
+# Subtest: native host rejects an oversized frame before reading its body
+ok 2 - native host rejects an oversized frame before reading its body
+  ---
+  duration_ms: 70.0502
+  type: 'test'
+  ...
+# Subtest: native host rejects a run before prepare without exposing supplied paths
+ok 3 - native host rejects a run before prepare without exposing supplied paths
+  ---
+  duration_ms: 84.7845
+  type: 'test'
+  ...
+# Subtest: native host rejects malformed UTF-8 and incomplete frames
+ok 4 - native host rejects malformed UTF-8 and incomplete frames
+  ---
+  duration_ms: 146.0527
+  type: 'test'
+  ...
+# Subtest: native host rejects duplicate control keys
+ok 5 - native host rejects duplicate control keys
+  ---
+  duration_ms: 82.7072
+  type: 'test'
+  ...
+# Subtest: native host validates PDF sample requests and result envelopes independently
+ok 6 - native host validates PDF sample requests and result envelopes independently
+  ---
+  duration_ms: 782.546
+  type: 'test'
+  ...
+# Subtest: native host confines Agent material frames to one bound document
+ok 7 - native host confines Agent material frames to one bound document
+  ---
+  duration_ms: 1387.1941
+  type: 'test'
+  ...
+# Subtest: native host closes publisher request and result shapes and checkpoint stages
+ok 8 - native host closes publisher request and result shapes and checkpoint stages
+  ---
+  duration_ms: 4992.7353
+  type: 'test'
+  ...
+# Subtest: native host binds sealed publisher references and all publish checkpoints
+ok 9 - native host binds sealed publisher references and all publish checkpoints
+  ---
+  duration_ms: 1030.6003
+  type: 'test'
+  ...
+# Subtest: native host binds read-only plan to sealed files and size receipt
+ok 10 - native host binds read-only plan to sealed files and size receipt
+  ---
+  duration_ms: 1477.3373
+  type: 'test'
+  ...
+# Subtest: native host binds safe-text result to its request and fixed case-relative files
+ok 11 - native host binds safe-text result to its request and fixed case-relative files
+  ---
+  duration_ms: 1048.6359
+  type: 'test'
+  ...
+# Subtest: native host accepts only fixed safe PDF sample error frames
+ok 12 - native host accepts only fixed safe PDF sample error frames
+  ---
+  duration_ms: 754.1037
+  type: 'test'
+  ...
+# Subtest: history witness input and recorded receipt stay closed in the Native validator
+ok 13 - history witness input and recorded receipt stay closed in the Native validator
+  ---
+  duration_ms: 1551.5406
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13858.869

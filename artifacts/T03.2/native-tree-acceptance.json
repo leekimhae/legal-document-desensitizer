@@ -4,22 +4,22 @@
   "passed": true,
   "probeOnly": true,
   "sourceSha256": {
-    "desktop/native/SidecarHost.cs": "ffaf48f7efe9637dd41f9e7ebe1ef2453a1cb0ac69c120610d48c954b5e434fe",
+    "desktop/native/SidecarHost.cs": "68e79f2ce2b928a4f1df895c9605a4448896d781a138ed2c89666f4bdb15c140",
     "tools/acceptance/run-sidecar-native-tree.mjs": "6a356568ba2cf3409384611e51d3fee7af1ad721bde8eb1145d6f88dd663833e",
     "tests/product/sidecar-native-acceptance-contract.test.mjs": "0b7bfade50be24637c700c13ac42ad8f37ef07c021cfe5dc1ea48d7bbe43ad39"
   },
   "generatedSha256": {
     "probe": "f60bb7fa1bef87fa8173474cab9188b1a3371c0973eded3dc4097f104bd8bc54",
     "integrity": "bffd0e5d1179001fb45514349f3e22123bf2bce8a607ecaa461e78216331a40c",
-    "binary": "ce2c4b22a10788f8467d2aa20421f72363e9f4af777b849305703ec4643c75f0"
+    "binary": "8277fe90288a2342fe0f310010572e6047358e39920b6deec9a4f2fdc7eccc0e"
   },
   "evidence": [
     {
       "mode": "terminate",
       "passed": true,
       "pids": [
-        31188,
-        26152
+        18116,
+        15604
       ],
       "checks": {
         "parentAndChildDead": true,
@@ -37,21 +37,21 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "prepared",
-          "jobId": "af8f4803-8fc2-4f0b-bc31-96470b9850fb",
-          "sid": "S-1-15-2-2941798236-3346582366-4207605081-3320356704-568437235-3740883372-39033338"
+          "jobId": "e502757d-d6f6-44ed-bcdc-e14d98e860dc",
+          "sid": "S-1-15-2-2101899300-3408939784-4170015508-3987808095-1847158711-3815901161-3090016009"
         },
         {
           "protocolVersion": 1,
           "type": "host",
           "event": "started",
-          "jobId": "af8f4803-8fc2-4f0b-bc31-96470b9850fb",
-          "pid": 31188
+          "jobId": "e502757d-d6f6-44ed-bcdc-e14d98e860dc",
+          "pid": 18116
         },
         {
           "protocolVersion": 1,
           "type": "host",
           "event": "exited",
-          "jobId": "af8f4803-8fc2-4f0b-bc31-96470b9850fb",
+          "jobId": "e502757d-d6f6-44ed-bcdc-e14d98e860dc",
           "exitCode": 125,
           "stderrBytes": 22,
           "treeReaped": true
@@ -60,7 +60,7 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "cleaned",
-          "jobId": "af8f4803-8fc2-4f0b-bc31-96470b9850fb",
+          "jobId": "e502757d-d6f6-44ed-bcdc-e14d98e860dc",
           "runtimeAclRemoved": true,
           "profileDeleted": true
         }
@@ -78,8 +78,8 @@
       "mode": "parent-eof",
       "passed": true,
       "pids": [
-        31816,
-        536
+        3184,
+        21676
       ],
       "checks": {
         "parentAndChildDead": true,
@@ -97,15 +97,15 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "prepared",
-          "jobId": "3b2b96b4-6f9d-4449-b294-a51a00d8d621",
-          "sid": "S-1-15-2-2681398796-3170154835-3919174645-1699513428-2841811986-2471627332-2888730049"
+          "jobId": "d5114cf3-2597-4088-8713-25e7fd432742",
+          "sid": "S-1-15-2-654258320-2263569137-310170740-1229815580-513137816-372073620-2174404829"
         },
         {
           "protocolVersion": 1,
           "type": "host",
           "event": "started",
-          "jobId": "3b2b96b4-6f9d-4449-b294-a51a00d8d621",
-          "pid": 31816
+          "jobId": "d5114cf3-2597-4088-8713-25e7fd432742",
+          "pid": 3184
         },
         {
           "protocolVersion": 1,
@@ -117,7 +117,7 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "exited",
-          "jobId": "3b2b96b4-6f9d-4449-b294-a51a00d8d621",
+          "jobId": "d5114cf3-2597-4088-8713-25e7fd432742",
           "exitCode": 125,
           "stderrBytes": 22,
           "treeReaped": true
@@ -136,8 +136,8 @@
       "mode": "host-kill",
       "passed": true,
       "pids": [
-        5792,
-        31788
+        14784,
+        12928
       ],
       "checks": {
         "parentAndChildDead": true,
@@ -155,15 +155,15 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "prepared",
-          "jobId": "f76105d8-5e40-4ca5-97d9-db12133e58a5",
-          "sid": "S-1-15-2-3889605620-3707582056-897571480-768788171-1568038717-3097414269-2207814799"
+          "jobId": "17516c05-7d32-474e-917e-0b5e8bbd835e",
+          "sid": "S-1-15-2-587837636-1713708383-2495120842-1110618276-3633897882-1682537685-3426598941"
         },
         {
           "protocolVersion": 1,
           "type": "host",
           "event": "started",
-          "jobId": "f76105d8-5e40-4ca5-97d9-db12133e58a5",
-          "pid": 5792
+          "jobId": "17516c05-7d32-474e-917e-0b5e8bbd835e",
+          "pid": 14784
         }
       ],
       "recovery": [
@@ -179,8 +179,8 @@
       "mode": "bad-header",
       "passed": true,
       "pids": [
-        21484,
-        14616
+        24220,
+        14056
       ],
       "checks": {
         "parentAndChildDead": true,
@@ -198,15 +198,15 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "prepared",
-          "jobId": "fbd712f3-3310-4180-9989-dba67e584462",
-          "sid": "S-1-15-2-4122008617-442873538-2774148458-1978654956-3358341405-3638465090-930002307"
+          "jobId": "85646df6-6e26-4980-aeac-22d716d42d55",
+          "sid": "S-1-15-2-576808587-1983345649-1000320483-2686156585-2552727737-3594814953-485857762"
         },
         {
           "protocolVersion": 1,
           "type": "host",
           "event": "started",
-          "jobId": "fbd712f3-3310-4180-9989-dba67e584462",
-          "pid": 21484
+          "jobId": "85646df6-6e26-4980-aeac-22d716d42d55",
+          "pid": 24220
         },
         {
           "protocolVersion": 1,
@@ -218,7 +218,7 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "exited",
-          "jobId": "fbd712f3-3310-4180-9989-dba67e584462",
+          "jobId": "85646df6-6e26-4980-aeac-22d716d42d55",
           "exitCode": 125,
           "stderrBytes": 0,
           "treeReaped": true
@@ -227,7 +227,7 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "cleaned",
-          "jobId": "fbd712f3-3310-4180-9989-dba67e584462",
+          "jobId": "85646df6-6e26-4980-aeac-22d716d42d55",
           "runtimeAclRemoved": true,
           "profileDeleted": true
         }
@@ -245,8 +245,8 @@
       "mode": "bad-type",
       "passed": true,
       "pids": [
-        20108,
-        22484
+        3064,
+        23528
       ],
       "checks": {
         "parentAndChildDead": true,
@@ -264,15 +264,15 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "prepared",
-          "jobId": "cfff6f17-eab9-40d4-8d82-8e93825ada05",
-          "sid": "S-1-15-2-3489547459-815150945-2687075703-2324556402-2126413890-196755062-465268975"
+          "jobId": "34c3ee44-05f5-4006-ba6e-4112357e1a88",
+          "sid": "S-1-15-2-384975767-1315557465-2839049568-1522372537-3456669310-3381064835-2609206691"
         },
         {
           "protocolVersion": 1,
           "type": "host",
           "event": "started",
-          "jobId": "cfff6f17-eab9-40d4-8d82-8e93825ada05",
-          "pid": 20108
+          "jobId": "34c3ee44-05f5-4006-ba6e-4112357e1a88",
+          "pid": 3064
         },
         {
           "protocolVersion": 1,
@@ -284,7 +284,7 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "exited",
-          "jobId": "cfff6f17-eab9-40d4-8d82-8e93825ada05",
+          "jobId": "34c3ee44-05f5-4006-ba6e-4112357e1a88",
           "exitCode": 125,
           "stderrBytes": 0,
           "treeReaped": true
@@ -293,7 +293,7 @@
           "protocolVersion": 1,
           "type": "host",
           "event": "cleaned",
-          "jobId": "cfff6f17-eab9-40d4-8d82-8e93825ada05",
+          "jobId": "34c3ee44-05f5-4006-ba6e-4112357e1a88",
           "runtimeAclRemoved": true,
           "profileDeleted": true
         }

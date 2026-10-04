@@ -9,6 +9,7 @@ import { importedInputs } from '../import/import-store.ts';
 import { recoverRegionInputs } from '../case/region-input-stage.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
+import { WorkspaceError } from '../workspace/layout.ts';
 import { strictJson } from '../ipc/strict-json.ts';
 import { validateMineruHandoff } from './mineru-handoff.ts';
 import { validateOcrArtifacts } from './mineru-ocr-service.ts';
@@ -93,7 +94,10 @@ export class RouteRecordStore {
      return result.sort(compareRouteSummaries);
     }finally{await broker.close();}
    });
-  }catch{throw new SidecarError('INVALID_RESPONSE');}
+  }catch(error){
+   if(error instanceof WorkspaceError&&error.code==='BUSY')throw error;
+   throw new SidecarError('INVALID_RESPONSE');
+  }
  }
  async ocrSource(workspaceId:string,materialId:string){
   const inputs=await this.inputs(workspaceId),source=inputs.find(item=>item.materialId===materialId);

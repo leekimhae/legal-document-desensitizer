@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the checked-in resolution contracts are regenerated from the contract, not hand-edited
+ok 1 - the checked-in resolution contracts are regenerated from the contract, not hand-edited
+  ---
+  duration_ms: 175.6729
+  type: 'test'
+  ...
+# Subtest: every declared category is either value-identified or ambiguous, and only a resident ID anchors
+ok 2 - every declared category is either value-identified or ambiguous, and only a resident ID anchors
+  ---
+  duration_ms: 0.549
+  type: 'test'
+  ...
+# Subtest: the resolution contract agrees across all three languages and passes its own schema
+ok 3 - the resolution contract agrees across all three languages and passes its own schema
+  ---
+  duration_ms: 144.9912
+  type: 'test'
+  ...
+# Subtest: the receipt contract accepts what the engine really produces
+ok 4 - the receipt contract accepts what the engine really produces
+  ---
+  duration_ms: 3.8452
+  type: 'test'
+  ...
+# Subtest: the receipt contract rejects a receipt that would misplace or merge a person
+ok 5 - the receipt contract rejects a receipt that would misplace or merge a person
+  ---
+  duration_ms: 5.3543
+  type: 'test'
+  ...
+# Subtest: a conflicted case is represented as a question, never as a guessed token
+ok 6 - a conflicted case is represented as a question, never as a guessed token
+  ---
+  duration_ms: 141.0976
+  type: 'test'
+  ...
+# Subtest: a decision is the smallest vocabulary that can state every answer, and every misuse is refused
+ok 7 - a decision is the smallest vocabulary that can state every answer, and every misuse is refused
+  ---
+  duration_ms: 136.8823
+  type: 'test'
+  ...
+# Subtest: the engine refuses a decision it cannot honour rather than applying part of it
+ok 8 - the engine refuses a decision it cannot honour rather than applying part of it
+  ---
+  duration_ms: 558.3761
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1486.6799

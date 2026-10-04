@@ -1,0 +1,41 @@
+ok   M1-one-axis-is-renamed-in-the-declaration-table [declarations]
+      declared: declarations-restate-the-task-book, delivery-pin-restates-the-declarations, every-axis-is-covered-by-a-check
+      observed: declarations-restate-the-task-book, delivery-pin-restates-the-declarations, every-axis-is-covered-by-a-check
+ok   M2-the-reader-digests-pocket-sized-payloads [reader]
+      declared: core/license-texts-exist-in-the-archive, full/license-texts-exist-in-the-archive
+      observed: core/license-texts-exist-in-the-archive, full/license-texts-exist-in-the-archive
+ok   M3-the-generator-states-a-size-with-no-digest [generator]
+      declared: full/license-texts-exist-in-the-archive
+      observed: full/license-texts-exist-in-the-archive
+ok   M4-the-board-scans-one-fewer-rule-than-it-declares [harness]
+      declared: full/named-residue-hits-are-the-declared-ones, full/residue-content-rules-hold
+      observed: full/named-residue-hits-are-the-declared-ones, full/residue-content-rules-hold
+ok   M5-a-delivered-document-is-edited-after-it-was-generated [documents]
+      declared: core/deliverable-digests-match-disk, core/delivery-pin-matches-delivery, core/version-readings-agree, full/deliverable-digests-match-disk, full/delivery-pin-matches-delivery, full/version-readings-agree
+      observed: core/deliverable-digests-match-disk, core/delivery-pin-matches-delivery, core/version-readings-agree, full/deliverable-digests-match-disk, full/delivery-pin-matches-delivery, full/version-readings-agree
+clean control: before=[] after=[] over 66 checks
+restored: true
+documents: 逐字节还原（7 份，含 regenerate）
+T09.5 mutation attribution: passed (5/5 mutations landed exactly where declared) -> artifacts/T09.5/release-mutations.json
+✔ the artifact exists, aggregates its own status, and names its failures in both directions (1.1324ms)
+✔ the task book row is recorded verbatim, and the axes it names are the ones the artifact binds (1.0769ms)
+✔ the check table is unique, self-describing, and partitioned into axes and contract checks (0.3448ms)
+✔ the three deliverables are on disk under each release folder, and the manifest lists them (2.2249ms)
+✔ the final NOTICE is a document the draft was not, and no shipped file carries a placeholder (1.2553ms)
+✔ the archive on disk is the one the documents name, re-read by a third reader (36.3191ms)
+✔ the portable manifest inside the archive accounts for every entry but itself, and its digests reproduce (118.0902ms)
+✔ every licence text the manifest claims to have read is in the archive, and the summary recounts the rows (16.3848ms)
+✔ every residue hit resolves to a component, and none of them is this project's (0.3678ms)
+✔ the T00.2 gates hold, the weights directory is exactly the declared set, and the versions agree (0.3179ms)
+✔ the pin restates the declarations, and its per-profile readings are the delivered ones (1.6056ms)
+✔ every source this板块 binds is on disk at the digest the artifact recorded (2.6031ms)
+✔ no reading carries an absolute path or corpus content (0.3711ms)
+✔ the mutation report shows the board would have gone red, on a tree it put back (1.8967ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1688.6748

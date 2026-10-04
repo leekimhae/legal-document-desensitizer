@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: deadline spent before the first engine persists TIMEOUT without blocking subsequent routes
+ok 1 - deadline spent before the first engine persists TIMEOUT without blocking subsequent routes
+  ---
+  duration_ms: 125.5697
+  type: 'test'
+  ...
+# Subtest: completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation
+ok 2 - completed routes record fixed UTC completion, monotonic total and engine version/duration on success failure cancellation
+  ---
+  duration_ms: 6.1201
+  type: 'test'
+  ...
+# Subtest: text and scanned PDFs choose the sampled engine and expose metadata only
+ok 3 - text and scanned PDFs choose the sampled engine and expose metadata only
+  ---
+  duration_ms: 1.694
+  type: 'test'
+  ...
+# Subtest: recoverable failures use the other engine once with a shared deadline
+ok 4 - recoverable failures use the other engine once with a shared deadline
+  ---
+  duration_ms: 1.3813
+  type: 'test'
+  ...
+# Subtest: every non-recoverable or unknown error terminates without fallback
+ok 5 - every non-recoverable or unknown error terminates without fallback
+  ---
+  duration_ms: 3.2424
+  type: 'test'
+  ...
+# Subtest: sample failure creates a zero-attempt final record and starts no engine
+ok 6 - sample failure creates a zero-attempt final record and starts no engine
+  ---
+  duration_ms: 0.3534
+  type: 'test'
+  ...
+# Subtest: forced engines skip sampling; non-PDF never reaches MinerU
+ok 7 - forced engines skip sampling; non-PDF never reaches MinerU
+  ---
+  duration_ms: 1.4012
+  type: 'test'
+  ...
+# Subtest: handoff records quality rejection and only automatic mode switches engine
+ok 8 - handoff records quality rejection and only automatic mode switches engine
+  ---
+  duration_ms: 1.2037
+  type: 'test'
+  ...
+# Subtest: busy rejection, close cancellation and pre-engine cancellation persist only safe records
+ok 9 - busy rejection, close cancellation and pre-engine cancellation persist only safe records
+  ---
+  duration_ms: 0.9873
+  type: 'test'
+  ...
+# Subtest: a failed immutable commit blocks requests until successful recovery
+ok 10 - a failed immutable commit blocks requests until successful recovery
+  ---
+  duration_ms: 0.7388
+  type: 'test'
+  ...
+# Subtest: transient workspace contention stays retryable and never blocks the instance
+ok 11 - transient workspace contention stays retryable and never blocks the instance
+  ---
+  duration_ms: 0.5758
+  type: 'test'
+  ...
+# Subtest: a spent deadline or late cancellation cannot start a fallback or publish success
+ok 12 - a spent deadline or late cancellation cannot start a fallback or publish success
+  ---
+  duration_ms: 0.7256
+  type: 'test'
+  ...
+# Subtest: failed attempts preserve only validated real child identities
+ok 13 - failed attempts preserve only validated real child identities
+  ---
+  duration_ms: 0.7444
+  type: 'test'
+  ...
+# Subtest: child normalization never turns path or imported-source failures into recoverable transport errors
+ok 14 - child normalization never turns path or imported-source failures into recoverable transport errors
+  ---
+  duration_ms: 0.3376
+  type: 'test'
+  ...
+# Subtest: both child services classify final lease cleanup failure as isolation failure and remain blocked
+ok 15 - both child services classify final lease cleanup failure as isolation failure and remain blocked
+  ---
+  duration_ms: 1.7649
+  type: 'test'
+  ...
+# Subtest: isolation failure takes precedence over cancellation and blocks the coordinator until recovery
+ok 16 - isolation failure takes precedence over cancellation and blocks the coordinator until recovery
+  ---
+  duration_ms: 0.5287
+  type: 'test'
+  ...
+# Subtest: a source-mismatched sample is discarded before final failure persistence
+ok 17 - a source-mismatched sample is discarded before final failure persistence
+  ---
+  duration_ms: 0.352
+  type: 'test'
+  ...
+# Subtest: recovery calls both children despite first failure and retries only failures after locks are released
+ok 18 - recovery calls both children despite first failure and retries only failures after locks are released
+  ---
+  duration_ms: 0.5311
+  type: 'test'
+  ...
+# Subtest: a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine
+ok 19 - a recoverable child is recovered before fallback so the next lawyer retry uses its selected engine
+  ---
+  duration_ms: 0.8579
+  type: 'test'
+  ...
+# Subtest: recovery failure stops fallback, preserves the original attempt and requires explicit recovery
+ok 20 - recovery failure stops fallback, preserves the original attempt and requires explicit recovery
+  ---
+  duration_ms: 0.4879
+  type: 'test'
+  ...
+# Subtest: recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt
+ok 21 - recovery spends the shared deadline and cannot fabricate an unstarted fallback attempt
+  ---
+  duration_ms: 0.824
+  type: 'test'
+  ...
+# Subtest: a recoverable error beyond the deadline still recovers its child before the next lawyer retry
+ok 22 - a recoverable error beyond the deadline still recovers its child before the next lawyer retry
+  ---
+  duration_ms: 1.0362
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 325.002

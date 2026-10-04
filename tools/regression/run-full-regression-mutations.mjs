@@ -277,16 +277,11 @@ const MUTATIONS = [
   {
     id: 'M7-overlap-over-the-limit',
     kind: 'partition',
-    what: '再让 6 份文件同属两类，把重叠数推过上限 6',
+    what: '再让 1 份文件同属两类，把重叠数从 6 推过上限 6',
     declared: ['the-overlap-between-categories-is-declared-and-small'],
     anchor: "  恶意文件: [\n    'python-core/tests/test_pdf_quality.py',",
     replacement: '  恶意文件: [\n'
       + "    'python-core/tests/test_self_check.py',\n"
-      + "    'python-core/tests/test_office_text.py',\n"
-      + "    'python-core/tests/test_atomic_release.py',\n"
-      + "    'tests/product/atomic-file.test.mjs',\n"
-      + "    'tests/product/document-routing.test.mjs',\n"
-      + "    'tests/product/workspace-store.test.mjs',\n"
       + "    'python-core/tests/test_pdf_quality.py',",
     observe: null,
   },

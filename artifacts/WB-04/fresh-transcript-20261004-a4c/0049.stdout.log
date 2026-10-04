@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: the sequence closes the door before it sweeps the room
+ok 1 - the sequence closes the door before it sweeps the room
+  ---
+  duration_ms: 41.6665
+  type: 'test'
+  ...
+# Subtest: an unconfirmed reclaim blocks the session instead of moving the case
+ok 2 - an unconfirmed reclaim blocks the session instead of moving the case
+  ---
+  duration_ms: 0.1983
+  type: 'test'
+  ...
+# Subtest: a new case that cannot be opened leaves the session on the old one
+ok 3 - a new case that cannot be opened leaves the session on the old one
+  ---
+  duration_ms: 0.4873
+  type: 'test'
+  ...
+# Subtest: a switch already in flight rejects the next one rather than interleaving
+ok 4 - a switch already in flight rejects the next one rather than interleaving
+  ---
+  duration_ms: 0.355
+  type: 'test'
+  ...
+# Subtest: the epoch and the case identity are separate conditions, and both are checked
+ok 5 - the epoch and the case identity are separate conditions, and both are checked
+  ---
+  duration_ms: 0.2259
+  type: 'test'
+  ...
+# Subtest: a channel that leaves stops being cancelled
+ok 6 - a channel that leaves stops being cancelled
+  ---
+  duration_ms: 0.367
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.722

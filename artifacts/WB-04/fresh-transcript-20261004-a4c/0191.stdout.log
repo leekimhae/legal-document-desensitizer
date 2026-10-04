@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: T00.5 accepts seven architecture decisions and keeps ten implementation gates explicit
+ok 1 - T00.5 accepts seven architecture decisions and keeps ten implementation gates explicit
+  ---
+  duration_ms: 68.6785
+  type: 'test'
+  ...
+# Subtest: T00.5 requires an Electron authority boundary and a sandboxed local renderer
+ok 2 - T00.5 requires an Electron authority boundary and a sandboxed local renderer
+  ---
+  duration_ms: 261.5492
+  type: 'test'
+  ...
+# Subtest: T00.5 prohibits a network sidecar and sensitive process arguments
+ok 3 - T00.5 prohibits a network sidecar and sensitive process arguments
+  ---
+  duration_ms: 268.3666
+  type: 'test'
+  ...
+# Subtest: T00.5 requires AppContainer and Job Object isolation without a production fallback
+ok 4 - T00.5 requires AppContainer and Job Object isolation without a production fallback
+  ---
+  duration_ms: 399.1985
+  type: 'test'
+  ...
+# Subtest: T00.5 gives every job a disposable AppContainer identity and cleans abandoned profiles
+ok 5 - T00.5 gives every job a disposable AppContainer identity and cleans abandoned profiles
+  ---
+  duration_ms: 321.6842
+  type: 'test'
+  ...
+# Subtest: T00.5 freezes race-free process launch and exact handle inheritance
+ok 6 - T00.5 freezes race-free process launch and exact handle inheritance
+  ---
+  duration_ms: 261.6221
+  type: 'test'
+  ...
+# Subtest: T00.5 preserves offline-by-default boundaries without overstating Electron containment
+ok 7 - T00.5 preserves offline-by-default boundaries without overstating Electron containment
+  ---
+  duration_ms: 262.4576
+  type: 'test'
+  ...
+# Subtest: T00.5 blocks renderer-originated network requests in every session partition
+ok 8 - T00.5 blocks renderer-originated network requests in every session partition
+  ---
+  duration_ms: 197.654
+  type: 'test'
+  ...
+# Subtest: T00.5 keeps private workspaces separate from the Agent publication directory
+ok 9 - T00.5 keeps private workspaces separate from the Agent publication directory
+  ---
+  duration_ms: 590.7837
+  type: 'test'
+  ...
+# Subtest: T00.5 keeps persistent identity mappings under Electron Main ownership
+ok 10 - T00.5 keeps persistent identity mappings under Electron Main ownership
+  ---
+  duration_ms: 63.1869
+  type: 'test'
+  ...
+# Subtest: T00.5 requires exact runtime artifacts and controlled schema migration
+ok 11 - T00.5 requires exact runtime artifacts and controlled schema migration
+  ---
+  duration_ms: 320.0962
+  type: 'test'
+  ...
+# Subtest: T00.5 carries forward upstream license and parser safety blocks
+ok 12 - T00.5 carries forward upstream license and parser safety blocks
+  ---
+  duration_ms: 193.3245
+  type: 'test'
+  ...
+# Subtest: T00.5 rejects changing an accepted decision into an unresolved proposal
+ok 13 - T00.5 rejects changing an accepted decision into an unresolved proposal
+  ---
+  duration_ms: 64.8656
+  type: 'test'
+  ...
+# Subtest: T00.5 report content is integrity-bound to the machine baseline
+ok 14 - T00.5 report content is integrity-bound to the machine baseline
+  ---
+  duration_ms: 67.48
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3419.7683

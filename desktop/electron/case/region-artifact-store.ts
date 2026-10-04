@@ -6,7 +6,7 @@ import { SENSITIVE_REGION_MAX_JOB_OUTPUT_BYTES,
   SENSITIVE_REGION_MAX_OUTPUT_BYTES } from '../../shared/region-contract.ts';
 import { regionManifestSchema, regionWorkerReceiptSchema,
   type RegionManifest } from '../../shared/region-render-contract.ts';
-import { NativePathBroker, type NativeInfo } from '../paths/native-broker.ts';
+import { NativePathBroker, PathError, type NativeInfo } from '../paths/native-broker.ts';
 
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex');
 const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
@@ -55,7 +55,7 @@ async function pageInfo(broker: NativePathBroker, path: string, parent: string,
     const check = { anchor: parent, anchorIdentity: parentIdentity };
     const info = await broker.inspect(path, check);
     if (info.directory || info.bytes !== expected.bytes || info.bytes < 33
-        || info.bytes > SENSITIVE_REGION_MAX_OUTPUT_BYTES) throw Error();
+        || info.bytes > SENSITIVE_REGION_MAX_OUTPUT_BYTES) throw new RegionArtifactError(code);
     const exact = { ...check, identity: info.identity,
       maxBytes: SENSITIVE_REGION_MAX_OUTPUT_BYTES };
     const header = await broker.readPrefix(path, 33, exact);
@@ -64,9 +64,23 @@ async function pageInfo(broker: NativePathBroker, path: string, parent: string,
         || header.readUInt32BE(16) !== expected.width
         || header.readUInt32BE(20) !== expected.height
         || header[24] !== 8 || ![2, 6].includes(header[25])
-        || await broker.hash(path, exact) !== expected.sha256) throw Error();
+        || await broker.hash(path, exact) !== expected.sha256) throw new RegionArtifactError(code);
     return info;
-  } catch { throw new RegionArtifactError(code); }
+  } catch (error) {
+    if (error instanceof RegionArtifactError) throw error;
+    if (code === 'SENSITIVE_REGION_OUTPUT_INVALID')
+      throw new RegionArtifactError(code, error);
+    if ((error as NodeJS.ErrnoException)?.code === 'ENOENT')
+      throw new RegionArtifactError(code, error);
+    if (error instanceof PathError && error.code === 'PATH_IO') {
+      // PATH_IO also represents access and other native failures. Only an
+      // independently observed missing owned PNG is an artifact blocker.
+      let missing: boolean;
+      try { missing = !(await present(path)); } catch { throw error; }
+      if (missing) throw new RegionArtifactError(code, error);
+    }
+    throw error;
+  }
 }
 
 function manifestDigest(manifest: Omit<RegionManifest, 'renderDigest'>): string {
@@ -176,22 +190,20 @@ async function storedPage(broker: NativePathBroker, caseRoot: string,
   item: RegionManifest['pages'][number]): Promise<{ path: string; info: NativeInfo;
   pageRoot: string; pageRootIdentity: string }> {
   const code = 'SENSITIVE_REGION_MANIFEST_TAMPERED';
-  try {
-    const rootInfo = await broker.inspect(caseRoot);
-    const candidate = join(caseRoot, '05_发布暂存');
-    const candidateInfo = await broker.inspect(candidate,
-      { anchor: caseRoot, anchorIdentity: rootInfo.identity });
-    const region = join(candidate, 'regions');
-    const regionInfo = await broker.inspect(region,
-      { anchor: candidate, anchorIdentity: candidateInfo.identity });
-    const pageRoot = join(region, 'pages');
-    const pageRootInfo = await broker.inspect(pageRoot,
-      { anchor: region, anchorIdentity: regionInfo.identity });
-    const path = join(pageRoot, `${item.sha256}.png`);
-    const info = await pageInfo(broker, path, pageRoot, pageRootInfo.identity,
-      item, code);
-    return { path, info, pageRoot, pageRootIdentity: pageRootInfo.identity };
-  } catch { throw new RegionArtifactError(code); }
+  const rootInfo = await broker.inspect(caseRoot);
+  const candidate = join(caseRoot, '05_发布暂存');
+  const candidateInfo = await broker.inspect(candidate,
+    { anchor: caseRoot, anchorIdentity: rootInfo.identity });
+  const region = join(candidate, 'regions');
+  const regionInfo = await broker.inspect(region,
+    { anchor: candidate, anchorIdentity: candidateInfo.identity });
+  const pageRoot = join(region, 'pages');
+  const pageRootInfo = await broker.inspect(pageRoot,
+    { anchor: region, anchorIdentity: regionInfo.identity });
+  const path = join(pageRoot, `${item.sha256}.png`);
+  const info = await pageInfo(broker, path, pageRoot, pageRootInfo.identity,
+    item, code);
+  return { path, info, pageRoot, pageRootIdentity: pageRootInfo.identity };
 }
 
 export async function verifyRegionManifest(broker: NativePathBroker,

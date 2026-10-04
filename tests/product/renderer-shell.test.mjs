@@ -40,11 +40,11 @@ test('four allowlisted routes resolve on entry, reload and history; unknown inpu
   }
 });
 
-test('every stage has an honest prerequisite and unavailable business action', () => {
+test('four stages keep honest prerequisites while the release stage is available', () => {
   for (const stage of stages) {
     assert.ok(stage.prerequisite.length > 5);
     assert.ok(stage.action.length > 1);
-    assert.equal(stage.available, false);
+    assert.equal(stage.available, stage.id === 'publish');
   }
 });
 

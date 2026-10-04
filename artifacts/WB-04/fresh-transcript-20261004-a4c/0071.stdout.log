@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: a plan cleanup refusal retains its isolation error while the caller remains current
+ok 1 - a plan cleanup refusal retains its isolation error while the caller remains current
+  ---
+  duration_ms: 5.08
+  type: 'test'
+  ...
+# Subtest: a concurrent outer cancellation cannot disguise a failed plan cleanup as cancelled
+ok 2 - a concurrent outer cancellation cannot disguise a failed plan cleanup as cancelled
+  ---
+  duration_ms: 0.6994
+  type: 'test'
+  ...
+# Subtest: a retired renderer cannot hide a failed plan cleanup from the outer release controller
+ok 3 - a retired renderer cannot hide a failed plan cleanup from the outer release controller
+  ---
+  duration_ms: 0.5273
+  type: 'test'
+  ...
+# Subtest: an ordinary cancellation remains cancellable after the prepared job was removed
+ok 4 - an ordinary cancellation remains cancellable after the prepared job was removed
+  ---
+  duration_ms: 0.4529
+  type: 'test'
+  ...
+# Subtest: failed plan cleanup closes reclaim even when the release is cancelled
+ok 5 - failed plan cleanup closes reclaim even when the release is cancelled
+  ---
+  duration_ms: 1.6748
+  type: 'test'
+  ...
+# Subtest: failed plan cleanup closes reclaim even when the renderer retires
+ok 6 - failed plan cleanup closes reclaim even when the renderer retires
+  ---
+  duration_ms: 0.4395
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 343.6739

@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: exit-zero UI journey with failed actual control verdict preserves its owned root
+ok 1 - exit-zero UI journey with failed actual control verdict preserves its owned root
+  ---
+  duration_ms: 3.1449
+  type: 'test'
+  ...
+# Subtest: real nonzero Native/lease readings are retained during preassessment and forbid removal
+ok 2 - real nonzero Native/lease readings are retained during preassessment and forbid removal
+  ---
+  duration_ms: 2.5116
+  type: 'test'
+  ...
+# Subtest: complete passing actual UI verdict deletes only owned root and fully reassesses result
+ok 3 - complete passing actual UI verdict deletes only owned root and fully reassesses result
+  ---
+  duration_ms: 1.1288
+  type: 'test'
+  ...
+# Subtest: actual first OCR receipt is persisted and fully checked before entering publication sessions
+ok 4 - actual first OCR receipt is persisted and fully checked before entering publication sessions
+  ---
+  duration_ms: 0.1514
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.3642

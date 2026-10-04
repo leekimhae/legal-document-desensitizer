@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: a proven adoption with successful cleanup remains usable
+ok 1 - a proven adoption with successful cleanup remains usable
+  ---
+  duration_ms: 30.0023
+  type: 'test'
+  ...
+# Subtest: post-write PATH_CHANGED after recover returns closes the actual outer session
+ok 2 - post-write PATH_CHANGED after recover returns closes the actual outer session
+  ---
+  duration_ms: 7.3766
+  type: 'test'
+  ...
+# Subtest: post-write PATH_IO after recover returns closes the actual outer session
+ok 3 - post-write PATH_IO after recover returns closes the actual outer session
+  ---
+  duration_ms: 7.2989
+  type: 'test'
+  ...
+# Subtest: post-write PATH_CHANGED after recover throws closes the actual outer session
+ok 4 - post-write PATH_CHANGED after recover throws closes the actual outer session
+  ---
+  duration_ms: 6.9538
+  type: 'test'
+  ...
+# Subtest: post-write PATH_IO after recover throws closes the actual outer session
+ok 5 - post-write PATH_IO after recover throws closes the actual outer session
+  ---
+  duration_ms: 7.0464
+  type: 'test'
+  ...
+# Subtest: the real snapshot finally cleanup error closes the actual outer session
+ok 6 - the real snapshot finally cleanup error closes the actual outer session
+  ---
+  duration_ms: 8.3594
+  type: 'test'
+  ...
+# Subtest: pre-write PATH_CHANGED at pointer reading 1 remains ordinary without a writer
+ok 7 - pre-write PATH_CHANGED at pointer reading 1 remains ordinary without a writer
+  ---
+  duration_ms: 5.3648
+  type: 'test'
+  ...
+# Subtest: pre-write PATH_IO at pointer reading 1 remains ordinary without a writer
+ok 8 - pre-write PATH_IO at pointer reading 1 remains ordinary without a writer
+  ---
+  duration_ms: 4.4074
+  type: 'test'
+  ...
+# Subtest: pre-write PATH_CHANGED at pointer reading 2 remains ordinary without a writer
+ok 9 - pre-write PATH_CHANGED at pointer reading 2 remains ordinary without a writer
+  ---
+  duration_ms: 4.9059
+  type: 'test'
+  ...
+# Subtest: pre-write PATH_IO at pointer reading 2 remains ordinary without a writer
+ok 10 - pre-write PATH_IO at pointer reading 2 remains ordinary without a writer
+  ---
+  duration_ms: 5.5662
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 603.676

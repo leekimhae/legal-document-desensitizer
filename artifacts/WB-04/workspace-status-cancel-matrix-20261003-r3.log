@@ -1,0 +1,130 @@
+Preparing private checkpoint runtime
+
+[wb04a-release +112ms] prepare trusted window
+[wb04a-release +600ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1146ms] case request policy.get attempt 1
+[wb04a-release +1330ms] case answer policy.get OK 184ms
+[wb04a-release +1330ms] case request policy.set attempt 1
+[wb04a-release +1466ms] case answer policy.set OK 136ms
+[wb04a-release +1466ms] case request scan.run attempt 1
+[wb04a-release +1580ms] case answer scan.run BUSY 114ms
+[wb04a-release +2085ms] case request scan.run attempt 2
+[wb04a-boundary +32531ms] path-grant.applyAcl entry
+[wb04a-boundary +32640ms] path-grant.applyAcl exit OK
+[wb04a-release +58238ms] case answer scan.run OK 56153ms
+[wb04a-release +58238ms] case request resolve.run attempt 1
+[wb04a-boundary +85882ms] path-grant.applyAcl entry
+[wb04a-boundary +85979ms] path-grant.applyAcl exit OK
+[wb04a-release +111440ms] case answer resolve.run OK 53202ms
+[wb04a-release +111860ms] case request review.list attempt 1
+[wb04a-release +112221ms] case answer review.list OK 361ms
+[wb04a-release +112221ms] case request decisions.state attempt 1
+[wb04a-release +112504ms] case answer decisions.state OK 283ms
+[wb04a-release +112506ms] case request review.decide attempt 1
+[wb04a-release +113091ms] case answer review.decide OK 585ms
+[wb04a-release +113091ms] case request decisions.state attempt 1
+[wb04a-release +113381ms] case answer decisions.state OK 290ms
+[wb04a-release +113381ms] case request review.decide attempt 1
+[wb04a-release +113963ms] case answer review.decide OK 582ms
+[wb04a-boundary +142049ms] path-grant.applyAcl entry
+[wb04a-boundary +142149ms] path-grant.applyAcl exit OK
+[wb04a-boundary +194199ms] path-grant.applyAcl entry
+[wb04a-boundary +194300ms] path-grant.applyAcl exit OK
+[wb04a-boundary +247630ms] path-grant.applyAcl entry
+[wb04a-boundary +247734ms] path-grant.applyAcl exit OK
+[wb04a-boundary +299622ms] path-grant.applyAcl entry
+[wb04a-boundary +299720ms] path-grant.applyAcl exit OK
+[wb04a-boundary +352017ms] path-grant.applyAcl entry
+[wb04a-boundary +352118ms] path-grant.applyAcl exit OK
+[wb04a-boundary +406184ms] path-grant.applyAcl entry
+[wb04a-boundary +406286ms] path-grant.applyAcl exit OK
+[wb04a-boundary +458533ms] path-grant.applyAcl entry
+[wb04a-boundary +458633ms] path-grant.applyAcl exit OK
+[wb04a-boundary +512602ms] path-grant.applyAcl entry
+[wb04a-boundary +512703ms] path-grant.applyAcl exit OK
+[wb04a-boundary +564716ms] path-grant.applyAcl entry
+[wb04a-boundary +564829ms] path-grant.applyAcl exit OK
+[wb04a-release +590203ms] case request region.final-plan attempt 1
+[wb04a-release +590353ms] case answer region.final-plan BUSY 150ms
+[wb04a-release +590864ms] case request region.final-plan attempt 2
+[wb04a-boundary +618843ms] path-grant.applyAcl entry
+[wb04a-boundary +618941ms] path-grant.applyAcl exit OK
+[wb04a-boundary +670475ms] path-grant.applyAcl entry
+[wb04a-boundary +670579ms] path-grant.applyAcl exit OK
+[wb04a-release +696206ms] case answer region.final-plan OK 105343ms
+[wb04a-release +697327ms] case request review.preview attempt 1
+[wb04a-release +697499ms] case answer review.preview BUSY 172ms
+[wb04a-release +698008ms] case request review.preview attempt 2
+[wb04a-release +699067ms] case answer review.preview OK 1059ms
+[wb04a-release +699067ms] case request review.readiness attempt 1
+[wb04a-boundary +699067ms] case.handle.review.readiness entry
+[wb04a-boundary +727138ms] path-grant.applyAcl entry
+[wb04a-boundary +727241ms] path-grant.applyAcl exit OK
+[wb04a-boundary +779531ms] path-grant.applyAcl entry
+[wb04a-boundary +779633ms] path-grant.applyAcl exit OK
+[wb04a-boundary +805218ms] case.handle.review.readiness exit OK
+[wb04a-release +805219ms] case answer review.readiness OK 106152ms
+{"task":"WB-04a","phase":"prepare","runId":"cbc364d9-6aae-4307-8f47-efb6cf2e187e","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}
+
+cancel matrix request review.confirm-preview
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer review.confirm-preview OK
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint version-committed
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started

@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: imports a Chinese file unchanged, hashes both copies, protects copy and restores the source record
+ok 1 - imports a Chinese file unchanged, hashes both copies, protects copy and restores the source record
+  ---
+  duration_ms: 980.2391
+  type: 'test'
+  ...
+# Subtest: folder imports report bad files individually and same names from separate selections never overwrite
+ok 2 - folder imports report bad files individually and same names from separate selections never overwrite
+  ---
+  duration_ms: 999.3134
+  type: 'test'
+  ...
+# Subtest: traversal, ADS, device and linked selections cannot be read or imported
+ok 3 - traversal, ADS, device and linked selections cannot be read or imported
+  ---
+  duration_ms: 2871.3182
+  type: 'test'
+  ...
+# Subtest: a linked child in a directory is rejected without traversing its target
+ok 4 - a linked child in a directory is rejected without traversing its target
+  ---
+  duration_ms: 665.6427
+  type: 'test'
+  ...
+# Subtest: internal roots, overlapping folder selections and destination directory collisions are refused
+ok 5 - internal roots, overlapping folder selections and destination directory collisions are refused
+  ---
+  duration_ms: 1287.5872
+  type: 'test'
+  ...
+# Subtest: oversized files and binary text are rejected before successful records are emitted
+ok 6 - oversized files and binary text are rejected before successful records are emitted
+  ---
+  duration_ms: 554.1311
+  type: 'test'
+  ...
+# Subtest: changing the source during copy is detected and never recorded as a successful import
+ok 7 - changing the source during copy is detected and never recorded as a successful import
+  ---
+  duration_ms: 636.81
+  type: 'test'
+  ...
+# Subtest: mutated stored copies fail revalidation and never restore success after reopening
+ok 8 - mutated stored copies fail revalidation and never restore success after reopening
+  ---
+  duration_ms: 720.3754
+  type: 'test'
+  ...
+# Subtest: copy flush failures do not commit documents, and receipt failures cannot report success
+ok 9 - copy flush failures do not commit documents, and receipt failures cannot report success
+  ---
+  duration_ms: 1254.361
+  type: 'test'
+  ...
+# Subtest: existing batch directories and files are never replaced by colliding IDs
+ok 10 - existing batch directories and files are never replaced by colliding IDs
+  ---
+  duration_ms: 501.1956
+  type: 'test'
+  ...
+# Subtest: current source size must fit the remaining capacity at the actual copy boundary
+ok 11 - current source size must fit the remaining capacity at the actual copy boundary
+  ---
+  duration_ms: 188.9023
+  type: 'test'
+  ...
+# Subtest: reopening uses sequence even when the system clock moves backwards
+ok 12 - reopening uses sequence even when the system clock moves backwards
+  ---
+  duration_ms: 1112.8126
+  type: 'test'
+  ...
+# Subtest: text validation scans beyond the header and accepts UTF-16 without altering its bytes
+ok 13 - text validation scans beyond the header and accepts UTF-16 without altering its bytes
+  ---
+  duration_ms: 568.547
+  type: 'test'
+  ...
+# Subtest: overflowing rejection reports fails explicitly instead of silently dropping failed files
+ok 14 - overflowing rejection reports fails explicitly instead of silently dropping failed files
+  ---
+  duration_ms: 819.1136
+  type: 'test'
+  ...
+# Subtest: readers see busy rather than corrupted data while another writer commits its receipt
+ok 15 - readers see busy rather than corrupted data while another writer commits its receipt
+  ---
+  duration_ms: 824.0894
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14316.9069

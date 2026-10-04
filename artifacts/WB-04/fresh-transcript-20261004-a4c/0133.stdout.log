@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: the artifact exists, aggregates its own status and names its failures in both directions
+ok 1 - the artifact exists, aggregates its own status and names its failures in both directions
+  ---
+  duration_ms: 1.3524
+  type: 'test'
+  ...
+# Subtest: the five scenario names are read out of the task book rather than repeated from the runner
+ok 2 - the five scenario names are read out of the task book rather than repeated from the runner
+  ---
+  duration_ms: 1.188
+  type: 'test'
+  ...
+# Subtest: every scenario carries both a condition probe and a behaviour reading, and every probe has one reading
+ok 3 - every scenario carries both a condition probe and a behaviour reading, and every probe has one reading
+  ---
+  duration_ms: 0.2434
+  type: 'test'
+  ...
+# Subtest: a reading that declares an expectation must show that it was measured, and agreement means agreement
+ok 4 - a reading that declares an expectation must show that it was measured, and agreement means agreement
+  ---
+  duration_ms: 0.137
+  type: 'test'
+  ...
+# Subtest: an injected condition names the operating system error it injects, and the set matches the plan
+ok 5 - an injected condition names the operating system error it injects, and the set matches the plan
+  ---
+  duration_ms: 0.1162
+  type: 'test'
+  ...
+# Subtest: the three readings a reader must be able to check by hand carry the values they claim
+ok 6 - the three readings a reader must be able to check by hand carry the values they claim
+  ---
+  duration_ms: 0.0912
+  type: 'test'
+  ...
+# Subtest: every check says what it measured in one line, and a failed check does not read like a success
+ok 7 - every check says what it measured in one line, and a failed check does not read like a success
+  ---
+  duration_ms: 0.1594
+  type: 'test'
+  ...
+# Subtest: the artifact carries no absolute path, no case corpus and no silent redaction
+ok 8 - the artifact carries no absolute path, no case corpus and no silent redaction
+  ---
+  duration_ms: 0.4086
+  type: 'test'
+  ...
+# Subtest: every bound source is the file on disk, including the code that took the readings
+ok 9 - every bound source is the file on disk, including the code that took the readings
+  ---
+  duration_ms: 2.2078
+  type: 'test'
+  ...
+# Subtest: the mutation report shows the harness would have gone red, on a tree it put back
+ok 10 - the mutation report shows the harness would have gone red, on a tree it put back
+  ---
+  duration_ms: 1.119
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.0513

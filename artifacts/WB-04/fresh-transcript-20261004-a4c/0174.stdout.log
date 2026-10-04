@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the checked-in pin is the declared contract, not a transcription of it
+ok 1 - the checked-in pin is the declared contract, not a transcription of it
+  ---
+  duration_ms: 4.1434
+  type: 'test'
+  ...
+# Subtest: the pin passes its own schema, and a tampered pin does not
+ok 2 - the pin passes its own schema, and a tampered pin does not
+  ---
+  duration_ms: 4.9804
+  type: 'test'
+  ...
+# Subtest: the token label table is the catalogue, not a second copy of it
+ok 3 - the token label table is the catalogue, not a second copy of it
+  ---
+  duration_ms: 0.7899
+  type: 'test'
+  ...
+# Subtest: every refusal code has a sentence, in whichever table owns it
+ok 4 - every refusal code has a sentence, in whichever table owns it
+  ---
+  duration_ms: 0.4223
+  type: 'test'
+  ...
+# Subtest: the two code sets partition the layer without overlapping or duplicating
+ok 5 - the two code sets partition the layer without overlapping or duplicating
+  ---
+  duration_ms: 0.1575
+  type: 'test'
+  ...
+# Subtest: a token is a bracketed label followed by ASCII digits, and nothing else
+ok 6 - a token is a bracketed label followed by ASCII digits, and nothing else
+  ---
+  duration_ms: 0.2984
+  type: 'test'
+  ...
+# Subtest: the full-width trap is refused in this language, as it is in Python
+ok 7 - the full-width trap is refused in this language, as it is in Python
+  ---
+  duration_ms: 0.1708
+  type: 'test'
+  ...
+# Subtest: the length bound is counted in code points, and a real label is required
+ok 8 - the length bound is counted in code points, and a real label is required
+  ---
+  duration_ms: 0.1051
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.806

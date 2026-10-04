@@ -1,0 +1,33 @@
+**********************
+PowerShell transcript start
+Start time: 20261003231240
+Username: LEE\29628
+RunAs User: LEE\29628
+Configuration Name: 
+Machine: LEE (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -NoProfile -File C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\workspace-status-resume-driver-20261003-r3-r3.ps1
+Process ID: 26920
+PSVersion: 7.6.5
+PSEdition: Core
+GitCommitId: 7.6.5
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+{"status":"passed","mode":"--apply","retainedActualGates":13,"sourceCount":200,"priorCoordinatorActualExitCode":1,"actualProducerReruns":0}
+resumed-ordered-thirteen-gates actual child exit 0
+{"status":"passed","revision":"R3","gates":13,"sourceCount":200,"uiRunId":"092102f8-7f7f-4211-9eb2-1498425c44af"}
+strict-current-ordered-reconcile actual child exit 0
+Line |
+ 110 |  … ess.failure=$_.Exception.Message;Save-Progress;Write-Error $_;exit 1}
+     |                                                   ~~~~~~~~~~~~~~
+     | refresh-workspace-window actual exit 1
+PS>TerminatingError(): "final-twenty-five-gates actual exit 1"
+PS>TerminatingError(workspace-status-resume-driver-20261003-r3-r3.ps1): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: final-twenty-five-gates actual exit 1"
+**********************
+PowerShell transcript end
+End time: 20261003231244
+**********************

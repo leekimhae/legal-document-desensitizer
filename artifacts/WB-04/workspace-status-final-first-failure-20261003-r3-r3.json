@@ -1,0 +1,74 @@
+{
+  "task": "WB-04a",
+  "revision": "R3",
+  "status": "final-first-gate-failed",
+  "capturedAt": "2026-10-03T15:16:06.781Z",
+  "sourceCandidate": {
+    "path": "artifacts/WB-04/workspace-status-candidate-20261003-r3.json",
+    "sha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a"
+  },
+  "sourceCount": 200,
+  "actualOrderedGates": 13,
+  "actualOrderedReconcileExitCode": 0,
+  "actualFinalPassedGates": 0,
+  "finalFailure": {
+    "gate": "refresh-workspace-window",
+    "exitCode": 1,
+    "source": "desktop/electron/workspace-acceptance.ts",
+    "line": 84,
+    "expectedOldText": "尚未发布",
+    "currentPanelText": "发布状态：请在“发布给 Agent”查看",
+    "basis": "Actual out/main/workspace-acceptance.js:127 false !== true; frozen renderer source and corresponding TypeScript assertion read without modification."
+  },
+  "nextRequired": "Review and repair the stale workspace-window acceptance assertion, explicitly bind the revised acceptance fixture, targeted retest, then resume final25. Preserve current product freeze, actual gate exits and failed evidence; do not declare WB-04a complete.",
+  "records": [
+    {
+      "source": "artifacts/WB-04/workspace-status-roll-forward-20261003-r3.json",
+      "path": "artifacts/WB-04/final-first-failure-r3-workspace-status-roll-forward-20261003-r3.json",
+      "bytes": 9864,
+      "sha256": "bff0c66e5a1fbfb25c94d731791f16e5c3a2e73e0eccbcd98eea6c4dd97ea89e"
+    },
+    {
+      "source": "artifacts/WB-04/adoption-ordered-gates-progress.json",
+      "path": "artifacts/WB-04/final-first-failure-r3-adoption-ordered-gates-progress.json",
+      "bytes": 11532,
+      "sha256": "d84e824a5bf4147e5eb1ee201432e99af700898cdefacc2e92baa3b821e53900"
+    },
+    {
+      "source": "artifacts/WB-04/workspace-status-resume-chain-20261003-r3-r3.json",
+      "path": "artifacts/WB-04/final-first-failure-r3-workspace-status-resume-chain-20261003-r3-r3.json",
+      "bytes": 4991,
+      "sha256": "4605da1127b25af913d43469a969b741e61aebedbf0de2625ca2437c7d48c2c3"
+    },
+    {
+      "source": "artifacts/WB-04/workspace-status-resume-chain-20261003-r3-r3.log",
+      "path": "artifacts/WB-04/final-first-failure-r3-workspace-status-resume-chain-20261003-r3-r3.log",
+      "bytes": 1708,
+      "sha256": "cbf9614640b4a32d23ccf63b5821e6bc0e138ba29a350e0578a1439d4280cb87"
+    },
+    {
+      "source": "artifacts/WB-04/workspace-status-ordered-reconcile-20261003-r3.log",
+      "path": "artifacts/WB-04/final-first-failure-r3-workspace-status-ordered-reconcile-20261003-r3.log",
+      "bytes": 115,
+      "sha256": "7a06001c21751b71d98d4e54cd888827eb4ff336ec68a620eaf8cd4dce9d0177"
+    },
+    {
+      "source": "artifacts/WB-04/final-gates-progress.json",
+      "path": "artifacts/WB-04/final-first-failure-r3-final-gates-progress.json",
+      "bytes": 1274,
+      "sha256": "f3b4f12c43d31f464ac64ff50ded50f1059aafedbdf964db5ebac4be88a610e7"
+    },
+    {
+      "source": "artifacts/WB-04/workspace-status-final-foreground-20261003-r3.log",
+      "path": "artifacts/WB-04/final-first-failure-r3-workspace-status-final-foreground-20261003-r3.log",
+      "bytes": 1431,
+      "sha256": "ab7e454fbeb9fdddc86160658ada7f6de9a881953b35a720b697ce900e99cbb9"
+    },
+    {
+      "source": "artifacts/WB-04/workspace-status-final-refresh-workspace-window-20261003-r3.log",
+      "path": "artifacts/WB-04/final-first-failure-r3-workspace-status-final-refresh-workspace-window-20261003-r3.log",
+      "bytes": 1224,
+      "sha256": "12866965b9d1519ca43ce2e324291c66f79b864a966d4d1e2ef73d77e5001853"
+    }
+  ]
+}

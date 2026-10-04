@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: real isolated history repair handles ledger.next and preserves later rollback membership
+ok 1 - real isolated history repair handles ledger.next and preserves later rollback membership
+  ---
+  duration_ms: 194590.7648
+  type: 'test'
+  ...
+# Subtest: real isolated discard preserves both inheriting formed versions
+ok 2 - real isolated discard preserves both inheriting formed versions
+  ---
+  duration_ms: 65102.4388
+  type: 'test'
+  ...
+# Subtest: real isolated discard preserves both protected formed versions
+ok 3 - real isolated discard preserves both protected formed versions
+  ---
+  duration_ms: 65788.2485
+  type: 'test'
+  ...
+# Subtest: real isolated adoption refuses the wrong manifest witness with no pointer or candidate write
+ok 4 - real isolated adoption refuses the wrong manifest witness with no pointer or candidate write
+  ---
+  duration_ms: 65318.5082
+  type: 'test'
+  ...
+# Subtest: real isolated recovery discards only its named old staging and next file
+ok 5 - real isolated recovery discards only its named old staging and next file
+  ---
+  duration_ms: 65189.6133
+  type: 'test'
+  ...
+# Subtest: real isolated recovery adopts the exact unclaimed candidate behind a pointer witness
+ok 6 - real isolated recovery adopts the exact unclaimed candidate behind a pointer witness
+  ---
+  duration_ms: 64546.0901
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 520920.6194

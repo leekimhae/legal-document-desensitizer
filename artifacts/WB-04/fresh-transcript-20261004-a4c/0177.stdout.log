@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: the T05.6 status is the aggregate of its own checks, never a written-in conclusion
+ok 1 - the T05.6 status is the aggregate of its own checks, never a written-in conclusion
+  ---
+  duration_ms: 2.9951
+  type: 'test'
+  ...
+# Subtest: the seven aspects the task names are covered exactly once each
+ok 2 - the seven aspects the task names are covered exactly once each
+  ---
+  duration_ms: 2.4202
+  type: 'test'
+  ...
+# Subtest: the corpus totals are recomputed from the file rather than repeated
+ok 3 - the corpus totals are recomputed from the file rather than repeated
+  ---
+  duration_ms: 1.3639
+  type: 'test'
+  ...
+# Subtest: the engine-side checks are forwarded whole, and none was cut down
+ok 4 - the engine-side checks are forwarded whole, and none was cut down
+  ---
+  duration_ms: 1.4735
+  type: 'test'
+  ...
+# Subtest: every fold the corpus names is declared, and every one is probed by switching it off
+ok 5 - every fold the corpus names is declared, and every one is probed by switching it off
+  ---
+  duration_ms: 1.2395
+  type: 'test'
+  ...
+# Subtest: the evidence is bound to the engine sources, the corpus and the fold pin
+ok 6 - the evidence is bound to the engine sources, the corpus and the fold pin
+  ---
+  duration_ms: 6.1335
+  type: 'test'
+  ...
+# Subtest: the artifact records its limitations and no corpus content
+ok 7 - the artifact records its limitations and no corpus content
+  ---
+  duration_ms: 1.6387
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 191.5634

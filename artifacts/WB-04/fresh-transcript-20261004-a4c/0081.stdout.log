@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: adoption refuses bounded recovery IO omitted from both snapshots
+ok 1 - adoption refuses bounded recovery IO omitted from both snapshots
+  ---
+  duration_ms: 0.8301
+  type: 'test'
+  ...
+# Subtest: adoption refuses a region artifact source omitted from both snapshots
+ok 2 - adoption refuses a region artifact source omitted from both snapshots
+  ---
+  duration_ms: 0.1587
+  type: 'test'
+  ...
+# Subtest: seven named refusals require independent injections and unchanged candidate bytes
+ok 3 - seven named refusals require independent injections and unchanged candidate bytes
+  ---
+  duration_ms: 0.9882
+  type: 'test'
+  ...
+# Subtest: external pointer injection cannot disguise product writes, skipped cleanup or a missing positive adoption
+ok 4 - external pointer injection cannot disguise product writes, skipped cleanup or a missing positive adoption
+  ---
+  duration_ms: 0.2595
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.1356

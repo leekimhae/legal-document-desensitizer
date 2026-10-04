@@ -1,0 +1,18 @@
+{"status":"passed","mode":"--check","productInputs":200,"acceptanceInputs":2,"generatedOutputInputs":1,"sourceCount":203}
+{"status":"passed","mode":"--check","adoptedActualGates":5,"sourceCount":200,"unknownHistoricalCountsPreserved":true}
+{"status":"passed","mode":"--check","productInputs":200,"acceptanceInputs":2,"generatedOutputInputs":1,"sourceCount":203}
+{"status":"passed","mode":"--check","productInputs":200,"acceptanceInputs":2,"generatedOutputInputs":1,"sourceCount":203}
+T09.5 core: 6 个文件 -> releases/portable/release-core-0.1.0/ (445 条, 6 个组件, 259 ms)
+T09.5 full: 7 个文件 -> releases/portable/release-full-0.1.0/ (30444 条, 119 个组件, 4769 ms)
+T09.5: 交付契约 -> contracts/release/portable-delivery-v1.json
+release-manifest actual exit 0
+{"status":"passed","mode":"--check","productInputs":200,"acceptanceInputs":2,"generatedOutputInputs":1,"sourceCount":203}
+{"status":"passed","mode":"--check","productInputs":200,"acceptanceInputs":2,"generatedOutputInputs":1,"sourceCount":203}
+T09.5 acceptance: passed — 66/66 项通过，16968 ms -> artifacts/T09.5/release-acceptance.json
+release-acceptance actual exit 0
+{"status":"passed","mode":"--check","productInputs":200,"acceptanceInputs":2,"generatedOutputInputs":1,"sourceCount":203}
+Exception: C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\workspace-status-final-gates-20261004-a2.ps1:105
+Line |
+ 105 |  … ess.failure=$_.Exception.Message;Save-Progress;Write-Error $_;exit 1}
+     |                                                   ~~~~~~~~~~~~~~
+     | release-evidence actual exit 1

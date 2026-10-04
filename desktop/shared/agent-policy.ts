@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 const uuid = '[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
+const publishedPngName = `(?:${uuid}|[a-f0-9]{64})`;
 const release = `versions/${uuid}/`;
 const MiB = 1024 * 1024;
 function freeze<T>(value: T): T {
@@ -29,7 +30,7 @@ export const agentDataPolicy = freeze({
     rule('index','index','versions/<release-id>/案件材料索引.md',`^${release}案件材料索引\\.md$`,'text/markdown','deidentified','main-generated',true),
     rule('document','document','versions/<release-id>/documents/<artifact-id>.md',`^${release}documents/${uuid}\\.md$`,'text/markdown','deidentified','redaction-pipeline',false),
     rule('table','table','versions/<release-id>/tables/<artifact-id>.json',`^${release}tables/${uuid}\\.json$`,'application/json','deidentified','redaction-pipeline',false),
-    rule('png','image','versions/<release-id>/assets/<artifact-id>.png',`^${release}assets/${uuid}\\.png$`,'image/png','deidentified','redaction-pipeline',false,8*MiB),
+    rule('png','image','versions/<release-id>/assets/<artifact-id>.png',`^${release}assets/${publishedPngName}\\.png$`,'image/png','deidentified','redaction-pipeline',false,8*MiB),
     rule('jpeg','image','versions/<release-id>/assets/<artifact-id>.jpg',`^${release}assets/${uuid}\\.jpg$`,'image/jpeg','deidentified','redaction-pipeline',false,8*MiB),
   ],
 });

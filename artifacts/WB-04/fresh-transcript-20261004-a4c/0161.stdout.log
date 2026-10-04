@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: the artifact exists, aggregates its own status, and names its failures in both directions
+ok 1 - the artifact exists, aggregates its own status, and names its failures in both directions
+  ---
+  duration_ms: 1.0051
+  type: 'test'
+  ...
+# Subtest: the task book row is recorded verbatim, and the axes it names are the ones the artifact binds
+ok 2 - the task book row is recorded verbatim, and the axes it names are the ones the artifact binds
+  ---
+  duration_ms: 1.3166
+  type: 'test'
+  ...
+# Subtest: the check table is unique, self-describing, and partitioned into axes and contract checks
+ok 3 - the check table is unique, self-describing, and partitioned into axes and contract checks
+  ---
+  duration_ms: 0.408
+  type: 'test'
+  ...
+# Subtest: the three deliverables are on disk under each release folder, and the manifest lists them
+ok 4 - the three deliverables are on disk under each release folder, and the manifest lists them
+  ---
+  duration_ms: 2.2137
+  type: 'test'
+  ...
+# Subtest: the final NOTICE is a document the draft was not, and no shipped file carries a placeholder
+ok 5 - the final NOTICE is a document the draft was not, and no shipped file carries a placeholder
+  ---
+  duration_ms: 1.6412
+  type: 'test'
+  ...
+# Subtest: the archive on disk is the one the documents name, re-read by a third reader
+ok 6 - the archive on disk is the one the documents name, re-read by a third reader
+  ---
+  duration_ms: 34.6498
+  type: 'test'
+  ...
+# Subtest: the portable manifest inside the archive accounts for every entry but itself, and its digests reproduce
+ok 7 - the portable manifest inside the archive accounts for every entry but itself, and its digests reproduce
+  ---
+  duration_ms: 116.8797
+  type: 'test'
+  ...
+# Subtest: every licence text the manifest claims to have read is in the archive, and the summary recounts the rows
+ok 8 - every licence text the manifest claims to have read is in the archive, and the summary recounts the rows
+  ---
+  duration_ms: 18.8972
+  type: 'test'
+  ...
+# Subtest: every residue hit resolves to a component, and none of them is this project's
+ok 9 - every residue hit resolves to a component, and none of them is this project's
+  ---
+  duration_ms: 0.2987
+  type: 'test'
+  ...
+# Subtest: the T00.2 gates hold, the weights directory is exactly the declared set, and the versions agree
+ok 10 - the T00.2 gates hold, the weights directory is exactly the declared set, and the versions agree
+  ---
+  duration_ms: 0.2367
+  type: 'test'
+  ...
+# Subtest: the pin restates the declarations, and its per-profile readings are the delivered ones
+ok 11 - the pin restates the declarations, and its per-profile readings are the delivered ones
+  ---
+  duration_ms: 1.5125
+  type: 'test'
+  ...
+# Subtest: every source this板块 binds is on disk at the digest the artifact recorded
+ok 12 - every source this板块 binds is on disk at the digest the artifact recorded
+  ---
+  duration_ms: 2.141
+  type: 'test'
+  ...
+# Subtest: no reading carries an absolute path or corpus content
+ok 13 - no reading carries an absolute path or corpus content
+  ---
+  duration_ms: 0.3336
+  type: 'test'
+  ...
+# Subtest: the mutation report shows the board would have gone red, on a tree it put back
+ok 14 - the mutation report shows the board would have gone red, on a tree it put back
+  ---
+  duration_ms: 1.6982
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1828.3699

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: policy.set commits a container through the real controller
+ok 1 - policy.set commits a container through the real controller
+  ---
+  duration_ms: 622.9
+  type: 'test'
+  ...
+# Subtest: a replayed policy.set returns the first result, and the gates around it still hold
+ok 2 - a replayed policy.set returns the first result, and the gates around it still hold
+  ---
+  duration_ms: 842.5045
+  type: 'test'
+  ...
+# Subtest: two overlapping deliveries of one token leave one attempt on disk
+ok 3 - two overlapping deliveries of one token leave one attempt on disk
+  ---
+  duration_ms: 478.3352
+  type: 'test'
+  ...
+# Subtest: a scan reaches the engine on the grants the product issues, and the lease leaves nothing behind
+ok 4 - a scan reaches the engine on the grants the product issues, and the lease leaves nothing behind
+  ---
+  duration_ms: 97779.7673
+  type: 'test'
+  ...
+# Subtest: the three write actions reach the engine and commit a container
+ok 5 - the three write actions reach the engine and commit a container
+  ---
+  duration_ms: 228972.6811
+  type: 'test'
+  ...
+# Subtest: resolve.decide reaches the engine with the lawyer’s own partition
+ok 6 - resolve.decide reaches the engine with the lawyer’s own partition
+  ---
+  duration_ms: 228786.5975
+  type: 'test'
+  ...
+# Subtest: a seal refused before the salt step writes no record
+ok 7 - a seal refused before the salt step writes no record
+  ---
+  duration_ms: 334.7978
+  type: 'test'
+  ...
+# Subtest: a write action with no collector is refused by name, and writes nothing
+ok 8 - a write action with no collector is refused by name, and writes nothing
+  ---
+  duration_ms: 251.8305
+  type: 'test'
+  ...
+# Subtest: the channel refuses a malformed request without touching the engine
+ok 9 - the channel refuses a malformed request without touching the engine
+  ---
+  duration_ms: 244.319
+  type: 'test'
+  ...
+# Subtest: a request for a case the session is not on is refused
+ok 10 - a request for a case the session is not on is refused
+  ---
+  duration_ms: 438.0202
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 559170.3258

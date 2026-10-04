@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: the checked-in pin is what the engine prints and what this language declares
+ok 1 - the checked-in pin is what the engine prints and what this language declares
+  ---
+  duration_ms: 0.6727
+  type: 'test'
+  ...
+# Subtest: the pin passes its own schema, and a pin that lost a clause does not
+ok 2 - the pin passes its own schema, and a pin that lost a clause does not
+  ---
+  duration_ms: 3.2127
+  type: 'test'
+  ...
+# Subtest: the two clauses of the task are three steps of one vocabulary
+ok 3 - the two clauses of the task are three steps of one vocabulary
+  ---
+  duration_ms: 0.1316
+  type: 'test'
+  ...
+# Subtest: the field table is closed, and every entry carries a kind and a rule behind it
+ok 4 - the field table is closed, and every entry carries a kind and a rule behind it
+  ---
+  duration_ms: 0.2224
+  type: 'test'
+  ...
+# Subtest: the vocabularies are declared, closed and disjoint
+ok 5 - the vocabularies are declared, closed and disjoint
+  ---
+  duration_ms: 0.2349
+  type: 'test'
+  ...
+# Subtest: every refusal code has a sentence, and no sentence is orphaned
+ok 6 - every refusal code has a sentence, and no sentence is orphaned
+  ---
+  duration_ms: 0.2346
+  type: 'test'
+  ...
+# Subtest: the secret and structural vocabularies are the vault's, not a second copy
+ok 7 - the secret and structural vocabularies are the vault's, not a second copy
+  ---
+  duration_ms: 0.1044
+  type: 'test'
+  ...
+# Subtest: the screen reports kinds and positions rather than values
+ok 8 - the screen reports kinds and positions rather than values
+  ---
+  duration_ms: 0.5723
+  type: 'test'
+  ...
+# Subtest: the screen finds every shape the vocabulary declares
+ok 9 - the screen finds every shape the vocabulary declares
+  ---
+  duration_ms: 0.2539
+  type: 'test'
+  ...
+# Subtest: the destination rule is one rule: the publish area is refused first
+ok 10 - the destination rule is one rule: the publish area is refused first
+  ---
+  duration_ms: 0.3326
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 310.4788

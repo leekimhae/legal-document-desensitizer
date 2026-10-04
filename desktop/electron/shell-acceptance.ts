@@ -43,6 +43,8 @@ const click = (window: BrowserWindow, selector: string) => execute(window, `docu
 const phase = (window: BrowserWindow, value: string, timeout = 3000) => until(window, `document.querySelector('[data-task-phase]')?.dataset.taskPhase === ${JSON.stringify(value)}`, timeout);
 const route = (window: BrowserWindow, id: string) => until(window, id === 'review'
   ? `!!document.querySelector('[data-panel="review"]') && document.querySelector('nav a[aria-current="step"]')?.getAttribute('href') === '#review'`
+  : id === 'publish'
+    ? `!!document.querySelector('[data-release-panel]') && document.querySelector('nav a[aria-current="step"]')?.getAttribute('href') === '#publish'`
   : `document.querySelector('[data-stage]')?.dataset.stage === ${JSON.stringify(id)}`);
 async function paint(window: BrowserWindow): Promise<void> {
   await execute(window, 'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))');
@@ -124,7 +126,7 @@ async function run(): Promise<void> {
     // stated by each real panel and all review actions while no case is open.
     const prerequisites: Record<string, string> = {
       import: '请先创建或打开工作区', recognize: '请先创建或打开工作区',
-      review: '尚未打开案件，本页没有可读取的内容', publish: '须先完成律师复核',
+      review: '尚未打开案件，本页没有可读取的内容', publish: '请先创建或打开工作区',
     };
     for (const id of ['import', 'recognize', 'review', 'publish']) {
       await click(window, `nav a[href="#${id}"]`);
@@ -132,14 +134,16 @@ async function run(): Promise<void> {
       const stage = await execute(window, `(() => {
         const current = document.querySelectorAll('nav a[aria-current="step"]');
         if (current.length !== 1 || current[0].getAttribute('href') !== '#${id}') return 'navigation';
-        const card = document.querySelector('${id}' === 'review' ? '[data-panel="review"]' : '[data-stage="${id}"]');
+        const card = document.querySelector('${id}' === 'review' ? '[data-panel="review"]'
+          : '${id}' === 'publish' ? '[data-release-panel]' : '[data-stage="${id}"]');
         if (!card) return 'stage-card';
         const actions = '${id}' === 'review'
           ? document.querySelectorAll('[data-panel="review"] button, [data-manual-workbench] button, [data-region-plan] button')
+          : '${id}' === 'publish' ? card.querySelectorAll('.release-tab-panel button')
           : card.querySelectorAll('button');
         if ([...actions].some((button) => !button.disabled)) return 'unlocked-action';
         const tagged = document.querySelector('#stage-prerequisite');
-        const statement = ['recognize', 'review'].includes('${id}') ? card.textContent ?? '' : tagged?.textContent ?? '';
+        const statement = ['recognize', 'review', 'publish'].includes('${id}') ? card.textContent ?? '' : tagged?.textContent ?? '';
         return statement.includes('${prerequisites[id]}') ? 'ok' : 'prerequisite';
       })()`);
       assert.equal(stage, 'ok', `stage ${id} must be current, state its unmet prerequisite and expose no unlocked action`);

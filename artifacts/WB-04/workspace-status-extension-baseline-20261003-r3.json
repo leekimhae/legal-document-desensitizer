@@ -1,0 +1,25 @@
+{
+  "task": "WB-04a",
+  "revision": "R3",
+  "capturedAt": "2026-10-03T02:12:25.5979864Z",
+  "capturedHead": "e19b85dc4b6a944fc11df3917c0ecb933124c1af",
+  "scope": "Immutable source extension captured before WorkspacePanel publication-status fix; no acceptance result",
+  "previousCandidate": {
+    "path": "artifacts/WB-04/packaged-ui-alignment-candidate-20261003-r2.json",
+    "sha256": "19569ea483311185559e63ed847b57223b78c1271ea174d6c647fa6e1e600ebf",
+    "head": "e19b85dc4b6a944fc11df3917c0ecb933124c1af",
+    "sourceCount": 198
+  },
+  "addedInputs": [
+    {
+      "path": "desktop/renderer/src/WorkspacePanel.tsx",
+      "previousSha256": "50b8bdf7ffff70a6a19a6ffacd8f40180aee2db8494ad9ee5b4980a479c3eccb",
+      "previousExists": true
+    },
+    {
+      "path": "tests/product/workspace-publication-status.test.mjs",
+      "previousSha256": null,
+      "previousExists": false
+    }
+  ]
+}

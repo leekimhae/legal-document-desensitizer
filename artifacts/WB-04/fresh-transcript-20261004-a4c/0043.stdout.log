@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: opening another case completes while a read of the first holds its lock
+ok 1 - opening another case completes while a read of the first holds its lock
+  ---
+  duration_ms: 1362.4513
+  type: 'test'
+  ...
+# Subtest: a read paused in the lock answers only after the release
+ok 2 - a read paused in the lock answers only after the release
+  ---
+  duration_ms: 1460.5076
+  type: 'test'
+  ...
+# Subtest: a late BUSY failure after case switch is reported as FORBIDDEN
+ok 3 - a late BUSY failure after case switch is reported as FORBIDDEN
+  ---
+  duration_ms: 803.1436
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4043.5523

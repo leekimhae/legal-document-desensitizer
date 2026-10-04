@@ -1,0 +1,94 @@
+{
+  "task": "WB-04a reviewed current-source full ordered gates",
+  "status": "interrupted",
+  "startedAt": "2026-10-01T15:17:57.9899194+08:00",
+  "executionPid": 27196,
+  "stoppedAt": "2026-10-01T22:42:35+08:00",
+  "stopReason": "User resumed task after saved handoff; queue was stopped at an owned Native recovery journal before continuing acceptance",
+  "recoveryBlocker": "Native recovery returned HOST_PATH_OPEN without elevation; elevated retry was rejected by automatic approval quota and did not execute",
+  "priorQueueSnapshot": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\review-fixed-prior-20261001-151757",
+  "reason": "UI paths/status, shared durable raw-pointer intents, guarded adoption replay and grant preservation fixed; all 13 gates from gate one after current rebuild",
+  "steps": [
+    {
+      "name": "adoption-matrix",
+      "status": "passed",
+      "startedAt": "2026-10-01T15:17:58.3333153+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-adoption-matrix.log",
+      "completedAt": "2026-10-01T17:21:36.1847895+08:00"
+    },
+    {
+      "name": "publish-rollback-window",
+      "status": "passed",
+      "startedAt": "2026-10-01T17:21:36.6492357+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-publish-rollback-window.log",
+      "completedAt": "2026-10-01T18:37:09.1872592+08:00"
+    },
+    {
+      "name": "discard-restart-window",
+      "status": "passed",
+      "startedAt": "2026-10-01T18:37:09.5936711+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-discard-restart-window.log",
+      "completedAt": "2026-10-01T18:43:04.8223988+08:00"
+    },
+    {
+      "name": "portable-current-board-and-mutations",
+      "status": "passed",
+      "startedAt": "2026-10-01T18:43:05.2532831+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-portable-current-board-and-mutations.log",
+      "completedAt": "2026-10-01T18:52:12.8969935+08:00"
+    },
+    {
+      "name": "portable-full",
+      "status": "passed",
+      "startedAt": "2026-10-01T18:52:13.2540647+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-portable-full.log",
+      "completedAt": "2026-10-01T18:54:17.3735959+08:00"
+    },
+    {
+      "name": "independent-model-integrity",
+      "status": "passed",
+      "startedAt": "2026-10-01T18:54:17.7441720+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-independent-model-integrity.log",
+      "completedAt": "2026-10-01T18:54:33.7751722+08:00"
+    },
+    {
+      "name": "legacy-packaged-journey",
+      "status": "passed",
+      "startedAt": "2026-10-01T18:54:34.1011446+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-legacy-packaged-journey.log",
+      "completedAt": "2026-10-01T18:59:18.8507107+08:00"
+    },
+    {
+      "name": "packaged-publication-ipc",
+      "status": "passed",
+      "startedAt": "2026-10-01T18:59:19.2005730+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-packaged-publication-ipc.log",
+      "completedAt": "2026-10-01T19:13:38.1318825+08:00"
+    },
+    {
+      "name": "packaged-ipc-evidence",
+      "status": "passed",
+      "startedAt": "2026-10-01T19:13:38.4789824+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/review-fixed-packaged-ipc-evidence.log",
+      "completedAt": "2026-10-01T19:13:40.4752505+08:00"
+    },
+    {
+      "name": "cancel-matrix",
+      "status": "interrupted",
+      "startedAt": "2026-10-01T19:13:40.7926753+08:00",
+      "exitCode": null,
+      "log": "artifacts/WB-04/review-fixed-cancel-matrix.log",
+      "interruptedAt": "2026-10-01T22:42:35+08:00",
+      "interruptionReason": "Owned queue stopped after checkpointCount=2 and 14/26 phases; one Native recovery journal remains and must be recovered before continuation"
+    }
+  ]
+}

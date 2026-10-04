@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: the T08.3 status is the aggregate of its own checks, never a written-in conclusion
+ok 1 - the T08.3 status is the aggregate of its own checks, never a written-in conclusion
+  ---
+  duration_ms: 3.2825
+  type: 'test'
+  ...
+# Subtest: the three clauses of the task are each carried by named checks that exist
+ok 2 - the three clauses of the task are each carried by named checks that exist
+  ---
+  duration_ms: 1.168
+  type: 'test'
+  ...
+# Subtest: the battery is graded against its own declarations, key by key
+ok 3 - the battery is graded against its own declarations, key by key
+  ---
+  duration_ms: 0.7941
+  type: 'test'
+  ...
+# Subtest: every refusal code the layer can report is reachable, and every one is named
+ok 4 - every refusal code the layer can report is reachable, and every one is named
+  ---
+  duration_ms: 1.595
+  type: 'test'
+  ...
+# Subtest: the contract the artifact quotes is the pinned one, and the pin is valid
+ok 5 - the contract the artifact quotes is the pinned one, and the pin is valid
+  ---
+  duration_ms: 1.6164
+  type: 'test'
+  ...
+# Subtest: the evidence is bound to the current engine sources
+ok 6 - the evidence is bound to the current engine sources
+  ---
+  duration_ms: 3.7093
+  type: 'test'
+  ...
+# Subtest: the vectors travel as fingerprints, not as the text they screened
+ok 7 - the vectors travel as fingerprints, not as the text they screened
+  ---
+  duration_ms: 0.8805
+  type: 'test'
+  ...
+# Subtest: the control readings agree with the contract the pin declares
+ok 8 - the control readings agree with the contract the pin declares
+  ---
+  duration_ms: 0.6537
+  type: 'test'
+  ...
+# Subtest: the artifact records its limitations, its handovers, and nothing secret
+ok 9 - the artifact records its limitations, its handovers, and nothing secret
+  ---
+  duration_ms: 0.8415
+  type: 'test'
+  ...
+# Subtest: the mutation record declares before it breaks, equals its measurement, and has one control
+ok 10 - the mutation record declares before it breaks, equals its measurement, and has one control
+  ---
+  duration_ms: 0.9731
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188.1243

@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const manifestPath='artifacts/WB-04/workspace-test-runner-snapshots-20261004-a5b.json',manifestSha='6afdf24c66a39aca71a5fd0265df13297eece8f8f311c9b621f6d09291c584f4';
+const sources=[".runtime/workspace-test-binding-20261004-a5b.mjs",".runtime/workspace-status-final-gates-20261004-a5b.ps1",".runtime/wb04a-closeout-evidence-20261004-a5b.mjs",".runtime/workspace-test-static-checks-20261004-a5b.ps1"];
+
+function readPinned(path,hash){const b=readFileSync(path);assert.equal(sha(b),hash,'Pre-import bytes drift: '+path);return JSON.parse(b);}
+function pinRecords(m){for(const r of m.frozenRunnerBindings??m.records){assert.equal(sha(readFileSync(r.source??r.path)),r.sha256,'Pre-import old source drift');if(r.source)assert.equal(sha(readFileSync(r.path)),r.sha256,'Pre-import old snapshot drift');}}
+function verifyImports(){
+ const mutation=readPinned('artifacts/WB-04/workspace-mutation-candidate-20261004-a5.json','bd6f6d1f36a71b55323ecb46d595444ea29a43eaedeb2af81175b9eb2f3d4b36');
+ for(const [p,h]of Object.entries(mutation.hashes))assert.equal(sha(readFileSync(p)),h,'Pre-import source drift: '+p);
+ for(const r of mutation.immutableBindings)assert.equal(sha(readFileSync(r.path)),r.sha256,'Pre-import retained drift: '+r.path);
+ const measured=readPinned('artifacts/WB-04/retained-full-measured-binding-20261004-a5.json','dbb286fe5951cdc64ccf45da1415483524bd9f8fd897e85306d3210043d6e714');
+ for(const [p,h]of Object.entries(measured.rawSha256))assert.equal(sha(readFileSync(p)),h,'Pre-import measured drift: '+p);
+ const prior=readPinned(mutation.priorCandidate.path,mutation.priorCandidate.sha256);for(const r of prior.oldRunnerManifests)pinRecords(readPinned(r.path,r.sha256));
+ for(const [p,h]of [["artifacts/WB-04/workspace-test-runner-snapshots-20261004-a4.json","bb4f96eeb2e43decdd0b2414e95b33b02c9fe6f816068e71ab0a19b036f6dff1"],["artifacts/WB-04/workspace-test-runner-snapshots-20261004-a4b.json","9244b04ab07c1a8a184a446845e3761439aaad65e9e2114e3aeb464ac78ef766"],["artifacts/WB-04/workspace-test-runner-snapshots-20261004-a4c.json","0d800e6e89e6eb5dd11725617db033b1d47e8ae26567b3164229af1e4e8561d9"],["artifacts/WB-04/workspace-test-runner-snapshots-20261004-a5.json","50e119a810971cef4b7d589f9e83e2eefaeb133f35eb3fc9aa3cf180a118f658"]])pinRecords(readPinned(p,h));
+ for(const [p,h]of Object.entries({".runtime/wb04a-formal-report-path.mjs":"f9b08891f96951d9f925c0f5b87c72733daa08755f45aaaa0e4bb155412e3ae2",".runtime/wb04a-fresh-authority-binding.mjs":"12f04162716f6b8fde2ffa36bb24d3d64ce623afd097aeae377194de35bea15e"}))assert.equal(sha(readFileSync(p)),h,'Pre-import closeout dependency drift: '+p);
+}
+
+function verify(){verifyImports();const bytes=readFileSync(manifestPath);assert.equal(sha(bytes),manifestSha);const m=JSON.parse(bytes);assert.deepEqual(m.records.map(r=>r.source),sources);for(const r of m.records){assert.equal(sha(readFileSync(r.source)),r.sha256);assert.equal(sha(readFileSync(r.path)),r.sha256);}}
+function verifyCapture(){const b=readFileSync('artifacts/WB-04/closeout-capture-runner-snapshots-20261004-a7.json');assert.equal(sha(b),'3a78350b88a2d78c65a3deaec64016aea2d89a0bda4052f386c8a85bc3cdaa10');const m=JSON.parse(b);assert.deepEqual(m.records.map(r=>r.source),[".runtime/historical-time-representation-20261004-a7.mjs",".runtime/wb04a-closeout-evidence-20261004-a7.mjs"]);pinRecords(m);}
+verifyCapture();verify();
+process.env.WB04A_RUNNER_MANIFEST_SHA=manifestSha;
+const mode=process.argv[2];assert.ok(['check','capture'].includes(mode));
+const checked=spawnSync(process.execPath,['.runtime/workspace-test-binding-20261004-a5b.mjs','--check'],{stdio:'inherit',env:process.env});
+assert.equal(checked.status,0);verify();verifyCapture();
+if(mode!=='check'){
+ const log=mode==='static'?'artifacts/WB-04/test-static-foreground-20261004-a5b.log':mode==='run'?'artifacts/WB-04/workspace-status-final-foreground-20261004-a5b.log':'artifacts/WB-04/closeout-capture-20261004-a7.log';
+ const receipt=mode==='static'?'artifacts/WB-04/test-static-producer-exit-20261004-a5b.json':mode==='run'?'artifacts/WB-04/final-producer-exit-20261004-a5b.json':'artifacts/WB-04/closeout-producer-exit-20261004-a7.json';
+ assert.equal(existsSync(log)||existsSync(receipt),false,'Fresh parent evidence required');
+ const startedAt=new Date().toISOString();
+ const result=mode==='static'?spawnSync('pwsh.exe',['-NoProfile','-File','.runtime/workspace-test-static-checks-20261004-a5b.ps1'],{encoding:'utf8',env:process.env,maxBuffer:64*1024*1024,windowsHide:true}):mode==='run'?spawnSync('pwsh.exe',['-NoProfile','-File','.runtime/workspace-status-final-gates-20261004-a5b.ps1'],{encoding:'utf8',env:process.env,maxBuffer:64*1024*1024,windowsHide:true}):spawnSync(process.execPath,['.runtime/wb04a-closeout-evidence-20261004-a7.mjs'],{encoding:'utf8',env:process.env,maxBuffer:64*1024*1024,windowsHide:true});
+ writeFileSync(log,(result.stdout??'')+(result.stderr??''),{flag:'wx'});
+ let verificationError=null;try{verify();verifyCapture();}catch(error){verificationError=error.message;}
+ writeFileSync(receipt,JSON.stringify({mode,startedAt,completedAt:new Date().toISOString(),exitCode:result.status,signal:result.signal,error:result.error?.code??null,log,logSha256:sha(readFileSync(log)),captureManifest:{path:'artifacts/WB-04/closeout-capture-runner-snapshots-20261004-a7.json',sha256:'3a78350b88a2d78c65a3deaec64016aea2d89a0bda4052f386c8a85bc3cdaa10'},manifest:{path:manifestPath,sha256:manifestSha},bootstrap:{path:'.runtime/reviewed-bootstrap-20261004-a7.mjs',sha256:sha(readFileSync(fileURLToPath(import.meta.url)))},verificationError},null,2)+'\n',{flag:'wx'});
+ process.stdout.write((result.stdout??'')+(result.stderr??''));process.exit(result.status===0&&verificationError===null?0:1);
+}
+console.log(JSON.stringify({status:'passed',manifestSha256:manifestSha}));

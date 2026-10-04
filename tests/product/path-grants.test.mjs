@@ -67,6 +67,262 @@ test('publisher grant owns only its parent, publication and exact dynamic artifa
     assert.deepEqual(entries(path), [], `SID remained on ${path}`);
   assert.equal((await readFile(unrelated, 'utf8')), 'unrelated');
 });
+test('rollback grant admits only an existing named version without parent tree write', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const broker = new NativePathBroker();
+  const f = await fixture(t, { broker });
+  const current = await publishCurrent(f.publishRoot);
+  const unrelated = join(f.root, 'publish', 'unrelated.txt');
+  await writeFile(unrelated, 'unchanged');
+  await assert.rejects(f.service.grantPublisher(f.binding, current.releaseId),
+    { code: 'PATH_COLLISION' });
+  const grant = await f.service.grantRollback(f.binding, current.releaseId);
+  assert.equal(grant.role, 'publisher');
+  await f.service.applyAcl(grant.id, f.binding,
+    'S-1-15-2-105-205-305-405-505-605-705');
+  const lease = JSON.parse(await readFile(join(f.caseRoot, '04_审计与恢复/.path-lease.json'), 'utf8')).payload;
+  assert.deepEqual(lease.targets.filter(target => target.access === 'read')
+    .map(target => target.resource.path), [join(f.publishRoot, 'versions', current.releaseId)]);
+  await f.service.revoke(grant.id, f.binding);
+  assert.equal(await readFile(unrelated, 'utf8'), 'unchanged');
+});
+for (const adopt of [false, true]) {
+test(`recovery lease reads every existing version once when adopt is ${adopt}`, async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const broker = new NativePathBroker();
+  const f = await fixture(t, { broker });
+  const ids = [randomUUID(), randomUUID()].sort();
+  for (const id of ids) await seedSyntheticAgentRelease(join(f.publishRoot, 'versions', id), id);
+  const grant = await f.service.grantRecovery(f.binding, adopt ? ids[0] : randomUUID(), adopt);
+  const sid = 'S-1-15-2-106-206-306-406-506-606-706';
+  await f.service.applyAcl(grant.id, f.binding, sid);
+  const lease = JSON.parse(await readFile(join(f.caseRoot, '04_审计与恢复/.path-lease.json'), 'utf8')).payload;
+  const reads = lease.targets.filter(target => target.access === 'read');
+  assert.deepEqual(reads.map(target => target.resource.path).sort(),
+    ids.map(id => join(f.publishRoot, 'versions', id)).sort());
+  assert.equal(new Set(reads.map(target => target.resource.identity)).size, ids.length);
+  assert.ok(reads.every(target => target.resource.anchor === f.publishRoot));
+  assert.ok(lease.targets.filter(target => target.resource.path.includes(`${join('versions', '')}`))
+    .every(target => target.access === 'read'));
+  await f.service.revoke(grant.id, f.binding);
+});
+}
+
+test('recovery grant names old staging and next files, then clears their ACLs', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const broker = new NativePathBroker();
+  const f = await fixture(t, { broker });
+  const releaseId = randomUUID();
+  const old = await publisherPaths(f.publishRoot, randomUUID(), releaseId);
+  const names = await publisherPaths(f.publishRoot, f.binding.jobId, releaseId);
+  const unrelated = join(names.parent, 'unrelated.txt');
+  await writeFile(unrelated, 'private');
+  await mkdir(old.staging);
+  await writeFile(join(old.staging, 'part.txt'), 'part');
+  await writeFile(names.journalNext, 'old next');
+  const sid = 'S-1-15-2-105-205-305-405-505-605-705';
+  const grant = await f.service.grantRecovery(f.binding, releaseId);
+  await f.service.applyAcl(grant.id, f.binding, sid);
+  const entries = path => {
+    const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split(/\r?\n/).filter(line => line.includes(sid));
+  };
+  assert.ok(entries(old.staging).length > 0);
+  assert.ok(entries(names.journalNext).length > 0);
+  assert.deepEqual(entries(unrelated), []);
+  await rm(old.staging, { recursive: true });
+  await f.service.revoke(grant.id, f.binding);
+  assert.deepEqual(entries(names.journalNext), []);
+  assert.deepEqual(entries(unrelated), []);
+});
+test('recovery lease restores after restart from a scoped staging scan', async () => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const { PathGrantService } = await import('../../desktop/electron/paths/path-grant-service.ts');
+  const { recoverPathLease } = await import('../../desktop/electron/paths/path-recovery.ts');
+  const root = await mkdtemp(join(tmpdir(), 't023-recovery-lease-'));
+  const internal = join(root, 'internal'), parent = join(root, 'publish');
+  await mkdir(internal); await mkdir(parent);
+  const store = new WorkspaceStore(internal, '0.1.0');
+  const workspace = await store.create(parent, '合成恢复作业');
+  const caseRoot = join(internal, workspace.workspaceId);
+  const publishRoot = join(parent, '02_Agent脱敏材料');
+  const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId,
+    jobId: randomUUID() };
+  const releaseId = randomUUID();
+  const old = await publisherPaths(publishRoot, randomUUID(), releaseId);
+  await mkdir(old.staging);
+  const child = join(old.staging, 'part.txt');
+  await writeFile(child, 'unfinished');
+  await writeFile(old.journalNext, 'unfinished');
+  const broker = new NativePathBroker(), recoveryBroker = new NativePathBroker();
+  const service = new PathGrantService(store, { broker });
+  const sid = 'S-1-15-2-109-209-309-409-509-609-709';
+  const entries = path => {
+    const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split(/\r?\n/).filter(line => line.includes(sid));
+  };
+  let locked = false;
+  try {
+    const grant = await service.grantRecovery(binding, releaseId);
+    await service.applyAcl(grant.id, binding, sid); locked = true;
+    const journal = join(caseRoot, '04_审计与恢复', '.path-lease.json');
+    const record = JSON.parse(await readFile(journal, 'utf8'));
+    assert.equal(record.payload.schemaVersion, 9);
+    assert.ok(entries(old.staging).length);
+    await broker.lock(caseRoot, 'acl', true); locked = false;
+    // A rechecksummed omission cannot erase the scanner's knowledge of a
+    // root-scoped old staging directory that still bears this SID.
+    record.payload.targets = record.payload.targets.filter(target =>
+      target.resource.path !== old.staging);
+    record.sha256 = createHash('sha256').update(JSON.stringify(record.payload)).digest('hex');
+    await writeFile(journal, JSON.stringify(record) + '\n');
+    assert.equal(await recoverPathLease(recoveryBroker, caseRoot,
+      workspace.workspaceId, async () => ({ publishRoot })), 1);
+    for (const path of [old.staging, child, old.journalNext, parent,
+      publishRoot]) assert.deepEqual(entries(path), [], `residual ACL at ${path}`);
+  } finally {
+    if (locked) await broker.lock(caseRoot, 'acl', true).catch(() => {});
+    await broker.close(); await recoveryBroker.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+test('recovery lease recovers version reads omitted from a rechecksummed journal', async () => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const { PathGrantService } = await import('../../desktop/electron/paths/path-grant-service.ts');
+  const { recoverPathLease } = await import('../../desktop/electron/paths/path-recovery.ts');
+  const root = await mkdtemp(join(tmpdir(), 't023-recovery-versions-'));
+  const internal = join(root, 'internal'), parent = join(root, 'publish');
+  await mkdir(internal); await mkdir(parent);
+  const store = new WorkspaceStore(internal, '0.1.0');
+  const workspace = await store.create(parent, '合成版本读取崩溃恢复');
+  const caseRoot = join(internal, workspace.workspaceId);
+  const publishRoot = join(parent, '02_Agent脱敏材料');
+  const ids = [randomUUID(), randomUUID()].sort();
+  const paths = ids.map(id => join(publishRoot, 'versions', id));
+  for (let index = 0; index < ids.length; index++) await seedSyntheticAgentRelease(paths[index], ids[index]);
+  const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
+  const broker = new NativePathBroker(), recoveryBroker = new NativePathBroker();
+  const service = new PathGrantService(store, { broker });
+  const sid = 'S-1-15-2-107-207-307-407-507-607-707';
+  const entries = path => {
+    const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split(/\r?\n/u).filter(line => line.includes(sid));
+  };
+  let locked = false;
+  try {
+    const grant = await service.grantRecovery(binding, randomUUID());
+    await service.applyAcl(grant.id, binding, sid); locked = true;
+    const journal = join(caseRoot, '04_审计与恢复/.path-lease.json');
+    const record = JSON.parse(await readFile(journal, 'utf8'));
+    assert.equal(record.payload.targets.filter(target => target.access === 'read').length, 2);
+    for (const path of paths) assert.ok(entries(path).length);
+    await broker.lock(caseRoot, 'acl', true); locked = false;
+    record.payload.targets = record.payload.targets.filter(target => target.resource.path !== paths[1]);
+    record.sha256 = createHash('sha256').update(JSON.stringify(record.payload)).digest('hex');
+    await writeFile(journal, JSON.stringify(record) + '\n');
+    assert.equal(await recoverPathLease(recoveryBroker, caseRoot, workspace.workspaceId,
+      async () => ({ publishRoot })), 1);
+    for (const path of paths) {
+      assert.deepEqual(entries(path), []);
+      assert.deepEqual(entries(join(path, 'manifest.json')), []);
+    }
+    assert.deepEqual(await readdir(join(publishRoot, 'versions')), ids);
+  } finally {
+    if (locked) await broker.lock(caseRoot, 'acl', true).catch(() => {});
+    await broker.close(); await recoveryBroker.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('large recovery lease remains readable after restart without widening ordinary record reads', { timeout: 180000 }, async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const { recoverPathLease } = await import('../../desktop/electron/paths/path-recovery.ts');
+  const { readRecord } = await import('../../desktop/electron/workspace/recovery-io.ts');
+  const { PathGrantService } = await import('../../desktop/electron/paths/path-grant-service.ts');
+  const { z } = await import('zod');
+  const broker = new NativePathBroker(), recoveryBroker = new NativePathBroker();
+  const root = await mkdtemp(join(tmpdir(), 't023-large-recovery-'));
+  const internal = join(root, 'internal'), parent = join(root, 'publish');
+  await mkdir(internal); await mkdir(parent);
+  const store = new WorkspaceStore(internal, '0.1.0');
+  const workspace = await store.create(parent, '合成大授权日志恢复');
+  const f = { service: new PathGrantService(store, { broker }),
+    binding: { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() },
+    caseRoot: join(internal, workspace.workspaceId), publishRoot: join(parent, '02_Agent脱敏材料') };
+  t.after(async () => {
+    try { await broker.close(); await recoveryBroker.close(); }
+    finally { await rm(root, { recursive: true, force: true }); }
+  });
+  const ids = Array.from({ length: 512 }, () => randomUUID()).sort();
+  const versions = join(f.publishRoot, 'versions');
+  await mkdir(versions, { recursive: true });
+  for (const id of ids) await mkdir(join(versions, id));
+  const releaseId = randomUUID();
+  const names = await publisherPaths(f.publishRoot, f.binding.jobId, releaseId);
+  for (let index = 0; index < 512; index++) {
+    const old = await publisherPaths(f.publishRoot, randomUUID(), randomUUID());
+    await mkdir(old.staging);
+  }
+  const grant = await f.service.grantRecovery(f.binding, releaseId);
+  const sid = 'S-1-15-2-118-218-318-418-518-618-718';
+  await f.service.applyAcl(grant.id, f.binding, sid);
+  const journal = join(f.caseRoot, '04_审计与恢复/.path-lease.json');
+  assert.ok((await readFile(journal)).length > 256 * 1024);
+  await assert.rejects(readRecord(journal, z.unknown()), { code: 'WORKSPACE_RECOVERY' });
+  // Model a dead Main: the old broker releases its mutex without revoking ACEs.
+  await broker.close();
+  assert.equal(await recoverPathLease(recoveryBroker, f.caseRoot, f.binding.workspaceId,
+    async () => ({ publishRoot: f.publishRoot })), 1);
+  assert.deepEqual((await readdir(versions)).sort(), ids);
+  assert.equal((await readdir(join(f.caseRoot, '04_审计与恢复'))).includes('.path-lease.json'), false);
+  for (const path of [names.parent, f.publishRoot, join(versions, ids[0]), join(versions, ids.at(-1))]) {
+    const result = spawnSync('icacls.exe', [path], { encoding: 'utf8', windowsHide: true });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.includes(sid), false, path);
+  }
+});
+
+test('path lease byte budget rejects multibyte overflow before producing a journal', async () => {
+  const { serializePathLease } = await import('../../desktop/electron/paths/path-recovery.ts');
+  const payload = { targets: Array.from({ length: 1030 }, () => ({ resource: {
+    path: 'C:\\' + '案'.repeat(300), anchor: 'C:\\' + '案'.repeat(300),
+    identity: '00000001:0000000000000001', anchorIdentity: '00000001:0000000000000001',
+  }, access: 'read' })) };
+  assert.ok(JSON.stringify(payload).length < 1024 * 1024);
+  assert.ok(Buffer.byteLength(JSON.stringify(payload), 'utf8') > 1024 * 1024);
+  assert.throws(() => serializePathLease(payload), { code: 'PATH_LIMIT' });
+});
+
+test('recovery version reads refuse a junction outside the publication root', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const f = await fixture(t, { broker: new NativePathBroker() });
+  const outside = join(f.root, 'outside-version');
+  await mkdir(outside);
+  await writeFile(join(outside, 'private.txt'), 'outside canary');
+  await mkdir(join(f.publishRoot, 'versions'), { recursive: true });
+  await symlink(outside, join(f.publishRoot, 'versions', randomUUID()), 'junction');
+  await assert.rejects(f.service.grantRecovery(f.binding, randomUUID()),
+    error => ['PATH_LINK', 'PATH_RECOVERY'].includes(error.code));
+  assert.equal(await readFile(join(outside, 'private.txt'), 'utf8'), 'outside canary');
+  assert.equal((await readdir(join(f.caseRoot, '04_审计与恢复'))).includes('.path-lease.json'), false);
+});
+
+test('recovery version reads refuse replacement after the Main snapshot', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const f = await fixture(t, { broker: new NativePathBroker() });
+  const id = randomUUID(), version = join(f.publishRoot, 'versions', id);
+  await seedSyntheticAgentRelease(version, id);
+  const grant = await f.service.grantRecovery(f.binding, randomUUID());
+  await rename(version, join(f.root, 'old-version'));
+  await seedSyntheticAgentRelease(version, id);
+  await assert.rejects(f.service.applyAcl(grant.id, f.binding,
+    'S-1-15-2-108-208-308-408-508-608-708'), { code: 'PATH_CHANGED' });
+  assert.equal((await readdir(join(f.caseRoot, '04_审计与恢复'))).includes('.path-lease.json'), false);
+});
+
 test('publisher may read only the safe pages named by Main, with no case subtree grant', async (t) => {
   const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
   const broker = new NativePathBroker();
@@ -170,6 +426,53 @@ test('publisher safe-text grant names exact files and never inherits onto later 
   await f.service.revoke(grant.id, f.binding);
   for (const path of [document, report, latePrivate, packagePath, documents, f.caseRoot])
     assert.deepEqual(entries(path), [], `residual SID: ${path}`);
+});
+
+test('planner ACL grants only named safe text and page reads, with no publication reach', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const broker = new NativePathBroker(), acl = broker.acl.bind(broker), applied = [];
+  broker.acl = async (path, sid, access, revoke, check) => {
+    if (!revoke) applied.push({ path, access });
+    return acl(path, sid, access, revoke, check);
+  };
+  const f = await fixture(t, { broker });
+  const releaseId = randomUUID(), caseJobId = randomUUID();
+  const packagePath = join(f.caseRoot, '02_解析中间产物', caseJobId, 'publish-safe-text');
+  const documents = join(packagePath, 'documents');
+  await mkdir(documents, { recursive: true });
+  const name = `documents/${randomUUID()}.md`;
+  const document = join(packagePath, ...name.split('/'));
+  const report = join(packagePath, 'safety-report.json');
+  const documentBytes = Buffer.from('safe planner input'), reportBytes = Buffer.from('{"safe":true}\n');
+  await writeFile(document, documentBytes); await writeFile(report, reportBytes);
+  const ref = async (name, bytes) => ({ name, bytes: bytes.length,
+    sha256: createHash('sha256').update(bytes).digest('hex'),
+    identity: (await broker.inspect(join(packagePath, ...name.split('/')))).identity });
+  const safeText = { packagePath, packageIdentity: (await broker.inspect(packagePath)).identity,
+    releaseId, contextDigest: 'a'.repeat(64), reportDigest: 'b'.repeat(64),
+    files: [await ref(name, documentBytes), await ref('safety-report.json', reportBytes)] };
+  const pageBytes = Buffer.from('safe page'), pageDigest = createHash('sha256').update(pageBytes).digest('hex');
+  const page = join(f.caseRoot, '05_发布暂存', 'regions', 'pages', `${pageDigest}.png`);
+  await mkdir(join(f.caseRoot, '05_发布暂存', 'regions', 'pages'), { recursive: true });
+  await writeFile(page, pageBytes);
+  assert.equal(typeof f.service.grantPlanner, 'function');
+  await assert.rejects(f.service.grantPlanner(f.binding, releaseId, 300000, [pageDigest],
+    { ...safeText, releaseId: randomUUID() }), { code: 'PATH_INVALID' });
+  await assert.rejects(f.service.grantPlanner(f.binding, releaseId, 300000, [pageDigest],
+    undefined), { code: 'PATH_INVALID' });
+  const grant = await f.service.grantPlanner(f.binding, releaseId, 300000, [pageDigest], safeText);
+  assert.equal(grant.role, 'planner');
+  assert.throws(() => f.service.publisherContext(grant.id, f.binding), { code: 'PATH_DENIED' });
+  await f.service.applyAcl(grant.id, f.binding, 'S-1-15-2-189-289-389-489-589-689-789');
+  assert.ok(applied.some(item => item.path === document && item.access === 'read'));
+  assert.ok(applied.some(item => item.path === report && item.access === 'read'));
+  assert.ok(applied.some(item => item.path === page && item.access === 'read'));
+  assert.ok(applied.every(item => !item.path.startsWith(f.publishRoot)
+    && ['anchor', 'read'].includes(item.access)));
+  const journal = JSON.parse(await readFile(join(f.caseRoot, '04_审计与恢复/.path-lease.json')));
+  assert.equal(journal.payload.schemaVersion, 8);
+  assert.equal(journal.payload.role, 'planner-safe-text');
+  await f.service.revoke(grant.id, f.binding);
 });
 test('publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory', async () => {
   const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
@@ -357,6 +660,74 @@ test('Agent grant is read-only, disjoint and revocable; links cannot broaden it'
   await assert.rejects(f.service.read(grant.id,binding,'publication','escape/00_任务配置/current.json'),{code:'PATH_DENIED'});
   await f.service.revoke(grant.id,binding); await assert.rejects(f.service.read(grant.id,binding,'publication','current.json'),{code:'PATH_REVOKED'});
 });
+
+test('Agent material reference is bound to one listed document and live pointer', async (t) => {
+  const f = await fixture(t); const binding = { owner:f.binding.owner, workspaceId:f.binding.workspaceId };
+  const releaseId = randomUUID(), documentId = randomUUID();
+  const relativePath = `documents/${documentId}.md`;
+  const version = join(f.publishRoot, 'versions', releaseId);
+  const body = Buffer.from('# safe\n\nA paragraph\n');
+  const { manifestSha256 } = await seedSyntheticAgentRelease(version, releaseId,
+    { [relativePath]: body });
+  await writeFile(join(f.publishRoot,'current.json'),JSON.stringify({schemaVersion:1,
+    releaseId,manifestSha256})+'\n');
+  const grant = await f.service.grantAgent(binding);
+  const named = `versions/${releaseId}/${relativePath}`;
+  const reference = await f.service.boundAgentMaterial(grant.id,binding,named);
+  assert.match(reference.fileIdentity,/^[a-f0-9]{8}:[a-f0-9]{16}$/);
+  assert.deepEqual(reference, {
+    filePath: join(version,'documents',`${documentId}.md`),
+    fileIdentity: reference.fileIdentity,
+    relativePath,sourceSha256:createHash('sha256').update(body).digest('hex'),
+    sourceBytes:body.length,releaseId,
+  });
+  for (const path of ['current.json','AGENTS.md',`versions/${releaseId}/manifest.json`,
+    `versions/${randomUUID()}/${relativePath}`,`versions/${releaseId}/documents/${randomUUID()}.md`])
+    await assert.rejects(f.service.boundAgentMaterial(grant.id,binding,path),{code:'PATH_DENIED'});
+  await writeFile(join(f.publishRoot,'current.json'),JSON.stringify({schemaVersion:1,
+    releaseId:randomUUID(),manifestSha256})+'\n');
+  await assert.rejects(f.service.boundAgentMaterial(grant.id,binding,named),{code:'PATH_CHANGED'});
+});
+
+test('Agent ACL names only committed files and gives version directories no inheritable read', async (t) => {
+  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
+  const broker = new NativePathBroker(), acl = broker.acl.bind(broker);
+  const applied = [];
+  broker.acl = async (path, sid, access, revoke, check) => {
+    if (!revoke) applied.push({ path, access });
+    return acl(path, sid, access, revoke, check);
+  };
+  const f = await fixture(t, { broker });
+  const bound = await publishCurrent(f.publishRoot);
+  const binding = { owner: randomUUID(), workspaceId: f.binding.workspaceId };
+  const grant = await f.service.grantAgent(binding);
+  await f.service.applyAcl(grant.id, binding, 'S-1-15-2-185-285-385-485-585-685-785');
+  assert.deepEqual(applied.filter(item => item.path === bound.version).map(item => item.access), ['anchor']);
+  for (const name of ['manifest.json', 'safety-report.json', '案件材料索引.md'])
+    assert.deepEqual(applied.filter(item => item.path === join(bound.version, name)).map(item => item.access), ['read']);
+  assert.ok(applied.every(item => item.access !== 'read' || !item.path.startsWith(f.caseRoot)));
+  await f.service.revoke(grant.id, binding);
+});
+
+for (const change of ['renamed', 'replaced']) {
+  test(`Agent file ${change} during ACL lease retains journal until identity is restored`, async (t) => {
+    const f = await fixture(t), bound = await publishCurrent(f.publishRoot);
+    const binding = { owner: randomUUID(), workspaceId: f.binding.workspaceId };
+    const grant = await f.service.grantAgent(binding);
+    await f.service.applyAcl(grant.id, binding, 'S-1-15-2-186-286-386-486-586-686-786');
+    const original = join(bound.version, '案件材料索引.md');
+    const moved = join(bound.version, 'held-index.md');
+    await rename(original, moved);
+    if (change === 'replaced') await writeFile(original, 'unapproved replacement');
+    await assert.rejects(f.service.revoke(grant.id, binding), { code: 'PATH_RECOVERY' });
+    const journal = join(f.caseRoot, '04_审计与恢复/.path-lease.json');
+    assert.ok((await readFile(journal)).length > 0);
+    if (change === 'replaced') await rm(original);
+    await rename(moved, original);
+    await f.service.revoke(grant.id, binding);
+    assert.deepEqual(await readdir(join(f.caseRoot, '04_审计与恢复')), []);
+  });
+}
 test('uncommitted inputs and reused job directories cannot obtain module grants', async (t) => {
   const f = await fixture(t);
   await assert.rejects(f.service.grantModule(f.binding,[randomUUID()],1000),{code:'PATH_DENIED'});
@@ -415,6 +786,25 @@ test('current-release reads reject pointer changes and unlisted linked version p
   await writeFile(pointer,JSON.stringify({schemaVersion:1,releaseId:bound.releaseId,manifestSha256:bound.manifestSha256}));
   const linked=join(bound.version,'documents');await symlink(f.caseRoot,linked,'junction');
   await assert.rejects(f.service.read(grant.id,binding,'publication',`versions/${bound.releaseId}/documents/${randomUUID()}.md`),{code:'PATH_DENIED'});
+});
+
+test('Agent Main read rejects same-byte replacement with a new native file identity',async(t)=>{
+  const f=await fixture(t),binding={owner:randomUUID(),workspaceId:f.binding.workspaceId};
+  const bound=await publishCurrent(f.publishRoot),grant=await f.service.grantAgent(binding);
+  const path=join(bound.version,'案件材料索引.md'),old=join(bound.version,'old-index.md');
+  await rename(path,old);await writeFile(path,'synthetic current');
+  await assert.rejects(f.service.read(grant.id,binding,'publication',
+    `versions/${bound.releaseId}/案件材料索引.md`),{code:'PATH_CHANGED'});
+});
+
+test('Agent grant rejects manifest paths outside the Agent data policy before any direct ACL',async(t)=>{
+  const f=await fixture(t),releaseId=randomUUID(),version=join(f.publishRoot,'versions',releaseId);
+  const {manifestSha256}=await seedSyntheticAgentRelease(version,releaseId,
+    {'documents/private.md':'synthetic private name'});
+  await writeFile(join(f.publishRoot,'current.json'),JSON.stringify({schemaVersion:1,
+    releaseId,manifestSha256})+'\n');
+  await assert.rejects(f.service.grantAgent({owner:randomUUID(),workspaceId:f.binding.workspaceId}),
+    {code:'PATH_DENIED'});
 });
 
 test('cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry', async(t)=>{

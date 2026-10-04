@@ -1,0 +1,198 @@
+{
+  "task": "WB-04a",
+  "revision": "R3",
+  "status": "passed",
+  "capturedAt": "2026-10-03T15:12:41.895Z",
+  "sourceCandidate": {
+    "path": "artifacts/WB-04/workspace-status-candidate-20261003-r3.json",
+    "sha256": "d0a3fa130f3bb605f9469747a74907accaafde6e75ed351a19b1bfab9d55ac9a"
+  },
+  "scope": "Five actual prior exit0 gates retained with unchanged current bindings and original cleanup scope; original timestamps retained; no new execution asserted",
+  "steps": [
+    {
+      "name": "refresh-path-grants",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:13.4985754+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-path-grants.log",
+      "completedAt": "2026-10-03T09:48:20.9579775+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "123b659be43c38619373e6ed44833317c876176949870065277233001f4543ee",
+      "report": {
+        "path": "artifacts/T02.3/path-grants-acceptance.json",
+        "sha256": "f457a73fe2bad8e47e272c835f0e5bf0bb0170c24e38cf687b46ca1ec6a48a1e"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T02.3/path-grants-acceptance.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.859Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-path-grants.mjs",
+        "currentProducerSha256": "72c077e31b92eb7285c71026283b9494864054684bfd0014808655f526a864fd",
+        "originalProducerScope": "Runner asserts case audit/recovery directory empty, records journalRemoved, checks explicit ACL profileDeleted/runtimeAclRestored handshakes, awaits worker and service close, and removes owned root before writing temporaryRemoved. Numeric global native/case lease counts are not recorded.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": true,
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-agent-policy",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:21.2446205+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-agent-policy.log",
+      "completedAt": "2026-10-03T09:48:23.2208356+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "13836b1bae1822f8faf3d295bc4047aad9795535a3849fe112f76ced8dbb8ebc",
+      "report": {
+        "path": "artifacts/T02.4/policy-acceptance.json",
+        "sha256": "959a3a9ffe69d7be2947bee7c00d8aaa5ee0f6c516d9e1b7cbf5d3d9e954431a"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T02.4/policy-acceptance.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.863Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-agent-policy.mjs",
+        "currentProducerSha256": "3e08c8e8fb6475ead7eafeb3ce6e277af07360066c009348dc783900669be4cf",
+        "originalProducerScope": "CLI decisions and Main read API only; owned fixture removed in producer finally before temporaryRemoved. No Native journal/profile/count assertion is claimed.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": "unknown",
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-document-service",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:48:28.3388988+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-document-service.log",
+      "completedAt": "2026-10-03T09:54:42.1247300+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "7f8e9ca87828fe9047e7de0fc6611bccd86cf647db17a6c8e163e1af4ff53080",
+      "report": {
+        "path": "artifacts/T03.2/sidecar-service-acceptance.json",
+        "sha256": "6297491fd470e58613a191105f79a61a4e57a5d21e5ee6fc2d860b8946988976"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T03.2/sidecar-service-acceptance.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.880Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-sidecar-service.mjs",
+        "currentProducerSha256": "932caaecccca360ae91bcc293594ad4484801b39d87971c5d5369f70c6c2146c",
+        "originalProducerScope": "Runner asserts both case and service native journal directories empty after each branch, waits for cleanup, closes service and removes owned root. Raw limitations explicitly exclude independent Windows profile registry inspection and separate crash/forced-tree tests.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": "unknown",
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-mineru-service",
+      "status": "passed",
+      "startedAt": "2026-10-03T09:54:42.4107408+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-mineru-service.log",
+      "completedAt": "2026-10-03T10:01:31.9208782+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "220e51174a90ea03c7dbd1b90af28e8520365a314ca02755ffe7bd268327da11",
+      "report": {
+        "path": "artifacts/T04.2/mineru-service.json",
+        "sha256": "65ad959f2f1502b8f51574fe807ac82cb2078f8d1dfa223bdba5fdfaee8a8877"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T04.2/mineru-service.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.890Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-mineru-service.mjs",
+        "currentProducerSha256": "c546a4b1689fd4cda02b1a91ce814b9f73417053fa1c144c51cd712cd1e81b3f",
+        "originalProducerScope": "ready/cancel/timeout intentionally exercise host exits 0/2/2; all three modes passed with workerExited/profileMappingAbsent/journalAbsent/recoveryIdempotent, real cleaned/runtimeAclRemoved/profileDeleted and treeReaped events. The runner checks recorded worker PIDs and AppContainer mapping registry at that time, and removes its owned root after success. This audit performs no new OS probe and does not invent numeric counts.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": "unknown",
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    },
+    {
+      "name": "refresh-mineru-ocr",
+      "status": "passed",
+      "startedAt": "2026-10-03T10:01:32.2288375+08:00",
+      "exitCode": 0,
+      "log": "artifacts/WB-04/final-refresh-mineru-ocr.log",
+      "completedAt": "2026-10-03T10:10:59.0829510+08:00",
+      "execution": "adopted-current-binding-verified",
+      "logSha256": "6a70ce0b5fc2cd7fdff478a3a93767ae16c24d42e4e91a861824385d74f43a32",
+      "report": {
+        "path": "artifacts/T04.3/ocr-acceptance.json",
+        "sha256": "db29e0690bd76722adccd3aa5b0397261d78abc71dccb5fff82b84d013eac7a4"
+      },
+      "reuseAudit": {
+        "path": "artifacts/WB-04/workspace-status-reuse-audit-20261003-r3.json",
+        "sha256": "8f16dedafafa097d1fe3f473a92c70ea0c7b8f4b7952784634f1cca75d061f99",
+        "reportPath": "artifacts/T04.3/ocr-acceptance.json"
+      },
+      "historicalCheckpoint": {
+        "path": "artifacts/WB-04/workspace-status-fix-checkpoint-20261003.json",
+        "sha256": "227257a7b22e07747b5605137da6663cd778b6b2020bb389e6e9e30d7daee573"
+      },
+      "adoptedAt": "2026-10-03T15:12:41.895Z",
+      "scope": "Original functional and Native scope only; existing test/producer bindings remain byte-identical in their specified normalization. Original timestamps/exit0 are retained. This is not a new execution or a new R3 screenshot, and unknown cleanup measurements remain unknown.",
+      "cleanupVerificationBasis": {
+        "producerPath": "tools/acceptance/run-mineru-ocr.mjs",
+        "currentProducerSha256": "bceb3436b46d0ca5beb74111650336a7066ee38bd99869049b44d3dc5f24a008",
+        "originalProducerScope": "ready/cancel/timeout intentionally exercise host exits 0/2/2; all three modes passed with workerExited/profileMappingAbsent/journalAbsent/recoveryIdempotent, real cleaned/runtimeAclRemoved/profileDeleted and treeReaped events. The runner checks recorded worker PIDs and AppContainer mapping registry at that time, and removes its owned root after success. This audit performs no new OS probe and does not invent numeric counts.",
+        "reportedTemporaryRemoved": true,
+        "reportedJournalRemoved": "unknown",
+        "originalActualExitCode": 0,
+        "nativeJournalCount": "unknown",
+        "caseLeaseCount": "unknown",
+        "method": "Read original raw booleans and cleanup/events plus current byte-bound producer finally/cleanup assertions; do not rerun or broaden them.",
+        "globalOsStateNowVerified": false
+      }
+    }
+  ]
+}

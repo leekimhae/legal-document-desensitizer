@@ -36,7 +36,7 @@ const list = buildSensitiveReviewList(receipt);
 const awaitingRows = list.rows.filter((row) => row.risk !== 'verified').map((row) => row.rowId);
 
 function harness(request) {
-  const result = spawnSync(python, ['-B', 'tools/review/review_harness.py', 'review'],
+  const result = spawnSync(python, ['-X', 'utf8', '-B', 'tools/review/review_harness.py', 'review'],
     {cwd: root, input: JSON.stringify(request), encoding: 'utf8', windowsHide: true, maxBuffer: 64 * 1024 * 1024});
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout);

@@ -28,6 +28,7 @@ export default defineConfig({
           'case-acceptance': resolve(desktopRoot, 'electron/case-acceptance.ts'),
           'case-ipc-acceptance': resolve(desktopRoot, 'electron/case-ipc-acceptance.ts'),
           'release-status-acceptance': resolve(desktopRoot, 'electron/release-status-acceptance.ts'),
+          'release-ipc-acceptance': resolve(desktopRoot, 'electron/release-ipc-acceptance.ts'),
         },
       },
     },

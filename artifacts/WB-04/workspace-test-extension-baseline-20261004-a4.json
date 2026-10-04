@@ -1,0 +1,58 @@
+{
+  "task": "WB-04a",
+  "capturedAt": "2026-10-04T04:46:24.725Z",
+  "scope": "acceptance tests and file-local regression policy only",
+  "priorCandidate": {
+    "path": "artifacts/WB-04/workspace-release-candidate-20261004-a2.json",
+    "sha256": "77bc2177d923cf31470f1bd4f5fe860bae70774d3618d0965e1ecd22fd8d1d2a",
+    "sourceCount": 203
+  },
+  "actualFailedRun": {
+    "path": "artifacts/WB-04/full-regression-failure-preservation-20261004-a3.json",
+    "sha256": "929d3fca497357b56749257bbbc8ba992cd9ff74b1af137b3d86c0076d68d138"
+  },
+  "inputs": [
+    {
+      "path": "python-core/tests/test_publication_history_witness.py",
+      "sha256": "c6836618bc2004b1d4525379b66697d11e04b524ed9aacecc8694d057087b6e9",
+      "snapshot": "artifacts/WB-04/workspace-test-before-python-core-tests-test_publication_history_witness.py-20261004-a4.snapshot",
+      "previouslyFrozen": true
+    },
+    {
+      "path": "tools/regression/categories.mjs",
+      "sha256": "5ebf68a0d52f19e9603483eac227b595bd068c3d85d38bcb6f1c36ddac694fbf",
+      "snapshot": "artifacts/WB-04/workspace-test-before-tools-regression-categories.mjs-20261004-a4.snapshot",
+      "previouslyFrozen": true
+    },
+    {
+      "path": "tools/regression/test-process.mjs",
+      "sha256": "35d79ab5d57e6de57152e65cc70bc0c3dd3af06cce4d3d1c8ecea62f75939e12",
+      "snapshot": "artifacts/WB-04/workspace-test-before-tools-regression-test-process.mjs-20261004-a4.snapshot",
+      "previouslyFrozen": true
+    },
+    {
+      "path": "tests/product/regression-file-budget.test.mjs",
+      "sha256": "2619569cd7dbde059d0d30017fcfebd3f955aafa5cb58dda2b1dad949eb9c094",
+      "snapshot": "artifacts/WB-04/workspace-test-before-tests-product-regression-file-budget.test.mjs-20261004-a4.snapshot",
+      "previouslyFrozen": true
+    },
+    {
+      "path": "tests/product/release-recover-engine-session.test.mjs",
+      "sha256": "0a689cc17976b717314ec6f21626a5eb56ffe615752cccd5b85b491570bcb5c0",
+      "snapshot": "artifacts/WB-04/workspace-test-before-tests-product-release-recover-engine-session.test.mjs-20261004-a4.snapshot",
+      "previouslyFrozen": true
+    },
+    {
+      "path": "tests/product/findings-list-window.test.mjs",
+      "sha256": "51e3f5e92b92f40d895aa1aec6ce024f3553a3889436e926458bdf2e03d2abcf",
+      "snapshot": "artifacts/WB-04/workspace-test-before-tests-product-findings-list-window.test.mjs-20261004-a4.snapshot",
+      "previouslyFrozen": false
+    },
+    {
+      "path": "tests/product/region-case-chain.test.mjs",
+      "sha256": "67a591681300889853d398ebcfffe8f4f90ed3a090f9c9c0761abcc7756fbd48",
+      "snapshot": "artifacts/WB-04/workspace-test-before-tests-product-region-case-chain.test.mjs-20261004-a4.snapshot",
+      "previouslyFrozen": true
+    }
+  ]
+}

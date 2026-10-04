@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: a trail is one immutable file per record, plus a seal written once
+ok 1 - a trail is one immutable file per record, plus a seal written once
+  ---
+  duration_ms: 531.8318
+  type: 'test'
+  ...
+# Subtest: the state after a restart is the state before it, byte for byte
+ok 2 - the state after a restart is the state before it, byte for byte
+  ---
+  duration_ms: 1463.9746
+  type: 'test'
+  ...
+# Subtest: committing again appends only what the directory does not have
+ok 3 - committing again appends only what the directory does not have
+  ---
+  duration_ms: 1635.4298
+  type: 'test'
+  ...
+# Subtest: a rewritten, renamed or unreadable record is refused rather than skipped
+ok 4 - a rewritten, renamed or unreadable record is refused rather than skipped
+  ---
+  duration_ms: 3776.8211
+  type: 'test'
+  ...
+# Subtest: the seal refuses a second case, a second salt and a trail that is not an extension
+ok 5 - the seal refuses a second case, a second salt and a trail that is not an extension
+  ---
+  duration_ms: 1631.4834
+  type: 'test'
+  ...
+# Subtest: an old v1 generation stays inert while a v2 write preserves its files and sequence
+ok 6 - an old v1 generation stays inert while a v2 write preserves its files and sequence
+  ---
+  duration_ms: 910.7959
+  type: 'test'
+  ...
+# Subtest: ordinary reads refuse a missing v2 generation or its independent witness
+ok 7 - ordinary reads refuse a missing v2 generation or its independent witness
+  ---
+  duration_ms: 1097.4531
+  type: 'test'
+  ...
+# Subtest: deleting the whole audit directory cannot turn a witnessed v2 case into an empty one
+ok 8 - deleting the whole audit directory cannot turn a witnessed v2 case into an empty one
+  ---
+  duration_ms: 504.6624
+  type: 'test'
+  ...
+# Subtest: witness promoted before the v2 header makes an interrupted creation visible
+ok 9 - witness promoted before the v2 header makes an interrupted creation visible
+  ---
+  duration_ms: 592.0494
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12434.0756

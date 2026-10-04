@@ -47,6 +47,7 @@ public static class SidecarHost {
     static long StderrBytes;
     static int FailureSent;
     static string RequestId, CaseId, Method, PublishRollbackTarget, PublishTarget, SafeTextTarget, SafeTextContext;
+    static int PublishMaterialCount;
     static int Sequence, ProgressIndex = -1;
     // Frames this host has forwarded from the worker, counted by the single
     // reader thread.  Zero at the moment that thread saw a read fail is what
@@ -299,12 +300,28 @@ public static class SidecarHost {
            !Regex.IsMatch(Text(input,"expectedContextDigest"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
         Integer(input,"indexBytes",1,33554432);
     }
-    static bool IsPublishMethod(string method){return method=="publish.inspect"||method=="publish.recover"||method=="publish.rollback"||method=="publish.publish";}
-    static void ValidateSealedPublishParams(Dictionary<string,object> p){
-        foreach(string key in new[]{"releaseId","sourcePlanDigest","indexDigest","reportDigest","safeText","safePages"})
+    static bool IsPublishMethod(string method){return method=="publish.inspect"||method=="publish.recover"||method=="publish.rollback"||method=="publish.publish"||method=="publish.plan";}
+    static bool IsAgentMethod(string method){return method=="agent.read-material";}
+    static void ValidateAgentParams(Dictionary<string,object> p){
+        if(p.Count!=6)Fail("HOST_PROTOCOL");
+        Keys(p,"filePath","fileIdentity","relativePath","sourceSha256","sourceBytes","releaseId");
+        string path=Text(p,"filePath"),relative=Text(p,"relativePath"),releaseId=Text(p,"releaseId");
+        if(path.Length>1024||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]")||
+           !Regex.IsMatch(Text(p,"fileIdentity"),"^[a-f0-9]{8}:[a-f0-9]{16}$")||
+           !Regex.IsMatch(Text(p,"sourceSha256"),"^[a-f0-9]{64}$")||
+           !PublishUuid(releaseId)||
+           !Regex.IsMatch(relative,@"^documents/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md$")||
+           Integer(p,"sourceBytes",0,1048576)<0)Fail("HOST_PROTOCOL");
+        string normal=path.Replace('/','\\');
+        if(normal.Split('\\').Any(part=>part=="."||part==".."||part.EndsWith(".")||part.EndsWith(" "))||
+            !normal.EndsWith("\\02_Agent脱敏材料\\versions\\"+releaseId+"\\"+
+                             relative.Replace('/','\\'),StringComparison.OrdinalIgnoreCase))Fail("HOST_PROTOCOL");
+    }
+    static void ValidateSealedPublishParams(Dictionary<string,object> p,bool planned){
+        foreach(string key in new[]{"releaseId","safeText","safePages"})
             if(!p.ContainsKey(key))Fail("HOST_PROTOCOL");
         if(!PublishUuid(Text(p,"releaseId")))Fail("HOST_PROTOCOL");
-        foreach(string key in new[]{"sourcePlanDigest","indexDigest","reportDigest"})
+        if(!planned)foreach(string key in new[]{"sourcePlanDigest","indexDigest","reportDigest"})
             if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
         var safe=Child(p,"safeText");
         if(safe.Count!=4)Fail("HOST_PROTOCOL");
@@ -341,9 +358,20 @@ public static class SidecarHost {
         }
     }
     static void ValidatePublishParams(Dictionary<string,object> p,string method){
-        if(p.Count!=(method=="publish.inspect"?3:method=="publish.publish"?9:4))Fail("HOST_PROTOCOL");
+        if(method=="publish.plan"){
+            if(p.Count!=3)Fail("HOST_PROTOCOL");
+            Keys(p,"releaseId","safeText","safePages");
+            ValidateSealedPublishParams(p,true);
+            return;
+        }
+        bool adopting=method=="publish.recover"&&p.ContainsKey("adopt")&&p["adopt"] is bool&&(bool)p["adopt"];
+        bool witnessed=method=="publish.recover"&&p.ContainsKey("publishedWitness");
+        if(p.Count!=(method=="publish.inspect"?3:method=="publish.publish"?9:(adopting?7:4)+(witnessed?1:0)))Fail("HOST_PROTOCOL");
         if(method=="publish.publish")Keys(p,"rootPath","rootIdentity","rootKey","releaseId","sourcePlanDigest","indexDigest","reportDigest","safeText","safePages");
-        else Keys(p,"rootPath","rootIdentity","rootKey",method=="publish.recover"?"adopt":"",method=="publish.rollback"?"releaseId":"");
+        else Keys(p,"rootPath","rootIdentity","rootKey",method=="publish.recover"?"adopt":"",
+            method=="publish.rollback"||adopting?"releaseId":"",
+            adopting?"expectedPointerSha256":"",adopting?"expectedManifestSha256":"",
+            witnessed?"publishedWitness":"");
         string root=Text(p,"rootPath");
         if(root.Length<4||root.Length>1024||!Regex.IsMatch(root,@"^[A-Za-z]:[\\/]")||
            !(root.EndsWith(@"\02_Agent脱敏材料",StringComparison.Ordinal)||root.EndsWith("/02_Agent脱敏材料",StringComparison.Ordinal)))Fail("HOST_PROTOCOL");
@@ -351,9 +379,23 @@ public static class SidecarHost {
         if(!Regex.IsMatch(Text(p,"rootIdentity"),"^[a-f0-9]{8}:[a-f0-9]{16}$")||
            !Regex.IsMatch(Text(p,"rootKey"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
         if(method=="publish.recover")Flag(p,"adopt");
+        if(witnessed){
+            var witness=Child(p,"publishedWitness");
+            if(witness.Count!=4)Fail("HOST_PROTOCOL");
+            Keys(witness,"releaseId","manifestSha256","expectedPointerSha256","previousReleaseId");
+            if(!PublishUuid(Text(witness,"releaseId"))||
+               !Regex.IsMatch(Text(witness,"manifestSha256"),"^[a-f0-9]{64}$")||
+               !Regex.IsMatch(Text(witness,"expectedPointerSha256"),"^[a-f0-9]{64}$")||
+               !witness.ContainsKey("previousReleaseId")||witness["previousReleaseId"]!=null&&!PublishUuid(Text(witness,"previousReleaseId")))Fail("HOST_PROTOCOL");
+        }
+        if(method=="publish.recover"&&(bool)p["adopt"]&&!Regex.IsMatch(Text(p,"releaseId"),
+            "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"))Fail("HOST_PROTOCOL");
+        if(adopting&&p["expectedPointerSha256"]!=null&&
+            !Regex.IsMatch(Text(p,"expectedPointerSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        if(adopting&&!Regex.IsMatch(Text(p,"expectedManifestSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
         if(method=="publish.rollback"&&!Regex.IsMatch(Text(p,"releaseId"),
             "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"))Fail("HOST_PROTOCOL");
-        if(method=="publish.publish")ValidateSealedPublishParams(p);
+        if(method=="publish.publish")ValidateSealedPublishParams(p,false);
     }
     // The stages a case job may report, in order.  `checking` is where the worker
     // validates its input and, for the seal, where the secret frame has to have
@@ -377,6 +419,7 @@ public static class SidecarHost {
             if(method=="sensitive.publish-safe-text")ValidateSafeTextParams(p);
         }
         else if(IsPublishMethod(method))ValidatePublishParams(p,method);
+        else if(IsAgentMethod(method))ValidateAgentParams(p);
         else Fail("HOST_PROTOCOL");
     }
     // The engine's answer, checked for the parts this layer can check: it is the
@@ -483,15 +526,16 @@ public static class SidecarHost {
         var actions=List(receipt,"actions",1,512);
         foreach(object item in actions){
             string action=item as string;
-            if(action==null||action.Length>273)Fail("HOST_PROTOCOL");
+            if(action==null||action.Length>276)Fail("HOST_PROTOCOL");
             int colon=action.IndexOf(':');
             string name=colon<0?action:action.Substring(0,colon);
             if(name=="cleared-journal"||name=="nothing-to-do"){
                 if(colon>=0)Fail("HOST_PROTOCOL");
             }else{
                 if(name!="removed-staging"&&name!="removed-stray"&&name!="repaired-pointer"&&
-                   name!="left-unrecognised"&&name!="kept-unreferenced")Fail("HOST_PROTOCOL");
+                   name!="left-unrecognised"&&name!="kept-unreferenced"&&name!="recorded-publication")Fail("HOST_PROTOCOL");
                 string obj=colon<0?"":action.Substring(colon+1);
+                if(name=="recorded-publication"&&!PublishUuid(obj))Fail("HOST_PROTOCOL");
                 if(obj.Length<1||obj.Length>255||
                    !Regex.IsMatch(obj,@"^[^/\\:*?""<>|\x00-\x1f]+$"))Fail("HOST_PROTOCOL");
             }
@@ -521,6 +565,24 @@ public static class SidecarHost {
         if(Text(current,"releaseId")!=releaseId||
            !Regex.IsMatch(Text(current,"manifestSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
     }
+    static void ValidateAgentResult(Dictionary<string,object> r){
+        if(r.Count!=5)Fail("HOST_PROTOCOL");
+        Keys(r,"engine","state","operation","material","productionReady");
+        if(Text(r,"engine")!="agent"||Text(r,"state")!="complete"||
+           Text(r,"operation")!="read-material"||Flag(r,"productionReady"))Fail("HOST_PROTOCOL");
+        var material=Child(r,"material");
+        if(material.Count!=6)Fail("HOST_PROTOCOL");
+        Keys(material,"documentId","path","digest","byteSize","heading","paragraphs");
+        string documentId=Text(material,"documentId");
+        if(!PublishUuid(documentId)||Text(material,"path")!="documents/"+documentId+".md"||
+           !Regex.IsMatch(Text(material,"digest"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        Integer(material,"byteSize",0,1048576);
+        object heading;
+        if(!material.TryGetValue("heading",out heading)||(heading!=null&&!(heading is string)))Fail("HOST_PROTOCOL");
+        var paragraphs=List(material,"paragraphs",0,512);
+        foreach(object paragraph in paragraphs)if(!(paragraph is string))Fail("HOST_PROTOCOL");
+        if(heading==null&&paragraphs.Count>0)Fail("HOST_PROTOCOL");
+    }
     static void ValidatePublishResult(Dictionary<string,object> r){
         if(r.Count!=5)Fail("HOST_PROTOCOL");
         Keys(r,"engine","state","operation","receipt","productionReady");
@@ -533,7 +595,21 @@ public static class SidecarHost {
         else if(operation=="recover")ValidatePublishRecover((Dictionary<string,object>)receipt);
         else if(operation=="rollback")ValidatePublishRollback((Dictionary<string,object>)receipt);
         else if(operation=="publish")ValidatePublishPublish((Dictionary<string,object>)receipt);
+        else if(operation=="plan")ValidatePublishPlan((Dictionary<string,object>)receipt);
         PublishNoLocalPaths(receipt,0);
+    }
+    static void ValidatePublishPlan(Dictionary<string,object> receipt){
+        if(receipt.Count!=9)Fail("HOST_PROTOCOL");
+        Keys(receipt,"releaseId","sourcePlanDigest","indexDigest","reportDigest","candidateContentDigest",
+             "manifestDigest","materialByteSizes","reportBytes","indexBytes");
+        if(PublishTarget==null||Text(receipt,"releaseId")!=PublishTarget)Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"sourcePlanDigest","indexDigest","reportDigest","candidateContentDigest","manifestDigest"})
+            if(!Regex.IsMatch(Text(receipt,key),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        var sizes=List(receipt,"materialByteSizes",0,510);
+        if(sizes.Count!=PublishMaterialCount)Fail("HOST_PROTOCOL");
+        foreach(object raw in sizes)if(!(raw is int)||(int)raw<0||(int)raw>1048576)Fail("HOST_PROTOCOL");
+        Integer(receipt,"reportBytes",1,1048576);
+        Integer(receipt,"indexBytes",1,1048576);
     }
     static void ValidatePublishPublish(Dictionary<string,object> receipt){
         if(receipt.Count!=2)Fail("HOST_PROTOCOL");
@@ -549,10 +625,28 @@ public static class SidecarHost {
     }
     static void WorkerFrame(Dictionary<string,object>d){
         string type=Text(d,"type");if(Text(d,"jobId")!=JobId||Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");if(Integer(d,"sequence",1,1000000)!=++Sequence)Fail("HOST_PROTOCOL");
-        if(type=="progress"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","stage","percent");string stage=Text(d,"stage");string[] stages=IsMineru?(Method=="mineru.ocr"?new[]{"starting","checking","loading-model","rendering","recognizing","writing","complete"}:new[]{"starting","checking","loading-model","ready"}):(IsCaseMethod(Method)?CaseStages:(IsPublishMethod(Method)?Method=="publish.recover"?PublishRecoverStages:Method=="publish.rollback"?PublishRollbackStages:Method=="publish.publish"?PublishPublishStages:PublishInspectStages:(Method=="document.pdf-sample"?new[]{"starting","checking","sampling","writing"}:Method=="document.convert"?new[]{"starting","checking","converting"}:new[]{"starting","checking"})));int index=Array.IndexOf(stages,stage);if(index<0||index<ProgressIndex)Fail("HOST_PROTOCOL");ProgressIndex=index;Integer(d,"percent",0,100);}
+        if(type=="progress"){
+            Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","stage","percent");
+            string stage=Text(d,"stage");string[] stages;
+            if(IsMineru)stages=Method=="mineru.ocr"
+                ?new[]{"starting","checking","loading-model","rendering","recognizing","writing","complete"}
+                :new[]{"starting","checking","loading-model","ready"};
+            else if(IsCaseMethod(Method))stages=CaseStages;
+            else if(IsPublishMethod(Method))stages=Method=="publish.recover"?PublishRecoverStages
+                :Method=="publish.rollback"?PublishRollbackStages
+                :Method=="publish.publish"?PublishPublishStages:PublishInspectStages;
+            else if(IsAgentMethod(Method))stages=new[]{"starting","checking","complete"};
+            else if(Method=="document.pdf-sample")stages=new[]{"starting","checking","sampling","writing"};
+            else if(Method=="document.convert")stages=new[]{"starting","checking","converting"};
+            else stages=new[]{"starting","checking"};
+            int index=Array.IndexOf(stages,stage);
+            if(index<0||index<ProgressIndex)Fail("HOST_PROTOCOL");
+            ProgressIndex=index;Integer(d,"percent",0,100);
+        }
         else if(type=="result"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","result");var r=d["result"]as Dictionary<string,object>;if(r==null)Fail("HOST_PROTOCOL");
             if(IsCaseMethod(Method)){ValidateCaseResult(r);}
             else if(IsPublishMethod(Method)){ValidatePublishResult(r);}
+            else if(IsAgentMethod(Method)){ValidateAgentResult(r);}
             else if(IsMineru&&Method=="mineru.ocr"){ValidateOcrResult(r);}else if(IsMineru){Keys(r,"engine","state","device","modelRevision","productionReady");object approved;if(Text(r,"engine")!="mineru"||Text(r,"state")!="ready"||Text(r,"device")!="cpu"||Text(r,"modelRevision")!="bff20d4ae2bf202df9f45284b4d43681555a97ed"||!r.TryGetValue("productionReady",out approved)||!(approved is bool)||(bool)approved)Fail("HOST_PROTOCOL");}
             else if(r.ContainsKey("core")){Keys(r,"core");if(Method=="document.convert"||Method=="document.pdf-sample"||Text(r,"core")!="ready")Fail("HOST_PROTOCOL");}else if(Method=="document.pdf-sample")ValidateSampleResult(r);else{Keys(r,"output","sha256","sourceSha256","bytes");if(Method=="core.status"||(Text(r,"output")!="document.md"&&Text(r,"output")!="mineru-request.json")||!Regex.IsMatch(Text(r,"sha256"),"^[a-f0-9]{64}$")||!Regex.IsMatch(Text(r,"sourceSha256"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");Integer(r,"bytes",0,33554432);}}
         else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，无法读取。"},{"INVALID_PDF","PDF 文件无效或已损坏。"},{"DOCUMENT_LIMIT_EXCEEDED","文档超出处理限制。"},{"MARKITDOWN_RUNTIME_INTEGRITY","MarkItDown 运行环境完整性校验失败。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="document.pdf-sample"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","MARKITDOWN_RUNTIME_INTEGRITY"},code)>=0)Fail("HOST_PROTOCOL");
@@ -579,7 +673,7 @@ public static class SidecarHost {
             // message closed to the two tables instead of widening it, and it is
             // what stops a cancel of a running case job from being answered
             // `HOST_PROTOCOL` and having the job reaped for saying "操作已取消。".
-            if(IsCaseMethod(Method)||IsPublishMethod(Method)){string declared;string message=Text(e,"message");
+            if(IsCaseMethod(Method)||IsPublishMethod(Method)||IsAgentMethod(Method)){string declared;string message=Text(e,"message");
                 if(!Regex.IsMatch(code,"^[A-Z][A-Z0-9_]{2,63}$")
                    ||(message!=_ENGINE_MESSAGE&&(!messages.TryGetValue(code,out declared)||message!=declared)))
                     Fail("HOST_PROTOCOL");}
@@ -762,7 +856,7 @@ public static class SidecarHost {
             if(type=="host.prepare")Prepare(d);else if(type=="host.recover"){Recover(d);return 0;}else if(type=="host.run")Run(d);
             else if(type=="host.terminate"){Keys(d,"protocolVersion","type","jobId");if(JobId==null)Fail("HOST_STATE");if(!Reap())Fail("HOST_REAP");}
             else if(type=="host.cleanup"){Keys(d,"protocolVersion","type","jobId");Cleanup();return 0;}
-            else if(type=="request"||type=="cancel"){if(!Started||Exited||Failed)Fail("HOST_STATE");if(Text(d,"jobId")!=JobId)Fail("HOST_PROTOCOL");if(type=="request"){if(RequestId!=null)Fail("HOST_PROTOCOL");ValidateRequest(d);Method=Text(d,"method");PublishRollbackTarget=Method=="publish.rollback"?Text((Dictionary<string,object>)d["params"],"releaseId"):null;PublishTarget=Method=="publish.publish"?Text((Dictionary<string,object>)d["params"],"releaseId"):null;var caseReference=Method=="sensitive.publish-safe-text"?Child((Dictionary<string,object>)d["params"],"input"):null;SafeTextTarget=caseReference==null?null:Text(caseReference,"releaseId");SafeTextContext=caseReference==null?null:Text(caseReference,"expectedContextDigest");RequestId=Uuid(Text(d,"requestId"));CaseId=Uuid(Text(d,"caseId"));}else if(Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");if(!Requests.TryAdd(bytes))Fail("HOST_PROTOCOL");}
+            else if(type=="request"||type=="cancel"){if(!Started||Exited||Failed)Fail("HOST_STATE");if(Text(d,"jobId")!=JobId)Fail("HOST_PROTOCOL");if(type=="request"){if(RequestId!=null)Fail("HOST_PROTOCOL");ValidateRequest(d);Method=Text(d,"method");var requestParams=(Dictionary<string,object>)d["params"];PublishRollbackTarget=Method=="publish.rollback"?Text(requestParams,"releaseId"):null;PublishTarget=Method=="publish.publish"||Method=="publish.plan"?Text(requestParams,"releaseId"):null;PublishMaterialCount=Method=="publish.plan"?List(Child(requestParams,"safeText"),"files",2,65).Count-1+List(requestParams,"safePages",0,1280).Count:0;var caseReference=Method=="sensitive.publish-safe-text"?Child(requestParams,"input"):null;SafeTextTarget=caseReference==null?null:Text(caseReference,"releaseId");SafeTextContext=caseReference==null?null:Text(caseReference,"expectedContextDigest");RequestId=Uuid(Text(d,"requestId"));CaseId=Uuid(Text(d,"caseId"));}else if(Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");if(!Requests.TryAdd(bytes))Fail("HOST_PROTOCOL");}
             else Fail("HOST_PROTOCOL");}
             // End of our input is a fact about the stream that the worker is
             // entitled to: it is waiting for a passphrase that will now never

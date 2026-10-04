@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-09-25T12:58:39.388Z",
+  "generatedAt": "2026-10-04T08:47:34.142Z",
   "role": "mutation-attribution-report",
   "control": {
     "partition": [],
@@ -130,7 +130,7 @@
     {
       "id": "M7-overlap-over-the-limit",
       "kind": "partition",
-      "what": "再让 6 份文件同属两类，把重叠数推过上限 6",
+      "what": "再让 1 份文件同属两类，把重叠数从 6 推过上限 6",
       "declared": [
         "the-overlap-between-categories-is-declared-and-small"
       ],
@@ -142,7 +142,7 @@
       "unreached": [],
       "error": null,
       "observedDetail": {
-        "the-overlap-between-categories-is-declared-and-small": "9 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_atomic_release.py、python-core/tests/test_office_text.py、python-core/tests/test_pdf_quality.py、python-core/tests/test_self_check.py、tests/product/atomic-file.test.mjs、tests/product/crash-recovery.test.mjs、tests/product/document-routing.test.mjs、tests/product/secret-prompt-contract.test.mjs、tests/product/workspace-store.test.mjs——已超过上限 6 份，多出 3 份"
+        "the-overlap-between-categories-is-declared-and-small": "7 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_pdf_quality.py、python-core/tests/test_publish_sealed_package_worker.py、python-core/tests/test_self_check.py、tests/product/crash-recovery.test.mjs、tests/product/release-safe-text-case.test.mjs、tests/product/release-safe-text-package.test.mjs、tests/product/secret-prompt-contract.test.mjs——已超过上限 6 份，多出 1 份"
       }
     },
     {
@@ -217,7 +217,7 @@
       "unreached": [],
       "error": null,
       "observedDetail": {
-        "the artefact carries counts, fingerprints and check ids, never case content or a local path": "no absolute path may appear' code: 'ERR_ASSERTION' name: 'AssertionError' expected: actual: '{\"schemaVersion\":1,\"task\":\"T09.1\",\"generatedAt\":\"2026-09-25T12:56:46.720Z\",\"mode\":\"full\",\"measuredThisRun\":"
+        "the artefact carries counts, fingerprints and check ids, never case content or a local path": "no absolute path may appear' code: 'ERR_ASSERTION' name: 'AssertionError' expected: actual: '{\"schemaVersion\":1,\"task\":\"T09.1\",\"generatedAt\":\"2026-10-04T08:27:14.887Z\",\"mode\":\"full\",\"measuredThisRun\":"
       }
     },
     {
@@ -305,10 +305,10 @@
   "disagreements": [],
   "restored": true,
   "sourceSha256": {
-    "tools/regression/categories.mjs": "c2c8b9d2f0dbacba3f3c6e513c246193bfa089f19e645e3986c24c53aa67c737",
-    "tools/regression/run-full-regression.mjs": "b0007de48168b8da65c85624a7b2334f348d5d9ce110c43a5dc2dc695409071a",
+    "tools/regression/categories.mjs": "fc3d4d78b356ae47a0e6a05485d289ba00c6d3978e077a90651d28c34596efe7",
+    "tools/regression/run-full-regression.mjs": "e3f79c4f215167022a20d3075ee599f063db0b3f64b6da90f8f167eae47837d1",
     "tests/product/full-regression-acceptance-contract.test.mjs": "c4acf926b3f7b71a7b7975ad447898afb785aed1b60a1fc5ed9a9b219d00710e",
-    "tools/regression/test-process.mjs": "d36a26f8915ed0c5973de74a2b1be9cbed9f759d07963f9f2e860f1ba4a347fb"
+    "tools/regression/test-process.mjs": "e96c7e6535cceddbc9f37d1cc0cc331210a02e908aec9cb7acbd675af3219693"
   },
   "status": "passed"
 }

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: concurrent calls awaiting recovery reserve exactly one Job and close waits for it
+ok 1 - concurrent calls awaiting recovery reserve exactly one Job and close waits for it
+  ---
+  duration_ms: 3.9196
+  type: 'test'
+  ...
+# Subtest: closing during recovery prevents a waiting conversion from starting
+ok 2 - closing during recovery prevents a waiting conversion from starting
+  ---
+  duration_ms: 0.2797
+  type: 'test'
+  ...
+# Subtest: shutdown retries retained failed lease cleanup and releases successful retries
+ok 3 - shutdown retries retained failed lease cleanup and releases successful retries
+  ---
+  duration_ms: 0.1564
+  type: 'test'
+  ...
+# Subtest: native recovery failures block workspace requests until explicit retry succeeds
+ok 4 - native recovery failures block workspace requests until explicit retry succeeds
+  ---
+  duration_ms: 0.2567
+  type: 'test'
+  ...
+# Subtest: every quit request waits for cleanup, including repeated last-window closure
+ok 5 - every quit request waits for cleanup, including repeated last-window closure
+  ---
+  duration_ms: 0.844
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 267.8269

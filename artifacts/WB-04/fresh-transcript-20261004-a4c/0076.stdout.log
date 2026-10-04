@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: publish rederives and consumes an issued plan before starting the writer
+ok 1 - publish rederives and consumes an issued plan before starting the writer
+  ---
+  duration_ms: 23.1693
+  type: 'test'
+  ...
+# Subtest: same publication intent replays its first business result without publishing again
+ok 2 - same publication intent replays its first business result without publishing again
+  ---
+  duration_ms: 9.2007
+  type: 'test'
+  ...
+# Subtest: a proven not-applied intent can resume with its durable context after credentials are lost
+ok 3 - a proven not-applied intent can resume with its durable context after credentials are lost
+  ---
+  duration_ms: 14.4759
+  type: 'test'
+  ...
+# Subtest: changed preview or provenance fails before the external writer
+ok 4 - changed preview or provenance fails before the external writer
+  ---
+  duration_ms: 13.162
+  type: 'test'
+  ...
+# Subtest: a missing independently observed pointer remains indeterminate
+ok 5 - a missing independently observed pointer remains indeterminate
+  ---
+  duration_ms: 6.6921
+  type: 'test'
+  ...
+# Subtest: a mismatched independent pointer cannot turn a worker receipt into success
+ok 6 - a mismatched independent pointer cannot turn a worker receipt into success
+  ---
+  duration_ms: 5.434
+  type: 'test'
+  ...
+# Subtest: pointer observer reads native-bound current.json rather than a worker receipt
+ok 7 - pointer observer reads native-bound current.json rather than a worker receipt
+  ---
+  duration_ms: 3.8765
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 336.0138

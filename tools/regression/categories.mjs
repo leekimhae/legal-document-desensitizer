@@ -365,6 +365,7 @@ export const MEMBERSHIP = {
     'python-core/tests/test_sensitive_audit.py',
     'python-core/tests/test_sensitive_recovery.py',
     'python-core/tests/test_sensitive_signature.py',
+    'python-core/tests/test_signature_snapshot.py',
     'python-core/tests/test_sensitive_verify.py',
     'python-core/tests/test_sidecar_case_review.py',
     'tests/product/agent-policy.test.mjs',

@@ -639,6 +639,106 @@ def record(manifest, report, release_directory, reviewer, signed_at, correlation
     return _document(values), receipt
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate key')
+        result[key] = value
+    return result
+
+
+def record_from_snapshot(manifest_bytes, report, material_readings, reviewer,
+                         signed_at, correlation_id, redactor=None):
+    """Judge Main's locked native readings without filesystem access.
+
+    The bytes parsed here are also the bytes hashed. Material facts are closed
+    scalar readings from Main, never renderer claims or engine paths.
+    """
+    try:
+        if type(manifest_bytes) is not bytes:
+            raise ValueError('manifest bytes required')
+        manifest = _checked_manifest(json.loads(manifest_bytes.decode('utf-8'),
+                                                object_pairs_hook=_unique_object))
+    except (ValueError, TypeError, RecursionError):
+        raise SignatureError('SENSITIVE_SIGN_MANIFEST_INVALID') from None
+    if not isinstance(signed_at, str) or not SIGNED_AT_PATTERN.fullmatch(signed_at):
+        raise SignatureError('SENSITIVE_SIGN_TIME_INVALID')
+    if not isinstance(correlation_id, str) or not correlation_id.strip() \
+            or len(correlation_id) > MAX_CORRELATION_CHARS \
+            or not audit.CORRELATION_PATTERN.fullmatch(correlation_id):
+        raise SignatureError('SENSITIVE_SIGN_CORRELATION_INVALID')
+    cleaned_reviewer, screen = _checked_reviewer(reviewer, redactor)
+    cleaned_correlation, second = _screened(correlation_id, 'correlationId', redactor)
+    if not cleaned_correlation:
+        raise SignatureError('SENSITIVE_SIGN_CORRELATION_INVALID')
+    report_sha, report_documents, report_refused = _checked_report(manifest, report)
+    if not isinstance(material_readings, list) \
+            or len(material_readings) != len(manifest['entries']):
+        raise SignatureError('SENSITIVE_SIGN_MATERIAL_MISMATCH')
+    readings = {}
+    for reading in material_readings:
+        if not isinstance(reading, dict) or set(reading) != set(MATERIAL_KEYS) \
+                or type(reading['path']) is not str \
+                or not MATERIAL_PATH_PATTERN.fullmatch(reading['path']) \
+                or type(reading['byteSize']) is not int \
+                or not 0 <= reading['byteSize'] <= MAX_MATERIAL_BYTES \
+                or type(reading['digest']) is not str \
+                or not DIGEST_PATTERN.fullmatch(reading['digest']) \
+                or reading['path'] in readings:
+            raise SignatureError('SENSITIVE_SIGN_MATERIAL_MISMATCH')
+        readings[reading['path']] = dict(reading)
+    paths = [entry['path'] for entry in manifest['entries']]
+    if len(set(paths)) != len(paths) or set(paths) != set(readings):
+        raise SignatureError('SENSITIVE_SIGN_MATERIAL_MISMATCH')
+    rehashed = [readings[path] for path in paths]
+    if any(entry != reading for entry, reading in zip(manifest['entries'], rehashed)):
+        raise SignatureError('SENSITIVE_SIGN_MATERIAL_MISMATCH')
+    root = content_root(rehashed)
+    counts = manifest.get('counts')
+    if not isinstance(counts, dict) or set(counts) != {'entryCount', 'byteCount'} \
+            or type(counts['entryCount']) is not int \
+            or type(counts['byteCount']) is not int \
+            or counts['entryCount'] != len(rehashed) \
+            or counts['byteCount'] != sum(row['byteSize'] for row in rehashed) \
+            or root != manifest['contentDigest']:
+        raise SignatureError('SENSITIVE_SIGN_MATERIAL_MISMATCH')
+    values = {'releaseId': manifest['releaseId'],
+              'manifestDigest': hashlib.sha256(manifest_bytes).hexdigest(),
+              'reviewer': cleaned_reviewer, 'ruleSetVersion': categories.RULE_SET_VERSION,
+              'policyVersion': categories.POLICY_VERSION, 'reportDigest': report_sha,
+              'reportDocumentCount': report_documents, 'reportRefusedCount': report_refused,
+              'materialCount': len(rehashed), 'materialRoot': root,
+              'signedAt': signed_at, 'correlationId': cleaned_correlation}
+    return _document(values), Screen(screen.count + second.count, screen.labels + second.labels)
+
+
+def prepare_append(records, ledger_bytes):
+    """Prepare validated lines for Main's CAS writer; never open the ledger."""
+    if not isinstance(records, (list, tuple)) or not records:
+        raise SignatureError()
+    payloads = [_checked_record(document) for document in records]
+    incoming = [document['releaseId'] for document in payloads]
+    if len(set(incoming)) != len(incoming):
+        raise SignatureError('SENSITIVE_SIGN_ALREADY_SIGNED')
+    existing = []
+    if ledger_bytes is not None:
+        try:
+            if type(ledger_bytes) is not bytes or (ledger_bytes and not ledger_bytes.endswith(b'\n')):
+                raise ValueError('incomplete ledger')
+            for line in ledger_bytes.decode('utf-8').splitlines():
+                existing.append(_checked_record(json.loads(line, object_pairs_hook=_unique_object)))
+            ids = [document['releaseId'] for document in existing]
+            if len(ids) != len(set(ids)):
+                raise ValueError('duplicate release')
+        except (ValueError, TypeError, RecursionError, SignatureError):
+            raise SignatureError('SENSITIVE_SIGN_LEDGER_INVALID') from None
+    if set(incoming) & {document['releaseId'] for document in existing}:
+        raise SignatureError('SENSITIVE_SIGN_ALREADY_SIGNED')
+    return {'line': ''.join(json.dumps(document, ensure_ascii=False, sort_keys=True) + '\n'
+                            for document in payloads), 'count': len(payloads)}
+
+
 def assert_known_fields(document):
     """Refuse a record carrying a field this layer does not know.
 

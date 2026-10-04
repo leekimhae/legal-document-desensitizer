@@ -28,6 +28,251 @@
             },
             "method": {
               "type": "string",
+              "const": "sensitive.audit-read"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "logBase64": {
+                  "type": "string",
+                  "maxLength": 1048576
+                },
+                "logSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "logBase64",
+                "logSha256",
+                "limit"
+              ],
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
+              "const": "sensitive.audit-verify"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "envelopeBase64": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 700000
+                },
+                "saltRecordBase64": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "entities": {
+                  "anyOf": [
+                    {
+                      "maxItems": 2000,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "entityId": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+                          },
+                          "categoryId": {
+                            "type": "string",
+                            "maxLength": 64,
+                            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+                          },
+                          "token": {
+                            "type": "string",
+                            "maxLength": 40
+                          },
+                          "ordinal": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2147483647
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "entityId",
+                          "categoryId",
+                          "token",
+                          "ordinal"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "documents": {
+                  "anyOf": [
+                    {
+                      "maxItems": 4096,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "documentId": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+                          },
+                          "findings": {
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "entityId": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "suggestedToken": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "maxLength": 40
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "entityId",
+                                "suggestedToken"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "documentId",
+                          "findings"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "envelopeBase64",
+                "saltRecordBase64",
+                "entities",
+                "documents"
+              ],
+              "additionalProperties": false
+            },
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60000
+            }
+          },
+          "required": [
+            "protocolVersion",
+            "requestId",
+            "jobId",
+            "caseId",
+            "type",
+            "method",
+            "params",
+            "timeoutMs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocolVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "jobId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            "type": {
+              "type": "string",
+              "const": "request"
+            },
+            "method": {
+              "type": "string",
               "const": "sensitive.recovery-session"
             },
             "params": {

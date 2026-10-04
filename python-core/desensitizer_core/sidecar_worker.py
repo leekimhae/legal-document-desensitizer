@@ -57,7 +57,7 @@ _ENGINE_MESSAGE = "操作未能完成。"
 # output directory to write to, both pinned by identity, and an opaque `input`
 # carrying the stage's own vocabulary.  The host checks the two identities and
 # the two paths; what `input` may contain is this module's business.
-_CASE_METHODS = ("sensitive.recovery-session", "sensitive.signature", "sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
+_CASE_METHODS = ("sensitive.audit-read", "sensitive.audit-verify", "sensitive.recovery-session", "sensitive.signature", "sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
                  "sensitive.manual", "sensitive.region-plan", "sensitive.region-final-plan",
                  "sensitive.region-render", "sensitive.publish-safe-text")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
@@ -242,6 +242,10 @@ def _validate(value):
         params = value["params"]
         if value["method"] == "core.status":
             if params:
+                raise ProtocolError()
+        elif value['method'] in ('sensitive.audit-read', 'sensitive.audit-verify'):
+            _validate_audit_params(params, value['method'] == 'sensitive.audit-verify')
+            if value['timeoutMs'] > 60_000:
                 raise ProtocolError()
         elif value['method'] == 'sensitive.recovery-session':
             if (set(params) != {'envelopeBase64', 'saltRecordBase64', 'caseRootIdentity',
@@ -1101,6 +1105,91 @@ def case_vault_seal(request, cwd, secret):
             "_container": envelope}
 
 
+def _validate_audit_params(params, verify):
+    if not verify:
+        if set(params) != {'logBase64', 'logSha256', 'limit'} or type(params['logBase64']) is not str \
+                or len(params['logBase64']) > 1_048_576 or type(params['logSha256']) is not str \
+                or not _HASH.fullmatch(params['logSha256']) or type(params['limit']) is not int \
+                or not 1 <= params['limit'] <= 100:
+            raise ProtocolError()
+        return
+    if set(params) != {'envelopeBase64', 'saltRecordBase64', 'entities', 'documents'} or \
+            type(params['envelopeBase64']) is not str or not 1 <= len(params['envelopeBase64']) <= 700_000 or \
+            type(params['saltRecordBase64']) is not str or not 1 <= len(params['saltRecordBase64']) <= 8192:
+        raise ProtocolError()
+    def identifier(value):
+        return type(value) is str and bool(re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', value))
+    entities, documents = params['entities'], params['documents']
+    if entities is not None:
+        if type(entities) is not list or len(entities) > 2000:
+            raise ProtocolError()
+        for item in entities:
+            if type(item) is not dict or set(item) != {'entityId', 'categoryId', 'token', 'ordinal'} or \
+                    not identifier(item['entityId']) or not identifier(item['categoryId']) or len(item['categoryId']) > 64 or \
+                    type(item['token']) is not str or len(item['token']) > 40 or \
+                    (item['ordinal'] is not None and (type(item['ordinal']) is not int or not 0 <= item['ordinal'] <= 2_147_483_647)):
+                raise ProtocolError()
+    if documents is not None:
+        if type(documents) is not list or len(documents) > 4096:
+            raise ProtocolError()
+        for item in documents:
+            if type(item) is not dict or set(item) != {'documentId', 'findings'} or \
+                    not identifier(item['documentId']) or type(item['findings']) is not list or len(item['findings']) > 20_000:
+                raise ProtocolError()
+            for finding in item['findings']:
+                if type(finding) is not dict or set(finding) != {'entityId', 'suggestedToken'} or \
+                        (finding['entityId'] is not None and not identifier(finding['entityId'])) or \
+                        (finding['suggestedToken'] is not None and
+                         (type(finding['suggestedToken']) is not str or len(finding['suggestedToken']) > 40)):
+                    raise ProtocolError()
+
+
+def case_audit_read(request):
+    import base64
+    import binascii
+    from desensitizer_core.sensitive import audit
+    try:
+        params = request['params']
+        _validate_audit_params(params, False)
+        raw = base64.b64decode(params['logBase64'], validate=True)
+        if hashlib.sha256(raw).hexdigest() != params['logSha256']:
+            raise audit.AuditError()
+        result = audit.validate_product_entries(raw, request['caseId'], params['limit'])
+        return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False, 'receipt': result}
+    except audit.AuditError as error:
+        raise EngineError(error.code) from None
+    except (ValueError, TypeError, KeyError, binascii.Error, ProtocolError):
+        raise EngineError('SENSITIVE_AUDIT_INPUT_INVALID') from None
+
+
+def case_audit_verify(request, control):
+    import base64
+    import binascii
+    from desensitizer_core.sensitive import verify, passphrase
+    secret = master = None
+    try:
+        params = request['params']
+        _validate_audit_params(params, True)
+        envelope = json.loads(base64.b64decode(params['envelopeBase64'], validate=True), object_pairs_hook=_object)
+        record = passphrase.parse_record(base64.b64decode(params['saltRecordBase64'], validate=True))
+        passphrase.assert_domain_separated(record, envelope['salt'])
+        control.check()
+        secret = control.take_secret()
+        master = bytearray(passphrase.derive_master(secret, bytes.fromhex(record['saltHex']), record['kdf'], record['params']))
+        control.check()
+        result = verify.verify_mapping(request['caseId'], master, envelope, params['entities'], params['documents'])
+        result['issues'] = list(dict.fromkeys(code for code, _detail in result['issues']))
+        control.check()
+        return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False, 'receipt': result}
+    except (verify.IntegrityError, passphrase.PassphraseError) as error:
+        raise EngineError(error.code) from None
+    except (ValueError, TypeError, KeyError, binascii.Error, ProtocolError):
+        raise EngineError('SENSITIVE_INTEGRITY_INPUT_INVALID') from None
+    finally:
+        if isinstance(secret, bytearray): secret[:] = b'\0' * len(secret)
+        if isinstance(master, bytearray): master[:] = b'\0' * len(master)
+
+
 def case_signature(request):
     """Pure signature calculation; paths and write authority never enter it."""
     import base64
@@ -1237,6 +1326,10 @@ def _dispatch_case(request, cwd, control):
     method = request["method"]
     if method == 'sensitive.recovery-session':
         return case_recovery_session(request, cwd, control)
+    if method == 'sensitive.audit-read':
+        return case_audit_read(request)
+    if method == 'sensitive.audit-verify':
+        return case_audit_verify(request, control)
     if method == 'sensitive.signature':
         return case_signature(request)
     if method == "sensitive.scan":

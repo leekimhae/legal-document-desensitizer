@@ -460,6 +460,78 @@ def append(entries, target, publish_root=vault.PUBLISH_ROOT_NAME):
     return len(payloads)
 
 
+def validate_product_entries(raw, case_id, limit=50):
+    """Bounded product projection. Never repairs or echoes malformed log text."""
+    if not isinstance(raw, bytes) or len(raw) > 1_048_576 or type(limit) is not int or not 1 <= limit <= 100 \
+            or not isinstance(case_id, str) or not vault._CASE_ID.match(case_id):
+        raise AuditError()
+    if raw and not raw.endswith(b'\n'):
+        raise AuditError()
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise AuditError()
+            result[key] = value
+        return result
+    try:
+        lines = raw.decode('utf-8').splitlines()
+        entries = []
+        fields = {name for name, _ in ENTRY_FIELDS} | {'entryDigest'}
+        labels = set(vault.SECRET_LABELS) | {name for name, _ in STRUCTURAL_PATTERNS} | {'opaque-token'}
+        for line in lines:
+            if not line.strip():
+                raise AuditError()
+            row = json.loads(line, object_pairs_hook=unique)
+            if not isinstance(row, dict):
+                raise AuditError()
+            assert_known_fields(row)
+            if set(row) != fields or row['entryVersion'] != ENTRY_VERSION or row['caseId'] != case_id:
+                raise AuditError()
+            if row['action'] not in AUDIT_ACTIONS:
+                raise AuditError('SENSITIVE_AUDIT_ACTION_UNKNOWN')
+            if row['outcome'] not in AUDIT_OUTCOMES:
+                raise AuditError('SENSITIVE_AUDIT_OUTCOME_UNKNOWN')
+            if not isinstance(row['occurredAt'], str) or not OCCURRED_AT_PATTERN.match(row['occurredAt']):
+                raise AuditError('SENSITIVE_AUDIT_TIME_INVALID')
+            if row['categoryId'] is not None and row['categoryId'] not in categories.category_ids():
+                raise AuditError()
+            for name in ('recordCount', 'redactedCount'):
+                count = row[name]
+                if count is None and name == 'recordCount':
+                    continue
+                if type(count) is not int or not 0 <= count <= MAX_RECORD_COUNT:
+                    raise AuditError('SENSITIVE_AUDIT_COUNT_INVALID')
+            named = row['redactionLabels']
+            if not isinstance(named, list) or len(named) > MAX_REDACTION_LABELS or \
+                    any(not isinstance(label, str) or label not in labels for label in named) or \
+                    named != sorted(set(named)) or bool(named) != bool(row['redactedCount']):
+                raise AuditError()
+            for name in _scrubbable(row):
+                value = row[name]
+                if value is None and name == 'objectId':
+                    continue
+                # Historical writers may have replaced the whole correlation
+                # identifier with the pinned marker. Preserve that screened
+                # shape while refusing free prose in identifier fields.
+                _check_text(value.replace(REDACTION, 'A') if name == 'correlationId' else value, name)
+                if not re.fullmatch(r'(?:[A-Za-z0-9._:-]|\[已屏蔽\])+', value):
+                    raise AuditError()
+                if scrub(value).changed or re.search(r'[A-Za-z]:[\\/]|\\\\|^/', value):
+                    raise AuditError()
+            if row['entryDigest'] != digest({key: value for key, value in row.items() if key != 'entryDigest'}):
+                raise AuditError()
+            entries.append(row)
+            if len(entries) > 10_000:
+                raise AuditError()
+        result = {'entries': entries[-limit:], 'total': len(entries), 'truncated': len(entries) > limit}
+        if len(_canonical(result)) > 524_288:
+            raise AuditError()
+        return result
+    except (ValueError, TypeError, KeyError, UnicodeError):
+        raise AuditError() from None
+
+
 def read_entries(path):
     """Every recorded entry, parsed.  A reader for the acceptance, not the product.
 

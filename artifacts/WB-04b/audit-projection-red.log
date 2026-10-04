@@ -1,0 +1,27 @@
+✖ a successful-looking empty engine projection cannot hide existing audit rows (698.312ms)
+✔ mapping drift during secret collection refuses calculation and zeroes the collected buffer (533.0593ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1558.8375
+
+✖ failing tests:
+
+test at tests\product\release-audit-engine-session.test.mjs:56:1
+✖ a successful-looking empty engine projection cannot hide existing audit rows (698.312ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-audit-engine-session.test.mjs:60:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { code: 'INVALID_RESPONSE' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

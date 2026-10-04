@@ -1,0 +1,58 @@
+FEEEE
+======================================================================
+ERROR: test_cancel_and_closed_params_cannot_become_recovery (__main__.AuditWorkerTests.test_cancel_and_closed_params_cannot_become_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_worker.py", line 53, in test_cancel_and_closed_params_cannot_become_recovery
+    with self.assertRaises(worker.WorkerError): self.verify(cancel=True)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_worker.py", line 31, in verify
+    return worker.case_audit_verify({'caseId': case or self.case, 'params': params or self.params}, Control())['receipt']
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sidecar_worker' has no attribute 'case_audit_verify'
+
+======================================================================
+ERROR: test_cipher_and_wrong_case_binding_are_real_failures (__main__.AuditWorkerTests.test_cipher_and_wrong_case_binding_are_real_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_worker.py", line 50, in test_cipher_and_wrong_case_binding_are_real_failures
+    self.assertFalse(self.verify(params)['claims']['envelope'])
+                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_worker.py", line 31, in verify
+    return worker.case_audit_verify({'caseId': case or self.case, 'params': params or self.params}, Control())['receipt']
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sidecar_worker' has no attribute 'case_audit_verify'
+
+======================================================================
+ERROR: test_duplicate_malformed_tokens_and_finding_binding_report_names_only (__main__.AuditWorkerTests.test_duplicate_malformed_tokens_and_finding_binding_report_names_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_worker.py", line 42, in test_duplicate_malformed_tokens_and_finding_binding_report_names_only
+    result = self.verify(dict(self.params, entities=entities))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_worker.py", line 31, in verify
+    return worker.case_audit_verify({'caseId': case or self.case, 'params': params or self.params}, Control())['receipt']
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sidecar_worker' has no attribute 'case_audit_verify'
+
+======================================================================
+ERROR: test_read_uses_current_digest_and_bounded_projection (__main__.AuditWorkerTests.test_read_uses_current_digest_and_bounded_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_worker.py", line 59, in test_read_uses_current_digest_and_bounded_projection
+    result = worker.case_audit_read({'caseId': self.case, 'params': params})['receipt']
+             ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sidecar_worker' has no attribute 'case_audit_read'. Did you mean: 'case_vault_seal'?
+
+======================================================================
+FAIL: test_actual_mapping_three_claims_and_unchecked_tokens (__main__.AuditWorkerTests.test_actual_mapping_three_claims_and_unchecked_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_worker.py", line 33, in test_actual_mapping_three_claims_and_unchecked_tokens
+    self.assertTrue(callable(getattr(worker, 'case_audit_verify', None)))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.013s
+
+FAILED (failures=1, errors=4)

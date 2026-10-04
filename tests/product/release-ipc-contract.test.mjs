@@ -46,7 +46,7 @@ import { AGENT_INDEX_CODES } from '../../desktop/shared/agent-index-contract.ts'
 import { AGENT_ACCESS_CODES } from '../../desktop/shared/agent-access-contract.ts';
 import { safeMarkdownCodeSchema } from '../../desktop/shared/safe-markdown-contract.ts';
 import { SENSITIVE_SIGN_CODES, SENSITIVE_RECOVERY_CODES, SENSITIVE_RECOVERY_WARNING_FACTS,
-  renderRecoveryWarning } from '../../desktop/shared/sensitive-contract.ts';
+  renderRecoveryWarning, SENSITIVE_AUDIT_CODES, sensitiveIntegrityCodeSchema } from '../../desktop/shared/sensitive-contract.ts';
 import { pathCodes } from '../../desktop/electron/paths/native-broker.ts';
 
 const ROOT = resolve('.');
@@ -92,6 +92,8 @@ const requests = {
   'recovery.confirm': { action: 'recovery.confirm', workspaceId: CASE, warningSha256: DIGEST,
     warningText: SENSITIVE_RECOVERY_WARNING_FACTS.map(fact => renderRecoveryWarning(1, 1)[fact]).join('\n'), actor: 'lawyer.01' },
   'recovery.run': { action: 'recovery.run', workspaceId: CASE, grantId: 'd'.repeat(32), clientToken: UUID },
+  'audit.read': { action: 'audit.read', workspaceId: CASE },
+  'audit.verify': { action: 'audit.verify', workspaceId: CASE },
 };
 const envelope = (action) => ({ protocolVersion: 1, requestId: UUID, ...requests[action] });
 const parses = (value) => releaseRequestSchema.safeParse(value).success;
@@ -142,10 +144,12 @@ const results = {
   'recovery.confirm': ok({ grantId: 'd'.repeat(32), warningSha256: DIGEST }),
   'recovery.run': ok({ recordCount: 1, valueCount: 1, target: '04_审计与恢复/recovered-mapping.json',
     containerSha256: DIGEST, operationId: UUID2 }),
+  'audit.read': ok({ entries: [], total: 0, truncated: false }),
+  'audit.verify': ok({ ok: true, claims: { tokens: null, envelope: true, binding: true }, issues: [] }),
 };
-const UNWIRED = ['audit.read', 'audit.verify'];
+const UNWIRED = [];
 
-test('the wired set is eight 04a actions plus signing and the three recovery actions', () => {
+test('the wired set is exactly fourteen implemented release actions', () => {
   assert.equal(RELEASE_CHANNEL_ACTIONS.length, 14);
   assert.equal(new Set(RELEASE_CHANNEL_ACTIONS).size, 14, 'the action table repeats a name');
   assert.deepEqual([...RELEASE_WIRED_ACTIONS], Object.keys(requests));
@@ -158,7 +162,8 @@ test('the wired set is eight 04a actions plus signing and the three recovery act
 test('every wired action parses its own request and nothing else', () => {
   // Preview confirmation is now a mandatory plan input, so all eight request
   // branches have distinct field sets and their discriminators remain pinned.
-  const ambiguous = ['access.revoke|recovery.run', 'recovery.warning|release.status'];
+  const ambiguous = ['access.revoke|recovery.run', 'audit.read|audit.verify', 'audit.read|recovery.warning',
+    'audit.read|release.status', 'audit.verify|recovery.warning', 'audit.verify|release.status', 'recovery.warning|release.status'];
   const fields = Object.fromEntries(RELEASE_WIRED_ACTIONS.map((action) =>
     [action, Object.keys(requests[action]).sort().join(',')]));
   const collisions = [];
@@ -249,7 +254,8 @@ test('the refusal vocabulary is a closed set, in both directions', () => {
   // `SENSITIVE_PUBLISH_*` or `SENSITIVE_ACCESS_*` refusal would have reached the
   // lawyer as INVALID_RESPONSE.
   const families = [...PUBLISH_CODES, ...RELEASE_CODES, ...AGENT_INDEX_CODES, ...AGENT_ACCESS_CODES,
-    ...safeMarkdownCodeSchema.options, ...SENSITIVE_SIGN_CODES, ...SENSITIVE_RECOVERY_CODES];
+    ...safeMarkdownCodeSchema.options, ...SENSITIVE_SIGN_CODES, ...SENSITIVE_RECOVERY_CODES,
+    ...SENSITIVE_AUDIT_CODES, ...sensitiveIntegrityCodeSchema.options];
   assert.ok(families.length > 0);
   for (const code of families) assert.ok(admitted.has(code), `${code} must be admitted`);
   // The other direction: nothing is admitted that the lawyer cannot be told.  A
@@ -281,9 +287,6 @@ test('the refusal vocabulary is a closed set, in both directions', () => {
   // arm for a family nothing can raise would be a placeholder, which is what this
   // whole step is measured against.  Written as a test so the omission is a
   // decision a reader can see.
-  for (const code of ['SENSITIVE_AUDIT_INPUT_INVALID']) {
-    assert.ok(!admitted.has(code), `${code} belongs to WB-04b and must not be admitted yet`);
-  }
   assert.equal(admitted.size, new Set(admitted).size);
 });
 

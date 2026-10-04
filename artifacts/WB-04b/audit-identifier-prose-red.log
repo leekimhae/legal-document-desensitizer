@@ -1,0 +1,27 @@
+.E.F..
+======================================================================
+ERROR: test_existing_redaction_marker_is_safe_and_does_not_become_free_prose (__main__.ReaderTests.test_existing_redaction_marker_is_safe_and_does_not_become_free_prose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_product_reader.py", line 40, in test_existing_redaction_marker_is_safe_and_does_not_become_free_prose
+    self.assertEqual(audit.validate_product_entries(self.raw(row), 'case-test', 2)['entries'], [row])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\audit.py", line 514, in validate_product_entries
+    _check_text(value, name)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sensitive\audit.py", line 319, in _check_text
+    raise AuditError(code)
+desensitizer_core.sensitive.audit.AuditError: SENSITIVE_AUDIT_CORRELATION_INVALID
+
+======================================================================
+FAIL: test_sensitive_handle_and_absolute_path_refuse_even_after_rehash (__main__.ReaderTests.test_sensitive_handle_and_absolute_path_refuse_even_after_rehash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_product_reader.py", line 36, in test_sensitive_handle_and_absolute_path_refuse_even_after_rehash
+    with self.assertRaises(audit.AuditError): audit.validate_product_entries(self.raw(row), 'case-test', 2)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AuditError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=1, errors=1)

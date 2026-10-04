@@ -1,0 +1,49 @@
+FEEEE
+======================================================================
+ERROR: test_invalid_closed_values_and_budgets_refuse (__main__.ReaderTests.test_invalid_closed_values_and_budgets_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_product_reader.py", line 41, in test_invalid_closed_values_and_budgets_refuse
+    with self.assertRaises(audit.AuditError): audit.validate_product_entries(self.raw(row), 'case-test', 2)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sensitive.audit' has no attribute 'validate_product_entries'
+
+======================================================================
+ERROR: test_sensitive_handle_and_absolute_path_refuse_even_after_rehash (__main__.ReaderTests.test_sensitive_handle_and_absolute_path_refuse_even_after_rehash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_product_reader.py", line 36, in test_sensitive_handle_and_absolute_path_refuse_even_after_rehash
+    with self.assertRaises(audit.AuditError): audit.validate_product_entries(self.raw(row), 'case-test', 2)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sensitive.audit' has no attribute 'validate_product_entries'
+
+======================================================================
+ERROR: test_truncated_tail_digest_drift_wrong_case_and_non_utf8_refuse (__main__.ReaderTests.test_truncated_tail_digest_drift_wrong_case_and_non_utf8_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_product_reader.py", line 31, in test_truncated_tail_digest_drift_wrong_case_and_non_utf8_refuse
+    with self.assertRaises(audit.AuditError): audit.validate_product_entries(raw, 'case-test', 2)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sensitive.audit' has no attribute 'validate_product_entries'
+
+======================================================================
+ERROR: test_unknown_fields_missing_fields_and_duplicate_keys_refuse (__main__.ReaderTests.test_unknown_fields_missing_fields_and_duplicate_keys_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_product_reader.py", line 26, in test_unknown_fields_missing_fields_and_duplicate_keys_refuse
+    with self.assertRaises(audit.AuditError): audit.validate_product_entries(raw, 'case-test', 2)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sensitive.audit' has no attribute 'validate_product_entries'
+
+======================================================================
+FAIL: test_empty_and_bounded_tail_preserve_existing_entry_shape (__main__.ReaderTests.test_empty_and_bounded_tail_preserve_existing_entry_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_audit_product_reader.py", line 15, in test_empty_and_bounded_tail_preserve_existing_entry_shape
+    self.assertTrue(callable(getattr(audit, 'validate_product_entries', None)))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+FAILED (failures=1, errors=4)

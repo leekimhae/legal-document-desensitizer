@@ -37,6 +37,8 @@ import { signRequestDigest } from './release-sign-intent.ts';
 import { createReleaseRecoveryController, type ReleaseRecoveryDeps } from './release-recovery-controller.ts';
 import { openReleaseRecoveryEngineSession, replayReleaseRecovery } from './release-recovery-engine-session.ts';
 import { recoveryRequestDigest } from './release-recovery-intent.ts';
+import { createReleaseAuditController, type ReleaseAuditDeps } from './release-audit-controller.ts';
+import { runReleaseAuditRead, runReleaseAuditVerify } from './release-audit-engine-session.ts';
 
 export interface ReleaseControllerOptions {
   store: WorkspaceStore;
@@ -59,6 +61,8 @@ export interface ReleaseControllerOptions {
   signJob?: ReleaseSignDeps['signJob'];
   recoveryOpen?: ReleaseRecoveryDeps['open'];
   recoveryReplay?: ReleaseRecoveryDeps['replay'];
+  auditRead?: ReleaseAuditDeps['read'];
+  auditVerify?: ReleaseAuditDeps['verify'];
 }
 
 export interface ReleaseController {
@@ -109,6 +113,8 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
     open: deps.recoveryOpen ?? ((workspaceId, signal) => openReleaseRecoveryEngineSession(recoveryDeps, workspaceId, signal)),
     replay: deps.recoveryReplay ?? (input => replayReleaseRecovery(recoveryDeps, input)),
   });
+  const audit = createReleaseAuditController({ read: deps.auditRead ?? ((input, signal) => runReleaseAuditRead(recoveryDeps, input, signal)),
+    verify: deps.auditVerify ?? ((input, signal) => runReleaseAuditVerify(recoveryDeps, input, signal)) });
   const recoverJob = deps.recoverJob ?? ((input: ReleaseRecoverJobInput,
     signal: AbortSignal) => runReleaseRecoverJob({ store: deps.store,
       installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot }, input, signal));
@@ -138,6 +144,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
       input, signal)),
   });
   const running = new Set<AbortController>();
+  const completing = new Set<Promise<void>>();
   const activeIntents = new Map<string, string>();
   const seen = new Set<string>();
   // A failed ACL/host cleanup is not proof that the inspector job's authority
@@ -158,9 +165,9 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
     cancelActive,
     async reclaim(): Promise<boolean> {
       if (!(await recovery.reclaim())) { isolationFailed = true; return false; }
-      const deadline = Date.now() + 30_000;
-      while (running.size && Date.now() < deadline)
-        await new Promise((resolve) => setTimeout(resolve, 25));
+      // Native supervision owns prepare/run/cleanup deadlines. A second 30s
+      // timer reported legitimate measured 34-40s cleanup as failed isolation.
+      await Promise.allSettled([...completing]);
       return running.size === 0 && !isolationFailed;
     },
     async handle(raw: unknown, alive: () => boolean): Promise<ReleaseResponse> {
@@ -194,6 +201,9 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
       }
       const controller = new AbortController();
       running.add(controller);
+      let settleWork!: () => void;
+      const completion = new Promise<void>(resolve => { settleWork = resolve; });
+      completing.add(completion);
       try {
         let result: ReleaseResponse;
         if (input.action === 'release.plan')
@@ -220,6 +230,10 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
           result = await recovery.confirm(input, alive, controller.signal);
         else if (input.action === 'recovery.run')
           result = await recovery.run(input, alive, controller.signal);
+        else if (input.action === 'audit.read')
+          result = await audit.read(input, alive, controller.signal);
+        else if (input.action === 'audit.verify')
+          result = await audit.verify(input, alive, controller.signal);
         else if (input.action === 'release.status') {
           const reading = releaseStatusViewSchema.safeParse(
             await statusJob(input.workspaceId, controller.signal));
@@ -252,7 +266,8 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
         return releaseFailure(input.requestId, code,
           error instanceof PublicationLockError && code === 'SENSITIVE_RELEASE_PLAN_STALE'
             ? error.blockers : undefined);
-      } finally { running.delete(controller); if (intentKey !== null) activeIntents.delete(intentKey); }
+      } finally { running.delete(controller); completing.delete(completion); settleWork();
+        if (intentKey !== null) activeIntents.delete(intentKey); }
     },
   };
 }

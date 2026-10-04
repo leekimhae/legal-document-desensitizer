@@ -11,7 +11,9 @@ import { RELEASE_04A_ACTIONS, RELEASE_PATH_CODES, RELEASE_TTL_MAX_MS, accessGran
 import { releaseSignedSchema, recoveryGrantIdSchema, recoveryWarningViewSchema,
   recoveryGrantViewSchema, recoveryRunViewSchema } from './release-actions-contract.ts';
 import { sensitiveSignCodeSchema, sensitiveSignMessages, sensitiveRecoveryCodeSchema,
-  sensitiveRecoveryMessages } from './sensitive-contract.ts';
+  sensitiveRecoveryMessages, sensitiveAuditCodeSchema, sensitiveAuditMessages,
+  sensitiveIntegrityCodeSchema, sensitiveIntegrityMessages } from './sensitive-contract.ts';
+import { auditReadViewSchema, auditVerifyViewSchema } from './release-audit-contract.ts';
 import { REVIEW_READINESS_BLOCKERS, reviewReadinessBlockerSchema }
   from './review-readiness-contract.ts';
 
@@ -41,9 +43,9 @@ export const releaseChannelActionSchema = z.enum(RELEASE_CHANNEL_ACTIONS);
 /** The actions this step answers.  `releaseRequestSchema` is the union *over
  *  these*, so a declared-but-unwired name is refused as `INVALID_REQUEST` before
  *  a handler is looked for - the same shape `case-contract.ts` uses for the names
- *  it does not carry yet. The remaining two audit names are unwired. */
+ *  it does not carry yet. All fourteen declared names now have handlers. */
 export const RELEASE_WIRED_ACTIONS = [...RELEASE_04A_ACTIONS, 'release.sign',
-  'recovery.warning', 'recovery.confirm', 'recovery.run'] as const;
+  'recovery.warning', 'recovery.confirm', 'recovery.run', 'audit.read', 'audit.verify'] as const;
 export type ReleaseWiredAction = typeof RELEASE_WIRED_ACTIONS[number];
 
 /** The sentences for the path family.  They are written here because this is the
@@ -72,7 +74,7 @@ const releasePathMessages: Readonly<Record<string, string>> = Object.freeze({
 // which file a reader happened to open.
 export const releaseErrorMessages: Readonly<Record<string, string>> = Object.freeze({
   ...caseErrorMessages, ...releasePathMessages, ...releasePublishMessages, ...sensitiveSignMessages,
-  ...sensitiveRecoveryMessages });
+  ...sensitiveRecoveryMessages, ...sensitiveAuditMessages, ...sensitiveIntegrityMessages });
 export const releaseOwnedCodeSchema = caseOwnedCodeSchema;
 export const releasePassthroughCodeSchema = casePassthroughCodeSchema;
 /** Four arms: what the release layer says itself, what the case domains already
@@ -84,7 +86,7 @@ export const releasePassthroughCodeSchema = casePassthroughCodeSchema;
  *  WB-04b families). */
 export const releaseErrorCodeSchema = z.union([releaseOwnedCodeSchema,
   releasePassthroughCodeSchema, releasePathCodeSchema, releasePublishCodeSchema, sensitiveSignCodeSchema,
-  sensitiveRecoveryCodeSchema]);
+  sensitiveRecoveryCodeSchema, sensitiveAuditCodeSchema, sensitiveIntegrityCodeSchema]);
 /** The type has to be the schema's own, not the case channel's: `CaseErrorCode`
  *  is the union of the case arms only, so aliasing it would have made every
  *  `PATH_*` and `SENSITIVE_PUBLISH_*` refusal a type error at the point of use -
@@ -119,6 +121,9 @@ const base = { protocolVersion: z.literal(1), requestId: uuidSchema };
 // "the renderer sent something this step does not know" is a refusal about the
 // request rather than a field quietly ignored.
 export const releaseRequestSchema = z.discriminatedUnion('action', [
+  z.strictObject({ ...base, action: z.literal('audit.read'), workspaceId: caseWorkspaceIdSchema,
+    limit: z.number().int().min(1).max(100).optional() }),
+  z.strictObject({ ...base, action: z.literal('audit.verify'), workspaceId: caseWorkspaceIdSchema }),
   z.strictObject({ ...base, action: z.literal('recovery.warning'), workspaceId: caseWorkspaceIdSchema }),
   z.strictObject({ ...base, action: z.literal('recovery.confirm'), workspaceId: caseWorkspaceIdSchema,
     warningSha256: digestSchema, warningText: z.string().min(1).max(4096), actor: releaseReviewerSchema }),
@@ -191,6 +196,12 @@ export function matchesReleaseResponse(input: ReleaseRequest, response: ReleaseR
   if (!response.ok) return true;
   const result = response.result;
   switch (input.action) {
+    case 'audit.read': {
+      const view = auditReadViewSchema.safeParse(result);
+      return view.success && view.data.entries.length <= (input.limit ?? 50) &&
+        view.data.entries.every(entry => entry.caseId === input.workspaceId);
+    }
+    case 'audit.verify': return auditVerifyViewSchema.safeParse(result).success;
     case 'recovery.warning': return recoveryWarningViewSchema.safeParse(result).success;
     case 'recovery.confirm': {
       const parsed = recoveryGrantViewSchema.safeParse(result);

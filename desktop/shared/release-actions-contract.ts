@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { auditReadViewSchema, auditVerifyViewSchema } from './release-audit-contract.ts';
 import { uuidSchema } from './ipc-contract.ts';
 import { clientTokenSchema, caseWorkspaceIdSchema, digestSchema } from './case-contract.ts';
 import { SENSITIVE_SIGN_REVIEWER_PATTERN, SENSITIVE_RECOVERY_WARNING_FACTS,
@@ -401,7 +402,7 @@ export const recoveryRunViewSchema = z.strictObject({
   containerSha256: digestSchema, operationId: uuidSchema,
 });
 
-export const releaseResultSchema = z.union([recoveryWarningViewSchema, recoveryGrantViewSchema,
+export const releaseResultSchema = z.union([auditReadViewSchema, auditVerifyViewSchema, recoveryWarningViewSchema, recoveryGrantViewSchema,
   recoveryRunViewSchema, releaseSignedSchema, releasePlanViewSchema, releasePublishedSchema,
   releaseRollbackViewSchema,
   releaseStatusViewSchema, releaseRecoverViewSchema, accessGrantViewSchema,

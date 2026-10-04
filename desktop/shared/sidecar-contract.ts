@@ -6,6 +6,7 @@ import { releaseRecoverViewSchema, releaseStatusViewSchema, recoveryWarningViewS
 import { PUBLISH_CHECKPOINTS } from './atomic-release-contract.ts';
 import { agentAccessMaterialSchema } from './agent-access-contract.ts';
 import { SENSITIVE_VAULT_MAX_RECORDS, SENSITIVE_VAULT_MAX_VALUES } from './sensitive-contract.ts';
+import { auditEntityProjectionSchema, auditDocumentProjectionSchema } from './release-audit-contract.ts';
 
 export const MAX_FRAME_BYTES = 1_048_576;
 export const CANCEL_GRACE_MS = 1_000;
@@ -170,7 +171,17 @@ export const recoveryStateSchema = z.discriminatedUnion('stage', [
   z.strictObject({ ...sequenced, type: z.literal('recovery.state'), stage: z.literal('secret-required'), data: z.strictObject({}) }),
   z.strictObject({ ...sequenced, type: z.literal('recovery.state'), stage: z.literal('staged'), data: recoveryStagedViewSchema }),
 ]);
-export const sidecarRequestSchema = z.discriminatedUnion('method',[recoverySessionRequest,signatureRequest,statusRequest,convertRequest,sampleRequest,
+export const auditReadParamsSchema = z.strictObject({ logBase64: z.string().max(MAX_FRAME_BYTES),
+  logSha256: digest, limit: z.number().int().min(1).max(100) });
+export const auditVerifyParamsSchema = z.strictObject({ envelopeBase64: z.string().min(1).max(700_000),
+  saltRecordBase64: z.string().min(1).max(8192),
+  entities: z.array(auditEntityProjectionSchema).max(SENSITIVE_VAULT_MAX_RECORDS).nullable(),
+  documents: z.array(auditDocumentProjectionSchema).max(4096).nullable() });
+const auditReadRequest = z.strictObject({ ...identity, type: z.literal('request'), method: z.literal('sensitive.audit-read'),
+  params: auditReadParamsSchema, timeoutMs: z.number().int().min(1).max(60_000) });
+const auditVerifyRequest = z.strictObject({ ...identity, type: z.literal('request'), method: z.literal('sensitive.audit-verify'),
+  params: auditVerifyParamsSchema, timeoutMs: z.number().int().min(1).max(60_000) });
+export const sidecarRequestSchema = z.discriminatedUnion('method',[auditReadRequest,auditVerifyRequest,recoverySessionRequest,signatureRequest,statusRequest,convertRequest,sampleRequest,
   mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest,
   finalRegionRequest,renderRegionRequest,safeTextRequest,
   inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest,publishPlanRequest,

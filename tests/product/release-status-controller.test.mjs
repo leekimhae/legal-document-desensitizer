@@ -43,6 +43,21 @@ test('top-level recovery dispatch retains its worker between calls and awaits ve
   cleanup(); assert.equal(await draining, true);
   assert.equal((await controller.handle(request(), () => true)).ok, true);
 });
+test('audit dispatch waits for owned native cleanup and prevents an old-case response', async () => {
+  let finish, started, observedSignal;
+  const completion = new Promise(resolve => { finish = resolve; });
+  const ready = new Promise(resolve => { started = resolve; });
+  const { controller, session } = await fixture(async () => view, undefined, undefined, undefined, {
+    auditVerify: async (_input, signal) => { observedSignal = signal; started(); await completion;
+      return { ok: true, claims: { tokens: null, envelope: true, binding: true }, issues: [] }; },
+  });
+  const pending = controller.handle(request('audit.verify'), () => true); await ready;
+  controller.cancelActive(); assert.equal(observedSignal.aborted, true);
+  let drained = false; const reclaim = controller.reclaim().then(result => { drained = true; return result; });
+  await new Promise(resolve => setTimeout(resolve, 25)); assert.equal(drained, false);
+  await session.settle('case-other'); finish();
+  assert.equal((await pending).error.code, 'FORBIDDEN'); assert.equal(await reclaim, true);
+});
 const request = (action = 'release.status', workspaceId = CASE) => ({
   protocolVersion: 1, requestId: randomUUID(), action, workspaceId,
 });

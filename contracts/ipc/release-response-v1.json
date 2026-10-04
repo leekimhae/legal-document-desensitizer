@@ -21,6 +21,242 @@
             {
               "type": "object",
               "properties": {
+                "entries": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "entryVersion": {
+                        "type": "string",
+                        "const": "audit-entry-v1"
+                      },
+                      "caseId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "case-opened",
+                          "documents-imported",
+                          "text-scanned",
+                          "entities-resolved",
+                          "mapping-sealed",
+                          "review-decided",
+                          "release-planned",
+                          "release-published",
+                          "mapping-verified",
+                          "mapping-recovered"
+                        ]
+                      },
+                      "outcome": {
+                        "type": "string",
+                        "enum": [
+                          "succeeded",
+                          "refused",
+                          "failed",
+                          "abstained"
+                        ]
+                      },
+                      "occurredAt": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+                      },
+                      "correlationId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "objectId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "categoryId": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "id_card",
+                              "credit_code",
+                              "bank_card",
+                              "plate",
+                              "phone",
+                              "email",
+                              "name",
+                              "organization",
+                              "court",
+                              "case_number",
+                              "address",
+                              "account"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "recordCount": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "redactedCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100000
+                      },
+                      "redactionLabels": {
+                        "maxItems": 8,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "id-card",
+                            "bank-card",
+                            "mobile",
+                            "telephone",
+                            "e-mail",
+                            "case-number",
+                            "unified-code",
+                            "master",
+                            "salt",
+                            "nonce",
+                            "key",
+                            "ciphertext",
+                            "value",
+                            "opaque-token"
+                          ]
+                        }
+                      },
+                      "entryDigest": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{32}$"
+                      }
+                    },
+                    "required": [
+                      "entryVersion",
+                      "caseId",
+                      "actor",
+                      "action",
+                      "outcome",
+                      "occurredAt",
+                      "correlationId",
+                      "objectId",
+                      "categoryId",
+                      "recordCount",
+                      "redactedCount",
+                      "redactionLabels",
+                      "entryDigest"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "truncated": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "entries",
+                "total",
+                "truncated"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean"
+                },
+                "claims": {
+                  "type": "object",
+                  "properties": {
+                    "tokens": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "envelope": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "binding": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tokens",
+                    "envelope",
+                    "binding"
+                  ],
+                  "additionalProperties": false
+                },
+                "issues": {
+                  "maxItems": 4096,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "SENSITIVE_INTEGRITY_ENTITY_INVALID",
+                      "SENSITIVE_INTEGRITY_TOKEN_MALFORMED",
+                      "SENSITIVE_INTEGRITY_TOKEN_DUPLICATE",
+                      "SENSITIVE_INTEGRITY_TOKEN_LABEL_MISMATCH",
+                      "SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH",
+                      "SENSITIVE_INTEGRITY_FINDING_UNPAIRED",
+                      "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+                      "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+                      "SENSITIVE_INTEGRITY_ENVELOPE_DIGEST_MISMATCH",
+                      "SENSITIVE_VAULT_AUTH_FAILED",
+                      "SENSITIVE_VAULT_REALM_MISMATCH",
+                      "SENSITIVE_VAULT_INPUT_INVALID",
+                      "SENSITIVE_INTEGRITY_BINDING_DECLARATION_DRIFT"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "ok",
+                "claims",
+                "issues"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
                 "warningSha256": {
                   "type": "string",
                   "pattern": "^[0-9a-f]{64}$"
@@ -1056,6 +1292,40 @@
                     "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
                     "SENSITIVE_RECOVERY_DECRYPT_FAILED",
                     "SENSITIVE_RECOVERY_WRITE_FAILED"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_AUDIT_INPUT_INVALID",
+                    "SENSITIVE_AUDIT_FIELD_UNKNOWN",
+                    "SENSITIVE_AUDIT_ACTION_UNKNOWN",
+                    "SENSITIVE_AUDIT_OUTCOME_UNKNOWN",
+                    "SENSITIVE_AUDIT_ACTOR_INVALID",
+                    "SENSITIVE_AUDIT_OBJECT_ID_INVALID",
+                    "SENSITIVE_AUDIT_CORRELATION_INVALID",
+                    "SENSITIVE_AUDIT_TIME_INVALID",
+                    "SENSITIVE_AUDIT_COUNT_INVALID",
+                    "SENSITIVE_AUDIT_TARGET_FORBIDDEN",
+                    "SENSITIVE_AUDIT_WRITE_FAILED"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_INTEGRITY_INPUT_INVALID",
+                    "SENSITIVE_INTEGRITY_KEY_MISSING",
+                    "SENSITIVE_INTEGRITY_CLAIM_UNKNOWN",
+                    "SENSITIVE_INTEGRITY_ENTITY_INVALID",
+                    "SENSITIVE_INTEGRITY_TOKEN_MALFORMED",
+                    "SENSITIVE_INTEGRITY_TOKEN_DUPLICATE",
+                    "SENSITIVE_INTEGRITY_TOKEN_LABEL_MISMATCH",
+                    "SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH",
+                    "SENSITIVE_INTEGRITY_FINDING_UNPAIRED",
+                    "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+                    "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+                    "SENSITIVE_INTEGRITY_ENVELOPE_DIGEST_MISMATCH",
+                    "SENSITIVE_INTEGRITY_BINDING_DECLARATION_DRIFT"
                   ]
                 }
               ]

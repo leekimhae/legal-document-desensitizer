@@ -290,7 +290,34 @@ public static class SidecarHost {
         foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
         if(!(p["input"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
     }
-    static bool IsCaseMethod(string method){return method=="sensitive.recovery-session"||method=="sensitive.signature"||method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";}
+    static bool IsCaseMethod(string method){return method=="sensitive.audit-read"||method=="sensitive.audit-verify"||method=="sensitive.recovery-session"||method=="sensitive.signature"||method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";}
+    static void AuditIdentifier(Dictionary<string,object> d,string key,int max){
+        string value=Text(d,key);if(value.Length>max||!Regex.IsMatch(value,"^[A-Za-z0-9_.-]{1,128}$"))Fail("HOST_PROTOCOL");
+    }
+    static void ValidateAuditParams(Dictionary<string,object> p,bool verify){
+        if(!verify){
+            if(p.Count!=3)Fail("HOST_PROTOCOL");Keys(p,"logBase64","logSha256","limit");
+            if(Text(p,"logBase64").Length>1048576)Fail("HOST_PROTOCOL");RecoveryHash(p,"logSha256");Integer(p,"limit",1,100);return;
+        }
+        if(p.Count!=4)Fail("HOST_PROTOCOL");Keys(p,"envelopeBase64","saltRecordBase64","entities","documents");
+        foreach(string key in new[]{"envelopeBase64","saltRecordBase64"}){
+            string value=Text(p,key);if(value.Length<1||value.Length>(key=="envelopeBase64"?700000:8192))Fail("HOST_PROTOCOL");
+        }
+        if(p["entities"]!=null)foreach(object raw in List(p,"entities",0,2000)){
+            var item=raw as Dictionary<string,object>;if(item==null||item.Count!=4)Fail("HOST_PROTOCOL");
+            Keys(item,"entityId","categoryId","token","ordinal");AuditIdentifier(item,"entityId",128);AuditIdentifier(item,"categoryId",64);
+            if(Text(item,"token").Length>40)Fail("HOST_PROTOCOL");MaybeInteger(item,"ordinal",0,Int32.MaxValue);
+        }
+        if(p["documents"]!=null)foreach(object raw in List(p,"documents",0,4096)){
+            var item=raw as Dictionary<string,object>;if(item==null||item.Count!=2)Fail("HOST_PROTOCOL");
+            Keys(item,"documentId","findings");AuditIdentifier(item,"documentId",128);
+            foreach(object rawFinding in List(item,"findings",0,20000)){
+                var finding=rawFinding as Dictionary<string,object>;if(finding==null||finding.Count!=2)Fail("HOST_PROTOCOL");
+                Keys(finding,"entityId","suggestedToken");if(finding["entityId"]!=null)AuditIdentifier(finding,"entityId",128);
+                if(finding["suggestedToken"]!=null&&Text(finding,"suggestedToken").Length>40)Fail("HOST_PROTOCOL");
+            }
+        }
+    }
     static void RecoveryHash(Dictionary<string,object> p,string key){if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");}
     static void ValidateRecoveryParams(Dictionary<string,object> p){
         Keys(p,"envelopeBase64","saltRecordBase64","caseRootIdentity","recoveryDirectoryIdentity","inputDigest");
@@ -476,6 +503,7 @@ public static class SidecarHost {
         else if(method=="core.status"){if(p.Count!=0)Fail("HOST_PROTOCOL");}
         else if(method=="document.convert")ValidateDocumentParams(p,false);
         else if(method=="document.pdf-sample")ValidateDocumentParams(p,true);
+        else if(method=="sensitive.audit-read"||method=="sensitive.audit-verify"){Integer(d,"timeoutMs",1,60000);ValidateAuditParams(p,method=="sensitive.audit-verify");}
         else if(method=="sensitive.signature")ValidateSignatureParams(p);
         else if(method=="sensitive.recovery-session"){Integer(d,"timeoutMs",1,600000);ValidateRecoveryParams(p);}
         else if(IsCaseMethod(method)){

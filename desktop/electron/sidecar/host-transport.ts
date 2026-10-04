@@ -64,7 +64,7 @@ export class NativeHostTransport extends EventEmitter implements HostTransport {
   // what a secret must not become - JSON escapes, logs and error paths all assume
   // strings.  The frame body is a raw byte string, and the host reads it as one.
   //
-  // Composition is `SEAL1` + 8 random bytes + 4-byte big-endian length + the
+  // Composition is `SEN1` + 8 random bytes + 4-byte big-endian length + the
   // secret, so the host can tell a secret frame from a JSON frame without a
   // discriminator field, and so two secrets in one job cannot be reordered into
   // one another.  The label is checked at both ends; a mismatch is a protocol
@@ -73,9 +73,13 @@ export class NativeHostTransport extends EventEmitter implements HostTransport {
     if(!Buffer.isBuffer(secret)||secret.length<1||secret.length>4096)throw Error('TRANSPORT_ERROR');
     if(this.child.stdin.destroyed||this.child.stdin.writableLength>2*MAX_FRAME_BYTES)throw Error('TRANSPORT_ERROR');
     const salt=Buffer.alloc(8);this.secretSalt.copy(salt);salt.writeUInt32BE(this.secretSequence++>>>0,4);
-    const body=Buffer.concat([SECRET_LABEL,salt,Buffer.from([0,0,0,secret.length]),secret]);
+    const length=Buffer.alloc(4);length.writeUInt32BE(secret.length);
+    const body=Buffer.concat([SECRET_LABEL,salt,length,secret]);
     const header=Buffer.alloc(4);header.writeUInt32BE(body.length);
-    try {this.child.stdin.write(Buffer.concat([header,body]));} finally {secret.fill(0);}
+    const frame=Buffer.concat([header,body]);body.fill(0);
+    try {this.child.stdin.write(frame,()=>frame.fill(0));}
+    catch(error){frame.fill(0);throw error;}
+    finally {secret.fill(0);}
   }
   close():void {this.child.stdin.end();}
   terminate():void {this.child.kill();}

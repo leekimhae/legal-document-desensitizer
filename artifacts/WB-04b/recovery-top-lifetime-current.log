@@ -1,0 +1,30 @@
+✔ recovery actions admit closed metadata and cannot carry a key or destination (6.4656ms)
+✔ warning and confirmation reuse one live engine; edited text never confirms (3.3001ms)
+✔ run spends before invoking engine; cancellation cannot replay a grant (0.5588ms)
+✔ mapping drift closes the engine and old grants do not survive cancellation or new controller (0.4818ms)
+✔ dead callers cannot inspect a live confirmation; cancelled live grants cannot run (0.3216ms)
+✔ top-level recovery dispatch retains its worker between calls and awaits verified cleanup (41.8997ms)
+✔ release.status reads the current and unclaimed version facts through one read-only job (4.4733ms)
+✔ release.sign dispatches to signing and never to the status fallback (6.5645ms)
+✔ status carries a genuine unclaimed candidate and bounded engine issue (4.9623ms)
+✔ status rejects a different case and a blocked session before starting a worker (3.7477ms)
+✔ status refuses a stale epoch, malformed receipt and named engine failure (10.9319ms)
+✔ 04b actions fail closed without entering the status job (3.7582ms)
+✔ access grant, boundary read, material read and revoke use the release channel (6.5148ms)
+✔ release.plan uses the case-locked witness and safe-input snapshot (6.5769ms)
+✔ release.publish routes the issued plan through lock preflight before the writer (26.6778ms)
+✔ publication lock and issued-plan failures keep their named release code (6.8297ms)
+✔ adoption returns every current readiness blocker before starting recovery (4.3636ms)
+✔ adoption preserves trusted case and engine refusal codes before recovery (7.2829ms)
+✔ adoption does not trust an arbitrary error carrying a public code (3.3861ms)
+✔ cancelling an active release plan aborts its read-only worker signal (40.3826ms)
+✔ an active pointer intent refuses a duplicate or different-content token before another lock (4.1529ms)
+✔ failed inspector ACL cleanup keeps the case session blocked from switching (4.3092ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 575.3247

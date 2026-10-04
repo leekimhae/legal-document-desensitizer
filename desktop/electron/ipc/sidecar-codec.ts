@@ -80,6 +80,7 @@ export class SidecarConversation {
   private percent = 0;
   private stageIndex = -1;
   private terminal = false;
+  private recoveryStage = 0;
   private failed = false;
   private cancellation: { reason: 'CANCELLED' | 'TIMEOUT'; deadline: number } | null = null;
 
@@ -98,7 +99,8 @@ export class SidecarConversation {
     const parsed = sidecarMessageSchema.safeParse(raw);
     if (!parsed.success) return this.fail();
     const message = parsed.data;
-    if (message.type !== 'progress' && message.type !== 'result' && message.type !== 'error') return this.fail();
+    if (message.type !== 'progress' && message.type !== 'result' && message.type !== 'error' &&
+        message.type !== 'recovery.state') return this.fail();
     if (message.requestId !== this.request.requestId || message.jobId !== this.request.jobId || message.caseId !== this.request.caseId) return this.fail();
     if (message.sequence !== this.nextSequence) return this.fail();
     if (message.type==='result' && ((this.request.method==='core.status') !== ('core' in message.result))) return this.fail();
@@ -129,9 +131,17 @@ export class SidecarConversation {
       if(index<0||index<this.stageIndex)return this.fail();
       this.stageIndex=index;
       this.percent = message.percent;
-    } else this.terminal = true;
+    } else if (message.type === 'recovery.state') {
+      if (this.request.method !== 'sensitive.recovery-session' ||
+          message.stage !== ['warning', 'confirmed', 'secret-required', 'staged'][this.recoveryStage]) return this.fail();
+      this.recoveryStage++;
+    } else {
+      if (message.type === 'result' && this.request.method === 'sensitive.recovery-session' && this.recoveryStage !== 4)
+        return this.fail();
+      this.terminal = true;
+    }
     this.nextSequence++;
-    if (this.cancellation && message.type === 'progress') return null;
+    if (this.cancellation && (message.type === 'progress' || message.type === 'recovery.state')) return null;
     if (this.cancellation && message.type === 'error') {
       const code = this.cancellation.reason;
       return { ...message, error: { code, message: ERROR_MESSAGES[code] } };

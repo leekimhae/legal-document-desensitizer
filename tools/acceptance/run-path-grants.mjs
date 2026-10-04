@@ -66,6 +66,19 @@ try {
   const documentProbe=(await worker.request({op:'probe',mode:'agent-document',paths:[source,output,document,other,mapping,config]})).result;
   assert.equal(documentProbe.publicationRead,true,'a listed nested document remains readable');
   evidence.checks.agentDocument=documentProbe;
+  for (const [label, privatePath] of [
+    ['recoveryContainer', join(caseRoot, '04_审计与恢复', 'recovered-mapping.json')],
+    ['recoveryStage', join(caseRoot, '04_审计与恢复', '.recovered-mapping.json.staging')],
+    ['mappingContainer', join(caseRoot, '03_实体与映射', 'mapping.json')],
+  ]) {
+    await writeFile(privatePath, 'synthetic-private-recovery-canary');
+    const privateProbe = (await worker.request({ op: 'probe', mode: `agent-${label}`,
+      paths: [source, output, document, other, privatePath, config] })).result;
+    assert.equal(privateProbe.publicationRead, true, 'positive read control must remain live');
+    assert.equal(privateProbe.mappingRead, false, `${label} must be denied by the actual AppContainer`);
+    evidence.checks[`agentDenied${label}`] = privateProbe;
+    await rm(privatePath);
+  }
   const late=join(version,'late-private.txt');await writeFile(late,'synthetic late private');
   const lateProbe=(await worker.request({op:'probe',mode:'agent-late',paths:[source,output,late,other,mapping,config]})).result;
   assert.equal(lateProbe.publicationRead,false,'a file created after grant must not inherit read');

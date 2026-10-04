@@ -16,6 +16,8 @@ import { assertDisjoint } from '../workspace/layout.ts';
 import { NativePathBroker, PathError, type PathCheck } from './native-broker.ts';
 import { publicationLogPaths, publisherPaths, type PublisherPaths } from './publisher-paths.ts';
 import { serializePathLease } from './path-recovery.ts';
+import { recoveryArtifactNames, reclaimContainedRecoveryAcl, type ContainedRecoveryLease }
+  from './contained-recovery-lease.ts';
 
 const bindingSchema = z.strictObject({ owner: uuidSchema, workspaceId: uuidSchema, jobId: uuidSchema.optional() });
 export type GrantBinding = z.infer<typeof bindingSchema>;
@@ -33,7 +35,7 @@ const publisherSafeTextRefsSchema = z.strictObject({
   files: z.array(publisherSafeTextFileSchema).min(2).max(65),
 });
 export type PublisherSafeTextRefs = z.infer<typeof publisherSafeTextRefsSchema>;
-export interface GrantSummary { id: string; role: 'module' | 'agent' | 'publisher' | 'planner' | 'inspector'; inputIds: string[]; ttlMs: number }
+export interface GrantSummary { id: string; role: 'module' | 'agent' | 'publisher' | 'planner' | 'inspector' | 'recovery'; inputIds: string[]; ttlMs: number }
 export interface AgentMaterialReference { filePath: string; fileIdentity: string;
   relativePath: string; sourceSha256: string; sourceBytes: number; releaseId: string }
 interface Resource { path: string; identity: string; anchor: string; anchorIdentity: string; sha256?: string }
@@ -65,6 +67,7 @@ interface Grant { id: string; binding: GrantBinding; role: GrantSummary['role'];
    *  passphrase record, and only for a seal. Kept out of `inputs` because those
    *  are keyed by materialId and are what `read()` serves to the app layer. */
   extraReads: Resource[];
+  recovery?: { directory: Resource; stage: Resource; audit: Resource; target?: Resource };
   timer?: NodeJS.Timeout; aclReserved?: boolean; cleanupFailed?: boolean; cleanup?: Promise<void>; acl?: { sid: string; journal: string; targets: Array<{ resource: Resource; access: GrantAccess }> }; }
 function deny(code: ConstructorParameters<typeof PathError>[0] = 'PATH_DENIED'): never { throw new PathError(code); }
 function parseBinding(raw: GrantBinding): GrantBinding { const value = bindingSchema.safeParse(raw); if (!value.success) deny('PATH_INVALID'); return value.data; }
@@ -172,7 +175,24 @@ export class PathGrantService {
     try {
       const context = await this.context(binding.workspaceId); const inputs = new Map<string,Resource>();
       const grant: Grant = { id: randomUUID(), binding, role, expires: this.now() + ttlMs, caseRoot: context.caseRoot, inputs, extraReads: [], revoked: false, pending: new Set() };
-      if (role === 'module') {
+      if (role === 'recovery') {
+        if (materialIds.length || !binding.jobId) deny('PATH_INVALID');
+        const names = recoveryArtifactNames(context.caseRoot);
+        const info = await this.broker.inspect(names.directory, { anchor: context.caseRoot, anchorIdentity: context.caseIdentity });
+        if (!info.directory || await exists(names.stage)) deny('PATH_RECOVERY');
+        const directory = { path: names.directory, identity: info.identity, anchor: names.directory, anchorIdentity: info.identity };
+        const file = async (path: string): Promise<Resource> => {
+          const opened = await this.broker.inspect(path, check(directory));
+          if (opened.directory) deny('PATH_RECOVERY');
+          return { path, identity: opened.identity, anchor: directory.path, anchorIdentity: directory.identity };
+        };
+        const target = await exists(names.target) ? await file(names.target) : undefined;
+        if (!await exists(names.audit)) await this.broker.writeNew(names.audit, Buffer.alloc(0), check(directory));
+        const audit = await file(names.audit);
+        await this.broker.writeNew(names.stage, Buffer.alloc(0), check(directory));
+        grant.recovery = { directory, stage: await file(names.stage), audit, target };
+        grant.caseAnchor = { path: context.caseRoot, identity: context.caseIdentity, anchor: context.caseRoot, anchorIdentity: context.caseIdentity };
+      } else if (role === 'module') {
         const records = await importedInputs(this.store, binding.workspaceId);
         for (const id of materialIds) {
           const record = records.find((record) => record.materialId === id); if (!record) deny();
@@ -472,6 +492,9 @@ export class PathGrantService {
     } finally { this.creating--; }
   }
   grantModule(binding: GrantBinding, materialIds: string[], ttlMs = 300000, extraReadPaths: string[] = []): Promise<GrantSummary> { return this.issue(binding,ttlMs,'module',materialIds,extraReadPaths); }
+  grantContainedRecovery(binding: GrantBinding, ttlMs = 600000): Promise<GrantSummary> {
+    return this.issue(binding, ttlMs, 'recovery', []);
+  }
   renewModule(id: string, binding: GrantBinding, ttlMs: number): GrantSummary {
     if (!Number.isInteger(ttlMs) || ttlMs < 1 || ttlMs > 900000) deny('PATH_LIMIT');
     const grant = this.find(id,binding); if (grant.role !== 'module') deny();
@@ -666,6 +689,11 @@ export class PathGrantService {
     if (grant.caseAnchor) targets.push({ resource: grant.caseAnchor, access: 'anchor' });
     for (const resource of grant.inputs.values()) targets.push({ resource, access: 'read' });
     for (const resource of grant.extraReads) targets.push({ resource, access: 'read' });
+    if (grant.recovery) {
+      targets.push({ resource: grant.recovery.directory, access: 'publish-parent' });
+      for (const resource of [grant.recovery.stage, grant.recovery.audit, ...(grant.recovery.target ? [grant.recovery.target] : [])])
+        targets.push({ resource, access: 'publish-file' });
+    }
     if (grant.output) targets.push({ resource: grant.output, access: 'output' });
     if (grant.agent) {
       targets.push({ resource: grant.publication!, access: 'anchor' });
@@ -708,7 +736,12 @@ export class PathGrantService {
     try {
     if (await exists(journal)) deny('PATH_BUSY');
     for(const target of targets)await this.broker.checkAclAbsent(target.resource.path,sid,{...check(target.resource),identity:target.resource.identity});
-     const payload = grant.publisher
+     const payload = grant.recovery
+       ? { schemaVersion:10, role:'contained-recovery', grantId:id, binding:grant.binding, sid,
+           caseRootIdentity:grant.caseAnchor!.identity, recoveryDirectoryIdentity:grant.recovery.directory.identity,
+           stageIdentity:grant.recovery.stage.identity, auditIdentity:grant.recovery.audit.identity,
+           previousTargetIdentity:grant.recovery.target?.identity ?? null, targets }
+       : grant.publisher
        ? { schemaVersion:grant.publisher.recovery ? 9 : grant.publisher.safeText ? 6 : 3,
            role:grant.publisher.recovery ? 'publisher-recovery' :
              grant.publisher.safeText ? 'publisher-safe-text' : 'publisher',
@@ -761,7 +794,23 @@ export class PathGrantService {
     });
   }
   private async removeAcl(grant: Grant): Promise<void> {
-    if (!grant.acl) return;
+    if (!grant.acl) {
+      if (grant.recovery && await exists(grant.recovery.stage.path))
+        await this.broker.remove(grant.recovery.stage.path, grant.recovery.stage);
+      return;
+    }
+    if (grant.recovery) {
+      await reclaimContainedRecoveryAcl(this.broker, grant.caseRoot, {
+        schemaVersion:10, role:'contained-recovery', grantId:grant.id,
+        binding:grant.binding, sid:grant.acl.sid, caseRootIdentity:grant.caseAnchor!.identity,
+        recoveryDirectoryIdentity:grant.recovery.directory.identity, stageIdentity:grant.recovery.stage.identity,
+        auditIdentity:grant.recovery.audit.identity, previousTargetIdentity:grant.recovery.target?.identity ?? null,
+        targets:grant.acl.targets,
+      } as ContainedRecoveryLease);
+      await unlink(grant.acl.journal); grant.acl = undefined;
+      await this.broker.lock(grant.caseRoot, 'acl', true);
+      return;
+    }
     let failed = false;
     if (grant.agent) {
       try {

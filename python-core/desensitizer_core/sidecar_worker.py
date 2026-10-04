@@ -57,7 +57,7 @@ _ENGINE_MESSAGE = "操作未能完成。"
 # output directory to write to, both pinned by identity, and an opaque `input`
 # carrying the stage's own vocabulary.  The host checks the two identities and
 # the two paths; what `input` may contain is this module's business.
-_CASE_METHODS = ("sensitive.signature", "sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
+_CASE_METHODS = ("sensitive.recovery-session", "sensitive.signature", "sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
                  "sensitive.manual", "sensitive.region-plan", "sensitive.region-final-plan",
                  "sensitive.region-render", "sensitive.publish-safe-text")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
@@ -208,6 +208,32 @@ def _validate(value):
     if value.get("type") == "cancel":
         if set(value) != _IDENTITY | {"type", "reason"} or value["reason"] not in ("CANCELLED", "TIMEOUT"):
             raise ProtocolError()
+    elif value.get('type') == 'recovery.command':
+        if set(value) != _IDENTITY | {'type', 'stage', 'data'} or type(value['data']) is not dict:
+            raise ProtocolError()
+        data = value['data']
+        stage = value['stage']
+        if stage == 'confirm':
+            if (set(data) != {'warningSha256', 'warningText', 'actor'}
+                    or type(data['warningSha256']) is not str or not _HASH.fullmatch(data['warningSha256'])
+                    or type(data['warningText']) is not str or not 1 <= len(data['warningText']) <= 4096
+                    or type(data['actor']) is not str or not 1 <= len(data['actor']) <= 64):
+                raise ProtocolError()
+        elif stage == 'run':
+            from desensitizer_core.sensitive import recovery
+            if (set(data) != {'grantId', 'commitContext'} or type(data['grantId']) is not str
+                    or re.fullmatch('[a-f0-9]{32}', data['grantId']) is None):
+                raise ProtocolError()
+            try:
+                recovery._commit_context(data['commitContext'])
+            except recovery.RecoveryError:
+                raise ProtocolError() from None
+        elif stage == 'commit':
+            if (set(data) != {'containerSha256'} or type(data['containerSha256']) is not str
+                    or not _HASH.fullmatch(data['containerSha256'])):
+                raise ProtocolError()
+        else:
+            raise ProtocolError()
     elif value.get("type") == "request":
         if (set(value) != _IDENTITY | {"type", "method", "params", "timeoutMs"}
                 or type(value["timeoutMs"]) is not int or not 1 <= value["timeoutMs"] <= 1800000
@@ -216,6 +242,16 @@ def _validate(value):
         params = value["params"]
         if value["method"] == "core.status":
             if params:
+                raise ProtocolError()
+        elif value['method'] == 'sensitive.recovery-session':
+            if (set(params) != {'envelopeBase64', 'saltRecordBase64', 'caseRootIdentity',
+                               'recoveryDirectoryIdentity', 'inputDigest'}
+                    or type(params['envelopeBase64']) is not str or not 1 <= len(params['envelopeBase64']) <= 700_000
+                    or type(params['saltRecordBase64']) is not str or not 1 <= len(params['saltRecordBase64']) <= 8192
+                    or any(type(params[key]) is not str or not _NATIVE_ID.fullmatch(params[key])
+                           for key in ('caseRootIdentity', 'recoveryDirectoryIdentity'))
+                    or type(params['inputDigest']) is not str or not _HASH.fullmatch(params['inputDigest'])
+                    or value['timeoutMs'] > 600_000):
                 raise ProtocolError()
         elif value['method'] == 'sensitive.signature':
             if set(params) != {'manifestBase64', 'manifestSha256', 'report', 'materialReadings',
@@ -1093,6 +1129,104 @@ def case_signature(request):
         raise EngineError('SENSITIVE_SIGN_INPUT_INVALID') from None
 
 
+def case_recovery_session(request, cwd, control):
+    """Keep one RecoverySession through warning, confirmation, secret and commit.
+
+    Inputs on JSON are encrypted. Native identities bind both case and recovery
+    directory. Destination names are fixed here, never accepted on the wire.
+    """
+    import base64
+    import binascii
+    from datetime import datetime, timezone
+    from desensitizer_core.sensitive import recovery, passphrase, audit
+    params = request['params']
+    try:
+        _validate(request)
+        root = Path(cwd)
+        opened = _open_verified(root, params['caseRootIdentity'], True)
+        os.close(opened)
+        directory = root / recovery.RECOVERY_SECTION
+        opened = _open_verified(directory, params['recoveryDirectoryIdentity'], True)
+        os.close(opened)
+        envelope = json.loads(base64.b64decode(params['envelopeBase64'], validate=True), object_pairs_hook=_object)
+        record = passphrase.parse_record(base64.b64decode(params['saltRecordBase64'], validate=True))
+        passphrase.assert_domain_separated(record, envelope['salt'])
+        session = recovery.open_session(request['caseId'], envelope)
+    except (ValueError, TypeError, KeyError, binascii.Error):
+        raise EngineError('SENSITIVE_RECOVERY_INPUT_INVALID') from None
+    except (recovery.RecoveryError, passphrase.PassphraseError) as error:
+        raise EngineError(error.code) from None
+    grant = None
+    def emit(stage, data):
+        control.check()
+        control.emit('recovery.state', stage=stage, data=data)
+    def record_audit(outcome):
+        if grant is None:
+            return
+        entry, _ = audit.entry(request['caseId'], grant['actor'], 'mapping-recovered', outcome,
+                              datetime.now(timezone.utc).isoformat(timespec='microseconds').replace('+00:00', 'Z'),
+                              request['requestId'], record_count=session.challenge['recordCount'])
+        audit.append([entry], directory / audit.AUDIT_NAME)
+    try:
+        challenge = session.challenge
+        warning_text = '\n'.join(challenge['warning']['lines'][fact] for fact in recovery.WARNING_FACTS)
+        emit('warning', {'warningSha256': challenge['warningSha256'], 'warningText': warning_text,
+                         'facts': challenge['facts'], 'recordCount': challenge['recordCount'],
+                         'valueCount': challenge['valueCount']})
+        confirmed = control.next_recovery_command('confirm')
+        if confirmed['warningText'] != warning_text:
+            raise recovery.RecoveryError('SENSITIVE_RECOVERY_WARNING_DRIFT')
+        grant = session.confirm({'warningSha256': confirmed['warningSha256'], 'warning': challenge['warning']},
+                                confirmed['actor'])
+        emit('confirmed', {'grantId': grant['grantId'], 'warningSha256': grant['warningSha256']})
+        run = control.next_recovery_command('run')
+        if run['grantId'] != grant['grantId']:
+            raise recovery.RecoveryError('SENSITIVE_RECOVERY_GRANT_UNKNOWN')
+        if run['commitContext']['inputDigest'] != params['inputDigest']:
+            raise recovery.RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+        target = directory / recovery.RECOVERED_NAME
+        def load_master():
+            emit('secret-required', {})
+            secret = control.take_secret()
+            try:
+                control.check()
+                return bytearray(passphrase.derive_master(secret, bytes.fromhex(record['saltHex']),
+                                                         record['kdf'], record['params']))
+            finally:
+                for index in range(len(secret)):
+                    secret[index] = 0
+        def staged(_):
+            control.check()
+            path = directory / ('.' + recovery.RECOVERED_NAME + recovery.STAGING_SUFFIX)
+            raw = path.read_bytes()
+            if len(raw) > MAX_FRAME_BYTES:
+                raise WorkerError('RESOURCE_LIMIT')
+            container = recovery.validate_container(raw)
+            result = container['resultPayload']
+            emit('staged', {'operationId': container['operationId'], 'containerSha256': container['containerSha256'],
+                            'artifactBytes': len(raw), 'artifactSha256': hashlib.sha256(raw).hexdigest(),
+                            'recordCount': result['recordCount'], 'valueCount': result['valueCount']})
+            commit = control.next_recovery_command('commit')
+            if commit['containerSha256'] != container['containerSha256']:
+                raise recovery.RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
+            control.check()
+        receipt = session.recover_with_key_loader(grant, target, load_master, checkpoint=staged,
+                                                 commit_context=run['commitContext'])
+        record_audit('succeeded')
+        return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False,
+                'receipt': {'recordCount': receipt['recordCount'], 'valueCount': receipt['valueCount'],
+                            'target': recovery.RECOVERY_SECTION + '/' + recovery.RECOVERED_NAME,
+                            'operationId': receipt['operationId'], 'containerSha256': receipt['containerSha256']}}
+    except (recovery.RecoveryError, passphrase.PassphraseError, audit.AuditError) as error:
+        try:
+            record_audit('failed')
+        except audit.AuditError:
+            pass
+        raise EngineError(error.code) from None
+    finally:
+        session.close()
+
+
 def _dispatch_case(request, cwd, control):
     """Route one case method to its implementation.
 
@@ -1101,6 +1235,8 @@ def _dispatch_case(request, cwd, control):
     secret was used" on the same code path.
     """
     method = request["method"]
+    if method == 'sensitive.recovery-session':
+        return case_recovery_session(request, cwd, control)
     if method == 'sensitive.signature':
         return case_signature(request)
     if method == "sensitive.scan":
@@ -1619,6 +1755,7 @@ class _Control:
         self.terminal = False
         self.secret = None
         self.secret_event = threading.Event()
+        self.recovery_commands = queue.Queue(maxsize=3)
         # A passphrase that arrived before the request did, staged by
         # `run_worker`.  It is adopted rather than re-read, because it has
         # already been taken off the stream and there is no second copy of it.
@@ -1722,6 +1859,17 @@ class _Control:
                 self.secret.wipe()
             self.secret = None
 
+    def next_recovery_command(self, expected):
+        while True:
+            self.check()
+            try:
+                value = self.recovery_commands.get(timeout=0.01)
+            except queue.Empty:
+                continue
+            if value['stage'] != expected:
+                raise WorkerError('PROTOCOL_ERROR')
+            return value['data']
+
     def read_controls(self, stream):
         cancelled = False
         try:
@@ -1762,6 +1910,12 @@ class _Control:
                             return
                         self.secret = value
                         self.secret_event.set()
+                        continue
+                    if value['type'] == 'recovery.command':
+                        if (cancelled or self.request['method'] != 'sensitive.recovery-session'
+                                or any(value[key] != self.request[key] for key in _IDENTITY)):
+                            raise ProtocolError()
+                        self.recovery_commands.put_nowait(value)
                         continue
                     if (value["type"] != "cancel" or cancelled
                             or any(value[key] != self.request[key] for key in _IDENTITY)):
@@ -1861,6 +2015,7 @@ def run_worker(input_stream, output_stream, cwd):
         output_stream.write(struct.pack(">I", len(body)) + body)
         output_stream.flush()
     control = _Control(request, early)
+    control.emit = emit
     # `_Control` owns `early` from here on: the reader thread adopts it, and the
     # worker no longer holds a second reference to a live passphrase.
     early = None

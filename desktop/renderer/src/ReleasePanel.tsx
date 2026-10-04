@@ -29,6 +29,11 @@ const grantView = z.object({ grantId: z.string().uuid(), releaseId: z.string().u
 const readView = z.union([z.object({ text: z.string() }),
   z.object({ heading: z.string().nullable(), paragraphs: z.array(z.string()) })]);
 const revokeView = z.object({ revoked: z.literal(true) });
+const recoveryWarningView = z.object({ warningSha256: z.string(), warningText: z.string(),
+  facts: z.array(z.string()).length(5), recordCount: z.number(), valueCount: z.number() });
+const recoveryGrantView = z.object({ grantId: z.string(), warningSha256: z.string() });
+const recoveryRunView = z.object({ recordCount: z.number(), valueCount: z.number(),
+  target: z.string(), operationId: z.string().uuid(), containerSha256: z.string() });
 const responseView = z.discriminatedUnion('ok', [
   z.object({ requestId: z.string().uuid(), ok: z.literal(true), result: z.unknown() }),
   z.object({ requestId: z.string().uuid(), ok: z.literal(false),
@@ -90,12 +95,18 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   const [selectedVersion, setSelectedVersion] = useState('');
   const [reviewer, setReviewer] = useState('');
   const signIntent = useRef<{ key: string; token: string } | null>(null);
+  const [recoveryWarning, setRecoveryWarning] = useState<z.infer<typeof recoveryWarningView> | null>(null);
+  const [recoveryGrant, setRecoveryGrant] = useState<z.infer<typeof recoveryGrantView> | null>(null);
+  const [warningChecks, setWarningChecks] = useState<boolean[]>([false, false, false, false, false]);
+  const recoveryIntent = useRef<{ workspaceId: string; grantId: string; clientToken: string } | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const locked = busy || disabled || !workspaceId;
 
   useEffect(() => {
     signIntent.current = null;
+    recoveryIntent.current = null; setRecoveryWarning(null); setRecoveryGrant(null);
+    setWarningChecks([false, false, false, false, false]);
     setStatus(null); setObservation('unread'); setReadiness(null); setPlan(null); setGrant(null);
     setReadResult(null); setMaterials([]); setSelectedVersion(''); setMessage(''); setError('');
   }, [workspaceId]);
@@ -232,6 +243,27 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
   });
 
   const candidates = status?.unclaimed ?? [];
+  const warnRecovery = () => perform(async id => {
+    recoveryIntent.current = null; setRecoveryGrant(null); setRecoveryWarning(null);
+    setWarningChecks([false, false, false, false, false]);
+    const warning = await ask({ ...envelope(id), action: 'recovery.warning' }, recoveryWarningView);
+    if (current.current === id) setRecoveryWarning(warning);
+  });
+  const confirmRecovery = () => perform(async id => {
+    if (!recoveryWarning || !warningChecks.every(Boolean)) return;
+    const result = await ask({ ...envelope(id), action: 'recovery.confirm', actor: reviewer.trim(),
+      warningSha256: recoveryWarning.warningSha256, warningText: recoveryWarning.warningText }, recoveryGrantView);
+    if (current.current === id) { setRecoveryGrant(result); setMessage('已确认五项警示，凭证仅可使用一次。'); }
+  });
+  const runRecovery = () => perform(async id => {
+    if (!recoveryIntent.current && recoveryGrant) recoveryIntent.current = {
+      workspaceId: id, grantId: recoveryGrant.grantId, clientToken: crypto.randomUUID() };
+    const intent = recoveryIntent.current;
+    if (!intent || intent.workspaceId !== id) return;
+    setRecoveryGrant(null);
+    const result = await ask({ ...envelope(id), action: 'recovery.run', ...intent }, recoveryRunView);
+    if (current.current === id) setMessage(`恢复完成：${result.recordCount} 条记录、${result.valueCount} 个值；保存至 ${result.target}。`);
+  });
   const olderPublished = (status?.versions ?? []).filter((id) =>
     id !== status?.current?.releaseId && !candidates.includes(id));
   return <section className="import-card release-panel" data-release-panel aria-label="受控发布">
@@ -303,6 +335,21 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
           readResult.text : [readResult.heading, ...readResult.paragraphs].filter(Boolean).join('\n\n')}</pre> : null}
       </div> : null}
       {tab === 'recover' ? <div className="release-tab-panel" data-release-tab="recover">
+        <h3>恢复内部映射</h3>
+        <p>恢复文件含明文，仅供律师在案件内部使用。</p>
+        <button type="button" disabled={locked} onClick={warnRecovery}>读取恢复警示</button>
+        {recoveryWarning ? <>
+          {recoveryWarning.warningText.split('\n').map((line, index) => <label key={recoveryWarning.facts[index]}>
+            <input type="checkbox" checked={warningChecks[index]} disabled={locked || !!recoveryGrant}
+              onChange={event => setWarningChecks(previous => previous.map((checked, at) => at === index ? event.target.checked : checked))} />{line}</label>)}
+          <label>操作人标识<input value={reviewer} disabled={locked || !!recoveryGrant} autoComplete="off"
+            onChange={event => setReviewer(event.target.value)} /></label>
+          <button type="button" disabled={locked || !!recoveryGrant || !warningChecks.every(Boolean) || !reviewer.trim()}
+            onClick={confirmRecovery}>确认五项警示</button>
+        </> : null}
+        <button type="button" disabled={locked || (!recoveryGrant && !recoveryIntent.current)} onClick={runRecovery}>
+          {recoveryIntent.current ? '重试同一恢复操作' : '输入口令并恢复映射'}</button>
+        <h3>处置发布候选</h3>
         <button type="button" disabled={locked} onClick={refresh}>检查待处置版本</button>
         <p>当前版本：{publicationStatusLabel(status, observation)}；待认领候选：{candidates.length}</p>
         {status?.issues.length ? <ul>{status.issues.map((item) =>

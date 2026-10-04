@@ -18,6 +18,10 @@ test('T02.3 real AppContainer evidence binds minimum access, expiry, cleanup and
     }
   }
   for(const mode of ['moduleCleanup','agentCleanup','expiryCleanup'])assert.deepEqual(evidence.checks[mode],{ok:true,profileDeleted:true,runtimeAclRestored:true});
+  for (const mode of ['agentDeniedrecoveryContainer', 'agentDeniedrecoveryStage', 'agentDeniedmappingContainer']) {
+    assert.equal(evidence.checks[mode].publicationRead, true, `${mode}: live positive control`);
+    assert.equal(evidence.checks[mode].mappingRead, false, `${mode}: actual private-file denial`);
+  }
   for(const file of ['desktop/native/PathBroker.cs','desktop/electron/paths/native-broker.ts','desktop/electron/paths/path-grant-service.ts',
     'desktop/electron/import/source-path.ts','desktop/electron/import/source-copy.ts','desktop/electron/workspace/layout.ts',
     'tools/windows/path-acl-harness.ps1','python-core/tests/path_grants_probe.py','tools/acceptance/run-path-grants.mjs'])assert.ok(evidence.sourceSha256[file],file);

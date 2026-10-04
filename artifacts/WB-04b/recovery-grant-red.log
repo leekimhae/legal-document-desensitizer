@@ -1,0 +1,37 @@
+✖ recovery grant names only fixed internal artifacts and revokes a renamed staged file (321.6774ms)
+✖ restart cleanup derives renamed/staged reaches even if a checksummed detail is omitted (198.101ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 858.2823
+
+✖ failing tests:
+
+test at tests\product\contained-recovery-grant.test.mjs:26:1
+✖ recovery grant names only fixed internal artifacts and revokes a renamed staged file (321.6774ms)
+  Error: PATH_INVALID
+      at deny (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:69:96)
+      at PathGrantService.issue (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:164:123)
+      at PathGrantService.grantRecovery (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:549:17)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/contained-recovery-grant.test.mjs:33:33)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'PATH_INVALID'
+  }
+
+test at tests\product\contained-recovery-grant.test.mjs:49:1
+✖ restart cleanup derives renamed/staged reaches even if a checksummed detail is omitted (198.101ms)
+  Error: PATH_INVALID
+      at deny (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:69:96)
+      at PathGrantService.issue (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:164:123)
+      at PathGrantService.grantRecovery (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/path-grant-service.ts:549:17)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/contained-recovery-grant.test.mjs:52:33)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'PATH_INVALID'
+  }

@@ -1,0 +1,23 @@
+✖ live recovery protocol carries only closed controls and metadata (4.5803ms)
+✔ intermediate receipts stay nonterminal and preserve exact stage/identity/sequence (2.3198ms)
+✔ reordered or foreign intermediate receipts fail closed (0.4243ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.645
+
+✖ failing tests:
+
+test at tests\product\recovery-session-protocol.test.mjs:16:1
+✖ live recovery protocol carries only closed controls and metadata (4.5803ms)
+  Error: PROTOCOL_ERROR
+      at HostFrameDecoder.push (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/host-transport.ts:38:52)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/recovery-session-protocol.test.mjs:24:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)

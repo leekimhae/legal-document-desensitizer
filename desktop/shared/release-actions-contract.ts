@@ -1,7 +1,9 @@
 import { z } from 'zod';
 import { uuidSchema } from './ipc-contract.ts';
 import { clientTokenSchema, caseWorkspaceIdSchema, digestSchema } from './case-contract.ts';
-import { SENSITIVE_SIGN_REVIEWER_PATTERN } from './sensitive-contract.ts';
+import { SENSITIVE_SIGN_REVIEWER_PATTERN, SENSITIVE_RECOVERY_WARNING_FACTS,
+  SENSITIVE_RECOVERY_SECTION, SENSITIVE_RECOVERED_NAME, renderRecoveryWarning,
+  SENSITIVE_VAULT_MAX_RECORDS, SENSITIVE_VAULT_MAX_VALUES } from './sensitive-contract.ts';
 import { classifyAgentPath } from './agent-policy.ts';
 import { PUBLISH_CHECKPOINTS, PUBLISH_CODES, PUBLISH_MAX_ENTRIES, PUBLISH_PROVENANCE_KEYS,
   atomicReleaseContract } from './atomic-release-contract.ts';
@@ -379,7 +381,28 @@ export const releaseSignedSchema = z.strictObject({
   recordDigest: z.string().regex(/^[a-f0-9]{32}$/u),
 });
 
-export const releaseResultSchema = z.union([releaseSignedSchema, releasePlanViewSchema, releasePublishedSchema,
+export const recoveryGrantIdSchema = z.string().regex(/^[a-f0-9]{32}$/u);
+export const recoveryWarningViewSchema = z.strictObject({
+  warningSha256: digestSchema, warningText: z.string().min(1).max(4096),
+  facts: z.array(z.enum(SENSITIVE_RECOVERY_WARNING_FACTS)).length(5),
+  recordCount: z.number().int().min(1).max(SENSITIVE_VAULT_MAX_RECORDS), valueCount: z.number().int().min(1).max(SENSITIVE_VAULT_MAX_VALUES),
+}).superRefine((value, ctx) => {
+  const lines = renderRecoveryWarning(value.recordCount, value.valueCount);
+  if (value.facts.some((fact, index) => fact !== SENSITIVE_RECOVERY_WARNING_FACTS[index]) ||
+      value.warningText !== SENSITIVE_RECOVERY_WARNING_FACTS.map(fact => lines[fact]).join('\n'))
+    ctx.addIssue({ code: 'custom', message: 'Recovery warning facts/text mismatch' });
+});
+export const recoveryGrantViewSchema = z.strictObject({
+  grantId: recoveryGrantIdSchema, warningSha256: digestSchema,
+});
+export const recoveryRunViewSchema = z.strictObject({
+  recordCount: z.number().int().min(1).max(SENSITIVE_VAULT_MAX_RECORDS), valueCount: z.number().int().min(1).max(SENSITIVE_VAULT_MAX_VALUES),
+  target: z.literal(`${SENSITIVE_RECOVERY_SECTION}/${SENSITIVE_RECOVERED_NAME}`),
+  containerSha256: digestSchema, operationId: uuidSchema,
+});
+
+export const releaseResultSchema = z.union([recoveryWarningViewSchema, recoveryGrantViewSchema,
+  recoveryRunViewSchema, releaseSignedSchema, releasePlanViewSchema, releasePublishedSchema,
   releaseRollbackViewSchema,
   releaseStatusViewSchema, releaseRecoverViewSchema, accessGrantViewSchema,
   accessReadResultSchema, accessRevokeViewSchema]);
@@ -389,5 +412,5 @@ export const releaseResultSchema = z.union([releaseSignedSchema, releasePlanView
  *  Written as data so the channel test can assert it, and so the four write
  *  actions cannot drift apart one at a time. */
 export const RELEASE_WRITE_ACTIONS = Object.freeze(['release.publish', 'release.rollback',
-  'release.recover', 'access.grant', 'access.revoke', 'release.sign'] as const);
+  'release.recover', 'access.grant', 'access.revoke', 'release.sign', 'recovery.confirm', 'recovery.run'] as const);
 export const RELEASE_PROVENANCE_KEYS = PUBLISH_PROVENANCE_KEYS;

@@ -1,0 +1,34 @@
+✔ recovery actions admit closed metadata and cannot carry a key or destination (6.8592ms)
+✔ warning and confirmation reuse one live engine; edited text never confirms (3.4727ms)
+✔ run spends before invoking engine; cancellation cannot replay a grant (0.6047ms)
+✔ mapping drift closes the engine and old grants do not survive cancellation or new controller (0.5411ms)
+✖ dead callers cannot inspect a live confirmation; cancelled live grants cannot run (0.9026ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.3926
+
+✖ failing tests:
+
+test at tests\product\release-recovery-controller.test.mjs:97:1
+✖ dead callers cannot inspect a live confirmation; cancelled live grants cannot run (0.9026ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'INTERNAL_ERROR'
+  - 'SENSITIVE_RECOVERY_GRANT_CLOSED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-recovery-controller.test.mjs:103:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'INTERNAL_ERROR',
+    expected: 'SENSITIVE_RECOVERY_GRANT_CLOSED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

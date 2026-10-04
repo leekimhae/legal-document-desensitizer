@@ -1,9 +1,11 @@
 import { z } from 'zod';
 import { ERROR_MESSAGES, errorSchema, uuidSchema } from './ipc-contract.ts';
 import { ocrResultSchema } from './ocr-contract.ts';
-import { releaseRecoverViewSchema, releaseStatusViewSchema } from './release-actions-contract.ts';
+import { releaseRecoverViewSchema, releaseStatusViewSchema, recoveryWarningViewSchema,
+  recoveryGrantViewSchema, recoveryGrantIdSchema, releaseReviewerSchema } from './release-actions-contract.ts';
 import { PUBLISH_CHECKPOINTS } from './atomic-release-contract.ts';
 import { agentAccessMaterialSchema } from './agent-access-contract.ts';
+import { SENSITIVE_VAULT_MAX_RECORDS, SENSITIVE_VAULT_MAX_VALUES } from './sensitive-contract.ts';
 
 export const MAX_FRAME_BYTES = 1_048_576;
 export const CANCEL_GRACE_MS = 1_000;
@@ -140,7 +142,35 @@ export const signatureParamsSchema = z.strictObject({
 const signatureRequest = z.strictObject({ ...identity, type: z.literal('request'),
   method: z.literal('sensitive.signature'), params: signatureParamsSchema,
   timeoutMs: z.number().int().min(1).max(600_000) });
-export const sidecarRequestSchema = z.discriminatedUnion('method',[signatureRequest,statusRequest,convertRequest,sampleRequest,
+export const recoveryCommitContextSchema = z.strictObject({ operationId: uuidSchema,
+  requestDigest: digest, inputDigest: digest, preStateDigest: digest.nullable() });
+export const recoverySessionParamsSchema = z.strictObject({
+  envelopeBase64: z.string().min(1).max(700_000), saltRecordBase64: z.string().min(1).max(8192),
+  caseRootIdentity: fileIdentity, recoveryDirectoryIdentity: fileIdentity, inputDigest: digest,
+});
+const recoverySessionRequest = z.strictObject({ ...identity, type: z.literal('request'),
+  method: z.literal('sensitive.recovery-session'), params: recoverySessionParamsSchema,
+  timeoutMs: z.number().int().min(1).max(600_000) });
+export const recoveryCommandSchema = z.discriminatedUnion('stage', [
+  z.strictObject({ ...identity, type: z.literal('recovery.command'), stage: z.literal('confirm'),
+    data: z.strictObject({ warningSha256: digest, warningText: z.string().min(1).max(4096), actor: releaseReviewerSchema }) }),
+  z.strictObject({ ...identity, type: z.literal('recovery.command'), stage: z.literal('run'),
+    data: z.strictObject({ grantId: recoveryGrantIdSchema, commitContext: recoveryCommitContextSchema }) }),
+  z.strictObject({ ...identity, type: z.literal('recovery.command'), stage: z.literal('commit'),
+    data: z.strictObject({ containerSha256: digest }) }),
+]);
+export const recoveryStagedViewSchema = z.strictObject({
+  operationId: uuidSchema, containerSha256: digest, artifactSha256: digest,
+  artifactBytes: z.number().int().min(1).max(1_048_576),
+  recordCount: z.number().int().min(1).max(SENSITIVE_VAULT_MAX_RECORDS), valueCount: z.number().int().min(1).max(SENSITIVE_VAULT_MAX_VALUES),
+});
+export const recoveryStateSchema = z.discriminatedUnion('stage', [
+  z.strictObject({ ...sequenced, type: z.literal('recovery.state'), stage: z.literal('warning'), data: recoveryWarningViewSchema }),
+  z.strictObject({ ...sequenced, type: z.literal('recovery.state'), stage: z.literal('confirmed'), data: recoveryGrantViewSchema }),
+  z.strictObject({ ...sequenced, type: z.literal('recovery.state'), stage: z.literal('secret-required'), data: z.strictObject({}) }),
+  z.strictObject({ ...sequenced, type: z.literal('recovery.state'), stage: z.literal('staged'), data: recoveryStagedViewSchema }),
+]);
+export const sidecarRequestSchema = z.discriminatedUnion('method',[recoverySessionRequest,signatureRequest,statusRequest,convertRequest,sampleRequest,
   mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest,
   finalRegionRequest,renderRegionRequest,safeTextRequest,
   inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest,publishPlanRequest,
@@ -223,6 +253,8 @@ const sensitiveEngineErrorSchema = z.strictObject({
 });
 export const sidecarMessageSchema = z.discriminatedUnion('type', [
   sidecarRequestSchema,
+  recoveryCommandSchema,
+  recoveryStateSchema,
   sidecarCancelSchema,
   z.strictObject({ ...sequenced, type: z.literal('progress'), stage: z.enum(['starting', 'checking','converting','sampling','loading-model','ready','rendering','recognizing','writing','staging-created','candidate-filled','candidate-prepared','version-committed','pointer-written','pointer-switched','instructions-written','done','recovered','complete']), percent: z.number().int().min(0).max(100) }),
   z.strictObject({ ...sequenced, type: z.literal('result'), result: z.union([z.strictObject({ core: z.literal('ready') }),conversionResultSchema,pdfSampleFileResultSchema,mineruReadySchema,ocrResultSchema,caseEngineResultSchema,safeTextEngineResultSchema,publishEngineResultSchema,agentMaterialEngineResultSchema]) }),

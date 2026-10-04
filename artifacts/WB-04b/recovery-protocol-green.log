@@ -1,0 +1,15 @@
+✔ live recovery protocol carries only closed controls and metadata (4.0263ms)
+✔ intermediate receipts stay nonterminal and preserve exact stage/identity/sequence (2.2977ms)
+✔ reordered or foreign intermediate receipts fail closed (0.4584ms)
+✔ recovery actions admit closed metadata and cannot carry a key or destination (6.631ms)
+✔ warning and confirmation reuse one live engine; edited text never confirms (3.5643ms)
+✔ run spends before invoking engine; cancellation cannot replay a grant (0.5524ms)
+✔ mapping drift closes the engine and old grants do not survive cancellation or new controller (0.4647ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 295.1468

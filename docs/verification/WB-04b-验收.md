@@ -1,6 +1,16 @@
 # WB-04b 签署、受控恢复与审计读验收
 
-状态：**实施中，签署动作已接通并定点验证；正式验收未开始**。WB-04a 的既有关闭版本保留；WB-04 整体仍部分完成。恢复、审计与真实窗口/包旅程尚未实施验收，不能把签署定点通过称为 WB-04b 完成。
+状态：**实施中，签署与恢复动作已接通并定点验证；正式验收未开始**。WB-04a 的既有关闭版本保留；WB-04 整体仍部分完成。审计与真实窗口/包旅程尚待实施验收，不能把定点通过称为 WB-04b 完成。
+
+## 恢复实施单元（2026-10-04）
+
+warning、confirm、run 复用一个限权引擎活会话。Main 检查当前密文映射与盐记录绑定，凭证在 Native 提示/派生秘密之前消费；暂存容器摘要经过 Main 原生读盘验证并记入 pending 后，引擎才原子替换固定内部产物，Main 只写提交台账。十键容器在 Python/TypeScript 两侧校验，旧裸文件、半容器、私密回执和重算摘要后的错输入绑定均拒绝。wired set 为 12/14；界面逐项确认五事实，恢复映射与发布候选处置分开，写动作不自动重试。
+
+真实 Native 主链与稳定重放 [1/1](../../artifacts/WB-04b/recovery-live-native-retest.log) exit 0；实际 PID 18044，准备约 40 秒、业务阶段约 0.3 秒、清理约 39 秒。错误口令、消费后取消真实提示、映射漂移 [3/3](../../artifacts/WB-04b/recovery-live-native-negatives.log) exit 0，漂移支未请求口令，均无业务/暂存/租约残留。实际 SecretPrompt 与 fd-3 [8/8](../../artifacts/WB-04b/recovery-secret-prompt-current.log) exit 0，包括预取消及活提示终止。
+
+独立 Main 进程 [2/2](../../artifacts/WB-04b/recovery-process-restart-native.log) exit 0：提交完成而调用者未获回执时原 Main 预期退出 23，新 Main 仅返回持久元数据，不新建引擎；真实工作 PID 在暂存写入后被测试终止，固定暂存/Native 租约被回收，旧凭证不能变为新授权。重启与容器对账复用既有 V1-V4，完整容器还须与已提交行的原始字节和输入绑定匹配；Main 不修复半文件。
+
+现有 AppContainer 权限台加入三条真实拒绝（恢复容器、恢复暂存、映射容器），每条都有可读发布文档阳性对照；[T02.3 复验](../../artifacts/WB-04b/recovery-agent-native-denials-retest.log) exit 0，历史报告另存 WB-04b/historical。窄恢复租约仅允许固定暂存、审计与已有目标；两独立目录身份及文件身份用于改名后的撤权/重启回收，不授予原文与映射读权限。14 条 Python worker/container、6 条容器对账/Native 授权、22 条顶层分派/活会话、23 条 IPC、界面/导航、typecheck/lint/schema 已定点通过。此处测试是开发阶段组合证据，尚不是统一冻结版本的窗口或便携包验收。
 
 ## 签署实施单元（2026-10-04）
 

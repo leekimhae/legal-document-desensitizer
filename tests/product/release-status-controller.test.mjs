@@ -12,6 +12,7 @@ import { SidecarError } from '../../desktop/electron/sidecar/supervisor.ts';
 import { createReleaseController } from '../../desktop/electron/release/release-controller.ts';
 import { PublicationLockError } from '../../desktop/electron/release/publication-lock.ts';
 import { ReleasePlanCredentialError } from '../../desktop/electron/release/release-plan-controller.ts';
+import { SENSITIVE_RECOVERY_WARNING_FACTS, renderRecoveryWarning } from '../../desktop/shared/sensitive-contract.ts';
 
 const CASE = 'case-a';
 const RELEASE = randomUUID();
@@ -19,6 +20,29 @@ const PREVIOUS = randomUUID();
 const DIGEST = 'a'.repeat(64);
 const view = { current: { releaseId: RELEASE, manifestSha256: 'a'.repeat(64) },
   versions: [RELEASE, PREVIOUS], unclaimed: [], issues: [] };
+
+test('top-level recovery dispatch retains its worker between calls and awaits verified cleanup', async () => {
+  let reclaimed = false, cleanup;
+  const done = new Promise(resolve => { cleanup = resolve; });
+  const facts = [...SENSITIVE_RECOVERY_WARNING_FACTS];
+  const warning = { warningSha256: DIGEST, warningText: facts.map(fact => renderRecoveryWarning(1, 1)[fact]).join('\n'), facts, recordCount: 1, valueCount: 1 };
+  let opens = 0, reads = 0;
+  const { controller } = await fixture(async () => { reads++; return view; }, undefined, undefined, undefined, {
+    recoveryOpen: async () => { opens++; return { warning, checkBinding: async () => {},
+      confirm: async () => ({ grantId: 'd'.repeat(32), warningSha256: DIGEST }),
+      run: async () => { throw Error('not requested'); }, cancel: () => {},
+      reclaim: async () => { await done; reclaimed = true; return true; } }; }, recoveryReplay: async () => null,
+  });
+  assert.equal((await controller.handle(request('recovery.warning'), () => true)).ok, true);
+  const confirmation = await controller.handle({ ...request('recovery.confirm'), actor: 'lawyer.01',
+    warningSha256: DIGEST, warningText: warning.warningText }, () => true);
+  assert.equal(confirmation.ok, true); assert.equal(opens, 1);
+  assert.equal((await controller.handle(request(), () => true)).error.code, 'BUSY'); assert.equal(reads, 0);
+  controller.cancelActive(); const draining = controller.reclaim();
+  await new Promise(resolve => setTimeout(resolve, 25)); assert.equal(reclaimed, false);
+  cleanup(); assert.equal(await draining, true);
+  assert.equal((await controller.handle(request(), () => true)).ok, true);
+});
 const request = (action = 'release.status', workspaceId = CASE) => ({
   protocolVersion: 1, requestId: randomUUID(), action, workspaceId,
 });

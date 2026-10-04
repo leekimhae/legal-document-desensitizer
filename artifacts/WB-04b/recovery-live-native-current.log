@@ -1,0 +1,36 @@
+{"stage":"preparing","at":"2026-10-04T13:13:39.610Z"}
+{"stage":"prepared","at":"2026-10-04T13:14:19.933Z"}
+{"stage":"started","pid":24404,"at":"2026-10-04T13:14:19.965Z"}
+{"stage":"starting","at":"2026-10-04T13:14:20.044Z"}
+{"stage":"checking","at":"2026-10-04T13:14:20.044Z"}
+{"stage":"warning","at":"2026-10-04T13:14:20.093Z"}
+{"stage":"confirmed","at":"2026-10-04T13:14:20.103Z"}
+{"stage":"secret-required","at":"2026-10-04T13:14:20.200Z"}
+{"stage":"staged","at":"2026-10-04T13:14:20.210Z"}
+{"stage":"exited","at":"2026-10-04T13:14:20.262Z"}
+{"stage":"cleaned","at":"2026-10-04T13:15:00.046Z"}
+✖ one real native worker owns warning/confirmation/recovery through verified cleanup and stable replay (81489.8808ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81805.5871
+
+✖ failing tests:
+
+test at tests\product\release-recovery-engine-session.test.mjs:13:1
+✖ one real native worker owns warning/confirmation/recovery through verified cleanup and stable replay (81489.8808ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\AppData\Local\Temp\wb04b-live-recovery-WPcwox\internal\dae56cd5-9a8f-425f-839d-e06e54db1fbc\04_审计与恢复\idempotency-ledger.jsonl'
+      at async open (node:internal/fs/promises:697:25)
+      at async readFile (node:internal/fs/promises:1348:14)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-recovery-engine-session.test.mjs:61:17)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb04b-live-recovery-WPcwox\\internal\\dae56cd5-9a8f-425f-839d-e06e54db1fbc\\04_审计与恢复\\idempotency-ledger.jsonl'
+  }

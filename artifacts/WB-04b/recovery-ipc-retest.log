@@ -1,0 +1,31 @@
+✔ stale release refusals may carry ordered named readiness blockers only (3.416ms)
+✔ an adoption intent names the exact unclaimed release it may make current (0.7272ms)
+✔ the wired set is eight 04a actions plus signing and the three recovery actions (0.1228ms)
+✔ every wired action parses its own request and nothing else (5.1768ms)
+✔ unknown actions and unwired names are refused by the request schema (0.374ms)
+✔ an unknown field is refused for every wired action, and a missing one too (0.4551ms)
+✔ a workspace identifier that cannot be the active case is refused (0.9535ms)
+✔ the refusal vocabulary is a closed set, in both directions (2.5867ms)
+✔ the path family equals the codes the path implementation actually raises (0.6562ms)
+✔ a refusal is admissible for every action, and never carries a result (1.0519ms)
+✔ a response belonging to another action is refused (4.9069ms)
+✔ rollback reports the version it replaced without invented publish checkpoints (0.0891ms)
+✔ the plan view binds a one-time release ID and digest exactly when publishable (0.4517ms)
+✔ publish must return the release ID issued by its plan alongside that plan digest (0.2474ms)
+✔ plan, publish and explicit adoption bind the lawyer-confirmed preview digest (0.3366ms)
+✔ the status view can hold an old current version and an unclaimed candidate at once (0.447ms)
+✔ the recovery report does not equate "nothing repaired" with "nothing published" (0.1909ms)
+✔ the recovery actions are the engine’s `action:object` strings, not any string (0.2657ms)
+✔ a left-unrecognised name may be any file name the filesystem allows (0.2838ms)
+✔ the checkpoint list is the publish pin, not a second list (0.0961ms)
+✔ access.read admits one material or a Main-mediated root marker, never a query result (0.7864ms)
+✔ the granted lease and the reviewer field are bounded where the design says (0.3802ms)
+✔ a read request may name the release’s own files and nothing outside it (0.4838ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 288.3875

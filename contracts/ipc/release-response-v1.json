@@ -21,6 +21,106 @@
             {
               "type": "object",
               "properties": {
+                "warningSha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "warningText": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "facts": {
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "reveals-real-identities",
+                      "identity-count",
+                      "stays-internal",
+                      "is-recorded",
+                      "no-sharing"
+                    ]
+                  }
+                },
+                "recordCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2000
+                },
+                "valueCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20000
+                }
+              },
+              "required": [
+                "warningSha256",
+                "warningText",
+                "facts",
+                "recordCount",
+                "valueCount"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "grantId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                },
+                "warningSha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "grantId",
+                "warningSha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "recordCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2000
+                },
+                "valueCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20000
+                },
+                "target": {
+                  "type": "string",
+                  "const": "04_审计与恢复/recovered-mapping.json"
+                },
+                "containerSha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "operationId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "recordCount",
+                "valueCount",
+                "target",
+                "containerSha256",
+                "operationId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
                 "releaseId": {
                   "type": "string",
                   "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
@@ -937,6 +1037,25 @@
                     "SENSITIVE_SIGN_LEDGER_INVALID",
                     "SENSITIVE_SIGN_TARGET_FORBIDDEN",
                     "SENSITIVE_SIGN_WRITE_FAILED"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "SENSITIVE_RECOVERY_INPUT_INVALID",
+                    "SENSITIVE_RECOVERY_SESSION_CLOSED",
+                    "SENSITIVE_RECOVERY_WARNING_ABSENT",
+                    "SENSITIVE_RECOVERY_WARNING_DRIFT",
+                    "SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED",
+                    "SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH",
+                    "SENSITIVE_RECOVERY_CONFIRMATION_REPLAY",
+                    "SENSITIVE_RECOVERY_GRANT_UNKNOWN",
+                    "SENSITIVE_RECOVERY_GRANT_SPENT",
+                    "SENSITIVE_RECOVERY_REALM_MISMATCH",
+                    "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN",
+                    "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+                    "SENSITIVE_RECOVERY_DECRYPT_FAILED",
+                    "SENSITIVE_RECOVERY_WRITE_FAILED"
                   ]
                 }
               ]

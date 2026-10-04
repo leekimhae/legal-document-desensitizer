@@ -1,0 +1,46 @@
+EFEE
+======================================================================
+ERROR: test_commit_ack_must_bind_the_staged_container (test_recovery_worker.WorkerTests.test_commit_ack_must_bind_the_staged_container)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 112, in test_commit_ack_must_bind_the_staged_container
+    self.run_flow(bad_commit=True)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 74, in run_flow
+    result = worker.case_recovery_session(self.request, self.root, Control())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sidecar_worker' has no attribute 'case_recovery_session'
+
+======================================================================
+ERROR: test_request_and_commands_are_closed_and_cannot_name_output_or_key (test_recovery_worker.WorkerTests.test_request_and_commands_are_closed_and_cannot_name_output_or_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 78, in test_request_and_commands_are_closed_and_cannot_name_output_or_key
+    self.assertEqual(worker._validate(self.request), self.request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sidecar_worker.py", line 313, in _validate
+    raise ProtocolError()
+desensitizer_core.sidecar_worker.ProtocolError: PROTOCOL_ERROR
+
+======================================================================
+ERROR: test_wrong_secret_closes_without_product_or_staging (test_recovery_worker.WorkerTests.test_wrong_secret_closes_without_product_or_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 105, in test_wrong_secret_closes_without_product_or_staging
+    self.run_flow(wrong=True)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 74, in run_flow
+    result = worker.case_recovery_session(self.request, self.root, Control())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'desensitizer_core.sidecar_worker' has no attribute 'case_recovery_session'
+
+======================================================================
+FAIL: test_live_flow_spends_before_secret_and_acknowledges_atomic_container (test_recovery_worker.WorkerTests.test_live_flow_spends_before_secret_and_acknowledges_atomic_container)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 87, in test_live_flow_spends_before_secret_and_acknowledges_atomic_container
+    self.assertTrue(callable(getattr(worker, 'case_recovery_session', None)))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.016s
+
+FAILED (failures=1, errors=3)

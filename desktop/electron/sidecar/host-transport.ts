@@ -32,7 +32,7 @@ export class HostFrameDecoder {
       const raw=strictJson(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(this.body));
       const host=hostEventSchema.safeParse(raw);const worker=sidecarMessageSchema.safeParse(raw);
       if(host.success)messages.push(host.data);
-      else if(worker.success && ['progress','result','error'].includes(worker.data.type))messages.push(worker.data);
+      else if(worker.success && ['progress','result','error','recovery.state'].includes(worker.data.type))messages.push(worker.data);
       else throw Error();
       this.body=null;this.headerLength=0;
     }}catch {this.closed=true;this.body=null;throw Error('PROTOCOL_ERROR');}return messages;

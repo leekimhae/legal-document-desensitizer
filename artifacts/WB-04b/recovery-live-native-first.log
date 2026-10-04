@@ -1,0 +1,23 @@
+✖ one real native worker owns warning/confirmation/recovery through verified cleanup and stable replay (156.1874ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 509.126
+
+✖ failing tests:
+
+test at tests\product\release-recovery-engine-session.test.mjs:13:1
+✖ one real native worker owns warning/confirmation/recovery through verified cleanup and stable replay (156.1874ms)
+  Error: PATH_IO
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:40:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_IO'
+  }

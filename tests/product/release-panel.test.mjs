@@ -56,7 +56,7 @@ test('publish stage exposes plan, version action, Agent reading and explicit rec
     assert.equal(calls.length, 2);
     assert.notEqual(calls[0].requestId, calls[1].requestId);
     calls.length = 0;
-    for (const action of ['release.publish', 'release.sign']) {
+    for (const action of ['release.publish', 'release.sign', 'recovery.confirm', 'recovery.run']) {
       calls.length = 0;
       await assert.rejects(ask({ action, requestId: randomUUID() },
         { parse: (value) => value }), /BUSY/);

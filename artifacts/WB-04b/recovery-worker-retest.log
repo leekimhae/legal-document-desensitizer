@@ -1,0 +1,32 @@
+.E.F
+======================================================================
+ERROR: test_live_flow_spends_before_secret_and_acknowledges_atomic_container (test_recovery_worker.WorkerTests.test_live_flow_spends_before_secret_and_acknowledges_atomic_container)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 90, in test_live_flow_spends_before_secret_and_acknowledges_atomic_container
+    result, states, engine = self.run_flow()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 76, in run_flow
+    result = worker.case_recovery_session(self.request, self.root, Control())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sidecar_worker.py", line 1156, in case_recovery_session
+    raise EngineError('SENSITIVE_RECOVERY_INPUT_INVALID') from None
+desensitizer_core.sidecar_worker.EngineError: SENSITIVE_RECOVERY_INPUT_INVALID
+
+======================================================================
+FAIL: test_wrong_secret_closes_without_product_or_staging (test_recovery_worker.WorkerTests.test_wrong_secret_closes_without_product_or_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 108, in test_wrong_secret_closes_without_product_or_staging
+    self.assertEqual(caught.exception.code, 'SENSITIVE_RECOVERY_DECRYPT_FAILED')
+AssertionError: 'SENSITIVE_RECOVERY_INPUT_INVALID' != 'SENSITIVE_RECOVERY_DECRYPT_FAILED'
+- SENSITIVE_RECOVERY_INPUT_INVALID
+?                    ^^ -   --- ^
++ SENSITIVE_RECOVERY_DECRYPT_FAILED
+?                    ^^^^^   ++  ^
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+FAILED (failures=1, errors=1)

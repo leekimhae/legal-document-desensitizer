@@ -56,6 +56,14 @@ const HEAD = 4;
 
 const windowsOnly = { skip: process.platform !== 'win32' };
 
+test('case cancellation closes an owned live prompt and a cancelled call never opens another', windowsOnly, async () => {
+  const owner = new AbortController();
+  const timer = setTimeout(() => owner.abort(), 350);
+  try { assert.equal(await nativeSecretPrompt({ signal: owner.signal }), null); }
+  finally { clearTimeout(timer); }
+  assert.equal(await nativeSecretPrompt({ signal: owner.signal }), null);
+});
+
 /** Start the answering driver.  It polls for the dialog, so it is safe to start
  *  before the prompt exists - which is required, because the prompt is what
  *  creates the window. */

@@ -34,6 +34,9 @@ import { issueReleaseAccessBinding, readReleaseBoundary,
 import { createReleaseSignController, type ReleaseSignDeps } from './release-sign-controller.ts';
 import { runReleaseSignJob, readPublishedSigningBinding } from './release-sign-job.ts';
 import { signRequestDigest } from './release-sign-intent.ts';
+import { createReleaseRecoveryController, type ReleaseRecoveryDeps } from './release-recovery-controller.ts';
+import { openReleaseRecoveryEngineSession, replayReleaseRecovery } from './release-recovery-engine-session.ts';
+import { recoveryRequestDigest } from './release-recovery-intent.ts';
 
 export interface ReleaseControllerOptions {
   store: WorkspaceStore;
@@ -54,6 +57,8 @@ export interface ReleaseControllerOptions {
   accessRead?: ReleaseAccessDeps['read'];
   accessBoundary?: ReleaseAccessDeps['readBoundary'];
   signJob?: ReleaseSignDeps['signJob'];
+  recoveryOpen?: ReleaseRecoveryDeps['open'];
+  recoveryReplay?: ReleaseRecoveryDeps['replay'];
 }
 
 export interface ReleaseController {
@@ -98,6 +103,12 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
   const sign = createReleaseSignController({ signJob: deps.signJob ?? ((input, signal) =>
     runReleaseSignJob({ store: deps.store, installRoot: deps.installRoot,
       recoveryRoot: deps.recoveryRoot, caseController: deps.caseController }, input, signal)) });
+  const recoveryDeps = { store: deps.store, installRoot: deps.installRoot,
+    recoveryRoot: deps.recoveryRoot, caseController: deps.caseController };
+  const recovery = createReleaseRecoveryController({
+    open: deps.recoveryOpen ?? ((workspaceId, signal) => openReleaseRecoveryEngineSession(recoveryDeps, workspaceId, signal)),
+    replay: deps.recoveryReplay ?? (input => replayReleaseRecovery(recoveryDeps, input)),
+  });
   const recoverJob = deps.recoverJob ?? ((input: ReleaseRecoverJobInput,
     signal: AbortSignal) => runReleaseRecoverJob({ store: deps.store,
       installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot }, input, signal));
@@ -134,6 +145,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
   // that fact; merely removing an AbortController from `running` cannot do it.
   let isolationFailed = false;
   const cancelActive = (): void => {
+    recovery.cancelActive();
     plan.invalidateAll();
     access.invalidateAll();
     for (const controller of running) controller.abort();
@@ -145,6 +157,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
   return {
     cancelActive,
     async reclaim(): Promise<boolean> {
+      if (!(await recovery.reclaim())) { isolationFailed = true; return false; }
       const deadline = Date.now() + 30_000;
       while (running.size && Date.now() < deadline)
         await new Promise((resolve) => setTimeout(resolve, 25));
@@ -166,11 +179,14 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
         return releaseFailure(input.requestId, 'WORKSPACE_CONFLICT');
       if (!alive()) return releaseFailure(input.requestId, 'FORBIDDEN');
       if (isolationFailed) return releaseFailure(input.requestId, 'ISOLATION_REQUIRED');
-      const intentKey = input.action === 'release.publish' || input.action === 'release.rollback' || input.action === 'release.sign'
+      if (recovery.hasLiveWork() && !input.action.startsWith('recovery.'))
+        return releaseFailure(input.requestId, 'BUSY');
+      const intentKey = input.action === 'release.publish' || input.action === 'release.rollback' || input.action === 'release.sign' || input.action === 'recovery.run'
         ? `${input.workspaceId}\0${input.clientToken}` : null;
       if (intentKey !== null &&
-          (input.action === 'release.publish' || input.action === 'release.rollback' || input.action === 'release.sign')) {
-        const digest = input.action === 'release.sign' ? signRequestDigest(input) : releaseIntentRequestDigest(input);
+          (input.action === 'release.publish' || input.action === 'release.rollback' || input.action === 'release.sign' || input.action === 'recovery.run')) {
+        const digest = input.action === 'release.sign' ? signRequestDigest(input)
+          : input.action === 'recovery.run' ? recoveryRequestDigest(input) : releaseIntentRequestDigest(input);
         const active = activeIntents.get(intentKey);
         if (active !== undefined) return releaseFailure(input.requestId,
           active === digest ? 'DUPLICATE_IN_FLIGHT' : 'IDEMPOTENCY_TOKEN_REUSED');
@@ -198,6 +214,12 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
           result = await access.revoke(input);
         else if (input.action === 'release.sign')
           result = await sign.sign(input, alive, controller.signal);
+        else if (input.action === 'recovery.warning')
+          result = await recovery.warning(input, alive, controller.signal);
+        else if (input.action === 'recovery.confirm')
+          result = await recovery.confirm(input, alive, controller.signal);
+        else if (input.action === 'recovery.run')
+          result = await recovery.run(input, alive, controller.signal);
         else if (input.action === 'release.status') {
           const reading = releaseStatusViewSchema.safeParse(
             await statusJob(input.workspaceId, controller.signal));

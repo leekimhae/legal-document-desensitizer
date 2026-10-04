@@ -1,0 +1,29 @@
+✔ commit before acknowledgement reconciles from the one bound container and returns metadata only (223.0236ms)
+✔ a partial or differently bound product cannot settle or be repaired (118.6916ms)
+✔ old bare recovery files are named refusals and remain byte-identical (95.374ms)
+✖ a rehashed container with a different input binding cannot masquerade as committed replay (128.3593ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 778.2066
+
+✖ failing tests:
+
+test at tests\product\release-recovery-intent.test.mjs:68:1
+✖ a rehashed container with a different input binding cannot masquerade as committed replay (128.3593ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-recovery-intent.test.mjs:78:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { code: 'IDEMPOTENCY_DIVERGENCE' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

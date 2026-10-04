@@ -10,6 +10,7 @@ import { cleanAtomicTemps, digest, exists, readRecord, recoveryFailed, removeOwn
 import { readPlainFile } from '../workspace/layout.ts';
 import { NativePathBroker, PathError } from './native-broker.ts';
 import { publicationLogPaths, publisherPaths } from './publisher-paths.ts';
+import { containedRecoveryLeaseSchema, reclaimContainedRecoveryAcl } from './contained-recovery-lease.ts';
 
 const identity=z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
 const resource=z.strictObject({path:z.string().max(1024),identity,anchor:z.string().max(1024),anchorIdentity:identity,sha256:z.string().regex(/^[0-9a-f]{64}$/).optional()});
@@ -75,7 +76,7 @@ const leaseV9=z.strictObject({schemaVersion:z.literal(9),role:z.literal('publish
   rootKey:z.string().regex(/^[a-f0-9]{64}$/),
   targets:z.array(z.strictObject({resource,access:z.enum(['output','publish-parent','publish-file','publish-staging-remove','read'])}))
     .min(2).max(2*PUBLISH_MAX_ENTRIES+7)});
-const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5,leaseV6,leaseV7,leaseV8,leaseV9]);
+const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5,leaseV6,leaseV7,leaseV8,leaseV9,containedRecoveryLeaseSchema]);
 // Match the Native broker's single-read ceiling. Reject oversized UTF-8 records
 // before a journal or an ACE exists; ordinary workspace records stay at 256 KiB.
 export const PATH_LEASE_MAX_BYTES=1024*1024;
@@ -173,6 +174,10 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
     const lease=await readRecord(journal,leaseSchema,path=>broker.read(path,
       {anchor:root,anchorIdentity:caseIdentity,maxBytes:PATH_LEASE_MAX_BYTES}));
     if(lease.binding.workspaceId!==id)recoveryFailed();
+    if(lease.schemaVersion===10){
+      await reclaimContainedRecoveryAcl(broker,root,lease);
+      await removeOwned(broker,journal,root);return 1;
+    }
     const {publishRoot}=await context();
     const allowed=new Map<string,{access:'read'|'output'|'anchor'|'publish-parent'|'publish-list'|'publish-file'|'publish-staging-remove';anchor:string;anchorIdentity:string;sha256?:string}>();
     const dynamic: Array<{path:string;anchor:string;anchorIdentity:string;identity:string}> = [];

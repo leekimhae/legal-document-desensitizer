@@ -1,0 +1,28 @@
+file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-path-grants.mjs:168
+if(failures.length)throw new AggregateError(failures,'ACL acceptance failed');
+                         ^
+
+AggregateError: ACL acceptance failed
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-path-grants.mjs:168:26 {
+  [errors]: [
+    AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '.recovered-mapping.json.staging',
+    +   'recovered-mapping.json'
+    + ]
+    - []
+    
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-path-grants.mjs:155:10 {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: [ '.recovered-mapping.json.staging', 'recovered-mapping.json' ],
+      expected: [],
+      operator: 'deepStrictEqual',
+      diff: 'simple'
+    }
+  ]
+}
+
+Node.js v24.19.0

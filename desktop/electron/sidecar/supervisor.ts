@@ -18,9 +18,10 @@ interface Hooks {
    *  A secret is the one thing that has to travel at exactly this moment: the
    *  host refuses one that arrives before the worker can receive it, and the
    *  worker's reader has to see the secret before the request it belongs to. */
-  onStarted?:()=>void;
+  onStarted?:(pid:number)=>void;
   workingDirectory?:string;signal:AbortSignal;onProgress?:(stage:string,percent:number)=>void;
   prepareTimeoutMs?:number;cleanupTimeoutMs?:number;
+  onRecovery?:(message:Extract<SidecarMessage,{type:'recovery.state'}>)=>void;
 }
 
 // Settle only after Python's entire Job tree, case grants, runtime grants and profile are gone.
@@ -58,7 +59,7 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
           phase='starting';send({...control('host.run'),...(hooks.workingDirectory?{workingDirectory:hooks.workingDirectory}:{})});
         } else if(message.event==='started') {
           if(phase!=='starting')throw Error();phase='running';conversation=new SidecarConversation(input);deadline=Infinity;
-          hooks.onStarted?.();
+          hooks.onStarted?.(message.pid);
           send(input);if(reason==='CANCELLED'||reason==='TIMEOUT')cancel(reason);
         } else if(message.event==='exited') {
           if(exited||!['running','starting'].includes(phase))throw Error();exited=true;phase='exited';
@@ -75,6 +76,7 @@ export function superviseConversation(host:HostTransport,input:SidecarRequest,ho
       const message=conversation.accept(sidecarMessageSchema.parse(raw));
       if(message?.type==='result'||message?.type==='error') {terminal=message;if(message.type==='error')reason??=message.error.code;deadline=performance.now()+5000;}
       else if(message?.type==='progress') {try {hooks.onProgress?.(message.stage,message.percent);}catch {/* Observers cannot interrupt cleanup. */}}
+      else if(message?.type==='recovery.state') hooks.onRecovery?.(message);
     };
     const listener=(message:unknown)=>{if(queued>=128){fatal();return;}queued++;queue=queue.then(()=>onMessage(message)).catch(async()=>{
       reason??='PROTOCOL_ERROR';if(prepared&&phase==='preparing')await cleanup();else terminate();

@@ -128,7 +128,8 @@ export function readSecret(stream: NodeJS.ReadableStream, limit: number): Promis
  *  has no display: a prompt nobody can answer would hang the seal until its
  *  deadline, and `TIMEOUT` is the reading this design reserves for "the worker
  *  waited too long", not for "the prompt never appeared". */
-export async function nativeSecretPrompt(): Promise<Buffer | null> {
+export async function nativeSecretPrompt(options: { signal?: AbortSignal } = {}): Promise<Buffer | null> {
+  if (options.signal?.aborted) return null;
   if (process.platform !== 'win32') throw Error('SECRET_PROMPT_UNAVAILABLE');
   const child = spawn(promptPath(), [], {
     windowsHide: true,
@@ -137,6 +138,10 @@ export async function nativeSecretPrompt(): Promise<Buffer | null> {
     // spawning mistake surfaces as a refusal instead of as an empty passphrase.
     stdio: ['ignore', 'pipe', 'pipe', 'pipe'],
   }) as ChildProcessWithoutNullStreams;
+  let aborted = false;
+  const abort = () => { aborted = true; child.kill(); };
+  options.signal?.addEventListener('abort', abort, { once: true });
+  if (options.signal?.aborted) abort();
   const secretStream = child.stdio[3] as NodeJS.ReadableStream | null;
   if (!secretStream) { child.kill(); throw Error('SECRET_PROMPT_UNAVAILABLE'); }
 
@@ -157,13 +162,15 @@ export async function nativeSecretPrompt(): Promise<Buffer | null> {
 
   const exit = new Promise<number>((accept) => child.on('close', (code) => accept(code ?? 2)));
   const code = await exit;
-  if (code === CANCELLED_EXIT) return null;
-  if (code !== 0) throw Error(out.trim() ? 'SECRET_PROMPT_FAILED' : 'SECRET_PROMPT_UNAVAILABLE');
+  options.signal?.removeEventListener('abort', abort);
+  const discard = async () => { const held = await frame.catch(() => null); held?.fill(0); };
+  if (aborted || code === CANCELLED_EXIT) { await discard(); return null; }
+  if (code !== 0) { await discard(); throw Error(out.trim() ? 'SECRET_PROMPT_FAILED' : 'SECRET_PROMPT_UNAVAILABLE'); }
 
   let reply: z.infer<typeof replySchema>;
   try { reply = replySchema.parse(JSON.parse(out.trim())); }
-  catch { throw Error('SECRET_PROMPT_PROTOCOL'); }
-  if (!reply.ok) throw Error(reply.code);
+  catch { await discard(); throw Error('SECRET_PROMPT_PROTOCOL'); }
+  if (!reply.ok) { await discard(); throw Error(reply.code); }
   // The count the prompt declared on the line is the count the frame must
   // actually carry; the two are written by the same code path and a mismatch
   // means one of them is not what it says it is.

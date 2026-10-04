@@ -49,6 +49,8 @@ public static class SidecarHost {
     static string RequestId, CaseId, Method, PublishRollbackTarget, PublishTarget, SafeTextTarget, SafeTextContext;
     static int PublishMaterialCount;
     static int Sequence, ProgressIndex = -1;
+    static volatile int RecoveryPhase, RecoveryCommandPhase;
+    static string RecoveryInputDigest;
     // Frames this host has forwarded from the worker, counted by the single
     // reader thread.  Zero at the moment that thread saw a read fail is what
     // separates "the worker died before answering" from "the worker answered
@@ -288,7 +290,57 @@ public static class SidecarHost {
         foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
         if(!(p["input"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
     }
-    static bool IsCaseMethod(string method){return method=="sensitive.signature"||method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";}
+    static bool IsCaseMethod(string method){return method=="sensitive.recovery-session"||method=="sensitive.signature"||method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";}
+    static void RecoveryHash(Dictionary<string,object> p,string key){if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");}
+    static void ValidateRecoveryParams(Dictionary<string,object> p){
+        Keys(p,"envelopeBase64","saltRecordBase64","caseRootIdentity","recoveryDirectoryIdentity","inputDigest");
+        if(p.Count!=5||Text(p,"envelopeBase64").Length>700000||Text(p,"saltRecordBase64").Length>8192)Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"caseRootIdentity","recoveryDirectoryIdentity"})
+            if(!Regex.IsMatch(Text(p,key),"^[a-f0-9]{8}:[a-f0-9]{16}$"))Fail("HOST_PROTOCOL");
+        RecoveryHash(p,"inputDigest");RecoveryInputDigest=Text(p,"inputDigest");
+        if(SecretDelivered)Fail("HOST_PROTOCOL");
+    }
+    static void ValidateRecoveryCommand(Dictionary<string,object> d){
+        Keys(d,"protocolVersion","type","jobId","requestId","caseId","stage","data");
+        if(d.Count!=7||Method!="sensitive.recovery-session"||Text(d,"jobId")!=JobId||
+           Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");
+        string stage=Text(d,"stage");var data=Child(d,"data");
+        int phase=stage=="confirm"?1:stage=="run"?2:stage=="commit"?4:0;
+        if(phase==0||RecoveryPhase!=phase||RecoveryCommandPhase>=phase)Fail("HOST_PROTOCOL");
+        if(phase==1){
+            Keys(data,"warningSha256","warningText","actor");if(data.Count!=3||Text(data,"warningText").Length>4096||Text(data,"actor").Length>64)Fail("HOST_PROTOCOL");
+            RecoveryHash(data,"warningSha256");
+        }else if(phase==2){
+            Keys(data,"grantId","commitContext");if(data.Count!=2||!Regex.IsMatch(Text(data,"grantId"),"^[a-f0-9]{32}$"))Fail("HOST_PROTOCOL");
+            var context=Child(data,"commitContext");Keys(context,"operationId","requestDigest","inputDigest","preStateDigest");
+            if(context.Count!=4)Fail("HOST_PROTOCOL");Uuid(Text(context,"operationId"));RecoveryHash(context,"requestDigest");RecoveryHash(context,"inputDigest");
+            if(Text(context,"inputDigest")!=RecoveryInputDigest)Fail("HOST_PROTOCOL");
+            if(context["preStateDigest"]!=null)RecoveryHash(context,"preStateDigest");
+        }else{Keys(data,"containerSha256");if(data.Count!=1)Fail("HOST_PROTOCOL");RecoveryHash(data,"containerSha256");}
+        RecoveryCommandPhase=phase;
+    }
+    static void ValidateRecoveryState(Dictionary<string,object> d){
+        Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","stage","data");
+        if(d.Count!=8||Method!="sensitive.recovery-session"||RecoveryPhase>=4)Fail("HOST_PROTOCOL");
+        string stage=Text(d,"stage");var data=Child(d,"data");
+        if(stage!=new[]{"warning","confirmed","secret-required","staged"}[RecoveryPhase])Fail("HOST_PROTOCOL");
+        if(RecoveryPhase==0){
+            Keys(data,"warningSha256","warningText","facts","recordCount","valueCount");
+            if(data.Count!=5||Text(data,"warningText").Length>4096)Fail("HOST_PROTOCOL");RecoveryHash(data,"warningSha256");
+            var facts=List(data,"facts",5,5);var expected=new[]{"reveals-real-identities","identity-count","stays-internal","is-recorded","no-sharing"};
+            for(int i=0;i<5;i++)if(!(facts[i] is string)||(string)facts[i]!=expected[i])Fail("HOST_PROTOCOL");
+            Integer(data,"recordCount",1,2000);Integer(data,"valueCount",1,20000);
+        }else if(RecoveryPhase==1){
+            if(RecoveryCommandPhase!=1)Fail("HOST_PROTOCOL");Keys(data,"grantId","warningSha256");
+            if(data.Count!=2||!Regex.IsMatch(Text(data,"grantId"),"^[a-f0-9]{32}$"))Fail("HOST_PROTOCOL");RecoveryHash(data,"warningSha256");
+        }else if(RecoveryPhase==2){if(RecoveryCommandPhase!=2||data.Count!=0||SecretDelivered)Fail("HOST_PROTOCOL");}
+        else{
+            if(!SecretDelivered)Fail("HOST_PROTOCOL");Keys(data,"operationId","containerSha256","artifactSha256","artifactBytes","recordCount","valueCount");
+            if(data.Count!=6)Fail("HOST_PROTOCOL");Uuid(Text(data,"operationId"));RecoveryHash(data,"containerSha256");RecoveryHash(data,"artifactSha256");
+            Integer(data,"artifactBytes",1,1048576);Integer(data,"recordCount",1,2000);Integer(data,"valueCount",1,20000);
+        }
+        RecoveryPhase++;
+    }
     static void ValidateSignatureParams(Dictionary<string,object> p){
         if(p.Count!=8)Fail("HOST_PROTOCOL");
         Keys(p,"manifestBase64","manifestSha256","report","materialReadings","reviewer","signedAt","correlationId","ledgerBase64");
@@ -425,6 +477,7 @@ public static class SidecarHost {
         else if(method=="document.convert")ValidateDocumentParams(p,false);
         else if(method=="document.pdf-sample")ValidateDocumentParams(p,true);
         else if(method=="sensitive.signature")ValidateSignatureParams(p);
+        else if(method=="sensitive.recovery-session"){Integer(d,"timeoutMs",1,600000);ValidateRecoveryParams(p);}
         else if(IsCaseMethod(method)){
             ValidateCaseParams(p);
             if(method=="sensitive.publish-safe-text")ValidateSafeTextParams(p);
@@ -654,7 +707,9 @@ public static class SidecarHost {
             if(index<0||index<ProgressIndex)Fail("HOST_PROTOCOL");
             ProgressIndex=index;Integer(d,"percent",0,100);
         }
+        else if(type=="recovery.state")ValidateRecoveryState(d);
         else if(type=="result"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","result");var r=d["result"]as Dictionary<string,object>;if(r==null)Fail("HOST_PROTOCOL");
+            if(Method=="sensitive.recovery-session"&&(RecoveryPhase!=4||RecoveryCommandPhase!=4))Fail("HOST_PROTOCOL");
             if(IsCaseMethod(Method)){ValidateCaseResult(r);}
             else if(IsPublishMethod(Method)){ValidatePublishResult(r);}
             else if(IsAgentMethod(Method)){ValidateAgentResult(r);}
@@ -719,6 +774,7 @@ public static class SidecarHost {
     static void DeliverSecret(byte[] bytes) {
         if(!Prepared||!Started||Exited||Failed)Fail("HOST_STATE");
         if(SecretDelivered)Fail("HOST_PROTOCOL");       // one secret per job, and only one
+        if(Method=="sensitive.recovery-session"&&RecoveryPhase!=3)Fail("HOST_PROTOCOL");
         int length=((int)bytes[12]<<24)|((int)bytes[13]<<16)|((int)bytes[14]<<8)|bytes[15];
         if(length<1||length>Maximum-16||bytes.Length!=16+length)Fail("HOST_PROTOCOL");
         // The frame is forwarded whole, label and salt included.  The worker's
@@ -867,6 +923,10 @@ public static class SidecarHost {
             if(type=="host.prepare")Prepare(d);else if(type=="host.recover"){Recover(d);return 0;}else if(type=="host.run")Run(d);
             else if(type=="host.terminate"){Keys(d,"protocolVersion","type","jobId");if(JobId==null)Fail("HOST_STATE");if(!Reap())Fail("HOST_REAP");}
             else if(type=="host.cleanup"){Keys(d,"protocolVersion","type","jobId");Cleanup();return 0;}
+            else if(type=="recovery.command"){
+                if(!Started||Exited||Failed)Fail("HOST_STATE");ValidateRecoveryCommand(d);
+                if(!Requests.TryAdd(bytes))Fail("HOST_PROTOCOL");
+            }
             else if(type=="request"||type=="cancel"){if(!Started||Exited||Failed)Fail("HOST_STATE");if(Text(d,"jobId")!=JobId)Fail("HOST_PROTOCOL");if(type=="request"){if(RequestId!=null)Fail("HOST_PROTOCOL");ValidateRequest(d);Method=Text(d,"method");var requestParams=(Dictionary<string,object>)d["params"];PublishRollbackTarget=Method=="publish.rollback"?Text(requestParams,"releaseId"):null;PublishTarget=Method=="publish.publish"||Method=="publish.plan"?Text(requestParams,"releaseId"):null;PublishMaterialCount=Method=="publish.plan"?List(Child(requestParams,"safeText"),"files",2,65).Count-1+List(requestParams,"safePages",0,1280).Count:0;var caseReference=Method=="sensitive.publish-safe-text"?Child(requestParams,"input"):null;SafeTextTarget=caseReference==null?null:Text(caseReference,"releaseId");SafeTextContext=caseReference==null?null:Text(caseReference,"expectedContextDigest");RequestId=Uuid(Text(d,"requestId"));CaseId=Uuid(Text(d,"caseId"));}else if(Text(d,"requestId")!=RequestId||Text(d,"caseId")!=CaseId)Fail("HOST_PROTOCOL");if(!Requests.TryAdd(bytes))Fail("HOST_PROTOCOL");}
             else Fail("HOST_PROTOCOL");}
             // End of our input is a fact about the stream that the worker is

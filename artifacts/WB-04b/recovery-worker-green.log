@@ -1,0 +1,66 @@
+EE.E
+======================================================================
+ERROR: test_commit_ack_must_bind_the_staged_container (test_recovery_worker.WorkerTests.test_commit_ack_must_bind_the_staged_container)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 112, in test_commit_ack_must_bind_the_staged_container
+    self.run_flow(bad_commit=True)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 74, in run_flow
+    result = worker.case_recovery_session(self.request, self.root, Control())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sidecar_worker.py", line 1146, in case_recovery_session
+    opened = _open_verified(root, params['caseRootIdentity'], True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "unittest\mock.py", line 1139, in __call__
+  File "unittest\mock.py", line 1143, in _mock_call
+  File "unittest\mock.py", line 1204, in _execute_mock_call
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 71, in native_open
+    return os.open(path, os.O_RDONLY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\29628\\AppData\\Local\\Temp\\tmp41j51iup'
+
+======================================================================
+ERROR: test_live_flow_spends_before_secret_and_acknowledges_atomic_container (test_recovery_worker.WorkerTests.test_live_flow_spends_before_secret_and_acknowledges_atomic_container)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 88, in test_live_flow_spends_before_secret_and_acknowledges_atomic_container
+    result, states, engine = self.run_flow()
+                             ^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 74, in run_flow
+    result = worker.case_recovery_session(self.request, self.root, Control())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sidecar_worker.py", line 1146, in case_recovery_session
+    opened = _open_verified(root, params['caseRootIdentity'], True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "unittest\mock.py", line 1139, in __call__
+  File "unittest\mock.py", line 1143, in _mock_call
+  File "unittest\mock.py", line 1204, in _execute_mock_call
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 71, in native_open
+    return os.open(path, os.O_RDONLY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\29628\\AppData\\Local\\Temp\\tmpd6usijx8'
+
+======================================================================
+ERROR: test_wrong_secret_closes_without_product_or_staging (test_recovery_worker.WorkerTests.test_wrong_secret_closes_without_product_or_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 105, in test_wrong_secret_closes_without_product_or_staging
+    self.run_flow(wrong=True)
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 74, in run_flow
+    result = worker.case_recovery_session(self.request, self.root, Control())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sidecar_worker.py", line 1146, in case_recovery_session
+    opened = _open_verified(root, params['caseRootIdentity'], True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "unittest\mock.py", line 1139, in __call__
+  File "unittest\mock.py", line 1143, in _mock_call
+  File "unittest\mock.py", line 1204, in _execute_mock_call
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_recovery_worker.py", line 71, in native_open
+    return os.open(path, os.O_RDONLY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\29628\\AppData\\Local\\Temp\\tmp4z3y7_zg'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+FAILED (errors=3)

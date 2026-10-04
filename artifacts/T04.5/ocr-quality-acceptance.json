@@ -3,20 +3,20 @@
   "status": "passed",
   "syntheticOnly": true,
   "productionReady": false,
-  "capturedAt": "2026-09-25T10:45:22.185Z",
+  "capturedAt": "2026-10-04T02:14:15.281Z",
   "sourceSha256": {
     "desktop/shared/ocr-contract.ts": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
     "desktop/shared/routing-contract.ts": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
     "desktop/shared/pdf-routing-contract.ts": "fd50a236ebfdf52452d5733d054c1b24afa4ea65c317999af8f89844ebb54354",
-    "desktop/native/SidecarHost.cs": "3baff9efc452785c383305cfcd5094f23fb74b28836295ba178b06b9909a99ef",
+    "desktop/native/SidecarHost.cs": "68e79f2ce2b928a4f1df895c9605a4448896d781a138ed2c89666f4bdb15c140",
     "desktop/electron/sidecar/document-routing-service.ts": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
     "desktop/electron/sidecar/ocr-quality-report.ts": "52e421b843c44c07a53080f2ab4c0403f8186a6edbc02b7e7647f77f570db4ab",
-    "desktop/electron/sidecar/route-record-store.ts": "69c7278c5aea632ab00388c23f83e91d32db135844a0dfbca6ca883f77437f51",
+    "desktop/electron/sidecar/route-record-store.ts": "c1649f01ceddaeee0b1dea1db6a57836193473bb5c63882515ed054752c670e1",
     "python-core/desensitizer_core/ocr_quality.py": "ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176",
     "python-core/desensitizer_core/mineru_scored.py": "e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43",
     "python-core/desensitizer_core/mineru_ocr.py": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
     "python-core/desensitizer_core/mineru_worker.py": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
-    "references/mineru/ocr-policy.json": "d18f5dc2f32aa87e6c81eeddd32a3f705865db7126a446916fd3a7417a768a00",
+    "references/mineru/ocr-policy.json": "3a3c711624b5d1ee505ac177318d1cda4aa4e1d41bf0530b111613910fe34e92",
     "tools/windows/build-mineru-host.mjs": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
     "tools/acceptance/run-mineru-quality.mjs": "dff1a9d16ddfe17306fdbb459ccab878a3cb61c6f8a2a26a7fc8e10072c528a1"
   },
@@ -68,26 +68,26 @@
       }
     ]
   },
-  "elapsedMs": 336597,
+  "elapsedMs": 362415,
   "mineruWorkerStarts": 1,
-  "mineruWorkerPeakWorkingSetMiB": 7603.1,
+  "mineruWorkerPeakWorkingSetMiB": 7607.2,
   "confidenceMeasured": true,
   "summary": {
     "schemaVersion": 1,
     "policyVersion": "pdf-route-v1",
-    "workspaceId": "b4ef185e-b762-47d1-9460-f1da3787abe9",
-    "materialId": "5abb17ff-7a6f-46f1-a8db-09346b584dd4",
-    "routeJobId": "292b1797-a5d3-45ca-9b35-60ddee8479f9",
-    "completedAt": "2026-09-25T10:50:59.826Z",
-    "durationMs": 335723,
+    "workspaceId": "e5f97c26-68db-4b90-95a5-caaffd35b103",
+    "materialId": "ae3ec747-f105-464d-886f-16f0c8b8fc6e",
+    "routeJobId": "ba394a67-13bb-4b64-af61-924a8a01925f",
+    "completedAt": "2026-10-04T02:20:18.419Z",
+    "durationMs": 361217,
     "mode": "auto",
     "attempts": [
       {
         "engine": "mineru",
         "engineVersion": "3.4.5",
-        "durationMs": 269152,
+        "durationMs": 298821,
         "status": "succeeded",
-        "jobId": "3bcf971f-c9d4-4ee8-9c49-cdc516b378a3"
+        "jobId": "cef16b9c-7358-4f32-905c-102b24809793"
       }
     ],
     "status": "succeeded",

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "task": "T09.5",
-  "generatedAt": "2026-09-18T01:10:34.141Z",
-  "elapsedMs": 23852,
+  "generatedAt": "2026-10-04T02:31:05.952Z",
+  "elapsedMs": 17011,
   "tool": "tools/release/run-release-acceptance.mjs",
   "generator": "tools/release/build-release-manifest.mjs",
   "status": "passed",
@@ -26,7 +26,7 @@
       "base": "deliverable-digests-match-disk",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 27886 字节 c88be82b85ca09c2…（其自身一栏在文档里留空，由本台实测）"
+      "detail": "[core] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 27887 字节 cfd3f48723881635…（其自身一栏在文档里留空，由本台实测）"
     },
     {
       "id": "core/notice-is-final-and-not-the-draft",
@@ -40,14 +40,14 @@
       "base": "archive-identity-matches-walk",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 a4dad56784fb198a…；最大条目 法律文书脱敏助手-便携版/runtime/electron/electron.exe 245289472 字节"
+      "detail": "[core] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 9f30cfb7a1cb4048…；最大条目 法律文书脱敏助手-便携版/runtime/electron/electron.exe 245289472 字节"
     },
     {
       "id": "core/delivery-pin-matches-delivery",
       "base": "delivery-pin-matches-delivery",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=a4dad56784fb… bytes=211138764 entries=436 unpacked=412322836 manifest=c88be82b85ca… notice=0106df568517… index=21de22d28b11…；与本档实测逐项相同"
+      "detail": "[core] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=9f30cfb7a1cb… bytes=211512433 entries=445 unpacked=413988820 manifest=cfd3f4872388… notice=cd636e9df5a1… index=f7bad9ef3cc7…；与本档实测逐项相同"
     },
     {
       "id": "core/archive-name-matches-declared-version",
@@ -61,14 +61,14 @@
       "base": "portable-manifest-agrees-with-archive",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 包内便携清单自称 436 条 / 412322836 字节，本次走包实测 436 条 / 412322836 字节；自身摘要排除 \"便携清单.json\""
+      "detail": "[core] 包内便携清单自称 445 条 / 413988820 字节，本次走包实测 445 条 / 413988820 字节；自身摘要排除 \"便携清单.json\""
     },
     {
       "id": "core/archive-is-readable-entry-by-entry",
       "base": "archive-is-readable-entry-by-entry",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 逐条解压 436 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 1782 ms"
+      "detail": "[core] 逐条解压 445 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 1194 ms"
     },
     {
       "id": "core/component-count-is-rederived",
@@ -138,7 +138,7 @@
       "base": "residue-content-rules-hold",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 扫描范围 文本型 206 条 / 24558418 字节，跳过 230 条 / 387764418 字节；private-key-block=0 cloud-credential=0 assigned-secret=0；逐条路径与摘要均相同"
+      "detail": "[core] 扫描范围 文本型 214 条 / 26166034 字节，跳过 231 条 / 387822786 字节；private-key-block=0 cloud-credential=0 assigned-secret=0；逐条路径与摘要均相同"
     },
     {
       "id": "core/residue-content-hits-are-attributed",
@@ -222,7 +222,7 @@
       "base": "bundled-package-needles-are-in-the-bundle",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 被内联进渲染层的 3 个 npm 包：渲染层 3 个 chunk / 826047 字节；react 的 `react.transitional.element` 全包出现 1 处；react-dom 的 `__reactContainer` 全包出现 1 处；scheduler 的 `unstable_scheduleCallback` 全包出现 1 处；且只出现在渲染层里"
+      "detail": "[core] 被内联进渲染层的 3 个 npm 包：渲染层 4 个 chunk / 1195816 字节；react 的 `react.transitional.element` 全包出现 1 处；react-dom 的 `__reactContainer` 全包出现 1 处；scheduler 的 `unstable_scheduleCallback` 全包出现 1 处；且只出现在渲染层里"
     },
     {
       "id": "full/release-folder-is-complete",
@@ -236,7 +236,7 @@
       "base": "deliverable-digests-match-disk",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 224032 字节 58b7c56303e30f21…（其自身一栏在文档里留空，由本台实测）"
+      "detail": "[full] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 224033 字节 da680c0a120176f9…（其自身一栏在文档里留空，由本台实测）"
     },
     {
       "id": "full/notice-is-final-and-not-the-draft",
@@ -250,14 +250,14 @@
       "base": "archive-identity-matches-walk",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 ba983dfc8e572802…；最大条目 法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/models/model.safetensors 2312126640 字节"
+      "detail": "[full] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 670a65b3f0ca7d6d…；最大条目 法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/models/model.safetensors 2312126640 字节"
     },
     {
       "id": "full/delivery-pin-matches-delivery",
       "base": "delivery-pin-matches-delivery",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=ba983dfc8e57… bytes=2385798184 entries=30435 unpacked=3845064487 manifest=58b7c56303e3… notice=484d31b5cf33… index=b1004ed503b6…；与本档实测逐项相同"
+      "detail": "[full] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=670a65b3f0ca… bytes=2386171906 entries=30444 unpacked=3846730542 manifest=da680c0a1201… notice=c9e06e8d15b6… index=072d76020052…；与本档实测逐项相同"
     },
     {
       "id": "full/archive-name-matches-declared-version",
@@ -271,14 +271,14 @@
       "base": "portable-manifest-agrees-with-archive",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 包内便携清单自称 30435 条 / 3845064487 字节，本次走包实测 30435 条 / 3845064487 字节；自身摘要排除 \"便携清单.json\""
+      "detail": "[full] 包内便携清单自称 30444 条 / 3846730542 字节，本次走包实测 30444 条 / 3846730542 字节；自身摘要排除 \"便携清单.json\""
     },
     {
       "id": "full/archive-is-readable-entry-by-entry",
       "base": "archive-is-readable-entry-by-entry",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 逐条解压 30435 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 20472 ms"
+      "detail": "[full] 逐条解压 30444 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 14325 ms"
     },
     {
       "id": "full/component-count-is-rederived",
@@ -348,7 +348,7 @@
       "base": "residue-content-rules-hold",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 扫描范围 文本型 29110 条 / 370424416 字节，跳过 1325 条 / 3474640071 字节；private-key-block=2 cloud-credential=0 assigned-secret=3；逐条路径与摘要均相同"
+      "detail": "[full] 扫描范围 文本型 29118 条 / 372032103 字节，跳过 1326 条 / 3474698439 字节；private-key-block=2 cloud-credential=0 assigned-secret=3；逐条路径与摘要均相同"
     },
     {
       "id": "full/residue-content-hits-are-attributed",
@@ -432,7 +432,7 @@
       "base": "bundled-package-needles-are-in-the-bundle",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 被内联进渲染层的 3 个 npm 包：渲染层 3 个 chunk / 826047 字节；react 的 `react.transitional.element` 全包出现 1 处；react-dom 的 `__reactContainer` 全包出现 1 处；scheduler 的 `unstable_scheduleCallback` 全包出现 1 处；且只出现在渲染层里"
+      "detail": "[full] 被内联进渲染层的 3 个 npm 包：渲染层 4 个 chunk / 1195816 字节；react 的 `react.transitional.element` 全包出现 1 处；react-dom 的 `__reactContainer` 全包出现 1 处；scheduler 的 `unstable_scheduleCallback` 全包出现 1 处；且只出现在渲染层里"
     },
     {
       "id": "declarations-restate-the-task-book",
@@ -476,35 +476,35 @@
       "profile": "core",
       "releaseFolder": "releases/portable/release-core-0.1.0",
       "archive": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
-      "archiveSha256": "a4dad56784fb198ab038563b27721cca56207393a230f3b41e527c43f62d2079",
-      "archiveBytes": 211138764,
-      "entries": 436,
-      "unpackedBytes": 412322836,
-      "contentsDigest": "43f9924d8f2c732baf8900cd72fbaae8b4d37402caf13646b6ec24dee430a13d",
+      "archiveSha256": "9f30cfb7a1cb404872e5b47c6f256618929d770d22a895d6213c19cb8522d02c",
+      "archiveBytes": 211512433,
+      "entries": 445,
+      "unpackedBytes": 413988820,
+      "contentsDigest": "357e9779ea5f3ff720a93d6ac8ba472c0be82079f6972d9986c1fe229aba4dba",
       "largestEntry": {
         "name": "法律文书脱敏助手-便携版/runtime/electron/electron.exe",
         "bytes": 245289472
       },
-      "manifestBytes": 27886,
-      "manifestSha256": "c88be82b85ca09c2c0d1cb58a572053596ce96c38cca66c51afcf6d01c14909c",
-      "walkMs": 1782
+      "manifestBytes": 27887,
+      "manifestSha256": "cfd3f487238816356cba393fc241b2e789fee297ed760afa71a4b6961c52e76d",
+      "walkMs": 1194
     },
     {
       "profile": "full",
       "releaseFolder": "releases/portable/release-full-0.1.0",
       "archive": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
-      "archiveSha256": "ba983dfc8e5728026e0ef5655a36e90ae501828e081793bb315fbaad396e7d24",
-      "archiveBytes": 2385798184,
-      "entries": 30435,
-      "unpackedBytes": 3845064487,
-      "contentsDigest": "4fef68f3aba806953b605e717835c33136448e6fe88a423af0682510fe2e6ac2",
+      "archiveSha256": "670a65b3f0ca7d6da35d9a9745a6c0bd6759ae16fee0530796b44a9c1d5c34da",
+      "archiveBytes": 2386171906,
+      "entries": 30444,
+      "unpackedBytes": 3846730542,
+      "contentsDigest": "f06da571544ee4a6024bc5ee0a6fa0f0aecb884e551b12a5f0c503e995b957cd",
       "largestEntry": {
         "name": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/models/model.safetensors",
         "bytes": 2312126640
       },
-      "manifestBytes": 224032,
-      "manifestSha256": "58b7c56303e30f216274f5af01ae3ea83a0f608623eb3a7013ef34340e5b8329",
-      "walkMs": 20472
+      "manifestBytes": 224033,
+      "manifestSha256": "da680c0a120176f987f36a6aaaf3bf9fbf9df2c301223eed5061ca74f667ded4",
+      "walkMs": 14325
     }
   ],
   "taskBookRow": "| T09.5 | 发布清单与 NOTICE | 验证压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密 |",
@@ -712,8 +712,8 @@
     "tools/release/build-release-manifest.mjs": "127c8cc02f894b65e2429be1f6cada7356f1c6c1dac675ff4fb5ed77e44cb128",
     "tools/release/run-release-acceptance.mjs": "0f92d04513c6648cbd0622aea31d8d2a463ac0008eebc2e0317cc07ccb583b26",
     "tools/release/run-release-mutations.mjs": "54c6e9307c675a55c03701fa9e89bb40921dce90e12a1f2b573fc4e1a2f07506",
-    "tools/portable/profile.mjs": "bf4ab6064fbb1a7e4a4d1b7f4d5c15798c6c0e391b985d2b372ceff88c3e3cc5",
-    "tools/portable/zip-write.mjs": "e2c5162ddc88af3828b0a053d035894cd1bd088cb51978108e6a9b0111fd3c36",
+    "tools/portable/profile.mjs": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+    "tools/portable/zip-write.mjs": "a581917121a5badc774c04e23f025672ff985dc6016cae72d6b60c15e308f259",
     "tests/product/release-manifest-contract.test.mjs": "e3743abce6ed79b63ef5d85c1bd710dee0edcefb708b92df4511b8fd36a4ca8c"
   }
 }

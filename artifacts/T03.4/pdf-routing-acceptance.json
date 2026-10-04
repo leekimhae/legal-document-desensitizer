@@ -3,7 +3,7 @@
   "task": "T03.4",
   "status": "passed",
   "syntheticOnly": true,
-  "capturedAt": "2026-09-26T09:02:42.365Z",
+  "capturedAt": "2026-10-03T01:48:28.597Z",
   "formats": {
     "txt": {
       "metadataOnly": true,
@@ -100,7 +100,7 @@
   "cancellation": {
     "code": "CANCELLED",
     "noOutput": true,
-    "elapsedMs": 66888,
+    "elapsedMs": 50904,
     "cleanup": {
       "caseJournalAbsent": true,
       "nativeJournalAbsent": true,
@@ -111,7 +111,7 @@
   "timeout": {
     "code": "TIMEOUT",
     "noOutput": true,
-    "elapsedMs": 67850,
+    "elapsedMs": 50778,
     "cleanup": {
       "caseJournalAbsent": true,
       "nativeJournalAbsent": true,
@@ -131,8 +131,8 @@
     "pendingEngine": "mineru",
     "state": "pending-runtime",
     "restartPreserved": true,
-    "jobId": "8db39ba2-fa48-4a22-be85-aa42f3880c5f",
-    "requestHash": "5c4e55f0d6bb64a936d1f9b45d34b1e3e8cb1d7c04bd1cd407bdc3c3821f86b1",
+    "jobId": "9d5a3cc2-ac59-4910-8de0-8971b84c76c4",
+    "requestHash": "43db70583822029f00607e61375c373e602ef85cc0b29e606980c9ae5eafad6e",
     "cleanup": {
       "caseJournalAbsent": true,
       "nativeJournalAbsent": true,
@@ -147,22 +147,22 @@
     "desktop/electron/sidecar/service.ts": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
     "desktop/electron/sidecar/supervisor.ts": "1fe7156575005d740cd9170d396ea1fa31b8ed99d765eaf8778d340ae792a413",
     "desktop/electron/sidecar/host-transport.ts": "5ca92019c37de7dd3253961b066156a30dddf420332f70a8d9ecf98d9b50b4c4",
-    "desktop/electron/ipc/sidecar-codec.ts": "7f71087d44aa6b99467a267f24eae7b5022a039fd1274aece325666ff8c8af1a",
+    "desktop/electron/ipc/sidecar-codec.ts": "409b7587cc6e04fbde613358a79678694d45c863238afdd494550a004716c510",
     "desktop/electron/ipc/strict-json.ts": "f761f037f2368a9397662b30c2fb7f35e0a61b95d25e06efbb6a7b50e444b919",
-    "desktop/shared/sidecar-contract.ts": "eacccc99bdd2d59e9587387d5f8f3bf21d685e5202899866ee2b569de023fe82",
-    "desktop/native/SidecarHost.cs": "ffaf48f7efe9637dd41f9e7ebe1ef2453a1cb0ac69c120610d48c954b5e434fe",
-    "desktop/electron/paths/path-grant-service.ts": "341610cd63b86f5ce23d11b1d67c3680f22828b6ae2932336a5a96c4967dd9c1",
-    "desktop/electron/paths/native-broker.ts": "62e02ab4518e44ad0bedc97debea01be1216407095a02d23186dc66038bb96c5",
-    "desktop/native/PathBroker.cs": "83ccd69114da81376d1908b9000f3be114122470d728fa6caeac9438ffe041c9",
-    "python-core/desensitizer_core/sidecar_worker.py": "7029418bdff9403c3d65c282179e8d50a8d650d9e78aaa769e480e2d5d6e0b9e",
+    "desktop/shared/sidecar-contract.ts": "bda7db0d8abbbe72c0ed96af954f783073382c9663ef5b2791a8b4e6f5ba0689",
+    "desktop/native/SidecarHost.cs": "68e79f2ce2b928a4f1df895c9605a4448896d781a138ed2c89666f4bdb15c140",
+    "desktop/electron/paths/path-grant-service.ts": "44b3376ee623661f3b534cf67146efcfeef42903b08faa8f3211d98fc7208e5d",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "python-core/desensitizer_core/sidecar_worker.py": "9923fb910e45c3b21814f18f0515cea6b0449111126be13690bc8b238f90b210",
     "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
     "python-core/desensitizer_core/markitdown_runtime.py": "3b9f549c3c6ec90a970a1c62fa2e39f4c05eebfbb11b4750760a372ed48e4777",
     "tools/windows/build-sidecar-host.mjs": "db37294d7880a1566f59b51ac8888315e5bd3d27e7ec5057d3919fee9999bc88",
     "tools/acceptance/run-sidecar-service.mjs": "932caaecccca360ae91bcc293594ad4484801b39d87971c5d5369f70c6c2146c"
   },
   "nativeBinarySha256": {
-    "SidecarHost.exe": "8cbeed8acb52889c0668ce272433f13ee4fb5dc6b876f54cf6ce416ba65953be",
-    "PathBroker.exe": "41925df8c7ba4c91b4548ff3b082e1bd412cb2a0d09574b1a3abed9659e42606"
+    "SidecarHost.exe": "10f1a78af8b2ffe5052583b653015b3642fb37dbcad836632d3dfe811f051238",
+    "PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478"
   },
   "corpusSha256": {
     "cases.json": "263508023f9f0fa5b23bd38a7d8d4ec833d0399b4b0ad0ec2fbf4f5fae45afdf",

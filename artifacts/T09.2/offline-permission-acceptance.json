@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.2",
   "status": "passed",
-  "generatedAt": "2026-09-25T10:18:24.410Z",
-  "elapsedMs": 1661,
+  "generatedAt": "2026-09-27T16:01:07.234Z",
+  "elapsedMs": 1682,
   "plan": {
     "scenarioCellFromTaskBook": "断网、普通用户权限、中文长路径、磁盘不足和杀毒拦截场景",
     "scenarioNamesFromTaskBook": [
@@ -113,8 +113,8 @@
     "channel": "open",
     "integritySid": "S-1-16-8192",
     "longPathsEnabledInRegistry": 1,
-    "freeBytesOnScratchVolume": 217824038912,
-    "scratchRelative": ".runtime/tmp-t092/run-1790331502750"
+    "freeBytesOnScratchVolume": 222612086784,
+    "scratchRelative": ".runtime/tmp-t092/run-1790524865553"
   },
   "readings": [
     {
@@ -581,7 +581,7 @@
         }
       ],
       "observed": {
-        "freeBytes": 217824038912,
+        "freeBytes": 222612086784,
         "blockSize": 4096
       },
       "finished": true,
@@ -1002,7 +1002,7 @@
     "tools/environment/probes/hold-exclusive.ps1": "b5ef2c93fb3c6fa101c789de841abfa4222d67993037d52d36e8d63b5168941c",
     "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
     "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
-    "desktop/electron/paths/native-broker.ts": "17a13651aee1cd35322902589d949b61096b7ff0afadd603af77c48b98b8548a",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
     "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
     "tests/product/environment-acceptance-contract.test.mjs": "e45ef13808b5c1e3c5acee91d611908c9b5d186d78521de20abe75607c1f76be"
   }

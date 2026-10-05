@@ -1,0 +1,1013 @@
+{
+  "task": "WB-04b",
+  "runId": "661ae75d-f5cf-4f40-8e92-410e540cb47e",
+  "phase": "actions",
+  "pid": 8588,
+  "manifestSha256": "e57c353bf52453b73ad194e91865439a58513a9f1c6c4651709f1592116bf5d1",
+  "status": "passed",
+  "checks": [
+    "open",
+    "sign",
+    "seal",
+    "warning",
+    "confirm",
+    "recover",
+    "audit-read",
+    "audit-verify"
+  ],
+  "timeline": [
+    {
+      "seq": 1,
+      "stage": "open",
+      "event": "started",
+      "pid": 8588,
+      "at": "2026-10-05T00:17:09.100Z"
+    },
+    {
+      "seq": 2,
+      "stage": "open",
+      "event": "completed",
+      "pid": 8588,
+      "at": "2026-10-05T00:17:59.295Z"
+    },
+    {
+      "seq": 3,
+      "stage": "sign",
+      "event": "started",
+      "pid": 8588,
+      "at": "2026-10-05T00:17:59.295Z"
+    },
+    {
+      "seq": 4,
+      "stage": "sign",
+      "event": "completed",
+      "pid": 8588,
+      "at": "2026-10-05T00:28:53.336Z"
+    },
+    {
+      "seq": 5,
+      "stage": "seal",
+      "event": "started",
+      "pid": 8588,
+      "at": "2026-10-05T00:28:53.336Z"
+    },
+    {
+      "seq": 6,
+      "stage": "seal",
+      "event": "completed",
+      "pid": 8588,
+      "at": "2026-10-05T00:29:45.184Z"
+    },
+    {
+      "seq": 7,
+      "stage": "warning",
+      "event": "started",
+      "pid": 8588,
+      "at": "2026-10-05T00:29:45.186Z"
+    },
+    {
+      "seq": 8,
+      "stage": "warning",
+      "event": "completed",
+      "pid": 8588,
+      "at": "2026-10-05T00:30:10.732Z"
+    },
+    {
+      "seq": 9,
+      "stage": "confirm",
+      "event": "started",
+      "pid": 8588,
+      "at": "2026-10-05T00:30:10.732Z"
+    },
+    {
+      "seq": 10,
+      "stage": "confirm",
+      "event": "completed",
+      "pid": 8588,
+      "at": "2026-10-05T00:30:10.951Z"
+    },
+    {
+      "seq": 11,
+      "stage": "recover",
+      "event": "started",
+      "pid": 8588,
+      "at": "2026-10-05T00:30:10.951Z"
+    },
+    {
+      "seq": 12,
+      "stage": "recover",
+      "event": "completed",
+      "pid": 8588,
+      "at": "2026-10-05T00:30:35.637Z"
+    },
+    {
+      "seq": 13,
+      "stage": "audit-read",
+      "event": "started",
+      "pid": 8588,
+      "at": "2026-10-05T00:30:35.637Z"
+    },
+    {
+      "seq": 14,
+      "stage": "audit-read",
+      "event": "completed",
+      "pid": 8588,
+      "at": "2026-10-05T00:31:25.387Z"
+    },
+    {
+      "seq": 15,
+      "stage": "audit-verify",
+      "event": "started",
+      "pid": 8588,
+      "at": "2026-10-05T00:31:25.387Z"
+    },
+    {
+      "seq": 16,
+      "stage": "audit-verify",
+      "event": "completed",
+      "pid": 8588,
+      "at": "2026-10-05T00:32:15.648Z"
+    }
+  ],
+  "screenshot": {
+    "path": "sensitive-actions-661ae75d-f5cf-4f40-8e92-410e540cb47e.png",
+    "sha256": "bc9293a15bf8a17e84de1f7e1c57112cd8f53a391d3bb50cfffa5621ff2acb35",
+    "windowId": 1,
+    "webContentsId": 1
+  },
+  "native": [
+    {
+      "at": "2026-10-05T00:17:34.666Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "41f525e0-785c-4bcb-b225-c155148ad9e2"
+    },
+    {
+      "at": "2026-10-05T00:17:34.829Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "41f525e0-785c-4bcb-b225-c155148ad9e2",
+      "pid": 17168
+    },
+    {
+      "at": "2026-10-05T00:17:34.904Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "41f525e0-785c-4bcb-b225-c155148ad9e2"
+    },
+    {
+      "at": "2026-10-05T00:17:34.904Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "41f525e0-785c-4bcb-b225-c155148ad9e2"
+    },
+    {
+      "at": "2026-10-05T00:17:34.961Z",
+      "type": "progress",
+      "stage": "complete",
+      "jobId": "41f525e0-785c-4bcb-b225-c155148ad9e2"
+    },
+    {
+      "at": "2026-10-05T00:17:34.965Z",
+      "type": "result",
+      "jobId": "41f525e0-785c-4bcb-b225-c155148ad9e2"
+    },
+    {
+      "at": "2026-10-05T00:17:34.965Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "41f525e0-785c-4bcb-b225-c155148ad9e2",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:17:59.039Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "41f525e0-785c-4bcb-b225-c155148ad9e2",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:18:24.158Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "a8bcdd37-0066-4b50-86fc-18be424cd0f6"
+    },
+    {
+      "at": "2026-10-05T00:18:24.304Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "a8bcdd37-0066-4b50-86fc-18be424cd0f6",
+      "pid": 11620
+    },
+    {
+      "at": "2026-10-05T00:18:24.381Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "a8bcdd37-0066-4b50-86fc-18be424cd0f6"
+    },
+    {
+      "at": "2026-10-05T00:18:24.381Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "a8bcdd37-0066-4b50-86fc-18be424cd0f6"
+    },
+    {
+      "at": "2026-10-05T00:18:24.437Z",
+      "type": "progress",
+      "stage": "complete",
+      "jobId": "a8bcdd37-0066-4b50-86fc-18be424cd0f6"
+    },
+    {
+      "at": "2026-10-05T00:18:24.440Z",
+      "type": "result",
+      "jobId": "a8bcdd37-0066-4b50-86fc-18be424cd0f6"
+    },
+    {
+      "at": "2026-10-05T00:18:24.441Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "a8bcdd37-0066-4b50-86fc-18be424cd0f6",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:18:48.052Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "a8bcdd37-0066-4b50-86fc-18be424cd0f6",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:19:15.270Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "3a000f5d-aa39-438e-a737-76531bd44181"
+    },
+    {
+      "at": "2026-10-05T00:19:15.403Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "3a000f5d-aa39-438e-a737-76531bd44181",
+      "pid": 19948
+    },
+    {
+      "at": "2026-10-05T00:19:15.478Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "3a000f5d-aa39-438e-a737-76531bd44181"
+    },
+    {
+      "at": "2026-10-05T00:19:15.478Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "3a000f5d-aa39-438e-a737-76531bd44181"
+    },
+    {
+      "at": "2026-10-05T00:19:15.552Z",
+      "type": "result",
+      "jobId": "3a000f5d-aa39-438e-a737-76531bd44181"
+    },
+    {
+      "at": "2026-10-05T00:19:15.555Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "3a000f5d-aa39-438e-a737-76531bd44181",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:19:39.447Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "3a000f5d-aa39-438e-a737-76531bd44181",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:20:04.328Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "b745f6ce-7f02-42cd-afa8-aa2a88de6266"
+    },
+    {
+      "at": "2026-10-05T00:20:04.464Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "b745f6ce-7f02-42cd-afa8-aa2a88de6266",
+      "pid": 6616
+    },
+    {
+      "at": "2026-10-05T00:20:04.539Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "b745f6ce-7f02-42cd-afa8-aa2a88de6266"
+    },
+    {
+      "at": "2026-10-05T00:20:04.539Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "b745f6ce-7f02-42cd-afa8-aa2a88de6266"
+    },
+    {
+      "at": "2026-10-05T00:20:04.599Z",
+      "type": "result",
+      "jobId": "b745f6ce-7f02-42cd-afa8-aa2a88de6266"
+    },
+    {
+      "at": "2026-10-05T00:20:04.602Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "b745f6ce-7f02-42cd-afa8-aa2a88de6266",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:20:28.231Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "b745f6ce-7f02-42cd-afa8-aa2a88de6266",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:20:54.661Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "cab5ced5-c95c-46d7-aaac-973e0e414aa4"
+    },
+    {
+      "at": "2026-10-05T00:20:54.794Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "cab5ced5-c95c-46d7-aaac-973e0e414aa4",
+      "pid": 26572
+    },
+    {
+      "at": "2026-10-05T00:20:54.871Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "cab5ced5-c95c-46d7-aaac-973e0e414aa4"
+    },
+    {
+      "at": "2026-10-05T00:20:54.871Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "cab5ced5-c95c-46d7-aaac-973e0e414aa4"
+    },
+    {
+      "at": "2026-10-05T00:20:54.925Z",
+      "type": "result",
+      "jobId": "cab5ced5-c95c-46d7-aaac-973e0e414aa4"
+    },
+    {
+      "at": "2026-10-05T00:20:54.928Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "cab5ced5-c95c-46d7-aaac-973e0e414aa4",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:21:18.354Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "cab5ced5-c95c-46d7-aaac-973e0e414aa4",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:21:44.230Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "06eaf966-53e9-4fcd-98ce-22e34360602a"
+    },
+    {
+      "at": "2026-10-05T00:21:44.363Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "06eaf966-53e9-4fcd-98ce-22e34360602a",
+      "pid": 12944
+    },
+    {
+      "at": "2026-10-05T00:21:44.440Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "06eaf966-53e9-4fcd-98ce-22e34360602a"
+    },
+    {
+      "at": "2026-10-05T00:21:44.440Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "06eaf966-53e9-4fcd-98ce-22e34360602a"
+    },
+    {
+      "at": "2026-10-05T00:21:44.498Z",
+      "type": "result",
+      "jobId": "06eaf966-53e9-4fcd-98ce-22e34360602a"
+    },
+    {
+      "at": "2026-10-05T00:21:44.501Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "06eaf966-53e9-4fcd-98ce-22e34360602a",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:22:08.392Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "06eaf966-53e9-4fcd-98ce-22e34360602a",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:22:35.529Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "245a062b-9501-4d88-9fbf-4cf5094edec6"
+    },
+    {
+      "at": "2026-10-05T00:22:35.661Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "245a062b-9501-4d88-9fbf-4cf5094edec6",
+      "pid": 21288
+    },
+    {
+      "at": "2026-10-05T00:22:35.737Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "245a062b-9501-4d88-9fbf-4cf5094edec6"
+    },
+    {
+      "at": "2026-10-05T00:22:35.737Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "245a062b-9501-4d88-9fbf-4cf5094edec6"
+    },
+    {
+      "at": "2026-10-05T00:22:35.791Z",
+      "type": "result",
+      "jobId": "245a062b-9501-4d88-9fbf-4cf5094edec6"
+    },
+    {
+      "at": "2026-10-05T00:22:35.794Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "245a062b-9501-4d88-9fbf-4cf5094edec6",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:22:59.798Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "245a062b-9501-4d88-9fbf-4cf5094edec6",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:23:26.580Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "9efe4102-0f11-465c-8178-d90824a4c752"
+    },
+    {
+      "at": "2026-10-05T00:23:26.714Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "9efe4102-0f11-465c-8178-d90824a4c752",
+      "pid": 10820
+    },
+    {
+      "at": "2026-10-05T00:23:26.793Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "9efe4102-0f11-465c-8178-d90824a4c752"
+    },
+    {
+      "at": "2026-10-05T00:23:26.793Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "9efe4102-0f11-465c-8178-d90824a4c752"
+    },
+    {
+      "at": "2026-10-05T00:23:26.850Z",
+      "type": "result",
+      "jobId": "9efe4102-0f11-465c-8178-d90824a4c752"
+    },
+    {
+      "at": "2026-10-05T00:23:26.853Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "9efe4102-0f11-465c-8178-d90824a4c752",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:23:50.827Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "9efe4102-0f11-465c-8178-d90824a4c752",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:24:16.927Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "79ac9d3f-0606-43ac-b028-58739f0d66c0"
+    },
+    {
+      "at": "2026-10-05T00:24:17.069Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "79ac9d3f-0606-43ac-b028-58739f0d66c0",
+      "pid": 12816
+    },
+    {
+      "at": "2026-10-05T00:24:17.143Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "79ac9d3f-0606-43ac-b028-58739f0d66c0"
+    },
+    {
+      "at": "2026-10-05T00:24:17.143Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "79ac9d3f-0606-43ac-b028-58739f0d66c0"
+    },
+    {
+      "at": "2026-10-05T00:24:17.260Z",
+      "type": "result",
+      "jobId": "79ac9d3f-0606-43ac-b028-58739f0d66c0"
+    },
+    {
+      "at": "2026-10-05T00:24:17.262Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "79ac9d3f-0606-43ac-b028-58739f0d66c0",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:24:41.404Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "79ac9d3f-0606-43ac-b028-58739f0d66c0",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:25:08.311Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "254234bd-38ca-4d78-b72f-0c78d7298157"
+    },
+    {
+      "at": "2026-10-05T00:25:08.454Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "254234bd-38ca-4d78-b72f-0c78d7298157",
+      "pid": 24640
+    },
+    {
+      "at": "2026-10-05T00:25:08.529Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "254234bd-38ca-4d78-b72f-0c78d7298157"
+    },
+    {
+      "at": "2026-10-05T00:25:08.530Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "254234bd-38ca-4d78-b72f-0c78d7298157"
+    },
+    {
+      "at": "2026-10-05T00:25:08.586Z",
+      "type": "result",
+      "jobId": "254234bd-38ca-4d78-b72f-0c78d7298157"
+    },
+    {
+      "at": "2026-10-05T00:25:08.590Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "254234bd-38ca-4d78-b72f-0c78d7298157",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:25:32.554Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "254234bd-38ca-4d78-b72f-0c78d7298157",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:25:57.942Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "d72747d5-aef1-4014-9144-563130f6ef84"
+    },
+    {
+      "at": "2026-10-05T00:25:58.076Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "d72747d5-aef1-4014-9144-563130f6ef84",
+      "pid": 25100
+    },
+    {
+      "at": "2026-10-05T00:25:58.152Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "d72747d5-aef1-4014-9144-563130f6ef84"
+    },
+    {
+      "at": "2026-10-05T00:25:58.152Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "d72747d5-aef1-4014-9144-563130f6ef84"
+    },
+    {
+      "at": "2026-10-05T00:25:58.211Z",
+      "type": "result",
+      "jobId": "d72747d5-aef1-4014-9144-563130f6ef84"
+    },
+    {
+      "at": "2026-10-05T00:25:58.215Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "d72747d5-aef1-4014-9144-563130f6ef84",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:26:22.103Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "d72747d5-aef1-4014-9144-563130f6ef84",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:26:49.041Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "4ec91c36-c2a8-4052-af5b-5c7732161300"
+    },
+    {
+      "at": "2026-10-05T00:26:49.177Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "4ec91c36-c2a8-4052-af5b-5c7732161300",
+      "pid": 25808
+    },
+    {
+      "at": "2026-10-05T00:26:49.252Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "4ec91c36-c2a8-4052-af5b-5c7732161300"
+    },
+    {
+      "at": "2026-10-05T00:26:49.252Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "4ec91c36-c2a8-4052-af5b-5c7732161300"
+    },
+    {
+      "at": "2026-10-05T00:26:49.308Z",
+      "type": "result",
+      "jobId": "4ec91c36-c2a8-4052-af5b-5c7732161300"
+    },
+    {
+      "at": "2026-10-05T00:26:49.311Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "4ec91c36-c2a8-4052-af5b-5c7732161300",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:27:13.521Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "4ec91c36-c2a8-4052-af5b-5c7732161300",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:27:39.295Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "64ccf3f6-d8cd-44be-9045-10e7a7fced89"
+    },
+    {
+      "at": "2026-10-05T00:27:39.430Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "64ccf3f6-d8cd-44be-9045-10e7a7fced89",
+      "pid": 17796
+    },
+    {
+      "at": "2026-10-05T00:27:39.505Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "64ccf3f6-d8cd-44be-9045-10e7a7fced89"
+    },
+    {
+      "at": "2026-10-05T00:27:39.505Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "64ccf3f6-d8cd-44be-9045-10e7a7fced89"
+    },
+    {
+      "at": "2026-10-05T00:27:39.562Z",
+      "type": "result",
+      "jobId": "64ccf3f6-d8cd-44be-9045-10e7a7fced89"
+    },
+    {
+      "at": "2026-10-05T00:27:39.565Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "64ccf3f6-d8cd-44be-9045-10e7a7fced89",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:28:03.535Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "64ccf3f6-d8cd-44be-9045-10e7a7fced89",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:28:28.642Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "cd79c4e6-a46a-4ed2-8025-bf8766596cd3"
+    },
+    {
+      "at": "2026-10-05T00:28:28.668Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "cd79c4e6-a46a-4ed2-8025-bf8766596cd3",
+      "pid": 24912
+    },
+    {
+      "at": "2026-10-05T00:28:28.745Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "cd79c4e6-a46a-4ed2-8025-bf8766596cd3"
+    },
+    {
+      "at": "2026-10-05T00:28:28.745Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "cd79c4e6-a46a-4ed2-8025-bf8766596cd3"
+    },
+    {
+      "at": "2026-10-05T00:28:28.788Z",
+      "type": "result",
+      "jobId": "cd79c4e6-a46a-4ed2-8025-bf8766596cd3"
+    },
+    {
+      "at": "2026-10-05T00:28:28.791Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "cd79c4e6-a46a-4ed2-8025-bf8766596cd3",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:28:53.169Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "cd79c4e6-a46a-4ed2-8025-bf8766596cd3",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:29:20.432Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "3b49d9fd-172b-4742-8d2b-3a683e4cc7d5"
+    },
+    {
+      "at": "2026-10-05T00:29:20.568Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "3b49d9fd-172b-4742-8d2b-3a683e4cc7d5",
+      "pid": 23260
+    },
+    {
+      "at": "2026-10-05T00:29:20.645Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "3b49d9fd-172b-4742-8d2b-3a683e4cc7d5"
+    },
+    {
+      "at": "2026-10-05T00:29:20.645Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "3b49d9fd-172b-4742-8d2b-3a683e4cc7d5"
+    },
+    {
+      "at": "2026-10-05T00:29:20.768Z",
+      "type": "result",
+      "jobId": "3b49d9fd-172b-4742-8d2b-3a683e4cc7d5"
+    },
+    {
+      "at": "2026-10-05T00:29:20.771Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "3b49d9fd-172b-4742-8d2b-3a683e4cc7d5",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:29:45.058Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "3b49d9fd-172b-4742-8d2b-3a683e4cc7d5",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:30:10.370Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db"
+    },
+    {
+      "at": "2026-10-05T00:30:10.507Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db",
+      "pid": 3068
+    },
+    {
+      "at": "2026-10-05T00:30:10.584Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db"
+    },
+    {
+      "at": "2026-10-05T00:30:10.584Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db"
+    },
+    {
+      "at": "2026-10-05T00:30:10.629Z",
+      "type": "recovery.state",
+      "stage": "warning",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db"
+    },
+    {
+      "at": "2026-10-05T00:30:10.917Z",
+      "type": "recovery.state",
+      "stage": "confirmed",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db"
+    },
+    {
+      "at": "2026-10-05T00:30:11.357Z",
+      "type": "recovery.state",
+      "stage": "secret-required",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db"
+    },
+    {
+      "at": "2026-10-05T00:30:11.547Z",
+      "type": "recovery.state",
+      "stage": "staged",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db"
+    },
+    {
+      "at": "2026-10-05T00:30:11.566Z",
+      "type": "result",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db"
+    },
+    {
+      "at": "2026-10-05T00:30:11.569Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:30:35.595Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "55157027-6fc1-40de-b458-1eb28363a5db",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:31:01.047Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "221191da-7121-4739-9ae7-fe94f8dbfbfb"
+    },
+    {
+      "at": "2026-10-05T00:31:01.072Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "221191da-7121-4739-9ae7-fe94f8dbfbfb",
+      "pid": 1392
+    },
+    {
+      "at": "2026-10-05T00:31:01.150Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "221191da-7121-4739-9ae7-fe94f8dbfbfb"
+    },
+    {
+      "at": "2026-10-05T00:31:01.150Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "221191da-7121-4739-9ae7-fe94f8dbfbfb"
+    },
+    {
+      "at": "2026-10-05T00:31:01.192Z",
+      "type": "result",
+      "jobId": "221191da-7121-4739-9ae7-fe94f8dbfbfb"
+    },
+    {
+      "at": "2026-10-05T00:31:01.195Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "221191da-7121-4739-9ae7-fe94f8dbfbfb",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:31:25.328Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "221191da-7121-4739-9ae7-fe94f8dbfbfb",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:31:51.369Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "83fc33bd-bec7-4240-8162-b22ad99109e3"
+    },
+    {
+      "at": "2026-10-05T00:31:51.397Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "83fc33bd-bec7-4240-8162-b22ad99109e3",
+      "pid": 24760
+    },
+    {
+      "at": "2026-10-05T00:31:51.474Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "83fc33bd-bec7-4240-8162-b22ad99109e3"
+    },
+    {
+      "at": "2026-10-05T00:31:51.474Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "83fc33bd-bec7-4240-8162-b22ad99109e3"
+    },
+    {
+      "at": "2026-10-05T00:31:51.595Z",
+      "type": "result",
+      "jobId": "83fc33bd-bec7-4240-8162-b22ad99109e3"
+    },
+    {
+      "at": "2026-10-05T00:31:51.598Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "83fc33bd-bec7-4240-8162-b22ad99109e3",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:32:15.546Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "83fc33bd-bec7-4240-8162-b22ad99109e3",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    }
+  ],
+  "readings": {
+    "signatureSha256": "3c2ae3c6360ada2db4f56ab634815d27dcf4306e9e41099a4611cb4e7d974bc3",
+    "recoveredSha256": "ecf0cf7da46c792d6d38c8fcd149531628fa0ecbde1b7c276bcdec459ff76fd6",
+    "claims": {
+      "tokens": true,
+      "envelope": true,
+      "binding": true
+    }
+  }
+}

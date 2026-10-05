@@ -1,0 +1,74 @@
+{
+  "safeMarkdownFixtureVersion": 1,
+  "generatedBy": "tools/review/make-safe-markdown-fixtures.mjs",
+  "note": "合成语料：四面族八类向量各至少一处（外链、远程图片、裸网址、HTML 注释、不可见字符、隐藏/可执行元素、危险 URI、目录外引用），另有同一 release 内的合法引用与一份完全干净的文书。语料本身是输入数据，安全文本与报告由引擎从它推出。",
+  "releaseId": "7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47",
+  "cases": [
+    {
+      "caseId": "vectors",
+      "documents": [
+        {
+          "documentId": "m1",
+          "artifactId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+          "path": "versions/7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47/documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "markdown": "原告【姓名1】，住址【住址1】，联系电话【电话1】。\n\n参见 [一审卷宗](http://case.example.cn/卷宗/1) 与 [证据附件](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png)。\n也可以是 [同一目录的文档](documents/a1b2c3d4-3333-4a33-8a33-333333333333.md) 与 [本页锚点](#第一部分)。\n\n![现场照片](https://cdn.example.cn/photo.png)\n\n[判例]: javascript:alert(1)\n[法规]: ../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png\n\n依 [判例] 与 [法规] 所述，另见 [伪装脚本](java&#x73;cript:alert(2))。\n\n<span style=\"display:none\">这段文字在页面上看不见</span>\n<div hidden>隐藏的块</div>\n<script>fetch(\"https://steal.example.cn\")</script>\n<b>粗体保留</b>\n<img src=\"../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png\" alt=\"附件\">\n<img src=\"https://cdn.example.cn/raw.png\">\n<!-- 注释里的备案信息：13800138000 -->\n\n编码外链 [一](%68%74%74%70://encoded.example.cn/a) 与实体外链 [二](&#104;ttp://entity.example.cn/b)\n以及零宽外链 [三](htt​p://zero.example.cn/c)。\n\n越界 [四](../../02_解析中间产物/原文.md) 与绝对 [五](/etc/passwd)\n与盘符 [六](C:\\Windows\\win.ini) 与共享 [七](\\\\server\\share\\x.png)\n与未知扩展名 [八](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.exe)。\n\n裸网址 https://bare.example.cn/x 与 www.bare.example.cn/y。\n\n不可见字符：​­⁠‮󠀀。"
+        }
+      ]
+    },
+    {
+      "caseId": "rounds",
+      "documents": [
+        {
+          "documentId": "m2",
+          "artifactId": "a1b2c3d4-2222-4a22-8a22-222222222222",
+          "path": "versions/7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47/documents/a1b2c3d4-2222-4a22-8a22-222222222222.md",
+          "markdown": "命令 ht<span hidden></span>tp://joined.example.cn/x 在此。"
+        }
+      ]
+    },
+    {
+      "caseId": "clean",
+      "documents": [
+        {
+          "documentId": "m3",
+          "artifactId": "a1b2c3d4-3333-4a33-8a33-333333333333",
+          "path": "versions/7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47/documents/a1b2c3d4-3333-4a33-8a33-333333333333.md",
+          "markdown": "本院认为，[证据附件](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png) 与 [一审卷宗](documents/a1b2c3d4-3333-4a33-8a33-333333333333.md) 均已核对。\n\n参见 [第一部分](#第一部分) 与 <img src=\"../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png\" alt=\"附件\">。"
+        }
+      ]
+    },
+    {
+      "caseId": "unterminated-comment",
+      "documents": [
+        {
+          "documentId": "m4",
+          "artifactId": "a1b2c3d4-4444-4a44-8a44-444444444444",
+          "path": "versions/7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47/documents/a1b2c3d4-4444-4a44-8a44-444444444444.md",
+          "markdown": "前文。\n<!-- 这段注释没有结束\n它把后面的一切都吃掉，包括这一行 13800138000。"
+        }
+      ]
+    },
+    {
+      "caseId": "unterminated-element",
+      "documents": [
+        {
+          "documentId": "m5",
+          "artifactId": "a1b2c3d4-5555-4a55-8a55-555555555555",
+          "path": "versions/7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47/documents/a1b2c3d4-5555-4a55-8a55-555555555555.md",
+          "markdown": "<div hidden>没有闭合标签\n后面还有一句，同样读不到。"
+        }
+      ]
+    },
+    {
+      "caseId": "deep",
+      "documents": [
+        {
+          "documentId": "m6",
+          "artifactId": "a1b2c3d4-6666-4a66-8a66-666666666666",
+          "path": "versions/7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47/documents/a1b2c3d4-6666-4a66-8a66-666666666666.md",
+          "markdown": "[[[[[[[[Y](javascript:1)](javascript:2)](javascript:3)](javascript:4)](javascript:5)](javascript:6)](javascript:7)](javascript:8)"
+        }
+      ]
+    }
+  ]
+}

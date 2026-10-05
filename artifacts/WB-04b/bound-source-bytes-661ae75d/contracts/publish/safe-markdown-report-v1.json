@@ -1,0 +1,719 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "publishVersion": {
+      "type": "string",
+      "const": "safe-markdown-v1"
+    },
+    "releaseId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "documents": {
+      "minItems": 1,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^versions\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/documents\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.md$"
+          },
+          "sourceLength": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "sourceDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "safeLength": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "safeDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "roundDetails": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "round": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "inputLength": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "outputLength": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "findingCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                },
+                "removedCharacterCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "keptReferenceCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                },
+                "refusedReferenceCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                },
+                "inputDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "outputDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "round",
+                "inputLength",
+                "outputLength",
+                "findingCount",
+                "removedCharacterCount",
+                "keptReferenceCount",
+                "refusedReferenceCount",
+                "inputDigest",
+                "outputDigest"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "findings": {
+            "maxItems": 20000,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "documentId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "round": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "external-link",
+                    "external-image",
+                    "bare-url",
+                    "html-comment",
+                    "invisible-character",
+                    "hidden-element",
+                    "dangerous-uri",
+                    "out-of-directory-reference"
+                  ]
+                },
+                "family": {
+                  "type": "string",
+                  "enum": [
+                    "egress",
+                    "hidden",
+                    "uri",
+                    "resource"
+                  ]
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "removals": {
+                  "minItems": 1,
+                  "maxItems": 16,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "end": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "codepoint": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1114111
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "scheme": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[a-z][a-z0-9+.-]{0,31}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "disguises": {
+                  "anyOf": [
+                    {
+                      "minItems": 1,
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "entity",
+                          "invisible",
+                          "percent",
+                          "whitespace"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "element": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 32,
+                      "pattern": "^[a-z][a-z0-9-]{0,31}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unterminated": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "documentId",
+                "round",
+                "kind",
+                "family",
+                "start",
+                "end",
+                "length",
+                "removals",
+                "codepoint",
+                "scheme",
+                "disguises",
+                "element",
+                "unterminated"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "sourceCharacterCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "safeCharacterCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "removedCharacterCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "findingCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20000
+              },
+              "kindCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "familyCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "rounds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "converged": {
+                "type": "boolean"
+              },
+              "keptReferenceCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20000
+              },
+              "refusedReferenceCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20000
+              },
+              "referenceCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20000
+              }
+            },
+            "required": [
+              "sourceCharacterCount",
+              "safeCharacterCount",
+              "removedCharacterCount",
+              "findingCount",
+              "kindCount",
+              "familyCount",
+              "rounds",
+              "converged",
+              "keptReferenceCount",
+              "refusedReferenceCount",
+              "referenceCount"
+            ],
+            "additionalProperties": false
+          },
+          "converged": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "documentId",
+          "path",
+          "sourceLength",
+          "sourceDigest",
+          "safeLength",
+          "safeDigest",
+          "rounds",
+          "roundDetails",
+          "findings",
+          "stats",
+          "converged"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "external-link",
+              "external-image",
+              "bare-url",
+              "html-comment",
+              "invisible-character",
+              "hidden-element",
+              "dangerous-uri",
+              "out-of-directory-reference"
+            ]
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "egress",
+              "hidden",
+              "uri",
+              "resource"
+            ]
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "removals": {
+            "minItems": 1,
+            "maxItems": 16,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "codepoint": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1114111
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scheme": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32,
+                "pattern": "^[a-z][a-z0-9+.-]{0,31}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disguises": {
+            "anyOf": [
+              {
+                "minItems": 1,
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "entity",
+                    "invisible",
+                    "percent",
+                    "whitespace"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "element": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32,
+                "pattern": "^[a-z][a-z0-9-]{0,31}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unterminated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "documentId",
+          "round",
+          "kind",
+          "family",
+          "start",
+          "end",
+          "length",
+          "removals",
+          "codepoint",
+          "scheme",
+          "disguises",
+          "element",
+          "unterminated"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "byKind": {
+      "minItems": 8,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "external-link",
+              "external-image",
+              "bare-url",
+              "html-comment",
+              "invisible-character",
+              "hidden-element",
+              "dangerous-uri",
+              "out-of-directory-reference"
+            ]
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "egress",
+              "hidden",
+              "uri",
+              "resource"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "removedCharacterCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "kind",
+          "family",
+          "count",
+          "removedCharacterCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "byFamily": {
+      "minItems": 4,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string",
+            "enum": [
+              "egress",
+              "hidden",
+              "uri",
+              "resource"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 12
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "removedCharacterCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "family",
+          "label",
+          "count",
+          "removedCharacterCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "sourceCharacterCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "safeCharacterCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "removedCharacterCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "findingCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "kindCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "familyCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "converged": {
+          "type": "boolean"
+        },
+        "keptReferenceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "refusedReferenceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "referenceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "documentCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "sourceCharacterCount",
+        "safeCharacterCount",
+        "removedCharacterCount",
+        "findingCount",
+        "kindCount",
+        "familyCount",
+        "rounds",
+        "converged",
+        "keptReferenceCount",
+        "refusedReferenceCount",
+        "referenceCount",
+        "documentCount"
+      ],
+      "additionalProperties": false
+    },
+    "reportDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "publishVersion",
+    "releaseId",
+    "documents",
+    "findings",
+    "byKind",
+    "byFamily",
+    "stats",
+    "reportDigest"
+  ],
+  "additionalProperties": false
+}

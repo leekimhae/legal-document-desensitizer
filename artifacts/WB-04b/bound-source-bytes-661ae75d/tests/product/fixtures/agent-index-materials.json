@@ -1,0 +1,233 @@
+{
+  "agentIndexFixtureVersion": 1,
+  "generatedBy": "tools/review/make-agent-index-fixtures.mjs",
+  "note": "合成语料：一份按 T07.1 清理过的 release（含三种链接、一份硬链接与一对同形名），以及六种\"盘上和报告对不上\"的情形。语料本身是输入数据；索引、说明与拒绝由引擎从它推出。",
+  "releaseId": "7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47",
+  "outsideMaterial": "未发布的内部材料.md",
+  "siblingSuffix": "-extra",
+  "documentIds": {
+    "one": "a1b2c3d4-1111-4a11-8a11-111111111111",
+    "two": "a1b2c3d4-2222-4a22-8a22-222222222222"
+  },
+  "assetIds": {
+    "photo": "b2c3d4e5-6666-4b66-8b66-666666666666",
+    "map": "b2c3d4e5-7777-4b77-8b77-777777777777",
+    "cased": "鉴定意见-附表B.png"
+  },
+  "cases": [
+    {
+      "caseId": "release",
+      "note": "主用例：两份已清理的文书、四份附件（其中一对用来让两种路径顺序各说各话）、三种链接、一份硬链接、一对同形名，以及一份落点在外面的材料",
+      "documents": [
+        {
+          "documentId": "m1",
+          "artifactId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+          "markdown": "原告【姓名1】，住址【住址1】，联系电话【电话1】。\n\n参见 [一审卷宗](http://case.example.cn/卷宗/1) 与 [现场照片](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png)。\n另见 [附件说明](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png) 与 [本页锚点](#第一部分)。\n\n![现场照片](https://cdn.example.cn/photo.png)\n\n[判例]: javascript:alert(1)\n\n依 [判例] 与 [法规](#第一部分) 所述，裸网址 https://bare.example.cn/x 亦见。\n\n<span style=\"display:none\">这段文字在页面上看不见</span>\n<div hidden>隐藏的块</div>\n<!-- 注释里的备案信息：13800138000 -->\n\n越界 [四](../../02_解析中间产物/原文.md) 与不可见字符​󠀀。"
+        },
+        {
+          "documentId": "m2",
+          "artifactId": "a1b2c3d4-2222-4a22-8a22-222222222222",
+          "markdown": "被告【姓名2】到庭，[合同附件](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png) 已核对。\n\n[外部来源](ftp://files.example.cn/合同.pdf) 与 [同目录文书](documents/a1b2c3d4-1111-4a11-8a11-111111111111.md)。"
+        }
+      ],
+      "assets": [
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000",
+          "note": "文书引用得最多的那份附件"
+        },
+        {
+          "path": "assets/b2c3d4e5-7777-4b77-8b77-777777777777.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000ff",
+          "note": "与第一份内容不同，故不是同一份字节"
+        },
+        {
+          "path": "assets/ﬁ-legend.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000fe",
+          "note": "以高位 BMP 字符开头的名字，用来把\"顺序按字节\"这条规则测出来"
+        },
+        {
+          "path": "assets/🌄-photo.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000fd",
+          "note": "以补充平面字符开头的名字；在 UTF-16 顺序里它排在前一个之前"
+        },
+        {
+          "path": "assets/鉴定意见-附表B.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000fc",
+          "note": "名字里带大写字母：大小写不敏感与\"答案取清单的写法\"两条规则靠它测"
+        }
+      ],
+      "links": [
+        {
+          "path": "link-out",
+          "target": "sibling",
+          "note": "落点在本目录之外的同名兄弟目录"
+        },
+        {
+          "path": "link-in",
+          "target": "assets",
+          "note": "落点在本目录内的已走目录"
+        },
+        {
+          "path": "loop",
+          "target": "root",
+          "note": "落点在本目录自身"
+        }
+      ],
+      "hardLinks": [
+        {
+          "path": "hard.md",
+          "target": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "note": "同一份字节的第二个名字"
+        }
+      ],
+      "shadowNames": [
+        {
+          "paths": [
+            "é-clash.md",
+            "é-clash.md"
+          ],
+          "note": "同一名字的两种写法，屏幕上一样、文件系统里不一样"
+        }
+      ],
+      "outside": [
+        {
+          "path": "未发布的内部材料.md",
+          "bytesHex": "494e5445524e414c2d4f4e4c590a",
+          "note": "不在本目录里的那份材料，它的名字不得出现在任何产物里"
+        }
+      ],
+      "documentBytes": "safe"
+    },
+    {
+      "caseId": "uncleaned",
+      "note": "盘上那份文书的字节是原文，不是安全文本",
+      "documents": [
+        {
+          "documentId": "m1",
+          "artifactId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+          "markdown": "原告【姓名1】，住址【住址1】，联系电话【电话1】。\n\n参见 [一审卷宗](http://case.example.cn/卷宗/1) 与 [现场照片](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png)。\n另见 [附件说明](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png) 与 [本页锚点](#第一部分)。\n\n![现场照片](https://cdn.example.cn/photo.png)\n\n[判例]: javascript:alert(1)\n\n依 [判例] 与 [法规](#第一部分) 所述，裸网址 https://bare.example.cn/x 亦见。\n\n<span style=\"display:none\">这段文字在页面上看不见</span>\n<div hidden>隐藏的块</div>\n<!-- 注释里的备案信息：13800138000 -->\n\n越界 [四](../../02_解析中间产物/原文.md) 与不可见字符​󠀀。"
+        }
+      ],
+      "assets": [
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000",
+          "note": "文书引用得最多的那份附件"
+        }
+      ],
+      "documentBytes": "source"
+    },
+    {
+      "caseId": "crlf",
+      "note": "盘上那份文书的行尾被改写，于是它的字节不等于任何一份记录的摘要",
+      "documents": [
+        {
+          "documentId": "m1",
+          "artifactId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+          "markdown": "原告【姓名1】，住址【住址1】，联系电话【电话1】。\n\n参见 [一审卷宗](http://case.example.cn/卷宗/1) 与 [现场照片](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png)。\n另见 [附件说明](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png) 与 [本页锚点](#第一部分)。\n\n![现场照片](https://cdn.example.cn/photo.png)\n\n[判例]: javascript:alert(1)\n\n依 [判例] 与 [法规](#第一部分) 所述，裸网址 https://bare.example.cn/x 亦见。\n\n<span style=\"display:none\">这段文字在页面上看不见</span>\n<div hidden>隐藏的块</div>\n<!-- 注释里的备案信息：13800138000 -->\n\n越界 [四](../../02_解析中间产物/原文.md) 与不可见字符​󠀀。"
+        }
+      ],
+      "assets": [
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000",
+          "note": "文书引用得最多的那份附件"
+        }
+      ],
+      "documentBytes": "crlf"
+    },
+    {
+      "caseId": "missing",
+      "note": "报告里有这份文书，盘上没有",
+      "documents": [
+        {
+          "documentId": "m1",
+          "artifactId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+          "markdown": "原告【姓名1】，住址【住址1】，联系电话【电话1】。\n\n参见 [一审卷宗](http://case.example.cn/卷宗/1) 与 [现场照片](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png)。\n另见 [附件说明](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png) 与 [本页锚点](#第一部分)。\n\n![现场照片](https://cdn.example.cn/photo.png)\n\n[判例]: javascript:alert(1)\n\n依 [判例] 与 [法规](#第一部分) 所述，裸网址 https://bare.example.cn/x 亦见。\n\n<span style=\"display:none\">这段文字在页面上看不见</span>\n<div hidden>隐藏的块</div>\n<!-- 注释里的备案信息：13800138000 -->\n\n越界 [四](../../02_解析中间产物/原文.md) 与不可见字符​󠀀。"
+        }
+      ],
+      "assets": [
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000",
+          "note": "文书引用得最多的那份附件"
+        }
+      ],
+      "documentBytes": "absent"
+    },
+    {
+      "caseId": "extra",
+      "note": "盘上多出一份报告不认识的文书",
+      "documents": [
+        {
+          "documentId": "m1",
+          "artifactId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+          "markdown": "原告【姓名1】，住址【住址1】，联系电话【电话1】。\n\n参见 [一审卷宗](http://case.example.cn/卷宗/1) 与 [现场照片](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png)。\n另见 [附件说明](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png) 与 [本页锚点](#第一部分)。\n\n![现场照片](https://cdn.example.cn/photo.png)\n\n[判例]: javascript:alert(1)\n\n依 [判例] 与 [法规](#第一部分) 所述，裸网址 https://bare.example.cn/x 亦见。\n\n<span style=\"display:none\">这段文字在页面上看不见</span>\n<div hidden>隐藏的块</div>\n<!-- 注释里的备案信息：13800138000 -->\n\n越界 [四](../../02_解析中间产物/原文.md) 与不可见字符​󠀀。"
+        }
+      ],
+      "assets": [
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000",
+          "note": "文书引用得最多的那份附件"
+        }
+      ],
+      "documentBytes": "safe",
+      "extraDocuments": [
+        {
+          "artifactId": "c3d4e5f6-8888-4c88-8c88-888888888888",
+          "markdown": "没有报告的一份。\n"
+        }
+      ]
+    },
+    {
+      "caseId": "flood",
+      "note": "条目数越过上限",
+      "documents": [
+        {
+          "documentId": "m1",
+          "artifactId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+          "markdown": "原告【姓名1】，住址【住址1】，联系电话【电话1】。\n\n参见 [一审卷宗](http://case.example.cn/卷宗/1) 与 [现场照片](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png)。\n另见 [附件说明](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png) 与 [本页锚点](#第一部分)。\n\n![现场照片](https://cdn.example.cn/photo.png)\n\n[判例]: javascript:alert(1)\n\n依 [判例] 与 [法规](#第一部分) 所述，裸网址 https://bare.example.cn/x 亦见。\n\n<span style=\"display:none\">这段文字在页面上看不见</span>\n<div hidden>隐藏的块</div>\n<!-- 注释里的备案信息：13800138000 -->\n\n越界 [四](../../02_解析中间产物/原文.md) 与不可见字符​󠀀。"
+        }
+      ],
+      "assets": [
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000",
+          "note": "文书引用得最多的那份附件"
+        }
+      ],
+      "documentBytes": "safe",
+      "flood": {
+        "pattern": "assets/f%04d.bin",
+        "count": 513,
+        "overBy": 1
+      }
+    },
+    {
+      "caseId": "oversize",
+      "note": "单份文件越过字节上限",
+      "documents": [
+        {
+          "documentId": "m1",
+          "artifactId": "a1b2c3d4-1111-4a11-8a11-111111111111",
+          "markdown": "原告【姓名1】，住址【住址1】，联系电话【电话1】。\n\n参见 [一审卷宗](http://case.example.cn/卷宗/1) 与 [现场照片](../assets/b2c3d4e5-6666-4b66-8b66-666666666666.png)。\n另见 [附件说明](../assets/b2c3d4e5-7777-4b77-8b77-777777777777.png) 与 [本页锚点](#第一部分)。\n\n![现场照片](https://cdn.example.cn/photo.png)\n\n[判例]: javascript:alert(1)\n\n依 [判例] 与 [法规](#第一部分) 所述，裸网址 https://bare.example.cn/x 亦见。\n\n<span style=\"display:none\">这段文字在页面上看不见</span>\n<div hidden>隐藏的块</div>\n<!-- 注释里的备案信息：13800138000 -->\n\n越界 [四](../../02_解析中间产物/原文.md) 与不可见字符​󠀀。"
+        }
+      ],
+      "assets": [
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000",
+          "note": "文书引用得最多的那份附件"
+        }
+      ],
+      "documentBytes": "safe",
+      "oversize": {
+        "path": "assets/huge.bin",
+        "byteCount": 1048577,
+        "overBy": 1
+      }
+    }
+  ]
+}

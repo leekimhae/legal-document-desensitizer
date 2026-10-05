@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "policyVersion": {
+      "type": "string",
+      "const": "sensitive-policy-v2"
+    },
+    "enabled": {
+      "minItems": 1,
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "id_card",
+          "credit_code",
+          "bank_card",
+          "plate",
+          "phone",
+          "email",
+          "name",
+          "organization",
+          "court",
+          "case_number",
+          "address",
+          "account"
+        ]
+      }
+    }
+  },
+  "required": [
+    "policyVersion",
+    "enabled"
+  ],
+  "additionalProperties": false
+}

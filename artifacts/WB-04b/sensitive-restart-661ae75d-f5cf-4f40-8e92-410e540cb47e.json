@@ -1,0 +1,239 @@
+{
+  "task": "WB-04b",
+  "runId": "661ae75d-f5cf-4f40-8e92-410e540cb47e",
+  "phase": "restart",
+  "pid": 1676,
+  "manifestSha256": "e57c353bf52453b73ad194e91865439a58513a9f1c6c4651709f1592116bf5d1",
+  "status": "passed",
+  "checks": [
+    "open",
+    "persisted-signature",
+    "old-grant",
+    "audit-read"
+  ],
+  "timeline": [
+    {
+      "seq": 1,
+      "stage": "open",
+      "event": "started",
+      "pid": 1676,
+      "at": "2026-10-05T00:32:16.579Z"
+    },
+    {
+      "seq": 2,
+      "stage": "open",
+      "event": "completed",
+      "pid": 1676,
+      "at": "2026-10-05T00:33:06.756Z"
+    },
+    {
+      "seq": 3,
+      "stage": "persisted-signature",
+      "event": "started",
+      "pid": 1676,
+      "at": "2026-10-05T00:33:06.757Z"
+    },
+    {
+      "seq": 4,
+      "stage": "persisted-signature",
+      "event": "completed",
+      "pid": 1676,
+      "at": "2026-10-05T00:33:56.208Z"
+    },
+    {
+      "seq": 5,
+      "stage": "old-grant",
+      "event": "started",
+      "pid": 1676,
+      "at": "2026-10-05T00:33:56.208Z"
+    },
+    {
+      "seq": 6,
+      "stage": "old-grant",
+      "event": "completed",
+      "pid": 1676,
+      "at": "2026-10-05T00:33:56.467Z"
+    },
+    {
+      "seq": 7,
+      "stage": "audit-read",
+      "event": "started",
+      "pid": 1676,
+      "at": "2026-10-05T00:33:56.467Z"
+    },
+    {
+      "seq": 8,
+      "stage": "audit-read",
+      "event": "completed",
+      "pid": 1676,
+      "at": "2026-10-05T00:34:45.734Z"
+    }
+  ],
+  "screenshot": {
+    "path": "sensitive-restart-661ae75d-f5cf-4f40-8e92-410e540cb47e.png",
+    "sha256": "23486ec18ca29bf0302c0a172a55661174b0e05de269d27f6b5ff376c50a1b30",
+    "windowId": 1,
+    "webContentsId": 1
+  },
+  "native": [
+    {
+      "at": "2026-10-05T00:32:42.407Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "8b0d8fbc-9456-4417-9a0f-1d3ef10cff49"
+    },
+    {
+      "at": "2026-10-05T00:32:42.551Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "8b0d8fbc-9456-4417-9a0f-1d3ef10cff49",
+      "pid": 26532
+    },
+    {
+      "at": "2026-10-05T00:32:42.630Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "8b0d8fbc-9456-4417-9a0f-1d3ef10cff49"
+    },
+    {
+      "at": "2026-10-05T00:32:42.630Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "8b0d8fbc-9456-4417-9a0f-1d3ef10cff49"
+    },
+    {
+      "at": "2026-10-05T00:32:42.687Z",
+      "type": "progress",
+      "stage": "complete",
+      "jobId": "8b0d8fbc-9456-4417-9a0f-1d3ef10cff49"
+    },
+    {
+      "at": "2026-10-05T00:32:42.692Z",
+      "type": "result",
+      "jobId": "8b0d8fbc-9456-4417-9a0f-1d3ef10cff49"
+    },
+    {
+      "at": "2026-10-05T00:32:42.692Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "8b0d8fbc-9456-4417-9a0f-1d3ef10cff49",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:33:06.454Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "8b0d8fbc-9456-4417-9a0f-1d3ef10cff49",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:33:31.932Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "255d06a5-414a-436a-a95e-85d22cd09621"
+    },
+    {
+      "at": "2026-10-05T00:33:32.076Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "255d06a5-414a-436a-a95e-85d22cd09621",
+      "pid": 24248
+    },
+    {
+      "at": "2026-10-05T00:33:32.151Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "255d06a5-414a-436a-a95e-85d22cd09621"
+    },
+    {
+      "at": "2026-10-05T00:33:32.151Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "255d06a5-414a-436a-a95e-85d22cd09621"
+    },
+    {
+      "at": "2026-10-05T00:33:32.207Z",
+      "type": "progress",
+      "stage": "complete",
+      "jobId": "255d06a5-414a-436a-a95e-85d22cd09621"
+    },
+    {
+      "at": "2026-10-05T00:33:32.209Z",
+      "type": "result",
+      "jobId": "255d06a5-414a-436a-a95e-85d22cd09621"
+    },
+    {
+      "at": "2026-10-05T00:33:32.211Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "255d06a5-414a-436a-a95e-85d22cd09621",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:33:56.005Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "255d06a5-414a-436a-a95e-85d22cd09621",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "at": "2026-10-05T00:34:21.695Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "94d23046-d6fa-498f-999e-31486394e572"
+    },
+    {
+      "at": "2026-10-05T00:34:21.722Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "94d23046-d6fa-498f-999e-31486394e572",
+      "pid": 3844
+    },
+    {
+      "at": "2026-10-05T00:34:21.799Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "94d23046-d6fa-498f-999e-31486394e572"
+    },
+    {
+      "at": "2026-10-05T00:34:21.799Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "94d23046-d6fa-498f-999e-31486394e572"
+    },
+    {
+      "at": "2026-10-05T00:34:21.841Z",
+      "type": "result",
+      "jobId": "94d23046-d6fa-498f-999e-31486394e572"
+    },
+    {
+      "at": "2026-10-05T00:34:21.845Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "94d23046-d6fa-498f-999e-31486394e572",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:34:45.720Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "94d23046-d6fa-498f-999e-31486394e572",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    }
+  ],
+  "readings": {
+    "signatureSha256": "3c2ae3c6360ada2db4f56ab634815d27dcf4306e9e41099a4611cb4e7d974bc3",
+    "recoveredSha256": "ecf0cf7da46c792d6d38c8fcd149531628fa0ecbde1b7c276bcdec459ff76fd6",
+    "claims": {
+      "tokens": true,
+      "envelope": true,
+      "binding": true
+    }
+  }
+}

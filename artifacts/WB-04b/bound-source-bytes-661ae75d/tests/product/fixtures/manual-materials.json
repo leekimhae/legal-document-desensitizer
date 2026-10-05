@@ -1,0 +1,54 @@
+{
+  "manualFixtureVersion": 1,
+  "generatedBy": "tools/review/make-manual-fixtures.mjs",
+  "note": "合成语料：姓名、身份证号与三个材料里重复出现的电话；含空段落、自重叠词组与两句点分页。语料本身是输入数据，清单（findings list）由引擎从它推出。",
+  "cases": [
+    {
+      "caseId": "m1",
+      "materials": [
+        {
+          "documentId": "m1",
+          "text": "原告李四，男，身份证号 110101198503050039。\n电话 13800138000，备用电话 13800138000。\n\n被告张三，电话 13800138000。",
+          "pages": [
+            {
+              "page": 1,
+              "start": 0,
+              "end": 65
+            },
+            {
+              "page": 2,
+              "start": 65,
+              "end": 86
+            }
+          ]
+        },
+        {
+          "documentId": "m2",
+          "text": "被告张三辩称：联系电话 13800138000。"
+        },
+        {
+          "documentId": "m3",
+          "text": "证人张三称：其手机号为 13800138000。"
+        }
+      ]
+    },
+    {
+      "caseId": "overlap",
+      "materials": [
+        {
+          "documentId": "o1",
+          "text": "序号 aaa 已核对。"
+        }
+      ]
+    },
+    {
+      "caseId": "crossing",
+      "materials": [
+        {
+          "documentId": "c1",
+          "text": "本院认为，\n被告应于本判决生效之日起十日内履行。\n诉讼费由被告负担。"
+        }
+      ]
+    }
+  ]
+}

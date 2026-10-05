@@ -1,0 +1,88 @@
+{
+  "task": "WB-04b",
+  "runId": "661ae75d-f5cf-4f40-8e92-410e540cb47e",
+  "phase": "prepare",
+  "pid": 11552,
+  "manifestSha256": "e57c353bf52453b73ad194e91865439a58513a9f1c6c4651709f1592116bf5d1",
+  "status": "passed",
+  "checks": [
+    "published-input"
+  ],
+  "timeline": [
+    {
+      "seq": 1,
+      "stage": "published-input",
+      "event": "started",
+      "pid": 11552,
+      "at": "2026-10-05T00:16:12.965Z"
+    },
+    {
+      "seq": 2,
+      "stage": "published-input",
+      "event": "completed",
+      "pid": 11552,
+      "at": "2026-10-05T00:17:08.329Z"
+    }
+  ],
+  "screenshot": {
+    "path": "sensitive-prepare-661ae75d-f5cf-4f40-8e92-410e540cb47e.png",
+    "sha256": "23486ec18ca29bf0302c0a172a55661174b0e05de269d27f6b5ff376c50a1b30",
+    "windowId": 1,
+    "webContentsId": 1
+  },
+  "native": [
+    {
+      "at": "2026-10-05T00:16:44.246Z",
+      "type": "host",
+      "event": "prepared",
+      "jobId": "ea8b55ea-cc76-4ed9-bc5b-1c545b3434f7"
+    },
+    {
+      "at": "2026-10-05T00:16:44.403Z",
+      "type": "host",
+      "event": "started",
+      "jobId": "ea8b55ea-cc76-4ed9-bc5b-1c545b3434f7",
+      "pid": 14516
+    },
+    {
+      "at": "2026-10-05T00:16:44.527Z",
+      "type": "progress",
+      "stage": "starting",
+      "jobId": "ea8b55ea-cc76-4ed9-bc5b-1c545b3434f7"
+    },
+    {
+      "at": "2026-10-05T00:16:44.527Z",
+      "type": "progress",
+      "stage": "checking",
+      "jobId": "ea8b55ea-cc76-4ed9-bc5b-1c545b3434f7"
+    },
+    {
+      "at": "2026-10-05T00:16:44.608Z",
+      "type": "progress",
+      "stage": "complete",
+      "jobId": "ea8b55ea-cc76-4ed9-bc5b-1c545b3434f7"
+    },
+    {
+      "at": "2026-10-05T00:16:44.613Z",
+      "type": "result",
+      "jobId": "ea8b55ea-cc76-4ed9-bc5b-1c545b3434f7"
+    },
+    {
+      "at": "2026-10-05T00:16:44.613Z",
+      "type": "host",
+      "event": "exited",
+      "jobId": "ea8b55ea-cc76-4ed9-bc5b-1c545b3434f7",
+      "exitCode": 0,
+      "treeReaped": true
+    },
+    {
+      "at": "2026-10-05T00:17:08.025Z",
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "ea8b55ea-cc76-4ed9-bc5b-1c545b3434f7",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    }
+  ],
+  "readings": {}
+}

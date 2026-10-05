@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "ruleSetVersion": "sensitive-rules-v4",
+  "evidence": [
+    "checksum",
+    "context",
+    "date",
+    "fold",
+    "lexicon",
+    "plan",
+    "structure"
+  ],
+  "evidenceStates": [
+    "failed",
+    "not-applicable",
+    "valid"
+  ],
+  "contextStates": [
+    "confirmed",
+    "none",
+    "vetoed"
+  ],
+  "foldStates": [
+    "newline",
+    "none",
+    "ocr",
+    "space",
+    "traditional"
+  ],
+  "variants": [
+    {
+      "categoryId": "id_card",
+      "variant": "id18",
+      "confidencePermille": 970,
+      "verified": true
+    },
+    {
+      "categoryId": "id_card",
+      "variant": "id18-unverified",
+      "confidencePermille": 380,
+      "verified": false
+    },
+    {
+      "categoryId": "id_card",
+      "variant": "id15",
+      "confidencePermille": 700,
+      "verified": true
+    },
+    {
+      "categoryId": "credit_code",
+      "variant": "credit-code",
+      "confidencePermille": 980,
+      "verified": true
+    },
+    {
+      "categoryId": "credit_code",
+      "variant": "credit-code-unverified",
+      "confidencePermille": 400,
+      "verified": false
+    },
+    {
+      "categoryId": "credit_code",
+      "variant": "credit-code-lower",
+      "confidencePermille": 880,
+      "verified": true
+    },
+    {
+      "categoryId": "credit_code",
+      "variant": "credit-code-lower-unverified",
+      "confidencePermille": 360,
+      "verified": false
+    },
+    {
+      "categoryId": "bank_card",
+      "variant": "grouped",
+      "confidencePermille": 900,
+      "verified": true
+    },
+    {
+      "categoryId": "bank_card",
+      "variant": "grouped-unverified",
+      "confidencePermille": 500,
+      "verified": false
+    },
+    {
+      "categoryId": "bank_card",
+      "variant": "plain",
+      "confidencePermille": 760,
+      "verified": true
+    },
+    {
+      "categoryId": "plate",
+      "variant": "new-energy",
+      "confidencePermille": 700,
+      "verified": true
+    },
+    {
+      "categoryId": "plate",
+      "variant": "standard",
+      "confidencePermille": 650,
+      "verified": true
+    },
+    {
+      "categoryId": "plate",
+      "variant": "embassy",
+      "confidencePermille": 620,
+      "verified": true
+    },
+    {
+      "categoryId": "phone",
+      "variant": "mobile-cn",
+      "confidencePermille": 660,
+      "verified": true
+    },
+    {
+      "categoryId": "phone",
+      "variant": "mobile",
+      "confidencePermille": 620,
+      "verified": true
+    },
+    {
+      "categoryId": "phone",
+      "variant": "landline-extension",
+      "confidencePermille": 620,
+      "verified": true
+    },
+    {
+      "categoryId": "phone",
+      "variant": "landline",
+      "confidencePermille": 560,
+      "verified": true
+    },
+    {
+      "categoryId": "email",
+      "variant": "email",
+      "confidencePermille": 820,
+      "verified": true
+    },
+    {
+      "categoryId": "name",
+      "variant": "name-role",
+      "confidencePermille": 880,
+      "verified": true
+    },
+    {
+      "categoryId": "organization",
+      "variant": "org-legal-form",
+      "confidencePermille": 820,
+      "verified": true
+    },
+    {
+      "categoryId": "court",
+      "variant": "court-name",
+      "confidencePermille": 860,
+      "verified": true
+    },
+    {
+      "categoryId": "case_number",
+      "variant": "case-number",
+      "confidencePermille": 900,
+      "verified": true
+    },
+    {
+      "categoryId": "address",
+      "variant": "address-detail",
+      "confidencePermille": 840,
+      "verified": true
+    },
+    {
+      "categoryId": "address",
+      "variant": "address-area",
+      "confidencePermille": 620,
+      "verified": true
+    },
+    {
+      "categoryId": "account",
+      "variant": "account-number",
+      "confidencePermille": 700,
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "auditId": "T00.3",
+  "auditedAt": "2026-09-02",
+  "scopeNote": "Static source, manifest, model-tree and advisory review only; no upstream code or model was executed.",
+  "policy": {
+    "defaultMode": "offline",
+    "networkDefault": "deny-all",
+    "allowedInputSchemes": ["file"],
+    "remoteMaterialRule": "only-lawyer-approved-deidentified-output-may-cross-an-explicit-export-boundary",
+    "dynamicDownloads": "prohibited",
+    "publicHttpServices": "prohibited",
+    "requiredEnvironment": {
+      "MINERU_MODEL_SOURCE": "local",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+      "modelLoading": {
+        "trustRemoteCode": false,
+        "allowModelRepositoryCode": false,
+        "allowUntrustedPickle": false,
+        "requireSha256Manifest": true,
+      "preferredFormats": ["safetensors", "onnx"]
+    },
+    "markitdown": {
+      "allowUriInput": false,
+      "enablePlugins": false,
+      "allowAzureConverters": false,
+      "allowYoutubeConverter": false,
+      "allowLlmClient": false,
+      "allowExiftoolPath": false,
+      "allowGenericArchiveConverter": false
+    },
+    "commandExecution": {
+      "allowShell": false,
+      "allowUserExecutablePath": false,
+      "requireExecutableSha256": true,
+      "requireArgumentArray": true
+    },
+    "parserLimits": [
+      "input-bytes",
+      "page-count",
+      "pixel-count",
+      "archive-member-count",
+      "archive-uncompressed-bytes",
+      "archive-compression-ratio",
+      "archive-recursion-depth",
+      "cpu-time",
+      "memory",
+      "wall-clock-time"
+    ],
+    "supplyChain": {
+      "requireResolvedPlatformLocks": true,
+      "requireOfflineArtifacts": true,
+      "requireArtifactHashes": true,
+      "requireCycloneDxSbom": true,
+      "requireReleaseTimeLicenseAndVulnerabilityRescan": true
+    }
+  },
+  "sources": [
+    {
+      "id": "reference-source",
+      "name": "legal-document-desensitizer main source",
+      "revision": "033b1e545bddf43d96d626d2b97783ef9316cb83",
+      "decision": "ideas-only-independent-implementation",
+      "evidence": [
+        {
+          "path": "requirements.txt",
+          "sha": "745d81ac56bd77b0c5302ef96731f7affd905b8a",
+          "size": 739,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/requirements.txt"
+        },
+        {
+          "path": "llm_layer.py",
+          "sha": "174cb292bf95d53c612f72d8ee446e2dd5ba6557",
+          "size": 13955,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/llm_layer.py"
+        },
+        {
+          "path": "ner_interface.py",
+          "sha": "12bbd80da0f6a5f5e2040c275a87afb84848de14",
+          "size": 25293,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/ner_interface.py"
+        },
+        {
+          "path": "desensitize.py",
+          "sha": "aafd387d2f0d6054d644d0abb371cf333083ca3f",
+          "size": 290437,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/desensitize.py"
+        },
+        {
+          "path": "scripts/dev/api-push.py",
+          "sha": "6879e92c564bc11e702b0256ebf4715bafc0de9b",
+          "size": 16660,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/scripts/dev/api-push.py"
+        },
+        {
+          "path": "scripts/dev/git-push-api.py",
+          "sha": "70b0a74622692b0b7fa737cb1a3fcd5cf570496a",
+          "size": 18507,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/scripts/dev/git-push-api.py"
+        }
+      ]
+    },
+    {
+      "id": "reference-format-converter",
+      "name": "reference format-converter dependency closure",
+      "revision": "033b1e545bddf43d96d626d2b97783ef9316cb83",
+      "decision": "excluded",
+      "evidence": [
+        {
+          "path": "format-converter/package-lock.json",
+          "sha": "701beb18667c8e008615d3310b55ab0f7d45f794",
+          "size": 44772,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/format-converter/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "markitdown",
+      "name": "Microsoft MarkItDown",
+      "revision": "e57e33291f10e1bb9e3ae26885f735477994f48d",
+      "decision": "candidate-local-adapter-only",
+      "evidence": [
+        {
+          "path": "packages/markitdown/pyproject.toml",
+          "sha": "d4c20a402c75a76323d0b614a32d54cb382968c8",
+          "size": 2877,
+          "url": "https://github.com/microsoft/markitdown/blob/e57e33291f10e1bb9e3ae26885f735477994f48d/packages/markitdown/pyproject.toml"
+        },
+        {
+          "path": "packages/markitdown/src/markitdown/_markitdown.py",
+          "sha": "5090113368d7d806b9b54188a74704aa91e9e210",
+          "size": 32249,
+          "url": "https://github.com/microsoft/markitdown/blob/e57e33291f10e1bb9e3ae26885f735477994f48d/packages/markitdown/src/markitdown/_markitdown.py"
+        },
+        {
+          "path": "packages/markitdown/src/markitdown/converters/_zip_converter.py",
+          "sha": "3d388a7812aa6e62dcf24751a9d092144703a6b8",
+          "size": 3714,
+          "url": "https://github.com/microsoft/markitdown/blob/e57e33291f10e1bb9e3ae26885f735477994f48d/packages/markitdown/src/markitdown/converters/_zip_converter.py"
+        },
+        {
+          "path": "packages/markitdown/src/markitdown/converters/_exiftool.py",
+          "sha": "f605024fd7370aec71800b3b8a5b7dc23d5caf6d",
+          "size": 1448,
+          "url": "https://github.com/microsoft/markitdown/blob/e57e33291f10e1bb9e3ae26885f735477994f48d/packages/markitdown/src/markitdown/converters/_exiftool.py"
+        }
+      ]
+    },
+    {
+      "id": "mineru-source",
+      "name": "OpenDataLab MinerU 3.4.5 source",
+      "revision": "4fe4bde114a23ee5dd637eae99b767f4669bf58c",
+      "decision": "candidate-vlm-local-library-only",
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "sha": "8c77c62388d08ffebd0ddc156452b69228b6c753",
+          "size": 4534,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/pyproject.toml"
+        },
+        {
+          "path": "mineru/utils/models_download_utils.py",
+          "sha": "d059132bb2d7bca06a898b47b970e5b21b59ba03",
+          "size": 13159,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/utils/models_download_utils.py"
+        },
+        {
+          "path": "mineru/cli/public_http_client_policy.py",
+          "sha": "e14420303200c21b0a903289eb827ba422d07b14",
+          "size": 2103,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/cli/public_http_client_policy.py"
+        },
+        {
+          "path": "mineru/model/utils/pytorchocr/base_ocr_v20.py",
+          "sha": "96af9ef6d2816251ea4f3ce8fcd2b5ccdf98e9a6",
+          "size": 4455,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/model/utils/pytorchocr/base_ocr_v20.py"
+        },
+        {
+          "path": "mineru/model/table/rec/slanet_plus/table_structure_utils.py",
+          "sha": "f865ff2908ad480fe66aa12818f9f8e8cdcee4cf",
+          "size": 14381,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/model/table/rec/slanet_plus/table_structure_utils.py"
+        },
+        {
+          "path": "mineru/model/vlm/lmdeploy_server.py",
+          "sha": "1ed8016f730a4e6db5c4f43b9760d7676df2303a",
+          "size": 3312,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/model/vlm/lmdeploy_server.py"
+        },
+        {
+          "path": "mineru/utils/llm_aided.py",
+          "sha": "9340858efe4237e1ce30a39a068dc08ec9a790ba",
+          "size": 12787,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/utils/llm_aided.py"
+        }
+      ]
+    },
+    {
+      "id": "mineru-vlm-weights",
+      "name": "MinerU2.5-Pro-2605-1.2B weights",
+      "revision": "bff20d4ae2bf202df9f45284b4d43681555a97ed",
+      "decision": "candidate-local-safetensors-only",
+      "evidence": [
+        {
+          "path": "Hugging Face model tree",
+          "url": "https://huggingface.co/api/models/opendatalab/MinerU2.5-Pro-2605-1.2B/revision/bff20d4ae2bf202df9f45284b4d43681555a97ed",
+          "reportedRevision": "bff20d4ae2bf202df9f45284b4d43681555a97ed",
+          "fileCount": 13,
+          "extensionCounts": {
+            ".gitattributes": 1,
+            ".jinja": 1,
+            ".json": 8,
+            ".md": 1,
+            ".safetensors": 1,
+            ".txt": 1
+          },
+          "observedExecutableSource": false
+        }
+      ]
+    },
+    {
+      "id": "mineru-pipeline-weights",
+      "name": "PDF-Extract-Kit-1.0 pipeline weights",
+      "revision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+      "decision": "blocked",
+      "evidence": [
+        {
+          "path": "Hugging Face model tree",
+          "url": "https://huggingface.co/api/models/opendatalab/PDF-Extract-Kit-1.0/revision/ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+          "reportedRevision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+          "fileCount": 187,
+          "extensionCounts": {
+            ".bin": 1,
+            ".gitattributes": 1,
+            ".info": 21,
+            ".json": 45,
+            ".md": 10,
+            ".mdl": 3,
+            ".msc": 3,
+            ".mv": 3,
+            ".onnx": 4,
+            ".pdiparams": 21,
+            ".pdmodel": 21,
+            ".pt": 4,
+            ".pth": 29,
+            ".py": 5,
+            ".safetensors": 7,
+            ".txt": 3,
+            ".yaml": 5,
+            ".yml": 1
+          },
+          "observedExecutableSource": true,
+          "observedPotentiallyPickleCompatibleExtensions": [".bin", ".pt", ".pth"],
+          "observedBinaryModelExtensions": [".onnx", ".pdiparams", ".pdmodel", ".safetensors"],
+          "licenseCarryForward": "AGPL-3.0 repository declaration with incomplete per-submodel clarity"
+        }
+      ]
+    },
+    {
+      "id": "demo-prototype",
+      "name": "current concept demo dependency closure",
+      "revision": "17c819e5d4b0630b45bca8fd6e434635cf2bd4e8656a932355240c1681cf951a",
+      "revisionType": "sha256",
+      "decision": "prototype-only-not-a-product-runtime-baseline",
+      "evidence": [
+        {
+          "path": "demo/package.json",
+          "sha256": "64cdbf10e5659c5ae9c420ea178bd070257c82751616ae84cd3d095bd1e77f72"
+        },
+        {
+          "path": "demo/pnpm-lock.yaml",
+          "sha256": "17c819e5d4b0630b45bca8fd6e434635cf2bd4e8656a932355240c1681cf951a"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "reference-remote-llm",
+      "category": "network-egress",
+      "severity": "critical",
+      "sources": ["reference-source"],
+      "status": "excluded",
+      "resolution": "Do not copy the reference network layer; the product core must not send case material to OpenAI-compatible or other remote endpoints."
+    },
+    {
+      "id": "reference-unpinned-python",
+      "category": "supply-chain",
+      "severity": "high",
+      "sources": ["reference-source"],
+      "status": "excluded",
+      "resolution": "Do not reuse the lower-bound-only requirements; create a complete platform lock and hash manifest for independently selected dependencies."
+    },
+    {
+      "id": "reference-github-push-scripts",
+      "category": "remote-mutation-and-credential-access",
+      "severity": "critical",
+      "sources": ["reference-source"],
+      "status": "excluded",
+      "resolution": "Do not copy or ship GitHub push helpers; keep this repository without a remote and never push without explicit user consent."
+    },
+    {
+      "id": "reference-external-ocr-process",
+      "category": "process-execution",
+      "severity": "high",
+      "sources": ["reference-source"],
+      "status": "excluded",
+      "resolution": "Replace external executable discovery with an independently designed allowlisted worker and executable hash verification."
+    },
+    {
+      "id": "format-converter-copyleft-closure",
+      "category": "copyleft-and-native-supply-chain",
+      "severity": "high",
+      "sources": ["reference-format-converter"],
+      "status": "excluded",
+      "resolution": "Keep the component excluded; any future review must cover sharp/libvips LGPL terms, platform binaries and malicious parser inputs."
+    },
+    {
+      "id": "markitdown-unbounded-url-fetch",
+      "category": "ssrf-and-resource-exhaustion",
+      "severity": "critical",
+      "sources": ["markitdown"],
+      "status": "blocked-by-adapter",
+      "resolution": "Never pass user strings to the URI converter; accept only authorized local streams and enforce process-level egress denial."
+    },
+    {
+      "id": "markitdown-remote-integrations",
+      "category": "privacy-egress",
+      "severity": "critical",
+      "sources": ["markitdown"],
+      "status": "excluded",
+      "resolution": "Do not install all, Azure or YouTube extras and never provide Azure endpoints or an LLM client."
+    },
+    {
+      "id": "markitdown-plugin-external-execution",
+      "category": "dynamic-code-loading-and-process-execution",
+      "severity": "high",
+      "sources": ["markitdown"],
+      "status": "blocked-by-adapter",
+      "resolution": "Force enable_plugins=false in a sealed environment and do not expose exiftool_path."
+    },
+    {
+      "id": "markitdown-archive-resource-exhaustion",
+      "category": "decompression-bomb",
+      "severity": "high",
+      "sources": ["markitdown"],
+      "status": "blocked-by-adapter",
+      "resolution": "Disable the generic archive converter; preflight Office containers and enforce member, ratio, size, depth, memory and time limits."
+    },
+    {
+      "id": "candidate-unlocked-python-closures",
+      "category": "supply-chain",
+      "severity": "high",
+      "sources": ["markitdown", "mineru-source"],
+      "status": "release-blocked",
+      "resolution": "Resolve minimal platform-specific locks, offline artifacts, hashes, licenses and CycloneDX SBOMs before packaging."
+    },
+    {
+      "id": "mineru-auto-download-floating-config",
+      "category": "dynamic-download-and-supply-chain",
+      "severity": "critical",
+      "sources": ["mineru-source"],
+      "status": "blocked-by-runtime-policy",
+      "resolution": "Set local-only model mode, pre-stage hash-pinned artifacts and deny runtime egress; never fetch the floating master template."
+    },
+    {
+      "id": "mineru-remote-service-ssrf-egress",
+      "category": "ssrf-privacy-egress-and-service-exposure",
+      "severity": "critical",
+      "sources": ["mineru-source"],
+      "status": "excluded",
+      "resolution": "Exclude http-client backends, server_url, Router/API Server, remote LLM helpers and S3 support from the product."
+    },
+    {
+      "id": "mineru-model-config-execution",
+      "category": "unsafe-deserialization-and-eval",
+      "severity": "critical",
+      "sources": ["mineru-source", "mineru-pipeline-weights"],
+      "status": "blocked",
+      "resolution": "Do not enable pipeline while its fixed model repository includes executable Python and pickle-compatible .bin/.pt/.pth payloads, or until unsafe torch.load fallback and config eval are removed and every model/config file is hash allowlisted."
+    },
+    {
+      "id": "mineru-lmdeploy-shell-command",
+      "category": "command-injection",
+      "severity": "critical",
+      "sources": ["mineru-source"],
+      "status": "excluded",
+      "resolution": "Never ship or call the lmdeploy shell entrypoint; any future worker must use a fixed executable hash and argument array without a shell."
+    },
+    {
+      "id": "mineru-license-restricted-pipeline",
+      "category": "agpl-and-custom-commercial-terms",
+      "severity": "high",
+      "sources": ["mineru-source", "mineru-pipeline-weights"],
+      "status": "blocked",
+      "resolution": "Carry forward T00.2: no pipeline weight bundling until per-model licensing or a complete AGPL compliance design is approved."
+    },
+    {
+      "id": "demo-known-vulnerabilities",
+      "category": "known-vulnerabilities",
+      "severity": "high",
+      "sources": ["demo-prototype"],
+      "status": "prototype-only",
+      "resolution": "Do not inherit the prototype runtime; if deployed separately, upgrade coherent React/RSC, Vite, esbuild and Vinext/image-size closures and retest."
+    }
+  ],
+  "auditSnapshots": {
+    "demoPnpmProduction": {
+      "scannedAt": "2026-09-02",
+      "lockSha256": "17c819e5d4b0630b45bca8fd6e434635cf2bd4e8656a932355240c1681cf951a",
+      "dependencyCounts": {
+        "dependencies": 485,
+        "optionalDependencies": 73,
+        "totalDependencies": 558
+      },
+      "vulnerabilityCounts": {
+        "info": 0,
+        "low": 1,
+        "moderate": 1,
+        "high": 4,
+        "critical": 0
+      },
+      "advisories": [
+        {
+          "id": "GHSA-g7r4-m6w7-qqqr",
+          "package": "esbuild",
+          "version": "0.27.3",
+          "severity": "low",
+          "patched": ">=0.28.1"
+        },
+        {
+          "id": "GHSA-v6wh-96g9-6wx3",
+          "package": "vite",
+          "version": "8.0.13",
+          "severity": "moderate",
+          "patched": ">=8.0.16"
+        },
+        {
+          "id": "GHSA-fx2h-pf6j-xcff",
+          "package": "vite",
+          "version": "8.0.13",
+          "severity": "high",
+          "patched": ">=8.0.16"
+        },
+        {
+          "id": "GHSA-wx67-qw84-cm4g",
+          "package": "react-server-dom-webpack",
+          "version": "19.2.6",
+          "severity": "high",
+          "patched": ">=19.2.8"
+        },
+        {
+          "id": "GHSA-w3rx-r6r6-pgpr",
+          "package": "image-size",
+          "version": "2.0.2",
+          "severity": "high",
+          "patched": null
+        },
+        {
+          "id": "GHSA-5p2g-fcmc-qvqq",
+          "package": "image-size",
+          "version": "2.0.2",
+          "severity": "high",
+          "patched": null
+        }
+      ]
+    },
+    "referenceFormatConverterPnpmProduction": {
+      "scannedAt": "2026-09-02",
+      "sourceLockBlob": "701beb18667c8e008615d3310b55ab0f7d45f794",
+      "dependencyCounts": {
+        "dependencies": 35,
+        "optionalDependencies": 42,
+        "totalDependencies": 77
+      },
+      "vulnerabilityCounts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "licenseFlags": [
+        "sharp platform closures include LGPL-3.0-or-later combinations",
+        "jszip metadata is (MIT OR GPL-3.0-or-later)"
+      ],
+      "caveat": "Advisory database snapshot only; exclusion remains in force for license and attack-surface reasons."
+    }
+  },
+  "releaseGates": [
+    {
+      "id": "reference-code-and-push-tools",
+      "status": "blocked",
+      "resolution": "Do not copy or package reference source, network helpers or GitHub push tools."
+    },
+    {
+      "id": "markitdown-generic-and-remote-entrypoints",
+      "status": "blocked",
+      "resolution": "Expose only authorized local streams through a minimal converter allowlist; exclude URL, cloud, LLM, plugin, ExifTool and generic archive entrypoints."
+    },
+    {
+      "id": "mineru-runtime-downloads",
+      "status": "blocked",
+      "resolution": "No auto probing, model/config download or floating master URL may run in installation, startup or case processing."
+    },
+    {
+      "id": "mineru-remote-services",
+      "status": "blocked",
+      "resolution": "Do not expose http-client, server_url, Router/API Server, remote LLM or S3 features."
+    },
+    {
+      "id": "mineru-lmdeploy-shell",
+      "status": "blocked",
+      "resolution": "Do not ship or invoke the lmdeploy os.system entrypoint."
+    },
+    {
+      "id": "mineru-pipeline-unsafe-loading",
+      "status": "blocked",
+      "resolution": "Do not enable pipeline while model-repository Python, pickle-compatible .bin/.pt/.pth payloads, config eval or non-weights-only torch loading remains reachable."
+    },
+    {
+      "id": "mineru-pipeline-license",
+      "status": "blocked",
+      "resolution": "Do not bundle PDF-Extract-Kit pipeline weights until per-model licensing or an approved AGPL compliance design exists."
+    },
+    {
+      "id": "resolved-offline-supply-chain",
+      "status": "blocked",
+      "resolution": "Do not release MarkItDown or MinerU until platform locks, offline artifacts, hashes, licenses and an SBOM are verified."
+    },
+    {
+      "id": "prototype-runtime-reuse",
+      "status": "blocked",
+      "resolution": "Do not promote the current Vinext/Vite concept-demo dependency graph into the product runtime."
+    }
+  ],
+  "requiredFollowUps": [
+    "T00.4 add fixed benign and malicious parser samples with expected failures",
+    "T00.5 encode process isolation and network denial in the architecture decision",
+    "T03.1 resolve and hash-pin the minimal MarkItDown platform closure",
+    "T04.1 choose the MinerU backend and pin every source, model, config and runtime artifact",
+    "T09.5 rerun vulnerability and license scans against the exact shipped SBOM"
+  ],
+  "report": {
+    "path": "docs/research/T00.3-依赖与安全审计.md",
+    "normalizedSha256": "56b8dd8ed588dc18047a7d6b003630d752262a8b43238c3a362327a181d19db7"
+  }
+}

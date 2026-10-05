@@ -1,0 +1,171 @@
+/* The hand-written word rules (T06.6), kept in its own sheet.
+ *
+ * Not appended to `styles.css` on purpose, for the reason the T06.2 and T06.5
+ * sheets give: `styles.css` is bound by the acceptance evidence of five other
+ * windows, and a rule added there invalidates screenshots taken of a different
+ * screen - where the honest repair is to re-take them, not to re-hash them.  This
+ * sheet is bound only by the panel that renders it: one board, one sheet.
+ *
+ * Three rules below are load-bearing rather than cosmetic.
+ *
+ * The paragraph map's whitespace is preserved (`pre-wrap`).  The paragraph list
+ * *is* the text - it is what the material's text becomes when split on its
+ * newlines - so a stylesheet that collapsed runs of spaces would show a selection
+ * sitting at offsets the reader cannot count, and the numbers beside it would stop
+ * being checkable against the words.
+ *
+ * A token piece and a plain piece are drawn differently on purpose.  The whole
+ * claim of this board is "one token per hit, and nothing else moved", so the tokens
+ * are the only thing wearing a highlight: a reader scanning the draft can see
+ * exactly which stretches were replaced, and the un-highlighted text between them
+ * is what the rule promised not to touch.
+ *
+ * A withdrawn rule stays on screen, greyed rather than removed.  A withdrawal is a
+ * new record, not an erasure, and a list that dropped the rule would make "what did
+ * I withdraw, and when" unanswerable from the screen while still being answerable
+ * from the trail.
+ */
+.manual-panel { display: block; color: #23303f; }
+.manual-panel h2 { margin: 0 0 6px; color: #1a2a40; font-size: 16px; }
+.manual-panel h3 { margin: 0 0 8px; color: #1a2a40; font-size: 13px; }
+.manual-panel h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0; font-size: 11px; }
+.manual-head { padding: 12px 14px; border: 1px solid #dde3e8; border-radius: 8px; background: #fbfaf8; }
+.manual-summary { margin: 0; color: #3d4a5c; font-size: 12px; line-height: 1.8; }
+.manual-refusal { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid #8f2430; background: #fdf3f3; color: #6d2130; font-size: 12px; line-height: 1.8; }
+.manual-legend { display: grid; gap: 4px; margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid #4a6b8a; background: #f2f5f7; color: #3d4a5c; font-size: 11px; line-height: 1.7; list-style: none; }
+.manual-legend li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.manual-scope-name { color: #1a2a40; font-weight: 600; }
+.manual-scope-hint { color: #4a586b; }
+.manual-unplaced { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid #8a6a2f; background: #fdf8ef; color: #5f4a1f; font-size: 12px; line-height: 1.75; }
+.manual-state { margin: 8px 0 0; color: #6f7a88; font-size: 11px; line-height: 1.7; }
+.manual-plan, .manual-rules, .manual-draft { margin-top: 14px; padding: 12px 14px; border: 1px solid #dde3e8; border-radius: 8px; background: #fff; }
+.manual-noplan { margin: 0; color: #6f7a88; font-size: 12px; line-height: 1.8; }
+.manual-selection { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px; padding: 8px 12px; border-radius: 6px; background: #f7f4f0; list-style: none; color: #4a586b; font-size: 11px; }
+.manual-selection div { display: flex; align-items: baseline; gap: 6px; }
+.manual-selection dt { color: #6f7a88; }
+.manual-selection dd { margin: 0; color: #1a2a40; font-family: Consolas, monospace; }
+.manual-selection-text { color: #6d2130 !important; font-family: inherit !important; }
+.manual-scopes { display: grid; gap: 4px; margin: 0 0 10px; padding: 8px 12px; border-radius: 6px; background: #f4f6f8; list-style: none; font-size: 11px; line-height: 1.7; }
+.manual-scopes li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding-left: 10px; border-left: 3px solid transparent; }
+.manual-scopes li[data-scope-active="true"] { border-left-color: #1f4e79; }
+.manual-scopes li[data-scope-active="false"] .manual-scope-name { color: #6f7a88; font-weight: 400; }
+.manual-token { margin: 0 0 8px; padding: 8px 12px; border-left: 3px solid #4a7a52; background: #f7faf6; color: #2f5a37; font-size: 12px; line-height: 1.75; }
+.manual-reach { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid #4a6b8a; background: #f2f5f7; color: #3d4a5c; font-size: 12px; line-height: 1.75; }
+.manual-by-material { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.manual-by-material li { padding: 4px 10px; border: 1px solid #dde3e8; border-radius: 99px; background: #fff; color: #3d4a5c; font-size: 11px; }
+.manual-subsumed { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #e8edf1; border-radius: 6px; background: #fcfcfb; font-size: 11px; }
+.manual-subsumed h4 { color: #1a2a40; }
+.manual-subsumed p { margin: 6px 0; color: #4a586b; line-height: 1.75; }
+.manual-subsumed ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.manual-subsumed li { padding: 4px 10px; border-radius: 4px; background: #f7f4f0; color: #4a586b; font-family: Consolas, monospace; }
+.manual-material { margin-top: 12px; padding: 10px 12px; border: 1px solid #e8edf1; border-radius: 6px; background: #fcfcfb; }
+.manual-material-facts { color: #6f7a88; }
+.manual-text { margin: 8px 0 0; padding: 8px 10px; border: 1px solid #e8edf1; border-radius: 6px; background: #fff; font-size: 13px; line-height: 1.9; }
+.manual-paragraph { margin: 0; min-height: 1.9em; color: #23303f; white-space: pre-wrap; overflow-wrap: anywhere; }
+.manual-paragraph[data-paragraph-empty="true"] { background: #fafafa; }
+.manual-empty { color: #b0b8c2; font-size: 11px; }
+.manual-text mark { padding: 0 2px; border-radius: 2px; background: #fbe3a6; color: inherit; }
+.manual-text mark[data-mark-kind="hit"] { background: #f8d0d0; }
+.manual-hits { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+.manual-hits li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 4px 10px; border: 1px solid #e8edf1; border-radius: 4px; background: #fff; font-size: 11px; }
+.manual-hit-span { color: #1a2a40; font-family: Consolas, monospace; }
+.manual-hit-word { color: #6d2130; }
+.manual-hit-where { color: #6f7a88; }
+.manual-rules-note, .manual-draft-note { margin: 0 0 10px; color: #6f7a88; font-size: 11px; line-height: 1.75; }
+.manual-rules ul, .manual-draft { list-style: none; }
+.manual-rules ul { display: grid; gap: 6px; margin: 0; padding: 0; }
+.manual-rule { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 8px 12px; border: 1px solid #dde3e8; border-radius: 6px; background: #fff; font-size: 11px; }
+.manual-rule[data-rule-in-force="false"] { background: #f4f6f8; color: #6f7a88; }
+.manual-rule[data-rule-in-force="false"] .manual-rule-id { color: #6f7a88; text-decoration: line-through; }
+.manual-rule-id { color: #1a2a40; font-family: Consolas, monospace; }
+.manual-rule-facts { color: #3d4a5c; }
+.manual-rule-digest { color: #6f7a88; font-family: Consolas, monospace; }
+.manual-revoke { margin-left: auto; padding: 3px 10px; border: 1px solid #8f2430; border-radius: 4px; background: #fff; color: #8f2430; font-size: 11px; cursor: pointer; }
+.manual-revoke:disabled { border-color: #d6dce2; color: #a8b0ba; cursor: not-allowed; }
+.manual-revoked { margin-left: auto; color: #8a6a2f; }
+.manual-draft-document { margin-top: 10px; padding: 10px 12px; border: 1px solid #e8edf1; border-radius: 6px; background: #fcfcfb; }
+.manual-draft-text { margin: 8px 0 0; padding: 8px 10px; border: 1px solid #e8edf1; border-radius: 6px; background: #fff; color: #23303f; font-size: 13px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.manual-draft-text mark { padding: 0 2px; border-radius: 2px; background: #cfe4d4; color: inherit; font-weight: 600; }
+.manual-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e8edf1; color: #6f7a88; font-size: 11px; line-height: 1.8; }
+.manual-footer p { margin: 0 0 4px; }
+/* The image-region review (T06.5), kept in its own sheet.
+ *
+ * Not appended to `styles.css` on purpose: that sheet is bound by the acceptance
+ * evidence of the shell, workspace, import, native and routing windows, so a rule
+ * added there invalidates five screenshots taken of a different stylesheet - and
+ * the honest repair for a stale screenshot is to re-take it, not to re-hash it.
+ * Here the file is bound only by the region panel that renders it.  The same
+ * reason the T06.2 sheet gives, and the same discipline: one board, one sheet.
+ *
+ * Two rules below are load-bearing rather than cosmetic.
+ *
+ * The picture and the overlay share one positioned box whose aspect ratio comes
+ * from the page's own numbers (`aspectRatio: width / height`, set inline), so the
+ * percentages the panel computes are percentages *of the page* rather than of
+ * whatever the layout happened to make the container.  A screenshot of a mismatch
+ * - the outline sliding off the black rectangle at some window width - would be
+ * the visible symptom of scaling the coordinates instead of the geometry.
+ *
+ * The outline is drawn *outside* the fill rather than over it: a box whose own
+ * pixels were translucent would hide the very thing the lawyer is checking, and a
+ * mark that covered the fill would make "the rectangle is where the value was"
+ * unfalsifiable on screen.
+ */
+.region-panel { display: block; color: #23303f; }
+.region-panel h2 { margin: 0 0 6px; color: #1a2a40; font-size: 16px; }
+.region-head { padding: 12px 14px; border: 1px solid #dde3e8; border-radius: 8px; background: #fbfaf8; }
+.region-summary { margin: 0; color: #3d4a5c; font-size: 12px; line-height: 1.8; }
+.region-legend { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid #4a6b8a; background: #f2f5f7; color: #3d4a5c; font-size: 12px; line-height: 1.75; }
+.region-refusal { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid #8f2430; background: #fdf3f3; color: #6d2130; font-size: 12px; line-height: 1.8; }
+.region-documents { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.region-documents button { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border: 1px solid #dde3e8; border-radius: 8px; background: #fff; color: #23303f; font-size: 12px; text-align: left; cursor: pointer; }
+.region-documents button[aria-pressed="true"] { border-color: #1f4e79; box-shadow: inset 0 0 0 1px #1f4e79; }
+.region-document-facts { color: #6f7a88; font-size: 11px; }
+.region-page { margin-top: 14px; padding: 12px 14px; border: 1px solid #dde3e8; border-radius: 8px; background: #fff; }
+.region-page-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.region-page-head h3 { margin: 0; color: #1a2a40; font-size: 13px; }
+.region-page-facts { margin: 0; color: #6f7a88; font-size: 11px; }
+/* The overlay is the page: percentages below are percentages of this box, and the
+   box's shape is the page's shape. */
+.region-overlay { position: relative; margin-top: 10px; max-width: 420px; border: 1px solid #e8edf1; border-radius: 6px; background: #fcfcfb; overflow: hidden; }
+.region-picture { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.region-withheld { margin: 0; padding: 24px 14px; color: #6d2130; font-size: 12px; line-height: 1.8; }
+.region-box { position: absolute; border: 2px solid #8f2430; box-shadow: inset 0 0 0 1px #fff; background: transparent; pointer-events: none; }
+.region-box[data-box-selected="true"] { border-color: #1f4e79; border-width: 3px; }
+.region-outs { margin-top: 10px; }
+.region-verdict { margin: 0; padding: 8px 12px; border-left: 3px solid #4a7a52; background: #f7faf6; color: #2f5a37; font-size: 12px; line-height: 1.75; }
+.region-outs[data-page-moved="false"] .region-verdict { border-left-color: #6f7a88; background: #f4f6f8; color: #3d4a5c; }
+.region-measures { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 8px 12px; border-radius: 6px; background: #f7f4f0; list-style: none; color: #4a586b; font-size: 11px; }
+.region-measures div { display: flex; align-items: baseline; gap: 6px; }
+.region-measures dt { color: #6f7a88; }
+.region-measures dd { margin: 0; color: #1a2a40; font-family: Consolas, monospace; }
+.region-digests { margin: 8px 0 0; color: #6f7a88; font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+.region-blocks { display: grid; gap: 10px; margin-top: 12px; }
+.region-block { padding: 10px 12px; border: 1px solid #e8edf1; border-radius: 6px; background: #fcfcfb; }
+.region-block h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0; font-size: 11px; }
+.region-block-id { color: #1a2a40; font-family: Consolas, monospace; }
+.region-block-bbox { color: #4a586b; font-family: Consolas, monospace; }
+.region-block-covered { color: #6f7a88; }
+.region-block[data-block-covered="0"] .region-block-covered { color: #8f2430; }
+.region-text { margin: 8px 0 0; padding: 8px 10px; border: 1px solid #e8edf1; border-radius: 6px; background: #fff; color: #23303f; font-size: 13px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.region-text mark { padding: 0 2px; border-radius: 2px; background: #fbe3a6; color: inherit; }
+.region-text mark[data-selected="true"] { outline: 2px solid #1f4e79; outline-offset: 1px; }
+.region-offsets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.region-offsets button { display: flex; align-items: baseline; gap: 8px; padding: 4px 10px; border: 1px solid #dde3e8; border-radius: 99px; background: #fff; color: #3d4a5c; font-size: 11px; cursor: pointer; }
+.region-offsets button[aria-pressed="true"] { border-color: #1f4e79; box-shadow: inset 0 0 0 1px #1f4e79; }
+.region-offset-text { color: #6d2130; font-family: Consolas, monospace; }
+.region-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e8edf1; color: #6f7a88; font-size: 11px; line-height: 1.8; }
+.region-footer p { margin: 0 0 4px; }
+.release-panel { align-items: start; }
+.release-workspace { display: grid; gap: 1rem; min-width: 0; }
+.release-tabs, .release-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.release-tabs button[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.release-tab-panel { display: grid; gap: .75rem; min-width: 0; }
+.release-tab-panel label { display: grid; gap: .35rem; }
+.release-tab-panel input, .release-tab-panel select { width: 100%; min-width: 0; }
+.release-tab-panel ul { margin: 0; padding-left: 1.5rem; }
+.release-tab-panel li { overflow-wrap: anywhere; }
+.release-rollback { display: grid; gap: .5rem; padding-top: .75rem; border-top: 1px solid currentColor; }
+.release-read-result { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; }
+.release-error { color: #9b1c1c; font-weight: 600; }
+.release-footnote { font-size: .875rem; opacity: .8; }

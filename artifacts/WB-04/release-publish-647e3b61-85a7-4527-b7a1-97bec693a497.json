@@ -1,0 +1,2560 @@
+{
+  "task": "WB-04a",
+  "phase": "publish",
+  "runId": "647e3b61-85a7-4527-b7a1-97bec693a497",
+  "status": "passed",
+  "checks": {
+    "workspaceCreatedThroughRenderer": true,
+    "reviewAndSafePageCompleted": true,
+    "unconfirmedPreviewBlocks": true,
+    "lawyerConfirmedPreview": true,
+    "planFromSidecar": true,
+    "planJobCleaned": true,
+    "staleDigestZeroWrite": true,
+    "publishedThroughSidecar": true,
+    "sameIntentPublicationReplay": true,
+    "publicationReplayPreservesGrant": true,
+    "windowScreenshot": true,
+    "caseSwitchRejectsOldCase": true
+  },
+  "capturedAt": "2026-10-04T15:41:44.432Z",
+  "readings": {
+    "pid": 19072,
+    "unconfirmedPlan": {
+      "ok": true,
+      "code": null
+    },
+    "plan": {
+      "releaseId": "f82b978a-38e6-4cb0-9ad0-72134cfef94b",
+      "planDigest": "4091d23633b848c9094d7ecd1e04fa1d2a0c5f51bbe629cf39459bce8de57728",
+      "provenance": {
+        "sourcePlanDigest": "54a944719710b84daa6da925a31a92a03e286022ca7d26359cf2c5419137ee55",
+        "indexDigest": "a7d69f1b183f5187c4afe92320570535ea660829f6208c1415a890cdbec860c5",
+        "reportDigest": "7af3bcee6f605ab5d6bcd5b3c6837d91264b985c50322d7c3bc9668ef0def048"
+      },
+      "previewDigest": "7c9ce0b321b85d4ff22bc72d18f4dcc4a3994b61d4228051f7b56d79ecc4dfec"
+    },
+    "published": {
+      "current": {
+        "releaseId": "f82b978a-38e6-4cb0-9ad0-72134cfef94b",
+        "manifestSha256": "eb15be2a2fca24ccda7095dc97f385abf06f58a4e6cf242a5ab965d987178e6e"
+      },
+      "pointerSha256": "083daadca87afaedf4313ff83234ada401e71ddc2e65cdd7d358939a88b70bb3",
+      "entries": [
+        {
+          "path": "assets/5e80c3143d93cdf6da8b64a0dff066effbd030df28ef0c8baeec7c9acde602c6.png",
+          "sha256": "5e80c3143d93cdf6da8b64a0dff066effbd030df28ef0c8baeec7c9acde602c6"
+        },
+        {
+          "path": "documents/85e01e63-0684-47ce-bb18-7031255c66e9.md",
+          "sha256": "0be5561de72cc34fbb8973dc98b8bf16e3578c043a25c904b8dd14dfef87427b"
+        },
+        {
+          "path": "safety-report.json",
+          "sha256": "43a15d49e77d585f5fbd946847e11470321384e59c6e62092eb99777c5ef9707"
+        },
+        {
+          "path": "案件材料索引.md",
+          "sha256": "c82bbd02bdb62ddd2c2e21a211f36544f2f58492b17bbe056e9fabb6466a2d49"
+        }
+      ]
+    },
+    "screenshot": {
+      "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\release-publish-647e3b61-85a7-4527-b7a1-97bec693a497.png",
+      "sha256": "c56be304f51c14ca3fd736eb57e0f009f5c6445888354210d776993153cf065b",
+      "windowId": 1,
+      "webContentsId": 1
+    },
+    "switchRefusal": "WORKSPACE_CONFLICT"
+  },
+  "diagnostics": [
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:publish-safe-text",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:progress:complete",
+    "host:result:plan",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:publish-safe-text",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:result:",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:progress:complete",
+    "host:result:plan",
+    "host:host:exited",
+    "host:host:cleaned",
+    "host:host:prepared",
+    "host:host:started",
+    "host:progress:starting",
+    "host:progress:checking",
+    "host:progress:staging-created",
+    "host:progress:candidate-filled",
+    "host:progress:candidate-prepared",
+    "host:progress:version-committed",
+    "host:progress:pointer-written",
+    "host:progress:pointer-switched",
+    "host:progress:instructions-written",
+    "host:progress:done",
+    "host:progress:complete",
+    "host:result:publish",
+    "host:host:exited",
+    "host:host:cleaned"
+  ],
+  "diagnosticTimeline": [
+    {
+      "elapsedMs": 38919,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 39064,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 39065,
+      "event": "request:sensitive.scan:d4902a5c-05bf-49d1-9fb4-b75698b00c9a"
+    },
+    {
+      "elapsedMs": 39151,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 39151,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 39198,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 39201,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 72941,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 109365,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 109502,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 109502,
+      "event": "request:sensitive.resolve:b2a10395-f79e-4932-895e-1f655533e102"
+    },
+    {
+      "elapsedMs": 109579,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 109579,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 109623,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 109627,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 143255,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 182440,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 182570,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 182570,
+      "event": "request:sensitive.manual:abe6ce1d-2616-4a6d-ac63-aafda491c534"
+    },
+    {
+      "elapsedMs": 182649,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 182649,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 182705,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 182708,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 215987,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 251159,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 251304,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 251304,
+      "event": "request:sensitive.region-final-plan:95ef789f-25b6-4409-a4ce-0bd7afbec1e1"
+    },
+    {
+      "elapsedMs": 251382,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 251382,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 251443,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 251447,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 285500,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 323137,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 323272,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 323272,
+      "event": "request:sensitive.manual:1255e341-17fa-4513-98e8-24a03c42fe89"
+    },
+    {
+      "elapsedMs": 323352,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 323352,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 323409,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 323413,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 357132,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 392739,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 392880,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 392880,
+      "event": "request:sensitive.region-final-plan:e504abae-1867-4f8e-b37e-49d194d990af"
+    },
+    {
+      "elapsedMs": 392959,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 392959,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 393021,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 393025,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 426627,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 462519,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 462663,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 462663,
+      "event": "request:sensitive.region-render:7e6a9c7e-f9a6-41c6-bc92-0b59575fa525"
+    },
+    {
+      "elapsedMs": 462743,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 462743,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 462813,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 462816,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 496682,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 533403,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 533540,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 533540,
+      "event": "request:sensitive.manual:274f68d9-cc37-437a-9160-d3e04af8fa73"
+    },
+    {
+      "elapsedMs": 533622,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 533622,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 533678,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 533682,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 567694,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 602783,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 602926,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 602926,
+      "event": "request:sensitive.region-final-plan:a0234732-7731-4223-a262-09c95fdf70e1"
+    },
+    {
+      "elapsedMs": 603005,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 603005,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 603071,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 603075,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 636946,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 674949,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 675088,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 675088,
+      "event": "request:sensitive.manual:a283e2f0-06e8-4313-b3fc-581f40083252"
+    },
+    {
+      "elapsedMs": 675171,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 675171,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 675231,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 675235,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 708988,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 745059,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 745200,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 745200,
+      "event": "request:sensitive.region-final-plan:24ff063b-2f0b-426e-b078-9ae8102ff364"
+    },
+    {
+      "elapsedMs": 745284,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 745284,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 745345,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 745349,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 779645,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 817213,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 817349,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 817349,
+      "event": "request:sensitive.manual:49861e42-995d-421a-b516-eba6df71510c"
+    },
+    {
+      "elapsedMs": 817431,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 817431,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 817488,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 817491,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 851102,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 886479,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 886619,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 886619,
+      "event": "request:sensitive.region-final-plan:11e322f3-5795-41ef-af84-47c09e189556"
+    },
+    {
+      "elapsedMs": 886701,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 886701,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 886762,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 886765,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 920393,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 960389,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 960528,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 960528,
+      "event": "request:sensitive.manual:df3ff26b-a21a-45d5-afc4-2241455b0fc0"
+    },
+    {
+      "elapsedMs": 960610,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 960610,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 960670,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 960674,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 994249,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1029563,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1029701,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1029701,
+      "event": "request:sensitive.region-final-plan:877cb503-28ef-4f30-9a7d-d38733f04203"
+    },
+    {
+      "elapsedMs": 1029782,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1029782,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1029841,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1029845,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1063313,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1103335,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1103469,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1103469,
+      "event": "request:sensitive.manual:a11fbe2c-e309-44db-a96a-5b11e8aa3329"
+    },
+    {
+      "elapsedMs": 1103552,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1103552,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1103611,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1103614,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1137394,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1173463,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1173606,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1173606,
+      "event": "request:sensitive.region-final-plan:1fe101cf-4044-48c3-a112-bf8f22f23c4d"
+    },
+    {
+      "elapsedMs": 1173686,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1173686,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1173747,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1173751,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1207255,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1244903,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1245045,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1245045,
+      "event": "request:sensitive.manual:6eca3676-f3d0-4463-a0d7-792bf9a50ca1"
+    },
+    {
+      "elapsedMs": 1245125,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1245125,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1245184,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1245187,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1278482,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1313678,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1313822,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1313822,
+      "event": "request:sensitive.region-final-plan:052bd74e-a6c6-4889-a872-376b3dd2ad31"
+    },
+    {
+      "elapsedMs": 1313900,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1313900,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1313959,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1313962,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1347161,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1384274,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1384417,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1384417,
+      "event": "request:sensitive.manual:c4b15b73-688d-40bc-8e9c-c42b8285c30e"
+    },
+    {
+      "elapsedMs": 1384498,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1384498,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1384555,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1384559,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1418389,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1453927,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1454069,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1454070,
+      "event": "request:sensitive.region-final-plan:de4fd747-7ed3-43a4-83ae-37b94d953cc5"
+    },
+    {
+      "elapsedMs": 1454150,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1454150,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1454210,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1454214,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1487845,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1525016,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1525157,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1525157,
+      "event": "request:sensitive.manual:389547b8-823e-488a-9b44-c21c57053896"
+    },
+    {
+      "elapsedMs": 1525237,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1525237,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1525293,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1525296,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1558778,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1596209,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1596351,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1596351,
+      "event": "request:sensitive.manual:d15efc92-e3f8-4cdf-9b78-05d253502562"
+    },
+    {
+      "elapsedMs": 1596429,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1596429,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1596487,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1596491,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1630796,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1666679,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1666824,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1666824,
+      "event": "request:sensitive.publish-safe-text:ee87ad2f-1712-413f-a3f7-3ddd8efc2ae5"
+    },
+    {
+      "elapsedMs": 1666903,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1666903,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1667018,
+      "event": "host:result:publish-safe-text"
+    },
+    {
+      "elapsedMs": 1667020,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1701142,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1738872,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1739021,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1739021,
+      "event": "request:sensitive.manual:a04abf71-c596-4e36-be11-63f4847c82c7"
+    },
+    {
+      "elapsedMs": 1739103,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1739103,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1739161,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1739164,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1772999,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1808727,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1808869,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1808869,
+      "event": "request:sensitive.region-final-plan:1360e825-f78a-48aa-89bb-d8a81363c7c7"
+    },
+    {
+      "elapsedMs": 1808953,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1808953,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1809013,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1809017,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1842745,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1880642,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1880784,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1880784,
+      "event": "request:sensitive.manual:a499a3f7-b48f-420d-a2a9-da1a7cb50724"
+    },
+    {
+      "elapsedMs": 1880865,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1880865,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1880923,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1880926,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1914908,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 1950915,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 1951059,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 1951059,
+      "event": "request:sensitive.region-final-plan:06a6f2a2-00f0-407c-8092-9476cea58465"
+    },
+    {
+      "elapsedMs": 1951141,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 1951141,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 1951203,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 1951207,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 1984763,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2019910,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2020079,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2020080,
+      "event": "request:publish.plan:2f5f8197-d2e4-4055-a553-a6d043cef219"
+    },
+    {
+      "elapsedMs": 2020159,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2020159,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2020197,
+      "event": "host:progress:complete"
+    },
+    {
+      "elapsedMs": 2020200,
+      "event": "host:result:plan"
+    },
+    {
+      "elapsedMs": 2020201,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2053809,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2091063,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2091210,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2091210,
+      "event": "request:sensitive.manual:834b2fc5-441e-4a02-963c-78fd8794c9bf"
+    },
+    {
+      "elapsedMs": 2091292,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2091292,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2091348,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2091352,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2124949,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2160887,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2161036,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2161036,
+      "event": "request:sensitive.region-final-plan:cbb94e07-55b0-4d45-8a6e-cff547d62074"
+    },
+    {
+      "elapsedMs": 2161114,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2161114,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2161175,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2161178,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2194928,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2232129,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2232271,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2232271,
+      "event": "request:sensitive.manual:65c528ee-70e1-45b3-a79a-09e96989381f"
+    },
+    {
+      "elapsedMs": 2232349,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2232349,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2232406,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2232410,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2266235,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2301913,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2302060,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2302060,
+      "event": "request:sensitive.region-final-plan:6a347def-8ef5-48ca-a056-da45d47acccf"
+    },
+    {
+      "elapsedMs": 2302139,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2302140,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2302200,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2302204,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2335851,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2372824,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2372966,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2372966,
+      "event": "request:sensitive.manual:83c72f38-7194-4be4-8241-7ef5e4623a66"
+    },
+    {
+      "elapsedMs": 2373046,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2373046,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2373104,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2373108,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2406640,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2442469,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2442613,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2442613,
+      "event": "request:sensitive.publish-safe-text:2d586d8e-3d4a-4640-8710-3c4e3c13262e"
+    },
+    {
+      "elapsedMs": 2442693,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2442693,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2442810,
+      "event": "host:result:publish-safe-text"
+    },
+    {
+      "elapsedMs": 2442813,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2476775,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2514252,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2514399,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2514399,
+      "event": "request:sensitive.manual:7bc26c48-bfa2-4c71-b9db-20086266579b"
+    },
+    {
+      "elapsedMs": 2514477,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2514477,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2514535,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2514539,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2548599,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2585858,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2586004,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2586004,
+      "event": "request:sensitive.region-final-plan:694f269c-b444-401a-9d8b-0814a9adf995"
+    },
+    {
+      "elapsedMs": 2586089,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2586089,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2586152,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2586156,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2620288,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2658052,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2658205,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2658205,
+      "event": "request:sensitive.manual:a55867b2-fb08-4e5e-9a5b-246c036d2494"
+    },
+    {
+      "elapsedMs": 2658287,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2658287,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2658343,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2658347,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2692836,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2730192,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2730342,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2730342,
+      "event": "request:sensitive.region-final-plan:730d5381-bb55-4f59-928d-082c4fbc6378"
+    },
+    {
+      "elapsedMs": 2730422,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2730422,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2730483,
+      "event": "host:result:"
+    },
+    {
+      "elapsedMs": 2730487,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2764611,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2800078,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2800249,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2800249,
+      "event": "request:publish.plan:fa015731-b5f3-4172-b672-e90bb6e98d51"
+    },
+    {
+      "elapsedMs": 2800329,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2800329,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2800366,
+      "event": "host:progress:complete"
+    },
+    {
+      "elapsedMs": 2800368,
+      "event": "host:result:plan"
+    },
+    {
+      "elapsedMs": 2800370,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2834514,
+      "event": "host:host:cleaned"
+    },
+    {
+      "elapsedMs": 2869912,
+      "event": "host:host:prepared"
+    },
+    {
+      "elapsedMs": 2870097,
+      "event": "host:host:started"
+    },
+    {
+      "elapsedMs": 2870097,
+      "event": "request:publish.publish:0ffec339-5ce9-416c-8379-0195804250fe"
+    },
+    {
+      "elapsedMs": 2870178,
+      "event": "host:progress:starting"
+    },
+    {
+      "elapsedMs": 2870178,
+      "event": "host:progress:checking"
+    },
+    {
+      "elapsedMs": 2870230,
+      "event": "host:progress:staging-created"
+    },
+    {
+      "elapsedMs": 2870260,
+      "event": "host:progress:candidate-filled"
+    },
+    {
+      "elapsedMs": 2870274,
+      "event": "host:progress:candidate-prepared"
+    },
+    {
+      "elapsedMs": 2870290,
+      "event": "host:progress:version-committed"
+    },
+    {
+      "elapsedMs": 2870317,
+      "event": "host:progress:pointer-written"
+    },
+    {
+      "elapsedMs": 2870318,
+      "event": "host:progress:pointer-switched"
+    },
+    {
+      "elapsedMs": 2870320,
+      "event": "host:progress:instructions-written"
+    },
+    {
+      "elapsedMs": 2870328,
+      "event": "host:progress:done"
+    },
+    {
+      "elapsedMs": 2870328,
+      "event": "host:progress:complete"
+    },
+    {
+      "elapsedMs": 2870330,
+      "event": "host:result:publish"
+    },
+    {
+      "elapsedMs": 2870333,
+      "event": "host:host:exited"
+    },
+    {
+      "elapsedMs": 2904149,
+      "event": "host:host:cleaned"
+    }
+  ],
+  "boundaryTimeline": [
+    {
+      "callId": "87dd6c67-4eba-4985-b02f-175ad571126d",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 38920
+    },
+    {
+      "callId": "87dd6c67-4eba-4985-b02f-175ad571126d",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 39032,
+      "code": "OK"
+    },
+    {
+      "callId": "4db7f387-5364-4ae5-9bd6-ec5aad2cfa13",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 109365
+    },
+    {
+      "callId": "4db7f387-5364-4ae5-9bd6-ec5aad2cfa13",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 109474,
+      "code": "OK"
+    },
+    {
+      "callId": "184ec60f-6211-4352-a6a3-19b2b0ebb4a7",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 182440
+    },
+    {
+      "callId": "184ec60f-6211-4352-a6a3-19b2b0ebb4a7",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 182542,
+      "code": "OK"
+    },
+    {
+      "callId": "222edba8-68f5-4b32-8c5a-b9aee10e45da",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 251159
+    },
+    {
+      "callId": "222edba8-68f5-4b32-8c5a-b9aee10e45da",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 251276,
+      "code": "OK"
+    },
+    {
+      "callId": "71e5701a-2e85-4fbe-b329-836a869f5d75",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 323137
+    },
+    {
+      "callId": "71e5701a-2e85-4fbe-b329-836a869f5d75",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 323244,
+      "code": "OK"
+    },
+    {
+      "callId": "9b31bbeb-24c8-44b9-84ba-bebfbc0de8cf",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 392739
+    },
+    {
+      "callId": "9b31bbeb-24c8-44b9-84ba-bebfbc0de8cf",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 392853,
+      "code": "OK"
+    },
+    {
+      "callId": "243c25a9-1dbf-41df-9b79-a236b6c463c7",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 462519
+    },
+    {
+      "callId": "243c25a9-1dbf-41df-9b79-a236b6c463c7",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 462633,
+      "code": "OK"
+    },
+    {
+      "callId": "c166cc24-5317-45de-8b12-f014e7f95b54",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 533403
+    },
+    {
+      "callId": "c166cc24-5317-45de-8b12-f014e7f95b54",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 533511,
+      "code": "OK"
+    },
+    {
+      "callId": "ce183245-69c2-4d11-a36e-dcc2b8d5a045",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 602783
+    },
+    {
+      "callId": "ce183245-69c2-4d11-a36e-dcc2b8d5a045",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 602897,
+      "code": "OK"
+    },
+    {
+      "callId": "53cad29b-6d2d-4a38-a8db-000cac3cc17a",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 674949
+    },
+    {
+      "callId": "53cad29b-6d2d-4a38-a8db-000cac3cc17a",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 675060,
+      "code": "OK"
+    },
+    {
+      "callId": "2576e534-7cd0-4613-a7bb-03b24ae619c8",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 745059
+    },
+    {
+      "callId": "2576e534-7cd0-4613-a7bb-03b24ae619c8",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 745172,
+      "code": "OK"
+    },
+    {
+      "callId": "450e7885-7409-42b4-975a-ff8a237b662c",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 817213
+    },
+    {
+      "callId": "450e7885-7409-42b4-975a-ff8a237b662c",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 817321,
+      "code": "OK"
+    },
+    {
+      "callId": "99988b35-6dd8-4b4e-ac0f-878682aad63b",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 886479
+    },
+    {
+      "callId": "99988b35-6dd8-4b4e-ac0f-878682aad63b",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 886591,
+      "code": "OK"
+    },
+    {
+      "callId": "6ff20cd5-b1d2-4d99-b951-3bcde3bb8dbe",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 923602
+    },
+    {
+      "callId": "ac4b4322-ba23-48b8-9177-8d54c741aa5b",
+      "operation": "case.withReleasePlanSnapshot",
+      "phase": "entry",
+      "elapsedMs": 923603
+    },
+    {
+      "callId": "ac4b4322-ba23-48b8-9177-8d54c741aa5b",
+      "operation": "case.withReleasePlanSnapshot",
+      "phase": "error",
+      "elapsedMs": 923801,
+      "code": "SENSITIVE_RELEASE_PLAN_STALE"
+    },
+    {
+      "callId": "093ce5cf-1a95-4070-9a20-b5bf8747b801",
+      "operation": "case.handle.review.readiness",
+      "phase": "entry",
+      "elapsedMs": 923802
+    },
+    {
+      "callId": "07074847-74d9-4be8-a8d2-03f48684ca1c",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 960389
+    },
+    {
+      "callId": "07074847-74d9-4be8-a8d2-03f48684ca1c",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 960500,
+      "code": "OK"
+    },
+    {
+      "callId": "3ad68230-6c0a-4436-9c1d-baa697bab495",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1029563
+    },
+    {
+      "callId": "3ad68230-6c0a-4436-9c1d-baa697bab495",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1029673,
+      "code": "OK"
+    },
+    {
+      "callId": "093ce5cf-1a95-4070-9a20-b5bf8747b801",
+      "operation": "case.handle.review.readiness",
+      "phase": "exit",
+      "elapsedMs": 1063358,
+      "code": "OK"
+    },
+    {
+      "callId": "6ff20cd5-b1d2-4d99-b951-3bcde3bb8dbe",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 1063360,
+      "code": "OK"
+    },
+    {
+      "callId": "91d46280-35f2-44ec-82ae-0786672917fa",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1103335
+    },
+    {
+      "callId": "91d46280-35f2-44ec-82ae-0786672917fa",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1103440,
+      "code": "OK"
+    },
+    {
+      "callId": "3fc36d8f-6904-4c3b-8f80-b1366180e69a",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1173463
+    },
+    {
+      "callId": "3fc36d8f-6904-4c3b-8f80-b1366180e69a",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1173578,
+      "code": "OK"
+    },
+    {
+      "callId": "a9a14ea8-5d83-48ec-aa9f-abe55e3125ea",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 1207443
+    },
+    {
+      "callId": "7de6f35c-0ed1-469f-b8f7-b846bc540b32",
+      "operation": "case.withReleasePlanSnapshot",
+      "phase": "entry",
+      "elapsedMs": 1207443
+    },
+    {
+      "callId": "7de6f35c-0ed1-469f-b8f7-b846bc540b32",
+      "operation": "case.withReleasePlanSnapshot",
+      "phase": "error",
+      "elapsedMs": 1207549,
+      "code": "BUSY"
+    },
+    {
+      "callId": "a9a14ea8-5d83-48ec-aa9f-abe55e3125ea",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 1207550,
+      "code": "BUSY"
+    },
+    {
+      "callId": "4370887f-5092-4f26-9b51-48551332466c",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 1208055
+    },
+    {
+      "callId": "0519fa22-1c48-4dea-87ba-f7127d80c370",
+      "operation": "case.withReleasePlanSnapshot",
+      "phase": "entry",
+      "elapsedMs": 1208055
+    },
+    {
+      "callId": "a6800c01-ed50-44d4-af90-d30e94e9e4fa",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1244903
+    },
+    {
+      "callId": "a6800c01-ed50-44d4-af90-d30e94e9e4fa",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1245013,
+      "code": "OK"
+    },
+    {
+      "callId": "227f1889-093d-482c-9652-6e881329b4ec",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1313678
+    },
+    {
+      "callId": "227f1889-093d-482c-9652-6e881329b4ec",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1313793,
+      "code": "OK"
+    },
+    {
+      "callId": "27bf66c9-98dd-4d89-8991-1d336d215e98",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1384274
+    },
+    {
+      "callId": "27bf66c9-98dd-4d89-8991-1d336d215e98",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1384387,
+      "code": "OK"
+    },
+    {
+      "callId": "d8b74426-485e-4a87-b951-8191b7243ed6",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1453927
+    },
+    {
+      "callId": "d8b74426-485e-4a87-b951-8191b7243ed6",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1454039,
+      "code": "OK"
+    },
+    {
+      "callId": "a3bfd789-7b7f-4176-9cfa-5b821733a26f",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1525016
+    },
+    {
+      "callId": "a3bfd789-7b7f-4176-9cfa-5b821733a26f",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1525128,
+      "code": "OK"
+    },
+    {
+      "callId": "2b9a75d1-02de-4d8a-a81b-35158b03cff5",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1596209
+    },
+    {
+      "callId": "2b9a75d1-02de-4d8a-a81b-35158b03cff5",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1596323,
+      "code": "OK"
+    },
+    {
+      "callId": "8a52ac67-3a3f-4987-9c8e-e295cb94633e",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1666679
+    },
+    {
+      "callId": "8a52ac67-3a3f-4987-9c8e-e295cb94633e",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1666795,
+      "code": "OK"
+    },
+    {
+      "callId": "cab12154-5df8-4e39-9f75-df690f0d40db",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1738872
+    },
+    {
+      "callId": "cab12154-5df8-4e39-9f75-df690f0d40db",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1738992,
+      "code": "OK"
+    },
+    {
+      "callId": "09ae60b8-acc6-4478-b267-f4e92e39c61c",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1808727
+    },
+    {
+      "callId": "09ae60b8-acc6-4478-b267-f4e92e39c61c",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1808841,
+      "code": "OK"
+    },
+    {
+      "callId": "5c2c5267-4e58-4e02-8472-6a9d8b9a2b22",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1880642
+    },
+    {
+      "callId": "5c2c5267-4e58-4e02-8472-6a9d8b9a2b22",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1880757,
+      "code": "OK"
+    },
+    {
+      "callId": "452c3c2d-3e0d-4360-a18e-1850593033ca",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 1950915
+    },
+    {
+      "callId": "452c3c2d-3e0d-4360-a18e-1850593033ca",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 1951030,
+      "code": "OK"
+    },
+    {
+      "callId": "fb48c811-de48-4e85-a276-a14bae01e107",
+      "operation": "path-grant.grantPlanner",
+      "phase": "entry",
+      "elapsedMs": 1984986
+    },
+    {
+      "callId": "fb48c811-de48-4e85-a276-a14bae01e107",
+      "operation": "path-grant.grantPlanner",
+      "phase": "exit",
+      "elapsedMs": 1985104,
+      "code": "OK"
+    },
+    {
+      "callId": "ec052d58-e571-4f65-810c-a55f11df1f95",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2019910
+    },
+    {
+      "callId": "ec052d58-e571-4f65-810c-a55f11df1f95",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2020052,
+      "code": "OK"
+    },
+    {
+      "callId": "0519fa22-1c48-4dea-87ba-f7127d80c370",
+      "operation": "case.withReleasePlanSnapshot",
+      "phase": "exit",
+      "elapsedMs": 2053850,
+      "code": "OK"
+    },
+    {
+      "callId": "4370887f-5092-4f26-9b51-48551332466c",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 2053850,
+      "code": "OK"
+    },
+    {
+      "callId": "a5cd1e78-1e58-44c0-8ea2-24745ea9eb35",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 2053854
+    },
+    {
+      "callId": "a5cd1e78-1e58-44c0-8ea2-24745ea9eb35",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 2054085,
+      "code": "SENSITIVE_RELEASE_PLAN_STALE"
+    },
+    {
+      "callId": "d9cc7cbb-dca1-41df-8ff6-5cbb70627982",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 2054087
+    },
+    {
+      "callId": "52242baa-4804-4358-8e0b-e0bf4788052b",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2091063
+    },
+    {
+      "callId": "52242baa-4804-4358-8e0b-e0bf4788052b",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2091179,
+      "code": "OK"
+    },
+    {
+      "callId": "b22fddef-32e3-4449-8526-e526bd381b82",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2160887
+    },
+    {
+      "callId": "b22fddef-32e3-4449-8526-e526bd381b82",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2161008,
+      "code": "OK"
+    },
+    {
+      "callId": "cbee0287-f960-4317-868d-5b15b9fcf679",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2232129
+    },
+    {
+      "callId": "cbee0287-f960-4317-868d-5b15b9fcf679",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2232241,
+      "code": "OK"
+    },
+    {
+      "callId": "9c242c96-f355-4f49-ae97-aace0b9b139c",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2301913
+    },
+    {
+      "callId": "9c242c96-f355-4f49-ae97-aace0b9b139c",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2302032,
+      "code": "OK"
+    },
+    {
+      "callId": "489ea919-fdf0-4f1b-97c7-e42952d18032",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2372824
+    },
+    {
+      "callId": "489ea919-fdf0-4f1b-97c7-e42952d18032",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2372938,
+      "code": "OK"
+    },
+    {
+      "callId": "b81bfb4d-75e5-4f4c-b005-8ac937785b38",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2442469
+    },
+    {
+      "callId": "b81bfb4d-75e5-4f4c-b005-8ac937785b38",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2442586,
+      "code": "OK"
+    },
+    {
+      "callId": "056cf314-1069-4f3a-812d-fd2ad7f474fe",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2514252
+    },
+    {
+      "callId": "056cf314-1069-4f3a-812d-fd2ad7f474fe",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2514371,
+      "code": "OK"
+    },
+    {
+      "callId": "5348eae0-1c54-49c0-80a8-ca0f6fa628da",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2585858
+    },
+    {
+      "callId": "5348eae0-1c54-49c0-80a8-ca0f6fa628da",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2585977,
+      "code": "OK"
+    },
+    {
+      "callId": "cf73ea71-6ed3-49d6-86e8-fdc46a44ff24",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2658052
+    },
+    {
+      "callId": "cf73ea71-6ed3-49d6-86e8-fdc46a44ff24",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2658173,
+      "code": "OK"
+    },
+    {
+      "callId": "b8b4524b-ead0-4262-a954-bf874fddc72c",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2730192
+    },
+    {
+      "callId": "b8b4524b-ead0-4262-a954-bf874fddc72c",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2730314,
+      "code": "OK"
+    },
+    {
+      "callId": "87b5349b-d313-41a4-b10b-57ccc27e7ef3",
+      "operation": "path-grant.grantPlanner",
+      "phase": "entry",
+      "elapsedMs": 2764822
+    },
+    {
+      "callId": "87b5349b-d313-41a4-b10b-57ccc27e7ef3",
+      "operation": "path-grant.grantPlanner",
+      "phase": "exit",
+      "elapsedMs": 2764937,
+      "code": "OK"
+    },
+    {
+      "callId": "547650c9-33dc-4a2d-83ff-eaf0278946d3",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2800078
+    },
+    {
+      "callId": "547650c9-33dc-4a2d-83ff-eaf0278946d3",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2800220,
+      "code": "OK"
+    },
+    {
+      "callId": "17ba337c-c3e0-4c64-b929-2744bd6e1da7",
+      "operation": "path-grant.applyAcl",
+      "phase": "entry",
+      "elapsedMs": 2869912
+    },
+    {
+      "callId": "17ba337c-c3e0-4c64-b929-2744bd6e1da7",
+      "operation": "path-grant.applyAcl",
+      "phase": "exit",
+      "elapsedMs": 2870065,
+      "code": "OK"
+    },
+    {
+      "callId": "d9cc7cbb-dca1-41df-8ff6-5cbb70627982",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 2904310,
+      "code": "OK"
+    },
+    {
+      "callId": "c197c069-b619-42d5-9524-a3c608f57ff6",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 2904315
+    },
+    {
+      "callId": "c197c069-b619-42d5-9524-a3c608f57ff6",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 2904559,
+      "code": "OK"
+    },
+    {
+      "callId": "d5dcc41a-d801-4f84-a654-07dcec275fb9",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 2904575
+    },
+    {
+      "callId": "d5dcc41a-d801-4f84-a654-07dcec275fb9",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 2904798,
+      "code": "OK"
+    },
+    {
+      "callId": "b5f36cb4-3d72-4c4b-b3d9-3275af6d0d37",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 2904813
+    },
+    {
+      "callId": "b5f36cb4-3d72-4c4b-b3d9-3275af6d0d37",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 2905073,
+      "code": "OK"
+    },
+    {
+      "callId": "84ffc601-090e-4e19-bf05-8b522606d678",
+      "operation": "release.handle",
+      "phase": "entry",
+      "elapsedMs": 2905416
+    },
+    {
+      "callId": "84ffc601-090e-4e19-bf05-8b522606d678",
+      "operation": "release.handle",
+      "phase": "exit",
+      "elapsedMs": 2905416,
+      "code": "WORKSPACE_CONFLICT"
+    }
+  ],
+  "caseCallTimeline": [
+    {
+      "action": "policy.get",
+      "attempt": 1,
+      "startedMs": 1245,
+      "completedMs": 1450,
+      "code": "OK"
+    },
+    {
+      "action": "policy.set",
+      "attempt": 1,
+      "startedMs": 1450,
+      "completedMs": 1598,
+      "code": "OK"
+    },
+    {
+      "action": "scan.run",
+      "attempt": 1,
+      "startedMs": 1598,
+      "completedMs": 1707,
+      "code": "BUSY"
+    },
+    {
+      "action": "scan.run",
+      "attempt": 2,
+      "startedMs": 2217,
+      "completedMs": 73075,
+      "code": "OK"
+    },
+    {
+      "action": "resolve.run",
+      "attempt": 1,
+      "startedMs": 73075,
+      "completedMs": 143387,
+      "code": "OK"
+    },
+    {
+      "action": "review.list",
+      "attempt": 1,
+      "startedMs": 143808,
+      "completedMs": 144219,
+      "code": "OK"
+    },
+    {
+      "action": "decisions.state",
+      "attempt": 1,
+      "startedMs": 144220,
+      "completedMs": 144628,
+      "code": "OK"
+    },
+    {
+      "action": "review.decide",
+      "attempt": 1,
+      "startedMs": 144629,
+      "completedMs": 145359,
+      "code": "OK"
+    },
+    {
+      "action": "decisions.state",
+      "attempt": 1,
+      "startedMs": 145359,
+      "completedMs": 145672,
+      "code": "OK"
+    },
+    {
+      "action": "review.decide",
+      "attempt": 1,
+      "startedMs": 145673,
+      "completedMs": 146381,
+      "code": "OK"
+    },
+    {
+      "action": "region.final-plan",
+      "attempt": 1,
+      "startedMs": 779720,
+      "completedMs": 779912,
+      "code": "BUSY"
+    },
+    {
+      "action": "region.final-plan",
+      "attempt": 2,
+      "startedMs": 780421,
+      "completedMs": 920425,
+      "code": "OK"
+    },
+    {
+      "action": "review.preview",
+      "attempt": 1,
+      "startedMs": 921700,
+      "completedMs": 921895,
+      "code": "BUSY"
+    },
+    {
+      "action": "review.preview",
+      "attempt": 2,
+      "startedMs": 922396,
+      "completedMs": 923601,
+      "code": "OK"
+    }
+  ],
+  "workerFailures": [],
+  "boundary": "real Renderer -> preload -> IPC -> Main -> SidecarHost -> Python; synthetic input staged before window journey"
+}

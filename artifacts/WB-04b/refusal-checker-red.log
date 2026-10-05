@@ -1,0 +1,37 @@
+✔ UTC comparison preserves microseconds and permits only equivalent trailing zeros (1.496ms)
+✔ independent raw manifest refuses changed bytes or any different runner before product import (37.3906ms)
+✔ an assessed report cannot substitute modified raw child output or artifact bytes (53.9392ms)
+✔ native proof requires worker exit, tree/ACL/profile cleanup and one uninterrupted recovery job (0.6361ms)
+✖ duplicate-sign refusal accepts only one error exit 2 inside its completed bound stage (0.7665ms)
+✔ all independently exited phases, ordered stages and separate closing are required (1.1181ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.5724
+
+✖ failing tests:
+
+test at tests\product\release-sign-recovery-window-report.test.mjs:71:1
+✖ duplicate-sign refusal accepts only one error exit 2 inside its completed bound stage (0.7665ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-recovery-window-report.test.mjs:76:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

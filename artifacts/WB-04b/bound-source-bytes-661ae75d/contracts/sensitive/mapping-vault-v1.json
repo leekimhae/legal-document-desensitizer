@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "vaultVersion": "sensitive-vault-v1",
+  "kdfVersion": "vault-kdf-v1",
+  "cipherVersion": "vault-cipher-v1",
+  "kdf": "HKDF-SHA256",
+  "cipher": "AES-256-GCM",
+  "saltBytes": 16,
+  "nonceBytes": 12,
+  "tagBytes": 16,
+  "keyBytes": 32,
+  "masterMinBytes": 32,
+  "recordKinds": [
+    "mapping"
+  ],
+  "bases": [
+    "findings",
+    "records"
+  ],
+  "categoryIds": [
+    "id_card",
+    "credit_code",
+    "bank_card",
+    "plate",
+    "phone",
+    "email",
+    "name",
+    "organization",
+    "court",
+    "case_number",
+    "address",
+    "account"
+  ],
+  "maxRecords": 2000,
+  "maxValues": 20000,
+  "maxPlaintextBytes": 4194304,
+  "mappingSection": "03_实体与映射",
+  "publishRootName": "02_Agent脱敏材料",
+  "secretLabels": [
+    "master",
+    "salt",
+    "nonce",
+    "key",
+    "ciphertext",
+    "value"
+  ],
+  "envelopeFields": [
+    "cipherVersion",
+    "ciphertext",
+    "caseId",
+    "kdfVersion",
+    "kind",
+    "nonce",
+    "plaintextBytes",
+    "recordCount",
+    "salt",
+    "tag",
+    "valueCount",
+    "vaultVersion"
+  ],
+  "associatedDataParts": [
+    "vaultVersion",
+    "kind",
+    "caseId"
+  ],
+  "associatedDataSeparator": "U+001F",
+  "codes": [
+    "SENSITIVE_VAULT_INPUT_INVALID",
+    "SENSITIVE_VAULT_KEY_MISSING",
+    "SENSITIVE_VAULT_NONCE_REUSED",
+    "SENSITIVE_VAULT_AUTH_FAILED",
+    "SENSITIVE_VAULT_REALM_MISMATCH",
+    "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+    "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+    "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+    "SENSITIVE_VAULT_SECRET_IN_LOG"
+  ]
+}

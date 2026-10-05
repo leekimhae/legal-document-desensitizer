@@ -1,0 +1,504 @@
+{
+  "conflicts": [],
+  "decisions": [],
+  "documents": [
+    {
+      "documentId": "p1",
+      "findings": [
+        {
+          "categoryId": "name",
+          "confidencePermille": 880,
+          "contextAfter": "，身份证号 110101198503050039",
+          "contextBefore": "被告人",
+          "end": 5,
+          "entityId": "name-1",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "valid",
+            "plan": "not-applicable",
+            "structure": "valid"
+          },
+          "length": 2,
+          "mentionId": "p1:3",
+          "ruleId": "name:name-role",
+          "start": 3,
+          "suggestedToken": "【姓名1】",
+          "text": "张三",
+          "variant": "name-role",
+          "verified": true
+        },
+        {
+          "categoryId": "id_card",
+          "confidencePermille": 970,
+          "contextAfter": "。本院经审理查明，上述事实有当事人陈述、书证、证",
+          "contextBefore": "被告人张三，身份证号 ",
+          "end": 29,
+          "entityId": "id_card-1",
+          "evidence": {
+            "checksum": "valid",
+            "context": "confirmed",
+            "date": "valid",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "not-applicable",
+            "structure": "not-applicable"
+          },
+          "length": 18,
+          "mentionId": "p1:11",
+          "ruleId": "id_card:id18",
+          "start": 11,
+          "suggestedToken": "【身份证1】",
+          "text": "110101198503050039",
+          "variant": "id18",
+          "verified": true
+        },
+        {
+          "categoryId": "phone",
+          "confidencePermille": 620,
+          "contextAfter": "。",
+          "contextBefore": "，送达回证已经归档留存。另查明，被告人联系电话 ",
+          "end": 1118,
+          "entityId": "phone-1",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "valid",
+            "structure": "not-applicable"
+          },
+          "length": 11,
+          "mentionId": "p1:1107",
+          "ruleId": "phone:mobile",
+          "start": 1107,
+          "suggestedToken": "【电话1】",
+          "text": "13800138000",
+          "variant": "mobile",
+          "verified": true
+        }
+      ],
+      "textLength": 1119,
+      "textSha256": "2ed8d6f6171015e057f373f223f1bd84e0eef8f0b1ec6cd761665abc7ab208d5"
+    },
+    {
+      "documentId": "p2",
+      "findings": [
+        {
+          "categoryId": "name",
+          "confidencePermille": 880,
+          "contextAfter": "，身份证号为 11010119850305003",
+          "contextBefore": "被害人",
+          "end": 5,
+          "entityId": "name-1",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "valid",
+            "plan": "not-applicable",
+            "structure": "valid"
+          },
+          "length": 2,
+          "mentionId": "p2:3",
+          "ruleId": "name:name-role",
+          "start": 3,
+          "suggestedToken": "【姓名1】",
+          "text": "张三",
+          "variant": "name-role",
+          "verified": true
+        },
+        {
+          "categoryId": "id_card",
+          "confidencePermille": 970,
+          "contextAfter": "。本院经审理查明，上述事实有当事人陈述、书证、证",
+          "contextBefore": "被害人张三，身份证号为 ",
+          "end": 30,
+          "entityId": "id_card-1",
+          "evidence": {
+            "checksum": "valid",
+            "context": "confirmed",
+            "date": "valid",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "not-applicable",
+            "structure": "not-applicable"
+          },
+          "length": 18,
+          "mentionId": "p2:12",
+          "ruleId": "id_card:id18",
+          "start": 12,
+          "suggestedToken": "【身份证1】",
+          "text": "110101198503050039",
+          "variant": "id18",
+          "verified": true
+        },
+        {
+          "categoryId": "bank_card",
+          "confidencePermille": 760,
+          "contextAfter": " 已于当日冻结。",
+          "contextBefore": "，卷宗材料齐备，送达回证已经归档留存。涉案账户 ",
+          "end": 1120,
+          "entityId": "bank_card-1",
+          "evidence": {
+            "checksum": "valid",
+            "context": "none",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "not-applicable",
+            "structure": "not-applicable"
+          },
+          "length": 19,
+          "mentionId": "p2:1101",
+          "ruleId": "bank_card:plain",
+          "start": 1101,
+          "suggestedToken": "【银行卡1】",
+          "text": "6222020200001234562",
+          "variant": "plain",
+          "verified": true
+        }
+      ],
+      "textLength": 1128,
+      "textSha256": "514f085809a9fb596a158d97285bacce6731c507d149a61fa25c2b83c8cc38e8"
+    },
+    {
+      "documentId": "p3",
+      "findings": [
+        {
+          "categoryId": "name",
+          "confidencePermille": 880,
+          "contextAfter": "，身份证号 110101199003070011",
+          "contextBefore": "证人",
+          "end": 4,
+          "entityId": "name-2",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "confirmed",
+            "date": "not-applicable",
+            "fold": "none",
+            "lexicon": "valid",
+            "plan": "not-applicable",
+            "structure": "valid"
+          },
+          "length": 2,
+          "mentionId": "p3:2",
+          "ruleId": "name:name-role",
+          "start": 2,
+          "suggestedToken": "【姓名2】",
+          "text": "李四",
+          "variant": "name-role",
+          "verified": true
+        },
+        {
+          "categoryId": "id_card",
+          "confidencePermille": 970,
+          "contextAfter": "。本院经审理查明，上述事实有当事人陈述、书证、证",
+          "contextBefore": "证人李四，身份证号 ",
+          "end": 28,
+          "entityId": "id_card-2",
+          "evidence": {
+            "checksum": "valid",
+            "context": "confirmed",
+            "date": "valid",
+            "fold": "none",
+            "lexicon": "not-applicable",
+            "plan": "not-applicable",
+            "structure": "not-applicable"
+          },
+          "length": 18,
+          "mentionId": "p3:10",
+          "ruleId": "id_card:id18",
+          "start": 10,
+          "suggestedToken": "【身份证2】",
+          "text": "110101199003070011",
+          "variant": "id18",
+          "verified": true
+        },
+        {
+          "categoryId": "email",
+          "confidencePermille": 820,
+          "contextAfter": " 已经核对。",
+          "contextBefore": "，卷宗材料齐备，送达回证已经归档留存。联系方式 ",
+          "end": 1115,
+          "entityId": "email-1",
+          "evidence": {
+            "checksum": "not-applicable",
+            "context": "none",
+            "date": "not-applicable",
+            "fold": "ocr",
+            "lexicon": "not-applicable",
+            "plan": "not-applicable",
+            "structure": "valid"
+          },
+          "length": 16,
+          "mentionId": "p3:1099",
+          "ruleId": "email:email",
+          "start": 1099,
+          "suggestedToken": "【邮箱1】",
+          "text": "lisi@example.com",
+          "variant": "email",
+          "verified": true
+        }
+      ],
+      "textLength": 1121,
+      "textSha256": "fe1b4930251bc2d711809d22885225291dc9b1d120457e4cb77336f490dd88e8"
+    }
+  ],
+  "enabled": [
+    "id_card",
+    "credit_code",
+    "bank_card",
+    "plate",
+    "phone",
+    "email",
+    "name",
+    "organization",
+    "court",
+    "case_number",
+    "address",
+    "account"
+  ],
+  "entities": [
+    {
+      "basis": "anchor",
+      "categoryId": "name",
+      "documentIds": [
+        "p1",
+        "p2"
+      ],
+      "entityId": "name-1",
+      "mentionIds": [
+        "p1:3",
+        "p2:3"
+      ],
+      "ordinal": 1,
+      "surfaceForms": [
+        "张三"
+      ],
+      "token": "【姓名1】"
+    },
+    {
+      "basis": "identity",
+      "categoryId": "id_card",
+      "documentIds": [
+        "p1",
+        "p2"
+      ],
+      "entityId": "id_card-1",
+      "mentionIds": [
+        "p1:11",
+        "p2:12"
+      ],
+      "ordinal": 1,
+      "surfaceForms": [
+        "110101198503050039"
+      ],
+      "token": "【身份证1】"
+    },
+    {
+      "basis": "identity",
+      "categoryId": "phone",
+      "documentIds": [
+        "p1"
+      ],
+      "entityId": "phone-1",
+      "mentionIds": [
+        "p1:1107"
+      ],
+      "ordinal": 1,
+      "surfaceForms": [
+        "13800138000"
+      ],
+      "token": "【电话1】"
+    },
+    {
+      "basis": "identity",
+      "categoryId": "bank_card",
+      "documentIds": [
+        "p2"
+      ],
+      "entityId": "bank_card-1",
+      "mentionIds": [
+        "p2:1101"
+      ],
+      "ordinal": 1,
+      "surfaceForms": [
+        "6222020200001234562"
+      ],
+      "token": "【银行卡1】"
+    },
+    {
+      "basis": "anchor",
+      "categoryId": "name",
+      "documentIds": [
+        "p3"
+      ],
+      "entityId": "name-2",
+      "mentionIds": [
+        "p3:2"
+      ],
+      "ordinal": 2,
+      "surfaceForms": [
+        "李四"
+      ],
+      "token": "【姓名2】"
+    },
+    {
+      "basis": "identity",
+      "categoryId": "id_card",
+      "documentIds": [
+        "p3"
+      ],
+      "entityId": "id_card-2",
+      "mentionIds": [
+        "p3:10"
+      ],
+      "ordinal": 2,
+      "surfaceForms": [
+        "110101199003070011"
+      ],
+      "token": "【身份证2】"
+    },
+    {
+      "basis": "identity",
+      "categoryId": "email",
+      "documentIds": [
+        "p3"
+      ],
+      "entityId": "email-1",
+      "mentionIds": [
+        "p3:1099"
+      ],
+      "ordinal": 1,
+      "surfaceForms": [
+        "lisi@example.com"
+      ],
+      "token": "【邮箱1】"
+    }
+  ],
+  "groups": [
+    {
+      "categoryId": "name",
+      "entityIds": [
+        "name-1"
+      ],
+      "groupId": "name#1",
+      "mentionIds": [
+        "p1:3",
+        "p2:3"
+      ],
+      "outcome": "single",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "id_card",
+      "entityIds": [
+        "id_card-1"
+      ],
+      "groupId": "id_card#1",
+      "mentionIds": [
+        "p1:11",
+        "p2:12"
+      ],
+      "outcome": "identity",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "phone",
+      "entityIds": [
+        "phone-1"
+      ],
+      "groupId": "phone#1",
+      "mentionIds": [
+        "p1:1107"
+      ],
+      "outcome": "identity",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "bank_card",
+      "entityIds": [
+        "bank_card-1"
+      ],
+      "groupId": "bank_card#1",
+      "mentionIds": [
+        "p2:1101"
+      ],
+      "outcome": "identity",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "name",
+      "entityIds": [
+        "name-2"
+      ],
+      "groupId": "name#2",
+      "mentionIds": [
+        "p3:2"
+      ],
+      "outcome": "single",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "id_card",
+      "entityIds": [
+        "id_card-2"
+      ],
+      "groupId": "id_card#2",
+      "mentionIds": [
+        "p3:10"
+      ],
+      "outcome": "identity",
+      "unresolvedMentionIds": []
+    },
+    {
+      "categoryId": "email",
+      "entityIds": [
+        "email-1"
+      ],
+      "groupId": "email#1",
+      "mentionIds": [
+        "p3:1099"
+      ],
+      "outcome": "identity",
+      "unresolvedMentionIds": []
+    }
+  ],
+  "normalizationVersion": "resolution-normalization-v1",
+  "policyVersion": "sensitive-policy-v2",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "resolved": true,
+  "ruleSetVersion": "sensitive-rules-v4",
+  "stats": {
+    "basisCounts": {
+      "anchor": 2,
+      "identity": 5
+    },
+    "byCategory": {
+      "bank_card": 1,
+      "email": 1,
+      "id_card": 2,
+      "name": 2,
+      "phone": 1
+    },
+    "conflictCount": 0,
+    "decisionCount": 0,
+    "documentCount": 3,
+    "entityCount": 7,
+    "mentionCount": 9,
+    "mentionsByCategory": {
+      "bank_card": 1,
+      "email": 1,
+      "id_card": 3,
+      "name": 3,
+      "phone": 1
+    },
+    "unifiedEntityCount": 2,
+    "unresolvedMentionCount": 0
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "indexVersion": "agent-index-v1",
+  "entryKinds": [
+    "document",
+    "table",
+    "asset"
+  ],
+  "excludedCodes": [
+    "SENSITIVE_AGENT_LINK_ESCAPES_RELEASE",
+    "SENSITIVE_AGENT_DIRECTORY_ALREADY_WALKED",
+    "SENSITIVE_AGENT_NAME_COLLISION"
+  ],
+  "boundaryFiles": [
+    {
+      "path": "案件材料索引.md",
+      "role": "index"
+    }
+  ],
+  "boundaryRoles": [
+    "index"
+  ],
+  "entryKeys": [
+    "path",
+    "kind",
+    "byteSize",
+    "digest"
+  ],
+  "excludedKeys": [
+    "path",
+    "code"
+  ],
+  "boundaryKeys": [
+    "path",
+    "role"
+  ],
+  "aliasKeys": [
+    "digest",
+    "paths"
+  ],
+  "instructionsKeys": [
+    "path",
+    "digest"
+  ],
+  "countKeys": [
+    "entryCount",
+    "documentCount",
+    "tableCount",
+    "assetCount",
+    "excludedCount",
+    "byteCount",
+    "distinctDigestCount",
+    "aliasGroupCount",
+    "longestPathLength"
+  ],
+  "indexKeys": [
+    "schemaVersion",
+    "indexVersion",
+    "releaseId",
+    "entries",
+    "excluded",
+    "boundaryDocuments",
+    "aliasGroups",
+    "counts",
+    "sourceReportDigest",
+    "instructions",
+    "indexDigest"
+  ],
+  "factValueKeys": [
+    "releaseId",
+    "entryCount",
+    "documentCount",
+    "tableCount",
+    "assetCount",
+    "excludedCount",
+    "byteCount",
+    "distinctDigestCount",
+    "aliasGroupCount",
+    "longestPathLength",
+    "sourceReportDigest"
+  ],
+  "factListKeys": [
+    "entry",
+    "excluded",
+    "boundary",
+    "code"
+  ],
+  "factsOpen": "--- facts ---",
+  "factsClose": "--- end facts ---",
+  "requestCodes": [
+    "SENSITIVE_AGENT_REQUEST_INVALID",
+    "SENSITIVE_AGENT_PATH_OUTSIDE_RELEASE",
+    "SENSITIVE_AGENT_LINK_ESCAPES_RELEASE",
+    "SENSITIVE_AGENT_NOT_IN_INDEX"
+  ],
+  "buildCodes": [
+    "SENSITIVE_AGENT_RELEASE_INVALID",
+    "SENSITIVE_AGENT_REPORT_INVALID",
+    "SENSITIVE_AGENT_ENTRY_TOO_LARGE",
+    "SENSITIVE_AGENT_TOO_MANY_ENTRIES",
+    "SENSITIVE_AGENT_DOCUMENT_MISSING",
+    "SENSITIVE_AGENT_DOCUMENT_UNREPORTED",
+    "SENSITIVE_AGENT_RELEASE_NOT_CLEANED",
+    "SENSITIVE_AGENT_DIGEST_MISMATCH"
+  ],
+  "guardCodes": [
+    "SENSITIVE_AGENT_WALK_UNSTABLE",
+    "SENSITIVE_AGENT_INSTRUCTION_DRIFT"
+  ],
+  "codes": [
+    "SENSITIVE_AGENT_REQUEST_INVALID",
+    "SENSITIVE_AGENT_PATH_OUTSIDE_RELEASE",
+    "SENSITIVE_AGENT_LINK_ESCAPES_RELEASE",
+    "SENSITIVE_AGENT_NOT_IN_INDEX",
+    "SENSITIVE_AGENT_RELEASE_INVALID",
+    "SENSITIVE_AGENT_REPORT_INVALID",
+    "SENSITIVE_AGENT_ENTRY_TOO_LARGE",
+    "SENSITIVE_AGENT_TOO_MANY_ENTRIES",
+    "SENSITIVE_AGENT_DOCUMENT_MISSING",
+    "SENSITIVE_AGENT_DOCUMENT_UNREPORTED",
+    "SENSITIVE_AGENT_RELEASE_NOT_CLEANED",
+    "SENSITIVE_AGENT_DIGEST_MISMATCH",
+    "SENSITIVE_AGENT_WALK_UNSTABLE",
+    "SENSITIVE_AGENT_INSTRUCTION_DRIFT"
+  ],
+  "messages": {
+    "SENSITIVE_AGENT_REQUEST_INVALID": "请求不是一条本目录内的相对路径",
+    "SENSITIVE_AGENT_PATH_OUTSIDE_RELEASE": "按分段解析后落在本目录之外",
+    "SENSITIVE_AGENT_LINK_ESCAPES_RELEASE": "路径写在本目录里，落点在本目录外",
+    "SENSITIVE_AGENT_NOT_IN_INDEX": "在本目录内，但不在材料清单里",
+    "SENSITIVE_AGENT_RELEASE_INVALID": "根目录不存在或不是目录",
+    "SENSITIVE_AGENT_REPORT_INVALID": "报告不是本层认识的那一份",
+    "SENSITIVE_AGENT_ENTRY_TOO_LARGE": "单份文件超过字节上限",
+    "SENSITIVE_AGENT_TOO_MANY_ENTRIES": "条目数超过上限",
+    "SENSITIVE_AGENT_DOCUMENT_MISSING": "报告里有这份文书，盘上没有",
+    "SENSITIVE_AGENT_DOCUMENT_UNREPORTED": "盘上有这份文书，报告里没有",
+    "SENSITIVE_AGENT_RELEASE_NOT_CLEANED": "盘上这份文书的字节是原文，不是安全文本",
+    "SENSITIVE_AGENT_DIGEST_MISMATCH": "盘上这份文书的字节既不是安全文本也不是原文",
+    "SENSITIVE_AGENT_WALK_UNSTABLE": "走盘给出的条目落不进本层自己的清单",
+    "SENSITIVE_AGENT_INSTRUCTION_DRIFT": "说明里的事实与清单自身算出的不一致"
+  },
+  "documentsPrefix": "documents/",
+  "documentSuffix": ".md",
+  "pathOrder": "utf8-bytes",
+  "pathCase": "insensitive",
+  "digestRule": "sha256-over-bytes-as-they-are-on-disk",
+  "maxEntries": 512,
+  "maxFileBytes": 1048576
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "syntheticOnly": true,
+  "cases": [
+    {
+      "id": "text-english",
+      "file": "text-english.pdf",
+      "sha256": "1a68ee97d43fc0c118728b96d0991914b32ff38a651da1e53da68cfe3fa06422",
+      "engine": "markitdown",
+      "reason": null,
+      "pages": 1
+    },
+    {
+      "id": "text-chinese",
+      "file": "text-chinese.pdf",
+      "sha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b",
+      "engine": "markitdown",
+      "reason": null,
+      "pages": 1
+    },
+    {
+      "id": "text-short",
+      "file": "text-short.pdf",
+      "sha256": "7c28965b5fdfb0bbe3f9680ac72a78d1eccb10ee66c8fef0780bfc8111161033",
+      "engine": "markitdown",
+      "reason": null,
+      "pages": 1
+    },
+    {
+      "id": "text-blank-page",
+      "file": "text-blank-page.pdf",
+      "sha256": "ef21864dde3220fca24a0da873c108a95e45f1dc7a8e69c94bf8433253a09388",
+      "engine": "markitdown",
+      "reason": null,
+      "pages": 2
+    },
+    {
+      "id": "scan-only",
+      "file": "scan-only.pdf",
+      "sha256": "bc66279cc3abf6baf483ab1e8e9c03a0ed209d1b7ee5f7e7dbf11675441d305f",
+      "engine": "mineru",
+      "reason": "NO_TEXT_LAYER",
+      "pages": 1
+    },
+    {
+      "id": "mixed-pages",
+      "file": "mixed-pages.pdf",
+      "sha256": "f6582705ee5369380ae5ae2661f7f76d4eea8995b8a8bcb50f51df9705df5cfa",
+      "engine": "mineru",
+      "reason": "NO_TEXT_LAYER",
+      "pages": 2
+    },
+    {
+      "id": "sparse-layer",
+      "file": "sparse-layer.pdf",
+      "sha256": "fd0bd68f63932a4c5af3bf470f2d2b38b944e3811cdc393d1e9620ac57afc62b",
+      "engine": "mineru",
+      "reason": "SPARSE_TEXT",
+      "pages": 1
+    },
+    {
+      "id": "image-dominant",
+      "file": "image-dominant.pdf",
+      "sha256": "6d0d47f2fbc912e0f554d7206c094fe11f95c4341fdacb3258872b5f34774aa7",
+      "engine": "mineru",
+      "reason": "IMAGE_DOMINANT",
+      "pages": 1
+    },
+    {
+      "id": "scan-long-header",
+      "file": "scan-long-header.pdf",
+      "sha256": "9228f4894a961a356044cc70963d711cad470bcd547889ea7fbd294e3695a276",
+      "engine": "mineru",
+      "reason": "IMAGE_DOMINANT",
+      "pages": 1
+    },
+    {
+      "id": "replacement-glyphs",
+      "file": "replacement-glyphs.pdf",
+      "sha256": "a85b0480b17f94289fa256782bd1db5ed6075e9b6896bc51adc88dcc45db6147",
+      "engine": "mineru",
+      "reason": "GARBLED_TEXT",
+      "pages": 1
+    },
+    {
+      "id": "private-glyphs",
+      "file": "private-glyphs.pdf",
+      "sha256": "26bcbde9e06497c75219d34b4187aa7fd57dd4d5fc8ac1b6461051a2690cbc71",
+      "engine": "mineru",
+      "reason": "GARBLED_TEXT",
+      "pages": 1
+    },
+    {
+      "id": "cid-glyphs",
+      "file": "cid-glyphs.pdf",
+      "sha256": "8e1cf63df535dbfc5563fae16cc939ab5006e8d514a9e0a3513347771048b08a",
+      "engine": "mineru",
+      "reason": "GARBLED_TEXT",
+      "pages": 1
+    },
+    {
+      "id": "repeated-glyphs",
+      "file": "repeated-glyphs.pdf",
+      "sha256": "95f0612797668470fa549fb4a5459f0821d0fdd718137ffd28d8cd4876fefe00",
+      "engine": "mineru",
+      "reason": "REPEATED_GLYPHS",
+      "pages": 1
+    },
+    {
+      "id": "empty-document",
+      "file": "empty-document.pdf",
+      "sha256": "49e4b174eb0d6e875ec14741a50c8510dcf4778e54c6ad7f8d20fa9a5f0b9711",
+      "engine": "mineru",
+      "reason": "NO_TEXT_LAYER",
+      "pages": 1
+    },
+    {
+      "id": "broken",
+      "file": "broken.pdf",
+      "sha256": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30",
+      "error": "INVALID_PDF"
+    }
+  ]
+}

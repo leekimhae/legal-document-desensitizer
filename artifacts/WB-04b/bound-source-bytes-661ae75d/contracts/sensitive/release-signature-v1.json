@@ -1,0 +1,206 @@
+{
+  "auditCodes": [
+    "SENSITIVE_AUDIT_INPUT_INVALID",
+    "SENSITIVE_AUDIT_FIELD_UNKNOWN",
+    "SENSITIVE_AUDIT_ACTION_UNKNOWN",
+    "SENSITIVE_AUDIT_OUTCOME_UNKNOWN",
+    "SENSITIVE_AUDIT_ACTOR_INVALID",
+    "SENSITIVE_AUDIT_OBJECT_ID_INVALID",
+    "SENSITIVE_AUDIT_CORRELATION_INVALID",
+    "SENSITIVE_AUDIT_TIME_INVALID",
+    "SENSITIVE_AUDIT_COUNT_INVALID",
+    "SENSITIVE_AUDIT_TARGET_FORBIDDEN",
+    "SENSITIVE_AUDIT_WRITE_FAILED"
+  ],
+  "codes": [
+    "SENSITIVE_SIGN_INPUT_INVALID",
+    "SENSITIVE_SIGN_FIELD_UNKNOWN",
+    "SENSITIVE_SIGN_REVIEWER_INVALID",
+    "SENSITIVE_SIGN_CORRELATION_INVALID",
+    "SENSITIVE_SIGN_TIME_INVALID",
+    "SENSITIVE_SIGN_MANIFEST_INVALID",
+    "SENSITIVE_SIGN_REPORT_ABSENT",
+    "SENSITIVE_SIGN_REPORT_DRIFT",
+    "SENSITIVE_SIGN_REPORT_BLOCKED",
+    "SENSITIVE_SIGN_MATERIAL_MISSING",
+    "SENSITIVE_SIGN_MATERIAL_MISMATCH",
+    "SENSITIVE_SIGN_ALREADY_SIGNED",
+    "SENSITIVE_SIGN_LEDGER_INVALID",
+    "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+    "SENSITIVE_SIGN_WRITE_FAILED"
+  ],
+  "correlationPattern": "^[A-Za-z0-9._-]{1,64}$",
+  "fieldKinds": [
+    "release",
+    "signer",
+    "rules",
+    "report",
+    "materials",
+    "identifier",
+    "outcome"
+  ],
+  "fieldRules": [
+    "no-document-text",
+    "no-key-material",
+    "no-restored-value",
+    "no-absolute-path",
+    "closed-set"
+  ],
+  "fields": [
+    {
+      "kind": "outcome",
+      "name": "recordVersion"
+    },
+    {
+      "kind": "release",
+      "name": "releaseId"
+    },
+    {
+      "kind": "release",
+      "name": "manifestDigest"
+    },
+    {
+      "kind": "signer",
+      "name": "reviewer"
+    },
+    {
+      "kind": "rules",
+      "name": "ruleSetVersion"
+    },
+    {
+      "kind": "rules",
+      "name": "policyVersion"
+    },
+    {
+      "kind": "report",
+      "name": "reportDigest"
+    },
+    {
+      "kind": "report",
+      "name": "reportDocumentCount"
+    },
+    {
+      "kind": "report",
+      "name": "reportRefusedCount"
+    },
+    {
+      "kind": "materials",
+      "name": "materialCount"
+    },
+    {
+      "kind": "materials",
+      "name": "materialRoot"
+    },
+    {
+      "kind": "outcome",
+      "name": "signedAt"
+    },
+    {
+      "kind": "identifier",
+      "name": "correlationId"
+    }
+  ],
+  "limits": {
+    "correlationChars": 64,
+    "digestChars": 64,
+    "materialBytes": 1048576,
+    "materials": 4096,
+    "reviewerChars": 64
+  },
+  "manifestKeys": [
+    "schemaVersion",
+    "releaseVersion",
+    "releaseId",
+    "entries",
+    "counts",
+    "contentDigest",
+    "provenance"
+  ],
+  "manifestName": "manifest.json",
+  "materialKeys": [
+    "path",
+    "byteSize",
+    "digest"
+  ],
+  "policyVersion": "sensitive-policy-v2",
+  "provenanceKeys": [
+    "sourcePlanDigest",
+    "indexDigest",
+    "reportDigest"
+  ],
+  "recordVersion": "release-signature-v1",
+  "redaction": "[已屏蔽]",
+  "reportKeys": [
+    "schemaVersion",
+    "publishVersion",
+    "releaseId",
+    "documents",
+    "findings",
+    "byKind",
+    "byFamily",
+    "stats",
+    "reportDigest"
+  ],
+  "reportStatsKeys": [
+    "documentCount",
+    "converged",
+    "refusedReferenceCount"
+  ],
+  "reviewerPattern": "^[A-Za-z0-9._-]{1,64}$",
+  "ruleSetVersion": "sensitive-rules-v4",
+  "schemaVersion": 1,
+  "screenPolicy": [
+    {
+      "field": "reviewer",
+      "policy": "refuse"
+    },
+    {
+      "field": "correlationId",
+      "policy": "rewrite"
+    }
+  ],
+  "scrubbedFields": [
+    "reviewer",
+    "correlationId"
+  ],
+  "signVersion": "sensitive-signature-v1",
+  "signatureName": "release-signatures.jsonl",
+  "signatureSection": "04_审计与恢复",
+  "signatureTempSuffix": ".writing",
+  "stepKinds": [
+    {
+      "kind": "signer",
+      "step": "reviewer-recorded"
+    },
+    {
+      "kind": "rules",
+      "step": "rules-version-recorded"
+    },
+    {
+      "kind": "report",
+      "step": "report-attested"
+    },
+    {
+      "kind": "materials",
+      "step": "materials-rehashed"
+    }
+  ],
+  "steps": [
+    "reviewer-recorded",
+    "rules-version-recorded",
+    "report-attested",
+    "materials-rehashed"
+  ],
+  "vaultCodes": [
+    "SENSITIVE_VAULT_INPUT_INVALID",
+    "SENSITIVE_VAULT_KEY_MISSING",
+    "SENSITIVE_VAULT_NONCE_REUSED",
+    "SENSITIVE_VAULT_AUTH_FAILED",
+    "SENSITIVE_VAULT_REALM_MISMATCH",
+    "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+    "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+    "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+    "SENSITIVE_VAULT_SECRET_IN_LOG"
+  ],
+  "vaultVersion": "sensitive-vault-v1"
+}

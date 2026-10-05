@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "notes": "跨语言拒绝用例：离线工作的律师端（TypeScript）与扫描引擎（Python）必须对同一份类别选择给出同一个具名拒绝码。任一侧单独漂移都会让本文件对应的测试失败。T05.3 把 12 个类别全部实现，因此「尚无规则的类别」不再能由任何输入触发；该码仍留在两侧的拒绝词汇表里，并由目录的 implemented 标志驱动（见 policy-refusals-v1 说明与 sensitive-policy-v2 的版本变更）。",
+  "refused": [
+    { "note": "不是对象", "input": null, "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "字符串不是设置", "input": "id_card", "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "数组不是设置", "input": ["id_card"], "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "缺少 enabled", "input": {}, "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "enabled 不是数组", "input": { "enabled": "id_card" }, "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "空选择等于没有做复核", "input": { "enabled": [] }, "code": "SENSITIVE_POLICY_EMPTY" },
+    { "note": "重复选择", "input": { "enabled": ["id_card", "id_card"] }, "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "成员不是类别 id", "input": { "enabled": ["id_card", 7] }, "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "未知类别", "input": { "enabled": ["nope"] }, "code": "SENSITIVE_CATEGORY_UNKNOWN" },
+    { "note": "有效类别旁的未知类别", "input": { "enabled": ["id_card", "nope"] }, "code": "SENSITIVE_CATEGORY_UNKNOWN" },
+    { "note": "类别的拼写变体不是类别（大小写与下划线都属于未知）", "input": { "enabled": ["caseNumber", "case-number"] }, "code": "SENSITIVE_CATEGORY_UNKNOWN" },
+    { "note": "多余字段", "input": { "enabled": ["id_card"], "extra": 1 }, "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "上一版策略契约：v1 的同一个文档在本版含义不同（那时 name 是具名拒绝），因此版本不同即拒绝", "input": { "enabled": ["id_card"], "policyVersion": "sensitive-policy-v1" }, "code": "SENSITIVE_POLICY_INVALID" },
+    { "note": "未知策略版本", "input": { "enabled": ["id_card"], "policyVersion": "sensitive-policy-v3" }, "code": "SENSITIVE_POLICY_INVALID" }
+  ],
+  "accepted": [
+    { "note": "只选一类", "input": { "enabled": ["email"] },
+      "enabled": ["email"], "disabled": ["id_card", "credit_code", "bank_card", "plate", "phone", "name", "organization", "court", "case_number", "address", "account"] },
+    { "note": "点击顺序不影响扫描顺序", "input": { "enabled": ["email", "id_card", "phone"] },
+      "enabled": ["id_card", "phone", "email"], "disabled": ["credit_code", "bank_card", "plate", "name", "organization", "court", "case_number", "address", "account"] },
+    { "note": "版本可省略", "input": { "enabled": ["phone"] },
+      "enabled": ["phone"], "disabled": ["id_card", "credit_code", "bank_card", "plate", "email", "name", "organization", "court", "case_number", "address", "account"] },
+    { "note": "显式版本", "input": { "policyVersion": "sensitive-policy-v2", "enabled": ["bank_card"] },
+      "enabled": ["bank_card"], "disabled": ["id_card", "credit_code", "plate", "phone", "email", "name", "organization", "court", "case_number", "address", "account"] },
+    { "note": "T05.3 之前会被具名拒绝的类别，现在是一份合法选择", "input": { "enabled": ["name", "organization", "court", "case_number", "address", "account"] },
+      "enabled": ["name", "organization", "court", "case_number", "address", "account"], "disabled": ["id_card", "credit_code", "bank_card", "plate", "phone", "email"] },
+    { "note": "全部选择", "input": { "enabled": ["account", "address", "case_number", "court", "organization", "name", "email", "phone", "plate", "bank_card", "credit_code", "id_card"] },
+      "enabled": ["id_card", "credit_code", "bank_card", "plate", "phone", "email", "name", "organization", "court", "case_number", "address", "account"], "disabled": [] }
+  ]
+}

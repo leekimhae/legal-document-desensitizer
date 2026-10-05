@@ -1,0 +1,54 @@
+{
+  "name": "legal-document-desensitizer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": "24.19.0"
+  },
+  "scripts": {
+    "postinstall": "install-electron",
+    "dev": "electron-vite dev --config desktop/electron.vite.config.ts",
+    "build": "pnpm typecheck && electron-vite build --config desktop/electron.vite.config.ts",
+    "build:native": "node tools/windows/build-path-broker.mjs && node tools/windows/build-sidecar-host.mjs && node tools/windows/build-mineru-host.mjs && node tools/windows/build-secret-prompt.mjs",
+    "start": "electron-vite preview --config desktop/electron.vite.config.ts",
+    "test": "pnpm build:native && node --test tests/product/*.test.mjs && pnpm --dir demo test",
+    "lint": "oxlint desktop tools tests/product",
+    "typecheck": "tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false",
+    "prepare:python": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/windows/prepare-python-runtime.ps1",
+    "verify:python": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/windows/verify-python-appcontainer.ps1",
+    "acceptance:ui": "node tools/acceptance/capture-workbench.mjs",
+    "acceptance:security": "pnpm build && node tools/acceptance/run-security-window.mjs",
+    "acceptance:ipc": "pnpm build && node tools/acceptance/run-ipc-window.mjs",
+    "acceptance:shell": "pnpm build && node tools/acceptance/run-shell-window.mjs",
+    "acceptance:workspace": "pnpm build && node tools/acceptance/run-workspace-window.mjs",
+    "acceptance:import": "pnpm build && node tools/acceptance/run-import-window.mjs",
+    "acceptance:case": "pnpm build:native && pnpm build && node tools/acceptance/run-case-window.mjs",
+    "acceptance:wb03-window": "pnpm build:native && pnpm build && node tools/acceptance/run-case-ipc-window.mjs",
+    "acceptance:wb03-review-ui": "pnpm build && node tools/acceptance/run-case-review-ui-window.mjs",
+    "acceptance:wb03-safe-image": "pnpm build && node tools/acceptance/run-case-safe-image-window.mjs",
+    "acceptance:paths": "node tools/windows/build-path-broker.mjs && node tools/acceptance/run-path-grants.mjs",
+    "refresh:remaining": "node tools/acceptance/run-refresh-remaining.mjs",
+    "refresh:trial": "node tools/acceptance/run-refresh-remaining.mjs --only run-path-grants",
+    "schema:export": "node tools/ipc/export-schemas.mjs",
+    "schema:check": "node tools/ipc/export-schemas.mjs --check"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "electron": "44.1.1",
+    "electron-vite": "5.0.0",
+    "oxlint": "1.76.0",
+    "typescript": "5.9.3",
+    "vite": "7.2.6"
+  }
+}

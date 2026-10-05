@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "auditId": "T00.4",
+  "observedAt": "2026-09-02",
+  "scopeNote": "Reproduction probe against the T00.1-pinned upstream commit using original synthetic fixtures only; this is not a product dependency or quality baseline.",
+  "source": {
+    "repository": "https://github.com/Lirunyi-123/legal-document-desensitizer",
+    "commit": "033b1e545bddf43d96d626d2b97783ef9316cb83",
+    "tree": "49abdfdf995c83e090890235cfaeaa065d213317",
+    "archiveUrl": "https://github.com/Lirunyi-123/legal-document-desensitizer/archive/033b1e545bddf43d96d626d2b97783ef9316cb83.zip",
+    "observedArchiveSha256": "0a199f4c493894cc11065a75b1a4bd8b983983f834eb1a0addb77f484df11287"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "architecture": "x64",
+    "python": "CPython 3.12.13",
+    "utf8Environment": {
+      "PYTHONUTF8": "1",
+      "PYTHONIOENCODING": "utf-8"
+    },
+    "offlineEnvironment": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HTTP_PROXY": "http://127.0.0.1:9",
+      "HTTPS_PROXY": "http://127.0.0.1:9",
+      "ALL_PROXY": "http://127.0.0.1:9",
+      "NO_PROXY": ""
+    },
+    "isolatedProfileVariables": [
+      "USERPROFILE",
+      "HOME",
+      "APPDATA",
+      "LOCALAPPDATA",
+      "TEMP",
+      "TMP"
+    ],
+    "resolvedProbePackages": [
+      "cffi==2.1.1",
+      "cryptography==50.0.1",
+      "et_xmlfile==2.0.0",
+      "jieba==0.42.1",
+      "lxml==6.1.3",
+      "openpyxl==3.1.5",
+      "pycparser==3.0",
+      "pymupdf==1.28.2",
+      "python-docx==1.2.0",
+      "typing_extensions==4.16.0"
+    ],
+    "dependencyCaveat": "Versions are the one-time 2026-09-02 resolution of upstream lower-bound requirements, not an approved product lock or offline artifact set."
+  },
+  "policy": {
+    "fixtureData": "original-synthetic-only",
+    "sourceCopied": false,
+    "upstreamCorporaCopied": false,
+    "runtimeNetwork": "managed-sandbox-deny-all-with-invalid-loopback-proxies",
+    "externalModelsUsed": false,
+    "dynamicDownloadsDuringObservation": false,
+    "temporarySourceAndVirtualenv": true,
+    "uniqueTemporaryUserProfile": true,
+    "productDependencyApproved": false,
+    "automaticUpstreamExecution": false
+  },
+  "fixtures": [
+    {
+      "path": "benign/legal-paragraph.txt",
+      "classification": "benign-input",
+      "purpose": "Exact UTF-8 stdin masking output",
+      "bytes": 98,
+      "sha256": "db9f0269b0f19677afbf2b0cc9d5fff17253e6b6a53d9557be91caacba33fcea"
+    },
+    {
+      "path": "benign/legal-paragraph.masked.txt",
+      "classification": "expected-output",
+      "purpose": "Hand-reviewed expected masking output",
+      "bytes": 111,
+      "sha256": "30e9fa40e5b49ce9a384f7cbf4b6282e05f6f2b2ab921a6b7959696079f0a4b8"
+    },
+    {
+      "path": "benign/synthetic-evaluation.jsonl",
+      "classification": "benign-input",
+      "purpose": "Four original evaluation cases with four positives and one negative assertion",
+      "bytes": 790,
+      "sha256": "cbd9cbf03c3b00359b850013a5ad3929713a38f0daf05f8d830b73add4c8da56"
+    },
+    {
+      "path": "failures/malformed-corpus.jsonl",
+      "classification": "malformed-input",
+      "purpose": "Truncated JSONL parser failure",
+      "bytes": 43,
+      "sha256": "7cd27e0b406d8a378d2efa3a3ee12971c874f41b721d945bd5d7f4047bfea59d"
+    },
+    {
+      "path": "failures/not-a-docx.docx",
+      "classification": "malformed-input",
+      "purpose": "Mislabeled non-ZIP Office document failure",
+      "bytes": 92,
+      "sha256": "b62c75a9e53af01fb13dcc69f0ab6d5cdb102cb19ca228dd2fbbc670b37ccf9f"
+    },
+    {
+      "path": "failures/truncated.pdf",
+      "classification": "malformed-input",
+      "purpose": "Truncated PDF parser failure",
+      "bytes": 107,
+      "sha256": "baf451cd27bc20c9aa637e90138b2d79bc19a581c297993578120bda27f2dc59"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stdin-mask",
+      "result": "reproducible",
+      "fixture": "benign/legal-paragraph.txt",
+      "command": "$PYTHON desensitize.py mask --no-bare-names --offline",
+      "expected": {
+        "exitCode": 0,
+        "stdoutFixture": "benign/legal-paragraph.masked.txt",
+        "stderrIncludes": []
+      }
+    },
+    {
+      "id": "synthetic-evaluation",
+      "result": "reproducible",
+      "fixture": "benign/synthetic-evaluation.jsonl",
+      "command": "$PYTHON evaluate.py -c $FIXTURES/benign/synthetic-evaluation.jsonl --json $TEMP/evaluation.json",
+      "expected": {
+        "exitCode": 0,
+        "summary": {
+          "cases": 4,
+          "passed": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "micro": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "support": 4
+          },
+          "macro_f1": 1,
+          "kept_total": 1,
+          "kept_fail": 0,
+          "absent_total": 0,
+          "absent_fail": 0,
+          "llm_only_total": 0,
+          "llm_hit_total": 0
+        }
+      }
+    },
+    {
+      "id": "offline-remote-endpoint",
+      "result": "expected-failure",
+      "fixture": "benign/legal-paragraph.txt",
+      "command": "$PYTHON desensitize.py full --llm-api openai --llm-endpoint https://example.invalid/v1 --offline",
+      "expected": {
+        "exitCode": 1,
+        "stderrIncludes": [
+          "--offline 严格模式：云端 API（非 ollama）被禁止"
+        ]
+      }
+    },
+    {
+      "id": "malformed-docx",
+      "result": "expected-failure",
+      "fixture": "failures/not-a-docx.docx",
+      "command": "$PYTHON desensitize.py mask -f $FIXTURES/failures/not-a-docx.docx -o $TEMP/not-a-docx.out.docx --no-bare-names --offline",
+      "expected": {
+        "exitCode": 1,
+        "stderrIncludes": [
+          "docx.opc.exceptions.PackageNotFoundError"
+        ],
+        "outputArtifactExists": false
+      }
+    },
+    {
+      "id": "truncated-pdf",
+      "result": "expected-failure",
+      "fixture": "failures/truncated.pdf",
+      "command": "$PYTHON desensitize.py mask -f $FIXTURES/failures/truncated.pdf -o $TEMP/truncated.out.pdf --no-bare-names --offline",
+      "expected": {
+        "exitCode": 1,
+        "stderrIncludes": [
+          "未从 PDF 提取到任何文本层"
+        ],
+        "outputArtifactExists": false
+      }
+    },
+    {
+      "id": "malformed-corpus",
+      "result": "expected-failure",
+      "fixture": "failures/malformed-corpus.jsonl",
+      "command": "$PYTHON evaluate.py -c $FIXTURES/failures/malformed-corpus.jsonl",
+      "expected": {
+        "exitCode": 1,
+        "stderrIncludes": [
+          "JSON 解析失败",
+          "未读取到任何用例"
+        ]
+      }
+    }
+  ],
+  "upstreamFullSuite": {
+    "command": "$PYTHON -m unittest test_desensitize test_llm_layer",
+    "exitCode": 1,
+    "ran": 217,
+    "passed": 212,
+    "failures": 2,
+    "errors": 1,
+    "skipped": 2,
+    "failingTests": [
+      {
+        "name": "test_desensitize.TestLauncherRobustness.test_symlink_launcher_runs_mask",
+        "reason": "Windows non-elevated symlink creation returns WinError 1314"
+      },
+      {
+        "name": "test_desensitize.TestPrivacyDefaults.test_mapping_password_file_not_printed",
+        "reason": "POSIX mode 0600 assertion is not portable to Windows"
+      },
+      {
+        "name": "test_desensitize.TestV53FailClosed.test_default_key_dir_creates_0700",
+        "reason": "POSIX mode 0700 assertion is not portable to Windows"
+      }
+    ],
+    "status": "not-reproducible-on-target-windows"
+  },
+  "conclusions": {
+    "coreOfflineSubsetReproducible": true,
+    "fullWindowsSuiteReproducible": false,
+    "malformedInputsRejected": true,
+    "remoteEndpointRejectedInOfflineMode": true,
+    "productSuitabilityProven": false,
+    "nextTask": "T00.5"
+  },
+  "report": {
+    "path": "docs/research/T00.4-测试基线.md",
+    "normalizedSha256": "48c94aa11c763d780cf8f59e0dc780838dd536d78990ba408759449bfb093b00"
+  }
+}

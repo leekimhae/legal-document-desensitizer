@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "manualVersion": {
+      "type": "string",
+      "const": "sensitive-manual-v1"
+    },
+    "reviewVersion": {
+      "type": "string",
+      "const": "sensitive-review-v1"
+    },
+    "resolutionVersion": {
+      "type": "string",
+      "const": "sensitive-resolution-v1"
+    },
+    "documents": {
+      "minItems": 1,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "text": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1000000
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "pieces": {
+            "minItems": 1,
+            "maxItems": 4001,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "plain",
+                    "token"
+                  ]
+                },
+                "ruleId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^rule-\\d{6}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1000000
+                }
+              },
+              "required": [
+                "kind",
+                "ruleId",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "replacedHitCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "redactedCharacterCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "plainCharacterCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "tokenCharacterCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "documentId",
+          "text",
+          "length",
+          "pieces",
+          "replacedHitCount",
+          "redactedCharacterCount",
+          "plainCharacterCount",
+          "tokenCharacterCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rules": {
+      "maxItems": 2000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "pattern": "^rule-\\d{6}$"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "inForce": {
+            "type": "boolean"
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "categoryId": {
+            "type": "string",
+            "enum": [
+              "id_card",
+              "credit_code",
+              "bank_card",
+              "plate",
+              "phone",
+              "email",
+              "name",
+              "organization",
+              "court",
+              "case_number",
+              "address",
+              "account"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "this-occurrence",
+              "from-here-on",
+              "every-material"
+            ]
+          },
+          "token": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 40,
+            "pattern": "^【[^【】\\n]{1,20}\\d{1,6}】$"
+          },
+          "hitCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "valueDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "revokedBy": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ruleId",
+          "seq",
+          "inForce",
+          "documentId",
+          "start",
+          "end",
+          "categoryId",
+          "scope",
+          "token",
+          "hitCount",
+          "valueDigest",
+          "revokedBy"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hits": {
+      "maxItems": 4000000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "pattern": "^rule-\\d{6}$"
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000000
+          }
+        },
+        "required": [
+          "ruleId",
+          "documentId",
+          "start",
+          "end",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "byMaterial": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "hitCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "redactedCharacterCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "documentId",
+          "hitCount",
+          "redactedCharacterCount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "ruleCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "inForceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "revokedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "hitCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000000
+        },
+        "replacedHitCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000000
+        },
+        "replacedRuleCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "tokenCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4000000
+        },
+        "redactedCharacterCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64000000
+        },
+        "plainCharacterCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64000000
+        },
+        "draftLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64000000
+        },
+        "sourceLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64000000
+        },
+        "unplacedRowCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "affectedMaterialCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        }
+      },
+      "required": [
+        "ruleCount",
+        "inForceCount",
+        "revokedCount",
+        "hitCount",
+        "replacedHitCount",
+        "replacedRuleCount",
+        "tokenCount",
+        "redactedCharacterCount",
+        "plainCharacterCount",
+        "draftLength",
+        "sourceLength",
+        "unplacedRowCount",
+        "affectedMaterialCount"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "manualVersion",
+    "reviewVersion",
+    "resolutionVersion",
+    "documents",
+    "rules",
+    "hits",
+    "byMaterial",
+    "stats"
+  ],
+  "additionalProperties": false
+}

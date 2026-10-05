@@ -1,0 +1,390 @@
+{
+ "conflicts": [
+  {
+   "candidateGroups": [
+    [
+     "d1:3"
+    ],
+    [
+     "d2:3"
+    ]
+   ],
+   "categoryId": "name",
+   "conflictId": "c1",
+   "kind": "ambiguous-name",
+   "mentionIds": [
+    "d3:4"
+   ],
+   "reason": "同一写法的 1 处发现与 2 组身份标识都相容，无法判定它们是否同一人；其余 2 组已由身份标识分开。引擎不在「并为一个」与「拆为数个」之间替律师猜：这些发现不分配代称，案件记为未完成，直到律师给出分组决定。"
+  }
+ ],
+ "decisions": [],
+ "documents": [
+  {
+   "documentId": "d1",
+   "findings": [
+    {
+     "categoryId": "name",
+     "confidencePermille": 880,
+     "contextAfter": "，身份证号 110101198503050039",
+     "contextBefore": "被告人",
+     "end": 5,
+     "entityId": "name-1",
+     "evidence": {
+      "checksum": "not-applicable",
+      "context": "confirmed",
+      "date": "not-applicable",
+      "fold": "none",
+      "lexicon": "valid",
+      "plan": "not-applicable",
+      "structure": "valid"
+     },
+     "length": 2,
+     "mentionId": "d1:3",
+     "ruleId": "name:name-role",
+     "start": 3,
+     "suggestedToken": "【姓名1】",
+     "text": "张三",
+     "variant": "name-role",
+     "verified": true
+    },
+    {
+     "categoryId": "id_card",
+     "confidencePermille": 970,
+     "contextAfter": "。",
+     "contextBefore": "被告人张三，身份证号 ",
+     "end": 29,
+     "entityId": "id_card-1",
+     "evidence": {
+      "checksum": "valid",
+      "context": "confirmed",
+      "date": "valid",
+      "fold": "none",
+      "lexicon": "not-applicable",
+      "plan": "not-applicable",
+      "structure": "not-applicable"
+     },
+     "length": 18,
+     "mentionId": "d1:11",
+     "ruleId": "id_card:id18",
+     "start": 11,
+     "suggestedToken": "【身份证1】",
+     "text": "110101198503050039",
+     "variant": "id18",
+     "verified": true
+    }
+   ],
+   "textLength": 30,
+   "textSha256": "703549c196f2f1dc50a58d107045879aea01d4c204a5d3be1b844b77339c9bd3"
+  },
+  {
+   "documentId": "d2",
+   "findings": [
+    {
+     "categoryId": "name",
+     "confidencePermille": 880,
+     "contextAfter": "，身份证号为 11010119900307001",
+     "contextBefore": "被害人",
+     "end": 5,
+     "entityId": "name-2",
+     "evidence": {
+      "checksum": "not-applicable",
+      "context": "confirmed",
+      "date": "not-applicable",
+      "fold": "none",
+      "lexicon": "valid",
+      "plan": "not-applicable",
+      "structure": "valid"
+     },
+     "length": 2,
+     "mentionId": "d2:3",
+     "ruleId": "name:name-role",
+     "start": 3,
+     "suggestedToken": "【姓名2】",
+     "text": "张三",
+     "variant": "name-role",
+     "verified": true
+    },
+    {
+     "categoryId": "id_card",
+     "confidencePermille": 970,
+     "contextAfter": "。",
+     "contextBefore": "被害人张三，身份证号为 ",
+     "end": 30,
+     "entityId": "id_card-2",
+     "evidence": {
+      "checksum": "valid",
+      "context": "confirmed",
+      "date": "valid",
+      "fold": "none",
+      "lexicon": "not-applicable",
+      "plan": "not-applicable",
+      "structure": "not-applicable"
+     },
+     "length": 18,
+     "mentionId": "d2:12",
+     "ruleId": "id_card:id18",
+     "start": 12,
+     "suggestedToken": "【身份证2】",
+     "text": "110101199003070011",
+     "variant": "id18",
+     "verified": true
+    }
+   ],
+   "textLength": 31,
+   "textSha256": "e99100107bf0586138f8c0f2a05ac2ada570c94f26d373d3cb447954e0bd4550"
+  },
+  {
+   "documentId": "d3",
+   "findings": [
+    {
+     "categoryId": "name",
+     "confidencePermille": 880,
+     "contextAfter": "庭陈述。",
+     "contextBefore": "另有证人",
+     "end": 7,
+     "entityId": null,
+     "evidence": {
+      "checksum": "not-applicable",
+      "context": "confirmed",
+      "date": "not-applicable",
+      "fold": "none",
+      "lexicon": "valid",
+      "plan": "not-applicable",
+      "structure": "valid"
+     },
+     "length": 3,
+     "mentionId": "d3:4",
+     "ruleId": "name:name-role",
+     "start": 4,
+     "suggestedToken": null,
+     "text": "张三到",
+     "variant": "name-role",
+     "verified": true
+    }
+   ],
+   "textLength": 11,
+   "textSha256": "f39bf768b11b318ce76b50bbed57d844206ddeeda69b914c97603dc1b599b180"
+  },
+  {
+   "documentId": "d4",
+   "findings": [
+    {
+     "categoryId": "bank_card",
+     "confidencePermille": 500,
+     "contextAfter": "，开户行为某支行。",
+     "contextBefore": "涉案卡号为 ",
+     "end": 25,
+     "entityId": "bank_card-1",
+     "evidence": {
+      "checksum": "failed",
+      "context": "confirmed",
+      "date": "not-applicable",
+      "fold": "space",
+      "lexicon": "not-applicable",
+      "plan": "not-applicable",
+      "structure": "not-applicable"
+     },
+     "length": 19,
+     "mentionId": "d4:6",
+     "ruleId": "bank_card:grouped-unverified",
+     "start": 6,
+     "suggestedToken": "【银行卡1】",
+     "text": "6222 0202 0000 0000",
+     "variant": "grouped-unverified",
+     "verified": false
+    }
+   ],
+   "textLength": 34,
+   "textSha256": "6d172a364dc752e856c860e00bbe7fbf31205fca12ed6c7ab632430a350f9fa8"
+  }
+ ],
+ "enabled": [
+  "id_card",
+  "credit_code",
+  "bank_card",
+  "plate",
+  "phone",
+  "email",
+  "name",
+  "organization",
+  "court",
+  "case_number",
+  "address",
+  "account"
+ ],
+ "entities": [
+  {
+   "basis": "anchor",
+   "categoryId": "name",
+   "documentIds": [
+    "d1"
+   ],
+   "entityId": "name-1",
+   "mentionIds": [
+    "d1:3"
+   ],
+   "ordinal": 1,
+   "surfaceForms": [
+    "张三"
+   ],
+   "token": "【姓名1】"
+  },
+  {
+   "basis": "identity",
+   "categoryId": "id_card",
+   "documentIds": [
+    "d1"
+   ],
+   "entityId": "id_card-1",
+   "mentionIds": [
+    "d1:11"
+   ],
+   "ordinal": 1,
+   "surfaceForms": [
+    "110101198503050039"
+   ],
+   "token": "【身份证1】"
+  },
+  {
+   "basis": "anchor",
+   "categoryId": "name",
+   "documentIds": [
+    "d2"
+   ],
+   "entityId": "name-2",
+   "mentionIds": [
+    "d2:3"
+   ],
+   "ordinal": 2,
+   "surfaceForms": [
+    "张三"
+   ],
+   "token": "【姓名2】"
+  },
+  {
+   "basis": "identity",
+   "categoryId": "id_card",
+   "documentIds": [
+    "d2"
+   ],
+   "entityId": "id_card-2",
+   "mentionIds": [
+    "d2:12"
+   ],
+   "ordinal": 2,
+   "surfaceForms": [
+    "110101199003070011"
+   ],
+   "token": "【身份证2】"
+  },
+  {
+   "basis": "identity",
+   "categoryId": "bank_card",
+   "documentIds": [
+    "d4"
+   ],
+   "entityId": "bank_card-1",
+   "mentionIds": [
+    "d4:6"
+   ],
+   "ordinal": 1,
+   "surfaceForms": [
+    "6222 0202 0000 0000"
+   ],
+   "token": "【银行卡1】"
+  }
+ ],
+ "groups": [
+  {
+   "categoryId": "name",
+   "entityIds": [
+    "name-1",
+    "name-2"
+   ],
+   "groupId": "name#1",
+   "mentionIds": [
+    "d1:3",
+    "d2:3"
+   ],
+   "outcome": "split",
+   "unresolvedMentionIds": []
+  },
+  {
+   "categoryId": "id_card",
+   "entityIds": [
+    "id_card-1"
+   ],
+   "groupId": "id_card#1",
+   "mentionIds": [
+    "d1:11"
+   ],
+   "outcome": "identity",
+   "unresolvedMentionIds": []
+  },
+  {
+   "categoryId": "id_card",
+   "entityIds": [
+    "id_card-2"
+   ],
+   "groupId": "id_card#2",
+   "mentionIds": [
+    "d2:12"
+   ],
+   "outcome": "identity",
+   "unresolvedMentionIds": []
+  },
+  {
+   "categoryId": "name",
+   "entityIds": [],
+   "groupId": "name#2",
+   "mentionIds": [
+    "d3:4"
+   ],
+   "outcome": "conflict",
+   "unresolvedMentionIds": [
+    "d3:4"
+   ]
+  },
+  {
+   "categoryId": "bank_card",
+   "entityIds": [
+    "bank_card-1"
+   ],
+   "groupId": "bank_card#1",
+   "mentionIds": [
+    "d4:6"
+   ],
+   "outcome": "identity",
+   "unresolvedMentionIds": []
+  }
+ ],
+ "normalizationVersion": "resolution-normalization-v1",
+ "policyVersion": "sensitive-policy-v2",
+ "resolutionVersion": "sensitive-resolution-v1",
+ "resolved": false,
+ "ruleSetVersion": "sensitive-rules-v4",
+ "stats": {
+  "basisCounts": {
+   "anchor": 2,
+   "identity": 3
+  },
+  "byCategory": {
+   "bank_card": 1,
+   "id_card": 2,
+   "name": 2
+  },
+  "conflictCount": 1,
+  "decisionCount": 0,
+  "documentCount": 4,
+  "entityCount": 5,
+  "mentionCount": 6,
+  "mentionsByCategory": {
+   "bank_card": 1,
+   "id_card": 2,
+   "name": 3
+  },
+  "unifiedEntityCount": 0,
+  "unresolvedMentionCount": 1
+ }
+}

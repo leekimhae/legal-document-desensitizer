@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "workspaceId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+    },
+    "importedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "appVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "files": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "materialId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 33554432
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "extension": {
+            "type": "string",
+            "enum": [
+              ".pdf",
+              ".docx",
+              ".txt",
+              ".html",
+              ".htm"
+            ]
+          },
+          "importedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "sourcePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "selectionRoot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "relativeSource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "sourceSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "mime": {
+            "type": "string",
+            "enum": [
+              "application/pdf",
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "text/plain",
+              "text/html"
+            ]
+          },
+          "sourceIdentity": {
+            "type": "object",
+            "properties": {
+              "device": {
+                "type": "string",
+                "pattern": "^\\d+$"
+              },
+              "inode": {
+                "type": "string",
+                "pattern": "^\\d+$"
+              },
+              "mtimeNs": {
+                "type": "string",
+                "pattern": "^\\d+$"
+              },
+              "ctimeNs": {
+                "type": "string",
+                "pattern": "^\\d+$"
+              }
+            },
+            "required": [
+              "device",
+              "inode",
+              "mtimeNs",
+              "ctimeNs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "materialId",
+          "name",
+          "bytes",
+          "sha256",
+          "extension",
+          "importedAt",
+          "sourcePath",
+          "selectionRoot",
+          "relativeSource",
+          "sourceSha256",
+          "mime",
+          "sourceIdentity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rejected": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "IMPORT_PATH",
+              "IMPORT_LINK",
+              "IMPORT_COLLISION",
+              "IMPORT_TYPE",
+              "IMPORT_LIMIT",
+              "IMPORT_CHANGED",
+              "IMPORT_INTEGRITY",
+              "IMPORT_IO",
+              "IMPORT_DUPLICATE",
+              "IMPORT_NO_WORKSPACE",
+              "IMPORT_CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "workspaceId",
+    "batchId",
+    "sequence",
+    "importedAt",
+    "appVersion",
+    "files",
+    "rejected"
+  ],
+  "additionalProperties": false
+}

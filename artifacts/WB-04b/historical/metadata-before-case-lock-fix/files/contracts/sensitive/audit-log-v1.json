@@ -1,0 +1,148 @@
+{
+  "actions": [
+    "case-opened",
+    "documents-imported",
+    "text-scanned",
+    "entities-resolved",
+    "mapping-sealed",
+    "review-decided",
+    "release-planned",
+    "release-published",
+    "mapping-verified",
+    "mapping-recovered"
+  ],
+  "appendTempSuffix": ".writing",
+  "auditName": "audit-log.jsonl",
+  "auditSection": "04_审计与恢复",
+  "auditVersion": "sensitive-audit-v1",
+  "codes": [
+    "SENSITIVE_AUDIT_INPUT_INVALID",
+    "SENSITIVE_AUDIT_FIELD_UNKNOWN",
+    "SENSITIVE_AUDIT_ACTION_UNKNOWN",
+    "SENSITIVE_AUDIT_OUTCOME_UNKNOWN",
+    "SENSITIVE_AUDIT_ACTOR_INVALID",
+    "SENSITIVE_AUDIT_OBJECT_ID_INVALID",
+    "SENSITIVE_AUDIT_CORRELATION_INVALID",
+    "SENSITIVE_AUDIT_TIME_INVALID",
+    "SENSITIVE_AUDIT_COUNT_INVALID",
+    "SENSITIVE_AUDIT_TARGET_FORBIDDEN",
+    "SENSITIVE_AUDIT_WRITE_FAILED"
+  ],
+  "entryVersion": "audit-entry-v1",
+  "fieldRules": [
+    "no-document-text",
+    "no-key-material",
+    "no-restored-value",
+    "no-absolute-path",
+    "closed-set"
+  ],
+  "fields": [
+    {
+      "kind": "outcome",
+      "name": "entryVersion"
+    },
+    {
+      "kind": "identifier",
+      "name": "caseId"
+    },
+    {
+      "kind": "identifier",
+      "name": "actor"
+    },
+    {
+      "kind": "action",
+      "name": "action"
+    },
+    {
+      "kind": "outcome",
+      "name": "outcome"
+    },
+    {
+      "kind": "outcome",
+      "name": "occurredAt"
+    },
+    {
+      "kind": "identifier",
+      "name": "correlationId"
+    },
+    {
+      "kind": "identifier",
+      "name": "objectId"
+    },
+    {
+      "kind": "identifier",
+      "name": "categoryId"
+    },
+    {
+      "kind": "outcome",
+      "name": "recordCount"
+    },
+    {
+      "kind": "outcome",
+      "name": "redactedCount"
+    },
+    {
+      "kind": "outcome",
+      "name": "redactionLabels"
+    }
+  ],
+  "limits": {
+    "actorChars": 64,
+    "correlationChars": 64,
+    "objectChars": 128,
+    "recordCount": 100000,
+    "redactionLabels": 8
+  },
+  "outcomes": [
+    "succeeded",
+    "refused",
+    "failed",
+    "abstained"
+  ],
+  "policyFields": [
+    "mode",
+    "reduction",
+    "internalOnly"
+  ],
+  "redaction": "[已屏蔽]",
+  "schemaVersion": 1,
+  "scrubbedFields": [
+    "actor",
+    "objectId",
+    "correlationId"
+  ],
+  "secretLabels": [
+    "master",
+    "salt",
+    "nonce",
+    "key",
+    "ciphertext",
+    "value"
+  ],
+  "steps": [
+    "identifiers-only",
+    "scrub-before-write",
+    "append-internally"
+  ],
+  "structuralLabels": [
+    "id-card",
+    "bank-card",
+    "mobile",
+    "telephone",
+    "e-mail",
+    "case-number",
+    "unified-code"
+  ],
+  "vaultCodes": [
+    "SENSITIVE_VAULT_INPUT_INVALID",
+    "SENSITIVE_VAULT_KEY_MISSING",
+    "SENSITIVE_VAULT_NONCE_REUSED",
+    "SENSITIVE_VAULT_AUTH_FAILED",
+    "SENSITIVE_VAULT_REALM_MISMATCH",
+    "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+    "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+    "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+    "SENSITIVE_VAULT_SECRET_IN_LOG"
+  ],
+  "vaultVersion": "sensitive-vault-v1"
+}

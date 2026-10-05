@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "auditId": "T00.2",
+  "observedAt": "2026-09-02T22:33:51+08:00",
+  "distributionTarget": "Windows local-first portable ZIP; no third-party component is bundled at T00.2",
+  "legalNotice": "Engineering license review only; not a legal opinion. Recheck exact shipped versions and obtain counsel where a gate remains blocked.",
+  "noticeNormalizedSha256": "b835f2650e6ad554b91faee2aa66407e61dc0beffcb6f3a8aeaf8a80b914d5c5",
+  "components": [
+    {
+      "id": "reference-main-source",
+      "name": "legal-document-desensitizer main source",
+      "kind": "reference-source",
+      "revision": "033b1e545bddf43d96d626d2b97783ef9316cb83",
+      "declaredLicense": "MIT (README statement only; no root license file)",
+      "licenseStatus": "ambiguous",
+      "inclusionStatus": "not-included",
+      "distributionDecision": "blocked",
+      "conditions": [
+        "ideas-only",
+        "no-source-copy",
+        "require-standard-root-license-or-written-rightsholder-clarification"
+      ],
+      "evidence": [
+        {
+          "path": "README.md",
+          "sha": "12ac77d3502d40334dfc7a888c0d0b4bcff177d9",
+          "size": 16123,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/README.md"
+        }
+      ],
+      "absenceEvidence": {
+        "tree": "49abdfdf995c83e090890235cfaeaa065d213317",
+        "entryCount": 47,
+        "checkedRootPaths": ["LICENSE", "LICENSE.md", "COPYING", "COPYING.md"],
+        "foundRootPaths": [],
+        "licenseApiUrl": "https://api.github.com/repos/Lirunyi-123/legal-document-desensitizer/license?ref=033b1e545bddf43d96d626d2b97783ef9316cb83",
+        "licenseApiStatus": 404
+      }
+    },
+    {
+      "id": "reference-format-converter",
+      "name": "legal-document-desensitizer format-converter",
+      "kind": "nested-reference-component",
+      "revision": "033b1e545bddf43d96d626d2b97783ef9316cb83",
+      "declaredLicense": "MIT",
+      "licenseStatus": "clear-for-component-only",
+      "inclusionStatus": "not-included",
+      "distributionDecision": "excluded",
+      "conditions": [
+        "include-mit-license-if-reused",
+        "audit-resolved-npm-dependencies-in-T00.3"
+      ],
+      "evidence": [
+        {
+          "path": "format-converter/LICENSE-flyingmouse-format.txt",
+          "sha": "5873ce86f60b166053523e579be08fa7b5bb46e1",
+          "size": 1064,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/format-converter/LICENSE-flyingmouse-format.txt"
+        },
+        {
+          "path": "format-converter/package.json",
+          "sha": "adbc2be7914aee6455d7c5b0c39c0f3191848f88",
+          "size": 688,
+          "url": "https://github.com/Lirunyi-123/legal-document-desensitizer/blob/033b1e545bddf43d96d626d2b97783ef9316cb83/format-converter/package.json"
+        }
+      ]
+    },
+    {
+      "id": "markitdown",
+      "name": "Microsoft MarkItDown",
+      "kind": "planned-software-dependency",
+      "revision": "e57e33291f10e1bb9e3ae26885f735477994f48d",
+      "declaredLicense": "MIT",
+      "licenseStatus": "clear-with-notices",
+      "inclusionStatus": "not-included",
+      "distributionDecision": "conditional",
+      "conditions": [
+        "include-mit-license",
+        "preserve-verbatim-third-party-notices",
+        "pin-release-and-hashes-in-T03.1",
+        "audit-resolved-python-dependencies-in-T00.3"
+      ],
+      "evidence": [
+        {
+          "path": "LICENSE",
+          "sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+          "size": 1141,
+          "url": "https://github.com/microsoft/markitdown/blob/e57e33291f10e1bb9e3ae26885f735477994f48d/LICENSE"
+        },
+        {
+          "path": "packages/markitdown/ThirdPartyNotices.md",
+          "sha": "44edd8f26f6e089b1cb4288a32d43138f044388c",
+          "size": 12799,
+          "url": "https://github.com/microsoft/markitdown/blob/e57e33291f10e1bb9e3ae26885f735477994f48d/packages/markitdown/ThirdPartyNotices.md"
+        }
+      ]
+    },
+    {
+      "id": "mineru-source",
+      "name": "OpenDataLab MinerU 3.4.5 source",
+      "kind": "planned-software-dependency",
+      "revision": "4fe4bde114a23ee5dd637eae99b767f4669bf58c",
+      "declaredLicense": "LicenseRef-MinerU-Open-Source-License-2026",
+      "licenseStatus": "custom-apache-2.0-plus-additional-terms",
+      "inclusionStatus": "not-included",
+      "distributionDecision": "conditional",
+      "conditions": [
+        "include-mineru-custom-license",
+        "include-apache-2.0-license",
+        "retain-attribution-notices",
+        "mark-modified-mineru-files",
+        "check-100m-mau-or-usd20m-monthly-revenue-threshold",
+        "prominent-mineru-attribution-for-online-services",
+        "pin-release-and-hashes-in-T04.1"
+      ],
+      "evidence": [
+        {
+          "path": "LICENSE.md",
+          "sha": "6496f953085e712b9e1724681661b73d534fa5d8",
+          "size": 3301,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/LICENSE.md"
+        },
+        {
+          "path": "README.md",
+          "sha": "d056e5ca21a9f45504cbdecf74e6d25c3bb750b8",
+          "size": 40453,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/README.md"
+        },
+        {
+          "path": "mineru/utils/enum_class.py",
+          "sha": "d666903c2410221bd7fae757c65aab93f67c8eca",
+          "size": 3933,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/utils/enum_class.py"
+        },
+        {
+          "path": "mineru/cli/models_download.py",
+          "sha": "da7bd4688179237f904f1b1a9833c6801e6d7cb9",
+          "size": 5219,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/cli/models_download.py"
+        },
+        {
+          "path": "mineru/utils/models_download_utils.py",
+          "sha": "d059132bb2d7bca06a898b47b970e5b21b59ba03",
+          "size": 13159,
+          "url": "https://github.com/opendatalab/MinerU/blob/4fe4bde114a23ee5dd637eae99b767f4669bf58c/mineru/utils/models_download_utils.py"
+        }
+      ]
+    },
+    {
+      "id": "mineru-vlm-weights",
+      "name": "MinerU2.5-Pro-2605-1.2B weights",
+      "kind": "planned-model-weights",
+      "revision": "bff20d4ae2bf202df9f45284b4d43681555a97ed",
+      "declaredLicense": "Apache-2.0",
+      "licenseStatus": "clear-at-model-card-level",
+      "inclusionStatus": "not-included",
+      "distributionDecision": "conditional",
+      "conditions": [
+        "include-apache-2.0-license",
+        "retain-model-card-attribution",
+        "pin-weight-revision-and-file-checksums-in-T04.1",
+        "audit-inference-runtime-in-T00.3"
+      ],
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B/blob/bff20d4ae2bf202df9f45284b4d43681555a97ed/README.md"
+        },
+        {
+          "path": "Hugging Face model API",
+          "url": "https://huggingface.co/api/models/opendatalab/MinerU2.5-Pro-2605-1.2B/revision/bff20d4ae2bf202df9f45284b4d43681555a97ed",
+          "reportedLicense": "apache-2.0"
+        }
+      ]
+    },
+    {
+      "id": "mineru-pipeline-weights",
+      "name": "PDF-Extract-Kit-1.0 pipeline weights",
+      "kind": "planned-model-weights",
+      "revision": "ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+      "declaredLicense": "AGPL-3.0 repository declaration with incomplete per-submodel clarity",
+      "licenseStatus": "mixed-or-ambiguous",
+      "inclusionStatus": "not-included",
+      "distributionDecision": "blocked",
+      "conditions": [
+        "do-not-bundle-in-closed-portable-zip",
+        "obtain-written-clarification-or-design-complete-agpl-compliance",
+        "build-per-submodel-license-matrix-in-T04.1"
+      ],
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://huggingface.co/opendatalab/PDF-Extract-Kit-1.0/blob/ed6b654c018d742e65a17671e379c5e6ecc87ec9/README.md"
+        },
+        {
+          "path": "models/MFR/unimernet_hf_small_2503/README.md",
+          "url": "https://huggingface.co/opendatalab/PDF-Extract-Kit-1.0/blob/ed6b654c018d742e65a17671e379c5e6ecc87ec9/models/MFR/unimernet_hf_small_2503/README.md"
+        },
+        {
+          "path": "Hugging Face model API",
+          "url": "https://huggingface.co/api/models/opendatalab/PDF-Extract-Kit-1.0/revision/ed6b654c018d742e65a17671e379c5e6ecc87ec9",
+          "reportedLicense": null
+        }
+      ]
+    }
+  ],
+  "releaseGates": [
+    {
+      "id": "reference-source-copy",
+      "status": "blocked",
+      "resolution": "Keep implementation independent unless a standard root license or written rightsholder clarification is obtained."
+    },
+    {
+      "id": "mineru-pipeline-weight-bundling",
+      "status": "blocked",
+      "resolution": "Do not put PDF-Extract-Kit pipeline weights in the portable ZIP until every shipped submodel has a compatible documented license or an AGPL compliance design is approved."
+    }
+  ],
+  "requiredFollowUps": [
+    "T00.3 resolved dependency and security audit",
+    "T03.1 MarkItDown release and hash pin",
+    "T04.1 MinerU source/model release and checksum pin",
+    "T09.5 final shipped-file license scan and NOTICE replacement"
+  ]
+}

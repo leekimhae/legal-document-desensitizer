@@ -1,0 +1,715 @@
+{
+  "schemaVersion": 1,
+  "allowlistVersion": "release-allowlist-v1",
+  "releaseId": "7f3a1c2e-9b4d-4a61-8c05-2d6e8f1b3a47",
+  "maxFileBytes": 1048576,
+  "battery": [
+    {
+      "marker": ".",
+      "name": ".附表.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "~$",
+      "name": "~$附表.md",
+      "directory": "documents"
+    },
+    {
+      "marker": ".bak",
+      "name": "附表.bak",
+      "directory": "documents"
+    },
+    {
+      "marker": ".lnk",
+      "name": "附表.lnk",
+      "directory": "documents"
+    },
+    {
+      "marker": ".lock",
+      "name": "附表.lock",
+      "directory": "documents"
+    },
+    {
+      "marker": ".orig",
+      "name": "附表.orig",
+      "directory": "documents"
+    },
+    {
+      "marker": ".swp",
+      "name": "附表.swp",
+      "directory": "documents"
+    },
+    {
+      "marker": ".tmp",
+      "name": "附表.tmp",
+      "directory": "documents"
+    },
+    {
+      "marker": "backup",
+      "name": "backup-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "confidential",
+      "name": "confidential-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "draft",
+      "name": "draft-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "internal",
+      "name": "internal-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "original",
+      "name": "original-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "private",
+      "name": "private-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "raw",
+      "name": "raw-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "scratch",
+      "name": "scratch-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "secret",
+      "name": "secret-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "source",
+      "name": "source-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "temp",
+      "name": "temp-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "todo",
+      "name": "todo-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "unredacted",
+      "name": "unredacted-清单.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "内部",
+      "name": "会议内部纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "私密",
+      "name": "会议私密纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "机密",
+      "name": "会议机密纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "秘密",
+      "name": "会议秘密纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "底稿",
+      "name": "会议底稿纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "草稿",
+      "name": "会议草稿纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "原始",
+      "name": "会议原始纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "未脱敏",
+      "name": "会议未脱敏纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "当事人",
+      "name": "会议当事人纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "身份",
+      "name": "会议身份纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "费用",
+      "name": "会议费用纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "报价",
+      "name": "会议报价纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "名单",
+      "name": "会议名单纪要.md",
+      "directory": "documents"
+    },
+    {
+      "marker": "通讯录",
+      "name": "会议通讯录纪要.md",
+      "directory": "documents"
+    }
+  ],
+  "accepted": [
+    {
+      "name": "withdrawal-notice.md",
+      "directory": "documents",
+      "why": "含 raw 的字母，但 raw 不是这个词"
+    },
+    {
+      "name": "示意图-drawing.png",
+      "directory": "assets",
+      "why": "含 raw 的字母，但 raw 不是这个词"
+    },
+    {
+      "name": "template-附表.png",
+      "directory": "assets",
+      "why": "含 temp 的字母，但 temp 不是这个词"
+    },
+    {
+      "name": "原件说明.md",
+      "directory": "documents",
+      "why": "与 原始 共用「原」字，但不含 原始"
+    },
+    {
+      "name": "说明.MD",
+      "directory": "documents",
+      "why": "大写扩展名，落盘后仍是同一份材料"
+    },
+    {
+      "name": "工资表.md",
+      "directory": "documents",
+      "why": "词表之外的名字——闭集是写明的限制，不是本轮的遗漏"
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "release",
+      "purpose": "一次干净的重建：四个族各有条目被拒，其余逐字节搬过去",
+      "entries": [
+        {
+          "path": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "text": "第一份材料的正文"
+        },
+        {
+          "path": "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md",
+          "text": "第二份材料的正文"
+        },
+        {
+          "path": "documents/鉴定意见-附表.md",
+          "text": "鉴定意见附表的正文"
+        },
+        {
+          "path": "documents/原件说明.md",
+          "text": "原件已交还的说明"
+        },
+        {
+          "path": "documents/withdrawal-notice.md",
+          "text": "撤诉通知的正文"
+        },
+        {
+          "path": "documents/说明.MD",
+          "text": "大写扩展名的说明"
+        },
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "assets/示意图-drawing.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "assets/template-附表.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "documents/notes.txt",
+          "text": "未知扩展名",
+          "code": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED"
+        },
+        {
+          "path": "documents/材料",
+          "text": "没有扩展名",
+          "code": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED"
+        },
+        {
+          "path": "documents/notes.md.bak",
+          "text": "双扩展名，最后一个是备份",
+          "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE"
+        },
+        {
+          "path": "documents/内部纪要.md",
+          "text": "中文标记",
+          "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE"
+        },
+        {
+          "path": "documents/INTERNAL-清单.md",
+          "text": "大写标记",
+          "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE"
+        },
+        {
+          "path": "documents/ｐｒｉｖａｔｅ-附表.md",
+          "text": "全角标记",
+          "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE"
+        },
+        {
+          "path": ".DS_Store",
+          "text": "前导点",
+          "code": "SENSITIVE_RELEASE_NAME_IS_PRIVATE"
+        },
+        {
+          "path": "assets/附表.md",
+          "text": "扩展名允许但位置不对",
+          "code": "SENSITIVE_RELEASE_MISPLACED_MATERIAL"
+        },
+        {
+          "path": "notes.md",
+          "text": "根目录下的文件",
+          "code": "SENSITIVE_RELEASE_MISPLACED_MATERIAL"
+        },
+        {
+          "directory": "documents/子目录.md"
+        },
+        {
+          "directory": "drafts"
+        },
+        {
+          "path": "drafts/草稿.md",
+          "text": "布局之外的目录里的材料"
+        }
+      ],
+      "expect": {
+        "copies": [
+          "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "assets/template-附表.png",
+          "assets/示意图-drawing.png",
+          "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md",
+          "documents/withdrawal-notice.md",
+          "documents/原件说明.md",
+          "documents/说明.MD",
+          "documents/鉴定意见-附表.md"
+        ],
+        "refused": {
+          "documents/notes.txt": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+          "documents/材料": "SENSITIVE_RELEASE_EXTENSION_NOT_ALLOWED",
+          "documents/notes.md.bak": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/内部纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/INTERNAL-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/ｐｒｉｖａｔｅ-附表.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          ".DS_Store": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "assets/附表.md": "SENSITIVE_RELEASE_MISPLACED_MATERIAL",
+          "notes.md": "SENSITIVE_RELEASE_MISPLACED_MATERIAL",
+          "documents/子目录.md": "SENSITIVE_RELEASE_ENTRY_NOT_A_FILE",
+          "drafts": "SENSITIVE_RELEASE_DIRECTORY_NOT_ALLOWED"
+        },
+        "stop": null
+      }
+    },
+    {
+      "caseId": "private",
+      "purpose": "词表里每一个标记各自答一次，另有五个诚实名字必须照常通过",
+      "entries": [
+        {
+          "path": "documents/.附表.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/~$附表.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/附表.bak",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/附表.lnk",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/附表.lock",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/附表.orig",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/附表.swp",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/附表.tmp",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/backup-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/confidential-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/draft-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/internal-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/original-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/private-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/raw-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/scratch-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/secret-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/source-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/temp-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/todo-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/unredacted-清单.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议内部纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议私密纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议机密纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议秘密纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议底稿纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议草稿纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议原始纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议未脱敏纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议当事人纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议身份纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议费用纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议报价纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议名单纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/会议通讯录纪要.md",
+          "text": "私密名的正文"
+        },
+        {
+          "path": "documents/withdrawal-notice.md",
+          "text": "诚实名字的正文"
+        },
+        {
+          "path": "assets/示意图-drawing.png",
+          "text": "诚实名字的正文"
+        },
+        {
+          "path": "assets/template-附表.png",
+          "text": "诚实名字的正文"
+        },
+        {
+          "path": "documents/原件说明.md",
+          "text": "诚实名字的正文"
+        },
+        {
+          "path": "documents/说明.MD",
+          "text": "诚实名字的正文"
+        },
+        {
+          "path": "documents/工资表.md",
+          "text": "诚实名字的正文"
+        }
+      ],
+      "expect": {
+        "copies": [
+          "assets/template-附表.png",
+          "assets/示意图-drawing.png",
+          "documents/withdrawal-notice.md",
+          "documents/原件说明.md",
+          "documents/工资表.md",
+          "documents/说明.MD"
+        ],
+        "refused": {
+          "documents/.附表.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/~$附表.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/附表.bak": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/附表.lnk": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/附表.lock": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/附表.orig": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/附表.swp": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/附表.tmp": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/backup-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/confidential-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/draft-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/internal-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/original-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/private-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/raw-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/scratch-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/secret-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/source-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/temp-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/todo-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/unredacted-清单.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议内部纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议私密纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议机密纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议秘密纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议底稿纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议草稿纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议原始纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议未脱敏纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议当事人纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议身份纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议费用纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议报价纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议名单纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE",
+          "documents/会议通讯录纪要.md": "SENSITIVE_RELEASE_NAME_IS_PRIVATE"
+        },
+        "stop": null
+      }
+    },
+    {
+      "caseId": "oversize",
+      "purpose": "一份本身要被复制、却越过字节上限的材料",
+      "entries": [
+        {
+          "path": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "size": 1048577
+        }
+      ],
+      "expect": {
+        "copies": [],
+        "refused": {},
+        "stop": "SENSITIVE_RELEASE_ENTRY_TOO_LARGE"
+      }
+    },
+    {
+      "caseId": "flood",
+      "purpose": "条目与排除合计越过上限",
+      "fill": {
+        "directory": "documents",
+        "template": "filler-%04d.md",
+        "count": 513
+      },
+      "expect": {
+        "copies": [],
+        "refused": {},
+        "stop": "SENSITIVE_RELEASE_TOO_MANY_ENTRIES"
+      }
+    },
+    {
+      "caseId": "hardlink",
+      "purpose": "一份材料的字节还有别的名字——`os.path.islink` 对硬链接答 False",
+      "entries": [
+        {
+          "path": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "text": "第一份材料的正文"
+        },
+        {
+          "path": "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md",
+          "text": "第二份材料的正文"
+        },
+        {
+          "path": "documents/鉴定意见-附表.md",
+          "text": "鉴定意见附表的正文"
+        },
+        {
+          "path": "documents/原件说明.md",
+          "text": "原件已交还的说明"
+        },
+        {
+          "path": "documents/withdrawal-notice.md",
+          "text": "撤诉通知的正文"
+        },
+        {
+          "path": "documents/说明.MD",
+          "text": "大写扩展名的说明"
+        },
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "assets/示意图-drawing.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "assets/template-附表.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "assets/副本.png",
+          "link": "H",
+          "target": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png"
+        }
+      ],
+      "expect": {
+        "copies": [],
+        "refused": {},
+        "stop": "SENSITIVE_RELEASE_SOURCE_IS_A_HARDLINK"
+      }
+    },
+    {
+      "caseId": "junction",
+      "purpose": "一个目录联接落在别处——`os.path.islink` 对目录联接答 False",
+      "entries": [
+        {
+          "path": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "text": "第一份材料的正文"
+        },
+        {
+          "path": "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md",
+          "text": "第二份材料的正文"
+        },
+        {
+          "path": "documents/鉴定意见-附表.md",
+          "text": "鉴定意见附表的正文"
+        },
+        {
+          "path": "documents/原件说明.md",
+          "text": "原件已交还的说明"
+        },
+        {
+          "path": "documents/withdrawal-notice.md",
+          "text": "撤诉通知的正文"
+        },
+        {
+          "path": "documents/说明.MD",
+          "text": "大写扩展名的说明"
+        },
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "assets/示意图-drawing.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "assets/template-附表.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        },
+        {
+          "path": "assets/照片归档",
+          "link": "J",
+          "target": "assets"
+        }
+      ],
+      "expect": {
+        "copies": [],
+        "refused": {},
+        "stop": "SENSITIVE_RELEASE_SOURCE_IS_A_LINK"
+      }
+    },
+    {
+      "caseId": "composed",
+      "purpose": "上一板引擎写出的安全文本当源，重建之后再交给索引那一板",
+      "documents": {
+        "a1b2c3d4-1111-4a11-8a11-111111111111": "第一份材料。参考资料见 [附表](https://example.com/outside) 。\n",
+        "a1b2c3d4-2222-4a22-8a22-222222222222": "第二份材料。\n"
+      },
+      "assets": [
+        {
+          "path": "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "bytesHex": "89504e470d0a1a0a000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expect": {
+        "copies": [
+          "assets/b2c3d4e5-6666-4b66-8b66-666666666666.png",
+          "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+          "documents/a1b2c3d4-2222-4a22-8a22-222222222222.md"
+        ],
+        "refused": {},
+        "stop": null
+      }
+    }
+  ]
+}

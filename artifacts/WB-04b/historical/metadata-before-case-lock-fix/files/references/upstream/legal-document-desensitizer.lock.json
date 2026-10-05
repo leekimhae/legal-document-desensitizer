@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/Lirunyi-123/legal-document-desensitizer",
+    "defaultBranch": "main"
+  },
+  "pin": {
+    "commit": "033b1e545bddf43d96d626d2b97783ef9316cb83",
+    "tree": "49abdfdf995c83e090890235cfaeaa065d213317",
+    "parent": "5b882798d3add9c78d9e706b759be498cc506b5c",
+    "committedAt": "2026-09-01T11:16:07Z",
+    "subject": "docs: README 快速开始补充 make install-skill 可选步骤（Kimi Code 执行）"
+  },
+  "observedAt": "2026-09-02T22:06:58+08:00",
+  "immutableUrls": {
+    "browse": "https://github.com/Lirunyi-123/legal-document-desensitizer/tree/033b1e545bddf43d96d626d2b97783ef9316cb83",
+    "archive": "https://github.com/Lirunyi-123/legal-document-desensitizer/archive/033b1e545bddf43d96d626d2b97783ef9316cb83.zip",
+    "rawBase": "https://raw.githubusercontent.com/Lirunyi-123/legal-document-desensitizer/033b1e545bddf43d96d626d2b97783ef9316cb83/"
+  },
+  "snapshot": {
+    "entryCount": 47,
+    "truncated": false,
+    "topLevelEntries": [
+      ".gitignore",
+      "Makefile",
+      "README.md",
+      "SKILL.md",
+      "desensitize.py",
+      "docs/",
+      "evaluate.py",
+      "format-converter/",
+      "image_redact.py",
+      "llm_layer.py",
+      "ner_interface.py",
+      "ocr_common.py",
+      "ocr_vision.swift",
+      "ocr_vision_boxes.swift",
+      "pdf_redact.py",
+      "requirements.txt",
+      "scripts/",
+      "selfcheck.py",
+      "synthetic/",
+      "test_desensitize.py",
+      "test_llm_layer.py",
+      "tests/"
+    ],
+    "keyBlobs": [
+      { "path": "README.md", "sha": "12ac77d3502d40334dfc7a888c0d0b4bcff177d9", "size": 16123 },
+      { "path": "desensitize.py", "sha": "aafd387d2f0d6054d644d0abb371cf333083ca3f", "size": 290437 },
+      { "path": "evaluate.py", "sha": "59424756c5fa6f43b9a1851955a1e76c4d3558ab", "size": 16861 },
+      { "path": "image_redact.py", "sha": "9fc7bcbec7112da8c0718e84f524dc89c77bf196", "size": 15202 },
+      { "path": "llm_layer.py", "sha": "174cb292bf95d53c612f72d8ee446e2dd5ba6557", "size": 13955 },
+      { "path": "ner_interface.py", "sha": "12bbd80da0f6a5f5e2040c275a87afb84848de14", "size": 25293 },
+      { "path": "ocr_common.py", "sha": "3e4d60980385451293dc45cab88dffc12dc53002", "size": 3470 },
+      { "path": "pdf_redact.py", "sha": "40888cdb58a302042a84baa5f0b028e520ce4d1f", "size": 16644 },
+      { "path": "selfcheck.py", "sha": "cbe354e9707b8fbabfcbf769b9e52f34aa89c91f", "size": 7617 },
+      { "path": "test_desensitize.py", "sha": "9719755f668bc0082359de867bba69c5c225f46f", "size": 119839 },
+      { "path": "test_llm_layer.py", "sha": "f35103cd3180848281dadb732c97f1e8700e2b6f", "size": 14160 },
+      { "path": "tests/合成语料.jsonl", "sha": "5ceb411b36bcb57d43e3f80e26bfd5c98a946811", "size": 403040 },
+      { "path": "tests/红队语料库.jsonl", "sha": "3a241d3b640b3bf4db4c187979911c0018fe5f27", "size": 21899 },
+      { "path": "format-converter/package.json", "sha": "adbc2be7914aee6455d7c5b0c39c0f3191848f88", "size": 688 },
+      { "path": "format-converter/cli.js", "sha": "c3b825e9d3d35da3ab5e9430cc794a68a5a244bd", "size": 14775 },
+      { "path": "format-converter/test-cli.js", "sha": "e02901998031b791d3bf7134c80cc017eeb2864f", "size": 6186 }
+    ]
+  },
+  "policy": {
+    "trackingMode": "commit-only",
+    "autoUpdate": false,
+    "sourceCopied": false,
+    "nextReviewTask": "T00.2"
+  }
+}

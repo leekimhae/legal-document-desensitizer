@@ -1,0 +1,294 @@
+import { mkdir, readdir, rmdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { createHash, randomUUID } from 'node:crypto';
+import { z } from 'zod';
+import { uuidSchema } from '../../shared/ipc-contract.ts';
+import { caseLabelSchema, workspaceSummarySchema, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
+import { atomicWrite } from './atomic-file.ts';
+import {
+  PUBLISH_POINTER_NAME, PUBLISH_ROOT_INSTRUCTIONS_NAME, PUBLISH_ROOT_STRAYS,
+  PUBLISH_VERSIONS_DIRECTORY, publishPointerSchema,
+} from '../../shared/atomic-release-contract.ts';
+import { assertDisjoint, internalDirectories, invalid, plainDirectory, readPlainFile, WorkspaceError } from './layout.ts';
+import { cleanAtomicTemps, exclusively, exists, readRecord, recoveryFailed, removeOwned, writeRecord } from './recovery-io.ts';
+import { NativePathBroker } from '../paths/native-broker.ts';
+import { recoverImport } from '../import/import-recovery.ts';
+import { recoverPathLease } from '../paths/path-recovery.ts';
+
+const revisionSchema = z.number().int().min(1).max(99999999);
+const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
+export const configurationManifestSchema = z.strictObject({
+  schemaVersion: z.literal(1), dataVersion: z.literal(1), layoutVersion: z.literal(1),
+  workspaceId: uuidSchema, revision: revisionSchema, caseLabel: caseLabelSchema,
+  appVersion: z.string().regex(/^\d+\.\d+\.\d+$/), createdAt: z.iso.datetime(), updatedAt: z.iso.datetime(),
+  publishRoot: z.string().min(1).max(32767),
+});
+export const configurationPointerSchema = z.strictObject({
+  schemaVersion: z.literal(1), workspaceId: uuidSchema, revision: revisionSchema, manifestSha256: sha256,
+});
+export const unpublishedPointerSchema = z.strictObject({ schemaVersion: z.literal(1), releaseId: z.null(), manifestSha256: z.null() });
+type Manifest = z.infer<typeof configurationManifestSchema>;
+const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+const hash = (bytes: string | Buffer) => createHash('sha256').update(bytes).digest('hex');
+const revisionName = (revision: number) => `${String(revision).padStart(8, '0')}.json`;
+const identitySchema=z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
+const publicationBindingSchema=z.strictObject({schemaVersion:z.literal(1),workspaceId:uuidSchema,
+  parentIdentity:identitySchema,rootIdentity:identitySchema});
+const creationSchema=z.strictObject({schemaVersion:z.literal(1),manifest:configurationManifestSchema,parentIdentity:identitySchema,stageIdentity:identitySchema.nullable()});
+const transactionSchema=z.discriminatedUnion('kind',[
+  z.strictObject({schemaVersion:z.literal(1),kind:z.literal('configuration'),workspaceId:uuidSchema,previous:revisionSchema,next:configurationManifestSchema}),
+  z.strictObject({schemaVersion:z.literal(1),kind:z.literal('import'),workspaceId:uuidSchema,batchId:uuidSchema,batchIdentity:identitySchema.nullable()}),
+]);
+function decode<T>(bytes: Buffer, schema: z.ZodType<T>): T {
+  const raw = JSON.parse(bytes.toString('utf8')) as Record<string, unknown>;
+  for (const field of ['schemaVersion', 'dataVersion', 'layoutVersion']) {
+    if (raw && field in raw && raw[field] !== 1) throw new WorkspaceError('WORKSPACE_VERSION');
+  }
+  const result = schema.safeParse(raw); if (!result.success) invalid(); return result.data;
+}
+function summary(manifest: Manifest): WorkspaceSummary {
+  return workspaceSummarySchema.parse({ workspaceId: manifest.workspaceId, caseLabel: manifest.caseLabel, revision: manifest.revision, publication: 'unpublished' });
+}
+
+export class WorkspaceStore {
+  readonly internalRoot: string;
+  readonly appVersion: string;
+  readonly checkpoint: (point:string)=>Promise<void>;
+  constructor(internalRoot: string, appVersion: string, options: {checkpoint?:(point:string)=>Promise<void>} = {}) {
+    this.internalRoot = internalRoot; this.appVersion = appVersion; this.checkpoint=options.checkpoint??(async()=>{});
+  }
+
+  async create(publishParent: string, label: string): Promise<WorkspaceSummary> {
+    const caseLabel = caseLabelSchema.parse(label);
+    const parent = await plainDirectory(publishParent);
+    // This reserved tree belongs to a single case, including all descendants.
+    if (parent.split(/[\\/]/).some((part) => part.toLowerCase() === '02_agent脱敏材料')) invalid();
+    // Check before creating either tree, including the chosen parent's ancestry.
+    assertDisjoint(this.internalRoot, parent);
+    const internal = await plainDirectory(this.internalRoot, true);
+    assertDisjoint(internal, parent);
+    return exclusively(internal,async(broker)=>{
+      await this.recoverCreations(broker);
+      const publishRoot = join(parent, '02_Agent脱敏材料');
+      if (await exists(publishRoot)) throw new WorkspaceError('WORKSPACE_COLLISION');
+      const workspaceId=randomUUID(),timestamp=new Date().toISOString();
+      const manifest=configurationManifestSchema.parse({schemaVersion:1,dataVersion:1,layoutVersion:1,workspaceId,revision:1,caseLabel,appVersion:this.appVersion,createdAt:timestamp,updatedAt:timestamp,publishRoot});
+      const record={schemaVersion:1 as const,manifest,parentIdentity:(await broker.inspect(parent)).identity,stageIdentity:null};
+      await writeRecord(this.creationPath(workspaceId),record);
+      await this.checkpoint('creation:journal');
+      await this.finishCreation(broker,record);
+      return summary(await this.read(workspaceId));
+    });
+  }
+
+  async open(id: string): Promise<WorkspaceSummary> {
+    if(!uuidSchema.safeParse(id).success)invalid();
+    return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
+      await this.recoverCreations(broker);await this.recoverCase(broker,id);return summary(await this.read(id));
+    });
+  }
+
+  // Main startup and reopening are the recovery entry points; renderer receives
+  // only the existing bounded summary or a fixed, path-free failure message.
+  async recover(): Promise<{recovered:number}> {
+    return exclusively(await plainDirectory(this.internalRoot,true),async(broker)=>{
+      let recovered=await this.recoverCreations(broker);
+      for(const id of await readdir(this.internalRoot)) if(uuidSchema.safeParse(id).success)recovered+=await this.recoverCase(broker,id);
+      return {recovered};
+    });
+  }
+  async transaction<T>(id:string, operation:(context:{caseRoot:string;publishRoot:string})=>Promise<T>):Promise<T> {
+    if(!uuidSchema.safeParse(id).success)invalid();
+    return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
+      await this.recoverCase(broker,id);return operation(await this.importContext(id));
+    });
+  }
+  async beginImport(id:string,batchId:string):Promise<void> {
+    await writeRecord(this.transactionPath(id),transactionSchema.parse({schemaVersion:1,kind:'import',workspaceId:id,batchId,batchIdentity:null}));
+    await this.checkpoint('import:journal');
+  }
+  async bindImportDirectory(id:string,batchId:string):Promise<void> {
+    const record=await readRecord(this.transactionPath(id),transactionSchema);
+    if(record.kind!=='import' || record.workspaceId!==id || record.batchId!==batchId || record.batchIdentity!==null)recoveryFailed();
+    const broker=new NativePathBroker();
+    try{const info=await broker.inspect(join(this.internalRoot,id,'01_原始材料',batchId));if(!info.directory)recoveryFailed();
+      await writeRecord(this.transactionPath(id),{...record,batchIdentity:info.identity},'replace');
+    }finally{await broker.close();}
+    await this.checkpoint('import:directory');
+  }
+  async finishImport(id:string):Promise<void> {
+    const broker=new NativePathBroker();try{await removeOwned(broker,this.transactionPath(id),join(this.internalRoot,id));}finally{await broker.close();}
+  }
+
+  // Main-only integration point; never returned through the renderer bridge.
+  async importContext(id: string): Promise<{ caseRoot: string; publishRoot: string }> {
+    const manifest = await this.read(id);
+    return { caseRoot: await plainDirectory(join(this.internalRoot, id)), publishRoot: manifest.publishRoot };
+  }
+
+  // A missing old-case record is not evidence of a newly approved directory.
+  async publicationBinding(id: string): Promise<{parentIdentity:string;rootIdentity:string}> {
+    if(!uuidSchema.safeParse(id).success)invalid();
+    const binding=await readRecord(join(this.internalRoot,id,'00_任务配置/publication-root.json'),publicationBindingSchema);
+    if(binding.workspaceId!==id)invalid();
+    return {parentIdentity:binding.parentIdentity,rootIdentity:binding.rootIdentity};
+  }
+
+  async saveConfiguration(id: string, expectedRevision: number, caseLabel: string): Promise<WorkspaceSummary> {
+    return this.transaction(id,async()=>{
+    const old = await this.read(id); const label = caseLabelSchema.parse(caseLabel);
+    const config = join(this.internalRoot, id, internalDirectories[0]);
+    const lock = join(config, '.write-lock');
+    if(await exists(lock))throw new WorkspaceError('BUSY');
+    if(old.revision!==expectedRevision)throw new WorkspaceError('WORKSPACE_CONFLICT');
+    const next = configurationManifestSchema.parse({ ...old, revision: old.revision + 1, caseLabel: label,
+      appVersion: this.appVersion, updatedAt: new Date().toISOString() });
+    if(await exists(join(config,'versions',revisionName(next.revision))))throw new WorkspaceError('WORKSPACE_COLLISION');
+    await writeRecord(this.transactionPath(id),{schemaVersion:1,kind:'configuration',workspaceId:id,previous:old.revision,next});
+    await this.checkpoint('configuration:journal');
+    await mkdir(lock);
+    let committed=false;
+    try {
+      const current = await this.read(id, true);
+      if (current.revision !== expectedRevision || current.revision !== old.revision) throw new WorkspaceError('WORKSPACE_CONFLICT');
+      await this.commit(config, next, 'replace');
+      committed=true;
+      return summary(next);
+    } finally { await rmdir(lock);if(committed)await this.finishImport(id); }
+    });
+  }
+
+  private transactionPath(id:string):string { return join(this.internalRoot,id,'04_审计与恢复/.transaction.json'); }
+  private creationPath(id:string):string { return join(this.internalRoot,`.creation-${id}.json`); }
+  private async recoverCreations(broker:NativePathBroker):Promise<number> {
+    let count=0;
+    for(const name of await readdir(this.internalRoot)) {
+      const match=/^\.creation-([0-9a-f-]{36})\.json$/.exec(name);
+      if(match && uuidSchema.safeParse(match[1]).success) {
+        const record=await readRecord(join(this.internalRoot,name),creationSchema);
+        if(record.manifest.workspaceId!==match[1])recoveryFailed();
+        await this.finishCreation(broker,record);count++;
+      } else if(/^\.\.creation-[0-9a-f-]{36}\.json\.[0-9a-f-]{36}\.tmp$/.test(name)) {
+        // No durable intent means no external mutation was allowed yet.
+        await removeOwned(broker,join(this.internalRoot,name),this.internalRoot);
+      }
+    }
+    return count;
+  }
+  private async finishCreation(broker:NativePathBroker,record:z.infer<typeof creationSchema>):Promise<void> {
+    const {manifest}=record,id=manifest.workspaceId,parent=dirname(manifest.publishRoot);
+    if(manifest.revision!==1 || join(parent,'02_Agent脱敏材料')!==manifest.publishRoot || parent.split(/[\\/]/).some(part=>part.toLowerCase()==='02_agent脱敏材料'))recoveryFailed();
+    assertDisjoint(this.internalRoot,parent);await broker.inspect(parent,{identity:record.parentIdentity});
+    const root=join(this.internalRoot,id),stage=join(parent,`.CaseRedactor.publish-staging-${id}`);
+    const ensureDirectory=async(path:string)=>{if(!await exists(path))await mkdir(path,{mode:0o700});await plainDirectory(path);};
+    const ensureFile=async(path:string,bytes:string)=>{
+      await cleanAtomicTemps(broker,path);
+      if(await exists(path)){if(!(await readPlainFile(path)).equals(Buffer.from(bytes)))recoveryFailed();}
+      else await atomicWrite(path,bytes,'create');
+    };
+    await ensureDirectory(root);
+    if((await readdir(root)).some(name=>!internalDirectories.includes(name)))recoveryFailed();
+    for(const name of internalDirectories)await ensureDirectory(join(root,name));
+    const config=join(root,internalDirectories[0]);await ensureDirectory(join(config,'versions'));
+    const bytes=json(manifest);
+    await ensureFile(join(config,'versions/00000001.json'),bytes);
+    await ensureFile(join(config,'current.json'),json({schemaVersion:1,workspaceId:id,revision:1,manifestSha256:hash(bytes)}));
+    await this.checkpoint('creation:configuration');
+    if(await exists(manifest.publishRoot)) {
+      if(!record.stageIdentity || await exists(stage))recoveryFailed();
+      await broker.inspect(manifest.publishRoot,{identity:record.stageIdentity});
+    } else {
+      await ensureDirectory(stage);
+      const info=await broker.inspect(stage,record.stageIdentity?{identity:record.stageIdentity}:{});
+      if((await readdir(stage)).some(name=>!['current.json','versions'].includes(name) && !/^\.current\.json\.[0-9a-f-]{36}\.tmp$/.test(name)))recoveryFailed();
+      await ensureDirectory(join(stage,'versions'));
+      if((await readdir(join(stage,'versions'))).length)recoveryFailed();
+      await ensureFile(join(stage,'current.json'),json({schemaVersion:1,releaseId:null,manifestSha256:null}));
+      record={...record,stageIdentity:info.identity};
+      await cleanAtomicTemps(broker,this.creationPath(id));await writeRecord(this.creationPath(id),record,'replace');
+      await this.checkpoint('creation:staged');
+      await broker.moveNew(stage,manifest.publishRoot,{identity:info.identity,anchor:parent,anchorIdentity:record.parentIdentity});
+      await this.checkpoint('creation:published');
+    }
+    if(!record.stageIdentity)recoveryFailed();
+    const publicationBinding={schemaVersion:1,workspaceId:id,
+      parentIdentity:record.parentIdentity,rootIdentity:record.stageIdentity};
+    await ensureFile(join(config,'publication-root.json'),json({payload:publicationBinding,
+      sha256:hash(JSON.stringify(publicationBinding))}));
+    await this.checkpoint('creation:publication-binding');
+    await this.read(id);
+    await cleanAtomicTemps(broker,this.creationPath(id));await removeOwned(broker,this.creationPath(id),this.internalRoot);
+  }
+  private async recoverCase(broker:NativePathBroker,id:string):Promise<number> {
+    const root=await plainDirectory(join(this.internalRoot,id));
+    const journal=this.transactionPath(id);let count=0;
+    await cleanAtomicTemps(broker,journal);
+    if(await exists(journal)) {
+      const record=await readRecord(journal,transactionSchema);if(record.workspaceId!==id)recoveryFailed();
+      const current=await this.read(id,true),config=join(root,internalDirectories[0]);
+      if(record.kind==='configuration') {
+        const next=record.next;
+        if(next.workspaceId!==id || next.revision!==record.previous+1 || current.publishRoot!==next.publishRoot || ![record.previous,next.revision].includes(current.revision))recoveryFailed();
+        const version=join(config,'versions',revisionName(next.revision));
+        const versionIdentity=await exists(version)?(await broker.inspect(version)).identity:undefined;
+        if(versionIdentity && hash(await readPlainFile(version))!==hash(json(next)))recoveryFailed();
+        if(current.revision===record.previous)await removeOwned(broker,version,root,versionIdentity);
+        else if(hash(json(current))!==hash(json(next)))recoveryFailed();
+        await cleanAtomicTemps(broker,version);await cleanAtomicTemps(broker,join(config,'current.json'));
+        const lock=join(config,'.write-lock');
+        if(await exists(lock)){await plainDirectory(lock);if((await readdir(lock)).length)recoveryFailed();await removeOwned(broker,lock,root,undefined,true);}
+      } else await recoverImport(broker,root,id,record.batchId,record.batchIdentity);
+      await this.checkpoint('recovery:cleaned');
+      await removeOwned(broker,journal,root);count++;
+    }
+    count+=await recoverPathLease(broker,root,id,async()=>({publishRoot:(await this.read(id)).publishRoot}));
+    return count;
+  }
+
+  private async read(id: string, ownsLock = false): Promise<Manifest> {
+    if (!uuidSchema.safeParse(id).success) invalid();
+    const internal = await plainDirectory(this.internalRoot);
+    const root = join(internal, id); await plainDirectory(root);
+    for (const directory of internalDirectories) await plainDirectory(join(root, directory));
+    const config = join(root, internalDirectories[0]);
+    if (!ownsLock && await exists(join(config, '.write-lock'))) throw new WorkspaceError('BUSY');
+    const pointer = decode(await readPlainFile(join(config, 'current.json')), configurationPointerSchema);
+    if (pointer.workspaceId !== id) invalid();
+    const bytes = await readPlainFile(join(config, 'versions', revisionName(pointer.revision)));
+    if (hash(bytes) !== pointer.manifestSha256) invalid();
+    const manifest = decode(bytes, configurationManifestSchema);
+    if (manifest.workspaceId !== id || manifest.revision !== pointer.revision) invalid();
+    const publish = await plainDirectory(manifest.publishRoot); assertDisjoint(internal, publish);
+    // The Agent folder is the *publisher's* target, so what this layer can still
+    // ask of it is that everything in it is something the publish layer writes:
+    // the three names it declares and the two half-written strays a replace can
+    // leave behind.  It is deliberately not "a pristine folder" any more - a case
+    // that has been published holds a version, and one read that refused it would
+    // make every published case unopenable.
+    const allowed = new Set<string>([PUBLISH_POINTER_NAME, PUBLISH_VERSIONS_DIRECTORY,
+      PUBLISH_ROOT_INSTRUCTIONS_NAME, ...PUBLISH_ROOT_STRAYS]);
+    for (const name of await readdir(publish)) if (!allowed.has(name)) invalid();
+    await plainDirectory(join(publish, PUBLISH_VERSIONS_DIRECTORY));
+    // The pointer has two legal shapes, both declared by the contract that owns
+    // the publish area: published (a number and a digest) and unpublished (the
+    // same keys, both null, meaning nothing has been published here yet).  An
+    // absent pointer is the third way of saying the latter, and is why its
+    // absence is not tested for.  Whether the version the pointer names is whole
+    // is the publisher's question and is asked there, not here: this layer reads
+    // the folder, it does not adjudicate releases inside it.
+    if (await exists(join(publish, PUBLISH_POINTER_NAME))) {
+      decode(await readPlainFile(join(publish, PUBLISH_POINTER_NAME)), publishPointerSchema);
+    }
+    return manifest;
+  }
+
+  private async commit(config: string, manifest: Manifest, mode: 'create' | 'replace'): Promise<void> {
+    const bytes = json(manifest);
+    await atomicWrite(join(config, 'versions', revisionName(manifest.revision)), bytes, 'create',point=>this.checkpoint('configuration:version:'+point));
+    await this.checkpoint('configuration:version');
+    const pointer = configurationPointerSchema.parse({ schemaVersion: 1, workspaceId: manifest.workspaceId,
+      revision: manifest.revision, manifestSha256: hash(bytes) });
+    await atomicWrite(join(config, 'current.json'), json(pointer), mode,point=>this.checkpoint('configuration:pointer:'+point));
+    await this.checkpoint('configuration:pointer');
+  }
+}

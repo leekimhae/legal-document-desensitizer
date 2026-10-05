@@ -1,0 +1,102 @@
+import { app, dialog, type BrowserWindow } from 'electron';
+import { join } from 'node:path';
+import { correlationId } from '../../shared/ipc-contract.ts';
+import { workspaceChannel, workspaceFailure } from '../../shared/workspace-contract.ts';
+import { isTrustedSender } from '../ipc/sender.ts';
+import { WorkspaceStore } from './workspace-store.ts';
+import { createWorkspaceController, withStartupRecovery, type WorkspaceController } from './workspace-controller.ts';
+import { DocumentRoutingService } from '../sidecar/document-routing-service.ts';
+import { bindSidecarLifetime } from '../sidecar/lifetime.ts';
+import type { CaseSessionRegistry } from '../case/session-registry.ts';
+import { noteWorkspaceStep as noteStep } from './switch-steps.ts';
+
+export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?: WorkspaceStore): WorkspaceController {
+  const local = process.env.LOCALAPPDATA;
+  if (!local) return { cancelActive() {}, handle: async (raw) => workspaceFailure(correlationId(raw), 'WORKSPACE_IO') };
+  // The store is injectable because the case channel has to resolve the same case
+  // roots; two stores would mean two readings of "the case currently open".
+  const store = suppliedStore ?? new WorkspaceStore(join(local, 'CaseRedactor', 'workspaces'), app.getVersion());
+  const router=new DocumentRoutingService(store);
+  bindSidecarLifetime(app,window,router);
+  const controller=createWorkspaceController(store, async (kind) => {
+    const result = await dialog.showOpenDialog(window, {
+      title: kind === 'create' ? '选择发布父目录（将新建 02_Agent脱敏材料）' : '选择已有的内部工作区（UUID 文件夹）',
+      buttonLabel: kind === 'create' ? '在此创建发布区' : '打开工作区',
+      ...(kind === 'open' ? { defaultPath: store.internalRoot } : {}),
+      properties: ['openDirectory', 'dontAddToRecent'],
+    });
+    return result.canceled ? undefined : result.filePaths[0];
+  }, async (kind) => {
+    const result = await dialog.showOpenDialog(window, {
+      title: kind === 'files' ? '选择要安全导入的案件材料' : '选择要安全导入的材料文件夹',
+      buttonLabel: '安全导入',
+      properties: kind === 'files' ? ['openFile', 'multiSelections', 'dontAddToRecent'] : ['openDirectory', 'dontAddToRecent'],
+      ...(kind === 'files' ? { filters: [{ name: '支持的案件材料', extensions: ['pdf', 'docx', 'txt', 'html', 'htm'] }] } : {}),
+    });
+    return result.canceled ? undefined : result.filePaths;
+  }, router);
+  return withStartupRecovery(store,controller,()=>router.recover());
+}
+/** `session` is optional so the existing callers and tests keep working; when it
+ *  is supplied, opening or creating a case runs the §4.11 switch sequence around
+ *  the workspace action.  The navigation `generation` is untouched - it answers a
+ *  different question ("did the page reload") and merging the two numbers would
+ *  make "reload" and "another case" indistinguishable in Main. */
+export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, supplied?: WorkspaceController,
+  session?: CaseSessionRegistry): void {
+  const controller = supplied ?? nativeWorkspaceController(window);
+  const contents = window.webContents;
+  let generation = 0;
+  const invalidate = () => { generation++; controller.cancelActive(); };
+  contents.on('did-start-navigation', invalidate);
+  contents.on('did-navigate-in-page', invalidate);
+  contents.on('render-process-gone', invalidate);
+  contents.once('destroyed', invalidate);
+  contents.ipc.handle(workspaceChannel, async (event, raw: unknown) => {
+    if (!isTrustedSender(event, contents, trustedUrl)) return workspaceFailure(correlationId(raw), 'FORBIDDEN');
+    const start = generation;
+    const alive = () => !contents.isDestroyed() && generation === start;
+    const action = (raw as { action?: unknown } | null)?.action;
+    if (!session || (action !== 'create' && action !== 'open')) return await controller.handle(raw, alive);
+    // Step 0 before anything else: refuse new writes while the old case is being
+    // taken apart.  Then cancel and wait for the reclaim verdict, then let the
+    // workspace action run inside the closed window, and only then move the id.
+    // A second switch that arrives while this one is in flight is refused with the
+    // workspace channel's own `BUSY`: `WORKSPACE_DRAINING` belongs to the case
+    // channel, which is the channel whose writes are being refused.
+    //
+    // WB-03.  Below, each step states its start and its result on a record keyed by the request's
+    // own id, and the record is written *before* the branch that acts on the verdict - so a step
+    // that is about to refuse is visible as a refusal rather than as a request that stopped.
+    const requestId = correlationId(raw);
+    const shape = { requestId, action: String(action) };
+    noteStep({ ...shape, step: 'received', outcome: 'started', code: null,
+      workspaceId: session.snapshot().workspaceId });
+    if (!session.beginDraining()) {
+      noteStep({ ...shape, step: 'beginDraining', outcome: 'refused', code: 'BUSY',
+        workspaceId: session.snapshot().workspaceId });
+      return workspaceFailure(requestId, 'BUSY');
+    }
+    noteStep({ ...shape, step: 'beginDraining', outcome: 'ok', code: null,
+      workspaceId: session.snapshot().workspaceId });
+    const reclaimed = await session.reclaimAll();
+    // The session's own verdict is the reading, not `reclaimed === false` alone: a `false` leaves
+    // the session `blocked`, which is a different state from "the switch did not happen".
+    noteStep({ ...shape, step: 'reclaimAll', outcome: reclaimed ? 'ok' : 'refused',
+      code: reclaimed ? null : 'ISOLATION_REQUIRED', workspaceId: session.snapshot().workspaceId });
+    if (!reclaimed) return workspaceFailure(requestId, 'ISOLATION_REQUIRED');
+    const response = await controller.handle(raw, alive);
+    // Written whether or not the action succeeded, and with the response's own id: the step that
+    // decides "did the open itself complete" is this one, and a refusal names its code.
+    noteStep({ ...shape, step: 'open', outcome: response.ok ? 'ok' : 'refused',
+      code: response.ok ? null : response.error.code,
+      workspaceId: response.ok ? (response.workspace?.workspaceId ?? null) : session.snapshot().workspaceId });
+    if (!response.ok || !response.workspace) { session.abort(); return response; }
+    await session.settle(response.workspace.workspaceId);
+    noteStep({ ...shape, step: 'settle', outcome: 'ok', code: null,
+      workspaceId: session.snapshot().workspaceId });
+    noteStep({ ...shape, step: 'answered', outcome: 'ok', code: null,
+      workspaceId: response.workspace.workspaceId });
+    return response;
+  });
+}

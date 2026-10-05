@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "reviewVersion": "sensitive-review-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "risks": [
+    "pending-decision",
+    "unverified",
+    "verified"
+  ],
+  "pendingRisks": [
+    "pending-decision",
+    "unverified"
+  ],
+  "axes": [
+    "risk",
+    "document",
+    "category"
+  ],
+  "selectorKeys": [
+    "risks",
+    "documentIds",
+    "categoryIds"
+  ],
+  "maxRows": 20000,
+  "maxSelectorValues": 512,
+  "codes": [
+    "SENSITIVE_REVIEW_INPUT_INVALID",
+    "SENSITIVE_REVIEW_FILTER_INVALID",
+    "SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN"
+  ]
+}

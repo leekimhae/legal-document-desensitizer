@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "regionVersion": "sensitive-regions-v1",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "reviewVersion": "sensitive-review-v1",
+  "fill": [
+    0,
+    0,
+    0,
+    255
+  ],
+  "codes": [
+    "SENSITIVE_REGION_INPUT_INVALID",
+    "SENSITIVE_REGION_DOCUMENT_UNKNOWN",
+    "SENSITIVE_REGION_TEXT_MISMATCH",
+    "SENSITIVE_REGION_SPAN_SPLIT",
+    "SENSITIVE_REGION_KEEP_MASK_CONFLICT",
+    "SENSITIVE_REGION_REGION_STALE",
+    "SENSITIVE_REGION_AGENT_UNPUBLISHABLE",
+    "SENSITIVE_REGION_IMAGE_UNCHANGED",
+    "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+  ],
+  "guardCodes": [
+    "SENSITIVE_REGION_IMAGE_UNCHANGED",
+    "SENSITIVE_REGION_PIXELS_OUTSIDE_CHANGED"
+  ],
+  "maxPages": 20,
+  "maxSide": 2400,
+  "maxPixels": 1000000,
+  "maxBlocksPerPage": 2000,
+  "maxDocuments": 64,
+  "maxImageBytes": 4194304,
+  "maxText": 1000000,
+  "blockIdPattern": "p\\d{4}-b\\d{4}\\Z",
+  "categoryIds": [
+    "id_card",
+    "credit_code",
+    "bank_card",
+    "plate",
+    "phone",
+    "email",
+    "name",
+    "organization",
+    "court",
+    "case_number",
+    "address",
+    "account"
+  ]
+}

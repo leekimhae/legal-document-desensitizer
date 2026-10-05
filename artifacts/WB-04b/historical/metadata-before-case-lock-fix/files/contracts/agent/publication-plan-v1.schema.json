@@ -1,0 +1,704 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "policyVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "releaseId": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "artifacts": {
+      "minItems": 6,
+      "maxItems": 1024,
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^AGENTS\\.md$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "instructions"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "text/markdown"
+              },
+              "classification": {
+                "type": "string",
+                "const": "public-control"
+              },
+              "origin": {
+                "type": "string",
+                "const": "main-generated"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1048576
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^current\\.json$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "pointer"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "application/json"
+              },
+              "classification": {
+                "type": "string",
+                "const": "public-control"
+              },
+              "origin": {
+                "type": "string",
+                "const": "main-generated"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1048576
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^versions\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/manifest\\.json$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "manifest"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "application/json"
+              },
+              "classification": {
+                "type": "string",
+                "const": "public-control"
+              },
+              "origin": {
+                "type": "string",
+                "const": "main-generated"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1048576
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^versions\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/safety-report\\.json$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "safety-report"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "application/json"
+              },
+              "classification": {
+                "type": "string",
+                "const": "public-control"
+              },
+              "origin": {
+                "type": "string",
+                "const": "main-generated"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1048576
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^versions\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/案件材料索引\\.md$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "index"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "text/markdown"
+              },
+              "classification": {
+                "type": "string",
+                "const": "deidentified"
+              },
+              "origin": {
+                "type": "string",
+                "const": "main-generated"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1048576
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^versions\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/documents\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.md$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "document"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "text/markdown"
+              },
+              "classification": {
+                "type": "string",
+                "const": "deidentified"
+              },
+              "origin": {
+                "type": "string",
+                "const": "redaction-pipeline"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1048576
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^versions\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/tables\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.json$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "table"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "application/json"
+              },
+              "classification": {
+                "type": "string",
+                "const": "deidentified"
+              },
+              "origin": {
+                "type": "string",
+                "const": "redaction-pipeline"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 1048576
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^versions\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/assets\\/(?:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|[a-f0-9]{64})\\.png$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "image"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "image/png"
+              },
+              "classification": {
+                "type": "string",
+                "const": "deidentified"
+              },
+              "origin": {
+                "type": "string",
+                "const": "redaction-pipeline"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 8388608
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "imageApproval": {
+                "type": "string",
+                "const": "approved"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256",
+              "imageApproval"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^versions\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/assets\\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.jpg$"
+              },
+              "kind": {
+                "type": "string",
+                "const": "image"
+              },
+              "mediaType": {
+                "type": "string",
+                "const": "image/jpeg"
+              },
+              "classification": {
+                "type": "string",
+                "const": "deidentified"
+              },
+              "origin": {
+                "type": "string",
+                "const": "redaction-pipeline"
+              },
+              "review": {
+                "type": "string",
+                "const": "approved"
+              },
+              "sensitiveScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "metadataScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkScan": {
+                "type": "string",
+                "const": "passed"
+              },
+              "linkType": {
+                "type": "string",
+                "const": "none"
+              },
+              "bytes": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 8388608
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "imageApproval": {
+                "type": "string",
+                "const": "approved"
+              }
+            },
+            "required": [
+              "relativePath",
+              "kind",
+              "mediaType",
+              "classification",
+              "origin",
+              "review",
+              "sensitiveScan",
+              "metadataScan",
+              "linkScan",
+              "linkType",
+              "bytes",
+              "sha256",
+              "imageApproval"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "policyVersion",
+    "releaseId",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "description": "Structural declaration schema. Also run validateAgentPublicationPlan for required files, release binding, duplicates and total limits. No byte scanning or publication is performed."
+}

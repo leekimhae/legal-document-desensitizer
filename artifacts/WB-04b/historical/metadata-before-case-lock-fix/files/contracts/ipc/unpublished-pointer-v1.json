@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "releaseId": {
+      "type": "null"
+    },
+    "manifestSha256": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "releaseId",
+    "manifestSha256"
+  ],
+  "additionalProperties": false
+}

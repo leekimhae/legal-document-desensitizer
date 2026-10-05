@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "indexVersion": {
+      "type": "string",
+      "const": "agent-index-v1"
+    },
+    "releaseId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "entries": {
+      "maxItems": 512,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "document",
+              "table",
+              "asset"
+            ]
+          },
+          "byteSize": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1048576
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "kind",
+          "byteSize",
+          "digest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "excluded": {
+      "maxItems": 512,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "SENSITIVE_AGENT_LINK_ESCAPES_RELEASE",
+              "SENSITIVE_AGENT_DIRECTORY_ALREADY_WALKED",
+              "SENSITIVE_AGENT_NAME_COLLISION"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "boundaryDocuments": {
+      "minItems": 1,
+      "maxItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "enum": [
+              "案件材料索引.md"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "index"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "aliasGroups": {
+      "maxItems": 512,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "paths": {
+            "minItems": 2,
+            "maxItems": 512,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          }
+        },
+        "required": [
+          "digest",
+          "paths"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "entryCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "documentCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "tableCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "assetCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "excludedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "byteCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 536870912
+        },
+        "distinctDigestCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "aliasGroupCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "longestPathLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 240
+        }
+      },
+      "required": [
+        "entryCount",
+        "documentCount",
+        "tableCount",
+        "assetCount",
+        "excludedCount",
+        "byteCount",
+        "distinctDigestCount",
+        "aliasGroupCount",
+        "longestPathLength"
+      ],
+      "additionalProperties": false
+    },
+    "sourceReportDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "instructions": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "const": "案件材料索引.md"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "indexDigest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "indexVersion",
+    "releaseId",
+    "entries",
+    "excluded",
+    "boundaryDocuments",
+    "aliasGroups",
+    "counts",
+    "sourceReportDigest",
+    "instructions",
+    "indexDigest"
+  ],
+  "additionalProperties": false
+}

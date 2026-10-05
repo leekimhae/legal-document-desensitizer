@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "reviewVersion": {
+      "type": "string",
+      "const": "sensitive-review-v1"
+    },
+    "resolutionVersion": {
+      "type": "string",
+      "const": "sensitive-resolution-v1"
+    },
+    "selector": {
+      "type": "object",
+      "properties": {
+        "risks": {
+          "minItems": 1,
+          "maxItems": 512,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "pending-decision",
+              "unverified",
+              "verified"
+            ]
+          }
+        },
+        "documentIds": {
+          "minItems": 1,
+          "maxItems": 512,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "categoryIds": {
+          "minItems": 1,
+          "maxItems": 512,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "id_card",
+              "credit_code",
+              "bank_card",
+              "plate",
+              "phone",
+              "email",
+              "name",
+              "organization",
+              "court",
+              "case_number",
+              "address",
+              "account"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "unconstrained": {
+      "type": "boolean"
+    },
+    "rows": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rowId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 150,
+            "pattern": "^[A-Za-z0-9_.-]{1,64}#[A-Za-z0-9_-]+:\\d+$"
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "mentionId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]+:\\d+$"
+          },
+          "categoryId": {
+            "type": "string",
+            "enum": [
+              "id_card",
+              "credit_code",
+              "bank_card",
+              "plate",
+              "phone",
+              "email",
+              "name",
+              "organization",
+              "court",
+              "case_number",
+              "address",
+              "account"
+            ]
+          },
+          "ruleId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "pattern": "^[a-z_]+:[a-z0-9-]+$"
+          },
+          "variant": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000000
+          },
+          "contextBefore": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "contextAfter": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "confidencePermille": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "checksum": {
+                "type": "string",
+                "enum": [
+                  "valid",
+                  "failed",
+                  "not-applicable"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "enum": [
+                  "valid",
+                  "failed",
+                  "not-applicable"
+                ]
+              },
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "valid",
+                  "failed",
+                  "not-applicable"
+                ]
+              },
+              "lexicon": {
+                "type": "string",
+                "enum": [
+                  "valid",
+                  "failed",
+                  "not-applicable"
+                ]
+              },
+              "structure": {
+                "type": "string",
+                "enum": [
+                  "valid",
+                  "failed",
+                  "not-applicable"
+                ]
+              },
+              "context": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "none",
+                  "vetoed"
+                ]
+              },
+              "fold": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "space",
+                  "newline",
+                  "ocr",
+                  "traditional"
+                ]
+              }
+            },
+            "required": [
+              "checksum",
+              "date",
+              "plan",
+              "lexicon",
+              "structure",
+              "context",
+              "fold"
+            ],
+            "additionalProperties": false
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 64,
+                "pattern": "^[a-z_]+-\\d{1,6}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suggestedToken": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 40,
+                "pattern": "^【[^【】\\n]{1,20}\\d{1,6}】$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "risk": {
+            "type": "string",
+            "enum": [
+              "pending-decision",
+              "unverified",
+              "verified"
+            ]
+          },
+          "conflictIds": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 32,
+              "pattern": "^c\\d+$"
+            }
+          }
+        },
+        "required": [
+          "rowId",
+          "documentId",
+          "mentionId",
+          "categoryId",
+          "ruleId",
+          "variant",
+          "start",
+          "end",
+          "length",
+          "text",
+          "contextBefore",
+          "contextAfter",
+          "confidencePermille",
+          "evidence",
+          "verified",
+          "entityId",
+          "suggestedToken",
+          "risk",
+          "conflictIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "rowCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "matchedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "visibleCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "hiddenCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "pendingCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "pendingVisibleCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "pendingHiddenCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "pinnedBySelectorCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        }
+      },
+      "required": [
+        "rowCount",
+        "matchedCount",
+        "visibleCount",
+        "hiddenCount",
+        "pendingCount",
+        "pendingVisibleCount",
+        "pendingHiddenCount",
+        "pinnedBySelectorCount"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "reviewVersion",
+    "resolutionVersion",
+    "selector",
+    "unconstrained",
+    "rows",
+    "stats"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "version": "vault-passphrase-kdf-v1",
+  "hkdfVersion": "vault-kdf-v1",
+  "kdf": [
+    "scrypt",
+    "pbkdf2-sha256"
+  ],
+  "defaultKdf": "scrypt",
+  "saltBytes": 16,
+  "derivedBytes": 32,
+  "scrypt": {
+    "n": 32768,
+    "r": 8,
+    "p": 1,
+    "nMax": 1048576,
+    "rRange": [
+      1,
+      32
+    ],
+    "pRange": [
+      1,
+      16
+    ]
+  },
+  "pbkdf2": {
+    "iterations": 600000,
+    "iterationsMin": 100000
+  },
+  "recordFields": [
+    "kdf",
+    "params",
+    "saltHex",
+    "saltSha256",
+    "schemaVersion"
+  ],
+  "paramFields": {
+    "pbkdf2-sha256": [
+      "iterations"
+    ],
+    "scrypt": [
+      "n",
+      "p",
+      "r"
+    ]
+  },
+  "saltDigest": "sha256 of the saltHex text, ascii",
+  "passphraseNormalisation": "none",
+  "maxPassphraseBytes": 1024,
+  "minPassphraseBytes": 1,
+  "saltFileName": "vault-passphrase.json",
+  "saltFileRelative": "03_实体与映射/vault-passphrase.json",
+  "mappingSection": "03_实体与映射",
+  "publishRootName": "02_Agent脱敏材料",
+  "codes": [
+    "SENSITIVE_VAULT_PASSPHRASE_INPUT_INVALID",
+    "SENSITIVE_VAULT_PASSPHRASE_PARAMS_INVALID",
+    "SENSITIVE_VAULT_PASSPHRASE_RECORD_INVALID",
+    "SENSITIVE_VAULT_PASSPHRASE_RECORD_MISSING",
+    "SENSITIVE_VAULT_PASSPHRASE_KDF_UNSUPPORTED",
+    "SENSITIVE_VAULT_PASSPHRASE_SALT_REUSED"
+  ]
+}

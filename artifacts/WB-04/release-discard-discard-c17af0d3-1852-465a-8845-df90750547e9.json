@@ -1,0 +1,40 @@
+{
+  "task": "WB-04a",
+  "runId": "c17af0d3-1852-465a-8845-df90750547e9",
+  "phase": "discard",
+  "status": "passed",
+  "checks": {
+    "openedThroughRenderer": true,
+    "discardThroughSidecar": true,
+    "pointerUnchanged": true,
+    "versionRetained": true
+  },
+  "capturedAt": "2026-10-05T04:34:04.253Z",
+  "pid": 21340,
+  "readings": {
+    "status": {
+      "current": null,
+      "signing": null,
+      "versions": [
+        "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+      ],
+      "unclaimed": [
+        "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+      ],
+      "issues": [
+        "journal:in-flight"
+      ]
+    },
+    "discard": {
+      "pointerRepaired": false,
+      "current": null,
+      "actions": [
+        "kept-unreferenced:6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70",
+        "cleared-journal"
+      ],
+      "unreferenced": [
+        "6c2e1b45-8d73-4e62-af94-2b3c4d5e6f70"
+      ]
+    }
+  }
+}

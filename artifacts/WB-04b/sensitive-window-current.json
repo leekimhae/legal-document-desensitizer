@@ -3494,5 +3494,32 @@
     "startedAt": "2026-10-05T00:52:48.900Z",
     "scope": "Reassess unchanged completed measurement after checker-only correction; original parent exit 1 retained",
     "finishedAt": "2026-10-05T00:52:49.216Z"
+  },
+  "metadataAlignment": {
+    "kind": "portable-delivery-metadata-only",
+    "originalReportPath": "sensitive-window-661ae75d-f5cf-4f40-8e92-410e540cb47e-closing-repair.json",
+    "originalReportSha256": "0ed5d042a7031fd3200cdbaa0877fdea03338e53be5ef683590ce8dd746ea4d4",
+    "measuredPinArchivePath": "bound-source-bytes-661ae75d/contracts/release/portable-delivery-v1.json",
+    "priorRepairCheckerArchivePath": "metadata-prior-checker-661ae75d-f5cf-4f40-8e92-410e540cb47e.mjs",
+    "currentPinSha256": "3a49d1e28f6f374da294ff07c86e78e891f9d4a2d073c9d8c14eaaa0a22032cf",
+    "deliveryArtifactSha256": "e4784b2792d5d1869b52a08c58784caea204f9d1ecab90ecba3f3242813700d5",
+    "packageReportSha256": "76094321f16d91ca84afa62a8ada3f57d832fac2bb34738cffb8aa324f300475",
+    "sources": {
+      "tools/acceptance/release-sign-recovery-metadata-alignment.mjs": "64e0036872b1eae397fac0cf33696e59a34fe4074f2e04814f1af5051e136eba",
+      "tools/acceptance/run-release-sign-recovery-metadata-closing.mjs": "d9ad3b23a69adfee6da6196147237e666b2fd8e00ac88542c4472acfe16d9949",
+      "tools/acceptance/release-sign-recovery-window-report.mjs": "8d183e73745683ec0137d9c7e2c1b5672b29913406b255eb971085b55a0f4553",
+      "tools/portable/packaged-sensitive-report.mjs": "e67b3c30fcc2a6d6c7f3a3eb628df22fbf60e2ddd0697de51aedc1141fd95b0d",
+      "tools/portable/packaged-release-ui-report.mjs": "10a9780a642439077999b3482673a077f07cbfafb9677b35c1b4c94752762603",
+      "tools/portable/packaged-release-ipc-report.mjs": "f7fa8893584286b38232d43f6c4b32ec2177360e9d31374e72162c912496d5e3",
+      "tools/portable/packaged-checker-repair.mjs": "4bd0b47b121c3f0eaa910a7d86a3be22f9dc92f6292868d58276758a2b8d74d0"
+    },
+    "closing": {
+      "pid": 25968,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "outputPath": "sensitive-metadata-closing-661ae75d-f5cf-4f40-8e92-410e540cb47e.log",
+      "outputSha256": "6c577cd3acea8541546de40a00e285e4b53b7bb1a74d672bf4fba857a51b9654"
+    }
   }
 }

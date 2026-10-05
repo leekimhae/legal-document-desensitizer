@@ -1,0 +1,20 @@
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    current: null,
+    issues: [],
++   signing: null,
+    unclaimed: [],
+    versions: []
+  }
+
+    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/out/main/.wb04a-discard-probe-a8f3487e-c3fb-416d-a32c-896e0a88384e.mjs:41083:15) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

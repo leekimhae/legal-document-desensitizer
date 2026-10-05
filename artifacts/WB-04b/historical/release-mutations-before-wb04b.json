@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.5",
+  "generatedAt": "2026-10-04T02:31:05.985Z",
+  "role": "mutation-attribution-report",
+  "control": {
+    "failedChecksBeforeAnyMutation": [],
+    "failedChecksAfterAllMutations": [],
+    "checkCount": 66,
+    "clean": true
+  },
+  "mutations": [
+    {
+      "id": "M1-one-axis-is-renamed-in-the-declaration-table",
+      "kind": "declarations",
+      "what": "把声明表里的验收轴「版本」改名成「版本号」，任务书那一行没有跟着改——这是「声明和任务书悄悄对不上」的最小形状，也是改名不当作契约变更时会发生的事",
+      "declared": [
+        "declarations-restate-the-task-book",
+        "delivery-pin-restates-the-declarations",
+        "every-axis-is-covered-by-a-check"
+      ],
+      "observed": [
+        "declarations-restate-the-task-book",
+        "delivery-pin-restates-the-declarations",
+        "every-axis-is-covered-by-a-check"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "declarations-restate-the-task-book": "任务书行：交付物 发布清单、NOTICE；验收轴 压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密；声明表交付物 发布清单、NOTICE；声明表验收轴 压缩包内容、SHA-256、版本号、许可证、无缓存/测试材料/秘密",
+        "delivery-pin-restates-the-declarations": "契约 contracts/release/portable-delivery-v1.json：任务 T09.5、产品 法律文书脱敏助手、schemaVersion 1；门禁 8 条与声明表相同；交付物 3 条；验收轴 压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密",
+        "every-axis-is-covered-by-a-check": "5 条验收轴各自绑定检查：压缩包内容←8 条；SHA-256←7 条；版本号←0 条；许可证←13 条；无缓存/测试材料/秘密←6 条；另有 5 条声明为不支撑验收轴的契约检查（every-bound-source-is-on-disk、declarations-restate-the-task-book、check-names-are-unique、every-check-explains-itself-in-one-line、every-axis-is-covered-by-a-check）；33 个检查名逐条归属：支撑验收轴 27 条、声明为契约检查 2 条（其中本次通过 27/27 条，通过与否由状态与检查表本身给出）；未覆盖 版本号 没有绑定任何检查；未挂到任何验收轴、也未声明的检查 version-readings-agree、runtime-versions-agree-across-sources、version-is-readable-from-the-folder-name-and-the-pin、delivery-pin-restates-the-declarations"
+      }
+    },
+    {
+      "id": "M2-the-reader-digests-pocket-sized-payloads",
+      "kind": "reader",
+      "what": "让走包器把每个条目的摘要算成「少一个字节」的那份载荷：长度正确、形状正确、与包内任何一份载荷都不符。这是「拿摘要当证据」时最难被别人看出来的一种假证据",
+      "declared": [
+        "core/license-texts-exist-in-the-archive",
+        "full/license-texts-exist-in-the-archive"
+      ],
+      "observed": [
+        "core/license-texts-exist-in-the-archive",
+        "full/license-texts-exist-in-the-archive"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "core/license-texts-exist-in-the-archive": "[core] 4 份包内原文逐条回查路径、字节数与摘要（摘要由本次走包独立重算）：路径不在包里 0 处、只有字节数没有摘要 0 处、摘要不符 4 处；不符 npm-zod:node_modules/zod/LICENSE 文档 1072/3f1189b2 实测 1072/f61cacc2、runtime-cpython:.runtime/python/LICENSE.txt 文档 36874/e502c6b8 实测 36874/ccd6411e、runtime-electron:runtime/electron/LICENSE 文档 1096/5154e165 实测 1096/377dbab4、runtime-electron:runtime/electron/LICENSES.chromium.html 文档 20472827/f2310820 实测 20472827/15da1915",
+        "full/license-texts-exist-in-the-archive": "[full] 234 份包内原文逐条回查路径、字节数与摘要（摘要由本次走包独立重算）：路径不在包里 0 处、只有字节数没有摘要 0 处、摘要不符 234 处；不符 model-mineru-vlm:.runtime/mineru-3.4.5-cpu/models/README.md 文档 15571/8f829b69 实测 15571/810d9190、model-mineru-vlm:references/mineru/licenses/mineru-model/Apache-2.0.txt 文档 11358/cfc7749b 实测 11358/58d1e17f、model-mineru-vlm:references/mineru/licenses/mineru-model/UPSTREAM-README.md 文档 15571/8f829b69 实测 15571/810d9190、npm-zod:node_modules/zod/LICENSE 文档 1072/3f1189b2 实测 1072/f61cacc2 等 234 项"
+      }
+    },
+    {
+      "id": "M3-the-generator-states-a-size-with-no-digest",
+      "kind": "generator",
+      "what": "把许可证原文那一行的摘要退回成「只有字节数、摘要为空」（本轮真的犯过这个错：模型卡是一份 README，不在许可证形状的读集里，于是给了一个看起来像实测、实际什么都没证明的读数）。文档要重新生成才看得见，所以这条带 prepare",
+      "declared": [
+        "full/license-texts-exist-in-the-archive"
+      ],
+      "observed": [
+        "full/license-texts-exist-in-the-archive"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "full/license-texts-exist-in-the-archive": "[full] 234 份包内原文逐条回查路径、字节数与摘要（摘要由本次走包独立重算）：路径不在包里 0 处、只有字节数没有摘要 1 处、摘要不符 0 处；半读数 model-mineru-vlm:.runtime/mineru-3.4.5-cpu/models/README.md"
+      }
+    },
+    {
+      "id": "M4-the-board-scans-one-fewer-rule-than-it-declares",
+      "kind": "harness",
+      "what": "让验收台自己少扫一条内容规则（跳过第一条，私钥块），于是「没找到」和「没去找」在读数上长得一模一样——这正是本板块反复踩的那类坑",
+      "declared": [
+        "full/named-residue-hits-are-the-declared-ones",
+        "full/residue-content-rules-hold"
+      ],
+      "observed": [
+        "full/named-residue-hits-are-the-declared-ones",
+        "full/residue-content-rules-hold"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "full/residue-content-rules-hold": "[full] 扫描范围 文本型 29118 条 / 372032103 字节，跳过 1326 条 / 3474698439 字节；private-key-block=0 cloud-credential=0 assigned-secret=3；不一致 private-key-block 条数 文档 2 实测 0；private-key-block 路径集合摘要不同；private-key-block 路径不同",
+        "full/named-residue-hits-are-the-declared-ones": "[full] 名称即声称秘密的规则（secret-names、private-key-block、cloud-credential、assigned-secret）命中 5 条 vs 逐条具名的声明 7 条（本档适用 7 行）；不一致：实测多出 []，声明多出 [private-key-block .runtime/markitdown-0.1.7/cryptography/hazmat/primitives/serialization/ssh.py、private-key-block .runtime/mineru-3.4.5-cpu/packages/cryptography/hazmat/primitives/serialization/ssh.py]"
+      }
+    },
+    {
+      "id": "M5-a-delivered-document-is-edited-after-it-was-generated",
+      "kind": "documents",
+      "what": "直接改交付出去的那份 NOTICE（把版本表里的「应用版本」改成「应用版本号」），不改任何源码——文档是在生成之后被动过的，交付清单和契约都还记着改之前的那份",
+      "declared": [
+        "core/deliverable-digests-match-disk",
+        "core/delivery-pin-matches-delivery",
+        "core/version-readings-agree",
+        "full/deliverable-digests-match-disk",
+        "full/delivery-pin-matches-delivery",
+        "full/version-readings-agree"
+      ],
+      "observed": [
+        "core/deliverable-digests-match-disk",
+        "core/delivery-pin-matches-delivery",
+        "core/version-readings-agree",
+        "full/deliverable-digests-match-disk",
+        "full/delivery-pin-matches-delivery",
+        "full/version-readings-agree"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "harnessExitStatus": 1,
+      "observedDetail": {
+        "core/deliverable-digests-match-disk": "[core] 3/3 条交付物逐条比对：不一致 notice=声明 8201/cd636e9d 实测 8204/e1ffdab2；发布清单.json 自身 27887 字节 cfd3f48723881635…（其自身一栏在文档里留空，由本台实测）",
+        "core/delivery-pin-matches-delivery": "[core] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=9f30cfb7a1cb… bytes=211512433 entries=445 unpacked=413988820 manifest=cfd3f4872388… notice=cd636e9df5a1… index=f7bad9ef3cc7…；不符 noticeSha256 契约 cd636e9df5a1 实测 e1ffdab2a82b",
+        "core/version-readings-agree": "[core] 应用版本 0.1.0；9 处读法 repository-package-json=0.1.0 archive-app-manifest=0.1.0 archive-instructions-fact=0.1.0 archive-portable-manifest=0.1.0 release-folder-name=0.1.0 delivery-pin=（本台填写） release-manifest=（本台填写） notice=（本台填写） license-index=（本台填写）；留待本台填写的 4 处：delivery-pin=契约一致 release-manifest=0.1.0 notice=null license-index=0.1.0；生成器读不到的 0 处；不符 notice",
+        "full/deliverable-digests-match-disk": "[full] 3/3 条交付物逐条比对：不一致 notice=声明 40053/c9e06e8d 实测 40056/e134f833；发布清单.json 自身 224033 字节 da680c0a120176f9…（其自身一栏在文档里留空，由本台实测）",
+        "full/delivery-pin-matches-delivery": "[full] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=670a65b3f0ca… bytes=2386171906 entries=30444 unpacked=3846730542 manifest=da680c0a1201… notice=c9e06e8d15b6… index=072d76020052…；不符 noticeSha256 契约 c9e06e8d15b6 实测 e134f8330fc3",
+        "full/version-readings-agree": "[full] 应用版本 0.1.0；9 处读法 repository-package-json=0.1.0 archive-app-manifest=0.1.0 archive-instructions-fact=0.1.0 archive-portable-manifest=0.1.0 release-folder-name=0.1.0 delivery-pin=（本台填写） release-manifest=（本台填写） notice=（本台填写） license-index=（本台填写）；留待本台填写的 4 处：delivery-pin=契约一致 release-manifest=0.1.0 notice=null license-index=0.1.0；生成器读不到的 0 处；不符 notice"
+      }
+    }
+  ],
+  "disagreements": [],
+  "restored": true,
+  "unrestored": [],
+  "documents": {
+    "declaredDigests": {
+      "releases/portable/release-core-0.1.0/发布清单.json": "cfd3f487238816356cba393fc241b2e789fee297ed760afa71a4b6961c52e76d",
+      "releases/portable/release-core-0.1.0/THIRD_PARTY_NOTICES.md": "cd636e9df5a17c0d25685a8a7a6dd00a64a837fa5869ccc5c71ad38ee1349258",
+      "releases/portable/release-core-0.1.0/licenses/索引.json": "f7bad9ef3cc741ddb0a908654253cb55e09bcbaca955a41d2da344852941235c",
+      "releases/portable/release-full-0.1.0/发布清单.json": "da680c0a120176f987f36a6aaaf3bf9fbf9df2c301223eed5061ca74f667ded4",
+      "releases/portable/release-full-0.1.0/THIRD_PARTY_NOTICES.md": "c9e06e8d15b6ecfc936eab55355f5f015d1531ab742311ddd529a887bf9a8b83",
+      "releases/portable/release-full-0.1.0/licenses/索引.json": "072d76020052c3d87e748b68a8b74652ea110194da2bcd63763002c0f27fdcf3",
+      "contracts/release/portable-delivery-v1.json": "0ab29ded098f38ff7844c314f5881cccad4e96b85284f9b4b6244441ebc71ffb"
+    },
+    "changed": [],
+    "missing": [],
+    "restored": true
+  },
+  "sourceSha256": {
+    "releases/portable/release-core-0.1.0/THIRD_PARTY_NOTICES.md": "cd636e9df5a17c0d25685a8a7a6dd00a64a837fa5869ccc5c71ad38ee1349258",
+    "releases/portable/release-full-0.1.0/THIRD_PARTY_NOTICES.md": "c9e06e8d15b6ecfc936eab55355f5f015d1531ab742311ddd529a887bf9a8b83",
+    "tools/release/build-release-manifest.mjs": "127c8cc02f894b65e2429be1f6cada7356f1c6c1dac675ff4fb5ed77e44cb128",
+    "tools/release/manifest.mjs": "58d9105e8bc1488fae591942903227d6369eaa4eba7fe8b239f1733c3c555b97",
+    "tools/release/run-release-acceptance.mjs": "0f92d04513c6648cbd0622aea31d8d2a463ac0008eebc2e0317cc07ccb583b26",
+    "tools/release/zip-scan.mjs": "61f1e8ff32d650e2ac6e9dd51325d66e564d7e3b30ff835cfd948e49fa94cff3"
+  },
+  "status": "passed"
+}

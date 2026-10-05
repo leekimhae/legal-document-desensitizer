@@ -1,0 +1,30 @@
+✖ current real discard window evidence proves first-publication and post-discard restart boundaries (11.1864ms)
+✔ discard refuses bounded recovery IO omitted from both snapshots (1.4947ms)
+✔ first-publication discard requires distinct clean processes, current sources and evidence preservation (0.4331ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.2444
+
+✖ failing tests:
+
+test at tests\product\release-discard-window-acceptance-contract.test.mjs:10:1
+✖ current real discard window evidence proves first-publication and post-discard restart boundaries (11.1864ms)
+  AssertionError [ERR_ASSERTION]: run failed or cleanup incomplete
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-discard-window-acceptance-contract.test.mjs:17:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -4,13 +4,21 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { resolve } from 'node:path';
 import { packagedReleaseOutcome } from '../../tools/portable/packaged-release-ipc-report.mjs';
+import { verifyPackagedCheckerRepair, verifyPackagedClosingRecords } from '../../tools/portable/packaged-checker-repair.mjs';
 import { verifyArchiveIdentity } from '../../tools/portable/archive-identity.mjs';
 import { EXCLUSIONS, PROFILES } from '../../tools/portable/profile.mjs';
 import { selectRoots } from '../../tools/portable/walk.mjs';
 
 test('current portable journey has real publication and restarted isolated reading through delivered IPC', async () => {
-  const report = JSON.parse(await readFile('artifacts/WB-04/packaged-release-ipc.json', 'utf8'));
+  const report = JSON.parse(await readFile('artifacts/WB-04/packaged-release-ui.json', 'utf8'));
   const result = packagedReleaseOutcome(report); assert.equal(result.ok, true, result.message);
+  // The current actual-control journey contains the same IPC publication/restart/read proofs.
+  // Preserve every IPC assertion and also verify its checker-only independent closing provenance.
+  if (report.checkerRepair) {
+    const original = await verifyPackagedCheckerRepair(report, resolve('.'));
+    assert.equal(report.cleanup.path, original.cleanup.path);
+    await verifyPackagedClosingRecords(report, resolve('.'));
+  }
   await verifyArchiveIdentity(report.archive, resolve('releases/portable/legal-redactor-portable-full-0.1.0.zip'));
   const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
   assert.match(report.sourceHashes['desktop/electron/case/region-artifact-store.ts'] ?? '', /^[a-f0-9]{64}$/u,

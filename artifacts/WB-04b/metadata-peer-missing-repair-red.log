@@ -1,0 +1,31 @@
+✔ current WB-04b native window binds four exited processes, raw sources, cleanup and separate closing (2242.5635ms)
+✔ delivered WB-04b window includes sensitive controls, three claims and independent restart refusal (4.1274ms)
+✔ metadata-only closing rejects changed measurement, pin, peer evidence, source scope and raw closing (2016.253ms)
+✖ metadata closing independently rejects incomplete peer package journey and cleanup (93.4181ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4445.5364
+
+✖ failing tests:
+
+test at tests\product\release-sign-recovery-acceptance-contract.test.mjs:37:1
+✖ metadata closing independently rejects incomplete peer package journey and cleanup (93.4181ms)
+  AssertionError [ERR_ASSERTION]: peer package must have actual journey and closing
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-recovery-acceptance-contract.test.mjs:44:72)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

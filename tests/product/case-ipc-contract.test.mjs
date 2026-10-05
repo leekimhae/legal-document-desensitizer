@@ -215,7 +215,8 @@ test('the case and release contracts are pinned, and the pin set is closed in bo
     assert.ok(actions.length > 0 && actions.every((action) => action === actions[0]));
     return actions[0];
   }),
-    ['release.plan', 'release.publish', 'release.status', 'release.rollback', 'release.recover',
+    ['audit.read', 'audit.verify', 'recovery.warning', 'recovery.confirm', 'recovery.run', 'release.sign',
+      'release.plan', 'release.publish', 'release.status', 'release.rollback', 'release.recover',
       'access.grant', 'access.read', 'access.revoke'],
-    'the request pin carries the eight wired actions and no others');
+    'the request pin carries the fourteen approved wired actions and no others');
 });

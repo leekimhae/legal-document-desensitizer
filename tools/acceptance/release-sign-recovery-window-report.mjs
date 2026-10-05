@@ -86,23 +86,28 @@ export function reportOutcome(r,{pendingClosing=false}={}){
   return {ok:true,message:''};
 }
 function boundPath(root,path){const result=resolve(root,path),rel=relative(root,result);if(!rel||rel.startsWith('..')||isAbsolute(rel)||isAbsolute(path))throw Error('evidence path');return result;}
-export async function verifyManifest(path,digest,repo,{checkerArchive}={}){
+export async function verifyManifest(path,digest,repo,{checkerArchive,pinArchive}={}){
   const raw=await readFile(path);if(sha(raw)!==digest)throw Error('manifest digest');
   const manifest=JSON.parse(raw);
   if(manifest.version!==1||!same(manifest.runners,runners)||!manifest.sources||Object.keys(manifest.sources).length<30)throw Error('manifest runner/source set');
   for(const runner of runners)if(!Object.hasOwn(manifest.sources,runner))throw Error('unbound runner');
   for(const [name,hash] of Object.entries(manifest.sources)){
-    const source=checkerArchive&&name==='tools/acceptance/release-sign-recovery-window-report.mjs'?checkerArchive:boundPath(repo,name);
+    const source=checkerArchive&&name==='tools/acceptance/release-sign-recovery-window-report.mjs'?checkerArchive
+      :pinArchive&&name==='contracts/release/portable-delivery-v1.json'?pinArchive:boundPath(repo,name);
     if(!/^[a-f0-9]{64}$/u.test(hash)||sha(await readFile(source))!==hash)throw Error(`source drift: ${name}`);
   }
   return manifest;
 }
-export async function verifyCheckerRepair(r,artifactRoot,repo){
+export async function verifyCheckerRepair(r,artifactRoot,repo,options={}){
   const repair=r.checkerRepair;if(!repair)return {};
   if(repair.kind!=='duplicate-sign-refusal-classification')throw Error('checker repair scope');
   const expected=['tools/acceptance/release-sign-recovery-window-report.mjs','tools/acceptance/run-release-sign-recovery-closing.mjs'].sort();
   if(!same(Object.keys(repair.sources??{}).sort(),expected))throw Error('checker repair source set');
-  for(const [name,digest] of Object.entries(repair.sources))if(!/^[a-f0-9]{64}$/u.test(digest)||sha(await readFile(boundPath(repo,name)))!==digest)throw Error('checker repair source drift');
+  for(const [name,digest] of Object.entries(repair.sources)){
+    const source=name==='tools/acceptance/release-sign-recovery-window-report.mjs'&&options.repairCheckerArchive
+      ?options.repairCheckerArchive:boundPath(repo,name);
+    if(!/^[a-f0-9]{64}$/u.test(digest)||sha(await readFile(source))!==digest)throw Error('checker repair source drift');
+  }
   const raw=await readFile(boundPath(artifactRoot,repair.originalReportPath));
   if(sha(raw)!==repair.originalReportSha256)throw Error('changed original failed report');
   const original=JSON.parse(raw);
@@ -116,8 +121,8 @@ export async function verifyCheckerRepair(r,artifactRoot,repo){
 export async function verifyEvidence(r,artifactRoot,repo,options={}){
   const result=reportOutcome(r,options);if(!result.ok)return result;
   try{
-    const repair=await verifyCheckerRepair(r,artifactRoot,repo);
-    const manifest=await verifyManifest(boundPath(artifactRoot,r.manifestPath),r.manifestSha256,repo,repair);
+    const repair=await verifyCheckerRepair(r,artifactRoot,repo,options);
+    const manifest=await verifyManifest(boundPath(artifactRoot,r.manifestPath),r.manifestSha256,repo,{...repair,pinArchive:options.sourcePinArchive});
     if(!same(manifest.sources,r.sourceHashes))throw Error('manifest/report source mismatch');
     if(!options.pendingClosing){
       const output=await readFile(boundPath(artifactRoot,r.closing.outputPath));

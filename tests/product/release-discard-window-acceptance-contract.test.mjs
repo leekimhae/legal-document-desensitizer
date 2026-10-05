@@ -15,6 +15,10 @@ test('current real discard window evidence proves first-publication and post-dis
   reports.sort((a, b) => b.completedAt.localeCompare(a.completedAt));
   const report = reports[0], result = discardWindowOutcome(report);
   assert.equal(result.ok, true, result.message);
+  assert.equal(report.task, 'WB-04b');
+  for (const name of ['desktop/electron/release-discard-window-wb04b-acceptance.ts',
+    'tools/acceptance/run-release-discard-window-wb04b.mjs'])
+    assert.ok(Object.hasOwn(report.sourceHashes, name), `current WB-04b entry is unbound: ${name}`);
   assert.match(report.boundary, /Renderer -> preload -> IPC -> Main -> SidecarHost -> Python/u);
   for (const [path, expected] of Object.entries(report.sourceHashes)) {
     const bytes = await readFile(resolve(path));

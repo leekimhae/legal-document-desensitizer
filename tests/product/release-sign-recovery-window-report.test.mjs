@@ -5,6 +5,23 @@ import { mkdtemp,mkdir,writeFile,readFile,rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join,dirname } from 'node:path';
 import { exactUtc, timelineOutcome, nativeOutcome, reportOutcome, requiredStages,runners,verifyManifest,verifyEvidence } from '../../tools/acceptance/release-sign-recovery-window-report.mjs';
+import {metadataAlignmentShape,metadataSources} from '../../tools/acceptance/release-sign-recovery-metadata-alignment.mjs';
+
+test('metadata alignment cannot permit product source substitutions or incomplete closing',()=>{
+  const r=fixture();
+  const sources=Object.fromEntries(metadataSources.map(name=>[name,'a'.repeat(64)]));
+  r.metadataAlignment={kind:'portable-delivery-metadata-only',originalReportPath:`sensitive-window-${r.runId}-closing-repair.json`,originalReportSha256:'a'.repeat(64),
+    measuredPinArchivePath:`bound-source-bytes-${r.runId.slice(0,8)}/contracts/release/portable-delivery-v1.json`,priorRepairCheckerArchivePath:`metadata-prior-checker-${r.runId}.mjs`,currentPinSha256:'b'.repeat(64),deliveryArtifactSha256:'c'.repeat(64),packageReportSha256:'d'.repeat(64),sources,
+    closing:{pid:999,exitCode:0,signal:null,timedOut:false,outputPath:`sensitive-metadata-closing-${r.runId}.log`,outputSha256:'e'.repeat(64)}};
+  assert.equal(metadataAlignmentShape(r).ok,true);
+  for(const change of [x=>{x.metadataAlignment.sources['desktop/electron/release/release-controller.ts']='a'.repeat(64)},
+    x=>{x.metadataAlignment.measuredPinArchivePath='../unbound.json'},x=>{x.metadataAlignment.kind='product-source-rebinding'},
+    x=>{x.metadataAlignment.closing.pid=x.phases[0].pid},x=>{x.metadataAlignment.closing.exitCode=1},
+    x=>{x.metadataAlignment.closing.timedOut=true}]){const bad=structuredClone(r);change(bad);assert.equal(metadataAlignmentShape(bad).ok,false);}
+  const pending=structuredClone(r);pending.metadataAlignment.closing=null;
+  assert.equal(metadataAlignmentShape(pending).ok,false);
+  assert.equal(metadataAlignmentShape(pending,{pendingMetadataClosing:true}).ok,true);
+});
 
 const runId='aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee', sha='a'.repeat(64);
 function native(phase){

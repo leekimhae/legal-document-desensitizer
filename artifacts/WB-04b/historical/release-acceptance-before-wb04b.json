@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.5",
+  "generatedAt": "2026-10-04T02:31:05.952Z",
+  "elapsedMs": 17011,
+  "tool": "tools/release/run-release-acceptance.mjs",
+  "generator": "tools/release/build-release-manifest.mjs",
+  "status": "passed",
+  "checks": [
+    {
+      "id": "every-bound-source-is-on-disk",
+      "base": "every-bound-source-is-on-disk",
+      "profile": null,
+      "ok": true,
+      "detail": "本板块绑定 9 份源：全部在盘上，摘要已随产物记录"
+    },
+    {
+      "id": "core/release-folder-is-complete",
+      "base": "release-folder-is-complete",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] releases/portable/release-core-0.1.0/ 下 3/3 份交付物在盘上：manifest=有 notice=有 index=有"
+    },
+    {
+      "id": "core/deliverable-digests-match-disk",
+      "base": "deliverable-digests-match-disk",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 27887 字节 cfd3f48723881635…（其自身一栏在文档里留空，由本台实测）"
+    },
+    {
+      "id": "core/notice-is-final-and-not-the-draft",
+      "base": "notice-is-final-and-not-the-draft",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] NOTICE 8201 字节；草稿的占位符样例 [PRODUCT_VERSION] 在成品中未出现；抬头正确"
+    },
+    {
+      "id": "core/archive-identity-matches-walk",
+      "base": "archive-identity-matches-walk",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 9f30cfb7a1cb4048…；最大条目 法律文书脱敏助手-便携版/runtime/electron/electron.exe 245289472 字节"
+    },
+    {
+      "id": "core/delivery-pin-matches-delivery",
+      "base": "delivery-pin-matches-delivery",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=9f30cfb7a1cb… bytes=211512433 entries=445 unpacked=413988820 manifest=cfd3f4872388… notice=cd636e9df5a1… index=f7bad9ef3cc7…；与本档实测逐项相同"
+    },
+    {
+      "id": "core/archive-name-matches-declared-version",
+      "base": "archive-name-matches-declared-version",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 实存 releases/portable/legal-redactor-portable-core-0.1.0.zip；按自身版本应叫 releases/portable/legal-redactor-portable-core-0.1.0.zip；nameAgrees=true；应用版本 0.1.0"
+    },
+    {
+      "id": "core/portable-manifest-agrees-with-archive",
+      "base": "portable-manifest-agrees-with-archive",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 包内便携清单自称 445 条 / 413988820 字节，本次走包实测 445 条 / 413988820 字节；自身摘要排除 \"便携清单.json\""
+    },
+    {
+      "id": "core/archive-is-readable-entry-by-entry",
+      "base": "archive-is-readable-entry-by-entry",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 逐条解压 445 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 1194 ms"
+    },
+    {
+      "id": "core/component-count-is-rederived",
+      "base": "component-count-is-rederived",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 文档记 6 行 / 6 个 id，从路径独立枚举得 6 个；没有一行是重复的；集合逐项相同"
+    },
+    {
+      "id": "core/license-texts-exist-in-the-archive",
+      "base": "license-texts-exist-in-the-archive",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 4 份包内原文逐条回查路径、字节数与摘要（摘要由本次走包独立重算）：路径不在包里 0 处、只有字节数没有摘要 0 处、摘要不符 0 处"
+    },
+    {
+      "id": "core/license-unit-readings-are-complete",
+      "base": "license-unit-readings-are-complete",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 6 个组件：licenseReading 为空 0 个、声明一致性取值非法 0 个；读法分布 {\"declared-with-bundle-needle\":3,\"license-field\":1,\"declared-with-marker\":2}"
+    },
+    {
+      "id": "core/license-summary-recounts-the-rows",
+      "base": "license-summary-recounts-the-rows",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 汇总自称 组件 6／未归类 0／一致 1／不一致 0／包内原文 4；逐行重数 6／0／1／0／4；许可单元 6 个，其中 0 个既无声明也无原文（）"
+    },
+    {
+      "id": "core/texts-outside-the-archive-equal-declared",
+      "base": "texts-outside-the-archive-equal-declared",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 未随包原文的组件 3 个，声明 3 个；逐项相同"
+    },
+    {
+      "id": "core/carried-texts-are-on-disk",
+      "base": "carried-texts-are-on-disk",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 随发行目录交付的原文 3 份（本档应有 3 份）：npm-react=与仓库副本逐字节一致；npm-react-dom=与仓库副本逐字节一致；npm-scheduler=与仓库副本逐字节一致"
+    },
+    {
+      "id": "core/carried-texts-match-their-pinned-declaration",
+      "base": "carried-texts-match-their-pinned-declaration",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 有离线制品声明可对的 3 份：npm-react 的原文对照 package.json；npm-react-dom 的原文对照 package.json；npm-scheduler 的原文对照 node_modules/react-dom/package.json"
+    },
+    {
+      "id": "core/residue-name-rules-hold",
+      "base": "residue-name-rules-hold",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 3 条名称规则逐条重数并与路径集合摘要比对：cache=0 test-materials=0 secret-names=0；与文档相同"
+    },
+    {
+      "id": "core/residue-name-hits-are-attributed",
+      "base": "residue-name-hits-are-attributed",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 名称命中逐规则对账：cache 命中 0 = 归属 0 + 首方 0（归属到 ）；test-materials 命中 0 = 归属 0 + 首方 0（归属到 ）；secret-names 命中 0 = 归属 0 + 首方 0（归属到 ）；每条命中都落到具体组件，没有无主的"
+    },
+    {
+      "id": "core/residue-content-rules-hold",
+      "base": "residue-content-rules-hold",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 扫描范围 文本型 214 条 / 26166034 字节，跳过 231 条 / 387822786 字节；private-key-block=0 cloud-credential=0 assigned-secret=0；逐条路径与摘要均相同"
+    },
+    {
+      "id": "core/residue-content-hits-are-attributed",
+      "base": "residue-content-hits-are-attributed",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 内容命中逐规则对账：private-key-block 命中 0 = 归属 0 + 首方 0（归属到 ）；cloud-credential 命中 0 = 归属 0 + 首方 0（归属到 ）；assigned-secret 命中 0 = 归属 0 + 首方 0（归属到 ）；每条命中都落到具体组件，没有无主的"
+    },
+    {
+      "id": "core/first-party-roots-are-clean",
+      "base": "first-party-roots-are-clean",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 首方根（out/、python-core/、references/、tools/ 等）中命中残留的条目 0 条；全部命中都在上游运行时目录内，逐条归属见发布清单 residue.byComponent"
+    },
+    {
+      "id": "core/named-residue-hits-are-the-declared-ones",
+      "base": "named-residue-hits-are-the-declared-ones",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 名称即声称秘密的规则（secret-names、private-key-block、cloud-credential、assigned-secret）命中 0 条 vs 逐条具名的声明 0 条（本档适用 0 行）；逐条相同，每一条都写了它为什么不是秘密"
+    },
+    {
+      "id": "core/baseline-gates-hold",
+      "base": "baseline-gates-hold",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 8 条 T00.2 门禁逐条重算：reference-main-source=absent/ok reference-format-converter=absent/ok markitdown=absent/ok mineru-source=absent/ok mineru-vlm-weights=absent/ok mineru-pipeline-weights=absent/ok pipeline-repository-absent=absent/ok vlm-weight-directory-is-exactly-declared=absent/ok；与文档逐项相同"
+    },
+    {
+      "id": "core/weights-directory-is-exactly-the-declared-set",
+      "base": "weights-directory-is-exactly-the-declared-set",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] .runtime/mineru-3.4.5-cpu/models/ 下实测 0 个文件，逐条与声明集合比对：本档应无（记为 absent）、本档声明 0 个、实测 0 个，未声明 []、缺失 []；声明表共 13 个名字（本档适用后剩 0）"
+    },
+    {
+      "id": "core/blocked-pipeline-artifacts-are-absent",
+      "base": "blocked-pipeline-artifacts-are-absent",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] AGPL pipeline：按名称（源码树外）命中 0 条、按权重文件名命中 0 条；源码树内同名模块 0 条（属 MinerU 本体，随包）"
+    },
+    {
+      "id": "core/verbatim-notices-present-as-declared",
+      "base": "verbatim-notices-present-as-declared",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 逐字转交声明 3 组：onnxruntime-third-party 应有 absent 实测 0 份；chromium-third-party 应有 present 实测 1 份；numpy-license-files 应有 absent 实测 0 份；与文档相同"
+    },
+    {
+      "id": "core/version-readings-agree",
+      "base": "version-readings-agree",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 应用版本 0.1.0；9 处读法 repository-package-json=0.1.0 archive-app-manifest=0.1.0 archive-instructions-fact=0.1.0 archive-portable-manifest=0.1.0 release-folder-name=0.1.0 delivery-pin=（本台填写） release-manifest=（本台填写） notice=（本台填写） license-index=（本台填写）；留待本台填写的 4 处：delivery-pin=契约一致 release-manifest=0.1.0 notice=0.1.0 license-index=0.1.0；生成器读不到的 0 处，逐处都已对上"
+    },
+    {
+      "id": "core/runtime-versions-agree-across-sources",
+      "base": "runtime-versions-agree-across-sources",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] electron=44.1.1（3 处读法 44.1.1/44.1.1/44.1.1，一致=true）；python=3.12.10（3 处读法 3.12.10/3.12.10/3.12.10，一致=true）"
+    },
+    {
+      "id": "core/version-is-readable-from-the-folder-name-and-the-pin",
+      "base": "version-is-readable-from-the-folder-name-and-the-pin",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 发行目录名 releases/portable/release-core-0.1.0；包内实测事实 app-version=0.1.0 electron=44.1.1 python=3.12.10；契约记目录 releases/portable/release-core-0.1.0"
+    },
+    {
+      "id": "core/supplementary-license-digests-agree",
+      "base": "supplementary-license-digests-agree",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 补充许可证：声明文件 references/mineru/supplemental-licenses.json；0 行中 0 行摘要与声明相符，未能归属的目录 0 个"
+    },
+    {
+      "id": "core/bundled-package-needles-are-in-the-bundle",
+      "base": "bundled-package-needles-are-in-the-bundle",
+      "profile": "core",
+      "ok": true,
+      "detail": "[core] 被内联进渲染层的 3 个 npm 包：渲染层 4 个 chunk / 1195816 字节；react 的 `react.transitional.element` 全包出现 1 处；react-dom 的 `__reactContainer` 全包出现 1 处；scheduler 的 `unstable_scheduleCallback` 全包出现 1 处；且只出现在渲染层里"
+    },
+    {
+      "id": "full/release-folder-is-complete",
+      "base": "release-folder-is-complete",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] releases/portable/release-full-0.1.0/ 下 3/3 份交付物在盘上：manifest=有 notice=有 index=有"
+    },
+    {
+      "id": "full/deliverable-digests-match-disk",
+      "base": "deliverable-digests-match-disk",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 224033 字节 da680c0a120176f9…（其自身一栏在文档里留空，由本台实测）"
+    },
+    {
+      "id": "full/notice-is-final-and-not-the-draft",
+      "base": "notice-is-final-and-not-the-draft",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] NOTICE 40053 字节；草稿的占位符样例 [PRODUCT_VERSION] 在成品中未出现；抬头正确"
+    },
+    {
+      "id": "full/archive-identity-matches-walk",
+      "base": "archive-identity-matches-walk",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 670a65b3f0ca7d6d…；最大条目 法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/models/model.safetensors 2312126640 字节"
+    },
+    {
+      "id": "full/delivery-pin-matches-delivery",
+      "base": "delivery-pin-matches-delivery",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=670a65b3f0ca… bytes=2386171906 entries=30444 unpacked=3846730542 manifest=da680c0a1201… notice=c9e06e8d15b6… index=072d76020052…；与本档实测逐项相同"
+    },
+    {
+      "id": "full/archive-name-matches-declared-version",
+      "base": "archive-name-matches-declared-version",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 实存 releases/portable/legal-redactor-portable-full-0.1.0.zip；按自身版本应叫 releases/portable/legal-redactor-portable-full-0.1.0.zip；nameAgrees=true；应用版本 0.1.0"
+    },
+    {
+      "id": "full/portable-manifest-agrees-with-archive",
+      "base": "portable-manifest-agrees-with-archive",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 包内便携清单自称 30444 条 / 3846730542 字节，本次走包实测 30444 条 / 3846730542 字节；自身摘要排除 \"便携清单.json\""
+    },
+    {
+      "id": "full/archive-is-readable-entry-by-entry",
+      "base": "archive-is-readable-entry-by-entry",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 逐条解压 30444 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 14325 ms"
+    },
+    {
+      "id": "full/component-count-is-rederived",
+      "base": "component-count-is-rederived",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 文档记 119 行 / 119 个 id，从路径独立枚举得 119 个；没有一行是重复的；集合逐项相同"
+    },
+    {
+      "id": "full/license-texts-exist-in-the-archive",
+      "base": "license-texts-exist-in-the-archive",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 234 份包内原文逐条回查路径、字节数与摘要（摘要由本次走包独立重算）：路径不在包里 0 处、只有字节数没有摘要 0 处、摘要不符 0 处"
+    },
+    {
+      "id": "full/license-unit-readings-are-complete",
+      "base": "license-unit-readings-are-complete",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 119 个组件：licenseReading 为空 0 个、声明一致性取值非法 0 个；读法分布 {\"declared-with-marker\":3,\"declared-with-bundle-needle\":3,\"license-field\":32,\"license-text\":19,\"license-expression\":45,\"declared-label\":8,\"no-license-text\":4,\"outside-the-archive\":1,\"multi-license-text\":2,\"not-a-license-unit\":2}"
+    },
+    {
+      "id": "full/license-summary-recounts-the-rows",
+      "base": "license-summary-recounts-the-rows",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 汇总自称 组件 119／未归类 6／一致 77／不一致 0／包内原文 234；逐行重数 119／6／77／0／234；许可单元 117 个，其中 3 个既无声明也无原文（py-cobble-0.1.4、py-loguru-0.7.3、py-tokenizers-0.22.2）"
+    },
+    {
+      "id": "full/texts-outside-the-archive-equal-declared",
+      "base": "texts-outside-the-archive-equal-declared",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 未随包原文的组件 4 个，声明 4 个；逐项相同"
+    },
+    {
+      "id": "full/carried-texts-are-on-disk",
+      "base": "carried-texts-are-on-disk",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 随发行目录交付的原文 4 份（本档应有 4 份）：py-markitdown-0.1.7=与仓库副本逐字节一致；npm-react=与仓库副本逐字节一致；npm-react-dom=与仓库副本逐字节一致；npm-scheduler=与仓库副本逐字节一致"
+    },
+    {
+      "id": "full/carried-texts-match-their-pinned-declaration",
+      "base": "carried-texts-match-their-pinned-declaration",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 有离线制品声明可对的 4 份：py-markitdown-0.1.7 的原文对照 references/markitdown/offline-bundle.json；npm-react 的原文对照 package.json；npm-react-dom 的原文对照 package.json；npm-scheduler 的原文对照 node_modules/react-dom/package.json"
+    },
+    {
+      "id": "full/residue-name-rules-hold",
+      "base": "residue-name-rules-hold",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 3 条名称规则逐条重数并与路径集合摘要比对：cache=0 test-materials=2759 secret-names=2；与文档相同"
+    },
+    {
+      "id": "full/residue-name-hits-are-attributed",
+      "base": "residue-name-hits-are-attributed",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 名称命中逐规则对账：cache 命中 0 = 归属 0 + 首方 0（归属到 ）；test-materials 命中 2759 = 归属 2759 + 首方 0（归属到 runtime-mineru×1545、runtime-markitdown×1214）；secret-names 命中 2 = 归属 2 + 首方 0（归属到 runtime-markitdown×1、runtime-mineru×1）；每条命中都落到具体组件，没有无主的"
+    },
+    {
+      "id": "full/residue-content-rules-hold",
+      "base": "residue-content-rules-hold",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 扫描范围 文本型 29118 条 / 372032103 字节，跳过 1326 条 / 3474698439 字节；private-key-block=2 cloud-credential=0 assigned-secret=3；逐条路径与摘要均相同"
+    },
+    {
+      "id": "full/residue-content-hits-are-attributed",
+      "base": "residue-content-hits-are-attributed",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 内容命中逐规则对账：private-key-block 命中 2 = 归属 2 + 首方 0（归属到 runtime-markitdown×1、runtime-mineru×1）；cloud-credential 命中 0 = 归属 0 + 首方 0（归属到 ）；assigned-secret 命中 3 = 归属 3 + 首方 0（归属到 runtime-mineru×3）；每条命中都落到具体组件，没有无主的"
+    },
+    {
+      "id": "full/first-party-roots-are-clean",
+      "base": "first-party-roots-are-clean",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 首方根（out/、python-core/、references/、tools/ 等）中命中残留的条目 0 条；全部命中都在上游运行时目录内，逐条归属见发布清单 residue.byComponent"
+    },
+    {
+      "id": "full/named-residue-hits-are-the-declared-ones",
+      "base": "named-residue-hits-are-the-declared-ones",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 名称即声称秘密的规则（secret-names、private-key-block、cloud-credential、assigned-secret）命中 7 条 vs 逐条具名的声明 7 条（本档适用 7 行）；逐条相同，每一条都写了它为什么不是秘密"
+    },
+    {
+      "id": "full/baseline-gates-hold",
+      "base": "baseline-gates-hold",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 8 条 T00.2 门禁逐条重算：reference-main-source=absent/ok reference-format-converter=absent/ok markitdown=present/ok mineru-source=present/ok mineru-vlm-weights=present/ok mineru-pipeline-weights=absent/ok pipeline-repository-absent=absent/ok vlm-weight-directory-is-exactly-declared=present/ok；与文档逐项相同"
+    },
+    {
+      "id": "full/weights-directory-is-exactly-the-declared-set",
+      "base": "weights-directory-is-exactly-the-declared-set",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] .runtime/mineru-3.4.5-cpu/models/ 下实测 13 个文件，逐条与声明集合比对：本档应有（记为 present）、本档声明 13 个、实测 13 个，未声明 []、缺失 []；声明表共 13 个名字（本档适用后剩 13）"
+    },
+    {
+      "id": "full/blocked-pipeline-artifacts-are-absent",
+      "base": "blocked-pipeline-artifacts-are-absent",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] AGPL pipeline：按名称（源码树外）命中 0 条、按权重文件名命中 0 条；源码树内同名模块 12 条（属 MinerU 本体，随包）"
+    },
+    {
+      "id": "full/verbatim-notices-present-as-declared",
+      "base": "verbatim-notices-present-as-declared",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 逐字转交声明 3 组：onnxruntime-third-party 应有 present 实测 2 份；chromium-third-party 应有 present 实测 1 份；numpy-license-files 应有 present 实测 32 份；与文档相同"
+    },
+    {
+      "id": "full/version-readings-agree",
+      "base": "version-readings-agree",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 应用版本 0.1.0；9 处读法 repository-package-json=0.1.0 archive-app-manifest=0.1.0 archive-instructions-fact=0.1.0 archive-portable-manifest=0.1.0 release-folder-name=0.1.0 delivery-pin=（本台填写） release-manifest=（本台填写） notice=（本台填写） license-index=（本台填写）；留待本台填写的 4 处：delivery-pin=契约一致 release-manifest=0.1.0 notice=0.1.0 license-index=0.1.0；生成器读不到的 0 处，逐处都已对上"
+    },
+    {
+      "id": "full/runtime-versions-agree-across-sources",
+      "base": "runtime-versions-agree-across-sources",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] electron=44.1.1（3 处读法 44.1.1/44.1.1/44.1.1，一致=true）；python=3.12.10（3 处读法 3.12.10/3.12.10/3.12.10，一致=true）"
+    },
+    {
+      "id": "full/version-is-readable-from-the-folder-name-and-the-pin",
+      "base": "version-is-readable-from-the-folder-name-and-the-pin",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 发行目录名 releases/portable/release-full-0.1.0；包内实测事实 app-version=0.1.0 electron=44.1.1 python=3.12.10；契约记目录 releases/portable/release-full-0.1.0"
+    },
+    {
+      "id": "full/supplementary-license-digests-agree",
+      "base": "supplementary-license-digests-agree",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 补充许可证：声明文件 references/mineru/supplemental-licenses.json；13 行中 13 行摘要与声明相符，未能归属的目录 0 个"
+    },
+    {
+      "id": "full/bundled-package-needles-are-in-the-bundle",
+      "base": "bundled-package-needles-are-in-the-bundle",
+      "profile": "full",
+      "ok": true,
+      "detail": "[full] 被内联进渲染层的 3 个 npm 包：渲染层 4 个 chunk / 1195816 字节；react 的 `react.transitional.element` 全包出现 1 处；react-dom 的 `__reactContainer` 全包出现 1 处；scheduler 的 `unstable_scheduleCallback` 全包出现 1 处；且只出现在渲染层里"
+    },
+    {
+      "id": "declarations-restate-the-task-book",
+      "base": "declarations-restate-the-task-book",
+      "profile": null,
+      "ok": true,
+      "detail": "任务书行：交付物 发布清单、NOTICE；验收轴 压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密；声明表交付物 发布清单、NOTICE；声明表验收轴 压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密"
+    },
+    {
+      "id": "delivery-pin-restates-the-declarations",
+      "base": "delivery-pin-restates-the-declarations",
+      "profile": null,
+      "ok": true,
+      "detail": "契约 contracts/release/portable-delivery-v1.json：任务 T09.5、产品 法律文书脱敏助手、schemaVersion 1；门禁 8 条与声明表相同；交付物 3 条；验收轴 压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密"
+    },
+    {
+      "id": "every-axis-is-covered-by-a-check",
+      "base": "every-axis-is-covered-by-a-check",
+      "profile": null,
+      "ok": true,
+      "detail": "5 条验收轴各自绑定检查：压缩包内容←8 条；SHA-256←7 条；版本←5 条；许可证←13 条；无缓存/测试材料/秘密←6 条；另有 5 条声明为不支撑验收轴的契约检查（every-bound-source-is-on-disk、declarations-restate-the-task-book、check-names-are-unique、every-check-explains-itself-in-one-line、every-axis-is-covered-by-a-check）；33 个检查名逐条归属：支撑验收轴 31 条、声明为契约检查 2 条（其中本次通过 31/31 条，通过与否由状态与检查表本身给出）；没有一条检查悬空，也没有一条被归类两次"
+    },
+    {
+      "id": "check-names-are-unique",
+      "base": "check-names-are-unique",
+      "profile": null,
+      "ok": true,
+      "detail": "64 条检查名逐条比对：重名 0 处；检查名形如 `档/名`（60 条属于某个档，4 条是契约检查），据此区分两个档的同名检查"
+    },
+    {
+      "id": "every-check-explains-itself-in-one-line",
+      "base": "every-check-explains-itself-in-one-line",
+      "profile": null,
+      "ok": true,
+      "detail": "每条检查都是单行自述、带实测数值，且失败的检查用的是否定式（这条检查也把上面每条都算进来了）"
+    }
+  ],
+  "failedCheckIds": [],
+  "profiles": [
+    {
+      "profile": "core",
+      "releaseFolder": "releases/portable/release-core-0.1.0",
+      "archive": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+      "archiveSha256": "9f30cfb7a1cb404872e5b47c6f256618929d770d22a895d6213c19cb8522d02c",
+      "archiveBytes": 211512433,
+      "entries": 445,
+      "unpackedBytes": 413988820,
+      "contentsDigest": "357e9779ea5f3ff720a93d6ac8ba472c0be82079f6972d9986c1fe229aba4dba",
+      "largestEntry": {
+        "name": "法律文书脱敏助手-便携版/runtime/electron/electron.exe",
+        "bytes": 245289472
+      },
+      "manifestBytes": 27887,
+      "manifestSha256": "cfd3f487238816356cba393fc241b2e789fee297ed760afa71a4b6961c52e76d",
+      "walkMs": 1194
+    },
+    {
+      "profile": "full",
+      "releaseFolder": "releases/portable/release-full-0.1.0",
+      "archive": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+      "archiveSha256": "670a65b3f0ca7d6da35d9a9745a6c0bd6759ae16fee0530796b44a9c1d5c34da",
+      "archiveBytes": 2386171906,
+      "entries": 30444,
+      "unpackedBytes": 3846730542,
+      "contentsDigest": "f06da571544ee4a6024bc5ee0a6fa0f0aecb884e551b12a5f0c503e995b957cd",
+      "largestEntry": {
+        "name": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/models/model.safetensors",
+        "bytes": 2312126640
+      },
+      "manifestBytes": 224033,
+      "manifestSha256": "da680c0a120176f987f36a6aaaf3bf9fbf9df2c301223eed5061ca74f667ded4",
+      "walkMs": 14325
+    }
+  ],
+  "taskBookRow": "| T09.5 | 发布清单与 NOTICE | 验证压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密 |",
+  "verificationAxes": [
+    "压缩包内容",
+    "SHA-256",
+    "版本",
+    "许可证",
+    "无缓存/测试材料/秘密"
+  ],
+  "axisChecks": {
+    "压缩包内容": [
+      "release-folder-is-complete",
+      "archive-identity-matches-walk",
+      "archive-is-readable-entry-by-entry",
+      "archive-name-matches-declared-version",
+      "portable-manifest-agrees-with-archive",
+      "component-count-is-rederived",
+      "license-texts-exist-in-the-archive",
+      "deliverable-digests-match-disk"
+    ],
+    "SHA-256": [
+      "archive-identity-matches-walk",
+      "deliverable-digests-match-disk",
+      "carried-texts-are-on-disk",
+      "carried-texts-match-their-pinned-declaration",
+      "supplementary-license-digests-agree",
+      "delivery-pin-matches-delivery",
+      "residue-content-rules-hold"
+    ],
+    "版本": [
+      "version-readings-agree",
+      "runtime-versions-agree-across-sources",
+      "version-is-readable-from-the-folder-name-and-the-pin",
+      "archive-name-matches-declared-version",
+      "delivery-pin-restates-the-declarations"
+    ],
+    "许可证": [
+      "component-count-is-rederived",
+      "license-unit-readings-are-complete",
+      "license-summary-recounts-the-rows",
+      "license-texts-exist-in-the-archive",
+      "texts-outside-the-archive-equal-declared",
+      "carried-texts-are-on-disk",
+      "supplementary-license-digests-agree",
+      "verbatim-notices-present-as-declared",
+      "baseline-gates-hold",
+      "weights-directory-is-exactly-the-declared-set",
+      "blocked-pipeline-artifacts-are-absent",
+      "bundled-package-needles-are-in-the-bundle",
+      "notice-is-final-and-not-the-draft"
+    ],
+    "无缓存/测试材料/秘密": [
+      "residue-name-rules-hold",
+      "residue-content-rules-hold",
+      "first-party-roots-are-clean",
+      "named-residue-hits-are-the-declared-ones",
+      "residue-name-hits-are-attributed",
+      "residue-content-hits-are-attributed"
+    ]
+  },
+  "unboundChecks": [
+    "every-bound-source-is-on-disk",
+    "declarations-restate-the-task-book",
+    "check-names-are-unique",
+    "every-check-explains-itself-in-one-line",
+    "every-axis-is-covered-by-a-check"
+  ],
+  "declarations": {
+    "deliverables": [
+      {
+        "id": "release-manifest",
+        "name": "发布清单",
+        "path": "发布清单.json",
+        "verify": [
+          "压缩包内容",
+          "SHA-256",
+          "版本",
+          "许可证",
+          "无缓存/测试材料/秘密"
+        ]
+      },
+      {
+        "id": "notice",
+        "name": "最终 NOTICE",
+        "path": "THIRD_PARTY_NOTICES.md",
+        "verify": [
+          "版本",
+          "许可证"
+        ]
+      },
+      {
+        "id": "license-directory",
+        "name": "许可证目录",
+        "path": "licenses/",
+        "verify": [
+          "许可证"
+        ]
+      }
+    ],
+    "baselineGates": [
+      {
+        "id": "reference-main-source",
+        "decision": "blocked",
+        "expect": {
+          "core": "absent",
+          "full": "absent"
+        }
+      },
+      {
+        "id": "reference-format-converter",
+        "decision": "excluded",
+        "expect": {
+          "core": "absent",
+          "full": "absent"
+        }
+      },
+      {
+        "id": "markitdown",
+        "decision": "conditional",
+        "expect": {
+          "core": "absent",
+          "full": "present"
+        }
+      },
+      {
+        "id": "mineru-source",
+        "decision": "conditional",
+        "expect": {
+          "core": "absent",
+          "full": "present"
+        }
+      },
+      {
+        "id": "mineru-vlm-weights",
+        "decision": "conditional",
+        "expect": {
+          "core": "absent",
+          "full": "present"
+        }
+      },
+      {
+        "id": "mineru-pipeline-weights",
+        "decision": "blocked",
+        "expect": {
+          "core": "absent",
+          "full": "absent"
+        }
+      },
+      {
+        "id": "pipeline-repository-absent",
+        "decision": "blocked",
+        "expect": {
+          "core": "absent",
+          "full": "absent"
+        }
+      },
+      {
+        "id": "vlm-weight-directory-is-exactly-declared",
+        "decision": "conditional",
+        "expect": {
+          "core": "absent",
+          "full": "present"
+        }
+      }
+    ],
+    "versionSources": [
+      "repository-package-json",
+      "archive-app-manifest",
+      "archive-instructions-fact",
+      "archive-portable-manifest",
+      "release-folder-name",
+      "delivery-pin",
+      "release-manifest",
+      "notice",
+      "license-index"
+    ],
+    "runtimeVersions": [
+      "electron",
+      "python"
+    ]
+  },
+  "artifactShapes": {
+    "releaseManifest": "发布清单.json",
+    "notice": "THIRD_PARTY_NOTICES.md",
+    "licenseDirectory": "licenses/",
+    "licenseIndex": "licenses/索引.json",
+    "pin": "contracts/release/portable-delivery-v1.json"
+  },
+  "boundSources": [
+    "tools/release/manifest.mjs",
+    "tools/release/zip-scan.mjs",
+    "tools/release/inventory.mjs",
+    "tools/release/build-release-manifest.mjs",
+    "tools/release/run-release-acceptance.mjs",
+    "tools/release/run-release-mutations.mjs",
+    "tools/portable/profile.mjs",
+    "tools/portable/zip-write.mjs",
+    "tests/product/release-manifest-contract.test.mjs"
+  ],
+  "sourceSha256": {
+    "tools/release/manifest.mjs": "58d9105e8bc1488fae591942903227d6369eaa4eba7fe8b239f1733c3c555b97",
+    "tools/release/zip-scan.mjs": "61f1e8ff32d650e2ac6e9dd51325d66e564d7e3b30ff835cfd948e49fa94cff3",
+    "tools/release/inventory.mjs": "d98d2bf7ad169a610da13f399c2e39b479e1c795a4666750561ed6e497ae85e3",
+    "tools/release/build-release-manifest.mjs": "127c8cc02f894b65e2429be1f6cada7356f1c6c1dac675ff4fb5ed77e44cb128",
+    "tools/release/run-release-acceptance.mjs": "0f92d04513c6648cbd0622aea31d8d2a463ac0008eebc2e0317cc07ccb583b26",
+    "tools/release/run-release-mutations.mjs": "54c6e9307c675a55c03701fa9e89bb40921dce90e12a1f2b573fc4e1a2f07506",
+    "tools/portable/profile.mjs": "b6e05874dd9299614d1d1c7fcf3ca7d4f7f5001100fcfa0778f0646f0994be8c",
+    "tools/portable/zip-write.mjs": "a581917121a5badc774c04e23f025672ff985dc6016cae72d6b60c15e308f259",
+    "tests/product/release-manifest-contract.test.mjs": "e3743abce6ed79b63ef5d85c1bd710dee0edcefb708b92df4511b8fd36a4ca8c"
+  }
+}

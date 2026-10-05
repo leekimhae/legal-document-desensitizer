@@ -1,0 +1,19 @@
+ok   M1-one-axis-is-renamed-in-the-declaration-table [declarations]
+      declared: declarations-restate-the-task-book, delivery-pin-restates-the-declarations, every-axis-is-covered-by-a-check
+      observed: declarations-restate-the-task-book, delivery-pin-restates-the-declarations, every-axis-is-covered-by-a-check
+ok   M2-the-reader-digests-pocket-sized-payloads [reader]
+      declared: core/license-texts-exist-in-the-archive, full/license-texts-exist-in-the-archive
+      observed: core/license-texts-exist-in-the-archive, full/license-texts-exist-in-the-archive
+ok   M3-the-generator-states-a-size-with-no-digest [generator]
+      declared: full/license-texts-exist-in-the-archive
+      observed: full/license-texts-exist-in-the-archive
+ok   M4-the-board-scans-one-fewer-rule-than-it-declares [harness]
+      declared: full/named-residue-hits-are-the-declared-ones, full/residue-content-rules-hold
+      observed: full/named-residue-hits-are-the-declared-ones, full/residue-content-rules-hold
+ok   M5-a-delivered-document-is-edited-after-it-was-generated [documents]
+      declared: core/deliverable-digests-match-disk, core/delivery-pin-matches-delivery, core/version-readings-agree, full/deliverable-digests-match-disk, full/delivery-pin-matches-delivery, full/version-readings-agree
+      observed: core/deliverable-digests-match-disk, core/delivery-pin-matches-delivery, core/version-readings-agree, full/deliverable-digests-match-disk, full/delivery-pin-matches-delivery, full/version-readings-agree
+clean control: before=[] after=[] over 66 checks
+restored: true
+documents: 逐字节还原（7 份，含 regenerate）
+T09.5 mutation attribution: passed (5/5 mutations landed exactly where declared) -> artifacts/T09.5/release-mutations.json

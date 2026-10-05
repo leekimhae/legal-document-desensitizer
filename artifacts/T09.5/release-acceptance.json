@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "task": "T09.5",
-  "generatedAt": "2026-10-05T03:50:07.665Z",
-  "elapsedMs": 16828,
+  "generatedAt": "2026-10-05T10:38:12.719Z",
+  "elapsedMs": 17102,
   "tool": "tools/release/run-release-acceptance.mjs",
   "generator": "tools/release/build-release-manifest.mjs",
   "status": "passed",
@@ -26,7 +26,7 @@
       "base": "deliverable-digests-match-disk",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 27887 字节 cfd3f48723881635…（其自身一栏在文档里留空，由本台实测）"
+      "detail": "[core] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 27887 字节 414ef1c24bc8750c…（其自身一栏在文档里留空，由本台实测）"
     },
     {
       "id": "core/notice-is-final-and-not-the-draft",
@@ -40,14 +40,14 @@
       "base": "archive-identity-matches-walk",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 9f30cfb7a1cb4048…；最大条目 法律文书脱敏助手-便携版/runtime/electron/electron.exe 245289472 字节"
+      "detail": "[core] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 00f4140dce82f197…；最大条目 法律文书脱敏助手-便携版/runtime/electron/electron.exe 245289472 字节"
     },
     {
       "id": "core/delivery-pin-matches-delivery",
       "base": "delivery-pin-matches-delivery",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=9f30cfb7a1cb… bytes=211512433 entries=445 unpacked=413988820 manifest=cfd3f4872388… notice=cd636e9df5a1… index=f7bad9ef3cc7…；与本档实测逐项相同"
+      "detail": "[core] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=00f4140dce82… bytes=211541496 entries=444 unpacked=414130249 manifest=414ef1c24bc8… notice=65c1257f12e2… index=15002c7c0d6a…；与本档实测逐项相同"
     },
     {
       "id": "core/archive-name-matches-declared-version",
@@ -61,14 +61,14 @@
       "base": "portable-manifest-agrees-with-archive",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 包内便携清单自称 445 条 / 413988820 字节，本次走包实测 445 条 / 413988820 字节；自身摘要排除 \"便携清单.json\""
+      "detail": "[core] 包内便携清单自称 444 条 / 414130249 字节，本次走包实测 444 条 / 414130249 字节；自身摘要排除 \"便携清单.json\""
     },
     {
       "id": "core/archive-is-readable-entry-by-entry",
       "base": "archive-is-readable-entry-by-entry",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 逐条解压 445 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 1169 ms"
+      "detail": "[core] 逐条解压 444 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 1182 ms"
     },
     {
       "id": "core/component-count-is-rederived",
@@ -138,7 +138,7 @@
       "base": "residue-content-rules-hold",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 扫描范围 文本型 214 条 / 26166034 字节，跳过 231 条 / 387822786 字节；private-key-block=0 cloud-credential=0 assigned-secret=0；逐条路径与摘要均相同"
+      "detail": "[core] 扫描范围 文本型 213 条 / 26296199 字节，跳过 231 条 / 387834050 字节；private-key-block=0 cloud-credential=0 assigned-secret=0；逐条路径与摘要均相同"
     },
     {
       "id": "core/residue-content-hits-are-attributed",
@@ -222,7 +222,7 @@
       "base": "bundled-package-needles-are-in-the-bundle",
       "profile": "core",
       "ok": true,
-      "detail": "[core] 被内联进渲染层的 3 个 npm 包：渲染层 4 个 chunk / 1195816 字节；react 的 `react.transitional.element` 全包出现 1 处；react-dom 的 `__reactContainer` 全包出现 1 处；scheduler 的 `unstable_scheduleCallback` 全包出现 1 处；且只出现在渲染层里"
+      "detail": "[core] 被内联进渲染层的 3 个 npm 包：渲染层 4 个 chunk / 1206806 字节；react 的 `react.transitional.element` 全包出现 1 处；react-dom 的 `__reactContainer` 全包出现 1 处；scheduler 的 `unstable_scheduleCallback` 全包出现 1 处；且只出现在渲染层里"
     },
     {
       "id": "full/release-folder-is-complete",
@@ -236,7 +236,7 @@
       "base": "deliverable-digests-match-disk",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 224033 字节 58153ee238d431fa…（其自身一栏在文档里留空，由本台实测）"
+      "detail": "[full] 3/3 条交付物逐条比对：摘要与字节数全部对上；发布清单.json 自身 224033 字节 a3142281d087521d…（其自身一栏在文档里留空，由本台实测）"
     },
     {
       "id": "full/notice-is-final-and-not-the-draft",
@@ -250,14 +250,14 @@
       "base": "archive-identity-matches-walk",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 ec52866f781e92de…；最大条目 法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/models/model.safetensors 2312126640 字节"
+      "detail": "[full] 五项身份读数逐项重算：bytes=同 sha256=同 entries=同 unpackedBytes=同 storedEntries=同；SHA-256 75752f10b369dcf3…；最大条目 法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/models/model.safetensors 2312126640 字节"
     },
     {
       "id": "full/delivery-pin-matches-delivery",
       "base": "delivery-pin-matches-delivery",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=ec52866f781e… bytes=2386200955 entries=30443 unpacked=3846871827 manifest=58153ee238d4… notice=d4d7fd6874c3… index=fe208954f3bf…；与本档实测逐项相同"
+      "detail": "[full] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=75752f10b369… bytes=2386200973 entries=30443 unpacked=3846871971 manifest=a3142281d087… notice=c00a24560ca6… index=e57807194060…；与本档实测逐项相同"
     },
     {
       "id": "full/archive-name-matches-declared-version",
@@ -271,14 +271,14 @@
       "base": "portable-manifest-agrees-with-archive",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 包内便携清单自称 30443 条 / 3846871827 字节，本次走包实测 30443 条 / 3846871827 字节；自身摘要排除 \"便携清单.json\""
+      "detail": "[full] 包内便携清单自称 30443 条 / 3846871971 字节，本次走包实测 30443 条 / 3846871971 字节；自身摘要排除 \"便携清单.json\""
     },
     {
       "id": "full/archive-is-readable-entry-by-entry",
       "base": "archive-is-readable-entry-by-entry",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 逐条解压 30443 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 14153 ms"
+      "detail": "[full] 逐条解压 30443 条：解不开 0、重名 0、CRC 不符 0、长度不符 0；走包耗时 14365 ms"
     },
     {
       "id": "full/component-count-is-rederived",
@@ -348,7 +348,7 @@
       "base": "residue-content-rules-hold",
       "profile": "full",
       "ok": true,
-      "detail": "[full] 扫描范围 文本型 29117 条 / 372162124 字节，跳过 1326 条 / 3474709703 字节；private-key-block=2 cloud-credential=0 assigned-secret=3；逐条路径与摘要均相同"
+      "detail": "[full] 扫描范围 文本型 29117 条 / 372162268 字节，跳过 1326 条 / 3474709703 字节；private-key-block=2 cloud-credential=0 assigned-secret=3；逐条路径与摘要均相同"
     },
     {
       "id": "full/residue-content-hits-are-attributed",
@@ -476,35 +476,35 @@
       "profile": "core",
       "releaseFolder": "releases/portable/release-core-0.1.0",
       "archive": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
-      "archiveSha256": "9f30cfb7a1cb404872e5b47c6f256618929d770d22a895d6213c19cb8522d02c",
-      "archiveBytes": 211512433,
-      "entries": 445,
-      "unpackedBytes": 413988820,
-      "contentsDigest": "357e9779ea5f3ff720a93d6ac8ba472c0be82079f6972d9986c1fe229aba4dba",
+      "archiveSha256": "00f4140dce82f1972e28fb31ee06440c964aa60a54d4ceada57a81a611545ebd",
+      "archiveBytes": 211541496,
+      "entries": 444,
+      "unpackedBytes": 414130249,
+      "contentsDigest": "ceb7f4d96cd179c10729facdb4f8fcf8e89dd3c8ed6829665a66a515107e55be",
       "largestEntry": {
         "name": "法律文书脱敏助手-便携版/runtime/electron/electron.exe",
         "bytes": 245289472
       },
       "manifestBytes": 27887,
-      "manifestSha256": "cfd3f487238816356cba393fc241b2e789fee297ed760afa71a4b6961c52e76d",
-      "walkMs": 1169
+      "manifestSha256": "414ef1c24bc8750ccf4e4a091b2c9b2ab71a7021fbd6d3c868941367d096b66a",
+      "walkMs": 1182
     },
     {
       "profile": "full",
       "releaseFolder": "releases/portable/release-full-0.1.0",
       "archive": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
-      "archiveSha256": "ec52866f781e92deca30138a821d0970b82887dc452f08faed14e76734b41a94",
-      "archiveBytes": 2386200955,
+      "archiveSha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789",
+      "archiveBytes": 2386200973,
       "entries": 30443,
-      "unpackedBytes": 3846871827,
-      "contentsDigest": "75daafd57aaf07676a5232ede7e41b3e2804683dbc6e4518f284eba8783f3aec",
+      "unpackedBytes": 3846871971,
+      "contentsDigest": "24819725c11b9a0fe317312a0f9f817c8be43e9e58b3c1aec98e3f724efae823",
       "largestEntry": {
         "name": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/models/model.safetensors",
         "bytes": 2312126640
       },
       "manifestBytes": 224033,
-      "manifestSha256": "58153ee238d431fa1984e0a3659992a731dbcb744f1a1dcac3936748c9f5dab9",
-      "walkMs": 14153
+      "manifestSha256": "a3142281d087521d28610789abe0199eb2e28ccab597ae3930ede2549bc179a1",
+      "walkMs": 14365
     }
   ],
   "taskBookRow": "| T09.5 | 发布清单与 NOTICE | 验证压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密 |",

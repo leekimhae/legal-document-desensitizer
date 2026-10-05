@@ -1,0 +1,48 @@
+✔ demo contains the four agreed workflow stages and parser choices (0.8143ms)
+✔ Agent release gate excludes private artifacts (0.133ms)
+✔ task book is numbered, testable, committed per task and never pushed without consent (0.1755ms)
+✔ task book records the completed P01 engineering foundation (0.0964ms)
+✔ task book records synthetic T04.5 completion and advances to T05.1 (0.7533ms)
+✔ task book roadmap contract rejects stale P03 status and premature P04 completion (3.6565ms)
+✔ WebMCP stage tool validates input and supports all four stages (0.1179ms)
+✔ review UI exposes category choice, manual selection, scope and undo controls (0.1649ms)
+✔ task book includes configurable categories and forward manual redaction (0.1061ms)
+✔ the case channel carries exactly the design table, and says which names it answers (143.2205ms)
+✔ the eighteen new codes are the design table, name by name (2.0086ms)
+✔ every request is strict, bounded, and refuses an action name it does not carry (4.0516ms)
+✔ resolve.receipt is a strict case-bound read of the existing resolution shape (1.3016ms)
+✔ task.status keeps the queried id and the envelope id apart (0.8712ms)
+✔ a response that belongs to another action is refused in both directions (1.3145ms)
+✔ scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2) (2.876ms)
+✔ the case and release contracts are pinned, and the pin set is closed in both directions (3.7133ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (9.9782ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (1.6536ms)
+✖ initial project guidance remains bounded as historical records accumulate (0.7367ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.9897
+
+✖ failing tests:
+
+test at tests\product\project-navigation.test.mjs:43:1
+✖ initial project guidance remains bounded as historical records accumulate (0.7367ms)
+  AssertionError [ERR_ASSERTION]: README.md exceeds its startup reading budget (6144 bytes)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:46:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

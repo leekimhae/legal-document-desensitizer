@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T09.5",
-  "generatedAt": "2026-10-05T03:50:07.697Z",
+  "generatedAt": "2026-10-05T10:38:12.740Z",
   "role": "mutation-attribution-report",
   "control": {
     "failedChecksBeforeAnyMutation": [],
@@ -94,7 +94,7 @@
       "error": null,
       "harnessExitStatus": 1,
       "observedDetail": {
-        "full/residue-content-rules-hold": "[full] 扫描范围 文本型 29117 条 / 372162124 字节，跳过 1326 条 / 3474709703 字节；private-key-block=0 cloud-credential=0 assigned-secret=3；不一致 private-key-block 条数 文档 2 实测 0；private-key-block 路径集合摘要不同；private-key-block 路径不同",
+        "full/residue-content-rules-hold": "[full] 扫描范围 文本型 29117 条 / 372162268 字节，跳过 1326 条 / 3474709703 字节；private-key-block=0 cloud-credential=0 assigned-secret=3；不一致 private-key-block 条数 文档 2 实测 0；private-key-block 路径集合摘要不同；private-key-block 路径不同",
         "full/named-residue-hits-are-the-declared-ones": "[full] 名称即声称秘密的规则（secret-names、private-key-block、cloud-credential、assigned-secret）命中 5 条 vs 逐条具名的声明 7 条（本档适用 7 行）；不一致：实测多出 []，声明多出 [private-key-block .runtime/markitdown-0.1.7/cryptography/hazmat/primitives/serialization/ssh.py、private-key-block .runtime/mineru-3.4.5-cpu/packages/cryptography/hazmat/primitives/serialization/ssh.py]"
       }
     },
@@ -124,11 +124,11 @@
       "error": null,
       "harnessExitStatus": 1,
       "observedDetail": {
-        "core/deliverable-digests-match-disk": "[core] 3/3 条交付物逐条比对：不一致 notice=声明 8201/cd636e9d 实测 8204/e1ffdab2；发布清单.json 自身 27887 字节 cfd3f48723881635…（其自身一栏在文档里留空，由本台实测）",
-        "core/delivery-pin-matches-delivery": "[core] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=9f30cfb7a1cb… bytes=211512433 entries=445 unpacked=413988820 manifest=cfd3f4872388… notice=cd636e9df5a1… index=f7bad9ef3cc7…；不符 noticeSha256 契约 cd636e9df5a1 实测 e1ffdab2a82b",
+        "core/deliverable-digests-match-disk": "[core] 3/3 条交付物逐条比对：不一致 notice=声明 8201/65c1257f 实测 8204/53107a51；发布清单.json 自身 27887 字节 414ef1c24bc8750c…（其自身一栏在文档里留空，由本台实测）",
+        "core/delivery-pin-matches-delivery": "[core] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=00f4140dce82… bytes=211541496 entries=444 unpacked=414130249 manifest=414ef1c24bc8… notice=65c1257f12e2… index=15002c7c0d6a…；不符 noticeSha256 契约 65c1257f12e2 实测 53107a5172b0",
         "core/version-readings-agree": "[core] 应用版本 0.1.0；9 处读法 repository-package-json=0.1.0 archive-app-manifest=0.1.0 archive-instructions-fact=0.1.0 archive-portable-manifest=0.1.0 release-folder-name=0.1.0 delivery-pin=（本台填写） release-manifest=（本台填写） notice=（本台填写） license-index=（本台填写）；留待本台填写的 4 处：delivery-pin=契约一致 release-manifest=0.1.0 notice=null license-index=0.1.0；生成器读不到的 0 处；不符 notice",
-        "full/deliverable-digests-match-disk": "[full] 3/3 条交付物逐条比对：不一致 notice=声明 40053/d4d7fd68 实测 40056/ee70a0a1；发布清单.json 自身 224033 字节 58153ee238d431fa…（其自身一栏在文档里留空，由本台实测）",
-        "full/delivery-pin-matches-delivery": "[full] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=ec52866f781e… bytes=2386200955 entries=30443 unpacked=3846871827 manifest=58153ee238d4… notice=d4d7fd6874c3… index=fe208954f3bf…；不符 noticeSha256 契约 d4d7fd6874c3 实测 ee70a0a191d0",
+        "full/deliverable-digests-match-disk": "[full] 3/3 条交付物逐条比对：不一致 notice=声明 40053/c00a2456 实测 40056/8ed91e06；发布清单.json 自身 224033 字节 a3142281d087521d…（其自身一栏在文档里留空，由本台实测）",
+        "full/delivery-pin-matches-delivery": "[full] 契约 contracts/release/portable-delivery-v1.json 的 7 项读数逐项重算：sha256=75752f10b369… bytes=2386200973 entries=30443 unpacked=3846871971 manifest=a3142281d087… notice=c00a24560ca6… index=e57807194060…；不符 noticeSha256 契约 c00a24560ca6 实测 8ed91e0643aa",
         "full/version-readings-agree": "[full] 应用版本 0.1.0；9 处读法 repository-package-json=0.1.0 archive-app-manifest=0.1.0 archive-instructions-fact=0.1.0 archive-portable-manifest=0.1.0 release-folder-name=0.1.0 delivery-pin=（本台填写） release-manifest=（本台填写） notice=（本台填写） license-index=（本台填写）；留待本台填写的 4 处：delivery-pin=契约一致 release-manifest=0.1.0 notice=null license-index=0.1.0；生成器读不到的 0 处；不符 notice"
       }
     }
@@ -138,21 +138,21 @@
   "unrestored": [],
   "documents": {
     "declaredDigests": {
-      "releases/portable/release-core-0.1.0/发布清单.json": "cfd3f487238816356cba393fc241b2e789fee297ed760afa71a4b6961c52e76d",
-      "releases/portable/release-core-0.1.0/THIRD_PARTY_NOTICES.md": "cd636e9df5a17c0d25685a8a7a6dd00a64a837fa5869ccc5c71ad38ee1349258",
-      "releases/portable/release-core-0.1.0/licenses/索引.json": "f7bad9ef3cc741ddb0a908654253cb55e09bcbaca955a41d2da344852941235c",
-      "releases/portable/release-full-0.1.0/发布清单.json": "58153ee238d431fa1984e0a3659992a731dbcb744f1a1dcac3936748c9f5dab9",
-      "releases/portable/release-full-0.1.0/THIRD_PARTY_NOTICES.md": "d4d7fd6874c350bdabcf9244def4957ff07a7462289e2d63ebd49a4a9f7b1e8e",
-      "releases/portable/release-full-0.1.0/licenses/索引.json": "fe208954f3bf19e4c07082d827e3fa42129e2577d3a041654bc81ca7922ae65a",
-      "contracts/release/portable-delivery-v1.json": "3a49d1e28f6f374da294ff07c86e78e891f9d4a2d073c9d8c14eaaa0a22032cf"
+      "releases/portable/release-core-0.1.0/发布清单.json": "414ef1c24bc8750ccf4e4a091b2c9b2ab71a7021fbd6d3c868941367d096b66a",
+      "releases/portable/release-core-0.1.0/THIRD_PARTY_NOTICES.md": "65c1257f12e29f20b980824677e739ccd6fd5f8953eaf2a22f4fc036adaad881",
+      "releases/portable/release-core-0.1.0/licenses/索引.json": "15002c7c0d6ad92eda0991de116651a7087e47b125fe6ea248ba60e127f37886",
+      "releases/portable/release-full-0.1.0/发布清单.json": "a3142281d087521d28610789abe0199eb2e28ccab597ae3930ede2549bc179a1",
+      "releases/portable/release-full-0.1.0/THIRD_PARTY_NOTICES.md": "c00a24560ca608781080e8fd2b2ea0c7aba26bbc317435a9b53b2dd8ddc6af1f",
+      "releases/portable/release-full-0.1.0/licenses/索引.json": "e5780719406082dd5abaac7499d2a8c3111a28977a5cde7e77249030852497b0",
+      "contracts/release/portable-delivery-v1.json": "8436eb4675a85af6c75994021f5e025a3eddfad96d73e7d73750a8c73033f2a9"
     },
     "changed": [],
     "missing": [],
     "restored": true
   },
   "sourceSha256": {
-    "releases/portable/release-core-0.1.0/THIRD_PARTY_NOTICES.md": "cd636e9df5a17c0d25685a8a7a6dd00a64a837fa5869ccc5c71ad38ee1349258",
-    "releases/portable/release-full-0.1.0/THIRD_PARTY_NOTICES.md": "d4d7fd6874c350bdabcf9244def4957ff07a7462289e2d63ebd49a4a9f7b1e8e",
+    "releases/portable/release-core-0.1.0/THIRD_PARTY_NOTICES.md": "65c1257f12e29f20b980824677e739ccd6fd5f8953eaf2a22f4fc036adaad881",
+    "releases/portable/release-full-0.1.0/THIRD_PARTY_NOTICES.md": "c00a24560ca608781080e8fd2b2ea0c7aba26bbc317435a9b53b2dd8ddc6af1f",
     "tools/release/build-release-manifest.mjs": "127c8cc02f894b65e2429be1f6cada7356f1c6c1dac675ff4fb5ed77e44cb128",
     "tools/release/manifest.mjs": "58d9105e8bc1488fae591942903227d6369eaa4eba7fe8b239f1733c3c555b97",
     "tools/release/run-release-acceptance.mjs": "0f92d04513c6648cbd0622aea31d8d2a463ac0008eebc2e0317cc07ccb583b26",

@@ -1,0 +1,3 @@
+failed: 32 checks over 444 archive entries in 60591 ms -> artifacts/T09.3/portable-acceptance.json
+FAILED the-extracted-package-starts-the-application: 从解压目录启动应用 3 次都没有得到就绪标记（各次退出码 2147483651、2147483651、2147483651）；3 次全部带着 Chromium GPU 进程中止的签名（gpu_process_host），即宿主沙箱没有给出可用的 GPU 进程——这是构建环境的状态，不是这个包的输出：同一条命令在不沙箱的宿主机上会报出就绪标记（见验收文档的对照表）：[11136:1005/182955.784:ERROR:content\browser\gpu\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515
+ | [11136:1005/182955.813:ERROR:content\browser\gp

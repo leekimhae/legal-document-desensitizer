@@ -10,6 +10,7 @@ import { PROFILES, EXCLUSIONS, ARCHIVE_ROOT } from './profile.mjs';
 import { selectRoots } from './walk.mjs';
 import { packagedFirstOutcome } from './packaged-release-ipc-report.mjs';
 import { packagedReleaseUiOutcome, requiredUiSources } from './packaged-release-ui-report.mjs';
+import { packagedSensitiveOutcome } from './packaged-sensitive-report.mjs';
 import { runJourneyProcess } from './journey-process.mjs';
 import { verifyArchiveIdentity } from './archive-identity.mjs';
 
@@ -26,6 +27,16 @@ const streamSha = (path) => new Promise((done, fail) => {
     .on('error', fail).on('end', () => done(hash.digest('hex')));
 });
 const sources = [...new Set([...requiredUiSources,
+  ...(process.env.WB04B_UI==='1'?['tools/acceptance/release-sensitive-controls.mjs','tools/acceptance/release-sensitive-budget.mjs','tools/acceptance/answer-secret-prompt.py',
+    'tools/portable/packaged-sensitive-report.mjs','tools/portable/journey/packaged-sensitive-agent.mjs','tools/portable/journey/verify-sensitive-bootstrap.mjs',
+    'tools/acceptance/packaged-sensitive-agent.ps1','tools/acceptance/packaged-sensitive-agent-probe.py',
+    'tools/windows/AppContainerHarness.cs','desktop/electron/release/release-sign-controller.ts',
+    'desktop/electron/release/release-sign-engine-session.ts','desktop/electron/release/release-recovery-controller.ts',
+    'desktop/electron/release/release-recovery-engine-session.ts','desktop/electron/release/release-audit-controller.ts',
+    'desktop/electron/release/release-audit-engine-session.ts','desktop/electron/sidecar/host-transport.ts',
+    'desktop/shared/release-audit-contract.ts','python-core/desensitizer_core/sensitive/signature.py',
+    'python-core/desensitizer_core/sensitive/recovery.py','python-core/desensitizer_core/sensitive/audit.py',
+    'python-core/desensitizer_core/sensitive/verify.py']:[]),
   'tools/portable/packaged-release-ipc-report.mjs', 'tools/portable/journey/main.mjs',
   'tools/portable/journey-process.mjs', 'tools/portable/archive-identity.mjs',
   'tools/portable/profile.mjs', 'tools/portable/walk.mjs', 'tools/portable/make-packaged-ipc-fixture.py',
@@ -99,16 +110,30 @@ try {
   await cp(join(repo, report.fixture.source), material);
   await cp(join(repo, 'tools/portable/journey'), firstDriver, { recursive: true });
   await mkdir(driver); await cp(join(repo, 'tools/portable/journey/release-ui-main.mjs'), join(driver, 'main.mjs'));
-  for (const helper of ['ui-ipc-observer.mjs', 'ui-controls.mjs', 'capture-page.mjs'])
+  for (const helper of ['ui-ipc-observer.mjs', 'ui-controls.mjs', 'capture-page.mjs','verify-sensitive-bootstrap.mjs'])
     await cp(join(repo, 'tools/portable/journey', helper), join(driver, helper));
+  if(process.env.WB04B_UI==='1')await cp(join(repo,'tools/acceptance/release-sensitive-controls.mjs'),join(driver,'release-sensitive-controls.mjs'));
+  if(process.env.WB04B_UI==='1')await cp(join(repo,'tools/acceptance/release-sensitive-budget.mjs'),join(driver,'release-sensitive-budget.mjs'));
+  if(process.env.WB04B_UI==='1')await cp(join(repo,'tools/portable/journey/packaged-sensitive-agent.mjs'),join(driver,'packaged-sensitive-agent.mjs'));
   const identity = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));
   await writeFile(join(driver, 'package.json'), JSON.stringify({ name: identity.name, version: identity.version,
     type: 'module', main: './main.mjs' }));
+  let sensitiveBootstrap={};
+  if(process.env.WB04B_UI==='1'){
+    const files=Object.fromEntries(Object.entries(report.packageBindings).map(([name,row])=>[`package:${name}`,row.packaged]));
+    for(const name of ['main.mjs','release-sensitive-controls.mjs','release-sensitive-budget.mjs','packaged-sensitive-agent.mjs','verify-sensitive-bootstrap.mjs','ui-ipc-observer.mjs','ui-controls.mjs','capture-page.mjs'])files[`driver:${name}`]=sha(await readFile(join(driver,name)));
+    for(const name of await readdir(firstDriver))if(name.endsWith('.mjs'))files[`firstDriver:${name}`]=sha(await readFile(join(firstDriver,name)));
+    for(const name of ['tools/acceptance/release-sensitive-controls.mjs','tools/acceptance/answer-secret-prompt.py',
+      'tools/acceptance/packaged-sensitive-agent.ps1','tools/acceptance/packaged-sensitive-agent-probe.py','tools/windows/AppContainerHarness.cs'])files[`qa:${name}`]=sha(await readFile(join(repo,name)));
+    const manifest={version:1,roots:{package:packageRoot,driver,firstDriver,qa:repo},files};
+    const path=join(artifacts,`packaged-sensitive-manifest-${runId}.json`),raw=Buffer.from(JSON.stringify(manifest,null,2)+'\n');await writeFile(path,raw);
+    sensitiveBootstrap={WB04B_BOOT_MANIFEST:path,WB04B_BOOT_SHA:sha(raw),WB04B_QA_REPO:repo,WB04B_OWNED_ROOT:root};report.sensitiveBootstrap={path,sha256:sha(raw),fileCount:Object.keys(files).length};
+  }
   const env = { ...process.env, LOCALAPPDATA: local }; delete env.ELECTRON_RUN_AS_NODE; delete env.ELECTRON_RENDERER_URL;
   const executable = join(packageRoot, 'runtime/electron/electron.exe');
   const firstPath = join(artifacts, `packaged-release-ui-first-${runId}.json`);
   const first = await child(executable, [firstDriver, `--user-data-dir=${join(root, 'profile-first')}`, '--disable-gpu'],
-    { ...env, T094_PACKAGE: packageRoot, T094_RESULT: firstPath, T094_SESSION: 'first',
+    { ...env, ...sensitiveBootstrap,T094_PACKAGE: packageRoot, T094_RESULT: firstPath, T094_SESSION: 'first',
       T094_CASE_DIR: parent, T094_MATERIALS: JSON.stringify([material]), T094_ROUTE_MODE: 'force-mineru',
       T094_WATCHDOG_MS: '2400000' }, 2_460_000, 'first');
   first.transcript = JSON.parse(await readFile(firstPath, 'utf8')); report.phases.push(first); await persist();
@@ -121,6 +146,7 @@ try {
     const resultPath = join(artifacts, `packaged-release-ui-${session}-${runId}.json`);
     const phase = await child(executable, [driver, `--user-data-dir=${join(root, `profile-${session}`)}`, '--disable-gpu'],
       { ...env, WB04A_UI_PACKAGE: packageRoot, WB04A_UI_RESULT: resultPath,
+        ...sensitiveBootstrap,
         WB04A_UI_SESSION: session, WB04A_UI_SAVED: saved, WB04A_UI_WORKSPACE: workspaceId,
         WB04A_UI_CASE: caseRoot, WB04A_UI_PUBLISH_ROOT: join(parent, '02_Agent脱敏材料'),
         WB04A_UI_CATALOG: catalog, WB04A_UI_MATERIALS: JSON.stringify(first.transcript.imported.map((d) => d.materialId)),
@@ -145,9 +171,16 @@ try {
   const beforeRemoval = packagedReleaseUiOutcome({ ...report, status: 'passed',
     cleanup: { ...report.cleanup, absent: true } });
   assert.equal(beforeRemoval.ok, true, beforeRemoval.message);
+  if(process.env.WB04B_UI==='1'){
+    const candidate={...report,status:'passed',cleanup:{...report.cleanup,absent:true}};
+    const sensitive=packagedSensitiveOutcome(candidate);assert.equal(sensitive.ok,true,sensitive.message);
+    const shot=report.phases[1].transcript.sensitive.screenshot;assert.equal(sha(await readFile(shot.path)),shot.sha256);
+    const raw=await readFile(report.sensitiveBootstrap.path);assert.equal(sha(raw),report.sensitiveBootstrap.sha256);
+  }
   await rm(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 500 });
   report.cleanup.absent = !existsSync(root); report.status = 'passed';
   const assessed = packagedReleaseUiOutcome(report); assert.equal(assessed.ok, true, assessed.message);
+  if(process.env.WB04B_UI==='1'){const sensitive=packagedSensitiveOutcome(report);assert.equal(sensitive.ok,true,sensitive.message);}
 } catch (error) {
   report.status = 'failed'; report.failure = String(error?.stack ?? error);
   report.sourceHashesAfter = await sourceHashes().catch(() => null);

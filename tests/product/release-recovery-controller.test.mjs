@@ -32,7 +32,7 @@ test('recovery actions admit closed metadata and cannot carry a key or destinati
     warningText: 'empty warning' } }).success, false);
 });
 
-async function fixture() {
+async function fixture(options={}) {
   const { createReleaseRecoveryController } = await import(
     '../../desktop/electron/release/release-recovery-controller.ts');
   const stats = { opens: 0, confirmations: 0, runs: 0, cancelled: 0, reclaimed: 0 };
@@ -45,7 +45,7 @@ async function fixture() {
           return { recordCount: 2, valueCount: 3, target: '04_审计与恢复/recovered-mapping.json',
             operationId: randomUUID(), containerSha256: 'c'.repeat(64) }; },
         checkBinding: async () => { if (drift) throw Object.assign(Error(), { code: 'SENSITIVE_RECOVERY_INPUT_INVALID' }); },
-        cancel: () => { stats.cancelled++; }, reclaim: async () => { stats.reclaimed++; return true; } };
+        cancel: () => { stats.cancelled++; }, reclaim: async () => { stats.reclaimed++; return options.reclaim?options.reclaim():true; } };
     },
   });
   return { controller, stats, drift: () => { drift = true; }, failRun: () => { failRun = true; } };
@@ -67,6 +67,28 @@ test('warning and confirmation reuse one live engine; edited text never confirms
   assert.equal(f.stats.confirmations, 1);
   f.controller.cancelActive();
   assert.equal(await f.controller.reclaim(), true);
+});
+test('idle navigation cancellation drains automatically and prevents a competing recovery before cleanup',async()=>{
+  let finish;const cleanup=new Promise(resolve=>{finish=resolve;});
+  const f=await fixture({reclaim:()=>cleanup});
+  await f.controller.warning(request('recovery.warning'),alive,signal);
+  await f.controller.confirm(confirm(),alive,signal);
+  f.controller.cancelActive();
+  assert.equal(f.controller.hasLiveWork(),true);
+  const reply=f.controller.warning(request('recovery.warning'),alive,signal);
+  const observed=await Promise.race([reply,new Promise(resolve=>setImmediate(()=>resolve(null)))]);
+  finish(true);await reply;await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(observed?.error?.code,'BUSY');
+  assert.equal(f.controller.hasLiveWork(),false,'navigation must not need an explicit reclaim call');
+  assert.equal((await f.controller.run(run(),alive,signal)).error.code,'SENSITIVE_RECOVERY_GRANT_UNKNOWN');
+  assert.equal(f.stats.reclaimed,1);
+});
+test('automatic navigation cleanup failure leaves the whole release channel isolated',async()=>{
+  const f=await fixture({reclaim:()=>false});
+  await f.controller.warning(request('recovery.warning'),alive,signal);f.controller.cancelActive();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(f.controller.hasIsolationFailure(),true);
+  assert.equal((await f.controller.warning(request('recovery.warning'),alive,signal)).error.code,'ISOLATION_REQUIRED');
 });
 
 test('run spends before invoking engine; cancellation cannot replay a grant', async () => {
@@ -100,7 +122,8 @@ test('dead callers cannot inspect a live confirmation; cancelled live grants can
   await f.controller.confirm(confirm(), alive, signal);
   assert.equal((await f.controller.confirm(confirm(), () => false, signal)).error.code, 'FORBIDDEN');
   f.controller.cancelActive();
-  assert.equal((await f.controller.run(run(), alive, signal)).error.code, 'SENSITIVE_RECOVERY_SESSION_CLOSED');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal((await f.controller.run(run(), alive, signal)).error.code, 'SENSITIVE_RECOVERY_GRANT_UNKNOWN');
   assert.equal(f.stats.runs, 0);
   assert.equal(await f.controller.reclaim(), true);
 });

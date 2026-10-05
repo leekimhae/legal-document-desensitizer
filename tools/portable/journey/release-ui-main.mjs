@@ -11,6 +11,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { capturePagePng } from './capture-page.mjs';
 import { observeIpcRegistrations } from './ui-ipc-observer.mjs';
 import { controlScript, waitForDeliveredUi } from './ui-controls.mjs';
+import { verifySensitiveBootstrap } from './verify-sensitive-bootstrap.mjs';
 
 const packageRoot = process.env.WB04A_UI_PACKAGE, resultPath = process.env.WB04A_UI_RESULT;
 const savedPath = process.env.WB04A_UI_SAVED, session = process.env.WB04A_UI_SESSION;
@@ -70,7 +71,9 @@ const click = (id, selector, label) => control(id, 'click', selector, label ? { 
 async function response(id, action, allowFailure = false) {
   const sequence = transcript.controls.findLast((item) => item.id === id)?.seq;
   assert.ok(sequence, `control receipt absent for ${id}`);
-  const row = await waitForDeliveredUi('observed IPC', { stage: `${id}/${action}`,
+  const budget=process.env.WB04B_UI==='1'&&/^(?:release\.|recovery\.|audit\.|access\.)|^list-imports$/u.test(action)
+    ?(await import('./release-sensitive-budget.mjs')).replyBudgetMs(action):300000;
+  const row = await waitForDeliveredUi('observed IPC', { stage: `${id}/${action}`,budgetMs:budget,
     evaluate: (script) => script === 'observed IPC' ? transcript.steps.findLast((s) => s.origin?.id === id
       && s.origin.seq === sequence && s.action === action
       && (s.response || s.error)) : evaluate(script) });
@@ -123,6 +126,9 @@ async function journey() {
   transcript.identity = { name: app.getName(), version: app.getVersion(), matches: true };
   const entry = join(packageRoot, 'out/main/index.js');
   transcript.packageEntry = { path: entry, sha256: sha(await readFile(entry)) };
+  if(process.env.WB04B_UI==='1'){
+    transcript.bootstrap=await verifySensitiveBootstrap(process.env.WB04B_BOOT_MANIFEST,process.env.WB04B_BOOT_SHA);await flush();
+  }
   await import(pathToFileURL(entry).href);
   const deadline = Date.now() + 60_000;
   while ((!window || !loaded) && Date.now() < deadline) await delay(50);
@@ -196,9 +202,34 @@ async function journey() {
     assert.equal(published.current.releaseId, plan.releaseId); transcript.publicationCurrent = published.current;
     await writeFile(savedPath, JSON.stringify({ current: published.current, previewDigest: confirmation.previewDigest }) + '\n');
     transcript.checks.publishedThroughIpc = true;
+    if(process.env.WB04B_UI==='1'){
+      const {sensitiveActions}=await import('./release-sensitive-controls.mjs');
+      const sensitiveStages=[];
+      transcript.sensitive=await sensitiveActions({repo:process.env.WB04B_QA_REPO,caseRoot,token:randomUUID,click,response,ask,
+        assertDisabled:(selector,label)=>until(`Array.from(document.querySelectorAll(${JSON.stringify(selector)})).some(node=>node.textContent?.trim()===${JSON.stringify(label)}&&node.disabled)`),
+        input:(id,selector,value)=>control(id,'input',selector,{value}),
+        assertNoPrivate:async(values)=>{const visible=await evaluate(`document.querySelector('[data-release-panel]').textContent`);
+          const sample=JSON.stringify(transcript.steps.filter(row=>row.channel==='caseRelease'))+visible;
+          for(const value of values)assert.equal(sample.includes(value),false,'recovered plaintext on release surface');},
+        requestFor:(id,action)=>transcript.steps.findLast(row=>row.origin?.id===id&&row.action===action)?.request,
+        stage:async(name,body)=>{const startedAt=new Date().toISOString();await stage(`sensitive/${name}`);const result=await body();sensitiveStages.push({name,startedAt,completedAt:new Date().toISOString()});return result;}});
+      transcript.sensitive.stages=sensitiveStages;
+      const shotPath=process.env.WB04A_UI_SCREENSHOT.replace(/\.png$/u,'-sensitive.png');
+      const shot=await capturePagePng(window.webContents);await writeFile(shotPath,shot);transcript.sensitive.screenshot={path:shotPath,sha256:sha(shot)};
+      const saved=JSON.parse(await readFile(savedPath,'utf8'));saved.sensitive=transcript.sensitive;await writeFile(savedPath,JSON.stringify(saved)+'\n');
+    }
   } else {
     assert.equal(session, 'restart'); const saved = JSON.parse(await readFile(savedPath, 'utf8'));
     transcript.publicationCurrent = saved.current;
+    if(process.env.WB04B_UI==='1'){
+      assert.ok(saved.sensitive);const old=saved.sensitive;
+      assert.equal(sha(await readFile(join(caseRoot,'04_审计与恢复/release-signatures.jsonl'))),old.signatureSha256);
+      assert.equal(sha(await readFile(join(caseRoot,'04_审计与恢复/recovered-mapping.json'))),old.recoveredSha256);
+      const refused=await ask('caseRelease','recovery.run',{grantId:old.grant.grantId,clientToken:randomUUID()},true,true);
+      assert.equal(refused.ok,false);assert.equal(refused.error.code,'SENSITIVE_RECOVERY_GRANT_UNKNOWN');
+      const replay=await ask('caseRelease','recovery.run',{grantId:old.runIntent.grantId,clientToken:old.runIntent.clientToken});assert.deepEqual(replay,old.recovered);
+      transcript.sensitiveRestart={oldGrantRefused:true,signatureSha256:old.signatureSha256,recoveredSha256:old.recoveredSha256};
+    }
     await navigate('publication-navigation', '#publish'); await showPublication(); transcript.checks.persistedPublication = true;
     await click('access-tab', '[data-release-panel] .release-tabs button', '授权读取');
     await click('grant-access', '[data-release-tab="access"] button', '授权读取当前版本');
@@ -211,6 +242,12 @@ async function journey() {
     const manifest = JSON.parse(await readFile(join(process.env.WB04A_UI_PUBLISH_ROOT, 'versions', saved.current.releaseId, 'manifest.json'), 'utf8'));
     const file = manifest.entries.find((entry) => entry.path.startsWith('documents/')); assert.ok(file);
     const path = `versions/${saved.current.releaseId}/${file.path}`;
+    if(process.env.WB04B_UI==='1'){
+      const {probeSensitiveAgent}=await import('./packaged-sensitive-agent.mjs');
+      transcript.sensitiveRestart.agentIsolation=await probeSensitiveAgent({packageRoot,caseRoot,workspaceId,
+        ownedRoot:process.env.WB04B_OWNED_ROOT,qaRepo:process.env.WB04B_QA_REPO,
+        document:join(process.env.WB04A_UI_PUBLISH_ROOT,path)});await flush();
+    }
     await until(`Array.from(document.querySelector('[data-release-tab="access"] select')?.options ?? []).some(o=>o.value===${JSON.stringify(path)})`);
     await control('select-material', 'change', '[data-release-tab="access"] select', { value: path });
     await click('read-access', '[data-release-tab="access"] button', '读取授权材料');

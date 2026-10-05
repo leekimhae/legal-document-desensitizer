@@ -42,6 +42,7 @@ import { app, dialog, BrowserWindow } from 'electron';
 import { randomUUID } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { verifySensitiveBootstrap } from './verify-sensitive-bootstrap.mjs';
 
 process.noAsar = true;
 
@@ -185,6 +186,7 @@ app.on('browser-window-created', (_event, window) => {
 });
 
 async function journey() {
+  if(process.env.WB04B_UI==='1')transcript.bootstrap=await verifySensitiveBootstrap(process.env.WB04B_BOOT_MANIFEST,process.env.WB04B_BOOT_SHA);
   // The *package's* own entry, not a build of this repository: the two are told
   // apart by the digest the board takes of both, and the identity comparison
   // below is what keeps the copy in `./package.json` honest.

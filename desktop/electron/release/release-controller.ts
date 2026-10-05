@@ -190,7 +190,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
       if (start.workspaceId !== input.workspaceId)
         return releaseFailure(input.requestId, 'WORKSPACE_CONFLICT');
       if (!alive()) return releaseFailure(input.requestId, 'FORBIDDEN');
-      if (isolationFailed) return releaseFailure(input.requestId, 'ISOLATION_REQUIRED');
+      if (isolationFailed || recovery.hasIsolationFailure()) return releaseFailure(input.requestId, 'ISOLATION_REQUIRED');
       if (recovery.hasLiveWork() && !input.action.startsWith('recovery.'))
         return releaseFailure(input.requestId, 'BUSY');
       const intentKey = input.action === 'release.publish' || input.action === 'release.rollback' || input.action === 'release.sign' || input.action === 'recovery.run'

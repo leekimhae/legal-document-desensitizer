@@ -45,7 +45,7 @@ export function createReleaseRecoveryController(deps: ReleaseRecoveryDeps) {
     if (!alive()) return Promise.resolve(releaseFailure(input.requestId, 'FORBIDDEN'));
     if (signal.aborted) return Promise.resolve(releaseFailure(input.requestId, 'CANCELLED'));
     if (isolationFailed) return Promise.resolve(releaseFailure(input.requestId, 'ISOLATION_REQUIRED'));
-    if (busy) return Promise.resolve(releaseFailure(input.requestId, 'BUSY'));
+    if (busy || retired.size > 0) return Promise.resolve(releaseFailure(input.requestId, 'BUSY'));
     busy = true;
     const abort = () => { opening?.abort(); live?.lifetime.abort(); live?.engine.cancel(); };
     signal.addEventListener('abort', abort, { once: true });
@@ -77,7 +77,14 @@ export function createReleaseRecoveryController(deps: ReleaseRecoveryDeps) {
   };
   return {
     hasLiveWork(): boolean { return !!live || !!opening || busy || retired.size > 0; },
-    cancelActive(): void { opening?.abort(); if (live) { live.lifetime.abort(); live.engine.cancel(); } },
+    hasIsolationFailure(): boolean { return isolationFailed; },
+    cancelActive(): void {
+      opening?.abort();
+      if (live) { live.lifetime.abort(); live.engine.cancel(); }
+      // Navigation has no separate reclaim caller. Idle conversations must
+      // drain automatically; pending requests already retire in perform().
+      if (!busy) void retire().catch(() => { isolationFailed = true; });
+    },
     async reclaim(): Promise<boolean> {
       await Promise.allSettled([...work]);
       await retire();

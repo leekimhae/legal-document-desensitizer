@@ -252,6 +252,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
 
   const candidates = status?.unclaimed ?? [];
   const warnRecovery = () => perform(async id => {
+    if (recoveryGrant) return;
     recoveryIntent.current = null; setRecoveryGrant(null); setRecoveryWarning(null);
     setWarningChecks([false, false, false, false, false]);
     const warning = await ask({ ...envelope(id), action: 'recovery.warning' }, recoveryWarningView);
@@ -369,7 +370,7 @@ export function ReleasePanel({ workspace, disabled, onBusyChange }: {
         </> : null}
         <h3>恢复内部映射</h3>
         <p>恢复文件含明文，仅供律师在案件内部使用。</p>
-        <button type="button" disabled={locked} onClick={warnRecovery}>读取恢复警示</button>
+        <button type="button" disabled={locked || !!recoveryGrant} onClick={warnRecovery}>读取恢复警示</button>
         {recoveryWarning ? <>
           {recoveryWarning.warningText.split('\n').map((line, index) => <label key={recoveryWarning.facts[index]}>
             <input type="checkbox" checked={warningChecks[index]} disabled={locked || !!recoveryGrant}

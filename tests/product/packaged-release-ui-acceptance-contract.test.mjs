@@ -14,7 +14,11 @@ import { verifyPackagedCheckerRepair,verifyPackagedClosingRecords } from '../../
 test('current independent portable UI journey binds real controls and restarted material reading to current delivery', async () => {
   const report = JSON.parse(await readFile('artifacts/WB-04/packaged-release-ui.json', 'utf8'));
   const result = packagedReleaseUiOutcome(report); assert.equal(result.ok, true, result.message);
-  if(report.checkerRepair){await verifyPackagedCheckerRepair(report,resolve('.'));await verifyPackagedClosingRecords(report,resolve('.'));}
+  if(report.checkerRepair){
+    const original=await verifyPackagedCheckerRepair(report,resolve('.'));
+    assert.equal(report.cleanup.path,original.cleanup.path,'closing must clean the original measured package root');
+    await verifyPackagedClosingRecords(report,resolve('.'));
+  }
   await verifyArchiveIdentity(report.archive, resolve('releases/portable/legal-redactor-portable-full-0.1.0.zip'));
   const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
   for (const path of requiredUiSources) assert.ok(report.sourceHashes[path], `missing actual UI source: ${path}`);

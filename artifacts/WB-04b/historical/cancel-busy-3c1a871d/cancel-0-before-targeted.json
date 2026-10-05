@@ -1,0 +1,98 @@
+{
+  "index": 0,
+  "checkpoint": "staging-created",
+  "releaseId": "de8c4702-b494-4f77-9b00-67348e5cbee4",
+  "workspaceId": "14caacda-7a12-4065-b242-0483be734699",
+  "before": {
+    "publishedRelations": {
+      "3eeb51fc-bc74-4f48-b4f1-c613524dbfd3": {
+        "manifestSha256": "ce60108abb2c60da71b8f4506c9c415c7330f54f1c546ddc05c7958c874fa6a0",
+        "previousReleaseId": null
+      }
+    },
+    "pointerSha256": "761069584b32236c9e72d604f3361a5f832b1c6e01744f3c3d3194c2789f36c1",
+    "pointer": {
+      "manifestSha256": "ce60108abb2c60da71b8f4506c9c415c7330f54f1c546ddc05c7958c874fa6a0",
+      "releaseId": "3eeb51fc-bc74-4f48-b4f1-c613524dbfd3",
+      "schemaVersion": 1
+    },
+    "versions": {
+      "3eeb51fc-bc74-4f48-b4f1-c613524dbfd3": "1efc1e3b764b6f698d5b935c6a080f865485491256a55540fbd4b6a629a86336"
+    },
+    "stagingCount": 0,
+    "derivedPackageCount": 0,
+    "nativeJournalCount": 0,
+    "caseLeaseAbsent": true
+  },
+  "after": {
+    "publishedRelations": {
+      "3eeb51fc-bc74-4f48-b4f1-c613524dbfd3": {
+        "manifestSha256": "ce60108abb2c60da71b8f4506c9c415c7330f54f1c546ddc05c7958c874fa6a0",
+        "previousReleaseId": null
+      }
+    },
+    "pointerSha256": "761069584b32236c9e72d604f3361a5f832b1c6e01744f3c3d3194c2789f36c1",
+    "pointer": {
+      "manifestSha256": "ce60108abb2c60da71b8f4506c9c415c7330f54f1c546ddc05c7958c874fa6a0",
+      "releaseId": "3eeb51fc-bc74-4f48-b4f1-c613524dbfd3",
+      "schemaVersion": 1
+    },
+    "versions": {
+      "3eeb51fc-bc74-4f48-b4f1-c613524dbfd3": "1efc1e3b764b6f698d5b935c6a080f865485491256a55540fbd4b6a629a86336"
+    },
+    "stagingCount": 1,
+    "derivedPackageCount": 0,
+    "nativeJournalCount": 0,
+    "caseLeaseAbsent": true
+  },
+  "response": {
+    "protocolVersion": 1,
+    "requestId": "15ce9152-2c8e-421d-871b-6e7043482d5b",
+    "ok": false,
+    "error": {
+      "code": "ISOLATION_REQUIRED",
+      "message": "缺少必要的进程隔离。"
+    }
+  },
+  "job": {
+    "jobId": "74921d88-be5d-4880-8ab5-22fe15773c46",
+    "triggered": 1,
+    "stages": [
+      "staging-created"
+    ],
+    "events": [
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "74921d88-be5d-4880-8ab5-22fe15773c46",
+        "event": "prepared",
+        "sid": "S-1-15-2-368706719-2176122680-1622358205-1469651050-171862528-4278561229-217154163"
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "74921d88-be5d-4880-8ab5-22fe15773c46",
+        "event": "started",
+        "pid": 10888
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "74921d88-be5d-4880-8ab5-22fe15773c46",
+        "event": "exited",
+        "exitCode": 2,
+        "stderrBytes": 0,
+        "treeReaped": true
+      },
+      {
+        "protocolVersion": 1,
+        "type": "host",
+        "jobId": "74921d88-be5d-4880-8ab5-22fe15773c46",
+        "event": "cleaned",
+        "runtimeAclRemoved": true,
+        "profileDeleted": true
+      }
+    ]
+  },
+  "cancelPid": 22652
+}

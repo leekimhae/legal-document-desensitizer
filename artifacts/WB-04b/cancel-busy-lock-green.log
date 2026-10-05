@@ -1,0 +1,38 @@
+✔ adoption recomputes plan and observes the pointer after named recovery (25.5388ms)
+✔ pointer changes during H1 readiness cannot become the adoption baseline (5.9268ms)
+✔ an adapter that omits or repeats the H1 baseline hook fails closed (9.2555ms)
+✔ changed plan and pointer refuse before any recovery job (10.6639ms)
+✔ every stale or unprovable candidate refuses before the pointer writer (24.8933ms)
+✔ rewritten candidate content refuses with pointer and candidate files unchanged (17.4688ms)
+✔ guarded adoption carries old independently observed durable history before replacing current (14.5633ms)
+✔ explicit discard leaves current pointer and version set unchanged (4.8019ms)
+✔ discard refuses an altered pointer and a missing version after recovery (1.6551ms)
+✔ top-level recovery dispatch retains its worker between calls and awaits verified cleanup (56.9753ms)
+✔ audit dispatch waits for owned native cleanup and prevents an old-case response (30.6361ms)
+✔ release.status reads the current and unclaimed version facts through one read-only job (4.1269ms)
+✔ release.sign dispatches to signing and never to the status fallback (4.1865ms)
+✔ status carries a genuine unclaimed candidate and bounded engine issue (3.1265ms)
+✔ status rejects a different case and a blocked session before starting a worker (3.1864ms)
+✔ status refuses a stale epoch, malformed receipt and named engine failure (8.1661ms)
+✔ 04b actions fail closed without entering the status job (3.0921ms)
+✔ access grant, boundary read, material read and revoke use the release channel (6.3216ms)
+✔ release.plan uses the case-locked witness and safe-input snapshot (4.4724ms)
+✔ release.publish routes the issued plan through lock preflight before the writer (23.5887ms)
+✔ publication lock and issued-plan failures keep their named release code (5.1338ms)
+✔ adoption returns every current readiness blocker before starting recovery (3.2511ms)
+✔ adoption preserves trusted case and engine refusal codes before recovery (5.2734ms)
+✔ adoption does not trust an arbitrary error carrying a public code (2.6288ms)
+✔ cancelling an active release plan aborts its read-only worker signal (3.286ms)
+✔ an active pointer intent refuses a duplicate or different-content token before another lock (2.6449ms)
+✔ failed inspector ACL cleanup keeps the case session blocked from switching (2.7408ms)
+✔ discard of an existing publication completes under the actual Native case lock (275.5865ms)
+✔ external status still returns the verified signing binding (103.0017ms)
+✔ external status refuses a manifest changed after the engine observation (97.1469ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 864.6246

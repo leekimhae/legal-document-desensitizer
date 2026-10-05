@@ -1,0 +1,36 @@
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+cancel matrix answer release.recover BUSY
+cancel matrix request release.recover
+native job started
+native job cleaned
+cancel matrix answer release.recover BUSY
+cancel matrix request release.recover
+native job started
+native job cleaned
+cancel matrix answer release.recover BUSY
+cancel matrix request release.recover
+native job started
+native job cleaned
+cancel matrix answer release.recover BUSY
+AssertionError [ERR_ASSERTION]: {"code":"BUSY","message":"工作区正在处理另一项操作，请稍后重试。"}
+
+false !== true
+
+    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/out/main/.wb04a-cancel-3c1a871d-9630-4fde-85f2-9b51a2f88c40.mjs:41254:15)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/out/main/.wb04a-cancel-3c1a871d-9630-4fde-85f2-9b51a2f88c40.mjs:41266:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

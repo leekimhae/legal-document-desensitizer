@@ -99,9 +99,14 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
     signal: AbortSignal) => runReleaseRollbackJob({ store: deps.store,
       installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot }, input, signal));
   const rollback = createReleaseRollbackController({ store: deps.store, rollbackJob });
-  const statusJob = deps.statusJob ?? (async (workspaceId: string, signal: AbortSignal) => {
-    const reading = await runReleaseStatusJob({ store: deps.store, installRoot: deps.installRoot,
+  const nativeStatusJob = (workspaceId: string, signal: AbortSignal) =>
+    runReleaseStatusJob({ store: deps.store, installRoot: deps.installRoot,
       recoveryRoot: deps.recoveryRoot }, workspaceId, signal);
+  // Adoption/discard already hold the case writer lock. Their engine facts
+  // must not re-enter the signing reader's case lock used for the UI view.
+  const statusJob = deps.statusJob ?? nativeStatusJob;
+  const statusViewJob = deps.statusJob ?? (async (workspaceId: string, signal: AbortSignal) => {
+    const reading = await nativeStatusJob(workspaceId, signal);
     return { ...reading, signing: await readPublishedSigningBinding(deps.store, workspaceId, reading.current) };
   });
   const sign = createReleaseSignController({ signJob: deps.signJob ?? ((input, signal) =>
@@ -236,7 +241,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
           result = await audit.verify(input, alive, controller.signal);
         else if (input.action === 'release.status') {
           const reading = releaseStatusViewSchema.safeParse(
-            await statusJob(input.workspaceId, controller.signal));
+            await statusViewJob(input.workspaceId, controller.signal));
           if (!reading.success) return releaseFailure(input.requestId, 'INVALID_RESPONSE');
           result = { protocolVersion: 1, requestId: input.requestId, ok: true,
             result: reading.data };

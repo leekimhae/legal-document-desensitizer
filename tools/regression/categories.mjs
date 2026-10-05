@@ -343,6 +343,7 @@ export const MEMBERSHIP = {
     'tests/product/release-recovery-process-restart.test.mjs',
     'tests/product/contained-recovery-grant.test.mjs',
     'tests/product/release-status-controller.test.mjs',
+    'tests/product/release-status-lock-regression.test.mjs',
     'tests/product/route-record-store.test.mjs',
     'tests/product/sidecar-host-contention.test.mjs',
     'tests/product/sidecar-native.test.mjs',

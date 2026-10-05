@@ -1,0 +1,32 @@
+{
+  "task": "WB-04b",
+  "startedAt": "2026-10-05T05:05:42.161Z",
+  "status": "failed",
+  "steps": [
+    {
+      "name": "existing-adoption-matrix",
+      "status": "passed",
+      "exitPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04b\\adoption-matrix-current.exit.txt",
+      "exitCode": 0,
+      "completedAt": "2026-10-05T06:39:51.360Z"
+    },
+    {
+      "name": "cancel-matrix-current-run",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-cancel-matrix.mjs"
+      ],
+      "startedAt": "2026-10-05T06:39:51.362Z",
+      "status": "failed",
+      "pid": 19924,
+      "exitCode": 1,
+      "signal": null,
+      "completedAt": "2026-10-05T09:27:19.426Z",
+      "logPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04b\\cancel-matrix-current-run.log",
+      "logSha256": "ead5e2ef44b95cd03c6274f766a70a015377400b35ef55d84c2ce1a646fa03ba"
+    }
+  ],
+  "sourceMutationAllowed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: cancel-matrix-current-run failed; preserve log and stop this finite queue\n\n1 !== 0\n\n    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04b/run-final-serial-tail.mjs:25:9)\n    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04b/run-final-serial-tail.mjs:36:2",
+  "completedAt": "2026-10-05T09:27:19.429Z"
+}

@@ -1,0 +1,66 @@
+
+[wb04a-release +128ms] prepare trusted window
+[wb04a-release +590ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1142ms] case request policy.get attempt 1
+[wb04a-release +1327ms] case answer policy.get OK 185ms
+[wb04a-release +1327ms] case request policy.set attempt 1
+[wb04a-release +1457ms] case answer policy.set OK 130ms
+[wb04a-release +1457ms] case request scan.run attempt 1
+[wb04a-release +1563ms] case answer scan.run BUSY 106ms
+[wb04a-release +2068ms] case request scan.run attempt 2
+[wb04a-boundary +33355ms] path-grant.applyAcl entry
+[wb04a-boundary +33457ms] path-grant.applyAcl exit OK
+[wb04a-release +62060ms] case answer scan.run OK 59992ms
+[wb04a-release +62061ms] case request resolve.run attempt 1
+[wb04a-boundary +92949ms] path-grant.applyAcl entry
+[wb04a-boundary +93046ms] path-grant.applyAcl exit OK
+[wb04a-release +121382ms] case answer resolve.run OK 59321ms
+[wb04a-release +121796ms] case request review.list attempt 1
+[wb04a-release +122178ms] case answer review.list OK 382ms
+[wb04a-release +122178ms] case request decisions.state attempt 1
+[wb04a-release +122472ms] case answer decisions.state OK 294ms
+[wb04a-release +122473ms] case request review.decide attempt 1
+[wb04a-release +123069ms] case answer review.decide OK 596ms
+[wb04a-release +123069ms] case request decisions.state attempt 1
+[wb04a-release +123377ms] case answer decisions.state OK 308ms
+[wb04a-release +123377ms] case request review.decide attempt 1
+[wb04a-release +124062ms] case answer review.decide OK 685ms
+[wb04a-boundary +155480ms] path-grant.applyAcl entry
+[wb04a-boundary +155579ms] path-grant.applyAcl exit OK
+[wb04a-boundary +214074ms] path-grant.applyAcl entry
+[wb04a-boundary +214178ms] path-grant.applyAcl exit OK
+[wb04a-boundary +273827ms] path-grant.applyAcl entry
+[wb04a-boundary +273931ms] path-grant.applyAcl exit OK
+[wb04a-boundary +331501ms] path-grant.applyAcl entry
+[wb04a-boundary +331603ms] path-grant.applyAcl exit OK
+[wb04a-boundary +389663ms] path-grant.applyAcl entry
+[wb04a-boundary +389773ms] path-grant.applyAcl exit OK
+[wb04a-boundary +449868ms] path-grant.applyAcl entry
+[wb04a-boundary +449974ms] path-grant.applyAcl exit OK
+[wb04a-boundary +508449ms] path-grant.applyAcl entry
+[wb04a-boundary +508560ms] path-grant.applyAcl exit OK
+[wb04a-boundary +568453ms] path-grant.applyAcl entry
+[wb04a-boundary +568559ms] path-grant.applyAcl exit OK
+[wb04a-boundary +626081ms] path-grant.applyAcl entry
+[wb04a-boundary +626189ms] path-grant.applyAcl exit OK
+[wb04a-release +654550ms] case request region.final-plan attempt 1
+[wb04a-release +654731ms] case answer region.final-plan BUSY 181ms
+[wb04a-release +655234ms] case request region.final-plan attempt 2
+[wb04a-boundary +686020ms] path-grant.applyAcl entry
+[wb04a-boundary +686126ms] path-grant.applyAcl exit OK
+[wb04a-boundary +744120ms] path-grant.applyAcl entry
+[wb04a-boundary +744226ms] path-grant.applyAcl exit OK
+[wb04a-release +772515ms] case answer region.final-plan OK 117281ms
+[wb04a-release +773676ms] case request review.preview attempt 1
+[wb04a-release +774361ms] case answer review.preview BUSY 685ms
+[wb04a-release +774865ms] case request review.preview attempt 2
+[wb04a-release +775964ms] case answer review.preview OK 1099ms
+[wb04a-release +775965ms] case request review.readiness attempt 1
+[wb04a-boundary +775965ms] case.handle.review.readiness entry
+[wb04a-boundary +807293ms] path-grant.applyAcl entry
+[wb04a-boundary +807396ms] path-grant.applyAcl exit OK
+[wb04a-boundary +865698ms] path-grant.applyAcl entry
+[wb04a-boundary +865804ms] path-grant.applyAcl exit OK
+[wb04a-boundary +896008ms] case.handle.review.readiness exit OK
+[wb04a-release +896010ms] case answer review.readiness OK 120045ms
+{"task":"WB-04a","phase":"prepare","runId":"1fb32a28-239f-465c-971e-b1c3b401758e","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}

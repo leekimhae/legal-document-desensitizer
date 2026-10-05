@@ -1,0 +1,55 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'desktop/electron/release/release-adoption-gate.ts',
+    'desktop/electron/release/release-controller.ts',
++   'desktop/electron/review/decision-journal.ts',
++   'desktop/shared/agent-index-contract.ts',
++   'desktop/shared/decision-contract.ts',
++   'desktop/shared/preview-contract.ts',
++   'desktop/shared/review-contract.ts',
++   'out/renderer/assets/styles-B28SqUai.css',
++   'python-core/desensitizer_core/sensitive/folding.py',
++   'python-core/desensitizer_core/sensitive/rules/bank_card.py',
++   'python-core/desensitizer_core/sensitive/rules/credit_code.py',
++   'python-core/desensitizer_core/sensitive/rules/email.py',
++   'python-core/desensitizer_core/sensitive/rules/id_card.py',
++   'python-core/desensitizer_core/sensitive/rules/phone.py',
++   'python-core/desensitizer_core/sensitive/rules/plate.py',
++   'references/markitdown/runtime-lock.json',
++   'references/runtime/python-3.12.10-embed-amd64.files.json'
+  ]
+
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-04b/run-cancel-busy-recovery-retest.mjs:27:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'desktop/electron/release/release-adoption-gate.ts',
+    'desktop/electron/release/release-controller.ts',
+    'desktop/electron/review/decision-journal.ts',
+    'desktop/shared/agent-index-contract.ts',
+    'desktop/shared/decision-contract.ts',
+    'desktop/shared/preview-contract.ts',
+    'desktop/shared/review-contract.ts',
+    'out/renderer/assets/styles-B28SqUai.css',
+    'python-core/desensitizer_core/sensitive/folding.py',
+    'python-core/desensitizer_core/sensitive/rules/bank_card.py',
+    'python-core/desensitizer_core/sensitive/rules/credit_code.py',
+    'python-core/desensitizer_core/sensitive/rules/email.py',
+    'python-core/desensitizer_core/sensitive/rules/id_card.py',
+    'python-core/desensitizer_core/sensitive/rules/phone.py',
+    'python-core/desensitizer_core/sensitive/rules/plate.py',
+    'references/markitdown/runtime-lock.json',
+    'references/runtime/python-3.12.10-embed-amd64.files.json'
+  ],
+  expected: [ 'desktop/electron/release/release-controller.ts' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

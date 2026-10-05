@@ -1,0 +1,91 @@
+{
+  "task": "WB-04b",
+  "status": "paused",
+  "formalPass": false,
+  "productionReady": false,
+  "pausedAt": "2026-10-05T16:38:03.072Z",
+  "queueId": "0286b145-fdf6-43eb-84a8-62fcb3fa1837",
+  "sourceFilesVerified": 843,
+  "sourceManifest": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04b\\post-lock-formal-source-0286b145-fdf6-43eb-84a8-62fcb3fa1837.json",
+  "archiveSha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789",
+  "retainedPassedGates": [
+    {
+      "name": "packaged-sensitive-formal",
+      "args": [
+        "tools/portable/run-packaged-release-ui.mjs"
+      ],
+      "startedAt": "2026-10-05T10:40:53.504Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-packaged-sensitive-formal.log",
+      "pid": 24524,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-05T11:00:56.373Z",
+      "logSha256": "4b2fd2cf6558e1fb0f79f9b723b266a442c01ebf2f82c81e0d87f1b1ce6a8677"
+    },
+    {
+      "name": "sensitive-window-formal",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-sign-recovery-window.mjs"
+      ],
+      "startedAt": "2026-10-05T11:01:01.820Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-sensitive-window-formal.log",
+      "pid": 11376,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-05T12:19:19.565Z",
+      "logSha256": "fd7635e6bf2ee46ef2a29eb0b19125bdc4dc63b07e1f56a377d5e301444f9c2b"
+    },
+    {
+      "name": "discard-window-formal",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-discard-window-wb04b.mjs"
+      ],
+      "startedAt": "2026-10-05T12:19:24.597Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-discard-window-formal.log",
+      "pid": 23760,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-05T12:26:15.639Z",
+      "logSha256": "9f55d2d5444e2ad215e7559bf469844a19f77520fe484d95570d4c7cbcaf9228"
+    },
+    {
+      "name": "adoption-matrix-formal",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-adoption-matrix.mjs"
+      ],
+      "startedAt": "2026-10-05T12:26:20.509Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-adoption-matrix-formal.log",
+      "pid": 4564,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-05T14:34:00.657Z",
+      "logSha256": "5cfb78b4200b1a1e589e104966290da813993314e89497211b2d89950a58b8b9"
+    }
+  ],
+  "interruptedGate": "cancel-matrix-formal",
+  "interruptedRunId": "e8ff45b3-17e9-4c07-984a-9ed14c8aff05",
+  "interruptedPhase": "seed: release.plan",
+  "completedFirstPublicationRows": 2,
+  "completedCheckpointRows": 0,
+  "ownedRoot": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件/.wb04a-release-uSssgJ",
+  "processEvidence": "user-pause-20261006-process-check.json",
+  "cleanupEvidence": "user-pause-20261006-cleanup.json",
+  "resumeOrder": [
+    "verify-source-package-and-native-host",
+    "cancel-matrix-formal",
+    "legacy-journey-formal",
+    "current-prerequisite-contracts",
+    "full-regression-fresh",
+    "full-regression-mutations",
+    "final-review-cleanup-local-commit"
+  ],
+  "resumeNote": "Preserve four passed gates only while bindings match. Interrupted seed has no pass; use official cancel producer, which may rerun its complete gate. Do not relaunch the old queue from step 1.",
+  "automaticWake": false
+}

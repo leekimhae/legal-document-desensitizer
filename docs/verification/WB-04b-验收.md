@@ -1,12 +1,16 @@
 # WB-04b 签署、受控恢复与审计读验收
 
-状态：**实施中，十四动作已接通；真实窗口与独立 closing 已通过，正在固定完整便携包；包与完整回归尚未通过**。WB-04a 的既有关闭版本保留；WB-04 整体仍部分完成。不能把定点通过称为 WB-04b 完成。
+状态：**实施中，十四动作已接通；真实窗口、完整便携包控件与独立 closing 已通过；受影响现役台正在刷新，完整回归尚未通过**。WB-04a 的既有关闭版本保留；WB-04 整体仍部分完成。不能把定点通过称为 WB-04b 完成。
 
 2026-10-05 按暂停记录接续。当前窗口测量 runId `661ae75d-f5cf-4f40-8e92-410e540cb47e`：准备、实际控件操作、独立重启、反例四个 Main 子进程均 exit 0，39 个 Native 任务有完整退出、进程树回收、运行时 ACL 移除与 profile 删除记录。恢复的 warning/confirmed/secret-required/staged 属同一 job；审计校验沿用 tokens/envelope/binding，三项均 true。重复签署、损坏 manifest/审计日志、离页取消后返回及旧授权、切案拒绝均有完成阶段。原初始化只执行一次，24 个原案件文件和发布字节另存于 `input-preservation-661ae75d-f5cf-4f40-8e92-410e540cb47e/`，36 文件逐字节摘要一致。
 
 窗口父报告原 exit 1 保留，原因是校验器把重复签署的预期拒绝 exit 2 分类为异常。新增红→绿测试仅允许已完成 duplicate-sign 阶段内一个具备 error 帧与完整清理的 exit 2；异常码、阶段外错误、缺清理、重复错误仍拒绝。未改产品/构建、未重播四段测量。独立 closing 修正报告 `sensitive-window-661ae75d-f5cf-4f40-8e92-410e540cb47e-closing-repair.json` 将原失败报告、原校验器字节、修正校验器/closing 入口和原测量分别绑定；其余原清单文件逐字节匹配当前源码/构建。closing PID 26204、exit 0，自有目录已清理、Native journal/案件 lease 均 0。原失败报告未被覆盖。对应完整性测试 6/6、当前窗口契约 1/1、AUD-0918 探针 5/5 均 exit 0。
 
 ## 窗口与包验收入口（进行中）
+
+完整包 `ec52866f781e92de…`（30,443 文件，解压 3,846,871,827 字节，ZIP 2,386,200,955 字节）对应包 runId `35a1eaae-678f-405b-b2ef-fca57b45434d`。三个独立应用进程均 exit 0、无超时；首段实际 OCR 初始化一次，后续复用同案进行真实签署、密封、五项警示确认、恢复和审计读验。tokens/envelope/binding 均 true。重启后旧授权拒绝，签署/恢复摘要不变；实际 Agent 对 recoveryContainer/recoveryStage/mappingContainer 三次私密读取均拒绝，每次公开材料正对照成功，probe exit 0，grant 撤销、profile 删除、harness exit 0。
+
+原包父报告 exit 1 保留：旧 UI 校验器漏掉真实签署页「读取当前版本」按钮，现严格验证该按钮的启用、标签、选择器、观察序号、Main 原始响应与当前版本，不接受额外桥调用。新相关测试 32/32 通过。仅改变 checker，三个原测量不重播；当前派生报告单列 measurementSourceHashes 与新校验源，原失败报告/原 checker/全部原日志/截图保持字节绑定。独立清理前 PID 1712、closing PID 21116 均 exit 0，91 项 bootstrap 原字节复验后清理自有临时目录，journal/lease 均 0。首次 closing 因误读 QA saved 字段失败，原日志留档，改用原协调器实际工作区路径后仅补 closing。当前 Native/包正式契约 3/3、lint 均 exit 0。
 
 新增独立窗口协调器、原字节 bootstrap、六动作实际控件驱动和单独 closing 进程；便携包控件旅程以显式 WB04B_UI 扩展模式操作同一已发布案件，复用发布准备后接签署、真实 vault/恢复提示、审计读验、独立进程重启与旧授权拒绝。两条旅程均在加载产品模块前验证独立清单摘要与实际原字节，不以导入模块后的自报绑定代替预检。
 

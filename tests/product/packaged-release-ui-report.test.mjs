@@ -363,3 +363,16 @@ test('accepts repeated real UI status and product readiness helpers while refusi
     const extra = structuredClone(action(pub(r), name)); extra.origin = { id: name, kind: 'synthetic-preparation' }; pub(r).steps.push(extra);
   });
 });
+test('signing status requires its actual enabled signing-tab button, not an extra bridge success',()=>{
+  const report=sample(),publish=pub(report),source=action(restart(report),'release.status');
+  const row=structuredClone(source),control=structuredClone(restart(report).controls[0]);
+  control.seq=publish.controls.length+1;control.id='sign-status';control.selector='[data-release-tab="sign"] button';
+  control.label='读取当前版本';control.before.label=control.label;
+  row.origin={seq:control.seq,id:control.id,kind:'click',selector:control.selector};
+  publish.controls.push(control);publish.steps.push(row);
+  const verdict=packagedReleaseUiOutcome(report);assert.equal(verdict.ok,true,verdict.message);
+  for(const mutate of [r=>pub(r).controls.at(-1).before.enabled=false,r=>pub(r).controls.at(-1).label='读取发布状态',
+    r=>pub(r).steps.at(-1).origin.kind='synthetic-preparation',r=>pub(r).controls.at(-1).selector='button']){
+    const changed=structuredClone(report);mutate(changed);assert.equal(packagedReleaseUiOutcome(changed).ok,false);
+  }
+});

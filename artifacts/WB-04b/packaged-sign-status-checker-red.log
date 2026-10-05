@@ -1,0 +1,59 @@
+✔ actual UI refuses bounded recovery IO omitted from both snapshots (2.8974ms)
+✔ actual UI refuses a region artifact source omitted from both snapshots (0.523ms)
+✔ accepts neutral workspace card evidence for both publication and restart without mutating it (1.4403ms)
+✔ requires WorkspacePanel source binding in the real UI producer sources (0.5959ms)
+✔ refuses either missing workspace card snapshot or a missing real card (0.8828ms)
+✔ refuses old workspace publication badge or hint and wrong publication route (0.931ms)
+✔ binds the workspace card identifier to its actual transcript case (0.3176ms)
+✔ refuses workspace fields detached from the actual visible card text (1.6488ms)
+✔ refuses a bad restart workspace card even when publication card is correct (0.3155ms)
+✔ refuses historical UI payload without workspace evidence while retaining its raw passed status (0.7697ms)
+✔ plan inspection preserves the fail-closed null-digest observation before the bound plan (0.5439ms)
+✔ null-digest observations cannot conceal extra blockers, digest drift or unexpected readiness (1.3883ms)
+✔ actual material reading uses the version-scoped published document ID (0.3226ms)
+✔ a document ID from another publication identity cannot satisfy the material read (0.6161ms)
+✔ accepts complete actual UI controls, native confirmation, raw IPC pairs and visible material/revocation (0.634ms)
+✔ refuses a bridge-only critical action even with successful summary checks (1.1654ms)
+✔ requires found enabled matching DOM control facts and observer forwarding evidence (1.4842ms)
+✔ requires raw request/response identity, case, protocol and real handler channel (0.7237ms)
+✔ binds preview witness, plan, reviewer input, and current published version (1.469ms)
+✔ requires the actual affirmative native prompt paired to the publication click (1.0021ms)
+✔ requires actual DOM review, plan, publication, grant, material, and revoked states (1.3366ms)
+✔ requires selected imported material and exact same-version grant/raw manifest read binding (2.1502ms)
+✔ requires revoke success before an explicitly labeled stale-grant negative probe (0.9708ms)
+✔ requires complete app/native/engine and current UI observer/source bindings (4.2031ms)
+✔ retains the actual fresh OCR, all pages, process, archive and cleanup safeguards (0.588ms)
+✔ requires real final plan, safe render, both loaded page payloads, text preview, and readiness controls (1.8607ms)
+✔ accepts repeated real UI status and product readiness helpers while refusing extra bridge successes (0.7165ms)
+✖ signing status requires its actual enabled signing-tab button, not an extra bridge success (0.9664ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.6666
+
+✖ failing tests:
+
+test at tests\product\packaged-release-ui-report.test.mjs:366:1
+✖ signing status requires its actual enabled signing-tab button, not an extra bridge success (0.9664ms)
+  AssertionError [ERR_ASSERTION]: publication status was obtained without its actual UI control
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/packaged-release-ui-report.test.mjs:373:57)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

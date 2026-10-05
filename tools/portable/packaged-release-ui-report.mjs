@@ -260,8 +260,10 @@ export function packagedReleaseUiOutcome(report) {
     require(same(status.response.result?.current, current), 'real restarted UI status differs from publication');
     for (const t of [publish, restart]) for (const step of t.steps.filter((row) => row.action === 'release.status' && row.response.ok)) {
       const id = step.origin?.id;
-      require(id === 'read-status' || (t === publish && id === 'publish'), 'publication status was obtained without its actual UI control');
-      controlFor(t, step.origin, { id, label: id === 'publish' ? '发布当前计划' : '读取发布状态' });
+      const signingStatus=t===publish&&id==='sign-status';
+      require(id === 'read-status' || (t === publish && id === 'publish') || signingStatus, 'publication status was obtained without its actual UI control');
+      const control=controlFor(t, step.origin, { id, label: signingStatus?'读取当前版本':id === 'publish' ? '发布当前计划' : '读取发布状态' });
+      if(signingStatus)require(control.selector==='[data-release-tab="sign"] button','signing status control must belong to signing tab');
       require(same(step.response.result?.current, current), 'actual UI status current version differs');
     }
     for (const step of publish.steps.filter((row) => row.action === 'review.readiness' && row.response.ok)) {

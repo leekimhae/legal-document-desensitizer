@@ -7,12 +7,14 @@ import { packagedReleaseUiOutcome, requiredUiPackageBindings, requiredUiSources 
 import { verifyArchiveIdentity } from '../../tools/portable/archive-identity.mjs';
 import { EXCLUSIONS, PROFILES } from '../../tools/portable/profile.mjs';
 import { selectRoots } from '../../tools/portable/walk.mjs';
+import { verifyPackagedCheckerRepair,verifyPackagedClosingRecords } from '../../tools/portable/packaged-checker-repair.mjs';
 
 // This contract consumes only a successful new UI producer. The older IPC-only
 // proof cannot supply any phase, screenshot or pass status for this journey.
 test('current independent portable UI journey binds real controls and restarted material reading to current delivery', async () => {
   const report = JSON.parse(await readFile('artifacts/WB-04/packaged-release-ui.json', 'utf8'));
   const result = packagedReleaseUiOutcome(report); assert.equal(result.ok, true, result.message);
+  if(report.checkerRepair){await verifyPackagedCheckerRepair(report,resolve('.'));await verifyPackagedClosingRecords(report,resolve('.'));}
   await verifyArchiveIdentity(report.archive, resolve('releases/portable/legal-redactor-portable-full-0.1.0.zip'));
   const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
   for (const path of requiredUiSources) assert.ok(report.sourceHashes[path], `missing actual UI source: ${path}`);

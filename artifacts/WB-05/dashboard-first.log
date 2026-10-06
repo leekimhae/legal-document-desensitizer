@@ -1,0 +1,148 @@
+✖ registered WB-05 results keep passed, failed, blocked and pending distinct (12.5323ms)
+✖ a summary success flag cannot erase failed gates or imply live execution (0.6321ms)
+✔ missing, duplicate, foreign or unknown-state gates fail visibly (0.3492ms)
+✔ untrusted evidence identifiers are escaped in HTML, and timestamps stay distinct (0.4467ms)
+✔ snapshot re-reads evidence and does not mutate it (9.6581ms)
+✔ HTTP only serves read-only known routes and fails closed on invalid evidence (53.529ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.4892
+
+✖ failing tests:
+
+test at artifacts\WB-05\task-dashboard.test.mjs:10:1
+✖ registered WB-05 results keep passed, failed, blocked and pending distinct (12.5323ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /\d+%|\d+％/. Input:
+  
+  '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">\n' +
+    '    <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15">\n' +
+    '    <title>WB-05 任务看板</title><style>\n' +
+    '    :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#17191c);--fg:light-dark(#222830,#e6e9ee);--card:light-dark(#fff,#22262b);--muted:light-dark(#67717d,#acb5c0);--line:light-dark(#dce1e7,#373e48);--soft:light-dark(#e9edf2,#2b3139);--green:light-dark(#2f7254,#8fc9ab);--red:light-dark(#a24143,#e8a1a3);--amber:light-dark(#936717,#dcc18a);--pending:light-dark(#5b708a,#a6bdd9)}\n' +
+    "    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif}\n" +
+    '    main{max-width:1320px;margin:auto;padding:30px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}\n' +
+    '    h1{font-size:28px;font-weight:600;margin:0 0 6px}h2{font-size:16px;font-weight:600;margin:0 0 18px;display:flex;align-items:center;gap:8px}h3{font-size:16px;margin:0 0 10px;font-weight:600}\n' +
+    '    p{margin:0 0 12px}a{color:inherit}.subtitle,.meta,.empty{color:var(--muted)}.meta{text-align:right;font-size:13px;white-space:nowrap}.badge{display:inline-block;padding:4px 12px;border-radius:20px;background:var(--soft);font-size:13px;margin-bottom:10px}\n' +
+    '    .notice{padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:22px}.notice strong{font-weight:600}.notice p{margin:5px 0 0;color:var(--muted);font-size:13px}\n' +
+    '    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.lane{background:var(--soft);border-radius:14px;padding:16px;min-height:355px}.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}.dot{height:8px;width:8px;border-radius:50%;background:var(--pending)}.passed .dot{background:var(--green)}.failed .dot{background:var(--red)}.blocked .dot{background:var(--amber)}\n' +
+    '    .card{background:var(--card);border-radius:10px;padding:17px;margin-bottom:14px;box-shadow:0 2px 5px rgb(0 0 0 / 4%)}.card p{font-size:13px;color:var(--muted)}.card .task-id{font-size:12px;margin-bottom:8px}.card .measurement{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--fg)}\n' +
+    '    .suites{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0;padding:16px 20px;background:var(--card);border-radius:12px}.suites span{color:var(--muted);font-size:13px}.suites strong{margin-left:8px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg)}\n' +
+    '    details{color:var(--muted);font-size:13px}summary{cursor:pointer}details p{margin:12px 0;overflow-wrap:anywhere}footer{margin-top:22px;font-size:12px;color:var(--muted)}\n' +
+    '    @media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){main{padding:18px}header{display:block}.meta{text-align:left;margin-top:15px}.board{grid-template-columns:1fr}.lane{min-height:0}}\n' +
+    '    </style></head><body><main><header><div><span class="badge">WB-05 · 路径竞态与隐私边界</span><h1>任务看板</h1><p class="subtitle">已登记 5 项门禁 · 每 15 秒自动刷新</p></div>\n' +
+    '    <div class="meta">证据更新时间 10/06 20:16:10<br>本次读取 10/06 21:00:00<br>北京时间</div></header>\n' +
+    '    <div class="notice"><strong>首轮验收尚未收口</strong><p>展示已登记证据；页面刷新不表示验收正在执行。当前报告没有运行中任务登记，尚不进入 WB-06。</p></div>\n' +
+    '    <div class="board"><section class="lane passed">\n' +
+    '    <h2><span class="dot"></span>已通过<span class="count">1</span></h2>\n' +
+    '    <article class="card">\n' +
+    '      <p class="task-id">验收门禁</p>\n' +
+    '      <h3>产品签署写入防护</h3><p>正常追加、检查后目录联接与硬链接替换；拒绝攻击且外部文件不变。</p>\n' +
+    '      <p class="measurement">三场景通过；外部文件字节不变，自有临时根已清理。</p></article>\n' +
+    '    </section><section class="lane failed">\n' +
+    '    <h2><span class="dot"></span>需修复<span class="count">2</span></h2>\n' +
+    '    <article class="card">\n' +
+    '      <p class="task-id">WB05-01</p>\n' +
+    '      <h3>旧签署入口路径竞态</h3><p>收口旧 Python seal 写入口；修复后须拒绝替换，并保持正常操作对照。</p>\n' +
+    '      <p class="measurement">旧入口向外部测试文件追加 645 字节。未证明产品界面可触达。</p></article><article class="card">\n' +
+    '      <p class="task-id">WB05-02</p>\n' +
+    '      <h3>签署台账半行处置</h3><p>区分截断与其他损坏，提供明确处置与审计记录，保留原始半行。</p>\n' +
+    '      <p class="measurement">当前仍归为通用台账损坏，未形成独立截断处置。</p></article>\n' +
+    '    </section><section class="lane blocked">\n' +
+    '    <h2><span class="dot"></span>权限阻塞<span class="count">1</span></h2>\n' +
+    '    <article class="card">\n' +
+    '      <p class="task-id">验收门禁</p>\n' +
+    '      <h3>文件符号链接攻击</h3><p>在具备创建权限的 Windows 环境建立真实攻击，核对外部字节与清理。</p>\n' +
+    '      <p class="measurement">创建返回 EPERM，攻击未建立；不能算防护通过。</p></article>\n' +
+    '    </section><section class="lane pending">\n' +
+    '    <h2><span class="dot"></span>待验收<span class="count">1</span></h2>\n' +
+    '    <article class="card">\n' +
+    '      <p class="task-id">验收门禁</p>\n' +
+    '      <h3>其余入口与敏感内容</h3><p>补测发布、映射、恢复、审计入口及日志、响应、临时文件、发布产物。</p>\n' +
+    '      </article>\n' +
+    '    </section></div><div class="suites"><span>已登记专项测试</span><span>台账与签署<strong>40/40</strong></span><span>隐私与恢复<strong>23/23</strong></span><span>签署纯快照<strong>9/9</strong></span></div>\n' +
+    '    <details><summary>证据来源与上次清理</summary><p>受测起点：d107490402575f937692a7cbe052f3b28731cdc1</p><p>上次清理（10/06 20:13:04）：原生进程 0 · 恢复日志 0 · 租约 0。这是已登记读数。</p><p>原生攻击 787ca854-6ee0-481e-8382-d74d4fb3fadc<br>符号链接诊断 24e828e0-5249-4120-9b6c-8c1206f7fa5d<br>旧签署攻击 988170f1-6395-415b-abd0-8a04142a4925</p><p><a href="/evidence">查看已登记原始记录</a></p></details>\n' +
+    '    <footer>本机只读看板 · 合成验收范围 · 专项测试通过不等于全部验收完成 · productionReady=false</footer></main></body></html>'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/task-dashboard.test.mjs:20:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15">\n    <title>WB-05 任务看板</title><style>\n    :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#17191c);--fg:light-dark(#222830,#e6e9ee);--card:light-dark(#fff,#22262b);--muted:light-dark(#67717d,#acb5c0);--line:light-dark(#dce1e7,#373e48);--soft:light-dark(#e9edf2,#2b3139);--green:light-dark(#2f7254,#8fc9ab);--red:light-dark(#a24143,#e8a1a3);--amber:light-dark(#936717,#dcc18a);--pending:light-dark(#5b708a,#a6bdd9)}\n    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif}\n    main{max-width:1320px;margin:auto;padding:30px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}\n    h1{font-size:28px;font-weight:600;margin:0 0 6px}h2{font-size:16px;font-weight:600;margin:0 0 18px;display:flex;align-items:center;gap:8px}h3{font-size:16px;margin:0 0 10px;font-weight:600}\n    p{margin:0 0 12px}a{color:inherit}.subtitle,.meta,.empty{color:var(--muted)}.meta{text-align:right;font-size:13px;white-space:nowrap}.badge{display:inline-block;padding:4px 12px;border-radius:20px;background:var(--soft);font-size:13px;margin-bottom:10px}\n    .notice{padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:22px}.notice strong{font-weight:600}.notice p{margin:5px 0 0;color:var(--muted);font-size:13px}\n    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.lane{background:var(--soft);border-radius:14px;padding:16px;min-height:355px}.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}.dot{height:8px;width:8px;border-radius:50%;background:var(--pending)}.passed .dot{background:var(--green)}.failed .dot{background:var(--red)}.blocked .dot{background:var(--amber)}\n    .card{background:var(--card);border-radius:10px;padding:17px;margin-bottom:14px;box-shadow:0 2px 5px rgb(0 0 0 / 4%)}.card p{font-size:13px;color:var(--muted)}.card .task-id{font-size:12px;margin-bottom:8px}.card .measurement{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--fg)}\n    .suites{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0;padding:16px 20px;background:var(--card);border-radius:12px}.suites span{color:var(--muted);font-size:13px}.suites strong{margin-left:8px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg)}\n    details{color:var(--muted);font-size:13px}summary{cursor:pointer}details p{margin:12px 0;overflow-wrap:anywhere}footer{margin-top:22px;font-size:12px;color:var(--muted)}\n    @media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){main{padding:18px}header{display:block}.meta{text-align:left;margin-top:15px}.board{grid-template-columns:1fr}.lane{min-height:0}}\n    </style></head><body><main><header><div><span class="badge">WB-05 · 路径竞态与隐私边界</span><h1>任务看板</h1><p class="subtitle">已登记 5 项门禁 · 每 15 秒自动刷新</p></div>\n    <div class="meta">证据更新时间 10/06 20:16:10<br>本次读取 10/06 21:00:00<br>北京时间</div></header>\n    <div class="notice"><strong>首轮验收尚未收口</strong><p>展示已登记证据；页面刷新不表示验收正在执行。当前报告没有运行中任务登记，尚不进入 WB-06。</p></div>\n    <div class="board"><section class="lane passed">\n    <h2><span class="dot"></span>已通过<span class="count">1</span></h2>\n    <article class="card">\n      <p class="task-id">验收门禁</p>\n      <h3>产品签署写入防护</h3><p>正常追加、检查后目录联接与硬链接替换；拒绝攻击且外部文件不变。</p>\n      <p class="measurement">三场景通过；外部文件字节不变，自有临时根已清理。</p></article>\n    </section><section class="lane failed">\n    <h2><span class="dot"></span>需修复<span class="count">2</span></h2>\n    <article class="card">\n      <p class="task-id">WB05-01</p>\n      <h3>旧签署入口路径竞态</h3><p>收口旧 Python seal 写入口；修复后须拒绝替换，并保持正常操作对照。</p>\n      <p class="measurement">旧入口向外部测试文件追加 645 字节。未证明产品界面可触达。</p></article><article class="card">\n      <p class="task-id">WB05-02</p>\n      <h3>签署台账半行处置</h3><p>区分截断与其他损坏，提供明确处置与审计记录，保留原始半行。</p>\n      <p class="measurement">当前仍归为通用台账损坏，未形成独立截断处置。</p></article>\n    </section><section class="lane blocked">\n    <h2><span class="dot"></span>权限阻塞<span class="count">1</span></h2>\n    <article class="card">\n      <p class="task-id">验收门禁</p>\n      <h3>文件符号链接攻击</h3><p>在具备创建权限的 Windows 环境建立真实攻击，核对外部字节与清理。</p>\n      <p class="measurement">创建返回 EPERM，攻击未建立；不能算防护通过。</p></article>\n    </section><section class="lane pending">\n    <h2><span class="dot"></span>待验收<span class="count">1</span></h2>\n    <article class="card">\n      <p class="task-id">验收门禁</p>\n      <h3>其余入口与敏感内容</h3><p>补测发布、映射、恢复、审计入口及日志、响应、临时文件、发布产物。</p>\n      </article>\n    </section></div><div class="suites"><span>已登记专项测试</span><span>台账与签署<strong>40/40</strong></span><span>隐私与恢复<strong>23/23</strong></span><span>签署纯快照<strong>9/9</strong></span></div>\n    <details><summary>证据来源与上次清理</summary><p>受测起点：d107490402575f937692a7cbe052f3b28731cdc1</p><p>上次清理（10/06 20:13:04）：原生进程 0 · 恢复日志 0 · 租约 0。这是已登记读数。</p><p>原生攻击 787ca854-6ee0-481e-8382-d74d4fb3fadc<br>符号链接诊断 24e828e0-5249-4120-9b6c-8c1206f7fa5d<br>旧签署攻击 988170f1-6395-415b-abd0-8a04142a4925</p><p><a href="/evidence">查看已登记原始记录</a></p></details>\n    <footer>本机只读看板 · 合成验收范围 · 专项测试通过不等于全部验收完成 · productionReady=false</footer></main></body></html>`,
+    expected: /\d+%|\d+％/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-05\task-dashboard.test.mjs:22:1
+✖ a summary success flag cannot erase failed gates or imply live execution (0.6321ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /WB-05 已完成|验收正在执行/. Input:
+  
+  '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">\n' +
+    '    <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15">\n' +
+    '    <title>WB-05 任务看板</title><style>\n' +
+    '    :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#17191c);--fg:light-dark(#222830,#e6e9ee);--card:light-dark(#fff,#22262b);--muted:light-dark(#67717d,#acb5c0);--line:light-dark(#dce1e7,#373e48);--soft:light-dark(#e9edf2,#2b3139);--green:light-dark(#2f7254,#8fc9ab);--red:light-dark(#a24143,#e8a1a3);--amber:light-dark(#936717,#dcc18a);--pending:light-dark(#5b708a,#a6bdd9)}\n' +
+    "    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif}\n" +
+    '    main{max-width:1320px;margin:auto;padding:30px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}\n' +
+    '    h1{font-size:28px;font-weight:600;margin:0 0 6px}h2{font-size:16px;font-weight:600;margin:0 0 18px;display:flex;align-items:center;gap:8px}h3{font-size:16px;margin:0 0 10px;font-weight:600}\n' +
+    '    p{margin:0 0 12px}a{color:inherit}.subtitle,.meta,.empty{color:var(--muted)}.meta{text-align:right;font-size:13px;white-space:nowrap}.badge{display:inline-block;padding:4px 12px;border-radius:20px;background:var(--soft);font-size:13px;margin-bottom:10px}\n' +
+    '    .notice{padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:22px}.notice strong{font-weight:600}.notice p{margin:5px 0 0;color:var(--muted);font-size:13px}\n' +
+    '    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.lane{background:var(--soft);border-radius:14px;padding:16px;min-height:355px}.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}.dot{height:8px;width:8px;border-radius:50%;background:var(--pending)}.passed .dot{background:var(--green)}.failed .dot{background:var(--red)}.blocked .dot{background:var(--amber)}\n' +
+    '    .card{background:var(--card);border-radius:10px;padding:17px;margin-bottom:14px;box-shadow:0 2px 5px rgb(0 0 0 / 4%)}.card p{font-size:13px;color:var(--muted)}.card .task-id{font-size:12px;margin-bottom:8px}.card .measurement{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--fg)}\n' +
+    '    .suites{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0;padding:16px 20px;background:var(--card);border-radius:12px}.suites span{color:var(--muted);font-size:13px}.suites strong{margin-left:8px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg)}\n' +
+    '    details{color:var(--muted);font-size:13px}summary{cursor:pointer}details p{margin:12px 0;overflow-wrap:anywhere}footer{margin-top:22px;font-size:12px;color:var(--muted)}\n' +
+    '    @media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){main{padding:18px}header{display:block}.meta{text-align:left;margin-top:15px}.board{grid-template-columns:1fr}.lane{min-height:0}}\n' +
+    '    </style></head><body><main><header><div><span class="badge">WB-05 · 路径竞态与隐私边界</span><h1>任务看板</h1><p class="subtitle">已登记 5 项门禁 · 每 15 秒自动刷新</p></div>\n' +
+    '    <div class="meta">证据更新时间 10/06 20:16:10<br>本次读取 10/06 20:21:53<br>北京时间</div></header>\n' +
+    '    <div class="notice"><strong>首轮验收尚未收口</strong><p>展示已登记证据；页面刷新不表示验收正在执行。当前报告没有运行中任务登记，尚不进入 WB-06。</p></div>\n' +
+    '    <div class="board"><section class="lane passed">\n' +
+    '    <h2><span class="dot"></span>已通过<span class="count">1</span></h2>\n' +
+    '    <article class="card">\n' +
+    '      <p class="task-id">验收门禁</p>\n' +
+    '      <h3>产品签署写入防护</h3><p>正常追加、检查后目录联接与硬链接替换；拒绝攻击且外部文件不变。</p>\n' +
+    '      <p class="measurement">三场景通过；外部文件字节不变，自有临时根已清理。</p></article>\n' +
+    '    </section><section class="lane failed">\n' +
+    '    <h2><span class="dot"></span>需修复<span class="count">2</span></h2>\n' +
+    '    <article class="card">\n' +
+    '      <p class="task-id">WB05-01</p>\n' +
+    '      <h3>旧签署入口路径竞态</h3><p>收口旧 Python seal 写入口；修复后须拒绝替换，并保持正常操作对照。</p>\n' +
+    '      <p class="measurement">旧入口向外部测试文件追加 645 字节。未证明产品界面可触达。</p></article><article class="card">\n' +
+    '      <p class="task-id">WB05-02</p>\n' +
+    '      <h3>签署台账半行处置</h3><p>区分截断与其他损坏，提供明确处置与审计记录，保留原始半行。</p>\n' +
+    '      <p class="measurement">当前仍归为通用台账损坏，未形成独立截断处置。</p></article>\n' +
+    '    </section><section class="lane blocked">\n' +
+    '    <h2><span class="dot"></span>权限阻塞<span class="count">1</span></h2>\n' +
+    '    <article class="card">\n' +
+    '      <p class="task-id">验收门禁</p>\n' +
+    '      <h3>文件符号链接攻击</h3><p>在具备创建权限的 Windows 环境建立真实攻击，核对外部字节与清理。</p>\n' +
+    '      <p class="measurement">创建返回 EPERM，攻击未建立；不能算防护通过。</p></article>\n' +
+    '    </section><section class="lane pending">\n' +
+    '    <h2><span class="dot"></span>待验收<span class="count">1</span></h2>\n' +
+    '    <article class="card">\n' +
+    '      <p class="task-id">验收门禁</p>\n' +
+    '      <h3>其余入口与敏感内容</h3><p>补测发布、映射、恢复、审计入口及日志、响应、临时文件、发布产物。</p>\n' +
+    '      </article>\n' +
+    '    </section></div><div class="suites"><span>已登记专项测试</span><span>台账与签署<strong>40/40</strong></span><span>隐私与恢复<strong>23/23</strong></span><span>签署纯快照<strong>9/9</strong></span></div>\n' +
+    '    <details><summary>证据来源与上次清理</summary><p>受测起点：d107490402575f937692a7cbe052f3b28731cdc1</p><p>上次清理（10/06 20:13:04）：原生进程 0 · 恢复日志 0 · 租约 0。这是已登记读数。</p><p>原生攻击 787ca854-6ee0-481e-8382-d74d4fb3fadc<br>符号链接诊断 24e828e0-5249-4120-9b6c-8c1206f7fa5d<br>旧签署攻击 988170f1-6395-415b-abd0-8a04142a4925</p><p><a href="/evidence">查看已登记原始记录</a></p></details>\n' +
+    '    <footer>本机只读看板 · 合成验收范围 · 专项测试通过不等于全部验收完成 · productionReady=false</footer></main></body></html>'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/task-dashboard.test.mjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15">\n    <title>WB-05 任务看板</title><style>\n    :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#17191c);--fg:light-dark(#222830,#e6e9ee);--card:light-dark(#fff,#22262b);--muted:light-dark(#67717d,#acb5c0);--line:light-dark(#dce1e7,#373e48);--soft:light-dark(#e9edf2,#2b3139);--green:light-dark(#2f7254,#8fc9ab);--red:light-dark(#a24143,#e8a1a3);--amber:light-dark(#936717,#dcc18a);--pending:light-dark(#5b708a,#a6bdd9)}\n    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif}\n    main{max-width:1320px;margin:auto;padding:30px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}\n    h1{font-size:28px;font-weight:600;margin:0 0 6px}h2{font-size:16px;font-weight:600;margin:0 0 18px;display:flex;align-items:center;gap:8px}h3{font-size:16px;margin:0 0 10px;font-weight:600}\n    p{margin:0 0 12px}a{color:inherit}.subtitle,.meta,.empty{color:var(--muted)}.meta{text-align:right;font-size:13px;white-space:nowrap}.badge{display:inline-block;padding:4px 12px;border-radius:20px;background:var(--soft);font-size:13px;margin-bottom:10px}\n    .notice{padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:22px}.notice strong{font-weight:600}.notice p{margin:5px 0 0;color:var(--muted);font-size:13px}\n    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.lane{background:var(--soft);border-radius:14px;padding:16px;min-height:355px}.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}.dot{height:8px;width:8px;border-radius:50%;background:var(--pending)}.passed .dot{background:var(--green)}.failed .dot{background:var(--red)}.blocked .dot{background:var(--amber)}\n    .card{background:var(--card);border-radius:10px;padding:17px;margin-bottom:14px;box-shadow:0 2px 5px rgb(0 0 0 / 4%)}.card p{font-size:13px;color:var(--muted)}.card .task-id{font-size:12px;margin-bottom:8px}.card .measurement{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--fg)}\n    .suites{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0;padding:16px 20px;background:var(--card);border-radius:12px}.suites span{color:var(--muted);font-size:13px}.suites strong{margin-left:8px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg)}\n    details{color:var(--muted);font-size:13px}summary{cursor:pointer}details p{margin:12px 0;overflow-wrap:anywhere}footer{margin-top:22px;font-size:12px;color:var(--muted)}\n    @media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){main{padding:18px}header{display:block}.meta{text-align:left;margin-top:15px}.board{grid-template-columns:1fr}.lane{min-height:0}}\n    </style></head><body><main><header><div><span class="badge">WB-05 · 路径竞态与隐私边界</span><h1>任务看板</h1><p class="subtitle">已登记 5 项门禁 · 每 15 秒自动刷新</p></div>\n    <div class="meta">证据更新时间 10/06 20:16:10<br>本次读取 10/06 20:21:53<br>北京时间</div></header>\n    <div class="notice"><strong>首轮验收尚未收口</strong><p>展示已登记证据；页面刷新不表示验收正在执行。当前报告没有运行中任务登记，尚不进入 WB-06。</p></div>\n    <div class="board"><section class="lane passed">\n    <h2><span class="dot"></span>已通过<span class="count">1</span></h2>\n    <article class="card">\n      <p class="task-id">验收门禁</p>\n      <h3>产品签署写入防护</h3><p>正常追加、检查后目录联接与硬链接替换；拒绝攻击且外部文件不变。</p>\n      <p class="measurement">三场景通过；外部文件字节不变，自有临时根已清理。</p></article>\n    </section><section class="lane failed">\n    <h2><span class="dot"></span>需修复<span class="count">2</span></h2>\n    <article class="card">\n      <p class="task-id">WB05-01</p>\n      <h3>旧签署入口路径竞态</h3><p>收口旧 Python seal 写入口；修复后须拒绝替换，并保持正常操作对照。</p>\n      <p class="measurement">旧入口向外部测试文件追加 645 字节。未证明产品界面可触达。</p></article><article class="card">\n      <p class="task-id">WB05-02</p>\n      <h3>签署台账半行处置</h3><p>区分截断与其他损坏，提供明确处置与审计记录，保留原始半行。</p>\n      <p class="measurement">当前仍归为通用台账损坏，未形成独立截断处置。</p></article>\n    </section><section class="lane blocked">\n    <h2><span class="dot"></span>权限阻塞<span class="count">1</span></h2>\n    <article class="card">\n      <p class="task-id">验收门禁</p>\n      <h3>文件符号链接攻击</h3><p>在具备创建权限的 Windows 环境建立真实攻击，核对外部字节与清理。</p>\n      <p class="measurement">创建返回 EPERM，攻击未建立；不能算防护通过。</p></article>\n    </section><section class="lane pending">\n    <h2><span class="dot"></span>待验收<span class="count">1</span></h2>\n    <article class="card">\n      <p class="task-id">验收门禁</p>\n      <h3>其余入口与敏感内容</h3><p>补测发布、映射、恢复、审计入口及日志、响应、临时文件、发布产物。</p>\n      </article>\n    </section></div><div class="suites"><span>已登记专项测试</span><span>台账与签署<strong>40/40</strong></span><span>隐私与恢复<strong>23/23</strong></span><span>签署纯快照<strong>9/9</strong></span></div>\n    <details><summary>证据来源与上次清理</summary><p>受测起点：d107490402575f937692a7cbe052f3b28731cdc1</p><p>上次清理（10/06 20:13:04）：原生进程 0 · 恢复日志 0 · 租约 0。这是已登记读数。</p><p>原生攻击 787ca854-6ee0-481e-8382-d74d4fb3fadc<br>符号链接诊断 24e828e0-5249-4120-9b6c-8c1206f7fa5d<br>旧签署攻击 988170f1-6395-415b-abd0-8a04142a4925</p><p><a href="/evidence">查看已登记原始记录</a></p></details>\n    <footer>本机只读看板 · 合成验收范围 · 专项测试通过不等于全部验收完成 · productionReady=false</footer></main></body></html>`,
+    expected: /WB-05 已完成|验收正在执行/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

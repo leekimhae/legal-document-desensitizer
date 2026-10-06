@@ -1,0 +1,115 @@
+// Observe registered WB-05 evidence; never starts or modifies acceptance jobs.
+import { createServer } from 'node:http';
+import { readFile, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const definitions = [
+  ['Main-native-normal-and-replacement', '产品签署写入防护', '正常追加、检查后目录联接与硬链接替换；拒绝攻击且外部文件不变。'],
+  ['retained-legacy-seal-replacement', '旧签署入口路径竞态', '收口旧签署写入口；修复后须拒绝替换，并保持正常操作对照。'],
+  ['signature-truncated-distinct-code', '签署台账半行处置', '区分截断与其他损坏，提供明确处置与审计记录，保留原始半行。'],
+  ['Main-native-file-symlink', '文件符号链接攻击', '在具备创建权限的 Windows 环境建立真实攻击，核对外部字节与清理。'],
+  ['all-new-io-entry-attacks-and-runtime-private-content', '其余入口与敏感内容', '补测发布、映射、恢复、审计入口及日志、响应、临时文件、发布产物。'],
+];
+const lanes = [['passed', '已通过'], ['failed', '需修复'], ['blocked', '权限阻塞'], ['pending', '待验收']];
+const escape = value => String(value ?? '').replace(/[&<>"']/g,
+  char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const time = value => new Date(value).toLocaleString('zh-CN', {
+  timeZone: 'Asia/Shanghai', hour12: false, month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit',
+});
+
+export function model(report, now = Date.now()) {
+  if (report?.task !== 'WB-05' || report.productionReady !== false ||
+      !Array.isArray(report.gates) || report.gates.length !== definitions.length ||
+      !Number.isFinite(Date.parse(report.generatedAt))) throw new Error('证据格式不完整');
+  const ids = new Set(report.gates.map(g => g.id));
+  if (ids.size !== definitions.length || !definitions.every(([id]) => ids.has(id)) ||
+      report.gates.some(g => !lanes.some(([status]) => status === g.status))) throw new Error('证据门禁不完整');
+  const tasks = definitions.map(([id, title, description]) => {
+    const gate = report.gates.find(g => g.id === id);
+    let measurement = '';
+    if (id === 'retained-legacy-seal-replacement' && gate.status === 'failed') {
+      const count = report.findings?.find(f => f.id === 'WB05-01')?.outsideByteCount;
+      measurement = Number.isSafeInteger(count) ? `旧入口向外部测试文件追加 ${count} 字节。未证明产品界面可触达。` : '攻击门禁未通过。';
+    }
+    if (id === 'signature-truncated-distinct-code' && gate.status === 'failed') measurement = '当前仍归为通用台账损坏，未形成独立截断处置。';
+    if (id === 'Main-native-file-symlink' && gate.status === 'blocked') measurement = '创建返回 EPERM，攻击未建立；不能算防护通过。';
+    if (id === 'Main-native-normal-and-replacement' && gate.status === 'passed') measurement = '三场景通过；外部文件字节不变，自有临时根已清理。';
+    return { id, title, description, status: gate.status, measurement };
+  });
+  const counts = Object.fromEntries(lanes.map(([status]) => [status, tasks.filter(t => t.status === status).length]));
+  const suites = [['native-focused', '台账与签署'], ['privacy-focused', '隐私与恢复'], ['signature-snapshot', '签署纯快照']]
+    .map(([name, label]) => {
+      const row = report.executions?.find(e => e.name === name);
+      const passed = row?.exitCode === 0 && Number.isSafeInteger(row.tests) && row.tests > 0 &&
+        (name === 'signature-snapshot' || row.pass === row.tests && row.fail === 0);
+      return { label, reading: passed ? `${row.tests}/${row.tests}` : '未确认' };
+    });
+  return { tasks, counts, suites, now, evidenceAt: report.generatedAt, closed: false,
+    sourceHead: report.sourceHead ?? '未登记', evidence: report.evidence ?? {}, cleanup: report.cleanup };
+}
+
+export async function snapshot(root) {
+  return model(JSON.parse(await readFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), 'utf8')));
+}
+
+export function page(m) {
+  const columns = lanes.map(([status, label]) => `<section class="lane ${status}">
+    <h2><span class="dot"></span>${label}<span class="count">${m.counts[status]}</span></h2>
+    ${m.tasks.filter(t => t.status === status).map(t => `<article class="card">
+      <p class="task-id">${escape(t.id.startsWith('retained') ? 'WB05-01' : t.id.startsWith('signature') ? 'WB05-02' : '验收门禁')}</p>
+      <h3>${escape(t.title)}</h3><p>${escape(t.description)}</p>
+      ${t.measurement ? `<p class="measurement">${escape(t.measurement)}</p>` : ''}</article>`).join('') || '<p class="empty">暂无登记项</p>'}
+    </section>`).join('');
+  const cleanup = m.cleanup ? `<p>上次清理（${escape(time(m.cleanup.checkedAt))}）：原生进程 ${escape(m.cleanup.nativeProcessCount)} · 恢复日志 ${escape(m.cleanup.journalCount)} · 租约 ${escape(m.cleanup.leaseCount)}。这是已登记读数。</p>` : '';
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15">
+    <title>WB-05 任务看板</title><style>
+    :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#17191c);--fg:light-dark(#222830,#e6e9ee);--card:light-dark(#fff,#22262b);--muted:light-dark(#67717d,#acb5c0);--line:light-dark(#dce1e7,#373e48);--soft:light-dark(#e9edf2,#2b3139);--green:light-dark(#2f7254,#8fc9ab);--red:light-dark(#a24143,#e8a1a3);--amber:light-dark(#936717,#dcc18a);--pending:light-dark(#5b708a,#a6bdd9)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif}
+    main{max-width:1320px;margin:auto;padding:30px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}
+    h1{font-size:28px;font-weight:600;margin:0 0 6px}h2{font-size:16px;font-weight:600;margin:0 0 18px;display:flex;align-items:center;gap:8px}h3{font-size:16px;margin:0 0 10px;font-weight:600}
+    p{margin:0 0 12px}a{color:inherit}.subtitle,.meta,.empty{color:var(--muted)}.meta{text-align:right;font-size:13px;white-space:nowrap}.badge{display:inline-block;padding:4px 12px;border-radius:20px;background:var(--soft);font-size:13px;margin-bottom:10px}
+    .notice{padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:22px}.notice strong{font-weight:600}.notice p{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.lane{background:var(--soft);border-radius:14px;padding:16px;min-height:355px}.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}.dot{height:8px;width:8px;border-radius:50%;background:var(--pending)}.passed .dot{background:var(--green)}.failed .dot{background:var(--red)}.blocked .dot{background:var(--amber)}
+    .card{background:var(--card);border-radius:10px;padding:17px;margin-bottom:14px;box-shadow:0 2px 5px rgb(0 0 0 / 4%)}.card p{font-size:13px;color:var(--muted)}.card .task-id{font-size:12px;margin-bottom:8px}.card .measurement{margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--fg)}
+    .suites{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0;padding:16px 20px;background:var(--card);border-radius:12px}.suites span{color:var(--muted);font-size:13px}.suites strong{margin-left:8px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--fg)}
+    details{color:var(--muted);font-size:13px}summary{cursor:pointer}details p{margin:12px 0;overflow-wrap:anywhere}footer{margin-top:22px;font-size:12px;color:var(--muted)}
+    @media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){main{padding:18px}header{display:block}.meta{text-align:left;margin-top:15px}.board{grid-template-columns:1fr}.lane{min-height:0}}
+    </style></head><body><main><header><div><span class="badge">WB-05 · 路径竞态与隐私边界</span><h1>任务看板</h1><p class="subtitle">已登记 ${m.tasks.length} 项门禁 · 每 15 秒自动刷新</p></div>
+    <div class="meta">证据更新时间 ${escape(time(m.evidenceAt))}<br>本次读取 ${escape(time(m.now))}<br>北京时间</div></header>
+    <div class="notice"><strong>首轮验收尚未收口</strong><p>展示已登记证据；页面仅刷新读数。当前报告没有运行中任务登记，尚不进入 WB-06。</p></div>
+    <div class="board">${columns}</div><div class="suites"><span>已登记专项测试</span>${m.suites.map(s => `<span>${escape(s.label)}<strong>${escape(s.reading)}</strong></span>`).join('')}</div>
+    <details><summary>证据来源与上次清理</summary><p>受测起点：${escape(m.sourceHead)}</p>${cleanup}<p>原生攻击 ${escape(m.evidence.nativeRunId)}<br>符号链接诊断 ${escape(m.evidence.symlinkRunId)}<br>旧签署攻击 ${escape(m.evidence.legacyRunId)}</p><p><a href="/evidence">查看已登记原始记录</a></p></details>
+    <footer>本机只读看板 · 合成验收范围 · 专项测试通过不等于全部验收完成 · productionReady=false</footer></main></body></html>`;
+}
+
+export function createDashboardServer(root) {
+  return createServer(async (req, res) => {
+    if (req.method !== 'GET') { res.writeHead(405, { Allow: 'GET' }); res.end(); return; }
+    if (req.url !== '/' && req.url !== '/evidence') { res.writeHead(404); res.end(); return; }
+    try {
+      const raw = await readFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), 'utf8');
+      const m = model(JSON.parse(raw));
+      res.writeHead(200, { 'Content-Type': req.url === '/' ? 'text/html; charset=utf-8' : 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'" });
+      res.end(req.url === '/' ? page(m) : raw);
+    } catch {
+      res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', Refresh: '15' });
+      res.end('证据暂不可读，未确认当前验收状态。');
+    }
+  });
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const root = resolve('.');
+  const server = createDashboardServer(root);
+  server.listen(0, '127.0.0.1', async () => {
+    const url = `http://127.0.0.1:${server.address().port}/`;
+    await writeFile(join(root, 'artifacts/WB-05/task-dashboard-address.json'),
+      JSON.stringify({ task: 'WB-05', url, pid: process.pid, readOnly: true, startedAt: new Date().toISOString() }) + '\n');
+    console.log(url);
+  });
+}

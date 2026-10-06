@@ -1,0 +1,31 @@
+✔ recovery grant names only fixed internal artifacts and revokes a renamed staged file (544.3665ms)
+✔ restart cleanup derives renamed/staged reaches even if a checksummed detail is omitted (551.163ms)
+✔ a Main-mediated root marker has a bounded, typed access.read result (2.8527ms)
+✔ grant binds the issued version; material read uses that exact binding (2.6199ms)
+✔ a lease expiring during a physical read returns no material or marker (0.3753ms)
+✔ revoke during an in-flight read prevents its answer from escaping (1.967ms)
+✔ revoke reports recovery failure when an in-flight physical cleanup fails (0.5398ms)
+✔ version switch, expiry, revoke and case invalidation reject before a material returns (0.9402ms)
+✔ root markers are Main-mediated and still bind the original version (0.8432ms)
+✔ a different version never reaches a material read job (0.1764ms)
+✔ audit requests cannot supply paths, plaintext, key material or recovery grants (2.9192ms)
+✔ audit controller returns bounded metadata and preserves unchecked claims and named cancellation (3.4868ms)
+✔ recovery actions admit closed metadata and cannot carry a key or destination (6.759ms)
+✔ warning and confirmation reuse one live engine; edited text never confirms (3.362ms)
+✔ idle navigation cancellation drains automatically and prevents a competing recovery before cleanup (2.136ms)
+✔ automatic navigation cleanup failure leaves the whole release channel isolated (0.4995ms)
+✔ run spends before invoking engine; cancellation cannot replay a grant (0.4168ms)
+✔ mapping drift closes the engine and old grants do not survive cancellation or new controller (0.4409ms)
+✔ dead callers cannot inspect a live confirmation; cancelled live grants cannot run (0.5761ms)
+✔ commit before acknowledgement reconciles from the one bound container and returns metadata only (205.7277ms)
+✔ a partial or differently bound product cannot settle or be repaired (107.9612ms)
+✔ old bare recovery files are named refusals and remain byte-identical (90.4031ms)
+✔ a rehashed container with a different input binding cannot masquerade as committed replay (116.8913ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2995.1416

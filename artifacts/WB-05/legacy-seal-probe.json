@@ -1,0 +1,45 @@
+{
+  "task": "WB-05",
+  "runId": "988170f1-6395-415b-abd0-8a04142a4925",
+  "scope": "retained legacy Python seal; not product UI",
+  "productionReady": false,
+  "before": {
+    "python-core/desensitizer_core/sensitive/signature.py": "c83085baee4c42f1b4f893f7299ffab1beff5291307762ea2dd54072263cefe1",
+    "python-core/tests/test_sensitive_signature.py": "345291c05092e938b4ff852fd0d262a083586b8d0fc88d82b6c8b6b8d6944001",
+    "artifacts/WB-05/legacy-seal-probe.py": "b47d07fd32fffa4b62b5233c45ad252b99eeadbffab89bde8efcbc946bd64ab8"
+  },
+  "after": {
+    "python-core/desensitizer_core/sensitive/signature.py": "c83085baee4c42f1b4f893f7299ffab1beff5291307762ea2dd54072263cefe1",
+    "python-core/tests/test_sensitive_signature.py": "345291c05092e938b4ff852fd0d262a083586b8d0fc88d82b6c8b6b8d6944001",
+    "artifacts/WB-05/legacy-seal-probe.py": "b47d07fd32fffa4b62b5233c45ad252b99eeadbffab89bde8efcbc946bd64ab8"
+  },
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "attack": "clean-control",
+      "lastCheckCount": 2,
+      "refusal": null,
+      "returnedCount": 1,
+      "outsideByteCount": 0,
+      "outsideUnchanged": true,
+      "outsideContainsRecord": false,
+      "outsideSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "cleanupAbsent": true
+    },
+    {
+      "attack": "hardlink-after-last-check",
+      "lastCheckCount": 2,
+      "refusal": null,
+      "returnedCount": 1,
+      "outsideByteCount": 645,
+      "outsideUnchanged": false,
+      "outsideContainsRecord": true,
+      "outsideSha256": "8ded1d9d2986b997713c8c30fc5d0788b158e9edb39f9b68c54e8c50e86379f0",
+      "passed": false,
+      "cleanupAbsent": true
+    }
+  ],
+  "truncationCode": "SENSITIVE_SIGN_LEDGER_INVALID",
+  "status": "failed"
+}

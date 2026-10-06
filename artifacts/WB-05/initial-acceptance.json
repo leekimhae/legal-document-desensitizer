@@ -1,0 +1,164 @@
+{
+  "task": "WB-05",
+  "status": "incomplete",
+  "productionReady": false,
+  "gates": [
+    {
+      "id": "Main-native-normal-and-replacement",
+      "status": "passed"
+    },
+    {
+      "id": "Main-native-file-symlink",
+      "status": "blocked"
+    },
+    {
+      "id": "retained-legacy-seal-replacement",
+      "status": "failed"
+    },
+    {
+      "id": "signature-truncated-distinct-code",
+      "status": "failed"
+    },
+    {
+      "id": "all-new-io-entry-attacks-and-runtime-private-content",
+      "status": "pending"
+    }
+  ],
+  "advanceToWB06": false,
+  "findings": [
+    {
+      "id": "WB05-01",
+      "scope": "retained Python signature.seal, not proven product UI reachability",
+      "evidenceRunId": "988170f1-6395-415b-abd0-8a04142a4925",
+      "outsideByteCount": 645
+    },
+    {
+      "id": "WB05-02",
+      "scope": "signature half-line classification and corresponding UI/audit disposition",
+      "measuredCode": "SENSITIVE_SIGN_LEDGER_INVALID"
+    }
+  ],
+  "generatedAt": "2026-10-06T12:16:10.179Z",
+  "sourceHead": "d107490402575f937692a7cbe052f3b28731cdc1",
+  "sourceBindingScope": "attack probes bind their declared source and native executable before/after; scoped suites are not a frozen full regression",
+  "executions": [
+    {
+      "name": "initial-focused",
+      "exitCode": -1,
+      "logSha256": "bc169411dd2472d788ec193a319ae7a18a320b83090db479b58fddc8dd2ec9c2",
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "scope": "sandbox first attempt aborted; not accepted"
+    },
+    {
+      "name": "native-single-probe",
+      "exitCode": 0,
+      "logSha256": "3712a44e98ac018106247854f496416ca1a9a4f7f380bdfe664a08f298751503",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "native-focused",
+      "exitCode": 0,
+      "logSha256": "c64cc754b6cd2f07ac510a842a4117b7b6d14b1c0e95dd7b71b1721a75dade02",
+      "tests": 40,
+      "pass": 40,
+      "fail": 0,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "privacy-focused",
+      "exitCode": 0,
+      "logSha256": "ca0d82152aec670c81c17dda24d46e375cf2b383a4135f145ec4037b977b8eba",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "signature-snapshot",
+      "exitCode": 0,
+      "logSha256": "5d037947d68b20792581851860d477d6367b775a8988dfada062b99593bd62b5",
+      "tests": 9,
+      "pass": 0,
+      "fail": 0,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "legacy-seal-probe",
+      "exitCode": 1,
+      "logSha256": "c2b15631feac29f8f0f8bbf6f43fa3e70ba69c7955391fc0f789edae6b978dc8",
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "native-path-attacks-first",
+      "exitCode": 1,
+      "logSha256": "5880a0d6badbec5d2dd214f872b85377d8c345e1a89c78f0669cd1c030d85129",
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "native-path-attacks-selected",
+      "exitCode": 1,
+      "logSha256": "bcfe3aeb7e9e76d85513a5a1ff29abe974cae3d1f022e8e53feecf916ee07bb7",
+      "tests": 0,
+      "pass": 0,
+      "fail": 0,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "evidence-tests",
+      "exitCode": 0,
+      "logSha256": "6fb6db46fdff3d6f5e7f33fb3c3b09fc78d437897fd9af2f640f845186c1c27d",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "navigation-first",
+      "exitCode": 1,
+      "logSha256": "25bfd2b7f267c44c06ae6cc25c79fcbd0eb03712c2e019b89d22ee21ef962f4f",
+      "tests": 3,
+      "pass": 2,
+      "fail": 1,
+      "scope": "scoped measurement"
+    },
+    {
+      "name": "navigation",
+      "exitCode": 0,
+      "logSha256": "722a893965faf2a827ce58a70c025dd2ba8e4808ab28bbbd2c31ab61157ccf25",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "scope": "scoped measurement"
+    }
+  ],
+  "cleanup": {
+    "task": "WB-05",
+    "checkedAt": "2026-10-06T12:13:04.6437404Z",
+    "initialAbortExit": -1,
+    "emptyOwnedRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb02-ledgerlock-qBRexd",
+    "allocationWithinFirstRun": true,
+    "filesBeforeCleanup": 0,
+    "absentAfterCleanup": true,
+    "nativeProcessCount": 0,
+    "recoveryRoot": ".runtime/case-engine-recovery",
+    "journalCount": 0,
+    "leaseCount": 0,
+    "unrelatedArtifactsPreserved": true
+  },
+  "evidence": {
+    "nativeRunId": "787ca854-6ee0-481e-8382-d74d4fb3fadc",
+    "symlinkRunId": "24e828e0-5249-4120-9b6c-8c1206f7fa5d",
+    "legacyRunId": "988170f1-6395-415b-abd0-8a04142a4925"
+  }
+}

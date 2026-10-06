@@ -1,0 +1,48 @@
+✔ a ledger is one immutable file per act, plus a seal written once (502.8354ms)
+✔ the state after a restart is the state before it, byte for byte (1517.2477ms)
+✔ committing again appends only what the directory does not have (973.7801ms)
+✔ a rewritten, renamed or unreadable act is refused rather than skipped (3092.0281ms)
+✔ the seal refuses a second case, and a ledger that is not an extension (940.4009ms)
+✔ a trail is one immutable file per record, plus a seal written once (495.2309ms)
+✔ the state after a restart is the state before it, byte for byte (1330.2987ms)
+✔ committing again appends only what the directory does not have (1484.563ms)
+✔ a rewritten, renamed or unreadable record is refused rather than skipped (3473.2085ms)
+✔ the seal refuses a second case, a second salt and a trail that is not an extension (1537.6431ms)
+✔ an old v1 generation stays inert while a v2 write preserves its files and sequence (771.8747ms)
+✔ ordinary reads refuse a missing v2 generation or its independent witness (964.9116ms)
+✔ deleting the whole audit directory cannot turn a witnessed v2 case into an empty one (559.5989ms)
+✔ witness promoted before the v2 header makes an interrupted creation visible (564.9914ms)
+✔ two writers racing the same append: the loser is refused, and its refusal is not corruption (380.6553ms)
+✔ a torn append is a named truncation, and is never repaired or absorbed (551.3732ms)
+✔ an append landing while a reader parses never yields a torn read (201.588ms)
+✔ two writers that read the same bytes: exactly one append wins, the other is named (274.5781ms)
+✔ append never creates the file it appends to (88.2012ms)
+✔ the case lock excludes a second instance, and a killed holder is released by the OS (172.6256ms)
+✔ the case lock refuses a concurrent writer rather than queueing it, and the ledger is the proof (395.4433ms)
+✔ the lock is a mutex, not a reentrant one, and not a security boundary (344.5166ms)
+✔ a writer that ignores the lock is still caught by the CAS, and the ledger stays readable (372.9984ms)
+✔ signature append uses expected pre-state and preserves winner on stale CAS (118.0789ms)
+✔ artifact writer rejects other paths before I/O (0.2222ms)
+✔ pure signing job uses the real host with no material or ledger file ACL (62560.1855ms)
+✔ append before acknowledgement is reconciled once on restart and token replay (328.4648ms)
+✔ a partial signing line is indeterminate and never silently repaired (191.0349ms)
+✔ replay survives a later signature but detects mutation of its own segment (342.1911ms)
+✔ release surfaces reject secrets, plaintext rows and arbitrary filesystem selectors at every new action (4.1115ms)
+✔ audit projections carry bounded metadata and exact issue codes instead of private objects (1.3891ms)
+✔ delivered release controls never collect a passphrase or submit a filesystem path (2.3488ms)
+✔ case cancellation closes an owned live prompt and a cancelled call never opens another (362.2853ms)
+✔ the native prompt is built and the bridge names it (0.6943ms)
+✔ an unanswered prompt keeps waiting instead of answering itself (4020.7672ms)
+✔ an answered prompt returns the typed passphrase on fd 3 and only counts on stdout (104.9409ms)
+✔ the cancel button and the caption-bar close both read as a cancellation (173.9656ms)
+✔ the bridge returns the typed bytes, and turns a cancellation into null (175.1118ms)
+✔ the frame reader refuses a truncated or over-long frame (1.223ms)
+✔ the source keeps the passphrase off stdout and pins the measured defects shut (0.8035ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91368.7928

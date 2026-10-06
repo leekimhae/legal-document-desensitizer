@@ -1,0 +1,38 @@
+{
+  "task": "WB-05",
+  "runId": "24e828e0-5249-4120-9b6c-8c1206f7fa5d",
+  "scope": "Main appendArtifactLine real Windows path attacks",
+  "productionReady": false,
+  "sourceUnchanged": true,
+  "before": {
+    "desktop/electron/case/commit-store.ts": "cd9363c1b1b7f61107b1e5c9c501f0033ed4cf9e45881126ee95a3c2409d0ef9",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "out/native/PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+    "artifacts/WB-05/native-path-attacks.mjs": "fdd56f89f3af6b69897be88a9b661a2f94c9296890aa5a736681fe1ce1b0423c"
+  },
+  "after": {
+    "desktop/electron/case/commit-store.ts": "cd9363c1b1b7f61107b1e5c9c501f0033ed4cf9e45881126ee95a3c2409d0ef9",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "out/native/PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+    "artifacts/WB-05/native-path-attacks.mjs": "fdd56f89f3af6b69897be88a9b661a2f94c9296890aa5a736681fe1ce1b0423c"
+  },
+  "results": [
+    {
+      "attack": "symlink-after-inspect",
+      "passed": false,
+      "synchronized": true,
+      "attackCreated": false,
+      "refusal": "EPERM",
+      "outsideUnchanged": true,
+      "outsideBeforeSha256": "31fdf965f31a5bc61f72504ab4a726250296945d0aae2e89e873c33f2439bc56",
+      "outsideAfterSha256": "31fdf965f31a5bc61f72504ab4a726250296945d0aae2e89e873c33f2439bc56",
+      "errorType": "AssertionError",
+      "code": "ERR_ASSERTION",
+      "classification": "environment-permission-blocked",
+      "cleanupAbsent": true
+    }
+  ],
+  "status": "failed"
+}

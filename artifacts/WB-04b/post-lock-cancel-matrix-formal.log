@@ -1,0 +1,981 @@
+Preparing private checkpoint runtime
+
+[wb04a-release +150ms] prepare trusted window
+[wb04a-release +1174ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1746ms] case request policy.get attempt 1
+[wb04a-release +1942ms] case answer policy.get OK 196ms
+[wb04a-release +1942ms] case request policy.set attempt 1
+[wb04a-release +2079ms] case answer policy.set OK 137ms
+[wb04a-release +2079ms] case request scan.run attempt 1
+[wb04a-release +2189ms] case answer scan.run BUSY 110ms
+[wb04a-release +2698ms] case request scan.run attempt 2
+[wb04a-boundary +52098ms] path-grant.applyAcl entry
+[wb04a-boundary +52260ms] path-grant.applyAcl exit OK
+[wb04a-release +76594ms] case answer scan.run OK 73896ms
+[wb04a-release +76594ms] case request resolve.run attempt 1
+[wb04a-boundary +102451ms] path-grant.applyAcl entry
+[wb04a-boundary +102547ms] path-grant.applyAcl exit OK
+[wb04a-release +125824ms] case answer resolve.run OK 49230ms
+[wb04a-release +126196ms] case request review.list attempt 1
+[wb04a-release +126543ms] case answer review.list OK 347ms
+[wb04a-release +126543ms] case request decisions.state attempt 1
+[wb04a-release +126818ms] case answer decisions.state OK 275ms
+[wb04a-release +126820ms] case request review.decide attempt 1
+[wb04a-release +127291ms] case answer review.decide OK 471ms
+[wb04a-release +127291ms] case request decisions.state attempt 1
+[wb04a-release +127566ms] case answer decisions.state OK 275ms
+[wb04a-release +127567ms] case request review.decide attempt 1
+[wb04a-release +128119ms] case answer review.decide OK 552ms
+[wb04a-boundary +154186ms] path-grant.applyAcl entry
+[wb04a-boundary +154293ms] path-grant.applyAcl exit OK
+[wb04a-boundary +202405ms] path-grant.applyAcl entry
+[wb04a-boundary +202500ms] path-grant.applyAcl exit OK
+[wb04a-boundary +253300ms] path-grant.applyAcl entry
+[wb04a-boundary +253405ms] path-grant.applyAcl exit OK
+[wb04a-boundary +304676ms] path-grant.applyAcl entry
+[wb04a-boundary +304777ms] path-grant.applyAcl exit OK
+[wb04a-boundary +356962ms] path-grant.applyAcl entry
+[wb04a-boundary +357076ms] path-grant.applyAcl exit OK
+[wb04a-boundary +406937ms] path-grant.applyAcl entry
+[wb04a-boundary +407038ms] path-grant.applyAcl exit OK
+[wb04a-boundary +455432ms] path-grant.applyAcl entry
+[wb04a-boundary +455531ms] path-grant.applyAcl exit OK
+[wb04a-boundary +505853ms] path-grant.applyAcl entry
+[wb04a-boundary +505965ms] path-grant.applyAcl exit OK
+[wb04a-boundary +554746ms] path-grant.applyAcl entry
+[wb04a-boundary +554859ms] path-grant.applyAcl exit OK
+[wb04a-release +579167ms] case request region.final-plan attempt 1
+[wb04a-release +579301ms] case answer region.final-plan BUSY 133ms
+[wb04a-release +579809ms] case request region.final-plan attempt 2
+[wb04a-boundary +606141ms] path-grant.applyAcl entry
+[wb04a-boundary +606247ms] path-grant.applyAcl exit OK
+[wb04a-boundary +655256ms] path-grant.applyAcl entry
+[wb04a-boundary +655362ms] path-grant.applyAcl exit OK
+[wb04a-release +678840ms] case answer region.final-plan OK 99031ms
+[wb04a-release +679920ms] case request review.preview attempt 1
+[wb04a-release +680541ms] case answer review.preview BUSY 621ms
+[wb04a-release +681045ms] case request review.preview attempt 2
+[wb04a-release +682069ms] case answer review.preview OK 1024ms
+[wb04a-release +682070ms] case request review.readiness attempt 1
+[wb04a-boundary +682070ms] case.handle.review.readiness entry
+[wb04a-boundary +708420ms] path-grant.applyAcl entry
+[wb04a-boundary +708524ms] path-grant.applyAcl exit OK
+[wb04a-boundary +757264ms] path-grant.applyAcl entry
+[wb04a-boundary +757365ms] path-grant.applyAcl exit OK
+[wb04a-boundary +780604ms] case.handle.review.readiness exit OK
+[wb04a-release +780605ms] case answer review.readiness OK 98536ms
+{"task":"WB-04a","phase":"prepare","runId":"c1bda9f3-b60b-452f-a1ae-c64ac3b24044","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}
+
+cancel matrix request review.confirm-preview
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer review.confirm-preview OK
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint version-committed
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+
+[wb04a-release +100ms] prepare trusted window
+[wb04a-release +518ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1041ms] case request policy.get attempt 1
+[wb04a-release +1234ms] case answer policy.get OK 193ms
+[wb04a-release +1234ms] case request policy.set attempt 1
+[wb04a-release +1364ms] case answer policy.set OK 130ms
+[wb04a-release +1364ms] case request scan.run attempt 1
+[wb04a-release +1465ms] case answer scan.run BUSY 101ms
+[wb04a-release +1979ms] case request scan.run attempt 2
+[wb04a-boundary +28447ms] path-grant.applyAcl entry
+[wb04a-boundary +28540ms] path-grant.applyAcl exit OK
+[wb04a-release +52294ms] case answer scan.run OK 50315ms
+[wb04a-release +52295ms] case request resolve.run attempt 1
+[wb04a-boundary +78525ms] path-grant.applyAcl entry
+[wb04a-boundary +78626ms] path-grant.applyAcl exit OK
+[wb04a-release +102723ms] case answer resolve.run OK 50428ms
+[wb04a-release +103100ms] case request review.list attempt 1
+[wb04a-release +103450ms] case answer review.list OK 350ms
+[wb04a-release +103451ms] case request decisions.state attempt 1
+[wb04a-release +103726ms] case answer decisions.state OK 275ms
+[wb04a-release +103728ms] case request review.decide attempt 1
+[wb04a-release +104228ms] case answer review.decide OK 500ms
+[wb04a-release +104228ms] case request decisions.state attempt 1
+[wb04a-release +104507ms] case answer decisions.state OK 279ms
+[wb04a-release +104507ms] case request review.decide attempt 1
+[wb04a-release +105078ms] case answer review.decide OK 571ms
+[wb04a-boundary +131896ms] path-grant.applyAcl entry
+[wb04a-boundary +132004ms] path-grant.applyAcl exit OK
+[wb04a-boundary +181554ms] path-grant.applyAcl entry
+[wb04a-boundary +181651ms] path-grant.applyAcl exit OK
+[wb04a-boundary +232734ms] path-grant.applyAcl entry
+[wb04a-boundary +232827ms] path-grant.applyAcl exit OK
+[wb04a-boundary +282492ms] path-grant.applyAcl entry
+[wb04a-boundary +282588ms] path-grant.applyAcl exit OK
+[wb04a-boundary +331984ms] path-grant.applyAcl entry
+[wb04a-boundary +332084ms] path-grant.applyAcl exit OK
+[wb04a-boundary +382920ms] path-grant.applyAcl entry
+[wb04a-boundary +383015ms] path-grant.applyAcl exit OK
+[wb04a-boundary +432721ms] path-grant.applyAcl entry
+[wb04a-boundary +432820ms] path-grant.applyAcl exit OK
+[wb04a-boundary +484497ms] path-grant.applyAcl entry
+[wb04a-boundary +484599ms] path-grant.applyAcl exit OK
+[wb04a-boundary +534042ms] path-grant.applyAcl entry
+[wb04a-boundary +534142ms] path-grant.applyAcl exit OK
+[wb04a-release +558285ms] case request region.final-plan attempt 1
+[wb04a-release +558423ms] case answer region.final-plan BUSY 138ms
+[wb04a-release +558925ms] case request region.final-plan attempt 2
+[wb04a-boundary +585697ms] path-grant.applyAcl entry
+[wb04a-boundary +585795ms] path-grant.applyAcl exit OK
+[wb04a-boundary +635053ms] path-grant.applyAcl entry
+[wb04a-boundary +635150ms] path-grant.applyAcl exit OK
+[wb04a-release +659030ms] case answer region.final-plan OK 100105ms
+[wb04a-release +660098ms] case request review.preview attempt 1
+[wb04a-release +660747ms] case answer review.preview BUSY 649ms
+[wb04a-release +661255ms] case request review.preview attempt 2
+[wb04a-release +662263ms] case answer review.preview OK 1008ms
+[wb04a-release +662263ms] case request review.readiness attempt 1
+[wb04a-boundary +662264ms] case.handle.review.readiness entry
+[wb04a-boundary +688968ms] path-grant.applyAcl entry
+[wb04a-boundary +689067ms] path-grant.applyAcl exit OK
+[wb04a-boundary +738295ms] path-grant.applyAcl entry
+[wb04a-boundary +738398ms] path-grant.applyAcl exit OK
+[wb04a-boundary +762712ms] case.handle.review.readiness exit OK
+[wb04a-release +762713ms] case answer review.readiness OK 100450ms
+{"task":"WB-04a","phase":"prepare","runId":"2d58c939-273c-447b-b071-0ad6059c0544","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}
+
+cancel matrix request review.confirm-preview
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer review.confirm-preview OK
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint pointer-written
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+
+[wb04a-release +84ms] prepare trusted window
+[wb04a-release +586ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1210ms] case request policy.get attempt 1
+[wb04a-release +1398ms] case answer policy.get OK 188ms
+[wb04a-release +1398ms] case request policy.set attempt 1
+[wb04a-release +1522ms] case answer policy.set OK 124ms
+[wb04a-release +1522ms] case request scan.run attempt 1
+[wb04a-release +1622ms] case answer scan.run BUSY 100ms
+[wb04a-release +2135ms] case request scan.run attempt 2
+[wb04a-boundary +29281ms] path-grant.applyAcl entry
+[wb04a-boundary +29376ms] path-grant.applyAcl exit OK
+[wb04a-release +53851ms] case answer scan.run OK 51716ms
+[wb04a-release +53852ms] case request resolve.run attempt 1
+[wb04a-boundary +80794ms] path-grant.applyAcl entry
+[wb04a-boundary +80897ms] path-grant.applyAcl exit OK
+[wb04a-release +105566ms] case answer resolve.run OK 51714ms
+[wb04a-release +105946ms] case request review.list attempt 1
+[wb04a-release +106314ms] case answer review.list OK 368ms
+[wb04a-release +106314ms] case request decisions.state attempt 1
+[wb04a-release +106595ms] case answer decisions.state OK 281ms
+[wb04a-release +106596ms] case request review.decide attempt 1
+[wb04a-release +107100ms] case answer review.decide OK 504ms
+[wb04a-release +107100ms] case request decisions.state attempt 1
+[wb04a-release +107381ms] case answer decisions.state OK 281ms
+[wb04a-release +107382ms] case request review.decide attempt 1
+[wb04a-release +107939ms] case answer review.decide OK 557ms
+[wb04a-boundary +135086ms] path-grant.applyAcl entry
+[wb04a-boundary +135178ms] path-grant.applyAcl exit OK
+[wb04a-boundary +185385ms] path-grant.applyAcl entry
+[wb04a-boundary +185477ms] path-grant.applyAcl exit OK
+[wb04a-boundary +237408ms] path-grant.applyAcl entry
+[wb04a-boundary +237501ms] path-grant.applyAcl exit OK
+[wb04a-boundary +287958ms] path-grant.applyAcl entry
+[wb04a-boundary +288055ms] path-grant.applyAcl exit OK
+[wb04a-boundary +338521ms] path-grant.applyAcl entry
+[wb04a-boundary +338619ms] path-grant.applyAcl exit OK
+[wb04a-boundary +390533ms] path-grant.applyAcl entry
+[wb04a-boundary +390637ms] path-grant.applyAcl exit OK
+[wb04a-boundary +441188ms] path-grant.applyAcl entry
+[wb04a-boundary +441288ms] path-grant.applyAcl exit OK
+[wb04a-boundary +493601ms] path-grant.applyAcl entry
+[wb04a-boundary +493699ms] path-grant.applyAcl exit OK
+[wb04a-boundary +544395ms] path-grant.applyAcl entry
+[wb04a-boundary +544493ms] path-grant.applyAcl exit OK
+[wb04a-release +568857ms] case request region.final-plan attempt 1
+[wb04a-release +569008ms] case answer region.final-plan BUSY 151ms
+[wb04a-release +569513ms] case request region.final-plan attempt 2
+[wb04a-boundary +596375ms] path-grant.applyAcl entry
+[wb04a-boundary +596476ms] path-grant.applyAcl exit OK
+[wb04a-boundary +646926ms] path-grant.applyAcl entry
+[wb04a-boundary +647026ms] path-grant.applyAcl exit OK
+[wb04a-release +671676ms] case answer region.final-plan OK 102163ms
+[wb04a-release +672789ms] case request review.preview attempt 1
+[wb04a-release +672916ms] case answer review.preview BUSY 127ms
+[wb04a-release +673426ms] case request review.preview attempt 2
+[wb04a-release +674484ms] case answer review.preview OK 1058ms
+[wb04a-release +674485ms] case request review.readiness attempt 1
+[wb04a-boundary +674485ms] case.handle.review.readiness entry
+[wb04a-boundary +701539ms] path-grant.applyAcl entry
+[wb04a-boundary +701636ms] path-grant.applyAcl exit OK
+[wb04a-boundary +752093ms] path-grant.applyAcl entry
+[wb04a-boundary +752211ms] path-grant.applyAcl exit OK
+[wb04a-boundary +776659ms] case.handle.review.readiness exit OK
+[wb04a-release +776660ms] case answer review.readiness OK 102175ms
+{"task":"WB-04a","phase":"prepare","runId":"171b9e06-886e-4ddd-9550-3f044a05be30","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}
+
+cancel matrix request review.confirm-preview
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer review.confirm-preview OK
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.publish OK
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+Starting actual checkpoint 1: staging-created
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint staging-created
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 2: candidate-filled
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint candidate-filled
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 3: candidate-prepared
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint candidate-prepared
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 4: version-committed
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint version-committed
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 5: pointer-written
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint pointer-written
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 6: pointer-switched
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint pointer-switched
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 7: instructions-written
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint instructions-written
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 8: done
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint done
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+{"status":"passed","runId":"171b9e06-886e-4ddd-9550-3f044a05be30","reportPath":"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-171b9e06-886e-4ddd-9550-3f044a05be30.json","checkpointCount":8,"cleanup":{"path":"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-l2blcJ","absent":true,"nativeJournalCount":0,"caseLeaseCount":0,"preserved":false},"failure":null}

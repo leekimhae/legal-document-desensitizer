@@ -1,0 +1,1774 @@
+Starting cancel-matrix-formal
+Preparing private checkpoint runtime
+
+[wb04a-release +150ms] prepare trusted window
+[wb04a-release +1174ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1746ms] case request policy.get attempt 1
+[wb04a-release +1942ms] case answer policy.get OK 196ms
+[wb04a-release +1942ms] case request policy.set attempt 1
+[wb04a-release +2079ms] case answer policy.set OK 137ms
+[wb04a-release +2079ms] case request scan.run attempt 1
+[wb04a-release +2189ms] case answer scan.run BUSY 110ms
+[wb04a-release +2698ms] case request scan.run attempt 2
+[wb04a-boundary +52098ms] path-grant.applyAcl entry
+[wb04a-boundary +52260ms] path-grant.applyAcl exit OK
+[wb04a-release +76594ms] case answer scan.run OK 73896ms
+[wb04a-release +76594ms] case request resolve.run attempt 1
+[wb04a-boundary +102451ms] path-grant.applyAcl entry
+[wb04a-boundary +102547ms] path-grant.applyAcl exit OK
+[wb04a-release +125824ms] case answer resolve.run OK 49230ms
+[wb04a-release +126196ms] case request review.list attempt 1
+[wb04a-release +126543ms] case answer review.list OK 347ms
+[wb04a-release +126543ms] case request decisions.state attempt 1
+[wb04a-release +126818ms] case answer decisions.state OK 275ms
+[wb04a-release +126820ms] case request review.decide attempt 1
+[wb04a-release +127291ms] case answer review.decide OK 471ms
+[wb04a-release +127291ms] case request decisions.state attempt 1
+[wb04a-release +127566ms] case answer decisions.state OK 275ms
+[wb04a-release +127567ms] case request review.decide attempt 1
+[wb04a-release +128119ms] case answer review.decide OK 552ms
+[wb04a-boundary +154186ms] path-grant.applyAcl entry
+[wb04a-boundary +154293ms] path-grant.applyAcl exit OK
+[wb04a-boundary +202405ms] path-grant.applyAcl entry
+[wb04a-boundary +202500ms] path-grant.applyAcl exit OK
+[wb04a-boundary +253300ms] path-grant.applyAcl entry
+[wb04a-boundary +253405ms] path-grant.applyAcl exit OK
+[wb04a-boundary +304676ms] path-grant.applyAcl entry
+[wb04a-boundary +304777ms] path-grant.applyAcl exit OK
+[wb04a-boundary +356962ms] path-grant.applyAcl entry
+[wb04a-boundary +357076ms] path-grant.applyAcl exit OK
+[wb04a-boundary +406937ms] path-grant.applyAcl entry
+[wb04a-boundary +407038ms] path-grant.applyAcl exit OK
+[wb04a-boundary +455432ms] path-grant.applyAcl entry
+[wb04a-boundary +455531ms] path-grant.applyAcl exit OK
+[wb04a-boundary +505853ms] path-grant.applyAcl entry
+[wb04a-boundary +505965ms] path-grant.applyAcl exit OK
+[wb04a-boundary +554746ms] path-grant.applyAcl entry
+[wb04a-boundary +554859ms] path-grant.applyAcl exit OK
+[wb04a-release +579167ms] case request region.final-plan attempt 1
+[wb04a-release +579301ms] case answer region.final-plan BUSY 133ms
+[wb04a-release +579809ms] case request region.final-plan attempt 2
+[wb04a-boundary +606141ms] path-grant.applyAcl entry
+[wb04a-boundary +606247ms] path-grant.applyAcl exit OK
+[wb04a-boundary +655256ms] path-grant.applyAcl entry
+[wb04a-boundary +655362ms] path-grant.applyAcl exit OK
+[wb04a-release +678840ms] case answer region.final-plan OK 99031ms
+[wb04a-release +679920ms] case request review.preview attempt 1
+[wb04a-release +680541ms] case answer review.preview BUSY 621ms
+[wb04a-release +681045ms] case request review.preview attempt 2
+[wb04a-release +682069ms] case answer review.preview OK 1024ms
+[wb04a-release +682070ms] case request review.readiness attempt 1
+[wb04a-boundary +682070ms] case.handle.review.readiness entry
+[wb04a-boundary +708420ms] path-grant.applyAcl entry
+[wb04a-boundary +708524ms] path-grant.applyAcl exit OK
+[wb04a-boundary +757264ms] path-grant.applyAcl entry
+[wb04a-boundary +757365ms] path-grant.applyAcl exit OK
+[wb04a-boundary +780604ms] case.handle.review.readiness exit OK
+[wb04a-release +780605ms] case answer review.readiness OK 98536ms
+{"task":"WB-04a","phase":"prepare","runId":"c1bda9f3-b60b-452f-a1ae-c64ac3b24044","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}
+
+cancel matrix request review.confirm-preview
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer review.confirm-preview OK
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint version-committed
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+
+[wb04a-release +100ms] prepare trusted window
+[wb04a-release +518ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1041ms] case request policy.get attempt 1
+[wb04a-release +1234ms] case answer policy.get OK 193ms
+[wb04a-release +1234ms] case request policy.set attempt 1
+[wb04a-release +1364ms] case answer policy.set OK 130ms
+[wb04a-release +1364ms] case request scan.run attempt 1
+[wb04a-release +1465ms] case answer scan.run BUSY 101ms
+[wb04a-release +1979ms] case request scan.run attempt 2
+[wb04a-boundary +28447ms] path-grant.applyAcl entry
+[wb04a-boundary +28540ms] path-grant.applyAcl exit OK
+[wb04a-release +52294ms] case answer scan.run OK 50315ms
+[wb04a-release +52295ms] case request resolve.run attempt 1
+[wb04a-boundary +78525ms] path-grant.applyAcl entry
+[wb04a-boundary +78626ms] path-grant.applyAcl exit OK
+[wb04a-release +102723ms] case answer resolve.run OK 50428ms
+[wb04a-release +103100ms] case request review.list attempt 1
+[wb04a-release +103450ms] case answer review.list OK 350ms
+[wb04a-release +103451ms] case request decisions.state attempt 1
+[wb04a-release +103726ms] case answer decisions.state OK 275ms
+[wb04a-release +103728ms] case request review.decide attempt 1
+[wb04a-release +104228ms] case answer review.decide OK 500ms
+[wb04a-release +104228ms] case request decisions.state attempt 1
+[wb04a-release +104507ms] case answer decisions.state OK 279ms
+[wb04a-release +104507ms] case request review.decide attempt 1
+[wb04a-release +105078ms] case answer review.decide OK 571ms
+[wb04a-boundary +131896ms] path-grant.applyAcl entry
+[wb04a-boundary +132004ms] path-grant.applyAcl exit OK
+[wb04a-boundary +181554ms] path-grant.applyAcl entry
+[wb04a-boundary +181651ms] path-grant.applyAcl exit OK
+[wb04a-boundary +232734ms] path-grant.applyAcl entry
+[wb04a-boundary +232827ms] path-grant.applyAcl exit OK
+[wb04a-boundary +282492ms] path-grant.applyAcl entry
+[wb04a-boundary +282588ms] path-grant.applyAcl exit OK
+[wb04a-boundary +331984ms] path-grant.applyAcl entry
+[wb04a-boundary +332084ms] path-grant.applyAcl exit OK
+[wb04a-boundary +382920ms] path-grant.applyAcl entry
+[wb04a-boundary +383015ms] path-grant.applyAcl exit OK
+[wb04a-boundary +432721ms] path-grant.applyAcl entry
+[wb04a-boundary +432820ms] path-grant.applyAcl exit OK
+[wb04a-boundary +484497ms] path-grant.applyAcl entry
+[wb04a-boundary +484599ms] path-grant.applyAcl exit OK
+[wb04a-boundary +534042ms] path-grant.applyAcl entry
+[wb04a-boundary +534142ms] path-grant.applyAcl exit OK
+[wb04a-release +558285ms] case request region.final-plan attempt 1
+[wb04a-release +558423ms] case answer region.final-plan BUSY 138ms
+[wb04a-release +558925ms] case request region.final-plan attempt 2
+[wb04a-boundary +585697ms] path-grant.applyAcl entry
+[wb04a-boundary +585795ms] path-grant.applyAcl exit OK
+[wb04a-boundary +635053ms] path-grant.applyAcl entry
+[wb04a-boundary +635150ms] path-grant.applyAcl exit OK
+[wb04a-release +659030ms] case answer region.final-plan OK 100105ms
+[wb04a-release +660098ms] case request review.preview attempt 1
+[wb04a-release +660747ms] case answer review.preview BUSY 649ms
+[wb04a-release +661255ms] case request review.preview attempt 2
+[wb04a-release +662263ms] case answer review.preview OK 1008ms
+[wb04a-release +662263ms] case request review.readiness attempt 1
+[wb04a-boundary +662264ms] case.handle.review.readiness entry
+[wb04a-boundary +688968ms] path-grant.applyAcl entry
+[wb04a-boundary +689067ms] path-grant.applyAcl exit OK
+[wb04a-boundary +738295ms] path-grant.applyAcl entry
+[wb04a-boundary +738398ms] path-grant.applyAcl exit OK
+[wb04a-boundary +762712ms] case.handle.review.readiness exit OK
+[wb04a-release +762713ms] case answer review.readiness OK 100450ms
+{"task":"WB-04a","phase":"prepare","runId":"2d58c939-273c-447b-b071-0ad6059c0544","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}
+
+cancel matrix request review.confirm-preview
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer review.confirm-preview OK
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint pointer-written
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+
+[wb04a-release +84ms] prepare trusted window
+[wb04a-release +586ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1210ms] case request policy.get attempt 1
+[wb04a-release +1398ms] case answer policy.get OK 188ms
+[wb04a-release +1398ms] case request policy.set attempt 1
+[wb04a-release +1522ms] case answer policy.set OK 124ms
+[wb04a-release +1522ms] case request scan.run attempt 1
+[wb04a-release +1622ms] case answer scan.run BUSY 100ms
+[wb04a-release +2135ms] case request scan.run attempt 2
+[wb04a-boundary +29281ms] path-grant.applyAcl entry
+[wb04a-boundary +29376ms] path-grant.applyAcl exit OK
+[wb04a-release +53851ms] case answer scan.run OK 51716ms
+[wb04a-release +53852ms] case request resolve.run attempt 1
+[wb04a-boundary +80794ms] path-grant.applyAcl entry
+[wb04a-boundary +80897ms] path-grant.applyAcl exit OK
+[wb04a-release +105566ms] case answer resolve.run OK 51714ms
+[wb04a-release +105946ms] case request review.list attempt 1
+[wb04a-release +106314ms] case answer review.list OK 368ms
+[wb04a-release +106314ms] case request decisions.state attempt 1
+[wb04a-release +106595ms] case answer decisions.state OK 281ms
+[wb04a-release +106596ms] case request review.decide attempt 1
+[wb04a-release +107100ms] case answer review.decide OK 504ms
+[wb04a-release +107100ms] case request decisions.state attempt 1
+[wb04a-release +107381ms] case answer decisions.state OK 281ms
+[wb04a-release +107382ms] case request review.decide attempt 1
+[wb04a-release +107939ms] case answer review.decide OK 557ms
+[wb04a-boundary +135086ms] path-grant.applyAcl entry
+[wb04a-boundary +135178ms] path-grant.applyAcl exit OK
+[wb04a-boundary +185385ms] path-grant.applyAcl entry
+[wb04a-boundary +185477ms] path-grant.applyAcl exit OK
+[wb04a-boundary +237408ms] path-grant.applyAcl entry
+[wb04a-boundary +237501ms] path-grant.applyAcl exit OK
+[wb04a-boundary +287958ms] path-grant.applyAcl entry
+[wb04a-boundary +288055ms] path-grant.applyAcl exit OK
+[wb04a-boundary +338521ms] path-grant.applyAcl entry
+[wb04a-boundary +338619ms] path-grant.applyAcl exit OK
+[wb04a-boundary +390533ms] path-grant.applyAcl entry
+[wb04a-boundary +390637ms] path-grant.applyAcl exit OK
+[wb04a-boundary +441188ms] path-grant.applyAcl entry
+[wb04a-boundary +441288ms] path-grant.applyAcl exit OK
+[wb04a-boundary +493601ms] path-grant.applyAcl entry
+[wb04a-boundary +493699ms] path-grant.applyAcl exit OK
+[wb04a-boundary +544395ms] path-grant.applyAcl entry
+[wb04a-boundary +544493ms] path-grant.applyAcl exit OK
+[wb04a-release +568857ms] case request region.final-plan attempt 1
+[wb04a-release +569008ms] case answer region.final-plan BUSY 151ms
+[wb04a-release +569513ms] case request region.final-plan attempt 2
+[wb04a-boundary +596375ms] path-grant.applyAcl entry
+[wb04a-boundary +596476ms] path-grant.applyAcl exit OK
+[wb04a-boundary +646926ms] path-grant.applyAcl entry
+[wb04a-boundary +647026ms] path-grant.applyAcl exit OK
+[wb04a-release +671676ms] case answer region.final-plan OK 102163ms
+[wb04a-release +672789ms] case request review.preview attempt 1
+[wb04a-release +672916ms] case answer review.preview BUSY 127ms
+[wb04a-release +673426ms] case request review.preview attempt 2
+[wb04a-release +674484ms] case answer review.preview OK 1058ms
+[wb04a-release +674485ms] case request review.readiness attempt 1
+[wb04a-boundary +674485ms] case.handle.review.readiness entry
+[wb04a-boundary +701539ms] path-grant.applyAcl entry
+[wb04a-boundary +701636ms] path-grant.applyAcl exit OK
+[wb04a-boundary +752093ms] path-grant.applyAcl entry
+[wb04a-boundary +752211ms] path-grant.applyAcl exit OK
+[wb04a-boundary +776659ms] case.handle.review.readiness exit OK
+[wb04a-release +776660ms] case answer review.readiness OK 102175ms
+{"task":"WB-04a","phase":"prepare","runId":"171b9e06-886e-4ddd-9550-3f044a05be30","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}
+
+cancel matrix request review.confirm-preview
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer review.confirm-preview OK
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.publish OK
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+Starting actual checkpoint 1: staging-created
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint staging-created
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 2: candidate-filled
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint candidate-filled
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 3: candidate-prepared
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint candidate-prepared
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 4: version-committed
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint version-committed
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 5: pointer-written
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint pointer-written
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 6: pointer-switched
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint pointer-switched
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 7: instructions-written
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint instructions-written
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.publish
+cancel matrix answer release.publish IDEMPOTENCY_INDETERMINATE
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+Starting actual checkpoint 8: done
+
+cancel matrix request release.plan
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.plan OK
+cancel matrix request release.publish
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+cancel at actual checkpoint done
+native job cleaned
+cancel matrix answer release.publish ISOLATION_REQUIRED
+
+cancel matrix request release.status
+native job started
+native job cleaned
+cancel matrix answer release.status OK
+cancel matrix request release.recover
+native job started
+native job cleaned
+native job started
+native job cleaned
+native job started
+native job cleaned
+cancel matrix answer release.recover OK
+{"status":"passed","runId":"171b9e06-886e-4ddd-9550-3f044a05be30","reportPath":"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\cancel-matrix-171b9e06-886e-4ddd-9550-3f044a05be30.json","checkpointCount":8,"cleanup":{"path":"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-l2blcJ","absent":true,"nativeJournalCount":0,"caseLeaseCount":0,"preserved":false},"failure":null}
+Starting legacy-journey-formal
+archive: tar status=0
+session first: status=0 signal=null ms=272074
+session restart: status=0 signal=null ms=3250
+session restart: status=0 signal=null ms=2708
+passed: 22/22 checks
+Starting current-prerequisite-contracts
+✔ T09.4 the packaged journey recorded all six steps in one fresh directory (3.1968ms)
+✔ T09.4 the published case can still be opened, which is what BUG-14 was (1.2056ms)
+✔ T09.4 the package measured is a build of these sources (0.6271ms)
+✔ T09.4 the Agent side was refused by name and handed nothing it should not have (0.5849ms)
+✔ T09.4 every check explains itself, no two share a name, and the sweep is last (0.5672ms)
+✔ T09.4 the artefact carries no material text (0.5921ms)
+✔ T09.4 every bound source is the file on disk, including this contract test (5.9068ms)
+✔ current portable journey has real publication and restarted isolated reading through delivered IPC (2289.3551ms)
+✔ current independent portable UI journey binds real controls and restarted material reading to current delivery (2305.1928ms)
+✔ the artifact exists, aggregates its own status and names its failures in both directions (1.0703ms)
+✔ the three deliverables are read out of the task book rather than repeated from the runner (2.0964ms)
+✔ every declared requirement has exactly one reading, and no reading is an orphan (0.2709ms)
+✔ a requirement that is not a floor says so, and one that is a floor names where its number came from (1.8889ms)
+✔ the launcher shipped in the archive imports exactly the modules the board declares (1.459ms)
+✔ the manifest inside the archive accounts for every entry and every byte (1.188ms)
+✔ the archive on disk is the archive the artifact measured (274.1352ms)
+✔ the compression policy that shipped is the declared one, measured family by family (0.7842ms)
+✔ the shipped executables are 64-bit AMD64 images, re-derived on one of them (1.2188ms)
+✔ the document inside the archive states the archive own numbers (0.6744ms)
+✔ the archive excludes what the profile says it excludes, and nothing forbidden slipped in (1.1421ms)
+✔ the application imports only packages the archive carries, re-derived from the archive (140.853ms)
+✔ the run put back everything it touched and left no temporary tree behind (0.5488ms)
+✔ every check says what it measured in one line, and a failed check does not read like a success (0.2292ms)
+✔ every bound source is the file on disk, including this contract test (1.8991ms)
+✔ the mutation report shows the board would have gone red, on a tree it put back (2.7359ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (11.4299ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (1.9006ms)
+✔ initial project guidance remains bounded as historical records accumulate (0.5397ms)
+✔ current real discard window evidence proves first-publication and post-discard restart boundaries (146.9784ms)
+✔ the artifact exists, aggregates its own status, and names its failures in both directions (1.375ms)
+✔ the task book row is recorded verbatim, and the axes it names are the ones the artifact binds (1.2355ms)
+✔ the check table is unique, self-describing, and partitioned into axes and contract checks (0.4035ms)
+✔ the three deliverables are on disk under each release folder, and the manifest lists them (2.2699ms)
+✔ the final NOTICE is a document the draft was not, and no shipped file carries a placeholder (2.126ms)
+✔ the archive on disk is the one the documents name, re-read by a third reader (39.4776ms)
+✔ the portable manifest inside the archive accounts for every entry but itself, and its digests reproduce (125.5817ms)
+✔ every licence text the manifest claims to have read is in the archive, and the summary recounts the rows (19.8236ms)
+✔ every residue hit resolves to a component, and none of them is this project's (0.312ms)
+✔ the T00.2 gates hold, the weights directory is exactly the declared set, and the versions agree (0.2524ms)
+✔ the pin restates the declarations, and its per-profile readings are the delivered ones (1.436ms)
+✔ every source this板块 binds is on disk at the digest the artifact recorded (2.0648ms)
+✔ no reading carries an absolute path or corpus content (0.3855ms)
+✔ the mutation report shows the board would have gone red, on a tree it put back (2.181ms)
+✔ current adoption matrix evidence binds real Main, original worker, native cleanup and fresh processes (74.2664ms)
+✔ current cancel matrix evidence binds real Main, original worker, native cleanup and fresh processes (108.3863ms)
+✔ current WB-04b native window binds four exited processes, raw sources, cleanup and separate closing (243.794ms)
+✔ delivered WB-04b window includes sensitive controls, three claims and independent restart refusal (4.2044ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2462.7164
+Starting full-regression-fresh
+T09.1 regression: 349 test files, 349 claimed, measuring 单元、契约、集成、端到端、隐私、恶意文件 — 354 file(s) without a reading
+  单元/test_sensitive_batch.py — starting (budget 480s)
+  单元/test_sensitive_batch.py: 50/50 cases, 0 failed, 0.2s
+  单元/test_sensitive_categories.py — starting (budget 480s)
+  单元/test_sensitive_categories.py: 6/6 cases, 0 failed, 0.1s
+  单元/test_sensitive_checks.py — starting (budget 480s)
+  单元/test_sensitive_checks.py: 11/11 cases, 0 failed, 0.1s
+  单元/test_sensitive_context.py — starting (budget 480s)
+  单元/test_sensitive_context.py: 15/15 cases, 0 failed, 0.1s
+  单元/test_sensitive_decisions.py — starting (budget 480s)
+  单元/test_sensitive_decisions.py: 47/47 cases, 0 failed, 0.2s
+  单元/test_sensitive_entities.py — starting (budget 480s)
+  单元/test_sensitive_entities.py: 26/26 cases, 0 failed, 0.1s
+  单元/test_sensitive_folding.py — starting (budget 480s)
+  单元/test_sensitive_folding.py: 18/18 cases, 0 failed, 0.2s
+  单元/test_sensitive_manual.py — starting (budget 480s)
+  单元/test_sensitive_manual.py: 47/47 cases, 0 failed, 0.2s
+  单元/test_sensitive_preview.py — starting (budget 480s)
+  单元/test_sensitive_preview.py: 21/21 cases, 0 failed, 0.1s
+  单元/test_final_regions.py — starting (budget 480s)
+  单元/test_final_regions.py: 15/15 cases, 0 failed, 0.3s
+  单元/test_region_safe_pixels.py — starting (budget 480s)
+  单元/test_region_safe_pixels.py: 1/1 cases, 0 failed, 0.2s
+  单元/test_region_worker_products.py — starting (budget 480s)
+  单元/test_region_worker_products.py: 8/8 cases, 0 failed, 0.4s
+  单元/test_publish_plan_worker.py — starting (budget 480s)
+  单元/test_publish_plan_worker.py: 5/5 cases, 0 failed, 0.3s
+  单元/test_sensitive_regions.py — starting (budget 480s)
+  单元/test_sensitive_regions.py: 25/25 cases, 0 failed, 0.3s
+  单元/test_sensitive_resolution.py — starting (budget 480s)
+  单元/test_sensitive_resolution.py: 55/55 cases, 0 failed, 0.1s
+  单元/test_sensitive_review.py — starting (budget 480s)
+  单元/test_sensitive_review.py: 26/26 cases, 0 failed, 0.1s
+  单元/test_sensitive_rules.py — starting (budget 480s)
+  单元/test_sensitive_rules.py: 9/9 cases, 0 failed, 0.1s
+  单元/test_sensitive_scan.py — starting (budget 480s)
+  单元/test_sensitive_scan.py: 15/15 cases, 0 failed, 0.2s
+  单元/test_sensitive_source_binding.py — starting (budget 480s)
+  单元/test_sensitive_source_binding.py: 6/6 cases, 0 failed, 0.1s
+  单元/test_sensitive_vault.py — starting (budget 480s)
+  单元/test_sensitive_vault.py: 113/113 cases, 0 failed, 0.5s
+  单元/test_atomic_release.py — starting (budget 480s)
+  单元/test_atomic_release.py: 78/78 cases, 0 failed, 5.2s
+  单元/test_publication_history_witness.py — starting (budget 480s)
+  单元/test_publication_history_witness.py: 9/9 cases, 0 failed, 0.8s
+  单元/test_adopted_version_history.py — starting (budget 480s)
+  单元/test_adopted_version_history.py: 2/2 cases, 0 failed, 0.3s
+  单元/test_publish_final_text.py — starting (budget 480s)
+  单元/test_publish_final_text.py: 8/8 cases, 0 failed, 0.3s
+  单元/test_publish_sealed_package_worker.py — starting (budget 480s)
+  单元/test_publish_sealed_package_worker.py: 6/6 cases, 0 failed, 0.3s
+  单元/test_publish_sealed_case_binding.py — starting (budget 480s)
+  单元/test_publish_sealed_case_binding.py: 1/1 cases, 0 failed, 0.1s
+  单元/test_agent_bound_material.py — starting (budget 480s)
+  单元/test_agent_bound_material.py: 1/1 cases, 0 failed, 0.1s
+  单元/test_agent_material_frame_budget.py — starting (budget 480s)
+  单元/test_agent_material_frame_budget.py: 1/1 cases, 0 failed, 0.2s
+  单元/release-publication-lock.test.mjs — starting (budget 480s)
+  单元/release-publication-lock.test.mjs: 15/15 cases, 0 failed, 0.3s
+  单元/release-safe-pages.test.mjs — starting (budget 480s)
+  单元/release-safe-pages.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/test_ocr_quality.py — starting (budget 480s)
+  单元/test_ocr_quality.py: 9/9 cases, 0 failed, 0.1s
+  单元/test_office_text.py — starting (budget 480s)
+  单元/test_office_text.py: 31/31 cases, 0 failed, 3.9s
+  单元/test_self_check.py — starting (budget 480s)
+  单元/test_self_check.py: 2/2 cases, 0 failed, 0.1s
+  单元/test_secret_prompt_driver.py — starting (budget 480s)
+  单元/test_secret_prompt_driver.py: 2/2 cases, 0 failed, 0.1s
+  单元/test_vault_passphrase_kdf.py — starting (budget 480s)
+  单元/test_vault_passphrase_kdf.py: 43/43 cases, 0 failed, 1.8s
+  单元/acceptance-timeout.test.mjs — starting (budget 480s)
+  单元/acceptance-timeout.test.mjs: 12/12 cases, 0 failed, 0.5s
+  单元/acceptance-material-pdf.test.mjs — starting (budget 480s)
+  单元/acceptance-material-pdf.test.mjs: 1/1 cases, 0 failed, 0.2s
+  单元/atomic-file.test.mjs — starting (budget 480s)
+  单元/atomic-file.test.mjs: 2/2 cases, 0 failed, 1.2s
+  单元/case-diagnostic-attribution.test.mjs — starting (budget 480s)
+  单元/case-diagnostic-attribution.test.mjs: 2/2 cases, 0 failed, 1.1s
+  单元/case-digest.test.mjs — starting (budget 480s)
+  单元/case-digest.test.mjs: 1/1 cases, 0 failed, 0.3s
+  单元/case-error-code-closure.test.mjs — starting (budget 480s)
+  单元/case-error-code-closure.test.mjs: 4/4 cases, 0 failed, 0.3s
+  单元/case-failure-diagnostics.test.mjs — starting (budget 480s)
+  单元/case-failure-diagnostics.test.mjs: 5/5 cases, 0 failed, 8.6s
+  单元/case-switch-while-reading.test.mjs — starting (budget 480s)
+  单元/case-switch-while-reading.test.mjs: 3/3 cases, 0 failed, 3.6s
+  单元/case-idempotency.test.mjs — starting (budget 480s)
+  单元/case-idempotency.test.mjs: 20/20 cases, 0 failed, 4.1s
+  单元/case-read-retry.test.mjs — starting (budget 480s)
+  单元/case-read-retry.test.mjs: 3/3 cases, 0 failed, 0.3s
+  单元/case-ipc-window-ocr-fixture.test.mjs — starting (budget 480s)
+  单元/case-ipc-window-ocr-fixture.test.mjs: 1/1 cases, 0 failed, 2.0s
+  单元/case-ipc-window-report.test.mjs — starting (budget 480s)
+  单元/case-ipc-window-report.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/case-session-envelope.test.mjs — starting (budget 480s)
+  单元/case-session-envelope.test.mjs: 2/2 cases, 0 failed, 1.6s
+  单元/case-session-epoch.test.mjs — starting (budget 480s)
+  单元/case-session-epoch.test.mjs: 6/6 cases, 0 failed, 0.2s
+  单元/case-window-runner.test.mjs — starting (budget 480s)
+  单元/case-window-runner.test.mjs: 23/23 cases, 0 failed, 0.2s
+  单元/checkout-line-endings.test.mjs — starting (budget 480s)
+  单元/checkout-line-endings.test.mjs: 10/10 cases, 0 failed, 1.3s
+  单元/document-routing.test.mjs — starting (budget 480s)
+  单元/document-routing.test.mjs: 22/22 cases, 0 failed, 0.4s
+  单元/import-ipc.test.mjs — starting (budget 480s)
+  单元/import-ipc.test.mjs: 2/2 cases, 0 failed, 2.5s
+  单元/ipc-client.test.mjs — starting (budget 480s)
+  单元/ipc-client.test.mjs: 8/8 cases, 0 failed, 1.4s
+  单元/ipc-sender.test.mjs — starting (budget 480s)
+  单元/ipc-sender.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/ledger-append-race.test.mjs — starting (budget 480s)
+  单元/ledger-append-race.test.mjs: 3/3 cases, 0 failed, 1.4s
+  单元/ledger-cas.test.mjs — starting (budget 480s)
+  单元/ledger-cas.test.mjs: 3/3 cases, 0 failed, 0.7s
+  单元/ledger-lock.test.mjs — starting (budget 480s)
+  单元/ledger-lock.test.mjs: 3/3 cases, 0 failed, 1.4s
+  单元/mineru-protocol.test.mjs — starting (budget 480s)
+  单元/mineru-protocol.test.mjs: 4/4 cases, 0 failed, 0.3s
+  单元/ocr-quality.test.mjs — starting (budget 480s)
+  单元/ocr-quality.test.mjs: 6/6 cases, 0 failed, 0.2s
+  单元/project-navigation.test.mjs — starting (budget 480s)
+  单元/project-navigation.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/regression-file-budget.test.mjs — starting (budget 480s)
+  单元/regression-file-budget.test.mjs: 6/6 cases, 0 failed, 0.2s
+  单元/native-host-event-wait.test.mjs — starting (budget 480s)
+  单元/native-host-event-wait.test.mjs: 4/4 cases, 0 failed, 0.2s
+  单元/historical-sidecar-acl-maintenance.test.mjs — starting (budget 480s)
+  单元/historical-sidecar-acl-maintenance.test.mjs: 1/1 cases, 0 failed, 0.7s
+  单元/portable-zip-crc.test.mjs — starting (budget 480s)
+  单元/portable-zip-crc.test.mjs: 3/3 cases, 0 failed, 9.0s
+  单元/portable-environment.test.mjs — starting (budget 480s)
+  单元/portable-environment.test.mjs: 2/2 cases, 0 failed, 0.4s
+  单元/portable-capture-page.test.mjs — starting (budget 480s)
+  单元/portable-capture-page.test.mjs: 2/2 cases, 0 failed, 0.1s
+  单元/release-client.test.mjs — starting (budget 480s)
+  单元/release-client.test.mjs: 4/4 cases, 0 failed, 0.3s
+  单元/release-plan-controller.test.mjs — starting (budget 480s)
+  单元/release-plan-controller.test.mjs: 12/12 cases, 0 failed, 0.3s
+  单元/release-sign-controller.test.mjs — starting (budget 480s)
+  单元/release-sign-controller.test.mjs: 5/5 cases, 0 failed, 0.3s
+  单元/release-recovery-controller.test.mjs — starting (budget 480s)
+  单元/release-recovery-controller.test.mjs: 7/7 cases, 0 failed, 0.3s
+  单元/release-audit-controller.test.mjs — starting (budget 480s)
+  单元/release-audit-controller.test.mjs: 2/2 cases, 0 failed, 0.3s
+  单元/release-sign-recovery-window-report.test.mjs — starting (budget 480s)
+  单元/release-sign-recovery-window-report.test.mjs: 7/7 cases, 0 failed, 0.3s
+  单元/release-sensitive-budget.test.mjs — starting (budget 480s)
+  单元/release-sensitive-budget.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/packaged-sensitive-report.test.mjs — starting (budget 480s)
+  单元/packaged-sensitive-report.test.mjs: 4/4 cases, 0 failed, 0.2s
+  单元/secret-frame-length.test.mjs — starting (budget 480s)
+  单元/secret-frame-length.test.mjs: 1/1 cases, 0 failed, 0.3s
+  单元/recovery-session-protocol.test.mjs — starting (budget 480s)
+  单元/recovery-session-protocol.test.mjs: 3/3 cases, 0 failed, 0.3s
+  单元/release-plan-job-cleanup.test.mjs — starting (budget 480s)
+  单元/release-plan-job-cleanup.test.mjs: 6/6 cases, 0 failed, 0.2s
+  单元/release-plan-cleanup-priority.test.mjs — starting (budget 480s)
+  单元/release-plan-cleanup-priority.test.mjs: 6/6 cases, 0 failed, 0.4s
+  单元/release-panel.test.mjs — starting (budget 480s)
+  单元/release-panel.test.mjs: 1/1 cases, 0 failed, 1.2s
+  单元/release-material-path.test.mjs — starting (budget 480s)
+  单元/release-material-path.test.mjs: 3/3 cases, 0 failed, 0.3s
+  单元/release-pointer-intent.test.mjs — starting (budget 480s)
+  单元/release-pointer-intent.test.mjs: 8/8 cases, 0 failed, 0.5s
+  单元/release-publication-history-witness.test.mjs — starting (budget 480s)
+  单元/release-publication-history-witness.test.mjs: 5/5 cases, 0 failed, 0.4s
+  单元/release-publish-controller.test.mjs — starting (budget 480s)
+  单元/release-publish-controller.test.mjs: 7/7 cases, 0 failed, 0.4s
+  单元/release-ipc-window-report.test.mjs — starting (budget 480s)
+  单元/release-ipc-window-report.test.mjs: 5/5 cases, 0 failed, 0.2s
+  单元/release-ipc-window-budget.test.mjs — starting (budget 480s)
+  单元/release-ipc-window-budget.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/release-status-window-report.test.mjs — starting (budget 480s)
+  单元/release-status-window-report.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/release-discard-window-report.test.mjs — starting (budget 480s)
+  单元/release-discard-window-report.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/release-adoption-matrix-report.test.mjs — starting (budget 480s)
+  单元/release-adoption-matrix-report.test.mjs: 4/4 cases, 0 failed, 0.2s
+  单元/release-adoption-unsafe-outcome.test.mjs — starting (budget 480s)
+  单元/release-adoption-unsafe-outcome.test.mjs: 10/10 cases, 0 failed, 0.7s
+  单元/release-checkpoint-runtime.test.mjs — starting (budget 480s)
+  单元/release-checkpoint-runtime.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/release-cancel-matrix-report.test.mjs — starting (budget 480s)
+  单元/release-cancel-matrix-report.test.mjs: 11/11 cases, 0 failed, 0.2s
+  单元/route-record-list-busy.test.mjs — starting (budget 480s)
+  单元/route-record-list-busy.test.mjs: 4/4 cases, 0 failed, 0.4s
+  单元/release-window-cleanup.test.mjs — starting (budget 480s)
+  单元/release-window-cleanup.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/release-matrix-cleanup.test.mjs — starting (budget 480s)
+  单元/release-matrix-cleanup.test.mjs: 17/17 cases, 0 failed, 0.2s
+  单元/release-matrix-preparation-proof.test.mjs — starting (budget 480s)
+  单元/release-matrix-preparation-proof.test.mjs: 8/8 cases, 0 failed, 0.2s
+  单元/packaged-release-ipc-report.test.mjs — starting (budget 480s)
+  单元/packaged-release-ipc-report.test.mjs: 17/17 cases, 0 failed, 0.2s
+  单元/packaged-release-ui-report.test.mjs — starting (budget 480s)
+  单元/packaged-release-ui-report.test.mjs: 28/28 cases, 0 failed, 0.2s
+  单元/packaged-release-ui-runner.test.mjs — starting (budget 480s)
+  单元/packaged-release-ui-runner.test.mjs: 4/4 cases, 0 failed, 0.2s
+  单元/packaged-ui-ipc-observer.test.mjs — starting (budget 480s)
+  单元/packaged-ui-ipc-observer.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/packaged-ui-controls.test.mjs — starting (budget 480s)
+  单元/packaged-ui-controls.test.mjs: 8/8 cases, 0 failed, 0.2s
+  单元/packaged-ui-wait.test.mjs — starting (budget 480s)
+  单元/packaged-ui-wait.test.mjs: 5/5 cases, 0 failed, 0.2s
+  单元/packaged-ipc-fixture.test.mjs — starting (budget 480s)
+  单元/packaged-ipc-fixture.test.mjs: 4/4 cases, 0 failed, 0.4s
+  单元/journey-process.test.mjs — starting (budget 480s)
+  单元/journey-process.test.mjs: 3/3 cases, 0 failed, 2.5s
+  单元/archive-identity.test.mjs — starting (budget 480s)
+  单元/archive-identity.test.mjs: 1/1 cases, 0 failed, 0.2s
+  单元/release-session-isolation.test.mjs — starting (budget 480s)
+  单元/release-session-isolation.test.mjs: 3/3 cases, 0 failed, 1.4s
+  单元/review-grouping.test.mjs — starting (budget 480s)
+  单元/review-grouping.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/review-readiness-image-artifact.test.mjs — starting (budget 480s)
+  单元/review-readiness-image-artifact.test.mjs: 44/44 cases, 0 failed, 0.6s
+  单元/refresh-runner.test.mjs — starting (budget 480s)
+  单元/refresh-runner.test.mjs: 17/17 cases, 0 failed, 28.5s
+  单元/sensitive-engine.test.mjs — starting (budget 480s)
+  单元/sensitive-engine.test.mjs: 5/5 cases, 0 failed, 1.6s
+  单元/sidecar-protocol.test.mjs — starting (budget 480s)
+  单元/sidecar-protocol.test.mjs: 16/16 cases, 0 failed, 0.3s
+  单元/sidecar-supervisor.test.mjs — starting (budget 480s)
+  单元/sidecar-supervisor.test.mjs: 11/11 cases, 0 failed, 2.4s
+  单元/sidecar-worker.test.mjs — starting (budget 480s)
+  单元/sidecar-worker.test.mjs: 1/1 cases, 0 failed, 13.2s
+  单元/workspace-create-parent.test.mjs — starting (budget 480s)
+  单元/workspace-create-parent.test.mjs: 5/5 cases, 0 failed, 2.0s
+  单元/workspace-ipc.test.mjs — starting (budget 480s)
+  单元/workspace-ipc.test.mjs: 4/4 cases, 0 failed, 1.1s
+  单元/workspace-store.test.mjs — starting (budget 480s)
+  单元/workspace-store.test.mjs: 8/8 cases, 0 failed, 4.9s
+  单元/workspace-publication-status.test.mjs — starting (budget 480s)
+  单元/workspace-publication-status.test.mjs: 2/2 cases, 0 failed, 0.3s
+  单元/workspace-switch-guard-contention.test.mjs — starting (budget 480s)
+  单元/workspace-switch-guard-contention.test.mjs: 2/2 cases, 0 failed, 1.5s
+  单元/workspace-switch-guard-holder.test.mjs — starting (budget 480s)
+  单元/workspace-switch-guard-holder.test.mjs: 4/4 cases, 0 failed, 2.2s
+  单元/workspace-switch-steps.test.mjs — starting (budget 480s)
+  单元/workspace-switch-steps.test.mjs: 4/4 cases, 0 failed, 0.2s
+  契约/publish-sealed-protocol.test.mjs — starting (budget 480s)
+  契约/publish-sealed-protocol.test.mjs: 2/2 cases, 0 failed, 0.3s
+  契约/release-publication-case-contract.test.mjs — starting (budget 480s)
+  契约/release-publication-case-contract.test.mjs: 1/1 cases, 0 failed, 0.8s
+  契约/acceptance-contract.test.mjs — starting (budget 480s)
+  契约/acceptance-contract.test.mjs: 3/3 cases, 0 failed, 0.2s
+  契约/agent-access-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/agent-access-acceptance-contract.test.mjs: 11/11 cases, 0 failed, 0.3s
+  契约/agent-access-contract.test.mjs — starting (budget 480s)
+  契约/agent-access-contract.test.mjs: 9/9 cases, 0 failed, 2.2s
+  契约/sidecar-agent-read-contract.test.mjs — starting (budget 480s)
+  契约/sidecar-agent-read-contract.test.mjs: 2/2 cases, 0 failed, 0.3s
+  契约/agent-index-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/agent-index-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.3s
+  契约/agent-index-contract.test.mjs — starting (budget 480s)
+  契约/agent-index-contract.test.mjs: 8/8 cases, 0 failed, 2.3s
+  契约/agent-policy-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/agent-policy-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/appcontainer-contract.test.mjs — starting (budget 480s)
+  契约/appcontainer-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/atomic-release-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/atomic-release-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.2s
+  契约/atomic-release-contract.test.mjs — starting (budget 480s)
+  契约/atomic-release-contract.test.mjs: 6/6 cases, 0 failed, 0.7s
+  契约/batch-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/batch-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.3s
+  契约/batch-contract.test.mjs — starting (budget 480s)
+  契约/batch-contract.test.mjs: 12/12 cases, 0 failed, 0.3s
+  契约/case-ipc-contract.test.mjs — starting (budget 480s)
+  契约/case-ipc-contract.test.mjs: 8/8 cases, 0 failed, 0.3s
+  契约/case-engine-refusal-contract.test.mjs — starting (budget 480s)
+  契约/case-engine-refusal-contract.test.mjs: 5/5 cases, 0 failed, 0.6s
+  契约/config-contract.test.mjs — starting (budget 480s)
+  契约/config-contract.test.mjs: 4/4 cases, 0 failed, 0.2s
+  契约/decision-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/decision-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.3s
+  契约/decision-contract.test.mjs — starting (budget 480s)
+  契约/decision-contract.test.mjs: 7/7 cases, 0 failed, 0.4s
+  契约/electron-window-contract.test.mjs — starting (budget 480s)
+  契约/electron-window-contract.test.mjs: 2/2 cases, 0 failed, 0.2s
+  契约/environment-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/environment-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.2s
+  契约/import-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/import-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/ipc-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/ipc-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 0.4s
+  契约/ipc-contract.test.mjs — starting (budget 480s)
+  契约/ipc-contract.test.mjs: 13/13 cases, 0 failed, 0.5s
+  契约/journey-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/journey-acceptance-contract.test.mjs: 7/7 cases, 0 failed, 0.2s
+  契约/manual-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/manual-acceptance-contract.test.mjs: 5/5 cases, 0 failed, 0.3s
+  契约/manual-contract.test.mjs — starting (budget 480s)
+  契约/manual-contract.test.mjs: 9/9 cases, 0 failed, 0.7s
+  契约/ocr-quality-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/ocr-quality-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 0.5s
+  契约/office-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/office-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/passphrase-record.test.mjs — starting (budget 480s)
+  契约/passphrase-record.test.mjs: 8/8 cases, 0 failed, 2.9s
+  契约/path-grants-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/path-grants-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/portable-package-contract.test.mjs — starting (budget 480s)
+  契约/portable-package-contract.test.mjs: 16/16 cases, 0 failed, 0.5s
+  契约/preview-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/preview-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.3s
+  契约/preview-contract.test.mjs — starting (budget 480s)
+  契约/preview-contract.test.mjs: 7/7 cases, 0 failed, 0.6s
+  契约/python-runtime-contract.test.mjs — starting (budget 480s)
+  契约/python-runtime-contract.test.mjs: 3/3 cases, 0 failed, 0.2s
+  契约/recovery-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/recovery-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/region-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/region-acceptance-contract.test.mjs: 5/5 cases, 0 failed, 0.3s
+  契约/region-contract.test.mjs — starting (budget 480s)
+  契约/region-contract.test.mjs: 9/9 cases, 0 failed, 1.0s
+  契约/release-allowlist-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/release-allowlist-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.2s
+  契约/release-allowlist-contract.test.mjs — starting (budget 480s)
+  契约/release-allowlist-contract.test.mjs: 11/11 cases, 0 failed, 1.0s
+  契约/release-ipc-contract.test.mjs — starting (budget 480s)
+  契约/release-ipc-contract.test.mjs: 23/23 cases, 0 failed, 0.4s
+  契约/release-discard-window-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/release-discard-window-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/release-matrices-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/release-matrices-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 0.2s
+  契约/packaged-release-ipc-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/packaged-release-ipc-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 2.0s
+  契约/packaged-release-ui-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/packaged-release-ui-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 2.0s
+  契约/release-sign-recovery-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/release-sign-recovery-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 0.3s
+  契约/release-access-controller.test.mjs — starting (budget 480s)
+  契约/release-access-controller.test.mjs: 7/7 cases, 0 failed, 0.3s
+  契约/release-access-boundary-contract.test.mjs — starting (budget 480s)
+  契约/release-access-boundary-contract.test.mjs: 1/1 cases, 0 failed, 0.3s
+  契约/publish-plan-protocol.test.mjs — starting (budget 480s)
+  契约/publish-plan-protocol.test.mjs: 4/4 cases, 0 failed, 0.3s
+  契约/release-manifest-contract.test.mjs — starting (budget 480s)
+  契约/release-manifest-contract.test.mjs: 14/14 cases, 0 failed, 1.8s
+  契约/release-status-engine-contract.test.mjs — starting (budget 480s)
+  契约/release-status-engine-contract.test.mjs: 1/1 cases, 0 failed, 0.3s
+  契约/review-list-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/review-list-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.3s
+  契约/review-list-contract.test.mjs — starting (budget 480s)
+  契约/review-list-contract.test.mjs: 13/13 cases, 0 failed, 0.3s
+  契约/safe-markdown-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/safe-markdown-acceptance-contract.test.mjs: 9/9 cases, 0 failed, 0.2s
+  契约/safe-markdown-contract.test.mjs — starting (budget 480s)
+  契约/safe-markdown-contract.test.mjs: 9/9 cases, 0 failed, 0.7s
+  契约/security-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/security-acceptance-contract.test.mjs: 3/3 cases, 0 failed, 0.2s
+  契约/sensitive-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-acceptance-contract.test.mjs: 4/4 cases, 0 failed, 0.3s
+  契约/sensitive-audit-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-audit-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.3s
+  契约/sensitive-audit-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-audit-contract.test.mjs: 10/10 cases, 0 failed, 0.4s
+  契约/sensitive-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-contract.test.mjs: 7/7 cases, 0 failed, 0.5s
+  契约/sensitive-entity-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-entity-acceptance-contract.test.mjs: 7/7 cases, 0 failed, 0.3s
+  契约/sensitive-integrity-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-integrity-acceptance-contract.test.mjs: 9/9 cases, 0 failed, 0.3s
+  契约/sensitive-integrity-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-integrity-contract.test.mjs: 8/8 cases, 0 failed, 0.3s
+  契约/sensitive-recovery-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-recovery-acceptance-contract.test.mjs: 9/9 cases, 0 failed, 0.3s
+  契约/sensitive-recovery-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-recovery-contract.test.mjs: 8/8 cases, 0 failed, 0.4s
+  契约/sensitive-redteam-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-redteam-acceptance-contract.test.mjs: 7/7 cases, 0 failed, 0.3s
+  契约/sensitive-resolution-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-resolution-acceptance-contract.test.mjs: 5/5 cases, 0 failed, 0.3s
+  契约/sensitive-resolution-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-resolution-contract.test.mjs: 8/8 cases, 0 failed, 1.5s
+  契约/sensitive-rule-evidence-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-rule-evidence-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.3s
+  契约/sensitive-signature-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-signature-acceptance-contract.test.mjs: 12/12 cases, 0 failed, 0.3s
+  契约/sensitive-signature-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-signature-contract.test.mjs: 11/11 cases, 0 failed, 0.6s
+  契约/sensitive-vault-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-vault-acceptance-contract.test.mjs: 7/7 cases, 0 failed, 0.3s
+  契约/sensitive-vault-contract.test.mjs — starting (budget 480s)
+  契约/sensitive-vault-contract.test.mjs: 9/9 cases, 0 failed, 1.5s
+  契约/secret-prompt-contract.test.mjs — starting (budget 480s)
+  契约/secret-prompt-contract.test.mjs: 8/8 cases, 0 failed, 5.1s
+  契约/shell-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/shell-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/sidecar-integrity.test.mjs — starting (budget 480s)
+  契约/sidecar-integrity.test.mjs: 3/3 cases, 0 failed, 29.1s
+  契约/sidecar-native-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sidecar-native-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/sidecar-service-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/sidecar-service-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/workspace-acceptance-contract.test.mjs — starting (budget 480s)
+  契约/workspace-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/architecture-decisions.test.mjs — starting (budget 480s)
+  契约/architecture-decisions.test.mjs: 14/14 cases, 0 failed, 3.6s
+  契约/demo-contract.test.mjs — starting (budget 480s)
+  契约/demo-contract.test.mjs: 9/9 cases, 0 failed, 0.2s
+  契约/license-baseline.test.mjs — starting (budget 480s)
+  契约/license-baseline.test.mjs: 8/8 cases, 0 failed, 1.0s
+  契约/security-baseline.test.mjs — starting (budget 480s)
+  契约/security-baseline.test.mjs: 11/11 cases, 0 failed, 1.5s
+  契约/t01-1-design-contract.test.mjs — starting (budget 480s)
+  契约/t01-1-design-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/t01-1-plan-contract.test.mjs — starting (budget 480s)
+  契约/t01-1-plan-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/test-baseline.test.mjs — starting (budget 480s)
+  契约/test-baseline.test.mjs: 10/10 cases, 0 failed, 1.0s
+  契约/upstream-lock.test.mjs — starting (budget 480s)
+  契约/upstream-lock.test.mjs: 6/6 cases, 0 failed, 0.8s
+  契约/worktree-ignore.test.mjs — starting (budget 480s)
+  契约/worktree-ignore.test.mjs: 1/1 cases, 0 failed, 0.2s
+  集成/test_markitdown_adapter.py — starting (budget 480s)
+  集成/test_markitdown_adapter.py: 7/7 cases, 0 failed, 1.3s
+  集成/test_markitdown_bundle.py — starting (budget 480s)
+  集成/test_markitdown_bundle.py: 1/1 cases, 0 failed, 0.5s
+  集成/test_markitdown_lock.py — starting (budget 480s)
+  集成/test_markitdown_lock.py: 2/2 cases, 0 failed, 0.2s
+  集成/test_markitdown_runtime.py — starting (budget 480s)
+  集成/test_markitdown_runtime.py: 10/10 cases, 0 failed, 13.9s
+  集成/test_mineru_adapter.py — starting (budget 480s)
+  集成/test_mineru_adapter.py: 11/11 cases, 0 failed, 0.4s
+  集成/test_mineru_bundle.py — starting (budget 480s)
+  集成/test_mineru_bundle.py: 2/2 cases, 0 failed, 0.6s
+  集成/test_mineru_geometry.py — starting (budget 480s)
+  集成/test_mineru_geometry.py: 2/2 cases, 0 failed, 0.3s
+  集成/test_mineru_install.py — starting (budget 480s)
+  集成/test_mineru_install.py: 29/29 cases, 0 failed, 0.7s
+  集成/test_mineru_lock.py — starting (budget 480s)
+  集成/test_mineru_lock.py: 2/2 cases, 0 failed, 0.2s
+  集成/test_mineru_ocr.py — starting (budget 480s)
+  集成/test_mineru_ocr.py: 15/15 cases, 0 failed, 12.3s
+  集成/test_mineru_policy.py — starting (budget 480s)
+  集成/test_mineru_policy.py: 2/2 cases, 0 failed, 0.1s
+  集成/test_mineru_scored.py — starting (budget 480s)
+  集成/test_mineru_scored.py: 16/16 cases, 0 failed, 2.5s
+  集成/test_mineru_sources.py — starting (budget 480s)
+  集成/test_mineru_sources.py: 2/2 cases, 0 failed, 0.1s
+  集成/test_mineru_worker.py — starting (budget 480s)
+  集成/test_mineru_worker.py: 12/12 cases, 0 failed, 3.2s
+  集成/test_sidecar_worker.py — starting (budget 480s)
+  集成/test_sidecar_worker.py: 48/48 cases, 0 failed, 13.5s
+  集成/test_publish_safe_text_worker.py — starting (budget 480s)
+  集成/test_publish_safe_text_worker.py: 12/12 cases, 0 failed, 0.6s
+  集成/test_publish_windows_acl.py — starting (budget 480s)
+  集成/test_publish_windows_acl.py: 5/5 cases, 0 failed, 0.1s
+  集成/test_pdf_quality.py — starting (budget 480s)
+  集成/test_pdf_quality.py: 20/20 cases, 0 failed, 1.4s
+  集成/case-controller-chain.test.mjs — starting (budget 900s)
+  集成/case-controller-chain.test.mjs: 10/10 cases, 0 failed, 486.2s
+  集成/case-engine-integration.test.mjs — starting (budget 1800s)
+  集成/case-engine-integration.test.mjs: 11/11 cases, 0 failed, 1187.1s
+  集成/case-review-channel.test.mjs — starting (budget 480s)
+  集成/case-review-channel.test.mjs: 8/8 cases, 0 failed, 7.5s
+  集成/case-review-snapshot.test.mjs — starting (budget 480s)
+  集成/case-review-snapshot.test.mjs: 5/5 cases, 0 failed, 28.6s
+  集成/case-review-write-interruption.test.mjs — starting (budget 480s)
+  集成/case-review-write-interruption.test.mjs: 4/4 cases, 0 failed, 10.0s
+  集成/case-review-recovery.test.mjs — starting (budget 480s)
+  集成/case-review-recovery.test.mjs: 6/6 cases, 0 failed, 14.3s
+  集成/case-review-writes.test.mjs — starting (budget 480s)
+  集成/case-review-writes.test.mjs: 11/11 cases, 0 failed, 25.7s
+  集成/crash-recovery.test.mjs — starting (budget 480s)
+  集成/crash-recovery.test.mjs: 42/42 cases, 0 failed, 68.2s
+  集成/agent-fixed-version.test.mjs — starting (budget 480s)
+  集成/agent-fixed-version.test.mjs: 6/6 cases, 0 failed, 0.4s
+  集成/agent-fixed-version-windows.test.mjs — starting (budget 480s)
+  集成/agent-fixed-version-windows.test.mjs: 3/3 cases, 0 failed, 3.1s
+  集成/inspector-grant.test.mjs — starting (budget 480s)
+  集成/inspector-grant.test.mjs: 5/5 cases, 0 failed, 0.4s
+  集成/markitdown-adapter.test.mjs — starting (budget 480s)
+  集成/markitdown-adapter.test.mjs: 2/2 cases, 0 failed, 16.6s
+  集成/mineru-adapter.test.mjs — starting (budget 480s)
+  集成/mineru-adapter.test.mjs: 3/3 cases, 0 failed, 4.1s
+  集成/mineru-management.test.mjs — starting (budget 480s)
+  集成/mineru-management.test.mjs: 3/3 cases, 0 failed, 1.8s
+  集成/mineru-native.test.mjs — starting (budget 480s)
+  集成/mineru-native.test.mjs: 10/10 cases, 0 failed, 7.2s
+  集成/mineru-ocr-evidence.test.mjs — starting (budget 480s)
+  集成/mineru-ocr-evidence.test.mjs: 2/2 cases, 0 failed, 0.3s
+  集成/mineru-ocr.test.mjs — starting (budget 480s)
+  集成/mineru-ocr.test.mjs: 8/8 cases, 0 failed, 8.9s
+  集成/mineru-service.test.mjs — starting (budget 480s)
+  集成/mineru-service.test.mjs: 7/7 cases, 0 failed, 0.6s
+  集成/native-build-reproducibility.test.mjs — starting (budget 480s)
+  集成/native-build-reproducibility.test.mjs: 3/3 cases, 0 failed, 1.3s
+  集成/office-import.test.mjs — starting (budget 480s)
+  集成/office-import.test.mjs: 3/3 cases, 0 failed, 0.5s
+  集成/office-text.test.mjs — starting (budget 480s)
+  集成/office-text.test.mjs: 1/1 cases, 0 failed, 2.1s
+  集成/pdf-routing.test.mjs — starting (budget 480s)
+  集成/pdf-routing.test.mjs: 8/8 cases, 0 failed, 1.7s
+  集成/publish-inspect-acl-windows.test.mjs — starting (budget 480s)
+  集成/publish-inspect-acl-windows.test.mjs: 2/2 cases, 0 failed, 2.9s
+  集成/publisher-acl-windows.test.mjs — starting (budget 480s)
+  集成/publisher-acl-windows.test.mjs: 3/3 cases, 0 failed, 4.3s
+  集成/publisher-root-binding-windows.test.mjs — starting (budget 480s)
+  集成/publisher-root-binding-windows.test.mjs: 6/6 cases, 0 failed, 2.9s
+  集成/publisher-root-key.test.mjs — starting (budget 480s)
+  集成/publisher-root-key.test.mjs: 1/1 cases, 0 failed, 0.3s
+  集成/release-register.test.mjs — starting (budget 480s)
+  集成/release-register.test.mjs: 2/2 cases, 0 failed, 0.4s
+  集成/release-safe-text-case.test.mjs — starting (budget 2400s)
+  集成/release-safe-text-case.test.mjs: 2/2 cases, 0 failed, 950.4s
+  集成/release-locked-plan-cache.test.mjs — starting (budget 480s)
+  集成/release-locked-plan-cache.test.mjs: 10/10 cases, 0 failed, 0.7s
+  集成/release-safe-text-package.test.mjs — starting (budget 480s)
+  集成/release-safe-text-package.test.mjs: 5/5 cases, 0 failed, 0.9s
+  集成/release-adoption-gate.test.mjs — starting (budget 480s)
+  集成/release-adoption-gate.test.mjs: 6/6 cases, 0 failed, 0.2s
+  集成/release-adoption-controller.test.mjs — starting (budget 480s)
+  集成/release-adoption-controller.test.mjs: 7/7 cases, 0 failed, 0.4s
+  集成/release-adoption-io.test.mjs — starting (budget 480s)
+  集成/release-adoption-io.test.mjs: 2/2 cases, 0 failed, 0.3s
+  集成/release-discard-controller.test.mjs — starting (budget 480s)
+  集成/release-discard-controller.test.mjs: 2/2 cases, 0 failed, 0.3s
+  集成/release-recover-engine-session.test.mjs — starting (budget 1200s)
+  集成/release-recover-engine-session.test.mjs: 6/6 cases, 0 failed, 455.7s
+  集成/release-rollback-controller.test.mjs — starting (budget 480s)
+  集成/release-rollback-controller.test.mjs: 3/3 cases, 0 failed, 0.4s
+  集成/release-rollback-engine-session.test.mjs — starting (budget 480s)
+  集成/release-rollback-engine-session.test.mjs: 2/2 cases, 0 failed, 115.7s
+  集成/release-publish-engine-session.test.mjs — starting (budget 480s)
+  集成/release-publish-engine-session.test.mjs: 1/1 cases, 0 failed, 228.3s
+  集成/release-access-engine-session.test.mjs — starting (budget 480s)
+  集成/release-access-engine-session.test.mjs: 1/1 cases, 0 failed, 58.4s
+  集成/release-sign-engine-session.test.mjs — starting (budget 480s)
+  集成/release-sign-engine-session.test.mjs: 3/3 cases, 0 failed, 56.7s
+  集成/release-sign-intent.test.mjs — starting (budget 480s)
+  集成/release-sign-intent.test.mjs: 3/3 cases, 0 failed, 1.1s
+  集成/release-sign-process-restart.test.mjs — starting (budget 480s)
+  集成/release-sign-process-restart.test.mjs: 1/1 cases, 0 failed, 1.0s
+  集成/release-sign-job.test.mjs — starting (budget 480s)
+  集成/release-sign-job.test.mjs: 4/4 cases, 0 failed, 58.5s
+  集成/release-recovery-engine-session.test.mjs — starting (budget 480s)
+  集成/release-recovery-engine-session.test.mjs: 4/4 cases, 0 failed, 229.6s
+  集成/release-audit-engine-session.test.mjs — starting (budget 480s)
+  集成/release-audit-engine-session.test.mjs: 5/5 cases, 0 failed, 115.5s
+  集成/release-recovery-intent.test.mjs — starting (budget 480s)
+  集成/release-recovery-intent.test.mjs: 4/4 cases, 0 failed, 0.8s
+  集成/release-recovery-process-restart.test.mjs — starting (budget 480s)
+  集成/release-recovery-process-restart.test.mjs: 2/2 cases, 0 failed, 115.5s
+  集成/contained-recovery-grant.test.mjs — starting (budget 480s)
+  集成/contained-recovery-grant.test.mjs: 2/2 cases, 0 failed, 1.3s
+  集成/release-status-controller.test.mjs — starting (budget 480s)
+  集成/release-status-controller.test.mjs: 18/18 cases, 0 failed, 0.6s
+  集成/release-status-lock-regression.test.mjs — starting (budget 480s)
+  集成/release-status-lock-regression.test.mjs: 3/3 cases, 0 failed, 0.8s
+  集成/release-sign-recovery-metadata-history.test.mjs — starting (budget 480s)
+  集成/release-sign-recovery-metadata-history.test.mjs: 2/2 cases, 0 failed, 6.1s
+  集成/route-record-store.test.mjs — starting (budget 480s)
+  集成/route-record-store.test.mjs: 11/11 cases, 0 failed, 17.5s
+  集成/sidecar-host-contention.test.mjs — starting (budget 480s)
+  集成/sidecar-host-contention.test.mjs: 3/3 cases, 0 failed, 0.3s
+  集成/sidecar-native.test.mjs — starting (budget 480s)
+  集成/sidecar-native.test.mjs: 13/13 cases, 0 failed, 13.0s
+  集成/sidecar-service.test.mjs — starting (budget 480s)
+  集成/sidecar-service.test.mjs: 5/5 cases, 0 failed, 0.3s
+  端到端/production-entry-root.test.mjs — starting (budget 480s)
+  端到端/production-entry-root.test.mjs: 1/1 cases, 0 failed, 58.3s
+  端到端/document-routing-acceptance.test.mjs — starting (budget 480s)
+  端到端/document-routing-acceptance.test.mjs: 4/4 cases, 0 failed, 0.5s
+  端到端/findings-list-window.test.mjs — starting (budget 480s)
+  端到端/findings-list-window.test.mjs: 7/7 cases, 0 failed, 2.4s
+  端到端/import-panel-trace.test.mjs — starting (budget 480s)
+  端到端/import-panel-trace.test.mjs: 4/4 cases, 0 failed, 0.5s
+  端到端/manual-panel.test.mjs — starting (budget 480s)
+  端到端/manual-panel.test.mjs: 7/7 cases, 0 failed, 0.8s
+  端到端/preview-window.test.mjs — starting (budget 480s)
+  端到端/preview-window.test.mjs: 8/8 cases, 0 failed, 2.3s
+  端到端/region-panel.test.mjs — starting (budget 480s)
+  端到端/region-panel.test.mjs: 6/6 cases, 0 failed, 0.7s
+  端到端/renderer-shell.test.mjs — starting (budget 480s)
+  端到端/renderer-shell.test.mjs: 14/14 cases, 0 failed, 2.0s
+  端到端/workspace-channel-busy.test.mjs — starting (budget 480s)
+  端到端/workspace-channel-busy.test.mjs: 6/6 cases, 0 failed, 0.5s
+  端到端/manual-redaction.test.mjs — starting (budget 480s)
+  端到端/manual-redaction.test.mjs: 8/8 cases, 0 failed, 0.2s
+  端到端/offline-demo.test.mjs — starting (budget 480s)
+  端到端/offline-demo.test.mjs: 4/4 cases, 0 failed, 0.2s
+  隐私/test_agent_access.py — starting (budget 480s)
+  隐私/test_agent_access.py: 38/38 cases, 0 failed, 2.2s
+  隐私/test_agent_index.py — starting (budget 480s)
+  隐私/test_agent_index.py: 64/64 cases, 0 failed, 2.4s
+  隐私/test_release_allowlist.py — starting (budget 480s)
+  隐私/test_release_allowlist.py: 37/37 cases, 0 failed, 1.0s
+  隐私/test_publish_sealed_package_worker.py — starting (budget 480s)
+  隐私/test_publish_sealed_package_worker.py: 6/6 cases, 0 failed, 0.3s
+  隐私/test_sensitive_audit.py — starting (budget 480s)
+  隐私/test_sensitive_audit.py: 42/42 cases, 0 failed, 0.2s
+  隐私/test_sensitive_recovery.py — starting (budget 480s)
+  隐私/test_sensitive_recovery.py: 65/65 cases, 0 failed, 0.3s
+  隐私/test_recovery_worker.py — starting (budget 480s)
+  隐私/test_recovery_worker.py: 4/4 cases, 0 failed, 0.2s
+  隐私/test_audit_product_reader.py — starting (budget 480s)
+  隐私/test_audit_product_reader.py: 6/6 cases, 0 failed, 0.1s
+  隐私/test_audit_worker.py — starting (budget 480s)
+  隐私/test_audit_worker.py: 5/5 cases, 0 failed, 0.2s
+  隐私/test_recovery_container.py — starting (budget 480s)
+  隐私/test_recovery_container.py: 10/10 cases, 0 failed, 0.2s
+  隐私/recovery-container-harness.test.mjs — starting (budget 480s)
+  隐私/recovery-container-harness.test.mjs: 1/1 cases, 0 failed, 0.6s
+  隐私/test_sensitive_signature.py — starting (budget 480s)
+  隐私/test_sensitive_signature.py: 72/72 cases, 0 failed, 0.6s
+  隐私/test_signature_snapshot.py — starting (budget 480s)
+  隐私/test_signature_snapshot.py: 9/9 cases, 0 failed, 0.2s
+  隐私/test_signature_worker.py — starting (budget 480s)
+  隐私/test_signature_worker.py: 4/4 cases, 0 failed, 0.2s
+  隐私/test_sensitive_verify.py — starting (budget 480s)
+  隐私/test_sensitive_verify.py: 45/45 cases, 0 failed, 0.2s
+  隐私/test_sidecar_case_review.py — starting (budget 480s)
+  隐私/test_sidecar_case_review.py: 3/3 cases, 0 failed, 0.2s
+  隐私/agent-policy.test.mjs — starting (budget 480s)
+  隐私/agent-policy.test.mjs: 6/6 cases, 0 failed, 0.3s
+  隐私/renderer-secret-surface.test.mjs — starting (budget 480s)
+  隐私/renderer-secret-surface.test.mjs: 3/3 cases, 0 failed, 0.3s
+  隐私/agent-policy-export.test.mjs — starting (budget 480s)
+  隐私/agent-policy-export.test.mjs: 2/2 cases, 0 failed, 0.8s
+  隐私/batch-journal-store.test.mjs — starting (budget 480s)
+  隐私/batch-journal-store.test.mjs: 5/5 cases, 0 failed, 7.0s
+  隐私/crash-recovery.test.mjs — starting (budget 480s)
+  隐私/crash-recovery.test.mjs: 42/42 cases, 0 failed, 68.5s
+  隐私/decision-journal-store.test.mjs — starting (budget 480s)
+  隐私/decision-journal-store.test.mjs: 9/9 cases, 0 failed, 11.1s
+  隐私/decision-generation-witness.test.mjs — starting (budget 480s)
+  隐私/decision-generation-witness.test.mjs: 2/2 cases, 0 failed, 0.4s
+  隐私/decision-rebinding.test.mjs — starting (budget 480s)
+  隐私/decision-rebinding.test.mjs: 3/3 cases, 0 failed, 0.3s
+  隐私/decision-regroup.test.mjs — starting (budget 900s)
+  隐私/decision-regroup.test.mjs: 2/2 cases, 0 failed, 408.5s
+  隐私/manual-case-chain.test.mjs — starting (budget 900s)
+  隐私/manual-case-chain.test.mjs: 1/1 cases, 0 failed, 375.9s
+  隐私/case-navigation-task-state.test.mjs — starting (budget 480s)
+  隐私/case-navigation-task-state.test.mjs: 1/1 cases, 0 failed, 0.9s
+  隐私/manual-selection.test.mjs — starting (budget 480s)
+  隐私/manual-selection.test.mjs: 1/1 cases, 0 failed, 0.2s
+  隐私/native-prefix-read.test.mjs — starting (budget 480s)
+  隐私/native-prefix-read.test.mjs: 1/1 cases, 0 failed, 0.4s
+  隐私/manual-journal-store.test.mjs — starting (budget 480s)
+  隐私/manual-journal-store.test.mjs: 2/2 cases, 0 failed, 2.0s
+  隐私/region-export-block.test.mjs — starting (budget 480s)
+  隐私/region-export-block.test.mjs: 2/2 cases, 0 failed, 1.1s
+  隐私/region-case-chain.test.mjs — starting (budget 2700s)
+  隐私/region-case-chain.test.mjs: 1/1 cases, 0 failed, 2227.9s
+  隐私/region-artifact-store.test.mjs — starting (budget 480s)
+  隐私/region-artifact-store.test.mjs: 5/5 cases, 0 failed, 2.1s
+  隐私/region-render-channel-contract.test.mjs — starting (budget 480s)
+  隐私/region-render-channel-contract.test.mjs: 1/1 cases, 0 failed, 0.3s
+  隐私/region-scan-binding.test.mjs — starting (budget 480s)
+  隐私/region-scan-binding.test.mjs: 1/1 cases, 0 failed, 0.3s
+  隐私/review-readiness.test.mjs — starting (budget 480s)
+  隐私/review-readiness.test.mjs: 2/2 cases, 0 failed, 0.3s
+  隐私/review-readiness-channel-contract.test.mjs — starting (budget 480s)
+  隐私/review-readiness-channel-contract.test.mjs: 2/2 cases, 0 failed, 0.3s
+  隐私/review-readiness-case.test.mjs — starting (budget 480s)
+  隐私/review-readiness-case.test.mjs: 1/1 cases, 0 failed, 0.9s
+  隐私/preview-confirmation-contract.test.mjs — starting (budget 480s)
+  隐私/preview-confirmation-contract.test.mjs: 3/3 cases, 0 failed, 0.4s
+  隐私/preview-witness-readiness.test.mjs — starting (budget 480s)
+  隐私/preview-witness-readiness.test.mjs: 4/4 cases, 0 failed, 0.5s
+  隐私/region-native-methods.test.mjs — starting (budget 480s)
+  隐私/region-native-methods.test.mjs: 1/1 cases, 0 failed, 0.3s
+  隐私/region-input-stage.test.mjs — starting (budget 480s)
+  隐私/region-input-stage.test.mjs: 4/4 cases, 0 failed, 2.9s
+  隐私/region-plan-schema.test.mjs — starting (budget 480s)
+  隐私/region-plan-schema.test.mjs: 1/1 cases, 0 failed, 0.4s
+  隐私/final-region-contract.test.mjs — starting (budget 480s)
+  隐私/final-region-contract.test.mjs: 1/1 cases, 0 failed, 0.4s
+  隐私/region-plan-panel.test.mjs — starting (budget 480s)
+  隐私/region-plan-panel.test.mjs: 1/1 cases, 0 failed, 0.6s
+  隐私/region-safe-image-window.test.mjs — starting (budget 480s)
+  隐私/region-safe-image-window.test.mjs: 1/1 cases, 0 failed, 0.7s
+  隐私/release-safe-text-case.test.mjs — starting (budget 2400s)
+  隐私/release-safe-text-case.test.mjs: 2/2 cases, 0 failed, 1038.3s
+  隐私/release-safe-text-package.test.mjs — starting (budget 480s)
+  隐私/release-safe-text-package.test.mjs: 5/5 cases, 0 failed, 0.9s
+  隐私/review-context.test.mjs — starting (budget 480s)
+  隐私/review-context.test.mjs: 2/2 cases, 0 failed, 0.3s
+  隐私/review-panel.test.mjs — starting (budget 480s)
+  隐私/review-panel.test.mjs: 10/10 cases, 0 failed, 3.5s
+  隐私/review-salt.test.mjs — starting (budget 480s)
+  隐私/review-salt.test.mjs: 5/5 cases, 0 failed, 0.5s
+  隐私/review-salt-boundary.test.mjs — starting (budget 480s)
+  隐私/review-salt-boundary.test.mjs: 8/8 cases, 0 failed, 18.6s
+  隐私/secret-prompt-contract.test.mjs — starting (budget 480s)
+  隐私/secret-prompt-contract.test.mjs: 8/8 cases, 0 failed, 5.1s
+  隐私/source-binding.test.mjs — starting (budget 480s)
+  隐私/source-binding.test.mjs: 4/4 cases, 0 failed, 0.4s
+  恶意文件/test_pdf_quality.py — starting (budget 480s)
+  恶意文件/test_pdf_quality.py: 20/20 cases, 0 failed, 1.5s
+  恶意文件/test_safe_markdown.py — starting (budget 480s)
+  恶意文件/test_safe_markdown.py: 77/77 cases, 0 failed, 0.3s
+  恶意文件/import-file-kind.test.mjs — starting (budget 480s)
+  恶意文件/import-file-kind.test.mjs: 2/2 cases, 0 failed, 0.3s
+  恶意文件/native-path-broker.test.mjs — starting (budget 480s)
+  恶意文件/native-path-broker.test.mjs: 7/7 cases, 0 failed, 1.8s
+  恶意文件/region-worker-products.test.mjs — starting (budget 480s)
+  恶意文件/region-worker-products.test.mjs: 1/1 cases, 0 failed, 0.5s
+  恶意文件/path-grants.test.mjs — starting (budget 480s)
+  恶意文件/path-grants.test.mjs: 33/33 cases, 0 failed, 33.5s
+  恶意文件/safe-import.test.mjs — starting (budget 480s)
+  恶意文件/safe-import.test.mjs: 15/15 cases, 0 failed, 12.5s
+  恶意文件/window-security-policy.test.mjs — starting (budget 480s)
+  恶意文件/window-security-policy.test.mjs: 3/3 cases, 0 failed, 0.2s
+T09.1 full regression: passed (20/20 checks) — 3115/3115 cases — 单元=passed 契约=passed 集成=passed 端到端=passed 隐私=passed 恶意文件=passed
+Starting full-regression-mutations
+T09.1 mutations: backups under the run-time scratch directory (tree bound)
+ok   M1-dropped-malicious-witness: 声明 1 条、实测 1 条，逐条相同
+ok   M2-file-claimed-by-nobody: 声明 1 条、实测 1 条，逐条相同
+ok   M3-category-renamed: 声明 1 条、实测 1 条，逐条相同
+ok   M4-category-emptied: 声明 3 条、实测 3 条，逐条相同
+ok   M5-register-grows-by-one: 声明 2 条、实测 2 条，逐条相同
+ok   M6-six-names-reordered: 声明 1 条、实测 1 条，逐条相同
+ok   M7-overlap-over-the-limit: 声明 1 条、实测 1 条，逐条相同
+ok   M8-selector-points-nowhere: 声明 1 条、实测 1 条，逐条相同
+ok   M9-status-forged-green: 声明 2 条、实测 2 条，逐条相同
+ok   M10-check-without-a-sentence: 声明 1 条、实测 1 条，逐条相同
+ok   M11-local-path-in-the-artifact: 声明 1 条、实测 1 条，逐条相同
+ok   M12-a-reading-removed: 声明 2 条、实测 2 条，逐条相同
+ok   M13-a-timeout-that-kept-its-reading: 声明 2 条、实测 2 条，逐条相同
+ok   M14-source-fingerprint-tampered: 声明 1 条、实测 1 条，逐条相同
+ok   M15-a-timeout-left-in-a-full-artefact: 声明 2 条、实测 2 条，逐条相同
+T09.1 mutations: passed — 对照 0 条红，15 处变异，0 处与声明不符，回写完好
+WB-04b current formal queue passed; delivery commit and final evidence review remain

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T09.4",
-  "generatedAt": "2026-10-03T06:01:17.842Z",
+  "generatedAt": "2026-10-06T07:42:27.757Z",
   "productionReady": false,
   "syntheticOnly": true,
   "ipcConnected": false,
@@ -9,22 +9,22 @@
     {
       "id": "the-package-this-board-measured-exists-and-is-named-by-its-digest",
       "ok": true,
-      "detail": "解压点 C:\\Users\\29628\\AppData\\Local\\Temp\\t094-acceptance-packaged（仓库之外），包目录 true，档 2386171906 字节 sha256 670a65b3f0ca7d6d…"
+      "detail": "解压点 C:\\Users\\29628\\AppData\\Local\\Temp\\t094-acceptance-packaged（仓库之外），包目录 true，档 2386200973 字节 sha256 75752f10b369dcf3…"
     },
     {
       "id": "the-package-carries-the-engine-and-the-application-bundle-of-this-checkout",
       "ok": true,
-      "detail": "包内 5 份引擎模块与应出货的 15 份应用产物逐份与本工作树相同（out/ 下另有 18 份按声明未出货，包内一份也没有）"
+      "detail": "包内 5 份引擎模块与应出货的 14 份应用产物逐份与本工作树相同（out/ 下另有 20 份按声明未出货，包内一份也没有）"
     },
     {
       "id": "the-application-bundle-is-not-older-than-the-desktop-sources-it-is-compiled-from",
       "ok": true,
-      "detail": "out/ 最新一份是 2026-10-03T02:28:03.036Z（out/renderer/assets/error-boundary-acceptance-OU9u3YCY.js），desktop/ 最新一份是 2026-10-03T02:14:28.843Z（desktop/renderer/src/WorkspacePanel.tsx）；构建不早于它所编译的源码"
+      "detail": "out/ 最新一份是 2026-10-05T14:34:05.920Z（out/main/.wb04a-cancel-e8ff45b3-17e9-4c07-984a-9ed14c8aff05.mjs），desktop/ 最新一份是 2026-10-05T09:34:54.238Z（desktop/electron/release/release-controller.ts）；构建不早于它所编译的源码"
     },
     {
       "id": "every-session-ran-to-its-own-conclusion",
       "ok": true,
-      "detail": "三个应用会话 phase=completed/completed/completed，错误 0/0/0 条；引擎两段退出码 review-publish=0、agent-read=0（应用 286628/4087/2908 ms）"
+      "detail": "三个应用会话 phase=completed/completed/completed，错误 0/0/0 条；引擎两段退出码 review-publish=0、agent-read=0（应用 272074/3250/2708 ms）"
     },
     {
       "id": "the-application-is-the-packages-own-and-not-a-node-process-wearing-it",
@@ -34,7 +34,7 @@
     {
       "id": "the-window-was-created-and-the-renderer-was-observed-through-the-real-bridge",
       "ok": true,
-      "detail": "窗口 1 个、渲染层 did-finish-load 后 125 ms 判定 settled，桥接面 [\"request\",\"getStatus\",\"cancel\"]"
+      "detail": "窗口 1 个、渲染层 did-finish-load 后 116 ms 判定 settled，桥接面 [\"request\",\"getStatus\",\"cancel\"]"
     },
     {
       "id": "every-modal-was-answered-by-a-scripted-rule-or-is-recorded-as-unmatched",
@@ -44,17 +44,17 @@
     {
       "id": "step-1-the-material-was-imported-and-carries-the-digest-the-ocr-policy-allows",
       "ok": true,
-      "detail": "materialId c710f509-8504-45bc-939e-b02e77cce0dc，48533 字节，sha256 a31356d5a034ae73…（与 ocr-policy 允许的那一枚逐位相同），扩展名 .pdf"
+      "detail": "materialId d10e0865-da98-468b-9155-bc81b753983b，48533 字节，sha256 a31356d5a034ae73…（与 ocr-policy 允许的那一枚逐位相同），扩展名 .pdf"
     },
     {
       "id": "step-2-the-ocr-ran-in-the-package-and-the-engine-that-did-it-is-named",
       "ok": true,
-      "detail": "路由 force-mineru → mineru 3.4.5，作业 283569 ms、2 页（2 页打了分）"
+      "detail": "路由 force-mineru → mineru 3.4.5，作业 269001 ms、2 页（2 页打了分）"
     },
     {
       "id": "step-5-the-workspace-was-reopened-in-a-second-process-before-any-publish",
       "ok": true,
-      "detail": "另起进程只给工作区目录重开：workspaceRecovered true、选的是工作区自己的目录 true，恢复 1 份文书、1 条路由，案件标签「T09.4 全新目录旅程」，4087 ms"
+      "detail": "另起进程只给工作区目录重开：workspaceRecovered true、选的是工作区自己的目录 true，恢复 1 份文书、1 条路由，案件标签「T09.4 全新目录旅程」，3250 ms"
     },
     {
       "id": "step-3-every-finding-was-decided-and-the-replay-stands-ready-to-publish",
@@ -64,17 +64,17 @@
     {
       "id": "step-3-the-safe-document-was-re-cut-and-its-reasons-are-counted",
       "ok": true,
-      "detail": "安全文本收敛（1 轮），0 处处置、去掉 0 个字符、拒掉 0 条引用，报告摘要 3fb3c2ab6a0c35bd…"
+      "detail": "安全文本收敛（1 轮），0 处处置、去掉 0 个字符、拒掉 0 条引用，报告摘要 f28804dc4fd70111…"
     },
     {
       "id": "step-4-a-version-was-published-and-the-release-area-says-so-with-no-objection",
       "ok": true,
-      "detail": "版本号 5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e（v4 UUID，与本台点名的一致），清单摘要 c987348ec9e2648a…，4 条、7715 字节；发布区 self-consistent，版本 1 个、暂存 0 个、台账 idle"
+      "detail": "版本号 5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e（v4 UUID，与本台点名的一致），清单摘要 788283f412162ef3…，4 条、7715 字节；发布区 self-consistent，版本 1 个、暂存 0 个、台账 idle"
     },
     {
       "id": "step-4-the-pointer-on-disk-is-the-three-key-shape-the-application-writes",
       "ok": true,
-      "detail": "指针键集恰好 manifestSha256/releaseId/schemaVersion，releaseId 5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e，manifestSha256 c987348ec9e2648a…（与版本的清单摘要逐位相同）"
+      "detail": "指针键集恰好 manifestSha256/releaseId/schemaVersion，releaseId 5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e，manifestSha256 788283f412162ef3…（与版本的清单摘要逐位相同）"
     },
     {
       "id": "step-4-the-version-relations-are-recorded-in-the-internal-area-and-not-in-the-agent-folder",
@@ -104,7 +104,7 @@
     {
       "id": "the-application-can-still-open-the-case-the-publisher-has-published-into",
       "ok": true,
-      "detail": "发布之后同一个案子再开一次：workspaceRecovered=true，选的是工作区自己的目录 true，恢复 1 份文书、1 条路由（发布区里此时有指针与 versions/5f1c8f4a…，2908 ms）"
+      "detail": "发布之后同一个案子再开一次：workspaceRecovered=true，选的是工作区自己的目录 true，恢复 1 份文书、1 条路由（发布区里此时有指针与 versions/5f1c8f4a…，2708 ms）"
     },
     {
       "id": "the-artefact-carries-counts-and-digests-and-no-document-text",
@@ -119,8 +119,8 @@
   ],
   "measurements": {
     "archive": {
-      "bytes": 2386171906,
-      "sha256": "670a65b3f0ca7d6da35d9a9745a6c0bd6759ae16fee0530796b44a9c1d5c34da"
+      "bytes": 2386200973,
+      "sha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789"
     },
     "extraction": {
       "insideRepository": false,
@@ -130,15 +130,15 @@
       "engine": [],
       "bundle": [],
       "bundleDriftCount": 0,
-      "bundleFileCount": 33,
-      "shippedBundleFileCount": 15,
+      "bundleFileCount": 34,
+      "shippedBundleFileCount": 14,
       "bundleExtra": [],
       "bundleWithheld": []
     },
     "sessions": {
       "first": {
         "exit": 0,
-        "ms": 286628,
+        "ms": 272074,
         "steps": [
           "identity-compared",
           "package-entry-imported",
@@ -154,11 +154,11 @@
       },
       "beforePublish": {
         "exit": 0,
-        "ms": 4087
+        "ms": 3250
       },
       "afterPublish": {
         "exit": 0,
-        "ms": 2908
+        "ms": 2708
       }
     },
     "engine": {
@@ -199,7 +199,7 @@
       ]
     },
     "material": {
-      "materialId": "c710f509-8504-45bc-939e-b02e77cce0dc",
+      "materialId": "d10e0865-da98-468b-9155-bc81b753983b",
       "name": "合成扫描件.pdf",
       "bytes": 48533,
       "sha256": "a31356d5a034ae732074a6e086319a4122213510d0e828f0631bd5995e0fb7b3",
@@ -208,13 +208,13 @@
     "ocr": {
       "engine": "mineru",
       "version": "3.4.5",
-      "ms": 283569,
+      "ms": 269001,
       "pages": 2
     }
   },
   "sourceSha256": {
     "tools/portable/run-journey-acceptance.mjs": "9320693fc21bcead3bf8e83b9f7f7e43872cb7787b590062c4954eb5c50cf9c6",
-    "tools/portable/journey/main.mjs": "7147504cdc318f2e31451ba6ab3a8ba930dbb28c85f5540149221f0e1ce65b6f",
+    "tools/portable/journey/main.mjs": "6502260885415267b35bf05794e79654270f067ddb56ccfeec910ac2afcec6d9",
     "tools/portable/journey/engine_journey.py": "e5440c99978f0ec4d2e03837f198b601b5d0aca2c2e96b8ae3e59930d1fe3b28",
     "tools/portable/journey/package.json": "d40a65c28013af3ffc4954d08ac71c60e8436e4f67b938420bacdcfe310d3288",
     "desktop/electron/workspace/workspace-store.ts": "a4d32ec6e6dc1aaade899d1f27da56724a9fb4cf8c67f030589f2e1b1f12486d",

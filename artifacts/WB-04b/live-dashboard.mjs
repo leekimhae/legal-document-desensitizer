@@ -46,7 +46,7 @@ export function fragment(m){
  <p class="${stale?'warning':'secondary'}">日志最近更新 ${m.age===null?'未确认':`${Math.floor(m.age/1000)} 秒前`}${stale?' · 超过 10 分钟无新日志，需核查；不能据此认定卡死':''}</p>
  <table class="table"><thead><tr><th>#</th><th>门禁</th><th>实测状态</th><th>已用</th><th>退出码</th></tr></thead><tbody>${rows}<tr><td>10</td><td>证据复核 / 清理 / 本地提交</td><td>○ 待最终确认</td><td>—</td><td>—</td></tr></tbody></table>
  <details open><summary>最近执行活动</summary><pre>${escape(m.activity.join('\n'))}</pre></details>
- <p class="secondary">门禁数量不代表耗时百分比。${m.state.status==='paused'?'已暂停；恢复时重新评估剩余耗时。':'剩余粗估 6–9 小时（20:54 估算，未自动重估）；失败需修复则延后。'}整体尚未收口。</p>
+ <p class="secondary">门禁数量不代表耗时百分比。${m.state.status==='paused'?'已暂停；恢复时重新评估剩余耗时。':m.state.resumedFrom?'按暂停记录续跑；保留前四项，当前矩阵完成后重新估计剩余时长。':'剩余粗估 6–9 小时（20:54 估算，未自动重估）；失败需修复则延后。'}整体尚未收口。</p>
  </div>`;
 }
 export function page(m){return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15"><title>WB-04b 实时验收</title><style>:root{color-scheme:light dark;--foreground:light-dark(#202428,#e4e8ec);--background:light-dark(#fafafa,#151719);--muted:light-dark(#e1e4e8,#30353a);--muted-foreground:light-dark(#59636e,#a6b0ba);--border:light-dark(#d4d9df,#384049);--accent:light-dark(#e7eef7,#253347);--accent-foreground:var(--foreground);--viz-series-1:light-dark(#3d70ac,#80ade1);--viz-series-2:light-dark(#528060,#94c5a2);--destructive:light-dark(#aa3434,#ef9999)}body{margin:0;padding:28px;background:var(--background);font:15px/1.6 system-ui,sans-serif;max-width:980px;margin:auto}h2{margin:0}a{color:inherit}</style></head><body><p>自动刷新：15 秒 · 只读观测</p>${fragment(m)}</body></html>`;}

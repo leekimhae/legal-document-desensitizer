@@ -5,6 +5,8 @@ import {createHash,randomUUID} from 'node:crypto';
 import {createReadStream,existsSync} from 'node:fs';
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
+import {validateRetained} from './resume-checkpoint.mjs';
+const resume=process.argv.includes('--resume');
 const repo=resolve('.'),base=join(repo,'artifacts/WB-04b'),id=randomUUID();
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const paths=execFileSync('git',['-c','core.quotepath=false','ls-files','--','desktop','python-core/desensitizer_core','contracts','tools','tests/product','package.json','README.md','docs/产品设计与分阶段任务书.md'],{encoding:'utf8',windowsHide:true}).trim().split(/\r?\n/);
@@ -33,12 +35,25 @@ async function run(name,args,env={}){
 }
 try{
  await mkdir(base,{recursive:true});
- for(const p of ['artifacts/WB-04b/sensitive-window-current.json','artifacts/WB-04/packaged-release-ui.json','artifacts/WB-04/adoption-matrix.json','artifacts/WB-04/cancel-matrix.json','artifacts/WB-04/discard-window.json','artifacts/T09.4/journey-acceptance.json',...['session-first.json','session-restart-before-publish.json','session-restart-after-publish.json','engine-review-publish.json','engine-agent-read.json'].map(n=>`artifacts/T09.4/${n}`),'artifacts/T09.1/full-regression-acceptance.json','artifacts/T09.1/full-regression-mutations.json'])await preserve(p);
- frozen=await hashes();state.archiveSha256=await streamSha(archive);state.sourceFiles=paths.length;state.sourceManifest=freezePath;await writeFile(freezePath,JSON.stringify({id,sha256:frozen},null,2)+'\n');await save();
- await run('packaged-sensitive-formal',['tools/portable/run-packaged-release-ui.mjs'],{WB04B_UI:'1'});
- await run('sensitive-window-formal',['--experimental-strip-types','tools/acceptance/run-release-sign-recovery-window.mjs']);
- await run('discard-window-formal',['--experimental-strip-types','tools/acceptance/run-release-discard-window-wb04b.mjs']);
- await run('adoption-matrix-formal',['--experimental-strip-types','tools/acceptance/run-release-adoption-matrix.mjs']);
+ for(const p of ['artifacts/WB-04b/post-lock-formal-progress.json','artifacts/WB-04b/post-lock-cancel-matrix-formal.log','artifacts/WB-04b/sensitive-window-current.json','artifacts/WB-04/packaged-release-ui.json','artifacts/WB-04/adoption-matrix.json','artifacts/WB-04/cancel-matrix.json','artifacts/WB-04/discard-window.json','artifacts/T09.4/journey-acceptance.json',...['session-first.json','session-restart-before-publish.json','session-restart-after-publish.json','engine-review-publish.json','engine-agent-read.json'].map(n=>`artifacts/T09.4/${n}`),'artifacts/T09.1/full-regression-acceptance.json','artifacts/T09.1/full-regression-mutations.json'])await preserve(p);
+ if(resume){
+  const checkpoint=JSON.parse(await readFile(join(base,'user-pause-20261006-recovery.json')));
+  const paused=JSON.parse(await readFile(statePath));assert.equal(paused.status,'paused');assert.equal(paused.id,checkpoint.queueId);
+  state.steps=await validateRetained(checkpoint,async p=>sha(await readFile(join(repo,p))));
+  frozen=JSON.parse(await readFile(checkpoint.sourceManifest)).sha256;
+  assert.deepEqual(paths.slice().sort(),Object.keys(frozen).sort(),'Frozen source membership changed');
+  Object.assign(state,{archiveSha256:checkpoint.archiveSha256,sourceFiles:paths.length,sourceManifest:checkpoint.sourceManifest,resumedFrom:checkpoint.queueId,resumedAt:new Date().toISOString(),interruptedRuns:paused.steps.filter(r=>r.status==='paused')});
+  await unchanged();
+ }else{
+  frozen=await hashes();state.archiveSha256=await streamSha(archive);state.sourceFiles=paths.length;state.sourceManifest=freezePath;await writeFile(freezePath,JSON.stringify({id,sha256:frozen},null,2)+'\n');
+ }
+ await save();
+ if(!resume){
+  await run('packaged-sensitive-formal',['tools/portable/run-packaged-release-ui.mjs'],{WB04B_UI:'1'});
+  await run('sensitive-window-formal',['--experimental-strip-types','tools/acceptance/run-release-sign-recovery-window.mjs']);
+  await run('discard-window-formal',['--experimental-strip-types','tools/acceptance/run-release-discard-window-wb04b.mjs']);
+  await run('adoption-matrix-formal',['--experimental-strip-types','tools/acceptance/run-release-adoption-matrix.mjs']);
+ }
  await run('cancel-matrix-formal',['--experimental-strip-types','tools/acceptance/run-release-cancel-matrix.mjs']);
  await run('legacy-journey-formal',['tools/portable/run-journey-acceptance.mjs']);
  await run('current-prerequisite-contracts',['--experimental-strip-types','--test',

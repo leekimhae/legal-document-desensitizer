@@ -84,6 +84,11 @@ const engineSources = [
   'python-core/desensitizer_core/sensitive/vault.py',
   'python-core/desensitizer_core/sensitive/audit.py',
   'python-core/desensitizer_core/sensitive/signature.py',
+  'tools/sensitive/signature_writer.py',
+  'tools/sensitive/signature-native-writer.mjs',
+  'tools/sensitive/prepare-signature-append.py',
+  'desktop/electron/paths/native-broker.ts',
+  'desktop/native/PathBroker.cs',
 ];
 const unitSuites = ['test_sensitive_signature.py'];
 const artifactPath = join(root, 'artifacts/T08.4/release-signature-acceptance.json');
@@ -92,7 +97,8 @@ const contractPinPath = 'contracts/sensitive/release-signature-v1.json';
 const sha256 = (text) => createHash('sha256').update(text.replaceAll('\r\n', '\n'), 'utf8').digest('hex');
 const fingerprint = (text) => sha256(text).slice(0, 16);
 const run = (args, input) => spawnSync(python, ['-B', ...args],
-  { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 180_000, input });
+  { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 180_000, input,
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
 
 const checks = [];
 const record = (id, ok, detail) => checks.push({ id, ok: Boolean(ok), detail });
@@ -252,40 +258,15 @@ const MUTATIONS = [
   { id: 'M7',
     file: 'python-core/desensitizer_core/sensitive/vault.py',
     change: '落点判定不再拒绝发布区（本层是委托金库的）',
-    declared: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
-      'the-publish-area-is-refused-even-with-the-right-section',
-      'a-forbidden-destination-leaves-no-half-written-file',
-      'both-languages-answer-the-destination-question-the-same-way',
-      'a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code'],
-    observed: ['unit-test_sensitive_signature', 'every-case-observed-exactly-what-it-declared',
-      'the-publish-area-is-refused-even-with-the-right-section',
-      'a-forbidden-destination-leaves-no-half-written-file',
-      'both-languages-answer-the-destination-question-the-same-way',
-      'a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code'],
-    note: '**这条变异改的是金库，不是本层**，而它照样打红本台六条检查——'
-      + '这就是「本层把落点判定的次序委托给金库」为真的实测证据：'
-      + '若本层自己实现了一遍判定，改金库不会动这里分毫；'
-      + '若本层只是**照抄**了一遍判定，那么两侧会在同一处一起错，对表反而是绿的。'
-      + '六条：单测；电池里发布区用例声明 TARGET_FORBIDDEN 而实得 null；'
-      + '具名检查「发布区即便带着正确的分区也被拒」；'
-      + '「被拒的落点不留半个文件」——它现在不再被拒，于是文件**真的落在了发布区**，'
-      + '这是这条变异最坏的后果；两语言落点对表分叉（both-languages-…）；'
-      + '以及「两种错法都错」的用例现在按另一个原因被拒（a-destination-wrong-in-both-ways-…）。' },
+    declared: ['unit-test_sensitive_signature', 'both-languages-answer-the-destination-question-the-same-way', 'a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code'],
+    observed: ['unit-test_sensitive_signature', 'both-languages-answer-the-destination-question-the-same-way', 'a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code'],
+    note: "删除 Python 金库发布区拒绝后，单测与两条目标分类对表仍打红；工具侧新增 TS 分类与原生边界继续拒绝实际发布区写入，因此外部落盘及电池拒绝检查保持通过。这是新增纵深防护的实际读数，未删改这些行为断言。" },
   { id: 'M8',
-    file: 'python-core/desensitizer_core/sensitive/signature.py',
-    change: '台账以覆盖方式打开而不是追加',
-    declared: ['the-ledger-accumulates-across-signatures'],
-    observed: ['the-ledger-accumulates-across-signatures'],
-    note: '这是全表唯一的单元素失败集，**而它只能是单元素**：'
-      + '诚实的第一次写入、以及「已签过的版本再签一次被拒」那条路径，'
-      + '在追加与覆盖两种写法下留下的是同一份文件；'
-      + '唯一能分开它们的是往同一份台账里签进**两个不同版本**之后数行数，'
-      + '而「一个版本签一次」这条规则恰恰排除了用同一版本做这件事，'
-      + '所以这份两行的台账只存在于本台的开头读数里，电池里根本造不出来。'
-      + '失败集很小不等于覆盖不足，它是「唯一性规则把可观察面收窄到这个程度」的读数。'
-      + '（这条失败自述第一稿写的是「两次签署后台账为 2 行」，'
-      + '措辞里没有一个失败标记词，元检查因此把这条**通过**的检查判红——'
-      + '**元检查是有效的，不是装饰**；改成「未累积，只有 N 行：第二次写入覆盖了第一次」后两处都绿。）' },
+    file: 'tools/sensitive/signature-native-writer.mjs',
+    change: '受信任 writer 删除已有台账再创建（覆盖而不是追加）',
+    declared: ['unit-test_sensitive_signature', 'the-ledger-accumulates-across-signatures'],
+    observed: ['unit-test_sensitive_signature', 'the-ledger-accumulates-across-signatures'],
+    note: "变异迁移到实际工具侧 Native writer，删除既有台账再重建模拟覆盖；第二个版本写入后，单测与累积行数检查均打红。首次正常签署和重复签署拒绝保持通过。该 writer 源码也已加入来源绑定。" },
   { id: 'M9',
     file: 'desktop/shared/sensitive-contract.ts',
     change: 'TS 孪生去掉复核人的门（只改 TS）',

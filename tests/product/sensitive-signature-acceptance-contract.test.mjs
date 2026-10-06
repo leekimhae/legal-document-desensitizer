@@ -369,7 +369,7 @@ test('the evidence is bound to the current engine sources', async () => {
   assert.ok(bound.length >= 8, 'every source the behaviour passes through must be bound');
   const stale = [];
   for (const [path, hash] of bound) {
-    assert.match(path, /^(python-core\/desensitizer_core\/sensitive\/[a-z_]+\.py|tools\/sensitive\/sensitive_harness\.py|tools\/sensitive\/export-signature-contract\.mjs|python-core\/tests\/test_sensitive_signature\.py|desktop\/shared\/sensitive-contract\.ts)$/, path);
+    assert.match(path, /^(python-core\/desensitizer_core\/sensitive\/[a-z_]+\.py|tools\/sensitive\/(?:sensitive_harness\.py|export-signature-contract\.mjs|signature_writer\.py|signature-native-writer\.mjs|prepare-signature-append\.py)|python-core\/tests\/test_sensitive_signature\.py|desktop\/shared\/sensitive-contract\.ts|desktop\/electron\/paths\/native-broker\.ts|desktop\/native\/PathBroker\.cs)$/, path);
     if (digest(await readFile(join(root, path), 'utf8')) !== hash) stale.push(path);
   }
   // Collected rather than asserted one by one, so the failure names every source
@@ -388,7 +388,9 @@ test('the evidence is bound to the current engine sources', async () => {
     'python-core/desensitizer_core/sensitive/vault.py',
     'python-core/desensitizer_core/sensitive/audit.py',
     'python-core/tests/test_sensitive_signature.py',
-    'desktop/shared/sensitive-contract.ts'])
+    'desktop/shared/sensitive-contract.ts', 'tools/sensitive/signature_writer.py',
+    'tools/sensitive/signature-native-writer.mjs', 'tools/sensitive/prepare-signature-append.py',
+    'desktop/electron/paths/native-broker.ts', 'desktop/native/PathBroker.cs'])
     assert.ok(path in artifact.sourceSha256, `${path} 必须被绑定`);
   // The two vector tables must each carry both answers, or "the two languages
   // agree" is satisfied by two classifiers that refuse everything.

@@ -1,0 +1,39 @@
+✔ sign request admits exactly the approved scalar binding (3.0422ms)
+✔ sign returns fixed metadata bound to request, never document or ledger (3.6188ms)
+✔ existing signature refusals remain named channel responses (0.9774ms)
+✔ sign controller checks liveness, cancellation and the exact job answer (2.9256ms)
+✔ signature record digest keeps its pinned 32 hex width; release bindings keep 64 (0.4123ms)
+✔ signature append uses expected pre-state and preserves winner on stale CAS (153.4522ms)
+✔ artifact writer rejects other paths before I/O (0.1886ms)
+✔ pure signing job uses the real host with no material or ledger file ACL (65611.5899ms)
+✔ append before acknowledgement is reconciled once on restart and token replay (326.1764ms)
+✔ a partial signing line is indeterminate and never silently repaired (190.3307ms)
+✔ standalone truncated ledger preserves bytes and records only safe refusal metadata (100.2052ms)
+✔ malformed complete line remains invalid, and empty ledger permits signing (190.2019ms)
+✔ refusal receipt directory replacement is denied without writing outside (100.2284ms)
+✔ replay survives a later signature but detects mutation of its own segment (344.9043ms)
+✔ Main signs native-read facts and replay performs no second engine calculation (738.7776ms)
+✔ changed current report/readiness is refused before calculation or signing (301.0419ms)
+✔ material changed while engine calculates is refused before append (401.7937ms)
+sign-stage 2026-10-06T14:42:26.634Z preparing 
+sign-stage 2026-10-06T14:42:59.535Z prepared 
+sign-stage 2026-10-06T14:42:59.564Z started 
+sign-stage 2026-10-06T14:42:59.649Z starting 0
+sign-stage 2026-10-06T14:42:59.649Z checking 10
+sign-stage 2026-10-06T14:42:59.702Z exited 
+sign-stage 2026-10-06T14:43:30.729Z cleaned 
+✔ Main commits the actual AppContainer engine line and replays without another host (64547.142ms)
+✔ native signature control creates once, appends another version and refuses duplicates (633.0954ms)
+✔ native signature refuses hardlink after the bound read without outside writes (204.0713ms)
+✔ native signature refuses junction after the bound read without outside writes (197.6314ms)
+✔ native signature refuses content-cas after the bound read without outside writes (210.6516ms)
+✔ native signature refuses first-create-collision after the bound read without outside writes (201.2406ms)
+✔ direct native adapter refuses raw traversal before normalization erases it (3.8356ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135594.0974

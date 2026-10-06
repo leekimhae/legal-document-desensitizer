@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const definitions = [
   ['Main-native-normal-and-replacement', '产品签署写入防护', '正常追加、检查后目录联接与硬链接替换；拒绝攻击且外部文件不变。'],
@@ -12,6 +13,13 @@ const definitions = [
   ['all-new-io-entry-attacks-and-runtime-private-content', '其余入口与敏感内容', '补测发布、映射、恢复、审计入口及日志、响应、临时文件、发布产物。'],
 ];
 const lanes = [['passed', '已通过'], ['failed', '需修复'], ['blocked', '权限阻塞'], ['pending', '待验收']];
+const repairChecks = ['native-repair', 'python-repair', 'signature-board', 'signature-mutations',
+  'signature-contract', 'lint', 'typecheck', 'schema', 'dashboard'];
+const repairSources = ['python-core/desensitizer_core/sensitive/signature.py',
+  'tools/sensitive/signature-native-writer.mjs', 'tools/sensitive/signature_writer.py',
+  'tools/sensitive/prepare-signature-append.py', 'out/native/PathBroker.exe', 'out/native/SidecarHost.exe',
+  'desktop/electron/release/release-sign-intent.ts', 'desktop/shared/sensitive-contract.ts',
+  'contracts/sensitive/release-signature-v1.json'];
 const escape = value => String(value ?? '').replace(/[&<>"']/g,
   char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const time = value => new Date(value).toLocaleString('zh-CN', {
@@ -19,7 +27,7 @@ const time = value => new Date(value).toLocaleString('zh-CN', {
   hour: '2-digit', minute: '2-digit', second: '2-digit',
 });
 
-export function model(report, now = Date.now()) {
+export function model(report, now = Date.now(), repairProgress = null, repair = null) {
   if (report?.task !== 'WB-05' || report.productionReady !== false ||
       !Array.isArray(report.gates) || report.gates.length !== definitions.length ||
       !Number.isFinite(Date.parse(report.generatedAt))) throw new Error('证据格式不完整');
@@ -46,15 +54,46 @@ export function model(report, now = Date.now()) {
         (name === 'signature-snapshot' || row.pass === row.tests && row.fail === 0);
       return { label, reading: passed ? `${row.tests}/${row.tests}` : '未确认' };
     });
-  return { tasks, counts, suites, now, evidenceAt: report.generatedAt, closed: false,
+  if (repairProgress && (repairProgress.task !== 'WB-05' ||
+      !['running', 'failed', 'verified'].includes(repairProgress.status) ||
+      !Number.isFinite(Date.parse(repairProgress.updatedAt)))) throw new Error('修复证据格式无效');
+  if (repair) {
+    if (repair.task !== 'WB-05' || repair.status !== 'verified' || repair.productionReady !== false ||
+        !Number.isFinite(Date.parse(repair.generatedAt)) ||
+        JSON.stringify(repair.findings) !== JSON.stringify(['WB05-01', 'WB05-02']) ||
+        !Array.isArray(repair.executions) || repair.executions.length !== repairChecks.length ||
+        !repairChecks.every(name => repair.executions.some(e => e.name === name)) ||
+        repair.executions.some(e => e.exitCode !== 0 || !e.log || !repair.bindings?.[e.log]) ||
+        !repairSources.every(path => /^[a-f0-9]{64}$/.test(repair.bindings?.[path] ?? '')) ||
+        repair.cleanup?.ownedNativeProcesses !== 0 || repair.cleanup?.ownedTemporaryRootsRemoved !== true)
+      throw new Error('修复复验不完整');
+    for (const task of tasks.filter(t => ['retained-legacy-seal-replacement', 'signature-truncated-distinct-code'].includes(t.id))) {
+      task.status = 'passed';
+      task.measurement = task.id.startsWith('retained') ? '路径写入已迁到原生适配器；正常操作与检查后替换反例通过。'
+        : '截断独立错误码与提示已接通；原始字节保留，拒绝记录仅含安全元数据。';
+    }
+    for (const [status] of lanes) counts[status] = tasks.filter(t => t.status === status).length;
+  }
+  return { tasks, counts, suites, now, repairProgress, repair, evidenceAt: report.generatedAt, closed: false,
     sourceHead: report.sourceHead ?? '未登记', evidence: report.evidence ?? {}, cleanup: report.cleanup };
 }
 
 export async function snapshot(root) {
-  return model(JSON.parse(await readFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), 'utf8')));
+  let repairProgress = null;
+  try { repairProgress = JSON.parse(await readFile(join(root, 'artifacts/WB-05/repair-progress.json'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  let repair = null;
+  try { repair = JSON.parse(await readFile(join(root, 'artifacts/WB-05/repair-verification.json'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (repair) for (const [path, hash] of Object.entries(repair.bindings ?? {})) {
+    if (!/^[a-f0-9]{64}$/.test(hash) || path.includes('..') || /^(?:[\\/]|[A-Za-z]:)/.test(path)) throw new Error('复验绑定无效');
+    if (createHash('sha256').update(await readFile(join(root, path))).digest('hex') !== hash) throw new Error('复验来源已漂移');
+  }
+  return model(JSON.parse(await readFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), 'utf8')), Date.now(), repairProgress, repair);
 }
 
 export function page(m) {
+  const progress = m.repairProgress ? `<p><strong>修复阶段登记：${escape(m.repairProgress.activeFinding)}</strong> · ${escape(m.repairProgress.phase)}<br>登记于 ${escape(time(m.repairProgress.updatedAt))}；首轮门禁结论保留，修复复验结果另行登记。</p>` : '<p>当前报告没有运行中任务登记，尚不进入 WB-06。</p>';
   const columns = lanes.map(([status, label]) => `<section class="lane ${status}">
     <h2><span class="dot"></span>${label}<span class="count">${m.counts[status]}</span></h2>
     ${m.tasks.filter(t => t.status === status).map(t => `<article class="card">
@@ -79,8 +118,9 @@ export function page(m) {
     @media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){main{padding:18px}header{display:block}.meta{text-align:left;margin-top:15px}.board{grid-template-columns:1fr}.lane{min-height:0}}
     </style></head><body><main><header><div><span class="badge">WB-05 · 路径竞态与隐私边界</span><h1>任务看板</h1><p class="subtitle">已登记 ${m.tasks.length} 项门禁 · 每 15 秒自动刷新</p></div>
     <div class="meta">证据更新时间 ${escape(time(m.evidenceAt))}<br>本次读取 ${escape(time(m.now))}<br>北京时间</div></header>
-    <div class="notice"><strong>首轮验收尚未收口</strong><p>展示已登记证据；页面仅刷新读数。当前报告没有运行中任务登记，尚不进入 WB-06。</p></div>
-    <div class="board">${columns}</div><div class="suites"><span>已登记专项测试</span>${m.suites.map(s => `<span>${escape(s.label)}<strong>${escape(s.reading)}</strong></span>`).join('')}</div>
+    <div class="notice"><strong>首轮验收尚未收口</strong><p>展示已登记证据；页面仅刷新读数。</p>${progress}</div>
+    <div class="board">${columns}</div><div class="suites"><span>首轮历史专项测试</span>${m.suites.map(s => `<span>${escape(s.label)}<strong>${escape(s.reading)}</strong></span>`).join('')}</div>
+    ${m.repair ? `<div class="suites"><span>修复复验 ${escape(time(m.repair.generatedAt))}</span>${m.repair.executions.map(e => `<span>${escape(e.label)}<strong>${escape(e.reading ?? 'exit 0')}</strong></span>`).join('')}</div>` : ''}
     <details><summary>证据来源与上次清理</summary><p>受测起点：${escape(m.sourceHead)}</p>${cleanup}<p>原生攻击 ${escape(m.evidence.nativeRunId)}<br>符号链接诊断 ${escape(m.evidence.symlinkRunId)}<br>旧签署攻击 ${escape(m.evidence.legacyRunId)}</p><p><a href="/evidence">查看已登记原始记录</a></p></details>
     <footer>本机只读看板 · 合成验收范围 · 专项测试通过不等于全部验收完成 · productionReady=false</footer></main></body></html>`;
 }
@@ -91,7 +131,7 @@ export function createDashboardServer(root) {
     if (req.url !== '/' && req.url !== '/evidence') { res.writeHead(404); res.end(); return; }
     try {
       const raw = await readFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), 'utf8');
-      const m = model(JSON.parse(raw));
+      const m = await snapshot(root);
       res.writeHead(200, { 'Content-Type': req.url === '/' ? 'text/html; charset=utf-8' : 'application/json; charset=utf-8',
         'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
         'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'" });
@@ -106,7 +146,7 @@ export function createDashboardServer(root) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = resolve('.');
   const server = createDashboardServer(root);
-  server.listen(0, '127.0.0.1', async () => {
+  server.listen(Number(process.env.WB05_DASHBOARD_PORT ?? 0), '127.0.0.1', async () => {
     const url = `http://127.0.0.1:${server.address().port}/`;
     await writeFile(join(root, 'artifacts/WB-05/task-dashboard-address.json'),
       JSON.stringify({ task: 'WB-05', url, pid: process.pid, readOnly: true, startedAt: new Date().toISOString() }) + '\n');

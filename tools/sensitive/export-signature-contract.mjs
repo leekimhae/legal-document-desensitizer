@@ -22,6 +22,7 @@ const pinPath = join(root, 'contracts/sensitive/release-signature-v1.json');
 
 const harness = spawnSync(python, ['-B', 'tools/sensitive/sensitive_harness.py', 'signature'],
   { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 120_000,
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
     input: JSON.stringify({ op: 'contract' }) });
 if (harness.status !== 0) {
   console.error(`T08.4 contract export failed (${harness.status}): ${(harness.stderr ?? '').slice(0, 800)}`);

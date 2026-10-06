@@ -1,0 +1,118 @@
+✔ the regression artefact is a completed run and its status is derived from its own checks (0.5572ms)
+✔ every regression check explains itself in one line and a failed one says so (0.1251ms)
+✔ the six category names in the artefact are the task book T09.1 row own words, in order (1.3677ms)
+✖ every member file of a category has exactly one reading, and no reading is a stranger (0.8747ms)
+✔ measured long case chains receive bounded time and finish with real readings (0.1858ms)
+✖ the artefact is still true of the test files that exist now (5.2509ms)
+✔ every category was executed, read something, and is green or a declared red (0.6419ms)
+✔ the runs that produced the readings were allowed to finish, and a timeout took no reading (0.2194ms)
+✔ the red set is exactly the declared register, and the register stays small (0.1172ms)
+✔ no suite was cancelled or skipped into a green (0.1357ms)
+✔ the malicious-input category keeps a witness for each kind the task book lists (0.9985ms)
+✔ the artefact carries counts, fingerprints and check ids, never case content or a local path (4.5572ms)
+✖ the artefact is bound to the partition, the runner and the task book that produced it (0.7668ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (8.0247ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (1.2874ms)
+✔ initial project guidance remains bounded as historical records accumulate (0.4984ms)
+✔ the T08.4 status is the aggregate of its own checks, never a written-in conclusion (3.8085ms)
+✔ the four clauses of the task are each carried by named checks that exist (1.9721ms)
+✔ the battery is graded against its own declarations, key by key (0.823ms)
+✔ every refusal code the layer can report is reachable, and every one is named (0.6836ms)
+✔ a signature is a claim about a release, not a copy of it (0.8231ms)
+✔ the rule version is read out of the engine, and the artifact shows it has no entrance (1.7548ms)
+✔ the contract the artifact quotes is the pinned one, and the pin is valid (3.9571ms)
+✔ the evidence is bound to the current engine sources (4.2205ms)
+✔ the vectors travel as fingerprints, not as the text they screened (0.6688ms)
+✔ the control readings agree with the contract the pin declares (0.7269ms)
+✔ the artifact records its limitations, its handovers, and nothing secret (1.143ms)
+✔ the mutation record declares before it breaks, equals its measurement, and has one control (1.0058ms)
+✔ the checked-in pin is what the engine prints and what this language declares (0.9033ms)
+✔ the pin passes its own schema, and a pin that lost a clause does not (5.2974ms)
+✔ the four clauses of the task are four steps, each answered by its own kind (0.243ms)
+✔ the field table is closed, and every entry carries one of seven kinds (0.2081ms)
+✔ the reviewer is gated and the handle rewritten, by one screen and two policies (0.3271ms)
+✔ the reviewer twin agrees with the engine on the boundary between the gates (85.9411ms)
+✔ the three report states are three distinguishable names (0.1423ms)
+✔ the one-version-one-signature and destination rules are named (0.0976ms)
+✔ the vocabularies are declared, closed and disjoint (0.3071ms)
+✔ the destination rule is one rule: the publish area is refused first (0.4166ms)
+✔ the repeated rules agree with the publisher this package refuses to depend on (129.526ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 36
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 899.9632
+
+✖ failing tests:
+
+test at tests\product\full-regression-acceptance-contract.test.mjs:86:1
+✖ every member file of a category has exactly one reading, and no reading is a stranger (0.8747ms)
+  AssertionError [ERR_ASSERTION]: 集成: member files with no reading at all
+  + actual - expected
+  
+  + [
+  +   'tests/product/signature-native-writer.test.mjs'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/full-regression-acceptance-contract.test.mjs:95:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'tests/product/signature-native-writer.test.mjs' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\full-regression-acceptance-contract.test.mjs:127:1
+✖ the artefact is still true of the test files that exist now (5.2509ms)
+  AssertionError [ERR_ASSERTION]: the recorded file count no longer matches the tree: re-run the regression
+  
+  349 !== 351
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/full-regression-acceptance-contract.test.mjs:129:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 349,
+    expected: 351,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\full-regression-acceptance-contract.test.mjs:282:1
+✖ the artefact is bound to the partition, the runner and the task book that produced it (0.7668ms)
+  AssertionError [ERR_ASSERTION]: tools/regression/categories.mjs: changed since the regression ran — re-run it rather than editing the digest
+  + actual - expected
+  
+  + 'e1361b35a8d03fd74f82a978d802ebe51fe69974ba1c467ba56ce876ad15cf89'
+  - '6dce24fbafd9f7071c73b196fbc9ae8fc83518075650cb80f10afb57689f50db'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/full-regression-acceptance-contract.test.mjs:286:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'e1361b35a8d03fd74f82a978d802ebe51fe69974ba1c467ba56ce876ad15cf89',
+    expected: '6dce24fbafd9f7071c73b196fbc9ae8fc83518075650cb80f10afb57689f50db',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

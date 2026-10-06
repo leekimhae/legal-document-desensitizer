@@ -1,0 +1,53 @@
+✔ sign request admits exactly the approved scalar binding (2.5398ms)
+✔ sign returns fixed metadata bound to request, never document or ledger (3.4958ms)
+✔ existing signature refusals remain named channel responses (0.7676ms)
+✔ sign controller checks liveness, cancellation and the exact job answer (2.8254ms)
+✔ signature record digest keeps its pinned 32 hex width; release bindings keep 64 (0.5871ms)
+✔ signature append uses expected pre-state and preserves winner on stale CAS (117.6339ms)
+✔ artifact writer rejects other paths before I/O (0.1929ms)
+✖ pure signing job uses the real host with no material or ledger file ACL (410.4092ms)
+✔ append before acknowledgement is reconciled once on restart and token replay (326.0816ms)
+✔ a partial signing line is indeterminate and never silently repaired (186.3394ms)
+✔ standalone truncated ledger preserves bytes and records only safe refusal metadata (98.291ms)
+✔ malformed complete line remains invalid, and empty ledger permits signing (192.8806ms)
+✔ refusal receipt directory replacement is denied without writing outside (100.3318ms)
+✔ replay survives a later signature but detects mutation of its own segment (338.7954ms)
+✔ Main signs native-read facts and replay performs no second engine calculation (724.5271ms)
+✔ changed current report/readiness is refused before calculation or signing (283.0106ms)
+✔ material changed while engine calculates is refused before append (417.7404ms)
+sign-stage 2026-10-06T14:36:13.830Z preparing 
+✖ Main commits the actual AppContainer engine line and replays without another host (402.6826ms)
+✔ native signature control creates once, appends another version and refuses duplicates (603.2899ms)
+✔ native signature refuses hardlink after the bound read without outside writes (204.9923ms)
+✔ native signature refuses junction after the bound read without outside writes (201.7896ms)
+✔ native signature refuses content-cas after the bound read without outside writes (200.353ms)
+✔ native signature refuses first-create-collision after the bound read without outside writes (203.8771ms)
+✔ direct native adapter refuses raw traversal before normalization erases it (4.1239ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 22
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6132.3279
+
+✖ failing tests:
+
+test at tests\product\release-sign-engine-session.test.mjs:38:1
+✖ pure signing job uses the real host with no material or ledger file ACL (410.4092ms)
+  Error: 缺少必要的进程隔离。
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:90:24
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    code: 'ISOLATION_REQUIRED',
+    jobId: undefined
+  }
+
+test at tests\product\release-sign-job.test.mjs:104:1
+✖ Main commits the actual AppContainer engine line and replays without another host (402.6826ms)
+  Error: 缺少必要的进程隔离。
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:90:24
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    code: 'ISOLATION_REQUIRED',
+    jobId: undefined
+  }

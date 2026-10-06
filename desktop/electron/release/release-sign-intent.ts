@@ -78,9 +78,20 @@ export async function openSignIntent(broker: NativePathBroker, caseRoot: string,
     else return refuse('IDEMPOTENCY_INDETERMINATE');
   }
   // Validate the whole ledger, including unrelated releases, before any replay.
-  if (before !== null) {
+  if (before !== null && before.length > 0) {
+    // Keep truncation outside the parser catch: malformed complete JSON is a
+    // different refusal. Preserve the original ledger; record no raw content.
+    if (before.at(-1) !== 10) {
+      const anchor = await broker.inspect(caseRoot);
+      const receipt = { schemaVersion: 1, action: 'release.sign',
+        code: 'SENSITIVE_SIGN_LEDGER_TRUNCATED', requestId: input.requestId,
+        detectedAt: new Date().toISOString(), ledgerBytes: before.length, ledgerSha256: sha(before) };
+      await broker.writeNew(join(caseRoot, '04_审计与恢复', `signature-refusal-${randomUUID()}.json`),
+        Buffer.from(JSON.stringify(receipt) + '\n'),
+        { anchor: caseRoot, anchorIdentity: anchor.identity });
+      return refuse('SENSITIVE_SIGN_LEDGER_TRUNCATED');
+    }
     try {
-      if (!before.toString('utf8').endsWith('\n')) return refuse('SENSITIVE_SIGN_LEDGER_INVALID');
       const ids = new Set<string>();
       for (const text of new TextDecoder('utf-8', { fatal: true }).decode(before).slice(0, -1).split('\n')) {
         const reading = signatureCalculationSchema.safeParse({ line: `${text}\n`, record: JSON.parse(text) });

@@ -86,6 +86,8 @@ import sys
 
 REPO = Path(__file__).absolute().parents[2]
 sys.path.insert(0, str(REPO / 'python-core'))
+sys.path.insert(0, str(REPO / 'tools' / 'sensitive'))
+import signature_writer as signature_io
 from desensitizer_core import sensitive  # noqa: E402
 from desensitizer_core.sensitive import audit, container, recovery, resolution, signature, vault, verify  # noqa: E402
 
@@ -2628,8 +2630,8 @@ def _signature_battery(request):
     _, section, ledger = _signature_workspace(scratch, 'already-signed')
     first, _ = signature.record(honest_manifest, honest_report, honest_directory,
                                 'lawyer-001', '2026-09-16T12:00:00Z', 'run-7')
-    signature.seal([first], ledger)
-    control['sealed'] = len(signature.read_records(ledger))
+    signature_io.seal([first], ledger)
+    control['sealed'] = len(signature_io.read_records(ledger))
     control['directory'] = sorted(item.name for item in section.iterdir())
     run('already-signed-refused', {'refused': 'SENSITIVE_SIGN_ALREADY_SIGNED',
                                    'residue': [signature.SIGNATURE_NAME],
@@ -2637,7 +2639,7 @@ def _signature_battery(request):
         lambda: _signature_reseal(honest_manifest, honest_report, honest_directory,
                                   ledger),
         watch=('residue', 'fileWritten'), tree=section)
-    control['afterRefusedSecondSeal'] = len(signature.read_records(ledger))
+    control['afterRefusedSecondSeal'] = len(signature_io.read_records(ledger))
 
     # -- the ledger accumulates: two signatures, two lines
     #
@@ -2653,9 +2655,9 @@ def _signature_battery(request):
                                          'lawyer-001', '2026-09-16T12:00:00Z', 'run-7')
     other_document, _ = signature.record(other_manifest, other_report, other_directory,
                                          'lawyer-002', '2026-09-16T13:00:00Z', 'run-8')
-    signature.seal([first_document], running_ledger)
-    signature.seal([other_document], running_ledger)
-    accumulated = signature.read_records(running_ledger)
+    signature_io.seal([first_document], running_ledger)
+    signature_io.seal([other_document], running_ledger)
+    accumulated = signature_io.read_records(running_ledger)
     control['accumulated'] = len(accumulated)
     control['accumulatedReleases'] = sorted(entry['releaseId'] for entry in accumulated)
 
@@ -2674,6 +2676,13 @@ def _signature_battery(request):
                                   broken_ledger),
         watch=('residue', 'fileWritten'), tree=broken_ledger.parent)
 
+    _, _, truncated_ledger = _signature_workspace(scratch, 'ledger-truncated')
+    truncated_ledger.write_bytes(b'{"unfinished":true')
+    run('ledger-truncated-refused', {'refused': 'SENSITIVE_SIGN_LEDGER_TRUNCATED',
+                                   'residue': [signature.SIGNATURE_NAME], 'fileWritten': True},
+        lambda: _signature_reseal(honest_manifest, honest_report, honest_directory, truncated_ledger),
+        watch=('residue', 'fileWritten'), tree=truncated_ledger.parent)
+
     # -- the ledger lands internally, and never over the publish area
     #
     # The empty batch is here rather than with the record cases because it is the
@@ -2682,7 +2691,7 @@ def _signature_battery(request):
     # but never reached" fault, so the alternative to constructing the state is a
     # refusal nobody has ever seen fire.
     run('empty-batch-refused', {'refused': 'SENSITIVE_SIGN_INPUT_INVALID'},
-        lambda: signature.seal(
+        lambda: signature_io.seal(
             [], _signature_target(scratch, section=signature.SIGNATURE_SECTION)))
     for name, declared, kwargs in (
             ('publish-forbidden', {'refused': 'SENSITIVE_SIGN_TARGET_FORBIDDEN',
@@ -2741,7 +2750,7 @@ def _signature_refuse(root, manifest, report, directory, **kwargs):
     record, _ = signature.record(manifest, report, directory, 'lawyer-001',
                                  '2026-09-16T12:00:00Z', 'run-7')
     try:
-        signature.seal([record], target)
+        signature_io.seal([record], target)
     except signature.SignatureError:
         raise
     raise AssertionError('a signature seal was accepted at %s' % (kwargs,))
@@ -2757,7 +2766,7 @@ def _signature_reseal(manifest, report, directory, ledger):
     """
     record, _ = signature.record(manifest, report, directory, 'lawyer-002',
                                  '2026-09-16T13:00:00Z', 'run-8')
-    signature.seal([record], ledger)
+    signature_io.seal([record], ledger)
 
 
 def _signature_write_failure(root, manifest, report, directory):
@@ -2776,7 +2785,7 @@ def _signature_write_failure(root, manifest, report, directory):
     target.mkdir(parents=True, exist_ok=True)
     record, _ = signature.record(manifest, report, directory, 'lawyer-001',
                                  '2026-09-16T12:00:00Z', 'run-7')
-    signature.seal([record], target)
+    signature_io.seal([record], target)
 
 
 def refusal_codes():

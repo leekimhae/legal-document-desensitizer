@@ -33,7 +33,7 @@ test('sign returns fixed metadata bound to request, never document or ledger', (
 test('existing signature refusals remain named channel responses', () => {
   for (const code of ['SENSITIVE_SIGN_REPORT_ABSENT', 'SENSITIVE_SIGN_REPORT_DRIFT',
     'SENSITIVE_SIGN_REPORT_BLOCKED', 'SENSITIVE_SIGN_ALREADY_SIGNED',
-    'SENSITIVE_SIGN_LEDGER_INVALID', 'SENSITIVE_SIGN_REVIEWER_INVALID']) {
+    'SENSITIVE_SIGN_LEDGER_INVALID', 'SENSITIVE_SIGN_LEDGER_TRUNCATED', 'SENSITIVE_SIGN_REVIEWER_INVALID']) {
     const response = releaseFailure(input.requestId, code);
     assert.equal(releaseResponseSchema.safeParse(response).success, true, code);
     assert.notEqual(response.error.message, code);

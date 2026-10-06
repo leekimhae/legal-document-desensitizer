@@ -49,6 +49,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 REPO = Path(__file__).absolute().parents[2]
 sys.path.insert(0, str(REPO / 'python-core'))
+sys.path.insert(0, str(REPO / 'tools' / 'sensitive'))
+import signature_writer as signature_io  # noqa: E402
 from desensitizer_core.sensitive import audit, categories, signature, vault  # noqa: E402
 
 RELEASE = '94c448ee-a165-42e9-a449-268ace3c0520'
@@ -594,7 +596,7 @@ class SealTests(_Base):
         for candidate in candidates:
             with self.subTest(candidate=candidate):
                 with self.assertRaises(signature.SignatureError):
-                    signature.seal([candidate], self.ledger)
+                    signature_io.seal([candidate], self.ledger)
                 self.assertFalse(self.ledger.exists())
 
     def test_seal_rejects_changed_fields_even_with_a_recomputed_digest(self):
@@ -616,12 +618,12 @@ class SealTests(_Base):
                     candidate['recordDigest'] = signature.digest(
                         {key: item for key, item in candidate.items() if key != 'recordDigest'})
                     with self.assertRaises(signature.SignatureError):
-                        signature.seal([candidate], self.ledger)
+                        signature_io.seal([candidate], self.ledger)
                     self.assertFalse(self.ledger.exists())
 
     def test_seal_rejects_stale_digest_and_mixed_batch_without_appending(self):
         document = self.document()
-        signature.seal([document], self.ledger)
+        signature_io.seal([document], self.ledger)
         before = self.ledger.read_bytes()
         next_record = {**document, 'releaseId': DOCUMENT}
         next_record['recordDigest'] = signature.digest(
@@ -629,10 +631,10 @@ class SealTests(_Base):
         for changed in ({**next_record, 'reviewer': 'lawyer-002'},
                         {**next_record, 'recordDigest': '0' * 32}):
             with self.assertRaises(signature.SignatureError):
-                signature.seal([changed], self.ledger)
+                signature_io.seal([changed], self.ledger)
             self.assertEqual(self.ledger.read_bytes(), before)
         with self.assertRaises(signature.SignatureError):
-            signature.seal([next_record, {'releaseId': '33333333-3333-4333-8333-333333333333'}],
+            signature_io.seal([next_record, {'releaseId': '33333333-3333-4333-8333-333333333333'}],
                            self.ledger)
         self.assertEqual(self.ledger.read_bytes(), before)
 
@@ -646,14 +648,14 @@ class SealTests(_Base):
             return original(*args)
 
         with patch.object(signature, 'classify_target', side_effect=mutate_at_io_boundary):
-            self.assertEqual(signature.seal([document], self.ledger), 1)
-        self.assertEqual(signature.read_records(self.ledger), [expected])
+            self.assertEqual(signature_io.seal([document], self.ledger), 1)
+        self.assertEqual(signature_io.read_records(self.ledger), [expected])
 
     def test_seal_accepts_constructor_scrubbed_correlation(self):
         document = self.document(correlation_id='run-13800138000')
         self.assertIn(audit.REDACTION, document['correlationId'])
-        self.assertEqual(signature.seal([document], self.ledger), 1)
-        self.assertEqual(signature.read_records(self.ledger), [document])
+        self.assertEqual(signature_io.seal([document], self.ledger), 1)
+        self.assertEqual(signature_io.read_records(self.ledger), [document])
 
     """The write: one version signed once, and two unusable ledgers named apart."""
 
@@ -665,10 +667,10 @@ class SealTests(_Base):
 
     def test_one_signature_is_one_line_and_reads_back(self):
         document, _, _, _ = self.build()
-        self.assertEqual(signature.seal([document], self.ledger), 1)
+        self.assertEqual(signature_io.seal([document], self.ledger), 1)
         self.assertEqual(len([line for line in
                               self.ledger.read_text(encoding='utf-8').split('\n') if line]), 1)
-        self.assertEqual(signature.read_records(self.ledger)[0]['recordDigest'],
+        self.assertEqual(signature_io.read_records(self.ledger)[0]['recordDigest'],
                          document['recordDigest'])
 
     def test_a_version_that_already_has_a_signature_cannot_be_signed_again(self):
@@ -676,18 +678,18 @@ class SealTests(_Base):
         # signature, it is an amendment - and a ledger that quietly accepted it
         # would let the newest record silently re-attribute an older release.
         first, _, _, _ = self.build()
-        signature.seal([first], self.ledger)
+        signature_io.seal([first], self.ledger)
         second = self.document(reviewer='lawyer-002')
         self.assertNotEqual(second['recordDigest'], first['recordDigest'])
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([second], self.ledger)
+            signature_io.seal([second], self.ledger)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_ALREADY_SIGNED')
-        self.assertEqual(len(signature.read_records(self.ledger)), 1)
+        self.assertEqual(len(signature_io.read_records(self.ledger)), 1)
 
     def test_a_batch_carrying_one_release_twice_is_refused_before_anything_is_written(self):
         document, _, _, _ = self.build()
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([document, document], self.ledger)
+            signature_io.seal([document, document], self.ledger)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_ALREADY_SIGNED')
         self.assertFalse(self.ledger.exists())
 
@@ -704,12 +706,12 @@ class SealTests(_Base):
         self.ledger.write_text('not json at all\n', encoding='utf-8')
         document, _, _, _ = self.build()
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([document], self.ledger)
+            signature_io.seal([document], self.ledger)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_LEDGER_INVALID')
         self.ledger.unlink()
         self.ledger.mkdir()
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([document], self.ledger)
+            signature_io.seal([document], self.ledger)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_WRITE_FAILED')
         self.assertEqual(sorted(item.name for item in self.section.iterdir()),
                          [signature.SIGNATURE_NAME])
@@ -719,20 +721,20 @@ class SealTests(_Base):
         publish = self.scratch / vault.PUBLISH_ROOT_NAME / signature.SIGNATURE_SECTION
         publish.mkdir(parents=True, exist_ok=True)
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([document], publish / signature.SIGNATURE_NAME)
+            signature_io.seal([document], publish / signature.SIGNATURE_NAME)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
         self.assertEqual(sorted(item.name for item in publish.iterdir()), [])
 
     def test_an_empty_batch_is_refused_rather_than_creating_an_empty_file(self):
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([], self.ledger)
+            signature_io.seal([], self.ledger)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_INPUT_INVALID')
         self.assertFalse(self.ledger.exists())
 
     def test_a_record_with_an_unknown_field_is_refused_at_the_write(self):
         document, _, _, _ = self.build()
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([{**document, 'documentText': '整篇原文'}], self.ledger)
+            signature_io.seal([{**document, 'documentText': '整篇原文'}], self.ledger)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_FIELD_UNKNOWN')
         self.assertFalse(self.ledger.exists())
 
@@ -740,14 +742,14 @@ class SealTests(_Base):
         # A writer that returned the text would leave a second copy of the ledger in
         # the caller's log, which is the one thing an accumulating record must not do.
         document, _, _, _ = self.build()
-        self.assertEqual(signature.seal([document], self.ledger), 1)
+        self.assertEqual(signature_io.seal([document], self.ledger), 1)
 
     def test_the_ledger_is_written_with_lf_endings_and_one_object_per_line(self):
         document, _, _, _ = self.build()
-        signature.seal([document], self.ledger)
+        signature_io.seal([document], self.ledger)
         raw = self.ledger.read_bytes()
         self.assertNotIn(b'\r\n', raw)
-        self.assertEqual(len(signature.read_records(self.ledger)), 1)
+        self.assertEqual(len(signature_io.read_records(self.ledger)), 1)
 
 
 @unittest.skipUnless(os.name == 'nt', 'real Windows junction boundary')
@@ -765,7 +767,7 @@ class JunctionSealTests(_Base):
         section = self.scratch / signature.SIGNATURE_SECTION
         self.junction(section, publish)
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([self.document()], section / signature.SIGNATURE_NAME)
+            signature_io.seal([self.document()], section / signature.SIGNATURE_NAME)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
         self.assertEqual(list(publish.iterdir()), [])
 
@@ -778,9 +780,9 @@ class JunctionSealTests(_Base):
         section.mkdir()
         link = section / 'nested'
         self.junction(link, publish)
-        with patch.object(signature, 'read_records', side_effect=AssertionError('must not read')):
+        with patch.object(signature_io, '_call', side_effect=AssertionError('must not invoke writer')):
             with self.assertRaises(signature.SignatureError) as caught:
-                signature.seal([self.document()], link / signature.SIGNATURE_NAME)
+                signature_io.seal([self.document()], link / signature.SIGNATURE_NAME)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
         self.assertEqual(stored.read_bytes(), b'protected sentinel\n')
 
@@ -790,7 +792,7 @@ class JunctionSealTests(_Base):
         link = self.scratch / 'case-alias'
         self.junction(link, outside)
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([self.document()], link / signature.SIGNATURE_SECTION / signature.SIGNATURE_NAME)
+            signature_io.seal([self.document()], link / signature.SIGNATURE_SECTION / signature.SIGNATURE_NAME)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
         self.assertEqual(list((outside / signature.SIGNATURE_SECTION).iterdir()), [])
 
@@ -805,7 +807,7 @@ class JunctionSealTests(_Base):
         os.link(other, target)
         self.assertGreater(target.stat().st_nlink, 1)
         with self.assertRaises(signature.SignatureError) as caught:
-            signature.seal([self.document()], target)
+            signature_io.seal([self.document()], target)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
         self.assertEqual(other.read_bytes(), b'')
 
@@ -817,32 +819,20 @@ class JunctionSealTests(_Base):
         second = {**first, 'releaseId': DOCUMENT}
         second['recordDigest'] = signature.digest(
             {key: value for key, value in second.items() if key != 'recordDigest'})
-        self.assertEqual(signature.seal([first], target), 1)
-        self.assertEqual(signature.seal([second], target), 1)
-        self.assertEqual(signature.read_records(target), [first, second])
+        self.assertEqual(signature_io.seal([first], target), 1)
+        self.assertEqual(signature_io.seal([second], target), 1)
+        self.assertEqual(signature_io.read_records(target), [first, second])
 
-    def test_directory_redirected_after_ledger_read_is_rechecked_before_append(self):
-        section = self.scratch / signature.SIGNATURE_SECTION
-        section.mkdir()
-        target = section / signature.SIGNATURE_NAME
-        target.write_bytes(b'')
-        publish = self.scratch / vault.PUBLISH_ROOT_NAME
-        publish.mkdir()
-        saved = self.scratch / 'original-audit-directory'
-        original_read = signature.read_records
-
-        def redirect_after_read(path):
-            records = original_read(path)
-            section.rename(saved)
-            self.junction(section, publish)
-            return records
-
-        with patch.object(signature, 'read_records', side_effect=redirect_after_read):
+    def test_legacy_engine_path_api_refuses_before_any_file_access(self):
+        # The actual after-read junction attack is exercised by the native writer
+        # product suite. The engine compatibility API now accepts bytes only.
+        document = self.document()
+        target = self.scratch / signature.SIGNATURE_SECTION / signature.SIGNATURE_NAME
+        with patch('builtins.open', side_effect=AssertionError('must not open')):
             with self.assertRaises(signature.SignatureError) as caught:
-                signature.seal([self.document()], target)
+                signature.seal([document], target)
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_TARGET_FORBIDDEN')
-        self.assertEqual(list(publish.iterdir()), [])
-        self.assertEqual((saved / signature.SIGNATURE_NAME).read_bytes(), b'')
+        self.assertFalse(target.exists())
 
 
 class ContractTests(unittest.TestCase):

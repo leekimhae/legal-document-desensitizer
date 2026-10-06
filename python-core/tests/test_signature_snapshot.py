@@ -111,7 +111,9 @@ class SnapshotTests(_Base):
                        _canonical(document) + b'\n' + _canonical(document) + b'\n'):
             with self.subTest(ledger=ledger), self.assertRaises(signature.SignatureError) as caught:
                 self.prepare([document], ledger)
-            self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_LEDGER_INVALID')
+            expected = ('SENSITIVE_SIGN_LEDGER_TRUNCATED' if ledger and not ledger.endswith(b'\n')
+                        else 'SENSITIVE_SIGN_LEDGER_INVALID')
+            self.assertEqual(caught.exception.code, expected)
 
 
 if __name__ == '__main__':

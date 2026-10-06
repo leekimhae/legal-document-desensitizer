@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T08.4",
-  "generatedAt": "2026-09-20T01:04:18.164Z",
+  "generatedAt": "2026-10-06T14:44:25.852Z",
   "signVersion": "sensitive-signature-v1",
   "recordVersion": "release-signature-v1",
   "vaultVersion": "sensitive-vault-v1",
@@ -10,10 +10,10 @@
   "measurements": {
     "unitSuites": 1,
     "unitTestCount": 72,
-    "batteryCaseCount": 33,
+    "batteryCaseCount": 34,
     "batteryDisagreementCount": 0,
-    "namedRefusalCount": 15,
-    "observedRefusalCount": 15,
+    "namedRefusalCount": 16,
+    "observedRefusalCount": 16,
     "fieldCount": 13,
     "fieldKindCount": 7,
     "clauseCount": 4,
@@ -554,6 +554,36 @@
       ]
     },
     {
+      "caseId": "ledger-truncated-refused",
+      "declared": {
+        "fileWritten": true,
+        "refused": "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "observed": {
+        "declared": {
+          "fileWritten": true,
+          "refused": "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+          "residue": [
+            "release-signatures.jsonl"
+          ]
+        },
+        "fileWritten": true,
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "watch": [
+        "residue",
+        "fileWritten"
+      ]
+    },
+    {
       "caseId": "empty-batch-refused",
       "declared": {
         "refused": "SENSITIVE_SIGN_INPUT_INVALID"
@@ -945,7 +975,7 @@
   ],
   "contract": {
     "path": "contracts/sensitive/release-signature-v1.json",
-    "sha256": "06308d6d512d36c3ca27116ca46164887a9d06dbec47b93a5db02941a6a39e26",
+    "sha256": "64a7f8702e8305eee8ac1e0d433328a48b8569da903bf0365efef082e85d3be1",
     "schemaVersion": 1,
     "signatureSection": "04_审计与恢复",
     "signatureName": "release-signatures.jsonl",
@@ -1007,6 +1037,7 @@
       "SENSITIVE_SIGN_MATERIAL_MISMATCH",
       "SENSITIVE_SIGN_ALREADY_SIGNED",
       "SENSITIVE_SIGN_LEDGER_INVALID",
+      "SENSITIVE_SIGN_LEDGER_TRUNCATED",
       "SENSITIVE_SIGN_TARGET_FORBIDDEN",
       "SENSITIVE_SIGN_WRITE_FAILED"
     ]
@@ -1015,12 +1046,17 @@
     "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
     "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
-    "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
-    "python-core/desensitizer_core/sensitive/signature.py": "51007b5be0101cf216015dc62d6c6a4a4fc41a3f5e4a2d897b108349ba95be9e",
-    "tools/sensitive/sensitive_harness.py": "c188fa35c2a35721eb735fa97cac7aef9c453d9b86f6bea16c13228ebe42398c",
-    "tools/sensitive/export-signature-contract.mjs": "cf9c99e1f825add9463da1e3602ee8f71ecf0f3f29d0fb725360ae5b1ef59c2b",
-    "python-core/tests/test_sensitive_signature.py": "345291c05092e938b4ff852fd0d262a083586b8d0fc88d82b6c8b6b8d6944001",
-    "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b"
+    "python-core/desensitizer_core/sensitive/audit.py": "ec770d7d33dbbd510d7df6db488cb6e741b38a6ce155d702df0e00682d0c8f6e",
+    "python-core/desensitizer_core/sensitive/signature.py": "a8b9a4f183ee1272c14960a2cc27b175386e1fd2b286038263bb7a795f2afe67",
+    "tools/sensitive/signature_writer.py": "27a8248d99ee95afe9ba95c3e3e2c90b51cfb20cd78345f727c7758fd6ee8303",
+    "tools/sensitive/signature-native-writer.mjs": "d64bc1751018470cda36414b8e4f6f5844c30e9c305b09aeaffe0ce0dede7c5d",
+    "tools/sensitive/prepare-signature-append.py": "c1bdf253c59ee6a6393e4129eb7b1e5ef2e7fa52bfb2617036b1e7884bb9799c",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "tools/sensitive/sensitive_harness.py": "5c40d1a4351623729895cb3909042cae29b3b61257fb0dc93417f192e34ec10e",
+    "tools/sensitive/export-signature-contract.mjs": "1a0eff1f6724585a173bd94582143f296d2313cd0a004b6b947eb065aeed65b5",
+    "python-core/tests/test_sensitive_signature.py": "5f8ca2b66d8ab0dc1a9f8ecbe40bc5fd82af3556bd54e78b77aa175143ca1877",
+    "desktop/shared/sensitive-contract.ts": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0"
   },
   "mutations": [
     {
@@ -1141,33 +1177,29 @@
       "change": "落点判定不再拒绝发布区（本层是委托金库的）",
       "declared": [
         "unit-test_sensitive_signature",
-        "every-case-observed-exactly-what-it-declared",
-        "the-publish-area-is-refused-even-with-the-right-section",
-        "a-forbidden-destination-leaves-no-half-written-file",
         "both-languages-answer-the-destination-question-the-same-way",
         "a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code"
       ],
       "observed": [
         "unit-test_sensitive_signature",
-        "every-case-observed-exactly-what-it-declared",
-        "the-publish-area-is-refused-even-with-the-right-section",
-        "a-forbidden-destination-leaves-no-half-written-file",
         "both-languages-answer-the-destination-question-the-same-way",
         "a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code"
       ],
-      "note": "**这条变异改的是金库，不是本层**，而它照样打红本台六条检查——这就是「本层把落点判定的次序委托给金库」为真的实测证据：若本层自己实现了一遍判定，改金库不会动这里分毫；若本层只是**照抄**了一遍判定，那么两侧会在同一处一起错，对表反而是绿的。六条：单测；电池里发布区用例声明 TARGET_FORBIDDEN 而实得 null；具名检查「发布区即便带着正确的分区也被拒」；「被拒的落点不留半个文件」——它现在不再被拒，于是文件**真的落在了发布区**，这是这条变异最坏的后果；两语言落点对表分叉（both-languages-…）；以及「两种错法都错」的用例现在按另一个原因被拒（a-destination-wrong-in-both-ways-…）。"
+      "note": "删除 Python 金库发布区拒绝后，单测与两条目标分类对表仍打红；工具侧新增 TS 分类与原生边界继续拒绝实际发布区写入，因此外部落盘及电池拒绝检查保持通过。这是新增纵深防护的实际读数，未删改这些行为断言。"
     },
     {
       "id": "M8",
-      "file": "python-core/desensitizer_core/sensitive/signature.py",
-      "change": "台账以覆盖方式打开而不是追加",
+      "file": "tools/sensitive/signature-native-writer.mjs",
+      "change": "受信任 writer 删除已有台账再创建（覆盖而不是追加）",
       "declared": [
+        "unit-test_sensitive_signature",
         "the-ledger-accumulates-across-signatures"
       ],
       "observed": [
+        "unit-test_sensitive_signature",
         "the-ledger-accumulates-across-signatures"
       ],
-      "note": "这是全表唯一的单元素失败集，**而它只能是单元素**：诚实的第一次写入、以及「已签过的版本再签一次被拒」那条路径，在追加与覆盖两种写法下留下的是同一份文件；唯一能分开它们的是往同一份台账里签进**两个不同版本**之后数行数，而「一个版本签一次」这条规则恰恰排除了用同一版本做这件事，所以这份两行的台账只存在于本台的开头读数里，电池里根本造不出来。失败集很小不等于覆盖不足，它是「唯一性规则把可观察面收窄到这个程度」的读数。（这条失败自述第一稿写的是「两次签署后台账为 2 行」，措辞里没有一个失败标记词，元检查因此把这条**通过**的检查判红——**元检查是有效的，不是装饰**；改成「未累积，只有 N 行：第二次写入覆盖了第一次」后两处都绿。）"
+      "note": "变异迁移到实际工具侧 Native writer，删除既有台账再重建模拟覆盖；第二个版本写入后，单测与累积行数检查均打红。首次正常签署和重复签署拒绝保持通过。该 writer 源码也已加入来源绑定。"
     },
     {
       "id": "M9",
@@ -1219,22 +1251,22 @@
     {
       "id": "the-battery-runs",
       "ok": true,
-      "detail": "电池跑出 33 个用例，每个都带声明与实测"
+      "detail": "电池跑出 34 个用例，每个都带声明与实测"
     },
     {
       "id": "every-case-observed-exactly-what-it-declared",
       "ok": true,
-      "detail": "33 个用例的实测与事前声明逐键相等（含记录内容、落盘残留清单与失败码）"
+      "detail": "34 个用例的实测与事前声明逐键相等（含记录内容、落盘残留清单与失败码）"
     },
     {
       "id": "the-battery-contains-a-case-that-succeeds",
       "ok": true,
-      "detail": "3 个用例真的造出了记录（honest、correlation-rewritten-not-refused、reviewer-identifier-not-rewritten），而 30 个用例按名拒绝——「都被拒绝」因此不是本电池的普遍答案"
+      "detail": "3 个用例真的造出了记录（honest、correlation-rewritten-not-refused、reviewer-identifier-not-rewritten），而 31 个用例按名拒绝——「都被拒绝」因此不是本电池的普遍答案"
     },
     {
       "id": "every-named-refusal-was-actually-raised",
       "ok": true,
-      "detail": "15 个失败码各有用例真的触发过"
+      "detail": "16 个失败码各有用例真的触发过"
     },
     {
       "id": "a-name-is-refused-because-a-signature-names-an-identifier",
@@ -1509,7 +1541,7 @@
     {
       "id": "every-refusal-code-has-a-sentence-and-no-sentence-is-orphaned",
       "ok": true,
-      "detail": "15 个失败码各有中文自述，且没有多余的句子"
+      "detail": "16 个失败码各有中文自述，且没有多余的句子"
     },
     {
       "id": "the-contract-declares-the-five-field-rules",
@@ -1539,7 +1571,7 @@
     {
       "id": "every-source-a-mutation-touched-is-bound-by-this-artifact",
       "ok": true,
-      "detail": "变异触动的 3 份源码全部在 sourceSha256 里，「源没被动过」因此有对象可查"
+      "detail": "变异触动的 4 份源码全部在 sourceSha256 里，「源没被动过」因此有对象可查"
     },
     {
       "id": "the-mutation-record-carries-exactly-one-control",

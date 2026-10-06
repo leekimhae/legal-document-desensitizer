@@ -1,0 +1,40 @@
+F.E
+======================================================================
+ERROR: test_seal_is_pure_preparation_without_filesystem_access (test_sensitive_io_split.PureSignatureTests.test_seal_is_pure_preparation_without_filesystem_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sensitive\signature.py", line 811, in classify_target
+    vault.assert_mapping_target(path, publish_root, section)
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sensitive\vault.py", line 639, in assert_mapping_target
+    raise VaultError('SENSITIVE_VAULT_TARGET_FORBIDDEN')
+desensitizer_core.sensitive.vault.VaultError: SENSITIVE_VAULT_TARGET_FORBIDDEN
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_sensitive_io_split.py", line 18, in test_seal_is_pure_preparation_without_filesystem_access
+    result = signature.seal([record], None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sensitive\signature.py", line 885, in seal
+    classify_target(target, publish_root)
+  File "C:\Users\29628\Desktop\2026������������\python-core\desensitizer_core\sensitive\signature.py", line 813, in classify_target
+    raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN')
+desensitizer_core.sensitive.signature.SignatureError: SENSITIVE_SIGN_TARGET_FORBIDDEN
+
+======================================================================
+FAIL: test_missing_final_newline_is_truncated_not_generic_invalid (test_sensitive_io_split.PureSignatureTests.test_missing_final_newline_is_truncated_not_generic_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_sensitive_io_split.py", line 37, in test_missing_final_newline_is_truncated_not_generic_invalid
+    self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_LEDGER_TRUNCATED')
+AssertionError: 'SENSITIVE_SIGN_LEDGER_INVALID' != 'SENSITIVE_SIGN_LEDGER_TRUNCATED'
+- SENSITIVE_SIGN_LEDGER_INVALID
+?                       ^ ^ ^^
++ SENSITIVE_SIGN_LEDGER_TRUNCATED
+?                       ^^^ ^ ^^
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.022s
+
+FAILED (failures=1, errors=1)

@@ -193,6 +193,7 @@ SIGN_CODES = ('SENSITIVE_SIGN_INPUT_INVALID',
               'SENSITIVE_SIGN_MATERIAL_MISMATCH',
               'SENSITIVE_SIGN_ALREADY_SIGNED',
               'SENSITIVE_SIGN_LEDGER_INVALID',
+              'SENSITIVE_SIGN_LEDGER_TRUNCATED',
               'SENSITIVE_SIGN_TARGET_FORBIDDEN',
               'SENSITIVE_SIGN_WRITE_FAILED')
 
@@ -724,9 +725,11 @@ def prepare_append(records, ledger_bytes):
         raise SignatureError('SENSITIVE_SIGN_ALREADY_SIGNED')
     existing = []
     if ledger_bytes is not None:
+        if type(ledger_bytes) is bytes and ledger_bytes and not ledger_bytes.endswith(b'\n'):
+            raise SignatureError('SENSITIVE_SIGN_LEDGER_TRUNCATED')
         try:
-            if type(ledger_bytes) is not bytes or (ledger_bytes and not ledger_bytes.endswith(b'\n')):
-                raise ValueError('incomplete ledger')
+            if type(ledger_bytes) is not bytes:
+                raise ValueError('invalid ledger bytes')
             for line in ledger_bytes.decode('utf-8').splitlines():
                 existing.append(_checked_record(json.loads(line, object_pairs_hook=_unique_object)))
             ids = [document['releaseId'] for document in existing]
@@ -859,65 +862,16 @@ def _checked_ledger_path(target, publish_root):
         raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN') from None
 
 
-def seal(records, target, publish_root=vault.PUBLISH_ROOT_NAME):
-    """Append signatures as whole lines, one version signed once.
+def seal(records, ledger_bytes=None):
+    """Pure compatibility entry: return prepared lines; never accept disk paths.
 
-    Two rules make this more than a writer.  The destination is judged *before*
-    anything is opened, so a forbidden path is refused without a file handle ever
-    having existed.  And the ledger is read first, because "one signature per
-    version" is the whole of what a signature means: a second record for a release
-    that already has one is not another signature, it is an amendment, and a ledger
-    that quietly accepted it would let the newest record silently re-attribute an
-    older release.  The refusal names the releases it would have duplicated.
-
-    Returns the number of lines written.  It does not return the text: a writer
-    that echoed what it wrote would leave a second copy of the ledger in the
-    caller's log.
+    Trusted Main callers own the identity/CAS-bound native write. A legacy path
+    call must fail before filesystem access rather than silently retaining a
+    second, path-based writer inside the isolated engine.
     """
-    if not isinstance(records, (list, tuple)) or not records:
-        raise SignatureError()
-    payloads = []
-    for document in records:
-        payloads.append(_checked_record(document))
-    incoming = [document['releaseId'] for document in payloads]
-    if len(set(incoming)) != len(incoming):
-        raise SignatureError('SENSITIVE_SIGN_ALREADY_SIGNED')
-    classify_target(target, publish_root)
-    target = _checked_ledger_path(target, publish_root)
-    directory = os.path.dirname(str(target))
-    if not directory or not os.path.isdir(directory):
+    if ledger_bytes is not None and type(ledger_bytes) is not bytes:
         raise SignatureError('SENSITIVE_SIGN_TARGET_FORBIDDEN')
-    existing = []
-    if os.path.exists(target):
-        if not os.path.isfile(target):
-            # Something that is not a file stands where the ledger goes.  Reading it
-            # is not the question - nothing was read - so answering
-            # `LEDGER_INVALID` would claim the ledger holds something unreadable.
-            # The write below is what diagnoses this, and the refusal is the honest
-            # name for it: nothing was appended and nothing was claimed about what
-            # the ledger already held.
-            raise SignatureError('SENSITIVE_SIGN_WRITE_FAILED')
-        try:
-            existing = [entry['releaseId'] for entry in read_records(target)]
-        except (OSError, ValueError, KeyError, TypeError):
-            # A ledger that *exists* and cannot be parsed proves nothing about what
-            # it already contains, and an unprovable "not signed yet" is exactly the
-            # state the uniqueness rule exists to refuse.
-            raise SignatureError('SENSITIVE_SIGN_LEDGER_INVALID') from None
-    clash = sorted(set(incoming) & set(existing))
-    if clash:
-        raise SignatureError('SENSITIVE_SIGN_ALREADY_SIGNED')
-    lines = ''.join(json.dumps(payload, ensure_ascii=False, sort_keys=True) + '\n'
-                    for payload in payloads)
-    _checked_ledger_path(target, publish_root)
-    try:
-        with open(target, 'a', encoding='utf-8', newline='\n') as handle:
-            handle.write(lines)
-            handle.flush()
-            os.fsync(handle.fileno())
-    except OSError:
-        raise SignatureError('SENSITIVE_SIGN_WRITE_FAILED') from None
-    return len(payloads)
+    return prepare_append(records, ledger_bytes)
 
 
 def contract():

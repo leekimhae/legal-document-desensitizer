@@ -1,0 +1,18 @@
+✔ sign request admits exactly the approved scalar binding (2.7855ms)
+✔ sign returns fixed metadata bound to request, never document or ledger (3.474ms)
+✔ existing signature refusals remain named channel responses (0.7975ms)
+✔ sign controller checks liveness, cancellation and the exact job answer (2.7321ms)
+✔ signature record digest keeps its pinned 32 hex width; release bindings keep 64 (0.4272ms)
+✔ append before acknowledgement is reconciled once on restart and token replay (314.5448ms)
+✔ a partial signing line is indeterminate and never silently repaired (185.409ms)
+✔ standalone truncated ledger preserves bytes and records only safe refusal metadata (99.2038ms)
+✔ malformed complete line remains invalid, and empty ledger permits signing (191.7472ms)
+✔ replay survives a later signature but detects mutation of its own segment (327.0622ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1347.6883

@@ -38,6 +38,7 @@ REPO = Path(__file__).resolve().parents[2]
 SIGNATURE = REPO / 'python-core/desensitizer_core/sensitive/signature.py'
 VAULT = REPO / 'python-core/desensitizer_core/sensitive/vault.py'
 CONTRACT = REPO / 'desktop/shared/sensitive-contract.ts'
+WRITER = REPO / 'tools/sensitive/signature-native-writer.mjs'
 NODE = 'node'
 
 # The checks that are *about* the mutation table rather than about the engine, and
@@ -145,8 +146,8 @@ MUTATIONS = [
     # second signature is written, and the count on disk is what shows it - a flag
     # the layer set would have looked exactly the same.
     ('M6', SIGNATURE, '写入前不再读台账（一个版本可以被签第二次）',
-     [("    existing = []\n    if os.path.exists(target):",
-       "    existing = []\n    if False:")]),
+     [("    if ledger_bytes is not None:\n",
+       "    if False:\n")]),
     # M7: the destination rule stops refusing the publish area.  The break is in the
     # vault rather than here, because this layer delegates the *ordering* to it -
     # and that delegation is the thing being measured: one change to one file turns
@@ -165,9 +166,11 @@ MUTATIONS = [
     # only reading that separates them is the line count after two signatures - and
     # two *different* releases are needed, because the uniqueness rule makes two
     # signatures for one release impossible.
-    ('M8', SIGNATURE, '台账以覆盖方式打开而不是追加',
-     [("        with open(target, 'a', encoding='utf-8', newline='\\n') as handle:",
-       "        with open(target, 'w', encoding='utf-8', newline='\\n') as handle:")]),
+    ('M8', WRITER, '受信任 writer 删除已有台账再创建（覆盖而不是追加）',
+     [("else await broker.append(path.target, bytes, { ...fence, identity: before.identity,\n"
+       "      expectedBytes: before.bytes.length, expectedDigest: normalizedDigest(before.bytes) });",
+       "else { await broker.remove(path.target, { ...fence, identity: before.identity });\n"
+       "      await broker.writeNew(path.target, bytes, fence); }")]),
     # M9: the TS twin loses the gate.  Only the cross-language table can see this -
     # the Python engine is untouched - which is the point: a form that accepted a
     # telephone number or a name as the reviewer would ship a field that accepts

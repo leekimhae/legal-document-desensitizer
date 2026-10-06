@@ -1,0 +1,14 @@
+.................E......................................................
+======================================================================
+ERROR: test_legacy_engine_path_api_refuses_before_any_file_access (test_sensitive_signature.JunctionSealTests.test_legacy_engine_path_api_refuses_before_any_file_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_sensitive_signature.py", line 832, in test_legacy_engine_path_api_refuses_before_any_file_access
+    signature.seal([document], self.ledger)
+                               ^^^^^^^^^^^
+AttributeError: 'JunctionSealTests' object has no attribute 'ledger'
+
+----------------------------------------------------------------------
+Ran 72 tests in 8.648s
+
+FAILED (errors=1)

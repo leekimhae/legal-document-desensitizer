@@ -7,6 +7,44 @@ import { once } from 'node:events';
 import { model, page, snapshot, createDashboardServer } from './task-dashboard.mjs';
 
 const evidence = JSON.parse(await readFile(new URL('initial-acceptance.json', import.meta.url), 'utf8'));
+test('repair progress is separate from failed acceptance evidence', () => {
+  const progress = { task: 'WB-05', status: 'running', activeFinding: 'WB05-01', phase: '正在修复', updatedAt: new Date().toISOString() };
+  const m = model(evidence, Date.now(), progress);
+  assert.equal(m.counts.failed, 2);
+  assert.match(page(m), /正在修复/);
+  assert.match(page(m), /修复阶段登记/);
+});
+
+test('verified repair overrides exactly two findings while preserving pending gates', () => {
+  const repair = { task: 'WB-05', status: 'verified', productionReady: false,
+    generatedAt: new Date().toISOString(), findings: ['WB05-01', 'WB05-02'],
+    executions: ['native-repair', 'python-repair', 'signature-board', 'signature-mutations',
+      'signature-contract', 'lint', 'typecheck', 'schema', 'dashboard'].map(name =>
+      ({ name, label: name, exitCode: 0, log: `${name}.log` })),
+    cleanup: { ownedNativeProcesses: 0, ownedTemporaryRootsRemoved: true },
+    bindings: Object.fromEntries(['python-core/desensitizer_core/sensitive/signature.py',
+      'tools/sensitive/signature-native-writer.mjs', 'tools/sensitive/signature_writer.py',
+      'tools/sensitive/prepare-signature-append.py', 'out/native/PathBroker.exe', 'out/native/SidecarHost.exe',
+      'desktop/electron/release/release-sign-intent.ts', 'desktop/shared/sensitive-contract.ts',
+      'contracts/sensitive/release-signature-v1.json', ...['native-repair', 'python-repair',
+        'signature-board', 'signature-mutations', 'signature-contract', 'lint', 'typecheck',
+        'schema', 'dashboard'].map(name => `${name}.log`)].map(path => [path, 'a'.repeat(64)])) };
+  const m = model(evidence, Date.now(), null, repair);
+  assert.deepEqual(m.counts, { passed: 3, failed: 0, blocked: 1, pending: 1 });
+  assert.equal(m.closed, false);
+  assert.equal(evidence.gates.filter(g => g.status === 'failed').length, 2);
+  assert.throws(() => model(evidence, Date.now(), null, { ...repair, executions: [{ exitCode: 1 }] }));
+});
+
+test('repair receipt becomes unconfirmed when bound source drifts', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'wb05-repair-board-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'artifacts/WB-05'), { recursive: true });
+  await writeFile(join(root, 'source.txt'), 'changed');
+  await writeFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), JSON.stringify(evidence));
+  await writeFile(join(root, 'artifacts/WB-05/repair-verification.json'), JSON.stringify({ bindings: { 'source.txt': 'a'.repeat(64) } }));
+  await assert.rejects(snapshot(root), /漂移/);
+});
 test('registered WB-05 results keep passed, failed, blocked and pending distinct', () => {
   const m = model(evidence, Date.parse('2026-10-06T13:00:00Z'));
   assert.deepEqual(m.counts, { passed: 1, failed: 2, blocked: 1, pending: 1 });

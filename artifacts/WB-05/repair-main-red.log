@@ -1,0 +1,65 @@
+✔ sign request admits exactly the approved scalar binding (2.5688ms)
+✔ sign returns fixed metadata bound to request, never document or ledger (3.395ms)
+✔ existing signature refusals remain named channel responses (0.8004ms)
+✔ sign controller checks liveness, cancellation and the exact job answer (2.7115ms)
+✔ signature record digest keeps its pinned 32 hex width; release bindings keep 64 (0.4062ms)
+✔ append before acknowledgement is reconciled once on restart and token replay (317.3695ms)
+✔ a partial signing line is indeterminate and never silently repaired (186.1829ms)
+✖ standalone truncated ledger preserves bytes and records only safe refusal metadata (89.6217ms)
+✖ malformed complete line remains invalid, and empty ledger permits signing (180.8435ms)
+✔ replay survives a later signature but detects mutation of its own segment (329.2612ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1335.0627
+
+✖ failing tests:
+
+test at tests\product\release-sign-intent.test.mjs:72:1
+✖ standalone truncated ledger preserves bytes and records only safe refusal metadata (89.6217ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: 操作未能完成。
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-intent.test.mjs:78:5
+      at async withCaseLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/commit-store.ts:415:12)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-intent.test.mjs:77:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: 操作未能完成。
+        at refuse (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-sign-intent.ts:16:49)
+        at openSignIntent (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-sign-intent.ts:90:22)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-intent.test.mjs:78:5
+        at async withCaseLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/commit-store.ts:415:12)
+        at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-intent.test.mjs:77:3)
+        at async Test.run (node:internal/test_runner/test:1389:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\release-sign-intent.test.mjs:97:1
+✖ malformed complete line remains invalid, and empty ledger permits signing (180.8435ms)
+  Error: 操作未能完成。
+      at refuse (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-sign-intent.ts:16:49)
+      at openSignIntent (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-sign-intent.ts:90:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-intent.test.mjs:107:19
+      at async withCaseLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/commit-store.ts:415:12)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-intent.test.mjs:106:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'SENSITIVE_SIGN_LEDGER_INVALID',
+    jobId: undefined
+  }

@@ -53,6 +53,7 @@ const pin = JSON.parse(await readFile(pinPath, 'utf8'));
 const engine = (() => {
   const result = spawnSync(python, ['-B', 'tools/sensitive/sensitive_harness.py', 'signature'],
     { cwd: root, encoding: 'utf8', input: JSON.stringify({ op: 'contract' }),
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
       maxBuffer: 64 * 1024 * 1024 });
   assert.equal(result.status, 0, `the contract must be printable: ${result.stderr}`);
   const printed = JSON.parse(result.stdout);
@@ -63,6 +64,7 @@ const engine = (() => {
 /** Run one Python expression-set and return its JSON, for the cross-module checks. */
 const askPython = (script) => {
   const result = spawnSync(python, ['-B', '-'], { cwd: root, encoding: 'utf8',
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
     input: script, maxBuffer: 64 * 1024 * 1024 });
   assert.equal(result.status, 0, `python 必须答得出：${result.stderr}`);
   return JSON.parse(result.stdout);

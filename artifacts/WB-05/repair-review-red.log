@@ -1,0 +1,43 @@
+✖ direct native adapter refuses raw traversal before normalization erases it (223.904ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 508.3633
+
+✖ failing tests:
+
+test at tests\product\signature-native-writer.test.mjs:53:1
+✖ direct native adapter refuses raw traversal before normalization erases it (223.904ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   code: 'SENSITIVE_SIGN_LEDGER_INVALID'
+  -   code: 'SENSITIVE_SIGN_TARGET_FORBIDDEN'
+    }
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/signature-native-writer.test.mjs:58:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: SENSITIVE_SIGN_LEDGER_INVALID
+        at fail (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/sensitive/signature-native-writer.mjs:11:44)
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/sensitive/signature-native-writer.mjs:39:31
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async withCaseLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/commit-store.ts:415:12)
+        at async writeSignatureLedger (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/sensitive/signature-native-writer.mjs:29:10)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/signature-native-writer.test.mjs:58:3)
+        at async Test.run (node:internal/test_runner/test:1389:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3),
+    expected: { code: 'SENSITIVE_SIGN_TARGET_FORBIDDEN' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -1786,7 +1786,7 @@ export const SENSITIVE_SIGN_CODES = [
   'SENSITIVE_SIGN_REPORT_ABSENT', 'SENSITIVE_SIGN_REPORT_DRIFT',
   'SENSITIVE_SIGN_REPORT_BLOCKED', 'SENSITIVE_SIGN_MATERIAL_MISSING',
   'SENSITIVE_SIGN_MATERIAL_MISMATCH', 'SENSITIVE_SIGN_ALREADY_SIGNED',
-  'SENSITIVE_SIGN_LEDGER_INVALID', 'SENSITIVE_SIGN_TARGET_FORBIDDEN',
+  'SENSITIVE_SIGN_LEDGER_INVALID', 'SENSITIVE_SIGN_LEDGER_TRUNCATED', 'SENSITIVE_SIGN_TARGET_FORBIDDEN',
   'SENSITIVE_SIGN_WRITE_FAILED',
 ] as const;
 export type SensitiveSignCode = typeof SENSITIVE_SIGN_CODES[number];
@@ -1806,8 +1806,9 @@ export const sensitiveSignMessages: Readonly<Record<SensitiveSignCode, string>> 
     SENSITIVE_SIGN_MATERIAL_MISMATCH: '材料的字节数或摘要与清单声明不一致，拒绝签署。',
     SENSITIVE_SIGN_ALREADY_SIGNED: '该发布版本已经有一份签署记录，本层不接受第二次签署。',
     SENSITIVE_SIGN_LEDGER_INVALID: '签署台账存在但读不出来，无法证明该版本尚未签署，拒绝写入。',
+    SENSITIVE_SIGN_LEDGER_TRUNCATED: '签署台账最后一行不完整，已保留原始内容并暂停签署；请先核验台账，不会自动截断。',
     SENSITIVE_SIGN_TARGET_FORBIDDEN: '签署台账只能写入内部区「审计与恢复」，且文件名必须固定。',
-    SENSITIVE_SIGN_WRITE_FAILED: '写入签署台账失败，未留下半行内容。',
+    SENSITIVE_SIGN_WRITE_FAILED: '写入签署台账失败，请核验台账状态；不会自动重试或删改已有内容。',
   });
 
 export const sensitiveSignCodeSchema = z.enum(SENSITIVE_SIGN_CODES);

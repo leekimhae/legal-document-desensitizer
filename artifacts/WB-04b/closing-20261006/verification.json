@@ -1,0 +1,57 @@
+{
+  "task": "WB-04b",
+  "status": "passed",
+  "productionReady": false,
+  "scope": "local Windows synthetic acceptance plus exact documentation registration",
+  "verifiedAt": "2026-10-06T11:46:08.855Z",
+  "originalFresh": {
+    "report": "artifacts\\WB-04b\\closing-20261006\\before\\artifacts\\T09.1\\full-regression-acceptance.json",
+    "sha256": "23706c24e45f2200b70229abe60fa9c26acebf5821ef3f089fea8b256aae1fbd",
+    "mode": "full",
+    "carriedFromPrevious": [],
+    "caseCount": 3115,
+    "checks": 20,
+    "mutations": 15
+  },
+  "documentationReplay": {
+    "producer": "tools/regression/run-full-regression.mjs",
+    "mode": "full",
+    "fresh": false,
+    "measuredThisRun": [
+      "单元:tests/product/project-navigation.test.mjs",
+      "契约:tests/product/release-manifest-contract.test.mjs"
+    ],
+    "carriedFromPrevious": [
+      "单元",
+      "契约",
+      "集成",
+      "端到端",
+      "隐私",
+      "恶意文件"
+    ],
+    "remeasuredFiles": 2,
+    "automaticClosingContract": true,
+    "unselectedReadingsUnchanged": true,
+    "currentSourceBindingsVerified": true,
+    "mutations": 15,
+    "restored": true
+  },
+  "changedDocuments": [
+    {
+      "path": "README.md",
+      "beforeSha256": "c5997c99b8d413566be80bf8d3368016b4a5692b01c5c4a8eb7dc12b0b7f1be1",
+      "afterSha256": "d34ecb07711fcf08bf9c3e26a1adf23a6b51571d54c4ac48d5656261ceff81dc",
+      "snapshot": "artifacts\\WB-04b\\closing-20261006\\before\\README.md"
+    },
+    {
+      "path": "docs/产品设计与分阶段任务书.md",
+      "beforeSha256": "1c880106dfcc243eb38141d983d42674e2d9b1a20a39e2a6f8631ec2b6caa9c7",
+      "afterSha256": "cc2f94d91c35dbb072085fb5918ed52cc08007bdf3f3f12cbb8b7118faa772e0",
+      "snapshot": "artifacts\\WB-04b\\closing-20261006\\before\\docs\\产品设计与分阶段任务书.md"
+    }
+  ],
+  "otherFrozenFilesUnchanged": 841,
+  "archiveSha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789",
+  "originalGateLogsAndNativeReportsUnchanged": true,
+  "noSourceWaiver": true
+}

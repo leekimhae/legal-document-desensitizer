@@ -1,0 +1,172 @@
+{
+  "id": "0dfe67d6-cef6-4c0c-9022-27077b356c44",
+  "task": "WB-04b",
+  "startedAt": "2026-10-06T02:26:21.587Z",
+  "status": "passed",
+  "steps": [
+    {
+      "name": "packaged-sensitive-formal",
+      "args": [
+        "tools/portable/run-packaged-release-ui.mjs"
+      ],
+      "startedAt": "2026-10-05T10:40:53.504Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-packaged-sensitive-formal.log",
+      "pid": 24524,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-05T11:00:56.373Z",
+      "logSha256": "4b2fd2cf6558e1fb0f79f9b723b266a442c01ebf2f82c81e0d87f1b1ce6a8677"
+    },
+    {
+      "name": "sensitive-window-formal",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-sign-recovery-window.mjs"
+      ],
+      "startedAt": "2026-10-05T11:01:01.820Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-sensitive-window-formal.log",
+      "pid": 11376,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-05T12:19:19.565Z",
+      "logSha256": "fd7635e6bf2ee46ef2a29eb0b19125bdc4dc63b07e1f56a377d5e301444f9c2b"
+    },
+    {
+      "name": "discard-window-formal",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-discard-window-wb04b.mjs"
+      ],
+      "startedAt": "2026-10-05T12:19:24.597Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-discard-window-formal.log",
+      "pid": 23760,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-05T12:26:15.639Z",
+      "logSha256": "9f55d2d5444e2ad215e7559bf469844a19f77520fe484d95570d4c7cbcaf9228"
+    },
+    {
+      "name": "adoption-matrix-formal",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-adoption-matrix.mjs"
+      ],
+      "startedAt": "2026-10-05T12:26:20.509Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-adoption-matrix-formal.log",
+      "pid": 4564,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-05T14:34:00.657Z",
+      "logSha256": "5cfb78b4200b1a1e589e104966290da813993314e89497211b2d89950a58b8b9"
+    },
+    {
+      "name": "cancel-matrix-formal",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-cancel-matrix.mjs"
+      ],
+      "startedAt": "2026-10-06T02:26:27.354Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-cancel-matrix-formal.log",
+      "pid": 3556,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-06T07:37:09.882Z",
+      "logSha256": "b365fa9eae126a889571f932956c0e4714661e5c902ee2734fcb4d1b0fdcffa3"
+    },
+    {
+      "name": "legacy-journey-formal",
+      "args": [
+        "tools/portable/run-journey-acceptance.mjs"
+      ],
+      "startedAt": "2026-10-06T07:37:15.360Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-legacy-journey-formal.log",
+      "pid": 25684,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-06T07:42:27.768Z",
+      "logSha256": "01f76d032f89e01983c8bc03a1cf529d8d5bd2fb1fb4e2bb568ef63049c6040c"
+    },
+    {
+      "name": "current-prerequisite-contracts",
+      "args": [
+        "--experimental-strip-types",
+        "--test",
+        "tests/product/release-matrices-acceptance-contract.test.mjs",
+        "tests/product/release-discard-window-acceptance-contract.test.mjs",
+        "tests/product/release-sign-recovery-acceptance-contract.test.mjs",
+        "tests/product/packaged-release-ui-acceptance-contract.test.mjs",
+        "tests/product/packaged-release-ipc-acceptance-contract.test.mjs",
+        "tests/product/release-manifest-contract.test.mjs",
+        "tests/product/portable-package-contract.test.mjs",
+        "tests/product/journey-acceptance-contract.test.mjs",
+        "tests/product/project-navigation.test.mjs"
+      ],
+      "startedAt": "2026-10-06T07:42:32.980Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-current-prerequisite-contracts.log",
+      "pid": 1496,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-06T07:42:35.527Z",
+      "logSha256": "2e056fb0868b32f4249a7cfde15e00c9b4d4aab7b8d2b31a759bad36d269eab5"
+    },
+    {
+      "name": "full-regression-fresh",
+      "args": [
+        "tools/regression/run-full-regression.mjs",
+        "--fresh"
+      ],
+      "startedAt": "2026-10-06T07:42:40.421Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-full-regression-fresh.log",
+      "pid": 11132,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-06T10:11:01.727Z",
+      "logSha256": "6dc43bf4a4f960d5a74bbae4c65a45aaa86112c87af000501c86a08d93e99a12"
+    },
+    {
+      "name": "full-regression-mutations",
+      "args": [
+        "tools/regression/run-full-regression-mutations.mjs"
+      ],
+      "startedAt": "2026-10-06T10:11:06.407Z",
+      "status": "passed",
+      "log": "artifacts/WB-04b/post-lock-full-regression-mutations.log",
+      "pid": 8348,
+      "exitCode": 0,
+      "signal": null,
+      "completedAt": "2026-10-06T10:11:08.848Z",
+      "logSha256": "ed348d926b64e4829859fc4be5622be2f1fba81af98dc4b0b4378626b4c9f5e0"
+    }
+  ],
+  "sourceMutationAllowedDuringNative": false,
+  "formalPass": true,
+  "archiveSha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789",
+  "sourceFiles": 843,
+  "sourceManifest": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04b\\post-lock-formal-source-0286b145-fdf6-43eb-84a8-62fcb3fa1837.json",
+  "resumedFrom": "0286b145-fdf6-43eb-84a8-62fcb3fa1837",
+  "resumedAt": "2026-10-06T02:26:21.605Z",
+  "interruptedRuns": [
+    {
+      "name": "cancel-matrix-formal",
+      "args": [
+        "--experimental-strip-types",
+        "tools/acceptance/run-release-cancel-matrix.mjs"
+      ],
+      "startedAt": "2026-10-05T14:34:05.717Z",
+      "status": "paused",
+      "log": "artifacts/WB-04b/post-lock-cancel-matrix-formal.log",
+      "pid": 15484,
+      "interruptedAt": "2026-10-05T16:38:03.072Z",
+      "interruptedNotPassed": true
+    }
+  ],
+  "completedAt": "2026-10-06T10:11:11.190Z"
+}

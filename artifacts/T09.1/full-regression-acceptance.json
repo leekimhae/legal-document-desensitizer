@@ -1,9 +1,13 @@
 {
   "schemaVersion": 1,
   "task": "T09.1",
-  "generatedAt": "2026-10-06T10:11:01.718Z",
+  "generatedAt": "2026-10-06T11:38:54.250Z",
   "mode": "full",
   "measuredThisRun": [
+    "单元:tests/product/project-navigation.test.mjs",
+    "契约:tests/product/release-manifest-contract.test.mjs"
+  ],
+  "carriedFromPrevious": [
     "单元",
     "契约",
     "集成",
@@ -11,7 +15,6 @@
     "隐私",
     "恶意文件"
   ],
-  "carriedFromPrevious": [],
   "discardedReadings": [],
   "productionReady": false,
   "syntheticOnly": true,
@@ -25,10 +28,10 @@
     "windowMs": 0,
     "reserveMs": 20000,
     "stoppedEarly": false,
-    "redo": false,
-    "elapsedMs": 8901222,
-    "plannedFiles": 354,
-    "attemptedFiles": 354,
+    "redo": true,
+    "elapsedMs": 2221,
+    "plannedFiles": 2,
+    "attemptedFiles": 2,
     "channels": [
       "open"
     ]
@@ -104,8 +107,8 @@
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 136523,
-        "measuredAt": "2026-10-06T07:44:57.637Z",
+        "durationMs": 136529,
+        "measuredAt": "2026-10-06T11:38:52.209Z",
         "verdict": "passed",
         "targets": [
           {
@@ -1501,7 +1504,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-10-06T07:43:33.280Z",
+            "measuredAt": "2026-10-06T11:38:52.209Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -1511,7 +1514,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 163,
+            "durationMs": 169,
             "red": []
           },
           {
@@ -2401,8 +2404,8 @@
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
-        "durationMs": 81666,
-        "measuredAt": "2026-10-06T07:46:19.793Z",
+        "durationMs": 81688,
+        "measuredAt": "2026-10-06T11:38:54.052Z",
         "verdict": "passed",
         "targets": [
           {
@@ -3437,7 +3440,7 @@
             "channel": "open",
             "kind": "node-test",
             "target": "tests/product",
-            "measuredAt": "2026-10-06T07:45:26.386Z",
+            "measuredAt": "2026-10-06T11:38:54.052Z",
             "timedOut": false,
             "status": 0,
             "crash": false,
@@ -3447,7 +3450,7 @@
             "fail": 0,
             "cancelled": 0,
             "skipped": 0,
-            "durationMs": 1811,
+            "durationMs": 1833,
             "red": []
           },
           {
@@ -6936,7 +6939,7 @@
     "tools/regression/run-full-regression.mjs": "e3f79c4f215167022a20d3075ee599f063db0b3f64b6da90f8f167eae47837d1",
     "tools/regression/test-process.mjs": "e96c7e6535cceddbc9f37d1cc0cc331210a02e908aec9cb7acbd675af3219693",
     "tests/product/full-regression-acceptance-contract.test.mjs": "c4acf926b3f7b71a7b7975ad447898afb785aed1b60a1fc5ed9a9b219d00710e",
-    "docs/产品设计与分阶段任务书.md": "1c880106dfcc243eb38141d983d42674e2d9b1a20a39e2a6f8631ec2b6caa9c7"
+    "docs/产品设计与分阶段任务书.md": "cc2f94d91c35dbb072085fb5918ed52cc08007bdf3f3f12cbb8b7118faa772e0"
   },
   "checks": [
     {
@@ -6972,7 +6975,7 @@
     {
       "id": "the-requested-subset-names-real-categories",
       "ok": true,
-      "detail": "本轮测量 6 段：单元、契约、集成、端到端、隐私、恶意文件"
+      "detail": "本轮测量 2 段：单元:tests/product/project-navigation.test.mjs、契约:tests/product/release-manifest-contract.test.mjs"
     },
     {
       "id": "every-category-has-a-reading",

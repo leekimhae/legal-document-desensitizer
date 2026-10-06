@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {registeredText,verifyRegistration,verifyTargetCarry} from './document-registration.mjs';
+const baseline='WB-04b 十四动作已接通，当前源码验收中；WB-04 收口依 WB-04b 当轮回归/变异门禁\nDoD 与六类验收保持原条款\n';
+test('state registration completes WB04b without changing its scope or requirements',()=>{const next=registeredText('README.md',baseline);assert.match(next,/WB-04b 已完成（本机合成验收）/);assert.match(next,/DoD 与六类验收保持原条款/);verifyRegistration('README.md',baseline,next);});
+test('refuse unrelated prose, changed requirements, unknown documents and incomplete baseline',()=>{const next=registeredText('README.md',baseline);assert.throws(()=>verifyRegistration('README.md',baseline,next.replace('六类','五类')));assert.throws(()=>verifyRegistration('README.md',baseline,next+'productionReady=true'));assert.throws(()=>registeredText('desktop/product.ts',baseline));assert.throws(()=>registeredText('README.md',baseline.replace('当前源码验收中','已经完成')));});
+test('official replay may replace the two selected readings but must preserve every other target',()=>{const old={measurements:{byCategory:[{name:'单元',targets:[{file:'tests/product/project-navigation.test.mjs',pass:5,measuredAt:'old'},{file:'tests/product/privacy.test.mjs',pass:8,measuredAt:'old'}]}]}};const next=structuredClone(old);next.measurements.byCategory[0].targets[0].measuredAt='new';verifyTargetCarry(old,next);next.measurements.byCategory[0].targets[1].pass=9;assert.throws(()=>verifyTargetCarry(old,next));});

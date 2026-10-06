@@ -1,0 +1,111 @@
+
+[wb04a-release +95ms] prepare trusted window
+[wb04a-release +541ms] stage synthetic PDF OCR and settle review
+[wb04a-release +1104ms] case request policy.get attempt 1
+[wb04a-release +1305ms] case answer policy.get OK 201ms
+[wb04a-release +1305ms] case request policy.set attempt 1
+[wb04a-release +1435ms] case answer policy.set OK 130ms
+[wb04a-release +1435ms] case request scan.run attempt 1
+[wb04a-release +1535ms] case answer scan.run BUSY 100ms
+[wb04a-release +2037ms] case request scan.run attempt 2
+[wb04a-boundary +33392ms] path-grant.applyAcl entry
+[wb04a-boundary +33486ms] path-grant.applyAcl exit OK
+[wb04a-release +61642ms] case answer scan.run OK 59605ms
+[wb04a-release +61642ms] case request resolve.run attempt 1
+[wb04a-boundary +92591ms] path-grant.applyAcl entry
+[wb04a-boundary +92689ms] path-grant.applyAcl exit OK
+[wb04a-release +121117ms] case answer resolve.run OK 59475ms
+[wb04a-release +121532ms] case request review.list attempt 1
+[wb04a-release +121905ms] case answer review.list OK 373ms
+[wb04a-release +121905ms] case request decisions.state attempt 1
+[wb04a-release +122196ms] case answer decisions.state OK 291ms
+[wb04a-release +122197ms] case request review.decide attempt 1
+[wb04a-release +122709ms] case answer review.decide OK 512ms
+[wb04a-release +122709ms] case request decisions.state attempt 1
+[wb04a-release +122997ms] case answer decisions.state OK 288ms
+[wb04a-release +122997ms] case request review.decide attempt 1
+[wb04a-release +123564ms] case answer review.decide OK 567ms
+[wb04a-boundary +155063ms] path-grant.applyAcl entry
+[wb04a-boundary +155158ms] path-grant.applyAcl exit OK
+[wb04a-boundary +214078ms] path-grant.applyAcl entry
+[wb04a-boundary +214193ms] path-grant.applyAcl exit OK
+[wb04a-boundary +274469ms] path-grant.applyAcl entry
+[wb04a-boundary +274569ms] path-grant.applyAcl exit OK
+[wb04a-boundary +333225ms] path-grant.applyAcl entry
+[wb04a-boundary +333323ms] path-grant.applyAcl exit OK
+[wb04a-boundary +391538ms] path-grant.applyAcl entry
+[wb04a-boundary +391640ms] path-grant.applyAcl exit OK
+[wb04a-boundary +451544ms] path-grant.applyAcl entry
+[wb04a-boundary +451640ms] path-grant.applyAcl exit OK
+[wb04a-boundary +510217ms] path-grant.applyAcl entry
+[wb04a-boundary +510321ms] path-grant.applyAcl exit OK
+[wb04a-boundary +570389ms] path-grant.applyAcl entry
+[wb04a-boundary +570486ms] path-grant.applyAcl exit OK
+[wb04a-boundary +629250ms] path-grant.applyAcl entry
+[wb04a-boundary +629351ms] path-grant.applyAcl exit OK
+[wb04a-release +657816ms] case request region.final-plan attempt 1
+[wb04a-release +657961ms] case answer region.final-plan BUSY 145ms
+[wb04a-release +658474ms] case request region.final-plan attempt 2
+[wb04a-boundary +689641ms] path-grant.applyAcl entry
+[wb04a-boundary +689742ms] path-grant.applyAcl exit OK
+[wb04a-boundary +748196ms] path-grant.applyAcl entry
+[wb04a-boundary +748300ms] path-grant.applyAcl exit OK
+[wb04a-release +776752ms] case answer region.final-plan OK 118278ms
+[wb04a-release +777876ms] case request review.preview attempt 1
+[wb04a-release +778055ms] case answer review.preview BUSY 179ms
+[wb04a-release +778557ms] case request review.preview attempt 2
+[wb04a-release +779631ms] case answer review.preview OK 1074ms
+[wb04a-release +779632ms] case request review.readiness attempt 1
+[wb04a-boundary +779632ms] case.handle.review.readiness entry
+[wb04a-boundary +810617ms] path-grant.applyAcl entry
+[wb04a-boundary +810718ms] path-grant.applyAcl exit OK
+[wb04a-boundary +869416ms] path-grant.applyAcl entry
+[wb04a-boundary +869517ms] path-grant.applyAcl exit OK
+[wb04a-boundary +897947ms] case.handle.review.readiness exit OK
+[wb04a-release +897948ms] case answer review.readiness OK 118316ms
+{"task":"WB-04a","phase":"prepare","runId":"4acf2f67-0e9e-4462-8769-4e32b3546304","status":"observed","checks":{"workspaceCreatedThroughRenderer":true,"reviewAndSafePageCompleted":true,"reviewedCasePrepared":true,"windowScreenshot":true}}
+
+matrix request review.confirm-preview attempt 1
+matrix answer review.confirm-preview OK
+matrix request release.plan attempt 1
+matrix answer release.plan OK
+matrix request release.publish attempt 1
+matrix answer release.publish OK
+matrix request release.status attempt 1
+matrix answer release.status OK
+matrix request review.list attempt 1
+matrix answer review.list OK
+matrix request decisions.state attempt 1
+matrix answer decisions.state OK
+matrix request review.decide attempt 1
+matrix answer review.decide OK
+matrix request release.recover attempt 1
+matrix answer release.recover SENSITIVE_RELEASE_PLAN_STALE
+{"id":"decision","response":{"protocolVersion":1,"requestId":"8d130100-6514-43af-a652-6c01abbafa0a","ok":false,"error":{"code":"SENSITIVE_RELEASE_PLAN_STALE","message":"计划算出来之后源变了，这次构建对着的不是那个计划","blockers":["PREVIEW_STALE","IMAGE_STALE"]}},"mutation":{"changedFiles":2},"candidate":{"present":true,"before":"3136a80a54cfddb1425164d9ae1059be60b7ebbc0aed228d8c4a9b3203c7cb88","after":"3136a80a54cfddb1425164d9ae1059be60b7ebbc0aed228d8c4a9b3203c7cb88"},"pointer":{"before":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","after":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","externalWrites":0},"nativeJournalCount":0}
+matrix request policy.get attempt 1
+matrix answer policy.get OK
+matrix request policy.set attempt 1
+matrix answer policy.set OK
+matrix request release.recover attempt 1
+matrix answer release.recover SENSITIVE_RELEASE_PLAN_STALE
+{"id":"policy","response":{"protocolVersion":1,"requestId":"435b0fec-fab2-4c38-9755-4d58343ee773","ok":false,"error":{"code":"SENSITIVE_RELEASE_PLAN_STALE","message":"计划算出来之后源变了，这次构建对着的不是那个计划","blockers":["POLICY_SCAN_STALE","PREVIEW_STALE","IMAGE_STALE"]}},"mutation":{"changedFiles":2},"candidate":{"present":true,"before":"3136a80a54cfddb1425164d9ae1059be60b7ebbc0aed228d8c4a9b3203c7cb88","after":"3136a80a54cfddb1425164d9ae1059be60b7ebbc0aed228d8c4a9b3203c7cb88"},"pointer":{"before":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","after":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","externalWrites":0},"nativeJournalCount":0}
+matrix request release.recover attempt 1
+matrix answer release.recover SENSITIVE_RELEASE_PLAN_STALE
+{"id":"safe-image","response":{"protocolVersion":1,"requestId":"f06d73dc-d0c4-4fa6-8987-ca0ec4be42b4","ok":false,"error":{"code":"SENSITIVE_RELEASE_PLAN_STALE","message":"计划算出来之后源变了，这次构建对着的不是那个计划","blockers":["PREVIEW_STALE","IMAGE_STALE"]}},"mutation":{"changedFiles":1},"candidate":{"present":true,"before":"3136a80a54cfddb1425164d9ae1059be60b7ebbc0aed228d8c4a9b3203c7cb88","after":"3136a80a54cfddb1425164d9ae1059be60b7ebbc0aed228d8c4a9b3203c7cb88"},"pointer":{"before":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","after":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","externalWrites":0},"nativeJournalCount":0}
+matrix request release.recover attempt 1
+matrix answer release.recover SENSITIVE_PUBLISH_CANDIDATE_DRIFT
+{"id":"report","response":{"protocolVersion":1,"requestId":"2fea71b3-166c-41a9-9026-4224b8cb7ad5","ok":false,"error":{"code":"SENSITIVE_PUBLISH_CANDIDATE_DRIFT","message":"校验过的候选与正在提交的候选不是同一棵树"}},"mutation":{"changedFiles":1},"candidate":{"present":true,"before":"bce6f2dce9b03721399bf28589c17bbc9171dd6d8460856b7b8f552e571b2d27","after":"bce6f2dce9b03721399bf28589c17bbc9171dd6d8460856b7b8f552e571b2d27"},"pointer":{"before":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","after":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","externalWrites":0},"nativeJournalCount":0}
+matrix request release.recover attempt 1
+matrix answer release.recover SENSITIVE_PUBLISH_CANDIDATE_DRIFT
+{"id":"manifest","response":{"protocolVersion":1,"requestId":"428bcbab-d67b-476b-82d7-349973f8507a","ok":false,"error":{"code":"SENSITIVE_PUBLISH_CANDIDATE_DRIFT","message":"校验过的候选与正在提交的候选不是同一棵树"}},"mutation":{"changedFiles":1},"candidate":{"present":true,"before":"6519fab055b53898698dda30bbc7c2075d4af0609e9d9c620a1d821878794fdb","after":"6519fab055b53898698dda30bbc7c2075d4af0609e9d9c620a1d821878794fdb"},"pointer":{"before":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","after":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","externalWrites":0},"nativeJournalCount":0}
+matrix request release.recover attempt 1
+matrix answer release.recover SENSITIVE_PUBLISH_CANDIDATE_DRIFT
+{"id":"provenance","response":{"protocolVersion":1,"requestId":"e1f967f6-ceaf-4af5-9ec4-d5d69ab21573","ok":false,"error":{"code":"SENSITIVE_PUBLISH_CANDIDATE_DRIFT","message":"校验过的候选与正在提交的候选不是同一棵树"}},"mutation":{"changedFiles":1},"candidate":{"present":true,"before":"effeaaca3acbae015c01b2df681ca95ad4690e2aa29c933c306eb4a7aa15cb98","after":"effeaaca3acbae015c01b2df681ca95ad4690e2aa29c933c306eb4a7aa15cb98"},"pointer":{"before":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","after":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","externalWrites":0},"nativeJournalCount":0}
+matrix request release.recover attempt 1
+matrix answer release.recover SENSITIVE_PUBLISH_POINTER_DRIFT
+{"id":"pointer","response":{"protocolVersion":1,"requestId":"c1e37131-1874-4149-8668-cabfacc66613","ok":false,"error":{"code":"SENSITIVE_PUBLISH_POINTER_DRIFT","message":"写出去的指针与读回来的指针不是同一份"}},"mutation":{"changedFiles":1},"candidate":{"present":true,"before":"3136a80a54cfddb1425164d9ae1059be60b7ebbc0aed228d8c4a9b3203c7cb88","after":"3136a80a54cfddb1425164d9ae1059be60b7ebbc0aed228d8c4a9b3203c7cb88"},"pointer":{"before":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","after":"b29fdd539787514cd11cdcdc960718aeb344540de204adebb0411b8846cc7136","externalWrites":1,"external":"b29fdd539787514cd11cdcdc960718aeb344540de204adebb0411b8846cc7136"},"nativeJournalCount":0}
+matrix request release.recover attempt 1
+matrix answer release.recover OK
+matrix request release.status attempt 1
+matrix answer release.status OK
+{"status":"passed","runId":"4acf2f67-0e9e-4462-8769-4e32b3546304","reportPath":"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-04\\adoption-matrix-4acf2f67-0e9e-4462-8769-4e32b3546304.json","cleanup":{"path":"C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.wb04a-release-ysNebI","absent":true,"nativeJournalCount":0,"caseLeaseCount":0,"preserved":false},"failure":null}

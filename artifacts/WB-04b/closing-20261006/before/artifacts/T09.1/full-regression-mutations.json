@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.1",
+  "generatedAt": "2026-10-06T10:11:08.840Z",
+  "role": "mutation-attribution-report",
+  "control": {
+    "partition": [],
+    "partitionClean": true,
+    "artifact": [],
+    "artifactClean": true
+  },
+  "mutations": [
+    {
+      "id": "M1-dropped-malicious-witness",
+      "kind": "partition",
+      "what": "把「损坏 PDF」这一类恶意输入的见证文件从成员表里删掉",
+      "declared": [
+        "each-malicious-kind-has-a-witness-inside-the-category"
+      ],
+      "observed": [
+        "each-malicious-kind-has-a-witness-inside-the-category"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "each-malicious-kind-has-a-witness-inside-the-category": "与任务书 §10 的恶意输入类别对不上：任务书点名而本板块没有见证的 1 类（损坏PDF）；本板块多出而任务书没有的 0 类（无）；见证文件不在「恶意文件」成员表里的 0 类（无）"
+      }
+    },
+    {
+      "id": "M2-file-claimed-by-nobody",
+      "kind": "partition",
+      "what": "把一份只属于「单元」的测试文件从所有类别里摘掉",
+      "declared": [
+        "every-test-file-on-disk-is-claimed-by-a-category"
+      ],
+      "observed": [
+        "every-test-file-on-disk-is-claimed-by-a-category"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "every-test-file-on-disk-is-claimed-by-a-category": "1 份测试文件没有任何类别认领，因此不会被跑到：tests/product/atomic-file.test.mjs"
+      }
+    },
+    {
+      "id": "M3-category-renamed",
+      "kind": "partition",
+      "what": "把「单元」这个类别的名字改掉（六个名字不再与任务书同词）",
+      "declared": [
+        "no-category-is-an-empty-bin"
+      ],
+      "observed": [
+        "no-category-is-an-empty-bin"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "no-category-is-an-empty-bin": "空类别：单元；不在六个名字里的类别：单元测试"
+      }
+    },
+    {
+      "id": "M4-category-emptied",
+      "kind": "partition",
+      "what": "把「恶意文件」的成员表整段摘走（语法仍合法，那个类别空了）",
+      "declared": [
+        "each-malicious-kind-has-a-witness-inside-the-category",
+        "every-test-file-on-disk-is-claimed-by-a-category",
+        "no-category-is-an-empty-bin"
+      ],
+      "observed": [
+        "each-malicious-kind-has-a-witness-inside-the-category",
+        "every-test-file-on-disk-is-claimed-by-a-category",
+        "no-category-is-an-empty-bin"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "every-test-file-on-disk-is-claimed-by-a-category": "7 份测试文件没有任何类别认领，因此不会被跑到：python-core/tests/test_safe_markdown.py、tests/product/import-file-kind.test.mjs、tests/product/native-path-broker.test.mjs、tests/product/path-grants.test.mjs、tests/product/region-worker-products.test.mjs",
+        "no-category-is-an-empty-bin": "空类别：恶意文件；不在六个名字里的类别：无",
+        "each-malicious-kind-has-a-witness-inside-the-category": "与任务书 §10 的恶意输入类别对不上：任务书点名而本板块没有见证的 0 类（无）；本板块多出而任务书没有的 0 类（无）；见证文件不在「恶意文件」成员表里的 6 类（目录穿越、符号链接、压缩炸弹、伪扩展名、超大页、损坏PDF）"
+      }
+    },
+    {
+      "id": "M5-register-grows-by-one",
+      "kind": "register",
+      "what": "往空登记表里加入三条虚假失败（上限是 2，且它必须绑定产物里的红集）",
+      "declared": [
+        "the artefact is bound to the partition, the runner and the task book that produced it",
+        "the red set is exactly the declared register, and the register stays small"
+      ],
+      "observed": [
+        "the artefact is bound to the partition, the runner and the task book that produced it",
+        "the red set is exactly the declared register, and the register stays small"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the red set is exactly the declared register, and the register stays small": "",
+        "the artefact is bound to the partition, the runner and the task book that produced it": ""
+      }
+    },
+    {
+      "id": "M6-six-names-reordered",
+      "kind": "partition",
+      "what": "把六个类别名的顺序颠倒一半（名字还在，序不再是任务书的序）",
+      "declared": [
+        "the-six-category-names-are-the-task-books-own-words"
+      ],
+      "observed": [
+        "the-six-category-names-are-the-task-books-own-words"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the-six-category-names-are-the-task-books-own-words": "任务书 T09.1 验收格的词序与本板块判据不一致：任务书是 单元、契约、集成、端到端、隐私、恶意文件（6 个），本板块是 契约、单元、集成、端到端、隐私、恶意文件"
+      }
+    },
+    {
+      "id": "M7-overlap-over-the-limit",
+      "kind": "partition",
+      "what": "再让 1 份文件同属两类，把重叠数从 6 推过上限 6",
+      "declared": [
+        "the-overlap-between-categories-is-declared-and-small"
+      ],
+      "observed": [
+        "the-overlap-between-categories-is-declared-and-small"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the-overlap-between-categories-is-declared-and-small": "7 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_pdf_quality.py、python-core/tests/test_publish_sealed_package_worker.py、python-core/tests/test_self_check.py、tests/product/crash-recovery.test.mjs、tests/product/release-safe-text-case.test.mjs、tests/product/release-safe-text-package.test.mjs、tests/product/secret-prompt-contract.test.mjs——已超过上限 6 份，多出 1 份"
+      }
+    },
+    {
+      "id": "M8-selector-points-nowhere",
+      "kind": "invocation",
+      "what": "--only 指向一个不存在的测试文件",
+      "declared": [
+        "the-requested-subset-names-real-categories"
+      ],
+      "observed": [
+        "the-requested-subset-names-real-categories"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the-requested-subset-names-real-categories": "--only 里出现不指向任何测试文件的写法：集成:not-a-real-test.mjs"
+      }
+    },
+    {
+      "id": "M9-status-forged-green",
+      "kind": "artifact",
+      "what": "把一条检查改成失败，却把 status 留在 passed（status 不再是 checks 的函数）",
+      "declared": [
+        "every regression check explains itself in one line and a failed one says so",
+        "the regression artefact is a completed run and its status is derived from its own checks"
+      ],
+      "observed": [
+        "every regression check explains itself in one line and a failed one says so",
+        "the regression artefact is a completed run and its status is derived from its own checks"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the regression artefact is a completed run and its status is derived from its own checks": "",
+        "every regression check explains itself in one line and a failed one says so": "the-six-category-names-are-the-task-books-own-words: a failing check must state the negative' code: 'ERR_ASSERTION' name: 'AssertionError' expected: actual: '任务书 T09.1 验收格按出现顺序给出 6 个词：单元、契约、集成、端到端、隐私、"
+      }
+    },
+    {
+      "id": "M10-check-without-a-sentence",
+      "kind": "artifact",
+      "what": "把一条检查的 detail 清空（一条不自述的检查）",
+      "declared": [
+        "every regression check explains itself in one line and a failed one says so"
+      ],
+      "observed": [
+        "every regression check explains itself in one line and a failed one says so"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "every regression check explains itself in one line and a failed one says so": "the-six-category-names-are-the-task-books-own-words: detail must be non-empty' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false operator: '==' stack: |- TestContext.<anonymous"
+      }
+    },
+    {
+      "id": "M11-local-path-in-the-artifact",
+      "kind": "artifact",
+      "what": "往产物里塞一个绝对路径",
+      "declared": [
+        "the artefact carries counts, fingerprints and check ids, never case content or a local path"
+      ],
+      "observed": [
+        "the artefact carries counts, fingerprints and check ids, never case content or a local path"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the artefact carries counts, fingerprints and check ids, never case content or a local path": "no absolute path may appear' code: 'ERR_ASSERTION' name: 'AssertionError' expected: actual: '{\"schemaVersion\":1,\"task\":\"T09.1\",\"generatedAt\":\"2026-10-06T10:11:01.718Z\",\"mode\":\"full\",\"measuredThisRun\":"
+      }
+    },
+    {
+      "id": "M12-a-reading-removed",
+      "kind": "artifact",
+      "what": "把一份文件的读数从产物里删掉（计数仍然自洽，因为都从 targets 推导）",
+      "declared": [
+        "every category was executed, read something, and is green or a declared red",
+        "every member file of a category has exactly one reading, and no reading is a stranger"
+      ],
+      "observed": [
+        "every category was executed, read something, and is green or a declared red",
+        "every member file of a category has exactly one reading, and no reading is a stranger"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "every member file of a category has exactly one reading, and no reading is a stranger": "",
+        "every category was executed, read something, and is green or a declared red": ""
+      }
+    },
+    {
+      "id": "M13-a-timeout-that-kept-its-reading",
+      "kind": "artifact",
+      "what": "给一份已经取到读数的文件同时打上超时标记（超时与读数并存）",
+      "declared": [
+        "every category was executed, read something, and is green or a declared red",
+        "the runs that produced the readings were allowed to finish, and a timeout took no reading"
+      ],
+      "observed": [
+        "every category was executed, read something, and is green or a declared red",
+        "the runs that produced the readings were allowed to finish, and a timeout took no reading"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "every category was executed, read something, and is green or a declared red": "",
+        "the runs that produced the readings were allowed to finish, and a timeout took no reading": ""
+      }
+    },
+    {
+      "id": "M14-source-fingerprint-tampered",
+      "kind": "artifact",
+      "what": "改掉产物里绑定的源摘要（改一个字符）",
+      "declared": [
+        "the artefact is bound to the partition, the runner and the task book that produced it"
+      ],
+      "observed": [
+        "the artefact is bound to the partition, the runner and the task book that produced it"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the artefact is bound to the partition, the runner and the task book that produced it": ""
+      }
+    },
+    {
+      "id": "M15-a-timeout-left-in-a-full-artefact",
+      "kind": "artifact",
+      "what": "把一份文件改成「跑了但没取到读数」的样子，产物却仍自称 full",
+      "declared": [
+        "every category was executed, read something, and is green or a declared red",
+        "every member file of a category has exactly one reading, and no reading is a stranger"
+      ],
+      "observed": [
+        "every category was executed, read something, and is green or a declared red",
+        "every member file of a category has exactly one reading, and no reading is a stranger"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "every member file of a category has exactly one reading, and no reading is a stranger": "",
+        "every category was executed, read something, and is green or a declared red": ""
+      }
+    }
+  ],
+  "disagreements": [],
+  "restored": true,
+  "sourceSha256": {
+    "tools/regression/categories.mjs": "6dce24fbafd9f7071c73b196fbc9ae8fc83518075650cb80f10afb57689f50db",
+    "tools/regression/run-full-regression.mjs": "e3f79c4f215167022a20d3075ee599f063db0b3f64b6da90f8f167eae47837d1",
+    "tests/product/full-regression-acceptance-contract.test.mjs": "c4acf926b3f7b71a7b7975ad447898afb785aed1b60a1fc5ed9a9b219d00710e",
+    "tools/regression/test-process.mjs": "e96c7e6535cceddbc9f37d1cc0cc331210a02e908aec9cb7acbd675af3219693"
+  },
+  "status": "passed"
+}

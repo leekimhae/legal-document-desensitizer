@@ -1,0 +1,55 @@
+✔ A: an attempt that never wrote is settled abandoned and re-applied under its own token (398.8144ms)
+✔ B: a crash after the write and before the committed line still returns the first result (290.3202ms)
+✔ C: a product that is neither the pre-state nor the intended one is indeterminate (368.1878ms)
+✔ D: an uninterrupted sequence is green and leaves no indeterminate outcome (185.4954ms)
+✖ E: an old receipt for the same action is not accepted as this run's success (361.39ms)
+✔ F: a product of another action is not read as this action's success (298.6041ms)
+✔ G: a truncated ledger line is a named failure and never a record (0.2067ms)
+✔ G2: a row missing a key, or carrying an extra one, is refused (0.1538ms)
+✔ H: a committed row whose result cannot be recomputed refuses rather than inventing one (371.1951ms)
+✔ I: a product replaced after admission is indeterminate, not not-applied (368.5725ms)
+✔ J: a temporary file is not the product, and its presence is not a commit (182.656ms)
+✔ K: a damaged ledger blocks the action rather than being read as accepted (87.4933ms)
+✔ K2: a row whose self-digest does not recompute is unreadable, not skipped (0.3898ms)
+✔ L: the seal product carries the envelope and the receipt together (181.6567ms)
+✔ M: a new token cannot proceed while an older attempt is unsettled, and the product is untouched (269.6249ms)
+✖ N: the retry of the older token is not answered with the newer product (353.0393ms)
+✔ O: a container edited in place fails its own check rather than reading as committed (0.3867ms)
+✔ O2: no container field describes the file the container is written into (0.2261ms)
+✔ O3: a CR in the container bytes is refused rather than normalised (0.1412ms)
+✔ P: a settled row agrees with the product it settled, and the ledger is what is compared (108.2302ms)
+✔ mapping replacement refuses a real junction installed after the final directory inspection without external writes (449.8116ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 19
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4760.3581
+
+✖ failing tests:
+
+test at tests\product\case-idempotency.test.mjs:249:1
+✖ E: an old receipt for the same action is not accepted as this run's success (361.39ms)
+  Error: PATH_BUSY
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:40:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_BUSY'
+  }
+
+test at tests\product\case-idempotency.test.mjs:481:1
+✖ N: the retry of the older token is not answered with the newer product (353.0393ms)
+  Error: PATH_BUSY
+      at Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:40:82)
+      at Socket.emit (node:events:509:28)
+      at addChunk (node:internal/streams/readable:563:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+      at Readable.push (node:internal/streams/readable:394:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+    code: 'PATH_BUSY'
+  }

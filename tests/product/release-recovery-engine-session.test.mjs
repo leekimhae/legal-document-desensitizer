@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,6 +11,9 @@ import { withCaseLock } from '../../desktop/electron/case/commit-store.ts';
 import { buildContainer, bytesDigest, canonicalJson, containerBytes } from '../../desktop/electron/case/commit-container.ts';
 import { IDEMPOTENCY_NAME } from '../../desktop/electron/case/idempotency-ledger.ts';
 import { nativeSecretPrompt } from '../../desktop/electron/case/secret-prompt.ts';
+import { NativeHostTransport } from '../../desktop/electron/sidecar/host-transport.ts';
+import { createRuntimePrivacy } from './wb05-runtime-privacy.mjs';
+import { createReleaseBridge } from '../../desktop/shared/release-client.ts';
 
 async function recoveryFixture(t, collectSecret) {
   assert.equal(existsSync('desktop/electron/release/release-recovery-engine-session.ts'), true);
@@ -21,6 +24,17 @@ async function recoveryFixture(t, collectSecret) {
   const store = new WorkspaceStore(join(root, 'internal'), '0.1.0');
   const { workspaceId } = await store.create(join(root, 'publish'), '恢复活会话合成案件');
   const caseRoot = join(root, 'internal', workspaceId), directory = join(caseRoot, '04_审计与恢复');
+  const privacy = createRuntimePrivacy({ secrets: ['wb04b-native-synthetic-secret', 'incorrect-synthetic-secret'],
+    content: ['合成恢复甲'] });
+  const privacyWitness = privacy.observeNativeHost(t, NativeHostTransport);
+  const checkPrivacy = async () => {
+    assert.ok(privacyWitness.hostCount > 0);
+    privacyWitness.check();
+    await privacy.checkTree('case-metadata', caseRoot, { allowContentPaths: [join(directory, 'recovered-mapping.json')] });
+    await privacy.checkTree('runtime-recovery', join(root, 'runtime-recovery'), { allowMissing: true });
+    await privacy.checkTree('publication', join(root, 'publish'));
+    privacy.emitReport();
+  };
   const code = `import sys,json,base64
 sys.path.insert(0,'python-core')
 from desensitizer_core.sensitive import vault,passphrase
@@ -40,7 +54,8 @@ print(json.dumps({'envelope':e,'receipt':v.receipt(e),'salt':base64.b64encode(pa
     caseController: { withReleasePointerScope: (id, body) => withCaseLock(caseRoot, broker => body({ broker, workspaceId: id, signal: new AbortController().signal })) },
     collectSecret: async signal => { prompts++; return collectSecret ? collectSecret(signal) : Buffer.from('wb04b-native-synthetic-secret'); },
     onStage: (stage, pid) => { stages.push({ stage, pid }); console.log(JSON.stringify({ stage, pid, at: new Date().toISOString() })); } };
-  return { ...api, deps, workspaceId, caseRoot, directory, stages, prompts: () => prompts };
+  return { ...api, deps, workspaceId, caseRoot, directory, stages, privacy, privacyWitness, checkPrivacy,
+    prompts: () => prompts };
 }
 async function confirmedEngine(f, lifetime) {
   const engine = await f.openReleaseRecoveryEngineSession(f.deps, f.workspaceId, lifetime.signal);
@@ -62,10 +77,17 @@ test('one real native worker owns warning/confirmation/recovery through verified
   assert.equal(f.prompts(), 0);
   const input = { protocolVersion: 1, action: 'recovery.run', workspaceId, requestId: randomUUID(), clientToken: randomUUID(), grantId: confirmation.grantId };
   const result = await engine.run(input, lifetime.signal);
+  f.privacy.checkValue('main-result', result);
+  const bridge = createReleaseBridge(async (_channel, request) => ({ protocolVersion: 1,
+    requestId: request.requestId, ok: true, result }));
+  const ipcReply = await bridge.request(input);
+  assert.equal(ipcReply.ok, true); f.privacy.checkValue('ipc-recovery-result', ipcReply);
   assert.equal(f.prompts(), 1); assert.equal(result.recordCount, 1); assert.equal(await engine.reclaim(), true);
   const before = await readFile(join(directory, 'recovered-mapping.json'));
   assert.equal(JSON.parse(before).payload.records[0].values[0], '合成恢复甲');
-  assert.deepEqual(await replayReleaseRecovery(deps, { ...input, requestId: randomUUID() }), result);
+  const replay = await replayReleaseRecovery(deps, { ...input, requestId: randomUUID() });
+  f.privacy.checkValue('main-replay', replay);
+  assert.deepEqual(replay, result);
   assert.deepEqual(await readFile(join(directory, 'recovered-mapping.json')), before);
   assert.equal(stages.filter(s => s.stage === 'started').length, 1);
   assert.ok(stages.find(s => s.stage === 'started').pid > 0);
@@ -75,6 +97,8 @@ test('one real native worker owns warning/confirmation/recovery through verified
     const raw = await readFile(join(directory, filename), 'utf8');
     assert.equal(raw.includes('合成恢复甲'), false); assert.equal(raw.includes('wb04b-native-synthetic-secret'), false);
   }
+  assert.equal(f.privacyWitness.secretSends, 1);
+  await f.checkPrivacy();
 });
 
 for (const mode of ['wrong password', 'cancel after consumption', 'mapping drift']) {
@@ -88,9 +112,11 @@ for (const mode of ['wrong password', 'cancel after consumption', 'mapping drift
     const { engine, input } = await confirmedEngine(f, lifetime);
     try {
       if (mode === 'mapping drift') await writeFile(join(f.caseRoot, '03_实体与映射', 'mapping.json'), '{}\n');
-      await assert.rejects(engine.run(input, lifetime.signal), error => error.code ===
-        (mode === 'wrong password' ? 'SENSITIVE_RECOVERY_DECRYPT_FAILED'
-          : mode === 'mapping drift' ? 'SENSITIVE_RECOVERY_INPUT_INVALID' : 'CANCELLED'));
+      await assert.rejects(engine.run(input, lifetime.signal), error => {
+        f.privacy.checkValue('main-refusal', error);
+        return error.code === (mode === 'wrong password' ? 'SENSITIVE_RECOVERY_DECRYPT_FAILED'
+          : mode === 'mapping drift' ? 'SENSITIVE_RECOVERY_INPUT_INVALID' : 'CANCELLED');
+      });
     } finally { engine.cancel(); assert.equal(await engine.reclaim(), true); }
     assert.equal(f.prompts(), mode === 'mapping drift' ? 0 : 1);
     const names = await readdir(f.directory);
@@ -100,5 +126,39 @@ for (const mode of ['wrong password', 'cancel after consumption', 'mapping drift
     const { caseRoot: checkedCaseRoot, publishRoot } = await f.deps.store.importContext(f.workspaceId);
     assert.equal(checkedCaseRoot, f.caseRoot);
     assert.equal((await readdir(publishRoot)).includes('recovered-mapping.json'), false);
+    await f.checkPrivacy();
   });
 }
+
+test('native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values',
+  { timeout: 240000 }, async t => {
+    const lifetime = new AbortController();
+    const secret = Buffer.from('wb04b-native-synthetic-secret');
+    const f = await recoveryFixture(t, async () => secret);
+    const previousStage = f.deps.onStage;
+    let staged = false;
+    f.deps.onStage = (stage, pid) => {
+      previousStage(stage, pid);
+      if (stage === 'staged') {
+        const bytes = readFileSync(join(f.directory, '.recovered-mapping.json.staging'));
+        assert.ok(bytes.includes(Buffer.from('合成恢复甲')));
+        f.privacy.checkBytes('authorized-staging', bytes, { allowContent: true });
+        staged = true; lifetime.abort();
+      }
+    };
+    const { engine, input } = await confirmedEngine(f, lifetime);
+    try {
+      await assert.rejects(engine.run(input, lifetime.signal), error => {
+        f.privacy.checkValue('main-staged-cancel', error);
+        return error.code === 'CANCELLED';
+      });
+    } finally { engine.cancel(); assert.equal(await engine.reclaim(), true); }
+    assert.equal(staged, true, 'the cancellation must occur after real plaintext staging');
+    assert.equal(f.privacyWitness.secretSends, 1);
+    assert.ok(secret.every(byte => byte === 0));
+    const names = await readdir(f.directory);
+    for (const name of ['recovered-mapping.json', '.recovered-mapping.json.staging', '.path-lease.json'])
+      assert.equal(names.includes(name), false, name);
+    assert.equal(f.stages.at(-1).stage, 'cleaned');
+    await f.checkPrivacy();
+  });

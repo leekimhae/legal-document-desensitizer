@@ -1,0 +1,68 @@
+.F...F.......FEF
+======================================================================
+ERROR: test_stream_conversion_failure_cleans_new_file (__main__.CheckedWriterTests.test_stream_conversion_failure_cleans_new_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "shutil.py", line 633, in _rmtree_unsafe
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-checked-io-n_mst7ns\\new-staging'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "tempfile.py", line 954, in cleanup
+  File "tempfile.py", line 934, in _rmtree
+  File "shutil.py", line 781, in rmtree
+  File "shutil.py", line 635, in _rmtree_unsafe
+  File "tempfile.py", line 909, in onexc
+PermissionError: [WinError 32] ��һ����������ʹ�ô��ļ��������޷����ʡ�: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-checked-io-n_mst7ns\\new-staging'
+
+======================================================================
+FAIL: test_descriptor_conversion_failure_cleans_new_file (__main__.CheckedWriterTests.test_descriptor_conversion_failure_cleans_new_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_checked_io.py", line 58, in test_descriptor_conversion_failure_cleans_new_file
+    self._assert_startup_failure_cleans_new_file('msvcrt.open_osfhandle')
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_checked_io.py", line 55, in _assert_startup_failure_cleans_new_file
+    self.assertFalse(target.exists(), 'failed new-file startup must delete through the owned handle')
+AssertionError: True is not false : failed new-file startup must delete through the owned handle
+
+======================================================================
+FAIL: test_new_file_delete_failure_is_reported_explicitly (__main__.CheckedWriterTests.test_new_file_delete_failure_is_reported_explicitly)
+----------------------------------------------------------------------
+OSError: synthetic-startup-failure
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_checked_io.py", line 82, in test_new_file_delete_failure_is_reported_explicitly
+    with self.assertRaisesRegex(OSError, '^CHECKED_IO_CLEANUP_FAILED$'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "^CHECKED_IO_CLEANUP_FAILED$" does not match "synthetic-startup-failure"
+
+======================================================================
+FAIL: test_stream_conversion_failure_cleans_new_file (__main__.CheckedWriterTests.test_stream_conversion_failure_cleans_new_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_checked_io.py", line 61, in test_stream_conversion_failure_cleans_new_file
+    self._assert_startup_failure_cleans_new_file('os.fdopen')
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_checked_io.py", line 55, in _assert_startup_failure_cleans_new_file
+    self.assertFalse(target.exists(), 'failed new-file startup must delete through the owned handle')
+AssertionError: True is not false : failed new-file startup must delete through the owned handle
+
+======================================================================
+FAIL: test_truncate_failure_cleans_new_file (__main__.CheckedWriterTests.test_truncate_failure_cleans_new_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_checked_io.py", line 64, in test_truncate_failure_cleans_new_file
+    self._assert_startup_failure_cleans_new_file('os.ftruncate')
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_checked_io.py", line 55, in _assert_startup_failure_cleans_new_file
+    self.assertFalse(target.exists(), 'failed new-file startup must delete through the owned handle')
+AssertionError: True is not false : failed new-file startup must delete through the owned handle
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.112s
+
+FAILED (failures=4, errors=1)
+{"attackCreated": true, "code": "SENSITIVE_PUBLISH_STAGING_INVALID", "outsideEntryCount": 0}
+{"afterBytes": 16, "afterSha256": "f9bf0212b68528206e400f811829dea79e2ccac31d8275aec5f5ce41435dad84", "attackCreated": true, "beforeBytes": 16, "beforeSha256": "f9bf0212b68528206e400f811829dea79e2ccac31d8275aec5f5ce41435dad84", "code": "SENSITIVE_AUDIT_WRITE_FAILED", "externalBytesUnchanged": true}
+[{"afterBytes": 17, "afterSha256": "1064c1702ac7df361bdc7e2c4d3b51d97c2b3ffbc55fb51fa907216531c9e077", "attackCreated": true, "beforeBytes": 17, "beforeSha256": "1064c1702ac7df361bdc7e2c4d3b51d97c2b3ffbc55fb51fa907216531c9e077", "code": "SENSITIVE_RECOVERY_WRITE_FAILED", "externalBytesUnchanged": true, "name": "recovery-staging"}, {"afterBytes": 17, "afterSha256": "1064c1702ac7df361bdc7e2c4d3b51d97c2b3ffbc55fb51fa907216531c9e077", "attackCreated": true, "beforeBytes": 17, "beforeSha256": "1064c1702ac7df361bdc7e2c4d3b51d97c2b3ffbc55fb51fa907216531c9e077", "code": "OSError", "externalBytesUnchanged": true, "name": "publication-next"}]

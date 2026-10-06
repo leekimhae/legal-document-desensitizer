@@ -9,6 +9,10 @@ import { execFileSync, spawn } from 'node:child_process';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { withCaseLock } from '../../desktop/electron/case/commit-store.ts';
 import { buildContainer, containerBytes, bytesDigest, canonicalJson } from '../../desktop/electron/case/commit-container.ts';
+import { NativeHostTransport } from '../../desktop/electron/sidecar/host-transport.ts';
+import { createReleaseAuditController } from '../../desktop/electron/release/release-audit-controller.ts';
+import { createReleaseBridge } from '../../desktop/shared/release-client.ts';
+import { createRuntimePrivacy } from './wb05-runtime-privacy.mjs';
 
 const longSyntheticSecret = 'wb04b-audit-' + 'a'.repeat(256);
 async function fixture(t, syntheticSecret = 'wb04b-audit-synthetic-secret') {
@@ -20,6 +24,16 @@ async function fixture(t, syntheticSecret = 'wb04b-audit-synthetic-secret') {
   const store = new WorkspaceStore(internal, '0.1.0');
   const { workspaceId } = await store.create(join(root, 'publish'), '合成映射审计');
   const caseRoot = join(internal, workspaceId), directory = join(caseRoot, '04_审计与恢复');
+  const privacy = createRuntimePrivacy({ secrets: [syntheticSecret, 'wb05-audit-wrong-password'],
+    content: ['合成映射审计甲', 'private-body', 'WB05_EXCEPTION_PRIVATE', '13812345678'] });
+  const privacyWitness = privacy.observeNativeHost(t, NativeHostTransport);
+  const checkPrivacy = async ({ allowContentPaths = [] } = {}) => {
+    privacyWitness.check();
+    await privacy.checkTree('case-metadata', caseRoot, { allowContentPaths });
+    await privacy.checkTree('runtime-recovery', join(root, 'runtime-recovery'), { allowMissing: true });
+    await privacy.checkTree('publication', join(root, 'publish'));
+    privacy.emitReport();
+  };
   const seed = JSON.parse(execFileSync('.runtime/python/python.exe', ['-X', 'utf8', '-B', '-c', `import sys,json,base64
 sys.path.insert(0,'python-core')
 from desensitizer_core.sensitive import vault,passphrase,audit
@@ -36,7 +50,7 @@ print(json.dumps({'envelope':e,'receipt':v.receipt(e),'salt':base64.b64encode(pa
   const deps = { store, installRoot: process.cwd(), recoveryRoot: join(root, 'runtime-recovery'),
     caseController: { withReleasePointerScope: (id, body) => withCaseLock(caseRoot, broker => body({ broker, workspaceId: id, signal: new AbortController().signal })) } };
   const request = action => ({ protocolVersion: 1, requestId: randomUUID(), action, workspaceId });
-  return { ...api, deps, caseRoot, directory, seed, request };
+  return { ...api, deps, caseRoot, directory, seed, request, privacy, privacyWitness, checkPrivacy };
 }
 test('Main refuses malformed, foreign and sensitive audit rows before calculation without rewriting them', async t => {
   const f = await fixture(t); let calculations = 0;
@@ -49,10 +63,16 @@ test('Main refuses malformed, foreign and sensitive audit rows before calculatio
   for (const raw of [Buffer.from('{'), Buffer.from(canonicalJson({ ...f.seed.entry, documentText: 'private-body' }) + '\n'),
     Buffer.from(canonicalJson({ ...f.seed.entry, caseId: 'other-case' }) + '\n'), Buffer.from(canonicalJson(unsafe) + '\n')]) {
     await writeFile(path, raw);
-    await assert.rejects(f.runReleaseAuditRead(f.deps, f.request('audit.read'), signal), error => /^SENSITIVE_AUDIT_/u.test(error.code));
+    await assert.rejects(f.runReleaseAuditRead(f.deps, f.request('audit.read'), signal), error => {
+      f.privacy.checkValue('main-audit-refusal', error);
+      return /^SENSITIVE_AUDIT_/u.test(error.code);
+    });
     assert.equal((await readFile(path)).equals(raw), true);
   }
   assert.equal(calculations, 0);
+  // The exact refused source log retains the attack bytes; only this input may
+  // contain them. Passwords remain forbidden even on this allowed content path.
+  await f.checkPrivacy({ allowContentPaths: [path] });
 });
 test('a successful-looking empty engine projection cannot hide existing audit rows', async t => {
   const f = await fixture(t);
@@ -67,6 +87,7 @@ test('mapping drift during secret collection refuses calculation and zeroes the 
   f.deps.calculation = async () => { calls++; throw Error('MUST_NOT_START'); };
   await assert.rejects(f.runReleaseAuditVerify(f.deps, f.request('audit.verify'), new AbortController().signal), { code: 'SENSITIVE_INTEGRITY_INPUT_INVALID' });
   assert.equal(calls, 0); assert.ok(secret.every(byte => byte === 0));
+  await f.checkPrivacy();
 });
 test('native audit prompt cancellation starts no calculation and preserves the mapping', async t => {
   const f = await fixture(t), path = join(f.caseRoot, '03_实体与映射/mapping.json');
@@ -76,9 +97,12 @@ test('native audit prompt cancellation starts no calculation and preserves the m
     '--mode', 'cancel', '--timeout-ms', '8000'], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   let err = ''; driver.stderr.on('data', chunk => { err += chunk; }); driver.stdout.resume();
   const driverExit = new Promise(resolve => driver.on('close', resolve));
-  await assert.rejects(f.runReleaseAuditVerify(f.deps, f.request('audit.verify'), new AbortController().signal), { code: 'CANCELLED' });
+  await assert.rejects(f.runReleaseAuditVerify(f.deps, f.request('audit.verify'), new AbortController().signal), error => {
+    f.privacy.checkValue('main-audit-cancel', error); return error.code === 'CANCELLED';
+  });
   assert.equal(await driverExit, 0); assert.equal(err, ''); assert.equal(calls, 0);
   assert.equal((await readFile(path)).equals(before), true); assert.equal(existsSync(f.deps.recoveryRoot), false);
+  await f.checkPrivacy();
 });
 test('actual Native audit reads bounded records and verifies the mapping through the real prompt without a recovery grant', { timeout: 240000 }, async t => {
   const f = await fixture(t, longSyntheticSecret), stages = [];
@@ -87,14 +111,23 @@ test('actual Native audit reads bounded records and verifies the mapping through
   const raw = Buffer.from((canonicalJson(f.seed.entry) + '\n').repeat(3)); await writeFile(path, raw);
   const signal = new AbortController().signal;
   const read = await f.runReleaseAuditRead(f.deps, { ...f.request('audit.read'), limit: 2 }, signal);
+  f.privacy.checkValue('main-audit-read', read);
   assert.deepEqual(read, { entries: [f.seed.entry, f.seed.entry], total: 3, truncated: true });
   const driver = spawn('.runtime/python/python.exe', ['-X', 'utf8', '-B', 'tools/acceptance/answer-secret-prompt.py',
     '--mode', 'answer', '--timeout-ms', '8000', '--text', longSyntheticSecret], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '', err = ''; driver.stdout.on('data', chunk => { out += chunk; }); driver.stderr.on('data', chunk => { err += chunk; });
   const driverExit = new Promise(resolve => driver.on('close', resolve));
   const result = await f.runReleaseAuditVerify(f.deps, f.request('audit.verify'), signal);
+  f.privacy.checkValue('main-audit-verify', result);
   assert.equal(await driverExit, 0); assert.equal(err, ''); assert.equal(out.includes(longSyntheticSecret), false);
   assert.deepEqual(result, { ok: true, claims: { tokens: null, envelope: true, binding: true }, issues: [] });
+  const controller = createReleaseAuditController({ read: async () => read, verify: async () => result });
+  const bridge = createReleaseBridge(async (_channel, input) =>
+    controller[input.action === 'audit.read' ? 'read' : 'verify'](input, () => true, signal));
+  for (const action of ['audit.read', 'audit.verify']) {
+    const reply = await bridge.request(f.request(action));
+    assert.equal(reply.ok, true); f.privacy.checkValue(`ipc-${action}`, reply);
+  }
   assert.equal(JSON.stringify(result).includes('合成映射审计甲'), false);
   assert.equal((await readFile(path)).equals(raw), true);
   assert.equal(stages.filter(stage => stage.stage === 'started').length, 2);
@@ -102,4 +135,41 @@ test('actual Native audit reads bounded records and verifies the mapping through
   assert.equal(stages.filter(stage => stage.stage === 'cleaned').length, 2);
   assert.deepEqual(await readdir(f.deps.recoveryRoot), []);
   assert.equal((await readdir(f.directory)).includes('.path-lease.json'), false);
+  assert.equal(f.privacyWitness.hostCount, 2); assert.equal(f.privacyWitness.secretSends, 1);
+  await f.checkPrivacy();
+});
+
+test('actual Native audit wrong password returns only named integrity claims and cleans its runtime', { timeout: 240000 }, async t => {
+  const f = await fixture(t);
+  const secret = Buffer.from('wb05-audit-wrong-password');
+  f.deps.collectSecret = async () => secret;
+  const before = await readFile(join(f.caseRoot, '03_实体与映射/mapping.json'));
+  const result = await f.runReleaseAuditVerify(f.deps, f.request('audit.verify'), new AbortController().signal);
+  f.privacy.checkValue('main-audit-wrong-password', result);
+  assert.equal(result.ok, false); assert.equal(result.claims.envelope, false);
+  assert.ok(secret.every(byte => byte === 0));
+  assert.equal(f.privacyWitness.hostCount, 1); assert.equal(f.privacyWitness.secretSends, 1);
+  assert.deepEqual(await readFile(join(f.caseRoot, '03_实体与映射/mapping.json')), before);
+  assert.deepEqual(await readdir(f.deps.recoveryRoot), []);
+  await f.checkPrivacy();
+});
+
+test('audit controller hides exception text and hidden private fields after the real Main snapshot', async t => {
+  const f = await fixture(t);
+  f.deps.collectSecret = async () => Buffer.from('wb04b-audit-synthetic-secret');
+  f.deps.calculation = async () => {
+    const error = Error('WB05_EXCEPTION_PRIVATE');
+    Object.defineProperty(error, 'originalValue', { value: '合成映射审计甲' });
+    throw error;
+  };
+  const controller = createReleaseAuditController({
+    read: (input, signal) => f.runReleaseAuditRead(f.deps, input, signal),
+    verify: (input, signal) => f.runReleaseAuditVerify(f.deps, input, signal),
+  });
+  const bridge = createReleaseBridge(async (_channel, input) =>
+    controller.verify(input, () => true, new AbortController().signal));
+  const reply = await bridge.request(f.request('audit.verify'));
+  assert.equal(reply.ok, false); assert.equal(reply.error.code, 'INTERNAL_ERROR');
+  f.privacy.checkValue('ipc-audit-exception', reply);
+  await f.checkPrivacy();
 });

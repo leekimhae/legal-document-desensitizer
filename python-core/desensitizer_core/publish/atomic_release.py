@@ -500,19 +500,20 @@ def _write_by_single_rename(target, data, checkpoint=None, flushed=None, switche
     file nobody can point at.
     """
     temporary = target + '.next'
-    handle = (windows_acl.create_file(temporary, secure_sid) if secure_sid is not None
-              else open(temporary, 'wb'))
-    try:
-        handle.write(data)
-        handle.flush()
-        os.fsync(handle.fileno())
-    finally:
-        handle.close()
-    if checkpoint is not None and flushed is not None:
-        checkpoint(flushed)
-    if before_replace is not None:
-        before_replace()
-    os.replace(temporary, target)
+    from desensitizer_core.sensitive import checked_io
+    with checked_io.pinned_directory(os.path.dirname(target)):
+        handle = (windows_acl.create_file(temporary, secure_sid) if secure_sid is not None
+                  else checked_io.writer(temporary))
+        with handle as stream:
+            identity = checked_io.checked_stream_identity(stream, temporary)
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if checkpoint is not None and flushed is not None:
+            checkpoint(flushed)
+        if before_replace is not None:
+            before_replace()
+        checked_io.promote(temporary, target, identity)
     if checkpoint is not None and switched is not None:
         checkpoint(switched)
 
@@ -907,34 +908,40 @@ def commit(agent_root, staging_dir, release_id, manifest_digest, checkpoint=None
     _checked_release_id(release_id)
     if type(manifest_digest) is not str or len(manifest_digest) != DIGEST_LENGTH:
         raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '提交必须带上它校验过的清单摘要')
-    manifest_file = os.path.join(staging_dir, MANIFEST_NAME)
-    if not os.path.isfile(manifest_file):
-        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '候选里没有 `%s`' % MANIFEST_NAME)
-    fresh = _digest_bytes(_read_bytes(manifest_file))
-    if fresh != manifest_digest:
-        raise AtomicReleaseError(CODE_CANDIDATE_DRIFT,
-                                 '候选的清单是 %s，校验过的是 %s'
-                                 % (fresh[:16], manifest_digest[:16]))
-    manifest = _read_document(manifest_file)
-    if type(manifest) is not dict or set(manifest) != set(MANIFEST_KEYS) \
-            or manifest.get('releaseId') != release_id:
-        raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '候选的清单不是本层写的那一份')
-    entries = _checked_candidate(staging_dir)
-    if content_digest(entries) != manifest['contentDigest']:
-        # The manifest and the tree it describes are two claims about one
-        # candidate; one that does not describe itself cannot be published by
-        # naming either half.
-        raise AtomicReleaseError(CODE_CANDIDATE_INVALID,
-                                 '清单说内容是 %s，走盘得到 %s'
-                                 % (str(manifest['contentDigest'])[:16],
-                                    content_digest(entries)[:16]))
+    from desensitizer_core.sensitive import checked_io
+    def validate():
+        manifest_file = os.path.join(staging_dir, MANIFEST_NAME)
+        if not os.path.isfile(manifest_file):
+            raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '候选里没有 `%s`' % MANIFEST_NAME)
+        fresh = _digest_bytes(_read_bytes(manifest_file))
+        if fresh != manifest_digest:
+            raise AtomicReleaseError(CODE_CANDIDATE_DRIFT,
+                                     '候选的清单是 %s，校验过的是 %s'
+                                     % (fresh[:16], manifest_digest[:16]))
+        manifest = _read_document(manifest_file)
+        if type(manifest) is not dict or set(manifest) != set(MANIFEST_KEYS) \
+                or manifest.get('releaseId') != release_id:
+            raise AtomicReleaseError(CODE_CANDIDATE_INVALID, '候选的清单不是本层写的那一份')
+        entries = _checked_candidate(staging_dir)
+        if content_digest(entries) != manifest['contentDigest']:
+            raise AtomicReleaseError(CODE_CANDIDATE_INVALID,
+                                     '清单说内容是 %s，走盘得到 %s'
+                                     % (str(manifest['contentDigest'])[:16], content_digest(entries)[:16]))
+        return manifest
+    with checked_io.pinned_directory(staging_dir) as stage_identity:
+        validate()
     versions = os.path.join(root, VERSIONS_DIR)
     os.makedirs(versions, exist_ok=True)
     _refuse_if_published(root, release_id)
     destination = os.path.join(versions, release_id)
     if os.path.exists(destination):
         raise AtomicReleaseError(CODE_VERSION_EXISTS, '`%s` 已经存在' % release_id)
-    os.rename(staging_dir, destination)
+    try:
+        manifest = checked_io.commit_directory(staging_dir, destination, stage_identity, validate)
+    except FileExistsError:
+        raise AtomicReleaseError(CODE_VERSION_EXISTS, '版本目录已经存在') from None
+    except OSError:
+        raise AtomicReleaseError(CODE_STAGING_INVALID, '发布目录身份或路径已变化') from None
     if checkpoint is not None:
         checkpoint('version-committed')
     return {'releaseId': release_id,

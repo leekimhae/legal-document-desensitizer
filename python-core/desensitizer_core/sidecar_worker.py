@@ -1219,6 +1219,16 @@ def case_signature(request):
 
 
 def case_recovery_session(request, cwd, control):
+    from desensitizer_core.sensitive import checked_io, recovery
+    try:
+        with checked_io.pinned_directory(str(Path(cwd) / recovery.RECOVERY_SECTION),
+                                         request['params']['recoveryDirectoryIdentity']):
+            return _case_recovery_session(request, cwd, control)
+    except OSError:
+        raise EngineError('SENSITIVE_RECOVERY_WRITE_FAILED') from None
+
+
+def _case_recovery_session(request, cwd, control):
     """Keep one RecoverySession through warning, confirmation, secret and commit.
 
     Inputs on JSON are encrypted. Native identities bind both case and recovery
@@ -1255,7 +1265,8 @@ def case_recovery_session(request, cwd, control):
         entry, _ = audit.entry(request['caseId'], grant['actor'], 'mapping-recovered', outcome,
                               datetime.now(timezone.utc).isoformat(timespec='microseconds').replace('+00:00', 'Z'),
                               request['requestId'], record_count=session.challenge['recordCount'])
-        audit.append([entry], directory / audit.AUDIT_NAME)
+        audit.append([entry], directory / audit.AUDIT_NAME,
+                     directory_identity=params['recoveryDirectoryIdentity'])
     try:
         challenge = session.challenge
         warning_text = '\n'.join(challenge['warning']['lines'][fact] for fact in recovery.WARNING_FACTS)
@@ -1784,6 +1795,17 @@ def _publish_recover_preflight(root, adopt, published_witness=False):
 
 
 def _dispatch_publish(request, cwd, *, checkpoint=None, check=None):
+    if request['method'] == 'publish.plan':
+        return _dispatch_publish_bound(request, cwd, checkpoint=checkpoint, check=check)
+    from desensitizer_core.sensitive import checked_io
+    try:
+        with checked_io.pinned_directory(str(_path(request['params']['rootPath'])), request['params']['rootIdentity']):
+            return _dispatch_publish_bound(request, cwd, checkpoint=checkpoint, check=check)
+    except OSError:
+        raise EngineError('SENSITIVE_PUBLISH_STAGING_INVALID') from None
+
+
+def _dispatch_publish_bound(request, cwd, *, checkpoint=None, check=None):
     from desensitizer_core.publish import atomic_release, windows_acl
 
     method, params = request["method"], request["params"]

@@ -492,17 +492,21 @@ class RecoverySession:
                          resultPayload=result, stableDigest=_digest(result), payload=payload)
         container['containerSha256'] = _digest(container)
         plaintext = _canonical(container) + b'\n'
+        stage_identity = None
         try:
-            with open(staging, 'wb') as handle:
-                handle.write(plaintext)
-                handle.flush()
-                os.fsync(handle.fileno())
-            if checkpoint is not None:
-                checkpoint(CHECKPOINTS[0])
-            _check_prestate(path, context['preStateDigest'])
-            os.replace(staging, path)
+            from . import checked_io
+            with checked_io.pinned_directory(directory):
+                with checked_io.writer(staging) as handle:
+                    stage_identity = handle.checked_identity
+                    handle.write(plaintext)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                if checkpoint is not None:
+                    checkpoint(CHECKPOINTS[0])
+                _check_prestate(path, context['preStateDigest'])
+                checked_io.promote(staging, path, stage_identity)
         except OSError:
-            self._discard(staging)
+            self._discard(staging, stage_identity)
             self.close()
             raise RecoveryError('SENSITIVE_RECOVERY_WRITE_FAILED') from None
         except BaseException:
@@ -510,7 +514,7 @@ class RecoverySession:
             # cleaned up and the signal travels unchanged: swallowing it into a
             # write failure would report this layer's guess about someone else's
             # exception as if it were a measurement.
-            self._discard(staging)
+            self._discard(staging, stage_identity)
             self.close()
             raise
         receipt = {'receiptVersion': RECEIPT_VERSION, 'recoveryVersion': RECOVERY_VERSION,
@@ -532,15 +536,16 @@ class RecoverySession:
         self._closed = True
 
     @staticmethod
-    def _discard(staging):
+    def _discard(staging, identity):
         """Remove a staging file if one is there.
 
         Never raises: this runs on the failure path, which must not acquire a
         second way to fail.
         """
         try:
-            if os.path.exists(staging):
-                os.unlink(staging)
+            if identity is not None:
+                from . import checked_io
+                checked_io.remove_owned(staging, identity)
         except OSError:
             pass
 

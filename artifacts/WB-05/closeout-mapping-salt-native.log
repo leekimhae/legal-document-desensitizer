@@ -1,0 +1,47 @@
+✔ A: an attempt that never wrote is settled abandoned and re-applied under its own token (403.954ms)
+✔ B: a crash after the write and before the committed line still returns the first result (293.5478ms)
+✔ C: a product that is neither the pre-state nor the intended one is indeterminate (370.7639ms)
+✔ D: an uninterrupted sequence is green and leaves no indeterminate outcome (184.3504ms)
+✔ E: an old receipt for the same action is not accepted as this run's success (381.5112ms)
+✔ F: a product of another action is not read as this action's success (377.2517ms)
+✔ G: a truncated ledger line is a named failure and never a record (0.1797ms)
+✔ G2: a row missing a key, or carrying an extra one, is refused (0.1346ms)
+✔ H: a committed row whose result cannot be recomputed refuses rather than inventing one (373.038ms)
+✔ I: a product replaced after admission is indeterminate, not not-applied (365.8652ms)
+✔ J: a temporary file is not the product, and its presence is not a commit (183.9913ms)
+✔ K: a damaged ledger blocks the action rather than being read as accepted (87.3636ms)
+✔ K2: a row whose self-digest does not recompute is unreadable, not skipped (0.3606ms)
+✔ L: the seal product carries the envelope and the receipt together (182.3489ms)
+✔ M: a new token cannot proceed while an older attempt is unsettled, and the product is untouched (271.034ms)
+✔ N: the retry of the older token is not answered with the newer product (455.8913ms)
+✔ O: a container edited in place fails its own check rather than reading as committed (0.3067ms)
+✔ O2: no container field describes the file the container is written into (0.1978ms)
+✔ O3: a CR in the container bytes is refused rather than normalised (0.1132ms)
+✔ P: a settled row agrees with the product it settled, and the ledger is what is compared (182.7337ms)
+✔ native path broker locks identity and rejects traversal, links and collisions (183.0736ms)
+✔ native operations verify the granted root identity and bounded reads (85.59ms)
+✔ native checked chunks read a safe page above the one MiB pipe frame (123.408ms)
+✔ failed ACL grants cannot revoke a pre-existing lease owned by another broker (173.788ms)
+✔ ACL revocation works for large untrusted output and does not touch junction targets (1296.9547ms)
+✔ an anchor grant is the directory itself and reaches nothing under it (129.8912ms)
+✔ publisher parent create grant does not inherit into existing children (148.9237ms)
+✔ the pin, this side, and the engine are the same facts (1.2721ms)
+✔ the bytes this side writes are the bytes the engine reads back (165.3818ms)
+✔ a spelling the engine does not accept is refused by both readers, by name (653.3501ms)
+✔ both sides agree on every boundary of the parameter table (1438.7627ms)
+✔ the first seal creates the record, and nothing else does (175.5673ms)
+✔ a sealed case with no record is refused, not handed a new salt (0.7452ms)
+✔ a damaged record is refused by its own name, and never overwritten (17.2913ms)
+✔ two racing first seals end on one salt, and it is the one on disk (93.4298ms)
+✔ mapping replacement refuses a real junction installed after the final directory inspection without external writes (469.8749ms)
+✔ salt record rejects a valid external hard-linked record instead of adopting its content (6.041ms)
+✔ salt creation refuses a real directory junction before emitting any external temporary bytes (7.095ms)
+✔ native atomic mapping publication keeps normal replacement, CAS refusal, collisions and hard-link refusal (104.5449ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10201.1701

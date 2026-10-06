@@ -1,0 +1,6 @@
+{"afterBytes": 395, "afterSha256": "3bf500fb34a9fdee48fc0fbab27ab0c50107632dfef922cff3302cce7b7ae535", "attackCreated": true, "beforeBytes": 16, "beforeSha256": "f9bf0212b68528206e400f811829dea79e2ccac31d8275aec5f5ce41435dad84", "code": null, "externalBytesUnchanged": false}
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-05\closeout-audit-probe.py", line 45, in <module>
+    assert attack_created and before == after and code, 'audit append must reject the link without external writes'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: audit append must reject the link without external writes

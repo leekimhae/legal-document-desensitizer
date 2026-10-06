@@ -77,6 +77,15 @@ export class NativePathBroker {
   async writeNew(path: string, bytes: Buffer, check: PathCheck = {}): Promise<void> {
     if (bytes.length > 1048576) throw new PathError('PATH_LIMIT'); z.strictObject({ bytes: z.literal(bytes.length) }).parse(await this.request('write', path, { ...check, data: bytes.toString('base64') }));
   }
+  /** Atomic publication through a pinned parent, after checking the previous target. */
+  async atomicWrite(path: string, bytes: Buffer, check: Pick<PathCheck, 'anchor' | 'anchorIdentity'> & (
+    { mode: 'create' } | { mode: 'replace'; identity: string; expectedBytes: number; expectedSha256: string }
+  )): Promise<void> {
+    if (bytes.length > 1048576) throw new PathError('PATH_LIMIT');
+    const { mode, ...binding } = check;
+    z.strictObject({ bytes: z.literal(bytes.length), identity: z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/) })
+      .parse(await this.request('atomic-write', path, { ...binding, access: mode, data: bytes.toString('base64') }));
+  }
   /** Copy a checked source into a new checked child without putting image bytes
    *  on the JSON pipe. The source handle rejects writers for the entire copy. */
   async copyNew(source: string, destination: string, check: PathCheck & {

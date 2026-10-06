@@ -1,0 +1,95 @@
+{
+  "task": "WB-05",
+  "startedAt": "2026-10-06T16:00:59.041Z",
+  "sourceHead": "8ecbc323db43c02d31ea1a7d96c19bfe573ee19b",
+  "bindings": {
+    "desktop/electron/case/commit-store.ts": "6f2a9e89b5a38b523e7fea003a878489a085aa5835ec25cbbdeb470e8571360f",
+    "desktop/electron/case/passphrase-record.ts": "6bc799fd8fb7cdc296b1897ed8339273bb4f0ddfa8e6e97bacb8c7d012e60553",
+    "desktop/electron/paths/native-broker.ts": "0371c4f2b3e479961c2378948f3a21753af7fb0b0f1a4f8c5fd5b128919e53cb",
+    "desktop/native/PathBroker.cs": "92fb27c6aa488ea2bebc5635e72fd558ef0f683c6a1bad7885ac5be8909f0b95",
+    "out/native/PathBroker.exe": "79342acc7dff15782dbd373f970068276c069e63f816b8f7ace6574204807bce",
+    "out/native/SidecarHost.exe": "a4445c751603ca3021eaf221f05d6e410e8b6ab3cb0e89d95016654eab5f30db",
+    "python-core/desensitizer_core/sidecar_worker.py": "ab28e9dfe635ecf0acd4eb4ad12c0dcf8e71aadd0868874dab9f9a9e2e7b4a92",
+    "python-core/desensitizer_core/sensitive/recovery.py": "a62e10c2a5a84a22e11be0944a9d4f889140d0165fbf66131f09f7d649d3a78c",
+    "python-core/desensitizer_core/sensitive/audit.py": "86c54ce7e65226f9001e191d894efff1c52d97a27931f6e70bca3a31d53ef536",
+    "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+    "python-core/desensitizer_core/sensitive/passphrase.py": "583c0111806694302a69bbd5c5fc882063681b5ca54f2a9a28a932f6f52eab85",
+    "tests/product/wb05-mapping-race.test.mjs": "c06c551432083121e15f193657857f20560813d0d2c945482c62d10ad6439a0b",
+    "tests/product/passphrase-record.test.mjs": "50bbe6f91951ba3fac4bc0ee309526f79da54ae3ca37322c48b51bc5bd912a03",
+    "tests/product/review-salt-boundary.test.mjs": "963a4a4632f77466b83190ad4ce41dff42b76c73f8c36fbf13d3d20d8eb9aecd",
+    "tests/product/wb05-runtime-privacy.mjs": "b67e3366de3932876818beb352ebfb9bfd26662d11a8bb72276fda9074c038ea",
+    "tests/product/wb05-runtime-privacy.test.mjs": "0e8fb3b3e1b92b6b1dcfd243a9365f4a53c8864ca407cb2882db8e99fa294aa5",
+    "tests/product/release-recovery-engine-session.test.mjs": "b482dec65d6a886fc4e7a2e002c636ef9b7e8bf791911ece8a2d4258aa1237ec",
+    "tests/product/release-audit-engine-session.test.mjs": "e91f2edd4696c991aa8c8c6d2abae407aa18fad901e3cd2641368676dd30bc3a",
+    "tests/product/release-publish-engine-session.test.mjs": "b63a39aebd7945d1f59f1606be4ae0b5ef8c5fa6119c7ac30010dbef96d12b14",
+    "tests/product/release-access-engine-session.test.mjs": "9677ac8b81def7cc53f8f4a5343b5da4b1ece80451950d31c827c7ca4494fa26",
+    "artifacts/WB-05/task-dashboard.mjs": "ec0df5bcc720ae4342b90ab88f59e536f5ecc59348e69d2b1165617851f16c57",
+    "artifacts/WB-05/task-dashboard.test.mjs": "8fd77667c83ac0fceb5357f9a3b7c87201f3f993afb45574dd42e1531a275157",
+    "python-core/desensitizer_core/sensitive/checked_io.py": "5b036c544a1e8e9d39116539d1bbb26e9f1ea70a9d7ab4c3661c34211700d791",
+    "python-core/desensitizer_core/publish/atomic_release.py": "44857e9be75a954636a63a71a5fcf574ac2929d42b7527e93a1817a03f9d60e1",
+    "artifacts/WB-05/closeout-audit-probe.py": "ff089669087e93a1ddf40fa2e4cb01ccf0c9a729115cd4e7418e287495a3c681",
+    "artifacts/WB-05/closeout-recovery-publish-probe.py": "01d2ff90381fb4e599bdbc23442637a64e7cf2ab7c844d01321badb18336097e",
+    "artifacts/WB-05/closeout-version-directory-probe.py": "291d1f490206518a076ed65902f6a1b08b60f2a11e82ed251642c76e03f10361",
+    "python-core/tests/test_checked_io.py": "764b63ce37f5f344a0983817b971d45e4c9713e9e409b4ef218d8089ce895a6f",
+    "artifacts/WB-05/run-closeout-python.py": "3dac2dfb63afa2168cd4d00dc1f13a5087007704a018a61dfa9d996d78d24e89",
+    "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/signature.py": "a8b9a4f183ee1272c14960a2cc27b175386e1fd2b286038263bb7a795f2afe67",
+    "tools/sensitive/signature_writer.py": "27a8248d99ee95afe9ba95c3e3e2c90b51cfb20cd78345f727c7758fd6ee8303",
+    "tools/sensitive/signature-native-writer.mjs": "d64bc1751018470cda36414b8e4f6f5844c30e9c305b09aeaffe0ce0dede7c5d",
+    "tools/sensitive/prepare-signature-append.py": "c1bdf253c59ee6a6393e4129eb7b1e5ef2e7fa52bfb2617036b1e7884bb9799c",
+    "tools/sensitive/sensitive_harness.py": "27541feef34eb9f3cf04ec9120c69bc0648e1cfdb378761f53c819cca115921d",
+    "tools/sensitive/export-signature-contract.mjs": "1a0eff1f6724585a173bd94582143f296d2313cd0a004b6b947eb065aeed65b5",
+    "python-core/tests/test_sensitive_signature.py": "e2396f6eaee91f08e4c4892cbc9cf9cf78c2a3a84fe7f8449ec5c604a549489d",
+    "desktop/shared/sensitive-contract.ts": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0",
+    "tests/product/release-sign-intent.test.mjs": "a9becc9a12c498baf36304246dcc942519725a01379f22c12c01910d67f8fb87",
+    "tests/product/release-sign-controller.test.mjs": "f86191c1c23f8b709a48e5932ce4db8cba4928d363f1d8ac4404061e64e72bfd",
+    "tests/product/release-sign-engine-session.test.mjs": "6df44e1428c2fa51c7dafad72c6269be618396298d4a37f5e089e836ee6c556b",
+    "tests/product/release-sign-job.test.mjs": "44bf202149503c0537c5c72d7c340867ab8b6d540a94ced2174c17b67567a759",
+    "tests/product/signature-native-writer.test.mjs": "6674a344108252f1c76c16240d9cd022d35cb34e1aef420ce2e6f5b9b670bf28",
+    "tests/product/release-rollback-engine-session.test.mjs": "b6c5038301f3fbcd49970f63190f0ebda8e926d6d9adb7b5aa7852df58cffe53",
+    "artifacts/WB-05/run-closeout-native.mjs": "a397de2ac4671ea3502443b6d59fe56e339341e3dfaff6c15b9c11bdf68666a6",
+    "tools/windows/build-sidecar-host.mjs": "db37294d7880a1566f59b51ac8888315e5bd3d27e7ec5057d3919fee9999bc88",
+    "desktop/native/SidecarHost.cs": "bfb050ee46b404528162f526b65bf18c1d26b5ece56c92239ba7b44be2c75c38"
+  },
+  "executions": [
+    {
+      "stem": "closeout-runtime-privacy-verified",
+      "members": [
+        "tests/product/release-recovery-engine-session.test.mjs",
+        "tests/product/release-audit-engine-session.test.mjs",
+        "tests/product/release-publish-engine-session.test.mjs",
+        "tests/product/release-access-engine-session.test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceUnchanged": true,
+      "finishedAt": "2026-10-06T16:15:46.154Z"
+    },
+    {
+      "stem": "closeout-signature-native-verified",
+      "members": [
+        "tests/product/release-sign-intent.test.mjs",
+        "tests/product/release-sign-controller.test.mjs",
+        "tests/product/release-sign-engine-session.test.mjs",
+        "tests/product/release-sign-job.test.mjs",
+        "tests/product/signature-native-writer.test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceUnchanged": true,
+      "finishedAt": "2026-10-06T16:18:05.461Z"
+    },
+    {
+      "stem": "closeout-rollback-verified",
+      "members": [
+        "tests/product/release-rollback-engine-session.test.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "sourceUnchanged": true,
+      "finishedAt": "2026-10-06T16:20:21.750Z"
+    }
+  ],
+  "finishedAt": "2026-10-06T16:20:21.751Z"
+}

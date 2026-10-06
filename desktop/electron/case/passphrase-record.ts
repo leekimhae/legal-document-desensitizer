@@ -32,11 +32,9 @@
 // checked by driving the Python reader over the bytes this module produces.
 
 import { createHash, randomBytes } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { atomicWrite } from '../workspace/atomic-file.ts';
 import { exists } from '../workspace/recovery-io.ts';
-import { PathError } from '../paths/native-broker.ts';
+import { PathError, withNativePaths } from '../paths/native-broker.ts';
 import { SENSITIVE_MAPPING_SECTION, classifyVaultTarget } from '../../shared/sensitive-contract.ts';
 import type { CaseErrorCode } from '../../shared/case-contract.ts';
 
@@ -177,8 +175,7 @@ export type SaltRecordRead =
 
 /** Read the record, or say which of the three states it is in.
  *
- *  `readFile` rather than the broker: this is Main's own file, in Main's own
- *  section, and the check that matters is the record's *content*.  The existence
+ *  The broker validates the path and reads from the checked handle. The existence
  *  probe is separate from the read for the same reason `workspace-store` keeps
  *  them apart - a missing file and an unreadable one are different states, and
  *  only one of them licenses creating a new one. */
@@ -191,7 +188,14 @@ export async function readSaltRecord(caseRoot: string): Promise<SaltRecordRead> 
   const path = join(caseRoot, ...SALT_FILE_RELATIVE.split('/'));
   if (!(await exists(path))) return { kind: 'absent' };
   let text: string;
-  try { text = (await readFile(path)).toString('utf8'); }
+  try {
+    text = await withNativePaths(async broker => {
+      const root = await broker.inspect(caseRoot);
+      const fence = { anchor: caseRoot, anchorIdentity: root.identity };
+      const file = await broker.inspect(path, fence);
+      return (await broker.read(path, { ...fence, identity: file.identity, maxBytes: 16384 })).toString('utf8');
+    });
+  }
   catch { return { kind: 'refused', code: 'SENSITIVE_VAULT_PASSPHRASE_RECORD_INVALID' }; }
   return classifySaltRecordText(text);
 }
@@ -237,10 +241,15 @@ export async function ensureSaltRecord(caseRoot: string, options: { sealed: bool
   if (options.sealed) return { kind: 'refused', code: 'SENSITIVE_VAULT_PASSPHRASE_RECORD_MISSING' };
   const record = newSaltRecord();
   const path = join(caseRoot, ...SALT_FILE_RELATIVE.split('/'));
-  try { await atomicWrite(path, saltRecordText(record), 'create'); }
+  try {
+    await withNativePaths(async broker => {
+      const root = await broker.inspect(caseRoot);
+      await broker.atomicWrite(path, Buffer.from(saltRecordText(record), 'utf8'),
+        { mode: 'create', anchor: caseRoot, anchorIdentity: root.identity });
+    });
+  }
   catch (error) {
-    // `create` rather than `replace` is the point: the promotion is a hard-link
-    // of a fresh name, so an existing record is refused instead of overwritten.
+    // A new-name promotion refuses an existing record instead of overwriting it.
     // A collision here means this Main was not the only writer; the record on disk
     // is then the authority and is read back rather than replaced, because the
     // outcome the seal needs is *a* salt both sides agree on, not this draw of one.

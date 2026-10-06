@@ -1,0 +1,33 @@
+✔ explicit source revalidation keeps retained repair historical and returns all first three gates to pending (14.9652ms)
+✔ closeout receipt adds exactly five independently verified cards without upgrading historical signing (2.8739ms)
+✔ HTTP permits historical repair only under explicit revalidation and hashes all new closeout bindings (176.4515ms)
+✔ repair progress is separate from failed acceptance evidence (1.3086ms)
+✔ verified repair overrides exactly two findings while preserving pending gates (0.4856ms)
+✔ repair receipt becomes unconfirmed when bound source drifts (11.9193ms)
+✔ registered WB-05 results keep passed, failed, blocked and pending distinct (0.9865ms)
+✔ a summary success flag cannot erase failed gates or imply live execution (0.9299ms)
+✔ missing, duplicate, foreign or unknown-state gates fail visibly (0.172ms)
+✔ untrusted evidence identifiers are escaped in HTML, and timestamps stay distinct (0.4543ms)
+✔ snapshot re-reads evidence and does not mutate it (9.6125ms)
+✔ HTTP only serves read-only known routes and fails closed on invalid evidence (38.867ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (17.6708ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (2.2565ms)
+✔ initial project guidance remains bounded as historical records accumulate (0.8539ms)
+✔ real bytes in every supported encoding fail without echoing private content (2.5941ms)
+✔ error message, stack and non-enumerable properties are measured (0.2905ms)
+✔ standard Buffer JSON and legal nested byte arrays cannot hide private bytes (0.9764ms)
+✔ an Error own Buffer field is measured even when non-enumerable (0.2396ms)
+✔ only the exact authorized internal plaintext file may contain a content needle (17.6831ms)
+✔ native observer captures a needle split across raw stdout chunks without starting a process (0.7895ms)
+✔ native observer measures actual stderr bytes and full extra fields (0.5015ms)
+✔ native observer measures actual frames bytes and full extra fields (0.4231ms)
+✔ multiple complete messages and framed raw output detect Buffer JSON without starting a process (0.8241ms)
+✔ safe output is reported by surface, length, digest and boolean only (0.838ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 407.4985

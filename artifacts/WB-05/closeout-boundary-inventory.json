@@ -1,0 +1,56 @@
+{
+  "task": "WB-05",
+  "scope": "local Windows synthetic fixtures; entry-specific evidence only",
+  "productionReady": false,
+  "entries": [
+    {
+      "finding": "WB05-03",
+      "entry": "Main mapping/commit replacement",
+      "attack": "actual directory junction inserted after the final directory inspection",
+      "before": "closeout-mapping-red.log",
+      "after": "closeout-mapping-salt-final.log",
+      "protection": "Native checked reads, pinned parent and ancestors, create-new staging, handle rename",
+      "limit": "old-target content comparison is a pre-state check; closing that target before rename leaves a non-cooperating content-change window"
+    },
+    {
+      "finding": "WB05-04",
+      "entry": "Main passphrase salt read/create",
+      "attack": "valid external salt hardlink; directory junction immediately before native create",
+      "before": "closeout-salt-red.log",
+      "after": "closeout-mapping-salt-final.log",
+      "protection": "identity-bound Native reads and create-only Native write"
+    },
+    {
+      "finding": "WB05-05",
+      "entry": "retained Python audit append",
+      "attack": "actual hardlink inserted after classifier returns; original outside file grew from 16 to 395 bytes",
+      "before": "closeout-audit-red.log",
+      "after": "closeout-python-verified.log",
+      "protection": "directory fence and single checked append handle",
+      "limit": "retained entry reproduction does not prove reachability from the UI"
+    },
+    {
+      "finding": "WB05-06",
+      "entry": "retained Python recovery staging",
+      "attack": "actual hardlink inserted after target pre-state validation; original outside file grew from 17 to 987 bytes",
+      "before": "closeout-recovery-publish-red.log",
+      "after": "closeout-python-verified.log",
+      "protection": "Main identity-bound worker directory fence, checked staging writes, identity-bound promotion and removal",
+      "limit": "staging content is not held immutable across the close and promotion interval"
+    },
+    {
+      "finding": "WB05-07",
+      "entry": "retained Python publication .next and version directory",
+      "attack": "actual .next hardlink (17 to 19 external bytes); actual versions directory junction (one external version entry)",
+      "before": ["closeout-recovery-publish-red.log", "closeout-version-directory-red.log"],
+      "after": "closeout-python-verified.log",
+      "protection": "checked ACL-created .next handle, version parent fence, validated candidate directory handle rename",
+      "limit": "candidate child content is revalidated but not immutable through directory promotion; retained entry does not prove UI reachability"
+    }
+  ],
+  "remaining": [
+    "actual Windows file symlink creation refused with EPERM; no product pass",
+    "remaining entry-specific read/replacement and non-cooperating content-change scenarios",
+    "other affected historical boards and WB-06 fresh full candidate validation"
+  ]
+}

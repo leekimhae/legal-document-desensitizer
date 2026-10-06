@@ -1,6 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
-import { atomicWrite } from '../workspace/atomic-file.ts';
 import { exists } from '../workspace/recovery-io.ts';
 import { plainDirectory, WorkspaceError } from '../workspace/layout.ts';
 import { NativePathBroker, PathError } from '../paths/native-broker.ts';
@@ -153,7 +152,7 @@ export const ADMISSION_CODES: Record<string, CaseErrorCode> = {
  *  `ArtifactObservation` on purpose: this reader can never produce a tree, and
  *  saying so is what keeps `verifyContainer` below from being handed a byte count
  *  where it expects bytes. */
-type FileObservation = { kind: 'absent' } | { kind: 'unreadable'; reason: string } | { kind: 'bytes'; bytes: Buffer };
+type FileObservation = { kind: 'absent' } | { kind: 'unreadable'; reason: string } | { kind: 'bytes'; bytes: Buffer; identity: string };
 
 async function readArtifact(broker: Readonly<NativePathBroker>, path: string, caseRoot: string): Promise<FileObservation> {
   // Existence is probed with the filesystem for the same reason
@@ -165,7 +164,9 @@ async function readArtifact(broker: Readonly<NativePathBroker>, path: string, ca
   if (!(await exists(path))) return { kind: 'absent' };
   try {
     const root = await broker.inspect(caseRoot);
-    return { kind: 'bytes', bytes: await broker.read(path, { anchor: caseRoot, anchorIdentity: root.identity, maxBytes: 1048576 }) };
+    const fence = { anchor: caseRoot, anchorIdentity: root.identity };
+    const file = await broker.inspect(path, fence);
+    return { kind: 'bytes', identity: file.identity, bytes: await broker.read(path, { ...fence, identity: file.identity, maxBytes: 1048576 }) };
   } catch (error) {
     return { kind: 'unreadable', reason: error instanceof PathError ? error.code : 'PATH_IO' };
   }
@@ -337,16 +338,18 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
   // that helper's other five callers, whose directories belong to the layout and
   // where creating one would paper over a damaged tree.  The path is not invented
   // here either: it is `dirname` of a member of the pinned `CASE_ARTIFACTS` table.
-  // `plainDirectory(..., true)` validates while it creates - a component that is a
-  // symlink, or that carries a `:` or a trailing dot, is refused rather than
-  // followed - so this cannot quietly materialise a second tree.
+  // `plainDirectory(..., true)` validates creation. The broker independently
+  // checks and pins this directory again before any temporary bytes are written.
   await plainDirectory(dirname(target), true);
 
-  // `create` for the first write and `replace` afterwards, chosen from the same
-  // fact the pre-state was read from - a `create` against an existing target is
-  // `PATH_COLLISION`, and reading that failure as "try the other mode" would turn
-  // a concurrent writer into a silent overwrite.
-  await atomicWrite(target, intended.toString('utf8'), before.kind === 'bytes' ? 'replace' : 'create');
+  // Revalidate and pin the entire write inside the broker. A previous directory
+  // inspection cannot protect a subsequent Node temporary open or rename.
+  const root = await broker.inspect(request.caseRoot);
+  const fence = { anchor: request.caseRoot, anchorIdentity: root.identity };
+  await broker.atomicWrite(target, intended, before.kind === 'bytes'
+    ? { ...fence, mode: 'replace', identity: before.identity, expectedBytes: before.bytes.length,
+      expectedSha256: createHash('sha256').update(before.bytes).digest('hex') }
+    : { ...fence, mode: 'create' });
 
   const written = await readArtifact(broker, target, request.caseRoot);
   if (written.kind !== 'bytes') return refuse('IDEMPOTENCY_RESULT_UNAVAILABLE');

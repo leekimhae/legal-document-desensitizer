@@ -20,6 +20,44 @@ const repairSources = ['python-core/desensitizer_core/sensitive/signature.py',
   'tools/sensitive/prepare-signature-append.py', 'out/native/PathBroker.exe', 'out/native/SidecarHost.exe',
   'desktop/electron/release/release-sign-intent.ts', 'desktop/shared/sensitive-contract.ts',
   'contracts/sensitive/release-signature-v1.json'];
+export const closeoutChecks = Object.freeze(['mapping-salt-native', 'runtime-privacy', 'privacy-scanner',
+  'lint', 'typecheck', 'schema', 'signature-revalidation', 'dashboard', 'python-io']);
+export const closeoutSources = Object.freeze(['desktop/electron/case/commit-store.ts',
+  'desktop/electron/case/passphrase-record.ts', 'desktop/electron/paths/native-broker.ts',
+  'desktop/native/PathBroker.cs', 'out/native/PathBroker.exe', 'out/native/SidecarHost.exe',
+  'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/sensitive/recovery.py',
+  'python-core/desensitizer_core/sensitive/audit.py', 'python-core/desensitizer_core/sensitive/vault.py',
+  'python-core/desensitizer_core/sensitive/passphrase.py', 'tests/product/wb05-mapping-race.test.mjs',
+  'tests/product/passphrase-record.test.mjs', 'tests/product/review-salt-boundary.test.mjs',
+  'tests/product/wb05-runtime-privacy.mjs', 'tests/product/wb05-runtime-privacy.test.mjs',
+  'tests/product/release-recovery-engine-session.test.mjs', 'tests/product/release-audit-engine-session.test.mjs',
+  'tests/product/release-publish-engine-session.test.mjs', 'tests/product/release-access-engine-session.test.mjs',
+  'artifacts/WB-05/task-dashboard.mjs', 'artifacts/WB-05/task-dashboard.test.mjs',
+  'python-core/desensitizer_core/sensitive/checked_io.py',
+  'python-core/desensitizer_core/publish/atomic_release.py', 'artifacts/WB-05/closeout-audit-probe.py',
+  'artifacts/WB-05/closeout-recovery-publish-probe.py',
+  'artifacts/WB-05/closeout-version-directory-probe.py',
+  'python-core/tests/test_checked_io.py', 'artifacts/WB-05/run-closeout-python.py']);
+export const closeoutFindings = Object.freeze(['WB05-03', 'WB05-04', 'WB05-05', 'WB05-06', 'WB05-07']);
+const countedChecks = closeoutChecks.filter(name => !['lint', 'typecheck', 'schema'].includes(name));
+const hashValid = value => typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value);
+
+function validateCloseout(receipt) {
+  if (receipt.task !== 'WB-05' || receipt.status !== 'verified' || receipt.productionReady !== false ||
+      !Number.isFinite(Date.parse(receipt.generatedAt)) ||
+      JSON.stringify(receipt.findings) !== JSON.stringify(closeoutFindings) ||
+      !Array.isArray(receipt.checks) || receipt.checks.length !== closeoutChecks.length ||
+      new Set(receipt.checks.map(check => check.name)).size !== closeoutChecks.length ||
+      !closeoutChecks.every(name => receipt.checks.some(check => check.name === name)) ||
+      receipt.checks.some(check => check.exitCode !== 0 || typeof check.log !== 'string' ||
+        !check.log.length || !hashValid(receipt.bindings?.[check.log]) ||
+        countedChecks.includes(check.name) && (!Number.isSafeInteger(check.tests) || check.tests <= 0 ||
+          check.pass !== check.tests || check.fail !== 0 || check.cancelled !== 0 || check.skipped !== 0)) ||
+      !closeoutSources.every(path => hashValid(receipt.bindings?.[path])) ||
+      receipt.cleanup?.ownedNativeProcesses !== 0 || receipt.cleanup?.ownedTemporaryRootsRemoved !== true ||
+      receipt.cleanup?.journalCount !== 0 || receipt.cleanup?.leaseCount !== 0)
+    throw new Error('收口复验不完整');
+}
 const escape = value => String(value ?? '').replace(/[&<>"']/g,
   char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const time = value => new Date(value).toLocaleString('zh-CN', {
@@ -27,7 +65,7 @@ const time = value => new Date(value).toLocaleString('zh-CN', {
   hour: '2-digit', minute: '2-digit', second: '2-digit',
 });
 
-export function model(report, now = Date.now(), repairProgress = null, repair = null) {
+export function model(report, now = Date.now(), repairProgress = null, repair = null, closeout = null) {
   if (report?.task !== 'WB-05' || report.productionReady !== false ||
       !Array.isArray(report.gates) || report.gates.length !== definitions.length ||
       !Number.isFinite(Date.parse(report.generatedAt))) throw new Error('证据格式不完整');
@@ -74,7 +112,28 @@ export function model(report, now = Date.now(), repairProgress = null, repair = 
     }
     for (const [status] of lanes) counts[status] = tasks.filter(t => t.status === status).length;
   }
-  return { tasks, counts, suites, now, repairProgress, repair, evidenceAt: report.generatedAt, closed: false,
+  const repairHistorical = repairProgress?.reverificationRequired === true;
+  if (repairHistorical) for (const task of tasks.slice(0, 3)) {
+    task.status = 'pending'; task.measurement = '代码变更后等待当前来源复验；旧修复读数作为历史保留。';
+  }
+  if (closeout) {
+    validateCloseout(closeout);
+    tasks.push({ id: 'WB05-03', title: '映射落盘竞态', status: 'passed',
+      description: '映射写入检查后替换与正常对照已绑定当前来源。',
+      measurement: '原生读写反例、运行敏感内容与清理读数已登记；不提升旧签署证据。' },
+    { id: 'WB05-04', title: '盐记录读写边界', status: 'passed',
+      description: '盐记录受控读取与创建竞态已绑定当前来源。',
+      measurement: '检查后替换与内容变化拒绝；源文件和外部字节保持不变。' },
+    ...[
+      ['WB05-05', '审计追加边界', '旧审计追加入口的真实句柄写入与父目录固定防护。'],
+      ['WB05-06', '恢复暂存边界', '旧恢复固定暂存入口的真实句柄写入与父目录固定防护。'],
+      ['WB05-07', '发布临时写入边界', '旧发布临时写入入口的真实句柄写入与父目录固定防护。'],
+    ].map(([id, title, description]) => ({ id, title, description, status: 'passed',
+      measurement: '合成探针与正常对照已绑定当前来源，外部字节不变；未证明实际界面或隔离进程链路可触达。' })));
+  }
+  for (const [status] of lanes) counts[status] = tasks.filter(t => t.status === status).length;
+  return { tasks, counts, suites, now, repairProgress, repair, repairHistorical, closeout,
+    evidenceAt: report.generatedAt, closed: false,
     sourceHead: report.sourceHead ?? '未登记', evidence: report.evidence ?? {}, cleanup: report.cleanup };
 }
 
@@ -85,11 +144,23 @@ export async function snapshot(root) {
   let repair = null;
   try { repair = JSON.parse(await readFile(join(root, 'artifacts/WB-05/repair-verification.json'), 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
-  if (repair) for (const [path, hash] of Object.entries(repair.bindings ?? {})) {
-    if (!/^[a-f0-9]{64}$/.test(hash) || path.includes('..') || /^(?:[\\/]|[A-Za-z]:)/.test(path)) throw new Error('复验绑定无效');
-    if (createHash('sha256').update(await readFile(join(root, path))).digest('hex') !== hash) throw new Error('复验来源已漂移');
+  const validateBindings = async (bindings, compareCurrent = true) => {
+    for (const [path, hash] of Object.entries(bindings ?? {})) {
+      if (!hashValid(hash) || path.includes('..') || /^(?:[\\/]|[A-Za-z]:)/.test(path)) throw new Error('复验绑定无效');
+      if (compareCurrent && createHash('sha256').update(await readFile(join(root, path))).digest('hex') !== hash)
+        throw new Error('复验来源已漂移');
+    }
+  };
+  if (repair) await validateBindings(repair.bindings, repairProgress?.reverificationRequired !== true);
+  let closeout = null;
+  try { closeout = JSON.parse(await readFile(join(root, 'artifacts/WB-05/closeout-verification.json'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (closeout) {
+    validateCloseout(closeout);
+    await validateBindings(closeout.bindings);
   }
-  return model(JSON.parse(await readFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), 'utf8')), Date.now(), repairProgress, repair);
+  return model(JSON.parse(await readFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), 'utf8')),
+    Date.now(), repairProgress, repair, closeout);
 }
 
 export function page(m) {
@@ -97,7 +168,7 @@ export function page(m) {
   const columns = lanes.map(([status, label]) => `<section class="lane ${status}">
     <h2><span class="dot"></span>${label}<span class="count">${m.counts[status]}</span></h2>
     ${m.tasks.filter(t => t.status === status).map(t => `<article class="card">
-      <p class="task-id">${escape(t.id.startsWith('retained') ? 'WB05-01' : t.id.startsWith('signature') ? 'WB05-02' : '验收门禁')}</p>
+      <p class="task-id">${escape(t.id.startsWith('WB05-') ? t.id : t.id.startsWith('retained') ? 'WB05-01' : t.id.startsWith('signature') ? 'WB05-02' : '验收门禁')}</p>
       <h3>${escape(t.title)}</h3><p>${escape(t.description)}</p>
       ${t.measurement ? `<p class="measurement">${escape(t.measurement)}</p>` : ''}</article>`).join('') || '<p class="empty">暂无登记项</p>'}
     </section>`).join('');
@@ -120,7 +191,8 @@ export function page(m) {
     <div class="meta">证据更新时间 ${escape(time(m.evidenceAt))}<br>本次读取 ${escape(time(m.now))}<br>北京时间</div></header>
     <div class="notice"><strong>首轮验收尚未收口</strong><p>展示已登记证据；页面仅刷新读数。</p>${progress}</div>
     <div class="board">${columns}</div><div class="suites"><span>首轮历史专项测试</span>${m.suites.map(s => `<span>${escape(s.label)}<strong>${escape(s.reading)}</strong></span>`).join('')}</div>
-    ${m.repair ? `<div class="suites"><span>修复复验 ${escape(time(m.repair.generatedAt))}</span>${m.repair.executions.map(e => `<span>${escape(e.label)}<strong>${escape(e.reading ?? 'exit 0')}</strong></span>`).join('')}</div>` : ''}
+    ${m.repair ? `<div class="suites"><span>${m.repairHistorical ? '历史修复复验（等待当前来源复验）' : '修复复验'} ${escape(time(m.repair.generatedAt))}</span>${m.repair.executions.map(e => `<span>${escape(e.label)}<strong>${escape(e.reading ?? 'exit 0')}</strong></span>`).join('')}</div>` : ''}
+    ${m.closeout ? `<div class="suites"><span>映射、盐记录与旧写入口当前来源复验 ${escape(time(m.closeout.generatedAt))}</span>${m.closeout.checks.map(e => `<span>${escape(e.label ?? e.name)}<strong>${escape(e.reading ?? (e.tests ? `${e.pass}/${e.tests}` : 'exit 0'))}</strong></span>`).join('')}</div>` : ''}
     <details><summary>证据来源与上次清理</summary><p>受测起点：${escape(m.sourceHead)}</p>${cleanup}<p>原生攻击 ${escape(m.evidence.nativeRunId)}<br>符号链接诊断 ${escape(m.evidence.symlinkRunId)}<br>旧签署攻击 ${escape(m.evidence.legacyRunId)}</p><p><a href="/evidence">查看已登记原始记录</a></p></details>
     <footer>本机只读看板 · 合成验收范围 · 专项测试通过不等于全部验收完成 · productionReady=false</footer></main></body></html>`;
 }

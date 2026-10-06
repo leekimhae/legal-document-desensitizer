@@ -130,7 +130,15 @@ public static class Broker {
                 SafeFileHandle handle = CreateFileW(@"\\?\" + current, desired, last && access != 0x80 ? 1u : 3u,
                     IntPtr.Zero, last ? disposition : 3u, 0x02200000, IntPtr.Zero);
                 if (handle.IsInvalid) { handle.Dispose(); NativeFailure(); }
-                lease.Handles.Add(handle); FileInfo info = Check(handle, current);
+                lease.Handles.Add(handle); FileInfo info;
+                try { info = Check(handle, current); }
+                catch {
+                    // A newly-created temporary belongs to this operation even
+                    // when validation fails before Open can return its lease.
+                    if (last && disposition == 1u && (access & 0x10000u) != 0 &&
+                        !SetFileInformationByHandle(handle,4,new byte[] {1},1)) NativeFailure();
+                    throw;
+                }
                 if (!last && (info.Attributes & 0x10) == 0) Fail("PATH_INVALID");
                 if (anchor != null && String.Equals(current, anchor, StringComparison.OrdinalIgnoreCase)) {
                     if (Identity(info) != anchorIdentity) Fail("PATH_CHANGED"); anchored = true;
@@ -420,6 +428,67 @@ public static class Broker {
                                                     {"identity",createdIdentity} };
         }
     }
+    // The parent remains pinned through promotion. Unlike a
+    // path-based temporary writer, no payload is emitted before these handles
+    // reject reparse points, hard links and a changed pre-state.
+    static object AtomicWrite(Dictionary<string, object> input, string path, string anchor, string anchorIdentity, string identity) {
+        path = Validate(path);
+        string mode = Str(input,"access");
+        if (mode != "create" && mode != "replace") Fail("PATH_PROTOCOL");
+        byte[] payload = Convert.FromBase64String(Str(input,"data"));
+        if (payload.Length > 1048576) Fail("PATH_LIMIT");
+        using (PathLease parent = Open(Parent(path),0x80u,3u,anchor,anchorIdentity)) {
+            if ((parent.Info.Attributes & 0x10) == 0) Fail("PATH_DENIED");
+            PathLease previous = null;
+            try {
+                if (mode == "replace") {
+                    if (identity == null) Fail("PATH_PROTOCOL");
+                    long expectedBytes = Long(input,"expectedBytes");
+                    string expectedSha256 = Str(input,"expectedSha256");
+                    if (!Regex.IsMatch(expectedSha256,"^[a-f0-9]{64}$")) Fail("PATH_PROTOCOL");
+                    previous = Open(path,0x80000000u,3u,anchor,anchorIdentity);
+                    Expected(previous,identity);
+                    if ((previous.Info.Attributes & 0x10) != 0) Fail("PATH_DENIED");
+                    if (Size(previous.Info) != expectedBytes) Fail("PATH_CHANGED");
+                    using (SHA256 hash = SHA256.Create()) {
+                        byte[] chunk = new byte[65536]; long remaining = expectedBytes;
+                        while (remaining > 0) {
+                            uint got; uint want = (uint)Math.Min(remaining,(long)chunk.Length);
+                            if (!ReadFile(previous.Handle,chunk,want,out got,IntPtr.Zero)) NativeFailure();
+                            if (got == 0) Fail("PATH_CHANGED");
+                            hash.TransformBlock(chunk,0,(int)got,null,0); remaining -= got;
+                        }
+                        hash.TransformFinalBlock(new byte[0],0,0);
+                        if (BitConverter.ToString(hash.Hash).Replace("-","").ToLowerInvariant() != expectedSha256) Fail("PATH_CHANGED");
+                    }
+                } else if (identity != null || input.ContainsKey("expectedBytes") || input.ContainsKey("expectedSha256")) Fail("PATH_PROTOCOL");
+                string temporary = Parent(path) + "\\.wb05-" + Guid.NewGuid().ToString("N") + ".tmp";
+                using (PathLease staged = Open(temporary,0x40010080u,1u,anchor,anchorIdentity)) {
+                    bool promoted = false;
+                    try {
+                        uint written;
+                        if (!WriteFile(staged.Handle,payload,(uint)payload.Length,out written,IntPtr.Zero)) NativeFailure();
+                        if (written != payload.Length) Fail("PATH_IO");
+                        if (!FlushFileBuffers(staged.Handle)) NativeFailure();
+                        byte[] name = Encoding.Unicode.GetBytes(@"\\?\" + path);
+                        int offset = 2 * IntPtr.Size + 4; byte[] rename = new byte[offset + name.Length + 2];
+                        // Windows replacement requires the destination handle to
+                        // close. The parent stays pinned and promotion replaces a
+                        // directory entry, never writes through a substituted link.
+                        if (previous != null) { previous.Dispose(); previous = null; }
+                        if (mode == "replace") rename[0] = 1;
+                        Array.Copy(BitConverter.GetBytes(name.Length),0,rename,2*IntPtr.Size,4);
+                        Array.Copy(name,0,rename,offset,name.Length);
+                        if (!SetFileInformationByHandle(staged.Handle,3,rename,(uint)rename.Length)) NativeFailure();
+                        promoted = true;
+                        return new Dictionary<string, object> {{"bytes",payload.Length},{"identity",Identity(staged.Info)}};
+                    } finally {
+                        if (!promoted && !SetFileInformationByHandle(staged.Handle,4,new byte[] {1},1)) NativeFailure();
+                    }
+                }
+            } finally { if (previous != null) previous.Dispose(); }
+        }
+    }
     static object Execute(Dictionary<string, object> input) {
         var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","offset","chunkBytes","data","sid","access","destination","destinationAnchor","destinationAnchorIdentity","expectedSha256","expectedBytes","expectedDigest"};
         foreach (string key in input.Keys) if (!allowed.Contains(key)) Fail("PATH_PROTOCOL");
@@ -428,6 +497,7 @@ public static class Broker {
         if ((anchor == null) != (anchorIdentity == null)) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");
         if (op == "copy-new") return CopyNew(input,path,anchor,anchorIdentity,identity);
+        if (op == "atomic-write") return AtomicWrite(input,path,anchor,anchorIdentity,identity);
         if (op == "move-new") {
             string destination = Validate(Str(input,"destination"));
             // Only a same-parent insertion; never replace even an empty destination.

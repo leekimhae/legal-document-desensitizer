@@ -413,7 +413,7 @@ def classify_target(path, publish_root=vault.PUBLISH_ROOT_NAME, section=AUDIT_SE
     return section
 
 
-def append(entries, target, publish_root=vault.PUBLISH_ROOT_NAME):
+def append(entries, target, publish_root=vault.PUBLISH_ROOT_NAME, *, directory_identity=None, file_identity=None):
     """Append entries to the audit log as whole lines.
 
     One entry is one line, and a line is written in a single `write` call after
@@ -451,10 +451,12 @@ def append(entries, target, publish_root=vault.PUBLISH_ROOT_NAME):
         # A partial line is impossible because the whole payload goes out in one
         # write, so a process killed mid-write leaves complete lines and at most
         # a truncation the reader can see and the next append does not hide.
-        with open(target, 'a', encoding='utf-8', newline='\n') as handle:
-            handle.write(lines)
-            handle.flush()
-            os.fsync(handle.fileno())
+        from . import checked_io
+        with checked_io.pinned_directory(directory, directory_identity):
+            with checked_io.writer(str(target), append=True, expected_identity=file_identity) as handle:
+                handle.write(lines.encode('utf-8'))
+                handle.flush()
+                os.fsync(handle.fileno())
     except OSError:
         raise AuditError('SENSITIVE_AUDIT_WRITE_FAILED') from None
     return len(payloads)

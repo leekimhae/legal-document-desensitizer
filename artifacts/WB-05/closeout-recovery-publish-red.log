@@ -1,0 +1,6 @@
+[{"afterBytes": 987, "afterSha256": "c05d7c255c119c44a96b8fd3e7dc0cd4a4cae5c0a9cbdfd09e526cc54b6ff8eb", "attackCreated": true, "beforeBytes": 17, "beforeSha256": "1064c1702ac7df361bdc7e2c4d3b51d97c2b3ffbc55fb51fa907216531c9e077", "code": null, "externalBytesUnchanged": false, "name": "recovery-staging"}, {"afterBytes": 19, "afterSha256": "cb8daed7b30399a1c3c8b83b3b7bee4b774a30fc389afc1d375e4c23a3cc4ae8", "attackCreated": true, "beforeBytes": 17, "beforeSha256": "1064c1702ac7df361bdc7e2c4d3b51d97c2b3ffbc55fb51fa907216531c9e077", "code": null, "externalBytesUnchanged": false, "name": "publication-next"}]
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\artifacts\WB-05\closeout-recovery-publish-probe.py", line 65, in <module>
+    assert all(row['attackCreated'] and row['externalBytesUnchanged'] and row['code'] for row in rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

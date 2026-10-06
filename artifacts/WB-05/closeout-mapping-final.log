@@ -1,0 +1,29 @@
+✔ A: an attempt that never wrote is settled abandoned and re-applied under its own token (403.3919ms)
+✔ B: a crash after the write and before the committed line still returns the first result (294.101ms)
+✔ C: a product that is neither the pre-state nor the intended one is indeterminate (369.707ms)
+✔ D: an uninterrupted sequence is green and leaves no indeterminate outcome (188.3594ms)
+✔ E: an old receipt for the same action is not accepted as this run's success (370.862ms)
+✔ F: a product of another action is not read as this action's success (379.7688ms)
+✔ G: a truncated ledger line is a named failure and never a record (0.1894ms)
+✔ G2: a row missing a key, or carrying an extra one, is refused (0.137ms)
+✔ H: a committed row whose result cannot be recomputed refuses rather than inventing one (365.6378ms)
+✔ I: a product replaced after admission is indeterminate, not not-applied (369.2587ms)
+✔ J: a temporary file is not the product, and its presence is not a commit (184.9639ms)
+✔ K: a damaged ledger blocks the action rather than being read as accepted (88.3692ms)
+✔ K2: a row whose self-digest does not recompute is unreadable, not skipped (0.3472ms)
+✔ L: the seal product carries the envelope and the receipt together (181.5409ms)
+✔ M: a new token cannot proceed while an older attempt is unsettled, and the product is untouched (273.875ms)
+✔ N: the retry of the older token is not answered with the newer product (457.521ms)
+✔ O: a container edited in place fails its own check rather than reading as committed (0.3045ms)
+✔ O2: no container field describes the file the container is written into (0.195ms)
+✔ O3: a CR in the container bytes is refused rather than normalised (0.122ms)
+✔ P: a settled row agrees with the product it settled, and the ledger is what is compared (185.7196ms)
+✔ mapping replacement refuses a real junction installed after the final directory inspection without external writes (449.6959ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5045.7874

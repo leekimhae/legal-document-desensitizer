@@ -9,6 +9,8 @@ import { issueReleaseAccessBinding, readReleaseBoundary,
   from '../../desktop/electron/release/release-access-engine-session.ts';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { seedSyntheticAgentRelease } from '../../tools/acceptance/synthetic-agent-release.mjs';
+import { NativeHostTransport } from '../../desktop/electron/sidecar/host-transport.ts';
+import { createRuntimePrivacy } from './wb05-runtime-privacy.mjs';
 
 test('Main boundary read returns canonical public pointer fields after Agent grant',
   async (t) => {
@@ -18,7 +20,12 @@ test('Main boundary read returns canonical public pointer fields after Agent gra
     await mkdir(internal); await mkdir(publication);
     const store = new WorkspaceStore(internal, '0.1.0');
     const workspace = await store.create(publication, '合成授权边界');
-    const { publishRoot } = await store.importContext(workspace.workspaceId);
+    const { caseRoot, publishRoot } = await store.importContext(workspace.workspaceId);
+    const privateValue = 'WB05_SYNTHETIC_INTERNAL_MAPPING_PRIVATE';
+    const recoveredPath = join(caseRoot, '04_审计与恢复', 'recovered-mapping.json');
+    await writeFile(recoveredPath, JSON.stringify({ records: [{ values: [privateValue] }] }));
+    const privacy = createRuntimePrivacy({ content: [privateValue] });
+    const privacyWitness = privacy.observeNativeHost(t, NativeHostTransport);
     const releaseId = randomUUID(), documentId = randomUUID();
     const safeMarkdown = '# 合成标题\n\n合成安全正文\n';
     const { manifestSha256 } = await seedSyntheticAgentRelease(
@@ -35,6 +42,7 @@ test('Main boundary read returns canonical public pointer fields after Agent gra
       workspaceId: workspace.workspaceId, path: 'current.json' }, signal);
     const expected = Buffer.from(JSON.stringify(pointer) + '\n');
     assert.deepEqual(actual, expected);
+    privacy.checkBytes('main-agent-pointer', actual);
     assert.notDeepEqual(actual, await readFile(pointerPath));
     const material = await runReleaseAccessMaterialJob(deps, { ...bound,
       workspaceId: workspace.workspaceId,
@@ -43,4 +51,23 @@ test('Main boundary read returns canonical public pointer fields after Agent gra
     assert.equal(material.path, `documents/${documentId}.md`);
     assert.equal(material.digest, createHash('sha256')
       .update(Buffer.from(safeMarkdown)).digest('hex'));
+    assert.equal(material.heading, '合成标题');
+    assert.deepEqual(material.paragraphs, ['合成安全正文']);
+    privacy.checkValue('main-agent-material', material);
+    await assert.rejects(runReleaseAccessMaterialJob(deps, { ...bound,
+      workspaceId: workspace.workspaceId, path: '../04_审计与恢复/recovered-mapping.json' }, signal), error => {
+      privacy.checkValue('main-agent-internal-refusal', error);
+      return /^PATH_/u.test(error.code);
+    });
+    const cancelled = new AbortController(); cancelled.abort();
+    await assert.rejects(issueReleaseAccessBinding(deps, workspace.workspaceId, cancelled.signal), error => {
+      privacy.checkValue('main-agent-cancel', error); return error.code === 'CANCELLED';
+    });
+    assert.ok((await readFile(recoveredPath)).includes(Buffer.from(privateValue)));
+    assert.equal(privacyWitness.hostCount, 1); assert.equal(privacyWitness.secretSends, 0);
+    privacyWitness.check();
+    await privacy.checkTree('case-metadata', caseRoot, { allowContentPaths: [recoveredPath] });
+    await privacy.checkTree('publication', publishRoot);
+    await privacy.checkTree('runtime-recovery', deps.recoveryRoot);
+    privacy.emitReport();
   });

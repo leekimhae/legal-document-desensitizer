@@ -1,0 +1,27 @@
+✔ registration refuses missing measurement before publishing either receipt (102.4687ms)
+✔ registration refuses nonzero exit before publishing either receipt (93.6839ms)
+✔ registration refuses empty exit before publishing either receipt (94.2395ms)
+✔ registration refuses failed test despite exit zero before publishing either receipt (96.0092ms)
+✔ explicit source revalidation keeps retained repair historical and returns all first three gates to pending (13.2043ms)
+✔ closeout receipt adds exactly five independently verified cards without upgrading historical signing (2.2063ms)
+✔ HTTP permits historical repair only under explicit revalidation and hashes all new closeout bindings (119.8371ms)
+✔ repair progress is separate from failed acceptance evidence (0.7116ms)
+✔ verified repair overrides exactly two findings while preserving pending gates (0.2899ms)
+✔ repair receipt becomes unconfirmed when bound source drifts (7.1578ms)
+✔ registered WB-05 results keep passed, failed, blocked and pending distinct (0.6346ms)
+✔ a summary success flag cannot erase failed gates or imply live execution (0.486ms)
+✔ missing, duplicate, foreign or unknown-state gates fail visibly (0.1588ms)
+✔ untrusted evidence identifiers are escaped in HTML, and timestamps stay distinct (0.4793ms)
+✔ snapshot re-reads evidence and does not mutate it (4.7651ms)
+✔ HTTP only serves read-only known routes and fails closed on invalid evidence (39.7938ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (8.9194ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (1.6194ms)
+✔ initial project guidance remains bounded as historical records accumulate (0.4853ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 468.3375

@@ -1,0 +1,156 @@
+{
+  "task": "WB-05",
+  "status": "verified",
+  "productionReady": false,
+  "generatedAt": "2026-10-06T14:49:13.596Z",
+  "findings": [
+    "WB05-01",
+    "WB05-02"
+  ],
+  "sourceHeadAtRegistration": "ac7f174842898e3982437cbc197239101616f39d",
+  "executions": [
+    {
+      "name": "native-repair",
+      "label": "原生签署与攻击",
+      "reading": "24/24",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-native-verified.log"
+    },
+    {
+      "name": "python-repair",
+      "label": "Python 签署与纯入口",
+      "reading": "88/88",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-python-verified.log"
+    },
+    {
+      "name": "signature-board",
+      "label": "签署验收生产者",
+      "reading": "71/71",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-signature-verified.log"
+    },
+    {
+      "name": "signature-mutations",
+      "label": "变异及无行为对照",
+      "reading": "11/11",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-mutations-final.log"
+    },
+    {
+      "name": "signature-contract",
+      "label": "契约与证据检查",
+      "reading": "26/26",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-contract-verified.log"
+    },
+    {
+      "name": "lint",
+      "label": "代码检查",
+      "reading": "exit 0",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-lint-verified.log"
+    },
+    {
+      "name": "typecheck",
+      "label": "类型检查",
+      "reading": "exit 0",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-typecheck.log"
+    },
+    {
+      "name": "schema",
+      "label": "IPC 契约",
+      "reading": "exit 0",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-schema-verified.log"
+    },
+    {
+      "name": "dashboard",
+      "label": "看板检查",
+      "reading": "9/9",
+      "exitCode": 0,
+      "log": "artifacts/WB-05/repair-dashboard-verified.log"
+    }
+  ],
+  "cleanup": {
+    "task": "WB-05",
+    "checkedAt": "2026-10-06T14:46:45.3161634Z",
+    "repairStartedAt": "2026-10-06T14:17:54.5573432Z",
+    "ownedNativeProcesses": 0,
+    "ownedTemporaryRootsRemoved": true,
+    "nativeTestRootPatterns": [
+      "wb05-native-signature-*",
+      "wb04b-sign-*",
+      "wb05-host-preflight-*"
+    ],
+    "acceptanceFixtureRemoved": true,
+    "retainedMutationMeasurement": "artifacts/WB-05/repair-mutation-measurements-final.json",
+    "unrelatedHistoricalArtifactsPreserved": true
+  },
+  "bindings": {
+    "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+    "python-core/desensitizer_core/sensitive/audit.py": "ec770d7d33dbbd510d7df6db488cb6e741b38a6ce155d702df0e00682d0c8f6e",
+    "python-core/desensitizer_core/sensitive/signature.py": "a8b9a4f183ee1272c14960a2cc27b175386e1fd2b286038263bb7a795f2afe67",
+    "tools/sensitive/signature_writer.py": "27a8248d99ee95afe9ba95c3e3e2c90b51cfb20cd78345f727c7758fd6ee8303",
+    "tools/sensitive/signature-native-writer.mjs": "d64bc1751018470cda36414b8e4f6f5844c30e9c305b09aeaffe0ce0dede7c5d",
+    "tools/sensitive/prepare-signature-append.py": "c1bdf253c59ee6a6393e4129eb7b1e5ef2e7fa52bfb2617036b1e7884bb9799c",
+    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
+    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
+    "tools/sensitive/sensitive_harness.py": "27541feef34eb9f3cf04ec9120c69bc0648e1cfdb378761f53c819cca115921d",
+    "tools/sensitive/export-signature-contract.mjs": "1a0eff1f6724585a173bd94582143f296d2313cd0a004b6b947eb065aeed65b5",
+    "python-core/tests/test_sensitive_signature.py": "e2396f6eaee91f08e4c4892cbc9cf9cf78c2a3a84fe7f8449ec5c604a549489d",
+    "desktop/shared/sensitive-contract.ts": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0",
+    "desktop/electron/release/release-sign-intent.ts": "3cd65415f5a700ff626da494ded140ebb7497012c7a9b04aa3455da85c4ef666",
+    "desktop/electron/case/commit-store.ts": "cd9363c1b1b7f61107b1e5c9c501f0033ed4cf9e45881126ee95a3c2409d0ef9",
+    "desktop/electron/release/release-sign-engine-session.ts": "7dd473eb83e34f43399f4816dcad7fdc505fcdc05209f3734453b6ca26bec5a0",
+    "desktop/electron/release/release-sign-job.ts": "61b8d25018722bf47fef2d6ae00386700f25a359e005e7a1b0a57b53073faa98",
+    "contracts/sensitive/release-signature-v1.json": "64a7f8702e8305eee8ac1e0d433328a48b8569da903bf0365efef082e85d3be1",
+    "contracts/ipc/release-response-v1.json": "5dbfde1737600c835c9a2c5ce788c019c32dd7c7fa11e6e9ebbfafde66a038de",
+    "out/native/PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+    "out/native/SidecarHost.exe": "7d59d74217c8e3c143c2d82af76a9017dcd98cf4b03380877f3b58b01e0524e2",
+    ".runtime/python/python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "python-core/tests/test_sensitive_io_split.py": "604162d07e968d44b7a1f34e2123943b4cde172d86b5fb7f58e6bb981b55d9a1",
+    "tests/product/signature-native-writer.test.mjs": "6674a344108252f1c76c16240d9cd022d35cb34e1aef420ce2e6f5b9b670bf28",
+    "python-core/tests/test_signature_snapshot.py": "f61fe2773fcd077a23422fbe5447099b216cd8f3e440bbf892770ce11593c38e",
+    "python-core/tests/test_signature_worker.py": "dfd6e8d7d3d58c3b20ba6cd0403467f86239b2cd2fe7541861d8150059fb8502",
+    "tests/product/sensitive-signature-contract.test.mjs": "9f9bcfd441ee0c2e06c18a7f7ab7917976c5f014f8a406da924e09cdb93ddfb0",
+    "tests/product/release-sign-intent.test.mjs": "a9becc9a12c498baf36304246dcc942519725a01379f22c12c01910d67f8fb87",
+    "tests/product/release-sign-controller.test.mjs": "f86191c1c23f8b709a48e5932ce4db8cba4928d363f1d8ac4404061e64e72bfd",
+    "tests/product/sensitive-signature-acceptance-contract.test.mjs": "ab1f4db8e29bdbc338da74ac5110935d9ce8b93e646c9e7e289f4f60c0368a73",
+    "tools/regression/categories.mjs": "e1361b35a8d03fd74f82a978d802ebe51fe69974ba1c467ba56ce876ad15cf89",
+    "artifacts/WB-05/task-dashboard.mjs": "35e0c250513ea7e1e2995dd94c10e0dc375d972bd2cb72276656ae2d2297592e",
+    "artifacts/WB-05/task-dashboard.test.mjs": "427eaca7f7621a1aba31680da7178a489e197356e8005c95370e15082a41c320",
+    "artifacts/WB-05/register-repair-verification.mjs": "12edc2793b2a870cc68211bc632d39d863977f5c74496efb1b31f92e9282504a",
+    "artifacts/WB-05/initial-acceptance.json": "6251b2334d4139e701a9838b67a352efc2ce4f8a0afcf9adb8af2bf109459cb1",
+    "artifacts/WB-05/repair-cleanup.json": "0fcd701b7ad9468d23e6f834ec87db096e1714097a84491f4140aa22f378190e",
+    "artifacts/WB-05/repair-mutation-measurements-final.json": "80c81e6a5a8f7ee8796cc6be4a4e636b03223201b0812137635c5ce8058df88c",
+    "artifacts/T08.4/release-signature-acceptance.json": "ef7490874c96a13bfb08a5cf7f6dd35ff6cdf19fe59579c7fcda9d70cfe30caf",
+    "artifacts/WB-05/repair-native-verified.log": "74be3cffdd8db2bd7903a8fe8f0c992f65a78b4f7adc118c54dab0f9b63bb7ce",
+    "artifacts/WB-05/repair-python-verified.log": "c5a567543bef293308b06f8c7f7693d9af5796d11dd8266b11af0eecab4455e9",
+    "artifacts/WB-05/repair-signature-verified.log": "09d47ec35bff54234d032115dbf7fadc3815ef6a4b6fd318d564715069137220",
+    "artifacts/WB-05/repair-mutations-final.log": "b3a0b27012dd2066db7edfbe23ac1d7bd539ecdd89ce7899b4bd7e1b1a05e185",
+    "artifacts/WB-05/repair-contract-verified.log": "212d6158cb37ffa6478c1f8a36fedcfcad9012b50ccb8d1268eb5f9959bd22b1",
+    "artifacts/WB-05/repair-lint-verified.log": "be9c346ae394aff6f38ead38ce3d420f0edda8e8d4684a7fe58f37bee5430ed6",
+    "artifacts/WB-05/repair-typecheck.log": "6d56e8486d75360d2ce5374d5ca311671aa049fba4321e50c4033735fb320697",
+    "artifacts/WB-05/repair-schema-verified.log": "e7cd1d053e8ae0fe12183d1991ed5d1e359e9cb16a2e298c679053c1cbf984ba",
+    "artifacts/WB-05/repair-dashboard-verified.log": "2be76531c181e9f6f2ed9e5c97dab1917c0b5160cc44b21fdae18ba1b3fd524a",
+    "artifacts/WB-05/repair-native-verified.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/repair-python-verified.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/repair-signature-verified.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/repair-mutations-final.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/repair-contract-verified.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/repair-lint-verified.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/repair-typecheck.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/repair-schema-verified.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/repair-dashboard-verified.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "remaining": [
+    "Windows file symlink attack not created (EPERM)",
+    "Other I/O/privacy runtime entrances",
+    "WB-06 fresh full candidate verification; previous T09.1 receipt has three stale membership/source-binding checks",
+    "Other historical source-bound boards require candidate refresh before full acceptance"
+  ]
+}

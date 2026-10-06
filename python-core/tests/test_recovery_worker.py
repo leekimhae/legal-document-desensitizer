@@ -16,7 +16,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from desensitizer_core import sidecar_worker as worker
-from desensitizer_core.sensitive import recovery, vault, passphrase
+from desensitizer_core.sensitive import recovery, vault, passphrase, checked_io
 
 
 class WorkerTests(unittest.TestCase):
@@ -26,6 +26,8 @@ class WorkerTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.directory = self.root / recovery.RECOVERY_SECTION
         self.directory.mkdir()
+        with checked_io.pinned_directory(str(self.directory)) as directory_identity:
+            self.directory_identity = directory_identity
         self.case = str(uuid.uuid4())
         self.secret = bytearray(b'synthetic-recovery-unit-passphrase')
         self.salt = bytes(range(16))
@@ -37,7 +39,7 @@ class WorkerTests(unittest.TestCase):
         self.params = {'envelopeBase64': base64.b64encode(recovery._canonical(self.envelope)).decode(),
                        'saltRecordBase64': base64.b64encode(passphrase.salt_file_bytes(self.record)).decode(),
                        'caseRootIdentity': '00000001:0000000000000001',
-                       'recoveryDirectoryIdentity': '00000001:0000000000000002', 'inputDigest': 'a' * 64}
+                       'recoveryDirectoryIdentity': self.directory_identity, 'inputDigest': 'a' * 64}
         self.request = dict(self.identity, type='request', method='sensitive.recovery-session',
                             timeoutMs=60_000, params=self.params)
 

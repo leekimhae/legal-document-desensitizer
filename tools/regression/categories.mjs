@@ -59,6 +59,9 @@ export const MEMBERSHIP = {
   // as "this function does what it says" without a process, a window or a
   // runtime in the picture.
   单元: [
+    'python-core/tests/test_publication_v2.py',
+    'python-core/tests/test_publish_prepare_v2.py',
+    'python-core/tests/test_signature_v2.py',
     'python-core/tests/test_migration_v2.py',
     'python-core/tests/test_sensitive_batch.py',
     'python-core/tests/test_sensitive_categories.py',
@@ -186,6 +189,7 @@ export const MEMBERSHIP = {
   // repository's own governance baselines.  Named `*-contract` by construction,
   // so the rule that puts them here is a rule about their name.
   契约: [
+    'tests/product/wb05-final-proof.test.mjs',
     'tests/product/wb05-activation-contract.test.mjs',
     'tests/product/wb05-implementation-dashboard.test.mjs',
     'tests/product/wb05-prepare-protocol.test.mjs',
@@ -287,6 +291,8 @@ export const MEMBERSHIP = {
   // file on disk.  The unit tests above stop at the module boundary; these do
   // not, which is the whole distinction.
   集成: [
+    'tests/product/wb05-crash-recovery.test.mjs',
+    'tests/product/wb05-legacy-client.test.mjs',
     'tests/product/wb05-access-engine.test.mjs',
     'tests/product/wb05-access-lifecycle.test.mjs',
     'tests/product/wb05-case-business.test.mjs',

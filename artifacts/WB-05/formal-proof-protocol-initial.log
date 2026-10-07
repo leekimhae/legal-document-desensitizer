@@ -1,0 +1,51 @@
+✖ WB05 strict final proof accepts complete synthetic protocol evidence only (1.9532ms)
+✔ WB05 final proof refuses source drift (0.6211ms)
+✔ WB05 final proof refuses missing native binding (0.3931ms)
+✔ WB05 final proof refuses nonzero exit (0.7071ms)
+✔ WB05 final proof refuses timeout (0.2838ms)
+✔ WB05 final proof refuses skipped case (0.4052ms)
+✔ WB05 final proof refuses cancelled case (0.3605ms)
+✔ WB05 final proof refuses missing suite (0.3528ms)
+✔ WB05 final proof refuses carried historical readings (0.5687ms)
+✔ WB05 final proof refuses unclaimed suite (0.3574ms)
+✔ WB05 final proof refuses remaining test (0.3162ms)
+✔ WB05 final proof refuses new residue (0.2701ms)
+✔ WB05 final proof refuses live native child (0.2474ms)
+✔ WB05 final proof refuses missing normal control (0.3974ms)
+✔ WB05 final proof refuses missing refusal (0.2765ms)
+✔ WB05 final proof refuses archive drift (0.2613ms)
+✔ WB05 final proof refuses stale package (0.277ms)
+✔ WB05 final proof refuses missing signed UI (0.2296ms)
+✔ WB05 final proof refuses failed OCR (0.4173ms)
+✔ WB05 final proof refuses incomplete package cleanup (0.2411ms)
+✔ WB05 final proof refuses invented production readiness (0.1391ms)
+✔ WB05 final proof refuses power loss substituted (0.137ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.1637
+
+✖ failing tests:
+
+test at tests\product\wb05-final-proof.test.mjs:6:1
+✖ WB05 strict final proof accepts complete synthetic protocol evidence only (1.9532ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-final-proof.test.mjs:7:30)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

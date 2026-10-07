@@ -1,0 +1,52 @@
+✔ WB05 strict final proof accepts complete synthetic protocol evidence only (2.4963ms)
+✔ WB05 final proof refuses source drift (0.499ms)
+✔ WB05 final proof refuses missing native binding (0.3661ms)
+✔ WB05 final proof refuses nonzero exit (0.7282ms)
+✔ WB05 final proof refuses timeout (0.2953ms)
+✔ WB05 final proof refuses skipped case (0.3521ms)
+✔ WB05 final proof refuses cancelled case (0.3528ms)
+✔ WB05 final proof refuses missing suite (0.3672ms)
+✔ WB05 final proof refuses carried historical readings (0.5949ms)
+✔ WB05 final proof refuses unclaimed suite (0.3638ms)
+✔ WB05 final proof refuses remaining test (0.3438ms)
+✔ WB05 final proof refuses new residue (0.255ms)
+✔ WB05 final proof refuses live native child (0.2162ms)
+✔ WB05 final proof refuses missing normal control (0.4923ms)
+✔ WB05 final proof refuses missing refusal (0.3363ms)
+✔ WB05 final proof refuses archive drift (0.379ms)
+✔ WB05 final proof refuses stale package (0.358ms)
+✔ WB05 final proof refuses missing signed UI (0.3086ms)
+✔ WB05 final proof refuses failed OCR (0.5142ms)
+✔ WB05 final proof refuses incomplete package cleanup (0.4378ms)
+✔ WB05 final proof refuses invented production readiness (0.1616ms)
+✔ WB05 final proof refuses power loss substituted (0.1527ms)
+✔ WB05 implementation board distinguishes scoped foundation from unfinished product acceptance (87.6208ms)
+✔ WB05 board downgrades source drift or deletion to history without retaining a current pass (55.5503ms)
+✔ WB05 board rejects fabricated completion, incomplete bindings and changed evidence (49.3796ms)
+✔ WB05 board validates actual exit, test totals and cleanup even when changed evidence is rebound (57.8888ms)
+✖ WB05 board server is GET-only, no-store and refuses corrupt evidence (56.4521ms)
+✔ WB05 board refuses duplicate or contradictory test summaries after evidence rebinding (50.6582ms)
+✔ WB05 final regression includes every current WB05 suite and authenticated migration worker (2.2162ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 501.4494
+
+✖ failing tests:
+
+test at tests\product\wb05-implementation-dashboard.test.mjs:96:1
+✖ WB05 board server is GET-only, no-store and refuses corrupt evidence (56.4521ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:57818
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 57818
+    }
+  }

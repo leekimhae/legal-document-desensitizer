@@ -12,6 +12,7 @@ import {createReleasePublishController} from '../../desktop/electron/release/rel
 import {createPrivatePublicationCandidate} from '../../desktop/electron/release/private-publication-candidate.ts';
 import {CaseGenerationStore} from '../../desktop/electron/case/generation-store.ts';
 import {buildContainer,containerBytes} from '../../desktop/electron/case/commit-container.ts';
+import {CASE_RESOURCE_KEYS} from '../../desktop/shared/activation-contract.ts';
 async function fixture(t,{stale=false}={}){
  const f=await publicationV2Fixture(t),context=f.context.storage;
  await withRegisteredCaseStorage(context,b=>commitReplace(b,{caseRoot:context.caseRoot,workspaceId:context.workspaceId,action:'policy.set',
@@ -55,6 +56,19 @@ test('WB05 v2 publish controller uses prepared bytes and independent head observ
 test('WB05 v2 plan drift refuses before private preparation and Native activation',async t=>{
  const f=await fixture(t,{stale:true});await assert.rejects(f.controller.publish(f.request,new AbortController().signal),{code:'SENSITIVE_RELEASE_PLAN_STALE'});
  assert.equal(f.prepares(),0);assert.equal((await readdir(join(f.context.publishRoot,'activation-v2/successors'))).length,0);
+});
+for(const phase of ['before-native','after-native'])test(`WB05 actual cancellation ${phase} respects the publication linearization`,async t=>{
+ const f=await fixture(t),abort=new AbortController(),originalCreate=NativePathBroker.prototype.createHeldFile,
+   originalCommit=NativePathBroker.prototype.commitPublicationHeld;let signalled=false,committed=false;
+ NativePathBroker.prototype.createHeldFile=async function(path,bytes,...args){const result=await originalCreate.call(this,path,bytes,...args);
+   let row;try{row=JSON.parse(bytes.toString('utf8'));}catch{return result;}if(phase==='before-native'&&row.protocol==='wb05-case-head-reservation-v1'&&row.resourceKey===CASE_RESOURCE_KEYS.at(-1)){
+     signalled=true;abort.abort();}return result;};
+ NativePathBroker.prototype.commitPublicationHeld=async function(...args){const result=await originalCommit.apply(this,args);committed=true;
+   if(phase==='after-native'){signalled=true;abort.abort();}return result;};
+ let result;try{result=await f.controller.publish(f.request,abort.signal);}finally{NativePathBroker.prototype.createHeldFile=originalCreate;NativePathBroker.prototype.commitPublicationHeld=originalCommit;}
+ assert.equal(signalled,true);assert.equal(committed,phase==='after-native');
+ assert.equal((await readdir(join(f.context.publishRoot,'activation-v2/successors'))).length,phase==='after-native'?1:0);
+ if(phase==='after-native'){assert.equal(result.ok,true,JSON.stringify(result));assert.equal(await readFile(join(f.context.publishRoot,'versions',f.request.releaseId,'案件材料索引.md'),'utf8'),'abc');}
 });
 
 test('WB05 publication prevents a competing case successor after Main preflight and before Native activation',async t=>{

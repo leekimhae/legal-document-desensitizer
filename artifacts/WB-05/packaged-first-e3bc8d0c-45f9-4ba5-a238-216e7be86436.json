@@ -1,0 +1,340 @@
+{
+  "session": "first",
+  "identity": {
+    "declared": {
+      "name": "legal-document-desensitizer",
+      "version": "0.1.0",
+      "productName": "法律文书脱敏助手"
+    },
+    "package": {
+      "name": "legal-document-desensitizer",
+      "version": "0.1.0",
+      "productName": "法律文书脱敏助手"
+    }
+  },
+  "identityMatchesPackage": true,
+  "electron": {
+    "version": "44.1.1",
+    "node": "24.19.0",
+    "runAsNode": null
+  },
+  "app": {
+    "version": "0.1.0",
+    "name": "法律文书脱敏助手",
+    "appPath": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-packaged-fZUAl5\\first-driver",
+    "isPackaged": false,
+    "localAppData": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-packaged-fZUAl5\\local"
+  },
+  "dialogs": [
+    {
+      "title": "选择发布父目录（将新建 02_Agent脱敏材料）",
+      "properties": [
+        "openDirectory",
+        "dontAddToRecent"
+      ],
+      "matched": true,
+      "when": "发布父目录",
+      "answer": {
+        "canceled": false,
+        "filePaths": [
+          "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-packaged-fZUAl5\\case"
+        ]
+      }
+    },
+    {
+      "title": "选择要安全导入的案件材料",
+      "properties": [
+        "openFile",
+        "multiSelections",
+        "dontAddToRecent"
+      ],
+      "matched": true,
+      "when": "案件材料",
+      "answer": {
+        "canceled": false,
+        "filePaths": [
+          "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-packaged-fZUAl5\\synthetic-small-scan.pdf"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "identity-compared",
+      "matches": true
+    },
+    {
+      "step": "package-entry-imported",
+      "main": "./out/main/index.js"
+    },
+    {
+      "step": "app-ready",
+      "version": "0.1.0",
+      "name": "法律文书脱敏助手"
+    },
+    {
+      "step": "window-created",
+      "count": 1
+    },
+    {
+      "step": "renderer-observed",
+      "loaded": true,
+      "settled": true,
+      "url": "file:///C:/Users/29628/AppData/Local/Temp/wb05-packaged-fZUAl5/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html",
+      "observedAfterMs": 228,
+      "lifecycle": [
+        "did-start-loading",
+        "did-finish-load",
+        "console 2 %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://"
+      ]
+    },
+    {
+      "step": "renderer-bridge-reachable",
+      "bridge": [
+        "request",
+        "getStatus",
+        "cancel"
+      ]
+    },
+    {
+      "step": "create",
+      "request": {
+        "action": "create",
+        "caseLabel": "T09.4 全新目录旅程"
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "c0120c4e-80d8-41a2-b5a8-3da57d2fd0c7",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "173d34a3-ecb0-4a49-b2ba-3eed6b89ad1b",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished",
+          "storageFormat": "activation-v2"
+        },
+        "cancelled": false
+      }
+    },
+    {
+      "step": "import-files",
+      "request": {
+        "action": "import-files"
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "0069f51b-dd0c-4b70-a6e6-832d74377533",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "173d34a3-ecb0-4a49-b2ba-3eed6b89ad1b",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished",
+          "storageFormat": "activation-v2"
+        },
+        "cancelled": false,
+        "imports": {
+          "documents": [
+            {
+              "materialId": "31f9423b-10e0-4af1-bc0c-3e1d9ef98228",
+              "name": "synthetic-small-scan.pdf",
+              "bytes": 46383,
+              "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+              "extension": ".pdf",
+              "importedAt": "2026-10-07T14:08:52.573Z"
+            }
+          ],
+          "lastBatch": {
+            "batchId": "e4af625b-3a7d-4442-bc79-91692d9e1dd0",
+            "importedAt": "2026-10-07T14:08:52.573Z",
+            "accepted": 1,
+            "rejected": []
+          }
+        }
+      }
+    },
+    {
+      "step": "route-material",
+      "request": {
+        "action": "route-material",
+        "mode": "force-mineru",
+        "timeoutMs": 840000
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "43660cbd-f26f-46cb-a932-38ddc70d471d",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "173d34a3-ecb0-4a49-b2ba-3eed6b89ad1b",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished",
+          "storageFormat": "activation-v2"
+        },
+        "cancelled": false,
+        "route": {
+          "schemaVersion": 1,
+          "policyVersion": "pdf-route-v1",
+          "workspaceId": "173d34a3-ecb0-4a49-b2ba-3eed6b89ad1b",
+          "materialId": "31f9423b-10e0-4af1-bc0c-3e1d9ef98228",
+          "routeJobId": "969c4ae4-3bb0-4a26-b307-39717ed42fe2",
+          "completedAt": "2026-10-07T14:13:47.641Z",
+          "durationMs": 293843,
+          "mode": "force-mineru",
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "3.4.5",
+              "durationMs": 292125,
+              "status": "succeeded",
+              "jobId": "99959cc4-c1fd-4cfc-ac50-b2ce393bcb83"
+            }
+          ],
+          "status": "succeeded",
+          "finalEngine": "mineru",
+          "productionReady": false,
+          "sample": null,
+          "quality": {
+            "policyVersion": "ocr-quality-v1",
+            "pageCount": 2,
+            "totalChars": 94,
+            "totalBadChars": 0,
+            "blankRatePermille": 0,
+            "garbledRatePermille": 0,
+            "blankPages": [],
+            "lowConfidencePages": [],
+            "confidence": {
+              "available": true,
+              "tokenCount": 77,
+              "meanLogprobMilli": -2,
+              "minLogprobMilli": -90,
+              "perplexityMilli": 1002,
+              "scoredBlocks": 12,
+              "totalBlocks": 12,
+              "reason": null
+            },
+            "pages": [
+              {
+                "page": 1,
+                "chars": 49,
+                "badChars": 0,
+                "blank": false,
+                "lowConfidence": false,
+                "confidence": {
+                  "available": true,
+                  "tokenCount": 42,
+                  "meanLogprobMilli": -2,
+                  "minLogprobMilli": -90,
+                  "perplexityMilli": 1002,
+                  "scoredBlocks": 6,
+                  "totalBlocks": 6,
+                  "reason": null
+                }
+              },
+              {
+                "page": 2,
+                "chars": 45,
+                "badChars": 0,
+                "blank": false,
+                "lowConfidence": false,
+                "confidence": {
+                  "available": true,
+                  "tokenCount": 35,
+                  "meanLogprobMilli": -3,
+                  "minLogprobMilli": -87,
+                  "perplexityMilli": 1003,
+                  "scoredBlocks": 6,
+                  "totalBlocks": 6,
+                  "reason": null
+                }
+              }
+            ],
+            "sampleComparison": null
+          }
+        }
+      }
+    },
+    {
+      "step": "materials-routed",
+      "count": 1,
+      "routes": [
+        {
+          "name": "synthetic-small-scan.pdf",
+          "materialId": "31f9423b-10e0-4af1-bc0c-3e1d9ef98228",
+          "mode": "force-mineru",
+          "status": "succeeded",
+          "finalEngine": "mineru",
+          "durationMs": 293843,
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "3.4.5",
+              "status": "succeeded",
+              "jobId": "99959cc4-c1fd-4cfc-ac50-b2ce393bcb83",
+              "durationMs": 292125
+            }
+          ],
+          "quality": {
+            "pageCount": 2,
+            "pagesScored": 2
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "phase": "completed",
+  "packageMain": "./out/main/index.js",
+  "renderer": {
+    "loaded": true,
+    "settled": true,
+    "url": "file:///C:/Users/29628/AppData/Local/Temp/wb05-packaged-fZUAl5/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html",
+    "observedAfterMs": 228,
+    "lifecycle": [
+      "did-start-loading",
+      "did-finish-load",
+      "console 2 %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://"
+    ],
+    "bridge": [
+      "request",
+      "getStatus",
+      "cancel"
+    ]
+  },
+  "workspaceId": "173d34a3-ecb0-4a49-b2ba-3eed6b89ad1b",
+  "imported": [
+    {
+      "materialId": "31f9423b-10e0-4af1-bc0c-3e1d9ef98228",
+      "name": "synthetic-small-scan.pdf",
+      "bytes": 46383,
+      "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+      "extension": ".pdf"
+    }
+  ],
+  "routes": [
+    {
+      "name": "synthetic-small-scan.pdf",
+      "materialId": "31f9423b-10e0-4af1-bc0c-3e1d9ef98228",
+      "mode": "force-mineru",
+      "status": "succeeded",
+      "finalEngine": "mineru",
+      "durationMs": 293843,
+      "attempts": [
+        {
+          "engine": "mineru",
+          "engineVersion": "3.4.5",
+          "status": "succeeded",
+          "jobId": "99959cc4-c1fd-4cfc-ac50-b2ce393bcb83",
+          "durationMs": 292125
+        }
+      ],
+      "quality": {
+        "pageCount": 2,
+        "pagesScored": 2
+      }
+    }
+  ]
+}

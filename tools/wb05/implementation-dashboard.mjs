@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
+import {currentFinalAcceptance,finalAcceptancePassed} from './final-acceptance.mjs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -81,22 +82,34 @@ export async function implementationSnapshot(root) {
     { id: 'readers', group: 'integration', title: '工作区与全部案件读者', status: 'in-progress',
       description: '独立工作区、容器保存与幂等对账，以及案件业务、密文审计与受控恢复已接线，限定文本业务链验证通过。区域图像、界面及最终复验仍待完成；此卡不登记验收通过。' },
     { id: 'publication', group: 'integration', title: '发布与受控授权', status: 'in-progress',
-      description: '单次原生构建、保护快照、代次激活/回滚与归属清理已限定验证，最大链及材料容量已量测。发布业务、签署、受控 Agent 与界面仍待接线。' },
-    { id: 'migration', group: 'integration', title: '显式副本迁移', status: 'pending',
-      description: '保留原件，新身份重新认证加密；新副本重新复核和签署，不自动迁移。' },
+      description: '发布、签署、受控授权及界面已功能接线；最终六槽与双台账保护、固定集合丢弃重试已复验。仍待当前来源整体验收。' },
+    { id: 'migration', group: 'integration', title: '显式副本迁移', status: 'in-progress',
+      description: '新身份重加密、原件保留、旧格式只读状态与历史导出已接线；一次整体复审五项重要问题已修复。仍待当前来源整体验收。' },
     { id: 'acceptance', group: 'acceptance', title: '最终产品复验', status: 'pending',
       description: '验证 WB05-11 / WB05-12、真实隔离与打包调用链、取消恢复和残留清理。' },
   ];
-  return { task: 'WB-05', generatedAt: r.generatedAt, currentSource, driftedSources, stages,
+  const model={ task: 'WB-05', generatedAt: r.generatedAt, currentSource, driftedSources, stages,
     scopedTests: currentSource ? { passed: 38, failed: 0, exitCode: 0 } : null,
-    counts: { scoped: currentSource ? 2 : 0, historical: currentSource ? 0 : 2, inProgress: 2, pending: 2 },
+    counts: { scoped: currentSource ? 2 : 0, historical: currentSource ? 0 : 2, inProgress: 3, pending: 1 },
     closed: false, productionReady: false, productIntegrationComplete: false, dataMigrated: false };
+  const final=await currentFinalAcceptance(root);return applyFinalAcceptance(model,final);
+}
+export function applyFinalAcceptance(model,final){
+  if(final.current&&final.value?.closed===true&&final.value.status==='passed-local-synthetic'&&finalAcceptancePassed(final.value)){
+    return {...model,currentSource:true,closed:true,productIntegrationComplete:true,generatedAt:final.value.endedAt,scopedTests:null,
+      finalTests:final.value.fullRegression.measurements.casesPassed,phase:'本机 Windows 合成正式复验通过',
+      counts:{scoped:0,historical:0,inProgress:0,pending:0,verified:6},stages:model.stages.map(row=>({...row,status:'verified',
+        description:row.group==='acceptance'?'WB05-11/12 正常与拒绝对照、完整回归、实际中断、真实打包界面及清理均已按当前来源登记。':
+          '该阶段已由当前源码与便携包的本机 Windows 合成正式复验覆盖；证据保留，不自动迁移实际案件。'}))};
+  }
+  return {...model,phase:final.value?.runningStep?`正在执行：${final.value.runningStep}`:
+    final.value?.failure?'正式复验未通过，保留失败现场':'完整业务接线已保存，实际中断和打包正式复验推进中'};
 }
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 export function implementationPage(m) {
-  const labels = { scoped: '仅本阶段验证', historical: '历史结果 · 需复验', 'in-progress': '实施中 · 尚未完成', pending: '待实施与验证' };
+  const labels = { scoped: '仅本阶段验证', historical: '历史结果 · 需复验', 'in-progress': '实施中 · 尚未完成', pending: '待实施与验证',verified:'本机合成正式复验通过' };
   const cards = group => m.stages.filter(s => s.group === group).map(s => `<article class="card ${s.status}">
     <span class="badge">${labels[s.status]}</span><h3>${escape(s.title)}</h3><p>${escape(s.description)}</p></article>`).join('');
   const updated = new Date(m.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
@@ -116,20 +129,20 @@ export function implementationPage(m) {
     .scoped .badge{background:#e6f4ed;color:#236756}.historical .badge{background:#fff0d5;color:#8b621f}
     footer{border-top:1px solid #d7e0e7;margin-top:27px;padding-top:18px;color:#667a88;font-size:12px}footer p{margin:6px 0}a{color:#326279}
     @media(max-width:850px){main{padding:25px 18px}.board{grid-template-columns:1fr}.stats{flex-wrap:wrap}.stat{min-width:130px}h1{font-size:26px}}
-    </style></head><body><main><div class="eyebrow">WB-05 / 实施进度</div><h1>底层存储已推进，完整产品验收未完成</h1>
-    <p class="subtitle">依据已批准设计实施。每个阶段保留验证证据与本地提交，现有数据尚未迁移。</p>
-    <div class="notice">${m.currentSource ? '当前来源与本阶段回执一致。38/38 仅证明底层存储及相关兼容性；完整产品接线与最终复验仍待完成。' :
+    </style></head><body><main><div class="eyebrow">WB-05 / 实施进度</div><h1>${m.closed?'WB-05 本机合成验收已收口':'业务接线已完成，正式验收推进中'}</h1>
+    <p class="subtitle">${escape(m.phase??'每个阶段保留验证证据与本地提交。')}。实际案件需用户显式选择迁移，不自动迁移。</p>
+    <div class="notice">${m.closed?'当前源码、原生程序、便携包和正式回执一致。结论仅限本机 Windows 合成验收；productionReady=false。':m.currentSource ? '当前来源与本阶段回执一致。38/38 仅证明底层存储及相关兼容性；最终复验仍待完成。' :
     '源码或原生程序已变化，需要当前来源复验。下方已完成阶段降为历史结果，旧通过数不作为当前通过。'}</div>
-    <section class="stats" aria-label="实施摘要"><div class="stat"><strong>${m.counts.scoped}</strong><span>阶段限定验证</span></div>
-    <div class="stat"><strong>${m.scopedTests ? '38 / 38' : '需复验'}</strong><span>本阶段测试</span></div>
-    <div class="stat"><strong>${m.counts.inProgress} 实施中 / ${m.counts.pending} 待推进</strong><span>后续实施与验收阶段</span></div><div class="stat"><strong>未收口</strong><span>WB05-11 / WB05-12 待产品复验</span></div></section>
+    <section class="stats" aria-label="实施摘要"><div class="stat"><strong>${m.closed?m.counts.verified:m.counts.scoped}</strong><span>${m.closed?'正式验收阶段':'阶段限定验证'}</span></div>
+    <div class="stat"><strong>${m.finalTests?escape(m.finalTests):m.scopedTests ? '38 / 38' : '需复验'}</strong><span>${m.closed?'完整回归通过用例':'本阶段测试'}</span></div>
+    <div class="stat"><strong>${m.counts.inProgress} 实施中 / ${m.counts.pending} 待推进</strong><span>后续实施与验收阶段</span></div><div class="stat"><strong>${m.closed?'本机合成已收口':'未收口'}</strong><span>WB05-11 / WB05-12 ${m.closed?'当前来源通过':'待产品复验'}</span></div></section>
     <div class="board"><section class="column"><h2>基础能力<small>2 个阶段</small></h2>${cards('foundation')}</section>
     <section class="column"><h2>接线与迁移<small>3 个阶段</small></h2>${cards('integration')}</section>
     <section class="column"><h2>最终验收<small>1 个阶段</small></h2>${cards('acceptance')}
     <p class="subtitle">当前不进入 WB-06。</p></section></div>
     <footer><p>本阶段证据登记：${escape(updated)} · 页面每 30 秒刷新 · <a href="/evidence">查看实施证据摘要</a></p>
     <p>改动前历史记录：12 项通过、1 项需修复。旧冻结回执原样保留，不覆盖当前来源。</p>
-    <p>尚未完成整体验收与生产就绪判定。</p></footer></main></body></html>`;
+    <p>${m.closed?'本机合成验收通过；真实断电未实测，不代表生产就绪。':'尚未完成整体验收与生产就绪判定。'}</p></footer></main></body></html>`;
 }
 
 export function createImplementationServer(root) {

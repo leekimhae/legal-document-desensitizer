@@ -202,6 +202,16 @@ async function journey() {
     assert.equal(published.current.releaseId, plan.releaseId); transcript.publicationCurrent = published.current;
     await writeFile(savedPath, JSON.stringify({ current: published.current, previewDigest: confirmation.previewDigest }) + '\n');
     transcript.checks.publishedThroughIpc = true;
+    if(process.env.WB05_UI==='1'){
+      await click('sign-tab','[data-release-panel] .release-tabs button','签署');
+      await click('sign-status','[data-release-tab="sign"] button','读取当前版本');
+      const signing=(await response('sign-status','release.status')).result.signing;assert.ok(signing);
+      await click('sign-current','[data-release-tab="sign"] button','签署当前版本');
+      const signed=(await response('sign-current','release.sign')).result;
+      assert.equal(signed.releaseId,published.current.releaseId);assert.equal(signed.manifestSha256,published.current.manifestSha256);
+      transcript.checks.signedThroughUi=true;transcript.signature=signed;
+      const saved=JSON.parse(await readFile(savedPath,'utf8'));saved.signature=signed;await writeFile(savedPath,JSON.stringify(saved)+'\n');
+    }
     if(process.env.WB04B_UI==='1'){
       const {sensitiveActions}=await import('./release-sensitive-controls.mjs');
       const sensitiveStages=[];

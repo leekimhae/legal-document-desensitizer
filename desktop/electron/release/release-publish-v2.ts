@@ -49,7 +49,10 @@ export async function publishReleaseV2(deps:ReleasePublishControllerDeps,context
       const receipt=releasePublishedSchema.parse({current:{releaseId:input.releaseId,manifestSha256:plan.manifestDigest},reached:[]});
       await intent.begin(binding,receipt,expectedContextDigest,prepared.ownership);pending=true;
       if(active.aborted)throw new SidecarError('CANCELLED');
-      await withFinalCaseFences(scope.broker,context,leases=>storage.commit(head.leaseId,{sourceRoot:prepared.candidate.path,manifest,...intent.metadata},leases));
+      await withFinalCaseFences(scope.broker,context,leases=>{
+        if(active.aborted)throw new SidecarError('CANCELLED');
+        return storage.commit(head.leaseId,{sourceRoot:prepared.candidate.path,manifest,...intent.metadata},leases);
+      });
       return receipt;
       }finally{await cleanupPrivatePublicationCandidate(scope.broker,context,prepared.ownership);}
      },observe,async(snapshot,caseSignal)=>{

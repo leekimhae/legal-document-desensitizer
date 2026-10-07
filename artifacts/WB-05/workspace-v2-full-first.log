@@ -1,0 +1,81 @@
+✔ WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage (1750.09ms)
+✖ WB05 v2 format replacement and changed root identities refuse without adopting a new epoch (713.5629ms)
+✔ WB05 strict v2 registration rejects mixed versions and unknown fields (357.9015ms)
+✖ WB05 configuration changes preserve initial storage registration and recover interruption (941.1241ms)
+✔ WB05 default v1 creation remains separate and old contexts refuse v2 until business wiring is ready (1017.0101ms)
+✔ WB05 v2 creation collision never changes existing publication or creates registration (93.1557ms)
+✔ WB05 creation crash before root identity is durable refuses unknown root without cleanup (217.8431ms)
+✔ WB05 a real publication-parent junction during recovery cannot receive initialization bytes (277.2248ms)
+✔ WB05 real process stop and fresh-process v2 creation recovery: v2:intent (2089.3074ms)
+✔ WB05 real process stop and fresh-process v2 creation recovery: v2:root-bound (2081.7772ms)
+✔ WB05 real process stop and fresh-process v2 creation recovery: v2:publication-bound (2111.1742ms)
+✔ WB05 real process stop and fresh-process v2 creation recovery: v2:registration (2119.1659ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14111.2399
+
+✖ failing tests:
+
+test at tests\product\wb05-v2-workspace.test.mjs:65:1
+✖ WB05 v2 format replacement and changed root identities refuse without adopting a new epoch (713.5629ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   code: 'WORKSPACE_RECOVERY'
+  -   code: 'WORKSPACE_INVALID'
+    }
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:71:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: WORKSPACE_RECOVERY
+        at recovery (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/v2-workspace.ts:42:39)
+        at recoverV2Workspaces (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/v2-workspace.ts:226:13)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async WorkspaceStore.recoverCreations (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:194:15)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:97:7
+        at async exclusively (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/recovery-io.ts:44:52)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:71:5)
+        at async Test.run (node:internal/test_runner/test:1389:7),
+    expected: { code: 'WORKSPACE_INVALID' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-v2-workspace.test.mjs:89:1
+✖ WB05 configuration changes preserve initial storage registration and recover interruption (941.1241ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /configuration stop/. Input:
+  
+  'Error: WORKSPACE_VERSION'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:94:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: WORKSPACE_VERSION
+        at WorkspaceStore.importContext (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:153:45)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:130:58
+        at async exclusively (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/recovery-io.ts:44:52)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:94:3)
+        at async Test.run (node:internal/test_runner/test:1389:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    expected: /configuration stop/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

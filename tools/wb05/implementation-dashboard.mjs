@@ -78,8 +78,8 @@ export async function implementationSnapshot(root) {
       description: '保护旧内容和新材料期间，只首建提交记录。同一前驱由两个真实进程竞争，仅一方成功。' },
     { id: 'store', group: 'foundation', title: '严格契约与案件代次存储', status,
       description: '规范字节、可信格式绑定、不可变保存与一次消费的保存凭据；损坏或缺失数据拒绝读取。' },
-    { id: 'readers', group: 'integration', title: '工作区与全部案件读者', status: 'pending',
-      description: '接入业务保存、读取、审计与恢复；保留现有工作区，明确旧格式只读边界。' },
+    { id: 'readers', group: 'integration', title: '工作区与全部案件读者', status: 'in-progress',
+      description: '正在接入独立工作区注册、恢复与业务读者。全部业务保存、读取和审计尚待接通；此卡不登记验收通过。' },
     { id: 'publication', group: 'integration', title: '发布与受控授权', status: 'pending',
       description: '接入最终发布、签署与受控 Agent 读取，只授权完整且验证一致的发布材料。' },
     { id: 'migration', group: 'integration', title: '显式副本迁移', status: 'pending',
@@ -89,14 +89,14 @@ export async function implementationSnapshot(root) {
   ];
   return { task: 'WB-05', generatedAt: r.generatedAt, currentSource, driftedSources, stages,
     scopedTests: currentSource ? { passed: 38, failed: 0, exitCode: 0 } : null,
-    counts: { scoped: currentSource ? 2 : 0, historical: currentSource ? 0 : 2, pending: 4 },
+    counts: { scoped: currentSource ? 2 : 0, historical: currentSource ? 0 : 2, inProgress: 1, pending: 3 },
     closed: false, productionReady: false, productIntegrationComplete: false, dataMigrated: false };
 }
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 export function implementationPage(m) {
-  const labels = { scoped: '仅本阶段验证', historical: '历史结果 · 需复验', pending: '待实施与验证' };
+  const labels = { scoped: '仅本阶段验证', historical: '历史结果 · 需复验', 'in-progress': '实施中 · 尚未完成', pending: '待实施与验证' };
   const cards = group => m.stages.filter(s => s.group === group).map(s => `<article class="card ${s.status}">
     <span class="badge">${labels[s.status]}</span><h3>${escape(s.title)}</h3><p>${escape(s.description)}</p></article>`).join('');
   const updated = new Date(m.generatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
@@ -111,7 +111,7 @@ export function implementationPage(m) {
     .board{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:20px}.column{min-width:0;background:#e9eef3;border-radius:12px;padding:18px}
     h2{font-size:16px;margin:0 0 16px;display:flex;justify-content:space-between}h2 small{font-size:12px;color:#637988;font-weight:400}
     .card{background:#fff;border:1px solid #dce5eb;border-top:3px solid #a8b8c5;border-radius:8px;padding:18px;margin-bottom:14px;box-shadow:0 3px 8px #1b354308}
-    .card:last-child{margin-bottom:0}.card.scoped{border-top-color:#328373}.card.historical{border-top-color:#b98227}.card h3{font-size:16px;line-height:1.45;margin:13px 0 9px}
+    .card:last-child{margin-bottom:0}.card.scoped{border-top-color:#328373}.card.historical{border-top-color:#b98227}.card.in-progress{border-top-color:#427eab}.card h3{font-size:16px;line-height:1.45;margin:13px 0 9px}
     .card p{font-size:13px;color:#5c707e;margin:0}.badge{display:inline-block;background:#edf2f6;color:#586e7e;padding:3px 9px;border-radius:5px;font-size:11px}
     .scoped .badge{background:#e6f4ed;color:#236756}.historical .badge{background:#fff0d5;color:#8b621f}
     footer{border-top:1px solid #d7e0e7;margin-top:27px;padding-top:18px;color:#667a88;font-size:12px}footer p{margin:6px 0}a{color:#326279}
@@ -122,7 +122,7 @@ export function implementationPage(m) {
     '源码或原生程序已变化，需要当前来源复验。下方已完成阶段降为历史结果，旧通过数不作为当前通过。'}</div>
     <section class="stats" aria-label="实施摘要"><div class="stat"><strong>${m.counts.scoped}</strong><span>阶段限定验证</span></div>
     <div class="stat"><strong>${m.scopedTests ? '38 / 38' : '需复验'}</strong><span>本阶段测试</span></div>
-    <div class="stat"><strong>4</strong><span>后续实施与验收阶段</span></div><div class="stat"><strong>未收口</strong><span>WB05-11 / WB05-12 待产品复验</span></div></section>
+    <div class="stat"><strong>${m.counts.inProgress} 实施中 / ${m.counts.pending} 待推进</strong><span>后续实施与验收阶段</span></div><div class="stat"><strong>未收口</strong><span>WB05-11 / WB05-12 待产品复验</span></div></section>
     <div class="board"><section class="column"><h2>基础能力<small>2 个阶段</small></h2>${cards('foundation')}</section>
     <section class="column"><h2>接线与迁移<small>3 个阶段</small></h2>${cards('integration')}</section>
     <section class="column"><h2>最终验收<small>1 个阶段</small></h2>${cards('acceptance')}

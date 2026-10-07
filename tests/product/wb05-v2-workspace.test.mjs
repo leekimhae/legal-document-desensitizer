@@ -1,0 +1,189 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, readFile, readdir, writeFile, rm, rename, cp, symlink } from 'node:fs/promises';
+import { join, relative, isAbsolute } from 'node:path';
+import { tmpdir } from 'node:os';
+import { createHash, randomUUID } from 'node:crypto';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
+import { pathToFileURL } from 'node:url';
+import { WorkspaceStore, configurationManifestSchema } from '../../desktop/electron/workspace/workspace-store.ts';
+import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
+import { CaseGenerationStore } from '../../desktop/electron/case/generation-store.ts';
+import { buildContainer, containerBytes } from '../../desktop/electron/case/commit-container.ts';
+import { formatBytes } from '../../desktop/shared/activation-contract.ts';
+
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const api = () => import('../../desktop/electron/workspace/v2-workspace.ts');
+const moduleUrl = pathToFileURL(join(process.cwd(), 'desktop/electron/workspace/workspace-store.ts')).href;
+async function fixture(t, checkpoint) {
+  const root = await mkdtemp(join(tmpdir(), 'wb05-v2-workspace-'));
+  t.after(async () => {
+    const part = relative(tmpdir(), root);
+    assert.ok(!isAbsolute(part) && part.startsWith('wb05-v2-workspace-') && !part.includes('..'));
+    await rm(root, { recursive: true, force: true });
+  });
+  const internal = join(root, 'internal'), parent = join(root, 'publish'); await mkdir(internal); await mkdir(parent);
+  return { root, internal, parent, store: new WorkspaceStore(internal, '0.1.0', { checkpoint }) };
+}
+async function initialManifest(internal, id) {
+  return JSON.parse(await readFile(join(internal, id, '00_任务配置/versions/00000001.json')));
+}
+
+test('WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage', async t => {
+  assert.equal(typeof WorkspaceStore.prototype.createV2, 'function');
+  const f = await fixture(t), created = await f.store.createV2(f.parent, '合成 v2');
+  assert.deepEqual(Object.keys(created).sort(), ['caseLabel', 'publication', 'revision', 'workspaceId']);
+  const context = await f.store.storageContext(created.workspaceId), manifest = await initialManifest(f.internal, created.workspaceId);
+  assert.equal(manifest.schemaVersion, 2); assert.equal(manifest.dataVersion, 2); assert.equal(manifest.layoutVersion, 2);
+  assert.equal(configurationManifestSchema.safeParse(manifest).success, false, 'the old app rejects this manifest');
+  assert.notEqual(context.case.epochId, context.publication.epochId);
+  for (const [root, name, bound] of [[context.caseRoot, 'storage-format.v2.json', context.case],
+    [context.publishRoot, 'publication-format.v2.json', context.publication]]) {
+    const bytes = await readFile(join(root, name)); assert.equal(sha(bytes), bound.formatSha256);
+    const format = JSON.parse(bytes); assert.equal(format.workspaceId, created.workspaceId); assert.equal(format.epochId, bound.epochId);
+  }
+  assert.deepEqual((await readdir(context.publishRoot)).sort(), ['activation-v2', 'publication-format.v2.json', 'versions']);
+  assert.equal((await readdir(context.caseRoot)).includes('mapping.json'), false);
+  const broker = new NativePathBroker();
+  try {
+    const store = await CaseGenerationStore.open(broker, context.caseRoot, created.workspaceId,
+      context.case.rootIdentity, context.case.formatSha256);
+    const head = await store.resolveHead('mapping'), digest = sha('synthetic');
+    const bytes = containerBytes(buildContainer({ action: 'vault.seal', operationId: randomUUID(), requestDigest: digest,
+      inputDigest: digest, preStateDigest: null, resultPayload: { accepted: true }, stableDigest: digest,
+      payload: { ciphertext: 'synthetic-only' } }));
+    await store.commitContainerGeneration(head.leaseId, bytes, { tokenDigest: digest });
+    const current = await store.resolveHead('mapping'); assert.deepEqual(current.bytes, bytes); await store.releaseHead(current.leaseId);
+  } finally { await broker.close(); }
+  const fresh = new WorkspaceStore(f.internal, '0.1.0');
+  assert.deepEqual(await fresh.open(created.workspaceId), created);
+  assert.equal((await fresh.recover()).recovered, 0, 'completed roots must not be initialized again');
+  assert.deepEqual(await fresh.storageContext(created.workspaceId), context);
+});
+
+test('WB05 v2 format replacement and changed root identities refuse without adopting a new epoch', async t => {
+  const f = await fixture(t), created = await f.store.createV2(f.parent, 'binding');
+  const context = await f.store.storageContext(created.workspaceId);
+  for (const [root, name] of [[context.caseRoot, 'storage-format.v2.json'], [context.publishRoot, 'publication-format.v2.json']]) {
+    const path = join(root, name), original = await readFile(path), format = JSON.parse(original); format.epochId = randomUUID();
+    await writeFile(path, formatBytes(format));
+    await assert.rejects(f.store.open(created.workspaceId), { code: 'WORKSPACE_INVALID' });
+    await writeFile(path, original);
+  }
+  await rename(context.caseRoot, context.caseRoot + '-original');
+  await cp(context.caseRoot + '-original', context.caseRoot, { recursive: true });
+  await assert.rejects(f.store.open(created.workspaceId), { code: 'WORKSPACE_INVALID' });
+});
+
+test('WB05 strict v2 registration rejects mixed versions and unknown fields', async t => {
+  const f = await fixture(t), created = await f.store.createV2(f.parent, 'schema');
+  const { v2ManifestSchema } = await api(), manifest = await initialManifest(f.internal, created.workspaceId);
+  assert.equal(v2ManifestSchema.safeParse(manifest).success, true);
+  for (const patch of [{ dataVersion: 1 }, { layoutVersion: 1 }, { schemaVersion: 3 }, { extra: true },
+    { storage: { ...manifest.storage, extra: true } },
+    { storage: { ...manifest.storage, case: { ...manifest.storage.case, epochId: 'AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA' } } }])
+    assert.equal(v2ManifestSchema.safeParse({ ...manifest, ...patch }).success, false);
+});
+
+test('WB05 configuration changes preserve initial storage registration and recover interruption', async t => {
+  let stop = false;
+  const f = await fixture(t, async point => { if (stop && point === 'configuration:version') throw Error('configuration stop'); });
+  const created = await f.store.createV2(f.parent, 'before'), before = await f.store.storageContext(created.workspaceId);
+  stop = true;
+  await assert.rejects(f.store.saveConfiguration(created.workspaceId, 1, 'unfinished'), /configuration stop/);
+  const fresh = new WorkspaceStore(f.internal, '0.1.0');
+  assert.equal((await fresh.open(created.workspaceId)).caseLabel, 'before');
+  const after = await fresh.saveConfiguration(created.workspaceId, 1, 'after'); assert.equal(after.revision, 2);
+  assert.deepEqual(await fresh.storageContext(created.workspaceId), before);
+  const config = join(before.caseRoot, '00_任务配置'), path = join(config, 'versions/00000002.json');
+  const manifest = JSON.parse(await readFile(path)); manifest.storage.case.formatSha256 = sha('replacement');
+  const bytes = Buffer.from(JSON.stringify(manifest, null, 2) + '\n'); await writeFile(path, bytes);
+  await writeFile(join(config, 'current.json'), JSON.stringify({ schemaVersion: 1, workspaceId: created.workspaceId,
+    revision: 2, manifestSha256: sha(bytes) }));
+  await assert.rejects(fresh.open(created.workspaceId), { code: 'WORKSPACE_INVALID' });
+});
+
+test('WB05 default v1 creation remains separate and old contexts refuse v2 until business wiring is ready', async t => {
+  const f = await fixture(t), legacy = await f.store.create(f.parent, 'old');
+  const original = await initialManifest(f.internal, legacy.workspaceId);
+  const oldPath = join(f.internal, legacy.workspaceId, '00_任务配置/versions/00000001.json'), oldBytes = await readFile(oldPath);
+  const nextParent = join(f.root, 'next'); await mkdir(nextParent);
+  const v2 = await f.store.createV2(nextParent, 'new');
+  assert.equal(original.dataVersion, 1); assert.deepEqual(await f.store.open(legacy.workspaceId), legacy);
+  assert.deepEqual(await readFile(oldPath), oldBytes);
+  assert.ok((await f.store.importContext(legacy.workspaceId)).caseRoot);
+  await assert.rejects(f.store.importContext(v2.workspaceId), { code: 'WORKSPACE_VERSION' });
+  await assert.rejects(f.store.publicationBinding(v2.workspaceId), { code: 'WORKSPACE_VERSION' });
+  await assert.rejects(f.store.storageContext(legacy.workspaceId), { code: 'WORKSPACE_VERSION' });
+});
+
+test('WB05 v2 creation collision never changes existing publication or creates registration', async t => {
+  const f = await fixture(t), publish = join(f.parent, '02_Agent脱敏材料'); await mkdir(publish);
+  const path = join(publish, 'sentinel'); await writeFile(path, 'existing bytes');
+  await assert.rejects(f.store.createV2(f.parent, 'collision'), { code: 'WORKSPACE_COLLISION' });
+  assert.equal(await readFile(path, 'utf8'), 'existing bytes'); assert.deepEqual(await readdir(f.internal), []);
+});
+
+test('WB05 damaged completed registration cannot block opening or creating unrelated workspaces', async t => {
+  const f = await fixture(t), legacy = await f.store.create(f.parent, 'healthy-v1');
+  const v2Parent = join(f.root, 'v2'); await mkdir(v2Parent);
+  const v2 = await f.store.createV2(v2Parent, 'healthy-v2');
+  const damagedParent = join(f.root, 'damaged'); await mkdir(damagedParent);
+  const damaged = await f.store.createV2(damagedParent, 'damaged');
+  const originalFormat = await readFile(join(damagedParent, '02_Agent脱敏材料/publication-format.v2.json'));
+  const originalManifest = await readFile(join(f.internal, damaged.workspaceId, '00_任务配置/versions/00000001.json'));
+  await rename(damagedParent, damagedParent + '-moved');
+  const fresh = new WorkspaceStore(f.internal, '0.1.0');
+  assert.deepEqual(await fresh.open(legacy.workspaceId), legacy);
+  assert.deepEqual(await fresh.open(v2.workspaceId), v2);
+  await assert.rejects(fresh.open(damaged.workspaceId));
+  for (const [name, method] of [['another-v1', 'create'], ['another-v2', 'createV2']]) {
+    const parent = join(f.root, name); await mkdir(parent);
+    assert.equal((await fresh[method](parent, name)).revision, 1);
+  }
+  assert.equal((await fresh.recover()).recovered, 0, 'no incomplete creation is left to recover');
+  assert.deepEqual(await readdir(damagedParent + '-moved'), ['02_Agent脱敏材料']);
+  assert.deepEqual(await readFile(join(damagedParent + '-moved', '02_Agent脱敏材料/publication-format.v2.json')), originalFormat);
+  assert.deepEqual(await readFile(join(f.internal, damaged.workspaceId, '00_任务配置/versions/00000001.json')), originalManifest);
+});
+
+test('WB05 creation crash before root identity is durable refuses unknown root without cleanup', async t => {
+  const f = await fixture(t, async point => { if (point === 'v2:root-created') throw Error('unbound root stop'); });
+  await assert.rejects(f.store.createV2(f.parent, 'gap'), /unbound root stop/);
+  const id = (await readdir(f.internal)).find(name => /^[0-9a-f-]{36}$/.test(name)); assert.ok(id);
+  const path = join(f.internal, id, 'unknown-sentinel'); await writeFile(path, 'must not adopt or delete');
+  await assert.rejects(new WorkspaceStore(f.internal, '0.1.0').recover(), { code: 'WORKSPACE_RECOVERY' });
+  assert.equal(await readFile(path, 'utf8'), 'must not adopt or delete'); assert.deepEqual(await readdir(f.parent), []);
+});
+
+test('WB05 a real publication-parent junction during recovery cannot receive initialization bytes', async t => {
+  let established = false;
+  const f = await fixture(t, async point => {
+    if (point !== 'v2:root-bound' || established) return;
+    await rename(f.parent, f.parent + '-original'); await symlink(join(f.root, 'outside'), f.parent, 'junction'); established = true;
+  });
+  const outside = join(f.root, 'outside'); await mkdir(outside); await writeFile(join(outside, 'sentinel'), 'external bytes');
+  await assert.rejects(f.store.createV2(f.parent, 'junction'));
+  assert.equal(established, true); assert.deepEqual(await readdir(outside), ['sentinel']);
+  assert.equal(await readFile(join(outside, 'sentinel'), 'utf8'), 'external bytes');
+});
+
+for (const point of ['v2:intent', 'v2:root-bound', 'v2:publication-bound', 'v2:registration']) {
+  test(`WB05 real process stop and fresh-process v2 creation recovery: ${point}`, { timeout: 30000 }, async t => {
+    const f = await fixture(t);
+    const code = `import {WorkspaceStore} from ${JSON.stringify(moduleUrl)};const store=new WorkspaceStore(${JSON.stringify(f.internal)},'0.1.0',{checkpoint:async point=>{if(point===${JSON.stringify(point)}){process.send({point});await new Promise(()=>{});}}});await store.createV2(${JSON.stringify(f.parent)},'process');`;
+    const child = spawn(process.execPath, ['--input-type=module', '-e', code], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe', 'ipc'] });
+    const exited = once(child, 'exit'); let stderr = ''; child.stderr.on('data', bytes => { stderr += bytes; });
+    t.after(async () => { if (child.exitCode === null && !child.killed) { child.kill(); await exited; } });
+    const reached = await Promise.race([once(child, 'message'), exited.then(() => { throw Error(`child exited: ${stderr}`); })]);
+    assert.equal(reached[0].point, point); child.kill(); await exited;
+    const recoverCode = `import {WorkspaceStore} from ${JSON.stringify(moduleUrl)};const store=new WorkspaceStore(${JSON.stringify(f.internal)},'0.1.0');const a=await store.recover();const b=await store.recover();console.log(JSON.stringify({a,b}));`;
+    const result = spawnSync(process.execPath, ['--input-type=module', '-e', recoverCode], { windowsHide: true, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const recovery = JSON.parse(result.stdout); assert.equal(recovery.a.recovered, 1); assert.equal(recovery.b.recovered, 0);
+    const id = (await readdir(f.internal)).find(name => /^[0-9a-f-]{36}$/.test(name));
+    assert.equal((await f.store.open(id)).revision, 1);
+    assert.equal((await f.store.storageContext(id)).workspaceId, id);
+  });
+}

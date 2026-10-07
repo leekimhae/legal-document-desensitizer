@@ -36,11 +36,12 @@ test('WB05 implementation board distinguishes scoped foundation from unfinished 
   const { a, root } = await fixture(t), before = await readFile(join(root, receiptPath));
   const model = await a.implementationSnapshot(root);
   assert.equal(model.currentSource, true); assert.equal(model.scopedTests.passed, 38);
-  assert.deepEqual(model.counts, { scoped: 2, historical: 0, pending: 4 });
+  assert.deepEqual(model.counts, { scoped: 2, historical: 0, inProgress: 1, pending: 3 });
+  assert.equal(model.stages.find(s => s.id === 'readers').status, 'in-progress');
   assert.equal(model.closed, false); assert.equal(model.productionReady, false);
   assert.equal(model.productIntegrationComplete, false);
   const html = a.implementationPage(model);
-  for (const text of ['仅本阶段验证', '全部案件读者', '发布与受控授权', '显式副本迁移', '最终产品复验', 'WB05-11', '历史记录'])
+  for (const text of ['仅本阶段验证', '实施中 · 尚未完成', '全部案件读者', '发布与受控授权', '显式副本迁移', '最终产品复验', 'WB05-11', '历史记录'])
     assert.ok(html.includes(text), text);
   assert.deepEqual(await readFile(join(root, receiptPath)), before, 'snapshot is read-only');
 });
@@ -50,7 +51,7 @@ test('WB05 board downgrades source drift or deletion to history without retainin
   const path = join(root, a.STAGE_SOURCES[0]); await writeFile(path, 'changed');
   let model = await a.implementationSnapshot(root);
   assert.equal(model.currentSource, false); assert.equal(model.scopedTests, null);
-  assert.deepEqual(model.counts, { scoped: 0, historical: 2, pending: 4 });
+  assert.deepEqual(model.counts, { scoped: 0, historical: 2, inProgress: 1, pending: 3 });
   assert.ok(a.implementationPage(model).includes('需要当前来源复验'));
   await rm(path); model = await a.implementationSnapshot(root); assert.equal(model.currentSource, false);
   assert.equal(model.closed, false);

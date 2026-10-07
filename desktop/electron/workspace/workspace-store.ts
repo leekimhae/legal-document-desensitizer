@@ -14,6 +14,9 @@ import { cleanAtomicTemps, exclusively, exists, readRecord, recoveryFailed, remo
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { recoverImport } from '../import/import-recovery.ts';
 import { recoverPathLease } from '../paths/path-recovery.ts';
+import { createV2Workspace, recoverV2Workspaces, verifyV2Registration, v2ManifestSchema,
+  type V2StorageContext } from './v2-workspace.ts';
+import { isDeepStrictEqual } from 'node:util';
 
 const revisionSchema = z.number().int().min(1).max(99999999);
 const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
@@ -27,7 +30,8 @@ export const configurationPointerSchema = z.strictObject({
   schemaVersion: z.literal(1), workspaceId: uuidSchema, revision: revisionSchema, manifestSha256: sha256,
 });
 export const unpublishedPointerSchema = z.strictObject({ schemaVersion: z.literal(1), releaseId: z.null(), manifestSha256: z.null() });
-type Manifest = z.infer<typeof configurationManifestSchema>;
+const supportedManifestSchema = z.union([configurationManifestSchema, v2ManifestSchema]);
+type Manifest = z.infer<typeof supportedManifestSchema>;
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 const hash = (bytes: string | Buffer) => createHash('sha256').update(bytes).digest('hex');
 const revisionName = (revision: number) => `${String(revision).padStart(8, '0')}.json`;
@@ -36,7 +40,7 @@ const publicationBindingSchema=z.strictObject({schemaVersion:z.literal(1),worksp
   parentIdentity:identitySchema,rootIdentity:identitySchema});
 const creationSchema=z.strictObject({schemaVersion:z.literal(1),manifest:configurationManifestSchema,parentIdentity:identitySchema,stageIdentity:identitySchema.nullable()});
 const transactionSchema=z.discriminatedUnion('kind',[
-  z.strictObject({schemaVersion:z.literal(1),kind:z.literal('configuration'),workspaceId:uuidSchema,previous:revisionSchema,next:configurationManifestSchema}),
+  z.strictObject({schemaVersion:z.literal(1),kind:z.literal('configuration'),workspaceId:uuidSchema,previous:revisionSchema,next:supportedManifestSchema}),
   z.strictObject({schemaVersion:z.literal(1),kind:z.literal('import'),workspaceId:uuidSchema,batchId:uuidSchema,batchIdentity:identitySchema.nullable()}),
 ]);
 function decode<T>(bytes: Buffer, schema: z.ZodType<T>): T {
@@ -48,6 +52,12 @@ function decode<T>(bytes: Buffer, schema: z.ZodType<T>): T {
 }
 function summary(manifest: Manifest): WorkspaceSummary {
   return workspaceSummarySchema.parse({ workspaceId: manifest.workspaceId, caseLabel: manifest.caseLabel, revision: manifest.revision, publication: 'unpublished' });
+}
+function decodeManifest(bytes: Buffer): Manifest {
+  const value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  if (![1, 2].includes(value?.schemaVersion) || value.dataVersion !== value.schemaVersion || value.layoutVersion !== value.schemaVersion)
+    throw new WorkspaceError('WORKSPACE_VERSION');
+  const parsed = supportedManifestSchema.safeParse(value); if (!parsed.success) invalid(); return parsed.data;
 }
 
 export class WorkspaceStore {
@@ -88,6 +98,23 @@ export class WorkspaceStore {
     });
   }
 
+  // Explicit Main-only staging entry. Renderer/default creation stays on v1
+  // until every business reader and publisher supports the new protocol.
+  async createV2(publishParent: string, label: string): Promise<WorkspaceSummary> {
+    const internal = await plainDirectory(this.internalRoot, true);
+    return exclusively(internal, async broker => {
+      await this.recoverCreations(broker);
+      return summary(await createV2Workspace(broker, internal, publishParent, label, this.appVersion, this.checkpoint));
+    });
+  }
+
+  async storageContext(id: string): Promise<V2StorageContext> {
+    const manifest = await this.read(id);
+    if (manifest.schemaVersion !== 2) throw new WorkspaceError('WORKSPACE_VERSION');
+    return { caseRoot: await plainDirectory(join(this.internalRoot, id)), publishRoot: manifest.publishRoot,
+      workspaceId: id, case: structuredClone(manifest.storage.case), publication: structuredClone(manifest.storage.publication) };
+  }
+
   // Main startup and reopening are the recovery entry points; renderer receives
   // only the existing bounded summary or a fixed, path-free failure message.
   async recover(): Promise<{recovered:number}> {
@@ -123,25 +150,30 @@ export class WorkspaceStore {
   // Main-only integration point; never returned through the renderer bridge.
   async importContext(id: string): Promise<{ caseRoot: string; publishRoot: string }> {
     const manifest = await this.read(id);
+    if (manifest.schemaVersion !== 1) throw new WorkspaceError('WORKSPACE_VERSION');
     return { caseRoot: await plainDirectory(join(this.internalRoot, id)), publishRoot: manifest.publishRoot };
   }
 
   // A missing old-case record is not evidence of a newly approved directory.
   async publicationBinding(id: string): Promise<{parentIdentity:string;rootIdentity:string}> {
     if(!uuidSchema.safeParse(id).success)invalid();
+    if (await exists(join(this.internalRoot, id, 'storage-format.v2.json')) ||
+        await exists(join(this.internalRoot, `.v2-creation-${id}`))) throw new WorkspaceError('WORKSPACE_VERSION');
     const binding=await readRecord(join(this.internalRoot,id,'00_任务配置/publication-root.json'),publicationBindingSchema);
     if(binding.workspaceId!==id)invalid();
     return {parentIdentity:binding.parentIdentity,rootIdentity:binding.rootIdentity};
   }
 
   async saveConfiguration(id: string, expectedRevision: number, caseLabel: string): Promise<WorkspaceSummary> {
-    return this.transaction(id,async()=>{
+    if(!uuidSchema.safeParse(id).success)invalid();
+    return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
+    await this.recoverCase(broker,id);
     const old = await this.read(id); const label = caseLabelSchema.parse(caseLabel);
     const config = join(this.internalRoot, id, internalDirectories[0]);
     const lock = join(config, '.write-lock');
     if(await exists(lock))throw new WorkspaceError('BUSY');
     if(old.revision!==expectedRevision)throw new WorkspaceError('WORKSPACE_CONFLICT');
-    const next = configurationManifestSchema.parse({ ...old, revision: old.revision + 1, caseLabel: label,
+    const next = supportedManifestSchema.parse({ ...old, revision: old.revision + 1, caseLabel: label,
       appVersion: this.appVersion, updatedAt: new Date().toISOString() });
     if(await exists(join(config,'versions',revisionName(next.revision))))throw new WorkspaceError('WORKSPACE_COLLISION');
     await writeRecord(this.transactionPath(id),{schemaVersion:1,kind:'configuration',workspaceId:id,previous:old.revision,next});
@@ -161,7 +193,7 @@ export class WorkspaceStore {
   private transactionPath(id:string):string { return join(this.internalRoot,id,'04_审计与恢复/.transaction.json'); }
   private creationPath(id:string):string { return join(this.internalRoot,`.creation-${id}.json`); }
   private async recoverCreations(broker:NativePathBroker):Promise<number> {
-    let count=0;
+    let count=await recoverV2Workspaces(broker,this.internalRoot,this.checkpoint);
     for(const name of await readdir(this.internalRoot)) {
       const match=/^\.creation-([0-9a-f-]{36})\.json$/.exec(name);
       if(match && uuidSchema.safeParse(match[1]).success) {
@@ -229,6 +261,8 @@ export class WorkspaceStore {
       if(record.kind==='configuration') {
         const next=record.next;
         if(next.workspaceId!==id || next.revision!==record.previous+1 || current.publishRoot!==next.publishRoot || ![record.previous,next.revision].includes(current.revision))recoveryFailed();
+        if (next.schemaVersion !== current.schemaVersion || (current.schemaVersion === 2 &&
+            (next.schemaVersion !== 2 || !isDeepStrictEqual(current.storage, next.storage)))) recoveryFailed();
         const version=join(config,'versions',revisionName(next.revision));
         const versionIdentity=await exists(version)?(await broker.inspect(version)).identity:undefined;
         if(versionIdentity && hash(await readPlainFile(version))!==hash(json(next)))recoveryFailed();
@@ -256,9 +290,19 @@ export class WorkspaceStore {
     if (pointer.workspaceId !== id) invalid();
     const bytes = await readPlainFile(join(config, 'versions', revisionName(pointer.revision)));
     if (hash(bytes) !== pointer.manifestSha256) invalid();
-    const manifest = decode(bytes, configurationManifestSchema);
+    const manifest = decodeManifest(bytes);
     if (manifest.workspaceId !== id || manifest.revision !== pointer.revision) invalid();
     const publish = await plainDirectory(manifest.publishRoot); assertDisjoint(internal, publish);
+    if (manifest.schemaVersion === 2) {
+      const broker = new NativePathBroker();
+      try { await verifyV2Registration(broker, root, manifest); } finally { await broker.close(); }
+      const allowedV2 = new Set(['publication-format.v2.json', 'activation-v2', 'versions', PUBLISH_ROOT_INSTRUCTIONS_NAME]);
+      for (const name of await readdir(publish)) if (!allowedV2.has(name)) invalid();
+      await plainDirectory(join(publish, 'versions')); await plainDirectory(join(publish, 'activation-v2'));
+      return manifest;
+    }
+    if (await exists(join(root, 'storage-format.v2.json')) || await exists(join(internal, `.v2-creation-${id}`)) ||
+        await exists(join(publish, 'publication-format.v2.json'))) throw new WorkspaceError('WORKSPACE_VERSION');
     // The Agent folder is the *publisher's* target, so what this layer can still
     // ask of it is that everything in it is something the publish layer writes:
     // the three names it declares and the two half-written strays a replace can

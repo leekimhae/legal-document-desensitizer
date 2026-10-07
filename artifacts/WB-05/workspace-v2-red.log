@@ -1,0 +1,56 @@
+✖ WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage (1.299ms)
+✖ WB05 strict v2 registration rejects mixed versions and unknown fields (6.284ms)
+✖ WB05 default v1 creation remains separate and old contexts refuse v2 until business wiring is ready (320.1941ms)
+✖ WB05 v2 creation collision never changes existing publication or creates registration (4.8972ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 666.4077
+
+✖ failing tests:
+
+test at tests\product\wb05-v2-workspace.test.mjs:33:1
+✖ WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage (1.299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-v2-workspace.test.mjs:79:1
+✖ WB05 strict v2 registration rejects mixed versions and unknown fields (6.284ms)
+  TypeError: f.store.createV2 is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:80:55)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-v2-workspace.test.mjs:107:1
+✖ WB05 default v1 creation remains separate and old contexts refuse v2 until business wiring is ready (320.1941ms)
+  TypeError: f.store.createV2 is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:112:28)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-v2-workspace.test.mjs:121:1
+✖ WB05 v2 creation collision never changes existing publication or creates registration (4.8972ms)
+  TypeError: f.store.createV2 is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:124:32)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

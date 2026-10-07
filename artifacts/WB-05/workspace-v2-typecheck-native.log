@@ -1,0 +1,17 @@
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+desktop/electron/workspace/v2-workspace.ts(46,57): error TS2366: Function lacks ending return statement and return type does not include 'undefined'.
+desktop/electron/workspace/v2-workspace.ts(111,26): error TS2345: Argument of type 'Buffer<ArrayBufferLike> | null' is not assignable to parameter of type 'Buffer<ArrayBufferLike>'.
+  Type 'null' is not assignable to type 'Buffer<ArrayBufferLike>'.
+desktop/electron/workspace/v2-workspace.ts(122,55): error TS18047: 'firstBytes' is possibly 'null'.
+desktop/electron/workspace/v2-workspace.ts(130,83): error TS2345: Argument of type 'Buffer<ArrayBufferLike> | null' is not assignable to parameter of type 'string | Uint8Array<ArrayBufferLike>'.
+  Type 'null' is not assignable to type 'string | Uint8Array<ArrayBufferLike>'.
+desktop/electron/workspace/v2-workspace.ts(134,88): error TS2345: Argument of type 'Buffer<ArrayBufferLike> | null' is not assignable to parameter of type 'string | Uint8Array<ArrayBufferLike>'.
+  Type 'null' is not assignable to type 'string | Uint8Array<ArrayBufferLike>'.
+desktop/electron/workspace/v2-workspace.ts(232,111): error TS2366: Function lacks ending return statement and return type does not include 'undefined'.
+desktop/electron/workspace/v2-workspace.ts(241,126): error TS2345: Argument of type 'Buffer<ArrayBufferLike> | null' is not assignable to parameter of type 'Buffer<ArrayBufferLike>'.
+  Type 'null' is not assignable to type 'Buffer<ArrayBufferLike>'.
+desktop/electron/workspace/v2-workspace.ts(252,53): error TS18047: 'firstBytes' is possibly 'null'.
+desktop/electron/workspace/v2-workspace.ts(262,34): error TS2345: Argument of type 'Buffer<ArrayBufferLike> | null' is not assignable to parameter of type 'Uint8Array<ArrayBufferLike>'.
+  Type 'null' is not assignable to type 'Uint8Array<ArrayBufferLike>'.
+[ELIFECYCLE] Command failed with exit code 2.

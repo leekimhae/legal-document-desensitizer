@@ -1,0 +1,586 @@
+TAP version 13
+# Subtest: reopening rolls back an interrupted configuration and permits retry of the same revision
+ok 1 - reopening rolls back an interrupted configuration and permits retry of the same revision
+  ---
+  duration_ms: 809.4182
+  type: 'test'
+  ...
+# Subtest: interrupted import removes uncommitted copies while retaining earlier receipts and permits retry
+ok 2 - interrupted import removes uncommitted copies while retaining earlier receipts and permits retry
+  ---
+  duration_ms: 1628.823
+  type: 'test'
+  ...
+# Subtest: interrupted creation never exposes an incomplete publication and startup finishes it idempotently
+ok 3 - interrupted creation never exposes an incomplete publication and startup finishes it idempotently
+  ---
+  duration_ms: 482.3514
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:journal
+ok 4 - real process termination and fresh-process recovery: creation:journal
+  ---
+  duration_ms: 1714.3073
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:configuration
+ok 5 - real process termination and fresh-process recovery: creation:configuration
+  ---
+  duration_ms: 1760.8796
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:staged
+ok 6 - real process termination and fresh-process recovery: creation:staged
+  ---
+  duration_ms: 1726.3483
+  type: 'test'
+  ...
+# Subtest: real process termination and fresh-process recovery: creation:published
+ok 7 - real process termination and fresh-process recovery: creation:published
+  ---
+  duration_ms: 1741.2173
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:journal
+ok 8 - real configuration crash selects only its committed revision: configuration:journal
+  ---
+  duration_ms: 1731.8361
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:version:flushed
+ok 9 - real configuration crash selects only its committed revision: configuration:version:flushed
+  ---
+  duration_ms: 1741.7415
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:version:promoted
+ok 10 - real configuration crash selects only its committed revision: configuration:version:promoted
+  ---
+  duration_ms: 1772.7397
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:pointer:flushed
+ok 11 - real configuration crash selects only its committed revision: configuration:pointer:flushed
+  ---
+  duration_ms: 1774.6162
+  type: 'test'
+  ...
+# Subtest: real configuration crash selects only its committed revision: configuration:pointer:promoted
+ok 12 - real configuration crash selects only its committed revision: configuration:pointer:promoted
+  ---
+  duration_ms: 1750.2451
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:journal
+ok 13 - real import crash retains receipts and removes only uncommitted copies: import:journal
+  ---
+  duration_ms: 1766.6587
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:mkdir
+ok 14 - real import crash retains receipts and removes only uncommitted copies: import:mkdir
+  ---
+  duration_ms: 1832.9214
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:directory
+ok 15 - real import crash retains receipts and removes only uncommitted copies: import:directory
+  ---
+  duration_ms: 1927.1332
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:copy:flushed
+ok 16 - real import crash retains receipts and removes only uncommitted copies: import:copy:flushed
+  ---
+  duration_ms: 1967.5586
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:copy:promoted
+ok 17 - real import crash retains receipts and removes only uncommitted copies: import:copy:promoted
+  ---
+  duration_ms: 1908.8605
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:receipt:flushed
+ok 18 - real import crash retains receipts and removes only uncommitted copies: import:receipt:flushed
+  ---
+  duration_ms: 2156.7042
+  type: 'test'
+  ...
+# Subtest: real import crash retains receipts and removes only uncommitted copies: import:receipt:promoted
+ok 19 - real import crash retains receipts and removes only uncommitted copies: import:receipt:promoted
+  ---
+  duration_ms: 2210.7233
+  type: 'test'
+  ...
+# Subtest: recovery itself can be killed after rollback and safely repeated
+ok 20 - recovery itself can be killed after rollback and safely repeated
+  ---
+  duration_ms: 2203.3434
+  type: 'test'
+  ...
+# Subtest: a live ACL lease cannot be recovered; a dead broker lease is actually revoked by a fresh process
+ok 21 - a live ACL lease cannot be recovered; a dead broker lease is actually revoked by a fresh process
+  ---
+  duration_ms: 1559.4765
+  type: 'test'
+  ...
+# Subtest: a moved Agent file keeps the crash journal and blocks recovery
+ok 22 - a moved Agent file keeps the crash journal and blocks recovery
+  ---
+  duration_ms: 1601.623
+  type: 'test'
+  ...
+# Subtest: planner crash recovery revokes named case-only ACLs and retains drifted journals
+ok 23 - planner crash recovery revokes named case-only ACLs and retains drifted journals
+  ---
+  duration_ms: 1747.2502
+  type: 'test'
+  ...
+# Subtest: publisher ACL journal recovers exact replaced files and committed version after a killed job
+ok 24 - publisher ACL journal recovers exact replaced files and committed version after a killed job
+  ---
+  duration_ms: 1501.7014
+  type: 'test'
+  ...
+# Subtest: rollback crash recovery revokes its named version read and refuses a forged sibling
+ok 25 - rollback crash recovery revokes its named version read and refuses a forged sibling
+  ---
+  duration_ms: 1590.7839
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: complete
+ok 26 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: complete
+  ---
+  duration_ms: 2514.8271
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: one-version-omitted
+ok 27 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: one-version-omitted
+  ---
+  duration_ms: 2513.075
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: legacy-version-targets-omitted
+ok 28 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: legacy-version-targets-omitted
+  ---
+  duration_ms: 2526.6707
+  type: 'test'
+  ...
+# Subtest: inspector crash recovery revokes protected versions and publication logs and refuses an external read: logs-and-versions-omitted
+ok 29 - inspector crash recovery revokes protected versions and publication logs and refuses an external read: logs-and-versions-omitted
+  ---
+  duration_ms: 2541.5741
+  type: 'test'
+  ...
+# Subtest: publisher crash recovery revokes exact safe page and noninheriting case anchors
+ok 30 - publisher crash recovery revokes exact safe page and noninheriting case anchors
+  ---
+  duration_ms: 1396.7665
+  type: 'test'
+  ...
+# Subtest: rechecksummed safe-page ACL lease cannot redirect recovery to an invented page
+ok 31 - rechecksummed safe-page ACL lease cannot redirect recovery to an invented page
+  ---
+  duration_ms: 1460.4619
+  type: 'test'
+  ...
+# Subtest: rechecksummed legal safe-page name cannot leave the originally granted SID behind
+ok 32 - rechecksummed legal safe-page name cannot leave the originally granted SID behind
+  ---
+  duration_ms: 1376.1816
+  type: 'test'
+  ...
+# Subtest: publisher ACL recovery releases stable grants when an old safe page is deleted
+ok 33 - publisher ACL recovery releases stable grants when an old safe page is deleted
+  ---
+  duration_ms: 1388.3888
+  type: 'test'
+  ...
+# Subtest: publisher ACL recovery releases stable grants when an old safe page is replaced
+ok 34 - publisher ACL recovery releases stable grants when an old safe page is replaced
+  ---
+  duration_ms: 1396.2508
+  type: 'test'
+  ...
+# Subtest: rechecksummed publisher ACL journal cannot name an outside parent
+ok 35 - rechecksummed publisher ACL journal cannot name an outside parent
+  ---
+  duration_ms: 1449.0088
+  type: 'test'
+  ...
+# Subtest: publisher recovery accepts atomically replaced journal and ledger identities
+ok 36 - publisher recovery accepts atomically replaced journal and ledger identities
+  ---
+  duration_ms: 1369.949
+  type: 'test'
+  ...
+# Subtest: corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations
+ok 37 - corrupt and rechecksummed outside-path ACL records cannot authorize recovery mutations
+  ---
+  duration_ms: 1680.6672
+  type: 'test'
+  ...
+# Subtest: links or directory replacement in uncommitted copies block recovery without touching outside files
+ok 38 - links or directory replacement in uncommitted copies block recovery without touching outside files
+  ---
+  duration_ms: 3141.3336
+  type: 'test'
+  ...
+# Subtest: a normal replacement directory cannot be mistaken for the interrupted import batch
+ok 39 - a normal replacement directory cannot be mistaken for the interrupted import batch
+  ---
+  duration_ms: 1598.5995
+  type: 'test'
+  ...
+# Subtest: module ACL recovery accepts canonical Windows casing, removes inherited permissions and preserves partial output
+ok 40 - module ACL recovery accepts canonical Windows casing, removes inherited permissions and preserves partial output
+  ---
+  duration_ms: 1684.3771
+  type: 'test'
+  ...
+# Subtest: a directory disguised as an abandoned creation temporary file is never recursively deleted
+ok 41 - a directory disguised as an abandoned creation temporary file is never recursively deleted
+  ---
+  duration_ms: 173.8389
+  type: 'test'
+  ...
+# Subtest: an import interrupted before directory identity is durable cannot delete newly added content
+ok 42 - an import interrupted before directory identity is durable cannot delete newly added content
+  ---
+  duration_ms: 849.4705
+  type: 'test'
+  ...
+# Subtest: WB05 native held reads distinguish only real absence and retain inserted records
+ok 43 - WB05 native held reads distinguish only real absence and retain inserted records
+  ---
+  duration_ms: 126.2621
+  type: 'test'
+  ...
+# Subtest: WB05 store initializes only empty roots and commits immutable consecutive generations
+ok 44 - WB05 store initializes only empty roots and commits immutable consecutive generations
+  ---
+  duration_ms: 194.583
+  type: 'test'
+  ...
+# Subtest: WB05 two stores from one head produce exactly one successor and do not rebase automatically
+ok 45 - WB05 two stores from one head produce exactly one successor and do not rebase automatically
+  ---
+  duration_ms: 260.6182
+  type: 'test'
+  ...
+# Subtest: WB05 a head lease is consumed once before any asynchronous preparation
+ok 46 - WB05 a head lease is consumed once before any asynchronous preparation
+  ---
+  duration_ms: 161.6798
+  type: 'test'
+  ...
+# Subtest: WB05 failed second native read releases its unpublished lease while the session stays alive
+ok 47 - WB05 failed second native read releases its unpublished lease while the session stays alive
+  ---
+  duration_ms: 343.425
+  type: 'test'
+  ...
+# Subtest: WB05 damaged successor and missing current object refuse instead of falling back
+ok 48 - WB05 damaged successor and missing current object refuse instead of falling back
+  ---
+  duration_ms: 165.3789
+  type: 'test'
+  ...
+# Subtest: WB05 object digest and container action/precondition bindings cannot be bypassed
+ok 49 - WB05 object digest and container action/precondition bindings cannot be bypassed
+  ---
+  duration_ms: 178.3367
+  type: 'test'
+  ...
+# Subtest: WB05 unresolved v1 roots refuse without changing legacy bytes
+ok 50 - WB05 unresolved v1 roots refuse without changing legacy bytes
+  ---
+  duration_ms: 91.6234
+  type: 'test'
+  ...
+# Subtest: WB05 format registration binds workspace and epoch even if a replacement is canonical
+ok 51 - WB05 format registration binds workspace and epoch even if a replacement is canonical
+  ---
+  duration_ms: 149.4695
+  type: 'test'
+  ...
+# Subtest: WB05 Main rejects mismatched Native data and digest instead of accepting a false empty chain
+ok 52 - WB05 Main rejects mismatched Native data and digest instead of accepting a false empty chain
+  ---
+  duration_ms: 141.2446
+  type: 'test'
+  ...
+# Subtest: WB05 implementation board distinguishes scoped foundation from unfinished product acceptance
+ok 53 - WB05 implementation board distinguishes scoped foundation from unfinished product acceptance
+  ---
+  duration_ms: 69.496
+  type: 'test'
+  ...
+# Subtest: WB05 board downgrades source drift or deletion to history without retaining a current pass
+ok 54 - WB05 board downgrades source drift or deletion to history without retaining a current pass
+  ---
+  duration_ms: 42.4243
+  type: 'test'
+  ...
+# Subtest: WB05 board rejects fabricated completion, incomplete bindings and changed evidence
+ok 55 - WB05 board rejects fabricated completion, incomplete bindings and changed evidence
+  ---
+  duration_ms: 38.5746
+  type: 'test'
+  ...
+# Subtest: WB05 board validates actual exit, test totals and cleanup even when changed evidence is rebound
+ok 56 - WB05 board validates actual exit, test totals and cleanup even when changed evidence is rebound
+  ---
+  duration_ms: 43.5652
+  type: 'test'
+  ...
+# Subtest: WB05 board server is GET-only, no-store and refuses corrupt evidence
+ok 57 - WB05 board server is GET-only, no-store and refuses corrupt evidence
+  ---
+  duration_ms: 96.3706
+  type: 'test'
+  ...
+# Subtest: WB05 board refuses duplicate or contradictory test summaries after evidence rebinding
+ok 58 - WB05 board refuses duplicate or contradictory test summaries after evidence rebinding
+  ---
+  duration_ms: 38.4731
+  type: 'test'
+  ...
+# Subtest: WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage
+ok 59 - WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage
+  ---
+  duration_ms: 1445.0816
+  type: 'test'
+  ...
+# Subtest: WB05 v2 format replacement and changed root identities refuse without adopting a new epoch
+ok 60 - WB05 v2 format replacement and changed root identities refuse without adopting a new epoch
+  ---
+  duration_ms: 1385.0678
+  type: 'test'
+  ...
+# Subtest: WB05 strict v2 registration rejects mixed versions and unknown fields
+ok 61 - WB05 strict v2 registration rejects mixed versions and unknown fields
+  ---
+  duration_ms: 333.5155
+  type: 'test'
+  ...
+# Subtest: WB05 configuration changes preserve initial storage registration and recover interruption
+ok 62 - WB05 configuration changes preserve initial storage registration and recover interruption
+  ---
+  duration_ms: 2626.9962
+  type: 'test'
+  ...
+# Subtest: WB05 default v1 creation remains separate and old contexts refuse v2 until business wiring is ready
+ok 63 - WB05 default v1 creation remains separate and old contexts refuse v2 until business wiring is ready
+  ---
+  duration_ms: 938.9509
+  type: 'test'
+  ...
+# Subtest: WB05 v2 creation collision never changes existing publication or creates registration
+ok 64 - WB05 v2 creation collision never changes existing publication or creates registration
+  ---
+  duration_ms: 90.4509
+  type: 'test'
+  ...
+# Subtest: WB05 damaged completed registration cannot block opening or creating unrelated workspaces
+ok 65 - WB05 damaged completed registration cannot block opening or creating unrelated workspaces
+  ---
+  duration_ms: 1959.5217
+  type: 'test'
+  ...
+# Subtest: WB05 creation crash before root identity is durable refuses unknown root without cleanup
+ok 66 - WB05 creation crash before root identity is durable refuses unknown root without cleanup
+  ---
+  duration_ms: 208.9497
+  type: 'test'
+  ...
+# Subtest: WB05 a real publication-parent junction during recovery cannot receive initialization bytes
+ok 67 - WB05 a real publication-parent junction during recovery cannot receive initialization bytes
+  ---
+  duration_ms: 262.0112
+  type: 'test'
+  ...
+# Subtest: WB05 real process stop and fresh-process v2 creation recovery: v2:intent
+ok 68 - WB05 real process stop and fresh-process v2 creation recovery: v2:intent
+  ---
+  duration_ms: 1820.6618
+  type: 'test'
+  ...
+# Subtest: WB05 real process stop and fresh-process v2 creation recovery: v2:root-bound
+ok 69 - WB05 real process stop and fresh-process v2 creation recovery: v2:root-bound
+  ---
+  duration_ms: 1842.2169
+  type: 'test'
+  ...
+# Subtest: WB05 real process stop and fresh-process v2 creation recovery: v2:publication-bound
+ok 70 - WB05 real process stop and fresh-process v2 creation recovery: v2:publication-bound
+  ---
+  duration_ms: 1914.7691
+  type: 'test'
+  ...
+# Subtest: WB05 real process stop and fresh-process v2 creation recovery: v2:registration
+ok 71 - WB05 real process stop and fresh-process v2 creation recovery: v2:registration
+  ---
+  duration_ms: 1891.0136
+  type: 'test'
+  ...
+# Subtest: the count follows the requests themselves, and every release is idempotent
+ok 72 - the count follows the requests themselves, and every release is idempotent
+  ---
+  duration_ms: 21.4975
+  type: 'test'
+  ...
+# Subtest: one listener that throws does not leave the others unwoken
+ok 73 - one listener that throws does not leave the others unwoken
+  ---
+  duration_ms: 1.4047
+  type: 'test'
+  ...
+# Subtest: the import panel counts after its suppression guard, and releases outside `live()`
+ok 74 - the import panel counts after its suppression guard, and releases outside `live()`
+  ---
+  duration_ms: 995.6862
+  type: 'test'
+  ...
+# Subtest: the workspace panel counts its own requests the same way
+ok 75 - the workspace panel counts its own requests the same way
+  ---
+  duration_ms: 5.9813
+  type: 'test'
+  ...
+# Subtest: App decides the buttons' usability from the channel count as well as the panels
+ok 76 - App decides the buttons' usability from the channel count as well as the panels
+  ---
+  duration_ms: 0.8735
+  type: 'test'
+  ...
+# Subtest: the count is released for a panel that unmounted, since the request outlives it
+ok 77 - the count is released for a panel that unmounted, since the request outlives it
+  ---
+  duration_ms: 2.6575
+  type: 'test'
+  ...
+# Subtest: the reported failure reproduces: an existing case root is not a legal creation parent
+ok 78 - the reported failure reproduces: an existing case root is not a legal creation parent
+  ---
+  duration_ms: 521.1487
+  type: 'test'
+  ...
+# Subtest: what makes it illegal is being inside the internal root, not being a case root
+ok 79 - what makes it illegal is being inside the internal root, not being a case root
+  ---
+  duration_ms: 190.2201
+  type: 'test'
+  ...
+# Subtest: an occupied parent is a different branch, with its own code
+ok 80 - an occupied parent is a different branch, with its own code
+  ---
+  duration_ms: 276.6062
+  type: 'test'
+  ...
+# Subtest: a fresh parent outside the internal root creates the case, with the fixed tree
+ok 81 - a fresh parent outside the internal root creates the case, with the fixed tree
+  ---
+  duration_ms: 356.4191
+  type: 'test'
+  ...
+# Subtest: the same constant the board injects is right for open, which is why it survived
+ok 82 - the same constant the board injects is right for open, which is why it survived
+  ---
+  duration_ms: 311.8203
+  type: 'test'
+  ...
+# Subtest: routing IPC binds active workspace, holds busy and replay protection, cancels renderer-gone and suppresses late results
+ok 83 - routing IPC binds active workspace, holds busy and replay protection, cancels renderer-gone and suppresses late results
+  ---
+  duration_ms: 55.5354
+  type: 'test'
+  ...
+# Subtest: routing bridge rejects wrong workspace, material, mode, missing summaries and extra route data
+ok 84 - routing bridge rejects wrong workspace, material, mode, missing summaries and extra route data
+  ---
+  duration_ms: 1.7872
+  type: 'test'
+  ...
+# Subtest: workspace boundary validates requests and responses before exposing any capability
+ok 85 - workspace boundary validates requests and responses before exposing any capability
+  ---
+  duration_ms: 0.8589
+  type: 'test'
+  ...
+# Subtest: real store/controller supports cancel, create, reload status, reopen, collision and replay without leaking paths
+ok 86 - real store/controller supports cancel, create, reload status, reopen, collision and replay without leaking paths
+  ---
+  duration_ms: 734.826
+  type: 'test'
+  ...
+# Subtest: opened creation summary does not claim an existing release is unpublished
+ok 87 - opened creation summary does not claim an existing release is unpublished
+  ---
+  duration_ms: 5.105
+  type: 'test'
+  ...
+# Subtest: an unopened workspace still displays its empty state
+ok 88 - an unopened workspace still displays its empty state
+  ---
+  duration_ms: 0.4205
+  type: 'test'
+  ...
+# Subtest: creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+ok 89 - creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+  ---
+  duration_ms: 546.3254
+  type: 'test'
+  ...
+# Subtest: a case the publisher has published into can still be opened
+ok 90 - a case the publisher has published into can still be opened
+  ---
+  duration_ms: 409.3776
+  type: 'test'
+  ...
+# Subtest: separate cases never reuse IDs or directories; existing publish root is untouched
+ok 91 - separate cases never reuse IDs or directories; existing publish root is untouched
+  ---
+  duration_ms: 450.5327
+  type: 'test'
+  ...
+# Subtest: configuration changes preserve immutable versions and reject stale concurrent saves
+ok 92 - configuration changes preserve immutable versions and reject stale concurrent saves
+  ---
+  duration_ms: 751.7324
+  type: 'test'
+  ...
+# Subtest: corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+ok 93 - corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+  ---
+  duration_ms: 1414.9462
+  type: 'test'
+  ...
+# Subtest: rejects intersecting roots, traversal IDs, junction parents and linked manifests
+ok 94 - rejects intersecting roots, traversal IDs, junction parents and linked manifests
+  ---
+  duration_ms: 286.5175
+  type: 'test'
+  ...
+# Subtest: existing future revision is never overwritten or selected by a failed commit
+ok 95 - existing future revision is never overwritten or selected by a failed commit
+  ---
+  duration_ms: 520.7703
+  type: 'test'
+  ...
+# Subtest: a second case cannot be created inside another case publication tree
+ok 96 - a second case cannot be created inside another case publication tree
+  ---
+  duration_ms: 302.8062
+  type: 'test'
+  ...
+1..96
+# tests 96
+# suites 0
+# pass 96
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100688.6643

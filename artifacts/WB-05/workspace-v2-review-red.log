@@ -1,0 +1,26 @@
+✖ WB05 damaged completed registration cannot block opening or creating unrelated workspaces (1299.8644ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1541.4139
+
+✖ failing tests:
+
+test at tests\product\wb05-v2-workspace.test.mjs:128:1
+✖ WB05 damaged completed registration cannot block opening or creating unrelated workspaces (1299.8644ms)
+  Error: WORKSPACE_INVALID
+      at invalid (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/v2-workspace.ts:43:35)
+      at recoverV2Workspaces (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/v2-workspace.ts:226:30)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async WorkspaceStore.recoverCreations (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:196:15)
+      at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:97:7
+      at async exclusively (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/recovery-io.ts:44:52)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-v2-workspace.test.mjs:136:20)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'WORKSPACE_INVALID'
+  }

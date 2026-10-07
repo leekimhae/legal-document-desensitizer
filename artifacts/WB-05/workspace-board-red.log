@@ -1,0 +1,60 @@
+✖ WB05 implementation board distinguishes scoped foundation from unfinished product acceptance (69.347ms)
+✖ WB05 board downgrades source drift or deletion to history without retaining a current pass (46.8179ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 207.9672
+
+✖ failing tests:
+
+test at tests\product\wb05-implementation-dashboard.test.mjs:35:1
+✖ WB05 implementation board distinguishes scoped foundation from unfinished product acceptance (69.347ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      historical: 0,
+  +   pending: 4,
+  -   inProgress: 1,
+  -   pending: 3,
+      scoped: 2
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-implementation-dashboard.test.mjs:39:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { scoped: 2, historical: 0, pending: 4 },
+    expected: { scoped: 2, historical: 0, inProgress: 1, pending: 3 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-implementation-dashboard.test.mjs:49:1
+✖ WB05 board downgrades source drift or deletion to history without retaining a current pass (46.8179ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      historical: 2,
+  +   pending: 4,
+  -   inProgress: 1,
+  -   pending: 3,
+      scoped: 0
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-implementation-dashboard.test.mjs:54:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { scoped: 0, historical: 2, pending: 4 },
+    expected: { scoped: 0, historical: 2, inProgress: 1, pending: 3 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

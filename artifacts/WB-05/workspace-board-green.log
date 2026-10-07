@@ -1,0 +1,29 @@
+✔ WB05 implementation board distinguishes scoped foundation from unfinished product acceptance (78.8222ms)
+✔ WB05 board downgrades source drift or deletion to history without retaining a current pass (52.8576ms)
+✔ WB05 board rejects fabricated completion, incomplete bindings and changed evidence (46.7595ms)
+✔ WB05 board validates actual exit, test totals and cleanup even when changed evidence is rebound (58.0656ms)
+✖ WB05 board server is GET-only, no-store and refuses corrupt evidence (54.6032ms)
+✔ WB05 board refuses duplicate or contradictory test summaries after evidence rebinding (54.7855ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 440.6002
+
+✖ failing tests:
+
+test at tests\product\wb05-implementation-dashboard.test.mjs:92:1
+✖ WB05 board server is GET-only, no-store and refuses corrupt evidence (54.6032ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:56351
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 56351
+    }
+  }

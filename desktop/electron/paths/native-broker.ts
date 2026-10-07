@@ -9,6 +9,10 @@ export class PathError extends Error { readonly code: typeof pathCodes[number]; 
 export const nativeInfoSchema = z.strictObject({ identity: z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/), directory: z.boolean(), readonly: z.boolean(), bytes: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER) });
 export type NativeInfo = z.infer<typeof nativeInfoSchema>;
 export interface PathCheck { identity?: string; anchor?: string; anchorIdentity?: string; maxBytes?: number }
+const heldFileSchema = z.strictObject({ leaseId: z.uuid(), identity: nativeInfoSchema.shape.identity,
+  bytes: z.number().int().min(0).max(1048576), sha256: z.string().regex(/^[a-f0-9]{64}$/) });
+export type HeldFile = z.infer<typeof heldFileSchema>;
+type RootCheck = Required<Pick<PathCheck, 'anchor' | 'anchorIdentity'>>;
 // WB-02.  Appending needs the two readings taken when the file was read, because
 // identity binding answers "is this still the object I opened", never "did its
 // content change while I was deciding" - an in-place append leaves the file index
@@ -76,6 +80,23 @@ export class NativePathBroker {
   async hash(path: string, check: PathCheck = {}): Promise<string> { return z.strictObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/) }).parse(await this.request('hash', path, { maxBytes: 33554432, ...check })).sha256; }
   async writeNew(path: string, bytes: Buffer, check: PathCheck = {}): Promise<void> {
     if (bytes.length > 1048576) throw new PathError('PATH_LIMIT'); z.strictObject({ bytes: z.literal(bytes.length) }).parse(await this.request('write', path, { ...check, data: bytes.toString('base64') }));
+  }
+  /** Session-local protection, kept until release/close. These primitives do not elect a resource head. */
+  async holdFile(path: string, check: RootCheck & { identity: string; expectedBytes: number; expectedSha256: string }): Promise<HeldFile> {
+    return heldFileSchema.parse(await this.request('hold-file', path, { ...check }));
+  }
+  async createHeldFile(path: string, bytes: Buffer, check: RootCheck): Promise<HeldFile> {
+    if (bytes.length > 1048576) throw new PathError('PATH_LIMIT');
+    return heldFileSchema.extend({ bytes: z.literal(bytes.length) })
+      .parse(await this.request('create-held-file', path, { ...check, data: bytes.toString('base64') }));
+  }
+  async activateHeld(path: string, record: Buffer, check: RootCheck & { leases: string[] }): Promise<Omit<HeldFile, 'leaseId'>> {
+    if (record.length === 0 || record.length > 4096) throw new PathError('PATH_LIMIT');
+    return heldFileSchema.omit({ leaseId: true }).extend({ bytes: z.literal(record.length) })
+      .parse(await this.request('activate-held', path, { ...check, data: record.toString('base64') }));
+  }
+  async releaseHeld(leaseId: string): Promise<void> {
+    z.strictObject({ applied: z.literal(true) }).parse(await this.request('release-held', '', { leaseId }));
   }
   /** Atomic publication through a pinned parent, after checking the previous target. */
   async atomicWrite(path: string, bytes: Buffer, check: Pick<PathCheck, 'anchor' | 'anchorIdentity'> & (

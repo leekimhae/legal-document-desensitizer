@@ -1,0 +1,16 @@
+✔ WB05 activation primitives are exposed only on the Main native broker (0.5103ms)
+✔ WB05 activation keeps predecessor and newly written material protected through insertion (142.7694ms)
+✔ WB05 two real broker processes contend for one successor without overwriting the winner (210.4053ms)
+✔ WB05 a pre-existing successor remains untouched and no temporary record remains (105.9626ms)
+✔ WB05 held-file checks refuse wrong digest, identity, size and changed roots (97.2652ms)
+✔ WB05 empty files are valid and invalid or cross-session leases cannot activate (176.4084ms)
+✔ WB05 record bounds and create-only collisions fail without modifying owned objects (101.0774ms)
+✔ WB05 closing the native pipe releases held files without deleting their bytes (99.9024ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1089.9755

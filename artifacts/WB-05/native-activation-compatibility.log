@@ -1,0 +1,43 @@
+✔ native hosts rebuild byte-identically so binary-bound evidence cannot go stale (1308.4785ms)
+✔ every native builder on disk is compiled here and named by the build path (1.2457ms)
+✔ the wiring check reports a builder the chain leaves out (0.1006ms)
+✔ native path broker locks identity and rejects traversal, links and collisions (235.0706ms)
+✔ native operations verify the granted root identity and bounded reads (108.5896ms)
+✔ native checked chunks read a safe page above the one MiB pipe frame (140.5032ms)
+✔ failed ACL grants cannot revoke a pre-existing lease owned by another broker (189.3489ms)
+✔ ACL revocation works for large untrusted output and does not touch junction targets (885.8694ms)
+✔ an anchor grant is the directory itself and reaches nothing under it (332.5022ms)
+✔ publisher parent create grant does not inherit into existing children (163.5265ms)
+✔ mapping replacement refuses a real junction installed after the final directory inspection without external writes (503.291ms)
+✔ salt record rejects a valid external hard-linked record instead of adopting its content (88.8347ms)
+✔ salt creation refuses a real directory junction before emitting any external temporary bytes (8.7897ms)
+✔ native atomic mapping publication keeps normal replacement, CAS refusal, collisions and hard-link refusal (136.0284ms)
+✖ native validation failure after CREATE_NEW removes its own unpromoted temporary file (49.7196ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4528.7996
+
+✖ failing tests:
+
+test at tests\product\wb05-mapping-race.test.mjs:114:1
+✖ native validation failure after CREATE_NEW removes its own unpromoted temporary file (49.7196ms)
+  AssertionError [ERR_ASSERTION]: error CS1504: Դ�ļ���c:\Users\29628\Desktop\2026������������\GenerationLeases.cs��δ�ܴ�(��ϵͳ�Ҳ���ָ�����ļ��� ��)
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-mapping-race.test.mjs:128:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

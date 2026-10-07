@@ -1,0 +1,37 @@
+{
+  "task": "WB-05",
+  "stage": "native-activation-foundation",
+  "status": "passed-scoped",
+  "testCount": 24,
+  "exitCode": 0,
+  "log": "artifacts/WB-05/native-activation-verified.log",
+  "logSha256": "3a8c4982890db1369abfef0bd5ffc72477ad7d848b2b0e3d39fbce0e5fde9252",
+  "sourceBindings": {
+    "desktop/native/PathBroker.cs": "bcc23346a5a3a97c8dfeaf83fd9c3b77eda481b3de87b3192fcb14c491d5f984",
+    "desktop/native/GenerationLeases.cs": "a6b19e09bd1523e03d7e5298f4508a39d157378b91042a7d123b8194aa5cfa2f",
+    "desktop/electron/paths/native-broker.ts": "cafb2c9d6abb58865282c0feb61c92832919f81482fff0244a6f4217fcc5cecf",
+    "tools/windows/build-path-broker.mjs": "8cb4b9a734476c95ca9d74ccb1624aac0811fff4e60d2577d573391e336f898e",
+    "tests/product/wb05-native-activation.test.mjs": "af5aebbcb553b552c8515fe45a07a78b02524b87607134efe74983dc875c3677",
+    "tests/product/wb05-mapping-race.test.mjs": "8074aee00a7ea367b26222c9f5a2e449419d425bcb3644ff2791966f2d9815dd",
+    "out/native/PathBroker.exe": "e04e0e40ded7a3108f45b401d424a0ce69584c6c19a613f269f40b911c476208"
+  },
+  "sourceBindingTiming": "registered-after-tests; not formal source-frozen product acceptance",
+  "review": {
+    "importantFound": 1,
+    "fixed": 1,
+    "remaining": 0,
+    "test": "self-anchor creates no file; RED then GREEN"
+  },
+  "productIntegrationComplete": false,
+  "dataMigrated": false,
+  "closed": false,
+  "productionReady": false,
+  "remaining": [
+    "v2 schema and resource resolver",
+    "case storage and readers",
+    "Main publication and Agent grants",
+    "explicit copy migration",
+    "formal WB05-11/12 acceptance"
+  ],
+  "historicalEvidence": "old source-bound WB05 receipts are retained; product source changed, they are historical only"
+}

@@ -1,0 +1,98 @@
+✖ WB05 activation primitives are exposed only on the Main native broker (1.1965ms)
+✖ WB05 activation keeps predecessor and newly written material protected through insertion (105.2107ms)
+✖ WB05 two real broker processes contend for one successor without overwriting the winner (93.8948ms)
+✖ WB05 a pre-existing successor remains untouched and no temporary record remains (88.9408ms)
+✖ WB05 held-file checks refuse wrong digest, identity, size and changed roots (87.0662ms)
+✖ WB05 empty files are valid and invalid or cross-session leases cannot activate (83.2492ms)
+✖ WB05 record bounds and create-only collisions fail without modifying owned objects (85.6965ms)
+✖ WB05 closing the native pipe releases held files without deleting their bytes (84.1994ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 786.1758
+
+✖ failing tests:
+
+test at tests\product\wb05-native-activation.test.mjs:24:1
+✖ WB05 activation primitives are exposed only on the Main native broker (1.1965ms)
+  AssertionError [ERR_ASSERTION]: missing holdFile
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:26:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-native-activation.test.mjs:29:1
+✖ WB05 activation keeps predecessor and newly written material protected through insertion (105.2107ms)
+  TypeError: broker.holdFile is not a function
+      at hold (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:19:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:33:20)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-native-activation.test.mjs:54:1
+✖ WB05 two real broker processes contend for one successor without overwriting the winner (93.8948ms)
+  TypeError: broker.holdFile is not a function
+      at hold (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:19:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:58:17)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-native-activation.test.mjs:75:1
+✖ WB05 a pre-existing successor remains untouched and no temporary record remains (88.9408ms)
+  TypeError: broker.holdFile is not a function
+      at hold (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:19:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:78:17)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-native-activation.test.mjs:85:1
+✖ WB05 held-file checks refuse wrong digest, identity, size and changed roots (87.0662ms)
+  TypeError: broker.holdFile is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:92:33)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-native-activation.test.mjs:96:1
+✖ WB05 empty files are valid and invalid or cross-session leases cannot activate (83.2492ms)
+  TypeError: broker.createHeldFile is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:99:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-native-activation.test.mjs:112:1
+✖ WB05 record bounds and create-only collisions fail without modifying owned objects (85.6965ms)
+  TypeError: broker.createHeldFile is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:115:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-native-activation.test.mjs:124:1
+✖ WB05 closing the native pipe releases held files without deleting their bytes (84.1994ms)
+  TypeError: broker.createHeldFile is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-activation.test.mjs:126:51)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

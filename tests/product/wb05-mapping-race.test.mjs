@@ -124,7 +124,7 @@ test('native validation failure after CREATE_NEW removes its own unpromoted temp
     'if (expected.Contains("\\\\.wb05-")) Fail("PATH_CHANGED"); ' + marker));
   const compiler = join(process.env.SystemRoot, 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
   const built = spawnSync(compiler, ['/nologo', '/target:exe', '/platform:x64',
-    '/reference:System.Web.Extensions.dll', `/out:${executable}`, source], { encoding: 'utf8', windowsHide: true });
+    '/reference:System.Web.Extensions.dll', `/out:${executable}`, source, join(process.cwd(), 'desktop/native/GenerationLeases.cs')], { encoding: 'utf8', windowsHide: true });
   assert.equal(built.status, 0, built.stdout + built.stderr);
   const output = spawnSync(executable, [], { input: JSON.stringify({ id: randomUUID(),
     op: 'atomic-write', path: join(root, 'mapping.json'), access: 'create', data: Buffer.from('synthetic').toString('base64') }) + '\n',

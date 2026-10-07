@@ -1,0 +1,32 @@
+✔ native hosts rebuild byte-identically so binary-bound evidence cannot go stale (1137.9556ms)
+✔ every native builder on disk is compiled here and named by the build path (1.0515ms)
+✔ the wiring check reports a builder the chain leaves out (0.0928ms)
+✔ native path broker locks identity and rejects traversal, links and collisions (207.1968ms)
+✔ native operations verify the granted root identity and bounded reads (99.5065ms)
+✔ native checked chunks read a safe page above the one MiB pipe frame (128.5399ms)
+✔ failed ACL grants cannot revoke a pre-existing lease owned by another broker (180.8517ms)
+✔ ACL revocation works for large untrusted output and does not touch junction targets (864.0116ms)
+✔ an anchor grant is the directory itself and reaches nothing under it (137.614ms)
+✔ publisher parent create grant does not inherit into existing children (169.8558ms)
+✔ mapping replacement refuses a real junction installed after the final directory inspection without external writes (490.7427ms)
+✔ salt record rejects a valid external hard-linked record instead of adopting its content (10.4686ms)
+✔ salt creation refuses a real directory junction before emitting any external temporary bytes (7.7483ms)
+✔ native atomic mapping publication keeps normal replacement, CAS refusal, collisions and hard-link refusal (130.603ms)
+✔ native validation failure after CREATE_NEW removes its own unpromoted temporary file (241.5108ms)
+✔ WB05 activation primitives are exposed only on the Main native broker (0.5357ms)
+✔ WB05 activation keeps predecessor and newly written material protected through insertion (134.5605ms)
+✔ WB05 two real broker processes contend for one successor without overwriting the winner (198.1718ms)
+✔ WB05 a pre-existing successor remains untouched and no temporary record remains (102.7366ms)
+✔ WB05 held-file checks refuse wrong digest, identity, size and changed roots (94.8137ms)
+✔ WB05 empty files are valid and invalid or cross-session leases cannot activate (174.8021ms)
+✔ WB05 record bounds and create-only collisions fail without modifying owned objects (99.4966ms)
+✔ WB05 closing the native pipe releases held files without deleting their bytes (93.5034ms)
+✔ WB05 createHeldFile refuses a leaf used as its own anchor before creating any file (84.0678ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5284.2922

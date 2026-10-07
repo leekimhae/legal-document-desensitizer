@@ -21,7 +21,7 @@ public sealed class PathLease : IDisposable {
     internal SafeFileHandle Handle { get { return Handles[Handles.Count - 1]; } }
     public void Dispose() { for (int i = Handles.Count - 1; i >= 0; i--) Handles[i].Dispose(); }
 }
-public static class Broker {
+public static partial class Broker {
     static readonly HashSet<string> OwnedAcls = new HashSet<string>();
     static readonly Dictionary<string, Mutex> Locks = new Dictionary<string, Mutex>();
     static readonly Dictionary<string, PathLease> LockPaths = new Dictionary<string, PathLease>();
@@ -490,11 +490,14 @@ public static class Broker {
         }
     }
     static object Execute(Dictionary<string, object> input) {
-        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","offset","chunkBytes","data","sid","access","destination","destinationAnchor","destinationAnchorIdentity","expectedSha256","expectedBytes","expectedDigest"};
+        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","offset","chunkBytes","data","sid","access","destination","destinationAnchor","destinationAnchorIdentity","expectedSha256","expectedBytes","expectedDigest","leaseId","leases"};
         foreach (string key in input.Keys) if (!allowed.Contains(key)) Fail("PATH_PROTOCOL");
         string op = Str(input,"op"), path = Str(input,"path"), anchor = Str(input,"anchor",true), anchorIdentity = Str(input,"anchorIdentity",true);
         string identity = Str(input,"identity",true);
         if ((anchor == null) != (anchorIdentity == null)) Fail("PATH_PROTOCOL");
+        if (op == "hold-file" || op == "create-held-file" || op == "activate-held" || op == "release-held")
+            return GenerationOperation(input,op,path,anchor,anchorIdentity,identity);
+        if (input.ContainsKey("leaseId") || input.ContainsKey("leases")) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");
         if (op == "copy-new") return CopyNew(input,path,anchor,anchorIdentity,identity);
         if (op == "atomic-write") return AtomicWrite(input,path,anchor,anchorIdentity,identity);
@@ -564,7 +567,7 @@ public static class Broker {
     public static int Main() {
         Console.InputEncoding = new UTF8Encoding(false,true); Console.OutputEncoding = new UTF8Encoding(false,true);
         JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 2097152, RecursionLimit = 12 };
-        while (true) {
+        try { while (true) {
             // Bound the frame before allocation; Console.ReadLine is unbounded.
             StringBuilder line = new StringBuilder(); int ch;
             while ((ch = Console.Read()) != -1 && ch != '\n') { if (line.Length >= 2097152) return 2; line.Append((char)ch); }
@@ -577,7 +580,7 @@ public static class Broker {
             } catch (PathFailure error) { result = new Dictionary<string,object> {{"id",id},{"ok",false},{"code",error.Message}}; }
             catch { result = new Dictionary<string,object> {{"id",id},{"ok",false},{"code","PATH_IO"}}; }
             Console.WriteLine(json.Serialize(result)); Console.Out.Flush();
-        }
+        } } finally { ReleaseHeldFiles(); }
     }
 }
 }

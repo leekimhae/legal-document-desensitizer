@@ -102,6 +102,7 @@ export type ReleaseErrorCode = z.infer<typeof releaseErrorCodeSchema>;
  *  bug, which is why the first run of the test file failed on it. */
 export const releaseErrorSchema = z.strictObject({ code: releaseErrorCodeSchema,
   message: z.string().min(1).max(200),
+  operationId:uuidSchema.optional(),
   blockers: z.array(reviewReadinessBlockerSchema).max(REVIEW_READINESS_BLOCKERS.length)
     .optional() }).superRefine((error, ctx) => {
   if (error.blockers === undefined) return;
@@ -232,8 +233,8 @@ export function matchesReleaseResponse(input: ReleaseRequest, response: ReleaseR
 }
 
 export function releaseFailure(requestId: string | null, code: ReleaseErrorCode,
-  blockers?: readonly z.infer<typeof reviewReadinessBlockerSchema>[]): ReleaseResponse {
+  blockers?: readonly z.infer<typeof reviewReadinessBlockerSchema>[],operationId?:string): ReleaseResponse {
   return { protocolVersion: 1, requestId, ok: false,
     error: { code, message: releaseErrorMessages[code] ?? code,
-      ...(blockers?.length ? { blockers: [...blockers] } : {}) } };
+      ...(blockers?.length ? { blockers: [...blockers] } : {}),...(operationId?{operationId}:{}) } };
 }

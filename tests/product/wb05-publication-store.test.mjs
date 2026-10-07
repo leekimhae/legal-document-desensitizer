@@ -54,6 +54,26 @@ test('WB05 rollback activates a new successor only to an already activated prote
  await f.store.releaseHead(current.leaseId);
  const last=await f.store.resolveHead();await assert.rejects(f.store.rollback(last.leaseId,sha('unactivated'),{operationId:randomUUID(),tokenDigest:sha('d'),requestDigest:sha('d')}));await f.store.releaseHead(last.leaseId);
 });
+
+test('WB05 rollback binding and replay require the exact activated operation and protected historical bytes',async t=>{
+ const f=await fixture(t),one=await f.store.resolveHead();
+ const a=await f.store.commit(one.leaseId,{sourceRoot:f.source,manifest:f.manifest,operationId:randomUUID(),tokenDigest:sha('a'),requestDigest:sha('a')});
+ const manifest=buildPublicationManifest({workspaceId:f.manifest.workspaceId,epochId:f.manifest.epochId,releaseId:randomUUID(),entries:f.manifest.entries,provenance:f.manifest.provenance});
+ const two=await f.store.resolveHead();await f.store.commit(two.leaseId,{sourceRoot:f.source,manifest,operationId:randomUUID(),tokenDigest:sha('b'),requestDigest:sha('b')});
+ const head=await f.store.resolveHead(),meta={operationId:randomUUID(),tokenDigest:sha('rollback'),requestDigest:sha('rollback')};
+ assert.equal(f.store.activationHistory(head.leaseId).length,2);
+ const binding=f.store.rollbackBinding(head.leaseId,a.headDigest,meta);
+ assert.deepEqual(await f.store.recoverRollback(head.leaseId,binding),{state:'absent'});
+ const result=await f.store.rollback(head.leaseId,a.headDigest,meta);assert.equal(result.headDigest,binding.activationSha256);
+ const current=await f.store.resolveHead();
+ assert.deepEqual(await f.store.recoverRollback(current.leaseId,binding),{state:'committed',headDigest:result.headDigest});
+ await assert.rejects(f.store.recoverRollback(current.leaseId,{...binding,manifestSha256:sha('wrong')}));
+ await f.store.releaseHead(current.leaseId);
+ const target=join(f.context.publishRoot,'versions',manifest.releaseId,'案件材料索引.md');
+ await writeFile(target,'changed');
+ const live=await f.store.resolveHead();
+ await assert.rejects(f.store.rollback(live.leaseId,f.store.activationHistory(live.leaseId)[1].headDigest,{...meta,operationId:randomUUID()}));
+});
 test('WB05 losing publication cleans only journal-bound candidate and preserves the activated winner',async t=>{
  const f=await fixture(t),{PublicationGenerationStore}=await api(),second=new NativePathBroker();f.brokers.push(second);
  const other=await PublicationGenerationStore.open(second,f.context),a=await f.store.resolveHead(),b=await other.resolveHead();
@@ -73,4 +93,25 @@ test('WB05 recovery observes an activated operation without deleting it',async t
  const binding=f.store.candidateBinding(head.leaseId,f.manifest,metadata),committed=await f.store.commit(head.leaseId,{sourceRoot:f.source,manifest:f.manifest,...metadata});
  const current=await f.store.resolveHead();assert.deepEqual(await f.store.recoverCandidate(current.leaseId,binding),{state:'committed',headDigest:committed.headDigest});
  assert.equal((await f.store.read(current.leaseId,'案件材料索引.md')).toString(),'abc');await f.store.releaseHead(current.leaseId);
+});
+
+test('WB05 explicit adoption protects an owned unactivated candidate and creates a fresh operation',async t=>{
+ const f=await fixture(t),{PublicationGenerationStore}=await api(),second=new NativePathBroker();f.brokers.push(second);
+ const other=await PublicationGenerationStore.open(second,f.context),a=await f.store.resolveHead(),b=await other.resolveHead();
+ const loser=buildPublicationManifest({workspaceId:f.manifest.workspaceId,epochId:f.manifest.epochId,releaseId:randomUUID(),entries:f.manifest.entries,provenance:f.manifest.provenance});
+ const meta={operationId:randomUUID(),tokenDigest:sha('loser'),requestDigest:sha('loser')},binding=other.candidateBinding(b.leaseId,loser,meta);
+ await f.store.commit(a.leaseId,{sourceRoot:f.source,manifest:f.manifest,operationId:randomUUID(),tokenDigest:sha('winner'),requestDigest:sha('winner')});
+ await assert.rejects(other.commit(b.leaseId,{sourceRoot:f.source,manifest:loser,...meta}));
+ const current=await other.resolveHead(),candidate=await other.holdAdoptionCandidate(current.leaseId,binding);
+ assert.deepEqual(candidate.manifest,loser);
+ const newMeta={operationId:randomUUID(),tokenDigest:sha('adopt'),requestDigest:sha('adopt')};
+ const adoptedBinding=other.adoptionBinding(current.leaseId,candidate.leaseId,newMeta);
+ await assert.rejects(writeFile(join(f.context.publishRoot,'versions',loser.releaseId,'案件材料索引.md'),'mutation'));
+ const adopted=await other.adopt(current.leaseId,candidate.leaseId,newMeta);assert.equal(adopted.headDigest,adoptedBinding.activationSha256);
+ const fresh=await other.resolveHead();assert.equal(fresh.sequence,2);assert.equal(fresh.manifest.releaseId,loser.releaseId);
+ assert.deepEqual(await other.recoverCandidate(fresh.leaseId,binding),{state:'superseded',headDigest:adopted.headDigest});
+ assert.deepEqual(await other.recoverRollback(fresh.leaseId,adoptedBinding),{state:'committed',headDigest:adopted.headDigest});
+ await other.releaseHead(fresh.leaseId);
+ const latest=await other.resolveHead();await assert.rejects(other.holdAdoptionCandidate(latest.leaseId,binding));await other.releaseHead(latest.leaseId);
+ assert.equal((await second.heldStats()).leases,0);
 });

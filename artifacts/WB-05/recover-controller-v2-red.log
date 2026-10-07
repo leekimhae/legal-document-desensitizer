@@ -1,0 +1,87 @@
+TAP version 13
+# Subtest: WB05 explicit adoption rejects current-plan drift before touching a known unactivated candidate
+not ok 1 - WB05 explicit adoption rejects current-plan drift before touching a known unactivated candidate
+  ---
+  duration_ms: 2142.5594
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-recover.test.mjs:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'WORKSPACE_VERSION'
+    -   code: 'SENSITIVE_RELEASE_PLAN_STALE'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'SENSITIVE_RELEASE_PLAN_STALE'
+  actual:
+  error: 'WORKSPACE_VERSION'
+  stack: |-
+    WorkspaceStore.importContext (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:160:45)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async openReleasePointerIntent (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-pointer-intent.ts:127:37)
+    async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-adoption-controller.ts:43:22
+    async withRegisteredCaseStorage (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/case-storage.ts:23:44)
+    async Object.adopt (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-adoption-controller.ts:42:20)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-recover.test.mjs:44:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-recover.test.mjs:44:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: WB05 explicit adoption is a new operation; lost reply reconciles it and abandons the original publish
+not ok 2 - WB05 explicit adoption is a new operation; lost reply reconciles it and abandons the original publish
+  ---
+  duration_ms: 1982.0106
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-recover.test.mjs:48:1'
+  failureType: 'testCodeFailure'
+  error: 'WORKSPACE_VERSION'
+  code: 'WORKSPACE_VERSION'
+  stack: |-
+    WorkspaceStore.importContext (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:160:45)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async openReleasePointerIntent (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-pointer-intent.ts:127:37)
+    async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-adoption-controller.ts:43:22
+    async withRegisteredCaseStorage (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/case-storage.ts:23:44)
+    async Object.adopt (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-adoption-controller.ts:42:20)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-recover.test.mjs:51:24)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 explicit discard removes only known unactivated output and preserves the activated winner and unknown version
+not ok 3 - WB05 explicit discard removes only known unactivated output and preserves the activated winner and unknown version
+  ---
+  duration_ms: 1818.8735
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-recover.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: 'WORKSPACE_VERSION'
+  code: 'WORKSPACE_VERSION'
+  stack: |-
+    WorkspaceStore.importContext (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:160:45)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Object.discard (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-discard-controller.ts:27:28)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-recover.test.mjs:61:15)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6348.6037

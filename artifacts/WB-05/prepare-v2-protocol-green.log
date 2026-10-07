@@ -1,0 +1,99 @@
+TAP version 13
+# Subtest: read-only plan admits only sealed internal references
+ok 1 - read-only plan admits only sealed internal references
+  ---
+  duration_ms: 5.8859
+  type: 'test'
+  ...
+# Subtest: plan result binds digests and byte budgets without paths
+ok 2 - plan result binds digests and byte budgets without paths
+  ---
+  duration_ms: 5.032
+  type: 'test'
+  ...
+# Subtest: plan conversation accepts only read-only progress stages
+ok 3 - plan conversation accepts only read-only progress stages
+  ---
+  duration_ms: 2.1611
+  type: 'test'
+  ...
+# Subtest: publisher recovery names its adoption target and keeps discard targetless
+ok 4 - publisher recovery names its adoption target and keeps discard targetless
+  ---
+  duration_ms: 1.656
+  type: 'test'
+  ...
+# Subtest: sealed publisher frame carries only exact safe file references
+ok 5 - sealed publisher frame carries only exact safe file references
+  ---
+  duration_ms: 5.0932
+  type: 'test'
+  ...
+# Subtest: publisher result is bound to the current pointer and all engine checkpoints
+ok 6 - publisher result is bound to the current pointer and all engine checkpoints
+  ---
+  duration_ms: 3.0184
+  type: 'test'
+  ...
+# Subtest: WB05 prepare protocol binds workspace/epoch and has no publication root
+not ok 7 - WB05 prepare protocol binds workspace/epoch and has no publication root
+  ---
+  duration_ms: 3.6286
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-prepare-protocol.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-prepare-protocol.test.mjs:15:41)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: WB05 prepare receipt cannot claim an activated release
+not ok 8 - WB05 prepare receipt cannot claim an activated release
+  ---
+  duration_ms: 1.3878
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-prepare-protocol.test.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: 'PROTOCOL_ERROR'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    new SidecarConversation (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/ipc/sidecar-codec.ts:89:32)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-prepare-protocol.test.mjs:28:22)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: WB05 read-only plan optionally carries the same strict publication binding
+not ok 9 - WB05 read-only plan optionally carries the same strict publication binding
+  ---
+  duration_ms: 0.6894
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-prepare-protocol.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-prepare-protocol.test.mjs:36:41)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 455.6912

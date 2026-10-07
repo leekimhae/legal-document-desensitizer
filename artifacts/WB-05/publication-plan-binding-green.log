@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: a current recomputation cannot stand in for lawyer preview confirmation
+ok 1 - a current recomputation cannot stand in for lawyer preview confirmation
+  ---
+  duration_ms: 4.0473
+  type: 'test'
+  ...
+# Subtest: the caller must echo a shaped preview digest before Main considers release.plan
+ok 2 - the caller must echo a shaped preview digest before Main considers release.plan
+  ---
+  duration_ms: 2.3163
+  type: 'test'
+  ...
+# Subtest: the candidate budget reserves the report and index without changing the 512-file limit
+ok 3 - the candidate budget reserves the report and index without changing the 512-file limit
+  ---
+  duration_ms: 0.4261
+  type: 'test'
+  ...
+# Subtest: a verified witness and bound safe inputs issue a plan from the engine digests
+ok 4 - a verified witness and bound safe inputs issue a plan from the engine digests
+  ---
+  duration_ms: 3.1838
+  type: 'test'
+  ...
+# Subtest: a caller preview digest that differs from the verified disk witness issues no plan
+ok 5 - a caller preview digest that differs from the verified disk witness issues no plan
+  ---
+  duration_ms: 0.3167
+  type: 'test'
+  ...
+# Subtest: missing durable witness reports named blockers without starting a plan job
+ok 6 - missing durable witness reports named blockers without starting a plan job
+  ---
+  duration_ms: 0.7557
+  type: 'test'
+  ...
+# Subtest: plan rejects a legal safe page over the publisher budget before worker access
+ok 7 - plan rejects a legal safe page over the publisher budget before worker access
+  ---
+  duration_ms: 0.1998
+  type: 'test'
+  ...
+# Subtest: a safe package from another final region context cannot issue a plan
+ok 8 - a safe package from another final region context cannot issue a plan
+  ---
+  duration_ms: 0.3137
+  type: 'test'
+  ...
+# Subtest: plan digest binds the case, release, preview, context, image and engine plans
+ok 9 - plan digest binds the case, release, preview, context, image and engine plans
+  ---
+  duration_ms: 0.2366
+  type: 'test'
+  ...
+# Subtest: a changed plan invalidates its issued credential even if old facts later return
+ok 10 - a changed plan invalidates its issued credential even if old facts later return
+  ---
+  duration_ms: 0.4608
+  type: 'test'
+  ...
+# Subtest: a stale or malformed worker receipt never becomes a publishable plan
+ok 11 - a stale or malformed worker receipt never becomes a publishable plan
+  ---
+  duration_ms: 0.4786
+  type: 'test'
+  ...
+# Subtest: a changed preview witness is a named blocked plan, never a new credential
+ok 12 - a changed preview witness is a named blocked plan, never a new credential
+  ---
+  duration_ms: 0.2632
+  type: 'test'
+  ...
+# Subtest: WB05 release credential binds publication epoch and predecessor independently of case readiness
+ok 13 - WB05 release credential binds publication epoch and predecessor independently of case readiness
+  ---
+  duration_ms: 1.7995
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 399.7051

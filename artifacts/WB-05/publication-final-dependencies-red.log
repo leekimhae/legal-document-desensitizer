@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: WB05 final publication preflight refuses a valid dependency successor created outside the held business ledger
+not ok 1 - WB05 final publication preflight refuses a valid dependency successor created outside the held business ledger
+  ---
+  duration_ms: 1113.3825
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-case-storage.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'bound.assertSnapshotCurrent is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-case-storage.test.mjs:40:82
+    withRegisteredCaseStorage (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/case-storage.ts:23:50)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-case-storage.test.mjs:39:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1410.9434

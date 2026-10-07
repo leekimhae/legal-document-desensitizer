@@ -6,12 +6,14 @@ import { SidecarError } from '../sidecar/supervisor.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { observePublishedPointer } from './release-publish-controller.ts';
 import { openReleasePointerIntent, readRollbackManifestDigest } from './release-pointer-intent.ts';
+import {releaseBusinessContext,type ReleaseWorkspaceStore} from './publication-context.ts';
+import {rollbackReleaseV2} from './release-rollback-v2.ts';
 
 type RollbackRequest = Extract<ReleaseRequest, { action: 'release.rollback' }>;
 type Pointer = { releaseId: string; manifestSha256: string };
 
 export interface ReleaseRollbackDeps {
-  store: Pick<WorkspaceStore, 'importContext'>;
+  store: ReleaseWorkspaceStore;
   rollbackJob: (input: { workspaceId: string; releaseId: string },
     signal: AbortSignal) => Promise<unknown>;
   withLock?: typeof withCaseLock;
@@ -27,11 +29,12 @@ export function createReleaseRollbackController(deps: ReleaseRollbackDeps) {
   return {
     wasApplied(response: ReleaseResponse): boolean { return applied.has(response); },
     async rollback(input: RollbackRequest, signal: AbortSignal): Promise<ReleaseResponse> {
-      const { caseRoot } = await deps.store.importContext(input.workspaceId);
+      const { caseRoot,storage } = await releaseBusinessContext(deps.store,input.workspaceId);
       const withLock = deps.withLock ?? withCaseLock;
       const observe = deps.observePointer ?? observePublishedPointer;
       return await withLock(caseRoot, async (broker) => {
         if (signal.aborted) throw new SidecarError('CANCELLED');
+        if(storage)return rollbackReleaseV2(broker,storage,input,signal,applied);
         const intent = await openReleasePointerIntent(broker, deps.store, input);
         if (intent.replay !== null) return { protocolVersion: 1, requestId: input.requestId,
           ok: true, result: releaseRollbackViewSchema.parse(intent.replay) };
@@ -71,7 +74,7 @@ export function createReleaseRollbackController(deps: ReleaseRollbackDeps) {
           result: reading.data };
         applied.add(response);
         return response;
-      });
+      },storage);
     },
   };
 }

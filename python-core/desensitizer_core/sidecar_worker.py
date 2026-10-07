@@ -12,6 +12,7 @@ import sys
 sys.dont_write_bytecode = True
 
 import base64
+from contextlib import ExitStack
 import hashlib
 import hmac
 import importlib
@@ -63,7 +64,7 @@ _CASE_METHODS = ("sensitive.audit-read", "sensitive.audit-verify", "sensitive.re
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
 _PUBLISH_METHODS = ("publish.inspect", "publish.recover", "publish.rollback", "publish.publish",
-                    "publish.plan")
+                    "publish.plan", "publish.prepare")
 _PUBLISH_PARAMS = frozenset(("rootPath", "rootIdentity", "rootKey"))
 _PUBLISH_FILE = re.compile(r"documents/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.md\Z")
 _PUBLISH_FILE_BUDGET = 1_048_576
@@ -154,9 +155,33 @@ def _validate_sealed_publish_params(request):
     """Keep the publisher frame to digest and native-identity references only."""
     params = request["params"]
     planned = request["method"] == "publish.plan"
+    prepared = request["method"] == "publish.prepare"
     expected = ({"releaseId", "safeText", "safePages"} if planned else
-                _PUBLISH_PARAMS | {"releaseId", "sourcePlanDigest", "indexDigest",
+                (set() if prepared else _PUBLISH_PARAMS) | {"releaseId", "sourcePlanDigest", "indexDigest",
                                    "reportDigest", "safeText", "safePages"})
+    if "publicationBinding" in params or prepared:
+        expected |= {"publicationBinding"}
+        binding = params.get("publicationBinding")
+        if (type(binding) is not dict or set(binding) != {"workspaceId", "epochId"}
+                or binding["workspaceId"] != request["caseId"] or not _uuid(binding["epochId"])
+                or not (planned or prepared)):
+            raise ProtocolError()
+    if prepared:
+        expected |= {"candidate"}
+        candidate = params.get("candidate")
+        if (type(candidate) is not dict or set(candidate) != {"path", "identity", "files"}
+                or type(candidate["path"]) is not str or not 4 <= len(candidate["path"]) <= 1024
+                or "\0" in candidate["path"] or type(candidate["identity"]) is not str
+                or not _NATIVE_ID.fullmatch(candidate["identity"])):
+            raise ProtocolError()
+        files = candidate['files']
+        if (type(files) is not list or not 3 <= len(files) <= 512 or any(
+                type(item) is not dict or set(item) != {'name', 'identity'}
+                or type(item['name']) is not str or not re.fullmatch(
+                    r'(safety-report\.json|案件材料索引\.md|documents/[a-f0-9-]{36}\.md|assets/[a-f0-9]{64}\.png)', item['name'])
+                or type(item['identity']) is not str or not _NATIVE_ID.fullmatch(item['identity']) for item in files)
+                or len({item['name'] for item in files}) != len(files)):
+            raise ProtocolError()
     if (set(params) != expected
             or not _uuid(params["releaseId"])
             or (not planned and any(type(params[key]) is not str or not _HASH.fullmatch(params[key])
@@ -282,7 +307,7 @@ def _validate(value):
                 raise ProtocolError()
         elif value["method"] in _PUBLISH_METHODS:
             method = value["method"]
-            if method == "publish.plan":
+            if method in ("publish.plan", "publish.prepare"):
                 _validate_sealed_publish_params(value)
             else:
                 expected = _PUBLISH_PARAMS | ({"adopt", "releaseId", "expectedPointerSha256", "expectedManifestSha256"} if method == "publish.recover"
@@ -1521,12 +1546,18 @@ def _publish_sealed_plan(request, check=None):
     entries.append({"path": "案件材料索引.md", "byteSize": len(index_body),
                     "digest": hashlib.sha256(index_body).hexdigest()})
     entries.sort(key=lambda item: item["path"].encode("utf-8"))
+    manifest_body = atomic_release.manifest_bytes(params["releaseId"], entries, {
+        "sourcePlanDigest": source["planDigest"], "indexDigest": index["indexDigest"],
+        "reportDigest": report["reportDigest"]})
+    if "publicationBinding" in params:
+        from desensitizer_core.publish import publication_v2
+        manifest = json.loads(manifest_body)
+        manifest.update(schemaVersion=2, releaseVersion=publication_v2.PUBLICATION_VERSION,
+                        **params["publicationBinding"])
+        manifest_body = publication_v2.canonical_bytes(manifest)
+        publication_v2.parse_manifest(manifest_body)
     receipt = {"releaseId": params["releaseId"],
-               "manifestDigest": hashlib.sha256(atomic_release.manifest_bytes(
-                   params["releaseId"], entries, {
-                       "sourcePlanDigest": source["planDigest"],
-                       "indexDigest": index["indexDigest"],
-                       "reportDigest": report["reportDigest"]})).hexdigest(),
+               "manifestDigest": hashlib.sha256(manifest_body).hexdigest(),
                "candidateContentDigest": atomic_release.content_digest(entries),
                "sourcePlanDigest": source["planDigest"],
                "indexDigest": index["indexDigest"],
@@ -1536,6 +1567,57 @@ def _publish_sealed_plan(request, check=None):
                "reportBytes": params["safeText"]["files"][-1]["bytes"],
                "indexBytes": len(instructions.encode("utf-8"))}
     return _publish_receipt(receipt, "plan")
+
+
+def _prepare_publication(request, cwd, check=None):
+    """Only write the Main-created private job directory; never elect a head."""
+    from desensitizer_core.publish import agent_index
+    from desensitizer_core.sensitive import checked_io
+    params = request["params"]
+    target = _path(params["candidate"]["path"])
+    expected = _path(str(cwd)) / "05_发布暂存" / "publication-candidates" / request["jobId"]
+    if not _same_path(target, expected):
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
+    package, page_dir, report, expected_index, instructions, _source = _sealed_publish_plan(request, check)
+    try:
+        with checked_io.pinned_directory(str(target), params["candidate"]["identity"]):
+            with ExitStack() as pins:
+                directories = ['documents'] + (['assets'] if params['safePages'] else [])
+                for directory in directories:
+                    pins.enter_context(checked_io.pinned_directory(str(target / directory)))
+                expected_names = {item['name'] for item in params['safeText']['files']}
+                expected_names |= {'assets/' + item['sha256'] + '.png' for item in params['safePages']}
+                expected_names.add('案件材料索引.md')
+                files = {item['name']: item['identity'] for item in params['candidate']['files']}
+                actual_names = {entry.name for entry in target.iterdir() if entry.name not in directories}
+                for directory in directories:
+                    actual_names |= {directory + '/' + entry.name for entry in (target / directory).iterdir()}
+                if set(files) != expected_names or actual_names != expected_names:
+                    raise EngineError('SENSITIVE_PUBLISH_CANDIDATE_INVALID')
+                # Validate every Main-created leaf before truncating any leaf.
+                for name, identity in files.items():
+                    with checked_io.reader(str(target / name), expected_identity=identity) as source:
+                        if source.read(1):
+                            raise EngineError('SENSITIVE_PUBLISH_CANDIDATE_INVALID')
+                receipt = _publish_sealed_plan(request, check)['receipt']
+                for item in params['safeText']['files']:
+                    if check is not None:
+                        check()
+                    _write_owned_publish_candidate(target / item['name'], _bound_safe_bytes(package / item['name'], item), files[item['name']])
+                for item in params['safePages']:
+                    if check is not None:
+                        check()
+                    name = 'assets/' + item['sha256'] + '.png'
+                    _write_owned_publish_candidate(target / name, _bound_safe_bytes(page_dir / (item['sha256'] + '.png'), item), files[name])
+                observed, text = agent_index.build_index(str(target), report)
+                if observed['indexDigest'] != expected_index['indexDigest'] or text != instructions:
+                    raise EngineError('SENSITIVE_PUBLISH_CANDIDATE_DRIFT')
+                _write_owned_publish_candidate(target / '案件材料索引.md', text.encode('utf-8'), files['案件材料索引.md'])
+                if check is not None:
+                    check()
+                return _publish_receipt(receipt, 'prepare')
+    except OSError:
+        raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID") from None
 
 
 def _publish_sealed(request, root, *, checkpoint=None, check=None):
@@ -1593,6 +1675,14 @@ def _publish_sealed(request, root, *, checkpoint=None, check=None):
     current = {"releaseId": result["current"]["releaseId"],
                "manifestSha256": result["current"]["manifestSha256"]}
     return _publish_receipt({"current": current, "reached": reached}, "publish")
+
+
+def _write_owned_publish_candidate(path, body, identity):
+    from desensitizer_core.sensitive import checked_io
+    with checked_io.writer(str(path), expected_identity=identity) as output:
+        output.write(body)
+        output.flush()
+        os.fsync(output.fileno())
 
 
 def _write_publish_candidate(path, body):
@@ -1795,7 +1885,7 @@ def _publish_recover_preflight(root, adopt, published_witness=False):
 
 
 def _dispatch_publish(request, cwd, *, checkpoint=None, check=None):
-    if request['method'] == 'publish.plan':
+    if request['method'] in ('publish.plan', 'publish.prepare'):
         return _dispatch_publish_bound(request, cwd, checkpoint=checkpoint, check=check)
     from desensitizer_core.sensitive import checked_io
     try:
@@ -1809,11 +1899,12 @@ def _dispatch_publish_bound(request, cwd, *, checkpoint=None, check=None):
     from desensitizer_core.publish import atomic_release, windows_acl
 
     method, params = request["method"], request["params"]
-    if method == "publish.plan":
+    if method in ("publish.plan", "publish.prepare"):
         package, _pages = _sealed_package_root(request)
         if not _same_path(package.parents[2], _path(str(cwd))):
             raise EngineError("SENSITIVE_PUBLISH_CANDIDATE_INVALID")
-        return _publish_sealed_plan(request, check)
+        return (_prepare_publication(request, cwd, check) if method == "publish.prepare"
+                else _publish_sealed_plan(request, check))
     root = _publish_root(request, cwd)
     if method == "publish.inspect":
         return _publish_receipt(_publish_status(atomic_release.inspect(str(root)), root), "inspect")

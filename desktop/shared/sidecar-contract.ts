@@ -118,10 +118,25 @@ export const publishSealedRequest=z.strictObject({...identity,type:z.literal('re
     reportDigest:digest,safeText:sealedSafeTextPackageSchema,
     safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
       identity:fileIdentity})).max(1280)}),timeoutMs:z.number().int().min(1).max(1800000)});
+const publicationBindingSchema=z.strictObject({workspaceId:uuidSchema,epochId:uuidSchema});
 export const publishPlanRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.plan'),
   params:z.strictObject({releaseId:uuidSchema,safeText:sealedSafeTextPackageSchema,
+    publicationBinding:publicationBindingSchema.optional(),
     safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
-      identity:fileIdentity})).max(1280)}),timeoutMs:z.number().int().min(1).max(1800000)});
+      identity:fileIdentity})).max(1280)}),timeoutMs:z.number().int().min(1).max(1800000)})
+  .refine(value=>!value.params.publicationBinding||value.params.publicationBinding.workspaceId===value.caseId);
+export const publishPrepareRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.prepare'),
+  params:z.strictObject({releaseId:uuidSchema,sourcePlanDigest:digest,indexDigest:digest,reportDigest:digest,
+    publicationBinding:publicationBindingSchema,candidate:z.strictObject({path:absolutePath,identity:fileIdentity,
+      files:z.array(z.strictObject({name:z.string().regex(/^(safety-report\.json|案件材料索引\.md|documents\/[a-f0-9-]{36}\.md|assets\/[a-f0-9]{64}\.png)$/),identity:fileIdentity})).min(3).max(512)}),
+    safeText:sealedSafeTextPackageSchema,safePages:z.array(z.strictObject({sha256:digest,
+      bytes:z.number().int().min(1).max(8_388_608),identity:fileIdentity})).max(1280)}),
+  timeoutMs:z.number().int().min(1).max(1800000)})
+  .refine(value=>value.params.publicationBinding.workspaceId===value.caseId)
+  .refine(value=>{const expected=new Set([...value.params.safeText.files.map(file=>file.name),
+    ...value.params.safePages.map(file=>`assets/${file.sha256}.png`),'案件材料索引.md']);
+    return value.params.candidate.files.length===expected.size&&new Set(value.params.candidate.files.map(file=>file.name)).size===expected.size&&
+      value.params.candidate.files.every(file=>expected.has(file.name));});
 const agentMaterialRelativePath=z.string().regex(/^documents\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md$/);
 export const agentMaterialParamsSchema=z.strictObject({
   filePath:absolutePath,fileIdentity,relativePath:agentMaterialRelativePath,
@@ -184,7 +199,7 @@ const auditVerifyRequest = z.strictObject({ ...identity, type: z.literal('reques
 export const sidecarRequestSchema = z.discriminatedUnion('method',[auditReadRequest,auditVerifyRequest,recoverySessionRequest,signatureRequest,statusRequest,convertRequest,sampleRequest,
   mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest,
   finalRegionRequest,renderRegionRequest,safeTextRequest,
-  inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest,publishPlanRequest,
+  inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest,publishPlanRequest,publishPrepareRequest,
   agentMaterialRequest]);
 // The engine's receipts, carried through the boundary.  `resultPayload` is what
 // the ledger stores and the renderer sees, so the frame's copy is checked for
@@ -243,6 +258,8 @@ export const publishEngineResultSchema = z.discriminatedUnion('operation', [
   z.strictObject({ ...publishEngineBase, operation:z.literal('publish'),
     receipt:publishSealedReceiptSchema }),
   z.strictObject({ ...publishEngineBase, operation:z.literal('plan'),
+    receipt:publishPlanReceiptSchema }),
+  z.strictObject({ ...publishEngineBase, operation:z.literal('prepare'),
     receipt:publishPlanReceiptSchema }),
 ]);
 export const agentMaterialEngineResultSchema=z.strictObject({

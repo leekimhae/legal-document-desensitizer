@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: a current recomputation cannot stand in for lawyer preview confirmation
+ok 1 - a current recomputation cannot stand in for lawyer preview confirmation
+  ---
+  duration_ms: 2.4472
+  type: 'test'
+  ...
+# Subtest: the caller must echo a shaped preview digest before Main considers release.plan
+ok 2 - the caller must echo a shaped preview digest before Main considers release.plan
+  ---
+  duration_ms: 1.4437
+  type: 'test'
+  ...
+# Subtest: the candidate budget reserves the report and index without changing the 512-file limit
+ok 3 - the candidate budget reserves the report and index without changing the 512-file limit
+  ---
+  duration_ms: 0.2665
+  type: 'test'
+  ...
+# Subtest: a verified witness and bound safe inputs issue a plan from the engine digests
+ok 4 - a verified witness and bound safe inputs issue a plan from the engine digests
+  ---
+  duration_ms: 2.038
+  type: 'test'
+  ...
+# Subtest: a caller preview digest that differs from the verified disk witness issues no plan
+ok 5 - a caller preview digest that differs from the verified disk witness issues no plan
+  ---
+  duration_ms: 0.2102
+  type: 'test'
+  ...
+# Subtest: missing durable witness reports named blockers without starting a plan job
+ok 6 - missing durable witness reports named blockers without starting a plan job
+  ---
+  duration_ms: 0.5024
+  type: 'test'
+  ...
+# Subtest: plan rejects a legal safe page over the publisher budget before worker access
+ok 7 - plan rejects a legal safe page over the publisher budget before worker access
+  ---
+  duration_ms: 0.1973
+  type: 'test'
+  ...
+# Subtest: a safe package from another final region context cannot issue a plan
+ok 8 - a safe package from another final region context cannot issue a plan
+  ---
+  duration_ms: 0.2748
+  type: 'test'
+  ...
+# Subtest: plan digest binds the case, release, preview, context, image and engine plans
+ok 9 - plan digest binds the case, release, preview, context, image and engine plans
+  ---
+  duration_ms: 0.219
+  type: 'test'
+  ...
+# Subtest: a changed plan invalidates its issued credential even if old facts later return
+ok 10 - a changed plan invalidates its issued credential even if old facts later return
+  ---
+  duration_ms: 0.4164
+  type: 'test'
+  ...
+# Subtest: a stale or malformed worker receipt never becomes a publishable plan
+ok 11 - a stale or malformed worker receipt never becomes a publishable plan
+  ---
+  duration_ms: 0.4143
+  type: 'test'
+  ...
+# Subtest: a changed preview witness is a named blocked plan, never a new credential
+ok 12 - a changed preview witness is a named blocked plan, never a new credential
+  ---
+  duration_ms: 0.2476
+  type: 'test'
+  ...
+# Subtest: publish rederives and consumes an issued plan before starting the writer
+ok 13 - publish rederives and consumes an issued plan before starting the writer
+  ---
+  duration_ms: 26.1077
+  type: 'test'
+  ...
+# Subtest: same publication intent replays its first business result without publishing again
+ok 14 - same publication intent replays its first business result without publishing again
+  ---
+  duration_ms: 11.516
+  type: 'test'
+  ...
+# Subtest: a proven not-applied intent can resume with its durable context after credentials are lost
+ok 15 - a proven not-applied intent can resume with its durable context after credentials are lost
+  ---
+  duration_ms: 14.2399
+  type: 'test'
+  ...
+# Subtest: changed preview or provenance fails before the external writer
+ok 16 - changed preview or provenance fails before the external writer
+  ---
+  duration_ms: 13.7227
+  type: 'test'
+  ...
+# Subtest: a missing independently observed pointer remains indeterminate
+ok 17 - a missing independently observed pointer remains indeterminate
+  ---
+  duration_ms: 6.1899
+  type: 'test'
+  ...
+# Subtest: a mismatched independent pointer cannot turn a worker receipt into success
+ok 18 - a mismatched independent pointer cannot turn a worker receipt into success
+  ---
+  duration_ms: 6.2144
+  type: 'test'
+  ...
+# Subtest: pointer observer reads native-bound current.json rather than a worker receipt
+ok 19 - pointer observer reads native-bound current.json rather than a worker receipt
+  ---
+  duration_ms: 3.6632
+  type: 'test'
+  ...
+# Subtest: WB05 prepare protocol binds workspace/epoch and has no publication root
+ok 20 - WB05 prepare protocol binds workspace/epoch and has no publication root
+  ---
+  duration_ms: 4.5534
+  type: 'test'
+  ...
+# Subtest: WB05 prepare receipt cannot claim an activated release
+ok 21 - WB05 prepare receipt cannot claim an activated release
+  ---
+  duration_ms: 1.9195
+  type: 'test'
+  ...
+# Subtest: WB05 read-only plan optionally carries the same strict publication binding
+ok 22 - WB05 read-only plan optionally carries the same strict publication binding
+  ---
+  duration_ms: 0.717
+  type: 'test'
+  ...
+# Subtest: WB05 release credential binds publication epoch and predecessor independently of case readiness
+ok 23 - WB05 release credential binds publication epoch and predecessor independently of case readiness
+  ---
+  duration_ms: 1.8786
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1200.7016

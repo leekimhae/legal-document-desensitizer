@@ -1,5 +1,6 @@
 import { lstat } from 'node:fs/promises';
 import { join } from 'node:path';
+import {createHash} from 'node:crypto';
 import { PUBLISH_POINTER_NAME, publishPointerSchema }
   from '../../shared/atomic-release-contract.ts';
 import { releasePublishedSchema } from '../../shared/release-actions-contract.ts';
@@ -10,7 +11,6 @@ import type { CaseController } from '../case/case-controller.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
 import { PathError } from '../paths/native-broker.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
-import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import type { PublicationPointerFact } from './publication-lock.ts';
 import { deriveReleasePlanDigest, ReleasePlanCredentialError, verifiedReleasePlanReceipt,
   type ReleasePlanJobInput, type createReleasePlanController }
@@ -18,6 +18,11 @@ import { deriveReleasePlanDigest, ReleasePlanCredentialError, verifiedReleasePla
 import type { BoundSafePage } from './safe-page-package.ts';
 import type { SafeTextPackageReference } from './safe-text-package.ts';
 import { openReleasePointerIntent } from './release-pointer-intent.ts';
+import {releaseBusinessContext,type ReleaseWorkspaceStore} from './publication-context.ts';
+import {PublicationGenerationStore} from './publication-generation-store.ts';
+import {publishReleaseV2} from './release-publish-v2.ts';
+import {publicationManifestBytes} from './publication-manifest.ts';
+import type {runReleasePrepareJob} from './release-engine-session.ts';
 
 export interface ReleasePublishJobInput {
   workspaceId: string;
@@ -27,14 +32,16 @@ export interface ReleasePublishJobInput {
   reportDigest: string;
   safeText: SafeTextPackageReference;
   safePages: BoundSafePage[];
+  publicationBinding?:{workspaceId:string;epochId:string};
 }
 
 export interface ReleasePublishControllerDeps {
-  store: Pick<WorkspaceStore, 'importContext'>;
+  store: ReleaseWorkspaceStore;
   caseController: Pick<CaseController, 'withPublicationLock' | 'withReleasePointerScope'>;
   plan: ReturnType<typeof createReleasePlanController>;
   planJob: (input: ReleasePlanJobInput, signal: AbortSignal) => Promise<unknown>;
   publishJob: (input: ReleasePublishJobInput, signal: AbortSignal) => Promise<unknown>;
+  prepareJob?:(input:ReleasePublishJobInput,signal:AbortSignal)=>ReturnType<typeof runReleasePrepareJob>;
 }
 
 type PublishRequest = Extract<ReleaseRequest, { action: 'release.publish' }>;
@@ -48,6 +55,9 @@ export function createReleasePublishController(deps: ReleasePublishControllerDep
     wasApplied(response: ReleaseResponse): boolean { return applied.has(response); },
     async publish(input: PublishRequest,
       outerSignal: AbortSignal): Promise<ReleaseResponse> {
+      const context=await releaseBusinessContext(deps.store,input.workspaceId);
+      if(context.storage)return publishReleaseV2(deps,context.storage,input,outerSignal,
+        broker=>observePublishedPointer(deps.store,broker,input.workspaceId),applied);
       const credential = { workspaceId: input.workspaceId,
         releaseId: input.releaseId, planDigest: input.planDigest };
       let writerStarted = false;
@@ -126,11 +136,15 @@ export function createReleasePublishController(deps: ReleasePublishControllerDep
  * A missing or unpublished pointer means there is no proof of completion;
  * malformed or unreadable bytes are an observation error, not a rollback. */
 export async function observePublishedPointer(
-  store: Pick<WorkspaceStore, 'importContext'>,
+  store: ReleaseWorkspaceStore,
   broker: Pick<NativePathBroker, 'inspect' | 'read'>,
   workspaceId: string,
 ): Promise<PublicationPointerFact | null> {
-  const { publishRoot } = await store.importContext(workspaceId);
+  const context=await releaseBusinessContext(store,workspaceId),{publishRoot}=context;
+  if(context.storage){const storage=await PublicationGenerationStore.open(broker as NativePathBroker,context.storage),head=await storage.resolveHead();
+    try{return head.manifest?{releaseId:head.manifest.releaseId,
+      manifestSha256:createHash('sha256').update(publicationManifestBytes(head.manifest)).digest('hex')}:null;}
+    finally{await storage.releaseHead(head.leaseId);}}
   const root = await broker.inspect(publishRoot);
   if (!root.directory) throw new PathError('PATH_CHANGED');
   const path = join(publishRoot, PUBLISH_POINTER_NAME);

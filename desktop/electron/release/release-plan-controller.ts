@@ -12,15 +12,18 @@ import type { CaseController } from '../case/case-controller.ts';
 import { PublicationLockError } from './publication-lock.ts';
 import type { BoundSafePage } from './safe-page-package.ts';
 import type { SafeTextPackageReference } from './safe-text-package.ts';
+import {withPublicationSnapshot,publicationDependencySchema,type PublicationDependency,type ReleaseWorkspaceStore} from './publication-context.ts';
 
 export interface ReleasePlanJobInput {
   workspaceId: string;
   releaseId: string;
   safeText: SafeTextPackageReference;
   safePages: BoundSafePage[];
+  publicationBinding?:{workspaceId:string;epochId:string};
 }
 
 export interface ReleasePlanControllerDeps {
+  store?:ReleaseWorkspaceStore;
   caseController: Pick<CaseController, 'handle' | 'withReleasePlanSnapshot'>;
   planJob: (input: ReleasePlanJobInput, signal: AbortSignal) => Promise<unknown>;
 }
@@ -34,6 +37,8 @@ export interface ReleasePlanCredential {
 export interface ReleasePlanRecalculation {
   readiness: ReviewReadiness;
   provenance: { sourcePlanDigest: string; indexDigest: string; reportDigest: string };
+  publication?:PublicationDependency|null;
+  caseHeadsDigest?:string;
 }
 
 export class ReleasePlanCredentialError extends Error {
@@ -108,12 +113,18 @@ export function blockedPlanFromReadiness(raw: unknown) {
 export function deriveReleasePlanDigest(input: {
   workspaceId: string; releaseId: string; readiness: ReviewReadiness;
   provenance: { sourcePlanDigest: string; indexDigest: string; reportDigest: string };
+  publication?:PublicationDependency|null;
+  caseHeadsDigest?:string;
 }): string {
   const { workspaceId, releaseId, readiness, provenance } = input;
+  const publication=input.publication?publicationDependencySchema.parse(input.publication):null;
+  if(publication&&publication.workspaceId!==workspaceId)throw new ReleasePlanCredentialError();
+  if(publication&&!/^[a-f0-9]{64}$/u.test(input.caseHeadsDigest??''))throw new ReleasePlanCredentialError();
   return createHash('sha256').update(JSON.stringify([
-    'release-plan-v1', workspaceId, releaseId, readiness.contextDigest,
+    publication?'release-plan-v2':'release-plan-v1', workspaceId, releaseId, readiness.contextDigest,
     readiness.previewDigest, readiness.renderDigest,
     provenance.sourcePlanDigest, provenance.indexDigest, provenance.reportDigest,
+    ...(publication?[publication.epochId,publication.headDigest,input.caseHeadsDigest]:[]),
   ]), 'utf8').digest('hex');
 }
 
@@ -128,7 +139,7 @@ function codeOf(error: unknown, fallback: ReleaseErrorCode): ReleaseErrorCode {
  * safe-text package and safe-page identities. Renderer supplies no provenance. */
 export function createReleasePlanController(deps: ReleasePlanControllerDeps) {
   const issued = new Map<string, ReleasePlanCredential & {
-    provenance: ReleasePlanRecalculation['provenance']; finalContextDigest: string }>();
+    provenance: ReleasePlanRecalculation['provenance']; finalContextDigest: string;publication:PublicationDependency|null }>();
   return {
     /** Navigation ends the page generation that received these IDs. */
     invalidateAll(): void { issued.clear(); },
@@ -153,7 +164,7 @@ export function createReleasePlanController(deps: ReleasePlanControllerDeps) {
       issued.delete(input.releaseId);
       const fresh = deriveReleasePlanDigest({ workspaceId: input.workspaceId,
         releaseId: input.releaseId, readiness: recomputed.readiness,
-        provenance: recomputed.provenance });
+        provenance: recomputed.provenance,publication:recomputed.publication,caseHeadsDigest:recomputed.caseHeadsDigest });
       if (saved.planDigest !== input.planDigest || fresh !== input.planDigest ||
           saved.provenance.sourcePlanDigest !== recomputed.provenance.sourcePlanDigest ||
           saved.provenance.indexDigest !== recomputed.provenance.indexDigest ||
@@ -169,6 +180,7 @@ export function createReleasePlanController(deps: ReleasePlanControllerDeps) {
       if (!alive()) return releaseFailure(input.requestId, 'FORBIDDEN');
       const releaseId = randomUUID();
       let finalContextDigest: string | null = null;
+      let publication:PublicationDependency|null=null;
       try {
         const outcome = await deps.caseController.withReleasePlanSnapshot(
           { workspaceId: input.workspaceId, releaseId }, async (snapshot, caseSignal) => {
@@ -192,8 +204,11 @@ export function createReleasePlanController(deps: ReleasePlanControllerDeps) {
             if (!earlyBudget.ok) return { kind: 'refused' as const, code: earlyBudget.code };
             if (signal.aborted || !alive())
               return { kind: 'refused' as const, code: 'CANCELLED' as const };
+            return await withPublicationSnapshot(deps.store,input.workspaceId,async publicationScope=>{
+            publication=publicationScope?.dependency??null;
             const rawPlan = await deps.planJob({ workspaceId: input.workspaceId, releaseId,
-              safeText: snapshot.safeText, safePages: snapshot.safePages }, signal);
+              safeText: snapshot.safeText, safePages: snapshot.safePages,
+              ...(publication?{publicationBinding:{workspaceId:publication.workspaceId,epochId:publication.epochId}}:{}) }, signal);
             let provenance: ReturnType<typeof verifiedReleasePlanReceipt>;
             try { provenance = verifiedReleasePlanReceipt({ releaseId,
               safeText: snapshot.safeText, safePages: snapshot.safePages }, rawPlan); }
@@ -208,7 +223,8 @@ export function createReleasePlanController(deps: ReleasePlanControllerDeps) {
             return { kind: 'view' as const, value: releasePlanViewSchema.parse({
               publishable: true, releaseId,
               planDigest: deriveReleasePlanDigest({ workspaceId: input.workspaceId,
-                releaseId, readiness, provenance }), provenance, blockers: [] }) };
+                releaseId, readiness, provenance,publication,caseHeadsDigest:snapshot.caseHeadsDigest }), provenance, blockers: [] }) };
+            });
           });
         if (!alive()) return releaseFailure(input.requestId, 'FORBIDDEN');
         if (outerSignal?.aborted) return releaseFailure(input.requestId, 'CANCELLED');
@@ -221,7 +237,7 @@ export function createReleasePlanController(deps: ReleasePlanControllerDeps) {
             return releaseFailure(input.requestId, 'RESOURCE_LIMIT');
           issued.set(releaseId, { workspaceId: input.workspaceId, releaseId,
             planDigest: outcome.value.planDigest!, provenance: outcome.value.provenance!,
-            finalContextDigest });
+            finalContextDigest,publication });
         }
         return { protocolVersion: 1, requestId: input.requestId, ok: true,
           result: outcome.value };

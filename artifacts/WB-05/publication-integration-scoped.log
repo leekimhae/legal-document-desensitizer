@@ -1,0 +1,1024 @@
+TAP version 13
+# Subtest: publisher grant owns only its parent, publication and exact dynamic artifacts
+ok 1 - publisher grant owns only its parent, publication and exact dynamic artifacts
+  ---
+  duration_ms: 1177.6319
+  type: 'test'
+  ...
+# Subtest: rollback grant admits only an existing named version without parent tree write
+ok 2 - rollback grant admits only an existing named version without parent tree write
+  ---
+  duration_ms: 973.037
+  type: 'test'
+  ...
+# Subtest: recovery lease reads every existing version once when adopt is false
+ok 3 - recovery lease reads every existing version once when adopt is false
+  ---
+  duration_ms: 878.858
+  type: 'test'
+  ...
+# Subtest: recovery lease reads every existing version once when adopt is true
+ok 4 - recovery lease reads every existing version once when adopt is true
+  ---
+  duration_ms: 853.9313
+  type: 'test'
+  ...
+# Subtest: recovery grant names old staging and next files, then clears their ACLs
+ok 5 - recovery grant names old staging and next files, then clears their ACLs
+  ---
+  duration_ms: 874.4882
+  type: 'test'
+  ...
+# Subtest: recovery lease restores after restart from a scoped staging scan
+ok 6 - recovery lease restores after restart from a scoped staging scan
+  ---
+  duration_ms: 711.3861
+  type: 'test'
+  ...
+# Subtest: recovery lease recovers version reads omitted from a rechecksummed journal
+ok 7 - recovery lease recovers version reads omitted from a rechecksummed journal
+  ---
+  duration_ms: 730.0624
+  type: 'test'
+  ...
+# Subtest: large recovery lease remains readable after restart without widening ordinary record reads
+ok 8 - large recovery lease remains readable after restart without widening ordinary record reads
+  ---
+  duration_ms: 10249.0692
+  type: 'test'
+  ...
+# Subtest: path lease byte budget rejects multibyte overflow before producing a journal
+ok 9 - path lease byte budget rejects multibyte overflow before producing a journal
+  ---
+  duration_ms: 12.2416
+  type: 'test'
+  ...
+# Subtest: recovery version reads refuse a junction outside the publication root
+ok 10 - recovery version reads refuse a junction outside the publication root
+  ---
+  duration_ms: 777.3463
+  type: 'test'
+  ...
+# Subtest: recovery version reads refuse replacement after the Main snapshot
+ok 11 - recovery version reads refuse replacement after the Main snapshot
+  ---
+  duration_ms: 716.0511
+  type: 'test'
+  ...
+# Subtest: publisher may read only the safe pages named by Main, with no case subtree grant
+ok 12 - publisher may read only the safe pages named by Main, with no case subtree grant
+  ---
+  duration_ms: 1084.07
+  type: 'test'
+  ...
+# Subtest: publisher safe-text grant names exact files and never inherits onto later private files
+ok 13 - publisher safe-text grant names exact files and never inherits onto later private files
+  ---
+  duration_ms: 1746.8175
+  type: 'test'
+  ...
+# Subtest: planner ACL grants only named safe text and page reads, with no publication reach
+ok 14 - planner ACL grants only named safe text and page reads, with no publication reach
+  ---
+  duration_ms: 981.8275
+  type: 'test'
+  ...
+# Subtest: publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory
+ok 15 - publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory
+  ---
+  duration_ms: 800.727
+  type: 'test'
+  ...
+# Subtest: publisher live revoke isolates selected safe page after it is renamed
+ok 16 - publisher live revoke isolates selected safe page after it is renamed
+  ---
+  duration_ms: 894.8408
+  type: 'test'
+  ...
+# Subtest: publisher live revoke isolates selected safe page after it is replaced
+ok 17 - publisher live revoke isolates selected safe page after it is replaced
+  ---
+  duration_ms: 794.6192
+  type: 'test'
+  ...
+# Subtest: module capabilities expose only selected input files and one job output directory
+ok 18 - module capabilities expose only selected input files and one job output directory
+  ---
+  duration_ms: 845.443
+  type: 'test'
+  ...
+# Subtest: module lease renewal starts a fresh bounded execution window without reviving dead grants
+ok 19 - module lease renewal starts a fresh bounded execution window without reviving dead grants
+  ---
+  duration_ms: 1026.4496
+  type: 'test'
+  ...
+# Subtest: publisher renewal extends only a live grant with the original Main binding
+ok 20 - publisher renewal extends only a live grant with the original Main binding
+  ---
+  duration_ms: 891.9398
+  type: 'test'
+  ...
+# Subtest: Agent grant is read-only, disjoint and revocable; links cannot broaden it
+ok 21 - Agent grant is read-only, disjoint and revocable; links cannot broaden it
+  ---
+  duration_ms: 806.8146
+  type: 'test'
+  ...
+# Subtest: Agent material reference is bound to one listed document and live pointer
+ok 22 - Agent material reference is bound to one listed document and live pointer
+  ---
+  duration_ms: 891.3049
+  type: 'test'
+  ...
+# Subtest: Agent ACL names only committed files and gives version directories no inheritable read
+ok 23 - Agent ACL names only committed files and gives version directories no inheritable read
+  ---
+  duration_ms: 994.6268
+  type: 'test'
+  ...
+# Subtest: Agent file renamed during ACL lease retains journal until identity is restored
+ok 24 - Agent file renamed during ACL lease retains journal until identity is restored
+  ---
+  duration_ms: 859.6445
+  type: 'test'
+  ...
+# Subtest: Agent file replaced during ACL lease retains journal until identity is restored
+ok 25 - Agent file replaced during ACL lease retains journal until identity is restored
+  ---
+  duration_ms: 857.0905
+  type: 'test'
+  ...
+# Subtest: uncommitted inputs and reused job directories cannot obtain module grants
+ok 26 - uncommitted inputs and reused job directories cannot obtain module grants
+  ---
+  duration_ms: 1186.5756
+  type: 'test'
+  ...
+# Subtest: unresolved ACL journals block new grants and invalid SID identities cannot change permissions
+ok 27 - unresolved ACL journals block new grants and invalid SID identities cannot change permissions
+  ---
+  duration_ms: 866.3222
+  type: 'test'
+  ...
+# Subtest: concurrent grants cannot reuse one AppContainer SID across cases
+ok 28 - concurrent grants cannot reuse one AppContainer SID across cases
+  ---
+  duration_ms: 967.5043
+  type: 'test'
+  ...
+# Subtest: Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes
+ok 29 - Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes
+  ---
+  duration_ms: 807.5777
+  type: 'test'
+  ...
+# Subtest: current-release reads reject pointer changes and unlisted linked version paths
+ok 30 - current-release reads reject pointer changes and unlisted linked version paths
+  ---
+  duration_ms: 916.9799
+  type: 'test'
+  ...
+# Subtest: Agent Main read rejects same-byte replacement with a new native file identity
+ok 31 - Agent Main read rejects same-byte replacement with a new native file identity
+  ---
+  duration_ms: 864.0189
+  type: 'test'
+  ...
+# Subtest: Agent grant rejects manifest paths outside the Agent data policy before any direct ACL
+ok 32 - Agent grant rejects manifest paths outside the Agent data policy before any direct ACL
+  ---
+  duration_ms: 773.7652
+  type: 'test'
+  ...
+# Subtest: cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry
+ok 33 - cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry
+  ---
+  duration_ms: 1229.9937
+  type: 'test'
+  ...
+# Subtest: adoption recomputes plan and observes the pointer after named recovery
+ok 34 - adoption recomputes plan and observes the pointer after named recovery
+  ---
+  duration_ms: 26.7642
+  type: 'test'
+  ...
+# Subtest: pointer changes during H1 readiness cannot become the adoption baseline
+ok 35 - pointer changes during H1 readiness cannot become the adoption baseline
+  ---
+  duration_ms: 5.2026
+  type: 'test'
+  ...
+# Subtest: an adapter that omits or repeats the H1 baseline hook fails closed
+ok 36 - an adapter that omits or repeats the H1 baseline hook fails closed
+  ---
+  duration_ms: 8.6281
+  type: 'test'
+  ...
+# Subtest: changed plan and pointer refuse before any recovery job
+ok 37 - changed plan and pointer refuse before any recovery job
+  ---
+  duration_ms: 9.1288
+  type: 'test'
+  ...
+# Subtest: every stale or unprovable candidate refuses before the pointer writer
+ok 38 - every stale or unprovable candidate refuses before the pointer writer
+  ---
+  duration_ms: 26.2309
+  type: 'test'
+  ...
+# Subtest: rewritten candidate content refuses with pointer and candidate files unchanged
+ok 39 - rewritten candidate content refuses with pointer and candidate files unchanged
+  ---
+  duration_ms: 18.6029
+  type: 'test'
+  ...
+# Subtest: guarded adoption carries old independently observed durable history before replacing current
+ok 40 - guarded adoption carries old independently observed durable history before replacing current
+  ---
+  duration_ms: 19.4728
+  type: 'test'
+  ...
+# Subtest: a proven adoption with successful cleanup remains usable
+ok 41 - a proven adoption with successful cleanup remains usable
+  ---
+  duration_ms: 32.8658
+  type: 'test'
+  ...
+# Subtest: post-write PATH_CHANGED after recover returns closes the actual outer session
+ok 42 - post-write PATH_CHANGED after recover returns closes the actual outer session
+  ---
+  duration_ms: 7.926
+  type: 'test'
+  ...
+# Subtest: post-write PATH_IO after recover returns closes the actual outer session
+ok 43 - post-write PATH_IO after recover returns closes the actual outer session
+  ---
+  duration_ms: 6.8513
+  type: 'test'
+  ...
+# Subtest: post-write PATH_CHANGED after recover throws closes the actual outer session
+ok 44 - post-write PATH_CHANGED after recover throws closes the actual outer session
+  ---
+  duration_ms: 7.434
+  type: 'test'
+  ...
+# Subtest: post-write PATH_IO after recover throws closes the actual outer session
+ok 45 - post-write PATH_IO after recover throws closes the actual outer session
+  ---
+  duration_ms: 6.4967
+  type: 'test'
+  ...
+# Subtest: the real snapshot finally cleanup error closes the actual outer session
+ok 46 - the real snapshot finally cleanup error closes the actual outer session
+  ---
+  duration_ms: 10.2564
+  type: 'test'
+  ...
+# Subtest: pre-write PATH_CHANGED at pointer reading 1 remains ordinary without a writer
+ok 47 - pre-write PATH_CHANGED at pointer reading 1 remains ordinary without a writer
+  ---
+  duration_ms: 4.9245
+  type: 'test'
+  ...
+# Subtest: pre-write PATH_IO at pointer reading 1 remains ordinary without a writer
+ok 48 - pre-write PATH_IO at pointer reading 1 remains ordinary without a writer
+  ---
+  duration_ms: 4.2823
+  type: 'test'
+  ...
+# Subtest: pre-write PATH_CHANGED at pointer reading 2 remains ordinary without a writer
+ok 49 - pre-write PATH_CHANGED at pointer reading 2 remains ordinary without a writer
+  ---
+  duration_ms: 4.974
+  type: 'test'
+  ...
+# Subtest: pre-write PATH_IO at pointer reading 2 remains ordinary without a writer
+ok 50 - pre-write PATH_IO at pointer reading 2 remains ordinary without a writer
+  ---
+  duration_ms: 4.8096
+  type: 'test'
+  ...
+# Subtest: explicit discard leaves current pointer and version set unchanged
+ok 51 - explicit discard leaves current pointer and version set unchanged
+  ---
+  duration_ms: 6.9978
+  type: 'test'
+  ...
+# Subtest: discard refuses an altered pointer and a missing version after recovery
+ok 52 - discard refuses an altered pointer and a missing version after recovery
+  ---
+  duration_ms: 1.519
+  type: 'test'
+  ...
+# Subtest: stale release refusals may carry ordered named readiness blockers only
+ok 53 - stale release refusals may carry ordered named readiness blockers only
+  ---
+  duration_ms: 3.5625
+  type: 'test'
+  ...
+# Subtest: an adoption intent names the exact unclaimed release it may make current
+ok 54 - an adoption intent names the exact unclaimed release it may make current
+  ---
+  duration_ms: 0.7296
+  type: 'test'
+  ...
+# Subtest: the wired set is exactly fourteen implemented release actions
+ok 55 - the wired set is exactly fourteen implemented release actions
+  ---
+  duration_ms: 0.1055
+  type: 'test'
+  ...
+# Subtest: every wired action parses its own request and nothing else
+ok 56 - every wired action parses its own request and nothing else
+  ---
+  duration_ms: 5.6091
+  type: 'test'
+  ...
+# Subtest: unknown actions and unwired names are refused by the request schema
+ok 57 - unknown actions and unwired names are refused by the request schema
+  ---
+  duration_ms: 0.2209
+  type: 'test'
+  ...
+# Subtest: an unknown field is refused for every wired action, and a missing one too
+ok 58 - an unknown field is refused for every wired action, and a missing one too
+  ---
+  duration_ms: 0.4434
+  type: 'test'
+  ...
+# Subtest: a workspace identifier that cannot be the active case is refused
+ok 59 - a workspace identifier that cannot be the active case is refused
+  ---
+  duration_ms: 1.0275
+  type: 'test'
+  ...
+# Subtest: the refusal vocabulary is a closed set, in both directions
+ok 60 - the refusal vocabulary is a closed set, in both directions
+  ---
+  duration_ms: 3.1842
+  type: 'test'
+  ...
+# Subtest: the path family equals the codes the path implementation actually raises
+ok 61 - the path family equals the codes the path implementation actually raises
+  ---
+  duration_ms: 0.5812
+  type: 'test'
+  ...
+# Subtest: a refusal is admissible for every action, and never carries a result
+ok 62 - a refusal is admissible for every action, and never carries a result
+  ---
+  duration_ms: 1.1515
+  type: 'test'
+  ...
+# Subtest: a response belonging to another action is refused
+ok 63 - a response belonging to another action is refused
+  ---
+  duration_ms: 6.5172
+  type: 'test'
+  ...
+# Subtest: rollback reports the version it replaced without invented publish checkpoints
+ok 64 - rollback reports the version it replaced without invented publish checkpoints
+  ---
+  duration_ms: 0.1092
+  type: 'test'
+  ...
+# Subtest: the plan view binds a one-time release ID and digest exactly when publishable
+ok 65 - the plan view binds a one-time release ID and digest exactly when publishable
+  ---
+  duration_ms: 0.5425
+  type: 'test'
+  ...
+# Subtest: publish must return the release ID issued by its plan alongside that plan digest
+ok 66 - publish must return the release ID issued by its plan alongside that plan digest
+  ---
+  duration_ms: 0.2387
+  type: 'test'
+  ...
+# Subtest: plan, publish and explicit adoption bind the lawyer-confirmed preview digest
+ok 67 - plan, publish and explicit adoption bind the lawyer-confirmed preview digest
+  ---
+  duration_ms: 0.2996
+  type: 'test'
+  ...
+# Subtest: the status view can hold an old current version and an unclaimed candidate at once
+ok 68 - the status view can hold an old current version and an unclaimed candidate at once
+  ---
+  duration_ms: 0.3505
+  type: 'test'
+  ...
+# Subtest: the recovery report does not equate "nothing repaired" with "nothing published"
+ok 69 - the recovery report does not equate "nothing repaired" with "nothing published"
+  ---
+  duration_ms: 0.2219
+  type: 'test'
+  ...
+# Subtest: the recovery actions are the engine’s `action:object` strings, not any string
+ok 70 - the recovery actions are the engine’s `action:object` strings, not any string
+  ---
+  duration_ms: 0.3082
+  type: 'test'
+  ...
+# Subtest: a left-unrecognised name may be any file name the filesystem allows
+ok 71 - a left-unrecognised name may be any file name the filesystem allows
+  ---
+  duration_ms: 0.2668
+  type: 'test'
+  ...
+# Subtest: the checkpoint list is the publish pin, not a second list
+ok 72 - the checkpoint list is the publish pin, not a second list
+  ---
+  duration_ms: 0.0982
+  type: 'test'
+  ...
+# Subtest: access.read admits one material or a Main-mediated root marker, never a query result
+ok 73 - access.read admits one material or a Main-mediated root marker, never a query result
+  ---
+  duration_ms: 0.8263
+  type: 'test'
+  ...
+# Subtest: the granted lease and the reviewer field are bounded where the design says
+ok 74 - the granted lease and the reviewer field are bounded where the design says
+  ---
+  duration_ms: 0.3772
+  type: 'test'
+  ...
+# Subtest: a read request may name the release’s own files and nothing outside it
+ok 75 - a read request may name the release’s own files and nothing outside it
+  ---
+  duration_ms: 0.5342
+  type: 'test'
+  ...
+# Subtest: a current recomputation cannot stand in for lawyer preview confirmation
+ok 76 - a current recomputation cannot stand in for lawyer preview confirmation
+  ---
+  duration_ms: 2.5116
+  type: 'test'
+  ...
+# Subtest: the caller must echo a shaped preview digest before Main considers release.plan
+ok 77 - the caller must echo a shaped preview digest before Main considers release.plan
+  ---
+  duration_ms: 1.389
+  type: 'test'
+  ...
+# Subtest: the candidate budget reserves the report and index without changing the 512-file limit
+ok 78 - the candidate budget reserves the report and index without changing the 512-file limit
+  ---
+  duration_ms: 0.2695
+  type: 'test'
+  ...
+# Subtest: a verified witness and bound safe inputs issue a plan from the engine digests
+ok 79 - a verified witness and bound safe inputs issue a plan from the engine digests
+  ---
+  duration_ms: 2.5072
+  type: 'test'
+  ...
+# Subtest: a caller preview digest that differs from the verified disk witness issues no plan
+ok 80 - a caller preview digest that differs from the verified disk witness issues no plan
+  ---
+  duration_ms: 0.2429
+  type: 'test'
+  ...
+# Subtest: missing durable witness reports named blockers without starting a plan job
+ok 81 - missing durable witness reports named blockers without starting a plan job
+  ---
+  duration_ms: 0.5066
+  type: 'test'
+  ...
+# Subtest: plan rejects a legal safe page over the publisher budget before worker access
+ok 82 - plan rejects a legal safe page over the publisher budget before worker access
+  ---
+  duration_ms: 0.2134
+  type: 'test'
+  ...
+# Subtest: a safe package from another final region context cannot issue a plan
+ok 83 - a safe package from another final region context cannot issue a plan
+  ---
+  duration_ms: 0.316
+  type: 'test'
+  ...
+# Subtest: plan digest binds the case, release, preview, context, image and engine plans
+ok 84 - plan digest binds the case, release, preview, context, image and engine plans
+  ---
+  duration_ms: 0.2351
+  type: 'test'
+  ...
+# Subtest: a changed plan invalidates its issued credential even if old facts later return
+ok 85 - a changed plan invalidates its issued credential even if old facts later return
+  ---
+  duration_ms: 0.4481
+  type: 'test'
+  ...
+# Subtest: a stale or malformed worker receipt never becomes a publishable plan
+ok 86 - a stale or malformed worker receipt never becomes a publishable plan
+  ---
+  duration_ms: 0.4447
+  type: 'test'
+  ...
+# Subtest: a changed preview witness is a named blocked plan, never a new credential
+ok 87 - a changed preview witness is a named blocked plan, never a new credential
+  ---
+  duration_ms: 0.257
+  type: 'test'
+  ...
+# Subtest: the adoption baseline runs once under the lock before any readiness witness
+ok 88 - the adoption baseline runs once under the lock before any readiness witness
+  ---
+  duration_ms: 2.5468
+  type: 'test'
+  ...
+# Subtest: a refused adoption baseline unlocks before preparation or publication
+ok 89 - a refused adoption baseline unlocks before preparation or publication
+  ---
+  duration_ms: 0.3653
+  type: 'test'
+  ...
+# Subtest: one lock spans witness, readiness, text, PNG binding and awaited publisher callback
+ok 90 - one lock spans witness, readiness, text, PNG binding and awaited publisher callback
+  ---
+  duration_ms: 0.1993
+  type: 'test'
+  ...
+# Subtest: derived safe text is removed under the lock after publication and after a late refusal
+ok 91 - derived safe text is removed under the lock after publication and after a late refusal
+  ---
+  duration_ms: 0.3376
+  type: 'test'
+  ...
+# Subtest: a preview witness changed during package preparation closes before publication
+ok 92 - a preview witness changed during package preparation closes before publication
+  ---
+  duration_ms: 0.1826
+  type: 'test'
+  ...
+# Subtest: session change before publish refuses, but a completed publish result is preserved
+ok 93 - session change before publish refuses, but a completed publish result is preserved
+  ---
+  duration_ms: 0.2528
+  type: 'test'
+  ...
+# Subtest: a completed callback with changed session is indeterminate and retains its result
+ok 94 - a completed callback with changed session is indeterminate and retains its result
+  ---
+  duration_ms: 0.3156
+  type: 'test'
+  ...
+# Subtest: a callback error after entry is indeterminate; a gate failure still rejects before entry
+ok 95 - a callback error after entry is indeterminate; a gate failure still rejects before entry
+  ---
+  duration_ms: 0.3177
+  type: 'test'
+  ...
+# Subtest: write-free plan credential preflight sees bound snapshot and rejects before publisher entry
+ok 96 - write-free plan credential preflight sees bound snapshot and rejects before publisher entry
+  ---
+  duration_ms: 0.1758
+  type: 'test'
+  ...
+# Subtest: normal callback outcome is complete; a lock exit error keeps its pointer fact
+ok 97 - normal callback outcome is complete; a lock exit error keeps its pointer fact
+  ---
+  duration_ms: 0.3407
+  type: 'test'
+  ...
+# Subtest: a returned receipt never completes without an independent matching pointer
+ok 98 - a returned receipt never completes without an independent matching pointer
+  ---
+  duration_ms: 0.2922
+  type: 'test'
+  ...
+# Subtest: a malformed callback receipt remains indeterminate with the observed pointer retained
+ok 99 - a malformed callback receipt remains indeterminate with the observed pointer retained
+  ---
+  duration_ms: 0.1039
+  type: 'test'
+  ...
+# Subtest: missing or malformed durable preview witness never reaches readiness or publication
+ok 100 - missing or malformed durable preview witness never reaches readiness or publication
+  ---
+  duration_ms: 0.1292
+  type: 'test'
+  ...
+# Subtest: readiness blockers or image binding drift close before the callback
+ok 101 - readiness blockers or image binding drift close before the callback
+  ---
+  duration_ms: 0.2201
+  type: 'test'
+  ...
+# Subtest: a readiness implementation cannot certify a different preview digest
+ok 102 - a readiness implementation cannot certify a different preview digest
+  ---
+  duration_ms: 0.1142
+  type: 'test'
+  ...
+# Subtest: publish rederives and consumes an issued plan before starting the writer
+ok 103 - publish rederives and consumes an issued plan before starting the writer
+  ---
+  duration_ms: 24.7956
+  type: 'test'
+  ...
+# Subtest: same publication intent replays its first business result without publishing again
+ok 104 - same publication intent replays its first business result without publishing again
+  ---
+  duration_ms: 12.3076
+  type: 'test'
+  ...
+# Subtest: a proven not-applied intent can resume with its durable context after credentials are lost
+ok 105 - a proven not-applied intent can resume with its durable context after credentials are lost
+  ---
+  duration_ms: 13.1609
+  type: 'test'
+  ...
+# Subtest: changed preview or provenance fails before the external writer
+ok 106 - changed preview or provenance fails before the external writer
+  ---
+  duration_ms: 13.4154
+  type: 'test'
+  ...
+# Subtest: a missing independently observed pointer remains indeterminate
+ok 107 - a missing independently observed pointer remains indeterminate
+  ---
+  duration_ms: 5.4
+  type: 'test'
+  ...
+# Subtest: a mismatched independent pointer cannot turn a worker receipt into success
+ok 108 - a mismatched independent pointer cannot turn a worker receipt into success
+  ---
+  duration_ms: 5.4586
+  type: 'test'
+  ...
+# Subtest: pointer observer reads native-bound current.json rather than a worker receipt
+ok 109 - pointer observer reads native-bound current.json rather than a worker receipt
+  ---
+  duration_ms: 3.6497
+  type: 'test'
+  ...
+# Subtest: rollback switches only to the selected version and re-reads the pointer
+ok 110 - rollback switches only to the selected version and re-reads the pointer
+  ---
+  duration_ms: 29.9845
+  type: 'test'
+  ...
+# Subtest: same rollback intent replays after the target became current
+ok 111 - same rollback intent replays after the target became current
+  ---
+  duration_ms: 12.5998
+  type: 'test'
+  ...
+# Subtest: rollback refuses a current target and isolates an uncertain switch
+ok 112 - rollback refuses a current target and isolates an uncertain switch
+  ---
+  duration_ms: 15.2938
+  type: 'test'
+  ...
+# Subtest: inspector lease covers prepare, bounded work, cleanup and host termination
+ok 113 - inspector lease covers prepare, bounded work, cleanup and host termination
+  ---
+  duration_ms: 0.5141
+  type: 'test'
+  ...
+# Subtest: WB05 release dependency identifies all six retained heads even when business values repeat
+ok 114 - WB05 release dependency identifies all six retained heads even when business values repeat
+  ---
+  duration_ms: 1540.3565
+  type: 'test'
+  ...
+# Subtest: WB05 final publication preflight refuses a valid dependency successor created outside the held business ledger
+ok 115 - WB05 final publication preflight refuses a valid dependency successor created outside the held business ledger
+  ---
+  duration_ms: 1163.1221
+  type: 'test'
+  ...
+# Subtest: WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+ok 116 - WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+  ---
+  duration_ms: 850.2402
+  type: 'test'
+  ...
+# Subtest: WB05 trusted business broker routes every container action and retained body reads without legacy files
+ok 117 - WB05 trusted business broker routes every container action and retained body reads without legacy files
+  ---
+  duration_ms: 3431.5403
+  type: 'test'
+  ...
+# Subtest: WB05 a business read session holds its elected content until scope closes
+ok 118 - WB05 a business read session holds its elected content until scope closes
+  ---
+  duration_ms: 1072.765
+  type: 'test'
+  ...
+# Subtest: WB05 a container save protects the append token ledger throughout its body
+ok 119 - WB05 a container save protects the append token ledger throughout its body
+  ---
+  duration_ms: 877.6232
+  type: 'test'
+  ...
+# Subtest: WB05 a readonly append ledger snapshot stays held without changing its bytes
+ok 120 - WB05 a readonly append ledger snapshot stays held without changing its bytes
+  ---
+  duration_ms: 971.9024
+  type: 'test'
+  ...
+# Subtest: WB05 business storage does not adopt an unbound broker or changed registration identity
+ok 121 - WB05 business storage does not adopt an unbound broker or changed registration identity
+  ---
+  duration_ms: 1169.4411
+  type: 'test'
+  ...
+# Subtest: WB05 read-only ledger inspection never settles an activated pending intent
+ok 122 - WB05 read-only ledger inspection never settles an activated pending intent
+  ---
+  duration_ms: 1135.9668
+  type: 'test'
+  ...
+# Subtest: WB05 append and container ledgers stay separate and tokens cannot cross protocols
+ok 123 - WB05 append and container ledgers stay separate and tokens cannot cross protocols
+  ---
+  duration_ms: 1583.9587
+  type: 'test'
+  ...
+# Subtest: WB05 either damaged protocol ledger refuses new business before body execution
+ok 124 - WB05 either damaged protocol ledger refuses new business before body execution
+  ---
+  duration_ms: 1299.7236
+  type: 'test'
+  ...
+# Subtest: WB05 a registered scope cannot be used for another root and v1 remains isolated
+ok 125 - WB05 a registered scope cannot be used for another root and v1 remains isolated
+  ---
+  duration_ms: 835.2908
+  type: 'test'
+  ...
+# Subtest: WB05 prepare protocol binds workspace/epoch and has no publication root
+ok 126 - WB05 prepare protocol binds workspace/epoch and has no publication root
+  ---
+  duration_ms: 5.1288
+  type: 'test'
+  ...
+# Subtest: WB05 prepare receipt cannot claim an activated release
+ok 127 - WB05 prepare receipt cannot claim an activated release
+  ---
+  duration_ms: 1.8754
+  type: 'test'
+  ...
+# Subtest: WB05 read-only plan optionally carries the same strict publication binding
+ok 128 - WB05 read-only plan optionally carries the same strict publication binding
+  ---
+  duration_ms: 0.7005
+  type: 'test'
+  ...
+# Subtest: WB05 prepare requires the complete Main-owned output identity set
+ok 129 - WB05 prepare requires the complete Main-owned output identity set
+  ---
+  duration_ms: 0.8694
+  type: 'test'
+  ...
+# Subtest: WB05 preparer grants only named safe inputs and one private CNEW candidate
+ok 130 - WB05 preparer grants only named safe inputs and one private CNEW candidate
+  ---
+  duration_ms: 1937.0215
+  type: 'test'
+  ...
+# Subtest: WB05 preparer stopped-job journal recovers inherited child ACL without deleting candidate
+ok 131 - WB05 preparer stopped-job journal recovers inherited child ACL without deleting candidate
+  ---
+  duration_ms: 1842.0692
+  type: 'test'
+  ...
+# Subtest: WB05 preparer refuses occupied job output and legacy external publisher on v2
+ok 132 - WB05 preparer refuses occupied job output and legacy external publisher on v2
+  ---
+  duration_ms: 2829.3973
+  type: 'test'
+  ...
+# Subtest: WB05 stopped preparer recovers its exact Main-created partial outputs using registered roots
+ok 133 - WB05 stopped preparer recovers its exact Main-created partial outputs using registered roots
+  ---
+  duration_ms: 2051.3399
+  type: 'test'
+  ...
+# Subtest: WB05 private output identities are Main-created before worker write and cleanup accepts partial bytes
+ok 134 - WB05 private output identities are Main-created before worker write and cleanup accepts partial bytes
+  ---
+  duration_ms: 1166.9327
+  type: 'test'
+  ...
+# Subtest: WB05 private cleanup validates all names and identities before deleting any material
+ok 135 - WB05 private cleanup validates all names and identities before deleting any material
+  ---
+  duration_ms: 1133.1635
+  type: 'test'
+  ...
+# Subtest: WB05 ownership capability is bound to registered case, job and journal bytes
+ok 136 - WB05 ownership capability is bound to registered case, job and journal bytes
+  ---
+  duration_ms: 1085.4329
+  type: 'test'
+  ...
+# Subtest: WB05 development receipt refuses source drift, skipped/failed work and process/file residue
+ok 137 - WB05 development receipt refuses source drift, skipped/failed work and process/file residue
+  ---
+  duration_ms: 2.295
+  type: 'test'
+  ...
+# Subtest: WB05 publication integration receipt cannot be promoted to product/formal acceptance
+ok 138 - WB05 publication integration receipt cannot be promoted to product/formal acceptance
+  ---
+  duration_ms: 0.1753
+  type: 'test'
+  ...
+# Subtest: WB05 durable publication intent replays only a proven activated generation
+ok 139 - WB05 durable publication intent replays only a proven activated generation
+  ---
+  duration_ms: 1853.5238
+  type: 'test'
+  ...
+# Subtest: WB05 retry reconciles an activated publication before starting another preparer
+ok 140 - WB05 retry reconciles an activated publication before starting another preparer
+  ---
+  duration_ms: 1802.3405
+  type: 'test'
+  ...
+# Subtest: WB05 unfinished intent with unknown candidate preserves files and remains indeterminate
+ok 141 - WB05 unfinished intent with unknown candidate preserves files and remains indeterminate
+  ---
+  duration_ms: 1636.9902
+  type: 'test'
+  ...
+# Subtest: WB05 publication uncertainty retains a durable operation number in release IPC
+ok 142 - WB05 publication uncertainty retains a durable operation number in release IPC
+  ---
+  duration_ms: 1.1591
+  type: 'test'
+  ...
+# Subtest: WB05 v2 rollback controller creates one successor and reconciles a lost reply without a legacy worker
+ok 143 - WB05 v2 rollback controller creates one successor and reconciles a lost reply without a legacy worker
+  ---
+  duration_ms: 3314.1246
+  type: 'test'
+  ...
+# Subtest: WB05 publication v2 manifest binds epoch/workspace/plan and canonical exact material entries
+ok 144 - WB05 publication v2 manifest binds epoch/workspace/plan and canonical exact material entries
+  ---
+  duration_ms: 12.7427
+  type: 'test'
+  ...
+# Subtest: WB05 publication manifest rejects unbound provenance, duplicate aliases, traversal and inconsistent bytes
+ok 145 - WB05 publication manifest rejects unbound provenance, duplicate aliases, traversal and inconsistent bytes
+  ---
+  duration_ms: 2.7735
+  type: 'test'
+  ...
+# Subtest: WB05 publication manifest preserves scalar path order and refuses above the material capacity
+ok 146 - WB05 publication manifest preserves scalar path order and refuses above the material capacity
+  ---
+  duration_ms: 14.4352
+  type: 'test'
+  ...
+# Subtest: WB05 release credential binds publication epoch and predecessor independently of case readiness
+ok 147 - WB05 release credential binds publication epoch and predecessor independently of case readiness
+  ---
+  duration_ms: 2.1036
+  type: 'test'
+  ...
+# Subtest: WB05 explicit adoption rejects current-plan drift before touching a known unactivated candidate
+ok 148 - WB05 explicit adoption rejects current-plan drift before touching a known unactivated candidate
+  ---
+  duration_ms: 2660.4602
+  type: 'test'
+  ...
+# Subtest: WB05 explicit adoption is a new operation; lost reply reconciles it and abandons the original publish
+ok 149 - WB05 explicit adoption is a new operation; lost reply reconciles it and abandons the original publish
+  ---
+  duration_ms: 3393.9764
+  type: 'test'
+  ...
+# Subtest: WB05 explicit discard removes only known unactivated output and preserves the activated winner and unknown version
+ok 150 - WB05 explicit discard removes only known unactivated output and preserves the activated winner and unknown version
+  ---
+  duration_ms: 2305.7327
+  type: 'test'
+  ...
+# Subtest: WB05 status reads the actual activated chain and reports unclaimed directories without changing them
+ok 151 - WB05 status reads the actual activated chain and reports unclaimed directories without changing them
+  ---
+  duration_ms: 1297.8427
+  type: 'test'
+  ...
+# Subtest: WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+ok 152 - WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+  ---
+  duration_ms: 877.9279
+  type: 'test'
+  ...
+# Subtest: WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+ok 153 - WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+  ---
+  duration_ms: 869.0409
+  type: 'test'
+  ...
+# Subtest: WB05 rollback activates a new successor only to an already activated protected release
+ok 154 - WB05 rollback activates a new successor only to an already activated protected release
+  ---
+  duration_ms: 978.6033
+  type: 'test'
+  ...
+# Subtest: WB05 rollback binding and replay require the exact activated operation and protected historical bytes
+ok 155 - WB05 rollback binding and replay require the exact activated operation and protected historical bytes
+  ---
+  duration_ms: 967.3255
+  type: 'test'
+  ...
+# Subtest: WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+ok 156 - WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+  ---
+  duration_ms: 991.3215
+  type: 'test'
+  ...
+# Subtest: WB05 recovery observes an activated operation without deleting it
+ok 157 - WB05 recovery observes an activated operation without deleting it
+  ---
+  duration_ms: 838.0467
+  type: 'test'
+  ...
+# Subtest: WB05 explicit adoption protects an owned unactivated candidate and creates a fresh operation
+ok 158 - WB05 explicit adoption protects an owned unactivated candidate and creates a fresh operation
+  ---
+  duration_ms: 1032.7171
+  type: 'test'
+  ...
+# Subtest: WB05 v2 publish controller uses prepared bytes and independent head observation; retry runs no worker
+ok 159 - WB05 v2 publish controller uses prepared bytes and independent head observation; retry runs no worker
+  ---
+  duration_ms: 3459.7288
+  type: 'test'
+  ...
+# Subtest: WB05 v2 plan drift refuses before private preparation and Native activation
+ok 160 - WB05 v2 plan drift refuses before private preparation and Native activation
+  ---
+  duration_ms: 1913.336
+  type: 'test'
+  ...
+# Subtest: WB05 lost activation answer preserves operation identity and retries the proven generation
+ok 161 - WB05 lost activation answer preserves operation identity and retries the proven generation
+  ---
+  duration_ms: 3471.6906
+  type: 'test'
+  ...
+# Subtest: creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+ok 162 - creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+  ---
+  duration_ms: 551.9332
+  type: 'test'
+  ...
+# Subtest: a case the publisher has published into can still be opened
+ok 163 - a case the publisher has published into can still be opened
+  ---
+  duration_ms: 412.6485
+  type: 'test'
+  ...
+# Subtest: separate cases never reuse IDs or directories; existing publish root is untouched
+ok 164 - separate cases never reuse IDs or directories; existing publish root is untouched
+  ---
+  duration_ms: 467.652
+  type: 'test'
+  ...
+# Subtest: configuration changes preserve immutable versions and reject stale concurrent saves
+ok 165 - configuration changes preserve immutable versions and reject stale concurrent saves
+  ---
+  duration_ms: 842.6191
+  type: 'test'
+  ...
+# Subtest: corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+ok 166 - corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+  ---
+  duration_ms: 1444.6332
+  type: 'test'
+  ...
+# Subtest: rejects intersecting roots, traversal IDs, junction parents and linked manifests
+ok 167 - rejects intersecting roots, traversal IDs, junction parents and linked manifests
+  ---
+  duration_ms: 316.4968
+  type: 'test'
+  ...
+# Subtest: existing future revision is never overwritten or selected by a failed commit
+ok 168 - existing future revision is never overwritten or selected by a failed commit
+  ---
+  duration_ms: 412.2625
+  type: 'test'
+  ...
+# Subtest: a second case cannot be created inside another case publication tree
+ok 169 - a second case cannot be created inside another case publication tree
+  ---
+  duration_ms: 284.1215
+  type: 'test'
+  ...
+1..169
+# tests 169
+# suites 0
+# pass 169
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111958.1747

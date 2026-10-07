@@ -1,0 +1,15 @@
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+desktop/electron/release/private-publication-candidate.ts(55,115): error TS2339: Property 'file' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'file' does not exist on type '{ present: false; }'.
+desktop/electron/release/private-publication-candidate.ts(56,14): error TS2339: Property 'file' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'file' does not exist on type '{ present: false; }'.
+desktop/electron/release/private-publication-candidate.ts(56,61): error TS2339: Property 'file' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'file' does not exist on type '{ present: false; }'.
+desktop/electron/release/private-publication-candidate.ts(56,101): error TS2339: Property 'data' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'data' does not exist on type '{ present: false; }'.
+desktop/electron/release/private-publication-candidate.ts(57,56): error TS2339: Property 'data' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'data' does not exist on type '{ present: false; }'.
+desktop/electron/release/private-publication-candidate.ts(58,15): error TS2339: Property 'data' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'data' does not exist on type '{ present: false; }'.
+[ELIFECYCLE] Command failed with exit code 2.

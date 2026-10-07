@@ -10,7 +10,7 @@ import { PathError } from '../paths/native-broker.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
-import { runReleasePlanJob, runReleasePublishJob, runReleaseStatusJob }
+import { runReleasePlanJob, runReleasePublishJob, runReleaseStatusJob,runReleasePrepareJob }
   from './release-engine-session.ts';
 import { runReleaseRollbackJob } from './release-rollback-engine-session.ts';
 import { createReleaseRollbackController } from './release-rollback-controller.ts';
@@ -27,6 +27,7 @@ import { createReleasePlanController, ReleasePlanCredentialError, ReleasePlanRec
 import { createReleasePublishController, type ReleasePublishJobInput }
   from './release-publish-controller.ts';
 import { ReleaseIntentError, releaseIntentRequestDigest } from './release-pointer-intent.ts';
+import {PublicationIntentError} from './publication-intent-v2.ts';
 import { createReleaseAccessController, type ReleaseAccessDeps }
   from './release-access-controller.ts';
 import { issueReleaseAccessBinding, readReleaseBoundary,
@@ -37,6 +38,7 @@ import { signRequestDigest } from './release-sign-intent.ts';
 import { createReleaseRecoveryController, type ReleaseRecoveryDeps } from './release-recovery-controller.ts';
 import { openReleaseRecoveryEngineSession, replayReleaseRecovery } from './release-recovery-engine-session.ts';
 import { recoveryRequestDigest } from './release-recovery-intent.ts';
+import {releaseBusinessContext} from './publication-context.ts';
 import { createReleaseAuditController, type ReleaseAuditDeps } from './release-audit-controller.ts';
 import { runReleaseAuditRead, runReleaseAuditVerify } from './release-audit-engine-session.ts';
 
@@ -52,6 +54,7 @@ export interface ReleaseControllerOptions {
   statusJob?: (workspaceId: string, signal: AbortSignal) => Promise<unknown>;
   planJob?: (input: ReleasePlanJobInput, signal: AbortSignal) => Promise<unknown>;
   publishJob?: (input: ReleasePublishJobInput, signal: AbortSignal) => Promise<unknown>;
+  prepareJob?:(input:ReleasePublishJobInput,signal:AbortSignal)=>ReturnType<typeof runReleasePrepareJob>;
   rollbackJob?: (input: { workspaceId: string; releaseId: string },
     signal: AbortSignal) => Promise<unknown>;
   recoverJob?: (input: ReleaseRecoverJobInput, signal: AbortSignal) => Promise<unknown>;
@@ -89,12 +92,13 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
   const planJob = deps.planJob ?? ((input: ReleasePlanJobInput, signal: AbortSignal) =>
     runReleasePlanJob({ store: deps.store, installRoot: deps.installRoot,
       recoveryRoot: deps.recoveryRoot }, input, signal));
-  const plan = createReleasePlanController({ caseController: deps.caseController, planJob });
+  const plan = createReleasePlanController({ store:deps.store,caseController: deps.caseController, planJob });
   const publishJob = deps.publishJob ?? ((input: ReleasePublishJobInput,
     signal: AbortSignal) => runReleasePublishJob({ store: deps.store,
       installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot }, input, signal));
   const publish = createReleasePublishController({ store: deps.store,
-    caseController: deps.caseController, plan, planJob, publishJob });
+    caseController: deps.caseController, plan, planJob, publishJob,
+    prepareJob:deps.prepareJob??((input,signal)=>runReleasePrepareJob({store:deps.store,installRoot:deps.installRoot,recoveryRoot:deps.recoveryRoot},input,signal)) });
   const rollbackJob = deps.rollbackJob ?? ((input: { workspaceId: string; releaseId: string },
     signal: AbortSignal) => runReleaseRollbackJob({ store: deps.store,
       installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot }, input, signal));
@@ -107,6 +111,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
   const statusJob = deps.statusJob ?? nativeStatusJob;
   const statusViewJob = deps.statusJob ?? (async (workspaceId: string, signal: AbortSignal) => {
     const reading = await nativeStatusJob(workspaceId, signal);
+    if((await releaseBusinessContext(deps.store,workspaceId)).storage)return reading;
     return { ...reading, signing: await readPublishedSigningBinding(deps.store, workspaceId, reading.current) };
   });
   const sign = createReleaseSignController({ signJob: deps.signJob ?? ((input, signal) =>
@@ -270,7 +275,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
           return releaseFailure(input.requestId, 'FORBIDDEN');
         return releaseFailure(input.requestId, code,
           error instanceof PublicationLockError && code === 'SENSITIVE_RELEASE_PLAN_STALE'
-            ? error.blockers : undefined);
+            ? error.blockers : undefined,error instanceof PublicationIntentError?error.operationId:undefined);
       } finally { running.delete(controller); completing.delete(completion); settleWork();
         if (intentKey !== null) activeIntents.delete(intentKey); }
     },

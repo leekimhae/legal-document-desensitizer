@@ -1,0 +1,51 @@
+.EEEE
+======================================================================
+ERROR: test_plan_manifest_binds_registered_workspace_and_epoch (__main__.PrepareV2.test_plan_manifest_binds_registered_workspace_and_epoch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 39, in test_plan_manifest_binds_registered_workspace_and_epoch
+    self.assertEqual(worker._validate(self.plan), self.plan)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sidecar_worker.py", line 286, in _validate
+    _validate_sealed_publish_params(value)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sidecar_worker.py", line 164, in _validate_sealed_publish_params
+    raise ProtocolError()
+desensitizer_core.sidecar_worker.ProtocolError: PROTOCOL_ERROR
+
+======================================================================
+ERROR: test_prepare_has_no_publication_authority_or_completion_receipt (__main__.PrepareV2.test_prepare_has_no_publication_authority_or_completion_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 58, in test_prepare_has_no_publication_authority_or_completion_receipt
+    self.assertEqual(worker._validate(self.prepare), self.prepare)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sidecar_worker.py", line 353, in _validate
+    raise ProtocolError()
+desensitizer_core.sidecar_worker.ProtocolError: PROTOCOL_ERROR
+
+======================================================================
+ERROR: test_prepare_refuses_source_or_expected_plan_drift (__main__.PrepareV2.test_prepare_refuses_source_or_expected_plan_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 86, in test_prepare_refuses_source_or_expected_plan_drift
+    worker._dispatch_publish(changed, self.fx.case)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sidecar_worker.py", line 1802, in _dispatch_publish
+    with checked_io.pinned_directory(str(_path(request['params']['rootPath'])), request['params']['rootIdentity']):
+                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'rootPath'
+
+======================================================================
+ERROR: test_prepare_rejects_external_or_nonempty_or_changed_candidate (__main__.PrepareV2.test_prepare_rejects_external_or_nonempty_or_changed_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 79, in test_prepare_rejects_external_or_nonempty_or_changed_candidate
+    worker._dispatch_publish(changed, self.fx.case)
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sidecar_worker.py", line 1802, in _dispatch_publish
+    with checked_io.pinned_directory(str(_path(request['params']['rootPath'])), request['params']['rootIdentity']):
+                                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'rootPath'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.089s
+
+FAILED (errors=4)

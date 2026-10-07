@@ -11,6 +11,7 @@ import { commitAppendFiles } from '../../desktop/electron/case/append-store.ts';
 import { V2CaseCommitStore } from '../../desktop/electron/case/generation-commit-store.ts';
 import { CaseGenerationStore } from '../../desktop/electron/case/generation-store.ts';
 import { caseFailure, caseResponseSchema, caseTaskRecordSchema } from '../../desktop/shared/case-contract.ts';
+import {buildContainer,containerBytes} from '../../desktop/electron/case/commit-container.ts';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const api=()=>import('../../desktop/electron/case/case-storage.ts');
 const body=(value=1)=>({inputDigest:sha('input'),stableDigest:sha(JSON.stringify({value})),resultPayload:{value},payload:{synthetic:value}});
@@ -21,6 +22,31 @@ async function fixture(t){const root=await mkdtemp(join(tmpdir(),'wb05-case-stor
   return {root,store,context:await store.storageContext(created.workspaceId)};}
 const request=(f,action='policy.set',value=1)=>({caseRoot:f.context.caseRoot,workspaceId:f.context.workspaceId,
   action,token:randomUUID(),requestId:randomUUID(),requestDigest:sha(`${action}:${value}`),body:async()=>body(value)});
+
+test('WB05 release dependency identifies all six retained heads even when business values repeat',async t=>{
+ const f=await fixture(t),{withRegisteredCaseStorage,registeredCaseStorage}=await api();
+ const digest=()=>withRegisteredCaseStorage(f.context,async broker=>registeredCaseStorage(broker,f.context.caseRoot).store.snapshotDependencyDigest());
+ const empty=await digest();assert.match(empty,/^[a-f0-9]{64}$/u);
+ await withRegisteredCaseStorage(f.context,broker=>commitReplace(broker,request(f)));
+ const first=await digest();assert.notEqual(first,empty);
+ await withRegisteredCaseStorage(f.context,broker=>commitReplace(broker,request(f)));
+ assert.notEqual(await digest(),first);
+});
+
+test('WB05 final publication preflight refuses a valid dependency successor created outside the held business ledger',async t=>{
+ const f=await fixture(t),{withRegisteredCaseStorage,registeredCaseStorage}=await api();
+ await withRegisteredCaseStorage(f.context,broker=>commitReplace(broker,request(f)));
+ await withRegisteredCaseStorage(f.context,async broker=>{
+  const bound=registeredCaseStorage(broker,f.context.caseRoot).store;await bound.assertSnapshotCurrent();
+  const other=new NativePathBroker();try{
+   const generations=await CaseGenerationStore.open(other,f.context.caseRoot,f.context.workspaceId,f.context.case.rootIdentity,f.context.case.formatSha256);
+   const head=await generations.resolveHead('policy'),value=body();
+   const bytes=containerBytes(buildContainer({action:'policy.set',operationId:randomUUID(),requestDigest:sha('rogue successor'),preStateDigest:sha(head.bytes),...value}));
+   await generations.commitContainerGeneration(head.leaseId,bytes,{tokenDigest:sha('rogue token')});
+   await assert.rejects(bound.assertSnapshotCurrent(),{code:'STATE_CONFLICT'});
+  }finally{await other.close();}
+ });
+});
 
 test('WB05 indeterminate save preserves its operation identity through the business and IPC contracts',async t=>{
   const f=await fixture(t),{withRegisteredCaseStorage}=await api(),req=request(f);

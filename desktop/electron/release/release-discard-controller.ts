@@ -7,11 +7,13 @@ import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { verifyAdoptionPointer } from './release-adoption-gate.ts';
 import { publicationHistoryWitness, settleReleasePointerRecovery } from './release-pointer-intent.ts';
 import type { PublicationHistoryWitness } from '../../shared/sidecar-contract.ts';
+import {releaseBusinessContext,type ReleaseWorkspaceStore} from './publication-context.ts';
+import {discardPublicationV2} from './release-recover-v2.ts';
 
 type DiscardRequest = Extract<ReleaseRequest, { action: 'release.recover'; adopt: false }>;
 
 export interface ReleaseDiscardDeps {
-  store: Pick<WorkspaceStore, 'importContext'>;
+  store: ReleaseWorkspaceStore;
   withLock?: typeof withCaseLock;
   readPointer: (workspaceId: string) => Promise<Buffer | null>;
   statusJob: (workspaceId: string, signal: AbortSignal) => Promise<unknown>;
@@ -24,10 +26,11 @@ export interface ReleaseDiscardDeps {
 export function createReleaseDiscardController(deps: ReleaseDiscardDeps) {
   return {
     async discard(input: DiscardRequest, signal: AbortSignal): Promise<ReleaseResponse> {
-      const { caseRoot } = await deps.store.importContext(input.workspaceId);
+      const { caseRoot,storage } = await releaseBusinessContext(deps.store,input.workspaceId);
       const withLock = deps.withLock ?? withCaseLock;
       return await withLock(caseRoot, async broker => {
         if (signal.aborted) throw new SidecarError('CANCELLED');
+        if(storage)return discardPublicationV2(broker,storage,input.requestId,signal);
         const beforePointer = await deps.readPointer(input.workspaceId);
         const beforeStatus = releaseStatusViewSchema.safeParse(
           await deps.statusJob(input.workspaceId, signal));
@@ -56,7 +59,7 @@ export function createReleaseDiscardController(deps: ReleaseDiscardDeps) {
         await settleReleasePointerRecovery(broker, deps.store, input.workspaceId, false);
         return { protocolVersion: 1, requestId: input.requestId, ok: true,
           result: receipt.data };
-      });
+      },storage);
     },
   };
 }

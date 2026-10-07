@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: WB05 preparer grants only named safe inputs and one private CNEW candidate
+not ok 1 - WB05 preparer grants only named safe inputs and one private CNEW candidate
+  ---
+  duration_ms: 1031.5843
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-preparer-grant.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: 'f.service.grantPreparer is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-preparer-grant.test.mjs:25:49)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: WB05 preparer crash journal recovers inherited child ACL without deleting candidate
+not ok 2 - WB05 preparer crash journal recovers inherited child ACL without deleting candidate
+  ---
+  duration_ms: 950.8254
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-preparer-grant.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'f.service.grantPreparer is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-preparer-grant.test.mjs:37:49)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 preparer refuses occupied job output and legacy external publisher on v2
+not ok 3 - WB05 preparer refuses occupied job output and legacy external publisher on v2
+  ---
+  duration_ms: 981.7425
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-preparer-grant.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: 'f.service.grantPreparer is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-preparer-grant.test.mjs:45:43)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3223.3379

@@ -282,7 +282,8 @@ export class WorkspaceStore {
       await this.checkpoint('recovery:cleaned');
       await removeOwned(broker,journal,root);count++;
     }
-    count+=await recoverPathLease(broker,root,id,async()=>({publishRoot:(await this.read(id)).publishRoot}));
+    count+=await recoverPathLease(broker,root,id,async()=>{const current=await this.read(id);return {publishRoot:current.publishRoot,
+      ...(current.schemaVersion===2?{storage:{caseRoot:root,publishRoot:current.publishRoot,workspaceId:id,case:current.storage.case,publication:current.storage.publication}}:{})};});
     return count;
   }
 

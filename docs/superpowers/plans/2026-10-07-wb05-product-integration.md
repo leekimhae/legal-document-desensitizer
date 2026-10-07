@@ -65,8 +65,10 @@
 **Files:** release engine/publish/plan/recover/rollback/adoption/pointer-intent 控制器和 session；Python publish/atomic_release、sidecar_worker 与边界测试。
 
 - [ ] RED：prepare 不能自证发布、依赖头漂移、候选内容变化、真实阶段停止后一次对账、已激活后取消不删成果。
-- [ ] worker 只准备私有候选；Main 校验计划/允许材料、Native 提交、独立观察后回执；v2 current.json 仅受控只读投影。旧路径写入口识别格式并拒绝。
-- [ ] 正常发布/回滚及缺损恢复拒绝 GREEN；静态/契约检查、日志及本地提交。
+- [x] worker 只准备私有候选；Main 预建并记录候选叶身份，校验独立计划/允许材料和全部案件头、Native 提交、独立观察后回执；被动状态不写 current.json。旧路径写入口识别格式并拒绝。
+- [x] 限定发布/回滚、显式重新校验接管/归属丢弃及缺损拒绝检查通过。回执 `artifacts/WB-05/publication-integration-verification.json`：相关 169/169、真实隔离准备 1/1、Python 6/5/6/1，静态/契约检查 exit 0，642 份来源一致，新根/原生进程 0。保存本地检查点后继续 Task 5。
+
+此处恢复检查使用持久停止作业夹具，未替代真实进程终止、取消后已激活成果保留或全业务正式复验；第一项中的这些门槛仍待 Task 8。候选归属记录完成前的未知对象保持不删；受控 current.json 投影随 Task 5 授权接线。
 
 ## Task 5: 同代签署与受控 Agent 授权
 

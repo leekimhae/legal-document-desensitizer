@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: rollback switches only to the selected version and re-reads the pointer
+ok 1 - rollback switches only to the selected version and re-reads the pointer
+  ---
+  duration_ms: 24.3964
+  type: 'test'
+  ...
+# Subtest: same rollback intent replays after the target became current
+ok 2 - same rollback intent replays after the target became current
+  ---
+  duration_ms: 12.9018
+  type: 'test'
+  ...
+# Subtest: rollback refuses a current target and isolates an uncertain switch
+ok 3 - rollback refuses a current target and isolates an uncertain switch
+  ---
+  duration_ms: 14.4764
+  type: 'test'
+  ...
+# Subtest: WB05 durable publication intent replays only a proven activated generation
+ok 4 - WB05 durable publication intent replays only a proven activated generation
+  ---
+  duration_ms: 1996.7242
+  type: 'test'
+  ...
+# Subtest: WB05 retry reconciles an activated publication before starting another preparer
+ok 5 - WB05 retry reconciles an activated publication before starting another preparer
+  ---
+  duration_ms: 1894.9256
+  type: 'test'
+  ...
+# Subtest: WB05 unfinished intent with unknown candidate preserves files and remains indeterminate
+ok 6 - WB05 unfinished intent with unknown candidate preserves files and remains indeterminate
+  ---
+  duration_ms: 1779.9473
+  type: 'test'
+  ...
+# Subtest: WB05 publication uncertainty retains a durable operation number in release IPC
+ok 7 - WB05 publication uncertainty retains a durable operation number in release IPC
+  ---
+  duration_ms: 1.4167
+  type: 'test'
+  ...
+# Subtest: WB05 v2 rollback controller creates one successor and reconciles a lost reply without a legacy worker
+ok 8 - WB05 v2 rollback controller creates one successor and reconciles a lost reply without a legacy worker
+  ---
+  duration_ms: 3521.327
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9849.6956

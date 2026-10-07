@@ -51,7 +51,7 @@ export interface PublicationLockDeps<Broker,
   bindPagesInLock: (broker: Broker, prepared: Prepared) => Promise<Pages>;
   beforePublishInLock: (broker: Broker, snapshot: {
     readiness: ReviewReadiness; safeText: Prepared['safeText'];
-    safePages: Pages; renderDigest: string }) => Promise<void>;
+    safePages: Pages; renderDigest: string;caseHeadsDigest?:string }) => Promise<void>;
 }
 
 /** One trusted Main critical section. A caller cannot supply the just-computed
@@ -61,7 +61,7 @@ export async function runPublicationInLock<Broker,
   Prepared extends { safeText: unknown; manifest: { renderDigest: string } },
   Pages, Result>(deps: PublicationLockDeps<Broker, Prepared, Pages>,
   publish: (snapshot: { readiness: ReviewReadiness; safeText: Prepared['safeText'];
-  safePages: Pages; renderDigest: string }, broker: Broker) =>
+  safePages: Pages; renderDigest: string;caseHeadsDigest?:string }, broker: Broker) =>
     Promise<Result>): Promise<Result> {
   if (!deps.verifyPreviewWitnessInLock)
     throw new PublicationLockError(['PREVIEW_NOT_CONFIRMED']);
@@ -90,7 +90,7 @@ export async function runPublicationInLock<Broker,
       if (!currentWitness || !SHA.test(currentWitness.expectedPreviewDigest) ||
           currentWitness.expectedPreviewDigest !== witness.expectedPreviewDigest)
         throw new PublicationLockError(['PREVIEW_STALE']);
-      const snapshot = { readiness, safeText: prepared.safeText,
+      const snapshot:{readiness:ReviewReadiness;safeText:Prepared['safeText'];safePages:Pages;renderDigest:string;caseHeadsDigest?:string} = { readiness, safeText: prepared.safeText,
         safePages, renderDigest: prepared.manifest.renderDigest };
       await deps.beforePublishInLock(broker, snapshot);
       return await publish(snapshot, broker);
@@ -109,7 +109,7 @@ export async function runPublicationWithOutcome<Broker,
     observeCurrentPointerInLock: (broker: Broker) =>
       Promise<PublicationPointerFact | null> },
   publish: (snapshot: { readiness: ReviewReadiness; safeText: Prepared['safeText'];
-    safePages: Pages; renderDigest: string }) => Promise<Result>,
+    safePages: Pages; renderDigest: string;caseHeadsDigest?:string }) => Promise<Result>,
 ): Promise<PublicationLockOutcome<Result>> {
   const settled: { current: PublicationCallbackResult<Result> | null } = { current: null };
   try {

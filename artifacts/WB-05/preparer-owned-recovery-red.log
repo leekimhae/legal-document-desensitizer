@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: WB05 stopped preparer recovers its exact Main-created partial outputs using registered roots
+not ok 1 - WB05 stopped preparer recovers its exact Main-created partial outputs using registered roots
+  ---
+  duration_ms: 1952.0674
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-preparer-grant.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: 'f.service.bindPreparerOwnership is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-preparer-grant.test.mjs:60:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2244.381

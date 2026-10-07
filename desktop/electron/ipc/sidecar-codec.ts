@@ -121,7 +121,7 @@ export class SidecarConversation {
         :this.request.method==='mineru.ocr'?['starting','checking','loading-model','rendering','recognizing','writing','complete']
         :this.request.method==='document.pdf-sample'?['starting','checking','sampling','writing']
         :this.request.method==='document.convert'?['starting','checking','converting']
-        :this.request.method==='publish.inspect'||this.request.method==='publish.plan'?['starting','checking','complete']
+        :this.request.method==='publish.inspect'||this.request.method==='publish.plan'||this.request.method==='publish.prepare'?['starting','checking','complete']
         :this.request.method==='publish.recover'?['starting','checking','recovered','complete']
         :this.request.method==='publish.rollback'?['starting','checking','pointer-written','pointer-switched','complete']
         :this.request.method==='publish.publish'?['starting','checking',...PUBLISH_CHECKPOINTS,'complete']

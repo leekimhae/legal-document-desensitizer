@@ -11,6 +11,8 @@ import { readPlainFile } from '../workspace/layout.ts';
 import { NativePathBroker, PathError } from './native-broker.ts';
 import { publicationLogPaths, publisherPaths } from './publisher-paths.ts';
 import { containedRecoveryLeaseSchema, reclaimContainedRecoveryAcl } from './contained-recovery-lease.ts';
+import {privateCandidateOwnershipSchema,cleanupPrivatePublicationCandidate} from '../release/private-publication-candidate.ts';
+import type {V2StorageContext} from '../workspace/v2-workspace.ts';
 
 const identity=z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
 const resource=z.strictObject({path:z.string().max(1024),identity,anchor:z.string().max(1024),anchorIdentity:identity,sha256:z.string().regex(/^[0-9a-f]{64}$/).optional()});
@@ -76,7 +78,10 @@ const leaseV9=z.strictObject({schemaVersion:z.literal(9),role:z.literal('publish
   rootKey:z.string().regex(/^[a-f0-9]{64}$/),
   targets:z.array(z.strictObject({resource,access:z.enum(['output','publish-parent','publish-file','publish-staging-remove','read'])}))
     .min(2).max(2*PUBLISH_MAX_ENTRIES+7)});
-const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5,leaseV6,leaseV7,leaseV8,leaseV9,containedRecoveryLeaseSchema]);
+const leaseV11=leaseV8.extend({schemaVersion:z.literal(11),role:z.literal('preparer-safe-text'),candidateIdentity:identity,
+  targets:z.array(z.strictObject({resource,access:z.enum(['anchor','output'])})).min(8).max(10)});
+const leaseV12=leaseV11.extend({schemaVersion:z.literal(12),privateCandidate:privateCandidateOwnershipSchema});
+const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5,leaseV6,leaseV7,leaseV8,leaseV9,containedRecoveryLeaseSchema,leaseV11,leaseV12]);
 // Match the Native broker's single-read ceiling. Reject oversized UTF-8 records
 // before a journal or an ACE exists; ordinary workspace records stay at 256 KiB.
 export const PATH_LEASE_MAX_BYTES=1024*1024;
@@ -163,7 +168,7 @@ async function scanSafePages(broker:NativePathBroker,path:string,identity:string
   return files.sort((a,b)=>a.path.localeCompare(b.path));
 }
 
-export async function recoverPathLease(broker:NativePathBroker,root:string,id:string,context:()=>Promise<{publishRoot:string}>):Promise<number> {
+export async function recoverPathLease(broker:NativePathBroker,root:string,id:string,context:()=>Promise<{publishRoot:string;storage?:V2StorageContext}>):Promise<number> {
   const journal=join(root,'04_审计与恢复/.path-lease.json');
   // An alive broker owns this mutex throughout its ACL lease. PID reuse and
   // elapsed time are never evidence that permissions can be revoked.
@@ -178,7 +183,10 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       await reclaimContainedRecoveryAcl(broker,root,lease);
       await removeOwned(broker,journal,root);return 1;
     }
-    const {publishRoot}=await context();
+    const {publishRoot,storage}=await context();
+    let missingCandidate:string|undefined;
+    if(lease.schemaVersion===12&&(!storage||storage.caseRoot!==root||storage.workspaceId!==id||storage.case.rootIdentity!==caseIdentity||
+      lease.privateCandidate.jobId!==lease.binding.jobId))recoveryFailed();
     const allowed=new Map<string,{access:'read'|'output'|'anchor'|'publish-parent'|'publish-list'|'publish-file'|'publish-staging-remove';anchor:string;anchorIdentity:string;sha256?:string}>();
     const dynamic: Array<{path:string;anchor:string;anchorIdentity:string;identity:string}> = [];
     const inspectorLogs=new Set<string>();
@@ -326,7 +334,7 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
         const info=await broker.inspect(path,{anchor,anchorIdentity});
         dynamic.push({path,anchor,anchorIdentity,identity:info.identity});
       }
-    } else if(lease.schemaVersion===8) {
+    } else if(lease.schemaVersion===8||lease.schemaVersion===11||lease.schemaVersion===12) {
       const pageRefs=lease.safePages??[];
       if(pageRefs.length){
         let anchor=root,anchorIdentity=caseIdentity;
@@ -356,7 +364,25 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       for(const item of safeTextSnapshot.anchors)
         allowed.set(item.path,{access:'anchor',anchor:item.path,anchorIdentity:item.identity});
       dynamic.push(...safeTextSnapshot.files);
-      if(lease.targets.length!==(pageRefs.length?8:5))recoveryFailed();
+      if(lease.schemaVersion===11||lease.schemaVersion===12){
+        let anchor=root,anchorIdentity=caseIdentity;
+        for(const part of ['05_发布暂存','publication-candidates',lease.binding.jobId]){
+          const path=join(anchor,part);
+          if(lease.schemaVersion===12&&part===lease.binding.jobId&&!await exists(path)){
+            try{await cleanupPrivatePublicationCandidate(broker,storage!,lease.privateCandidate);}catch{recoveryFailed();}
+            missingCandidate=path;allowed.set(path,{access:'output',anchor:path,anchorIdentity:lease.candidateIdentity});break;
+          }
+          const info=await broker.inspect(path,{anchor,anchorIdentity});
+          if(!info.directory)recoveryFailed();
+          const candidate=part===lease.binding.jobId;
+          if(candidate&&info.identity!==lease.candidateIdentity)recoveryFailed();
+          allowed.set(path,{access:candidate?'output':'anchor',anchor:path,anchorIdentity:info.identity});
+          if(candidate){const scanned=await scanAgentVersion(broker,{path,identity:info.identity,anchor:path,anchorIdentity:info.identity});
+            dynamic.push(...scanned.files,...scanned.directories.reverse());}
+          anchor=path;anchorIdentity=info.identity;
+        }
+        if(lease.targets.length!==(pageRefs.length?10:8))recoveryFailed();
+      }else if(lease.targets.length!==(pageRefs.length?8:5))recoveryFailed();
     } else if(lease.schemaVersion===4) {
       const names=await publicationLogPaths(publishRoot);
       if(names.rootKey!==lease.rootKey)recoveryFailed();
@@ -471,13 +497,14 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       const r=target.resource,expected=allowed.get(r.path);
       if(!expected || seen.has(r.path) || target.access!==expected.access || r.anchor!==expected.anchor || r.anchorIdentity!==expected.anchorIdentity || r.sha256!==expected.sha256)recoveryFailed();
       seen.add(r.path);
+      if(r.path===missingCandidate){if(r.identity!==(lease.schemaVersion===12?lease.candidateIdentity:null))recoveryFailed();continue;}
       if(!(((lease.schemaVersion===3 || lease.schemaVersion===6 || lease.schemaVersion===9)
           && target.access==='publish-file')
         || (lease.schemaVersion===9 && target.access==='output' &&
           target.resource.path!==publishRoot)
         || (lease.schemaVersion===4 && inspectorLogs.has(r.path)))) {
         try { await broker.inspect(r.path,{identity:r.identity,anchor:r.anchor,anchorIdentity:r.anchorIdentity}); }
-        catch(error) { if(lease.schemaVersion===5 || lease.schemaVersion===6 || lease.schemaVersion===8)recoveryFailed();throw error; }
+        catch(error) { if(lease.schemaVersion===5 || lease.schemaVersion===6 || lease.schemaVersion===8||lease.schemaVersion===11||lease.schemaVersion===12)recoveryFailed();throw error; }
       }
     }
     if(lease.schemaVersion===4) for(const path of inspectorLogs) {
@@ -490,9 +517,14 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       dynamic.push({path,anchor,anchorIdentity,identity:info.identity});
     }
     let failed=false;
+    if((lease.schemaVersion===11||lease.schemaVersion===12)&&!missingCandidate){
+      const candidate=lease.targets.find(item=>item.access==='output')!.resource;
+      await broker.recoverAcl(candidate.path,lease.sid,{identity:candidate.identity,anchor:candidate.anchor,anchorIdentity:candidate.anchorIdentity});
+    }
     for(const item of dynamic)
       try{await broker.recoverAcl(item.path,lease.sid,{identity:item.identity,anchor:item.anchor,anchorIdentity:item.anchorIdentity});}catch{failed=true;}
     for(const target of [...lease.targets].reverse()) {
+      if(target.resource.path===missingCandidate)continue;
       if(((lease.schemaVersion===3 || lease.schemaVersion===6 || lease.schemaVersion===9)
           && target.access==='publish-file')
         || (lease.schemaVersion===9 && target.access==='output' &&
@@ -523,7 +555,7 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
         await broker.checkAclAbsent(item.path,lease.sid,{identity:item.identity,
           anchor:item.anchor,anchorIdentity:item.anchorIdentity});
     }
-    if(safeTextSnapshot && (lease.schemaVersion===6 || lease.schemaVersion===8)){
+    if(safeTextSnapshot && (lease.schemaVersion===6 || lease.schemaVersion===8||lease.schemaVersion===11||lease.schemaVersion===12)){
       const current=await scanPublisherSafeText(broker,root,caseIdentity,lease.caseJobId,
         lease.safeTextAnchorIdentities,lease.safeTextFileIdentities);
       if(current.files.length!==safeTextSnapshot.files.length
@@ -535,6 +567,8 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
         catch {recoveryFailed();}
       }
     }
+    if(lease.schemaVersion===11||lease.schemaVersion===12)for(const item of dynamic)
+      await broker.checkAclAbsent(item.path,lease.sid,{identity:item.identity,anchor:item.anchor,anchorIdentity:item.anchorIdentity});
     if(agentSnapshot&&lease.schemaVersion===7){
       const versionPath=join(publishRoot,'versions',lease.releaseId);
       const version=lease.targets.find(target=>target.resource.path===versionPath)?.resource;
@@ -549,6 +583,7 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
           {anchor:item.anchor,anchorIdentity:item.anchorIdentity,identity:item.identity});
       }
     }
+    if(lease.schemaVersion===12)try{await cleanupPrivatePublicationCandidate(broker,storage!,lease.privateCandidate);}catch{recoveryFailed();}
     await removeOwned(broker,journal,root);return 1;
   } finally {await broker.lock(root,'acl',true);}
 }

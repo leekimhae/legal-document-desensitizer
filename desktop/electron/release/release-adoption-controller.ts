@@ -12,11 +12,13 @@ import { ReleaseAdoptionError, verifyAdoptionCandidate, verifyAdoptionPointer }
 import { verifiedReleasePlanReceipt, type ReleasePlanJobInput }
   from './release-plan-controller.ts';
 import { openReleasePointerIntent, publicationHistoryWitness, settleReleasePointerRecovery } from './release-pointer-intent.ts';
+import {releaseBusinessContext,type ReleaseWorkspaceStore} from './publication-context.ts';
+import {adoptPublicationV2} from './release-recover-v2.ts';
 
 type AdoptionRequest = Extract<ReleaseRequest, { action: 'release.recover'; adopt: true }>;
 
 export interface ReleaseAdoptionDeps {
-  store: Pick<WorkspaceStore, 'importContext'>;
+  store: ReleaseWorkspaceStore;
   caseController: Pick<CaseController, 'withReleasePlanSnapshot' | 'withReleasePointerScope'>;
   planJob: (input: ReleasePlanJobInput, signal: AbortSignal) => Promise<unknown>;
   readFacts: (workspaceId: string, releaseId: string, signal: AbortSignal) => Promise<{
@@ -38,6 +40,8 @@ export function createReleaseAdoptionController(deps: ReleaseAdoptionDeps) {
     wasApplied(response: ReleaseResponse): boolean { return applied.has(response); },
     async adopt(input: AdoptionRequest, outerSignal: AbortSignal): Promise<ReleaseResponse> {
       if (outerSignal.aborted) throw new SidecarError('CANCELLED');
+      const context=await releaseBusinessContext(deps.store,input.workspaceId);
+      if(context.storage)return adoptPublicationV2(deps,context.storage,input,outerSignal,applied);
       let writerStarted = false;
       try { return await deps.caseController.withReleasePointerScope(input.workspaceId, async scope => {
       const intent = await openReleasePointerIntent(scope.broker, deps.store, input);

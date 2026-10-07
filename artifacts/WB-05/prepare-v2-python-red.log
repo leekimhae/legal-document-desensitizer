@@ -1,0 +1,285 @@
+EEEEE
+======================================================================
+ERROR: test_binding_and_prepare_frame_are_strict (__main__.PrepareV2.test_binding_and_prepare_frame_are_strict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpafqhtn6o\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text\\documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpafqhtn6o\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpafqhtn6o\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpafqhtn6o\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 23, in setUp
+    self.fx.setUp()
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_sealed_package_worker.py", line 46, in setUp
+    (self.package / 'documents').mkdir(parents=True)
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  [Previous line repeated 1 more time]
+  File "pathlib.py", line 1311, in mkdir
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpafqhtn6o\\e19cb57a-d904-4516-bcc4-a959ed58d0ce'
+
+======================================================================
+ERROR: test_plan_manifest_binds_registered_workspace_and_epoch (__main__.PrepareV2.test_plan_manifest_binds_registered_workspace_and_epoch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmp9z0k6zah\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text\\documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmp9z0k6zah\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmp9z0k6zah\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmp9z0k6zah\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 23, in setUp
+    self.fx.setUp()
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_sealed_package_worker.py", line 46, in setUp
+    (self.package / 'documents').mkdir(parents=True)
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  [Previous line repeated 1 more time]
+  File "pathlib.py", line 1311, in mkdir
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmp9z0k6zah\\e19cb57a-d904-4516-bcc4-a959ed58d0ce'
+
+======================================================================
+ERROR: test_prepare_has_no_publication_authority_or_completion_receipt (__main__.PrepareV2.test_prepare_has_no_publication_authority_or_completion_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpxdvew3g5\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text\\documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpxdvew3g5\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpxdvew3g5\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpxdvew3g5\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 23, in setUp
+    self.fx.setUp()
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_sealed_package_worker.py", line 46, in setUp
+    (self.package / 'documents').mkdir(parents=True)
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  [Previous line repeated 1 more time]
+  File "pathlib.py", line 1311, in mkdir
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpxdvew3g5\\e19cb57a-d904-4516-bcc4-a959ed58d0ce'
+
+======================================================================
+ERROR: test_prepare_refuses_source_or_expected_plan_drift (__main__.PrepareV2.test_prepare_refuses_source_or_expected_plan_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmph2fkj00p\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text\\documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmph2fkj00p\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmph2fkj00p\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmph2fkj00p\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 23, in setUp
+    self.fx.setUp()
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_sealed_package_worker.py", line 46, in setUp
+    (self.package / 'documents').mkdir(parents=True)
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  [Previous line repeated 1 more time]
+  File "pathlib.py", line 1311, in mkdir
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmph2fkj00p\\e19cb57a-d904-4516-bcc4-a959ed58d0ce'
+
+======================================================================
+ERROR: test_prepare_rejects_external_or_nonempty_or_changed_candidate (__main__.PrepareV2.test_prepare_rejects_external_or_nonempty_or_changed_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpbk0mk8vh\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text\\documents'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpbk0mk8vh\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36\\publish-safe-text'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpbk0mk8vh\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物\\341e4f3b-81d9-481a-8a1f-fd9c77875a36'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pathlib.py", line 1311, in mkdir
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpbk0mk8vh\\e19cb57a-d904-4516-bcc4-a959ed58d0ce\\02_解析中间产物'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_prepare_v2.py", line 23, in setUp
+    self.fx.setUp()
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publish_sealed_package_worker.py", line 46, in setUp
+    (self.package / 'documents').mkdir(parents=True)
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  File "pathlib.py", line 1315, in mkdir
+  [Previous line repeated 1 more time]
+  File "pathlib.py", line 1311, in mkdir
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpbk0mk8vh\\e19cb57a-d904-4516-bcc4-a959ed58d0ce'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+FAILED (errors=5)
+Traceback (most recent call last):
+  File "shutil.py", line 637, in _rmtree_unsafe
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpbk0mk8vh'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "weakref.py", line 666, in _exitfunc
+  File "weakref.py", line 590, in __call__
+  File "tempfile.py", line 939, in _cleanup
+  File "tempfile.py", line 934, in _rmtree
+  File "shutil.py", line 781, in rmtree
+  File "shutil.py", line 639, in _rmtree_unsafe
+  File "tempfile.py", line 906, in onexc
+  File "tempfile.py", line 286, in _resetperms
+  File "tempfile.py", line 277, in _dont_follow_symlinks
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpbk0mk8vh'
+Traceback (most recent call last):
+  File "shutil.py", line 637, in _rmtree_unsafe
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmph2fkj00p'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "weakref.py", line 666, in _exitfunc
+  File "weakref.py", line 590, in __call__
+  File "tempfile.py", line 939, in _cleanup
+  File "tempfile.py", line 934, in _rmtree
+  File "shutil.py", line 781, in rmtree
+  File "shutil.py", line 639, in _rmtree_unsafe
+  File "tempfile.py", line 906, in onexc
+  File "tempfile.py", line 286, in _resetperms
+  File "tempfile.py", line 277, in _dont_follow_symlinks
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmph2fkj00p'
+Traceback (most recent call last):
+  File "shutil.py", line 637, in _rmtree_unsafe
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpxdvew3g5'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "weakref.py", line 666, in _exitfunc
+  File "weakref.py", line 590, in __call__
+  File "tempfile.py", line 939, in _cleanup
+  File "tempfile.py", line 934, in _rmtree
+  File "shutil.py", line 781, in rmtree
+  File "shutil.py", line 639, in _rmtree_unsafe
+  File "tempfile.py", line 906, in onexc
+  File "tempfile.py", line 286, in _resetperms
+  File "tempfile.py", line 277, in _dont_follow_symlinks
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpxdvew3g5'
+Traceback (most recent call last):
+  File "shutil.py", line 637, in _rmtree_unsafe
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmp9z0k6zah'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "weakref.py", line 666, in _exitfunc
+  File "weakref.py", line 590, in __call__
+  File "tempfile.py", line 939, in _cleanup
+  File "tempfile.py", line 934, in _rmtree
+  File "shutil.py", line 781, in rmtree
+  File "shutil.py", line 639, in _rmtree_unsafe
+  File "tempfile.py", line 906, in onexc
+  File "tempfile.py", line 286, in _resetperms
+  File "tempfile.py", line 277, in _dont_follow_symlinks
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmp9z0k6zah'
+Traceback (most recent call last):
+  File "shutil.py", line 637, in _rmtree_unsafe
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpafqhtn6o'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "weakref.py", line 666, in _exitfunc
+  File "weakref.py", line 590, in __call__
+  File "tempfile.py", line 939, in _cleanup
+  File "tempfile.py", line 934, in _rmtree
+  File "shutil.py", line 781, in rmtree
+  File "shutil.py", line 639, in _rmtree_unsafe
+  File "tempfile.py", line 906, in onexc
+  File "tempfile.py", line 286, in _resetperms
+  File "tempfile.py", line 277, in _dont_follow_symlinks
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{82fd3679-6008-42bc-b1fa-638d24b6d2f2}\\AC\\Temp\\tmpafqhtn6o'

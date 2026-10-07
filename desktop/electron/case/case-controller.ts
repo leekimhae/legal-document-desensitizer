@@ -37,7 +37,7 @@ import type { NativePathBroker } from '../paths/native-broker.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { commitReplace, readCommitted, readLedger, withCaseLock as withStorageLock } from './commit-store.ts';
-import { readCaseLedger } from './case-storage.ts';
+import { readCaseLedger,registeredCaseStorage } from './case-storage.ts';
 import type { V2StorageContext } from '../workspace/v2-workspace.ts';
 import { GenerationLedgerError } from './generation-ledger.ts';
 import { ActivationError } from '../../shared/activation-contract.ts';
@@ -1487,7 +1487,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     async withReleasePlanSnapshot<T>(input: { workspaceId: string; releaseId: string },
       plan: (snapshot: { readiness: ReviewReadiness;
         safeText: SafeTextPackageReference; safePages: BoundSafePage[];
-        renderDigest: string; finalContextDigest: string }, signal: AbortSignal) => Promise<T>,
+        renderDigest: string; finalContextDigest: string;caseHeadsDigest?:string }, signal: AbortSignal) => Promise<T>,
       beforeReadinessInLock?: (broker: NativePathBroker) => Promise<void>, scope?: ReleasePointerScope): Promise<T> {
       if (!uuidSchema.safeParse(input.releaseId).success)
         throw new EngineRefusal('INVALID_REQUEST');
@@ -1533,7 +1533,8 @@ export function createCaseController(deps: CaseControllerDeps) {
             prepared: Awaited<ReturnType<typeof preparePublishSafeTextInLock>>) =>
             await bindSafePages(broker, caseRoot, prepared.manifest.pages,
               prepared.safeText.files.length),
-          beforePublishInLock: async () => {
+          beforePublishInLock: async (broker,snapshot) => {
+            snapshot.caseHeadsDigest=registeredCaseStorage(broker,caseRoot)?.store.snapshotDependencyDigest();
             if (controller.signal.aborted || !deps.session.sameEpoch(start))
               throw new EngineRefusal('CANCELLED');
           },
@@ -1561,12 +1562,12 @@ export function createCaseController(deps: CaseControllerDeps) {
     async withPublicationLock<T extends PublicationReceiptFact>(input: SafeTextPreparation,
       publish: (snapshot: { readiness: ReviewReadiness;
         safeText: SafeTextPackageReference; safePages: BoundSafePage[];
-        renderDigest: string }, signal: AbortSignal) => Promise<T>,
+        renderDigest: string;caseHeadsDigest?:string }, signal: AbortSignal) => Promise<T>,
       observeCurrentPointerInLock: (broker: NativePathBroker) =>
         Promise<PublicationPointerFact | null>,
       preflightInLock?: (snapshot: { readiness: ReviewReadiness;
         safeText: SafeTextPackageReference; safePages: BoundSafePage[];
-        renderDigest: string }, signal: AbortSignal) => Promise<void>, scope?: ReleasePointerScope):
+        renderDigest: string;caseHeadsDigest?:string }, signal: AbortSignal) => Promise<void>, scope?: ReleasePointerScope):
         Promise<PublicationLockOutcome<T>> {
       if (!uuidSchema.safeParse(input.releaseId).success ||
           !/^[a-f0-9]{64}$/u.test(input.expectedContextDigest))
@@ -1605,6 +1606,7 @@ export function createCaseController(deps: CaseControllerDeps) {
             await bindSafePages(broker, caseRoot, prepared.manifest.pages,
               prepared.safeText.files.length),
           beforePublishInLock: async (_broker, snapshot) => {
+            snapshot.caseHeadsDigest=registeredCaseStorage(_broker,caseRoot)?.store.snapshotDependencyDigest();
             if (controller.signal.aborted || !deps.session.sameEpoch(start))
               throw new EngineRefusal('CANCELLED');
             await preflightInLock?.(snapshot, controller.signal);

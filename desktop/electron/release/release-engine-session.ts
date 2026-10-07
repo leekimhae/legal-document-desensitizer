@@ -13,6 +13,10 @@ import { publisherGrantSafeTextReference, publisherSafeTextReference }
 import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
 import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
+import {readPublicationStatusV2} from './publication-status-v2.ts';
+import {createPrivatePublicationCandidate,cleanupPrivatePublicationCandidate,type PrivateCandidateOwnership} from './private-publication-candidate.ts';
+import type {V2StorageContext} from '../workspace/v2-workspace.ts';
+import {releaseBusinessContext} from './publication-context.ts';
 
 export interface ReleaseStatusEngineDeps {
   store: WorkspaceStore;
@@ -45,6 +49,8 @@ export async function runReleaseStatusJob(deps: ReleaseStatusEngineDeps,
   const grants = new PathGrantService(deps.store);
   let grantId: string | undefined;
   try {
+    const context=await releaseBusinessContext(deps.store,workspaceId);
+    if(context.storage){if(signal.aborted)throw new SidecarError('CANCELLED');return await readPublicationStatusV2(broker,context.storage);}
     const { publishRoot } = await deps.store.importContext(workspaceId);
     const root = await broker.inspect(publishRoot);
     if (!root.directory) throw new PathError('PATH_INVALID');
@@ -94,6 +100,16 @@ export async function runReleaseStatusJob(deps: ReleaseStatusEngineDeps,
  * repeats identity/hash checks and runs the same pure plan functions as publish. */
 export async function runReleasePlanJob(deps: ReleaseStatusEngineDeps,
   input: ReleasePlanJobInput, signal: AbortSignal) {
+  return (await runReleaseCandidateJob(deps,input,signal,false)).receipt;
+}
+export async function runReleasePrepareJob(deps:ReleaseStatusEngineDeps,
+  input:ReleasePublishJobInput,signal:AbortSignal){
+  const result=await runReleaseCandidateJob(deps,input,signal,true);
+  if(!result.candidate||!result.ownership)throw new SidecarError('INVALID_RESPONSE');
+  return {receipt:result.receipt,candidate:result.candidate,jobId:result.jobId,ownership:result.ownership};
+}
+async function runReleaseCandidateJob(deps:ReleaseStatusEngineDeps,
+  input:ReleasePlanJobInput|ReleasePublishJobInput,signal:AbortSignal,prepare:boolean){
   const timeoutMs = deps.timeoutMs ?? 600_000;
   const grantTtlMs = inspectorGrantTtl(timeoutMs);
   const jobId = randomUUID();
@@ -101,21 +117,35 @@ export async function runReleasePlanJob(deps: ReleaseStatusEngineDeps,
   const broker = new NativePathBroker();
   const grants = new PathGrantService(deps.store);
   let grantId: string | undefined;
+  let ownership:PrivateCandidateOwnership|undefined,storage:V2StorageContext|undefined,handedOff=false;
   try {
-    const { caseRoot } = await deps.store.importContext(input.workspaceId);
+    const context=await deps.store.businessContext(input.workspaceId);
+    storage=context.storage;
+    const {caseRoot}=context;
+    const publicationBinding=context.storage?{workspaceId:input.workspaceId,epochId:context.storage.publication.epochId}:undefined;
+    if(prepare&&!publicationBinding||input.publicationBinding&&(!publicationBinding||
+      input.publicationBinding.workspaceId!==publicationBinding.workspaceId||input.publicationBinding.epochId!==publicationBinding.epochId))
+      throw new SidecarError('SENSITIVE_RELEASE_PLAN_STALE');
     const root = await broker.inspect(caseRoot);
     if (!root.directory) throw new PathError('PATH_INVALID');
     const safeText = input.safeText;
     if (safeText.releaseId !== input.releaseId) throw new SidecarError('SENSITIVE_RELEASE_PLAN_STALE');
-    const grant = await grants.grantPlanner(binding, input.releaseId, grantTtlMs,
+    const grant = await (prepare?grants.grantPreparer.bind(grants):grants.grantPlanner.bind(grants))(binding, input.releaseId, grantTtlMs,
       input.safePages.map((page) => page.sha256),
       publisherGrantSafeTextReference(safeText));
     grantId = grant.id;
+    const owned=prepare&&storage?await createPrivatePublicationCandidate(broker,storage,jobId,grants.preparerContext(grant.id,binding),input):undefined;
+    ownership=owned?.ownership;
+    if(ownership)grants.bindPreparerOwnership(grant.id,binding,ownership);
+    const candidate=owned?.candidate;
     if (signal.aborted) throw new SidecarError('CANCELLED');
     const frame = sidecarRequestSchema.parse({
       protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId,
-      caseId: input.workspaceId, method: 'publish.plan',
+      caseId: input.workspaceId, method: prepare?'publish.prepare':'publish.plan',
       params: { releaseId: input.releaseId,
+        ...(publicationBinding?{publicationBinding}:{}),
+        ...(prepare?{candidate,sourcePlanDigest:(input as ReleasePublishJobInput).sourcePlanDigest,
+          indexDigest:(input as ReleasePublishJobInput).indexDigest,reportDigest:(input as ReleasePublishJobInput).reportDigest}:{}),
         safeText: { packagePath: safeText.packagePath,
           packageIdentity: safeText.packageIdentity,
           contextDigest: safeText.contextDigest, files: safeText.files },
@@ -138,17 +168,19 @@ export async function runReleasePlanJob(deps: ReleaseStatusEngineDeps,
     const terminal = await answer;
     if (terminal.type !== 'result') throw new SidecarError('INVALID_RESPONSE');
     const result = publishEngineResultSchema.safeParse(terminal.result);
-    if (!result.success || result.data.operation !== 'plan')
+    if (!result.success || result.data.operation !== (prepare?'prepare':'plan')||
+      result.data.operation!=='plan'&&result.data.operation!=='prepare')
       throw new SidecarError('INVALID_RESPONSE');
     const receipt = publishPlanReceiptSchema.safeParse(result.data.receipt);
     if (!receipt.success || receipt.data.releaseId !== input.releaseId)
       throw new SidecarError('INVALID_RESPONSE');
-    return receipt.data;
+    handedOff=true;return {receipt:receipt.data,candidate,jobId,ownership};
   } finally {
     let cleanupFailed = false;
     try { if (grantId) await grants.revoke(grantId, binding); }
     catch { cleanupFailed = true; }
     try { await grants.close(); } catch { cleanupFailed = true; }
+    if(!handedOff&&ownership&&storage&&!cleanupFailed){try{await cleanupPrivatePublicationCandidate(broker,storage,ownership);}catch{cleanupFailed=true;}}
     try { await broker.close(); } catch { cleanupFailed = true; }
     if (cleanupFailed) throw new SidecarError('ISOLATION_REQUIRED');
   }

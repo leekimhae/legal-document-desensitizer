@@ -1,0 +1,5 @@
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+desktop/electron/release/release-rollback-v2.ts(17,56): error TS2550: Property 'findLast' does not exist on type '{ headDigest: string; sequence: number; operationId: string; predecessorDigest: string; releaseId: string; manifestSha256: string; }[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
+desktop/electron/release/release-rollback-v2.ts(17,65): error TS7006: Parameter 'item' implicitly has an 'any' type.
+[ELIFECYCLE] Command failed with exit code 2.

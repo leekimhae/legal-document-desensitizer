@@ -16,6 +16,7 @@ import { assertDisjoint } from '../workspace/layout.ts';
 import { NativePathBroker, PathError, type PathCheck } from './native-broker.ts';
 import { publicationLogPaths, publisherPaths, type PublisherPaths } from './publisher-paths.ts';
 import { serializePathLease } from './path-recovery.ts';
+import {privateCandidateOwnershipSchema,type PrivateCandidateOwnership} from '../release/private-publication-candidate.ts';
 import { recoveryArtifactNames, reclaimContainedRecoveryAcl, type ContainedRecoveryLease }
   from './contained-recovery-lease.ts';
 
@@ -35,7 +36,7 @@ const publisherSafeTextRefsSchema = z.strictObject({
   files: z.array(publisherSafeTextFileSchema).min(2).max(65),
 });
 export type PublisherSafeTextRefs = z.infer<typeof publisherSafeTextRefsSchema>;
-export interface GrantSummary { id: string; role: 'module' | 'agent' | 'publisher' | 'planner' | 'inspector' | 'recovery'; inputIds: string[]; ttlMs: number }
+export interface GrantSummary { id: string; role: 'module' | 'agent' | 'publisher' | 'planner' | 'preparer' | 'inspector' | 'recovery'; inputIds: string[]; ttlMs: number }
 export interface AgentMaterialReference { filePath: string; fileIdentity: string;
   relativePath: string; sourceSha256: string; sourceBytes: number; releaseId: string }
 interface Resource { path: string; identity: string; anchor: string; anchorIdentity: string; sha256?: string }
@@ -56,7 +57,7 @@ interface Grant { id: string; binding: GrantBinding; role: GrantSummary['role'];
     safeText?: SafeTextGrant;
     releaseId: string };
   planner?: { releaseId: string; safeAnchors: Resource[]; safePages: Resource[];
-    safeTextFiles: Resource[]; safeText: SafeTextGrant };
+    safeTextFiles: Resource[]; safeText: SafeTextGrant; candidate?:Resource; candidateAnchors?:Resource[]; candidateOwnership?:PrivateCandidateOwnership };
   inspector?: { rootKey: string; parent: Resource; root: Resource;
     existing: Resource[]; versions: Resource[] };
   /** The case root, granted `anchor` so a job can open it and pass through it to
@@ -149,7 +150,7 @@ export class PathGrantService {
     this.store = store; this.broker = options.broker ?? new NativePathBroker(); this.now = options.now ?? (() => performance.now());
   }
   private async context(id: string, role?: GrantSummary['role']): Promise<{ caseRoot: string; publishRoot: string; caseIdentity: string; publishIdentity: string }> {
-    const business=role==='module'||role==='recovery'?await this.store.businessContext(id):undefined;
+    const business=role==='module'||role==='recovery'||role==='planner'||role==='preparer'?await this.store.businessContext(id):undefined;
     const roots = business??await this.store.importContext(id);
     assertDisjoint(this.store.internalRoot, roots.publishRoot);
     const internal = await this.broker.inspect(roots.caseRoot); const publication = await this.broker.inspect(roots.publishRoot);
@@ -167,12 +168,12 @@ export class PathGrantService {
     if (!Number.isInteger(ttlMs) || ttlMs < 1 || ttlMs > 900000) deny('PATH_LIMIT');
     if ((role !== 'agent') !== !!binding.jobId) deny('PATH_INVALID');
     if (role === 'module' && (!materialIds.length || materialIds.length > 64 || new Set(materialIds).size !== materialIds.length || materialIds.some((id) => !uuidSchema.safeParse(id).success))) deny('PATH_INVALID');
-    if ((role === 'publisher' || role === 'planner') && (materialIds.length || !uuidSchema.safeParse(releaseId).success)) deny('PATH_INVALID');
-    if ((role !== 'publisher' && role !== 'planner' && safePageDigests.length) || safePageDigests.length > SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES
+    if ((role === 'publisher' || role === 'planner'||role==='preparer') && (materialIds.length || !uuidSchema.safeParse(releaseId).success)) deny('PATH_INVALID');
+    if ((role !== 'publisher' && role !== 'planner'&&role!=='preparer' && safePageDigests.length) || safePageDigests.length > SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES
       || new Set(safePageDigests).size !== safePageDigests.length
       || safePageDigests.some((digest) => !/^[a-f0-9]{64}$/.test(digest))) deny('PATH_INVALID');
-    if (safeTextRefs && role !== 'publisher' && role !== 'planner') deny('PATH_INVALID');
-    if (role === 'planner' && !safeTextRefs) deny('PATH_INVALID');
+    if (safeTextRefs && role !== 'publisher' && role !== 'planner'&&role!=='preparer') deny('PATH_INVALID');
+    if ((role === 'planner'||role==='preparer') && !safeTextRefs) deny('PATH_INVALID');
     if (role !== 'module' && extraReadPaths.length) deny('PATH_INVALID');
     this.creating++;
     try {
@@ -215,7 +216,7 @@ export class PathGrantService {
           if (extraInfo.directory) deny('PATH_INVALID');
           grant.extraReads.push({ path: extra, identity: extraInfo.identity, anchor: context.caseRoot, anchorIdentity: context.caseIdentity });
         }
-      } else if (role === 'publisher' || role === 'planner') {
+      } else if (role === 'publisher' || role === 'planner'||role==='preparer') {
         let publisherOutput: { names: PublisherPaths; parent: Resource; root: Resource;
           existing: Resource[]; recoveryStaging: Resource[]; recoveryVersions: Resource[];
           recovery: boolean; versionRead?: Resource } | undefined;
@@ -370,6 +371,23 @@ export class PathGrantService {
           safeTextFiles, ...(safeText ? { safeText } : {}), releaseId: releaseId! };
         else grant.planner = { releaseId: releaseId!, safeAnchors, safePages,
           safeTextFiles, safeText: safeText! };
+        if(role==='preparer'){
+          const trusted=await this.store.businessContext(binding.workspaceId);
+          if(!trusted.storage)deny('PATH_DENIED');
+          const candidateAnchors:Resource[]=[];
+          let anchor=context.caseRoot,anchorIdentity=context.caseIdentity;
+          for(const part of ['05_发布暂存','publication-candidates']){
+            const path=join(anchor,part);
+            const info=await exists(path)?await this.broker.inspect(path,{anchor,anchorIdentity}):await this.broker.mkdir(path,{anchor,anchorIdentity});
+            if(!info.directory)deny('PATH_CHANGED');
+            candidateAnchors.push({path,identity:info.identity,anchor:path,anchorIdentity:info.identity});
+            anchor=path;anchorIdentity=info.identity;
+          }
+          const path=join(anchor,binding.jobId!);if(await exists(path))deny('PATH_COLLISION');
+          const info=await this.broker.mkdir(path,{anchor,anchorIdentity});
+          grant.planner!.candidate={path,identity:info.identity,anchor:path,anchorIdentity:info.identity};
+          grant.planner!.candidateAnchors=candidateAnchors.filter(item=>!safeAnchors.some(safe=>safe.path===item.path));
+        }
       } else if (role === 'inspector') {
         const names = await publicationLogPaths(context.publishRoot);
         assertDisjoint(context.caseRoot, names.parent);
@@ -580,6 +598,18 @@ export class PathGrantService {
     safePageDigests: readonly string[], safeTextRefs: PublisherSafeTextRefs): Promise<GrantSummary> {
     return this.issue(binding, ttlMs, 'planner', [], [], releaseId, safePageDigests, safeTextRefs);
   }
+  grantPreparer(binding:GrantBinding,releaseId:string,ttlMs:number,safePageDigests:readonly string[],safeTextRefs:PublisherSafeTextRefs){
+    return this.issue(binding,ttlMs,'preparer',[],[],releaseId,safePageDigests,safeTextRefs);
+  }
+  preparerContext(id:string,binding:GrantBinding):{path:string;identity:string}{
+    const grant=this.find(id,binding);if(grant.role!=='preparer'||!grant.planner?.candidate)deny();
+    return {path:grant.planner.candidate.path,identity:grant.planner.candidate.identity};
+  }
+  bindPreparerOwnership(id:string,binding:GrantBinding,raw:PrivateCandidateOwnership){
+    const grant=this.find(id,binding),owned=privateCandidateOwnershipSchema.parse(raw);
+    if(grant.role!=='preparer'||!grant.planner?.candidate||grant.acl||owned.jobId!==binding.jobId)deny('PATH_INVALID');
+    grant.planner.candidateOwnership=owned;
+  }
   /** Trusted Main issues this for a read-only release status worker. */
   grantInspector(binding: GrantBinding, ttlMs = 300000): Promise<GrantSummary> {
     return this.issue(binding, ttlMs, 'inspector', []);
@@ -725,6 +755,8 @@ export class PathGrantService {
       for (const resource of grant.planner.safeAnchors) targets.push({ resource, access: 'anchor' });
       for (const resource of grant.planner.safePages) targets.push({ resource, access: 'read' });
       for (const resource of grant.planner.safeTextFiles) targets.push({ resource, access: 'read' });
+      for(const resource of grant.planner.candidateAnchors??[])targets.push({resource,access:'anchor'});
+      if(grant.planner.candidate)targets.push({resource:grant.planner.candidate,access:'output'});
     }
     if (grant.inspector) {
       targets.push({ resource: grant.inspector.parent, access: 'publish-list' });
@@ -764,7 +796,9 @@ export class PathGrantService {
              safeTextFileIdentities: grant.publisher.safeTextFiles.map(resource => resource.identity),
            } : {}) }
       : grant.planner
-        ? { schemaVersion:8, role:'planner-safe-text', grantId:id, binding:grant.binding,
+        ? { schemaVersion:grant.planner.candidate?(grant.planner.candidateOwnership?12:11):8, role:grant.planner.candidate?'preparer-safe-text':'planner-safe-text', grantId:id, binding:grant.binding,
+            ...(grant.planner.candidate?{candidateIdentity:grant.planner.candidate.identity}:{}),
+            ...(grant.planner.candidateOwnership?{privateCandidate:grant.planner.candidateOwnership}:{}),
             sid, releaseId:grant.planner.releaseId,
             caseJobId:grant.planner.safeText.caseJobId,
             safeTextAnchorIdentities:grant.planner.safeText.anchors.map(resource => resource.identity),
@@ -841,6 +875,16 @@ export class PathGrantService {
       } catch { failed = true; }
     }
     const safeGrant = grant.publisher ?? grant.planner;
+    if(grant.planner?.candidate){
+      try{const candidate=grant.planner.candidate,scanned=await scanAgentAcl(this.broker,candidate);
+        // Remove the inheritance source before checking descendant ACEs.
+        await this.broker.recoverAcl(candidate.path,grant.acl.sid,{...check(candidate),identity:candidate.identity});
+        for(const resource of [...scanned.files,...scanned.directories.reverse()]){
+          await this.broker.recoverAcl(resource.path,grant.acl.sid,{...check(resource),identity:resource.identity});
+          await this.broker.checkAclAbsent(resource.path,grant.acl.sid,{...check(resource),identity:resource.identity});
+        }
+      }catch{failed=true;}
+    }
     if (safeGrant) {
       if (safeGrant.safeText) {
         for (const resource of safeGrant.safeTextFiles) {

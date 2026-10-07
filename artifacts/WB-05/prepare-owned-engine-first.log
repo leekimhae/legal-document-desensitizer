@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: WB05 actual isolated worker prepares private material; Main validates before one Native activation
+ok 1 - WB05 actual isolated worker prepares private material; Main validates before one Native activation
+  ---
+  duration_ms: 158705.8393
+  type: 'test'
+  ...
+# [{"type":"host","event":"prepared"},{"type":"host","event":"started"},{"type":"progress","stage":"starting"},{"type":"progress","stage":"checking"},{"type":"progress","stage":"complete"},{"type":"result"},{"type":"host","event":"exited","exitCode":0},{"type":"host","event":"cleaned"},{"type":"host","event":"prepared"},{"type":"host","event":"started"},{"type":"progress","stage":"starting"},{"type":"progress","stage":"checking"},{"type":"progress","stage":"complete"},{"type":"result"},{"type":"host","event":"exited","exitCode":0},{"type":"host","event":"cleaned"}]
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 159000.8066

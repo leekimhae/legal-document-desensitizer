@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: WB05 release credential binds publication epoch and predecessor independently of case readiness
+not ok 1 - WB05 release credential binds publication epoch and predecessor independently of case readiness
+  ---
+  duration_ms: 1.419
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-plan-binding.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    '14ef880282c279256a204b90352f238cc229b386c4c1029af9f7128a9351b9bf'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '14ef880282c279256a204b90352f238cc229b386c4c1029af9f7128a9351b9bf'
+  actual: '14ef880282c279256a204b90352f238cc229b386c4c1029af9f7128a9351b9bf'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-plan-binding.test.mjs:11:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.start (node:internal/test_runner/test:1242:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 330.0146

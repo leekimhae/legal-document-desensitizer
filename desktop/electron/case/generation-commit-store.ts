@@ -112,6 +112,19 @@ export class V2CaseCommitStore {
       body:async()=>{throw new GenerationLedgerError();}},'snapshot');
     if(result.kind!=='committed')throw new GenerationLedgerError();
   }
+  snapshotDependencyDigest():string{
+    const heads=this.running?this.retainedHeads:this.snapshotHeads;
+    if(this.closed||!heads||heads.size!==CASE_RESOURCE_KEYS.length)throw new ActivationError('STATE_CONFLICT');
+    return sha(JSON.stringify([this.context.workspaceId,this.context.case.epochId,
+      ...CASE_RESOURCE_KEYS.map(key=>[key,heads.get(key)!.headDigest])]));
+  }
+  async assertSnapshotCurrent():Promise<void>{
+    const heads=this.running?this.retainedHeads:this.snapshotHeads;
+    if(this.closed||!heads||heads.size!==CASE_RESOURCE_KEYS.length)throw new ActivationError('STATE_CONFLICT');
+    for(const key of CASE_RESOURCE_KEYS){const actual=await this.head(key);
+      try{if(actual.headDigest!==heads.get(key)!.headDigest)throw new ActivationError('STATE_CONFLICT');}
+      finally{await this.generations.releaseHead(actual.leaseId);}}
+  }
   private async releaseReadSnapshot():Promise<void>{
     const ledger=this.snapshotLedger,heads=this.snapshotHeads;this.snapshotLedger=undefined;this.snapshotHeads=undefined;
     const results=await Promise.allSettled([this.releaseLedger(ledger),...[...(heads?.values()??[])].map(head=>this.generations.releaseHead(head.leaseId))]);

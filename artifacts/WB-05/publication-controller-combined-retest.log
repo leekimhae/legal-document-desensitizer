@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: WB05 private output identities are Main-created before worker write and cleanup accepts partial bytes
+ok 1 - WB05 private output identities are Main-created before worker write and cleanup accepts partial bytes
+  ---
+  duration_ms: 1466.6934
+  type: 'test'
+  ...
+# Subtest: WB05 private cleanup validates all names and identities before deleting any material
+ok 2 - WB05 private cleanup validates all names and identities before deleting any material
+  ---
+  duration_ms: 1379.2517
+  type: 'test'
+  ...
+# Subtest: WB05 ownership capability is bound to registered case, job and journal bytes
+ok 3 - WB05 ownership capability is bound to registered case, job and journal bytes
+  ---
+  duration_ms: 1250.147
+  type: 'test'
+  ...
+# Subtest: WB05 durable publication intent replays only a proven activated generation
+ok 4 - WB05 durable publication intent replays only a proven activated generation
+  ---
+  duration_ms: 1922.4693
+  type: 'test'
+  ...
+# Subtest: WB05 retry reconciles an activated publication before starting another preparer
+ok 5 - WB05 retry reconciles an activated publication before starting another preparer
+  ---
+  duration_ms: 1770.4645
+  type: 'test'
+  ...
+# Subtest: WB05 unfinished intent with unknown candidate preserves files and remains indeterminate
+ok 6 - WB05 unfinished intent with unknown candidate preserves files and remains indeterminate
+  ---
+  duration_ms: 1713.4775
+  type: 'test'
+  ...
+# Subtest: WB05 publication uncertainty retains a durable operation number in release IPC
+ok 7 - WB05 publication uncertainty retains a durable operation number in release IPC
+  ---
+  duration_ms: 1.6573
+  type: 'test'
+  ...
+# Subtest: WB05 v2 rollback controller creates one successor and reconciles a lost reply without a legacy worker
+ok 8 - WB05 v2 rollback controller creates one successor and reconciles a lost reply without a legacy worker
+  ---
+  duration_ms: 3313.3082
+  type: 'test'
+  ...
+# Subtest: WB05 explicit adoption rejects current-plan drift before touching a known unactivated candidate
+ok 9 - WB05 explicit adoption rejects current-plan drift before touching a known unactivated candidate
+  ---
+  duration_ms: 2589.5711
+  type: 'test'
+  ...
+# Subtest: WB05 explicit adoption is a new operation; lost reply reconciles it and abandons the original publish
+ok 10 - WB05 explicit adoption is a new operation; lost reply reconciles it and abandons the original publish
+  ---
+  duration_ms: 3449.2013
+  type: 'test'
+  ...
+# Subtest: WB05 explicit discard removes only known unactivated output and preserves the activated winner and unknown version
+ok 11 - WB05 explicit discard removes only known unactivated output and preserves the activated winner and unknown version
+  ---
+  duration_ms: 2320.4866
+  type: 'test'
+  ...
+# Subtest: WB05 status reads the actual activated chain and reports unclaimed directories without changing them
+ok 12 - WB05 status reads the actual activated chain and reports unclaimed directories without changing them
+  ---
+  duration_ms: 1302.3298
+  type: 'test'
+  ...
+# Subtest: WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+ok 13 - WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+  ---
+  duration_ms: 962.2089
+  type: 'test'
+  ...
+# Subtest: WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+ok 14 - WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+  ---
+  duration_ms: 929.5856
+  type: 'test'
+  ...
+# Subtest: WB05 rollback activates a new successor only to an already activated protected release
+ok 15 - WB05 rollback activates a new successor only to an already activated protected release
+  ---
+  duration_ms: 1071.1024
+  type: 'test'
+  ...
+# Subtest: WB05 rollback binding and replay require the exact activated operation and protected historical bytes
+ok 16 - WB05 rollback binding and replay require the exact activated operation and protected historical bytes
+  ---
+  duration_ms: 1079.3645
+  type: 'test'
+  ...
+# Subtest: WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+ok 17 - WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+  ---
+  duration_ms: 1079.1797
+  type: 'test'
+  ...
+# Subtest: WB05 recovery observes an activated operation without deleting it
+ok 18 - WB05 recovery observes an activated operation without deleting it
+  ---
+  duration_ms: 909.1494
+  type: 'test'
+  ...
+# Subtest: WB05 explicit adoption protects an owned unactivated candidate and creates a fresh operation
+ok 19 - WB05 explicit adoption protects an owned unactivated candidate and creates a fresh operation
+  ---
+  duration_ms: 1155.4742
+  type: 'test'
+  ...
+# Subtest: WB05 v2 publish controller uses prepared bytes and independent head observation; retry runs no worker
+ok 20 - WB05 v2 publish controller uses prepared bytes and independent head observation; retry runs no worker
+  ---
+  duration_ms: 3627.5747
+  type: 'test'
+  ...
+# Subtest: WB05 v2 plan drift refuses before private preparation and Native activation
+ok 21 - WB05 v2 plan drift refuses before private preparation and Native activation
+  ---
+  duration_ms: 1983.7782
+  type: 'test'
+  ...
+# Subtest: WB05 lost activation answer preserves operation identity and retries the proven generation
+ok 22 - WB05 lost activation answer preserves operation identity and retries the proven generation
+  ---
+  duration_ms: 3426.2559
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40375.1516

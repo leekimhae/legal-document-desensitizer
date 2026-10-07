@@ -17,6 +17,8 @@ const mutations={
  'unclaimed suite':v=>{v.fullRegression.plan.unclaimed=['missing'];},
  'remaining test':v=>{v.fullRegression.measurements.filesPending=1;},
  'new residue':v=>{v.cleanup.newOwnedRoots=['wb05-owned'];},'live native child':v=>{v.cleanup.nativeAfter=[{pid:1}];},
+ 'unattributed temp residue':v=>{v.cleanup.newUnattributedTempEntries=['unknown'];},
+ 'new workspace directory':v=>{v.cleanup.newWorkspaceDirectories=['.t02.3-owned'];},
  'missing normal control':v=>{v.findings[0].normalControl=false;},'missing refusal':v=>{v.findings[1].mutationRefused=false;},
  'archive drift':v=>{v.packaged.archive.after='b'.repeat(64);},'stale package':v=>{v.packageCurrent=false;},
  'missing signed UI':v=>{v.packaged.phases[2].transcript.checks.signedThroughUi=false;},

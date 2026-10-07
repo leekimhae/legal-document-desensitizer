@@ -51,7 +51,8 @@ export function finalAcceptancePassed(v){
    v.runId&&/^[a-f0-9]{40}$/u.test(v.base)&&Date.parse(v.endedAt)>=Date.parse(v.startedAt)&&
    Object.keys(v.sourcesBefore).length>200&&Object.values(v.sourcesBefore).every(hash=>/^[a-f0-9]{64}$/u.test(hash))&&
    REQUIRED_SOURCE_KEYS.every(path=>v.sourcesBefore[path])&&
-   JSON.stringify(v.sourcesBefore)===JSON.stringify(v.sourcesAfter)&&v.cleanup.nativeBefore.length===0&&v.cleanup.nativeAfter.length===0&&v.cleanup.newOwnedRoots.length===0&&
+   JSON.stringify(v.sourcesBefore)===JSON.stringify(v.sourcesAfter)&&v.cleanup.nativeBefore.length===0&&v.cleanup.nativeAfter.length===0&&
+   v.cleanup.newOwnedRoots.length===0&&v.cleanup.newUnattributedTempEntries.length===0&&v.cleanup.newWorkspaceDirectories.length===0&&
    v.steps.length===4&&['full-regression','typecheck','lint','schema:check'].every(name=>v.steps.filter(row=>row.name===name&&row.exitCode===0&&!row.signal&&!row.timedOut&&/^[a-f0-9]{64}$/u.test(row.logSha256)).length===1)&&
    fullRegressionPassed(v.fullRegression)&&strictPackagedEvidence(v.packaged)&&v.packageCurrent===true&&
    ['WB05-11','WB05-12'].every(id=>v.findings.filter(row=>row.id===id&&row.status==='passed-current-source'&&row.normalControl===true&&row.mutationRefused===true).length===1)&&
@@ -78,11 +79,11 @@ export async function currentFinalAcceptance(repo=root){try{const v=JSON.parse(a
    if(JSON.stringify(await sources(repo))!==JSON.stringify(v.sourcesAfter)||!await verifyArtifacts(v,repo))return {current:false,value:v,reason:'source-or-evidence-drift'};
    return {current:true,value:v,reason:null};}catch{return {current:false,value:null,reason:'unavailable'};}}
 async function main(){
- await mkdir(evidence,{recursive:true});const runId=randomUUID(),beforeTemps=new Set(await readdir(tmpdir())),nativeBefore=nativeProcesses();if(nativeBefore.length)throw Error('Native acceptance host busy');
+ await mkdir(evidence,{recursive:true});const runId=randomUUID(),beforeTemps=new Set(await readdir(tmpdir())),beforeWorkspace=new Set(await readdir(root)),nativeBefore=nativeProcesses();if(nativeBefore.length)throw Error('Native acceptance host busy');
  const base=spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).stdout.trim(),v={scope:'wb05-local-windows-synthetic-final',runId,base,
    status:'running',closed:false,productionReady:false,powerLossTested:false,powerLossLimit:'Process termination is measured separately; real power-loss durability remains untested.',
    startedAt:new Date().toISOString(),endedAt:null,sourcesBefore:await sources(),sourcesAfter:{},steps:[],artifactBindings:{},findings:[],
-   cleanup:{nativeBefore,nativeAfter:[],newOwnedRoots:[]},packageCurrent:false};
+   cleanup:{nativeBefore,nativeAfter:[],newOwnedRoots:[],newUnattributedTempEntries:[],newWorkspaceDirectories:[]},packageCurrent:false};
  const path=join(evidence,`final-acceptance-${runId}.json`),save=async()=>{const bytes=JSON.stringify(v,null,2)+'\n';await writeFile(path,bytes);await writeFile(join(evidence,'final-acceptance.json'),bytes);};await save();
  try{
    v.packaged=JSON.parse(await readFile(join(evidence,'packaged-acceptance.json'),'utf8'));if(!strictPackagedEvidence(v.packaged))throw Error('Packaged acceptance incomplete');
@@ -105,7 +106,11 @@ async function main(){
      ...(row.transcript?.screenshot?[relative(root,row.transcript.screenshot.path).replaceAll('\\','/')]:[])]);
    for(const name of [regression,'artifacts/WB-05/packaged-acceptance.json',...v.steps.map(row=>row.log),...packageArtifacts])v.artifactBindings[name]=await streamSha(join(root,name));
  }catch(error){v.failure=String(error?.stack??error);}
- delete v.runningStep;v.sourcesAfter=await sources();v.cleanup.nativeAfter=nativeProcesses();v.cleanup.newOwnedRoots=(await readdir(tmpdir())).filter(name=>!beforeTemps.has(name)&&/^(?:wb0[245][a-z]*-|t0[239][0-9]*-|case-redactor-)/u.test(name));
+ delete v.runningStep;v.sourcesAfter=await sources();v.cleanup.nativeAfter=nativeProcesses();
+ const newTemps=(await readdir(tmpdir())).filter(name=>!beforeTemps.has(name));
+ v.cleanup.newOwnedRoots=newTemps.filter(name=>/^(?:wb0[245][a-z]*-|t0[239][0-9]*-|case-redactor-)/u.test(name));
+ v.cleanup.newUnattributedTempEntries=newTemps.filter(name=>!v.cleanup.newOwnedRoots.includes(name));
+ v.cleanup.newWorkspaceDirectories=(await readdir(root,{withFileTypes:true})).filter(item=>item.isDirectory()&&!beforeWorkspace.has(item.name)).map(item=>item.name);
  v.endedAt=new Date().toISOString();v.closed=finalAcceptancePassed(v);v.status=v.closed?'passed-local-synthetic':'incomplete';await save();await writeFile(join(evidence,'final-acceptance.json'),JSON.stringify(v,null,2)+'\n');
  console.log(JSON.stringify({status:v.status,closed:v.closed,path,cleanup:v.cleanup,failure:v.failure}));if(!v.closed)process.exitCode=1;
 }

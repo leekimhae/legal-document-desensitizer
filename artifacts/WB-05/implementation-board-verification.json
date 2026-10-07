@@ -1,0 +1,53 @@
+{
+  "task": "WB-05",
+  "stage": "implementation-board",
+  "status": "passed-tool-checks",
+  "baseCommit": "bb7dc5a",
+  "generatedAt": "2026-10-07T04:41:46.8986956Z",
+  "tests": {
+    "failed": 0,
+    "cancelled": 0,
+    "navigation": 3,
+    "skipped": 0,
+    "board": 6,
+    "passed": 9
+  },
+  "checks": {
+    "lint": 0
+  },
+  "review": {
+    "reproduction": "contradictory or duplicate summary rebound; RED then GREEN",
+    "remaining": 0,
+    "fixed": 1,
+    "importantFound": 1
+  },
+  "sourceBindings": {
+    "tools/wb05/implementation-dashboard.mjs": "65dc012f254499790b550cf21724b810c8e7613f33c21d38530578eff870b206",
+    "tests/product/wb05-implementation-dashboard.test.mjs": "5646ecba247fc2878e3a6164c0411604393518f87c6338d0c115d2e27cf1f07c"
+  },
+  "artifactBindings": {
+    "artifacts/WB-05/implementation-board-verified.log": "c293371e06b89f7f40ecf8a59449145731b7b668ec14388fb89054bece5e42cd",
+    "artifacts/WB-05/implementation-board-verified.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/implementation-board-navigation-final.log": "84faf8bd422ca5f6324930c9a648e17f7ab36c87601aa87b9150c85e2bfa1c17",
+    "artifacts/WB-05/implementation-board-navigation-final.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/implementation-board-lint-final.log": "e300c1cc66f0619dc5ea8aae79a4f423a6779b7fce453bec0e94cb39f81c6c06",
+    "artifacts/WB-05/implementation-board-lint-final.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "artifacts/WB-05/implementation-board-review-red.log": "857dada7ae0c4152e33275abe6445bfc19bb825da2204ac12e84fc3932551976",
+    "artifacts/WB-05/implementation-board-review-red.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "artifacts/WB-05/implementation-dashboard-live-final.json": "6ce8c630e0787044b987b4f20da4c0d2e6539860794de94f68c362cb25adea24",
+    "artifacts/WB-05/implementation-dashboard-final.jpg": "22bb5542fa1ef035caaa0c612d6adc61e425cb8076a7e20578f5537aba40b717"
+  },
+  "sourceBindingTiming": "registered-after-tool-checks; not formal product acceptance",
+  "boardFixtureRoots": 0,
+  "visualCheck": "in-app browser, all six stages and scope distinction readable",
+  "service": "user-facing read-only localhost board intentionally retained",
+  "url": "http://127.0.0.1:65248/",
+  "counts": {
+    "scoped": 2,
+    "pending": 4
+  },
+  "closed": false,
+  "productIntegrationComplete": false,
+  "dataMigrated": false,
+  "productionReady": false
+}

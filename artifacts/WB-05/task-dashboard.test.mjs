@@ -36,6 +36,36 @@ const closeoutReceipt = () => ({ task: 'WB-05', status: 'verified', productionRe
   bindings: Object.fromEntries([...closeoutPaths, ...closeoutNames.map(name => `artifacts/WB-05/${name}.log`)]
     .map(path => [path, 'a'.repeat(64)])) });
 
+const resumeReceipt = () => ({ task: 'WB-05', status: 'verified', productionReady: false,
+  generatedAt: new Date().toISOString(), findings: ['WB05-08', 'WB05-09', 'WB05-10'],
+  checks: ['review-salt', 'remaining-python', 'main-read-attacks'].map(name => ({ name,
+    log: `artifacts/WB-05/resume-${name}.log`, exitCode: 0, tests: 1, pass: 1, fail: 0, cancelled: 0, skipped: 0 })),
+  cleanup: { ownedNativeProcesses: 0, ownedTemporaryRootsRemoved: true, journalCount: 0, leaseCount: 0 },
+  bindings: Object.fromEntries(['desktop/electron/case/review-salt.ts',
+    'tests/product/wb05-remaining-entries.test.mjs', 'python-core/tests/test_wb05_remaining_io.py',
+    'python-core/desensitizer_core/sensitive/checked_io.py', 'python-core/desensitizer_core/sensitive/recovery.py',
+    'python-core/desensitizer_core/publish/atomic_release.py',
+    'tests/product/release-audit-engine-session.test.mjs', 'tests/product/release-recovery-engine-session.test.mjs',
+    'out/native/PathBroker.exe', 'out/native/SidecarHost.exe',
+    ...['review-salt', 'remaining-python', 'main-read-attacks'].map(name => `artifacts/WB-05/resume-${name}.log`)]
+    .map(path => [path, 'a'.repeat(64)])) });
+
+test('fresh remaining-entry repairs add three scoped cards without closing the unresolved gates', () => {
+  const m = model(evidence, Date.now(), null, retainedRepair, closeoutReceipt(), resumeReceipt());
+  assert.deepEqual(m.counts, { passed: 11, failed: 0, blocked: 1, pending: 1 });
+  assert.equal(m.closed, false);
+  assert.match(page(m), /复核盐记录边界/u);
+});
+
+test('remaining-entry cards reject incomplete, skipped or unbound verification', () => {
+  for (const corrupt of [r => { r.checks[0].skipped = 1; }, r => { r.checks.pop(); },
+    r => { delete r.bindings['desktop/electron/case/review-salt.ts']; },
+    r => { r.cleanup.ownedNativeProcesses = 1; }]) {
+    const receipt = resumeReceipt(); corrupt(receipt);
+    assert.throws(() => model(evidence, Date.now(), null, retainedRepair, closeoutReceipt(), receipt), /入口复验/u);
+  }
+});
+
 test('explicit source revalidation keeps retained repair historical and returns all first three gates to pending', () => {
   const m = model(evidence, Date.now(), reverify(), retainedRepair);
   assert.deepEqual(m.counts, { passed: 0, failed: 0, blocked: 1, pending: 4 });

@@ -10,6 +10,7 @@ import os
 import re
 import stat
 import struct
+import hashlib
 
 _volume = ContextVar('checked_io_volume', default=None)
 
@@ -29,6 +30,8 @@ def _kernel():
     k.GetFinalPathNameByHandleW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32]
     k.GetFinalPathNameByHandleW.restype = ctypes.c_uint32
     k.SetFileInformationByHandle.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+    k.ReadFile.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32,
+                           ctypes.POINTER(ctypes.c_uint32), ctypes.c_void_p]
     return k
 
 
@@ -176,7 +179,70 @@ def checked_stream_identity(stream, path):
     return '%08x:%016x' % (info.st_dev, info.st_ino)
 
 
-def promote(source, destination, identity):
+@contextmanager
+def reader(path, expected_identity=None):
+    """Read the validated handle, excluding concurrent writes and deletion.
+
+    No second parent open is needed for a read: _check validates the actual
+    final path before any bytes are consumed. This also permits reads under
+    commit_directory's existing DELETE-capable directory pin.
+    """
+    path = _path(path)
+    if os.name == 'nt':
+        import ctypes
+        import msvcrt
+        k = _kernel()
+        handle = k.CreateFileW('\\\\?\\' + path, 0x80000080, 1, None, 3, 0x00200000, None)
+        if handle == ctypes.c_void_p(-1).value:
+            _refuse()
+        descriptor = None
+        try:
+            identity, _ = _check(k, handle, path, False, expected_identity)
+            descriptor = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+            stream = os.fdopen(descriptor, 'rb')
+        except BaseException:
+            if descriptor is None:
+                k.CloseHandle(handle)
+            else:
+                os.close(descriptor)
+            raise
+    else:
+        descriptor = os.open(path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0))
+        try:
+            info = os.fstat(descriptor)
+            identity = '%08x:%016x' % (info.st_dev, info.st_ino)
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or os.path.realpath(path) != path \
+                    or expected_identity is not None and identity != expected_identity:
+                _refuse()
+            stream = os.fdopen(descriptor, 'rb')
+        except BaseException:
+            os.close(descriptor)
+            raise
+    with stream:
+        stream.checked_identity = identity
+        yield stream
+
+
+def _check_content(k, handle, expected_sha256):
+    if expected_sha256 is None:
+        return
+    if not isinstance(expected_sha256, str) or re.fullmatch('[a-f0-9]{64}', expected_sha256) is None:
+        _refuse()
+    import ctypes
+    digest = hashlib.sha256()
+    chunk = ctypes.create_string_buffer(65536)
+    count = ctypes.c_uint32()
+    while True:
+        if not k.ReadFile(handle, chunk, len(chunk), ctypes.byref(count), None):
+            _refuse()
+        if not count.value:
+            break
+        digest.update(chunk.raw[:count.value])
+    if digest.hexdigest() != expected_sha256:
+        _refuse()
+
+
+def promote(source, destination, identity, expected_sha256=None):
     """Rename the validated staged handle, retaining the surrounding parent fence."""
     source, destination = _path(source), _path(destination)
     if os.path.dirname(source) != os.path.dirname(destination):
@@ -184,6 +250,10 @@ def promote(source, destination, identity):
     if os.name != 'nt':
         if checked_stream_identity_for_path(source) != identity:
             _refuse()
+        if expected_sha256 is not None:
+            with reader(source, identity) as stream:
+                if hashlib.sha256(stream.read()).hexdigest() != expected_sha256:
+                    _refuse()
         os.replace(source, destination)
         return
     import ctypes
@@ -193,6 +263,7 @@ def promote(source, destination, identity):
         _refuse()
     try:
         _check(k, handle, source, False, identity)
+        _check_content(k, handle, expected_sha256)
         if os.path.lexists(destination):
             target = k.CreateFileW('\\\\?\\' + destination, 0x81, 1, None, 3, 0x00200000, None)
             if target == ctypes.c_void_p(-1).value:

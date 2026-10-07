@@ -1,18 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
-import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rename, link, symlink, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
-import { withCaseLock } from '../../desktop/electron/case/commit-store.ts';
+import { CASE_ARTIFACTS, withCaseLock } from '../../desktop/electron/case/commit-store.ts';
 import { buildContainer, containerBytes, bytesDigest, canonicalJson } from '../../desktop/electron/case/commit-container.ts';
 import { NativeHostTransport } from '../../desktop/electron/sidecar/host-transport.ts';
 import { createReleaseAuditController } from '../../desktop/electron/release/release-audit-controller.ts';
 import { createReleaseBridge } from '../../desktop/shared/release-client.ts';
 import { createRuntimePrivacy } from './wb05-runtime-privacy.mjs';
+import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 
 const longSyntheticSecret = 'wb04b-audit-' + 'a'.repeat(256);
 async function fixture(t, syntheticSecret = 'wb04b-audit-synthetic-secret') {
@@ -52,6 +53,54 @@ print(json.dumps({'envelope':e,'receipt':v.receipt(e),'salt':base64.b64encode(pa
   const request = action => ({ protocolVersion: 1, requestId: randomUUID(), action, workspaceId });
   return { ...api, deps, caseRoot, directory, seed, request, privacy, privacyWitness, checkPrivacy };
 }
+
+test('Main audit, mapping, salt and resolution reads refuse actual replacements before returning private content', async t => {
+  for (const relative of ['04_审计与恢复/audit-log.jsonl', '03_实体与映射/mapping.json',
+    '03_实体与映射/vault-passphrase.json', CASE_ARTIFACTS['resolve.run']]) {
+    for (const attack of ['hardlink', 'junction']) {
+      await t.test(`${relative} ${attack}`, async sub => {
+        const f = await fixture(sub);
+        const target = join(f.caseRoot, ...relative.split('/'));
+        const auditRead = relative.endsWith('audit-log.jsonl');
+        if (auditRead) await writeFile(target, canonicalJson(f.seed.entry) + '\n');
+        if (relative.includes('/resolve/')) {
+          await mkdir(join(f.directory, 'resolve'), { recursive: true });
+          await writeFile(target, 'synthetic-resolution-input');
+        }
+        const outside = join(f.caseRoot, 'outside'); await mkdir(outside);
+        const filename = relative.split('/').at(-1), external = join(outside, filename);
+        const bytes = await readFile(target); await writeFile(external, bytes);
+        const read = NativePathBroker.prototype.read;
+        let reached = false, calculations = 0;
+        f.deps.calculation = async () => { calculations++; throw Error('MUST_NOT_START'); };
+        f.deps.collectSecret = async () => { throw Error('MUST_NOT_PROMPT'); };
+        NativePathBroker.prototype.read = async function(path, ...args) {
+          if (path === target && !reached) {
+            if (attack === 'hardlink') { await rm(target); await link(external, target); }
+            else {
+              const parent = join(target, '..');
+              await rename(parent, `${parent}.retired`);
+              await symlink(outside, parent, 'junction');
+            }
+            reached = true;
+          }
+          return read.call(this, path, ...args);
+        };
+        try {
+          await assert.rejects((auditRead ? f.runReleaseAuditRead : f.runReleaseAuditVerify)(
+            f.deps, f.request(auditRead ? 'audit.read' : 'audit.verify'), new AbortController().signal), error => {
+              f.privacy.checkValue('main-read-path-refusal', error);
+              return ['PATH_LINK', 'PATH_CHANGED'].includes(error.code);
+            });
+        } finally { NativePathBroker.prototype.read = read; }
+        assert.equal(reached, true, 'actual replacement must precede the real native read');
+        assert.equal(calculations, 0);
+        assert.deepEqual(await readFile(external), bytes);
+        await withCaseLock(f.caseRoot, async () => {});
+      });
+    }
+  }
+});
 test('Main refuses malformed, foreign and sensitive audit rows before calculation without rewriting them', async t => {
   const f = await fixture(t); let calculations = 0;
   f.deps.calculation = async () => { calculations++; throw Error('MUST_NOT_START'); };

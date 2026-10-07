@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: source drift: tools/sensitive/sensitive_harness.py
++ actual - expected
+
++ '27541feef34eb9f3cf04ec9120c69bc0648e1cfdb378761f53c819cca115921d'
+- '5c40d1a4351623729895cb3909042cae29b3b61257fb0dc93417f192e34ec10e'
+
+    at current (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/resume-verification-utils.mjs:29:12)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/register-resume-final-verification.mjs:40:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '27541feef34eb9f3cf04ec9120c69bc0648e1cfdb378761f53c819cca115921d',
+  expected: '5c40d1a4351623729895cb3909042cae29b3b61257fb0dc93417f192e34ec10e',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

@@ -46,11 +46,9 @@
 // recomputation disagree forever, and the disagreement would look like tampering.
 
 import { randomBytes } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { atomicWrite } from '../workspace/atomic-file.ts';
 import { exists } from '../workspace/recovery-io.ts';
-import { PathError } from '../paths/native-broker.ts';
+import { PathError, withNativePaths } from '../paths/native-broker.ts';
 import { saltDigest } from './passphrase-record.ts';
 
 /** Where the record lives, and its own name.  Spelled once; `docs/verification/WB-03-验收.md`
@@ -141,16 +139,20 @@ export type ReviewSaltRead =
   | { kind: 'absent' }
   | { kind: 'damaged'; reason: string };
 
-/** Read the record, or say which of the three states it is in.  `readFile`
- *  rather than the broker, exactly as the passphrase record does: this is Main's
- *  own file, and the check that matters is the record's content.  The existence
- *  probe is kept separate from the read so that only a *missing* file licenses
- *  creating a new one. */
+/** Only a missing record licenses creation. The native reader binds both the
+ *  case root and leaf identity, then validates and reads the same open handle. */
 export async function readReviewSalt(caseRoot: string): Promise<ReviewSaltRead> {
   const path = join(caseRoot, ...REVIEW_SALT_RELATIVE.split('/'));
   if (!(await exists(path))) return { kind: 'absent' };
   let text: string;
-  try { text = (await readFile(path)).toString('utf8'); }
+  try {
+    text = await withNativePaths(async broker => {
+      const root = await broker.inspect(caseRoot);
+      const fence = { anchor: caseRoot, anchorIdentity: root.identity };
+      const file = await broker.inspect(path, fence);
+      return (await broker.read(path, { ...fence, identity: file.identity, maxBytes: 16384 })).toString('utf8');
+    });
+  }
   catch { return { kind: 'damaged', reason: 'unreadable' }; }
   const checked = classifyReviewSaltText(text);
   return checked.ok ? { kind: 'ok', record: checked.record } : { kind: 'damaged', reason: checked.reason };
@@ -175,10 +177,15 @@ export async function ensureReviewSalt(caseRoot: string, options: { hasTrail: bo
   if (options.hasTrail) return { kind: 'refused', reason: 'lost', detail: 'trail-without-salt' };
   const record = newReviewSaltRecord();
   const path = join(caseRoot, ...REVIEW_SALT_RELATIVE.split('/'));
-  try { await atomicWrite(path, reviewSaltText(record), 'create'); }
+  try {
+    await withNativePaths(async broker => {
+      const root = await broker.inspect(caseRoot);
+      await broker.atomicWrite(path, Buffer.from(reviewSaltText(record), 'utf8'),
+        { mode: 'create', anchor: caseRoot, anchorIdentity: root.identity });
+    });
+  }
   catch (error) {
-    // `create` rather than `replace` is the point: the promotion is a hard link
-    // of a fresh name, so an existing record is refused instead of overwritten.
+    // Native create-only promotion refuses an existing record without replacing it.
     // A collision means this Main was not the only writer; the record on disk is
     // then the authority and is read back rather than replaced, because what the
     // trail needs is *a* salt both sides agree on, not this draw of one.

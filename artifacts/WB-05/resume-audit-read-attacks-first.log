@@ -1,0 +1,22 @@
+▶ Main audit, mapping, salt and resolution reads refuse actual replacements before returning private content
+  ✔ 04_审计与恢复/audit-log.jsonl hardlink (682.7551ms)
+  ✔ 04_审计与恢复/audit-log.jsonl junction (658.9142ms)
+  ✔ 03_实体与映射/mapping.json hardlink (644.0856ms)
+  ✔ 03_实体与映射/mapping.json junction (569.8622ms)
+  ✔ 03_实体与映射/vault-passphrase.json hardlink (557.741ms)
+  ✔ 03_实体与映射/vault-passphrase.json junction (632.101ms)
+✖ tests\product\release-audit-engine-session.test.mjs (105388.0338ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105393.2008
+
+✖ failing tests:
+
+test at tests\product\release-audit-engine-session.test.mjs:1:1
+✖ tests\product\release-audit-engine-session.test.mjs (105388.0338ms)
+  'test failed'

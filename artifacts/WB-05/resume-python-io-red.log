@@ -1,0 +1,40 @@
+FFFF
+======================================================================
+FAIL: test_prepare_refuses_existing_manifest_hardlink_before_truncation (test_wb05_remaining_io.RemainingIOTests.test_prepare_refuses_existing_manifest_hardlink_before_truncation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_wb05_remaining_io.py", line 35, in test_prepare_refuses_existing_manifest_hardlink_before_truncation
+    self.assertEqual(outside.read_bytes(), original, 'prepare must never truncate external bytes')
+AssertionError: b'{"contentDigest":"9d3cdada83a785102e10a52[772 chars]1}\n' != b'external-manifest-sentinel' : prepare must never truncate external bytes
+
+======================================================================
+FAIL: test_publication_read_refuses_external_hardlink (test_wb05_remaining_io.RemainingIOTests.test_publication_read_refuses_external_hardlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_wb05_remaining_io.py", line 43, in test_publication_read_refuses_external_hardlink
+    with self.assertRaises(OSError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_publication_stage_same_identity_content_change_is_refused (test_wb05_remaining_io.RemainingIOTests.test_publication_stage_same_identity_content_change_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_wb05_remaining_io.py", line 54, in test_publication_stage_same_identity_content_change_is_refused
+    with self.assertRaises(OSError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_recovery_stage_same_identity_content_change_is_refused (test_wb05_remaining_io.RemainingIOTests.test_recovery_stage_same_identity_content_change_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_wb05_remaining_io.py", line 70, in test_recovery_stage_same_identity_content_change_is_refused
+    with self.assertRaises(recovery.RecoveryError) as refused:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RecoveryError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.028s
+
+FAILED (failures=4)

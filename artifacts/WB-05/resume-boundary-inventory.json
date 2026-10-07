@@ -1,0 +1,59 @@
+{
+  "task": "WB-05",
+  "scope": "local Windows synthetic fixtures; scoped repairs, not whole product acceptance",
+  "productionReady": false,
+  "entries": [
+    {
+      "finding": "WB05-08",
+      "entry": "Main review salt read/create",
+      "before": "resume-review-salt-red.log",
+      "observedBefore": "valid external hardlink was adopted as a review salt",
+      "protection": "Native root and leaf identity-bound read; Native create-only write with pinned ancestors",
+      "after": "resume-mapping-salt-final.log",
+      "controls": ["normal create/reuse", "external hardlink refusal", "regular-file identity swap after inspection", "directory junction before native create"]
+    },
+    {
+      "finding": "WB05-09",
+      "entry": "retained publication manifest prepare and document/byte readers",
+      "before": "resume-python-io-red.log",
+      "observedBefore": "prepare truncated an external file through an actual manifest hardlink; byte reader accepted an external hardlink",
+      "protection": "checked manifest writer; final-path and link-count checks before reading the same handle",
+      "after": "resume-python-verified.log",
+      "limit": "retained Python entry reproduction does not prove UI or AppContainer reachability of that entry"
+    },
+    {
+      "finding": "WB05-10",
+      "entry": "retained recovery and publication staging promotion",
+      "before": "resume-python-io-red.log",
+      "observedBefore": "same-identity staging content changed after flush was promoted successfully",
+      "protection": "expected content digest recomputed through the exact promotion handle; concurrent writes denied; owned tampered stage removed",
+      "after": "resume-python-verified.log",
+      "limit": "does not establish an atomic content CAS on the old destination"
+    }
+  ],
+  "mainReadCoverage": {
+    "auditMappingSaltResolution": "resume-audit-read-attacks-retest.log",
+    "recoveryMappingSalt": "resume-recovery-read-attacks.log",
+    "actualAttackCount": 12,
+    "seam": "actual file hardlink or directory junction installed immediately before the original Native reader",
+    "result": "named refusal before calculation/worker/secret prompt; external bytes unchanged; case lock reacquired"
+  },
+  "diagnosticFailuresRetained": [
+    "resume-python-affected-first.log: normal commit sharing conflict introduced by a second parent open; corrected without weakening checks",
+    "resume-python-affected-retest.log: old builtins.open injection no longer reached the new reader; moved injection to checked_io.reader, same permission-refusal assertion retained",
+    "resume-audit-read-attacks-first.log: test used a wrong resolution filename and waited for prompt; only that owned process tree was stopped; not a passing run",
+    "resume-file-symlink-preflight.log: PowerShell script policy prevented launcher; direct Node diagnostic ran separately without changing policy"
+  ],
+  "remaining": [
+    "actual file symlink creation blocked with EPERM; attackCreated=false",
+    "old destination closes before replacement, so mapping pre-state comparison is not a full non-cooperating content CAS",
+    "candidate child contents are validated but not held immutable through directory promotion",
+    "WB-06 full candidate regression, affected historical boards and UI/package/journey remain downstream"
+  ],
+  "directoryPinDiagnostic": {
+    "log": "resume-directory-pin-probe.log",
+    "result": "ordinary and extended POSIX directory rename both failed with Windows error 5 while a checked child was held open",
+    "classification": "diagnostic only; not a product acceptance pass",
+    "reference": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information"
+  }
+}

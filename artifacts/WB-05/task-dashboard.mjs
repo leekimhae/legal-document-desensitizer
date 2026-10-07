@@ -39,6 +39,12 @@ export const closeoutSources = Object.freeze(['desktop/electron/case/commit-stor
   'artifacts/WB-05/closeout-version-directory-probe.py',
   'python-core/tests/test_checked_io.py', 'artifacts/WB-05/run-closeout-python.py']);
 export const closeoutFindings = Object.freeze(['WB05-03', 'WB05-04', 'WB05-05', 'WB05-06', 'WB05-07']);
+export const resumeSources = Object.freeze(['desktop/electron/case/review-salt.ts',
+  'tests/product/wb05-remaining-entries.test.mjs', 'python-core/tests/test_wb05_remaining_io.py',
+  'python-core/desensitizer_core/sensitive/checked_io.py', 'python-core/desensitizer_core/sensitive/recovery.py',
+  'python-core/desensitizer_core/publish/atomic_release.py',
+  'tests/product/release-audit-engine-session.test.mjs', 'tests/product/release-recovery-engine-session.test.mjs',
+  'out/native/PathBroker.exe', 'out/native/SidecarHost.exe']);
 const countedChecks = closeoutChecks.filter(name => !['lint', 'typecheck', 'schema'].includes(name));
 const hashValid = value => typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value);
 
@@ -65,7 +71,7 @@ const time = value => new Date(value).toLocaleString('zh-CN', {
   hour: '2-digit', minute: '2-digit', second: '2-digit',
 });
 
-export function model(report, now = Date.now(), repairProgress = null, repair = null, closeout = null) {
+export function model(report, now = Date.now(), repairProgress = null, repair = null, closeout = null, resume = null) {
   if (report?.task !== 'WB-05' || report.productionReady !== false ||
       !Array.isArray(report.gates) || report.gates.length !== definitions.length ||
       !Number.isFinite(Date.parse(report.generatedAt))) throw new Error('证据格式不完整');
@@ -131,8 +137,28 @@ export function model(report, now = Date.now(), repairProgress = null, repair = 
     ].map(([id, title, description]) => ({ id, title, description, status: 'passed',
       measurement: '合成探针与正常对照已绑定当前来源，外部字节不变；未证明实际界面或隔离进程链路可触达。' })));
   }
+  if (resume) {
+    const names = ['review-salt', 'remaining-python', 'main-read-attacks'];
+    if (resume.task !== 'WB-05' || resume.status !== 'verified' || resume.productionReady !== false ||
+        !Number.isFinite(Date.parse(resume.generatedAt)) ||
+        JSON.stringify(resume.findings) !== JSON.stringify(['WB05-08', 'WB05-09', 'WB05-10']) ||
+        !Array.isArray(resume.checks) || resume.checks.length !== names.length ||
+        !names.every(name => resume.checks.some(c => c.name === name)) ||
+        resume.checks.some(c => c.exitCode !== 0 || typeof c.log !== 'string' || !hashValid(resume.bindings?.[c.log]) ||
+          !Number.isSafeInteger(c.tests) || c.tests <= 0 || c.pass !== c.tests || c.fail !== 0 || c.cancelled !== 0 || c.skipped !== 0) ||
+        !resumeSources.every(path => hashValid(resume.bindings?.[path])) ||
+        resume.cleanup?.ownedNativeProcesses !== 0 || resume.cleanup?.ownedTemporaryRootsRemoved !== true ||
+        resume.cleanup?.journalCount !== 0 || resume.cleanup?.leaseCount !== 0)
+      throw new Error('入口复验不完整');
+    tasks.push(...[
+      ['WB05-08', '复核盐记录边界', '实际硬链接与检查后替换拒绝，正常创建和读取通过。'],
+      ['WB05-09', '发布清单与读取边界', '清单写入与发布读取改用受控句柄；外部字节不变。'],
+      ['WB05-10', '恢复与发布暂存内容', '晋升句柄重新计算暂存摘要；同文件内容被改写时拒绝并清理。'],
+    ].map(([id, title, description]) => ({ id, title, description, status: 'passed',
+      measurement: '当前来源定点与隔离流程复验已登记；候选目录内容固定到晋升的整体门禁仍待验收。' })));
+  }
   for (const [status] of lanes) counts[status] = tasks.filter(t => t.status === status).length;
-  return { tasks, counts, suites, now, repairProgress, repair, repairHistorical, closeout,
+  return { tasks, counts, suites, now, repairProgress, repair, repairHistorical, closeout, resume,
     evidenceAt: report.generatedAt, closed: false,
     sourceHead: report.sourceHead ?? '未登记', evidence: report.evidence ?? {}, cleanup: report.cleanup };
 }
@@ -159,8 +185,12 @@ export async function snapshot(root) {
     validateCloseout(closeout);
     await validateBindings(closeout.bindings);
   }
+  let resume = null;
+  try { resume = JSON.parse(await readFile(join(root, 'artifacts/WB-05/resume-entries-verification.json'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (resume) await validateBindings(resume.bindings);
   return model(JSON.parse(await readFile(join(root, 'artifacts/WB-05/initial-acceptance.json'), 'utf8')),
-    Date.now(), repairProgress, repair, closeout);
+    Date.now(), repairProgress, repair, closeout, resume);
 }
 
 export function page(m) {
@@ -193,6 +223,7 @@ export function page(m) {
     <div class="board">${columns}</div><div class="suites"><span>首轮历史专项测试</span>${m.suites.map(s => `<span>${escape(s.label)}<strong>${escape(s.reading)}</strong></span>`).join('')}</div>
     ${m.repair ? `<div class="suites"><span>${m.repairHistorical ? '历史修复复验（等待当前来源复验）' : '修复复验'} ${escape(time(m.repair.generatedAt))}</span>${m.repair.executions.map(e => `<span>${escape(e.label)}<strong>${escape(e.reading ?? 'exit 0')}</strong></span>`).join('')}</div>` : ''}
     ${m.closeout ? `<div class="suites"><span>映射、盐记录与旧写入口当前来源复验 ${escape(time(m.closeout.generatedAt))}</span>${m.closeout.checks.map(e => `<span>${escape(e.label ?? e.name)}<strong>${escape(e.reading ?? (e.tests ? `${e.pass}/${e.tests}` : 'exit 0'))}</strong></span>`).join('')}</div>` : ''}
+    ${m.resume ? `<div class="suites"><span>续验入口与暂存内容 ${escape(time(m.resume.generatedAt))}</span>${m.resume.checks.map(e => `<span>${escape(e.label ?? e.name)}<strong>${escape(`${e.pass}/${e.tests}`)}</strong></span>`).join('')}</div>` : ''}
     <details><summary>证据来源与上次清理</summary><p>受测起点：${escape(m.sourceHead)}</p>${cleanup}<p>原生攻击 ${escape(m.evidence.nativeRunId)}<br>符号链接诊断 ${escape(m.evidence.symlinkRunId)}<br>旧签署攻击 ${escape(m.evidence.legacyRunId)}</p><p><a href="/evidence">查看已登记原始记录</a></p></details>
     <footer>本机只读看板 · 合成验收范围 · 专项测试通过不等于全部验收完成 · productionReady=false</footer></main></body></html>`;
 }

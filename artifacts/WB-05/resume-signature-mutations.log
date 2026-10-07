@@ -1,0 +1,24 @@
+基线失败集：（空）
+M1 复核人的策略由 refuse 改成 rewrite（门变成改写）
+   失败集：["unit-test_sensitive_signature", "every-case-observed-exactly-what-it-declared", "an-identifier-shaped-telephone-number-is-caught-by-the-screen", "the-same-screen-gates-the-reviewer-and-rewrites-the-handle", "both-languages-classify-the-reviewer-the-same-way", "the-pin-is-the-python-engines-own-contract", "the-boards-own-generator-refuses-a-stale-pin"]
+M2 规则版本变成调用方可以传入的参数
+   失败集：["unit-test_sensitive_signature", "the-rule-version-is-read-out-of-the-engine-rather-than-taken-from-the-caller"]
+M3 被阻断的报告改报「漂移」（三态塌成两态）
+   失败集：["unit-test_sensitive_signature", "every-case-observed-exactly-what-it-declared", "every-named-refusal-was-actually-raised", "a-self-consistent-report-that-says-no-is-refused-as-blocked", "a-report-that-has-not-converged-is-refused-as-blocked", "the-three-report-states-are-three-distinguishable-names"]
+M4 报告摘要改为信任清单绑定的值，不再重算
+   失败集：["unit-test_sensitive_signature", "every-case-observed-exactly-what-it-declared", "a-report-whose-body-was-edited-after-its-digest-is-refused"]
+M5 材料根改为从清单抄写，不再从盘上重算
+   失败集：["unit-test_sensitive_signature", "every-case-observed-exactly-what-it-declared", "the-material-root-is-recomputed-rather-than-taken-from-the-manifest"]
+M6 写入前不再读台账（一个版本可以被签第二次）
+   失败集：["unit-test_sensitive_signature", "every-case-observed-exactly-what-it-declared", "every-named-refusal-was-actually-raised", "a-version-that-already-has-a-signature-cannot-be-signed-again", "a-ledger-that-cannot-be-read-is-not-the-same-as-one-that-cannot-be-written"]
+M7 落点判定不再拒绝发布区（本层是委托金库的）
+   失败集：["unit-test_sensitive_signature", "both-languages-answer-the-destination-question-the-same-way", "a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code"]
+M8 受信任 writer 删除已有台账再创建（覆盖而不是追加）
+   失败集：["unit-test_sensitive_signature", "the-ledger-accumulates-across-signatures"]
+M9 TS 孪生去掉复核人的门（只改 TS）
+   失败集：["both-languages-classify-the-reviewer-the-same-way"]
+M10 TS 字段表里删掉 ruleSetVersion（只改 TS 声明）
+   失败集：["the-field-table-is-closed-and-every-kind-is-represented", "the-record-digest-covers-every-field-but-itself", "the-pin-passes-its-own-schema", "a-pin-that-moved-the-destination-or-lost-a-step-or-a-field-is-refused", "the-pin-and-the-typescript-document-are-the-same-document"]
+M11 对照（只加注释）：失败集 []
+
+已写出 .runtime/tmp-probe/signature-mutations.json

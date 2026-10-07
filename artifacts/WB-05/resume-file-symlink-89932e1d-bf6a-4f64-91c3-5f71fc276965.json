@@ -1,0 +1,49 @@
+{
+  "task": "WB-05",
+  "runId": "89932e1d-bf6a-4f64-91c3-5f71fc276965",
+  "checkedAt": "2026-10-07T02:04:15.261Z",
+  "productionReady": false,
+  "scope": "Main append: actual Windows file symlink after inspection",
+  "before": {
+    "desktop/electron/case/commit-store.ts": "6f2a9e89b5a38b523e7fea003a878489a085aa5835ec25cbbdeb470e8571360f",
+    "desktop/electron/paths/native-broker.ts": "0371c4f2b3e479961c2378948f3a21753af7fb0b0f1a4f8c5fd5b128919e53cb",
+    "desktop/native/PathBroker.cs": "92fb27c6aa488ea2bebc5635e72fd558ef0f683c6a1bad7885ac5be8909f0b95",
+    "out/native/PathBroker.exe": "79342acc7dff15782dbd373f970068276c069e63f816b8f7ace6574204807bce",
+    "artifacts/WB-05/resume-file-symlink.mjs": "d4548886dff7f05ddbf18598518eb0500215b9493dbd4a344a65ad4eb5501250"
+  },
+  "results": [
+    {
+      "attack": "clean-control",
+      "attackCreated": false,
+      "synchronized": false,
+      "passed": true,
+      "outsideBeforeSha256": "31fdf965f31a5bc61f72504ab4a726250296945d0aae2e89e873c33f2439bc56",
+      "outsideAfterSha256": "31fdf965f31a5bc61f72504ab4a726250296945d0aae2e89e873c33f2439bc56",
+      "outsideUnchanged": true,
+      "handleReleased": true,
+      "cleanupAbsent": true
+    },
+    {
+      "attack": "symlink-after-inspect",
+      "attackCreated": false,
+      "synchronized": true,
+      "passed": false,
+      "code": "EPERM",
+      "outsideBeforeSha256": "31fdf965f31a5bc61f72504ab4a726250296945d0aae2e89e873c33f2439bc56",
+      "outsideAfterSha256": "31fdf965f31a5bc61f72504ab4a726250296945d0aae2e89e873c33f2439bc56",
+      "outsideUnchanged": true,
+      "classification": "environment-permission-blocked",
+      "handleReleased": true,
+      "cleanupAbsent": true
+    }
+  ],
+  "after": {
+    "desktop/electron/case/commit-store.ts": "6f2a9e89b5a38b523e7fea003a878489a085aa5835ec25cbbdeb470e8571360f",
+    "desktop/electron/paths/native-broker.ts": "0371c4f2b3e479961c2378948f3a21753af7fb0b0f1a4f8c5fd5b128919e53cb",
+    "desktop/native/PathBroker.cs": "92fb27c6aa488ea2bebc5635e72fd558ef0f683c6a1bad7885ac5be8909f0b95",
+    "out/native/PathBroker.exe": "79342acc7dff15782dbd373f970068276c069e63f816b8f7ace6574204807bce",
+    "artifacts/WB-05/resume-file-symlink.mjs": "d4548886dff7f05ddbf18598518eb0500215b9493dbd4a344a65ad4eb5501250"
+  },
+  "sourceUnchanged": true,
+  "status": "blocked"
+}

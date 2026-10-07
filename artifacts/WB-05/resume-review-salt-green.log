@@ -1,0 +1,14 @@
+✔ the salt record is created once, spelled canonically, and reused (156.6314ms)
+✔ the salt is not the mapping key’s salt, and not in the audit directory (11.5095ms)
+✔ a damaged record is refused by reason, and never replaced (62.7951ms)
+✔ a lost salt under an existing trail is refused, and nothing is created (2.453ms)
+✔ the classifiers answer about the record and about its spelling, separately (0.2647ms)
+✔ review salt refuses an external hardlink without adopting its valid content (103.9078ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 902.2511

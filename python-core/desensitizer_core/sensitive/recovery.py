@@ -219,7 +219,8 @@ def _check_prestate(path, expected):
             return
         if os.path.islink(path) or not os.path.isfile(path) or os.path.getsize(path) > 16 * 1024 * 1024:
             raise RecoveryError('SENSITIVE_RECOVERY_INPUT_INVALID')
-        with open(path, 'rb') as handle:
+        from . import checked_io
+        with checked_io.reader(path) as handle:
             raw = handle.read(16 * 1024 * 1024 + 1)
         validate_container(raw)
         if len(raw) > 16 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != expected:
@@ -504,7 +505,7 @@ class RecoverySession:
                 if checkpoint is not None:
                     checkpoint(CHECKPOINTS[0])
                 _check_prestate(path, context['preStateDigest'])
-                checked_io.promote(staging, path, stage_identity)
+                checked_io.promote(staging, path, stage_identity, hashlib.sha256(plaintext).hexdigest())
         except OSError:
             self._discard(staging, stage_identity)
             self.close()

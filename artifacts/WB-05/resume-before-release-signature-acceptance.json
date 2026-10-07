@@ -1,0 +1,1711 @@
+{
+  "schemaVersion": 1,
+  "task": "T08.4",
+  "generatedAt": "2026-10-06T16:24:02.856Z",
+  "signVersion": "sensitive-signature-v1",
+  "recordVersion": "release-signature-v1",
+  "vaultVersion": "sensitive-vault-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "unitSuites": 1,
+    "unitTestCount": 72,
+    "batteryCaseCount": 34,
+    "batteryDisagreementCount": 0,
+    "namedRefusalCount": 16,
+    "observedRefusalCount": 16,
+    "fieldCount": 13,
+    "fieldKindCount": 7,
+    "clauseCount": 4,
+    "scrubbedFieldCount": 2,
+    "screenPolicyCount": 2,
+    "reportStateCount": 3,
+    "destinationVectorCount": 14,
+    "reviewerVectorCount": 12,
+    "contractKeyCount": 29,
+    "materialCount": 3,
+    "sealedLineCount": 1
+  },
+  "cases": [
+    {
+      "caseId": "honest",
+      "declared": {
+        "receipt.count": 0,
+        "record.materialCount": 3,
+        "record.policyVersion": "sensitive-policy-v2",
+        "record.releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+        "record.reportDocumentCount": 1,
+        "record.reportRefusedCount": 0,
+        "record.reviewer": "lawyer-001",
+        "record.ruleSetVersion": "sensitive-rules-v4",
+        "refused": null
+      },
+      "observed": {
+        "declared": {
+          "receipt.count": 0,
+          "record.materialCount": 3,
+          "record.policyVersion": "sensitive-policy-v2",
+          "record.releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+          "record.reportDocumentCount": 1,
+          "record.reportRefusedCount": 0,
+          "record.reviewer": "lawyer-001",
+          "record.ruleSetVersion": "sensitive-rules-v4",
+          "refused": null
+        },
+        "receipt": {
+          "count": 0,
+          "labels": []
+        },
+        "record": {
+          "correlationId": "run-7",
+          "manifestDigest": "cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a",
+          "materialCount": 3,
+          "materialRoot": "cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3",
+          "policyVersion": "sensitive-policy-v2",
+          "recordDigest": "742ea8829e728ea6b29e7e395b1363ca",
+          "recordVersion": "release-signature-v1",
+          "releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+          "reportDigest": "da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659",
+          "reportDocumentCount": 1,
+          "reportRefusedCount": 0,
+          "reviewer": "lawyer-001",
+          "ruleSetVersion": "sensitive-rules-v4",
+          "signedAt": "2026-09-16T12:00:00Z"
+        },
+        "refused": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "reviewer-name-refused",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "reviewer-phone-refused",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "reviewer-space-refused",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "reviewer-empty-refused",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "reviewer-too-long-refused",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REVIEWER_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "correlation-rewritten-not-refused",
+      "declared": {
+        "record.correlationId": "[已屏蔽]",
+        "refused": null
+      },
+      "observed": {
+        "declared": {
+          "record.correlationId": "[已屏蔽]",
+          "refused": null
+        },
+        "receipt": {
+          "count": 1,
+          "labels": [
+            "mobile"
+          ]
+        },
+        "record": {
+          "correlationId": "[已屏蔽]",
+          "manifestDigest": "cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a",
+          "materialCount": 3,
+          "materialRoot": "cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3",
+          "policyVersion": "sensitive-policy-v2",
+          "recordDigest": "1835695516c859341e5cdcc07301e108",
+          "recordVersion": "release-signature-v1",
+          "releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+          "reportDigest": "da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659",
+          "reportDocumentCount": 1,
+          "reportRefusedCount": 0,
+          "reviewer": "lawyer-001",
+          "ruleSetVersion": "sensitive-rules-v4",
+          "signedAt": "2026-09-16T12:00:00Z"
+        },
+        "refused": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "reviewer-identifier-not-rewritten",
+      "declared": {
+        "record.reviewer": "lawyer-001",
+        "refused": null
+      },
+      "observed": {
+        "declared": {
+          "record.reviewer": "lawyer-001",
+          "refused": null
+        },
+        "receipt": {
+          "count": 0,
+          "labels": []
+        },
+        "record": {
+          "correlationId": "run-7",
+          "manifestDigest": "cddfd4364844b13ea90bbf2b89a2e4e4d2fc79caf832106a167d5f01dd8a445a",
+          "materialCount": 3,
+          "materialRoot": "cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3",
+          "policyVersion": "sensitive-policy-v2",
+          "recordDigest": "742ea8829e728ea6b29e7e395b1363ca",
+          "recordVersion": "release-signature-v1",
+          "releaseId": "94c448ee-a165-42e9-a449-268ace3c0520",
+          "reportDigest": "da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659",
+          "reportDocumentCount": 1,
+          "reportRefusedCount": 0,
+          "reviewer": "lawyer-001",
+          "ruleSetVersion": "sensitive-rules-v4",
+          "signedAt": "2026-09-16T12:00:00Z"
+        },
+        "refused": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "correlation-bad-char",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_CORRELATION_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_CORRELATION_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_CORRELATION_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "correlation-empty",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_CORRELATION_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_CORRELATION_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_CORRELATION_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "time-malformed",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_TIME_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_TIME_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_TIME_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "unknown-field-refused",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_FIELD_UNKNOWN"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_FIELD_UNKNOWN"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_FIELD_UNKNOWN"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "report-absent",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REPORT_ABSENT"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REPORT_ABSENT"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REPORT_ABSENT"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "report-digest-tampered",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "report-wrong-release",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "report-extra-key",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "report-body-edited",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REPORT_DRIFT"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "report-blocked-refused-references",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REPORT_BLOCKED"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REPORT_BLOCKED"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REPORT_BLOCKED"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "report-blocked-unconverged",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_REPORT_BLOCKED"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_REPORT_BLOCKED"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_REPORT_BLOCKED"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "material-bytes-moved",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "material-missing",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISSING"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_MATERIAL_MISSING"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISSING"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "material-count-disagrees",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "material-root-disagrees",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "material-path-escapes",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_MATERIAL_MISMATCH"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "manifest-extra-key",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_MANIFEST_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_MANIFEST_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_MANIFEST_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "manifest-bad-release-id",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_MANIFEST_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_MANIFEST_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_MANIFEST_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "already-signed-refused",
+      "declared": {
+        "fileWritten": true,
+        "refused": "SENSITIVE_SIGN_ALREADY_SIGNED",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "observed": {
+        "declared": {
+          "fileWritten": true,
+          "refused": "SENSITIVE_SIGN_ALREADY_SIGNED",
+          "residue": [
+            "release-signatures.jsonl"
+          ]
+        },
+        "fileWritten": true,
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_ALREADY_SIGNED",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "watch": [
+        "residue",
+        "fileWritten"
+      ]
+    },
+    {
+      "caseId": "ledger-invalid-refused",
+      "declared": {
+        "fileWritten": true,
+        "refused": "SENSITIVE_SIGN_LEDGER_INVALID",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "observed": {
+        "declared": {
+          "fileWritten": true,
+          "refused": "SENSITIVE_SIGN_LEDGER_INVALID",
+          "residue": [
+            "release-signatures.jsonl"
+          ]
+        },
+        "fileWritten": true,
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_LEDGER_INVALID",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "watch": [
+        "residue",
+        "fileWritten"
+      ]
+    },
+    {
+      "caseId": "ledger-truncated-refused",
+      "declared": {
+        "fileWritten": true,
+        "refused": "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "observed": {
+        "declared": {
+          "fileWritten": true,
+          "refused": "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+          "residue": [
+            "release-signatures.jsonl"
+          ]
+        },
+        "fileWritten": true,
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "watch": [
+        "residue",
+        "fileWritten"
+      ]
+    },
+    {
+      "caseId": "empty-batch-refused",
+      "declared": {
+        "refused": "SENSITIVE_SIGN_INPUT_INVALID"
+      },
+      "observed": {
+        "declared": {
+          "refused": "SENSITIVE_SIGN_INPUT_INVALID"
+        },
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_INPUT_INVALID"
+      },
+      "watch": []
+    },
+    {
+      "caseId": "publish-forbidden",
+      "declared": {
+        "fileWritten": false,
+        "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+        "residue": []
+      },
+      "observed": {
+        "declared": {
+          "fileWritten": false,
+          "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+          "residue": []
+        },
+        "fileWritten": false,
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+        "residue": []
+      },
+      "watch": [
+        "residue",
+        "fileWritten"
+      ]
+    },
+    {
+      "caseId": "wrong-name-forbidden",
+      "declared": {
+        "fileWritten": false,
+        "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+        "residue": []
+      },
+      "observed": {
+        "declared": {
+          "fileWritten": false,
+          "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+          "residue": []
+        },
+        "fileWritten": false,
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+        "residue": []
+      },
+      "watch": [
+        "residue",
+        "fileWritten"
+      ]
+    },
+    {
+      "caseId": "wrong-section-forbidden",
+      "declared": {
+        "fileWritten": false,
+        "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+        "residue": []
+      },
+      "observed": {
+        "declared": {
+          "fileWritten": false,
+          "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+          "residue": []
+        },
+        "fileWritten": false,
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+        "residue": []
+      },
+      "watch": [
+        "residue",
+        "fileWritten"
+      ]
+    },
+    {
+      "caseId": "write-failed",
+      "declared": {
+        "fileWritten": false,
+        "refused": "SENSITIVE_SIGN_WRITE_FAILED",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "observed": {
+        "declared": {
+          "fileWritten": false,
+          "refused": "SENSITIVE_SIGN_WRITE_FAILED",
+          "residue": [
+            "release-signatures.jsonl"
+          ]
+        },
+        "fileWritten": false,
+        "receipt": null,
+        "record": null,
+        "refused": "SENSITIVE_SIGN_WRITE_FAILED",
+        "residue": [
+          "release-signatures.jsonl"
+        ]
+      },
+      "watch": [
+        "residue",
+        "fileWritten"
+      ]
+    }
+  ],
+  "control": {
+    "honestRecordDigest": "742ea8829e728ea6b29e7e395b1363ca",
+    "sealed": 1,
+    "afterRefusedSecondSeal": 1,
+    "accumulated": 2,
+    "accumulatedReleases": [
+      "6f2b1d70-8c14-4a5f-9a3e-7c1d2b4e8f60",
+      "94c448ee-a165-42e9-a449-268ace3c0520"
+    ],
+    "directory": [
+      "release-signatures.jsonl"
+    ],
+    "redaction": "[已屏蔽]",
+    "scrubbedFields": [
+      "reviewer",
+      "correlationId"
+    ],
+    "fields": [
+      "recordVersion",
+      "releaseId",
+      "manifestDigest",
+      "reviewer",
+      "ruleSetVersion",
+      "policyVersion",
+      "reportDigest",
+      "reportDocumentCount",
+      "reportRefusedCount",
+      "materialCount",
+      "materialRoot",
+      "signedAt",
+      "correlationId"
+    ],
+    "fieldKinds": [
+      "release",
+      "signer",
+      "rules",
+      "report",
+      "materials",
+      "identifier",
+      "outcome"
+    ],
+    "steps": [
+      "reviewer-recorded",
+      "rules-version-recorded",
+      "report-attested",
+      "materials-rehashed"
+    ],
+    "stepKinds": [
+      {
+        "kind": "signer",
+        "step": "reviewer-recorded"
+      },
+      {
+        "kind": "rules",
+        "step": "rules-version-recorded"
+      },
+      {
+        "kind": "report",
+        "step": "report-attested"
+      },
+      {
+        "kind": "materials",
+        "step": "materials-rehashed"
+      }
+    ],
+    "limits": {
+      "correlationChars": 64,
+      "digestChars": 64,
+      "materialBytes": 1048576,
+      "materials": 4096,
+      "reviewerChars": 64
+    },
+    "engineRuleSetVersion": "sensitive-rules-v4",
+    "enginePolicyVersion": "sensitive-policy-v2",
+    "recordParameters": [
+      "manifest",
+      "report",
+      "release_directory",
+      "reviewer",
+      "signed_at",
+      "correlation_id",
+      "redactor"
+    ],
+    "materialRootMatchesManifest": true,
+    "materialDigestFromManifest": "cfa51329e4078482e66463ab9907d7b0f7a7c9554aecd223d3eae634c312dad3",
+    "reportDigestFromManifest": "da7a11dd9e074edb458da932a8a7e8fe5fe14dc8ea40a16983aebe4266de6659",
+    "manifestDigestMatchesFile": true
+  },
+  "destinationVectors": [
+    {
+      "path": "case/04_审计与恢复/release-signatures.jsonl",
+      "python": "ok",
+      "typescript": "ok",
+      "accepted": true
+    },
+    {
+      "path": "sub/case/04_审计与恢复/release-signatures.jsonl",
+      "python": "ok",
+      "typescript": "ok",
+      "accepted": true
+    },
+    {
+      "path": "04_审计与恢复/release-signatures.jsonl",
+      "python": "ok",
+      "typescript": "ok",
+      "accepted": true
+    },
+    {
+      "path": "case/04_审计与恢复/signatures.json",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "case/02_Agent脱敏材料/04_审计与恢复/release-signatures.jsonl",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "02_Agent脱敏材料/04_审计与恢复/release-signatures.jsonl",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "case/04_审计与恢复/",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "case/04_审计与恢复",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "../04_审计与恢复/release-signatures.jsonl",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "case/04_审计与恢复/./release-signatures.jsonl",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "case\\04_审计与恢复\\release-signatures.jsonl",
+      "python": "ok",
+      "typescript": "ok",
+      "accepted": true
+    },
+    {
+      "path": "case/02_审计与恢复/release-signatures.jsonl",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "02_Agent脱敏材料/02_Agent脱敏材料/04_审计与恢复/release-signatures.jsonl",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    },
+    {
+      "path": "",
+      "python": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "accepted": false
+    }
+  ],
+  "reviewerVectors": [
+    {
+      "inputSha256": "7fabb416ddf76dcd",
+      "inputChars": 10,
+      "python": "ok",
+      "typescript": "ok",
+      "pythonScreenCount": 0,
+      "typescriptScreenCount": 0
+    },
+    {
+      "inputSha256": "5282351bb415a094",
+      "inputChars": 13,
+      "python": "ok",
+      "typescript": "ok",
+      "pythonScreenCount": 0,
+      "typescriptScreenCount": 0
+    },
+    {
+      "inputSha256": "15e1c26994a90dde",
+      "inputChars": 7,
+      "python": "ok",
+      "typescript": "ok",
+      "pythonScreenCount": 0,
+      "typescriptScreenCount": 0
+    },
+    {
+      "inputSha256": "1d841bc0ee98309c",
+      "inputChars": 2,
+      "python": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "typescript": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "pythonScreenCount": 0,
+      "typescriptScreenCount": 0
+    },
+    {
+      "inputSha256": "543f71a3ecf96b42",
+      "inputChars": 3,
+      "python": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "typescript": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "pythonScreenCount": 0,
+      "typescriptScreenCount": 0
+    },
+    {
+      "inputSha256": "64df7a9fc0acad05",
+      "inputChars": 10,
+      "python": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "typescript": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "pythonScreenCount": 0,
+      "typescriptScreenCount": 0
+    },
+    {
+      "inputSha256": "e3b0c44298fc1c14",
+      "inputChars": 0,
+      "python": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "typescript": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "pythonScreenCount": 0,
+      "typescriptScreenCount": 0
+    },
+    {
+      "inputSha256": "a6942f9771d67f34",
+      "inputChars": 11,
+      "python": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "typescript": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "pythonScreenCount": 1,
+      "typescriptScreenCount": 1
+    },
+    {
+      "inputSha256": "468ba474328fa8bc",
+      "inputChars": 18,
+      "python": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "typescript": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "pythonScreenCount": 1,
+      "typescriptScreenCount": 1
+    },
+    {
+      "inputSha256": "09e54e74993fec84",
+      "inputChars": 18,
+      "python": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "typescript": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "pythonScreenCount": 1,
+      "typescriptScreenCount": 1
+    },
+    {
+      "inputSha256": "9537c5fdf120482f",
+      "inputChars": 65,
+      "python": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "typescript": "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "pythonScreenCount": 1,
+      "typescriptScreenCount": 1
+    },
+    {
+      "inputSha256": "2bdfa8fe0b9b08a5",
+      "inputChars": 21,
+      "python": "ok",
+      "typescript": "ok",
+      "pythonScreenCount": 0,
+      "typescriptScreenCount": 0
+    }
+  ],
+  "contract": {
+    "path": "contracts/sensitive/release-signature-v1.json",
+    "sha256": "64a7f8702e8305eee8ac1e0d433328a48b8569da903bf0365efef082e85d3be1",
+    "schemaVersion": 1,
+    "signatureSection": "04_审计与恢复",
+    "signatureName": "release-signatures.jsonl",
+    "ruleSetVersion": "sensitive-rules-v4",
+    "policyVersion": "sensitive-policy-v2",
+    "steps": [
+      "reviewer-recorded",
+      "rules-version-recorded",
+      "report-attested",
+      "materials-rehashed"
+    ],
+    "stepKinds": [
+      "reviewer-recorded:signer",
+      "rules-version-recorded:rules",
+      "report-attested:report",
+      "materials-rehashed:materials"
+    ],
+    "fieldRules": [
+      "no-document-text",
+      "no-key-material",
+      "no-restored-value",
+      "no-absolute-path",
+      "closed-set"
+    ],
+    "fields": [
+      "recordVersion:outcome",
+      "releaseId:release",
+      "manifestDigest:release",
+      "reviewer:signer",
+      "ruleSetVersion:rules",
+      "policyVersion:rules",
+      "reportDigest:report",
+      "reportDocumentCount:report",
+      "reportRefusedCount:report",
+      "materialCount:materials",
+      "materialRoot:materials",
+      "signedAt:outcome",
+      "correlationId:identifier"
+    ],
+    "scrubbedFields": [
+      "reviewer",
+      "correlationId"
+    ],
+    "screenPolicy": [
+      "reviewer:refuse",
+      "correlationId:rewrite"
+    ],
+    "codes": [
+      "SENSITIVE_SIGN_INPUT_INVALID",
+      "SENSITIVE_SIGN_FIELD_UNKNOWN",
+      "SENSITIVE_SIGN_REVIEWER_INVALID",
+      "SENSITIVE_SIGN_CORRELATION_INVALID",
+      "SENSITIVE_SIGN_TIME_INVALID",
+      "SENSITIVE_SIGN_MANIFEST_INVALID",
+      "SENSITIVE_SIGN_REPORT_ABSENT",
+      "SENSITIVE_SIGN_REPORT_DRIFT",
+      "SENSITIVE_SIGN_REPORT_BLOCKED",
+      "SENSITIVE_SIGN_MATERIAL_MISSING",
+      "SENSITIVE_SIGN_MATERIAL_MISMATCH",
+      "SENSITIVE_SIGN_ALREADY_SIGNED",
+      "SENSITIVE_SIGN_LEDGER_INVALID",
+      "SENSITIVE_SIGN_LEDGER_TRUNCATED",
+      "SENSITIVE_SIGN_TARGET_FORBIDDEN",
+      "SENSITIVE_SIGN_WRITE_FAILED"
+    ]
+  },
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+    "python-core/desensitizer_core/sensitive/audit.py": "86c54ce7e65226f9001e191d894efff1c52d97a27931f6e70bca3a31d53ef536",
+    "python-core/desensitizer_core/sensitive/signature.py": "a8b9a4f183ee1272c14960a2cc27b175386e1fd2b286038263bb7a795f2afe67",
+    "tools/sensitive/signature_writer.py": "27a8248d99ee95afe9ba95c3e3e2c90b51cfb20cd78345f727c7758fd6ee8303",
+    "tools/sensitive/signature-native-writer.mjs": "d64bc1751018470cda36414b8e4f6f5844c30e9c305b09aeaffe0ce0dede7c5d",
+    "tools/sensitive/prepare-signature-append.py": "c1bdf253c59ee6a6393e4129eb7b1e5ef2e7fa52bfb2617036b1e7884bb9799c",
+    "desktop/electron/paths/native-broker.ts": "0371c4f2b3e479961c2378948f3a21753af7fb0b0f1a4f8c5fd5b128919e53cb",
+    "desktop/native/PathBroker.cs": "92fb27c6aa488ea2bebc5635e72fd558ef0f683c6a1bad7885ac5be8909f0b95",
+    "tools/sensitive/sensitive_harness.py": "5c40d1a4351623729895cb3909042cae29b3b61257fb0dc93417f192e34ec10e",
+    "tools/sensitive/export-signature-contract.mjs": "1a0eff1f6724585a173bd94582143f296d2313cd0a004b6b947eb065aeed65b5",
+    "python-core/tests/test_sensitive_signature.py": "5f8ca2b66d8ab0dc1a9f8ecbe40bc5fd82af3556bd54e78b77aa175143ca1877",
+    "desktop/shared/sensitive-contract.ts": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0"
+  },
+  "mutations": [
+    {
+      "id": "M1",
+      "file": "python-core/desensitizer_core/sensitive/signature.py",
+      "change": "复核人的策略由 refuse 改成 rewrite（门变成改写）",
+      "declared": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "an-identifier-shaped-telephone-number-is-caught-by-the-screen",
+        "the-same-screen-gates-the-reviewer-and-rewrites-the-handle",
+        "both-languages-classify-the-reviewer-the-same-way",
+        "the-pin-is-the-python-engines-own-contract",
+        "the-boards-own-generator-refuses-a-stale-pin"
+      ],
+      "observed": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "an-identifier-shaped-telephone-number-is-caught-by-the-screen",
+        "the-same-screen-gates-the-reviewer-and-rewrites-the-handle",
+        "both-languages-classify-the-reviewer-the-same-way",
+        "the-pin-is-the-python-engines-own-contract",
+        "the-boards-own-generator-refuses-a-stale-pin"
+      ],
+      "note": "这一条把本层与 T08.3 的**有意分叉**撤销：门变回改写，于是一个签名会记录一个被过筛编辑过的人。声明七条的理由：单测里「手机号形状的标识必须被拒」那条红；电池里该用例声明 REVIEWER_INVALID 而实得 null（every-case-observed-…）；两条具名检查直接读复核人这一侧（an-identifier-shaped-… 以及 the-same-screen-…——**后者正是本轮发现并修掉的一个洞**：它原先只比对策略表，不比对该字段的实测，因此这条变异第一次施加时它是绿的，而它的自述却在宣称复核人被拒。把复核人的拒绝从「表里写的」变成「用例测到的」之后它才红，这也是它现在出现在本行、而不是像上一轮那样缺席的原因）；两个语言的对表在同一个向量上分叉（both-languages-…）；策略表是契约的一部分，改了它 pin 不再等于引擎自己的打印（the-pin-is-…），而本板块自带的生成器 --check 也因此拒绝（the-boards-own-generator-…）。**这条变异改的是策略而不是字段表**：把 reviewer 从过筛字段里删掉会让包在导入时就断言失败、整套东西变成崩溃级联，那是「一个无效的变异不是一条检查失败」。"
+    },
+    {
+      "id": "M2",
+      "file": "python-core/desensitizer_core/sensitive/signature.py",
+      "change": "规则版本变成调用方可以传入的参数",
+      "declared": [
+        "unit-test_sensitive_signature",
+        "the-rule-version-is-read-out-of-the-engine-rather-than-taken-from-the-caller"
+      ],
+      "observed": [
+        "unit-test_sensitive_signature",
+        "the-rule-version-is-read-out-of-the-engine-rather-than-taken-from-the-caller"
+      ],
+      "note": "**这条变异的行为对任何不传该参数的调用方毫无影响**——默认路径一字未改，因此 33 个电池用例、全部产物读数与其余单测断言都不动，every-case-observed-… 仍然绿。能看见它的只有两处「读形状而不读结果」的地方：单测里用内省读出记录函数参数表的那条，和本台同名的具名检查。这在别处是缺点，在这里恰恰是全部要点：一个「规则版本读自引擎目录」的主张，若只能靠行为来测，就永远测不出「有人给它开了一个入口」——而入口的后果不是某次签署出错，是此后每一次签署都可以由调用方声明规则版本。「恰好两条」是实测结果：第三条检查（记录里确实有这两个规则字段）在入口被打开时仍然成立，因为它测的是记录的内容而不是入口的存在。"
+    },
+    {
+      "id": "M3",
+      "file": "python-core/desensitizer_core/sensitive/signature.py",
+      "change": "被阻断的报告改报「漂移」（三态塌成两态）",
+      "declared": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "every-named-refusal-was-actually-raised",
+        "a-self-consistent-report-that-says-no-is-refused-as-blocked",
+        "a-report-that-has-not-converged-is-refused-as-blocked",
+        "the-three-report-states-are-three-distinguishable-names"
+      ],
+      "observed": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "every-named-refusal-was-actually-raised",
+        "a-self-consistent-report-that-says-no-is-refused-as-blocked",
+        "a-report-that-has-not-converged-is-refused-as-blocked",
+        "the-three-report-states-are-three-distinguishable-names"
+      ],
+      "note": "三态塌成两态。声明六条：单测里 BLOCKED 那两条断言；电池里两个 BLOCKED 用例（自洽但说不、以及未收敛）声明 REPORT_BLOCKED 而实得 REPORT_DRIFT（every-case-observed-…）；REPORT_BLOCKED 于是在整个电池里不再被任何用例触发（every-named-refusal-…，「定义了却到不了」）；两条具名检查各自盯住一个 BLOCKED 用例；以及那条只断言三个名字互不相同的检查——它红在「数量从三变二」上。**ABSENT 那一态不受影响**：它由「清单没有绑定报告」决定，与报告内容无关，所以塌的正好是「文档自相矛盾」与「文档自洽但说不」这两种需要不同下一步的处置。"
+    },
+    {
+      "id": "M4",
+      "file": "python-core/desensitizer_core/sensitive/signature.py",
+      "change": "报告摘要改为信任清单绑定的值，不再重算",
+      "declared": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "a-report-whose-body-was-edited-after-its-digest-is-refused"
+      ],
+      "observed": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "a-report-whose-body-was-edited-after-its-digest-is-refused"
+      ],
+      "note": "只有一条用例能看见它，而这不是覆盖不足：在诚实的发布上，「按正文重算」与「抄清单绑定的值」得到的是同一个字符串，因此其余 32 个用例、全部产物读数与「报告以摘要加两个计数与会」那条检查都不动。唯一能分开两种做法的是**正文在摘要写定之后被改过**的那个用例——单测里有它的同名断言，电池里它声明 DRIFT 而实得 null（every-case-observed-…），具名检查直接读它。这正是「重算而不是比对」这条设计要求能被测量的全部理由：一份存下来的校验和，如果只被拿来比较而不被重算，它证明的是**存储**，不是**内容**。"
+    },
+    {
+      "id": "M5",
+      "file": "python-core/desensitizer_core/sensitive/signature.py",
+      "change": "材料根改为从清单抄写，不再从盘上重算",
+      "declared": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "the-material-root-is-recomputed-rather-than-taken-from-the-manifest"
+      ],
+      "observed": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "the-material-root-is-recomputed-rather-than-taken-from-the-manifest"
+      ],
+      "note": "与 M4 同形：诚实发布上抄来的根与算出来的根相等，于是只有「清单里的 contentDigest 与盘上不一致」那个用例能看见它——单测同名断言、电池里该用例声明 REFUSED 而实得 null、具名检查各一。**注意另一条同名的具名检查仍然绿**：它盯的是（一）本层源码里没有一行引用发布层，（二）诚实记录里的材料根等于本台在产物侧独立算出的值。在 M5 之下这两条都成立——本层仍然没有依赖发布层，而清单里的值与盘上仍然一致。两条检查因此测的是**不同的东西**：一条测这个数**是谁给的**，一条测它**此刻是否还成立**，而这条变异只打红后者。这也是「两条名字相近的检查」不算冗余的一个实例。"
+    },
+    {
+      "id": "M6",
+      "file": "python-core/desensitizer_core/sensitive/signature.py",
+      "change": "写入前不再读台账（一个版本可以被签第二次）",
+      "declared": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "every-named-refusal-was-actually-raised",
+        "a-version-that-already-has-a-signature-cannot-be-signed-again",
+        "a-ledger-that-cannot-be-read-is-not-the-same-as-one-that-cannot-be-written"
+      ],
+      "observed": [
+        "unit-test_sensitive_signature",
+        "every-case-observed-exactly-what-it-declared",
+        "every-named-refusal-was-actually-raised",
+        "a-version-that-already-has-a-signature-cannot-be-signed-again",
+        "a-ledger-that-cannot-be-read-is-not-the-same-as-one-that-cannot-be-written"
+      ],
+      "note": "不读台账，唯一性规则随之消失。声明五条：单测；电池里已经签过的版本那个用例声明ALREADY_SIGNED 而实得 null（every-case-observed-…）；ALREADY_SIGNED 不再被任何用例触发（every-named-refusal-…）；具名检查直接读它。**第五条是这条变异最值钱的读数**：不读台账之后，一份损坏的台账也能被追加成功，于是「读到了但读不懂」与「根本没读」两种状态塌成一态，而区分这两种状态的那条检查正是为此存在——它证明那条检查测的是**读台账这件事**，不是台账的内容。"
+    },
+    {
+      "id": "M7",
+      "file": "python-core/desensitizer_core/sensitive/vault.py",
+      "change": "落点判定不再拒绝发布区（本层是委托金库的）",
+      "declared": [
+        "unit-test_sensitive_signature",
+        "both-languages-answer-the-destination-question-the-same-way",
+        "a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code"
+      ],
+      "observed": [
+        "unit-test_sensitive_signature",
+        "both-languages-answer-the-destination-question-the-same-way",
+        "a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code"
+      ],
+      "note": "删除 Python 金库发布区拒绝后，单测与两条目标分类对表仍打红；工具侧新增 TS 分类与原生边界继续拒绝实际发布区写入，因此外部落盘及电池拒绝检查保持通过。这是新增纵深防护的实际读数，未删改这些行为断言。"
+    },
+    {
+      "id": "M8",
+      "file": "tools/sensitive/signature-native-writer.mjs",
+      "change": "受信任 writer 删除已有台账再创建（覆盖而不是追加）",
+      "declared": [
+        "unit-test_sensitive_signature",
+        "the-ledger-accumulates-across-signatures"
+      ],
+      "observed": [
+        "unit-test_sensitive_signature",
+        "the-ledger-accumulates-across-signatures"
+      ],
+      "note": "变异迁移到实际工具侧 Native writer，删除既有台账再重建模拟覆盖；第二个版本写入后，单测与累积行数检查均打红。首次正常签署和重复签署拒绝保持通过。该 writer 源码也已加入来源绑定。"
+    },
+    {
+      "id": "M9",
+      "file": "desktop/shared/sensitive-contract.ts",
+      "change": "TS 孪生去掉复核人的门（只改 TS）",
+      "declared": [
+        "both-languages-classify-the-reviewer-the-same-way"
+      ],
+      "observed": [
+        "both-languages-classify-the-reviewer-the-same-way"
+      ],
+      "note": "只改 TS，Python 一字未动，因此电池、单测、产物读数与 pin 全都不动。唯一能看见它的是那条把同一批向量同时交给两种语言的对表。**这一条是「两语言是一份规则写了两遍」这个主张的实测下限**：它诚实地说明该主张的全部证据集中在一条检查上——删掉那条检查，这个主张就没有证据了。这也正是它必须留在表里的原因：一个只有一个读数的断言，如果没人给它施加一次变异，就没人知道那个读数是否真的盯着它。"
+    },
+    {
+      "id": "M10",
+      "file": "desktop/shared/sensitive-contract.ts",
+      "change": "TS 字段表里删掉 ruleSetVersion（只改 TS 声明）",
+      "declared": [
+        "the-field-table-is-closed-and-every-kind-is-represented",
+        "the-record-digest-covers-every-field-but-itself",
+        "the-pin-passes-its-own-schema",
+        "a-pin-that-moved-the-destination-or-lost-a-step-or-a-field-is-refused",
+        "the-pin-and-the-typescript-document-are-the-same-document"
+      ],
+      "observed": [
+        "the-field-table-is-closed-and-every-kind-is-represented",
+        "the-record-digest-covers-every-field-but-itself",
+        "the-pin-passes-its-own-schema",
+        "a-pin-that-moved-the-destination-or-lost-a-step-or-a-field-is-refused",
+        "the-pin-and-the-typescript-document-are-the-same-document"
+      ],
+      "note": "删掉**一个**声明项，五条检查变红，这就是「字段表被三向绑定」的意思：TS 声明对引擎自述（the-field-table-…）、摘要字段的覆盖面（the-record-digest-…）、pin 对 TS schema（the-pin-passes-its-own-schema）、schema 的 superRefine 对字段缺失的拒绝（a-pin-that-moved-…）、以及两份文档的逐字段相等（the-pin-and-the-typescript-document-…）。**注意 the-rule-version-is-read-out-of-the-engine-… 仍然绿**：它测的是引擎构造函数里没有入口，删掉一份声明不会给它开入口。同一个交付要求的两半各归各管：M2 打的是引擎那个入口，而声明表这一半由字段表的三向绑定盯着（本行就是打向那里的一记），两半都不是靠对方那条检查顺带证明的。"
+    },
+    {
+      "id": "M11",
+      "file": "python-core/desensitizer_core/sensitive/signature.py",
+      "change": "对照：只加一行注释，不改任何行为",
+      "declared": [],
+      "observed": [],
+      "note": "对照行。声明与实测都是空集，因此上表十处非空命中不是「随便改点什么都会红」。它放在表末且**不瞄准任何交付要求**——否则「每项交付要求都有变异瞄准」就可能被对照这条凑数满足，那条检查也就失去了意义。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "unit-test_sensitive_signature",
+      "ok": true,
+      "detail": "test_sensitive_signature.py 通过（Ran 72 tests, OK）"
+    },
+    {
+      "id": "the-battery-runs",
+      "ok": true,
+      "detail": "电池跑出 34 个用例，每个都带声明与实测"
+    },
+    {
+      "id": "every-case-observed-exactly-what-it-declared",
+      "ok": true,
+      "detail": "34 个用例的实测与事前声明逐键相等（含记录内容、落盘残留清单与失败码）"
+    },
+    {
+      "id": "the-battery-contains-a-case-that-succeeds",
+      "ok": true,
+      "detail": "3 个用例真的造出了记录（honest、correlation-rewritten-not-refused、reviewer-identifier-not-rewritten），而 31 个用例按名拒绝——「都被拒绝」因此不是本电池的普遍答案"
+    },
+    {
+      "id": "every-named-refusal-was-actually-raised",
+      "ok": true,
+      "detail": "16 个失败码各有用例真的触发过"
+    },
+    {
+      "id": "a-name-is-refused-because-a-signature-names-an-identifier",
+      "ok": true,
+      "detail": "用例 reviewer-name-refused 被具名拒绝为 REVIEWER_INVALID"
+    },
+    {
+      "id": "an-identifier-shaped-telephone-number-is-caught-by-the-screen",
+      "ok": true,
+      "detail": "用例 reviewer-phone-refused 被具名拒绝为 REVIEWER_INVALID"
+    },
+    {
+      "id": "an-empty-reviewer-is-refused",
+      "ok": true,
+      "detail": "用例 reviewer-empty-refused 被具名拒绝为 REVIEWER_INVALID"
+    },
+    {
+      "id": "a-reviewer-outside-the-permitted-alphabet-is-refused",
+      "ok": true,
+      "detail": "用例 reviewer-space-refused 被具名拒绝为 REVIEWER_INVALID"
+    },
+    {
+      "id": "an-oversized-reviewer-is-refused-by-the-length-bound",
+      "ok": true,
+      "detail": "一个超过 64 字符的复核人被拒绝——长度上限不是装饰，它挡住的是「用一整段说明当复核人」"
+    },
+    {
+      "id": "the-same-screen-gates-the-reviewer-and-rewrites-the-handle",
+      "ok": true,
+      "detail": "同一段手机号放进关联编号被改写为「[已屏蔽]」，同一段手机号放进复核人则被拒绝为 SENSITIVE_SIGN_REVIEWER_INVALID——同一个过筛，两种策略，一次输入，且两侧都是实测的"
+    },
+    {
+      "id": "the-reviewer-reaches-the-record-unmangled",
+      "ok": true,
+      "detail": "合规的复核人标识原样进入记录，没有被过筛改动——「门」不是「改写」"
+    },
+    {
+      "id": "a-handle-outside-its-alphabet-is-refused-rather-than-screened",
+      "ok": true,
+      "detail": "用例 correlation-bad-char 被具名拒绝为 CORRELATION_INVALID"
+    },
+    {
+      "id": "an-empty-handle-is-refused",
+      "ok": true,
+      "detail": "用例 correlation-empty 被具名拒绝为 CORRELATION_INVALID"
+    },
+    {
+      "id": "a-timestamp-off-its-declared-format-is-refused",
+      "ok": true,
+      "detail": "一个不是 UTC ISO-8601 的签署时间被拒绝，而不是被规范化成另一个时刻"
+    },
+    {
+      "id": "an-unknown-field-is-refused-rather-than-ignored",
+      "ok": true,
+      "detail": "一个带 documentText（整篇原文）的记录被 FIELD_UNKNOWN 拒绝：多余键不是可以顺手丢掉的装饰"
+    },
+    {
+      "id": "the-rule-version-is-read-out-of-the-engine-rather-than-taken-from-the-caller",
+      "ok": true,
+      "detail": "构造器 7 个参数（manifest、report、release_directory、reviewer、signed_at、correlation_id、redactor）里没有一个名为版本／规则／策略，而记录里的 sensitive-rules-v4 与 sensitive-policy-v2 正是引擎自己的目录值——调用方无从声明自己签的是哪一套规则"
+    },
+    {
+      "id": "the-two-rule-fields-are-recorded-in-the-record-itself",
+      "ok": true,
+      "detail": "规则版本与策略版本都随记录落盘（sensitive-rules-v4／sensitive-policy-v2）——读者不必去问一个可能已经变了的目录"
+    },
+    {
+      "id": "a-release-without-a-safety-report-cannot-be-signed",
+      "ok": true,
+      "detail": "用例 report-absent 被具名拒绝为 SENSITIVE_SIGN_REPORT_ABSENT"
+    },
+    {
+      "id": "a-report-that-contradicts-the-manifest-is-refused-as-drift",
+      "ok": true,
+      "detail": "用例 report-digest-tampered 被具名拒绝为 SENSITIVE_SIGN_REPORT_DRIFT"
+    },
+    {
+      "id": "a-report-naming-another-release-is-refused-as-drift",
+      "ok": true,
+      "detail": "用例 report-wrong-release 被具名拒绝为 SENSITIVE_SIGN_REPORT_DRIFT"
+    },
+    {
+      "id": "a-report-of-an-unrecognised-shape-is-refused-as-drift",
+      "ok": true,
+      "detail": "用例 report-extra-key 被具名拒绝为 SENSITIVE_SIGN_REPORT_DRIFT"
+    },
+    {
+      "id": "a-report-whose-body-was-edited-after-its-digest-is-refused",
+      "ok": true,
+      "detail": "用例 report-body-edited 被具名拒绝为 SENSITIVE_SIGN_REPORT_DRIFT"
+    },
+    {
+      "id": "a-self-consistent-report-that-says-no-is-refused-as-blocked",
+      "ok": true,
+      "detail": "用例 report-blocked-refused-references 被具名拒绝为 SENSITIVE_SIGN_REPORT_BLOCKED"
+    },
+    {
+      "id": "a-report-that-has-not-converged-is-refused-as-blocked",
+      "ok": true,
+      "detail": "用例 report-blocked-unconverged 被具名拒绝为 SENSITIVE_SIGN_REPORT_BLOCKED"
+    },
+    {
+      "id": "the-three-report-states-are-three-distinguishable-names",
+      "ok": true,
+      "detail": "报告的三种状态各有其名（ABSENT／DRIFT／BLOCKED），三种都在电池里真的触发过——合并任意两种都会丢掉「该重生成报告、该重做发布、还是该修文档」这个区别"
+    },
+    {
+      "id": "the-report-is-attested-as-a-digest-and-two-counts-rather-than-attached",
+      "ok": true,
+      "detail": "记录只带报告的摘要与两个计数（文档 1、被拒引用 0），且摘要与清单绑定的一致——签名是一份**关于**报告的主张，不是报告的第二份拷贝"
+    },
+    {
+      "id": "a-material-whose-bytes-moved-is-refused",
+      "ok": true,
+      "detail": "用例 material-bytes-moved 被具名拒绝为 SENSITIVE_SIGN_MATERIAL_MISMATCH"
+    },
+    {
+      "id": "a-material-that-is-gone-is-refused",
+      "ok": true,
+      "detail": "用例 material-missing 被具名拒绝为 SENSITIVE_SIGN_MATERIAL_MISSING"
+    },
+    {
+      "id": "a-count-that-disagrees-with-the-entries-is-refused",
+      "ok": true,
+      "detail": "用例 material-count-disagrees 被具名拒绝为 SENSITIVE_SIGN_MATERIAL_MISMATCH"
+    },
+    {
+      "id": "the-material-root-is-recomputed-rather-than-taken-from-the-manifest",
+      "ok": true,
+      "detail": "用例 material-root-disagrees 被具名拒绝为 SENSITIVE_SIGN_MATERIAL_MISMATCH"
+    },
+    {
+      "id": "a-path-that-climbs-out-of-the-release-is-refused-before-the-filesystem-is-asked",
+      "ok": true,
+      "detail": "用例 material-path-escapes 被具名拒绝为 SENSITIVE_SIGN_MATERIAL_MISMATCH"
+    },
+    {
+      "id": "the-material-root-is-recomputed-from-the-bytes-rather-than-copied",
+      "ok": true,
+      "detail": "诚实用例的材料根（cfa51329e4078482…，3 项材料）等于清单自己的 contentDigest——但它是从盘上逐字节重算出来的，不是从清单抄来的：清单是被检验的主张，记录主张的签名只会证明文档而不是发布"
+    },
+    {
+      "id": "the-manifest-digest-is-the-digest-of-the-file-on-disk",
+      "ok": true,
+      "detail": "记录的 manifestDigest 是目录里 manifest.json 的**原始字节**摘要——与 T07.4 指针记的量同一个，因此两者可比"
+    },
+    {
+      "id": "a-manifest-carrying-a-field-this-layer-does-not-know-is-refused",
+      "ok": true,
+      "detail": "用例 manifest-extra-key 被具名拒绝为 SENSITIVE_SIGN_MANIFEST_INVALID"
+    },
+    {
+      "id": "a-manifest-whose-release-id-is-not-a-release-id-is-refused",
+      "ok": true,
+      "detail": "用例 manifest-bad-release-id 被具名拒绝为 SENSITIVE_SIGN_MANIFEST_INVALID"
+    },
+    {
+      "id": "the-field-table-is-closed-and-every-kind-is-represented",
+      "ok": true,
+      "detail": "字段表 13 项，两语言逐个同名，7 种类别都有人"
+    },
+    {
+      "id": "each-of-the-four-clauses-is-answered-by-a-field-of-its-own-kind",
+      "ok": true,
+      "detail": "四项交付要求各有其字段类别（reviewer-recorded=signer、rules-version-recorded=rules、report-attested=report、materials-rehashed=materials），因此「四项都记了」是一条可核对的清单而不是一句话"
+    },
+    {
+      "id": "the-record-digest-covers-every-field-but-itself",
+      "ok": true,
+      "detail": "记录带 13 个字段加一个摘要，13 与字段表一一对应——改了任何一个被记录的字段，摘要都会变"
+    },
+    {
+      "id": "a-version-that-already-has-a-signature-cannot-be-signed-again",
+      "ok": true,
+      "detail": "第一次签署写入 1 行，第二次被拒绝后仍是 1 行——「一个版本签一次」是台账的不变量，不是调用方的约定"
+    },
+    {
+      "id": "the-ledger-accumulates-across-signatures",
+      "ok": true,
+      "detail": "两次签署（两个不同版本）之后，读回台账得到 2 行、2 个不同版本——台账是累加而不是覆盖"
+    },
+    {
+      "id": "a-ledger-that-cannot-be-read-is-not-the-same-as-one-that-cannot-be-written",
+      "ok": true,
+      "detail": "读得出来但解析不了的台账报 LEDGER_INVALID，写入无法完成报 WRITE_FAILED，两者都在电池里真的触发过——同一个名字会掩盖「台账里到底有没有东西」这个问题"
+    },
+    {
+      "id": "the-publish-area-is-refused-even-with-the-right-section",
+      "ok": true,
+      "detail": "用例 publish-forbidden 被具名拒绝为 TARGET_FORBIDDEN，且目标位置没有出现文件"
+    },
+    {
+      "id": "a-ledger-under-another-name-is-refused",
+      "ok": true,
+      "detail": "用例 wrong-name-forbidden 被具名拒绝为 TARGET_FORBIDDEN，且目标位置没有出现文件"
+    },
+    {
+      "id": "a-ledger-in-another-internal-section-is-refused",
+      "ok": true,
+      "detail": "用例 wrong-section-forbidden 被具名拒绝为 TARGET_FORBIDDEN，且目标位置没有出现文件"
+    },
+    {
+      "id": "a-forbidden-destination-leaves-no-half-written-file",
+      "ok": true,
+      "detail": "三个被拒绝的落点，目录里都没有留下任何文件——拒绝发生在写入之前，而不是写入之后被撤销；空批次同样被拒绝且没有造出一个空文件"
+    },
+    {
+      "id": "an-empty-batch-is-refused-by-the-vocabularies-default-code",
+      "ok": true,
+      "detail": "空批次报 INPUT_INVALID——一个词汇表里的默认码，因此它不是「定义了却到不了」"
+    },
+    {
+      "id": "a-write-that-cannot-complete-is-named-and-leaves-no-half-file",
+      "ok": true,
+      "detail": "一个目录占用了台账自己的文件名，写入被命名为 WRITE_FAILED；该位置仍只有那一项（[\"release-signatures.jsonl\"]），没有留下半行内容"
+    },
+    {
+      "id": "both-languages-answer-the-destination-question-the-same-way",
+      "ok": true,
+      "detail": "14 条路径上两种语言逐条同答（含正确的内部落点、发布区、越界、错误分节、错误文件名、被折叠的点段、反斜杠分隔与空路径）"
+    },
+    {
+      "id": "the-destination-table-contains-both-acceptances-and-refusals",
+      "ok": true,
+      "detail": "该表包含 2 种不同判定（含「接受」），不是一个只会说「不行」的分类器"
+    },
+    {
+      "id": "a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code",
+      "ok": true,
+      "detail": "一条既在发布区、分节也错的路径，两种语言都报本层自己的码（SENSITIVE_SIGN_TARGET_FORBIDDEN）——发布区的拒绝没有把金库的码漏出去，也没有被分节检查抢先"
+    },
+    {
+      "id": "both-languages-classify-the-reviewer-the-same-way",
+      "ok": true,
+      "detail": "12 个复核人向量上两种语言逐条同答（含姓名、合规标识、合规形状的手机号、超长串与空串）；两语言共用同一个形状表达式 「^[A-Za-z0-9._-]{1,64}$」，因此不可能一边收一边拒"
+    },
+    {
+      "id": "the-reviewer-table-contains-both-acceptances-and-refusals",
+      "ok": true,
+      "detail": "该表包含接受与拒绝两种判定（4 个接受、8 个拒绝）——「两侧一致」不是因为两侧都只会说「不行」"
+    },
+    {
+      "id": "the-pin-is-the-python-engines-own-contract",
+      "ok": true,
+      "detail": "pin 与引擎 contract() 的 29 个键逐字段相等（按数据比较，不比字符串）"
+    },
+    {
+      "id": "the-pin-passes-its-own-schema",
+      "ok": true,
+      "detail": "pin 通过 TypeScript 侧 schema（含 superRefine 的各项一致性检查）"
+    },
+    {
+      "id": "a-pin-that-moved-the-destination-or-lost-a-step-or-a-field-is-refused",
+      "ok": true,
+      "detail": "把落点写成发布区、删掉 report-attested 一步、删掉 ruleSetVersion 一个字段的 pin 都被 schema 拒绝"
+    },
+    {
+      "id": "the-pin-and-the-typescript-document-are-the-same-document",
+      "ok": true,
+      "detail": "pin 与 desktop/shared/sensitive-contract.ts 的声明逐字段相等（含字段表、四项交付要求与其字段类别的配对、两种过筛策略与两个形状），按数据比较以避开 Python 的键序与 TS 声明序之差"
+    },
+    {
+      "id": "the-pin-declares-the-four-clauses-and-the-two-policies",
+      "ok": true,
+      "detail": "被过筛的两个字段（reviewer、correlationId）与两种策略（复核人 refuse、关联编号 rewrite）两语言同字，四项交付要求声明为四步"
+    },
+    {
+      "id": "the-shapes-this-layer-accepts-are-the-declared-ones",
+      "ok": true,
+      "detail": "本层认识的五种形状都是封闭键集（清单 7 键、来源 3 键、材料条目 3 键、报告 9 键、报告统计 3 键），且清单固定叫「manifest.json」"
+    },
+    {
+      "id": "every-refusal-code-has-a-sentence-and-no-sentence-is-orphaned",
+      "ok": true,
+      "detail": "16 个失败码各有中文自述，且没有多余的句子"
+    },
+    {
+      "id": "the-contract-declares-the-five-field-rules",
+      "ok": true,
+      "detail": "契约声明五条字段规则：no-document-text、no-key-material、no-restored-value、no-absolute-path、closed-set"
+    },
+    {
+      "id": "the-signature-section-is-one-the-workspace-actually-has",
+      "ok": true,
+      "detail": "台账落点分节「04_审计与恢复」是工作区声明的内部目录之一（共 6 个；发布区不在其中，故写入发布区必然是越界）"
+    },
+    {
+      "id": "the-boards-own-generator-refuses-a-stale-pin",
+      "ok": true,
+      "detail": "export-signature-contract.mjs --check 认为 pin 与引擎一致（sensitive-signature-v1）"
+    },
+    {
+      "id": "the-layer-that-records-a-signature-does-not-reach-into-the-publisher",
+      "ok": true,
+      "detail": "签署层没有一行 import 指向发布层——它重复了两条规则（材料根与越界判定）而不是依赖它们，而「重复没有变成第二个答案」由产品测试负责证明，不由这份产物"
+    },
+    {
+      "id": "each-mutation-failed-exactly-where-it-was-declared-to",
+      "ok": true,
+      "detail": "11 处变异逐条命中：失败集恰好等于事前声明的集合（多一条＝有未预料的检查被触发，少一条＝该检查没被测到），且没有一行的集合里含自指的记录检查"
+    },
+    {
+      "id": "every-source-a-mutation-touched-is-bound-by-this-artifact",
+      "ok": true,
+      "detail": "变异触动的 4 份源码全部在 sourceSha256 里，「源没被动过」因此有对象可查"
+    },
+    {
+      "id": "the-mutation-record-carries-exactly-one-control",
+      "ok": true,
+      "detail": "恰有一处对照（M11：只改注释不改行为），其声明与实得都是空集——因此另 10 处的命中不是「随便改点什么都会红」"
+    },
+    {
+      "id": "the-artifact-records-no-scrubbed-value-and-no-absolute-path",
+      "ok": true,
+      "detail": "产物中不含被清洗的手机号、身份证号与姓名，也不含绝对路径、构建路径（按明文拼写搜 2 项，均 ≥8 字符；主密钥不以十六进制串为针——任何 64 位十六进制串都是满篇摘要的子串，那样的检查恒真）。复核人向量只以指纹与两语言判定进入产物（12 条），输入留在源码里"
+    },
+    {
+      "id": "the-artifact-explains-every-check-and-records-its-limits",
+      "ok": true,
+      "detail": "68 条检查各有自述且标识唯一，12 条已知限制已记录，无失败检查在自述中报成功"
+    },
+    {
+      "id": "every-clause-of-the-task-is-pinned-by-named-checks",
+      "ok": true,
+      "detail": "5 项交付要求各由 13/2/10/9/25 条具名检查钉住"
+    },
+    {
+      "id": "every-clause-of-the-task-has-a-break-aimed-at-it",
+      "ok": true,
+      "detail": "5 项交付要求各有变异瞄准：复核人=M1/M9，规则版本=M2，安全报告=M3/M4，材料哈希=M5，落点与台账=M1/M6/M7/M8/M10"
+    }
+  ],
+  "knownLimitations": [
+    "本产物是 T08.4 的交付证据：发布签署版本 sensitive-signature-v1（记录 release-signature-v1），站在 T08.3 的过筛与 T05.5 的落点判定之上。",
+    "本层保证的是「一份签署记录里可以出现什么，以及它是**关于**哪四份东西的主张」。它**不保证**「这份签署是人真的看过后按下的」：本层不做身份认证，无法区分「律师本人复核」与「有人拿着他的标识代签」。产品如何确认按下的人属界面与会话层；本层能保证的是记录里留的是谁、哪套规则、哪份报告、哪些字节。",
+    "三条主张靠**重算**而不是靠比对：规则版本读自引擎目录，报告摘要按报告正文重算，材料根从盘上逐字节重算。因此一份**一致但错误**的输入仍会通过——例如清单与报告被同一只手改得自洽，或发布目录整体被换成另一份自洽的发布。本层判的是「这四份文件彼此一致」，不是「这四份文件是对的」。",
+    "复核人是**标识**且带形状约束（`^[A-Za-z0-9._-]{1,64}$`，1–64 字符，不含空格与 `@`），因此中文姓名会被形状规则直接拒绝——这是有意的：姓名字段无法被工作台可靠地键入与比对。过筛是**形状识别**而不是语义判断，有一条已量出的边界：一个与数字**粘在一起**的手机号不满足手机号规则要求的边界，因而会被接受——这一点与 T08.3 的过筛同源，已在复核人向量表里如实记为一个「接受」行（第 12 条，按指纹可取）。要收窄它需要给过筛加语义判断，那会让两层的过筛分叉，因此本轮不改。本段刻意不写出那个拼接示例：产物里不得出现被清洗的值，而那条向量的输入留在本台源码里。",
+    "关联编号与复核人走**同一个过筛、两种策略**：复核人被拒（refuse），关联编号被改写（rewrite）。这是一处**有意与 T08.3 分叉**的设计：日志可以改写一段文本，而签名断言的是「谁」，把复核人洗掉再落盘等于记录了一个经过编辑的人。两者的一致性由「同一段手机号在两处得到不同处置」这条用例来测，而不是由注释保证。",
+    "落点固定在内部区「审计与恢复」下的固定文件名。台账是**跨案件累积**的：一份长跑的台账会一直长下去，本层不做轮转、不做保留期清理、不做归档，也不做跨进程并发写入的协调（两个进程同时追加同一份台账未被测试也未被支持）。写入用追加并 fsync 文件，但不 fsync 目录，因此崩溃后的可见性依赖文件系统。",
+    "「一个版本签一次」的判定读的是台账**当前**的内容。若台账被换掉或删掉，同一版本可以再签一次而本层不会察觉——本层不持有账本之外的任何状态，也没有把签署写进版本目录本身。要抵抗这一点需要台账之外的锚（例如把台账摘要也纳入发布），属后续工作。",
+    "发布目录整体替换（把 `release/` 换成另一份内容、摘要、清单、报告四者自洽的目录）不会被本层发现，因为本层所有的读数都来自那个目录自身。本层能保证的是「记录里的材料根等于**当前目录**的字节」，不是「等于想签的那一次」。",
+    "报告三态（ABSENT／DRIFT／BLOCKED）中，BLOCKED 只在清单**绑定了**那份被阻断的报告时才可达，现实中这意味着一次「报告说不行、发布还是发了」的发布。被阻断的报告若未被清单绑定，落到的是 DRIFT 而不是 BLOCKED——这是刻意的：前一问是「这份报告是不是这个版本的」，后一问才是「它说了什么」。",
+    "变异表是「记录」而不是「施加」：本台不做变异，声明集与实测集由一次离线测量得出后写进源码。记录本身无法证明被变异过的源文件已被逐字节还原——读一棵自己正在评分的树证明不了这件事（留在原处的变异就是那棵树）——还原由「同一版本已提交」与交付时 git status 干净来认证。",
+    "界面与 IPC 未接：本层是 main 进程可调用的库，没有面板、没有会话视图，也没有「让律师按下签署」的那个按钮。语料全部合成，productionReady=false，正式案件门禁保持关闭。",
+    "本产物绑定 desktop/shared/sensitive-contract.ts，而该文件同时被 T06.1、T06.2、T08.1、T08.2、T08.3 的验收台绑定（此即「同一文件被多块绑定 ⇒ 改一次要重跑所有绑它的验收台」那条老规矩）。同理，python-core/desensitizer_core/sensitive/__init__.py 与 tools/sensitive/sensitive_harness.py 各被 T05.1–T05.6、T08.1–T08.3 中的多份产物绑定。本轮为 T08.4 向这三份共享文件都做了增补，因此那几份产物记录的是**改动前**的哈希，它们的自检会红——重跑那几份验收台是本轮的收尾工作，而不是本层的缺陷。"
+  ],
+  "clauses": {
+    "复核人": [
+      "a-name-is-refused-because-a-signature-names-an-identifier",
+      "an-identifier-shaped-telephone-number-is-caught-by-the-screen",
+      "an-empty-reviewer-is-refused",
+      "a-reviewer-outside-the-permitted-alphabet-is-refused",
+      "an-oversized-reviewer-is-refused-by-the-length-bound",
+      "the-same-screen-gates-the-reviewer-and-rewrites-the-handle",
+      "the-reviewer-reaches-the-record-unmangled",
+      "a-handle-outside-its-alphabet-is-refused-rather-than-screened",
+      "an-empty-handle-is-refused",
+      "a-timestamp-off-its-declared-format-is-refused",
+      "an-unknown-field-is-refused-rather-than-ignored",
+      "both-languages-classify-the-reviewer-the-same-way",
+      "the-reviewer-table-contains-both-acceptances-and-refusals"
+    ],
+    "规则版本": [
+      "the-rule-version-is-read-out-of-the-engine-rather-than-taken-from-the-caller",
+      "the-two-rule-fields-are-recorded-in-the-record-itself"
+    ],
+    "安全报告": [
+      "a-release-without-a-safety-report-cannot-be-signed",
+      "a-report-that-contradicts-the-manifest-is-refused-as-drift",
+      "a-report-naming-another-release-is-refused-as-drift",
+      "a-report-of-an-unrecognised-shape-is-refused-as-drift",
+      "a-report-whose-body-was-edited-after-its-digest-is-refused",
+      "a-self-consistent-report-that-says-no-is-refused-as-blocked",
+      "a-report-that-has-not-converged-is-refused-as-blocked",
+      "the-three-report-states-are-three-distinguishable-names",
+      "the-report-is-attested-as-a-digest-and-two-counts-rather-than-attached",
+      "the-shapes-this-layer-accepts-are-the-declared-ones"
+    ],
+    "材料哈希": [
+      "a-material-whose-bytes-moved-is-refused",
+      "a-material-that-is-gone-is-refused",
+      "a-count-that-disagrees-with-the-entries-is-refused",
+      "a-path-that-climbs-out-of-the-release-is-refused-before-the-filesystem-is-asked",
+      "the-material-root-is-recomputed-from-the-bytes-rather-than-copied",
+      "the-material-root-is-recomputed-rather-than-taken-from-the-manifest",
+      "the-manifest-digest-is-the-digest-of-the-file-on-disk",
+      "a-manifest-carrying-a-field-this-layer-does-not-know-is-refused",
+      "a-manifest-whose-release-id-is-not-a-release-id-is-refused"
+    ],
+    "落点与台账": [
+      "the-field-table-is-closed-and-every-kind-is-represented",
+      "each-of-the-four-clauses-is-answered-by-a-field-of-its-own-kind",
+      "the-record-digest-covers-every-field-but-itself",
+      "a-version-that-already-has-a-signature-cannot-be-signed-again",
+      "the-ledger-accumulates-across-signatures",
+      "a-ledger-that-cannot-be-read-is-not-the-same-as-one-that-cannot-be-written",
+      "the-publish-area-is-refused-even-with-the-right-section",
+      "a-ledger-under-another-name-is-refused",
+      "a-ledger-in-another-internal-section-is-refused",
+      "a-forbidden-destination-leaves-no-half-written-file",
+      "an-empty-batch-is-refused-by-the-vocabularies-default-code",
+      "a-write-that-cannot-complete-is-named-and-leaves-no-half-file",
+      "both-languages-answer-the-destination-question-the-same-way",
+      "the-destination-table-contains-both-acceptances-and-refusals",
+      "a-destination-wrong-in-both-ways-is-refused-under-the-layers-own-code",
+      "the-signature-section-is-one-the-workspace-actually-has",
+      "the-contract-declares-the-five-field-rules",
+      "the-pin-is-the-python-engines-own-contract",
+      "the-pin-passes-its-own-schema",
+      "a-pin-that-moved-the-destination-or-lost-a-step-or-a-field-is-refused",
+      "the-pin-and-the-typescript-document-are-the-same-document",
+      "the-pin-declares-the-four-clauses-and-the-two-policies",
+      "every-refusal-code-has-a-sentence-and-no-sentence-is-orphaned",
+      "the-layer-that-records-a-signature-does-not-reach-into-the-publisher",
+      "the-boards-own-generator-refuses-a-stale-pin"
+    ]
+  },
+  "clauseCoverage": {
+    "复核人": [
+      "M1",
+      "M9"
+    ],
+    "规则版本": [
+      "M2"
+    ],
+    "安全报告": [
+      "M3",
+      "M4"
+    ],
+    "材料哈希": [
+      "M5"
+    ],
+    "落点与台账": [
+      "M1",
+      "M6",
+      "M7",
+      "M8",
+      "M10"
+    ]
+  },
+  "status": "passed"
+}

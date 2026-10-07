@@ -463,14 +463,16 @@ def _encode(document):
 def _read_document(path):
     """A JSON document from disk, or `None` when it is not one."""
     try:
-        with open(path, 'rb') as handle:
+        from desensitizer_core.sensitive import checked_io
+        with checked_io.reader(path) as handle:
             return json.loads(handle.read().decode('utf-8'))
     except (OSError, ValueError, UnicodeDecodeError):
         return None
 
 
 def _read_bytes(path):
-    with open(path, 'rb') as handle:
+    from desensitizer_core.sensitive import checked_io
+    with checked_io.reader(path) as handle:
         return handle.read()
 
 
@@ -513,7 +515,11 @@ def _write_by_single_rename(target, data, checkpoint=None, flushed=None, switche
             checkpoint(flushed)
         if before_replace is not None:
             before_replace()
-        checked_io.promote(temporary, target, identity)
+        try:
+            checked_io.promote(temporary, target, identity, _digest_bytes(data))
+        except OSError:
+            checked_io.remove_owned(temporary, identity)
+            raise
     if checkpoint is not None and switched is not None:
         checkpoint(switched)
 
@@ -827,13 +833,12 @@ def prepare(staging_dir, release_id, provenance=None):
     encoded = manifest_bytes(release_id, entries, provenance)
     manifest = json.loads(encoded)
     target = os.path.join(staging_dir, MANIFEST_NAME)
-    handle = open(target, 'wb')
-    try:
-        handle.write(encoded)
-        handle.flush()
-        os.fsync(handle.fileno())
-    finally:
-        handle.close()
+    from desensitizer_core.sensitive import checked_io
+    with checked_io.pinned_directory(staging_dir):
+        with checked_io.writer(target) as handle:
+            handle.write(encoded)
+            handle.flush()
+            os.fsync(handle.fileno())
     return {'releaseId': release_id,
             'entries': entries,
             'contentDigest': manifest['contentDigest'],

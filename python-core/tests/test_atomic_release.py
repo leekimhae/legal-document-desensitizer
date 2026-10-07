@@ -1184,7 +1184,8 @@ class AtomicReleaseTest(unittest.TestCase):
         ar.publish(self.root, 'v1', fill_candidate)
         versions = os.path.join(self.root, ar.VERSIONS_DIR)
         manifest = os.path.join(versions, 'v1', ar.MANIFEST_NAME)
-        original_stat, original_listdir, original_open = os.stat, os.listdir, open
+        from desensitizer_core.sensitive import checked_io
+        original_stat, original_listdir, original_open = os.stat, os.listdir, checked_io.reader
         for stage, target in (('versions-stat', versions), ('manifest-stat', manifest)):
             with self.subTest(stage=stage):
                 def denied(path, *args, **kwargs):
@@ -1207,7 +1208,7 @@ class AtomicReleaseTest(unittest.TestCase):
             if os.fspath(path) == manifest:
                 raise PermissionError(13, 'access denied', manifest)
             return original_open(path, *args, **kwargs)
-        with patch('builtins.open', side_effect=denied_open):
+        with patch.object(checked_io, 'reader', side_effect=denied_open):
             with self.assertRaises(ar.AtomicReleaseError) as caught:
                 ar.inspect(self.root)
         self.assertEqual(caught.exception.code, ar.CODE_CANDIDATE_INVALID)

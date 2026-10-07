@@ -1,0 +1,68 @@
+✖ fresh remaining-entry repairs add three scoped cards without closing the unresolved gates (3.0403ms)
+✖ remaining-entry cards reject incomplete, skipped or unbound verification (0.3704ms)
+✔ explicit source revalidation keeps retained repair historical and returns all first three gates to pending (12.7882ms)
+✔ closeout receipt adds exactly five independently verified cards without upgrading historical signing (1.3961ms)
+✔ HTTP permits historical repair only under explicit revalidation and hashes all new closeout bindings (139.6125ms)
+✔ repair progress is separate from failed acceptance evidence (0.6766ms)
+✔ verified repair overrides exactly two findings while preserving pending gates (0.2954ms)
+✔ repair receipt becomes unconfirmed when bound source drifts (6.884ms)
+✔ registered WB-05 results keep passed, failed, blocked and pending distinct (0.5966ms)
+✔ a summary success flag cannot erase failed gates or imply live execution (0.5899ms)
+✔ missing, duplicate, foreign or unknown-state gates fail visibly (0.1532ms)
+✔ untrusted evidence identifiers are escaped in HTML, and timestamps stay distinct (0.3825ms)
+✔ snapshot re-reads evidence and does not mutate it (4.3955ms)
+✔ HTTP only serves read-only known routes and fails closed on invalid evidence (42.7695ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 12
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.6558
+
+✖ failing tests:
+
+test at artifacts\WB-05\task-dashboard.test.mjs:53:1
+✖ fresh remaining-entry repairs add three scoped cards without closing the unresolved gates (3.0403ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      blocked: 1,
+      failed: 0,
+  +   passed: 8,
+  -   passed: 11,
+      pending: 1
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/task-dashboard.test.mjs:55:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { passed: 8, failed: 0, blocked: 1, pending: 1 },
+    expected: { passed: 11, failed: 0, blocked: 1, pending: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-05\task-dashboard.test.mjs:60:1
+✖ remaining-entry cards reject incomplete, skipped or unbound verification (0.3704ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/task-dashboard.test.mjs:65:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /入口复验/u,
+    operator: 'throws',
+    diff: 'simple'
+  }

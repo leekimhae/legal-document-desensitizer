@@ -1,0 +1,34 @@
+✔ signature producer normalizes CRLF only; meaningful source drift still fails (1.6559ms)
+✔ fresh signature measurements require complete producer and mutation observations (0.7815ms)
+✔ partial, zero-count or unsuccessful producer cannot be registered (3.5478ms)
+✔ missing, duplicate or unrestored mutations cannot be registered (0.3922ms)
+✔ mutation observations must match the producer and retain the empty control (0.4577ms)
+✔ verification accepts complete measured output and current bindings (4.0655ms)
+✔ verification rejects nonzero exits and incomplete counters (0.8148ms)
+✔ verification rejects skips and incomplete Python output (2.538ms)
+✔ verification rejects source drift and empty bindings (1.6753ms)
+✔ fresh remaining-entry repairs add three scoped cards without closing the unresolved gates (14.7349ms)
+✔ remaining-entry cards reject incomplete, skipped or unbound verification (1.257ms)
+✔ explicit source revalidation keeps retained repair historical and returns all first three gates to pending (0.6846ms)
+✔ closeout receipt adds exactly five independently verified cards without upgrading historical signing (1.1705ms)
+✔ HTTP permits historical repair only under explicit revalidation and hashes all new closeout bindings (112.8805ms)
+✔ repair progress is separate from failed acceptance evidence (0.6951ms)
+✔ verified repair overrides exactly two findings while preserving pending gates (0.3123ms)
+✔ repair receipt becomes unconfirmed when bound source drifts (7.4487ms)
+✔ registered WB-05 results keep passed, failed, blocked and pending distinct (0.8063ms)
+✔ a summary success flag cannot erase failed gates or imply live execution (0.5769ms)
+✔ missing, duplicate, foreign or unknown-state gates fail visibly (0.2079ms)
+✔ untrusted evidence identifiers are escaped in HTML, and timestamps stay distinct (0.4086ms)
+✔ snapshot re-reads evidence and does not mutate it (6.2162ms)
+✔ HTTP only serves read-only known routes and fails closed on invalid evidence (34.9487ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (8.0188ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (1.4712ms)
+✔ initial project guidance remains bounded as historical records accumulate (0.4791ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 325.0391

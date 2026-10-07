@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
-import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rename, link, symlink, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -14,6 +14,7 @@ import { nativeSecretPrompt } from '../../desktop/electron/case/secret-prompt.ts
 import { NativeHostTransport } from '../../desktop/electron/sidecar/host-transport.ts';
 import { createRuntimePrivacy } from './wb05-runtime-privacy.mjs';
 import { createReleaseBridge } from '../../desktop/shared/release-client.ts';
+import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 
 async function recoveryFixture(t, collectSecret) {
   assert.equal(existsSync('desktop/electron/release/release-recovery-engine-session.ts'), true);
@@ -57,6 +58,42 @@ print(json.dumps({'envelope':e,'receipt':v.receipt(e),'salt':base64.b64encode(pa
   return { ...api, deps, workspaceId, caseRoot, directory, stages, privacy, privacyWitness, checkPrivacy,
     prompts: () => prompts };
 }
+
+test('Main recovery refuses actual mapping and salt replacements before starting a worker or prompt', async t => {
+  for (const filename of ['mapping.json', 'vault-passphrase.json']) {
+    for (const attack of ['hardlink', 'junction']) {
+      await t.test(`${filename} ${attack}`, async sub => {
+        const f = await recoveryFixture(sub, async () => { throw Error('MUST_NOT_PROMPT'); });
+        const section = join(f.caseRoot, '03_实体与映射'), target = join(section, filename);
+        const outside = join(f.caseRoot, 'outside'); await mkdir(outside);
+        const external = join(outside, filename), bytes = await readFile(target);
+        await writeFile(external, bytes);
+        const read = NativePathBroker.prototype.read;
+        let reached = false;
+        NativePathBroker.prototype.read = async function(path, ...args) {
+          if (path === target && !reached) {
+            if (attack === 'hardlink') { await rm(target); await link(external, target); }
+            else { await rename(section, `${section}.retired`); await symlink(outside, section, 'junction'); }
+            reached = true;
+          }
+          return read.call(this, path, ...args);
+        };
+        try {
+          await assert.rejects(f.openReleaseRecoveryEngineSession(f.deps, f.workspaceId,
+            new AbortController().signal), error => {
+              f.privacy.checkValue('main-recovery-path-refusal', error);
+              return ['PATH_LINK', 'PATH_CHANGED'].includes(error.code);
+            });
+        } finally { NativePathBroker.prototype.read = read; }
+        assert.equal(reached, true);
+        assert.equal(f.prompts(), 0);
+        assert.deepEqual(f.stages, []);
+        assert.deepEqual(await readFile(external), bytes);
+        await withCaseLock(f.caseRoot, async () => {});
+      });
+    }
+  }
+});
 async function confirmedEngine(f, lifetime) {
   const engine = await f.openReleaseRecoveryEngineSession(f.deps, f.workspaceId, lifetime.signal);
   const confirmation = await engine.confirm({ protocolVersion: 1, action: 'recovery.confirm', workspaceId: f.workspaceId,

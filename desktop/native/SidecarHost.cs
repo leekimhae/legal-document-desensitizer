@@ -368,15 +368,22 @@ public static class SidecarHost {
         }
         RecoveryPhase++;
     }
-    static void ValidateSignatureParams(Dictionary<string,object> p){
-        if(p.Count!=8)Fail("HOST_PROTOCOL");
-        Keys(p,"manifestBase64","manifestSha256","report","materialReadings","reviewer","signedAt","correlationId","ledgerBase64");
+    static void ValidateSignatureParams(Dictionary<string,object> p,string caseId){
+        if(p.Count!=(p.ContainsKey("publicationBinding")?9:8))Fail("HOST_PROTOCOL");
+        if(p.ContainsKey("publicationBinding"))Keys(p,"manifestBase64","manifestSha256","report","materialReadings","reviewer","signedAt","correlationId","ledgerBase64","publicationBinding");
+        else Keys(p,"manifestBase64","manifestSha256","report","materialReadings","reviewer","signedAt","correlationId","ledgerBase64");
         if(!Regex.IsMatch(Text(p,"manifestSha256"),"^[a-f0-9]{64}$")||
            Text(p,"manifestBase64").Length>1048576||
            Text(p,"reviewer").Length>64||Text(p,"signedAt").Length>30)Fail("HOST_PROTOCOL");
         Uuid(Text(p,"correlationId"));List(p,"materialReadings",1,4096);
         if(p["report"]!=null&&!(p["report"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
         if(p["ledgerBase64"]!=null&&(!(p["ledgerBase64"] is string)||((string)p["ledgerBase64"]).Length>1048576))Fail("HOST_PROTOCOL");
+        if(p.ContainsKey("publicationBinding")){
+            var binding=Child(p,"publicationBinding");if(binding.Count!=4)Fail("HOST_PROTOCOL");
+            Keys(binding,"workspaceId","epochId","headDigest","sourcePlanDigest");Uuid(Text(binding,"workspaceId"));Uuid(Text(binding,"epochId"));
+            if(Text(binding,"workspaceId")!=caseId||!Regex.IsMatch(Text(binding,"headDigest"),"^[a-f0-9]{64}$")||
+               !Regex.IsMatch(Text(binding,"sourcePlanDigest"),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
+        }
     }
     static void ValidateSafeTextParams(Dictionary<string,object> p){
         var input=Child(p,"input");
@@ -521,7 +528,7 @@ public static class SidecarHost {
         else if(method=="document.convert")ValidateDocumentParams(p,false);
         else if(method=="document.pdf-sample")ValidateDocumentParams(p,true);
         else if(method=="sensitive.audit-read"||method=="sensitive.audit-verify"){Integer(d,"timeoutMs",1,60000);ValidateAuditParams(p,method=="sensitive.audit-verify");}
-        else if(method=="sensitive.signature")ValidateSignatureParams(p);
+        else if(method=="sensitive.signature")ValidateSignatureParams(p,Text(d,"caseId"));
         else if(method=="sensitive.recovery-session"){Integer(d,"timeoutMs",1,600000);ValidateRecoveryParams(p);}
         else if(IsCaseMethod(method)){
             ValidateCaseParams(p);

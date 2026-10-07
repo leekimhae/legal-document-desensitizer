@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {signaturePublicationBindingSchema} from './signature-v2-contract.ts';
 import { ERROR_MESSAGES, errorSchema, uuidSchema } from './ipc-contract.ts';
 import { ocrResultSchema } from './ocr-contract.ts';
 import { releaseRecoverViewSchema, releaseStatusViewSchema, recoveryWarningViewSchema,
@@ -154,10 +155,12 @@ export const signatureParamsSchema = z.strictObject({
     byteSize: z.number().int().min(0).max(1_048_576), digest })).min(1).max(4096),
   reviewer: z.string().min(1).max(64), signedAt: z.string().min(20).max(30),
   correlationId: uuidSchema, ledgerBase64: z.string().max(MAX_FRAME_BYTES).nullable(),
+  publicationBinding: signaturePublicationBindingSchema.optional(),
 });
 const signatureRequest = z.strictObject({ ...identity, type: z.literal('request'),
   method: z.literal('sensitive.signature'), params: signatureParamsSchema,
-  timeoutMs: z.number().int().min(1).max(600_000) });
+  timeoutMs: z.number().int().min(1).max(600_000) }).refine(request=>!request.params.publicationBinding||
+    request.params.publicationBinding.workspaceId===request.caseId,'Signature workspace binding mismatch');
 export const recoveryCommitContextSchema = z.strictObject({ operationId: uuidSchema,
   requestDigest: digest, inputDigest: digest, preStateDigest: digest.nullable() });
 export const recoverySessionParamsSchema = z.strictObject({

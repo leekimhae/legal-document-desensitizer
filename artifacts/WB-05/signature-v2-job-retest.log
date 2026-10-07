@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: WB05 Main signs protected v2 facts and replays one exact head attestation
+ok 1 - WB05 Main signs protected v2 facts and replays one exact head attestation
+  ---
+  duration_ms: 3145.9795
+  type: 'test'
+  ...
+# Subtest: WB05 a new activated head during calculation refuses before signature append
+not ok 2 - WB05 a new activated head during calculation refuses before signature append
+  ---
+  duration_ms: 2261.422
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-sign-job.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    Error: STATE_CONFLICT
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-sign-job.test.mjs:54:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 rollback to identical material requires a fresh head signature and token
+not ok 3 - WB05 rollback to identical material requires a fresh head signature and token
+  ---
+  duration_ms: 2325.1976
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-sign-job.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: 'STATE_CONFLICT'
+  code: 'STATE_CONFLICT'
+  stack: |-
+    PublicationGenerationStore.rollback (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-generation-store.ts:246:137)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-sign-job.test.mjs:59:67)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 signature append excludes a token already used by a case generation
+ok 4 - WB05 signature append excludes a token already used by a case generation
+  ---
+  duration_ms: 2014.2414
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10105.8855

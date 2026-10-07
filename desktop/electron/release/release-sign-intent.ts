@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { releaseSignedSchema } from '../../shared/release-actions-contract.ts';
 import { canonicalJson } from '../case/commit-container.ts';
 import { appendLine, readLedger } from '../case/commit-store.ts';
+import {appendStorageAdmission} from '../case/case-storage.ts';
+import {signaturePublicationBindingSchema,type SignaturePublicationBinding} from '../../shared/signature-v2-contract.ts';
 import { admit, buildRow, foldLedger, nextSeq, serializeRow, IDEMPOTENCY_MAX_ROWS,
   type LedgerRow } from '../case/idempotency-ledger.ts';
 import { exists } from '../workspace/recovery-io.ts';
@@ -14,9 +16,9 @@ import { signatureCalculationSchema } from './release-sign-engine-session.ts';
 export const SIGNATURE_ARTIFACT = '04_审计与恢复/release-signatures.jsonl';
 const sha = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 const refuse = (code: string): never => { throw new SidecarError(code); };
-export function signRequestDigest(input: ReleaseSignInput): string {
+export function signRequestDigest(input: ReleaseSignInput,binding?:SignaturePublicationBinding): string {
   const { requestId: _requestId, clientToken: _token, ...semantic } = input;
-  return sha(canonicalJson(semantic));
+  return sha(canonicalJson(binding?{...semantic,publicationBinding:binding}:semantic));
 }
 export async function readSignatureLedger(broker: NativePathBroker, caseRoot: string): Promise<Buffer | null> {
   const path = join(caseRoot, ...SIGNATURE_ARTIFACT.split('/'));
@@ -55,7 +57,10 @@ function observesSegment(row: LedgerRow, bytes: Buffer | null): boolean {
 /** Append intents use the existing row/admission/CAS primitives in the same
  * case critical section. Recovery compares the exact appended segment and its
  * old prefix, so later signatures do not erase a prior intent's proof. */
-export async function openSignIntent(broker: NativePathBroker, caseRoot: string, input: ReleaseSignInput) {
+export async function openSignIntent(broker: NativePathBroker, caseRoot: string, input: ReleaseSignInput,binding?:SignaturePublicationBinding) {
+  if(binding)signaturePublicationBindingSchema.parse(binding);
+  const storageCode=await appendStorageAdmission(broker,caseRoot,input.workspaceId,input.clientToken);
+  if(storageCode)return refuse(storageCode);
   let rows = await rowsInLock(broker, caseRoot);
   const before = await readSignatureLedger(broker, caseRoot);
   const fold = foldLedger(rows);
@@ -95,13 +100,15 @@ export async function openSignIntent(broker: NativePathBroker, caseRoot: string,
       const ids = new Set<string>();
       for (const text of new TextDecoder('utf-8', { fatal: true }).decode(before).slice(0, -1).split('\n')) {
         const reading = signatureCalculationSchema.safeParse({ line: `${text}\n`, record: JSON.parse(text) });
-        if (!reading.success || ids.has(reading.data.record.releaseId)) return refuse('SENSITIVE_SIGN_LEDGER_INVALID');
-        ids.add(reading.data.record.releaseId);
+        if(!reading.success)return refuse('SENSITIVE_SIGN_LEDGER_INVALID');
+        const record=reading.data.record,key=record.recordVersion==='release-signature-v2'
+          ?[record.recordVersion,record.workspaceId,record.epochId,record.headDigest].join(':'):record.releaseId;
+        if(ids.has(key))return refuse('SENSITIVE_SIGN_LEDGER_INVALID');ids.add(key);
       }
     } catch { return refuse('SENSITIVE_SIGN_LEDGER_INVALID'); }
   }
   rows = await rowsInLock(broker, caseRoot);
-  const requestDigest = signRequestDigest(input);
+  const requestDigest = signRequestDigest(input,binding);
   const decision = admit(foldLedger(rows), { workspaceId: input.workspaceId, action: input.action,
     token: input.clientToken, requestDigest });
   if (decision.kind === 'token-reused') return refuse('IDEMPOTENCY_TOKEN_REUSED');
@@ -118,6 +125,9 @@ export async function openSignIntent(broker: NativePathBroker, caseRoot: string,
       const parsed = signatureCalculationSchema.safeParse(raw);
       if (!parsed.success) return refuse('INVALID_RESPONSE');
       const record = parsed.data.record;
+      if(binding&&(record.recordVersion!=='release-signature-v2'||Object.entries(binding).some(([key,value])=>
+        record[key as keyof SignaturePublicationBinding]!==value)))return refuse('INVALID_RESPONSE');
+      if(!binding&&record.recordVersion!=='release-signature-v1')return refuse('INVALID_RESPONSE');
       const result = releaseSignedSchema.parse({ releaseId: record.releaseId,
         manifestSha256: record.manifestDigest, safetyReportDigest: record.reportDigest,
         reviewer: record.reviewer, signedAt: record.signedAt, recordDigest: record.recordDigest });

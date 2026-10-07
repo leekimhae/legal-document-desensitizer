@@ -78,6 +78,8 @@
 - [ ] v2 签署独立 schema，签署/授权全程持有同代材料；不授整个发布根，不使用目录枚举/通配读取；撤销/到期释放。
 - [ ] 真实授权/签署变异与正常对照 GREEN，源码/契约/生产者更新，日志及本地提交。
 
+**签署后端子检查点**：独立 v2 schema/pin 与纯引擎绑定 workspace/epoch/head/plan、实际清单及材料；Main 同代保护、最终案件头复核、跨协议 token 排斥与丢回包对账已接线。Python 新旧签署 91/91，相关通道/控制器/导航 56/56，Main 当前五项 5/5、实际宿主请求校验 1/1；真实 v2 隔离计算失败后定向复验 1/1。旧链在前次组合检查通过，组合仍保留最初 v2 失败，不改写成整组通过。本阶段非来源冻结正式复验；授权/到期释放、完整生产者及 UI 仍待完成。
+
 ## Task 6: 产品 UI、v1 只读及显式副本迁移
 
 **Files:** workspace contract/controller/store、preload/register、WorkspacePanel/App/业务面板；新 migration coordinator/session/journal、worker 重加密操作、相应 TS/Python/UI 测试。

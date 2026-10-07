@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: WB05 Main signs protected v2 facts and replays one exact head attestation
+ok 1 - WB05 Main signs protected v2 facts and replays one exact head attestation
+  ---
+  duration_ms: 3234.0175
+  type: 'test'
+  ...
+# Subtest: WB05 a new activated head during calculation refuses before signature append
+ok 2 - WB05 a new activated head during calculation refuses before signature append
+  ---
+  duration_ms: 2445.2272
+  type: 'test'
+  ...
+# Subtest: WB05 rollback to identical material requires a fresh head signature and token
+ok 3 - WB05 rollback to identical material requires a fresh head signature and token
+  ---
+  duration_ms: 4223.2624
+  type: 'test'
+  ...
+# Subtest: WB05 signature append excludes a token already used by a case generation
+ok 4 - WB05 signature append excludes a token already used by a case generation
+  ---
+  duration_ms: 2083.2009
+  type: 'test'
+  ...
+# Subtest: WB05 lost signature append reply retains operationId and retry observes the exact line
+ok 5 - WB05 lost signature append reply retains operationId and retry observes the exact line
+  ---
+  duration_ms: 2982.6402
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15286.3316

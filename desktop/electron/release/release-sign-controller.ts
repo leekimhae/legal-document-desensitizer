@@ -1,4 +1,5 @@
 import { releaseSignedSchema } from '../../shared/release-actions-contract.ts';
+import {SignatureOutcomeUncertain} from './release-sign-v2.ts';
 import { matchesReleaseResponse, releaseErrorCodeSchema, releaseFailure,
   type ReleaseRequest, type ReleaseResponse } from '../../shared/release-contract.ts';
 
@@ -26,7 +27,8 @@ export function createReleaseSignController(deps: ReleaseSignDeps) {
       } catch (error) {
         const code = error && typeof error === 'object' && 'code' in error ? error.code : null;
         const parsed = releaseErrorCodeSchema.safeParse(code);
-        return releaseFailure(input.requestId, parsed.success ? parsed.data : 'INTERNAL_ERROR');
+        return releaseFailure(input.requestId, parsed.success ? parsed.data : 'INTERNAL_ERROR',undefined,
+          error instanceof SignatureOutcomeUncertain?error.operationId:undefined);
       }
     },
   };

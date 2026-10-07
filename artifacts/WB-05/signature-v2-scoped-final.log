@@ -1,0 +1,346 @@
+TAP version 13
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 1 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 9.5909
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 2 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.3623
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 3 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.6234
+  type: 'test'
+  ...
+# Subtest: stale release refusals may carry ordered named readiness blockers only
+ok 4 - stale release refusals may carry ordered named readiness blockers only
+  ---
+  duration_ms: 3.5286
+  type: 'test'
+  ...
+# Subtest: an adoption intent names the exact unclaimed release it may make current
+ok 5 - an adoption intent names the exact unclaimed release it may make current
+  ---
+  duration_ms: 0.7729
+  type: 'test'
+  ...
+# Subtest: the wired set is exactly fourteen implemented release actions
+ok 6 - the wired set is exactly fourteen implemented release actions
+  ---
+  duration_ms: 0.1039
+  type: 'test'
+  ...
+# Subtest: every wired action parses its own request and nothing else
+ok 7 - every wired action parses its own request and nothing else
+  ---
+  duration_ms: 5.6851
+  type: 'test'
+  ...
+# Subtest: unknown actions and unwired names are refused by the request schema
+ok 8 - unknown actions and unwired names are refused by the request schema
+  ---
+  duration_ms: 0.2402
+  type: 'test'
+  ...
+# Subtest: an unknown field is refused for every wired action, and a missing one too
+ok 9 - an unknown field is refused for every wired action, and a missing one too
+  ---
+  duration_ms: 0.4563
+  type: 'test'
+  ...
+# Subtest: a workspace identifier that cannot be the active case is refused
+ok 10 - a workspace identifier that cannot be the active case is refused
+  ---
+  duration_ms: 1.0302
+  type: 'test'
+  ...
+# Subtest: the refusal vocabulary is a closed set, in both directions
+ok 11 - the refusal vocabulary is a closed set, in both directions
+  ---
+  duration_ms: 3.2539
+  type: 'test'
+  ...
+# Subtest: the path family equals the codes the path implementation actually raises
+ok 12 - the path family equals the codes the path implementation actually raises
+  ---
+  duration_ms: 0.5498
+  type: 'test'
+  ...
+# Subtest: a refusal is admissible for every action, and never carries a result
+ok 13 - a refusal is admissible for every action, and never carries a result
+  ---
+  duration_ms: 1.2817
+  type: 'test'
+  ...
+# Subtest: a response belonging to another action is refused
+ok 14 - a response belonging to another action is refused
+  ---
+  duration_ms: 6.0623
+  type: 'test'
+  ...
+# Subtest: rollback reports the version it replaced without invented publish checkpoints
+ok 15 - rollback reports the version it replaced without invented publish checkpoints
+  ---
+  duration_ms: 0.0981
+  type: 'test'
+  ...
+# Subtest: the plan view binds a one-time release ID and digest exactly when publishable
+ok 16 - the plan view binds a one-time release ID and digest exactly when publishable
+  ---
+  duration_ms: 0.489
+  type: 'test'
+  ...
+# Subtest: publish must return the release ID issued by its plan alongside that plan digest
+ok 17 - publish must return the release ID issued by its plan alongside that plan digest
+  ---
+  duration_ms: 0.2318
+  type: 'test'
+  ...
+# Subtest: plan, publish and explicit adoption bind the lawyer-confirmed preview digest
+ok 18 - plan, publish and explicit adoption bind the lawyer-confirmed preview digest
+  ---
+  duration_ms: 0.2854
+  type: 'test'
+  ...
+# Subtest: the status view can hold an old current version and an unclaimed candidate at once
+ok 19 - the status view can hold an old current version and an unclaimed candidate at once
+  ---
+  duration_ms: 0.3566
+  type: 'test'
+  ...
+# Subtest: the recovery report does not equate "nothing repaired" with "nothing published"
+ok 20 - the recovery report does not equate "nothing repaired" with "nothing published"
+  ---
+  duration_ms: 0.2053
+  type: 'test'
+  ...
+# Subtest: the recovery actions are the engine’s `action:object` strings, not any string
+ok 21 - the recovery actions are the engine’s `action:object` strings, not any string
+  ---
+  duration_ms: 0.2914
+  type: 'test'
+  ...
+# Subtest: a left-unrecognised name may be any file name the filesystem allows
+ok 22 - a left-unrecognised name may be any file name the filesystem allows
+  ---
+  duration_ms: 0.2723
+  type: 'test'
+  ...
+# Subtest: the checkpoint list is the publish pin, not a second list
+ok 23 - the checkpoint list is the publish pin, not a second list
+  ---
+  duration_ms: 0.098
+  type: 'test'
+  ...
+# Subtest: access.read admits one material or a Main-mediated root marker, never a query result
+ok 24 - access.read admits one material or a Main-mediated root marker, never a query result
+  ---
+  duration_ms: 0.8165
+  type: 'test'
+  ...
+# Subtest: the granted lease and the reviewer field are bounded where the design says
+ok 25 - the granted lease and the reviewer field are bounded where the design says
+  ---
+  duration_ms: 0.3874
+  type: 'test'
+  ...
+# Subtest: a read request may name the release’s own files and nothing outside it
+ok 26 - a read request may name the release’s own files and nothing outside it
+  ---
+  duration_ms: 0.4991
+  type: 'test'
+  ...
+# Subtest: sign request admits exactly the approved scalar binding
+ok 27 - sign request admits exactly the approved scalar binding
+  ---
+  duration_ms: 2.8329
+  type: 'test'
+  ...
+# Subtest: sign returns fixed metadata bound to request, never document or ledger
+ok 28 - sign returns fixed metadata bound to request, never document or ledger
+  ---
+  duration_ms: 3.5674
+  type: 'test'
+  ...
+# Subtest: existing signature refusals remain named channel responses
+ok 29 - existing signature refusals remain named channel responses
+  ---
+  duration_ms: 1.0918
+  type: 'test'
+  ...
+# Subtest: sign controller checks liveness, cancellation and the exact job answer
+ok 30 - sign controller checks liveness, cancellation and the exact job answer
+  ---
+  duration_ms: 69.9641
+  type: 'test'
+  ...
+# Subtest: signature record digest keeps its pinned 32 hex width; release bindings keep 64
+ok 31 - signature record digest keeps its pinned 32 hex width; release bindings keep 64
+  ---
+  duration_ms: 0.4319
+  type: 'test'
+  ...
+# Subtest: append before acknowledgement is reconciled once on restart and token replay
+ok 32 - append before acknowledgement is reconciled once on restart and token replay
+  ---
+  duration_ms: 360.4629
+  type: 'test'
+  ...
+# Subtest: a partial signing line is indeterminate and never silently repaired
+ok 33 - a partial signing line is indeterminate and never silently repaired
+  ---
+  duration_ms: 206.3628
+  type: 'test'
+  ...
+# Subtest: standalone truncated ledger preserves bytes and records only safe refusal metadata
+ok 34 - standalone truncated ledger preserves bytes and records only safe refusal metadata
+  ---
+  duration_ms: 113.3572
+  type: 'test'
+  ...
+# Subtest: malformed complete line remains invalid, and empty ledger permits signing
+ok 35 - malformed complete line remains invalid, and empty ledger permits signing
+  ---
+  duration_ms: 204.7996
+  type: 'test'
+  ...
+# Subtest: refusal receipt directory replacement is denied without writing outside
+ok 36 - refusal receipt directory replacement is denied without writing outside
+  ---
+  duration_ms: 102.8541
+  type: 'test'
+  ...
+# Subtest: replay survives a later signature but detects mutation of its own segment
+ok 37 - replay survives a later signature but detects mutation of its own segment
+  ---
+  duration_ms: 380.9118
+  type: 'test'
+  ...
+# Subtest: sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation
+ok 38 - sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation
+  ---
+  duration_ms: 3.4693
+  type: 'test'
+  ...
+# Subtest: coalesced messages preserve order and strict UTF-8 Chinese errors round-trip
+ok 39 - coalesced messages preserve order and strict UTF-8 Chinese errors round-trip
+  ---
+  duration_ms: 1.7143
+  type: 'test'
+  ...
+# Subtest: Agent material conversation admits worker completion after checking
+ok 40 - Agent material conversation admits worker completion after checking
+  ---
+  duration_ms: 2.6233
+  type: 'test'
+  ...
+# Subtest: a named sensitive-engine refusal crosses the worker frame unchanged
+ok 41 - a named sensitive-engine refusal crosses the worker frame unchanged
+  ---
+  duration_ms: 1.1304
+  type: 'test'
+  ...
+# Subtest: invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder
+ok 42 - invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder
+  ---
+  duration_ms: 1.1683
+  type: 'test'
+  ...
+# Subtest: unapproved payloads cannot be encoded for a sidecar
+ok 43 - unapproved payloads cannot be encoded for a sidecar
+  ---
+  duration_ms: 0.1927
+  type: 'test'
+  ...
+# Subtest: publish sidecar methods require pinned root, a closed operation and no frame SID
+ok 44 - publish sidecar methods require pinned root, a closed operation and no frame SID
+  ---
+  duration_ms: 10.3626
+  type: 'test'
+  ...
+# Subtest: publish inspection accepts its complete progress stage before the terminal receipt
+ok 45 - publish inspection accepts its complete progress stage before the terminal receipt
+  ---
+  duration_ms: 0.5128
+  type: 'test'
+  ...
+# Subtest: publish recovery and rollback accept only their ordered progress stages
+ok 46 - publish recovery and rollback accept only their ordered progress stages
+  ---
+  duration_ms: 0.5142
+  type: 'test'
+  ...
+# Subtest: sealed publication accepts the engine checkpoints in order before its terminal receipt
+ok 47 - sealed publication accepts the engine checkpoints in order before its terminal receipt
+  ---
+  duration_ms: 1.7969
+  type: 'test'
+  ...
+# Subtest: case safe-text method has a closed small-frame reference and body-free receipt
+ok 48 - case safe-text method has a closed small-frame reference and body-free receipt
+  ---
+  duration_ms: 2.1511
+  type: 'test'
+  ...
+# Subtest: conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages
+ok 49 - conversation rejects cross-job references, sequence gaps and duplicate or late terminal messages
+  ---
+  duration_ms: 0.7113
+  type: 'test'
+  ...
+# Subtest: progress cannot regress and cancellation prevents later success
+ok 50 - progress cannot regress and cancellation prevents later success
+  ---
+  duration_ms: 0.7876
+  type: 'test'
+  ...
+# Subtest: sidecar deadline emits timeout cancellation and demands termination after its grace period
+ok 51 - sidecar deadline emits timeout cancellation and demands termination after its grace period
+  ---
+  duration_ms: 0.2626
+  type: 'test'
+  ...
+# Subtest: cancellation drains in-flight progress and accepts an error while preserving the local cancellation result
+ok 52 - cancellation drains in-flight progress and accepts an error while preserving the local cancellation result
+  ---
+  duration_ms: 0.1468
+  type: 'test'
+  ...
+# Subtest: wire error codes cannot be paired with a contradictory fixed message
+ok 53 - wire error codes cannot be paired with a contradictory fixed message
+  ---
+  duration_ms: 0.2965
+  type: 'test'
+  ...
+# Subtest: v2 signature calculation accepts closed activation binding and detects changed bindings
+ok 54 - v2 signature calculation accepts closed activation binding and detects changed bindings
+  ---
+  duration_ms: 4.3609
+  type: 'test'
+  ...
+# Subtest: v2 signature wire binding is closed; v1 requests retain their original shape
+ok 55 - v2 signature wire binding is closed; v1 requests retain their original shape
+  ---
+  duration_ms: 1.9536
+  type: 'test'
+  ...
+# Subtest: v2 signature has a separate strict schema pin
+ok 56 - v2 signature has a separate strict schema pin
+  ---
+  duration_ms: 4.15
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2865.8266

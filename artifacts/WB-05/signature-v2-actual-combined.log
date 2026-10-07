@@ -1,0 +1,162 @@
+TAP version 13
+# Subtest: sign request admits exactly the approved scalar binding
+ok 1 - sign request admits exactly the approved scalar binding
+  ---
+  duration_ms: 2.5922
+  type: 'test'
+  ...
+# Subtest: sign returns fixed metadata bound to request, never document or ledger
+ok 2 - sign returns fixed metadata bound to request, never document or ledger
+  ---
+  duration_ms: 3.3127
+  type: 'test'
+  ...
+# Subtest: existing signature refusals remain named channel responses
+ok 3 - existing signature refusals remain named channel responses
+  ---
+  duration_ms: 0.8173
+  type: 'test'
+  ...
+# Subtest: sign controller checks liveness, cancellation and the exact job answer
+ok 4 - sign controller checks liveness, cancellation and the exact job answer
+  ---
+  duration_ms: 62.3977
+  type: 'test'
+  ...
+# Subtest: signature record digest keeps its pinned 32 hex width; release bindings keep 64
+ok 5 - signature record digest keeps its pinned 32 hex width; release bindings keep 64
+  ---
+  duration_ms: 0.3978
+  type: 'test'
+  ...
+# Subtest: append before acknowledgement is reconciled once on restart and token replay
+ok 6 - append before acknowledgement is reconciled once on restart and token replay
+  ---
+  duration_ms: 326.3804
+  type: 'test'
+  ...
+# Subtest: a partial signing line is indeterminate and never silently repaired
+ok 7 - a partial signing line is indeterminate and never silently repaired
+  ---
+  duration_ms: 205.7637
+  type: 'test'
+  ...
+# Subtest: standalone truncated ledger preserves bytes and records only safe refusal metadata
+ok 8 - standalone truncated ledger preserves bytes and records only safe refusal metadata
+  ---
+  duration_ms: 114.3036
+  type: 'test'
+  ...
+# Subtest: malformed complete line remains invalid, and empty ledger permits signing
+ok 9 - malformed complete line remains invalid, and empty ledger permits signing
+  ---
+  duration_ms: 214.1049
+  type: 'test'
+  ...
+# Subtest: refusal receipt directory replacement is denied without writing outside
+ok 10 - refusal receipt directory replacement is denied without writing outside
+  ---
+  duration_ms: 107.1147
+  type: 'test'
+  ...
+# Subtest: replay survives a later signature but detects mutation of its own segment
+ok 11 - replay survives a later signature but detects mutation of its own segment
+  ---
+  duration_ms: 337.8158
+  type: 'test'
+  ...
+# Subtest: Main signs native-read facts and replay performs no second engine calculation
+ok 12 - Main signs native-read facts and replay performs no second engine calculation
+  ---
+  duration_ms: 770.1804
+  type: 'test'
+  ...
+# Subtest: changed current report/readiness is refused before calculation or signing
+ok 13 - changed current report/readiness is refused before calculation or signing
+  ---
+  duration_ms: 294.284
+  type: 'test'
+  ...
+# Subtest: material changed while engine calculates is refused before append
+ok 14 - material changed while engine calculates is refused before append
+  ---
+  duration_ms: 429.6781
+  type: 'test'
+  ...
+# sign-stage 2026-10-07T11:16:46.011Z preparing 
+# sign-stage 2026-10-07T11:17:17.675Z prepared 
+# sign-stage 2026-10-07T11:17:17.703Z started 
+# sign-stage 2026-10-07T11:17:17.783Z starting 0
+# sign-stage 2026-10-07T11:17:17.783Z checking 10
+# sign-stage 2026-10-07T11:17:17.829Z exited 
+# sign-stage 2026-10-07T11:17:47.971Z cleaned 
+# Subtest: Main commits the actual AppContainer engine line and replays without another host
+ok 15 - Main commits the actual AppContainer engine line and replays without another host
+  ---
+  duration_ms: 62435.5219
+  type: 'test'
+  ...
+# Subtest: WB05 Main signs protected v2 facts and replays one exact head attestation
+ok 16 - WB05 Main signs protected v2 facts and replays one exact head attestation
+  ---
+  duration_ms: 3287.3084
+  type: 'test'
+  ...
+# Subtest: WB05 a new activated head during calculation refuses before signature append
+ok 17 - WB05 a new activated head during calculation refuses before signature append
+  ---
+  duration_ms: 2445.9458
+  type: 'test'
+  ...
+# Subtest: WB05 rollback to identical material requires a fresh head signature and token
+ok 18 - WB05 rollback to identical material requires a fresh head signature and token
+  ---
+  duration_ms: 4217.9712
+  type: 'test'
+  ...
+# Subtest: WB05 signature append excludes a token already used by a case generation
+ok 19 - WB05 signature append excludes a token already used by a case generation
+  ---
+  duration_ms: 2073.1658
+  type: 'test'
+  ...
+# Subtest: WB05 Main commits an actual isolated v2 calculation and replays without another host
+not ok 20 - WB05 Main commits an actual isolated v2 calculation and replays without another host
+  ---
+  duration_ms: 33913.6015
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-sign-job.test.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: '缺少必要的进程隔离。'
+  code: 'ISOLATION_REQUIRED'
+  stack: |-
+    file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/sidecar/supervisor.ts:90:24
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: v2 signature calculation accepts closed activation binding and detects changed bindings
+ok 21 - v2 signature calculation accepts closed activation binding and detects changed bindings
+  ---
+  duration_ms: 4.2075
+  type: 'test'
+  ...
+# Subtest: v2 signature wire binding is closed; v1 requests retain their original shape
+ok 22 - v2 signature wire binding is closed; v1 requests retain their original shape
+  ---
+  duration_ms: 1.225
+  type: 'test'
+  ...
+# Subtest: v2 signature has a separate strict schema pin
+ok 23 - v2 signature has a separate strict schema pin
+  ---
+  duration_ms: 4.4163
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 22
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 112528.231

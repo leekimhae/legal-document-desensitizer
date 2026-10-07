@@ -10,6 +10,8 @@ import type { SafeTextPackageReference } from './safe-text-package.ts';
 import { runSignatureCalculation } from './release-sign-engine-session.ts';
 import { openSignIntent, SIGNATURE_ARTIFACT } from './release-sign-intent.ts';
 import type { ReleaseSignInput } from './release-sign-controller.ts';
+import {releaseBusinessContext} from './publication-context.ts';
+import {runReleaseSignV2} from './release-sign-v2.ts';
 
 const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 async function readBound(broker: NativePathBroker, root: string, relative: string) {
@@ -35,7 +37,7 @@ async function publishedSnapshot(broker: NativePathBroker, publishRoot: string,
     throw new SidecarError('SENSITIVE_SIGN_REPORT_DRIFT');
   return { directory, bytes, manifest: manifest.data, pointerBytes, pointer };
 }
-async function reportReading(broker: NativePathBroker, safeText: SafeTextPackageReference) {
+export async function reportReading(broker: NativePathBroker, safeText: SafeTextPackageReference) {
   const reference = safeText.files.find(file => file.name === 'safety-report.json');
   if (!reference) throw new SidecarError('SENSITIVE_SIGN_REPORT_ABSENT');
   const raw = await broker.read(join(safeText.packagePath, reference.name), {
@@ -56,7 +58,9 @@ export async function runReleaseSignJob(deps: ReleaseSignJobDeps,
   return await deps.caseController.withReleasePointerScope(input.workspaceId, async scope => {
     const signal = AbortSignal.any([scope.signal, outerSignal]);
     if (signal.aborted) throw new SidecarError('CANCELLED');
-    const { caseRoot, publishRoot } = await deps.store.importContext(input.workspaceId);
+    const context=await releaseBusinessContext(deps.store,input.workspaceId);
+    if(context.storage)return runReleaseSignV2(deps,context.storage,input,scope,signal);
+    const { caseRoot, publishRoot } = context;
     const intent = await openSignIntent(scope.broker, caseRoot, input);
     if (intent.replay !== null) return intent.replay;
     const published = await publishedSnapshot(scope.broker, publishRoot, input);

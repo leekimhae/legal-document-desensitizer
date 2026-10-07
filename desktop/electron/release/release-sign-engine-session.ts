@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
+import {signatureRecordV2Schema} from '../../shared/signature-v2-contract.ts';
 import { digestSchema } from '../../shared/case-contract.ts';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { releaseReviewerSchema } from '../../shared/release-actions-contract.ts';
@@ -25,7 +26,7 @@ export const signatureRecordSchema = z.strictObject({
   correlationId: z.string().min(1).max(64), recordDigest: z.string().regex(/^[a-f0-9]{32}$/u),
 });
 export const signatureCalculationSchema = z.strictObject({
-  record: signatureRecordSchema, line: z.string().min(1).max(1_048_576),
+  record: z.discriminatedUnion('recordVersion',[signatureRecordSchema,signatureRecordV2Schema]), line: z.string().min(1).max(1_048_576),
 }).superRefine((reading, ctx) => {
   try {
     if (!reading.line.endsWith('\n') || reading.line.split('\n').length !== 2 ||
@@ -71,5 +72,9 @@ export async function runSignatureCalculation(deps: { installRoot: string; recov
       receipt.data.record.reviewer !== params.reviewer ||
       receipt.data.record.signedAt !== params.signedAt)
     throw new SidecarError('INVALID_RESPONSE');
+  if(params.publicationBinding){const record=signatureRecordV2Schema.safeParse(receipt.data.record);
+    if(!record.success||Object.entries(params.publicationBinding).some(([key,value])=>
+      record.data[key as keyof typeof params.publicationBinding]!==value))throw new SidecarError('INVALID_RESPONSE');
+  }else if(receipt.data.record.recordVersion!==SENSITIVE_SIGN_RECORD_VERSION)throw new SidecarError('INVALID_RESPONSE');
   return receipt.data;
 }

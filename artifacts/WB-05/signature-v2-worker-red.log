@@ -1,0 +1,16 @@
+....E.
+======================================================================
+ERROR: test_worker_closed_binding_and_case_identity (test_signature_v2.SignatureV2Tests.test_worker_closed_binding_and_case_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_signature_v2.py", line 109, in test_worker_closed_binding_and_case_identity
+    self.assertEqual(worker._validate(request), request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\sidecar_worker.py", line 297, in _validate
+    raise ProtocolError()
+desensitizer_core.sidecar_worker.ProtocolError: PROTOCOL_ERROR
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.030s
+
+FAILED (errors=1)

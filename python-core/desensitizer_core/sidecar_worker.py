@@ -283,8 +283,19 @@ def _validate(value):
                     or value['timeoutMs'] > 600_000):
                 raise ProtocolError()
         elif value['method'] == 'sensitive.signature':
-            if set(params) != {'manifestBase64', 'manifestSha256', 'report', 'materialReadings',
-                               'reviewer', 'signedAt', 'correlationId', 'ledgerBase64'} \
+            signature_keys = {'manifestBase64', 'manifestSha256', 'report', 'materialReadings',
+                              'reviewer', 'signedAt', 'correlationId', 'ledgerBase64'}
+            if 'publicationBinding' in params:
+                from desensitizer_core.publish import signature_v2
+                from desensitizer_core.sensitive.signature import SignatureError
+                try:
+                    binding = signature_v2._binding(params['publicationBinding'])
+                    if binding['workspaceId'] != value['caseId']:
+                        raise ValueError()
+                except (ValueError, SignatureError):
+                    raise ProtocolError() from None
+                signature_keys.add('publicationBinding')
+            if set(params) != signature_keys \
                     or type(params['manifestBase64']) is not str \
                     or type(params['manifestSha256']) is not str \
                     or not _HASH.fullmatch(params['manifestSha256']) \
@@ -1224,6 +1235,16 @@ def case_signature(request):
     keys = {'manifestBase64', 'manifestSha256', 'report', 'materialReadings',
             'reviewer', 'signedAt', 'correlationId', 'ledgerBase64'}
     try:
+        engine = signature
+        extra = []
+        if 'publicationBinding' in params:
+            from desensitizer_core.publish import signature_v2
+            binding = signature_v2._binding(params['publicationBinding'])
+            if binding['workspaceId'] != request.get('caseId'):
+                raise ValueError('case binding')
+            engine = signature_v2
+            extra = [binding]
+            keys.add('publicationBinding')
         if type(params) is not dict or set(params) != keys:
             raise ValueError('shape')
         manifest = base64.b64decode(params['manifestBase64'], validate=True)
@@ -1231,10 +1252,10 @@ def case_signature(request):
             params['ledgerBase64'], validate=True)
         if hashlib.sha256(manifest).hexdigest() != params['manifestSha256']:
             raise ValueError('binding')
-        document, _ = signature.record_from_snapshot(manifest, params['report'],
+        document, _ = engine.record_from_snapshot(manifest, params['report'],
             params['materialReadings'], params['reviewer'], params['signedAt'],
-            params['correlationId'])
-        prepared = signature.prepare_append([document], ledger)
+            params['correlationId'], *extra)
+        prepared = engine.prepare_append([document], ledger)
         return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False,
                 'receipt': {'record': document, 'line': prepared['line']}}
     except signature.SignatureError as error:

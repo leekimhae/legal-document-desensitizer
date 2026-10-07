@@ -1,0 +1,15 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: boards (only run-import-window)
+stale artifacts on disk: 171
+
+run    run-import-window - the last run was recorded as failed, so its artifacts do not show it finished; taking it again
+run-import-window …
+    … 20s · 0 log lines
+  passed (28s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-import-window.log
+
+summary
+  run-import-window          passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T02.2/import-acceptance.json (status=passed) 2026-10-07T15:22:16.180Z
+
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

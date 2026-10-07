@@ -1,0 +1,23 @@
+# run-import-window: C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe tools/acceptance/run-import-window.mjs
+# timeout 2700000ms
+file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-import-window.mjs:20
+    child.once('close', (code) => { clearTimeout(timer); if (code !== 0 || timedOut) fail(Error(`Import acceptance failed: ${output}`)); else done(); });
+                                                                                          ^
+
+Error: Import acceptance failed: 
+Error: ENOENT: no such file or directory, scandir 'C:\Users\29628\Desktop\2026案件脱敏软件\.t02.2-smoke-Sk5fJG\内部\.v2-creation-dea14a0a-2111-42f3-b1a7-2f73d95a028f\00_任务配置\imports'
+    at async readdir (node:internal/fs/promises:1013:18)
+    at async run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/out/main/import-acceptance.js:160:27) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'scandir',
+  path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.t02.2-smoke-Sk5fJG\\内部\\.v2-creation-dea14a0a-2111-42f3-b1a7-2f73d95a028f\\00_任务配置\\imports'
+}
+
+    at ChildProcess.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-import-window.mjs:20:91)
+    at Object.onceWrapper (node:events:631:26)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+Node.js v24.19.0

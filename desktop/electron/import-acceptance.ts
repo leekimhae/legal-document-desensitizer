@@ -7,6 +7,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { createMainWindow } from './window';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
+import {uuidSchema} from '../shared/ipc-contract.ts';
 
 const root = resolve(__dirname, '../..'); const artifacts = join(root, 'artifacts/T02.2');
 const sources = ['desktop/electron/import/source-path.ts', 'desktop/electron/import/source-copy.ts', 'desktop/electron/import/file-kind.ts',
@@ -16,7 +17,8 @@ const sources = ['desktop/electron/import/source-path.ts', 'desktop/electron/imp
   'desktop/shared/workspace-client.ts', 'desktop/renderer/src/WorkspacePanel.tsx', 'desktop/renderer/src/ImportPanel.tsx',
   'desktop/renderer/src/App.tsx', 'desktop/renderer/src/styles.css', 'desktop/electron/preload.ts', 'desktop/electron/window.ts',
   'desktop/electron/import-acceptance.ts', 'desktop/electron.vite.config.ts', 'tools/acceptance/run-import-window.mjs',
-  'tools/acceptance/import-index.js', 'contracts/ipc/import-receipt-v1.json', 'contracts/ipc/workspace-request-v1.json', 'contracts/ipc/workspace-response-v1.json'];
+  'tools/acceptance/import-index.js', 'contracts/ipc/import-receipt-v1.json', 'contracts/ipc/workspace-request-v1.json', 'contracts/ipc/workspace-response-v1.json',
+  'desktop/electron/workspace/v2-workspace.ts','desktop/shared/activation-contract.ts','desktop/shared/ipc-contract.ts'];
 const hash = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex');
 const execute = (window: BrowserWindow, code: string) => window.webContents.executeJavaScript(code, true);
 async function until(window: BrowserWindow, code: string): Promise<void> {
@@ -53,7 +55,7 @@ async function run(): Promise<void> {
   const windows: BrowserWindow[] = [];
   const makeWindow = () => { const window = createMainWindow({ preloadPath: join(__dirname, '../preload/index.js'),
     rendererPath: join(__dirname, '../renderer/index.html'), show: false, width: 1366, height: 768, useContentSize: true,
-    workspaceController: createWorkspaceController(store, async () => selection, async (kind) => { pickerKinds.push(kind); return materials; }) });
+    workspaceStore:store,workspaceController: createWorkspaceController(store, async () => selection, async (kind) => { pickerKinds.push(kind); return materials; }) });
     windows.push(window); return window; };
   const click = async (window: BrowserWindow, action: string) => {
     await until(window, `!document.querySelector('[data-action="${action}"]').disabled`);
@@ -80,7 +82,9 @@ async function run(): Promise<void> {
     await execute(window, `document.querySelector('[data-action="select-files"]').focus(); true`); window.webContents.focus();
     window.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Enter' }); window.webContents.sendInputEvent({ type: 'char', keyCode: '\r' }); window.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Enter' });
     await count(window, 1); assert.equal(pickerKinds[0], 'files'); checks.keyboardFileImport = true;
-    const [id] = await readdir(internal); const caseRoot = join(internal, id); const receiptDir = join(caseRoot, '00_任务配置/imports');
+    const ids=(await readdir(internal)).filter(name=>uuidSchema.safeParse(name).success);assert.equal(ids.length,1);
+    const [id] = ids;const storageFormat=await store.storageFormat(id);assert.equal(storageFormat,'activation-v2');
+    const caseRoot = join(internal, id); const receiptDir = join(caseRoot, '00_任务配置/imports');
     const [receiptFile] = await readdir(receiptDir); const receipt = JSON.parse(await readFile(join(receiptDir, receiptFile), 'utf8'));
     const record = receipt.files[0]; assert.equal(record.sourcePath, file); assert.equal(record.sourceSha256, hash(original)); assert.equal(record.sha256, hash(original));
     const copy = join(caseRoot, '01_原始材料', receipt.batchId, `${record.materialId}.txt`);
@@ -102,7 +106,7 @@ async function run(): Promise<void> {
     materials = [source + '/sub/../合成合同.txt']; await click(window, 'select-files');
     await until(window, `document.querySelector('.import-rejections')?.textContent.includes('IMPORT_PATH')`); await count(window, 2);
     checks.traversalRejected = true;
-    assert.deepEqual((await readdir(join(parent, '02_Agent脱敏材料'))).sort(), ['current.json', 'versions']);
+    assert.deepEqual((await readdir(join(parent, '02_Agent脱敏材料'))).sort(), ['activation-v2','publication-format.v2.json','versions']);
     assert.deepEqual(await readdir(join(parent, '02_Agent脱敏材料/versions')), []); checks.publishAreaEmpty = true;
     window.destroy(); selection = caseRoot;
     const reopened = makeWindow(); await loaded(reopened); await click(reopened, 'open-workspace'); await count(reopened, 2);
@@ -126,7 +130,7 @@ async function run(): Promise<void> {
     assert.equal(await execute(reopened, `document.querySelector('[data-action="select-files"]').disabled`), true); checks.tamperedCopyInvalidatesWorkspace = true;
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) => [file, hash((await readFile(join(root, file), 'utf8')).replace(/\r\n/g, '\n'))])));
     await writeFile(join(artifacts, 'import-acceptance.json'), JSON.stringify({ schemaVersion: 1, task: 'T02.2', status: 'passed',
-      runId: process.env.T022_ACCEPTANCE_RUN_ID, capturedAt: new Date().toISOString(), runtime: { electron: process.versions.electron, platform: process.platform }, checks, sourceSha256, screenshots,
+      storageFormat,runId: process.env.T022_ACCEPTANCE_RUN_ID, capturedAt: new Date().toISOString(), runtime: { electron: process.versions.electron, platform: process.platform }, checks, sourceSha256, screenshots,
       boundary: 'Native picker responses substituted with synthetic paths. Production renderer/preload/IPC/import store, actual Windows filesystem and keyboard events exercised. No original case documents, OS ACL authorization, document parsing or crash recovery tested.' }, null, 2) + '\n');
     console.log(JSON.stringify({ task: 'T02.2', status: 'passed', checks }));
   } finally { for (const window of windows) if (!window.isDestroyed()) window.destroy(); await rm(temporary, { recursive: true, force: true }); }

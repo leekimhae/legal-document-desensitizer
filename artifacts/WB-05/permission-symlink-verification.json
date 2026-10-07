@@ -1,0 +1,41 @@
+{
+  "task": "WB-05",
+  "status": "verified",
+  "productionReady": false,
+  "generatedAt": "2026-10-07T03:16:17.029Z",
+  "report": "artifacts/WB-05/resume-file-symlink-3ec6bea6-f5db-4555-a993-98dfacc5b9d6.json",
+  "exitCode": 0,
+  "scope": "Actual Main file-symlink gate only",
+  "cleanup": {
+    "task": "WB-05",
+    "checkedAt": "2026-10-07T03:15:49.8995712+00:00",
+    "launchPid": 25160,
+    "ownedProcessCount": 0,
+    "developerModeEnabled": false,
+    "systemPolicyChanged": false,
+    "scope": "RunAs single-gate process and remaining descendants; per-fixture cleanup in raw report"
+  },
+  "tests": {
+    "tests": 20,
+    "pass": 20,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "bindings": {
+    "desktop/electron/case/commit-store.ts": "6f2a9e89b5a38b523e7fea003a878489a085aa5835ec25cbbdeb470e8571360f",
+    "desktop/electron/paths/native-broker.ts": "0371c4f2b3e479961c2378948f3a21753af7fb0b0f1a4f8c5fd5b128919e53cb",
+    "desktop/native/PathBroker.cs": "92fb27c6aa488ea2bebc5635e72fd558ef0f683c6a1bad7885ac5be8909f0b95",
+    "out/native/PathBroker.exe": "79342acc7dff15782dbd373f970068276c069e63f816b8f7ace6574204807bce",
+    "artifacts/WB-05/resume-file-symlink.mjs": "d4548886dff7f05ddbf18598518eb0500215b9493dbd4a344a65ad4eb5501250",
+    "artifacts/WB-05/resume-file-symlink-3ec6bea6-f5db-4555-a993-98dfacc5b9d6.json": "154c75e9c1e334b38d430730fecd07bdd7c936975c0cfd32846553359c47e2f4",
+    "artifacts/WB-05/permission-symlink-elevated.log": "bf0e8e66cc66598f926f4da38e679eee38b9fe79c142e43d6db3fb06662f4819",
+    "artifacts/WB-05/permission-symlink-elevated.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/WB-05/permission-symlink-launch.json": "9c729eb90256620517d4b7d8b493ea8e693c01a91f27ed2abd7bebb94e05065c",
+    "artifacts/WB-05/permission-cleanup.json": "777f0a53598b86e49a131366328148f85cea04bbbcf7340c164f0b6e57f40247",
+    "artifacts/WB-05/permission-dashboard.mjs": "f373515df62b4d6cd2602b7253169f261a61c7d7f3af297e1c74c86b4f609890",
+    "artifacts/WB-05/permission-dashboard.test.mjs": "886bf7d96d4868ab61c68e01beb16df0c367fcb4ca843eda3e922dc7859138e1",
+    "artifacts/WB-05/permission-dashboard-final.log": "79879aca35f7af183bd9b3d0d75aa37fc32dae201407d626c838817444bd81ec",
+    "artifacts/WB-05/permission-dashboard-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

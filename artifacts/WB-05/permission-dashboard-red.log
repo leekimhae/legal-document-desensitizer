@@ -1,0 +1,65 @@
+✖ real symlink acceptance clears only its blocked card and preserves history and remaining gate (2.7773ms)
+✖ claimed success rejects uncreated attacks, bad refusal, changed bytes, missing cleanup and source drift (0.2646ms)
+✖ registered receipt requires actual exit zero, matching log and current raw source bindings (13.8827ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.667
+
+✖ failing tests:
+
+test at artifacts\WB-05\permission-dashboard.test.mjs:31:1
+✖ real symlink acceptance clears only its blocked card and preserves history and remaining gate (2.7773ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   blocked: 1,
+  -   blocked: 0,
+      failed: 0,
+  +   passed: 1,
+  -   passed: 2,
+      pending: 1
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/permission-dashboard.test.mjs:33:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { passed: 1, failed: 0, blocked: 1, pending: 1 },
+    expected: { passed: 2, failed: 0, blocked: 0, pending: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-05\permission-dashboard.test.mjs:40:1
+✖ claimed success rejects uncreated attacks, bad refusal, changed bytes, missing cleanup and source drift (0.2646ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/permission-dashboard.test.mjs:48:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /符号链接/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-05\permission-dashboard.test.mjs:52:1
+✖ registered receipt requires actual exit zero, matching log and current raw source bindings (13.8827ms)
+  TypeError: Cannot read properties of null (reading 'runId')
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-05/permission-dashboard.test.mjs:67:64)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

@@ -1,0 +1,211 @@
+TAP version 13
+# Subtest: WB05 v2 recovery cannot reuse a token owned by an activated container
+ok 1 - WB05 v2 recovery cannot reuse a token owned by an activated container
+  ---
+  duration_ms: 1708.7281
+  type: 'test'
+  ...
+# {"stage":"preparing","at":"2026-10-07T08:28:09.276Z"}
+# {"stage":"prepared","at":"2026-10-07T08:28:41.695Z"}
+# {"stage":"started","pid":29724,"at":"2026-10-07T08:28:41.724Z"}
+# {"stage":"starting","at":"2026-10-07T08:28:41.810Z"}
+# {"stage":"checking","at":"2026-10-07T08:28:41.810Z"}
+# {"stage":"warning","at":"2026-10-07T08:28:41.864Z"}
+# {"stage":"confirmed","at":"2026-10-07T08:28:41.875Z"}
+# {"stage":"secret-required","at":"2026-10-07T08:28:42.087Z"}
+# {"stage":"staged","at":"2026-10-07T08:28:42.095Z"}
+# {"stage":"exited","at":"2026-10-07T08:28:42.161Z"}
+# {"stage":"cleaned","at":"2026-10-07T08:29:13.280Z"}
+# {"wb05Privacy":[{"surface":"native-1/stdout","bytes":3552,"sha256":"50b553baa5917968c1e0cfee9b4dc2525d572b3d2a7ea020c7cb0db50e771d0f","clean":true},{"surface":"native-1/stderr","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"native-1/frames","bytes":3520,"sha256":"025051cc7efe2b90c654ffd9b55dcdf24ff31b20bba631612e41d56d6a9c0f80","clean":true},{"surface":"case-metadata/file-1/name","bytes":15,"sha256":"70dd73f1a5ad749ad23d280e0176f56de11a83eaa17ce18ea43c9dfc2fdba68f","clean":true},{"surface":"case-metadata/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"case-metadata/file-2","bytes":187,"sha256":"f07d932edd6a6ed66575a38b9a78d432d1a266a51eddb32b1f47ea58e2bbe0f9","clean":true},{"surface":"case-metadata/file-3/name","bytes":21,"sha256":"0b4f6a9bff006f30960b9156d1ede43604223910eb69776a4327199ddf380a21","clean":true},{"surface":"case-metadata/file-3","bytes":285,"sha256":"04b007693eecbf7585a2e713edbfa92190d3da92a1457bdabc85d93deb20791d","clean":true},{"surface":"case-metadata/file-4/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true},{"surface":"case-metadata/file-5/name","bytes":13,"sha256":"70023701c359b062696d8b877b4e4a72d59df3f2867aacce2b9633d49a4bd1b9","clean":true},{"surface":"case-metadata/file-5","bytes":969,"sha256":"50cc700a02244cd2ce92ab2670140af3cfdc6b85be092ee71e397cd755d4de92","clean":true},{"surface":"case-metadata/file-6/name","bytes":15,"sha256":"d2b9970305fdbc38c51bdeb06fb4cf5525957e95453f6e24530b6d867f1e3740","clean":true},{"surface":"case-metadata/file-7/name","bytes":21,"sha256":"c9ecc8338e4b23acd51964f0c104c678d3d4b2b43bd7ee456772bee2ce0567eb","clean":true},{"surface":"case-metadata/file-8/name","bytes":18,"sha256":"dabb651633c17f801e7652bf6fc0fac63db133d21cfe24f832585acf790eb8af","clean":true},{"surface":"case-metadata/file-9/name","bytes":21,"sha256":"adcdbc8962678d97f676709b2c098942e5a87cedde8ec1ea5c669e5dd16f44ae","clean":true},{"surface":"case-metadata/file-9","bytes":190,"sha256":"f1dce9bba19f843e3665b237e3ed7c6bb71b36cda39535c5fbfe97f16c9178b9","clean":true},{"surface":"case-metadata/file-10/name","bytes":18,"sha256":"271cba2cf352c935df580e5689f3a29d2d3119306d4b42d6de6318a0cb6a012b","clean":true},{"surface":"case-metadata/file-11/name","bytes":15,"sha256":"11baa8bbb4cff5dece3fcf71a08110e893ecefdc13bc54f3b82917c02a29462b","clean":true},{"surface":"case-metadata/file-11","bytes":414,"sha256":"0b93179711184850797ad079783f015768371f7030149e2bb88ada5e64a7a90a","clean":true},{"surface":"case-metadata/file-12/name","bytes":22,"sha256":"ed8d663d2631d2fe0560aadd9aef7e2f101699fcfd723527626967651d3d9be6","clean":true},{"surface":"case-metadata/file-12","bytes":956,"sha256":"c7ffd9f48dad5674f16d1d748d5b6eb1922c65e74ce2373db69b6cea5017c00b","clean":true},{"surface":"case-metadata/file-13/name","bytes":8,"sha256":"6c6a326daebfcc1a842a661b7268bd648774c2732061a8448b65536fa0256bef","clean":true},{"surface":"case-metadata/file-14/name","bytes":28,"sha256":"2ef06b4c819629a38ae887cf52cf474893cffbbf50d79d48c6304cd76d333b87","clean":true},{"surface":"case-metadata/file-14","bytes":3239,"sha256":"b083fe4523ed2e58fed3ffdd9c6bf9dee56643671a3140575014a9e40528f32e","clean":true},{"surface":"case-metadata/file-15/name","bytes":21,"sha256":"6b362073d25c7ca01f70bf7a3f25f9ddd0b5183cd9cf7975d91712733726b550","clean":true},{"surface":"case-metadata/file-15","bytes":3768,"sha256":"d007092ff02f9ece869285db40d3531e0634985f9bbd36698dcae4dac4cad2e1","clean":true},{"surface":"case-metadata/file-16/name","bytes":7,"sha256":"a6375ee99716acf4635ba3c192f7578a85ad4b479d09174e7d80d01aa91443af","clean":true},{"surface":"case-metadata/file-17/name","bytes":7,"sha256":"e4cd302972b0cf4e227de8277f328e7631b1cd98655ebf610b401514d47338f7","clean":true},{"surface":"case-metadata/file-18/name","bytes":36,"sha256":"a69bc62dac63388302b97dc70f37488dafccbd7c6e8a2d5515be3582aad51439","clean":true},{"surface":"case-metadata/file-19/name","bytes":14,"sha256":"c85369501e4fb2a7ad68c045a488d8a8d59024bbaddde505c833d465056500ce","clean":true},{"surface":"case-metadata/file-19","bytes":1750,"sha256":"4c0fe20bc9b5614d34a74ca2d9ada77da280511a77e7a205737858635c9c3815","clean":true},{"surface":"case-metadata/file-20/name","bytes":10,"sha256":"826dcd5de529edc247de1ede265d7d83eaa5c0c5565230b4aad93b1bc042f921","clean":true},{"surface":"case-metadata/file-21/name","bytes":74,"sha256":"1abaf1ce4cc6fbdf848a151c236a5d7c32d6d04b0fc7f68995517a42b4867f42","clean":true},{"surface":"case-metadata/file-21","bytes":698,"sha256":"9c79f140ecbd8aebfe445e69401c519454cb26a17bbea5f3031ef9abc1995dec","clean":true},{"surface":"case-metadata/file-22/name","bytes":10,"sha256":"74de07c4e919534b1b460e3465bb216ce0cc2bd458e42abaf0f22448da08d063","clean":true},{"surface":"case-metadata/file-23/name","bytes":36,"sha256":"5f91afe7ec7ad22897ea7a3fe481bc7acf11a8760ee2abdff3634cebcd2bafca","clean":true},{"surface":"case-metadata/file-24/name","bytes":14,"sha256":"a2ce32b4f23bbd97594d26707bcfb2c7d0090893f7ead7edf49394e00a7111da","clean":true},{"surface":"case-metadata/file-24","bytes":807,"sha256":"ba1c562d6e42b529ac6cff52f9976ebeb296d67db3592f066e73829094e45ab4","clean":true},{"surface":"case-metadata/file-25/name","bytes":6,"sha256":"823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812","clean":true},{"surface":"case-metadata/file-26/name","bytes":7,"sha256":"e4cd302972b0cf4e227de8277f328e7631b1cd98655ebf610b401514d47338f7","clean":true},{"surface":"case-metadata/file-27/name","bytes":10,"sha256":"826dcd5de529edc247de1ede265d7d83eaa5c0c5565230b4aad93b1bc042f921","clean":true},{"surface":"case-metadata/file-28/name","bytes":20,"sha256":"0f62ef5e64a4a9c816b36398073a0c4bd0c053e3465f153f60599d392cf053e2","clean":true},{"surface":"case-metadata/file-29/name","bytes":7,"sha256":"e4cd302972b0cf4e227de8277f328e7631b1cd98655ebf610b401514d47338f7","clean":true},{"surface":"case-metadata/file-30/name","bytes":10,"sha256":"826dcd5de529edc247de1ede265d7d83eaa5c0c5565230b4aad93b1bc042f921","clean":true},{"surface":"case-metadata/file-31/name","bytes":6,"sha256":"c697d2981bf416569a16cfbcdec1542b5398f3cc77d2b905819aa99c46ecf6f6","clean":true},{"surface":"case-metadata/file-32/name","bytes":7,"sha256":"e4cd302972b0cf4e227de8277f328e7631b1cd98655ebf610b401514d47338f7","clean":true},{"surface":"case-metadata/file-33/name","bytes":10,"sha256":"826dcd5de529edc247de1ede265d7d83eaa5c0c5565230b4aad93b1bc042f921","clean":true},{"surface":"case-metadata/file-34/name","bytes":7,"sha256":"fdf09cdfc26cccf610edccd7f9b558e1ce0a793a4ee57f8306df9058f1aa929b","clean":true},{"surface":"case-metadata/file-35/name","bytes":7,"sha256":"e4cd302972b0cf4e227de8277f328e7631b1cd98655ebf610b401514d47338f7","clean":true},{"surface":"case-metadata/file-36/name","bytes":10,"sha256":"826dcd5de529edc247de1ede265d7d83eaa5c0c5565230b4aad93b1bc042f921","clean":true},{"surface":"case-metadata/file-37/name","bytes":4,"sha256":"59ad1b2fc74287ded1bba7af67765d23ad4a49f1ae51902cc2ed3f8ebee96cfa","clean":true},{"surface":"case-metadata/file-38/name","bytes":7,"sha256":"e4cd302972b0cf4e227de8277f328e7631b1cd98655ebf610b401514d47338f7","clean":true},{"surface":"case-metadata/file-39/name","bytes":10,"sha256":"826dcd5de529edc247de1ede265d7d83eaa5c0c5565230b4aad93b1bc042f921","clean":true},{"surface":"case-metadata/file-40/name","bytes":15,"sha256":"62a34b5e1d3f3e36f57e63fe5f7c20cfea3f21a181ff1173f00b0458e13c8bf2","clean":true},{"surface":"case-metadata/file-41/name","bytes":22,"sha256":"f631a3c3d53405370f77f40e17b68d36a965eaed89d1a52bcfe85d7e9d63abc5","clean":true},{"surface":"case-metadata/file-41","bytes":256,"sha256":"609b77035c9b2b407dc8f0f24d2532afb09653c4244d73a8d4fd8b0136612fcd","clean":true},{"surface":"runtime-recovery/empty","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"publication/file-1/name","bytes":20,"sha256":"34e26ffefc6623b6d29b81c50ef56417fc3a8e31b4710590390d312d5edeecae","clean":true},{"surface":"publication/file-2/name","bytes":13,"sha256":"84a7e2b4e40599c56d5f67c35b382df02eb893238cc668caa771f3b3153c185c","clean":true},{"surface":"publication/file-3/name","bytes":10,"sha256":"74de07c4e919534b1b460e3465bb216ce0cc2bd458e42abaf0f22448da08d063","clean":true},{"surface":"publication/file-4/name","bytes":10,"sha256":"826dcd5de529edc247de1ede265d7d83eaa5c0c5565230b4aad93b1bc042f921","clean":true},{"surface":"publication/file-5/name","bytes":26,"sha256":"3351e1fc71e9275bf1d497372f5b8c5b5d0d60e533bcebfd108ac2f515cca6ea","clean":true},{"surface":"publication/file-5","bytes":209,"sha256":"b067db0b2f6acd6be03f324b71f8526dde6b0a8353d1bbb1ea828328fc8a9065","clean":true},{"surface":"publication/file-6/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true}]}
+# Subtest: WB05 v2 live recovery authenticates activated ciphertext and replays private output
+ok 2 - WB05 v2 live recovery authenticates activated ciphertext and replays private output
+  ---
+  duration_ms: 66764.7144
+  type: 'test'
+  ...
+# Subtest: Main recovery refuses actual mapping and salt replacements before starting a worker or prompt
+    # Subtest: mapping.json hardlink
+    ok 1 - mapping.json hardlink
+      ---
+      duration_ms: 701.9419
+      type: 'test'
+      ...
+    # Subtest: mapping.json junction
+    ok 2 - mapping.json junction
+      ---
+      duration_ms: 702.3812
+      type: 'test'
+      ...
+    # Subtest: vault-passphrase.json hardlink
+    ok 3 - vault-passphrase.json hardlink
+      ---
+      duration_ms: 748.6273
+      type: 'test'
+      ...
+    # Subtest: vault-passphrase.json junction
+    ok 4 - vault-passphrase.json junction
+      ---
+      duration_ms: 709.1744
+      type: 'test'
+      ...
+    1..4
+ok 3 - Main recovery refuses actual mapping and salt replacements before starting a worker or prompt
+  ---
+  duration_ms: 2862.9951
+  type: 'test'
+  ...
+# {"stage":"preparing","at":"2026-10-07T08:29:17.660Z"}
+# {"stage":"prepared","at":"2026-10-07T08:30:10.630Z"}
+# {"stage":"started","pid":24036,"at":"2026-10-07T08:30:10.661Z"}
+# {"stage":"starting","at":"2026-10-07T08:30:10.742Z"}
+# {"stage":"checking","at":"2026-10-07T08:30:10.742Z"}
+# {"stage":"warning","at":"2026-10-07T08:30:10.799Z"}
+# {"stage":"confirmed","at":"2026-10-07T08:30:10.810Z"}
+# {"stage":"secret-required","at":"2026-10-07T08:30:10.904Z"}
+# {"stage":"staged","at":"2026-10-07T08:30:10.913Z"}
+# {"stage":"exited","at":"2026-10-07T08:30:10.974Z"}
+# {"stage":"cleaned","at":"2026-10-07T08:31:00.861Z"}
+# {"wb05Privacy":[{"surface":"main-result","bytes":223,"sha256":"45bfc0df450b25cd12bb35ca0ae76e5bcfe720aa3026efdd4b4b844fb0d11f55","clean":true},{"surface":"ipc-recovery-result","bytes":315,"sha256":"f4732174e3e0978143cc93adc914014a501d6887ecc83f6d11fe6fbfcb5224f3","clean":true},{"surface":"main-replay","bytes":223,"sha256":"45bfc0df450b25cd12bb35ca0ae76e5bcfe720aa3026efdd4b4b844fb0d11f55","clean":true},{"surface":"native-1/stdout","bytes":3555,"sha256":"0751c170f34616829e89d993d3062d43864ad75f1deed6c4dcc4ad3c9b87d48e","clean":true},{"surface":"native-1/stderr","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"native-1/frames","bytes":3523,"sha256":"cdc3ef5174c56b686eee023953b8257deeee284716851a8482cb78248a9eff7f","clean":true},{"surface":"case-metadata/file-1/name","bytes":15,"sha256":"70dd73f1a5ad749ad23d280e0176f56de11a83eaa17ce18ea43c9dfc2fdba68f","clean":true},{"surface":"case-metadata/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"case-metadata/file-2","bytes":187,"sha256":"a5aba7a2c1a2f921f8fb71a5ef1ccc353e78371f93ba6e8eac248bcea10155b5","clean":true},{"surface":"case-metadata/file-3/name","bytes":21,"sha256":"0b4f6a9bff006f30960b9156d1ede43604223910eb69776a4327199ddf380a21","clean":true},{"surface":"case-metadata/file-3","bytes":285,"sha256":"11922ecbcd789becdfd751706820cdc4003a84f3c94386528f3835c1764cc4f6","clean":true},{"surface":"case-metadata/file-4/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true},{"surface":"case-metadata/file-5/name","bytes":13,"sha256":"70023701c359b062696d8b877b4e4a72d59df3f2867aacce2b9633d49a4bd1b9","clean":true},{"surface":"case-metadata/file-5","bytes":416,"sha256":"cd06888fcc59b725fc5c8dfe104f511642da9a97890bf15fb5d63cd80cdcb277","clean":true},{"surface":"case-metadata/file-6/name","bytes":15,"sha256":"d2b9970305fdbc38c51bdeb06fb4cf5525957e95453f6e24530b6d867f1e3740","clean":true},{"surface":"case-metadata/file-7/name","bytes":21,"sha256":"c9ecc8338e4b23acd51964f0c104c678d3d4b2b43bd7ee456772bee2ce0567eb","clean":true},{"surface":"case-metadata/file-8/name","bytes":18,"sha256":"dabb651633c17f801e7652bf6fc0fac63db133d21cfe24f832585acf790eb8af","clean":true},{"surface":"case-metadata/file-9/name","bytes":12,"sha256":"33391b5d8efc98a7c80811df618c19f4e1635ad96d31a62bac6fa1e56b062085","clean":true},{"surface":"case-metadata/file-9","bytes":1750,"sha256":"3a2a0f7879ae19f8f9dcf45c4deae641e7b52034afe3ddf62caa5afa938436c7","clean":true},{"surface":"case-metadata/file-10/name","bytes":21,"sha256":"adcdbc8962678d97f676709b2c098942e5a87cedde8ec1ea5c669e5dd16f44ae","clean":true},{"surface":"case-metadata/file-10","bytes":190,"sha256":"f1dce9bba19f843e3665b237e3ed7c6bb71b36cda39535c5fbfe97f16c9178b9","clean":true},{"surface":"case-metadata/file-11/name","bytes":18,"sha256":"271cba2cf352c935df580e5689f3a29d2d3119306d4b42d6de6318a0cb6a012b","clean":true},{"surface":"case-metadata/file-12/name","bytes":18,"sha256":"696afd732a4e58fd0a59ec243535e28655c2ec06a4b3a888711e5a1c2d2f6d74","clean":true},{"surface":"case-metadata/file-12","bytes":3242,"sha256":"4044758e62d67faa9a4f0be0e06f37d27c7abae37391b84cc75b36115267d203","clean":true},{"surface":"case-metadata/file-13/name","bytes":15,"sha256":"11baa8bbb4cff5dece3fcf71a08110e893ecefdc13bc54f3b82917c02a29462b","clean":true},{"surface":"case-metadata/file-13","bytes":415,"sha256":"145d83f53609b92fe3894dee6811e4ad4982d6c197f6741936f712b0837c1fc3","clean":true},{"surface":"case-metadata/file-14/name","bytes":22,"sha256":"ed8d663d2631d2fe0560aadd9aef7e2f101699fcfd723527626967651d3d9be6","clean":true},{"surface":"case-metadata/file-14","bytes":957,"sha256":"e25d3d9aa78be1a5b39ebe141e186d735aee03c053ed54d9b7bd069e872f3b93","clean":true},{"surface":"case-metadata/file-15/name","bytes":15,"sha256":"62a34b5e1d3f3e36f57e63fe5f7c20cfea3f21a181ff1173f00b0458e13c8bf2","clean":true},{"surface":"runtime-recovery/empty","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"publication/file-1/name","bytes":20,"sha256":"34e26ffefc6623b6d29b81c50ef56417fc3a8e31b4710590390d312d5edeecae","clean":true},{"surface":"publication/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"publication/file-2","bytes":72,"sha256":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","clean":true},{"surface":"publication/file-3/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true}]}
+# Subtest: one real native worker owns warning/confirmation/recovery through verified cleanup and stable replay
+ok 4 - one real native worker owns warning/confirmation/recovery through verified cleanup and stable replay
+  ---
+  duration_ms: 104261.3645
+  type: 'test'
+  ...
+# {"stage":"preparing","at":"2026-10-07T08:31:01.865Z"}
+# {"stage":"prepared","at":"2026-10-07T08:31:49.380Z"}
+# {"stage":"started","pid":29648,"at":"2026-10-07T08:31:49.413Z"}
+# {"stage":"starting","at":"2026-10-07T08:31:49.497Z"}
+# {"stage":"checking","at":"2026-10-07T08:31:49.497Z"}
+# {"stage":"warning","at":"2026-10-07T08:31:49.539Z"}
+# {"stage":"confirmed","at":"2026-10-07T08:31:49.545Z"}
+# {"stage":"secret-required","at":"2026-10-07T08:31:49.636Z"}
+# {"stage":"exited","at":"2026-10-07T08:31:49.681Z"}
+# {"stage":"cleaned","at":"2026-10-07T08:32:35.760Z"}
+# {"wb05Privacy":[{"surface":"main-refusal","bytes":99,"sha256":"20b72090df38f96a8cbef37123839ca16cbe02f8842f7a524142bfcc6dac80ef","clean":true},{"surface":"native-1/stdout","bytes":2825,"sha256":"abdcea07699e5b01fa53467b604f681fc0903f025ffd78001466a13f0215e01a","clean":true},{"surface":"native-1/stderr","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"native-1/frames","bytes":2796,"sha256":"545039a380087e6f32ce4998ffa84c77dede0b8ae18d22d2a765401be404b191","clean":true},{"surface":"case-metadata/file-1/name","bytes":15,"sha256":"70dd73f1a5ad749ad23d280e0176f56de11a83eaa17ce18ea43c9dfc2fdba68f","clean":true},{"surface":"case-metadata/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"case-metadata/file-2","bytes":187,"sha256":"781112028f5c8bf1e966fc4bb67c5cf7ae53913bc4e83404dac3cb4d098d4e9a","clean":true},{"surface":"case-metadata/file-3/name","bytes":21,"sha256":"0b4f6a9bff006f30960b9156d1ede43604223910eb69776a4327199ddf380a21","clean":true},{"surface":"case-metadata/file-3","bytes":285,"sha256":"be2ecb5b2cbc5b273373c9cd60da5fbbe65c2448d2f158ba4969b3c7c4218ab6","clean":true},{"surface":"case-metadata/file-4/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true},{"surface":"case-metadata/file-5/name","bytes":13,"sha256":"70023701c359b062696d8b877b4e4a72d59df3f2867aacce2b9633d49a4bd1b9","clean":true},{"surface":"case-metadata/file-5","bytes":416,"sha256":"6dd54d8d54f18c3689a681d1d8d2097cd5dde075208936094f410acf3ff3c698","clean":true},{"surface":"case-metadata/file-6/name","bytes":15,"sha256":"d2b9970305fdbc38c51bdeb06fb4cf5525957e95453f6e24530b6d867f1e3740","clean":true},{"surface":"case-metadata/file-7/name","bytes":21,"sha256":"c9ecc8338e4b23acd51964f0c104c678d3d4b2b43bd7ee456772bee2ce0567eb","clean":true},{"surface":"case-metadata/file-8/name","bytes":18,"sha256":"dabb651633c17f801e7652bf6fc0fac63db133d21cfe24f832585acf790eb8af","clean":true},{"surface":"case-metadata/file-9/name","bytes":12,"sha256":"33391b5d8efc98a7c80811df618c19f4e1635ad96d31a62bac6fa1e56b062085","clean":true},{"surface":"case-metadata/file-9","bytes":1750,"sha256":"60a315002160a05ce5064143dcdf24135f37841c40a08f63cbaac3394043e2bf","clean":true},{"surface":"case-metadata/file-10/name","bytes":21,"sha256":"adcdbc8962678d97f676709b2c098942e5a87cedde8ec1ea5c669e5dd16f44ae","clean":true},{"surface":"case-metadata/file-10","bytes":190,"sha256":"f1dce9bba19f843e3665b237e3ed7c6bb71b36cda39535c5fbfe97f16c9178b9","clean":true},{"surface":"case-metadata/file-11/name","bytes":18,"sha256":"271cba2cf352c935df580e5689f3a29d2d3119306d4b42d6de6318a0cb6a012b","clean":true},{"surface":"case-metadata/file-12/name","bytes":15,"sha256":"11baa8bbb4cff5dece3fcf71a08110e893ecefdc13bc54f3b82917c02a29462b","clean":true},{"surface":"case-metadata/file-12","bytes":412,"sha256":"29e0d12c25e6f37d8c953e8acc2f50f8d47a0b3f8f96cd24a2216340ca298df5","clean":true},{"surface":"case-metadata/file-13/name","bytes":15,"sha256":"62a34b5e1d3f3e36f57e63fe5f7c20cfea3f21a181ff1173f00b0458e13c8bf2","clean":true},{"surface":"runtime-recovery/empty","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"publication/file-1/name","bytes":20,"sha256":"34e26ffefc6623b6d29b81c50ef56417fc3a8e31b4710590390d312d5edeecae","clean":true},{"surface":"publication/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"publication/file-2","bytes":72,"sha256":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","clean":true},{"surface":"publication/file-3/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true}]}
+# Subtest: native recovery refuses wrong password and reclaims every owned lease
+ok 5 - native recovery refuses wrong password and reclaims every owned lease
+  ---
+  duration_ms: 94706.5269
+  type: 'test'
+  ...
+# {"stage":"preparing","at":"2026-10-07T08:32:36.599Z"}
+# {"stage":"prepared","at":"2026-10-07T08:33:23.462Z"}
+# {"stage":"started","pid":27788,"at":"2026-10-07T08:33:23.501Z"}
+# {"stage":"starting","at":"2026-10-07T08:33:23.584Z"}
+# {"stage":"checking","at":"2026-10-07T08:33:23.585Z"}
+# {"stage":"warning","at":"2026-10-07T08:33:23.632Z"}
+# {"stage":"confirmed","at":"2026-10-07T08:33:23.640Z"}
+# {"stage":"secret-required","at":"2026-10-07T08:33:23.732Z"}
+# {"stage":"exited","at":"2026-10-07T08:33:24.141Z"}
+# {"stage":"cleaned","at":"2026-10-07T08:34:13.289Z"}
+# {"wb05Privacy":[{"surface":"main-refusal","bytes":72,"sha256":"20b0390a18161c8181e11f7d6f10b2cbd362a990f4daf3012b40c35f7c21e4ec","clean":true},{"surface":"native-1/stdout","bytes":2795,"sha256":"9fdf8b257eafdcc2cf2d96aba9e37a30713aea3fbd8df614e0ae7063fdc127e4","clean":true},{"surface":"native-1/stderr","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"native-1/frames","bytes":2766,"sha256":"86d40eca1dcbb9e498086906403dbb9814c8e010997191eb91ef5ea31a991ccf","clean":true},{"surface":"case-metadata/file-1/name","bytes":15,"sha256":"70dd73f1a5ad749ad23d280e0176f56de11a83eaa17ce18ea43c9dfc2fdba68f","clean":true},{"surface":"case-metadata/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"case-metadata/file-2","bytes":187,"sha256":"0260c0540391495e85b2f9d0f2075d2cebbd169b5f6357941aaa4bb3bb027803","clean":true},{"surface":"case-metadata/file-3/name","bytes":21,"sha256":"0b4f6a9bff006f30960b9156d1ede43604223910eb69776a4327199ddf380a21","clean":true},{"surface":"case-metadata/file-3","bytes":285,"sha256":"3a149c64dc4bc19d41d080822f816de082204d9dfcbc9b79dee37ee6db95cb01","clean":true},{"surface":"case-metadata/file-4/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true},{"surface":"case-metadata/file-5/name","bytes":13,"sha256":"70023701c359b062696d8b877b4e4a72d59df3f2867aacce2b9633d49a4bd1b9","clean":true},{"surface":"case-metadata/file-5","bytes":416,"sha256":"1f07952cabf137bf1daef6d9c6406528f40e864640dc62fb4be993f1af4eb81b","clean":true},{"surface":"case-metadata/file-6/name","bytes":15,"sha256":"d2b9970305fdbc38c51bdeb06fb4cf5525957e95453f6e24530b6d867f1e3740","clean":true},{"surface":"case-metadata/file-7/name","bytes":21,"sha256":"c9ecc8338e4b23acd51964f0c104c678d3d4b2b43bd7ee456772bee2ce0567eb","clean":true},{"surface":"case-metadata/file-8/name","bytes":18,"sha256":"dabb651633c17f801e7652bf6fc0fac63db133d21cfe24f832585acf790eb8af","clean":true},{"surface":"case-metadata/file-9/name","bytes":12,"sha256":"33391b5d8efc98a7c80811df618c19f4e1635ad96d31a62bac6fa1e56b062085","clean":true},{"surface":"case-metadata/file-9","bytes":1750,"sha256":"82ef07f4eba9333cc7f4f6f36ae2edefde498933069e77ab2cd6df10a1ecbfae","clean":true},{"surface":"case-metadata/file-10/name","bytes":21,"sha256":"adcdbc8962678d97f676709b2c098942e5a87cedde8ec1ea5c669e5dd16f44ae","clean":true},{"surface":"case-metadata/file-10","bytes":190,"sha256":"f1dce9bba19f843e3665b237e3ed7c6bb71b36cda39535c5fbfe97f16c9178b9","clean":true},{"surface":"case-metadata/file-11/name","bytes":18,"sha256":"271cba2cf352c935df580e5689f3a29d2d3119306d4b42d6de6318a0cb6a012b","clean":true},{"surface":"case-metadata/file-12/name","bytes":15,"sha256":"11baa8bbb4cff5dece3fcf71a08110e893ecefdc13bc54f3b82917c02a29462b","clean":true},{"surface":"case-metadata/file-12","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"case-metadata/file-13/name","bytes":15,"sha256":"62a34b5e1d3f3e36f57e63fe5f7c20cfea3f21a181ff1173f00b0458e13c8bf2","clean":true},{"surface":"runtime-recovery/empty","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"publication/file-1/name","bytes":20,"sha256":"34e26ffefc6623b6d29b81c50ef56417fc3a8e31b4710590390d312d5edeecae","clean":true},{"surface":"publication/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"publication/file-2","bytes":72,"sha256":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","clean":true},{"surface":"publication/file-3/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true}]}
+# Subtest: native recovery refuses cancel after consumption and reclaims every owned lease
+ok 6 - native recovery refuses cancel after consumption and reclaims every owned lease
+  ---
+  duration_ms: 97527.498
+  type: 'test'
+  ...
+# {"stage":"preparing","at":"2026-10-07T08:34:14.145Z"}
+# {"stage":"prepared","at":"2026-10-07T08:35:01.239Z"}
+# {"stage":"started","pid":25556,"at":"2026-10-07T08:35:01.272Z"}
+# {"stage":"starting","at":"2026-10-07T08:35:01.351Z"}
+# {"stage":"checking","at":"2026-10-07T08:35:01.351Z"}
+# {"stage":"warning","at":"2026-10-07T08:35:01.405Z"}
+# {"stage":"confirmed","at":"2026-10-07T08:35:01.413Z"}
+# {"stage":"exited","at":"2026-10-07T08:35:01.570Z"}
+# {"stage":"cleaned","at":"2026-10-07T08:35:46.793Z"}
+# {"wb05Privacy":[{"surface":"main-refusal","bytes":98,"sha256":"b5483243df42d74bd1fec8c3052370efcda4ed1023ade77bda599ffbefe46b69","clean":true},{"surface":"native-1/stdout","bytes":2550,"sha256":"3eb11da550e352fad8801b94700faab0e75e9278995da49e4fc7778285cec141","clean":true},{"surface":"native-1/stderr","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"native-1/frames","bytes":2524,"sha256":"8867a33d5d8778f466b1147a013a1a0eacc1e2e6cdb819c11b6541a4ef3588de","clean":true},{"surface":"case-metadata/file-1/name","bytes":15,"sha256":"70dd73f1a5ad749ad23d280e0176f56de11a83eaa17ce18ea43c9dfc2fdba68f","clean":true},{"surface":"case-metadata/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"case-metadata/file-2","bytes":187,"sha256":"009a44a1b5eec8338edc8aa15606fe11ad969db8bb41a16ca1b24efe81898ded","clean":true},{"surface":"case-metadata/file-3/name","bytes":21,"sha256":"0b4f6a9bff006f30960b9156d1ede43604223910eb69776a4327199ddf380a21","clean":true},{"surface":"case-metadata/file-3","bytes":285,"sha256":"60ae02c416911a08892c54518c5ce116ba61f0f51f77d60e9895460374e1ada1","clean":true},{"surface":"case-metadata/file-4/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true},{"surface":"case-metadata/file-5/name","bytes":13,"sha256":"70023701c359b062696d8b877b4e4a72d59df3f2867aacce2b9633d49a4bd1b9","clean":true},{"surface":"case-metadata/file-5","bytes":416,"sha256":"d55420aee694f6a998fc7255540853c253f9bb27a073e70badf5de59f42f3c16","clean":true},{"surface":"case-metadata/file-6/name","bytes":15,"sha256":"d2b9970305fdbc38c51bdeb06fb4cf5525957e95453f6e24530b6d867f1e3740","clean":true},{"surface":"case-metadata/file-7/name","bytes":21,"sha256":"c9ecc8338e4b23acd51964f0c104c678d3d4b2b43bd7ee456772bee2ce0567eb","clean":true},{"surface":"case-metadata/file-8/name","bytes":18,"sha256":"dabb651633c17f801e7652bf6fc0fac63db133d21cfe24f832585acf790eb8af","clean":true},{"surface":"case-metadata/file-9/name","bytes":12,"sha256":"33391b5d8efc98a7c80811df618c19f4e1635ad96d31a62bac6fa1e56b062085","clean":true},{"surface":"case-metadata/file-9","bytes":3,"sha256":"ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356","clean":true},{"surface":"case-metadata/file-10/name","bytes":21,"sha256":"adcdbc8962678d97f676709b2c098942e5a87cedde8ec1ea5c669e5dd16f44ae","clean":true},{"surface":"case-metadata/file-10","bytes":190,"sha256":"f1dce9bba19f843e3665b237e3ed7c6bb71b36cda39535c5fbfe97f16c9178b9","clean":true},{"surface":"case-metadata/file-11/name","bytes":18,"sha256":"271cba2cf352c935df580e5689f3a29d2d3119306d4b42d6de6318a0cb6a012b","clean":true},{"surface":"case-metadata/file-12/name","bytes":15,"sha256":"11baa8bbb4cff5dece3fcf71a08110e893ecefdc13bc54f3b82917c02a29462b","clean":true},{"surface":"case-metadata/file-12","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"case-metadata/file-13/name","bytes":15,"sha256":"62a34b5e1d3f3e36f57e63fe5f7c20cfea3f21a181ff1173f00b0458e13c8bf2","clean":true},{"surface":"runtime-recovery/empty","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"publication/file-1/name","bytes":20,"sha256":"34e26ffefc6623b6d29b81c50ef56417fc3a8e31b4710590390d312d5edeecae","clean":true},{"surface":"publication/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"publication/file-2","bytes":72,"sha256":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","clean":true},{"surface":"publication/file-3/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true}]}
+# Subtest: native recovery refuses mapping drift and reclaims every owned lease
+ok 7 - native recovery refuses mapping drift and reclaims every owned lease
+  ---
+  duration_ms: 93468.5884
+  type: 'test'
+  ...
+# {"stage":"preparing","at":"2026-10-07T08:35:47.557Z"}
+# {"stage":"prepared","at":"2026-10-07T08:36:20.324Z"}
+# {"stage":"started","pid":28164,"at":"2026-10-07T08:36:20.354Z"}
+# {"stage":"starting","at":"2026-10-07T08:36:20.436Z"}
+# {"stage":"checking","at":"2026-10-07T08:36:20.436Z"}
+# {"stage":"warning","at":"2026-10-07T08:36:20.486Z"}
+# {"stage":"confirmed","at":"2026-10-07T08:36:20.492Z"}
+# {"stage":"secret-required","at":"2026-10-07T08:36:20.586Z"}
+# {"stage":"staged","at":"2026-10-07T08:36:20.593Z"}
+# {"stage":"exited","at":"2026-10-07T08:36:20.629Z"}
+# {"stage":"cleaned","at":"2026-10-07T08:36:52.212Z"}
+# {"wb05Privacy":[{"surface":"authorized-staging","bytes":957,"sha256":"853eb65dc29a636e59689e7eee12c369c182b9968762c87b1d4e792787eefe5c","clean":true},{"surface":"main-staged-cancel","bytes":72,"sha256":"20b0390a18161c8181e11f7d6f10b2cbd362a990f4daf3012b40c35f7c21e4ec","clean":true},{"surface":"native-1/stdout","bytes":3301,"sha256":"938cfb309544050e8be4fa0322147545843dc3078723d3932cb74885ada93e45","clean":true},{"surface":"native-1/stderr","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"native-1/frames","bytes":3269,"sha256":"cd27b5d7f864137b2518b0711fb08f8bb1a12f154d90aead616a80a7435776da","clean":true},{"surface":"case-metadata/file-1/name","bytes":15,"sha256":"70dd73f1a5ad749ad23d280e0176f56de11a83eaa17ce18ea43c9dfc2fdba68f","clean":true},{"surface":"case-metadata/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"case-metadata/file-2","bytes":187,"sha256":"33fff1ca62b1b96c44927564604e759bb8137bf2c39a8aa5b942c9fc82b4f6c5","clean":true},{"surface":"case-metadata/file-3/name","bytes":21,"sha256":"0b4f6a9bff006f30960b9156d1ede43604223910eb69776a4327199ddf380a21","clean":true},{"surface":"case-metadata/file-3","bytes":285,"sha256":"7fa8c58bb0750c70e835ba904d1eb69f02b62f8d5151e46f9b99732fdb5d8582","clean":true},{"surface":"case-metadata/file-4/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true},{"surface":"case-metadata/file-5/name","bytes":13,"sha256":"70023701c359b062696d8b877b4e4a72d59df3f2867aacce2b9633d49a4bd1b9","clean":true},{"surface":"case-metadata/file-5","bytes":416,"sha256":"0ead4d46a1d1a02eb0235f4ce3c0fa3d82007bd8633fb7fa96dafee86c556941","clean":true},{"surface":"case-metadata/file-6/name","bytes":15,"sha256":"d2b9970305fdbc38c51bdeb06fb4cf5525957e95453f6e24530b6d867f1e3740","clean":true},{"surface":"case-metadata/file-7/name","bytes":21,"sha256":"c9ecc8338e4b23acd51964f0c104c678d3d4b2b43bd7ee456772bee2ce0567eb","clean":true},{"surface":"case-metadata/file-8/name","bytes":18,"sha256":"dabb651633c17f801e7652bf6fc0fac63db133d21cfe24f832585acf790eb8af","clean":true},{"surface":"case-metadata/file-9/name","bytes":12,"sha256":"33391b5d8efc98a7c80811df618c19f4e1635ad96d31a62bac6fa1e56b062085","clean":true},{"surface":"case-metadata/file-9","bytes":1750,"sha256":"f569a50d6889e69e342fd32f111cb60e35cdfecf0631ec396b4b54a8e5acddc7","clean":true},{"surface":"case-metadata/file-10/name","bytes":21,"sha256":"adcdbc8962678d97f676709b2c098942e5a87cedde8ec1ea5c669e5dd16f44ae","clean":true},{"surface":"case-metadata/file-10","bytes":190,"sha256":"f1dce9bba19f843e3665b237e3ed7c6bb71b36cda39535c5fbfe97f16c9178b9","clean":true},{"surface":"case-metadata/file-11/name","bytes":18,"sha256":"271cba2cf352c935df580e5689f3a29d2d3119306d4b42d6de6318a0cb6a012b","clean":true},{"surface":"case-metadata/file-12/name","bytes":15,"sha256":"11baa8bbb4cff5dece3fcf71a08110e893ecefdc13bc54f3b82917c02a29462b","clean":true},{"surface":"case-metadata/file-12","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"case-metadata/file-13/name","bytes":15,"sha256":"62a34b5e1d3f3e36f57e63fe5f7c20cfea3f21a181ff1173f00b0458e13c8bf2","clean":true},{"surface":"runtime-recovery/empty","bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","clean":true},{"surface":"publication/file-1/name","bytes":20,"sha256":"34e26ffefc6623b6d29b81c50ef56417fc3a8e31b4710590390d312d5edeecae","clean":true},{"surface":"publication/file-2/name","bytes":12,"sha256":"2284d7af67ab2b448aef8797df6008e33a0f2d61c2403a70bf9c549f97177164","clean":true},{"surface":"publication/file-2","bytes":72,"sha256":"ac481b772de2b3d2f160917c1b5c7cff3b933ac7951828ef3ebaa4814726c097","clean":true},{"surface":"publication/file-3/name","bytes":8,"sha256":"4612828a45f10028b2454c6e3af053f8f82f2c0db635475a36ef65657683fa55","clean":true}]}
+# Subtest: native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values
+ok 8 - native recovery cancellation after plaintext staging removes the uncommitted artifact without exposing its values
+  ---
+  duration_ms: 65321.1417
+  type: 'test'
+  ...
+# Subtest: WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+ok 9 - WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+  ---
+  duration_ms: 904.64
+  type: 'test'
+  ...
+# Subtest: WB05 trusted business broker routes every container action and retained body reads without legacy files
+ok 10 - WB05 trusted business broker routes every container action and retained body reads without legacy files
+  ---
+  duration_ms: 3555.6504
+  type: 'test'
+  ...
+# Subtest: WB05 a business read session holds its elected content until scope closes
+ok 11 - WB05 a business read session holds its elected content until scope closes
+  ---
+  duration_ms: 1063.5244
+  type: 'test'
+  ...
+# Subtest: WB05 a container save protects the append token ledger throughout its body
+ok 12 - WB05 a container save protects the append token ledger throughout its body
+  ---
+  duration_ms: 822.2289
+  type: 'test'
+  ...
+# Subtest: WB05 a readonly append ledger snapshot stays held without changing its bytes
+ok 13 - WB05 a readonly append ledger snapshot stays held without changing its bytes
+  ---
+  duration_ms: 938.6953
+  type: 'test'
+  ...
+# Subtest: WB05 business storage does not adopt an unbound broker or changed registration identity
+ok 14 - WB05 business storage does not adopt an unbound broker or changed registration identity
+  ---
+  duration_ms: 1139.9833
+  type: 'test'
+  ...
+# Subtest: WB05 read-only ledger inspection never settles an activated pending intent
+ok 15 - WB05 read-only ledger inspection never settles an activated pending intent
+  ---
+  duration_ms: 1089.8908
+  type: 'test'
+  ...
+# Subtest: WB05 append and container ledgers stay separate and tokens cannot cross protocols
+ok 16 - WB05 append and container ledgers stay separate and tokens cannot cross protocols
+  ---
+  duration_ms: 1551.3101
+  type: 'test'
+  ...
+# Subtest: WB05 either damaged protocol ledger refuses new business before body execution
+ok 17 - WB05 either damaged protocol ledger refuses new business before body execution
+  ---
+  duration_ms: 1273.7274
+  type: 'test'
+  ...
+# Subtest: WB05 a registered scope cannot be used for another root and v1 remains isolated
+ok 18 - WB05 a registered scope cannot be used for another root and v1 remains isolated
+  ---
+  duration_ms: 828.845
+  type: 'test'
+  ...
+1..18
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 540386.7857

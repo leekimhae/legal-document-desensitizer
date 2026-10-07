@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: WB05 a business read session holds its elected content until scope closes
+not ok 1 - WB05 a business read session holds its elected content until scope closes
+  ---
+  duration_ms: 1059.3816
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-case-storage.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-case-storage-5yTRg6\\internal\\b3171a55-22b4-4a07-96d5-35660aaec0b0\\04_审计与恢复\\state-v2\\objects\\policy\\c9784908-781c-4c7c-8401-a8e1ccca1e14.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:697:25)
+    async readFile (node:internal/fs/promises:1348:14)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-case-storage.test.mjs:63:113)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1343.2713

@@ -39,6 +39,7 @@ test('WB05 implementation board distinguishes scoped foundation from unfinished 
   assert.deepEqual(model.counts, { scoped: 2, historical: 0, inProgress: 1, pending: 3 });
   assert.equal(model.stages.find(s => s.id === 'readers').status, 'in-progress');
   assert.match(model.stages.find(s => s.id === 'readers').description, /容器保存与幂等对账/);
+  assert.match(model.stages.find(s => s.id === 'readers').description, /限定文本业务链验证通过/);
   assert.equal(model.closed, false); assert.equal(model.productionReady, false);
   assert.equal(model.productIntegrationComplete, false);
   const html = a.implementationPage(model);

@@ -5,6 +5,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { commitContainerSchema } from '../../desktop/electron/case/commit-container.ts';
+import { readCommitted, withCaseLock } from '../../desktop/electron/case/commit-store.ts';
 import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
 import { reviewContextDigest } from '../../desktop/shared/review-context.ts';
 import { RouteRecordStore } from '../../desktop/electron/sidecar/route-record-store.ts';
@@ -21,12 +22,12 @@ const successful = async (controller, input) => {
   return answer.result;
 };
 
-test('final region plan and safe page bind sealed OCR, decisions and restart reads', {
+for(const storageVersion of [1,2])test(`${storageVersion===2?'WB05 v2 ':''}final region plan and safe page bind sealed OCR, decisions and restart reads`, {
   skip: process.platform !== 'win32' || !existsSync(host), timeout: 3_600_000,
 }, async (t) => {
   const fixture = JSON.parse(await readFile('tests/product/fixtures/region-materials.json', 'utf8'))
     .cases[0].materials[0];
-  const info = await makeCase('OCR 区域接线', { extension: '.pdf',
+  const info = await makeCase('OCR 区域接线', { extension: '.pdf',storageVersion,
     sourceBytes: await readFile('tests/fixtures/T03.4/text-short.pdf') });
   const recoveryRoot = join(info.base, 'recovery');
   t.after(async () => {
@@ -84,7 +85,9 @@ test('final region plan and safe page bind sealed OCR, decisions and restart rea
   await new RouteRecordStore(info.store).commit(route);
   const controller = await makeController(info);
   await successful(controller, scanRequest(info, { policyDigest: digestOf(defaultPolicy()) }));
-  const scanContainer = commitContainerSchema.parse(JSON.parse(await readFile(
+  const scanContainer = storageVersion===2 ? await withCaseLock(info.caseRoot,async broker=>{
+    const current=await readCommitted(broker,info.caseRoot,'scan.run');assert.equal(current.kind,'ok');return current.container;
+  },await info.store.storageContext(info.workspaceId)) : commitContainerSchema.parse(JSON.parse(await readFile(
     join(info.caseRoot, '04_审计与恢复', 'scan', 'receipt.commit.json'), 'utf8')));
   await successful(controller, request(info, 'resolve.run', {
     clientToken: randomUUID(), scanReceiptDigest: digestOf(scanContainer.payload),

@@ -127,7 +127,7 @@ export class WorkspaceStore {
   async transaction<T>(id:string, operation:(context:{caseRoot:string;publishRoot:string})=>Promise<T>):Promise<T> {
     if(!uuidSchema.safeParse(id).success)invalid();
     return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
-      await this.recoverCase(broker,id);return operation(await this.importContext(id));
+      await this.recoverCase(broker,id);return operation(await this.businessContext(id));
     });
   }
   async beginImport(id:string,batchId:string):Promise<void> {
@@ -148,6 +148,13 @@ export class WorkspaceStore {
   }
 
   // Main-only integration point; never returned through the renderer bridge.
+  async businessContext(id: string): Promise<{caseRoot:string;publishRoot:string;storage?:V2StorageContext}> {
+    const manifest=await this.read(id);
+    if(manifest.schemaVersion===2){const storage=await this.storageContext(id);
+      return {caseRoot:storage.caseRoot,publishRoot:storage.publishRoot,storage};}
+    return {caseRoot:await plainDirectory(join(this.internalRoot,id)),publishRoot:manifest.publishRoot};
+  }
+
   async importContext(id: string): Promise<{ caseRoot: string; publishRoot: string }> {
     const manifest = await this.read(id);
     if (manifest.schemaVersion !== 1) throw new WorkspaceError('WORKSPACE_VERSION');

@@ -10,7 +10,8 @@ import {
   foldLedger, nextSeq, parseLedger, serializeRow, settleRow, type LedgerRow,
 } from './idempotency-ledger.ts';
 import { SENSITIVE_MAPPING_SECTION } from '../../shared/sensitive-contract.ts';
-import { registeredCaseStorage, withRegisteredCaseStorage, caseLedgerPath } from './case-storage.ts';
+import { registeredCaseStorage, withRegisteredCaseStorage, caseLedgerPath,
+  readCaseAppendLedgerBytes, releaseCaseAppendLedger } from './case-storage.ts';
 import type { V2StorageContext } from '../workspace/v2-workspace.ts';
 
 // §4.7.4.2 / §4.9.4.  Every write action's product is a *container*: the file the
@@ -59,7 +60,7 @@ export const CASE_ARTIFACTS = Object.freeze({
 export const ledgerPath = (caseRoot: string): string => join(caseRoot, IDEMPOTENCY_SECTION, IDEMPOTENCY_NAME);
 // A root registered for activation-v2 cannot be served by the fixed-path v1
 // protocol, even when its old product/ledger does not exist yet.
-const isV2Root=async(caseRoot:string):Promise<boolean>=>await exists(join(caseRoot,'storage-format.v2.json'))||
+export const isV2Root=async(caseRoot:string):Promise<boolean>=>await exists(join(caseRoot,'storage-format.v2.json'))||
   await exists(join(dirname(caseRoot),`.v2-creation-${basename(caseRoot)}`));
 
 /** The line-ending-normalised SHA-256 the ledger stores for an append product.
@@ -188,11 +189,12 @@ export async function readLedger(broker: NativePathBroker, caseRoot: string): Pr
   if(!binding&&await isV2Root(caseRoot))return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'FORMAT_UNSUPPORTED'};
   const path = caseLedgerPath(broker,caseRoot,ledgerPath(caseRoot));
   if(binding)try{await binding.store.inspectLedger();}catch{return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'ACTIVATION_INVALID'};}
-  if (!(await exists(path))) return { ok: true, rows: [] };
+  if (!binding&&!(await exists(path))) return { ok: true, rows: [] };
   let text: string;
   try {
     const root = await broker.inspect(caseRoot,binding?{identity:binding.context.case.rootIdentity}:undefined);
-    text = (await broker.read(path, { anchor: caseRoot, anchorIdentity: root.identity, maxBytes: 1048576 })).toString('utf8');
+    const bytes=binding ? await readCaseAppendLedgerBytes(broker,caseRoot) : await broker.read(path, { anchor: caseRoot, anchorIdentity: root.identity, maxBytes: 1048576 });
+    if(bytes===null)return {ok:true,rows:[]};text=bytes.toString('utf8');
   } catch (error) {
     return { ok: false, code: 'IDEMPOTENCY_LEDGER_INVALID', detail: error instanceof PathError ? error.code : 'PATH_IO' };
   }
@@ -209,11 +211,13 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
   if(!binding&&await isV2Root(caseRoot))throw new WorkspaceError('WORKSPACE_VERSION');
   const path = caseLedgerPath(broker,caseRoot,ledgerPath(caseRoot));
   const bytes = Buffer.from(line, 'utf8');
+  if(binding)await releaseCaseAppendLedger(broker,caseRoot);
   const root = await broker.inspect(caseRoot,binding?{identity:binding.context.case.rootIdentity}:undefined);
   if (!(await exists(path))) {
     // The first line creates the file; `append` deliberately cannot, so the two
     // paths stay separate and each one is atomic on its own.
     await broker.writeNew(path, bytes, { anchor: caseRoot, anchorIdentity: root.identity });
+    if(binding&&!(await readCaseAppendLedgerBytes(broker,caseRoot))?.equals(bytes))throw new WorkspaceError('WORKSPACE_IO');
     return;
   }
   const fence = { anchor: caseRoot, anchorIdentity: root.identity };
@@ -225,6 +229,7 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
   // and the identity sent is one the broker itself just reported.
   await broker.append(path, bytes, { ...fence, identity: (await broker.inspect(path, fence)).identity,
     expectedBytes: before.bytes.length, expectedDigest: normalizedDigest(before.bytes) });
+  if(binding&&!(await readCaseAppendLedgerBytes(broker,caseRoot))?.equals(Buffer.concat([before.bytes,bytes])))throw new WorkspaceError('WORKSPACE_IO');
 }
 
 /** Fixed signing product; the caller holds the case lock and supplies the
@@ -263,6 +268,7 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
   let binding;try{binding=registeredCaseStorage(broker,request.caseRoot);}catch{return refuse('FORBIDDEN');}
   if(binding){
     if(binding.context.workspaceId!==request.workspaceId)return refuse('FORBIDDEN');
+    try{await readCaseAppendLedgerBytes(broker,request.caseRoot,true);}catch{return refuse('IDEMPOTENCY_LEDGER_INVALID');}
     const append=await readLedger(broker,request.caseRoot);if(!append.ok)return refuse(append.code);
     if(append.rows.some(row=>row.token===request.token))return refuse('IDEMPOTENCY_TOKEN_REUSED');
     return binding.store.commit({...request,body:async()=>request.body?await request.body():directReadings(request)});

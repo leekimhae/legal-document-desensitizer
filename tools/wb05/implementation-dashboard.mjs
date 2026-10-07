@@ -79,7 +79,7 @@ export async function implementationSnapshot(root) {
     { id: 'store', group: 'foundation', title: '严格契约与案件代次存储', status,
       description: '规范字节、可信格式绑定、不可变保存与一次消费的保存凭据；损坏或缺失数据拒绝读取。' },
     { id: 'readers', group: 'integration', title: '工作区与全部案件读者', status: 'in-progress',
-      description: '独立工作区注册、恢复及容器保存与幂等对账已接入 Main 私有层。全部业务读者、审计和界面尚待接通；此卡不登记验收通过。' },
+      description: '独立工作区、容器保存与幂等对账，以及案件业务、密文审计与受控恢复已接线，限定文本业务链验证通过。区域图像、界面及最终复验仍待完成；此卡不登记验收通过。' },
     { id: 'publication', group: 'integration', title: '发布与受控授权', status: 'pending',
       description: '接入最终发布、签署与受控 Agent 读取，只授权完整且验证一致的发布材料。' },
     { id: 'migration', group: 'integration', title: '显式副本迁移', status: 'pending',

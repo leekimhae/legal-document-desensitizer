@@ -17,6 +17,7 @@ import { sensitiveVaultReceiptSchema } from '../../shared/sensitive-contract.ts'
 import { caseEngineResultSchema, recoveryCommandSchema, sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import type { LiveRecoveryEngine, RecoveryRunInput } from './release-recovery-controller.ts';
 import { openRecoveryIntent } from './release-recovery-intent.ts';
+import { readCaseContainerBytes, registeredCaseStorage } from '../case/case-storage.ts';
 
 export interface ReleaseRecoveryEngineDeps {
   store: WorkspaceStore; installRoot: string; recoveryRoot: string;
@@ -35,7 +36,8 @@ async function encryptedFacts(broker: NativePathBroker, root: string, workspaceI
   const anchor = await broker.inspect(root);
   const read = (relative: string, maxBytes: number) => broker.read(join(root, ...relative.split('/')),
     { anchor: root, anchorIdentity: anchor.identity, maxBytes });
-  const mapping = await read('03_实体与映射/mapping.json', 1_048_576);
+  const mapping = registeredCaseStorage(broker,root) ? await readCaseContainerBytes(broker,root,'vault.seal') : await read('03_实体与映射/mapping.json', 1_048_576);
+  if(!mapping)refusal('SENSITIVE_RECOVERY_INPUT_INVALID');
   const parsed = strictJson(new TextDecoder('utf-8', { fatal: true }).decode(mapping));
   const verified = verifyContainer(mapping);
   if (!verified.ok || canonicalJson(parsed) !== canonicalJson(verified.container) ||
@@ -54,7 +56,7 @@ async function encryptedFacts(broker: NativePathBroker, root: string, workspaceI
 /** Stable metadata replay requires no new live grant, native prompt or worker. */
 export async function replayReleaseRecovery(deps: ReleaseRecoveryEngineDeps, input: RecoveryRunInput) {
   return deps.caseController.withReleasePointerScope(input.workspaceId, async scope => {
-    const { caseRoot } = await deps.store.importContext(input.workspaceId);
+    const { caseRoot } = await deps.store.businessContext(input.workspaceId);
     const facts = await encryptedFacts(scope.broker, caseRoot, input.workspaceId);
     return (await openRecoveryIntent(scope.broker, caseRoot, input, facts.inputDigest)).replay;
   });
@@ -67,7 +69,7 @@ export async function openReleaseRecoveryEngineSession(deps: ReleaseRecoveryEngi
   workspaceId: string, outerSignal: AbortSignal): Promise<LiveRecoveryEngine> {
   return deps.caseController.withReleasePointerScope(workspaceId, async scope => {
     if (outerSignal.aborted || scope.signal.aborted) refusal('CANCELLED');
-    const { caseRoot } = await deps.store.importContext(workspaceId);
+    const { caseRoot } = await deps.store.businessContext(workspaceId);
     const facts = await encryptedFacts(scope.broker, caseRoot, workspaceId);
     const owner = new AbortController();
     const abort = () => owner.abort();

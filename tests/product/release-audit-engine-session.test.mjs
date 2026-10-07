@@ -16,14 +16,14 @@ import { createRuntimePrivacy } from './wb05-runtime-privacy.mjs';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 
 const longSyntheticSecret = 'wb04b-audit-' + 'a'.repeat(256);
-async function fixture(t, syntheticSecret = 'wb04b-audit-synthetic-secret') {
+async function fixture(t, syntheticSecret = 'wb04b-audit-synthetic-secret', storageVersion = 1) {
   assert.equal(existsSync('desktop/electron/release/release-audit-engine-session.ts'), true);
   const api = await import('../../desktop/electron/release/release-audit-engine-session.ts');
   const root = await mkdtemp(join(tmpdir(), 'wb04b-audit-job-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const internal = join(root, 'internal'); await mkdir(internal); await mkdir(join(root, 'publish'));
   const store = new WorkspaceStore(internal, '0.1.0');
-  const { workspaceId } = await store.create(join(root, 'publish'), '合成映射审计');
+  const { workspaceId } = await (storageVersion===2?store.createV2(join(root,'publish'),'合成映射审计'):store.create(join(root, 'publish'), '合成映射审计'));
   const caseRoot = join(internal, workspaceId), directory = join(caseRoot, '04_审计与恢复');
   const privacy = createRuntimePrivacy({ secrets: [syntheticSecret, 'wb05-audit-wrong-password'],
     content: ['合成映射审计甲', 'private-body', 'WB05_EXCEPTION_PRIVATE', '13812345678'] });
@@ -44,15 +44,30 @@ v=vault.CaseVault('${workspaceId}',k,bytes(range(16,32)))
 e=v.seal([{'token':'【姓名1】','categoryId':'name','values':['合成映射审计甲']}])
 entry=audit.entry('${workspaceId}','lawyer-001','mapping-verified','succeeded','2026-10-04T01:00:00.123456Z','request-1')[0]
 print(json.dumps({'envelope':e,'receipt':v.receipt(e),'salt':base64.b64encode(passphrase.salt_file_bytes(r)).decode(),'entry':entry},ensure_ascii=False))`], { encoding: 'utf8', windowsHide: true }));
-  await writeFile(join(caseRoot, '03_实体与映射/mapping.json'), containerBytes(buildContainer({ action: 'vault.seal',
+  const mappingBytes=containerBytes(buildContainer({ action: 'vault.seal',
     operationId: randomUUID(), requestDigest: 'a'.repeat(64), inputDigest: 'b'.repeat(64), preStateDigest: null,
-    payload: seed.envelope, resultPayload: seed.receipt, stableDigest: bytesDigest(Buffer.from(canonicalJson(seed.receipt))) })));
+    payload: seed.envelope, resultPayload: seed.receipt, stableDigest: bytesDigest(Buffer.from(canonicalJson(seed.receipt))) }));
+  const storage=storageVersion===2?await store.storageContext(workspaceId):undefined;
+  if(storage){const {commitReplace}=await import('../../desktop/electron/case/commit-store.ts');
+    await withCaseLock(caseRoot,async broker=>assert.equal((await commitReplace(broker,{caseRoot,workspaceId,action:'vault.seal',
+      token:randomUUID(),requestId:randomUUID(),requestDigest:'a'.repeat(64),body:async()=>({inputDigest:'b'.repeat(64),
+        stableDigest:bytesDigest(Buffer.from(canonicalJson(seed.receipt))),payload:seed.envelope,resultPayload:seed.receipt})})).kind,'committed'),storage);
+  }else await writeFile(join(caseRoot, '03_实体与映射/mapping.json'),mappingBytes);
   await writeFile(join(caseRoot, '03_实体与映射/vault-passphrase.json'), Buffer.from(seed.salt, 'base64'));
   const deps = { store, installRoot: process.cwd(), recoveryRoot: join(root, 'runtime-recovery'),
-    caseController: { withReleasePointerScope: (id, body) => withCaseLock(caseRoot, broker => body({ broker, workspaceId: id, signal: new AbortController().signal })) } };
+    caseController: { withReleasePointerScope: (id, body) => withCaseLock(caseRoot, broker => body({ broker, workspaceId: id, signal: new AbortController().signal }),storage) } };
   const request = action => ({ protocolVersion: 1, requestId: randomUUID(), action, workspaceId });
   return { ...api, deps, caseRoot, directory, seed, request, privacy, privacyWitness, checkPrivacy };
 }
+
+test('WB05 v2 actual audit calculation uses activated encrypted bytes without mapping.json', {timeout:240000},async t=>{
+  const secret='wb04b-audit-synthetic-secret',f=await fixture(t,secret,2);
+  f.deps.collectSecret=async()=>Buffer.from(secret);
+  await assert.rejects(readFile(join(f.caseRoot,'03_实体与映射/mapping.json')),{code:'ENOENT'});
+  const result=await f.runReleaseAuditVerify(f.deps,f.request('audit.verify'),new AbortController().signal);
+  assert.deepEqual(result,{ok:true,claims:{tokens:null,envelope:true,binding:true},issues:[]});
+  await f.checkPrivacy();
+});
 
 test('Main audit, mapping, salt and resolution reads refuse actual replacements before returning private content', async t => {
   for (const relative of ['04_审计与恢复/audit-log.jsonl', '03_实体与映射/mapping.json',

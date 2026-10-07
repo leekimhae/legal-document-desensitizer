@@ -1,0 +1,39 @@
+TAP version 13
+# {"action":"policy.get","phase":"start","at":"2026-10-07T08:37:54.514Z"}
+# {"action":"policy.get","phase":"complete","at":"2026-10-07T08:37:55.078Z"}
+# {"action":"policy.set","phase":"start","at":"2026-10-07T08:37:55.079Z"}
+# {"action":"policy.set","phase":"complete","at":"2026-10-07T08:37:55.821Z"}
+# Subtest: WB05 v2 controller refuses a deleted generation ledger and recovers only when exact evidence is restored
+not ok 1 - WB05 v2 controller refuses a deleted generation ledger and recovers only when exact evidence is restored
+  ---
+  duration_ms: 2980.7136
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-case-business.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'INTERNAL_ERROR'
+    - 'IDEMPOTENCY_LEDGER_INVALID'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'IDEMPOTENCY_LEDGER_INVALID'
+  actual: 'INTERNAL_ERROR'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-case-business.test.mjs:38:103)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3312.0112

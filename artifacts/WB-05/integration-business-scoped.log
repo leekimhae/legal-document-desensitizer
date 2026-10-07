@@ -1,0 +1,630 @@
+TAP version 13
+# Subtest: a ledger is one immutable file per act, plus a seal written once
+ok 1 - a ledger is one immutable file per act, plus a seal written once
+  ---
+  duration_ms: 553.0812
+  type: 'test'
+  ...
+# Subtest: the state after a restart is the state before it, byte for byte
+ok 2 - the state after a restart is the state before it, byte for byte
+  ---
+  duration_ms: 1736.632
+  type: 'test'
+  ...
+# Subtest: committing again appends only what the directory does not have
+ok 3 - committing again appends only what the directory does not have
+  ---
+  duration_ms: 1314.8328
+  type: 'test'
+  ...
+# Subtest: a rewritten, renamed or unreadable act is refused rather than skipped
+ok 4 - a rewritten, renamed or unreadable act is refused rather than skipped
+  ---
+  duration_ms: 3475.7088
+  type: 'test'
+  ...
+# Subtest: the seal refuses a second case, and a ledger that is not an extension
+ok 5 - the seal refuses a second case, and a ledger that is not an extension
+  ---
+  duration_ms: 1009.2603
+  type: 'test'
+  ...
+# Subtest: A: an attempt that never wrote is settled abandoned and re-applied under its own token
+ok 6 - A: an attempt that never wrote is settled abandoned and re-applied under its own token
+  ---
+  duration_ms: 446.514
+  type: 'test'
+  ...
+# Subtest: B: a crash after the write and before the committed line still returns the first result
+ok 7 - B: a crash after the write and before the committed line still returns the first result
+  ---
+  duration_ms: 323.7369
+  type: 'test'
+  ...
+# Subtest: C: a product that is neither the pre-state nor the intended one is indeterminate
+ok 8 - C: a product that is neither the pre-state nor the intended one is indeterminate
+  ---
+  duration_ms: 449.2207
+  type: 'test'
+  ...
+# Subtest: D: an uninterrupted sequence is green and leaves no indeterminate outcome
+ok 9 - D: an uninterrupted sequence is green and leaves no indeterminate outcome
+  ---
+  duration_ms: 214.6108
+  type: 'test'
+  ...
+# Subtest: E: an old receipt for the same action is not accepted as this run's success
+ok 10 - E: an old receipt for the same action is not accepted as this run's success
+  ---
+  duration_ms: 411.6957
+  type: 'test'
+  ...
+# Subtest: F: a product of another action is not read as this action's success
+ok 11 - F: a product of another action is not read as this action's success
+  ---
+  duration_ms: 411.1988
+  type: 'test'
+  ...
+# Subtest: G: a truncated ledger line is a named failure and never a record
+ok 12 - G: a truncated ledger line is a named failure and never a record
+  ---
+  duration_ms: 0.2196
+  type: 'test'
+  ...
+# Subtest: G2: a row missing a key, or carrying an extra one, is refused
+ok 13 - G2: a row missing a key, or carrying an extra one, is refused
+  ---
+  duration_ms: 0.1395
+  type: 'test'
+  ...
+# Subtest: H: a committed row whose result cannot be recomputed refuses rather than inventing one
+ok 14 - H: a committed row whose result cannot be recomputed refuses rather than inventing one
+  ---
+  duration_ms: 396.4707
+  type: 'test'
+  ...
+# Subtest: I: a product replaced after admission is indeterminate, not not-applied
+ok 15 - I: a product replaced after admission is indeterminate, not not-applied
+  ---
+  duration_ms: 421.9698
+  type: 'test'
+  ...
+# Subtest: J: a temporary file is not the product, and its presence is not a commit
+ok 16 - J: a temporary file is not the product, and its presence is not a commit
+  ---
+  duration_ms: 203.7127
+  type: 'test'
+  ...
+# Subtest: K: a damaged ledger blocks the action rather than being read as accepted
+ok 17 - K: a damaged ledger blocks the action rather than being read as accepted
+  ---
+  duration_ms: 95.2899
+  type: 'test'
+  ...
+# Subtest: K2: a row whose self-digest does not recompute is unreadable, not skipped
+ok 18 - K2: a row whose self-digest does not recompute is unreadable, not skipped
+  ---
+  duration_ms: 0.3489
+  type: 'test'
+  ...
+# Subtest: L: the seal product carries the envelope and the receipt together
+ok 19 - L: the seal product carries the envelope and the receipt together
+  ---
+  duration_ms: 203.887
+  type: 'test'
+  ...
+# Subtest: M: a new token cannot proceed while an older attempt is unsettled, and the product is untouched
+ok 20 - M: a new token cannot proceed while an older attempt is unsettled, and the product is untouched
+  ---
+  duration_ms: 291.4356
+  type: 'test'
+  ...
+# Subtest: N: the retry of the older token is not answered with the newer product
+ok 21 - N: the retry of the older token is not answered with the newer product
+  ---
+  duration_ms: 510.378
+  type: 'test'
+  ...
+# Subtest: O: a container edited in place fails its own check rather than reading as committed
+ok 22 - O: a container edited in place fails its own check rather than reading as committed
+  ---
+  duration_ms: 0.3192
+  type: 'test'
+  ...
+# Subtest: O2: no container field describes the file the container is written into
+ok 23 - O2: no container field describes the file the container is written into
+  ---
+  duration_ms: 0.1988
+  type: 'test'
+  ...
+# Subtest: O3: a CR in the container bytes is refused rather than normalised
+ok 24 - O3: a CR in the container bytes is refused rather than normalised
+  ---
+  duration_ms: 0.1091
+  type: 'test'
+  ...
+# Subtest: P: a settled row agrees with the product it settled, and the ledger is what is compared
+ok 25 - P: a settled row agrees with the product it settled, and the ledger is what is compared
+  ---
+  duration_ms: 200.9383
+  type: 'test'
+  ...
+# Subtest: a trail is one immutable file per record, plus a seal written once
+ok 26 - a trail is one immutable file per record, plus a seal written once
+  ---
+  duration_ms: 617.1656
+  type: 'test'
+  ...
+# Subtest: the state after a restart is the state before it, byte for byte
+ok 27 - the state after a restart is the state before it, byte for byte
+  ---
+  duration_ms: 1572.0391
+  type: 'test'
+  ...
+# Subtest: committing again appends only what the directory does not have
+ok 28 - committing again appends only what the directory does not have
+  ---
+  duration_ms: 1906.4196
+  type: 'test'
+  ...
+# Subtest: a rewritten, renamed or unreadable record is refused rather than skipped
+ok 29 - a rewritten, renamed or unreadable record is refused rather than skipped
+  ---
+  duration_ms: 4394.945
+  type: 'test'
+  ...
+# Subtest: the seal refuses a second case, a second salt and a trail that is not an extension
+ok 30 - the seal refuses a second case, a second salt and a trail that is not an extension
+  ---
+  duration_ms: 2089.2969
+  type: 'test'
+  ...
+# Subtest: an old v1 generation stays inert while a v2 write preserves its files and sequence
+ok 31 - an old v1 generation stays inert while a v2 write preserves its files and sequence
+  ---
+  duration_ms: 909.8958
+  type: 'test'
+  ...
+# Subtest: ordinary reads refuse a missing v2 generation or its independent witness
+ok 32 - ordinary reads refuse a missing v2 generation or its independent witness
+  ---
+  duration_ms: 1121.0313
+  type: 'test'
+  ...
+# Subtest: deleting the whole audit directory cannot turn a witnessed v2 case into an empty one
+ok 33 - deleting the whole audit directory cannot turn a witnessed v2 case into an empty one
+  ---
+  duration_ms: 592.207
+  type: 'test'
+  ...
+# Subtest: witness promoted before the v2 header makes an interrupted creation visible
+ok 34 - witness promoted before the v2 header makes an interrupted creation visible
+  ---
+  duration_ms: 584.7184
+  type: 'test'
+  ...
+# Subtest: two writers racing the same append: the loser is refused, and its refusal is not corruption
+ok 35 - two writers racing the same append: the loser is refused, and its refusal is not corruption
+  ---
+  duration_ms: 416.8974
+  type: 'test'
+  ...
+# Subtest: a torn append is a named truncation, and is never repaired or absorbed
+ok 36 - a torn append is a named truncation, and is never repaired or absorbed
+  ---
+  duration_ms: 594.5089
+  type: 'test'
+  ...
+# Subtest: an append landing while a reader parses never yields a torn read
+ok 37 - an append landing while a reader parses never yields a torn read
+  ---
+  duration_ms: 209.1644
+  type: 'test'
+  ...
+# Subtest: manual trail survives restart as a header and immutable record
+ok 38 - manual trail survives restart as a header and immutable record
+  ---
+  duration_ms: 1025.2732
+  type: 'test'
+  ...
+# Subtest: manual trail refuses changed record bytes and changed predecessor
+ok 39 - manual trail refuses changed record bytes and changed predecessor
+  ---
+  duration_ms: 925.6472
+  type: 'test'
+  ...
+# Subtest: publication refuses missing and stale safe images with their named current blockers
+ok 40 - publication refuses missing and stale safe images with their named current blockers
+  ---
+  duration_ms: 1.1828
+  type: 'test'
+  ...
+# Subtest: a missing render with an unchanged text preview produces a valid ordered IPC refusal
+ok 41 - a missing render with an unchanged text preview produces a valid ordered IPC refusal
+  ---
+  duration_ms: 1.8956
+  type: 'test'
+  ...
+# Subtest: publication preserves the current policy reason when the confirmed context changes
+ok 42 - publication preserves the current policy reason when the confirmed context changes
+  ---
+  duration_ms: 0.1272
+  type: 'test'
+  ...
+# Subtest: an unchanged confirmed witness still supplies only its durable preview digest
+ok 43 - an unchanged confirmed witness still supplies only its durable preview digest
+  ---
+  duration_ms: 0.17
+  type: 'test'
+  ...
+# {"action":"policy.get","phase":"start","at":"2026-10-07T08:40:54.320Z"}
+# {"action":"policy.get","phase":"complete","at":"2026-10-07T08:40:54.919Z"}
+# {"action":"policy.set","phase":"start","at":"2026-10-07T08:40:54.919Z"}
+# {"action":"policy.set","phase":"complete","at":"2026-10-07T08:40:55.654Z"}
+# {"action":"policy.set","phase":"start","at":"2026-10-07T08:40:55.654Z"}
+# {"action":"policy.set","phase":"complete","at":"2026-10-07T08:40:56.348Z"}
+# {"action":"review.readiness","phase":"start","at":"2026-10-07T08:40:56.349Z"}
+# {"action":"review.readiness","phase":"complete","at":"2026-10-07T08:40:57.014Z"}
+# Subtest: WB05 v2 controller reads default policy/readiness and saves policy without old fixed files
+ok 44 - WB05 v2 controller reads default policy/readiness and saves policy without old fixed files
+  ---
+  duration_ms: 4118.4433
+  type: 'test'
+  ...
+# {"action":"policy.get","phase":"start","at":"2026-10-07T08:40:58.395Z"}
+# {"action":"policy.get","phase":"complete","at":"2026-10-07T08:40:58.947Z"}
+# {"action":"policy.set","phase":"start","at":"2026-10-07T08:40:58.948Z"}
+# {"action":"policy.set","phase":"complete","at":"2026-10-07T08:40:59.649Z"}
+# {"action":"policy.get","phase":"start","at":"2026-10-07T08:41:00.285Z"}
+# {"action":"policy.get","phase":"complete","at":"2026-10-07T08:41:00.945Z"}
+# Subtest: WB05 v2 controller refuses a deleted generation ledger and recovers only when exact evidence is restored
+ok 45 - WB05 v2 controller refuses a deleted generation ledger and recovers only when exact evidence is restored
+  ---
+  duration_ms: 3504.9433
+  type: 'test'
+  ...
+# {"action":"policy.get","phase":"start","at":"2026-10-07T08:41:36.028Z"}
+# {"action":"policy.get","phase":"complete","at":"2026-10-07T08:41:36.622Z"}
+# {"action":"policy.set","phase":"start","at":"2026-10-07T08:41:36.622Z"}
+# {"action":"policy.set","phase":"complete","at":"2026-10-07T08:41:37.368Z"}
+# {"action":"scan.run","phase":"start","at":"2026-10-07T08:41:37.368Z"}
+# {"action":"scan.run","phase":"complete","at":"2026-10-07T08:43:18.512Z"}
+# {"action":"resolve.run","phase":"start","at":"2026-10-07T08:43:18.996Z"}
+# {"action":"resolve.run","phase":"complete","at":"2026-10-07T08:44:56.527Z"}
+# {"action":"resolve.decide","phase":"start","at":"2026-10-07T08:44:56.994Z"}
+# {"action":"resolve.decide","phase":"complete","at":"2026-10-07T08:46:21.998Z"}
+# {"action":"vault.seal","phase":"start","at":"2026-10-07T08:46:22.481Z"}
+# {"action":"vault.seal","phase":"complete","at":"2026-10-07T08:47:46.037Z"}
+# {"action":"review.list","phase":"start","at":"2026-10-07T08:47:46.037Z"}
+# {"action":"review.list","phase":"complete","at":"2026-10-07T08:47:47.446Z"}
+# {"action":"review.decide","phase":"start","at":"2026-10-07T08:47:47.447Z"}
+# {"action":"review.decide","phase":"complete","at":"2026-10-07T08:47:49.616Z"}
+# {"action":"decisions.state","phase":"start","at":"2026-10-07T08:47:49.940Z"}
+# {"action":"decisions.state","phase":"complete","at":"2026-10-07T08:47:51.257Z"}
+# {"action":"batch.plan","phase":"start","at":"2026-10-07T08:47:51.258Z"}
+# {"action":"batch.plan","phase":"complete","at":"2026-10-07T08:47:53.127Z"}
+# {"action":"batch.apply","phase":"start","at":"2026-10-07T08:47:53.128Z"}
+# {"action":"batch.apply","phase":"complete","at":"2026-10-07T08:47:56.599Z"}
+# {"action":"review.snapshot","phase":"start","at":"2026-10-07T08:47:56.600Z"}
+# {"action":"review.snapshot","phase":"complete","at":"2026-10-07T08:47:57.981Z"}
+# {"action":"review.preview","phase":"start","at":"2026-10-07T08:47:57.981Z"}
+# {"action":"review.preview","phase":"complete","at":"2026-10-07T08:48:00.194Z"}
+# {"action":"manual.plan","phase":"start","at":"2026-10-07T08:48:00.195Z"}
+# {"action":"manual.plan","phase":"complete","at":"2026-10-07T08:49:28.822Z"}
+# {"action":"manual.apply","phase":"start","at":"2026-10-07T08:49:28.822Z"}
+# {"action":"manual.apply","phase":"complete","at":"2026-10-07T08:51:03.220Z"}
+# {"action":"manual.revoke","phase":"start","at":"2026-10-07T08:51:03.221Z"}
+# {"action":"manual.revoke","phase":"complete","at":"2026-10-07T08:52:38.031Z"}
+# {"action":"manual.state","phase":"start","at":"2026-10-07T08:52:38.031Z"}
+# {"action":"manual.state","phase":"complete","at":"2026-10-07T08:54:01.429Z"}
+# {"action":"review.readiness","phase":"start","at":"2026-10-07T08:54:06.342Z"}
+# {"action":"review.readiness","phase":"complete","at":"2026-10-07T08:54:09.062Z"}
+# Subtest: WB05 v2 real isolated scan resolve seal and review append actions share registered state
+ok 46 - WB05 v2 real isolated scan resolve seal and review append actions share registered state
+  ---
+  duration_ms: 790996.1871
+  type: 'test'
+  ...
+# Subtest: WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+ok 47 - WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+  ---
+  duration_ms: 1009.3649
+  type: 'test'
+  ...
+# Subtest: WB05 trusted business broker routes every container action and retained body reads without legacy files
+ok 48 - WB05 trusted business broker routes every container action and retained body reads without legacy files
+  ---
+  duration_ms: 3796.265
+  type: 'test'
+  ...
+# Subtest: WB05 a business read session holds its elected content until scope closes
+ok 49 - WB05 a business read session holds its elected content until scope closes
+  ---
+  duration_ms: 1177.5802
+  type: 'test'
+  ...
+# Subtest: WB05 a container save protects the append token ledger throughout its body
+ok 50 - WB05 a container save protects the append token ledger throughout its body
+  ---
+  duration_ms: 944.5121
+  type: 'test'
+  ...
+# Subtest: WB05 a readonly append ledger snapshot stays held without changing its bytes
+ok 51 - WB05 a readonly append ledger snapshot stays held without changing its bytes
+  ---
+  duration_ms: 1102.9576
+  type: 'test'
+  ...
+# Subtest: WB05 business storage does not adopt an unbound broker or changed registration identity
+ok 52 - WB05 business storage does not adopt an unbound broker or changed registration identity
+  ---
+  duration_ms: 1274.7959
+  type: 'test'
+  ...
+# Subtest: WB05 read-only ledger inspection never settles an activated pending intent
+ok 53 - WB05 read-only ledger inspection never settles an activated pending intent
+  ---
+  duration_ms: 1196.4418
+  type: 'test'
+  ...
+# Subtest: WB05 append and container ledgers stay separate and tokens cannot cross protocols
+ok 54 - WB05 append and container ledgers stay separate and tokens cannot cross protocols
+  ---
+  duration_ms: 1704.798
+  type: 'test'
+  ...
+# Subtest: WB05 either damaged protocol ledger refuses new business before body execution
+ok 55 - WB05 either damaged protocol ledger refuses new business before body execution
+  ---
+  duration_ms: 1473.4314
+  type: 'test'
+  ...
+# Subtest: WB05 a registered scope cannot be used for another root and v1 remains isolated
+ok 56 - WB05 a registered scope cannot be used for another root and v1 remains isolated
+  ---
+  duration_ms: 938.863
+  type: 'test'
+  ...
+# Subtest: WB05 v2 business commit replays the original result after restart and later advancement without repeating body
+ok 57 - WB05 v2 business commit replays the original result after restart and later advancement without repeating body
+  ---
+  duration_ms: 1257.095
+  type: 'test'
+  ...
+# Subtest: WB05 v2 token reuse and concurrent same-session requests cannot rerun business work
+ok 58 - WB05 v2 token reuse and concurrent same-session requests cannot rerun business work
+  ---
+  duration_ms: 1184.8934
+  type: 'test'
+  ...
+# Subtest: WB05 committed activation with failed terminal append returns operation identity and reconciles once
+ok 59 - WB05 committed activation with failed terminal append returns operation identity and reconciles once
+  ---
+  duration_ms: 990.7377
+  type: 'test'
+  ...
+# Subtest: WB05 deleted truncated and rebound ledger cannot erase activation history or authorize a repeated body
+ok 60 - WB05 deleted truncated and rebound ledger cannot erase activation history or authorize a repeated body
+  ---
+  duration_ms: 1030.7813
+  type: 'test'
+  ...
+# Subtest: WB05 a valid competing successor is never adopted as the pending token or removed during reconciliation
+ok 61 - WB05 a valid competing successor is never adopted as the pending token or removed during reconciliation
+  ---
+  duration_ms: 1150.9528
+  type: 'test'
+  ...
+# Subtest: WB05 body snapshot remains protected until activation and close waits for the running commit
+ok 62 - WB05 body snapshot remains protected until activation and close waits for the running commit
+  ---
+  duration_ms: 1412.1978
+  type: 'test'
+  ...
+# Subtest: WB05 release failure preserves operation identity and closes all leases (terminal failure false)
+ok 63 - WB05 release failure preserves operation identity and closes all leases (terminal failure false)
+  ---
+  duration_ms: 1722.2298
+  type: 'test'
+  ...
+# Subtest: WB05 release failure preserves operation identity and closes all leases (terminal failure true)
+ok 64 - WB05 release failure preserves operation identity and closes all leases (terminal failure true)
+  ---
+  duration_ms: 1025.6366
+  type: 'test'
+  ...
+# Subtest: WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted
+ok 65 - WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted
+  ---
+  duration_ms: 1794.753
+  type: 'test'
+  ...
+# Subtest: WB05 oversized container refuses before any pending row or generation is created
+ok 66 - WB05 oversized container refuses before any pending row or generation is created
+  ---
+  duration_ms: 890.0524
+  type: 'test'
+  ...
+# Subtest: WB05 close waits for accepted reads and concurrent close callers share completion
+ok 67 - WB05 close waits for accepted reads and concurrent close callers share completion
+  ---
+  duration_ms: 916.5023
+  type: 'test'
+  ...
+# Subtest: WB05 every close caller waits for the running commit and native lock exit
+ok 68 - WB05 every close caller waits for the running commit and native lock exit
+  ---
+  duration_ms: 890.4136
+  type: 'test'
+  ...
+# Subtest: WB05 legacy fixed-path readers and commits refuse registered v2 without writing old products
+ok 69 - WB05 legacy fixed-path readers and commits refuse registered v2 without writing old products
+  ---
+  duration_ms: 683.4354
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: commit:pending
+ok 70 - WB05 v2 real process stop recovers by original token: commit:pending
+  ---
+  duration_ms: 1530.3603
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:ownership
+ok 71 - WB05 v2 real process stop recovers by original token: generation:ownership
+  ---
+  duration_ms: 1569.7523
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:activated
+ok 72 - WB05 v2 real process stop recovers by original token: generation:activated
+  ---
+  duration_ms: 1663.144
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: commit:settled
+ok 73 - WB05 v2 real process stop recovers by original token: commit:settled
+  ---
+  duration_ms: 1549.4486
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:object
+ok 74 - WB05 v2 real process stop recovers by original token: generation:object
+  ---
+  duration_ms: 1482.8204
+  type: 'test'
+  ...
+# Subtest: WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage
+ok 75 - WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage
+  ---
+  duration_ms: 1574.7724
+  type: 'test'
+  ...
+# Subtest: WB05 v2 format replacement and changed root identities refuse without adopting a new epoch
+ok 76 - WB05 v2 format replacement and changed root identities refuse without adopting a new epoch
+  ---
+  duration_ms: 1515.9099
+  type: 'test'
+  ...
+# Subtest: WB05 strict v2 registration rejects mixed versions and unknown fields
+ok 77 - WB05 strict v2 registration rejects mixed versions and unknown fields
+  ---
+  duration_ms: 381.6712
+  type: 'test'
+  ...
+# Subtest: WB05 configuration changes preserve initial storage registration and recover interruption
+ok 78 - WB05 configuration changes preserve initial storage registration and recover interruption
+  ---
+  duration_ms: 2970.7888
+  type: 'test'
+  ...
+# Subtest: WB05 default v1 creation remains separate and old contexts refuse v2 until business wiring is ready
+ok 79 - WB05 default v1 creation remains separate and old contexts refuse v2 until business wiring is ready
+  ---
+  duration_ms: 1340.7805
+  type: 'test'
+  ...
+# Subtest: WB05 v2 creation collision never changes existing publication or creates registration
+ok 80 - WB05 v2 creation collision never changes existing publication or creates registration
+  ---
+  duration_ms: 110.5174
+  type: 'test'
+  ...
+# Subtest: WB05 damaged completed registration cannot block opening or creating unrelated workspaces
+ok 81 - WB05 damaged completed registration cannot block opening or creating unrelated workspaces
+  ---
+  duration_ms: 2546.7791
+  type: 'test'
+  ...
+# Subtest: WB05 creation crash before root identity is durable refuses unknown root without cleanup
+ok 82 - WB05 creation crash before root identity is durable refuses unknown root without cleanup
+  ---
+  duration_ms: 221.2946
+  type: 'test'
+  ...
+# Subtest: WB05 a real publication-parent junction during recovery cannot receive initialization bytes
+ok 83 - WB05 a real publication-parent junction during recovery cannot receive initialization bytes
+  ---
+  duration_ms: 302.6492
+  type: 'test'
+  ...
+# Subtest: WB05 real process stop and fresh-process v2 creation recovery: v2:intent
+ok 84 - WB05 real process stop and fresh-process v2 creation recovery: v2:intent
+  ---
+  duration_ms: 1951.0207
+  type: 'test'
+  ...
+# Subtest: WB05 real process stop and fresh-process v2 creation recovery: v2:root-bound
+ok 85 - WB05 real process stop and fresh-process v2 creation recovery: v2:root-bound
+  ---
+  duration_ms: 1994.9121
+  type: 'test'
+  ...
+# Subtest: WB05 real process stop and fresh-process v2 creation recovery: v2:publication-bound
+ok 86 - WB05 real process stop and fresh-process v2 creation recovery: v2:publication-bound
+  ---
+  duration_ms: 2073.4314
+  type: 'test'
+  ...
+# Subtest: WB05 real process stop and fresh-process v2 creation recovery: v2:registration
+ok 87 - WB05 real process stop and fresh-process v2 creation recovery: v2:registration
+  ---
+  duration_ms: 1982.2675
+  type: 'test'
+  ...
+# Subtest: creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+ok 88 - creates the fixed separate trees, hashed manifest and honest empty publication; reopening uses disk
+  ---
+  duration_ms: 588.3553
+  type: 'test'
+  ...
+# Subtest: a case the publisher has published into can still be opened
+ok 89 - a case the publisher has published into can still be opened
+  ---
+  duration_ms: 457.666
+  type: 'test'
+  ...
+# Subtest: separate cases never reuse IDs or directories; existing publish root is untouched
+ok 90 - separate cases never reuse IDs or directories; existing publish root is untouched
+  ---
+  duration_ms: 478.4983
+  type: 'test'
+  ...
+# Subtest: configuration changes preserve immutable versions and reject stale concurrent saves
+ok 91 - configuration changes preserve immutable versions and reject stale concurrent saves
+  ---
+  duration_ms: 863.5719
+  type: 'test'
+  ...
+# Subtest: corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+ok 92 - corrupt manifest, future schemas, missing layout, stale locks and unknown files fail closed
+  ---
+  duration_ms: 1654.8643
+  type: 'test'
+  ...
+# Subtest: rejects intersecting roots, traversal IDs, junction parents and linked manifests
+ok 93 - rejects intersecting roots, traversal IDs, junction parents and linked manifests
+  ---
+  duration_ms: 314.2982
+  type: 'test'
+  ...
+# Subtest: existing future revision is never overwritten or selected by a failed commit
+ok 94 - existing future revision is never overwritten or selected by a failed commit
+  ---
+  duration_ms: 423.2801
+  type: 'test'
+  ...
+# Subtest: a second case cannot be created inside another case publication tree
+ok 95 - a second case cannot be created inside another case publication tree
+  ---
+  duration_ms: 308.0676
+  type: 'test'
+  ...
+1..95
+# tests 95
+# suites 0
+# pass 95
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 893237.7448

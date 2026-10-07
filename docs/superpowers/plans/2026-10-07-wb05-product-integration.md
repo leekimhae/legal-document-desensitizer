@@ -45,8 +45,10 @@
 **Files:** `case-controller.ts`、`review-readiness.ts`、workspace context；`release-audit-engine-session.ts`、`release-recovery-engine-session.ts`、`release-recovery-intent.ts`；Python sensitive container/verify/recovery 和 worker 必要契约；实际测试文件按模块导航定位。
 
 - [ ] RED：真实 v2 策略→扫描→归并/决定→映射密文→复核/批量/人工→区域→预览确认→计划上下文；掉账/跨代拒绝及重新打开。
-- [ ] 全部 readCommitted/追加、审计和恢复使用受信会话；传递同代密文和认证元数据，不再读 mapping.json；恢复生成新容器激活而非替换旧路径。
+- [x] 全部控制器 readCommitted/追加、导入、模块权限、审计和恢复密文读取接入受信会话。读取保留同代容器/台账句柄；v2 不再直接读 mapping.json；恢复输出沿用独立受控恢复协议，不能误作六个活跃容器之一。
 - [ ] 隔离引擎和控制器接线 GREEN、变异拒绝/正常对照、静态检查、日志及本地提交。
+
+**验证排程**：本轮最终限定整组 95/95、exit 0，实际包含完整文本扫描/归并决定/加密/复核/批量/人工链（负向筛选未排除带文件名前缀的测试，原命令与日志保留）；23 份来源前后摘要一致，新临时根/原生进程 0。密文审计与受控恢复独立整组亦已通过。图像区域/预览确认、UI、发布、授权、迁移及最终冻结复验仍为必需门槛，不登记 Task 2 全产品完成。接线检查点提交后继续 Task 3。
 
 ## Task 3: 发布代次、原生材料构建与保护快照
 

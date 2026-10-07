@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import type { CaseController } from '../case/case-controller.ts';
 import { bytesDigest, canonicalJson, verifyContainer } from '../case/commit-container.ts';
 import { CASE_ARTIFACTS } from '../case/commit-store.ts';
+import { readCaseContainerBytes, registeredCaseStorage } from '../case/case-storage.ts';
 import { SALT_FILE_RELATIVE } from '../case/passphrase-record.ts';
 import { nativeSecretPrompt } from '../case/secret-prompt.ts';
 import { strictJson } from '../ipc/strict-json.ts';
@@ -64,7 +65,8 @@ function validateLog(raw: Buffer, workspaceId: string) {
   } catch (error) { if (error instanceof SidecarError) throw error; fail('SENSITIVE_AUDIT_INPUT_INVALID'); }
 }
 async function mappingSnapshot(broker: NativePathBroker, root: string) {
-  const mapping = await readFixed(broker, root, '03_实体与映射/mapping.json');
+  const bound=registeredCaseStorage(broker,root);
+  const mapping = bound ? await readCaseContainerBytes(broker,root,'vault.seal') : await readFixed(broker, root, '03_实体与映射/mapping.json');
   if (!mapping) fail('SENSITIVE_INTEGRITY_INPUT_INVALID');
   const current = parsedContainer(mapping), receipt = sensitiveVaultReceiptSchema.safeParse(current.resultPayload);
   const envelope = Buffer.from(canonicalJson(current.payload));
@@ -72,11 +74,11 @@ async function mappingSnapshot(broker: NativePathBroker, root: string) {
       receipt.data.envelopeSha256 !== bytesDigest(envelope)) fail('SENSITIVE_INTEGRITY_INPUT_INVALID');
   const salt = await readFixed(broker, root, SALT_FILE_RELATIVE, false, 8192);
   if (!salt) fail('SENSITIVE_INTEGRITY_KEY_MISSING');
-  const resolution = await readFixed(broker, root, CASE_ARTIFACTS['resolve.run'], true);
+  const resolution = bound ? await readCaseContainerBytes(broker,root,'resolve.run') : await readFixed(broker, root, CASE_ARTIFACTS['resolve.run'], true);
   let entities = null, documents = null;
   if (resolution !== null) {
     const resolved = parsedContainer(resolution);
-    if (resolved.action !== 'resolve.run' || !Array.isArray(resolved.payload.entities) || !Array.isArray(resolved.payload.documents))
+    if (!['resolve.run','resolve.decide'].includes(resolved.action) || !Array.isArray(resolved.payload.entities) || !Array.isArray(resolved.payload.documents))
       fail('SENSITIVE_INTEGRITY_ENTITY_INVALID');
     try {
       entities = resolved.payload.entities.map(entity => auditEntityProjectionSchema.parse({
@@ -119,7 +121,7 @@ export async function runAuditCalculation(deps: ReleaseAuditEngineDeps, workspac
 export async function runReleaseAuditRead(deps: ReleaseAuditEngineDeps, input: AuditReadInput, signal: AbortSignal) {
   return deps.caseController.withReleasePointerScope(input.workspaceId, async scope => {
     const combined = AbortSignal.any([signal, scope.signal]); if (combined.aborted) fail('CANCELLED');
-    const { caseRoot } = await deps.store.importContext(input.workspaceId);
+    const { caseRoot } = await deps.store.businessContext(input.workspaceId);
     const raw = await readFixed(scope.broker, caseRoot, '04_审计与恢复/audit-log.jsonl', true);
     if (raw === null || !raw.length) return { entries: [], total: 0, truncated: false };
     const entries = validateLog(raw, input.workspaceId), limit = input.limit ?? 50;
@@ -136,7 +138,7 @@ export async function runReleaseAuditRead(deps: ReleaseAuditEngineDeps, input: A
 export async function runReleaseAuditVerify(deps: ReleaseAuditEngineDeps, input: AuditVerifyInput, signal: AbortSignal) {
   return deps.caseController.withReleasePointerScope(input.workspaceId, async scope => {
     const combined = AbortSignal.any([signal, scope.signal]); if (combined.aborted) fail('CANCELLED');
-    const { caseRoot } = await deps.store.importContext(input.workspaceId);
+    const { caseRoot } = await deps.store.businessContext(input.workspaceId);
     const before = await mappingSnapshot(scope.broker, caseRoot);
     let secret: Buffer | null = null;
     try {

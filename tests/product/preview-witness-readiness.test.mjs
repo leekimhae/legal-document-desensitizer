@@ -20,7 +20,7 @@ visit(tree); assert.ok(declaration, 'production witness verifier exists');
 const executable = ts.transpileModule(declaration.getText(tree), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText;
-const createVerifier = new Function('readCommitted', 'readLedger', 'verifyPreviewWitnessRecord',
+const createVerifier = new Function('readCommitted', 'readCaseLedger', 'verifyPreviewWitnessRecord',
   'reviewReadinessInLock', 'CaseRefusal', 'PublicationLockError', 'REVIEW_READINESS_BLOCKERS',
   executable + '\nreturn previewWitnessInLock;');
 const witness = { previewDigest: 'a'.repeat(64), contextDigest: 'b'.repeat(64), renderDigest: 'c'.repeat(64) };

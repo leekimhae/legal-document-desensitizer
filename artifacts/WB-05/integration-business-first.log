@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: WB05 v2 controller reads default policy/readiness and saves policy without old fixed files
+ok 1 - WB05 v2 controller reads default policy/readiness and saves policy without old fixed files
+  ---
+  duration_ms: 4094.1801
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real isolated scan resolve seal and review append actions share registered state
+not ok 2 - WB05 v2 real isolated scan resolve seal and review append actions share registered state
+  ---
+  duration_ms: 35786.5281
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-case-business.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    scan.run: {"protocolVersion":1,"requestId":"01ad813c-8148-4829-8ca0-578c1f82ac60","ok":false,"error":{"code":"WORKSPACE_VERSION","message":"此工作区的数据版本不受当前应用支持。"}}
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    ok (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-case-business.test.mjs:16:88)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-case-business.test.mjs:36:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+ok 3 - WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+  ---
+  duration_ms: 877.7112
+  type: 'test'
+  ...
+# Subtest: WB05 trusted business broker routes every container action and retained body reads without legacy files
+ok 4 - WB05 trusted business broker routes every container action and retained body reads without legacy files
+  ---
+  duration_ms: 3363.9378
+  type: 'test'
+  ...
+# Subtest: WB05 a business read session holds its elected content until scope closes
+ok 5 - WB05 a business read session holds its elected content until scope closes
+  ---
+  duration_ms: 1041.4599
+  type: 'test'
+  ...
+# Subtest: WB05 business storage does not adopt an unbound broker or changed registration identity
+ok 6 - WB05 business storage does not adopt an unbound broker or changed registration identity
+  ---
+  duration_ms: 1109.7839
+  type: 'test'
+  ...
+# Subtest: WB05 read-only ledger inspection never settles an activated pending intent
+ok 7 - WB05 read-only ledger inspection never settles an activated pending intent
+  ---
+  duration_ms: 1196.3928
+  type: 'test'
+  ...
+# Subtest: WB05 append and container ledgers stay separate and tokens cannot cross protocols
+ok 8 - WB05 append and container ledgers stay separate and tokens cannot cross protocols
+  ---
+  duration_ms: 1551.9196
+  type: 'test'
+  ...
+# Subtest: WB05 either damaged protocol ledger refuses new business before body execution
+ok 9 - WB05 either damaged protocol ledger refuses new business before body execution
+  ---
+  duration_ms: 1299.8793
+  type: 'test'
+  ...
+# Subtest: WB05 a registered scope cannot be used for another root and v1 remains isolated
+ok 10 - WB05 a registered scope cannot be used for another root and v1 remains isolated
+  ---
+  duration_ms: 844.9023
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51874.8468

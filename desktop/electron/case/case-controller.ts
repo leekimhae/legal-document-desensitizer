@@ -15,7 +15,7 @@ import { BATCH_TRAIL, BatchJournalStore, batchTrailFiles } from '../review/batch
 import { DECISION_TRAIL, DecisionJournalStore, decisionTrailFiles } from '../review/decision-journal-store.ts';
 import { confirmBatch, newBatchJournal, planBatch } from '../review/batch-journal.ts';
 import { MANUAL_TRAIL, ManualJournalStore, manualTrailFiles } from '../review/manual-journal-store.ts';
-import { commitAppendFiles, readTree } from './append-store.ts';
+import { commitAppendFiles as commitAppendFilesInStorage, readTree, type AppendRequest } from './append-store.ts';
 import { SensitiveBatchError, sensitiveBatchPlanSchema } from '../../shared/batch-contract.ts';
 import { SensitiveDecisionError, decisionTrailDigest, sensitiveDecisionViewSchema } from '../../shared/decision-contract.ts';
 import { SensitiveReviewError, applySensitiveReviewFilter, buildSensitiveReviewList } from '../../shared/review-contract.ts';
@@ -36,7 +36,11 @@ import { SidecarError } from '../sidecar/supervisor.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
-import { commitReplace, readCommitted, readLedger, withCaseLock } from './commit-store.ts';
+import { commitReplace, readCommitted, readLedger, withCaseLock as withStorageLock } from './commit-store.ts';
+import { readCaseLedger } from './case-storage.ts';
+import type { V2StorageContext } from '../workspace/v2-workspace.ts';
+import { GenerationLedgerError } from './generation-ledger.ts';
+import { ActivationError } from '../../shared/activation-contract.ts';
 import { foldLedger, type LedgerRow } from './idempotency-ledger.ts';
 import { PublicationLockError } from '../release/publication-lock.ts';
 import { caseDocuments, EngineRefusal, runCaseJob, type CaseEngineDeps, type SecretSender } from './engine-session.ts';
@@ -142,6 +146,15 @@ export function createCaseController(deps: CaseControllerDeps) {
   // task that just finished instead of an empty answer, and bounded at four so a
   // long session cannot grow the map without limit.
   const tasks = new Map<string, Map<string, CaseTaskRecord>>();
+  const storageContexts=new Map<string,V2StorageContext>();
+  function storageFailure(error:unknown):never{
+    if(error instanceof GenerationLedgerError||error instanceof ActivationError)throw new CaseRefusal('IDEMPOTENCY_LEDGER_INVALID');
+    throw error;
+  }
+  const withCaseLock=<T>(root:string,operation:(broker:NativePathBroker)=>Promise<T>)=>
+    withStorageLock(root,operation,storageContexts.get(root)).catch(storageFailure);
+  const commitAppendFiles=(request:AppendRequest)=>commitAppendFilesInStorage({...request,
+    storageContext:storageContexts.get(request.caseRoot)}).catch(storageFailure);
   const running = new Set<AbortController>();
   const publicationScopes = new WeakSet<ReleasePointerScope>();
   async function publicationScopeLock<T>(caseRoot: string, workspaceId: string,
@@ -206,7 +219,10 @@ export function createCaseController(deps: CaseControllerDeps) {
 
   async function caseRootOf(workspaceId: string): Promise<string> {
     try {
-      return (await deps.store.importContext(workspaceId)).caseRoot;
+      const context=await deps.store.businessContext(workspaceId);
+      if(context.storage)storageContexts.set(context.caseRoot,context.storage);
+      else storageContexts.delete(context.caseRoot);
+      return context.caseRoot;
     } catch (error) {
       if (error instanceof WorkspaceError) throw new CaseRefusal(error.code);
       throw error;
@@ -1347,7 +1363,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     workspaceId: string): Promise<{ expectedPreviewDigest: string }> {
     const stored = await readCommitted(broker, caseRoot, 'review.confirm-preview');
     if (stored.kind === 'refused') throw new CaseRefusal(stored.code);
-    const ledger = await readLedger(broker, caseRoot);
+    const ledger = await readCaseLedger(broker, caseRoot);
     if (!ledger.ok) throw new CaseRefusal(ledger.code);
     const witness = verifyPreviewWitnessRecord(stored, ledger.rows, workspaceId);
     const current = await reviewReadinessInLock(broker, caseRoot, workspaceId,

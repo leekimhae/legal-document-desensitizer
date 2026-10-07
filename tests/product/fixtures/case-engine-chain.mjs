@@ -120,15 +120,15 @@ export function prepareSid(jobId, installRoot, recoveryRoot) {
  *  mention and nothing else** - Chinese names are only reported when an anchor
  *  word carries them (原告/被告/证人/审判长) or an ID sits beside them.  The
  *  default is kept exactly as it was so the tests that came first are unmoved. */
-export async function makeCase(label, { text: materialText, extension = '.txt', sourceBytes } = {}) {
+export async function makeCase(label, { text: materialText, extension = '.txt', sourceBytes, storageVersion = 1 } = {}) {
   const base = await mkdtemp(join(tmpdir(), 'wb02-controller-'));
   const internalRoot = join(base, 'internal');
   const publishParent = join(base, 'publish');
   await mkdir(internalRoot, { recursive: true });
   await mkdir(publishParent, { recursive: true });
   const store = new WorkspaceStore(internalRoot, '1.0.0');
-  const summary = await store.create(publishParent, label);
-  const { caseRoot } = await store.importContext(summary.workspaceId);
+  const summary = await (storageVersion === 2 ? store.createV2(publishParent, label) : store.create(publishParent, label));
+  const { caseRoot } = await (storageVersion === 2 ? store.storageContext(summary.workspaceId) : store.importContext(summary.workspaceId));
 
   const batchId = randomUUID();
   const materialId = randomUUID();
@@ -171,7 +171,7 @@ export async function makeCase(label, { text: materialText, extension = '.txt', 
 export async function makeController(caseInfo, collectSecret) {
   const session = new CaseSessionRegistry();
   const outcome = await session.switchTo(caseInfo.workspaceId, {
-    prepare: async (next) => { await caseInfo.store.importContext(next); },
+    prepare: async (next) => { await caseInfo.store.open(next); },
   });
   assert.equal(outcome.ok, true, `the session refused to open the case: ${JSON.stringify(outcome)}`);
   return createCaseController({

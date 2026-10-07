@@ -148,10 +148,13 @@ export class PathGrantService {
   constructor(store: WorkspaceStore, options: { now?: () => number; broker?: NativePathBroker } = {}) {
     this.store = store; this.broker = options.broker ?? new NativePathBroker(); this.now = options.now ?? (() => performance.now());
   }
-  private async context(id: string): Promise<{ caseRoot: string; publishRoot: string; caseIdentity: string; publishIdentity: string }> {
-    const roots = await this.store.importContext(id); assertDisjoint(this.store.internalRoot, roots.publishRoot);
+  private async context(id: string, role?: GrantSummary['role']): Promise<{ caseRoot: string; publishRoot: string; caseIdentity: string; publishIdentity: string }> {
+    const business=role==='module'||role==='recovery'?await this.store.businessContext(id):undefined;
+    const roots = business??await this.store.importContext(id);
+    assertDisjoint(this.store.internalRoot, roots.publishRoot);
     const internal = await this.broker.inspect(roots.caseRoot); const publication = await this.broker.inspect(roots.publishRoot);
     if (!internal.directory || !publication.directory) deny('PATH_INVALID');
+    if(business?.storage&&(internal.identity!==business.storage.case.rootIdentity||publication.identity!==business.storage.publication.rootIdentity))deny('PATH_CHANGED');
     const journal = join(roots.caseRoot, '04_审计与恢复/.path-lease.json');
     if (await exists(journal) && ![...this.grants.values()].some((grant) => grant.acl?.journal === journal && !grant.revoked && !grant.cleanupFailed)) deny('PATH_RECOVERY');
     return { ...roots, caseIdentity: internal.identity, publishIdentity: publication.identity };
@@ -173,7 +176,7 @@ export class PathGrantService {
     if (role !== 'module' && extraReadPaths.length) deny('PATH_INVALID');
     this.creating++;
     try {
-      const context = await this.context(binding.workspaceId); const inputs = new Map<string,Resource>();
+      const context = await this.context(binding.workspaceId,role); const inputs = new Map<string,Resource>();
       const grant: Grant = { id: randomUUID(), binding, role, expires: this.now() + ttlMs, caseRoot: context.caseRoot, inputs, extraReads: [], revoked: false, pending: new Set() };
       if (role === 'recovery') {
         if (materialIds.length || !binding.jobId) deny('PATH_INVALID');

@@ -16,14 +16,14 @@ import { createRuntimePrivacy } from './wb05-runtime-privacy.mjs';
 import { createReleaseBridge } from '../../desktop/shared/release-client.ts';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 
-async function recoveryFixture(t, collectSecret) {
+async function recoveryFixture(t, collectSecret, storageVersion = 1) {
   assert.equal(existsSync('desktop/electron/release/release-recovery-engine-session.ts'), true);
   const api = await import('../../desktop/electron/release/release-recovery-engine-session.ts');
   const root = await mkdtemp(join(tmpdir(), 'wb04b-live-recovery-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, 'internal')); await mkdir(join(root, 'publish'));
   const store = new WorkspaceStore(join(root, 'internal'), '0.1.0');
-  const { workspaceId } = await store.create(join(root, 'publish'), '恢复活会话合成案件');
+  const { workspaceId } = await (storageVersion===2?store.createV2(join(root,'publish'),'恢复活会话合成案件'):store.create(join(root, 'publish'), '恢复活会话合成案件'));
   const caseRoot = join(root, 'internal', workspaceId), directory = join(caseRoot, '04_审计与恢复');
   const privacy = createRuntimePrivacy({ secrets: ['wb04b-native-synthetic-secret', 'incorrect-synthetic-secret'],
     content: ['合成恢复甲'] });
@@ -48,16 +48,41 @@ print(json.dumps({'envelope':e,'receipt':v.receipt(e),'salt':base64.b64encode(pa
   const seed = JSON.parse(execFileSync('.runtime/python/python.exe', ['-X', 'utf8', '-B', '-c', code], { encoding: 'utf8', windowsHide: true }));
   const mapping = buildContainer({ action: 'vault.seal', operationId: randomUUID(), requestDigest: 'a'.repeat(64), inputDigest: 'b'.repeat(64), preStateDigest: null,
     payload: seed.envelope, resultPayload: seed.receipt, stableDigest: bytesDigest(Buffer.from(canonicalJson(seed.receipt))) });
-  await writeFile(join(caseRoot, '03_实体与映射', 'mapping.json'), containerBytes(mapping));
+  const storage=storageVersion===2?await store.storageContext(workspaceId):undefined,mappingToken=randomUUID();
+  if(storage){const {commitReplace}=await import('../../desktop/electron/case/commit-store.ts');
+    await withCaseLock(caseRoot,async broker=>assert.equal((await commitReplace(broker,{caseRoot,workspaceId,action:'vault.seal',
+      token:mappingToken,requestId:randomUUID(),requestDigest:'a'.repeat(64),body:async()=>({inputDigest:'b'.repeat(64),
+       stableDigest:bytesDigest(Buffer.from(canonicalJson(seed.receipt))),payload:seed.envelope,resultPayload:seed.receipt})})).kind,'committed'),storage);
+  }else await writeFile(join(caseRoot, '03_实体与映射', 'mapping.json'), containerBytes(mapping));
   await writeFile(join(caseRoot, '03_实体与映射', 'vault-passphrase.json'), Buffer.from(seed.salt, 'base64'));
   let prompts = 0; const stages = [];
   const deps = { store, installRoot: process.cwd(), recoveryRoot: join(root, 'runtime-recovery'),
-    caseController: { withReleasePointerScope: (id, body) => withCaseLock(caseRoot, broker => body({ broker, workspaceId: id, signal: new AbortController().signal })) },
+    caseController: { withReleasePointerScope: (id, body) => withCaseLock(caseRoot, broker => body({ broker, workspaceId: id, signal: new AbortController().signal }),storage) },
     collectSecret: async signal => { prompts++; return collectSecret ? collectSecret(signal) : Buffer.from('wb04b-native-synthetic-secret'); },
     onStage: (stage, pid) => { stages.push({ stage, pid }); console.log(JSON.stringify({ stage, pid, at: new Date().toISOString() })); } };
-  return { ...api, deps, workspaceId, caseRoot, directory, stages, privacy, privacyWitness, checkPrivacy,
+  return { ...api, deps, workspaceId, caseRoot, directory, stages, privacy, privacyWitness, checkPrivacy,mappingToken,
     prompts: () => prompts };
 }
+
+test('WB05 v2 recovery cannot reuse a token owned by an activated container',async t=>{
+  const f=await recoveryFixture(t,undefined,2);
+  await assert.rejects(f.replayReleaseRecovery(f.deps,{protocolVersion:1,action:'recovery.run',workspaceId:f.workspaceId,
+    requestId:randomUUID(),clientToken:f.mappingToken,grantId:randomUUID()}),{code:'IDEMPOTENCY_TOKEN_REUSED'});
+  assert.equal(f.prompts(),0);
+});
+
+test('WB05 v2 live recovery authenticates activated ciphertext and replays private output', {timeout:240000},async t=>{
+  const f=await recoveryFixture(t,undefined,2),signal=new AbortController().signal;
+  await assert.rejects(readFile(join(f.caseRoot,'03_实体与映射/mapping.json')),{code:'ENOENT'});
+  const engine=await f.openReleaseRecoveryEngineSession(f.deps,f.workspaceId,signal);
+  const confirmed=await engine.confirm({protocolVersion:1,action:'recovery.confirm',workspaceId:f.workspaceId,requestId:randomUUID(),
+    actor:'synthetic',warningSha256:engine.warning.warningSha256,warningText:engine.warning.warningText},signal);
+  const input={protocolVersion:1,action:'recovery.run',workspaceId:f.workspaceId,requestId:randomUUID(),clientToken:randomUUID(),grantId:confirmed.grantId};
+  const result=await engine.run(input,signal);assert.equal(result.recordCount,1);assert.equal(await engine.reclaim(),true);
+  assert.deepEqual(await f.replayReleaseRecovery(f.deps,{...input,requestId:randomUUID()}),result);
+  const raw=await readFile(join(f.directory,'recovered-mapping.json'));assert.equal(JSON.parse(raw).payload.records[0].values[0],'合成恢复甲');
+  await f.checkPrivacy();
+});
 
 test('Main recovery refuses actual mapping and salt replacements before starting a worker or prompt', async t => {
   for (const filename of ['mapping.json', 'vault-passphrase.json']) {

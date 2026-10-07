@@ -13,6 +13,7 @@ import { admit, adjudicate, buildRow, foldLedger, nextSeq, serializeRow, settleR
 import { strictJson } from '../ipc/strict-json.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { recoveryArtifactNames } from '../paths/contained-recovery-lease.ts';
+import { appendStorageAdmission } from '../case/case-storage.ts';
 import { exists } from '../workspace/recovery-io.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { RecoveryRunInput } from './release-recovery-controller.ts';
@@ -74,6 +75,8 @@ function accepted(row: LedgerRow) {
  * atomic business write; V1-V4 are reused to reconcile its single container. */
 export async function openRecoveryIntent(broker: NativePathBroker, root: string,
   input: RecoveryRunInput, inputDigest: string) {
+  const storageCode=await appendStorageAdmission(broker,root,input.workspaceId,input.clientToken);
+  if(storageCode)fail(storageCode);
   const names = recoveryArtifactNames(root);
   let rows = await rowsInLock(broker, root);
   let observed = await artifact(broker, root, names.target);

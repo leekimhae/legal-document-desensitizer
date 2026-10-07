@@ -9,6 +9,7 @@ import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts'
 import { commitReplace, readCommitted, readLedger, withCaseLock, CASE_ARTIFACTS } from '../../desktop/electron/case/commit-store.ts';
 import { commitAppendFiles } from '../../desktop/electron/case/append-store.ts';
 import { V2CaseCommitStore } from '../../desktop/electron/case/generation-commit-store.ts';
+import { CaseGenerationStore } from '../../desktop/electron/case/generation-store.ts';
 import { caseFailure, caseResponseSchema, caseTaskRecordSchema } from '../../desktop/shared/case-contract.ts';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const api=()=>import('../../desktop/electron/case/case-storage.ts');
@@ -52,6 +53,37 @@ test('WB05 trusted business broker routes every container action and retained bo
     await assert.rejects(readFile(join(f.context.caseRoot,CASE_ARTIFACTS[action])),{code:'ENOENT'});
   }
   assert.equal(runs,7);
+});
+
+test('WB05 a business read session holds its elected content until scope closes',async t=>{
+  const f=await fixture(t),{withRegisteredCaseStorage}=await api();await withRegisteredCaseStorage(f.context,broker=>commitReplace(broker,request(f)));
+  const broker=new NativePathBroker();let head;
+  try{const generations=await CaseGenerationStore.open(broker,f.context.caseRoot,f.context.workspaceId,f.context.case.rootIdentity,f.context.case.formatSha256);
+    head=await generations.resolveHead('policy');await generations.releaseHead(head.leaseId);}finally{await broker.close();}
+  const path=join(f.context.caseRoot,'04_审计与恢复/state-v2/policy/objects',head.object.generationId,'container.json'),raw=await readFile(path);
+  await withRegisteredCaseStorage(f.context,async bound=>{
+    assert.equal((await readCommitted(bound,f.context.caseRoot,'policy.set')).kind,'ok');
+    await assert.rejects(writeFile(path,raw),error=>['EPERM','EACCES','EBUSY'].includes(error.code));
+  });
+  await writeFile(path,raw);
+});
+
+test('WB05 a container save protects the append token ledger throughout its body',async t=>{
+  const f=await fixture(t),{withRegisteredCaseStorage}=await api();
+  const path=join(f.context.caseRoot,'04_审计与恢复/state-v2/.idempotency.append.v2.jsonl');
+  const result=await withRegisteredCaseStorage(f.context,broker=>commitReplace(broker,{...request(f),body:async()=>{
+    assert.deepEqual(await readFile(path),Buffer.alloc(0));
+    await assert.rejects(writeFile(path,''),error=>['EPERM','EACCES','EBUSY'].includes(error.code));return body();
+  }}));assert.equal(result.kind,'committed');
+});
+
+test('WB05 a readonly append ledger snapshot stays held without changing its bytes',async t=>{
+  const f=await fixture(t),{withRegisteredCaseStorage}=await api(),append=await appendRequest(f);
+  await commitAppendFiles(append.request);const path=join(f.context.caseRoot,'04_审计与恢复/state-v2/.idempotency.append.v2.jsonl'),raw=await readFile(path);
+  await withRegisteredCaseStorage(f.context,async broker=>{
+    assert.equal((await readLedger(broker,f.context.caseRoot)).rows.length,2);
+    await assert.rejects(writeFile(path,raw),error=>['EPERM','EACCES','EBUSY'].includes(error.code));
+  });assert.deepEqual(await readFile(path),raw);await writeFile(path,raw);
 });
 
 test('WB05 business storage does not adopt an unbound broker or changed registration identity',async t=>{

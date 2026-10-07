@@ -16,7 +16,7 @@ async function optionalDirectory(path: string, create: boolean): Promise<boolean
   catch (error) { if (!create && (error as NodeJS.ErrnoException).code === 'ENOENT') return false; throw error; }
 }
 async function readReceipts(store: WorkspaceStore, id: string, alive: () => boolean): Promise<{ context: { caseRoot: string; publishRoot: string }; receipts: ImportReceipt[] }> {
-  const context = await store.importContext(id); const directoryPath = join(context.caseRoot, '00_任务配置/imports');
+  const context = await store.businessContext(id); const directoryPath = join(context.caseRoot, '00_任务配置/imports');
   const receipts: ImportReceipt[] = []; let totalBytes = 0; let totalFiles = 0; const ids = new Set<string>();
   if (!await optionalDirectory(directoryPath, false)) return { context, receipts };
   const directory = await opendir(directoryPath);
@@ -47,14 +47,14 @@ function view(receipts: ImportReceipt[]): ImportView {
 }
 export async function listImports(store: WorkspaceStore, id: string, alive: () => boolean = () => true): Promise<ImportView> {
   return store.transaction(id,async()=>{
-  const context = await store.importContext(id); await assertImportUnlocked(context.caseRoot);
+  const context = await store.businessContext(id); await assertImportUnlocked(context.caseRoot);
   return view((await readReceipts(store, id, alive)).receipts);
   });
 }
 // Main-only lookup: a module can receive only immutable, committed imported copies.
 export async function importedInputs(store: WorkspaceStore, id: string): Promise<Array<{ materialId: string; path: string; sha256: string; bytes: number }>> {
   return store.transaction(id,async()=>{
-  const context = await store.importContext(id); await assertImportUnlocked(context.caseRoot);
+  const context = await store.businessContext(id); await assertImportUnlocked(context.caseRoot);
     const { receipts } = await readReceipts(store, id, () => true);
     return receipts.flatMap((receipt) => receipt.files.map((record) => ({ materialId: record.materialId,
       path: join(context.caseRoot, '01_原始材料', receipt.batchId, `${record.materialId}${record.extension}`), sha256: record.sha256, bytes: record.bytes })));
@@ -71,7 +71,7 @@ async function assertImportUnlocked(caseRoot:string):Promise<void> {
 }
 export async function importSelected(store: WorkspaceStore, id: string, selections: string[], alive: () => boolean = () => true): Promise<ImportView> {
   return store.transaction(id,async()=>{
-  const context = await store.importContext(id); const config = join(context.caseRoot, '00_任务配置');
+  const context = await store.businessContext(id); const config = join(context.caseRoot, '00_任务配置');
   await assertImportUnlocked(context.caseRoot);
   const batchId = randomUUID(); const destination = join(context.caseRoot, '01_原始材料', batchId);
   for(const path of [destination,join(config,'imports',batchId+'.json')]) {
@@ -109,7 +109,7 @@ export async function importSelected(store: WorkspaceStore, id: string, selectio
     const bytes = JSON.stringify(importReceiptSchema.parse(receipt), null, 2) + '\n';
     if (Buffer.byteLength(bytes) > 256 * 1024) refuse('IMPORT_LIMIT');
     if (!alive()) refuse('IMPORT_CANCELLED');
-    await store.importContext(id); await plainDirectory(destination); await plainDirectory(join(config, 'imports'));
+    await store.businessContext(id); await plainDirectory(destination); await plainDirectory(join(config, 'imports'));
     await atomicWrite(join(config, 'imports', `${batchId}.json`), bytes, 'create',point=>store.checkpoint('import:receipt:'+point));
     await store.checkpoint('import:receipt');
     committed=true;

@@ -1,0 +1,4 @@
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+desktop/electron/case/case-storage.ts(34,29): error TS2339: Property 'inspectCaseRoot' does not exist on type 'NativePathBroker'.
+[ELIFECYCLE] Command failed with exit code 2.

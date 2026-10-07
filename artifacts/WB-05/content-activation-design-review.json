@@ -1,0 +1,47 @@
+{
+  "task": "WB-05",
+  "date": "2026-10-07",
+  "scope": "design-documents-only",
+  "spec": "docs/superpowers/specs/2026-10-07-wb05-content-activation-design.md",
+  "specSha256": "1cbc4538f6c4f504435c298e980358c0885f2f8b68c8e118a99dc8f3c729cbcf",
+  "productImplemented": false,
+  "dataMigrated": false,
+  "writtenSpecApproval": "pending",
+  "selfReview": {
+    "placeholders": "none",
+    "consistency": "corrected encryption identity, handle handoff and directory namespace assumptions",
+    "scope": "one WB-05 protocol design with staged implementation gates; no implementation plan executed",
+    "ambiguity": "explicit v1 read-only, v2 copy migration, controlled allowlist and power-loss limits",
+    "acceptanceScenarios": 15,
+    "nativeFeasibility": "not-run"
+  },
+  "verification": {
+    "navigation": {
+      "passed": 3,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "log": "artifacts/WB-05/content-activation-design-navigation.log",
+      "logSha256": "f45621974837ddf7728968e9ad879ebd55a9bd7caa8a543680cf58d16598be1b"
+    },
+    "strictDashboardSnapshot": {
+      "checkedThisTurn": true,
+      "exitCode": 0,
+      "counts": {
+        "passed": 12,
+        "failed": 1,
+        "blocked": 0,
+        "pending": 0
+      },
+      "closed": false
+    },
+    "productAcceptance": "WB05-11/WB05-12 still failed; design checks are not product acceptance"
+  },
+  "operationLogHistory": {
+    "previousBytesSha256": "6fa793705e74140d91a1cfeb7732774d19d085badd00cda69a7424fe05a7ff1a",
+    "prefixBytes": 1770,
+    "preserved": true
+  },
+  "productionReady": false
+}

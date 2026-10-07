@@ -100,6 +100,13 @@ export class NativePathBroker {
   async holdFile(path: string, check: RootCheck & { identity: string; expectedBytes: number; expectedSha256: string }): Promise<HeldFile> {
     return heldFileSchema.parse(await this.request('hold-file', path, { ...check }));
   }
+  /** Migration originals may be larger; their bytes stay off the generation JSON pipe. */
+  async holdSourceFile(path: string, check: RootCheck & { identity: string; expectedBytes: number; expectedSha256: string }): Promise<HeldFile> {
+    if (!Number.isSafeInteger(check.expectedBytes) || check.expectedBytes < 0 || check.expectedBytes > 33554432)
+      throw new PathError('PATH_LIMIT');
+    return heldFileSchema.extend({ bytes: z.number().int().min(0).max(33554432) })
+      .parse(await this.request('hold-source-file', path, { ...check }));
+  }
   async createHeldFile(path: string, bytes: Buffer, check: RootCheck): Promise<HeldFile> {
     if (bytes.length > 1048576) throw new PathError('PATH_LIMIT');
     return heldFileSchema.extend({ bytes: z.literal(bytes.length) })
@@ -162,6 +169,13 @@ export class NativePathBroker {
     return z.strictObject({ bytes: z.number().int().positive().max(check.maxBytes),
       sha256: z.literal(check.expectedSha256), identity: z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/) })
       .parse(await this.request('copy-new', source, { ...check, destination }));
+  }
+  async copySourceNew(source: string, destination: string, check: RootCheck & {
+    identity: string; destinationAnchor: string; destinationAnchorIdentity: string; expectedSha256: string;
+  }): Promise<{ bytes: number; sha256: string; identity: string }> {
+    return z.strictObject({ bytes: z.number().int().nonnegative().max(33554432),
+      sha256: z.literal(check.expectedSha256), identity: nativeInfoSchema.shape.identity })
+      .parse(await this.request('copy-source-new', source, { ...check, maxBytes: 33554432, destination }));
   }
   /** Appends through the handle that was validated, after the two CAS readings
    *  agree.  Returns the identity so a caller can keep using it without a second

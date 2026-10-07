@@ -290,7 +290,16 @@ public static class SidecarHost {
         foreach(string key in new[]{"inputPath","outputPath"}){string path=Text(p,key);if(path.Length>1024||path.Length<4||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PROTOCOL");}
         if(!(p["input"] is Dictionary<string,object>))Fail("HOST_PROTOCOL");
     }
-    static bool IsCaseMethod(string method){return method=="sensitive.audit-read"||method=="sensitive.audit-verify"||method=="sensitive.recovery-session"||method=="sensitive.signature"||method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";}
+    static bool IsCaseMethod(string method){return method=="sensitive.migrate-vault"||method=="sensitive.audit-read"||method=="sensitive.audit-verify"||method=="sensitive.recovery-session"||method=="sensitive.signature"||method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";}
+    static void ValidateMigrationParams(Dictionary<string,object> p,string caseId){
+        Keys(p,"oldCaseId","newCaseId","mode","envelopeBase64","oldSaltRecordBase64","newSaltRecordBase64","targetEnvelopeBase64");
+        if(p.Count!=7||!PublishUuid(Text(p,"oldCaseId"))||!PublishUuid(Text(p,"newCaseId"))||Text(p,"oldCaseId")==Text(p,"newCaseId")||Text(p,"newCaseId")!=caseId)Fail("HOST_PROTOCOL");
+        string mode=Text(p,"mode");if(mode!="reencrypt"&&mode!="verify")Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"envelopeBase64","oldSaltRecordBase64","newSaltRecordBase64"}){
+            string value=Text(p,key);if(value.Length<1||value.Length>(key=="envelopeBase64"?700000:8192))Fail("HOST_PROTOCOL");}
+        if((mode=="verify")!=(p["targetEnvelopeBase64"]!=null))Fail("HOST_PROTOCOL");
+        if(p["targetEnvelopeBase64"]!=null){string value=Text(p,"targetEnvelopeBase64");if(value.Length<1||value.Length>700000)Fail("HOST_PROTOCOL");}
+    }
     static void AuditIdentifier(Dictionary<string,object> d,string key,int max){
         string value=Text(d,key);if(value.Length>max||!Regex.IsMatch(value,"^[A-Za-z0-9_.-]{1,128}$"))Fail("HOST_PROTOCOL");
     }
@@ -529,6 +538,7 @@ public static class SidecarHost {
         else if(method=="document.pdf-sample")ValidateDocumentParams(p,true);
         else if(method=="sensitive.audit-read"||method=="sensitive.audit-verify"){Integer(d,"timeoutMs",1,60000);ValidateAuditParams(p,method=="sensitive.audit-verify");}
         else if(method=="sensitive.signature")ValidateSignatureParams(p,Text(d,"caseId"));
+        else if(method=="sensitive.migrate-vault"){Integer(d,"timeoutMs",1,600000);ValidateMigrationParams(p,Text(d,"caseId"));}
         else if(method=="sensitive.recovery-session"){Integer(d,"timeoutMs",1,600000);ValidateRecoveryParams(p);}
         else if(IsCaseMethod(method)){
             ValidateCaseParams(p);

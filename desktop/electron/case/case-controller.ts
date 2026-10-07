@@ -108,6 +108,8 @@ export interface CaseControllerDeps extends CaseChannelOptions {
  *  field is required: a write action that cannot reach the engine should be
  *  refused at the call site, not discovered when a lawyer clicks seal. */
 export interface CaseChannelOptions {
+  /** Native product entry enables this; legacy protocol unit adapters stay usable. */
+  enforceLegacyReadOnly?:boolean;
   /** Where the sidecar host lives. */
   installRoot: string;
   recoveryRoot: string;
@@ -1691,6 +1693,10 @@ export function createCaseController(deps: CaseControllerDeps) {
         catch (error) { return caseFailure(input.requestId, error instanceof CaseRefusal ? error.code : 'INTERNAL_ERROR'); }
       }
       if (!alive()) return caseFailure(input.requestId, 'FORBIDDEN');
+      if(deps.enforceLegacyReadOnly&&envelopeWorkspace){
+        try{if(await deps.store.storageFormat(envelopeWorkspace)!=='activation-v2')return caseFailure(input.requestId,'WORKSPACE_READ_ONLY');}
+        catch(error){return caseFailure(input.requestId,error instanceof WorkspaceError?error.code:'WORKSPACE_INVALID');}
+      }
       const start = deps.session.snapshot();
       // Every write action runs long enough to be polled, so every one of them
       // opens a task record; the read actions do not.

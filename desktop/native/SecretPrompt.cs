@@ -106,7 +106,8 @@ public static class Program {
     static StringBuilder answer = new StringBuilder(Maximum);
     static bool accepted;
 
-    public static int Main() {
+    static string purpose = "";
+    public static int Main(string[] args) {
         // Every way this process can fail before the dialog is answered has to
         // leave through the pinned refusal, because the caller's contract is
         // `{"ok":false,"code":...}` on stdout.  An entry point that does not
@@ -118,6 +119,8 @@ public static class Program {
         // boundary; `Fail` is idempotent, so a refusal already reported stays
         // the one that was reported.
         try {
+            if(args.Length>1)return Fail("PROMPT_UNAVAILABLE");
+            if(args.Length==1){purpose=args[0];if(purpose!="migration-source"&&purpose!="migration-target"&&purpose!="migration-confirm")return Fail("PROMPT_UNAVAILABLE");}
             return Run();
         } catch (Exception) {
             return Fail("PROMPT_UNAVAILABLE");
@@ -139,14 +142,14 @@ public static class Program {
         int screenW = GetSystemMetrics(0), screenH = GetSystemMetrics(1);
         int x = Math.Max(0, (screenW - Width) / 2), y = Math.Max(0, (screenH - Height) / 2);
         window = CreateWindowExW(WS_EX_TOPMOST | WS_EX_DLGMODALFRAME | WS_EX_APPWINDOW,
-            cls.className, "设置案件封印口令", WS_POPUP | WS_CAPTION | WS_SYSMENU,
+            cls.className, purpose=="migration-source"?"迁移：验证原工作区口令":purpose=="migration-target"?"迁移：设置新副本口令":purpose=="migration-confirm"?"迁移：再次输入新副本口令":"设置案件封印口令", WS_POPUP | WS_CAPTION | WS_SYSMENU,
             x, y, Width, Height, IntPtr.Zero, IntPtr.Zero, instance, IntPtr.Zero);
         if (window == IntPtr.Zero) return Fail("PROMPT_UNAVAILABLE");
 
         // The caption bar's close button is a cancel, not a silent success: a
         // dialog that closed without answering must never read as "here is the
         // passphrase, it happens to be empty".
-        prompt = CreateWindowExW(0, "STATIC", "请输入本案件的封印口令。口令不会保存，也不会离开本机。",
+        prompt = CreateWindowExW(0, "STATIC", purpose=="migration-source"?"请输入原工作区口令，用于认证解密原映射。":purpose=="migration-target"?"请为新副本设置口令，并妥善保管。":purpose=="migration-confirm"?"请再次输入新副本口令，确认两次输入一致。":"请输入本案件的封印口令。口令不会保存，也不会离开本机。",
             WS_CHILD | WS_VISIBLE | SS_LEFT, Pad, Pad, Width - 2 * Pad, 40, window, IntPtr.Zero, instance, IntPtr.Zero);
         hint = CreateWindowExW(0, "STATIC", "口令仅用于本次封印；未设置口令的条目将无法解开。",
             WS_CHILD | WS_VISIBLE | SS_LEFT, Pad, Pad + 40, Width - 2 * Pad, 20, window, IntPtr.Zero, instance, IntPtr.Zero);

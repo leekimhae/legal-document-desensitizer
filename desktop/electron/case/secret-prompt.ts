@@ -128,10 +128,11 @@ export function readSecret(stream: NodeJS.ReadableStream, limit: number): Promis
  *  has no display: a prompt nobody can answer would hang the seal until its
  *  deadline, and `TIMEOUT` is the reading this design reserves for "the worker
  *  waited too long", not for "the prompt never appeared". */
-export async function nativeSecretPrompt(options: { signal?: AbortSignal } = {}): Promise<Buffer | null> {
+export async function nativeSecretPrompt(options: { signal?: AbortSignal; purpose?: 'migration-source'|'migration-target'|'migration-confirm' } = {}): Promise<Buffer | null> {
   if (options.signal?.aborted) return null;
   if (process.platform !== 'win32') throw Error('SECRET_PROMPT_UNAVAILABLE');
-  const child = spawn(promptPath(), [], {
+  const purpose=z.enum(['migration-source','migration-target','migration-confirm']).optional().parse(options.purpose);
+  const child = spawn(promptPath(), purpose?[purpose]:[], {
     windowsHide: true,
     // fd 3 is the secret channel.  'pipe' is what creates it; the prompt
     // refuses rather than succeeding if it cannot open the descriptor, so a

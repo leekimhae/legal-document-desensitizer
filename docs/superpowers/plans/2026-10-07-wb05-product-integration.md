@@ -84,8 +84,8 @@
 
 **Files:** workspace contract/controller/store、preload/register、WorkspacePanel/App/业务面板；新 migration coordinator/session/journal、worker 重加密操作、相应 TS/Python/UI 测试。
 
-- [ ] RED：新版默认创建 v2；v1 产品所有写入口拒绝并展示只读/迁移；明确选择目标和旧/新口令，取消不改源。
-- [ ] 新身份随机盐/nonce 重加密只在 worker；复制允许原材料和只读历史，不继承复核/签署；最终目标认证及 provenance 校验后才登记。
+- [x] RED：新版默认创建 v2；v1 产品写入口拒绝并展示只读/迁移；明确选择目标和旧/新口令，取消不改源。低层兼容夹具保留显式 v1 writer。
+- [x] 新身份随机盐/nonce 重加密只在 worker；复制允许原材料和只读历史，不继承复核/签署；最终目标认证及 provenance 校验后才登记。来源最多 2048 个受保护文件、每个原材料/历史材料最多 32 MiB；超界拒绝，不截断迁移。
 - [ ] 中断/错误口令/源变化/旧客户端拒绝矩阵、重新扫描提示、真实 UI 操作及截图 GREEN；静态/导航/日志，本地提交。
 
 ## Task 7: 一次独立整体复审和重要问题修复

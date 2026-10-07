@@ -74,6 +74,7 @@ public static partial class Broker {
         string anchor, string anchorIdentity, string identity) {
         if (op == "read-held-bytes") {
             string key=LeaseId(input);HeldFile held;if(!HeldFiles.TryGetValue(key,out held))Fail("PATH_EXPIRED");
+            if (held.Bytes > 1048576) Fail("PATH_LIMIT");
             VerifyHeld(held);return new Dictionary<string,object>{{"data",Convert.ToBase64String(ReadHeldBytes(held.Lease,(int)held.Bytes))}};
         }
         if (op == "release-held") {
@@ -113,7 +114,7 @@ public static partial class Broker {
                 length = Size(lease.Info); if (length > 1048576) Fail("PATH_LIMIT");
             } else {
                 length = Long(input,"expectedBytes");
-                if (length > 1048576) Fail("PATH_LIMIT");
+                if (length < 0 || length > (op == "hold-source-file" ? 33554432 : 1048576)) Fail("PATH_LIMIT");
                 if (Size(lease.Info) != length) Fail("PATH_CHANGED");
             }
             string digest = HeldDigest(lease,length);

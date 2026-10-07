@@ -39,6 +39,13 @@
                 "publication": {
                   "type": "string",
                   "const": "unpublished"
+                },
+                "storageFormat": {
+                  "type": "string",
+                  "enum": [
+                    "legacy-v1",
+                    "activation-v2"
+                  ]
                 }
               },
               "required": [
@@ -1545,6 +1552,223 @@
             "quality"
           ],
           "additionalProperties": false
+        },
+        "migrationView": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "sourceWorkspaceId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "sourceDigest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "originals": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 256
+                },
+                "historyFiles": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4096
+                },
+                "decisions": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                },
+                "batches": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20000
+                },
+                "manualActs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2000
+                },
+                "publications": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4096
+                },
+                "signatures": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4096
+                },
+                "hasEncryptedMapping": {
+                  "type": "boolean"
+                },
+                "signatureHistory": {
+                  "maxItems": 50,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sourceWorkspaceId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "format": {
+                        "type": "string",
+                        "const": "release-signature-v1"
+                      },
+                      "releaseId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "reviewer": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "signedAt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40
+                      },
+                      "manifestSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "recordDigest": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{32}$"
+                      }
+                    },
+                    "required": [
+                      "sourceWorkspaceId",
+                      "format",
+                      "releaseId",
+                      "reviewer",
+                      "signedAt",
+                      "manifestSha256",
+                      "recordDigest"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "signatureHistoryTruncated": {
+                  "type": "boolean"
+                },
+                "pendingOperations": {
+                  "maxItems": 64,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "operationId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "targetWorkspaceId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "needs-reconcile",
+                          "registered"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "operationId",
+                      "targetWorkspaceId",
+                      "state"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "requiresNewReview": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "sourceWorkspaceId",
+                "sourceDigest",
+                "originals",
+                "historyFiles",
+                "decisions",
+                "batches",
+                "manualActs",
+                "publications",
+                "signatures",
+                "hasEncryptedMapping",
+                "signatureHistory",
+                "signatureHistoryTruncated",
+                "requiresNewReview"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "migrationReceipt": {
+          "type": "object",
+          "properties": {
+            "operationId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "sourceWorkspaceId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "targetWorkspaceId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "provenanceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "originals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 256
+            },
+            "historyFiles": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4096
+            },
+            "mappingAuthenticated": {
+              "type": "boolean"
+            },
+            "requiresNewReview": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "operationId",
+            "sourceWorkspaceId",
+            "targetWorkspaceId",
+            "provenanceSha256",
+            "originals",
+            "historyFiles",
+            "mappingAuthenticated",
+            "requiresNewReview"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -2143,6 +2367,348 @@
               "properties": {
                 "code": {
                   "type": "string",
+                  "const": "SENSITIVE_VAULT_INPUT_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "映射封存输入无效（条目、类别或案件编号不符），未产生任何密文。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_KEY_MISSING"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "缺少案件主密钥或密钥长度不足，拒绝封存或开封——不降级、不明文落盘。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_NONCE_REUSED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "同一案件密钥下重复使用了随机数，已拒绝：重复随机数会使 AES-GCM 失去保密性。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_AUTH_FAILED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "密文校验失败：密钥不对、案件不对或字节被改动，均不返回任何明文。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_REALM_MISMATCH"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "信封不属于本案（案件编号、版本或盐不一致），拒绝开封。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_LIMIT_EXCEEDED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "映射规模超出上限，拒绝封存。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PUBLISH_FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "目标位于 Agent 发布区，拒绝写入：密封映射不得进入 Agent 可读目录。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_TARGET_FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "目标不是内部区的「实体与映射」分节，拒绝写入。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_SECRET_IN_LOG"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "日志记录携带了密钥材料或还原值，已整条丢弃而不是打码。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_INPUT_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "口令不是可派生的输入（为空、超过上限或不是字节），拒绝派生主秘密。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_PARAMS_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "口令派生参数不在允许范围内，拒绝派生主秘密。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_RECORD_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "本案的口令盐记录不合法（字段集、盐或盐摘要对不上），拒绝派生——不会改用默认参数继续。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_RECORD_MISSING"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "本案缺少口令盐记录，拒绝封存：已经封印过的案子不会另造一把盐把损坏掩盖成第一次。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_KDF_UNSUPPORTED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "口令盐记录声明的派生算法不受本版本支持，拒绝派生（这是\"该升级\"，不是\"文件坏了\"）。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_VAULT_PASSPHRASE_SALT_REUSED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "口令盐与信封盐相同，域分离被破坏，拒绝派生。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "SENSITIVE_MIGRATION_INVALID"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "迁移认证参数或两次新口令校验未通过，未登记新副本。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MIGRATION_SOURCE_CHANGED"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "旧工作区的已验证内容已变化，请重新查看迁移预检。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MIGRATION_LIMIT"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "迁移选择集超过 2048 个文件或保护资源上限，原件已保留，未登记副本。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "MIGRATION_INDETERMINATE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "迁移结果待确认，请保留操作编号与现场。未完成验证的副本不能继续处理。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
                   "const": "BUSY"
                 },
                 "message": {
@@ -2215,6 +2781,24 @@
               "properties": {
                 "code": {
                   "type": "string",
+                  "const": "WORKSPACE_READ_ONLY"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "旧格式工作区以只读方式打开。请显式迁移到新副本后继续处理。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
                   "const": "WORKSPACE_CONFLICT"
                 },
                 "message": {
@@ -2265,6 +2849,10 @@
               "additionalProperties": false
             }
           ]
+        },
+        "operationId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
         }
       },
       "required": [

@@ -44,6 +44,7 @@ import { createReleaseAuditController, type ReleaseAuditDeps } from './release-a
 import { runReleaseAuditRead, runReleaseAuditVerify } from './release-audit-engine-session.ts';
 
 export interface ReleaseControllerOptions {
+  enforceLegacyReadOnly?:boolean;
   store: WorkspaceStore;
   session: CaseSessionRegistry;
   installRoot: string;
@@ -199,6 +200,10 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
       if (start.workspaceId !== input.workspaceId)
         return releaseFailure(input.requestId, 'WORKSPACE_CONFLICT');
       if (!alive()) return releaseFailure(input.requestId, 'FORBIDDEN');
+      if(deps.enforceLegacyReadOnly){
+        try{if(await deps.store.storageFormat(input.workspaceId)!=='activation-v2')return releaseFailure(input.requestId,'WORKSPACE_READ_ONLY');}
+        catch(error){return releaseFailure(input.requestId,error instanceof WorkspaceError?error.code:'WORKSPACE_INVALID');}
+      }
       if (isolationFailed || recovery.hasIsolationFailure()) return releaseFailure(input.requestId, 'ISOLATION_REQUIRED');
       if (recovery.hasLiveWork() && !input.action.startsWith('recovery.'))
         return releaseFailure(input.requestId, 'BUSY');

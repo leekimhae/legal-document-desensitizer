@@ -153,14 +153,14 @@ export class RouteRecordStore {
   });
  }
  async recover(){
-  const entries=await opendir(this.store.internalRoot);let count=0;
-  for await(const entry of entries){if(uuidSchema.safeParse(entry.name).success){
+  let count=0;
+  for(const workspaceId of await this.store.maintenanceWorkspaceIds()){
    if(++count>1024)throw new SidecarError('RESOURCE_LIMIT');
-   await this.store.transaction(entry.name,async({caseRoot})=>{
+   await this.store.transaction(workspaceId,async({caseRoot})=>{
     const broker=new NativePathBroker();
     try{await recoverRegionInputs(broker,caseRoot);}finally{await broker.close();}
    });
-   await this.list(entry.name);
-  }}
+   await this.list(workspaceId);
+  }
  }
 }

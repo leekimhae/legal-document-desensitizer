@@ -58,8 +58,8 @@ async function read(broker: NativePathBroker, caseRoot: string): Promise<Sensiti
 }
 
 export class ManualJournalStore {
-  private readonly store: WorkspaceStore;
-  constructor(store: WorkspaceStore) { this.store = store; }
+  private readonly store: Pick<WorkspaceStore,'transaction'>;
+  constructor(store: Pick<WorkspaceStore,'transaction'>) { this.store = store; }
 
   async load(workspaceId: string): Promise<SensitiveManualJournal | null> {
     try {

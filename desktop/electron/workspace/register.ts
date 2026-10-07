@@ -9,6 +9,7 @@ import { DocumentRoutingService } from '../sidecar/document-routing-service.ts';
 import { bindSidecarLifetime } from '../sidecar/lifetime.ts';
 import type { CaseSessionRegistry } from '../case/session-registry.ts';
 import { noteWorkspaceStep as noteStep } from './switch-steps.ts';
+import { installationRoot } from '../sidecar/service.ts';
 
 export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?: WorkspaceStore): WorkspaceController {
   const local = process.env.LOCALAPPDATA;
@@ -16,12 +17,13 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
   // The store is injectable because the case channel has to resolve the same case
   // roots; two stores would mean two readings of "the case currently open".
   const store = suppliedStore ?? new WorkspaceStore(join(local, 'CaseRedactor', 'workspaces'), app.getVersion());
+  store.activateProductStoragePolicy();
   const router=new DocumentRoutingService(store);
   bindSidecarLifetime(app,window,router);
   const controller=createWorkspaceController(store, async (kind) => {
     const result = await dialog.showOpenDialog(window, {
-      title: kind === 'create' ? '选择发布父目录（将新建 02_Agent脱敏材料）' : '选择已有的内部工作区（UUID 文件夹）',
-      buttonLabel: kind === 'create' ? '在此创建发布区' : '打开工作区',
+      title: kind === 'migrate'?'为迁移副本选择新的发布父目录':kind === 'create' ? '选择发布父目录（将新建 02_Agent脱敏材料）' : '选择已有的内部工作区（UUID 文件夹）',
+      buttonLabel: kind === 'migrate'?'在此创建迁移副本':kind === 'create' ? '在此创建发布区' : '打开工作区',
       ...(kind === 'open' ? { defaultPath: store.internalRoot } : {}),
       properties: ['openDirectory', 'dontAddToRecent'],
     });
@@ -34,7 +36,7 @@ export function nativeWorkspaceController(window: BrowserWindow, suppliedStore?:
       ...(kind === 'files' ? { filters: [{ name: '支持的案件材料', extensions: ['pdf', 'docx', 'txt', 'html', 'htm'] }] } : {}),
     });
     return result.canceled ? undefined : result.filePaths;
-  }, router);
+  }, router,{installRoot:installationRoot(),recoveryRoot:join(app.getPath('userData'),'engine','recovery')});
   return withStartupRecovery(store,controller,()=>router.recover());
 }
 /** `session` is optional so the existing callers and tests keep working; when it
@@ -57,7 +59,9 @@ export function installWorkspaceIpc(window: BrowserWindow, trustedUrl: string, s
     const start = generation;
     const alive = () => !contents.isDestroyed() && generation === start;
     const action = (raw as { action?: unknown } | null)?.action;
-    if (!session || (action !== 'create' && action !== 'open')) return await controller.handle(raw, alive);
+    if (!session || (action !== 'create' && action !== 'open'&&action!=='migration.run')) return await controller.handle(raw, alive);
+    if(action==='migration.run'&&(raw as {workspaceId?:unknown}).workspaceId!==session.snapshot().workspaceId)
+      return workspaceFailure(correlationId(raw),'WORKSPACE_CONFLICT');
     // Step 0 before anything else: refuse new writes while the old case is being
     // taken apart.  Then cancel and wait for the reclaim verdict, then let the
     // workspace action run inside the closed window, and only then move the id.

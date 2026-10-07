@@ -33,7 +33,7 @@ async function initialManifest(internal, id) {
 test('WB05 explicit Main v2 registration creates separate bound roots and supports immutable case storage', async t => {
   assert.equal(typeof WorkspaceStore.prototype.createV2, 'function');
   const f = await fixture(t), created = await f.store.createV2(f.parent, '合成 v2');
-  assert.deepEqual(Object.keys(created).sort(), ['caseLabel', 'publication', 'revision', 'workspaceId']);
+  assert.deepEqual(Object.keys(created).sort(), ['caseLabel', 'publication', 'revision', 'storageFormat', 'workspaceId']);
   const context = await f.store.storageContext(created.workspaceId), manifest = await initialManifest(f.internal, created.workspaceId);
   assert.equal(manifest.schemaVersion, 2); assert.equal(manifest.dataVersion, 2); assert.equal(manifest.layoutVersion, 2);
   assert.equal(configurationManifestSchema.safeParse(manifest).success, false, 'the old app rejects this manifest');

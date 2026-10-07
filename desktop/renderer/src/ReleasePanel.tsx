@@ -42,6 +42,7 @@ const auditVerifyView = z.object({ ok: z.boolean(), claims: z.object({ tokens: z
 const responseView = z.discriminatedUnion('ok', [
   z.object({ requestId: z.string().uuid(), ok: z.literal(true), result: z.unknown() }),
   z.object({ requestId: z.string().uuid(), ok: z.literal(false),
+    operationId:z.string().uuid().optional(),
     error: z.object({ code: z.string(), message: z.string(),
       blockers: z.array(z.string()).optional() }) }),
 ]);
@@ -66,7 +67,7 @@ export async function ask<T>(request: { requestId: string; action: string; [key:
     if (answer.ok) return schema.parse(answer.result);
     if (!retryable || answer.error.code !== 'BUSY' || attempt === 3)
       throw new Error(`${answer.error.message}（${answer.error.code}）${answer.error.blockers?.length
-        ? `；阻断项：${answer.error.blockers.join('、')}` : ''}`);
+        ? `；阻断项：${answer.error.blockers.join('、')}` : ''}${answer.operationId?`；操作编号：${answer.operationId}`:''}`);
     await new Promise((done) => setTimeout(done, 500 * (attempt + 1)));
   }
   throw new Error('不可达的发布读取状态');

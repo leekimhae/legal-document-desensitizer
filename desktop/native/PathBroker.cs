@@ -371,7 +371,7 @@ public static partial class Broker {
         return new Dictionary<string, object> {{"applied",true}};
     }
     static object CopyNew(Dictionary<string, object> input, string path, string anchor, string anchorIdentity,
-                          string identity) {
+                          string identity, int maximumAllowed = 8*1024*1024) {
         string destination = Validate(Str(input,"destination"));
         string targetAnchor = Str(input,"destinationAnchor");
         string targetAnchorIdentity = Str(input,"destinationAnchorIdentity");
@@ -381,10 +381,10 @@ public static partial class Broker {
             !Regex.IsMatch(targetAnchorIdentity,"^[a-f0-9]{8}:[a-f0-9]{16}$")) Fail("PATH_PROTOCOL");
         // The source OCR page is capped at 4 MiB by its caller; a painted safe
         // page may re-encode to 8 MiB. This primitive enforces either bound.
-        int maximum = Number(input,"maxBytes",8*1024*1024);
+        int maximum = Number(input,"maxBytes",maximumAllowed);
         using (PathLease source = Open(path,0x80000000u,3u,anchor,anchorIdentity)) {
             Expected(source,identity);
-            if ((source.Info.Attributes & 0x10) != 0 || Size(source.Info) == 0 || Size(source.Info) > maximum)
+            if ((source.Info.Attributes & 0x10) != 0 || (Size(source.Info) == 0 && maximumAllowed != 33554432) || Size(source.Info) > maximum)
                 Fail("PATH_LIMIT");
             string actual;
             using (SHA256 hash = SHA256.Create()) {
@@ -420,6 +420,11 @@ public static partial class Broker {
                         }
                         if (count != Size(source.Info)) Fail("PATH_CHANGED");
                         writer.Flush(true);
+                        if (maximumAllowed == 33554432) {
+                            // Migration copies are readonly before the creation handle closes.
+                            byte[] basic = new byte[40]; basic[32] = 1;
+                            if (!SetFileInformationByHandle(target.Handle,0,basic,40)) NativeFailure();
+                        }
                     }
                 }
             } catch {
@@ -510,11 +515,12 @@ public static partial class Broker {
         if (op == "commit-publication-held") return CommitPublicationHeld(input,path,anchor,anchorIdentity);
         foreach (string key in new string[]{"sourceAnchor","sourceAnchorIdentity","files","manifestData","activationData","activationPath","operationPath"})
             if (input.ContainsKey(key)) Fail("PATH_PROTOCOL");
-        if (op == "hold-file" || op == "read-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held" || op == "read-held-bytes")
+        if (op == "hold-file" || op == "hold-source-file" || op == "read-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held" || op == "read-held-bytes")
             return GenerationOperation(input,op,path,anchor,anchorIdentity,identity);
         if (input.ContainsKey("leaseId") || input.ContainsKey("leases")) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");
         if (op == "copy-new") return CopyNew(input,path,anchor,anchorIdentity,identity);
+        if (op == "copy-source-new") return CopyNew(input,path,anchor,anchorIdentity,identity,33554432);
         if (op == "atomic-write") return AtomicWrite(input,path,anchor,anchorIdentity,identity);
         if (op == "move-new") {
             string destination = Validate(Str(input,"destination"));

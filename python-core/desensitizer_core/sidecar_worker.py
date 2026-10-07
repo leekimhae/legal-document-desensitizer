@@ -58,7 +58,7 @@ _ENGINE_MESSAGE = "操作未能完成。"
 # output directory to write to, both pinned by identity, and an opaque `input`
 # carrying the stage's own vocabulary.  The host checks the two identities and
 # the two paths; what `input` may contain is this module's business.
-_CASE_METHODS = ("sensitive.audit-read", "sensitive.audit-verify", "sensitive.recovery-session", "sensitive.signature", "sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
+_CASE_METHODS = ("sensitive.migrate-vault", "sensitive.audit-read", "sensitive.audit-verify", "sensitive.recovery-session", "sensitive.signature", "sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
                  "sensitive.manual", "sensitive.region-plan", "sensitive.region-final-plan",
                  "sensitive.region-render", "sensitive.publish-safe-text")
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
@@ -271,6 +271,17 @@ def _validate(value):
         elif value['method'] in ('sensitive.audit-read', 'sensitive.audit-verify'):
             _validate_audit_params(params, value['method'] == 'sensitive.audit-verify')
             if value['timeoutMs'] > 60_000:
+                raise ProtocolError()
+        elif value['method'] == 'sensitive.migrate-vault':
+            if (set(params) != {'oldCaseId', 'newCaseId', 'mode', 'envelopeBase64', 'oldSaltRecordBase64', 'newSaltRecordBase64', 'targetEnvelopeBase64'}
+                    or not _uuid(params['oldCaseId']) or not _uuid(params['newCaseId'])
+                    or params['oldCaseId'] == params['newCaseId'] or params['newCaseId'] != value['caseId']
+                    or params['mode'] not in ('reencrypt', 'verify')
+                    or (params['mode'] == 'verify') != (params['targetEnvelopeBase64'] is not None)
+                    or any(type(params[key]) is not str or not 1 <= len(params[key]) <= maximum
+                           for key, maximum in [('envelopeBase64', 700000), ('oldSaltRecordBase64', 8192), ('newSaltRecordBase64', 8192)])
+                    or (params['targetEnvelopeBase64'] is not None and (type(params['targetEnvelopeBase64']) is not str or not 1 <= len(params['targetEnvelopeBase64']) <= 700000))
+                    or value['timeoutMs'] > 600000):
                 raise ProtocolError()
         elif value['method'] == 'sensitive.recovery-session':
             if (set(params) != {'envelopeBase64', 'saltRecordBase64', 'caseRootIdentity',
@@ -1226,6 +1237,42 @@ def case_audit_verify(request, control):
         if isinstance(master, bytearray): master[:] = b'\0' * len(master)
 
 
+def case_migrate_vault(request, control):
+    import base64
+    import binascii
+    from desensitizer_core.sensitive import migration_v2, vault, passphrase
+    secret = old_secret = new_secret = None
+    try:
+        _validate(request)
+        params = request['params']
+        envelope = json.loads(base64.b64decode(params['envelopeBase64'], validate=True), object_pairs_hook=_object)
+        old_record = base64.b64decode(params['oldSaltRecordBase64'], validate=True)
+        new_record = base64.b64decode(params['newSaltRecordBase64'], validate=True)
+        control.check()
+        secret = control.take_secret()
+        if not isinstance(secret, bytearray) or not 10 <= len(secret) <= 4096 or secret[:4] != b'MIG1':
+            raise migration_v2.MigrationError()
+        old_length = int.from_bytes(secret[4:8], 'big')
+        if not 1 <= old_length < len(secret) - 8:
+            raise migration_v2.MigrationError()
+        old_secret, new_secret = secret[8:8+old_length], secret[8+old_length:]
+        if params['mode'] == 'reencrypt':
+            receipt = migration_v2.reencrypt(params['oldCaseId'], params['newCaseId'], envelope, old_record, new_record, old_secret, new_secret)
+        else:
+            target = json.loads(base64.b64decode(params['targetEnvelopeBase64'], validate=True), object_pairs_hook=_object)
+            receipt = migration_v2.verify_target(params['oldCaseId'], params['newCaseId'], envelope, target, old_record, new_record, old_secret, new_secret)
+        control.check()
+        return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False, 'receipt': receipt}
+    except (migration_v2.MigrationError, vault.VaultError, passphrase.PassphraseError) as error:
+        raise EngineError(error.code) from None
+    except (ValueError, TypeError, KeyError, binascii.Error, ProtocolError):
+        raise EngineError('SENSITIVE_MIGRATION_INVALID') from None
+    finally:
+        for value in (secret, old_secret, new_secret):
+            if isinstance(value, bytearray):
+                value[:] = b'\0' * len(value)
+
+
 def case_signature(request):
     """Pure signature calculation; paths and write authority never enter it."""
     import base64
@@ -1381,6 +1428,8 @@ def _dispatch_case(request, cwd, control):
     secret was used" on the same code path.
     """
     method = request["method"]
+    if method == 'sensitive.migrate-vault':
+        return case_migrate_vault(request, control)
     if method == 'sensitive.recovery-session':
         return case_recovery_session(request, cwd, control)
     if method == 'sensitive.audit-read':

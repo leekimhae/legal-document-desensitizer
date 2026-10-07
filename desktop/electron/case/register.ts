@@ -21,7 +21,8 @@ export interface CaseChannel {
  *  a silently degraded one. */
 export function nativeCaseChannel(store: WorkspaceStore, options: CaseChannelOptions,
   session = new CaseSessionRegistry()): CaseChannel {
-  const controller = createCaseController({ store, session, ...options });
+  store.activateProductStoragePolicy();
+  const controller = createCaseController({ store, session, ...options,enforceLegacyReadOnly:true });
   session.join(() => controller.cancelActive(), () => controller.reclaim());
   return { session, controller };
 }

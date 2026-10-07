@@ -43,7 +43,7 @@ function parsedContainer(raw: Buffer) {
     return current.container;
   } catch { fail('SENSITIVE_INTEGRITY_INPUT_INVALID'); }
 }
-function validateLog(raw: Buffer, workspaceId: string) {
+export function validateLog(raw: Buffer, workspaceId: string) {
   if (!raw.length) return [];
   try {
     if (raw.at(-1) !== 10) fail('SENSITIVE_AUDIT_INPUT_INVALID');

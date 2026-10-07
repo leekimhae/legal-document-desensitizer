@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { networkSignal, stageFromHash, stages } from './shell-model.ts';
 import { StatusPanel } from './StatusPanel';
 import { WorkspacePanel } from './WorkspacePanel';
+import { MigrationPanel } from './MigrationPanel';
 import { ImportPanel } from './ImportPanel';
 import { RecognitionPanel } from './RecognitionPanel';
 import { CaseRecognitionPanel } from './CaseRecognitionPanel';
@@ -32,6 +33,7 @@ const networkLabels = { online: '系统网络可用', offline: '系统网络已�
 export function App(): React.JSX.Element {
   const [workspace, setWorkspace] = useState<WorkspaceSummary | null>(null);
   const [workspaceBusy, setWorkspaceBusy] = useState(true);
+  const [migrationBusy,setMigrationBusy]=useState(false);
   const [importBusy, setImportBusy] = useState(false);
   const [recognitionBusy, setRecognitionBusy] = useState(false);
   const [caseRecognitionBusy, setCaseRecognitionBusy] = useState(false);
@@ -101,7 +103,10 @@ export function App(): React.JSX.Element {
           </div>
           <p className="runtime-status" role="status"><span aria-hidden="true" />核心运行时：尚未连接</p>
         </div>
-        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />
+        <WorkspacePanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setWorkspaceBusy} disabled={migrationBusy||importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy || workspaceChannelBusy} />
+        <MigrationPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setMigrationBusy}
+          disabled={workspaceBusy||importBusy||recognitionBusy||caseRecognitionBusy||reviewBusy||reviewActionsBusy||manualBusy||regionBusy||releaseBusy||workspaceChannelBusy}/>
+        {workspace?.storageFormat!=='legacy-v1'&&!migrationBusy?<>
         {stage.id === 'import' ? <ImportPanel workspace={workspace} onWorkspaceChange={setWorkspace} onBusyChange={setImportBusy} disabled={workspaceBusy} hidden={false} /> : null}
         {stage.id === 'recognize' && !workspaceBusy ? <RecognitionPanel workspace={workspace} onBusyChange={setRecognitionBusy} disabled={importBusy || caseRecognitionBusy} /> : null}
         {stage.id === 'recognize' && !workspaceBusy ? <CaseRecognitionPanel workspace={workspace}
@@ -115,6 +120,7 @@ export function App(): React.JSX.Element {
           onBusyChange={setRegionBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy} /> : null}
         {stage.id === 'publish' && !workspaceBusy ? <ReleasePanel workspace={workspace}
           onBusyChange={setReleaseBusy} disabled={importBusy || recognitionBusy || caseRecognitionBusy || reviewBusy || reviewActionsBusy || manualBusy || regionBusy || releaseBusy} /> : null}
+        </>:null}
         <div className="stage-navigation" aria-label="步骤切换">
           <span>浏览步骤不会执行材料处理</span>
           <div>

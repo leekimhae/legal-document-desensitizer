@@ -195,11 +195,18 @@ export const auditVerifyParamsSchema = z.strictObject({ envelopeBase64: z.string
   saltRecordBase64: z.string().min(1).max(8192),
   entities: z.array(auditEntityProjectionSchema).max(SENSITIVE_VAULT_MAX_RECORDS).nullable(),
   documents: z.array(auditDocumentProjectionSchema).max(4096).nullable() });
+export const migrationParamsSchema=z.strictObject({oldCaseId:uuidSchema,newCaseId:uuidSchema,
+  mode:z.enum(['reencrypt','verify']),envelopeBase64:z.string().min(1).max(700000),
+  oldSaltRecordBase64:z.string().min(1).max(8192),newSaltRecordBase64:z.string().min(1).max(8192),
+  targetEnvelopeBase64:z.string().min(1).max(700000).nullable()}).refine(value=>value.oldCaseId!==value.newCaseId&&
+    (value.mode==='verify')===(value.targetEnvelopeBase64!==null),'Explicit new identity and mode binding');
+const migrationRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('sensitive.migrate-vault'),
+  params:migrationParamsSchema,timeoutMs:z.number().int().min(1).max(600000)}).refine(value=>value.caseId===value.params.newCaseId);
 const auditReadRequest = z.strictObject({ ...identity, type: z.literal('request'), method: z.literal('sensitive.audit-read'),
   params: auditReadParamsSchema, timeoutMs: z.number().int().min(1).max(60_000) });
 const auditVerifyRequest = z.strictObject({ ...identity, type: z.literal('request'), method: z.literal('sensitive.audit-verify'),
   params: auditVerifyParamsSchema, timeoutMs: z.number().int().min(1).max(60_000) });
-export const sidecarRequestSchema = z.discriminatedUnion('method',[auditReadRequest,auditVerifyRequest,recoverySessionRequest,signatureRequest,statusRequest,convertRequest,sampleRequest,
+export const sidecarRequestSchema = z.discriminatedUnion('method',[migrationRequest,auditReadRequest,auditVerifyRequest,recoverySessionRequest,signatureRequest,statusRequest,convertRequest,sampleRequest,
   mineruRequest,ocrRequest,scanRequest,resolveRequest,vaultSealRequest,manualRequest,regionRequest,
   finalRegionRequest,renderRegionRequest,safeTextRequest,
   inspectPublishRequest,recoverPublishRequest,rollbackPublishRequest,publishSealedRequest,publishPlanRequest,publishPrepareRequest,

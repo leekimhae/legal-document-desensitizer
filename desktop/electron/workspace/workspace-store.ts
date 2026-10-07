@@ -14,7 +14,7 @@ import { cleanAtomicTemps, exclusively, exists, readRecord, recoveryFailed, remo
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { recoverImport } from '../import/import-recovery.ts';
 import { recoverPathLease } from '../paths/path-recovery.ts';
-import { createV2Workspace, recoverV2Workspaces, verifyV2Registration, v2ManifestSchema,
+import { createV2Workspace, recoverV2Workspaces, verifyV2Registration, v2ManifestSchema, isPendingV2Migration,
   type V2StorageContext } from './v2-workspace.ts';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -51,7 +51,8 @@ function decode<T>(bytes: Buffer, schema: z.ZodType<T>): T {
   const result = schema.safeParse(raw); if (!result.success) invalid(); return result.data;
 }
 function summary(manifest: Manifest): WorkspaceSummary {
-  return workspaceSummarySchema.parse({ workspaceId: manifest.workspaceId, caseLabel: manifest.caseLabel, revision: manifest.revision, publication: 'unpublished' });
+  return workspaceSummarySchema.parse({ workspaceId: manifest.workspaceId, caseLabel: manifest.caseLabel, revision: manifest.revision, publication: 'unpublished',
+    storageFormat:manifest.schemaVersion===2?'activation-v2':'legacy-v1' });
 }
 function decodeManifest(bytes: Buffer): Manifest {
   const value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
@@ -61,6 +62,22 @@ function decodeManifest(bytes: Buffer): Manifest {
 }
 
 export class WorkspaceStore {
+  private productStoragePolicy=false;
+  /** Enabled by every native product channel. Compatibility writers remain
+   * available only to low-level legacy tooling, outside the product entry. */
+  activateProductStoragePolicy():void{this.productStoragePolicy=true;}
+  async storageFormat(id:string):Promise<'legacy-v1'|'activation-v2'>{return (await this.read(id)).schemaVersion===2?'activation-v2':'legacy-v1';}
+  async maintenanceWorkspaceIds():Promise<string[]>{
+    const broker=new NativePathBroker();try{return await this.maintenanceIds(broker);}finally{await broker.close();}
+  }
+  private async maintenanceIds(broker:NativePathBroker):Promise<string[]>{
+    const ids:string[]=[];
+    for(const id of await readdir(this.internalRoot))if(uuidSchema.safeParse(id).success){
+      if(await isPendingV2Migration(broker,this.internalRoot,id))continue;
+      if(this.productStoragePolicy&&await this.storageFormat(id)==='legacy-v1')continue;
+      ids.push(id);
+    }return ids;
+  }
   readonly internalRoot: string;
   readonly appVersion: string;
   readonly checkpoint: (point:string)=>Promise<void>;
@@ -69,6 +86,7 @@ export class WorkspaceStore {
   }
 
   async create(publishParent: string, label: string): Promise<WorkspaceSummary> {
+    if(this.productStoragePolicy)return this.createV2(publishParent,label);
     const caseLabel = caseLabelSchema.parse(label);
     const parent = await plainDirectory(publishParent);
     // This reserved tree belongs to a single case, including all descendants.
@@ -93,13 +111,15 @@ export class WorkspaceStore {
 
   async open(id: string): Promise<WorkspaceSummary> {
     if(!uuidSchema.safeParse(id).success)invalid();
+    if(this.productStoragePolicy&&await this.storageFormat(id)==='legacy-v1'){
+      await this.assertLegacyQuiescent(id);return summary(await this.read(id));}
     return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
       await this.recoverCreations(broker);await this.recoverCase(broker,id);return summary(await this.read(id));
     });
   }
 
-  // Explicit Main-only staging entry. Renderer/default creation stays on v1
-  // until every business reader and publisher supports the new protocol.
+  // Main-only v2 creation. Product entry points select this format by default;
+  // low-level legacy fixtures retain their explicit compatibility writer.
   async createV2(publishParent: string, label: string): Promise<WorkspaceSummary> {
     const internal = await plainDirectory(this.internalRoot, true);
     return exclusively(internal, async broker => {
@@ -120,12 +140,13 @@ export class WorkspaceStore {
   async recover(): Promise<{recovered:number}> {
     return exclusively(await plainDirectory(this.internalRoot,true),async(broker)=>{
       let recovered=await this.recoverCreations(broker);
-      for(const id of await readdir(this.internalRoot)) if(uuidSchema.safeParse(id).success)recovered+=await this.recoverCase(broker,id);
+      for(const id of await this.maintenanceIds(broker))recovered+=await this.recoverCase(broker,id);
       return {recovered};
     });
   }
   async transaction<T>(id:string, operation:(context:{caseRoot:string;publishRoot:string})=>Promise<T>):Promise<T> {
     if(!uuidSchema.safeParse(id).success)invalid();
+    if(this.productStoragePolicy&&await this.storageFormat(id)==='legacy-v1')throw new WorkspaceError('WORKSPACE_READ_ONLY');
     return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
       await this.recoverCase(broker,id);return operation(await this.businessContext(id));
     });
@@ -173,6 +194,7 @@ export class WorkspaceStore {
 
   async saveConfiguration(id: string, expectedRevision: number, caseLabel: string): Promise<WorkspaceSummary> {
     if(!uuidSchema.safeParse(id).success)invalid();
+    if(this.productStoragePolicy&&await this.storageFormat(id)==='legacy-v1')throw new WorkspaceError('WORKSPACE_READ_ONLY');
     return exclusively(await plainDirectory(this.internalRoot),async(broker)=>{
     await this.recoverCase(broker,id);
     const old = await this.read(id); const label = caseLabelSchema.parse(caseLabel);
@@ -201,6 +223,7 @@ export class WorkspaceStore {
   private creationPath(id:string):string { return join(this.internalRoot,`.creation-${id}.json`); }
   private async recoverCreations(broker:NativePathBroker):Promise<number> {
     let count=await recoverV2Workspaces(broker,this.internalRoot,this.checkpoint);
+    if(this.productStoragePolicy)return count;
     for(const name of await readdir(this.internalRoot)) {
       const match=/^\.creation-([0-9a-f-]{36})\.json$/.exec(name);
       if(match && uuidSchema.safeParse(match[1]).success) {
@@ -213,6 +236,14 @@ export class WorkspaceStore {
       }
     }
     return count;
+  }
+  /** Passive legacy entry never repairs or deletes interrupted work. */
+  async assertLegacyQuiescent(id:string):Promise<void>{
+    if(!uuidSchema.safeParse(id).success)invalid();
+    for(const name of ['04_审计与恢复/.transaction.json','04_审计与恢复/.path-lease.json',
+      '00_任务配置/.import-lock','00_任务配置/.write-lock'])
+      if(await exists(join(this.internalRoot,id,...name.split('/'))))recoveryFailed();
+    if(await exists(this.creationPath(id)))recoveryFailed();
   }
   private async finishCreation(broker:NativePathBroker,record:z.infer<typeof creationSchema>):Promise<void> {
     const {manifest}=record,id=manifest.workspaceId,parent=dirname(manifest.publishRoot);

@@ -152,10 +152,10 @@ async function readLedger(broker: NativePathBroker, parent: string, parentIdenti
 }
 
 export class BatchJournalStore {
-  private readonly store: WorkspaceStore;
+  private readonly store: Pick<WorkspaceStore,'transaction'>;
   private readonly fault: TrailWriteFault;
 
-  constructor(store: WorkspaceStore, fault: TrailWriteFault = {}) {
+  constructor(store: Pick<WorkspaceStore,'transaction'>, fault: TrailWriteFault = {}) {
     this.store = store;
     this.fault = fault;
   }

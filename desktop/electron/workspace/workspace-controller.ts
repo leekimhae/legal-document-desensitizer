@@ -10,10 +10,12 @@ import { importSelected, listImports } from '../import/import-store.ts';
 import { ImportError } from '../import/source-path.ts';
 import type { ImportView } from '../../shared/import-contract.ts';
 import { noteWorkspaceGuard } from './switch-steps.ts';
+import { inspectMigration, migrateLegacyWorkspace, MigrationPendingError, type MigrationDeps } from './migration-coordinator.ts';
+import type { MigrationView } from '../../shared/migration-contract.ts';
 
-export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 'create' | 'open') => Promise<string | undefined>,
+export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 'create' | 'open' | 'migrate') => Promise<string | undefined>,
   chooseMaterials: (kind: 'files' | 'folder') => Promise<string[] | undefined> = async () => undefined,
-  routing?: Pick<DocumentRoutingService, 'route' | 'list'>) {
+  routing?: Pick<DocumentRoutingService, 'route' | 'list'>, migration?:Omit<MigrationDeps,'store'>) {
   let active: WorkspaceSummary | null = null;
   let busy = false;
   let running: AbortController | undefined;
@@ -28,6 +30,10 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
     if (!parsed.success) return workspaceFailure(id, 'INVALID_REQUEST');
     if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
     const input = parsed.data;
+    if(input.action==='migration.cancel'){
+      if(!active||active.workspaceId!==input.workspaceId)return workspaceFailure(id,'WORKSPACE_CONFLICT');
+      running?.abort();return {protocolVersion:1,requestId:input.requestId,ok:true,workspace:active,cancelled:true};
+    }
     if (seen.has(input.requestId)) return workspaceFailure(id, 'INVALID_REQUEST');
     if (busy || seen.size >= 4096) {
       // The refusal is the only place the holder is knowable: record it here, before returning.
@@ -46,8 +52,26 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
       let imports: ImportView | undefined;
       let route: RouteSummary | undefined;
       let routes: RouteSummary[] | undefined;
-      if (input.action === 'route-material' || input.action === 'list-routes') {
+      let migrationView:MigrationView|null|undefined;
+      let migrationReceipt:Awaited<ReturnType<typeof migrateLegacyWorkspace>>['receipt']|undefined;
+      if(input.action==='migration.inspect'){
+        if(!active)return workspaceFailure(id,'IMPORT_NO_WORKSPACE');
+        migrationView=await inspectMigration(store,active.workspaceId);
+      }else if(input.action==='migration.run'){
+        if(!active||active.workspaceId!==input.workspaceId)return workspaceFailure(id,'WORKSPACE_CONFLICT');
+        if(active.storageFormat!=='legacy-v1')return workspaceFailure(id,'WORKSPACE_VERSION');
+        if(!migration)return workspaceFailure(id,'ISOLATION_REQUIRED');
+        const selected=await choose('migrate');if(!alive())return workspaceFailure(id,'FORBIDDEN');
+        if(!selected)cancelled=true;
+        else{
+          running=new AbortController();
+          try{const result=await migrateLegacyWorkspace({...migration,store},input,selected,running.signal);
+            active=result.workspace;migrationReceipt=result.receipt;
+          }catch(error){if(error instanceof SidecarError&&error.code==='CANCELLED')cancelled=true;else throw error;}
+        }
+      } else if (input.action === 'route-material' || input.action === 'list-routes') {
         if (!active) return workspaceFailure(id, 'IMPORT_NO_WORKSPACE');
+        if(input.action==='route-material'&&active.storageFormat==='legacy-v1')return workspaceFailure(id,'WORKSPACE_READ_ONLY');
         if (!routing) return workspaceFailure(id, 'TRANSPORT_ERROR');
         const previous = active; active = null;
         active = await store.open(previous.workspaceId);
@@ -64,6 +88,7 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
         }
       } else if (input.action === 'import-files' || input.action === 'import-folder' || input.action === 'list-imports') {
         if (!active) return workspaceFailure(id, 'IMPORT_NO_WORKSPACE');
+        if(input.action!=='list-imports'&&active.storageFormat==='legacy-v1')return workspaceFailure(id,'WORKSPACE_READ_ONLY');
         const previous = active; active = null;
         active = await store.open(previous.workspaceId);
         if (input.action === 'list-imports') imports = await listImports(store, active.workspaceId, alive);
@@ -77,7 +102,7 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
         const selected = await choose(input.action);
         if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
         if (!selected) cancelled = true;
-        else if (input.action === 'create') active = await store.create(selected, input.caseLabel);
+        else if (input.action === 'create') active = await (store.createV2?store.createV2(selected,input.caseLabel):store.create(selected, input.caseLabel));
         else {
           active = null;
           const directory = await plainDirectory(selected);
@@ -86,11 +111,13 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
         }
       }
       if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
-      const response = workspaceResponseSchema.safeParse({ protocolVersion: 1, requestId: input.requestId, ok: true, workspace: active, cancelled, ...(imports ? { imports } : {}), ...(routes ? { routes } : {}), ...(route ? { route } : {}) });
+      const response = workspaceResponseSchema.safeParse({ protocolVersion: 1, requestId: input.requestId, ok: true, workspace: active, cancelled, ...(imports ? { imports } : {}), ...(routes ? { routes } : {}), ...(route ? { route } : {}),
+        ...(migrationView!==undefined?{migrationView}:{}),...(migrationReceipt?{migrationReceipt}:{}) });
       return response.success && matchesWorkspaceResponse(input, response.data) ? response.data : workspaceFailure(id, 'INVALID_RESPONSE');
     } catch (error) {
       if (error instanceof ImportError && error.code === 'IMPORT_INTEGRITY') active = null;
       if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
+      if(error instanceof MigrationPendingError)return {...workspaceFailure(id,error.code),operationId:error.operationId};
       const sidecarCode = error instanceof SidecarError && Object.hasOwn(workspaceMessages, error.code)
         ? error.code as WorkspaceErrorCode : null;
       return workspaceFailure(id, error instanceof WorkspaceError || error instanceof ImportError

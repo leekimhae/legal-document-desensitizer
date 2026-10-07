@@ -10,6 +10,8 @@ import {
   foldLedger, nextSeq, parseLedger, serializeRow, settleRow, type LedgerRow,
 } from './idempotency-ledger.ts';
 import { SENSITIVE_MAPPING_SECTION } from '../../shared/sensitive-contract.ts';
+import { registeredCaseStorage, withRegisteredCaseStorage, caseLedgerPath } from './case-storage.ts';
+import type { V2StorageContext } from '../workspace/v2-workspace.ts';
 
 // §4.7.4.2 / §4.9.4.  Every write action's product is a *container*: the file the
 // action owns is replaced whole (temp file + same-directory rename), while the
@@ -131,6 +133,7 @@ function directReadings(request: CommitRequest): CommitBody {
 export type CommitOutcome =
   /** `replay` means the ledger already held this intent's result; nothing was written. */
   | { kind: 'committed'; payload: Record<string, unknown>; replay: boolean }
+  | { kind: 'uncertain'; code: 'IDEMPOTENCY_INDETERMINATE'; operationId: string }
   | { kind: 'refused'; code: CaseErrorCode };
 
 const refuse = (code: CaseErrorCode): CommitOutcome => ({ kind: 'refused', code });
@@ -181,12 +184,14 @@ async function readArtifact(broker: Readonly<NativePathBroker>, path: string, ca
  *  rather than skipped - skipping it would drop the record of an attempt. */
 export async function readLedger(broker: NativePathBroker, caseRoot: string): Promise<
   { ok: true; rows: LedgerRow[] } | { ok: false; code: CaseErrorCode; detail: string }> {
-  if(await isV2Root(caseRoot))return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'FORMAT_UNSUPPORTED'};
-  const path = ledgerPath(caseRoot);
+  let binding;try{binding=registeredCaseStorage(broker,caseRoot);}catch{return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'FORMAT_UNSUPPORTED'};}
+  if(!binding&&await isV2Root(caseRoot))return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'FORMAT_UNSUPPORTED'};
+  const path = caseLedgerPath(broker,caseRoot,ledgerPath(caseRoot));
+  if(binding)try{await binding.store.inspectLedger();}catch{return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'ACTIVATION_INVALID'};}
   if (!(await exists(path))) return { ok: true, rows: [] };
   let text: string;
   try {
-    const root = await broker.inspect(caseRoot);
+    const root = await broker.inspect(caseRoot,binding?{identity:binding.context.case.rootIdentity}:undefined);
     text = (await broker.read(path, { anchor: caseRoot, anchorIdentity: root.identity, maxBytes: 1048576 })).toString('utf8');
   } catch (error) {
     return { ok: false, code: 'IDEMPOTENCY_LEDGER_INVALID', detail: error instanceof PathError ? error.code : 'PATH_IO' };
@@ -200,9 +205,11 @@ export async function readLedger(broker: NativePathBroker, caseRoot: string): Pr
  *  lines too, and it must write them the same way - one CAS-guarded append with
  *  the readings the broker itself just reported. */
 export async function appendLine(broker: NativePathBroker, caseRoot: string, line: string): Promise<void> {
-  const path = ledgerPath(caseRoot);
+  const binding=registeredCaseStorage(broker,caseRoot);
+  if(!binding&&await isV2Root(caseRoot))throw new WorkspaceError('WORKSPACE_VERSION');
+  const path = caseLedgerPath(broker,caseRoot,ledgerPath(caseRoot));
   const bytes = Buffer.from(line, 'utf8');
-  const root = await broker.inspect(caseRoot);
+  const root = await broker.inspect(caseRoot,binding?{identity:binding.context.case.rootIdentity}:undefined);
   if (!(await exists(path))) {
     // The first line creates the file; `append` deliberately cannot, so the two
     // paths stay separate and each one is atomic on its own.
@@ -253,6 +260,13 @@ export async function appendArtifactLine(broker: NativePathBroker, caseRoot: str
  *  that reconciliation can resolve against what is on disk - the reverse order
  *  would leave a changed product nothing accounts for. */
 export async function commitReplace(broker: NativePathBroker, request: CommitRequest): Promise<CommitOutcome> {
+  let binding;try{binding=registeredCaseStorage(broker,request.caseRoot);}catch{return refuse('FORBIDDEN');}
+  if(binding){
+    if(binding.context.workspaceId!==request.workspaceId)return refuse('FORBIDDEN');
+    const append=await readLedger(broker,request.caseRoot);if(!append.ok)return refuse(append.code);
+    if(append.rows.some(row=>row.token===request.token))return refuse('IDEMPOTENCY_TOKEN_REUSED');
+    return binding.store.commit({...request,body:async()=>request.body?await request.body():directReadings(request)});
+  }
   const relative = CASE_ARTIFACTS[request.action];
   const target = join(request.caseRoot, ...relative.split('/'));
 
@@ -401,6 +415,9 @@ async function reconcile(broker: NativePathBroker, caseRoot: string, row: Ledger
  *  even to report its `resultPayload`. */
 export async function readCommitted(broker: Readonly<NativePathBroker>, caseRoot: string,
   action: keyof typeof CASE_ARTIFACTS): Promise<{ kind: 'ok'; container: CommitContainer } | { kind: 'none' } | { kind: 'refused'; code: CaseErrorCode }> {
+  try{const binding=registeredCaseStorage(broker,caseRoot);if(binding){
+    const container=await binding.store.readForScope(action);return container?{kind:'ok',container}:{kind:'none'};
+  }}catch{return {kind:'refused',code:'IDEMPOTENCY_LEDGER_INVALID'};}
   if(await isV2Root(caseRoot))return {kind:'refused',code:'IDEMPOTENCY_LEDGER_INVALID'};
   const relative = CASE_ARTIFACTS[action];
   const target = join(caseRoot, ...relative.split('/'));
@@ -416,7 +433,8 @@ export async function readCommitted(broker: Readonly<NativePathBroker>, caseRoot
  *  second line is the CAS inside `appendLine`; neither substitutes for the other,
  *  and this lock is explicitly not a security boundary - a non-cooperating
  *  process can ignore it entirely. */
-export async function withCaseLock<T>(caseRoot: string, operation: (broker: NativePathBroker) => Promise<T>): Promise<T> {
+export async function withCaseLock<T>(caseRoot: string, operation: (broker: NativePathBroker) => Promise<T>,storageContext?:V2StorageContext): Promise<T> {
+  if(storageContext){if(storageContext.caseRoot!==caseRoot)throw new WorkspaceError('WORKSPACE_INVALID');return withRegisteredCaseStorage(storageContext,operation);}
   const broker = new NativePathBroker();
   try {
     try { await broker.lock(caseRoot, 'workspace'); }

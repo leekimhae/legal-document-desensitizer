@@ -63,6 +63,8 @@ import {
 } from './idempotency-ledger.ts';
 import { ADMISSION_CODES, appendLine, readLedger, withCaseLock } from './commit-store.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
+import { appendStorageAdmission, registeredCaseStorage } from './case-storage.ts';
+import type { V2StorageContext } from '../workspace/v2-workspace.ts';
 
 const sha256 = (text: string): string => createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex');
 
@@ -112,7 +114,8 @@ export async function readTree(broker: NativePathBroker, caseRoot: string, trail
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { kind: 'tree', ...EMPTY_TREE, files: [] };
     return { kind: 'unreadable', reason: 'readdir' };
   }
-  const root = await broker.inspect(caseRoot);
+  const registered=registeredCaseStorage(broker,caseRoot);
+  const root = await broker.inspect(caseRoot,registered?{identity:registered.context.case.rootIdentity}:undefined);
   const files: { name: string; text: string }[] = [];
   for (const name of names.sort()) {
     try {
@@ -144,6 +147,7 @@ export interface AppendBody {
 
 export interface AppendRequest {
   caseRoot: string;
+  storageContext?:V2StorageContext;
   action: string;
   trail: AppendTrail;
   workspaceId: string;
@@ -265,6 +269,7 @@ async function reconcile(broker: NativePathBroker, request: AppendRequest,
 
 export async function commitAppendFiles(request: AppendRequest): Promise<AppendOutcome> {
   return await withCaseLock(request.caseRoot, async (broker) => {
+    const problem=await appendStorageAdmission(broker,request.caseRoot,request.workspaceId,request.token);if(problem)return refuse(problem);
     const ledger = await readLedger(broker, request.caseRoot);
     if (!ledger.ok) return refuse('IDEMPOTENCY_LEDGER_INVALID');
     let rows = ledger.rows;
@@ -345,5 +350,5 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
     await appendLine(broker, request.caseRoot, serializeRow(settleRow(current.rows[current.rows.length - 1],
       'committed', nextSeq(current.rows), after as ArtifactObservation)));
     return { kind: 'committed', payload: body.resultPayload, replay: false };
-  });
+  },request.storageContext);
 }

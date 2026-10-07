@@ -1,0 +1,51 @@
+{
+  "scope": "trusted business storage and uncertainty IPC contracts only",
+  "sourceBase": "46ca062",
+  "closed": false,
+  "productionReady": false,
+  "exitCode": 0,
+  "before": {
+    "desktop/electron/case/case-storage.ts": "cd252e70cda2ec8e5040e63e93f77b06570eb1af645e33f9e8d34bb6402d9378",
+    "desktop/electron/case/append-store.ts": "d992f5e5357840b08f84c451f0baa118645655e39d2a0b248515646d70309880",
+    "desktop/electron/case/commit-store.ts": "bddf3c88a07ee2e8f6cb9e7b643fad29fcd1a2ffedd0de9291af33dd4276a969",
+    "desktop/electron/case/generation-commit-store.ts": "e21e5cdf92b8c0e0c1dd2cf514e1510cc37f9fbc61ec493206ef644e8943220b",
+    "desktop/electron/case/case-controller.ts": "94e539c7658901f6c6e5d7ee78356f92ffc19b179787ae1c9519184ea4700ce7",
+    "desktop/shared/case-contract.ts": "1e86967eb3b5cad7d291e8a3d4c9c92f10c75d98a152e851375c7ec85bcea086",
+    "contracts/ipc/case-response-v1.json": "99c4699f8fae27079709af350662fd58fc79065c0942a39ca44527618095b6a2",
+    "tests/product/wb05-case-storage.test.mjs": "fcfc1947ba29a1fe63ccdec4de65236dc872eddf3d4598e51a212f2432e4b7db",
+    "tests/product/wb05-generation-commit.test.mjs": "3477541d9ba1752d041ac3de9d539a18f402ebef71fee48589afe0da8fc42602",
+    "tests/product/case-idempotency.test.mjs": "b580a69ffadb6032dc6483f703716f885e96090371052881750c8ba2960040d0",
+    "tests/product/case-ipc-contract.test.mjs": "5004b7cce5d3fc037a137d601a5c5ccd74e551afc56000151f12714c3df44c9d",
+    "out/native/PathBroker.exe": "42deb7c9c4835aa9f051abc4aad1f7987c0bf5790c20dc438fe1aa7567ca838c"
+  },
+  "after": {
+    "desktop/electron/case/case-storage.ts": "cd252e70cda2ec8e5040e63e93f77b06570eb1af645e33f9e8d34bb6402d9378",
+    "desktop/electron/case/append-store.ts": "d992f5e5357840b08f84c451f0baa118645655e39d2a0b248515646d70309880",
+    "desktop/electron/case/commit-store.ts": "bddf3c88a07ee2e8f6cb9e7b643fad29fcd1a2ffedd0de9291af33dd4276a969",
+    "desktop/electron/case/generation-commit-store.ts": "e21e5cdf92b8c0e0c1dd2cf514e1510cc37f9fbc61ec493206ef644e8943220b",
+    "desktop/electron/case/case-controller.ts": "94e539c7658901f6c6e5d7ee78356f92ffc19b179787ae1c9519184ea4700ce7",
+    "desktop/shared/case-contract.ts": "1e86967eb3b5cad7d291e8a3d4c9c92f10c75d98a152e851375c7ec85bcea086",
+    "contracts/ipc/case-response-v1.json": "99c4699f8fae27079709af350662fd58fc79065c0942a39ca44527618095b6a2",
+    "tests/product/wb05-case-storage.test.mjs": "fcfc1947ba29a1fe63ccdec4de65236dc872eddf3d4598e51a212f2432e4b7db",
+    "tests/product/wb05-generation-commit.test.mjs": "3477541d9ba1752d041ac3de9d539a18f402ebef71fee48589afe0da8fc42602",
+    "tests/product/case-idempotency.test.mjs": "b580a69ffadb6032dc6483f703716f885e96090371052881750c8ba2960040d0",
+    "tests/product/case-ipc-contract.test.mjs": "5004b7cce5d3fc037a137d601a5c5ccd74e551afc56000151f12714c3df44c9d",
+    "out/native/PathBroker.exe": "42deb7c9c4835aa9f051abc4aad1f7987c0bf5790c20dc438fe1aa7567ca838c"
+  },
+  "sourceUnchanged": true,
+  "tempsBefore": [
+    "wb05-generation-commit-SJXU26",
+    "wb05-generation-commit-nQtTbF"
+  ],
+  "tempsAfter": [
+    "wb05-generation-commit-SJXU26",
+    "wb05-generation-commit-nQtTbF"
+  ],
+  "newOwnedTemps": [],
+  "processesBefore": "",
+  "processesAfter": "",
+  "log": "artifacts/WB-05/integration-storage-final.log",
+  "limitations": [
+    "Controller consumers, publication, signing, authorization, migration and WB05-11/12 remain pending."
+  ]
+}

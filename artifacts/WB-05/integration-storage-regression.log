@@ -1,0 +1,328 @@
+TAP version 13
+# Subtest: A: an attempt that never wrote is settled abandoned and re-applied under its own token
+ok 1 - A: an attempt that never wrote is settled abandoned and re-applied under its own token
+  ---
+  duration_ms: 476.0622
+  type: 'test'
+  ...
+# Subtest: B: a crash after the write and before the committed line still returns the first result
+ok 2 - B: a crash after the write and before the committed line still returns the first result
+  ---
+  duration_ms: 340.3716
+  type: 'test'
+  ...
+# Subtest: C: a product that is neither the pre-state nor the intended one is indeterminate
+ok 3 - C: a product that is neither the pre-state nor the intended one is indeterminate
+  ---
+  duration_ms: 450.9453
+  type: 'test'
+  ...
+# Subtest: D: an uninterrupted sequence is green and leaves no indeterminate outcome
+ok 4 - D: an uninterrupted sequence is green and leaves no indeterminate outcome
+  ---
+  duration_ms: 231.2442
+  type: 'test'
+  ...
+# Subtest: E: an old receipt for the same action is not accepted as this run's success
+ok 5 - E: an old receipt for the same action is not accepted as this run's success
+  ---
+  duration_ms: 451.0649
+  type: 'test'
+  ...
+# Subtest: F: a product of another action is not read as this action's success
+ok 6 - F: a product of another action is not read as this action's success
+  ---
+  duration_ms: 436.9537
+  type: 'test'
+  ...
+# Subtest: G: a truncated ledger line is a named failure and never a record
+ok 7 - G: a truncated ledger line is a named failure and never a record
+  ---
+  duration_ms: 0.2279
+  type: 'test'
+  ...
+# Subtest: G2: a row missing a key, or carrying an extra one, is refused
+ok 8 - G2: a row missing a key, or carrying an extra one, is refused
+  ---
+  duration_ms: 0.1409
+  type: 'test'
+  ...
+# Subtest: H: a committed row whose result cannot be recomputed refuses rather than inventing one
+ok 9 - H: a committed row whose result cannot be recomputed refuses rather than inventing one
+  ---
+  duration_ms: 433.3587
+  type: 'test'
+  ...
+# Subtest: I: a product replaced after admission is indeterminate, not not-applied
+ok 10 - I: a product replaced after admission is indeterminate, not not-applied
+  ---
+  duration_ms: 422.0288
+  type: 'test'
+  ...
+# Subtest: J: a temporary file is not the product, and its presence is not a commit
+ok 11 - J: a temporary file is not the product, and its presence is not a commit
+  ---
+  duration_ms: 222.542
+  type: 'test'
+  ...
+# Subtest: K: a damaged ledger blocks the action rather than being read as accepted
+ok 12 - K: a damaged ledger blocks the action rather than being read as accepted
+  ---
+  duration_ms: 104.7302
+  type: 'test'
+  ...
+# Subtest: K2: a row whose self-digest does not recompute is unreadable, not skipped
+ok 13 - K2: a row whose self-digest does not recompute is unreadable, not skipped
+  ---
+  duration_ms: 0.3405
+  type: 'test'
+  ...
+# Subtest: L: the seal product carries the envelope and the receipt together
+ok 14 - L: the seal product carries the envelope and the receipt together
+  ---
+  duration_ms: 208.8554
+  type: 'test'
+  ...
+# Subtest: M: a new token cannot proceed while an older attempt is unsettled, and the product is untouched
+ok 15 - M: a new token cannot proceed while an older attempt is unsettled, and the product is untouched
+  ---
+  duration_ms: 305.4304
+  type: 'test'
+  ...
+# Subtest: N: the retry of the older token is not answered with the newer product
+ok 16 - N: the retry of the older token is not answered with the newer product
+  ---
+  duration_ms: 503.274
+  type: 'test'
+  ...
+# Subtest: O: a container edited in place fails its own check rather than reading as committed
+ok 17 - O: a container edited in place fails its own check rather than reading as committed
+  ---
+  duration_ms: 0.3169
+  type: 'test'
+  ...
+# Subtest: O2: no container field describes the file the container is written into
+ok 18 - O2: no container field describes the file the container is written into
+  ---
+  duration_ms: 0.191
+  type: 'test'
+  ...
+# Subtest: O3: a CR in the container bytes is refused rather than normalised
+ok 19 - O3: a CR in the container bytes is refused rather than normalised
+  ---
+  duration_ms: 0.1071
+  type: 'test'
+  ...
+# Subtest: P: a settled row agrees with the product it settled, and the ledger is what is compared
+ok 20 - P: a settled row agrees with the product it settled, and the ledger is what is compared
+  ---
+  duration_ms: 213.339
+  type: 'test'
+  ...
+# Subtest: the case channel carries exactly the design table, and says which names it answers
+ok 21 - the case channel carries exactly the design table, and says which names it answers
+  ---
+  duration_ms: 153.4746
+  type: 'test'
+  ...
+# Subtest: the eighteen new codes are the design table, name by name
+ok 22 - the eighteen new codes are the design table, name by name
+  ---
+  duration_ms: 2.1165
+  type: 'test'
+  ...
+# Subtest: every request is strict, bounded, and refuses an action name it does not carry
+ok 23 - every request is strict, bounded, and refuses an action name it does not carry
+  ---
+  duration_ms: 3.5199
+  type: 'test'
+  ...
+# Subtest: resolve.receipt is a strict case-bound read of the existing resolution shape
+ok 24 - resolve.receipt is a strict case-bound read of the existing resolution shape
+  ---
+  duration_ms: 1.073
+  type: 'test'
+  ...
+# Subtest: task.status keeps the queried id and the envelope id apart
+ok 25 - task.status keeps the queried id and the envelope id apart
+  ---
+  duration_ms: 0.9566
+  type: 'test'
+  ...
+# Subtest: a response that belongs to another action is refused in both directions
+ok 26 - a response that belongs to another action is refused in both directions
+  ---
+  duration_ms: 1.3229
+  type: 'test'
+  ...
+# Subtest: scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2)
+ok 27 - scan.run is answered by the case-level receipt, and the single-text receipt is refused (§5.3.2)
+  ---
+  duration_ms: 2.5228
+  type: 'test'
+  ...
+# Subtest: the case and release contracts are pinned, and the pin set is closed in both directions
+ok 28 - the case and release contracts are pinned, and the pin set is closed in both directions
+  ---
+  duration_ms: 4.0008
+  type: 'test'
+  ...
+# Subtest: WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+ok 29 - WB05 indeterminate save preserves its operation identity through the business and IPC contracts
+  ---
+  duration_ms: 929.7995
+  type: 'test'
+  ...
+# Subtest: WB05 trusted business broker routes every container action and retained body reads without legacy files
+ok 30 - WB05 trusted business broker routes every container action and retained body reads without legacy files
+  ---
+  duration_ms: 4629.9649
+  type: 'test'
+  ...
+# Subtest: WB05 business storage does not adopt an unbound broker or changed registration identity
+ok 31 - WB05 business storage does not adopt an unbound broker or changed registration identity
+  ---
+  duration_ms: 1180.5245
+  type: 'test'
+  ...
+# Subtest: WB05 read-only ledger inspection never settles an activated pending intent
+ok 32 - WB05 read-only ledger inspection never settles an activated pending intent
+  ---
+  duration_ms: 1220.2821
+  type: 'test'
+  ...
+# Subtest: WB05 append and container ledgers stay separate and tokens cannot cross protocols
+ok 33 - WB05 append and container ledgers stay separate and tokens cannot cross protocols
+  ---
+  duration_ms: 1749.1703
+  type: 'test'
+  ...
+# Subtest: WB05 either damaged protocol ledger refuses new business before body execution
+ok 34 - WB05 either damaged protocol ledger refuses new business before body execution
+  ---
+  duration_ms: 1395.7283
+  type: 'test'
+  ...
+# Subtest: WB05 a registered scope cannot be used for another root and v1 remains isolated
+ok 35 - WB05 a registered scope cannot be used for another root and v1 remains isolated
+  ---
+  duration_ms: 865.1068
+  type: 'test'
+  ...
+# Subtest: WB05 v2 business commit replays the original result after restart and later advancement without repeating body
+ok 36 - WB05 v2 business commit replays the original result after restart and later advancement without repeating body
+  ---
+  duration_ms: 1129.2808
+  type: 'test'
+  ...
+# Subtest: WB05 v2 token reuse and concurrent same-session requests cannot rerun business work
+ok 37 - WB05 v2 token reuse and concurrent same-session requests cannot rerun business work
+  ---
+  duration_ms: 965.6633
+  type: 'test'
+  ...
+# Subtest: WB05 committed activation with failed terminal append returns operation identity and reconciles once
+ok 38 - WB05 committed activation with failed terminal append returns operation identity and reconciles once
+  ---
+  duration_ms: 892.1959
+  type: 'test'
+  ...
+# Subtest: WB05 deleted truncated and rebound ledger cannot erase activation history or authorize a repeated body
+ok 39 - WB05 deleted truncated and rebound ledger cannot erase activation history or authorize a repeated body
+  ---
+  duration_ms: 938.4343
+  type: 'test'
+  ...
+# Subtest: WB05 a valid competing successor is never adopted as the pending token or removed during reconciliation
+ok 40 - WB05 a valid competing successor is never adopted as the pending token or removed during reconciliation
+  ---
+  duration_ms: 1032.0591
+  type: 'test'
+  ...
+# Subtest: WB05 body snapshot remains protected until activation and close waits for the running commit
+ok 41 - WB05 body snapshot remains protected until activation and close waits for the running commit
+  ---
+  duration_ms: 1020.2584
+  type: 'test'
+  ...
+# Subtest: WB05 release failure preserves operation identity and closes all leases (terminal failure false)
+ok 42 - WB05 release failure preserves operation identity and closes all leases (terminal failure false)
+  ---
+  duration_ms: 943.0381
+  type: 'test'
+  ...
+# Subtest: WB05 release failure preserves operation identity and closes all leases (terminal failure true)
+ok 43 - WB05 release failure preserves operation identity and closes all leases (terminal failure true)
+  ---
+  duration_ms: 940.786
+  type: 'test'
+  ...
+# Subtest: WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted
+ok 44 - WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted
+  ---
+  duration_ms: 1653.6902
+  type: 'test'
+  ...
+# Subtest: WB05 oversized container refuses before any pending row or generation is created
+ok 45 - WB05 oversized container refuses before any pending row or generation is created
+  ---
+  duration_ms: 768.5942
+  type: 'test'
+  ...
+# Subtest: WB05 close waits for accepted reads and concurrent close callers share completion
+ok 46 - WB05 close waits for accepted reads and concurrent close callers share completion
+  ---
+  duration_ms: 824.7323
+  type: 'test'
+  ...
+# Subtest: WB05 every close caller waits for the running commit and native lock exit
+ok 47 - WB05 every close caller waits for the running commit and native lock exit
+  ---
+  duration_ms: 829.5017
+  type: 'test'
+  ...
+# Subtest: WB05 legacy fixed-path readers and commits refuse registered v2 without writing old products
+ok 48 - WB05 legacy fixed-path readers and commits refuse registered v2 without writing old products
+  ---
+  duration_ms: 642.987
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: commit:pending
+ok 49 - WB05 v2 real process stop recovers by original token: commit:pending
+  ---
+  duration_ms: 1366.2003
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:ownership
+ok 50 - WB05 v2 real process stop recovers by original token: generation:ownership
+  ---
+  duration_ms: 1482.8258
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:activated
+ok 51 - WB05 v2 real process stop recovers by original token: generation:activated
+  ---
+  duration_ms: 1426.1744
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: commit:settled
+ok 52 - WB05 v2 real process stop recovers by original token: commit:settled
+  ---
+  duration_ms: 1475.3397
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:object
+ok 53 - WB05 v2 real process stop recovers by original token: generation:object
+  ---
+  duration_ms: 1399.2175
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37614.1426

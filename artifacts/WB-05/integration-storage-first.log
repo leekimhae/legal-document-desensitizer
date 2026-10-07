@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: WB05 trusted business broker routes every container action and retained body reads without legacy files
+ok 1 - WB05 trusted business broker routes every container action and retained body reads without legacy files
+  ---
+  duration_ms: 4680.1968
+  type: 'test'
+  ...
+# Subtest: WB05 business storage does not adopt an unbound broker or changed registration identity
+ok 2 - WB05 business storage does not adopt an unbound broker or changed registration identity
+  ---
+  duration_ms: 1184.5458
+  type: 'test'
+  ...
+# Subtest: WB05 read-only ledger inspection never settles an activated pending intent
+ok 3 - WB05 read-only ledger inspection never settles an activated pending intent
+  ---
+  duration_ms: 1222.9019
+  type: 'test'
+  ...
+# Subtest: WB05 append and container ledgers stay separate and tokens cannot cross protocols
+ok 4 - WB05 append and container ledgers stay separate and tokens cannot cross protocols
+  ---
+  duration_ms: 1779.5428
+  type: 'test'
+  ...
+# Subtest: WB05 either damaged protocol ledger refuses new business before body execution
+ok 5 - WB05 either damaged protocol ledger refuses new business before body execution
+  ---
+  duration_ms: 1390.894
+  type: 'test'
+  ...
+# Subtest: WB05 a registered scope cannot be used for another root and v1 remains isolated
+ok 6 - WB05 a registered scope cannot be used for another root and v1 remains isolated
+  ---
+  duration_ms: 880.136
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11429.2206

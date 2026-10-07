@@ -37,6 +37,8 @@ export class V2CaseCommitStore {
   private readings=new Set<Promise<CommitContainer|null>>();
   private closing?:Promise<void>;
   private brokerClosing?:Promise<void>;
+  private retainedHeads?:Map<CaseResourceKey,GenerationHead>;
+  private retainedRows?:GenerationRow[];
   private closed=false;
   private constructor(broker:NativePathBroker,context:V2StorageContext,generations:CaseGenerationStore){
     this.broker=broker;this.context=context;this.generations=generations;
@@ -44,9 +46,14 @@ export class V2CaseCommitStore {
   static async open(supplied:V2StorageContext):Promise<V2CaseCommitStore>{
     const context=structuredClone(supplied),broker=new NativePathBroker();
     try{await broker.lock(context.caseRoot,'workspace');
-      const generations=await CaseGenerationStore.open(broker,context.caseRoot,context.workspaceId,context.case.rootIdentity,context.case.formatSha256);
-      return new V2CaseCommitStore(broker,context,generations);
+      return await V2CaseCommitStore.attach(context,broker);
     }catch(error){await broker.close();throw error;}
+  }
+  /** The Main caller already owns this broker's case lock. */
+  static async attach(supplied:V2StorageContext,broker:NativePathBroker):Promise<V2CaseCommitStore>{
+    const context=structuredClone(supplied);
+    const generations=await CaseGenerationStore.open(broker,context.caseRoot,context.workspaceId,context.case.rootIdentity,context.case.formatSha256);
+    return new V2CaseCommitStore(broker,context,generations);
   }
   private check(){return {anchor:this.context.caseRoot,anchorIdentity:this.context.case.rootIdentity};}
   private ledgerPath(){return join(this.context.caseRoot,'04_审计与恢复/state-v2/.idempotency.v2.jsonl');}
@@ -85,10 +92,31 @@ export class V2CaseCommitStore {
     try{if(head.bytes===null)return null;const verified=verifyContainer(head.bytes);if(!verified.ok)invalid();return structuredClone(verified.container);}
     finally{await this.generations.releaseHead(head.leaseId);}
   }
+  /** Internal bound-broker reader. During a body, use its retained resource set
+   * instead of opening a second transaction or mixing a newly elected head. */
+  readForScope(action:V2CommitRequest['action']):Promise<CommitContainer|null>{
+    if(this.closed)return Promise.reject(new ActivationError('STATE_CONFLICT'));
+    if(this.running){
+      const head=this.retainedHeads?.get(actionResource(action));if(!head)return Promise.reject(new ActivationError('STATE_CONFLICT'));
+      if(head.bytes===null)return Promise.resolve(null);const result=verifyContainer(head.bytes);if(!result.ok)invalid();
+      return Promise.resolve(structuredClone(result.container));
+    }
+    return this.read(action);
+  }
+  async inspectLedger(reconcile=false):Promise<GenerationRow[]>{
+    if(!reconcile&&this.running&&this.retainedRows)return structuredClone(this.retainedRows);
+    const result=await this.run({action:'policy.set',token:randomUUID(),requestId:randomUUID(),requestDigest:sha('ledger inspection'),
+      body:async()=>{throw new GenerationLedgerError();}},reconcile?'reconcile':'inspect');
+    if(result.kind!=='committed')throw new GenerationLedgerError();
+    return result.payload.rows as GenerationRow[];
+  }
   commit(request:V2CommitRequest):Promise<V2CommitOutcome>{
+    return this.run(request,'commit');
+  }
+  private run(request:V2CommitRequest,mode:'commit'|'inspect'|'reconcile'):Promise<V2CommitOutcome>{
     if(this.closed)return Promise.resolve(refusal('IDEMPOTENCY_INDETERMINATE'));
     if(this.running||this.readings.size)return Promise.resolve(refusal('DUPLICATE_IN_FLIGHT'));
-    this.running=this.perform(request).finally(()=>{this.running=null;});return this.running;
+    this.running=this.perform(request,mode).finally(()=>{this.running=null;});return this.running;
   }
   private closeBroker():Promise<void>{return this.brokerClosing??=this.broker.close();}
   close():Promise<void>{
@@ -110,7 +138,7 @@ export class V2CaseCommitStore {
       !isDeepStrictEqual(row.resultPayload,verified.container.resultPayload)))invalid();
     return verified.container;
   }
-  private async perform(request:V2CommitRequest):Promise<V2CommitOutcome>{
+  private async perform(request:V2CommitRequest,mode:'commit'|'inspect'|'reconcile'):Promise<V2CommitOutcome>{
     let ledger:LedgerSnapshot|undefined,operationId:string|undefined,durableOperationId:string|undefined;
     const heads=new Map<CaseResourceKey,GenerationHead>();
     const execute=async():Promise<V2CommitOutcome>=>{
@@ -131,6 +159,7 @@ export class V2CaseCommitStore {
         if(row.state==='committed'){if(!activation)invalid();this.verifyActivation(row,activation,heads.get(row.binding.resourceKey)!);}
         else if(activation)invalid();
       }
+      if(mode==='inspect')return {kind:'committed',payload:{rows:structuredClone(ledger.rows)},replay:false};
       const terminals=new Set(ledger.rows.filter(row=>row.state!=='pending').map(row=>row.operationId));
       for(const row of [...ledger.rows].filter(row=>row.state==='abandoned')){
         durableOperationId=operationId=row.operationId;const owned=await inspectOwnedCandidate(this.broker,this.context.caseRoot,this.context.case.rootIdentity,row.binding);
@@ -149,6 +178,7 @@ export class V2CaseCommitStore {
         }
         operationId=undefined;
       }
+      if(mode==='reconcile')return {kind:'committed',payload:{rows:structuredClone(ledger.rows)},replay:false};
       const admission=admit(foldLedger(ledger.rows.map(legacyAdmissionRow)),{...request,workspaceId:this.context.workspaceId});
       if(admission.kind==='replay'){
         durableOperationId=admission.row.operationId;
@@ -160,6 +190,7 @@ export class V2CaseCommitStore {
       if(ledger.rows.length>IDEMPOTENCY_MAX_ROWS-2)return refusal('IDEMPOTENCY_LIMIT');
       const head=heads.get(resource)!,old=head.bytes===null?null:verifyContainer(head.bytes);
       if(old!==null&&!old.ok)invalid();
+      this.retainedHeads=heads;this.retainedRows=ledger.rows;
       const body=await request.body({headDigest:head.headDigest,container:old?.ok?structuredClone(old.container):null});
       const plannedOperationId=randomUUID(),generationId=randomUUID();
       const bytes=containerBytes(buildContainer({...body,action:request.action,operationId:plannedOperationId,requestDigest:request.requestDigest,
@@ -190,6 +221,7 @@ export class V2CaseCommitStore {
     }};
     let outcome:V2CommitOutcome|undefined,failure:unknown,releaseFailed=false;
     try{outcome=await execute();}catch(error){failure=error;}
+    this.retainedHeads=undefined;this.retainedRows=undefined;
     try{await this.releaseLedger(ledger);}catch{releaseFailed=true;}
     for(const head of heads.values())try{await this.generations.releaseHead(head.leaseId);}catch{releaseFailed=true;}
     if(releaseFailed){

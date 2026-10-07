@@ -1,0 +1,96 @@
+# WB-05 全业务接线、发布与正式复验实施计划
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans inline. Steps use checkbox (`- [ ]`). 用户已明确授权连续完成全部任务；不得完成一个内部阶段后等待再次确认。
+
+**Goal:** 完成全部案件业务读写与 UI、Main 最终发布/签署/受控授权、显式副本迁移，并以当前来源完成 WB05-11/12 正式复验。
+
+**Architecture:** 在 46ca062 的可信工作区注册及容器对账上增加显式受信存储会话，全部消费者通过同一受保护快照读写。追加协议保持独立 version 2 台账并跨协议拒绝 token 复用；发布使用原生持有源/目标材料并首建后继。v1 只读，新副本经过 worker 新身份重加密及验证后登记；默认产品入口只在完整链可用时启用 v2。
+
+**Tech Stack:** Electron/TypeScript/Zod/React，NativePathBroker C#，隔离 Python worker，真实 Windows/IPC/包验证。
+
+**Spec:** [已批准详细设计](../specs/2026-10-07-wb05-content-activation-design.md) §2–§11；用户最新指令明确全部后续范围。BASE 46ca062。
+
+## Global Constraints
+
+- 已有 44 个无关 tracked dirty 状态和既有 untracked 历史保留；只精确暂存本轮文件。每项完成配测试、操作日志和本地 commit，不推送 GitHub。
+- v2 根只能来自 WorkspaceStore 持久注册的 identity/epoch/format SHA；发现磁盘锚点不能重新授信。普通未绑定 broker 仍拒绝 v2。
+- 固定前驱/旧对象/候选内容至激活结束；一个前驱一个首建槽位；错误链不回退，已激活不删除，清理须持久所有权及实际身份。
+- 单资源最长 4096 条；发布最多 512 材料、单文件最多 1048576 字节；原生保护不得为性能降级。量测最坏链/材料的句柄、时间、内存。
+- 审计追加/不可变逐文件留痕不改为容器协议；独立追加台账仍严格版本化，不能把容器 version 3 交给旧 schema 解析器。
+- 发布边界为精确清单允许集合；未知文件不能进入签署/授权。v2 禁用直接发布根目录授权和物理 current.json。
+- v1 原件只读；显式迁移由 worker 旧身份认证解密、新身份/新盐/新口令重加密。Main 不接明文/口令持久化，不继承旧复核/签署。
+- 无网络服务、Trusted Access 或全局权限调整。普通 Windows 原生检查按既有授权流程；原生测试串行，不与其他原生队列并发。
+- 最终来源冻结后不编辑/重建；检查 exit/skip/cancel/cleanup/源码及二进制绑定。历史回执不改身份，不与新测试相加，不宣称生产就绪或进入 WB-06。
+
+## Review Focus
+
+- 真实 v2 controller body 读取多个资源、追加动作与容器交替：不能死锁、读旧固定路径或忽略另一协议的 token。
+- 工作区注册被替换、台账被删、候选缺少归属、清理/关闭失败：不能重新授信或重复执行，未知结果必须保留操作身份。
+- 发布准备后源/目标内容变化、额外名称及错误 predecessor：必须拒绝越界成果，未知额外项不进入允许集合。
+- grant 存续时换头、签署依赖跨代、真实 AppContainer 尝试私有/未激活路径：只准同一已激活清单快照。
+- 迁移口令/认证失败或中断、源字节变化、旧客户端打开新副本：原件不改，失败副本不登记，重加密身份与历史展示正确。
+
+## Task 1: 可信业务存储会话与双协议台账
+
+**Files:** 新建 `desktop/electron/case/case-storage.ts`；调整 `generation-commit-store.ts`、`commit-store.ts`、`append-store.ts`；`case-controller.ts`/共享 IPC 契约保留待确认操作编号；新增 `tests/product/wb05-case-storage.test.mjs`。
+
+**Interfaces:** `withRegisteredCaseStorage(context,operation)` 固定可信根，绑定已有 Native broker；普通固定路径入口仍拒绝未绑定 v2。容器 body 的读取使用该次所有资源的保护快照。`readCaseLedger` 为只读证据投影；append 的磁盘 ledger 独立且 seq 连续，容器/追加相互校验 token 与版本。inspect 不写；mutating reconcile 才补终态。
+
+- [x] RED：六资源/七动作、resolve 共槽、body 内跨资源读取、重放、身份/根拒绝、追加交替/跨协议 token/台账损坏；新增结果待确认编号契约 RED。
+- [x] 实现统一会话和独立追加账本；只读 inspect 不补账，写入才对账；保存待确认编号到响应/任务 unknown。旧 v1 低层保留，产品只读切换在 Task 6。
+- [x] 相关原生测试最终 53/53、来源前后 12 项一致、新增临时目录/PathBroker 进程 0；typecheck/lint/schema exit 0。回执 `artifacts/WB-05/business-storage-verification.json`；仅限此阶段，本地提交后继续 Task 2。
+
+## Task 2: 全部案件业务消费者及映射审计/恢复
+
+**Files:** `case-controller.ts`、`review-readiness.ts`、workspace context；`release-audit-engine-session.ts`、`release-recovery-engine-session.ts`、`release-recovery-intent.ts`；Python sensitive container/verify/recovery 和 worker 必要契约；实际测试文件按模块导航定位。
+
+- [ ] RED：真实 v2 策略→扫描→归并/决定→映射密文→复核/批量/人工→区域→预览确认→计划上下文；掉账/跨代拒绝及重新打开。
+- [ ] 全部 readCommitted/追加、审计和恢复使用受信会话；传递同代密文和认证元数据，不再读 mapping.json；恢复生成新容器激活而非替换旧路径。
+- [ ] 隔离引擎和控制器接线 GREEN、变异拒绝/正常对照、静态检查、日志及本地提交。
+
+## Task 3: 发布代次、原生材料构建与保护快照
+
+**Files:** 新建 `desktop/electron/release/publication-generation-store.ts` / `publication-snapshot.ts`；扩展 `desktop/native/GenerationLeases.cs` / `PathBroker.cs` 与 `native-broker.ts`；共享/Python 激活清单契约及针对测试。
+
+- [ ] RED：实际源/目标句柄、精确允许集合、内容变化/多链接/路径别名/竞争后继拒绝、正常激活、历史回滚、缺损不回退。
+- [ ] Native 一个请求内固定所有候选和祖先、首建最终材料/清单并同句柄验证、最后首建 publication 后继；不移动整个目录。
+- [ ] 所有权与中断恢复、最大 4096 链/512 材料资源量测；真实原生串行 GREEN、构建复现及本地提交。
+
+## Task 4: Main 发布计划/提交/回滚/接管
+
+**Files:** release engine/publish/plan/recover/rollback/adoption/pointer-intent 控制器和 session；Python publish/atomic_release、sidecar_worker 与边界测试。
+
+- [ ] RED：prepare 不能自证发布、依赖头漂移、候选内容变化、真实阶段停止后一次对账、已激活后取消不删成果。
+- [ ] worker 只准备私有候选；Main 校验计划/允许材料、Native 提交、独立观察后回执；v2 current.json 仅受控只读投影。旧路径写入口识别格式并拒绝。
+- [ ] 正常发布/回滚及缺损恢复拒绝 GREEN；静态/契约检查、日志及本地提交。
+
+## Task 5: 同代签署与受控 Agent 授权
+
+**Files:** release sign job/session/controller/intent、access engine/controller、path-grant-service；Python signature/agent_access/release_allowlist、Agent 指引与测试。
+
+- [ ] RED：签署绑定 epoch/head/manifest/plan，换头时授权失效；真实 SID 不能读私有状态、未激活目录或额外名称；允许文件读取正常。
+- [ ] v2 签署独立 schema，签署/授权全程持有同代材料；不授整个发布根，不使用目录枚举/通配读取；撤销/到期释放。
+- [ ] 真实授权/签署变异与正常对照 GREEN，源码/契约/生产者更新，日志及本地提交。
+
+## Task 6: 产品 UI、v1 只读及显式副本迁移
+
+**Files:** workspace contract/controller/store、preload/register、WorkspacePanel/App/业务面板；新 migration coordinator/session/journal、worker 重加密操作、相应 TS/Python/UI 测试。
+
+- [ ] RED：新版默认创建 v2；v1 产品所有写入口拒绝并展示只读/迁移；明确选择目标和旧/新口令，取消不改源。
+- [ ] 新身份随机盐/nonce 重加密只在 worker；复制允许原材料和只读历史，不继承复核/签署；最终目标认证及 provenance 校验后才登记。
+- [ ] 中断/错误口令/源变化/旧客户端拒绝矩阵、重新扫描提示、真实 UI 操作及截图 GREEN；静态/导航/日志，本地提交。
+
+## Task 7: 一次独立整体复审和重要问题修复
+
+- [ ] fresh 只读 reviewer 审查本计划完整改动与 Review Focus；不与原生检查并发运行原生。
+- [ ] 分级复核，Critical/Important 仅一轮 TDD RED→GREEN 修复，延期 Minor/全部 rulings 记录；整组 GREEN，不请求重复复审。
+- [ ] 维护每项来源及本地提交、冻结最终候选源码/二进制。
+
+## Task 8: 当前来源 WB05-11/12 正式复验及交付
+
+**Files:** `tools/wb05/` 正式生产者/严格登记器/看板、`tests/product/` 证据反例、WB-05 文档/任务状态和操作日志。
+
+- [ ] 先旧失败反例与新的实际保护动作正常/拒绝对照；全消费者、真实 IPC/隔离/打包链、取消/崩溃/授权/迁移和精确清理。
+- [ ] 本次候选完整所需回归、lint/typecheck/schema/导航及原生构建复现；前后源码/二进制/包绑定一致，exit 0、无超时/取消/异常跳过/新残留。
+- [ ] 真实断电试验与进程终止分开记录；不能获得实测则保留设计既有断电持久性限制，不能捏造通过。
+- [ ] 严格登记 WB05-11/12 当前结论，保持历史回执不变；更新看板、截图、任务状态与日志，本地提交；未满足任何要求则明确保留未收口。

@@ -1,0 +1,6 @@
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+desktop/electron/case/case-controller.ts(889,75): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | undefined'.
+desktop/electron/case/case-controller.ts(978,75): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | undefined'.
+desktop/electron/case/case-controller.ts(1095,75): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string | undefined'.
+[ELIFECYCLE] Command failed with exit code 2.

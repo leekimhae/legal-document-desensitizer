@@ -1,0 +1,8 @@
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+desktop/electron/case/commit-store.ts(267,5): error TS2322: Type 'V2CommitOutcome' is not assignable to type 'CommitOutcome'.
+  Type '{ kind: "uncertain"; code: "IDEMPOTENCY_INDETERMINATE"; operationId: string; }' is not assignable to type 'CommitOutcome'.
+    Type '{ kind: "uncertain"; code: "IDEMPOTENCY_INDETERMINATE"; operationId: string; }' is not assignable to type '{ kind: "refused"; code: string; }'.
+      Types of property 'kind' are incompatible.
+        Type '"uncertain"' is not assignable to type '"refused"'.
+[ELIFECYCLE] Command failed with exit code 2.

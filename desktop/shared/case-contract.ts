@@ -180,7 +180,8 @@ export const casePassthroughCodeSchema = z.union([sensitiveScanCodeSchema, sensi
   sensitiveManualCodeSchema.exclude(['SENSITIVE_MANUAL_RULE_UNKNOWN']), sensitiveRegionCodeSchema]);
 export const caseErrorCodeSchema = z.union([caseOwnedCodeSchema, casePassthroughCodeSchema]);
 export type CaseErrorCode = z.infer<typeof caseErrorCodeSchema>;
-export const caseErrorSchema = z.strictObject({ code: caseErrorCodeSchema, message: z.string().min(1).max(200) });
+export const caseErrorSchema = z.strictObject({ code: caseErrorCodeSchema, message: z.string().min(1).max(200),
+  operationId: uuidSchema.optional() });
 
 // ---- 任务记录（§4.4）-------------------------------------------------------
 // `task.status` is the only producer of `unknown`, and it is the only place a
@@ -199,6 +200,7 @@ export const caseTaskRecordSchema = z.strictObject({
   startedAt: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
   endedAt: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).nullable(),
   code: z.string().min(1).max(64).nullable(),
+  operationId: uuidSchema.optional(),
 });
 export type CaseTaskRecord = z.infer<typeof caseTaskRecordSchema>;
 /** A polling frequency guard, not a promise about the engine: the container is
@@ -458,7 +460,8 @@ export function matchesCaseResponse(input: CaseRequest, response: CaseResponse):
 }
 
 export interface CaseBridge { request(input: CaseRequest): Promise<CaseResponse> }
-export function caseFailure(requestId: string | null, code: CaseErrorCode, message?: string): CaseResponse {
+export function caseFailure(requestId: string | null, code: CaseErrorCode, message?: string, operationId?: string): CaseResponse {
   return { protocolVersion: 1, requestId, ok: false,
-    error: { code, message: message ?? caseErrorMessages[code] ?? code } };
+    error: { code, message: message ?? caseErrorMessages[code] ?? code,
+      ...(operationId === undefined ? {} : { operationId }) } };
 }

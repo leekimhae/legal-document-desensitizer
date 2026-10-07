@@ -176,9 +176,10 @@ export function createCaseController(deps: CaseControllerDeps) {
     return record;
   }
 
-  function finishTask(record: CaseTaskRecord, state: 'succeeded' | 'failed' | 'cancelled', code: CaseErrorCode | null): void {
+  function finishTask(record: CaseTaskRecord, state: 'succeeded' | 'failed' | 'cancelled' | 'unknown',
+    code: CaseErrorCode | null, operationId?: string): void {
     putTask({ ...record, state, stage: null, percent: state === 'succeeded' ? 100 : record.percent,
-      endedAt: Date.now(), code });
+      endedAt: Date.now(), code, ...(operationId === undefined ? {} : { operationId }) });
   }
 
   /** `task.status` answers about a *task*, and a task belongs to a case.  Main
@@ -266,7 +267,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       },
     }));
     const outcome = await attempt();
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     // The first result comes back from the ledger on a replay and from the caller
     // on a first run; both are checked against the same schema, so "the result
     // taken off the disk" cannot be a looser shape than "the result just made".
@@ -340,7 +341,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       },
     }));
     const outcome = await attempt();
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return caseScanRunResultSchema.parse(outcome.payload);
   }
 
@@ -391,7 +392,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       },
     }));
     const outcome = await attempt();
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return sensitiveResolutionReceiptSchema.parse(outcome.payload);
   }
 
@@ -479,7 +480,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       },
     }));
     const outcome = await attempt();
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return sensitiveResolutionReceiptSchema.parse(outcome.payload);
   }
 
@@ -595,7 +596,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       },
     }));
     const outcome = await attempt();
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return sensitiveVaultReceiptSchema.parse(outcome.payload);
   }
 
@@ -885,7 +886,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         }
       },
     });
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return sensitiveDecisionViewSchema.parse(outcome.payload);
   }
 
@@ -974,7 +975,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         }
       },
     });
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return sensitiveDecisionViewSchema.parse(outcome.payload);
   }
 
@@ -1091,7 +1092,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         };
       },
     });
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return sensitiveManualDraftSchema.parse(outcome.payload);
   }
 
@@ -1249,7 +1250,7 @@ export function createCaseController(deps: CaseControllerDeps) {
       }
       return committed;
     });
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return regionRenderResultSchema.parse(outcome.payload);
   }
 
@@ -1391,7 +1392,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         payload: witness };
       },
     }));
-    if (outcome.kind === 'refused') throw new CaseRefusal(outcome.code);
+    if (outcome.kind !== 'committed') throw new CaseRefusal(outcome.code, 'operationId' in outcome && typeof outcome.operationId === 'string' ? outcome.operationId : undefined);
     return previewConfirmationSchema.parse(outcome.payload);
   }
 
@@ -1783,8 +1784,10 @@ export function createCaseController(deps: CaseControllerDeps) {
           return caseFailure(input.requestId, error.code);
         }
         if (task && !cancelledByNavigation)
-          finishTask(task, 'failed', error instanceof CaseRefusal || error instanceof WorkspaceError ? error.code : 'INTERNAL_ERROR');
-        if (error instanceof CaseRefusal) return caseFailure(input.requestId, error.code);
+          finishTask(task, error instanceof CaseRefusal && error.code === 'IDEMPOTENCY_INDETERMINATE' ? 'unknown' : 'failed',
+            error instanceof CaseRefusal || error instanceof WorkspaceError ? error.code : 'INTERNAL_ERROR',
+            error instanceof CaseRefusal ? error.operationId : undefined);
+        if (error instanceof CaseRefusal) return caseFailure(input.requestId, error.code, undefined, error.operationId);
         // Same closed-set discipline as the engine branch above, and for the same reason: a
         // code this channel's clients do not accept would travel as a *different* code (the
         // bridge substitutes INVALID_RESPONSE for an answer it cannot parse), which is how a
@@ -1892,7 +1895,10 @@ let failureRecorder = recordFailure;
 
 export class CaseRefusal extends Error {
   readonly code: CaseErrorCode;
-  constructor(code: CaseErrorCode) { super(code); this.code = code; }
+  readonly operationId?: string;
+  constructor(code: CaseErrorCode, operationId?: string) {
+    super(code); this.code = code; this.operationId = operationId;
+  }
 }
 
 /** A committed confirmation needs both sides: the verified replace container

@@ -10,6 +10,8 @@ import {NativePathBroker} from '../../desktop/electron/paths/native-broker.ts';
 import {buildPublicationManifest,publicationManifestBytes} from '../../desktop/electron/release/publication-manifest.ts';
 import {createReleasePublishController} from '../../desktop/electron/release/release-publish-controller.ts';
 import {createPrivatePublicationCandidate} from '../../desktop/electron/release/private-publication-candidate.ts';
+import {CaseGenerationStore} from '../../desktop/electron/case/generation-store.ts';
+import {buildContainer,containerBytes} from '../../desktop/electron/case/commit-container.ts';
 async function fixture(t,{stale=false}={}){
  const f=await publicationV2Fixture(t),context=f.context.storage;
  await withRegisteredCaseStorage(context,b=>commitReplace(b,{caseRoot:context.caseRoot,workspaceId:context.workspaceId,action:'policy.set',
@@ -53,6 +55,24 @@ test('WB05 v2 publish controller uses prepared bytes and independent head observ
 test('WB05 v2 plan drift refuses before private preparation and Native activation',async t=>{
  const f=await fixture(t,{stale:true});await assert.rejects(f.controller.publish(f.request,new AbortController().signal),{code:'SENSITIVE_RELEASE_PLAN_STALE'});
  assert.equal(f.prepares(),0);assert.equal((await readdir(join(f.context.publishRoot,'activation-v2/successors'))).length,0);
+});
+
+test('WB05 publication prevents a competing case successor after Main preflight and before Native activation',async t=>{
+ const f=await fixture(t),original=NativePathBroker.prototype.commitPublicationHeld;let attempted=false,blocked=false;
+ t.after(()=>{NativePathBroker.prototype.commitPublicationHeld=original;});
+ NativePathBroker.prototype.commitPublicationHeld=async function(...args){
+   attempted=true;const other=new NativePathBroker();
+   try{const generations=await CaseGenerationStore.open(other,f.context.caseRoot,f.context.workspaceId,f.context.case.rootIdentity,f.context.case.formatSha256);
+     const head=await generations.resolveHead('policy'),hash=sha('foreign final-window successor');
+     await generations.commitContainerGeneration(head.leaseId,containerBytes(buildContainer({action:'policy.set',operationId:randomUUID(),requestDigest:hash,
+       preStateDigest:sha(head.bytes),inputDigest:hash,stableDigest:hash,payload:{changed:true},resultPayload:{changed:true}})),{tokenDigest:hash});
+   }catch(error){blocked=true;assert.ok(['PATH_BUSY','PATH_COLLISION','PATH_CHANGED','ACTIVATION_INVALID'].includes(error.code),String(error));}
+   finally{await other.close();}
+   return original.apply(this,args);
+ };
+ const result=await f.controller.publish(f.request,new AbortController().signal);
+ assert.equal(attempted,true);assert.equal(blocked,true,'a foreign successor cannot change the case while the old plan is activated');
+ assert.equal(result.ok,true,JSON.stringify(result));
 });
 test('WB05 lost activation answer preserves operation identity and retries the proven generation',async t=>{
  const f=await fixture(t),original=NativePathBroker.prototype.commitPublicationHeld;

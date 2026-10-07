@@ -167,9 +167,33 @@ test('WB05 either damaged protocol ledger refuses new business before body execu
   }
 });
 
+test('WB05 deleted append ledger cannot erase token ownership or regain trust with identical replacement bytes',async t=>{
+  const f=await fixture(t),{withRegisteredCaseStorage,readCaseLedger}=await api(),append=await appendRequest(f);
+  assert.equal((await commitAppendFiles(append.request)).kind,'committed');
+  const path=join(f.context.caseRoot,'04_审计与恢复/state-v2/.idempotency.append.v2.jsonl'),original=await readFile(path);
+  await rm(path);let ran=false;
+  const ledger=await withRegisteredCaseStorage(f.context,broker=>readCaseLedger(broker,f.context.caseRoot))
+    .catch(()=>({ok:false}));
+  assert.equal(ledger.ok,false,'missing append evidence must not be read as an empty first-use ledger');
+  const result=await withRegisteredCaseStorage(f.context,broker=>commitReplace(broker,
+    {...request(f),token:append.request.token,body:async()=>{ran=true;return body();}})).catch(()=>({kind:'refused'}));
+  assert.equal(result.kind,'refused');
+  assert.equal(ran,false);await assert.rejects(readFile(path),{code:'ENOENT'});
+  await writeFile(path,original);
+  await assert.rejects(withRegisteredCaseStorage(f.context,async()=>undefined));
+});
+
 test('WB05 a registered scope cannot be used for another root and v1 remains isolated',async t=>{
   const f=await fixture(t),{withRegisteredCaseStorage}=await api(),outside=join(f.root,'legacy');await mkdir(outside);
   await withRegisteredCaseStorage(f.context,async broker=>assert.equal((await readCommitted(broker,outside,'policy.set')).kind,'refused'));
   await withCaseLock(outside,async broker=>assert.equal((await readCommitted(broker,outside,'policy.set')).kind,'none'));
   const broker=new NativePathBroker();try{assert.equal((await readCommitted(broker,f.context.caseRoot,'policy.set')).kind,'refused');}finally{await broker.close();}
+});
+test('WB05 append never recreates a registered ledger deleted after releasing its read handle',async t=>{
+  const f=await fixture(t),{withRegisteredCaseStorage}=await api(),{appendLine}=await import('../../desktop/electron/case/commit-store.ts');
+  const path=join(f.context.caseRoot,'04_审计与恢复/state-v2/.idempotency.append.v2.jsonl');
+  await withRegisteredCaseStorage(f.context,async broker=>{const original=broker.inspect.bind(broker);let removed=false;
+    broker.inspect=async function(target,...args){if(target===f.context.caseRoot&&!removed){removed=true;await rm(path);}return original(target,...args);};
+    await assert.rejects(appendLine(broker,f.context.caseRoot,'{}\n'),{code:'WORKSPACE_RECOVERY'});assert.equal(removed,true);
+  });await assert.rejects(readFile(path),{code:'ENOENT'});
 });

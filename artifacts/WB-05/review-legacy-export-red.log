@@ -1,0 +1,66 @@
+✖ WB05 migration passive source snapshot protects exact configuration and retains old identity (812.0003ms)
+✔ WB05 migration and legacy product open preserve pending recovery without repairing it (427.0382ms)
+✔ WB05 migration refuses a source receipt whose original bytes disagree (996.4943ms)
+✖ WB05 migration validates signed legacy publication and its scoped sibling journals as old history (1101.0295ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3618.8948
+
+✖ failing tests:
+
+test at tests\product\wb05-migration-source.test.mjs:22:1
+✖ WB05 migration passive source snapshot protects exact configuration and retains old identity (812.0003ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   hasPreviewConfirmation: false,
+  -   hasRegion: false,
+  -   hasResolution: false,
+  -   hasScan: false,
+  -   policy: null
+  - }
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-migration-source.test.mjs:31:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { hasScan: false, hasResolution: false, hasRegion: false, hasPreviewConfirmation: false, policy: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-migration-source.test.mjs:53:1
+✖ WB05 migration validates signed legacy publication and its scoped sibling journals as old history (1101.0295ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   {
+  -     byteCount: 2427,
+  -     entryCount: 3,
+  -     manifestSha256: '6727d66c2d446becd216c5b6459e998f29916c997bdf4d99856bead8690543e0',
+  -     releaseId: 'acc86b2a-5de8-458e-b5e4-c970670bf0cc'
+  -   }
+  - ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-migration-source.test.mjs:85:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ { releaseId: 'acc86b2a-5de8-458e-b5e4-c970670bf0cc', manifestSha256: '6727d66c2d446becd216c5b6459e998f29916c997bdf4d99856bead8690543e0', entryCount: 3, byteCount: 2427 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

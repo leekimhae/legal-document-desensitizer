@@ -214,6 +214,7 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
   if(binding)await releaseCaseAppendLedger(broker,caseRoot);
   const root = await broker.inspect(caseRoot,binding?{identity:binding.context.case.rootIdentity}:undefined);
   if (!(await exists(path))) {
+    if(binding)throw new WorkspaceError('WORKSPACE_RECOVERY');
     // The first line creates the file; `append` deliberately cannot, so the two
     // paths stay separate and each one is atomic on its own.
     await broker.writeNew(path, bytes, { anchor: caseRoot, anchorIdentity: root.identity });
@@ -227,7 +228,7 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
   // "did the content change while I was deciding", because an in-place append
   // leaves the file index alone.  Both readings therefore travel with the write,
   // and the identity sent is one the broker itself just reported.
-  await broker.append(path, bytes, { ...fence, identity: (await broker.inspect(path, fence)).identity,
+  await broker.append(path, bytes, { ...fence, identity: binding?.context.case.appendLedgerIdentity??(await broker.inspect(path, fence)).identity,
     expectedBytes: before.bytes.length, expectedDigest: normalizedDigest(before.bytes) });
   if(binding&&!(await readCaseAppendLedgerBytes(broker,caseRoot))?.equals(Buffer.concat([before.bytes,bytes])))throw new WorkspaceError('WORKSPACE_IO');
 }

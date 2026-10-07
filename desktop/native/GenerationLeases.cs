@@ -11,6 +11,7 @@ public static partial class Broker {
         internal PathLease Lease;
         internal string Digest;
         internal long Bytes;
+        internal bool MayDelete;
     }
     static readonly Dictionary<string,HeldFile> HeldFiles = new Dictionary<string,HeldFile>();
     const int HeldLimit = 6144;
@@ -77,6 +78,12 @@ public static partial class Broker {
             if (held.Bytes > 1048576) Fail("PATH_LIMIT");
             VerifyHeld(held);return new Dictionary<string,object>{{"data",Convert.ToBase64String(ReadHeldBytes(held.Lease,(int)held.Bytes))}};
         }
+        if (op == "delete-held") {
+            string key=LeaseId(input);HeldFile held;
+            if(!HeldFiles.TryGetValue(key,out held))Fail("PATH_EXPIRED");
+            if(!held.MayDelete)Fail("PATH_DENIED");VerifyHeld(held);DeleteOwnedTemporary(held.Lease);
+            HeldFiles.Remove(key);held.Lease.Dispose();return new Dictionary<string,object>{{"applied",true}};
+        }
         if (op == "release-held") {
             string key = LeaseId(input); HeldFile held;
             if (HeldFiles.TryGetValue(key,out held)) { HeldFiles.Remove(key); held.Lease.Dispose(); }
@@ -101,7 +108,7 @@ public static partial class Broker {
                 parent = Open(Parent(path),0x80u,3u,anchor,anchorIdentity);
                 if ((parent.Info.Attributes & 0x10) == 0) Fail("PATH_DENIED");
             }
-            try { lease = Open(path,created ? 0xc0010080u : 0x80000000u,created ? 1u : 3u,anchor,anchorIdentity,observed); }
+            try { lease = Open(path,created ? 0xc0010080u : op == "hold-owned-file" ? 0x80010000u : 0x80000000u,created ? 1u : 3u,anchor,anchorIdentity,observed); }
             catch (PathFailure error) {
                 if (observed && error.Message == "PATH_ABSENT") return new Dictionary<string,object>{{"present",false}};
                 throw;
@@ -127,7 +134,7 @@ public static partial class Broker {
             lease.Info = Check(lease.Handle,path);
             if (Size(lease.Info) != length) Fail("PATH_CHANGED");
             string id = Guid.NewGuid().ToString("D");
-            var held = new HeldFile {Lease=lease,Bytes=length,Digest=digest};
+            var held = new HeldFile {Lease=lease,Bytes=length,Digest=digest,MayDelete=created || op == "hold-owned-file"};
             var result = HeldInfo(id,held);
             if (observed) {
                 result.Add("present",true); result.Add("data",Convert.ToBase64String(ReadHeldBytes(lease,(int)length)));

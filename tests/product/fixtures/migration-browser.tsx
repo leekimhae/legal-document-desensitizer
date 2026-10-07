@@ -10,6 +10,8 @@ const view={sourceWorkspaceId:old.workspaceId,sourceDigest:'a'.repeat(64),origin
   signatureHistory:[{sourceWorkspaceId:old.workspaceId,format:'release-signature-v1' as const,releaseId:id(),reviewer:'合成复核人',
     signedAt:'2026-10-07T12:00:00Z',manifestSha256:'c'.repeat(64),recordDigest:'d'.repeat(32)}]};
 const operation=id();let mode='app',current=old as typeof old|typeof next,calls:any[]=[],runCount=0;
+Object.assign(view,{legacyState:{hasScan:true,hasResolution:true,hasRegion:false,hasPreviewConfirmation:true,policy:null},
+  legacyPublications:[{releaseId:view.signatureHistory[0].releaseId,manifestSha256:'c'.repeat(64),entryCount:3,byteCount:120}]});
 const check=(value:unknown,label:string)=>{if(!value)throw Error(label);};
 let phase='legacy-app';
 const wait=async(predicate:()=>unknown)=>{for(let n=0;n<240;n++){if(predicate())return;await new Promise(resolve=>setTimeout(resolve,25));}throw Error(`UI wait timeout: ${phase}; ${document.body.textContent}`);};
@@ -17,6 +19,8 @@ const button=(label:string)=>Array.from(document.querySelectorAll('button')).fin
 window.caseWorkspace={request:async(input:any)=>{
   calls.push(input);
   if(input.action==='migration.inspect')return {protocolVersion:1,requestId:input.requestId,ok:true,workspace:current,cancelled:false,migrationView:view};
+  if(input.action==='history.export')return {protocolVersion:1,requestId:input.requestId,ok:true,workspace:current,cancelled:false,
+    historyExport:{sourceWorkspaceId:old.workspaceId,releaseId:input.releaseId,manifestSha256:'c'.repeat(64),files:4,bytes:160,verified:true}};
   if(input.action==='migration.run'){
     runCount++;if(runCount===1)return {...workspaceFailure(input.requestId,'MIGRATION_INDETERMINATE'),operationId:operation};
     if(runCount===2)return {protocolVersion:1,requestId:input.requestId,ok:true,workspace:current,cancelled:true};
@@ -41,6 +45,9 @@ async function run(){
   const migrate=()=>button('选择目标并创建迁移副本');check(migrate().disabled,'migration must require preview and confirmation');
   phase='inspect';button('校验旧工作区与历史').click();await wait(()=>document.body.textContent?.includes(view.sourceDigest));
   check(migrate().disabled,'preview alone is insufficient');
+  phase='history-export';button('导出已验证历史发布').click();await wait(()=>document.body.textContent?.includes('已校验并导出原身份历史发布'));
+  check(migrate().disabled,'history export must not imply migration confirmation');check(current.workspaceId===old.workspaceId,'history export switches identity');
+  check(calls.filter(call=>call.action==='history.export').length===1,'history export was not wired');
   phase='confirmation';(document.querySelector('input[type=checkbox]') as HTMLInputElement).click();await wait(()=>!migrate().disabled);
   phase='unknown';migrate().click();await wait(()=>document.querySelector('[role=alert]')?.textContent?.includes(operation));
   check(current.workspaceId===old.workspaceId,'uncertain result switches workspace');

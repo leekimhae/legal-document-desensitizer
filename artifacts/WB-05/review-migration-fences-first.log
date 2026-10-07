@@ -1,0 +1,16 @@
+✔ WB05 final case fences reserve all six successor slots and both ledgers until Native linearization (1009.5189ms)
+✔ WB05 interrupted owned fences recover by exact identity while changed slots remain refused (1121.7283ms)
+✔ WB05 explicit migration registers a new v2 identity, preserves source bytes, and replays one result (6781.576ms)
+✔ WB05 interrupted migration keeps operation identity and candidate unregistered without source repair (3965.0931ms)
+✔ WB05 migration detects changed source before creating any candidate or collecting credentials (1943.4777ms)
+✔ WB05 cancellation at verified checkpoint refuses registration and preserves source digest (3112.0561ms)
+✔ WB05 migration final registration refuses deleted-ledger after authentication (2407.3796ms)
+✔ WB05 migration final registration refuses competing-successor after authentication (2555.0073ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23463.4437

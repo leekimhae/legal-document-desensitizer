@@ -18,6 +18,8 @@ const adoptionResultSchema=releaseRecoverViewSchema.refine(value=>value.pointerR
 const resultSchema=z.union([releasePublishedSchema,releaseRollbackViewSchema,adoptionResultSchema]);
 const acceptedSchema=z.strictObject({protocol:z.literal('wb05-publication-v2'),epochId:z.uuid(),generation:generationSchema,result:resultSchema,
  privateCandidate:privateCandidateOwnershipSchema.optional(),adoptedFrom:generationSchema.optional()});
+const discardAcceptedSchema=z.strictObject({protocol:z.literal('wb05-publication-discard-v2'),epochId:z.uuid(),operationId:z.uuid(),
+ targets:z.array(z.uuid()).max(512),result:releaseRecoverViewSchema.refine(v=>!v.pointerRepaired)});
 type Input=Extract<ReleaseRequest,{action:'release.publish'|'release.rollback'}>|Extract<ReleaseRequest,{action:'release.recover';adopt:true}>;
 type Result=z.infer<typeof resultSchema>;
 export class PublicationIntentError extends ReleaseIntentError{
@@ -50,10 +52,11 @@ async function settle(broker:NativePathBroker,context:V2StorageContext,row:Ledge
     artifactBytes:committed?64:null,artifactDigest:committed?row.intendedWriteDigest:null,resultPayload:result,
     stableDigest:committed?sha(canonicalJson(result)):null,settledAt:new Date().toISOString()})));
 }
-export async function reconcilePublicationPendingV2(broker:NativePathBroker,context:V2StorageContext,storage:PublicationGenerationStore,head:PublicationHead,preserveReleaseId?:string){
+export async function reconcilePublicationPendingV2(broker:NativePathBroker,context:V2StorageContext,storage:PublicationGenerationStore,head:PublicationHead,preserveReleaseId?:string,onlyOperations?:readonly string[]){
  const actions:string[]=[],activated=new Set(storage.activationHistory(head.leaseId).map(item=>item.releaseId));
  for(const row of foldLedger(await rows(broker,context.caseRoot)).pending.filter(row=>row.workspaceId===context.workspaceId&&
-  ['release.publish','release.rollback','release.recover'].includes(row.action))){
+  ['release.publish','release.rollback','release.recover'].includes(row.action)&&row.acceptedResult?.protocol!=='wb05-publication-discard-v2'&&
+  (!onlyOperations||onlyOperations.includes(row.operationId)))){
   const value=accepted(row,context);
   if(row.action==='release.publish'&&value.generation.releaseId===preserveReleaseId&&!activated.has(preserveReleaseId))continue;
   let outcome;try{outcome=await prove(storage,head,row,context);}catch{return refuse('IDEMPOTENCY_INDETERMINATE',row.operationId);}
@@ -63,6 +66,49 @@ export async function reconcilePublicationPendingV2(broker:NativePathBroker,cont
   else if(outcome.state==='cleaned')actions.push(`removed-stray:${value.generation.releaseId}`);
  }
  return [...new Set(actions)];
+}
+
+/** Discard owns a frozen set of pending operations. A repeated token never
+ * cleans candidates that appeared after the first request. */
+export async function openDiscardIntentV2(broker:NativePathBroker,context:V2StorageContext,storage:PublicationGenerationStore,head:PublicationHead,
+ input:Extract<ReleaseRequest,{action:'release.recover';adopt:false}>,reading:{current:z.infer<typeof releaseRecoverViewSchema>['current'];unclaimed:string[]}){
+ const code=await appendStorageAdmission(broker,context.caseRoot,input.workspaceId,input.clientToken);if(code)return refuse(code);
+ const requestDigest=releaseIntentRequestDigest(input);let ledger=await rows(broker,context.caseRoot);
+ const matching=ledger.filter(row=>row.token===input.clientToken);
+ if(matching.some(row=>row.workspaceId!==context.workspaceId||row.action!=='release.recover'||row.requestDigest!==requestDigest||
+   row.acceptedResult?.protocol!=='wb05-publication-discard-v2'))return refuse('IDEMPOTENCY_TOKEN_REUSED');
+ let pending=matching.find(row=>row.state==='pending'),hasPending=!!pending,operationId=pending?.operationId??randomUUID();
+ const check=(row:LedgerRow)=>{const value=discardAcceptedSchema.parse(row.acceptedResult);
+   if(value.epochId!==context.publication.epochId||value.operationId!==row.operationId||new Set(value.targets).size!==value.targets.length||
+    row.intendedWriteDigest!==sha(canonicalJson(value.result))||row.intendedWriteBytes!==Buffer.byteLength(canonicalJson(value.result)))return refuse('IDEMPOTENCY_INDETERMINATE',row.operationId);
+   return value;};
+ const terminal=matching.find(row=>row.state==='committed');
+ if(terminal){const value=check(terminal);if(canonicalJson(terminal.resultPayload)!==canonicalJson(value.result))return refuse('IDEMPOTENCY_INDETERMINATE',terminal.operationId);
+   return {replay:value.result,targets:[],result:value.result,operationId:terminal.operationId,hasPending:()=>true,begin:async()=>{},complete:async()=>{}};}
+ if(matching.length&&!pending)return refuse('IDEMPOTENCY_RESULT_UNAVAILABLE');
+ const foreign=foldLedger(ledger).pending.find(row=>row.operationId!==operationId&&row.acceptedResult?.protocol==='wb05-publication-discard-v2');
+ if(foreign)return refuse('IDEMPOTENCY_INDETERMINATE',foreign.operationId);
+ const targets=pending?check(pending).targets:foldLedger(ledger).pending.filter(row=>row.workspaceId===context.workspaceId&&
+  ['release.publish','release.rollback','release.recover'].includes(row.action)&&row.acceptedResult?.protocol==='wb05-publication-v2').map(row=>row.operationId);
+ const activated=new Set(storage.activationHistory(head.leaseId).map(item=>item.releaseId)),removed=new Set<string>(),actions:string[]=[];
+ if(!pending)for(const operation of targets){const row=ledger.find(row=>row.operationId===operation&&row.state==='pending')!;
+   const value=accepted(row,context);actions.push(`${activated.has(value.generation.releaseId)?'recorded-publication':'removed-stray'}:${value.generation.releaseId}`);
+   if(!activated.has(value.generation.releaseId))removed.add(value.generation.releaseId);}
+ const unreferenced=reading.unclaimed.filter(id=>!removed.has(id));actions.push(...unreferenced.map(id=>`kept-unreferenced:${id}`));
+ const result=pending?check(pending).result:releaseRecoverViewSchema.parse({pointerRepaired:false,current:reading.current,
+   actions:actions.length?[...new Set(actions)]:['nothing-to-do'],unreferenced});
+ return {replay:null,targets,result,operationId,hasPending:()=>hasPending,
+   async begin(){if(pending)return;ledger=await rows(broker,context.caseRoot);if(ledger.length+2>IDEMPOTENCY_MAX_ROWS)return refuse('IDEMPOTENCY_LIMIT');
+     const payload=canonicalJson(result),digest=sha(payload);
+     pending=buildRow({schemaVersion:2,seq:nextSeq(ledger),workspaceId:context.workspaceId,action:input.action,token:input.clientToken,operationId,requestDigest,
+       inputDigest:sha(canonicalJson(targets)),preStateDigest:sha(head.headDigest),preStateBytes:64,commitKind:'replace',intendedWriteBytes:Buffer.byteLength(payload),intendedWriteDigest:digest,
+       acceptedResult:discardAcceptedSchema.parse({protocol:'wb05-publication-discard-v2',epochId:context.publication.epochId,operationId,targets,result}),
+       state:'pending',artifactBytes:null,artifactDigest:null,resultPayload:{},stableDigest:null,requestId:input.requestId,startedAt:new Date().toISOString(),settledAt:null});
+     hasPending=true;await appendLine(broker,context.caseRoot,serializeRow(pending));},
+   async complete(){if(!pending)return refuse('IDEMPOTENCY_RESULT_UNAVAILABLE',operationId);const current=await rows(broker,context.caseRoot);
+     if(foldLedger(current).settled.has(operationId))return;if(current.length>=IDEMPOTENCY_MAX_ROWS)return refuse('IDEMPOTENCY_LIMIT',operationId);
+     await appendLine(broker,context.caseRoot,serializeRow(buildRow({...pending,seq:nextSeq(current),state:'committed',artifactBytes:pending.intendedWriteBytes,
+       artifactDigest:pending.intendedWriteDigest,resultPayload:result,stableDigest:sha(canonicalJson(result)),settledAt:new Date().toISOString()})));}};
 }
 export async function adoptionSourceIntentV2(broker:NativePathBroker,context:V2StorageContext,releaseId:string){
  const matches=foldLedger(await rows(broker,context.caseRoot)).pending.filter(row=>row.workspaceId===context.workspaceId&&row.action==='release.publish')

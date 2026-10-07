@@ -133,6 +133,12 @@ export class NativePathBroker {
   async releaseHeld(leaseId: string): Promise<void> {
     z.strictObject({ applied: z.literal(true) }).parse(await this.request('release-held', '', { leaseId }));
   }
+  async deleteHeld(leaseId:string):Promise<void>{
+    z.strictObject({applied:z.literal(true)}).parse(await this.request('delete-held','',{leaseId}));
+  }
+  async holdOwnedFile(path:string,check:RootCheck&{identity:string;expectedBytes:number;expectedSha256:string}):Promise<HeldFile>{
+    return heldFileSchema.parse(await this.request('hold-owned-file',path,{...check}));
+  }
   async readHeldFile(leaseId:string):Promise<Buffer>{
     const result=z.strictObject({data:z.string().max(1398104).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/u)})
       .parse(await this.request('read-held-bytes','',{leaseId}));return Buffer.from(result.data,'base64');

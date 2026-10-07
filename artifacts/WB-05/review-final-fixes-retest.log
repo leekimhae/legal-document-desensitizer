@@ -1,0 +1,14 @@
+✔ WB05 append never recreates a registered ledger deleted after releasing its read handle (846.7854ms)
+✔ WB05 migration completion without successful fence cleanup never becomes product-ready (2694.4855ms)
+✔ WB05 legacy history export uses only active identity and native target choice, with strict path-free responses (338.6891ms)
+✔ WB05 discard survives pending append acknowledgement loss and preserves later pending work (3645.7774ms)
+✔ WB05 discard survives committed append acknowledgement loss and preserves later pending work (3591.4528ms)
+✔ WB05 final regression includes every current WB05 suite and authenticated migration worker (2.2139ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12519.9559

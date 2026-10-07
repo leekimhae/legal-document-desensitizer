@@ -16,7 +16,7 @@ import { publicationLogPaths } from '../paths/publisher-paths.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 
 type IntentRequest = Extract<ReleaseRequest, { action: 'release.publish' | 'release.rollback' }> |
-  Extract<ReleaseRequest, { action: 'release.recover'; adopt: true }>;
+  Extract<ReleaseRequest, { action: 'release.recover';adopt:true }>;
 type Pointer = { releaseId: string; manifestSha256: string };
 type Result = z.infer<typeof releasePublishedSchema> | z.infer<typeof releaseRollbackViewSchema> |
   z.infer<typeof releaseRecoverViewSchema>;
@@ -31,7 +31,7 @@ export class ReleaseIntentError extends Error {
   constructor(code: string) { super(code); this.code = code; }
 }
 const refuse = (code: string): never => { throw new ReleaseIntentError(code); };
-export function releaseIntentRequestDigest(input: IntentRequest): string {
+export function releaseIntentRequestDigest(input: IntentRequest | Extract<ReleaseRequest,{action:'release.recover';adopt:false}>): string {
   const { requestId: _requestId, clientToken: _clientToken, ...semantic } = input;
   return sha(canonicalJson(semantic));
 }

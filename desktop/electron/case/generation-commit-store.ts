@@ -13,6 +13,7 @@ import { GenerationLedgerError, buildGenerationRow, legacyAdmissionRow, parseGen
 import { IDEMPOTENCY_MAX_ROWS, admit, foldLedger } from './idempotency-ledger.ts';
 import { bytesDigest, buildContainer, containerBytes, verifyContainer, type CommitContainer } from './commit-container.ts';
 import { ADMISSION_CODES, type CommitBody, type CommitRequest } from './commit-store.ts';
+import {recoverCaseHeadFences,type CaseFenceSnapshot} from './head-fences.ts';
 
 export interface V2CommitRequest {
   action:CommitRequest['action'];token:string;requestId:string;requestDigest:string;
@@ -54,6 +55,7 @@ export class V2CaseCommitStore {
   /** The Main caller already owns this broker's case lock. */
   static async attach(supplied:V2StorageContext,broker:NativePathBroker):Promise<V2CaseCommitStore>{
     const context=structuredClone(supplied);
+    await recoverCaseHeadFences(broker,context);
     const generations=await CaseGenerationStore.open(broker,context.caseRoot,context.workspaceId,context.case.rootIdentity,context.case.formatSha256);
     return new V2CaseCommitStore(broker,context,generations);
   }
@@ -124,6 +126,11 @@ export class V2CaseCommitStore {
     for(const key of CASE_RESOURCE_KEYS){const actual=await this.head(key);
       try{if(actual.headDigest!==heads.get(key)!.headDigest)throw new ActivationError('STATE_CONFLICT');}
       finally{await this.generations.releaseHead(actual.leaseId);}}
+  }
+  finalSnapshotFacts(append:Buffer):CaseFenceSnapshot{
+    if(this.closed||this.running||!this.snapshotHeads||!this.snapshotLedger)throw new ActivationError('STATE_CONFLICT');
+    return {heads:Object.fromEntries(CASE_RESOURCE_KEYS.map(key=>[key,this.snapshotHeads!.get(key)!.headDigest])) as Record<CaseResourceKey,string>,
+      ledgerSha256:sha(this.snapshotLedger.bytes),appendSha256:sha(append)};
   }
   private async releaseReadSnapshot():Promise<void>{
     const ledger=this.snapshotLedger,heads=this.snapshotHeads;this.snapshotLedger=undefined;this.snapshotHeads=undefined;

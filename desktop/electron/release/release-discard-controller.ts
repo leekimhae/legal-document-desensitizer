@@ -30,7 +30,7 @@ export function createReleaseDiscardController(deps: ReleaseDiscardDeps) {
       const withLock = deps.withLock ?? withCaseLock;
       return await withLock(caseRoot, async broker => {
         if (signal.aborted) throw new SidecarError('CANCELLED');
-        if(storage)return discardPublicationV2(broker,storage,input.requestId,signal);
+        if(storage)return discardPublicationV2(broker,storage,input,signal);
         const beforePointer = await deps.readPointer(input.workspaceId);
         const beforeStatus = releaseStatusViewSchema.safeParse(
           await deps.statusJob(input.workspaceId, signal));

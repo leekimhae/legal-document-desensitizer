@@ -224,7 +224,11 @@ export async function withLegacyMigrationSource<T>(store: WorkspaceStore, worksp
       historyFiles: files.filter(file => !file.original).length, decisions: decisions?.records.length ?? 0,
       batches: batches?.records.length ?? 0, manualActs: manual?.records.length ?? 0, publications: published.size,
       signatures: signatureCount,signatureHistory,signatureHistoryTruncated:signatureCount>signatureHistory.length,
-      hasEncryptedMapping: !!mapping, requiresNewReview: true });
+      hasEncryptedMapping: !!mapping, requiresNewReview: true,
+      legacyState:{hasScan:!!scan,hasResolution:!!resolution,hasRegion:!!region,hasPreviewConfirmation:!!preview,
+        policy:policy?sensitivePolicySchema.parse(policy.payload):null},
+      legacyPublications:[...published].map(([releaseId,value])=>({releaseId,manifestSha256:value.digest,
+        entryCount:value.manifest.entries.length,byteCount:value.manifest.entries.reduce((total,entry)=>total+entry.byteSize,0)})) });
     await verify();
     return await operation({ workspaceId, ...context, caseLabel: manifest.caseLabel, broker, files, receipts,
       mapping, policy, oldSalt, view, verify });

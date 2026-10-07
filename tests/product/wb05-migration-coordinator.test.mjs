@@ -6,7 +6,22 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { WorkspaceStore, configurationManifestSchema } from '../../desktop/electron/workspace/workspace-store.ts';
 import { importSelected, listImports } from '../../desktop/electron/import/import-store.ts';
+import {NativePathBroker} from '../../desktop/electron/paths/native-broker.ts';
+import {CaseGenerationStore} from '../../desktop/electron/case/generation-store.ts';
+import {buildContainer,containerBytes,bytesDigest} from '../../desktop/electron/case/commit-container.ts';
 const api = () => import('../../desktop/electron/workspace/migration-coordinator.ts');
+test('WB05 migration completion without successful fence cleanup never becomes product-ready',async t=>{
+ const f=await fixture(t),{inspectMigration,migrateLegacyWorkspace}=await api(),view=await inspectMigration(f.store,f.old.workspaceId);
+ const input={workspaceId:f.old.workspaceId,clientToken:randomUUID(),sourceDigest:view.sourceDigest},original=NativePathBroker.prototype.deleteHeld;
+ let armed=false;const deps={store:f.store,installRoot:process.cwd(),recoveryRoot:join(f.root,'recovery'),checkpoint:async phase=>{if(phase==='migration:reserved')armed=true;}};
+ NativePathBroker.prototype.deleteHeld=async function(...args){if(armed)throw Error('synthetic cleanup failure');return original.apply(this,args);};
+ try{await assert.rejects(migrateLegacyWorkspace(deps,input,f.targetParent,new AbortController().signal),{code:'MIGRATION_INDETERMINATE'});}
+ finally{NativePathBroker.prototype.deleteHeld=original;}
+ const intent=JSON.parse(await readFile(join(f.internal,'.migrations',input.clientToken,'intent.json'))),journal=join(f.internal,`.v2-creation-${intent.targetWorkspaceId}`);
+ await readFile(join(journal,'migration-complete.json'));
+ await assert.rejects(readFile(join(journal,'migration-ready.json')),{code:'ENOENT'});
+ await assert.rejects(f.store.open(intent.targetWorkspaceId));
+});
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'wb05-migration-coordinator-')); t.after(() => rm(root, {recursive:true,force:true}));
   const internal=join(root,'internal'), oldParent=join(root,'old'), targetParent=join(root,'target');
@@ -63,4 +78,23 @@ test('WB05 cancellation at verified checkpoint refuses registration and preserve
   {workspaceId:id,clientToken:randomUUID(),sourceDigest:view.sourceDigest},f.targetParent,abort.signal),{code:'MIGRATION_INDETERMINATE'});
  const target=(await readdir(f.internal)).find(name=>/^[a-f0-9-]{36}$/u.test(name)&&name!==id);await assert.rejects(f.store.open(target));
  assert.equal((await inspectMigration(f.store,id)).sourceDigest,view.sourceDigest);
+});
+
+for(const mutation of ['deleted-ledger','competing-successor'])test(`WB05 migration final registration refuses ${mutation} after authentication`,async t=>{
+ const {inspectMigration,migrateLegacyWorkspace}=await api(),f=await fixture(t),id=f.old.workspaceId,view=await inspectMigration(f.store,id);
+ let attempted=false,targetId;
+ const promise=migrateLegacyWorkspace({store:f.store,installRoot:process.cwd(),recoveryRoot:join(f.root,'recovery'),checkpoint:async phase=>{
+   if(phase!=='migration:verified')return;targetId=(await readdir(f.internal)).find(name=>/^[a-f0-9-]{36}$/u.test(name)&&name!==id);
+   const caseRoot=join(f.internal,targetId);attempted=true;
+   if(mutation==='deleted-ledger'){await rm(join(caseRoot,'04_审计与恢复/state-v2/.idempotency.v2.jsonl'));return;}
+   const manifest=JSON.parse(await readFile(join(caseRoot,'00_任务配置/versions/00000001.json'))),other=new NativePathBroker();
+   try{const generations=await CaseGenerationStore.open(other,caseRoot,targetId,manifest.storage.case.rootIdentity,manifest.storage.case.formatSha256);
+     const head=await generations.resolveHead('scan'),hash=bytesDigest(Buffer.from('synthetic foreign successor'));
+     const bytes=containerBytes(buildContainer({action:'scan.run',operationId:randomUUID(),requestDigest:hash,inputDigest:hash,
+       preStateDigest:null,resultPayload:{foreign:true},stableDigest:hash,payload:{foreign:true}}));
+     await generations.commitContainerGeneration(head.leaseId,bytes,{tokenDigest:hash});
+   }finally{await other.close();}
+ }},{workspaceId:id,clientToken:randomUUID(),sourceDigest:view.sourceDigest},f.targetParent,new AbortController().signal);
+ await assert.rejects(promise,{code:'MIGRATION_INDETERMINATE'});assert.equal(attempted,true);
+ await assert.rejects(f.store.open(targetId));
 });

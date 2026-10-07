@@ -90,8 +90,8 @@
 
 ## Task 7: 一次独立整体复审和重要问题修复
 
-- [ ] fresh 只读 reviewer 审查本计划完整改动与 Review Focus；不与原生检查并发运行原生。
-- [ ] 分级复核，Critical/Important 仅一轮 TDD RED→GREEN 修复，延期 Minor/全部 rulings 记录；整组 GREEN，不请求重复复审。
+- [x] fresh 只读 reviewer 审查本计划完整改动与 Review Focus；不与原生检查并发运行原生。基线 46ca062..5b84c05，5 项 Important，无 Critical/Minor。
+- [x] 分级复核，Critical/Important 仅一轮 TDD RED→GREEN 修复，延期 Minor/全部 rulings 记录；整组 GREEN，不请求重复复审。修复组 47/47，定点补充 6/6；类型/lint/schema exit 0。最终来源冻结在 Task 8 工具和全部测试就绪后执行。
 - [ ] 维护每项来源及本地提交、冻结最终候选源码/二进制。
 
 ## Task 8: 当前来源 WB05-11/12 正式复验及交付

@@ -195,14 +195,14 @@ export class PublicationGenerationStore{
     const candidate=this.candidates.get(candidateId);if(!candidate)throw new ActivationError('STATE_CONFLICT');
     return this.candidateBinding(leaseId,candidate.manifest,metadata);
   }
-  async adopt(leaseId:string,candidateId:string,supplied:Metadata){
+  async adopt(leaseId:string,candidateId:string,supplied:Metadata,caseLeases:string[]=[]){
     const state=this.heads.get(leaseId),candidate=this.candidates.get(candidateId);
     if(!state||!candidate)throw new ActivationError('STATE_CONFLICT');this.heads.delete(leaseId);this.candidates.delete(candidateId);
     const held=[...state.held,...candidate.held];let started=false;
     try{
       const metadata=metadataSchema.parse(supplied),manifest=candidate.manifest,binding=this.candidateBindingForState(state,manifest,metadata);
       const bytes=this.record(state,binding.object,metadata),path=join(this.successors(),`next-${state.headDigest}.json`);
-      started=true;const activated=await this.broker.activateHeld(path,bytes,{...this.check(),leases:held});held.push(activated.leaseId);
+      started=true;const activated=await this.broker.activateHeld(path,bytes,{...this.check(),leases:[...held,...caseLeases]});held.push(activated.leaseId);
       await this.broker.writeNew(join(this.operations(),`adoption-${metadata.operationId}.json`),Buffer.from(canonicalBytes({headDigest:sha(bytes),activationPath:path})),this.check());
       return {headDigest:sha(bytes),sequence:state.sequence+1,releaseId:manifest.releaseId,activationPath:path};
     }catch(error){if(started)throw new ActivationError('OUTCOME_UNCERTAIN');throw error;}
@@ -213,7 +213,7 @@ export class PublicationGenerationStore{
       contentDigest:manifest.contentDigest,entryCount:manifest.counts.entryCount,byteCount:manifest.counts.byteCount,sourcePlanDigest:manifest.provenance.sourcePlanDigest};
     return {object,activationSha256:sha(this.record(state,object,metadata))};
   }
-  async commit(leaseId:string,input:Metadata&{sourceRoot:string;manifest:PublicationManifest}){
+  async commit(leaseId:string,input:Metadata&{sourceRoot:string;manifest:PublicationManifest},caseLeases:string[]=[]){
     const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');this.heads.delete(leaseId);
     let started=false;const created:string[]=[];
     try{
@@ -232,7 +232,7 @@ export class PublicationGenerationStore{
       const record=this.record(state,object,metadata),activationPath=join(this.successors(),`next-${state.headDigest}.json`);
       started=true;const result=await this.broker.commitPublicationHeld(join(this.context.publishRoot,'versions',manifest.releaseId),{
         ...this.check(),sourceAnchor:input.sourceRoot,sourceAnchorIdentity:source.identity,files,manifest:manifestBytes,activation:record,
-        activationPath,operationPath:join(this.operations(),metadata.operationId+'.jsonl'),leases:state.held});created.push(...result.leases);
+        activationPath,operationPath:join(this.operations(),metadata.operationId+'.jsonl'),leases:[...state.held,...caseLeases]});created.push(...result.leases);
       if(result.activation.sha256!==sha(record)||result.manifest.sha256!==object.manifestSha256)throw new ActivationError('OUTCOME_UNCERTAIN');
       await this.release(created.splice(0));await this.release(state.held.splice(0));
       const observed=await this.resolveHead();try{if(observed.headDigest!==sha(record)||observed.manifest?.releaseId!==manifest.releaseId)throw new ActivationError('OUTCOME_UNCERTAIN');}

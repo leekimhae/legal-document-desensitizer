@@ -1,0 +1,25 @@
+✖ WB05 final regression includes every current WB05 suite and authenticated migration worker (3.0988ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.549
+
+✖ failing tests:
+
+test at tests\product\wb05-regression-membership.test.mjs:6:1
+✖ WB05 final regression includes every current WB05 suite and authenticated migration worker (3.0988ms)
+  AssertionError [ERR_ASSERTION]: missing current suite: wb05-access-engine.test.mjs
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-regression-membership.test.mjs:10:36)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,5 @@
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+desktop/electron/release/publication-intent-v2.ts(76,49): error TS2345: Argument of type '{ action: "release.recover"; workspaceId: string; adopt: false; expectedPreviewDigest: null; clientToken: string; protocolVersion: 1; requestId: string; }' is not assignable to parameter of type 'IntentRequest'.
+  Property 'releaseId' is missing in type '{ action: "release.recover"; workspaceId: string; adopt: false; expectedPreviewDigest: null; clientToken: string; protocolVersion: 1; requestId: string; }' but required in type '{ action: "release.recover"; workspaceId: string; adopt: true; releaseId: string; expectedPreviewDigest: string; clientToken: string; protocolVersion: 1; requestId: string; }'.
+[ELIFECYCLE] Command failed with exit code 2.

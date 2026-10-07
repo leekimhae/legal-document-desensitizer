@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash, randomUUID } from 'node:crypto';
@@ -28,6 +28,8 @@ test('WB05 migration passive source snapshot protects exact configuration and re
     return source.view;
   });
   assert.equal(reading.sourceWorkspaceId, f.id); assert.equal(reading.originals, 0);
+  assert.deepEqual(reading.legacyState,{hasScan:false,hasResolution:false,hasRegion:false,hasPreviewConfirmation:false,policy:null});
+  assert.deepEqual(reading.legacyPublications,[]);
   assert.deepEqual(await readFile(path), before);
 });
 test('WB05 migration and legacy product open preserve pending recovery without repairing it', async t => {
@@ -79,6 +81,24 @@ test('WB05 migration validates signed legacy publication and its scoped sibling 
   assert.equal(view.publications,1);assert.equal(view.signatures,1);
   assert.deepEqual(view.signatureHistory,[{sourceWorkspaceId:f.id,format:'release-signature-v1',releaseId,
     reviewer:'synthetic-reviewer',signedAt:'2026-10-07T12:00:00Z',manifestSha256,recordDigest:calculation.record.recordDigest}]);
+  assert.equal(await readFile(signaturePath,'utf8'),calculation.line);
+  assert.deepEqual(view.legacyPublications,[{releaseId,manifestSha256,entryCount:manifest.entries.length,
+    byteCount:manifest.entries.reduce((total,entry)=>total+entry.byteSize,0)}]);
+  const {exportLegacyPublication}=await import('../../desktop/electron/workspace/legacy-history-export.ts');
+  const parent=join(f.root,'export');await mkdir(parent);
+  const input={workspaceId:f.id,sourceDigest:view.sourceDigest,releaseId};
+  await assert.rejects(exportLegacyPublication(f.store,{...input,sourceDigest:'0'.repeat(64)},parent,new AbortController().signal),
+    {code:'MIGRATION_SOURCE_CHANGED'});
+  assert.deepEqual(await readdir(parent),[]);
+  await writeFile(join(directory,'PRIVATE-EXTRA.txt'),'not in the allowset');
+  const receipt=await exportLegacyPublication(f.store,input,parent,new AbortController().signal);
+  assert.deepEqual(receipt,{sourceWorkspaceId:f.id,releaseId,manifestSha256,files:manifest.entries.length+1,
+    bytes:manifestBytes.length+manifest.entries.reduce((total,entry)=>total+entry.byteSize,0),verified:true});
+  const exported=join(parent,`旧格式发布-${releaseId}`);
+  assert.deepEqual(await readFile(join(exported,'manifest.json')),manifestBytes);
+  for(const entry of manifest.entries)assert.deepEqual(await readFile(join(exported,entry.path)),await readFile(join(directory,entry.path)));
+  await assert.rejects(readFile(join(exported,'PRIVATE-EXTRA.txt')),{code:'ENOENT'});
+  await assert.rejects(exportLegacyPublication(f.store,input,parent,new AbortController().signal));
   assert.equal(await readFile(signaturePath,'utf8'),calculation.line);
   await writeFile(logs.ledger,JSON.stringify({schemaVersion:1,releaseVersion:'atomic-release-v1',entries:[
     {kind:'published',releaseId,previousReleaseId:null,manifestDigest:'f'.repeat(64)}]}));

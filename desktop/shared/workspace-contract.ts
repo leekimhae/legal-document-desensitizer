@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { ERROR_MESSAGES, uuidSchema } from './ipc-contract.ts';
 import { routeModeSchema, routeSummarySchema } from './routing-contract.ts';
 import { importMessages, importViewSchema } from './import-contract.ts';
-import { migrationViewSchema, migrationReceiptSchema } from './migration-contract.ts';
+import { migrationViewSchema, migrationReceiptSchema, legacyExportReceiptSchema } from './migration-contract.ts';
 import { sensitiveVaultMessages, sensitivePassphraseMessages } from './sensitive-contract.ts';
 
 export const workspaceChannel = 'case-redactor:workspace:v1';
@@ -44,6 +44,8 @@ export const workspaceRequestSchema = z.discriminatedUnion('action', [
   z.strictObject({ ...base, action: z.enum(['open', 'status', 'import-files', 'import-folder', 'list-imports', 'list-routes']) }),
   z.strictObject({ ...base, action: z.literal('route-material'), materialId: uuidSchema, mode: routeModeSchema, timeoutMs: z.number().int().min(1).max(840000) }),
   z.strictObject({ ...base, action:z.literal('migration.inspect') }),
+  z.strictObject({ ...base, action:z.literal('history.export'),workspaceId:uuidSchema,releaseId:uuidSchema,
+    sourceDigest:z.string().regex(/^[a-f0-9]{64}$/u) }),
   z.strictObject({ ...base, action:z.literal('migration.cancel'),workspaceId:uuidSchema }),
   z.strictObject({ ...base, action:z.literal('migration.run'),workspaceId:uuidSchema,clientToken:uuidSchema,
     sourceDigest:z.string().regex(/^[a-f0-9]{64}$/u),confirmed:z.literal(true) }),
@@ -51,13 +53,18 @@ export const workspaceRequestSchema = z.discriminatedUnion('action', [
 export type WorkspaceRequest = z.infer<typeof workspaceRequestSchema>;
 export const workspaceResponseSchema = z.discriminatedUnion('ok', [
   z.strictObject({ ...base, ok: z.literal(true), workspace: workspaceSummarySchema.nullable(), cancelled: z.boolean(), imports: importViewSchema.optional(), routes: z.array(routeSummarySchema).max(10000).optional(), route: routeSummarySchema.optional(),
-    migrationView:migrationViewSchema.nullable().optional(),migrationReceipt:migrationReceiptSchema.optional() }),
+    migrationView:migrationViewSchema.nullable().optional(),migrationReceipt:migrationReceiptSchema.optional(),historyExport:legacyExportReceiptSchema.optional() }),
   z.strictObject({ protocolVersion: z.literal(1), requestId: uuidSchema.nullable(), ok: z.literal(false), error: errorSchema,operationId:uuidSchema.optional() }),
 ]);
 export type WorkspaceResponse = z.infer<typeof workspaceResponseSchema>;
 export function matchesWorkspaceResponse(input: WorkspaceRequest, response: WorkspaceResponse): boolean {
   if (response.requestId !== input.requestId) return false;
   if (!response.ok) return true;
+  if(input.action==='history.export')return response.workspace?.workspaceId===input.workspaceId&&
+    !response.imports&&!response.route&&!response.routes&&response.migrationView===undefined&&!response.migrationReceipt&&
+    (response.cancelled?!response.historyExport:!!response.historyExport&&response.historyExport.sourceWorkspaceId===input.workspaceId&&
+      response.historyExport.releaseId===input.releaseId);
+  if(response.historyExport)return false;
   if(input.action==='migration.inspect')return !!response.workspace&&!response.cancelled&&response.migrationView!==undefined&&
     !response.migrationReceipt&&!response.route&&!response.routes&&!response.imports;
   if(input.action==='migration.run')return !!response.workspace&&!response.route&&!response.routes&&!response.imports&&!response.migrationView&&

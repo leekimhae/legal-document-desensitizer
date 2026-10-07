@@ -9,6 +9,8 @@ import { nativeSecretPrompt } from '../case/secret-prompt.ts';
 import { withRegisteredCaseStorage, readCaseContainerBytes } from '../case/case-storage.ts';
 import { commitReplace } from '../case/commit-store.ts';
 import { CaseGenerationStore } from '../case/generation-store.ts';
+import {beginCaseHeadFences,type CaseFenceSnapshot} from '../case/head-fences.ts';
+import type {CaseResourceKey} from '../../shared/activation-contract.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { strictJson } from '../ipc/strict-json.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
@@ -176,6 +178,7 @@ export async function migrateLegacyWorkspace(deps:MigrationDeps,input:{workspace
           const result=await calculation(deps,params,oldSecret!,newSecret!,signal);
           if(!('envelope' in result))throw new SidecarError('INVALID_RESPONSE');encrypted=result;
         }
+        const targetLedgerFacts:Record<string,string>={};
         await withRegisteredCaseStorage(target,async engineBroker=>{
           for(const [action,payload,resultPayload] of [
             ...(source.policy?[['policy.set',source.policy.payload,{revision:1,policyDigest:bytesDigest(Buffer.from(canonicalJson(source.policy.payload)))}]]:[]),
@@ -186,16 +189,22 @@ export async function migrateLegacyWorkspace(deps:MigrationDeps,input:{workspace
                 inputDigest:bytesDigest(encode({sourceDigest:input.sourceDigest,action})),stableDigest:bytesDigest(encode(resultPayload))})});
             if(result.kind!=='committed')throw new WorkspaceError('WORKSPACE_RECOVERY');
           }
+          for(const name of ['.idempotency.v2.jsonl','.idempotency.append.v2.jsonl']){
+            const read=await broker.tryReadHeldFile(join(target.caseRoot,'04_审计与恢复/state-v2',name),targetCheck);
+            if(!read.present)throw new WorkspaceError('WORKSPACE_RECOVERY');targetLeases.push(read.file.leaseId);targetLedgerFacts[name]=read.file.sha256;
+          }
         });
         const generations=await CaseGenerationStore.open(broker,target.caseRoot,target.workspaceId,target.case.rootIdentity,target.case.formatSha256);
         const mappingHead=await generations.resolveHead('mapping'),policyHead=await generations.resolveHead('policy');
-        for(const key of ['scan','resolve','region','preview-confirmation'] as const)
-          if((await generations.resolveHead(key)).sequence!==0)throw new WorkspaceError('WORKSPACE_RECOVERY');
+        const headDigests:Record<string,string>={mapping:mappingHead.headDigest,policy:policyHead.headDigest};
+        for(const key of ['scan','resolve','region','preview-confirmation'] as const){const head=await generations.resolveHead(key);
+          if(head.sequence!==0)throw new WorkspaceError('WORKSPACE_RECOVERY');headDigests[key]=head.headDigest;}
         if(source.policy){
           const actual=policyHead.bytes?verifyContainer(policyHead.bytes):null;
-          if(!actual?.ok||canonicalJson(actual.container.payload)!==canonicalJson(source.policy.payload))throw new WorkspaceError('WORKSPACE_RECOVERY');
+          if(policyHead.sequence!==1||!actual?.ok||canonicalJson(actual.container.payload)!==canonicalJson(source.policy.payload))throw new WorkspaceError('WORKSPACE_RECOVERY');
         }else if(policyHead.sequence!==0)throw new WorkspaceError('WORKSPACE_RECOVERY');
         if(!encrypted&&mappingHead.sequence!==0)throw new WorkspaceError('WORKSPACE_RECOVERY');
+        if(encrypted&&mappingHead.sequence!==1)throw new WorkspaceError('WORKSPACE_RECOVERY');
         if(params&&encrypted)await withRegisteredCaseStorage(target,async engineBroker=>{
           const raw=await readCaseContainerBytes(engineBroker,target.caseRoot,'vault.seal');
           if(!raw||!mappingHead.bytes?.equals(raw))throw new WorkspaceError('WORKSPACE_RECOVERY');
@@ -217,9 +226,13 @@ export async function migrateLegacyWorkspace(deps:MigrationDeps,input:{workspace
         const provenancePath=join(target.caseRoot,'04_审计与恢复/migration/provenance.json');await ensure(dirname(provenancePath));
         await writeProtected(provenancePath,provenance);
         await source.verify();await deps.checkpoint?.('migration:verified');checked(signal);
+        const expected:CaseFenceSnapshot={heads:headDigests as Record<CaseResourceKey,string>,ledgerSha256:targetLedgerFacts['.idempotency.v2.jsonl'],appendSha256:targetLedgerFacts['.idempotency.append.v2.jsonl']};
+        const fences=await beginCaseHeadFences(broker,target,expected);
+        try{await deps.checkpoint?.('migration:reserved');checked(signal);
         await completeV2Migration(broker,target.caseRoot,manifest,{schemaVersion:1,workspaceId:target.workspaceId,operationId:intent.operationId,
           sourceWorkspaceId:source.workspaceId,provenanceSha256:bytesDigest(provenance),mappingHeadDigest:proof.mappingHeadDigest,policyHeadDigest:proof.policyHeadDigest,verified:true},
-          [...source.files.map(file=>file.leaseId),...targetLeases]);
+          [...source.files.map(file=>file.leaseId),...targetLeases,...fences.leases],()=>fences.close());
+        }finally{await fences.close();}
         await deps.checkpoint?.('migration:registered');
         for(const lease of targetLeases)await broker.releaseHeld(lease);
         return {targetWorkspaceId:target.workspaceId,receipt:receiptOf(proof,bytesDigest(provenance))};

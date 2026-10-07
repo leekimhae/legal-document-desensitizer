@@ -1,0 +1,16 @@
+✖ WB05 final case fences reserve all six successor slots and both ledgers until Native linearization (1027.9111ms)
+✔ WB05 interrupted owned fences recover by exact identity while changed slots remain refused (1064.1559ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137236.7371
+
+✖ failing tests:
+
+test at tests\product\wb05-head-fences.test.mjs:18:1
+✖ WB05 final case fences reserve all six successor slots and both ledgers until Native linearization (1027.9111ms)
+  [Error: EBUSY: resource busy or locked, rmdir 'C:\Users\29628\AppData\Local\Temp\wb05-head-fences-OG8Q98'] { errno: -4082, code: 'EBUSY', syscall: 'rmdir', path: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-head-fences-OG8Q98' }

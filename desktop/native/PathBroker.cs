@@ -515,7 +515,7 @@ public static partial class Broker {
         if (op == "commit-publication-held") return CommitPublicationHeld(input,path,anchor,anchorIdentity);
         foreach (string key in new string[]{"sourceAnchor","sourceAnchorIdentity","files","manifestData","activationData","activationPath","operationPath"})
             if (input.ContainsKey(key)) Fail("PATH_PROTOCOL");
-        if (op == "hold-file" || op == "hold-source-file" || op == "read-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held" || op == "read-held-bytes")
+        if (op == "hold-file" || op == "hold-owned-file" || op == "delete-held" || op == "hold-source-file" || op == "read-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held" || op == "read-held-bytes")
             return GenerationOperation(input,op,path,anchor,anchorIdentity,identity);
         if (input.ContainsKey("leaseId") || input.ContainsKey("leases")) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");

@@ -136,6 +136,9 @@ export class CaseGenerationStore {
     const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');
     return structuredClone(state.history);
   }
+  retainedLeaseIds(leaseId:string):string[]{
+    const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');return [...state.heldIds];
+  }
   async readActivatedSuccessor(leaseId:string,predecessorDigest:string):Promise<{record:ActivationRecord;headDigest:string;bytes:Buffer}|null> {
     const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');
     const index=state.history.findIndex(entry=>entry.record.predecessorDigest===predecessorDigest);

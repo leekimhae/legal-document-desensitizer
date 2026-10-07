@@ -11,6 +11,7 @@ import {buildPublicationManifest,publicationManifestBytes} from '../../desktop/e
 import {openPublicationIntentV2} from '../../desktop/electron/release/publication-intent-v2.ts';
 import {createReleaseAdoptionController} from '../../desktop/electron/release/release-adoption-controller.ts';
 import {createReleaseDiscardController} from '../../desktop/electron/release/release-discard-controller.ts';
+import {NativePathBroker} from '../../desktop/electron/paths/native-broker.ts';
 async function fixture(t){
  const f=await publicationV2Fixture(t),context=f.context.storage,run=body=>withRegisteredCaseStorage(context,body);
  await run(broker=>commitReplace(broker,{caseRoot:context.caseRoot,workspaceId:context.workspaceId,action:'policy.set',token:randomUUID(),requestId:randomUUID(),requestDigest:sha('seed'),
@@ -62,4 +63,32 @@ test('WB05 explicit discard removes only known unactivated output and preserves 
  assert.equal(result.ok,true);assert.equal(result.result.pointerRepaired,false);assert.equal(result.result.current.releaseId,f.winnerManifest.releaseId);
  assert.equal(result.result.unreferenced.includes(unknown),true);assert.equal(await readFile(join(f.context.publishRoot,'versions',unknown,'unknown'),'utf8'),'keep');
  await assert.rejects(access(join(f.context.publishRoot,'versions',f.manifest.releaseId)),{code:'ENOENT'});
+});
+
+test('WB05 discard replays its frozen receipt and rejects cross-protocol tokens',async t=>{
+ const f=await fixture(t),control=createReleaseDiscardController({store:f.store,statusJob:f.noLegacy,readPointer:f.noLegacy,recoverJob:f.noLegacy});
+ const input={protocolVersion:1,requestId:randomUUID(),action:'release.recover',workspaceId:f.context.workspaceId,adopt:false,expectedPreviewDigest:null,clientToken:randomUUID()};
+ const first=await control.discard(input,f.signal),later=randomUUID();assert.equal(first.ok,true);
+ await mkdir(join(f.context.publishRoot,'versions',later));await writeFile(join(f.context.publishRoot,'versions',later,'unknown'),'keep');
+ const replay=await control.discard({...input,requestId:randomUUID()},f.signal);
+ assert.deepEqual(replay.result,first.result,'retry must not expand the original cleanup/reporting set');
+ await assert.rejects(control.discard({...input,requestId:randomUUID(),clientToken:f.publish.clientToken},f.signal),{code:'IDEMPOTENCY_TOKEN_REUSED'});
+});
+for(const lostState of ['pending','committed'])test(`WB05 discard survives ${lostState} append acknowledgement loss and preserves later pending work`,async t=>{
+ const f=await fixture(t),control=createReleaseDiscardController({store:f.store,statusJob:f.noLegacy,readPointer:f.noLegacy,recoverJob:f.noLegacy});
+ const input={protocolVersion:1,requestId:randomUUID(),action:'release.recover',workspaceId:f.context.workspaceId,adopt:false,expectedPreviewDigest:null,clientToken:randomUUID()},original=NativePathBroker.prototype.append;
+ let lost=false;NativePathBroker.prototype.append=async function(path,bytes,...args){const row=JSON.parse(bytes.toString('utf8'));
+   const result=await original.call(this,path,bytes,...args);if(!lost&&row.token===input.clientToken&&row.state===lostState){lost=true;throw Error('synthetic lost acknowledgement');}return result;};
+ let uncertain;try{uncertain=await control.discard(input,f.signal);}finally{NativePathBroker.prototype.append=original;}
+ assert.equal(lost,true);assert.equal(uncertain.error.code,'IDEMPOTENCY_INDETERMINATE');assert.match(uncertain.error.operationId,/^[a-f0-9-]{36}$/u);
+ const storage=await PublicationGenerationStore.open(f.broker,f.context),head=await storage.resolveHead(),laterId=randomUUID();
+ const manifest=buildPublicationManifest({workspaceId:f.manifest.workspaceId,epochId:f.manifest.epochId,releaseId:laterId,
+   entries:f.manifest.entries,provenance:f.manifest.provenance}),token=randomUUID();
+ await f.run(async broker=>{const later=await openPublicationIntentV2(broker,f.context,storage,head,{...f.publish,releaseId:laterId,clientToken:token,requestId:randomUUID()});
+   await later.begin(storage.candidateBinding(head.leaseId,manifest,later.metadata),{current:{releaseId:laterId,manifestSha256:sha(publicationManifestBytes(manifest))},reached:[]},f.input.safeText.contextDigest);});
+ await storage.releaseHead(head.leaseId);
+ const replay=await control.discard({...input,requestId:randomUUID()},f.signal);assert.equal(replay.ok,true);
+ await f.run(async broker=>{const ledger=await readLedger(broker,f.context.caseRoot);assert.equal(ledger.ok,true);
+   assert.equal(ledger.rows.filter(row=>row.token===input.clientToken&&row.state==='committed').length,1);
+   assert.equal(ledger.rows.filter(row=>row.token===token).length,1);assert.equal(ledger.rows.find(row=>row.token===token).state,'pending');});
 });

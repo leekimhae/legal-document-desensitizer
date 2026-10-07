@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
 import { workspaceResponseSchema, matchesWorkspaceResponse, type WorkspaceRequest, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { type MigrationView, type migrationReceiptSchema } from '../../shared/migration-contract.ts';
+import { sensitiveCategoryCatalog } from '../../shared/sensitive-contract.ts';
 import { noteWorkspaceRequestStarted, noteWorkspaceRequestFinished } from './workspace-inflight.ts';
 
 const savedIntentSchema=z.strictObject({workspaceId:z.uuid(),sourceDigest:z.string().regex(/^[a-f0-9]{64}$/u),clientToken:z.uuid()});
@@ -11,9 +12,10 @@ export function MigrationPanel({workspace,onWorkspaceChange,onBusyChange,disable
   onWorkspaceChange:(value:WorkspaceSummary|null)=>void;onBusyChange:(value:boolean)=>void;disabled:boolean}):React.JSX.Element|null{
   const [view,setView]=useState<MigrationView|null>(null),[receipt,setReceipt]=useState<Receipt|null>(null);
   const [confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
+  const [selectedRelease,setSelectedRelease]=useState('');
   const pending=useRef(false),active=useRef(workspace?.workspaceId);active.current=workspace?.workspaceId;
   const intent=useRef<z.infer<typeof savedIntentSchema>|null>(null);
-  useEffect(()=>{setView(null);setConfirmed(false);setError('');setMessage('');
+  useEffect(()=>{setView(null);setSelectedRelease('');setConfirmed(false);setError('');setMessage('');
     setReceipt(previous=>previous?.targetWorkspaceId===workspace?.workspaceId?previous:null);
     try{const parsed=savedIntentSchema.safeParse(JSON.parse(localStorage.getItem(intentKey)??'null'));
       intent.current=parsed.success&&parsed.data.workspaceId===workspace?.workspaceId?parsed.data:null;
@@ -42,8 +44,18 @@ export function MigrationPanel({workspace,onWorkspaceChange,onBusyChange,disable
       if(response.cancelled){setMessage('已取消选择或口令输入；原工作区保留。');return;}
       if(migrate&&response.migrationReceipt){
         setReceipt(response.migrationReceipt);onWorkspaceChange(response.workspace);intent.current=null;localStorage.removeItem(intentKey);
-      }else{setView(response.migrationView??null);setMessage(response.migrationView?'已校验来源及历史摘要。':'此工作区没有迁移历史。');}
+      }else{setView(response.migrationView??null);setSelectedRelease(response.migrationView?.legacyPublications?.[0]?.releaseId??'');
+        setMessage(response.migrationView?'已校验来源及历史摘要。':'此工作区没有迁移历史。');}
     }catch(cause){if(active.current===id)setError(cause instanceof Error?cause.message:'迁移操作未完成。');}
+    finally{pending.current=false;setBusy(false);onBusyChange(false);}
+  }
+  async function exportHistory(){
+    const id=workspace?.workspaceId;if(!id||!view||!selectedRelease||pending.current||disabled)return;
+    pending.current=true;setBusy(true);onBusyChange(true);setError('');setMessage('');
+    try{const response=await request({protocolVersion:1,requestId:crypto.randomUUID(),action:'history.export',
+      workspaceId:id,sourceDigest:view.sourceDigest,releaseId:selectedRelease});if(active.current!==id)return;
+      setMessage(response.cancelled?'已取消历史发布导出。':`已校验并导出原身份历史发布 ${response.historyExport!.releaseId}，共 ${response.historyExport!.files} 个文件。`);
+    }catch(cause){if(active.current===id)setError(cause instanceof Error?cause.message:'历史发布导出未完成。');}
     finally{pending.current=false;setBusy(false);onBusyChange(false);}
   }
   async function cancel(){if(!workspace)return;
@@ -61,6 +73,19 @@ export function MigrationPanel({workspace,onWorkspaceChange,onBusyChange,disable
       <dt>决定 / 批量 / 人工留痕</dt><dd>{view.decisions} / {view.batches} / {view.manualActs}</dd>
       <dt>历史发布 / 签署</dt><dd>{view.publications} / {view.signatures}（原身份、旧格式）</dd>
     </dl>:null}
+    {view?.legacyState?<dl aria-label="旧格式已验证状态">
+      <dt>扫描 / 实体整理 / 区域渲染 / 预览确认</dt><dd>{[view.legacyState.hasScan,view.legacyState.hasResolution,
+        view.legacyState.hasRegion,view.legacyState.hasPreviewConfirmation].map(value=>value?'有记录':'无记录').join(' / ')}</dd>
+      <dt>原策略</dt><dd>{view.legacyState.policy?view.legacyState.policy.enabled.map(id=>
+        sensitiveCategoryCatalog.categories.find(row=>row.id===id)!.label).join('、'):'未设置'}</dd>
+    </dl>:null}
+    {legacy&&view?.legacyPublications?.length?<div>
+      <label>原身份历史发布<select aria-label="原身份历史发布" value={selectedRelease} disabled={busy}
+        onChange={event=>setSelectedRelease(event.target.value)}>{view.legacyPublications.map(row=><option key={row.releaseId} value={row.releaseId}>
+          {row.releaseId} · {row.entryCount} 个清单文件</option>)}</select></label>
+      <button type="button" disabled={busy||disabled||!selectedRelease} onClick={()=>void exportHistory()}>导出已验证历史发布</button>
+      <p>导出保留原身份和旧格式。新副本仍需重新复核和签署。</p>
+    </div>:null}
     {view?.signatureHistory.length?<details><summary>查看原身份签署记录</summary>
       <p>格式 release-signature-v1；来源工作区 {view.sourceWorkspaceId}。这些记录不会确认新副本。</p>
       <table><thead><tr><th>历史发布</th><th>复核人标识</th><th>签署时间</th><th>记录摘要</th></tr></thead>

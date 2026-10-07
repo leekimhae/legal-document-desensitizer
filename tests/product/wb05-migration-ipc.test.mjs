@@ -8,6 +8,14 @@ import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store
 import { createWorkspaceController } from '../../desktop/electron/workspace/workspace-controller.ts';
 import { workspaceRequestSchema,workspaceResponseSchema,matchesWorkspaceResponse } from '../../desktop/shared/workspace-contract.ts';
 const req=(action,fields={})=>({protocolVersion:1,requestId:randomUUID(),action,...fields});
+test('WB05 legacy history export uses only active identity and native target choice, with strict path-free responses',async t=>{
+ const f=await fixture(t),input=req('history.export',{workspaceId:f.old.workspaceId,sourceDigest:'a'.repeat(64),releaseId:randomUUID()});
+ for(const raw of [{...input,path:f.target},{...input,secret:'synthetic'},{...input,confirmed:true}])assert.equal(workspaceRequestSchema.safeParse(raw).success,false);
+ assert.equal((await f.controller.handle({...input,requestId:randomUUID(),workspaceId:randomUUID()})).error.code,'WORKSPACE_CONFLICT');assert.equal(f.selections,0);
+ f.cancel();const answer=await f.controller.handle(input);assert.equal(answer.cancelled,true);assert.equal(matchesWorkspaceResponse(input,answer),true);
+ const status=req('status');assert.equal(matchesWorkspaceResponse(status,{...answer,requestId:status.requestId,historyExport:{sourceWorkspaceId:f.old.workspaceId,
+   releaseId:input.releaseId,manifestSha256:'a'.repeat(64),files:1,bytes:1,verified:true}}),false);
+});
 async function fixture(t,checkpoint){
  const root=await mkdtemp(join(tmpdir(),'wb05-migration-ipc-'));t.after(()=>rm(root,{recursive:true,force:true}));
  const internal=join(root,'internal'),oldParent=join(root,'old'),target=join(root,'target');await mkdir(internal);await mkdir(oldParent);await mkdir(target);

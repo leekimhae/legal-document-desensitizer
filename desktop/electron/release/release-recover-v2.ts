@@ -7,11 +7,11 @@ import type {NativePathBroker} from '../paths/native-broker.ts';
 import {SidecarError} from '../sidecar/supervisor.ts';
 import type {ReleaseAdoptionDeps} from './release-adoption-controller.ts';
 import {PublicationGenerationStore} from './publication-generation-store.ts';
-import {openPublicationIntentV2,adoptionSourceIntentV2,reconcilePublicationPendingV2} from './publication-intent-v2.ts';
+import {openPublicationIntentV2,openDiscardIntentV2,adoptionSourceIntentV2,reconcilePublicationPendingV2} from './publication-intent-v2.ts';
 import {ReleasePlanCredentialError,verifiedReleasePlanReceipt} from './release-plan-controller.ts';
 import {buildPublicationManifest,publicationManifestBytes} from './publication-manifest.ts';
 import {readPublicationStatusV2} from './publication-status-v2.ts';
-import {registeredCaseStorage} from '../case/case-storage.ts';
+import {registeredCaseStorage,withFinalCaseFences} from '../case/case-storage.ts';
 import {ActivationError} from '../../shared/activation-contract.ts';
 const sha=(value:Uint8Array)=>createHash('sha256').update(value).digest('hex');
 
@@ -49,7 +49,7 @@ export async function adoptPublicationV2(deps:ReleaseAdoptionDeps,context:V2Stor
     try{await bound.store.assertSnapshotCurrent();}catch(error){if(error instanceof ActivationError&&error.code==='STATE_CONFLICT')throw new ReleasePlanCredentialError();throw error;}
     await intent.begin(binding,result,snapshot.safeText.contextDigest,undefined,original);pending=true;
     if(active.aborted)throw new SidecarError('CANCELLED');
-    await storage.adopt(head.leaseId,candidate.leaseId,intent.metadata);
+    await withFinalCaseFences(scope.broker,context,leases=>storage.adopt(head.leaseId,candidate!.leaseId,intent.metadata,leases));
     await intent.complete(result);
     const observed=await storage.resolveHead();try{await reconcilePublicationPendingV2(scope.broker,context,storage,observed);}finally{await storage.releaseHead(observed.leaseId);}
     const response:ReleaseResponse={protocolVersion:1,requestId:input.requestId,ok:true,result};applied.add(response);return response;
@@ -61,13 +61,15 @@ export async function adoptPublicationV2(deps:ReleaseAdoptionDeps,context:V2Stor
 
 /** Discard is identity-bound reconciliation. Unknown disk objects remain
  * unreferenced; no version may be deleted just because it is not current. */
-export async function discardPublicationV2(broker:NativePathBroker,context:V2StorageContext,requestId:string,signal:AbortSignal):Promise<ReleaseResponse>{
+export async function discardPublicationV2(broker:NativePathBroker,context:V2StorageContext,input:Extract<ReleaseRequest,{action:'release.recover';adopt:false}>,signal:AbortSignal):Promise<ReleaseResponse>{
  const storage=await PublicationGenerationStore.open(broker,context),head=await storage.resolveHead();
  try{
   if(signal.aborted)throw new SidecarError('CANCELLED');
-  const actions=await reconcilePublicationPendingV2(broker,context,storage,head),reading=await readPublicationStatusV2(broker,context);
-  actions.push(...reading.unclaimed.map(id=>`kept-unreferenced:${id}`));
-  const result=releaseRecoverViewSchema.parse({pointerRepaired:false,current:reading.current,actions:actions.length?actions:['nothing-to-do'],unreferenced:reading.unclaimed});
-  return {protocolVersion:1,requestId,ok:true,result};
+  const reading=await readPublicationStatusV2(broker,context),intent=await openDiscardIntentV2(broker,context,storage,head,input,reading);
+  if(intent.replay)return {protocolVersion:1,requestId:input.requestId,ok:true,result:intent.replay};
+  try{await intent.begin();if(signal.aborted)throw new SidecarError('CANCELLED');
+    await reconcilePublicationPendingV2(broker,context,storage,head,undefined,intent.targets);await intent.complete();
+    return {protocolVersion:1,requestId:input.requestId,ok:true,result:intent.result};
+  }catch(error){if(intent.hasPending())return releaseFailure(input.requestId,'IDEMPOTENCY_INDETERMINATE',undefined,intent.operationId);throw error;}
  }finally{await storage.releaseHead(head.leaseId);}
 }

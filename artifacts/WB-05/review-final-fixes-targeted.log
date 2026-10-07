@@ -1,0 +1,107 @@
+✔ WB05 final case fences reserve all six successor slots and both ledgers until Native linearization (913.2ms)
+✔ WB05 interrupted owned fences recover by exact identity (989.2356ms)
+✔ WB05 recovery refuses a same-byte replacement and preserves every unverified successor slot (977.5773ms)
+✖ WB05 migration completion without successful fence cleanup never becomes product-ready (2415.0038ms)
+✔ WB05 explicit migration registers a new v2 identity, preserves source bytes, and replays one result (6328.1247ms)
+✔ WB05 interrupted migration keeps operation identity and candidate unregistered without source repair (3915.4342ms)
+✔ WB05 migration detects changed source before creating any candidate or collecting credentials (1883.566ms)
+✔ WB05 cancellation at verified checkpoint refuses registration and preserves source digest (2915.6533ms)
+✔ WB05 migration final registration refuses deleted-ledger after authentication (2381.5272ms)
+✔ WB05 migration final registration refuses competing-successor after authentication (2449.5448ms)
+✖ WB05 legacy history export uses only active identity and native target choice, with strict path-free responses (337.0003ms)
+✔ WB05 migration IPC rejects missing consent, password fields and mismatched active identity before selecting target (218.3973ms)
+✔ WB05 migration inspection is path-free and cancelled target choice preserves the active source (674.0266ms)
+✔ WB05 migration lost final reply carries durable operation identity and one explicit replay switches to verified target (3672.1981ms)
+✔ WB05 migration UI gates legacy stages, requires explicit consent, retains unknown identity and retry token (2550.5344ms)
+✔ WB05 explicit adoption rejects current-plan drift before touching a known unactivated candidate (2665.812ms)
+✔ WB05 explicit adoption is a new operation; lost reply reconciles it and abandons the original publish (3431.8218ms)
+✔ WB05 explicit discard removes only known unactivated output and preserves the activated winner and unknown version (2469.0245ms)
+✔ WB05 discard replays its frozen receipt and rejects cross-protocol tokens (3887.0278ms)
+✖ WB05 discard survives pending append acknowledgement loss and preserves later pending work (2352.6758ms)
+✖ WB05 discard survives committed append acknowledgement loss and preserves later pending work (2474.501ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 17
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51370.7828
+
+✖ failing tests:
+
+test at tests\product\wb05-migration-coordinator.test.mjs:13:1
+✖ WB05 migration completion without successful fence cleanup never becomes product-ready (2415.0038ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\AppData\Local\Temp\wb05-migration-coordinator-Sq71os\internal\4b511c1e-8a41-48c0-9436-1bacda58bce4\00_任务配置\migration-complete.json'
+      at async open (node:internal/fs/promises:697:25)
+      at async readFile (node:internal/fs/promises:1348:14)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-migration-coordinator.test.mjs:21:2)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-migration-coordinator-Sq71os\\internal\\4b511c1e-8a41-48c0-9436-1bacda58bce4\\00_任务配置\\migration-complete.json'
+  }
+
+test at tests\product\wb05-migration-ipc.test.mjs:11:1
+✖ WB05 legacy history export uses only active identity and native target choice, with strict path-free responses (337.0003ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-migration-ipc.test.mjs:15:66)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-publication-recover.test.mjs:77:48
+✖ WB05 discard survives pending append acknowledgement loss and preserves later pending work (2352.6758ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "schemaVersion",
+        "releaseVersion",
+        "counts",
+        "contentDigest"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"schemaVersion\", \"releaseVersion\", \"counts\", \"contentDigest\""
+    }
+  ]
+      at buildPublicationManifest (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-manifest.ts:13:27)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-recover.test.mjs:85:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-publication-recover.test.mjs:77:48
+✖ WB05 discard survives committed append acknowledgement loss and preserves later pending work (2474.501ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "schemaVersion",
+        "releaseVersion",
+        "counts",
+        "contentDigest"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"schemaVersion\", \"releaseVersion\", \"counts\", \"contentDigest\""
+    }
+  ]
+      at buildPublicationManifest (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-manifest.ts:13:27)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-recover.test.mjs:85:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

@@ -10,7 +10,7 @@ import {releasePublishedSchema} from '../../shared/release-actions-contract.ts';
 import {verifyPreparedPublication} from './verify-prepared-publication.ts';
 import type {ReleasePublishControllerDeps} from './release-publish-controller.ts';
 import {cleanupPrivatePublicationCandidate} from './private-publication-candidate.ts';
-import {registeredCaseStorage} from '../case/case-storage.ts';
+import {registeredCaseStorage,withFinalCaseFences} from '../case/case-storage.ts';
 import {ActivationError} from '../../shared/activation-contract.ts';
 
 /** The case scope retains every dependency while a publication head is held.
@@ -49,7 +49,7 @@ export async function publishReleaseV2(deps:ReleasePublishControllerDeps,context
       const receipt=releasePublishedSchema.parse({current:{releaseId:input.releaseId,manifestSha256:plan.manifestDigest},reached:[]});
       await intent.begin(binding,receipt,expectedContextDigest,prepared.ownership);pending=true;
       if(active.aborted)throw new SidecarError('CANCELLED');
-      await storage.commit(head.leaseId,{sourceRoot:prepared.candidate.path,manifest,...intent.metadata});
+      await withFinalCaseFences(scope.broker,context,leases=>storage.commit(head.leaseId,{sourceRoot:prepared.candidate.path,manifest,...intent.metadata},leases));
       return receipt;
       }finally{await cleanupPrivatePublicationCandidate(scope.broker,context,prepared.ownership);}
      },observe,async(snapshot,caseSignal)=>{

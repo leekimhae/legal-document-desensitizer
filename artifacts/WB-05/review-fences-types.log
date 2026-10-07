@@ -1,0 +1,13 @@
+[WARN] Your node_modules are out of sync with your lockfile. The value of the enableGlobalVirtualStore setting has changed
+$ tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false
+desktop/electron/case/head-fences.ts(35,132): error TS2339: Property 'file' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'file' does not exist on type '{ present: false; }'.
+desktop/electron/case/head-fences.ts(36,53): error TS2339: Property 'data' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'data' does not exist on type '{ present: false; }'.
+desktop/electron/case/head-fences.ts(42,86): error TS2339: Property 'data' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'data' does not exist on type '{ present: false; }'.
+desktop/electron/case/head-fences.ts(51,130): error TS2339: Property 'data' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'data' does not exist on type '{ present: false; }'.
+desktop/electron/case/head-fences.ts(76,77): error TS2339: Property 'file' does not exist on type '{ present: false; } | { present: true; file: { leaseId: string; identity: string; bytes: number; sha256: string; }; data: Buffer<ArrayBufferLike>; }'.
+  Property 'file' does not exist on type '{ present: false; }'.
+[ELIFECYCLE] Command failed with exit code 2.

@@ -12,8 +12,9 @@ import type { ImportView } from '../../shared/import-contract.ts';
 import { noteWorkspaceGuard } from './switch-steps.ts';
 import { inspectMigration, migrateLegacyWorkspace, MigrationPendingError, type MigrationDeps } from './migration-coordinator.ts';
 import type { MigrationView } from '../../shared/migration-contract.ts';
+import { exportLegacyPublication } from './legacy-history-export.ts';
 
-export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 'create' | 'open' | 'migrate') => Promise<string | undefined>,
+export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 'create' | 'open' | 'migrate' | 'export-history') => Promise<string | undefined>,
   chooseMaterials: (kind: 'files' | 'folder') => Promise<string[] | undefined> = async () => undefined,
   routing?: Pick<DocumentRoutingService, 'route' | 'list'>, migration?:Omit<MigrationDeps,'store'>) {
   let active: WorkspaceSummary | null = null;
@@ -54,9 +55,16 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
       let routes: RouteSummary[] | undefined;
       let migrationView:MigrationView|null|undefined;
       let migrationReceipt:Awaited<ReturnType<typeof migrateLegacyWorkspace>>['receipt']|undefined;
+      let historyExport:Awaited<ReturnType<typeof exportLegacyPublication>>|undefined;
       if(input.action==='migration.inspect'){
         if(!active)return workspaceFailure(id,'IMPORT_NO_WORKSPACE');
         migrationView=await inspectMigration(store,active.workspaceId);
+      }else if(input.action==='history.export'){
+        if(!active||active.workspaceId!==input.workspaceId)return workspaceFailure(id,'WORKSPACE_CONFLICT');
+        if(active.storageFormat!=='legacy-v1')return workspaceFailure(id,'WORKSPACE_VERSION');
+        const selected=await choose('export-history');if(!alive())return workspaceFailure(id,'FORBIDDEN');
+        if(!selected)cancelled=true;
+        else{running=new AbortController();historyExport=await exportLegacyPublication(store,input,selected,running.signal);}
       }else if(input.action==='migration.run'){
         if(!active||active.workspaceId!==input.workspaceId)return workspaceFailure(id,'WORKSPACE_CONFLICT');
         if(active.storageFormat!=='legacy-v1')return workspaceFailure(id,'WORKSPACE_VERSION');
@@ -112,7 +120,7 @@ export function createWorkspaceController(store: WorkspaceStore, choose: (kind: 
       }
       if (!alive()) return workspaceFailure(id, 'FORBIDDEN');
       const response = workspaceResponseSchema.safeParse({ protocolVersion: 1, requestId: input.requestId, ok: true, workspace: active, cancelled, ...(imports ? { imports } : {}), ...(routes ? { routes } : {}), ...(route ? { route } : {}),
-        ...(migrationView!==undefined?{migrationView}:{}),...(migrationReceipt?{migrationReceipt}:{}) });
+        ...(migrationView!==undefined?{migrationView}:{}),...(migrationReceipt?{migrationReceipt}:{}),...(historyExport?{historyExport}:{}) });
       return response.success && matchesWorkspaceResponse(input, response.data) ? response.data : workspaceFailure(id, 'INVALID_RESPONSE');
     } catch (error) {
       if (error instanceof ImportError && error.code === 'IMPORT_INTEGRITY') active = null;

@@ -1,0 +1,44 @@
+✖ WB05 discard replays its frozen receipt and rejects cross-protocol tokens (3126.9642ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3444.4
+
+✖ failing tests:
+
+test at tests\product\wb05-publication-recover.test.mjs:67:1
+✖ WB05 discard replays its frozen receipt and rejects cross-protocol tokens (3126.9642ms)
+  AssertionError [ERR_ASSERTION]: retry must not expand the original cleanup/reporting set
+  + actual - expected
+  
+    {
+      actions: [
+  +     'kept-unreferenced:4fb96abb-139b-4ac5-ba5c-36dcbda1b0a9'
+  -     'removed-stray:14267795-2be5-4340-bcc3-c55084eefd0b'
+      ],
+      current: {
+        manifestSha256: 'f72134fb2f2e5ce3bf7ca9501770bfd122f8c35f888d2b3874f8fe613d913026',
+        releaseId: 'a72154a2-0cb4-47b6-b0b6-46591054fdbd'
+      },
+      pointerRepaired: false,
+  +   unreferenced: [
+  +     '4fb96abb-139b-4ac5-ba5c-36dcbda1b0a9'
+  +   ]
+  -   unreferenced: []
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-recover.test.mjs:73:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { pointerRepaired: false, current: { releaseId: 'a72154a2-0cb4-47b6-b0b6-46591054fdbd', manifestSha256: 'f72134fb2f2e5ce3bf7ca9501770bfd122f8c35f888d2b3874f8fe613d913026' }, actions: [ 'kept-unreferenced:4fb96abb-139b-4ac5-ba5c-36dcbda1b0a9' ], unreferenced: [ '4fb96abb-139b-4ac5-ba5c-36dcbda1b0a9' ] },
+    expected: { pointerRepaired: false, current: { releaseId: 'a72154a2-0cb4-47b6-b0b6-46591054fdbd', manifestSha256: 'f72134fb2f2e5ce3bf7ca9501770bfd122f8c35f888d2b3874f8fe613d913026' }, actions: [ 'removed-stray:14267795-2be5-4340-bcc3-c55084eefd0b' ], unreferenced: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

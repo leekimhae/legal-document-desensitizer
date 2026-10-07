@@ -5,8 +5,8 @@ import {mkdir,mkdtemp,readFile,writeFile,cp,readdir,rm,stat} from 'node:fs/promi
 import {join,resolve,relative,dirname,basename} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {PROFILES,EXCLUSIONS,ARCHIVE_ROOT} from '../portable/profile.mjs';
-import {selectRoots} from '../portable/walk.mjs';
+import {ARCHIVE_ROOT} from '../portable/profile.mjs';
+import {selectedWB05Payload} from './packaged-payload.mjs';
 import {runJourneyProcess} from '../portable/journey-process.mjs';
 import {packagedFirstOutcome} from '../portable/packaged-release-ipc-report.mjs';
 import {packagedSourceBindings} from './packaged-source-bindings.mjs';
@@ -35,8 +35,9 @@ async function main(){
    {cwd:root,env,limitMs,name,outputPath:join(evidence,`packaged-${name}-${runId}.log`)});row.outputSha256=await streamSha(row.outputPath);report.phases.push(row);await save();assert.equal(row.exitCode,0,name);assert.equal(row.signal,null);assert.equal(row.timedOut,false);return row;};
  try{
    const unpack=join(root,'package');await mkdir(unpack);await child(join(process.env.SystemRoot,'System32/tar.exe'),['-xf',archive,'-C',unpack],process.env,1800000,'extract');
-   const packageRoot=join(unpack,ARCHIVE_ROOT),selected=selectRoots(PROFILES.find(row=>row.id==='full').roots.filter(row=>['app','native','engine'].includes(row.role)),{exclusions:EXCLUSIONS,rootDir:repo}).selected;
-   for(const item of selected){const current=sha(await readFile(join(repo,item.path))),packaged=sha(await readFile(join(packageRoot,item.path)));report.packageBindings[item.path]={current,packaged};assert.equal(current,packaged,`package drift ${item.path}`);}
+   const packageRoot=join(unpack,ARCHIVE_ROOT),selected=selectedWB05Payload(repo);
+   for(const item of selected){const current=sha(await readFile(join(repo,item.sourcePath))),packaged=sha(await readFile(join(packageRoot,item.packagePath)));
+    report.packageBindings[item.sourcePath]={current,packaged,packagedPath:item.packagePath};assert.equal(current,packaged,`package drift ${item.sourcePath}`);}
    const local=join(root,'local'),parent=join(root,'case'),firstDriver=join(root,'first-driver'),uiDriver=join(root,'ui-driver'),saved=join(root,'saved.json');
    await mkdir(local);await mkdir(parent);await cp(join(repo,'tools/portable/journey'),firstDriver,{recursive:true});await cp(firstDriver,uiDriver,{recursive:true});
    await cp(join(repo,'tools/portable/journey/release-ui-main.mjs'),join(uiDriver,'main.mjs'));

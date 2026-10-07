@@ -7,6 +7,8 @@ test('WB05 strict final proof accepts complete synthetic protocol evidence only'
  const v=finalProof();assert.equal(fullRegressionPassed(v.fullRegression),true);assert.equal(validPackagedWB05(v.packaged),true);assert.equal(finalAcceptancePassed(v),true);
 });
 const mutations={
+ 'reported verification failure':v=>{v.failure='raw package proof changed after preflight';},
+ 'missing OCR policy binding':v=>{delete v.sourcesBefore['references/mineru/ocr-policy.json'];delete v.sourcesAfter['references/mineru/ocr-policy.json'];},
  'missing historical identity':v=>{delete v.legacyEvidence;},
  'history claimed as current':v=>{v.legacyEvidence[0].currentSource=true;},
  'history scope relabeled':v=>{v.legacyEvidence[0].scope='current';},

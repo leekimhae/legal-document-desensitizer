@@ -5,8 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {strictPackagedEvidence} from './packaged-proof.mjs';
 import {packagedSourcePaths} from './packaged-source-bindings.mjs';
-import {PROFILES,EXCLUSIONS} from '../portable/profile.mjs';
-import {selectRoots} from '../portable/walk.mjs';
+import {selectedWB05Payload} from './packaged-payload.mjs';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hashFile=path=>new Promise((done,fail)=>{const hash=createHash('sha256');createReadStream(path).on('data',b=>hash.update(b)).on('error',fail).on('end',()=>done(hash.digest('hex')));});
 export async function verifyBindingTables(report,sourcePaths,packagePaths,digest){
@@ -21,9 +20,12 @@ export async function verifyBindingTables(report,sourcePaths,packagePaths,digest
 export async function verifyCurrentV2Package(repo=process.cwd()){
  const report=JSON.parse(await readFile(join(repo,'artifacts/WB-05/packaged-acceptance.json'),'utf8'));
  assert.equal(strictPackagedEvidence(report),true,'fresh actual v2 IPC/UI package acceptance required');
+ const identity=JSON.parse(await readFile(join(repo,'package.json'),'utf8')),measured=report.phases.find(row=>row.name==='first').transcript.identity.package;
+ assert.equal(measured.name,identity.name,'delivered application name drift');assert.equal(measured.version,identity.version,'delivered application version drift');
  assert.match(report.runId,/^[a-f0-9-]{36}$/u);
- const selected=selectRoots(PROFILES.find(row=>row.id==='full').roots.filter(row=>['app','native','engine'].includes(row.role)),{exclusions:EXCLUSIONS,rootDir:repo}).selected;
- await verifyBindingTables(report,await packagedSourcePaths(repo),selected.map(row=>row.path),path=>hashFile(join(repo,path)));
+ const selected=selectedWB05Payload(repo);
+ await verifyBindingTables(report,await packagedSourcePaths(repo),selected.map(row=>row.sourcePath),path=>hashFile(join(repo,path)));
+ for(const row of selected)assert.equal(report.packageBindings[row.sourcePath].packagedPath,row.packagePath,'delivered path binding: '+row.sourcePath);
  assert.equal(report.archive.path,'releases/portable/legal-redactor-portable-full-wb05-candidate.zip');
  assert.equal(await hashFile(join(repo,report.archive.path)),report.archive.before,'current v2 archive drift');
  for(const phase of report.phases){

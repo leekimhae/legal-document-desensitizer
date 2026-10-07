@@ -3,7 +3,7 @@ import {readdir,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
 export async function packagedSourcePaths(repo){
- const paths=['tools/portable/profile.mjs','tools/portable/walk.mjs','tools/portable/journey-process.mjs',
+ const paths=['package.json','pnpm-lock.yaml','desktop/electron.vite.config.ts','tools/portable/profile.mjs','tools/portable/walk.mjs','tools/portable/journey-process.mjs',
   'tools/portable/packaged-release-ipc-report.mjs','tests/fixtures/WB-04/synthetic-small-scan.pdf'];
  const walk=async directory=>{for(const item of await readdir(join(repo,directory),{withFileTypes:true})){
   const path=`${directory}/${item.name}`;

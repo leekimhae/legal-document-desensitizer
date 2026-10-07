@@ -9,6 +9,7 @@ import {MEMBERSHIP,CATEGORY_NAMES,CLOSING_CHECK} from '../regression/categories.
 import {strictPackagedEvidence} from './packaged-proof.mjs';
 import {historicalV1Records,validHistoricalV1Records} from './historical-v1-evidence.mjs';
 import {verifyCurrentV2Package} from './current-package-evidence.mjs';
+import {selectedWB05Payload} from './packaged-payload.mjs';
 export {strictPackagedEvidence} from './packaged-proof.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),evidence=join(root,'artifacts/WB-05');
 export const REQUIRED_WB05_FILES=[
@@ -24,6 +25,8 @@ export const REQUIRED_SOURCE_KEYS=['desktop/electron/case/case-controller.ts','d
  'desktop/renderer/src/MigrationPanel.tsx','desktop/native/GenerationLeases.cs','desktop/native/PublicationGeneration.cs',
  'python-core/desensitizer_core/sidecar_worker.py','out/native/PathBroker.exe','out/native/SidecarHost.exe','out/native/MineruHost.exe',
  'out/native/SecretPrompt.exe','out/main/index.js','out/preload/index.js','out/renderer/index.html',
+ 'references/mineru/ocr-policy.json','references/mineru/runtime-lock.json','references/markitdown/runtime-lock.json',
+ 'tools/mineru/integrity.py','tools/mineru/model_policy.py','tools/portable/portable-start.mjs',
  '.runtime/python/python.exe','releases/portable/legal-redactor-portable-full-wb05-candidate.zip'];
 const streamSha=path=>new Promise((done,fail)=>{const hash=createHash('sha256');createReadStream(path).on('data',b=>hash.update(b)).on('error',fail).on('end',()=>done(hash.digest('hex')));});
 export function fullRegressionPassed(r){
@@ -38,7 +41,7 @@ export function fullRegressionPassed(r){
  }catch{return false;}
 }
 export function finalAcceptancePassed(v){
- try{return v.scope==='wb05-local-windows-synthetic-final'&&v.productionReady===false&&v.powerLossTested===false&&
+ try{return !v.failure&&v.scope==='wb05-local-windows-synthetic-final'&&v.productionReady===false&&v.powerLossTested===false&&
    v.runId&&/^[a-f0-9]{40}$/u.test(v.base)&&Date.parse(v.endedAt)>=Date.parse(v.startedAt)&&
    Object.keys(v.sourcesBefore).length>200&&Object.values(v.sourcesBefore).every(hash=>/^[a-f0-9]{64}$/u.test(hash))&&
    REQUIRED_SOURCE_KEYS.every(path=>v.sourcesBefore[path])&&
@@ -57,16 +60,15 @@ async function sources(rootDirectory=root){const paths=[];const walk=async(direc
  for(const directory of ['out/main','out/preload','out/renderer'])await walk(directory,/.*/u);
  await walk('out/native',/\.(?:exe|dll)$/u);
  paths.push('package.json','pnpm-lock.yaml','desktop/electron.vite.config.ts','.runtime/python/python.exe','releases/portable/legal-redactor-portable-full-wb05-candidate.zip');
+ paths.push(...selectedWB05Payload(rootDirectory).map(row=>row.sourcePath));
  const hashes={};for(const path of [...new Set(paths)].sort())hashes[path]=await streamSha(join(rootDirectory,path));return hashes;}
 function nativeProcesses(){const result=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',
  "@(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {$_.Name -in @('PathBroker.exe','SidecarHost.exe','MineruHost.exe','SecretPrompt.exe')} | Select-Object Name,ProcessId,ParentProcessId) | ConvertTo-Json -Compress"],{encoding:'utf8',windowsHide:true,timeout:30000});
  if(result.status!==0)throw Error('Native inventory unavailable');const text=result.stdout.trim();if(!text)return [];const parsed=JSON.parse(text);return Array.isArray(parsed)?parsed:[parsed];}
 async function verifyArtifacts(v,rootDirectory=root){for(const [path,digest]of Object.entries(v.artifactBindings))if(await streamSha(join(rootDirectory,path))!==digest)return false;
  if(!validHistoricalV1Records(historicalV1Records(rootDirectory)))return false;
- await verifyCurrentV2Package(rootDirectory);
- for(const [path,digest]of Object.entries(v.packaged.sourceBindingsBefore))if(await streamSha(join(rootDirectory,path))!==digest)return false;
- for(const [path,row]of Object.entries(v.packaged.packageBindings))if(await streamSha(join(rootDirectory,path))!==row.current)return false;
- return await streamSha(join(rootDirectory,v.packaged.archive.path))===v.packaged.archive.before;}
+ const currentPackage=await verifyCurrentV2Package(rootDirectory);
+ return JSON.stringify(currentPackage)===JSON.stringify(v.packaged);}
 export async function currentFinalAcceptance(repo=root){try{const v=JSON.parse(await readFile(join(repo,'artifacts/WB-05/final-acceptance.json'),'utf8'));
    if(v.closed!==true||v.status!=='passed-local-synthetic'||!finalAcceptancePassed(v))return {current:false,value:v,reason:'incomplete'};
    if(JSON.stringify(await sources(repo))!==JSON.stringify(v.sourcesAfter)||!await verifyArtifacts(v,repo))return {current:false,value:v,reason:'source-or-evidence-drift'};
@@ -80,9 +82,7 @@ async function main(){
  const path=join(evidence,`final-acceptance-${runId}.json`),save=async()=>{const bytes=JSON.stringify(v,null,2)+'\n';await writeFile(path,bytes);await writeFile(join(evidence,'final-acceptance.json'),bytes);};await save();
  try{
    v.legacyEvidence=historicalV1Records(root);v.packaged=await verifyCurrentV2Package(root);
-   for(const [name,row]of Object.entries(v.packaged.packageBindings))if(await streamSha(join(root,name))!==row.current)throw Error('Package drift '+name);
-   for(const [name,digest]of Object.entries(v.packaged.sourceBindingsBefore))if(await streamSha(join(root,name))!==digest)throw Error('Package QA source drift '+name);
-   v.packageCurrent=await streamSha(join(root,v.packaged.archive.path))===v.packaged.archive.before;if(!v.packageCurrent)throw Error('Package archive drift');
+   v.packageCurrent=true;
    const regression='artifacts/T09.1/full-regression-acceptance.json';try{await writeFile(join(evidence,`previous-regression-${runId}.json`),await readFile(join(root,regression)));}catch(error){if(error.code!=='ENOENT')throw error;}
    const commands=[['full-regression',process.execPath,['tools/regression/run-full-regression.mjs','--fresh','--target-timeout-ms=900000',`--channel=wb05-final-${runId}`]],
      ...['typecheck','lint','schema:check'].map(name=>[name,process.env.ComSpec??'cmd.exe',['/d','/s','/c',`pnpm ${name}`]])];
@@ -104,6 +104,7 @@ async function main(){
  v.cleanup.newOwnedRoots=newTemps.filter(name=>/^(?:wb0[245][a-z]*-|t0[239][0-9]*-|case-redactor-)/u.test(name));
  v.cleanup.newUnattributedTempEntries=newTemps.filter(name=>!v.cleanup.newOwnedRoots.includes(name));
  v.cleanup.newWorkspaceDirectories=(await readdir(root,{withFileTypes:true})).filter(item=>item.isDirectory()&&!beforeWorkspace.has(item.name)).map(item=>item.name);
+ if(!v.failure){try{if(!await verifyArtifacts(v,root))throw Error('Closing evidence drift');}catch(error){v.failure=String(error?.stack??error);}}
  v.endedAt=new Date().toISOString();v.closed=finalAcceptancePassed(v);v.status=v.closed?'passed-local-synthetic':'incomplete';await save();await writeFile(join(evidence,'final-acceptance.json'),JSON.stringify(v,null,2)+'\n');
  console.log(JSON.stringify({status:v.status,closed:v.closed,path,cleanup:v.cleanup,failure:v.failure}));if(!v.closed)process.exitCode=1;
 }

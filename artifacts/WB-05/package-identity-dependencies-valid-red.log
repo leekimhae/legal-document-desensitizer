@@ -1,0 +1,42 @@
+✖ WB05 delivered payload selection includes integrity bases and the actual renamed launcher (16.3903ms)
+✖ WB05 package source selection binds current application identity and dependency/build declarations (6.9707ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.5923
+
+✖ failing tests:
+
+test at tests\product\wb05-current-package-evidence.test.mjs:23:1
+✖ WB05 delivered payload selection includes integrity bases and the actual renamed launcher (16.3903ms)
+  AssertionError [ERR_ASSERTION]: delivered JavaScript dependencies
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-current-package-evidence.test.mjs:28:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-current-package-evidence.test.mjs:30:1
+✖ WB05 package source selection binds current application identity and dependency/build declarations (6.9707ms)
+  AssertionError [ERR_ASSERTION]: package.json
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-current-package-evidence.test.mjs:32:95)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

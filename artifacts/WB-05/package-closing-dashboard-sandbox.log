@@ -1,0 +1,31 @@
+✔ WB05 board closes only with strict current final evidence and retains local synthetic boundary (39.6342ms)
+✔ WB05 board displays current regression file progress without borrowing another run (0.6079ms)
+✔ WB05 implementation board distinguishes scoped foundation from unfinished product acceptance (65.2287ms)
+✔ WB05 board downgrades source drift or deletion to history without retaining a current pass (180.182ms)
+✔ WB05 board rejects fabricated completion, incomplete bindings and changed evidence (157.8382ms)
+✔ WB05 board validates actual exit, test totals and cleanup even when changed evidence is rebound (125.9861ms)
+✖ WB05 board server is GET-only, no-store and refuses corrupt evidence (58.9023ms)
+✔ WB05 board refuses duplicate or contradictory test summaries after evidence rebinding (52.844ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 792.3989
+
+✖ failing tests:
+
+test at tests\product\wb05-implementation-dashboard.test.mjs:114:1
+✖ WB05 board server is GET-only, no-store and refuses corrupt evidence (58.9023ms)
+  [TypeError: fetch failed] {
+    [cause]: Error: connect EACCES 127.0.0.1:56829
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1864:16) {
+      errno: -4092,
+      code: 'EACCES',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 56829
+    }
+  }

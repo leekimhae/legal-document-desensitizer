@@ -1,0 +1,87 @@
+{
+  "task": "WB-05",
+  "runId": "0ef809b1-7f93-49c7-ab06-2dc78cba3ccf",
+  "productionReady": false,
+  "scope": "Final two content boundaries only; synthetic local material",
+  "before": {
+    "desktop/native/PathBroker.cs": "92fb27c6aa488ea2bebc5635e72fd558ef0f683c6a1bad7885ac5be8909f0b95",
+    "out/native/PathBroker.exe": "79342acc7dff15782dbd373f970068276c069e63f816b8f7ace6574204807bce",
+    "python-core/desensitizer_core/sensitive/checked_io.py": "f5af2b7704bde2426800dfa8b3ab533d48757d76c5fab9fa8d8c434f770f28af",
+    "python-core/desensitizer_core/publish/atomic_release.py": "6b1e2b07f97806c48812faf3436e3f19ed94e84ec9464fcc085ba7bfdc09d3a7",
+    "python-core/tests/test_atomic_release.py": "e1edd0f543d3d14efc019c3475642eccd92b582dcb24044f2e29efe5df93fe59",
+    "artifacts/WB-05/final-content-boundary-probe.py": "ec24852e7388236a400494e65decdafcaedd6adb6ad4a021f2227852c9cdea50"
+  },
+  "rows": [
+    {
+      "finding": "WB05-11",
+      "scenario": "normal-control",
+      "attackCreated": false,
+      "refused": false,
+      "nativeResponse": {
+        "id": "a2531731-69da-4eac-b8f5-a8c44efbf662",
+        "ok": true,
+        "result": {
+          "bytes": 12,
+          "identity": "0876cc81:00340000000772c4"
+        }
+      },
+      "resultingSha256": "062a4b12450f6f7e71046e111100ec4fe2d966e72010d503291f5b9be94c91bc",
+      "outsideUnchanged": true,
+      "passed": true
+    },
+    {
+      "finding": "WB05-11",
+      "scenario": "late-write",
+      "attackCreated": true,
+      "refused": false,
+      "nativeResponse": {
+        "id": "e4ead2ce-3356-4621-a793-258d9dcd67f9",
+        "ok": true,
+        "result": {
+          "bytes": 12,
+          "identity": "0876cc81:00260000000772d9"
+        }
+      },
+      "resultingSha256": "062a4b12450f6f7e71046e111100ec4fe2d966e72010d503291f5b9be94c91bc",
+      "outsideUnchanged": true,
+      "passed": false,
+      "oldComparedContentChangedBeforeRename": true,
+      "changedOldContentOverwritten": true
+    },
+    {
+      "finding": "WB05-12",
+      "scenario": "normal-control",
+      "attackCreated": false,
+      "refused": false,
+      "changedContentPromoted": false,
+      "outsideUnchanged": true,
+      "passed": true
+    },
+    {
+      "finding": "WB05-12",
+      "scenario": "late-write",
+      "attackCreated": true,
+      "refused": false,
+      "changedContentPromoted": true,
+      "outsideUnchanged": true,
+      "passed": false
+    }
+  ],
+  "nativeVariant": {
+    "sourceSha256": "791e95392c28a7cb7176c1e852e63baf716228bf1345a38bc4f003a24f6a02ef",
+    "seam": "Array.Copy(name,0,rename,offset,name.Length);",
+    "actorOnly": true,
+    "installed": false
+  },
+  "cleanupAbsent": true,
+  "after": {
+    "desktop/native/PathBroker.cs": "92fb27c6aa488ea2bebc5635e72fd558ef0f683c6a1bad7885ac5be8909f0b95",
+    "out/native/PathBroker.exe": "79342acc7dff15782dbd373f970068276c069e63f816b8f7ace6574204807bce",
+    "python-core/desensitizer_core/sensitive/checked_io.py": "f5af2b7704bde2426800dfa8b3ab533d48757d76c5fab9fa8d8c434f770f28af",
+    "python-core/desensitizer_core/publish/atomic_release.py": "6b1e2b07f97806c48812faf3436e3f19ed94e84ec9464fcc085ba7bfdc09d3a7",
+    "python-core/tests/test_atomic_release.py": "e1edd0f543d3d14efc019c3475642eccd92b582dcb24044f2e29efe5df93fe59",
+    "artifacts/WB-05/final-content-boundary-probe.py": "ec24852e7388236a400494e65decdafcaedd6adb6ad4a021f2227852c9cdea50"
+  },
+  "sourceUnchanged": true,
+  "status": "failed"
+}

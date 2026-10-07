@@ -1,0 +1,32 @@
+{
+  "task": "WB-05",
+  "status": "failed",
+  "productionReady": false,
+  "generatedAt": "2026-10-07T03:31:53.949Z",
+  "report": "artifacts/WB-05/final-content-boundary-0ef809b1-7f93-49c7-ab06-2dc78cba3ccf.json",
+  "exitCode": 1,
+  "findings": [
+    "WB05-11",
+    "WB05-12"
+  ],
+  "scope": "Two normal controls passed; two product refusal gates failed; not a whole-product result",
+  "formalSourceFreezeCurrent": true,
+  "bindings": {
+    "desktop/native/PathBroker.cs": "92fb27c6aa488ea2bebc5635e72fd558ef0f683c6a1bad7885ac5be8909f0b95",
+    "out/native/PathBroker.exe": "79342acc7dff15782dbd373f970068276c069e63f816b8f7ace6574204807bce",
+    "python-core/desensitizer_core/sensitive/checked_io.py": "f5af2b7704bde2426800dfa8b3ab533d48757d76c5fab9fa8d8c434f770f28af",
+    "python-core/desensitizer_core/publish/atomic_release.py": "6b1e2b07f97806c48812faf3436e3f19ed94e84ec9464fcc085ba7bfdc09d3a7",
+    "python-core/tests/test_atomic_release.py": "e1edd0f543d3d14efc019c3475642eccd92b582dcb24044f2e29efe5df93fe59",
+    "artifacts/WB-05/final-content-boundary-probe.py": "ec24852e7388236a400494e65decdafcaedd6adb6ad4a021f2227852c9cdea50",
+    "artifacts/WB-05/final-content-boundary-0ef809b1-7f93-49c7-ab06-2dc78cba3ccf.json": "9b43dc40202cc5e4bbf5d418d58ca1f2f3114d53fbfa9690f691f79e93dbdf37",
+    "artifacts/WB-05/final-content-boundary-native.log": "d41bc6e313043edd79cc15bc646292e85ac7399a1758cd3f78252b09f28e33d3",
+    "artifacts/WB-05/final-content-boundary-native.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/WB-05/final-content-dashboard.mjs": "280cc88d07af3d4b6590ebfaaf4ac52cfb293c89d0bfcece206e4f905bd762e7",
+    "artifacts/WB-05/final-content-dashboard.test.mjs": "247a2ecf8e9683cf04ceb1b8ffacb028534cd78ac99a82de9446aa8c36469132",
+    "artifacts/WB-05/final-content-dashboard-green.log": "4deb92ff87fde7dc285e16428eba7f09cb8574207cd993b2fe377daa3b7eb5cf",
+    "artifacts/WB-05/final-content-dashboard-green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/WB-05/final-handle-semantics-probe.py": "c86312a11bff452e7495df6e0a48ecdc8c7f5ae35eb29524a01da5245cc24da5",
+    "artifacts/WB-05/final-handle-semantics-probe.log": "4fafb364edf32b175e6ea49e68920d7b42b206927af7aaeabdb711fb95a4ca8c",
+    "artifacts/WB-05/final-handle-semantics-probe.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

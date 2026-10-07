@@ -1,0 +1,36 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: boards
+stale artifacts on disk: 176
+
+run-path-grants …
+  passed (8s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-path-grants.log
+run-agent-policy …
+  passed (2s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-agent-policy.log
+skip   run-security-window - recorded-passed, and its 1 artifact(s) still match the sources
+run-ipc-window …
+  passed (2s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-ipc-window.log
+run-shell-window …
+  passed (16s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-shell-window.log
+run-workspace-window …
+  failed (3s) - exit=1
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-workspace-window.log
+
+summary
+  run-path-grants            passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T02.3/path-grants-acceptance.json (status=passed) 2026-10-07T15:10:16.434Z
+  run-agent-policy           passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T02.4/policy-acceptance.json (status=passed) 2026-10-07T15:10:24.200Z
+  run-security-window        reused                   recorded-passed
+  run-ipc-window             passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T01.3/ipc-acceptance.json (status=passed) 2026-10-07T15:10:27.828Z
+  run-shell-window           passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T01.4/shell-acceptance.json (status=passed) 2026-10-07T15:10:43.769Z
+  run-workspace-window       failed                   exit=1
+      kept    artifacts/T02.1/workspace-acceptance.json (status=passed) 2026-10-05T01:29:20.992Z
+
+stopped at run-workspace-window; everything before it was taken. Resume with --from run-workspace-window
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

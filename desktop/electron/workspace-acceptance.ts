@@ -7,6 +7,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { createMainWindow } from './window';
 import { WorkspaceStore } from './workspace/workspace-store.ts';
 import { createWorkspaceController } from './workspace/workspace-controller.ts';
+import {uuidSchema} from '../shared/ipc-contract.ts';
+import {internalDirectories} from './workspace/layout.ts';
 
 const root = resolve(__dirname, '../..');
 const artifacts = join(root, 'artifacts/T02.1');
@@ -15,7 +17,8 @@ const sources = ['desktop/electron/workspace/atomic-file.ts', 'desktop/electron/
   'desktop/electron/workspace/register.ts', 'desktop/shared/workspace-contract.ts', 'desktop/shared/workspace-client.ts',
   'desktop/renderer/src/WorkspacePanel.tsx', 'desktop/renderer/src/App.tsx', 'desktop/renderer/src/styles.css',
   'desktop/electron/window.ts', 'desktop/electron/preload.ts', 'desktop/electron/workspace-acceptance.ts',
-  'desktop/electron.vite.config.ts', 'tools/acceptance/run-workspace-window.mjs', 'tools/acceptance/workspace-index.js'];
+  'desktop/electron.vite.config.ts', 'tools/acceptance/run-workspace-window.mjs', 'tools/acceptance/workspace-index.js',
+  'desktop/electron/workspace/v2-workspace.ts','desktop/shared/activation-contract.ts','desktop/shared/ipc-contract.ts'];
 const execute = (window: BrowserWindow, code: string) => window.webContents.executeJavaScript(code, true);
 async function until(window: BrowserWindow, code: string): Promise<void> {
   const deadline = Date.now() + 6000;
@@ -35,7 +38,7 @@ async function run(): Promise<void> {
   const makeWindow = () => {
     const window = createMainWindow({ preloadPath: join(__dirname, '../preload/index.js'), rendererPath: join(__dirname, '../renderer/index.html'),
       show: false, width: 1366, height: 768, useContentSize: true,
-      workspaceController: createWorkspaceController(store, async () => selection) });
+      workspaceStore:store,workspaceController: createWorkspaceController(store, async () => selection) });
     windows.push(window); return window;
   };
   const ready = async (window: BrowserWindow) => {
@@ -71,10 +74,12 @@ async function run(): Promise<void> {
     // The production ImportPanel reads receipts after the workspace opens. Wait
     // for that operation before this harness independently opens the same store.
     await until(window, `document.querySelector('[data-import-state]')?.dataset.importState === 'ready'`);
-    const [id] = await readdir(internal); const summary = await store.open(id);
+    const ids=(await readdir(internal)).filter(name=>uuidSchema.safeParse(name).success);assert.equal(ids.length,1);
+    const [id] = ids; const summary = await store.open(id);
     assert.equal(summary.caseLabel, '合成案件 A');
-    assert.equal((await readdir(join(internal, id))).length, 6);
-    assert.deepEqual((await readdir(join(parent, '02_Agent脱敏材料'))).sort(), ['current.json', 'versions']);
+    assert.equal(summary.storageFormat,'activation-v2');
+    assert.deepEqual((await readdir(join(internal,id))).sort(),[...internalDirectories,'storage-format.v2.json'].sort());
+    assert.deepEqual((await readdir(join(parent, '02_Agent脱敏材料'))).sort(), ['activation-v2','publication-format.v2.json','versions']);
     checks.createWritesRealTrees = true;
     assert.equal(await execute(window, `Object.keys(window.caseWorkspace).join(',') === 'request' && typeof require === 'undefined' && typeof process === 'undefined'`), true);
     const denied = await execute(window, `window.caseWorkspace.request({protocolVersion:1, requestId:crypto.randomUUID(), action:'create', caseLabel:'B', path:'PRIVATE_PATH'})`);
@@ -94,7 +99,7 @@ async function run(): Promise<void> {
     checks.navigationAndReload = true;
     await click(window, 'create-workspace');
     await until(window, `document.querySelector('[data-workspace-error]')?.textContent.includes('WORKSPACE_COLLISION')`);
-    assert.deepEqual(await readdir(internal), [id]); checks.collisionPreservesCase = true;
+    assert.deepEqual((await readdir(internal)).filter(name=>uuidSchema.safeParse(name).success), [id]); checks.collisionPreservesCase = true;
     await capture(window, 'collision-960x640.png', 960, 640);
     window.destroy();
     selection = join(internal, id);
@@ -114,7 +119,7 @@ async function run(): Promise<void> {
     const sourceSha256 = Object.fromEntries(await Promise.all(sources.map(async (file) => [file, createHash('sha256').update((await readFile(join(root, file), 'utf8')).replace(/\r\n/g, '\n')).digest('hex')])));
     await writeFile(join(artifacts, 'workspace-acceptance.json'), JSON.stringify({ schemaVersion: 1, task: 'T02.1', status: 'passed',
       capturedAt: new Date().toISOString(), runtime: { electron: process.versions.electron, platform: process.platform },
-      checks, sourceSha256, screenshots,
+      storageFormat:summary.storageFormat,checks, sourceSha256, screenshots,
       pickerBoundary: 'Native folder picker selection substituted with synthetic paths; production renderer, preload, IPC, controller and filesystem store run unchanged.' }, null, 2) + '\n');
     console.log(JSON.stringify({ task: 'T02.1', status: 'passed', checks }));
   } finally {

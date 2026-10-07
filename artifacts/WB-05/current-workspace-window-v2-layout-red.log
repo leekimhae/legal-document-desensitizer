@@ -1,0 +1,27 @@
+# run-workspace-window: C:\Users\29628\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe tools/acceptance/run-workspace-window.mjs
+# timeout 2700000ms
+file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-workspace-window.mjs:18
+    child.once('close', (code) => { clearTimeout(timer); if (code !== 0 || timedOut) fail(Error(`Workspace acceptance failed: ${output}`)); else done(); });
+                                                                                          ^
+
+Error: Workspace acceptance failed: 
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+7 !== 6
+
+    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/out/main/workspace-acceptance.js:125:12) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 7,
+  expected: 6,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+    at ChildProcess.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/acceptance/run-workspace-window.mjs:18:91)
+    at Object.onceWrapper (node:events:631:26)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1141:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+
+Node.js v24.19.0

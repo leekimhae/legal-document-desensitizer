@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "task": "T02.3",
   "status": "passed",
-  "capturedAt": "2026-10-04T13:28:56.628Z",
+  "capturedAt": "2026-10-07T15:10:16.434Z",
   "checks": {
     "module": {
       "sourceRead": true,
@@ -351,21 +351,21 @@
   },
   "journalRemoved": true,
   "sourceSha256": {
-    "desktop/native/PathBroker.cs": "629bde0c6f4942ea33e0cfe22614da6b3c3fde875c73e38a029eb2c053341c40",
-    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
-    "desktop/electron/paths/path-grant-service.ts": "97011152ca8d1cd749a10df16c4c73e36f7fe410b691bed567c08c632bbd8cff",
-    "desktop/electron/import/import-store.ts": "09df55dabf20cfd18bedf1ed9316999f587517d24a0e5a69546e0280f58d507f",
+    "desktop/native/PathBroker.cs": "a9016438dc39c3999b1bcb0f69811cb1b8c04e6a58f4ce40580d76a359eb8dbd",
+    "desktop/electron/paths/native-broker.ts": "32e2263d49339d37dbd4fa87abe56a1ffe301bd6df54adfb8623fc50b4d446ab",
+    "desktop/electron/paths/path-grant-service.ts": "381d67b9f1b098f7e4d94aad8d955415e19d87b54fc6aa77456e8d2f02ddebc8",
+    "desktop/electron/import/import-store.ts": "cb99291114dcdc8e22a963848b3cbebacca11af3c74803d202385b7d38f4325d",
     "desktop/electron/import/source-path.ts": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
     "desktop/electron/import/source-copy.ts": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
     "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
-    "tools/windows/build-path-broker.mjs": "a8776213f4c33dbf4460bfc675fbcaa0ce535150c8a0b4f8b2c3fc5e401bb620",
+    "tools/windows/build-path-broker.mjs": "11342f5a8d92a9d9669c63f0ff486d9d85e4e21365221505753376c5ae653541",
     "tools/windows/path-acl-harness.ps1": "e003d9d6b90bd18a1c3d630e2bcc98f07c3ae101bfd624bd3012ec3db56242da",
     "tools/windows/AppContainerHarness.cs": "912c103a09a10410bb6e3719456b24673e338b0464847f6e4d5b5ed663a812b9",
     "python-core/tests/path_grants_probe.py": "dca58e5d23942293cefd0919fb51eefc6b0ec0f2f70808e3e0946dd210c9762d",
     "tools/acceptance/run-path-grants.mjs": "81273e8def827c024a8e23e14589026c180eb6e2840609e33a4d4cfaadaf6123",
     "tools/acceptance/synthetic-agent-release.mjs": "1b0ec1594aa0192e664cfd24cc675dee3a033abafa53708e4209905eb245da6d"
   },
-  "nativeBinarySha256": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+  "nativeBinarySha256": "2279db7c836e3a4cf0255f0858c0c844ca545c4ddc8e50167d5d4913e21c6459",
   "scope": "Synthetic zero-capability AppContainer probes consume production PathGrantService ACL leases. Agent reads only manifest-listed files; planner reads only named safe text and PNG files. Later files and the external publication root remain inaccessible to planner. This T02.3 regression does not exercise crash recovery; T02.5 tests recovery separately. Business sidecar/Agent startup remains a later task.",
   "temporaryRemoved": true
 }

@@ -9,15 +9,11 @@ import {PROFILES,EXCLUSIONS,ARCHIVE_ROOT} from '../portable/profile.mjs';
 import {selectRoots} from '../portable/walk.mjs';
 import {runJourneyProcess} from '../portable/journey-process.mjs';
 import {packagedFirstOutcome} from '../portable/packaged-release-ipc-report.mjs';
+import {packagedSourceBindings} from './packaged-source-bindings.mjs';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),evidence=join(repo,'artifacts/WB-05');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const streamSha=path=>new Promise((done,fail)=>{const hash=createHash('sha256');createReadStream(path).on('data',b=>hash.update(b)).on('error',fail).on('end',()=>done(hash.digest('hex')));});
-async function sourceBindings(){const paths=['tools/wb05/run-packaged-acceptance.mjs','tools/portable/profile.mjs','tools/portable/walk.mjs','tools/portable/journey-process.mjs',
-  'tools/portable/packaged-release-ipc-report.mjs','tests/fixtures/WB-04/synthetic-small-scan.pdf'];
- const walk=async directory=>{for(const item of await readdir(join(repo,directory),{withFileTypes:true})){const path=`${directory}/${item.name}`;
-   if(item.isDirectory())await walk(path);else if(/\.(?:ts|tsx|css|cs|mjs|py|json)$/u.test(item.name))paths.push(path);}};
- for(const directory of ['desktop','python-core/desensitizer_core','tools/portable/journey'])await walk(directory);
- return Object.fromEntries(await Promise.all(paths.sort().map(async path=>[path,sha(await readFile(join(repo,path)))])));}
+const sourceBindings=()=>packagedSourceBindings(repo);
 export function validPackagedWB05(value){
  const names=['extract','first','publish','restart'];return value?.scope==='wb05-packaged-real-ipc-ui'&&value.status==='passed'&&value.productionReady===false&&
   names.every(name=>value.phases.filter(row=>row.name===name&&row.exitCode===0&&!row.signal&&!row.timedOut&&!row.abandoned&&row.launchError===null).length===1)&&
@@ -36,7 +32,7 @@ async function main(){
    sourceBindingsBefore:await sourceBindings(),sourceBindingsAfter:{},packageBindings:{},phases:[],cleanup:{path:root,absent:false,nativeJournalCount:null,caseLeaseCount:null}};
  const reportPath=join(evidence,`packaged-acceptance-${runId}.json`),save=()=>writeFile(reportPath,JSON.stringify(report,null,2)+'\n');await save();
  const child=async(command,args,env,limitMs,name)=>{console.log(`WB05 packaged phase: ${name}`);const row=await runJourneyProcess(command,args,
-   {cwd:root,env,limitMs,name,outputPath:join(evidence,`packaged-${name}-${runId}.log`)});report.phases.push(row);await save();assert.equal(row.exitCode,0,name);assert.equal(row.signal,null);assert.equal(row.timedOut,false);return row;};
+   {cwd:root,env,limitMs,name,outputPath:join(evidence,`packaged-${name}-${runId}.log`)});row.outputSha256=await streamSha(row.outputPath);report.phases.push(row);await save();assert.equal(row.exitCode,0,name);assert.equal(row.signal,null);assert.equal(row.timedOut,false);return row;};
  try{
    const unpack=join(root,'package');await mkdir(unpack);await child(join(process.env.SystemRoot,'System32/tar.exe'),['-xf',archive,'-C',unpack],process.env,1800000,'extract');
    const packageRoot=join(unpack,ARCHIVE_ROOT),selected=selectRoots(PROFILES.find(row=>row.id==='full').roots.filter(row=>['app','native','engine'].includes(row.role)),{exclusions:EXCLUSIONS,rootDir:repo}).selected;

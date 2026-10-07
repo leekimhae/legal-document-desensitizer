@@ -1,0 +1,56 @@
+✔ WB05 package binding protocol accepts complete matching source and delivered bytes (0.5086ms)
+✖ WB05 package binding protocol refuses source removal and unregistered additions (0.4918ms)
+✖ WB05 package binding protocol refuses missing binaries and changed extracted payload (0.119ms)
+✖ WB05 package binding protocol rehashes current source and binaries rather than trusting the report (0.5746ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.9898
+
+✖ failing tests:
+
+test at tests\product\wb05-current-package-evidence.test.mjs:9:1
+✖ WB05 package binding protocol refuses source removal and unregistered additions (0.4918ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-current-package-evidence.test.mjs:10:89)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source binding coverage/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-current-package-evidence.test.mjs:13:1
+✖ WB05 package binding protocol refuses missing binaries and changed extracted payload (0.119ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-current-package-evidence.test.mjs:14:53)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /package binding coverage/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-current-package-evidence.test.mjs:17:1
+✖ WB05 package binding protocol rehashes current source and binaries rather than trusting the report (0.5746ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-current-package-evidence.test.mjs:18:2)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source drift/u,
+    operator: 'rejects',
+    diff: 'simple'
+  }

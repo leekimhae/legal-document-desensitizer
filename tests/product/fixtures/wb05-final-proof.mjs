@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {MEMBERSHIP,CATEGORY_NAMES,CLOSING_CHECK} from '../../../tools/regression/categories.mjs';
 import {REQUIRED_SOURCE_KEYS} from '../../../tools/wb05/final-acceptance.mjs';
+import {HISTORICAL_V1_PINS} from '../../../tools/wb05/historical-v1-evidence.mjs';
 const hash='a'.repeat(64),bindings=count=>Object.fromEntries(Array.from({length:count},(_,n)=>[`synthetic-${n}`,hash]));
 export function regressionProof(){return {task:'T09.1',mode:'full',status:'passed',productionReady:false,carriedFromPrevious:[],environment:{stoppedEarly:false},
  plan:{unclaimed:[],missing:[]},checks:Array.from({length:12},()=>({ok:true})),measurements:{filesPending:0,casesFailed:0,crashes:0,casesPassed:1000,
@@ -26,6 +27,7 @@ export function packagedProof(){const workspaceId=randomUUID(),materialId=random
 export function finalProof(){const sources={...bindings(201),...Object.fromEntries(REQUIRED_SOURCE_KEYS.map(key=>[key,hash]))};return {
  scope:'wb05-local-windows-synthetic-final',runId:randomUUID(),base:'a'.repeat(40),productionReady:false,powerLossTested:false,
  startedAt:'2026-10-07T00:00:00Z',endedAt:'2026-10-07T01:00:00Z',sourcesBefore:sources,sourcesAfter:structuredClone(sources),
+ legacyEvidence:Object.entries(HISTORICAL_V1_PINS.receipts).map(([path,sha256])=>({path,sha256,scope:HISTORICAL_V1_PINS.scope,commit:HISTORICAL_V1_PINS.commit,currentSource:false})),
  cleanup:{nativeBefore:[],nativeAfter:[],newOwnedRoots:[],newUnattributedTempEntries:[],newWorkspaceDirectories:[]},packageCurrent:true,packaged:packagedProof(),fullRegression:regressionProof(),
  steps:['full-regression','typecheck','lint','schema:check'].map(name=>({name,exitCode:0,signal:null,timedOut:false,logSha256:hash})),artifactBindings:bindings(6),
  findings:['WB05-11','WB05-12'].map(id=>({id,status:'passed-current-source',normalControl:true,mutationRefused:true}))};}

@@ -1,0 +1,132 @@
+✔ T09.4 historical v1 package measured had no recorded build drift (232.2519ms)
+✔ T09.4 historical v1 bound sources match their frozen accepted version (1050.4772ms)
+✔ historical v1 delivered IPC journey retains the exact accepted publication and restarted isolated reading receipt (227.551ms)
+✖ historical v1 actual-control UI journey retains frozen phases and screenshots without claiming current delivery (232.8589ms)
+✔ T02.5 historical v1 recovery window is pinned to the accepted pre-WB05 run (402.0009ms)
+fatal: path 'artifacts/WB-04/release-discard-setup-da970168-b709-4844-8980-f4575d5ea3b8.json' exists on disk, but not in 'd107490402575f937692a7cbe052f3b28731cdc1'
+✖ historical v1 discard window uses the pinned accepted run rather than a mutable latest file (283.8795ms)
+fatal: path 'artifacts/WB-04/cancel-matrix-prepare-first-3-171b9e06-886e-4ddd-9550-3f044a05be30.log' exists on disk, but not in 'd107490402575f937692a7cbe052f3b28731cdc1'
+✔ historical v1 adoption matrix retains frozen real-process outcomes and raw evidence (198.3454ms)
+✖ historical v1 cancel matrix retains frozen real-process outcomes and raw evidence (260.4971ms)
+fatal: path 'artifacts/WB-04b/sensitive-prepare-c3ed309b-cdc4-4224-affd-8927591e0922.json' exists on disk, but not in 'd107490402575f937692a7cbe052f3b28731cdc1'
+✖ historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing (286.0876ms)
+✖ historical v1 delivered sensitive window retains controls, claims and independent restart refusal (165.6241ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 5
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1407.1892
+
+✖ failing tests:
+
+test at tests\product\packaged-release-ui-acceptance-contract.test.mjs:6:1
+✖ historical v1 actual-control UI journey retains frozen phases and screenshots without claiming current delivery (232.8589ms)
+  AssertionError [ERR_ASSERTION]: UI journey is not bound to its fresh owned external root
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/packaged-release-ui-acceptance-contract.test.mjs:7:117)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\release-discard-window-acceptance-contract.test.mjs:5:1
+✖ historical v1 discard window uses the pinned accepted run rather than a mutable latest file (283.8795ms)
+  Error: Command failed: git show d107490402575f937692a7cbe052f3b28731cdc1:artifacts/WB-04/release-discard-setup-da970168-b709-4844-8980-f4575d5ea3b8.json
+  fatal: path 'artifacts/WB-04/release-discard-setup-da970168-b709-4844-8980-f4575d5ea3b8.json' exists on disk, but not in 'd107490402575f937692a7cbe052f3b28731cdc1'
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at readFrozenV1File (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb05/historical-v1-evidence.mjs:21:9)
+      at frozen (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/fixtures/wb05-historical-contract.mjs:6:27)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-discard-window-acceptance-contract.test.mjs:10:52)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17) {
+    status: 128,
+    signal: null,
+    output: [ null, <Buffer >, <Buffer 66 61 74 61 6c 3a 20 70 61 74 68 20 27 61 72 74 69 66 61 63 74 73 2f 57 42 2d 30 34 2f 72 65 6c 65 61 73 65 2d 64 69 73 63 61 72 64 2d 73 65 74 75 70 ... 114 more bytes> ],
+    pid: 10560,
+    stdout: <Buffer >,
+    stderr: <Buffer 66 61 74 61 6c 3a 20 70 61 74 68 20 27 61 72 74 69 66 61 63 74 73 2f 57 42 2d 30 34 2f 72 65 6c 65 61 73 65 2d 64 69 73 63 61 72 64 2d 73 65 74 75 70 ... 114 more bytes>
+  }
+
+test at tests\product\release-matrices-acceptance-contract.test.mjs:7:2
+✖ historical v1 cancel matrix retains frozen real-process outcomes and raw evidence (260.4971ms)
+  Error: Command failed: git show d107490402575f937692a7cbe052f3b28731cdc1:artifacts/WB-04/cancel-matrix-prepare-first-3-171b9e06-886e-4ddd-9550-3f044a05be30.log
+  fatal: path 'artifacts/WB-04/cancel-matrix-prepare-first-3-171b9e06-886e-4ddd-9550-3f044a05be30.log' exists on disk, but not in 'd107490402575f937692a7cbe052f3b28731cdc1'
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at readFrozenV1File (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb05/historical-v1-evidence.mjs:21:9)
+      at frozen (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/fixtures/wb05-historical-contract.mjs:6:27)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-matrices-acceptance-contract.test.mjs:15:55)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18) {
+    status: 128,
+    signal: null,
+    output: [ null, <Buffer >, <Buffer 66 61 74 61 6c 3a 20 70 61 74 68 20 27 61 72 74 69 66 61 63 74 73 2f 57 42 2d 30 34 2f 63 61 6e 63 65 6c 2d 6d 61 74 72 69 78 2d 70 72 65 70 61 72 65 ... 121 more bytes> ],
+    pid: 8836,
+    stdout: <Buffer >,
+    stderr: <Buffer 66 61 74 61 6c 3a 20 70 61 74 68 20 27 61 72 74 69 66 61 63 74 73 2f 57 42 2d 30 34 2f 63 61 6e 63 65 6c 2d 6d 61 74 72 69 78 2d 70 72 65 70 61 72 65 ... 121 more bytes>
+  }
+
+test at tests\product\release-sign-recovery-acceptance-contract.test.mjs:6:1
+✖ historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing (286.0876ms)
+  Error: Command failed: git show d107490402575f937692a7cbe052f3b28731cdc1:artifacts/WB-04b/sensitive-prepare-c3ed309b-cdc4-4224-affd-8927591e0922.json
+  fatal: path 'artifacts/WB-04b/sensitive-prepare-c3ed309b-cdc4-4224-affd-8927591e0922.json' exists on disk, but not in 'd107490402575f937692a7cbe052f3b28731cdc1'
+  
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at readFrozenV1File (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/wb05/historical-v1-evidence.mjs:21:9)
+      at frozen (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/fixtures/wb05-historical-contract.mjs:6:27)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-recovery-acceptance-contract.test.mjs:9:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17) {
+    status: 128,
+    signal: null,
+    output: [ null, <Buffer >, <Buffer 66 61 74 61 6c 3a 20 70 61 74 68 20 27 61 72 74 69 66 61 63 74 73 2f 57 42 2d 30 34 62 2f 73 65 6e 73 69 74 69 76 65 2d 70 72 65 70 61 72 65 2d 63 33 ... 111 more bytes> ],
+    pid: 25208,
+    stdout: <Buffer >,
+    stderr: <Buffer 66 61 74 61 6c 3a 20 70 61 74 68 20 27 61 72 74 69 66 61 63 74 73 2f 57 42 2d 30 34 62 2f 73 65 6e 73 69 74 69 76 65 2d 70 72 65 70 61 72 65 2d 63 33 ... 111 more bytes>
+  }
+
+test at tests\product\release-sign-recovery-acceptance-contract.test.mjs:17:1
+✖ historical v1 delivered sensitive window retains controls, claims and independent restart refusal (165.6241ms)
+  AssertionError [ERR_ASSERTION]: UI journey is not bound to its fresh owned external root
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-recovery-acceptance-contract.test.mjs:18:117)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

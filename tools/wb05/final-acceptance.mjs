@@ -7,6 +7,8 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {MEMBERSHIP,CATEGORY_NAMES,CLOSING_CHECK} from '../regression/categories.mjs';
 import {strictPackagedEvidence} from './packaged-proof.mjs';
+import {historicalV1Records,validHistoricalV1Records} from './historical-v1-evidence.mjs';
+import {verifyCurrentV2Package} from './current-package-evidence.mjs';
 export {strictPackagedEvidence} from './packaged-proof.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),evidence=join(root,'artifacts/WB-05');
 export const REQUIRED_WB05_FILES=[
@@ -14,6 +16,8 @@ export const REQUIRED_WB05_FILES=[
  'wb05-sign-job','wb05-controlled-material-sid','wb05-access-engine','wb05-access-lifecycle',
  'wb05-migration-native','wb05-migration-coordinator','wb05-migration-source','wb05-migration-ui','wb05-migration-ipc',
  'wb05-crash-recovery','wb05-publish-controller','wb05-legacy-client','native-build-reproducibility',
+ 'wb05-v2-workspace','wb05-product-format','wb05-case-storage','wb05-publication-recover','wb05-publication-intent',
+ 'wb05-current-package-evidence','wb05-historical-evidence',
 ].map(name=>`tests/product/${name}.test.mjs`);
 export const REQUIRED_SOURCE_KEYS=['desktop/electron/case/case-controller.ts','desktop/electron/case/head-fences.ts',
  'desktop/electron/workspace/migration-coordinator.ts','desktop/electron/release/release-publish-v2.ts','desktop/renderer/src/App.tsx',
@@ -41,7 +45,7 @@ export function finalAcceptancePassed(v){
    JSON.stringify(v.sourcesBefore)===JSON.stringify(v.sourcesAfter)&&v.cleanup.nativeBefore.length===0&&v.cleanup.nativeAfter.length===0&&
    v.cleanup.newOwnedRoots.length===0&&v.cleanup.newUnattributedTempEntries.length===0&&v.cleanup.newWorkspaceDirectories.length===0&&
    v.steps.length===4&&['full-regression','typecheck','lint','schema:check'].every(name=>v.steps.filter(row=>row.name===name&&row.exitCode===0&&!row.signal&&!row.timedOut&&/^[a-f0-9]{64}$/u.test(row.logSha256)).length===1)&&
-   fullRegressionPassed(v.fullRegression)&&strictPackagedEvidence(v.packaged)&&v.packageCurrent===true&&
+   fullRegressionPassed(v.fullRegression)&&strictPackagedEvidence(v.packaged)&&v.packageCurrent===true&&validHistoricalV1Records(v.legacyEvidence)&&
    ['WB05-11','WB05-12'].every(id=>v.findings.filter(row=>row.id===id&&row.status==='passed-current-source'&&row.normalControl===true&&row.mutationRefused===true).length===1)&&
    v.findings.length===2&&Object.keys(v.artifactBindings).length>=6&&Object.values(v.artifactBindings).every(hash=>/^[a-f0-9]{64}$/u.test(hash));
  }catch{return false;}
@@ -58,6 +62,8 @@ function nativeProcesses(){const result=spawnSync('powershell.exe',['-NoProfile'
  "@(Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object {$_.Name -in @('PathBroker.exe','SidecarHost.exe','MineruHost.exe','SecretPrompt.exe')} | Select-Object Name,ProcessId,ParentProcessId) | ConvertTo-Json -Compress"],{encoding:'utf8',windowsHide:true,timeout:30000});
  if(result.status!==0)throw Error('Native inventory unavailable');const text=result.stdout.trim();if(!text)return [];const parsed=JSON.parse(text);return Array.isArray(parsed)?parsed:[parsed];}
 async function verifyArtifacts(v,rootDirectory=root){for(const [path,digest]of Object.entries(v.artifactBindings))if(await streamSha(join(rootDirectory,path))!==digest)return false;
+ if(!validHistoricalV1Records(historicalV1Records(rootDirectory)))return false;
+ await verifyCurrentV2Package(rootDirectory);
  for(const [path,digest]of Object.entries(v.packaged.sourceBindingsBefore))if(await streamSha(join(rootDirectory,path))!==digest)return false;
  for(const [path,row]of Object.entries(v.packaged.packageBindings))if(await streamSha(join(rootDirectory,path))!==row.current)return false;
  return await streamSha(join(rootDirectory,v.packaged.archive.path))===v.packaged.archive.before;}
@@ -73,7 +79,7 @@ async function main(){
    cleanup:{nativeBefore,nativeAfter:[],newOwnedRoots:[],newUnattributedTempEntries:[],newWorkspaceDirectories:[]},packageCurrent:false};
  const path=join(evidence,`final-acceptance-${runId}.json`),save=async()=>{const bytes=JSON.stringify(v,null,2)+'\n';await writeFile(path,bytes);await writeFile(join(evidence,'final-acceptance.json'),bytes);};await save();
  try{
-   v.packaged=JSON.parse(await readFile(join(evidence,'packaged-acceptance.json'),'utf8'));if(!strictPackagedEvidence(v.packaged))throw Error('Packaged acceptance incomplete');
+   v.legacyEvidence=historicalV1Records(root);v.packaged=await verifyCurrentV2Package(root);
    for(const [name,row]of Object.entries(v.packaged.packageBindings))if(await streamSha(join(root,name))!==row.current)throw Error('Package drift '+name);
    for(const [name,digest]of Object.entries(v.packaged.sourceBindingsBefore))if(await streamSha(join(root,name))!==digest)throw Error('Package QA source drift '+name);
    v.packageCurrent=await streamSha(join(root,v.packaged.archive.path))===v.packaged.archive.before;if(!v.packageCurrent)throw Error('Package archive drift');

@@ -7,6 +7,11 @@ test('WB05 strict final proof accepts complete synthetic protocol evidence only'
  const v=finalProof();assert.equal(fullRegressionPassed(v.fullRegression),true);assert.equal(validPackagedWB05(v.packaged),true);assert.equal(finalAcceptancePassed(v),true);
 });
 const mutations={
+ 'missing historical identity':v=>{delete v.legacyEvidence;},
+ 'history claimed as current':v=>{v.legacyEvidence[0].currentSource=true;},
+ 'history scope relabeled':v=>{v.legacyEvidence[0].scope='current';},
+ 'history frozen commit replaced':v=>{v.legacyEvidence[0].commit='b'.repeat(40);},
+ 'history digest changed':v=>{v.legacyEvidence[0].sha256='b'.repeat(64);},
  'source drift':v=>{v.sourcesAfter[REQUIRED_SOURCE_KEYS[0]]='b'.repeat(64);},
  'missing native binding':v=>{delete v.sourcesBefore['out/native/PathBroker.exe'];delete v.sourcesAfter['out/native/PathBroker.exe'];},
  'nonzero exit':v=>{v.steps[0].exitCode=1;},'timeout':v=>{v.steps[0].timedOut=true;},

@@ -2,14 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {historical,frozen,verifyCurrentV2Package} from './fixtures/wb05-historical-contract.mjs';
 
 const ARTIFACT = 'artifacts/T09.4/journey-acceptance.json';
-const load = async () => JSON.parse(await readFile(ARTIFACT, 'utf8'));
+const load = async () => historical(ARTIFACT);
 const digestOf = async (path) => createHash('sha256')
-  .update((await readFile(path, 'utf8')).replace(/\r\n/g, '\n'), 'utf8').digest('hex');
+  .update(frozen(path).toString('utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex');
 const checkOf = (artifact, id) => artifact.checks.find((check) => check.id === id);
 
-test('T09.4 the packaged journey recorded all six steps in one fresh directory', async () => {
+test('T09.4 historical v1 the packaged journey recorded all six steps in one fresh directory', async () => {
   const artifact = await load();
   assert.equal(artifact.task, 'T09.4');
   assert.equal(artifact.schemaVersion, 1);
@@ -27,7 +28,7 @@ test('T09.4 the packaged journey recorded all six steps in one fresh directory',
   assert.ok(checkOf(artifact, 'every-session-ran-to-its-own-conclusion').ok);
 });
 
-test('T09.4 the published case can still be opened, which is what BUG-14 was', async () => {
+test('T09.4 historical v1 the published case can still be opened, which is what BUG-14 was', async () => {
   const artifact = await load();
   // The journey's own restart session runs *before* the publish, so the check above
   // is green without ever meeting a published folder.  This is the one that meets it.
@@ -41,7 +42,7 @@ test('T09.4 the published case can still be opened, which is what BUG-14 was', a
   assert.ok(artifact.measurements.engine.versionEntries.length >= 2);
 });
 
-test('T09.4 the package measured is a build of these sources', async () => {
+test('T09.4 historical v1 package measured had no recorded build drift', async () => {
   const artifact = await load();
   // A package one revision behind would print `passed` about a program nobody ships.
   assert.deepEqual(artifact.measurements.packageDrift.engine, [], 'the shipped engine is not this checkout');
@@ -53,7 +54,7 @@ test('T09.4 the package measured is a build of these sources', async () => {
   assert.equal(artifact.measurements.archive.sha256.length, 64);
 });
 
-test('T09.4 the Agent side was refused by name and handed nothing it should not have', async () => {
+test('T09.4 historical v1 the Agent side was refused by name and handed nothing it should not have', async () => {
   const artifact = await load();
   const read = checkOf(artifact, 'step-6-the-prohibited-marks-are-absent-from-every-material-and-the-required-ones-are-present');
   assert.ok(read?.ok, read?.detail ?? 'not recorded');
@@ -62,7 +63,7 @@ test('T09.4 the Agent side was refused by name and handed nothing it should not 
   assert.ok(artifact.measurements.engine.refusedCodes.every((code) => /^SENSITIVE_ACCESS_/.test(code)));
 });
 
-test('T09.4 every check explains itself, no two share a name, and the sweep is last', async () => {
+test('T09.4 historical v1 every check explains itself, no two share a name, and the sweep is last', async () => {
   const artifact = await load();
   const ids = artifact.checks.map((check) => check.id);
   assert.equal(new Set(ids).size, ids.length, 'a check id appears twice');
@@ -76,14 +77,14 @@ test('T09.4 every check explains itself, no two share a name, and the sweep is l
   assert.ok(artifact.knownLimitations.length >= 3);
 });
 
-test('T09.4 the artefact carries no material text', async () => {
+test('T09.4 historical v1 the artefact carries no material text', async () => {
   const artifact = await load();
   const material = await readFile('tests/fixtures/T04.3/synthetic-scan.pdf', 'utf8');
   const serialised = JSON.stringify(artifact);
   assert.ok(!serialised.includes(material.slice(0, 40)), 'the artefact quotes the material it measured');
 });
 
-test('T09.4 every bound source is the file on disk, including this contract test', async () => {
+test('T09.4 historical v1 bound sources match their frozen accepted version', async () => {
   const artifact = await load();
   const bound = Object.keys(artifact.sourceSha256);
   for (const required of [
@@ -101,3 +102,5 @@ test('T09.4 every bound source is the file on disk, including this contract test
     assert.equal(await digestOf(path), recorded, `${path}: the journey is not evidence about this file any more`);
   }
 });
+
+test('WB05 current v2 journey independently requires complete delivered-source binding and real IPC/UI',async()=>{await verifyCurrentV2Package();});

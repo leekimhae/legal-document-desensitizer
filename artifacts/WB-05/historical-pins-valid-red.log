@@ -1,0 +1,50 @@
+✔ WB05 frozen v1 receipt is identified as historical rather than current product evidence (85.5393ms)
+✖ WB05 pinned historical receipt rejects even a valid JSON mutation (79.9253ms)
+✖ WB05 history allowset refuses an unregistered old or current receipt (74.8834ms)
+✔ WB05 frozen accepted closeout remains synthetic and explicitly predates this task (75.3509ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 423.8172
+
+✖ failing tests:
+
+test at tests\product\wb05-historical-evidence.test.mjs:12:1
+✖ WB05 pinned historical receipt rejects even a valid JSON mutation (79.9253ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-historical-evidence.test.mjs:14:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /frozen receipt digest/u,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-historical-evidence.test.mjs:16:1
+✖ WB05 history allowset refuses an unregistered old or current receipt (74.8834ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-historical-evidence.test.mjs:17:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /unregistered historical receipt/u,
+    operator: 'throws',
+    diff: 'simple'
+  }

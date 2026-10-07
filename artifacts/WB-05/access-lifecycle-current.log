@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: grant binds the issued version; material read uses that exact binding
+ok 1 - grant binds the issued version; material read uses that exact binding
+  ---
+  duration_ms: 2.6826
+  type: 'test'
+  ...
+# Subtest: a lease expiring during a physical read returns no material or marker
+ok 2 - a lease expiring during a physical read returns no material or marker
+  ---
+  duration_ms: 0.5669
+  type: 'test'
+  ...
+# Subtest: revoke during an in-flight read prevents its answer from escaping
+ok 3 - revoke during an in-flight read prevents its answer from escaping
+  ---
+  duration_ms: 1.9859
+  type: 'test'
+  ...
+# Subtest: revoke reports recovery failure when an in-flight physical cleanup fails
+ok 4 - revoke reports recovery failure when an in-flight physical cleanup fails
+  ---
+  duration_ms: 0.5618
+  type: 'test'
+  ...
+# Subtest: version switch, expiry, revoke and case invalidation reject before a material returns
+ok 5 - version switch, expiry, revoke and case invalidation reject before a material returns
+  ---
+  duration_ms: 0.7592
+  type: 'test'
+  ...
+# Subtest: root markers are Main-mediated and still bind the original version
+ok 6 - root markers are Main-mediated and still bind the original version
+  ---
+  duration_ms: 0.8529
+  type: 'test'
+  ...
+# Subtest: a different version never reaches a material read job
+ok 7 - a different version never reaches a material read job
+  ---
+  duration_ms: 0.1509
+  type: 'test'
+  ...
+# Subtest: WB05 controlled access keeps its protected session private and releases exactly once
+ok 8 - WB05 controlled access keeps its protected session private and releases exactly once
+  ---
+  duration_ms: 2.9837
+  type: 'test'
+  ...
+# Subtest: WB05 revoke waits for an active read before closing its protected material handles
+ok 9 - WB05 revoke waits for an active read before closing its protected material handles
+  ---
+  duration_ms: 0.2882
+  type: 'test'
+  ...
+# Subtest: WB05 idle expiration reclaims the protected session without another read
+ok 10 - WB05 idle expiration reclaims the protected session without another read
+  ---
+  duration_ms: 67.8142
+  type: 'test'
+  ...
+# Subtest: WB05 cancellation after issuing a session releases it before returning cancellation
+ok 11 - WB05 cancellation after issuing a session releases it before returning cancellation
+  ---
+  duration_ms: 0.3638
+  type: 'test'
+  ...
+# Subtest: WB05 a failed protected-session cleanup closes further access and cannot report reclaimed
+ok 12 - WB05 a failed protected-session cleanup closes further access and cannot report reclaimed
+  ---
+  duration_ms: 0.4717
+  type: 'test'
+  ...
+# Subtest: WB05 invalidation while issuing a session reclaims the late result instead of creating a grant
+ok 13 - WB05 invalidation while issuing a session reclaims the late result instead of creating a grant
+  ---
+  duration_ms: 0.2659
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 745.2462

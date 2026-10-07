@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: grant binds the issued version; material read uses that exact binding
+ok 1 - grant binds the issued version; material read uses that exact binding
+  ---
+  duration_ms: 2.7817
+  type: 'test'
+  ...
+# Subtest: a lease expiring during a physical read returns no material or marker
+ok 2 - a lease expiring during a physical read returns no material or marker
+  ---
+  duration_ms: 0.4388
+  type: 'test'
+  ...
+# Subtest: revoke during an in-flight read prevents its answer from escaping
+ok 3 - revoke during an in-flight read prevents its answer from escaping
+  ---
+  duration_ms: 2.7489
+  type: 'test'
+  ...
+# Subtest: revoke reports recovery failure when an in-flight physical cleanup fails
+ok 4 - revoke reports recovery failure when an in-flight physical cleanup fails
+  ---
+  duration_ms: 0.8819
+  type: 'test'
+  ...
+# Subtest: version switch, expiry, revoke and case invalidation reject before a material returns
+ok 5 - version switch, expiry, revoke and case invalidation reject before a material returns
+  ---
+  duration_ms: 0.7748
+  type: 'test'
+  ...
+# Subtest: root markers are Main-mediated and still bind the original version
+ok 6 - root markers are Main-mediated and still bind the original version
+  ---
+  duration_ms: 0.8576
+  type: 'test'
+  ...
+# Subtest: a different version never reaches a material read job
+ok 7 - a different version never reaches a material read job
+  ---
+  duration_ms: 0.1514
+  type: 'test'
+  ...
+# Subtest: WB05 controlled access keeps its protected session private and releases exactly once
+ok 8 - WB05 controlled access keeps its protected session private and releases exactly once
+  ---
+  duration_ms: 2.5824
+  type: 'test'
+  ...
+# Subtest: WB05 revoke waits for an active read before closing its protected material handles
+ok 9 - WB05 revoke waits for an active read before closing its protected material handles
+  ---
+  duration_ms: 0.2751
+  type: 'test'
+  ...
+# Subtest: WB05 idle expiration reclaims the protected session without another read
+ok 10 - WB05 idle expiration reclaims the protected session without another read
+  ---
+  duration_ms: 67.099
+  type: 'test'
+  ...
+# Subtest: WB05 cancellation after issuing a session releases it before returning cancellation
+ok 11 - WB05 cancellation after issuing a session releases it before returning cancellation
+  ---
+  duration_ms: 0.3653
+  type: 'test'
+  ...
+# Subtest: WB05 a failed protected-session cleanup closes further access and cannot report reclaimed
+ok 12 - WB05 a failed protected-session cleanup closes further access and cannot report reclaimed
+  ---
+  duration_ms: 0.7736
+  type: 'test'
+  ...
+# Subtest: WB05 invalidation while issuing a session reclaims the late result instead of creating a grant
+ok 13 - WB05 invalidation while issuing a session reclaims the late result instead of creating a grant
+  ---
+  duration_ms: 0.2561
+  type: 'test'
+  ...
+# Subtest: WB05 controlled worker ACL reaches only its bound file and traversal anchors
+ok 14 - WB05 controlled worker ACL reaches only its bound file and traversal anchors
+  ---
+  duration_ms: 1382.455
+  type: 'test'
+  ...
+# Subtest: WB05 interrupted controlled worker journal reclaims only derived registered-v2 targets
+ok 15 - WB05 interrupted controlled worker journal reclaims only derived registered-v2 targets
+  ---
+  duration_ms: 1438.15
+  type: 'test'
+  ...
+# Subtest: WB05 direct filesystem Agent grants continue to refuse v2 roots
+ok 16 - WB05 direct filesystem Agent grants continue to refuse v2 roots
+  ---
+  duration_ms: 1595.2899
+  type: 'test'
+  ...
+# Subtest: WB05 a protected grant pins actual publication bytes until explicit release
+ok 17 - WB05 a protected grant pins actual publication bytes until explicit release
+  ---
+  duration_ms: 1502.6868
+  type: 'test'
+  ...
+# Subtest: WB05 identical release and manifest with a newer activation invalidate the protected grant
+ok 18 - WB05 identical release and manifest with a newer activation invalidate the protected grant
+  ---
+  duration_ms: 1440.3385
+  type: 'test'
+  ...
+# Subtest: WB05 late extra names are preserved and never admitted into a controlled read
+ok 19 - WB05 late extra names are preserved and never admitted into a controlled read
+  ---
+  duration_ms: 1480.119
+  type: 'test'
+  ...
+# Subtest: WB05 protected access rejects another owner and carries the explicit publication changed refusal
+ok 20 - WB05 protected access rejects another owner and carries the explicit publication changed refusal
+  ---
+  duration_ms: 1345.6285
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11470.0794

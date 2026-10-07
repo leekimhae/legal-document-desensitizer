@@ -67,6 +67,7 @@ const releasePathMessages: Readonly<Record<string, string>> = Object.freeze({
   PATH_EXPIRED: '该授权已到期，请重新授权。',
   PATH_REVOKED: '该授权已被撤权或会话已关闭。',
   PATH_RECOVERY: '中断恢复尚未完成或记录校验失败，已阻止继续处理。请保留现场并检查目录权限。',
+  PUBLICATION_CHANGED: '发布版本已变化，本次授权已失效，请重新申请授权。',
 });
 
 // §4.3.1: the 17 new codes belong to *both* new contracts.  A code that only one
@@ -86,7 +87,7 @@ export const releasePassthroughCodeSchema = casePassthroughCodeSchema;
  *  WB-04b families). */
 export const releaseErrorCodeSchema = z.union([releaseOwnedCodeSchema,
   releasePassthroughCodeSchema, releasePathCodeSchema, releasePublishCodeSchema, sensitiveSignCodeSchema,
-  sensitiveRecoveryCodeSchema, sensitiveAuditCodeSchema, sensitiveIntegrityCodeSchema]);
+  sensitiveRecoveryCodeSchema, sensitiveAuditCodeSchema, sensitiveIntegrityCodeSchema,z.literal('PUBLICATION_CHANGED')]);
 /** The type has to be the schema's own, not the case channel's: `CaseErrorCode`
  *  is the union of the case arms only, so aliasing it would have made every
  *  `PATH_*` and `SENSITIVE_PUBLISH_*` refusal a type error at the point of use -

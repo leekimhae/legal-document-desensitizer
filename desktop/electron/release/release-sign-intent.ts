@@ -119,7 +119,7 @@ export async function openSignIntent(broker: NativePathBroker, caseRoot: string,
       decision.row.stableDigest !== sha(canonicalJson(replay)))) return refuse('IDEMPOTENCY_DIVERGENCE');
   let pending: LedgerRow | null = null;
   const operationId = randomUUID();
-  return { replay, before, operationId,
+  return { replay, before, operationId,hasPending:()=>pending!==null,
     async begin(raw: unknown, inputDigest: string): Promise<void> {
       if (replay !== null || pending !== null) return refuse('DUPLICATE_IN_FLIGHT');
       const parsed = signatureCalculationSchema.safeParse(raw);

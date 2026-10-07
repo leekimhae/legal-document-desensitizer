@@ -1,0 +1,30 @@
+✖ WB05 publication change during a read returns its retirement reason after the job exits (2.0959ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 345.1149
+
+✖ failing tests:
+
+test at tests\product\wb05-access-lifecycle.test.mjs:17:1
+✖ WB05 publication change during a read returns its retirement reason after the job exits (2.0959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'CANCELLED'
+  - 'PUBLICATION_CHANGED'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-access-lifecycle.test.mjs:24:41)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'CANCELLED',
+    expected: 'PUBLICATION_CHANGED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

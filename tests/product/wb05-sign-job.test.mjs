@@ -82,6 +82,19 @@ test('WB05 lost signature append reply retains operationId and retry observes th
  const replay=await controller.sign({...f.input,requestId:randomUUID()},()=>true,f.signal);assert.equal(replay.ok,true);assert.equal(f.calls(),1);
  assert.equal((await readFile(f.ledger,'utf8')).trim().split('\n').length,1);
 });
+test('WB05 lost pending-intent acknowledgement returns its operationId before any signature append',async t=>{
+ const f=await fixture(t),original=NativePathBroker.prototype.append;
+ const controller=createReleaseSignController({signJob:(input,signal)=>runReleaseSignJob(f.deps,input,signal)});
+ let injected=false;
+ NativePathBroker.prototype.append=async function(path,bytes,...args){const result=await original.call(this,path,bytes,...args);
+  if(!injected&&path.replaceAll('\\','/').endsWith('/state-v2/.idempotency.append.v2.jsonl')&&bytes.toString().includes('"state":"pending"')){
+   injected=true;throw Error('lost pending intent acknowledgement');}return result;};
+ let uncertain;try{uncertain=await controller.sign(f.input,()=>true,f.signal);}finally{NativePathBroker.prototype.append=original;}
+ assert.equal(injected,true);assert.equal(uncertain.error.code,'IDEMPOTENCY_INDETERMINATE');assert.match(uncertain.error.operationId,/^[a-f0-9-]{36}$/);
+ await assert.rejects(access(f.ledger));
+ const retry=await controller.sign({...f.input,requestId:randomUUID()},()=>true,f.signal);assert.equal(retry.ok,true);
+ assert.equal((await readFile(f.ledger,'utf8')).trim().split('\n').length,1);
+});
 test('WB05 Main commits an actual isolated v2 calculation and replays without another host',async t=>{
  const f=await fixture(t),stages=[];delete f.deps.calculationJob;f.deps.onStage=stage=>stages.push(stage);
  const result=await runReleaseSignJob(f.deps,f.input,f.signal),stageCount=stages.length;

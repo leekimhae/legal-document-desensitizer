@@ -1,0 +1,24 @@
+✖ WB05 v2 controlled boundary is virtual and its instructions require mediated reads (1544.9092ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1960.991
+
+✖ failing tests:
+
+test at tests\product\wb05-access-engine.test.mjs:13:1
+✖ WB05 v2 controlled boundary is virtual and its instructions require mediated reads (1544.9092ms)
+  Error: WORKSPACE_VERSION
+      at WorkspaceStore.importContext (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/workspace/workspace-store.ts:160:45)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async issueReleaseAccessBinding (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/release-access-engine-session.ts:44:24)
+      at async fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-access-engine.test.mjs:10:15)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-access-engine.test.mjs:14:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'WORKSPACE_VERSION'
+  }

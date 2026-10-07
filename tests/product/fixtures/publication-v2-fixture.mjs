@@ -7,11 +7,12 @@ import {randomUUID,createHash} from 'node:crypto';
 import {WorkspaceStore} from '../../../desktop/electron/workspace/workspace-store.ts';
 import {NativePathBroker} from '../../../desktop/electron/paths/native-broker.ts';
 export const sha=b=>createHash('sha256').update(b).digest('hex');
-export async function publicationV2Fixture(t){
- const root=await mkdtemp(join(tmpdir(),'wb05-prepare-job-')),internal=join(root,'internal'),external=join(root,'external');
+export async function publicationV2Fixture(t,options={}){
+ const root=await mkdtemp(options.rootPrefix??join(tmpdir(),'wb05-prepare-job-')),internal=join(root,'internal'),external=join(root,'external');
  await mkdir(internal);await mkdir(external);const store=new WorkspaceStore(internal,'0.1.0'),created=await store.createV2(external,'合成发布准备');
  const context=await store.businessContext(created.workspaceId),broker=new NativePathBroker();
- t.after(async()=>{await broker.close();await rm(root,{recursive:true,force:true});});
+ const cleanup=[];
+ t.after(async()=>{try{for(const callback of cleanup.reverse())await callback();}finally{await broker.close();await rm(root,{recursive:true,force:true});}});
  const releaseId=randomUUID(),documentId=randomUUID(),job=join(context.caseRoot,'02_解析中间产物',randomUUID()),packagePath=join(job,'publish-safe-text');
  const script=String.raw`import sys
 from pathlib import Path
@@ -35,5 +36,5 @@ root=Path(package)
  const input={workspaceId:created.workspaceId,releaseId,safeText,safePages:[{sha256:digest,bytes:body.length,
   identity:(await broker.inspect(join(pages,digest+'.png'))).identity}],
   publicationBinding:{workspaceId:created.workspaceId,epochId:context.storage.publication.epochId}};
- return {root,store,context,broker,input,deps:{store,installRoot:resolve('.'),recoveryRoot:join(root,'recovery')}};
+ return {root,store,context,broker,input,addCleanup:callback=>cleanup.push(callback),deps:{store,installRoot:resolve('.'),recoveryRoot:join(root,'recovery')}};
 }

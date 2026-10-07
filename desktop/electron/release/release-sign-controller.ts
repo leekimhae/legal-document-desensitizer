@@ -17,7 +17,6 @@ export function createReleaseSignController(deps: ReleaseSignDeps) {
       try {
         const raw = await deps.signJob(input, signal);
         if (!alive()) return releaseFailure(input.requestId, 'FORBIDDEN');
-        if (signal.aborted) return releaseFailure(input.requestId, 'CANCELLED');
         const parsed = releaseSignedSchema.safeParse(raw);
         if (!parsed.success) return releaseFailure(input.requestId, 'INVALID_RESPONSE');
         const response: ReleaseResponse = { protocolVersion: 1, requestId: input.requestId,

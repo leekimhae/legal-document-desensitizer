@@ -11,6 +11,10 @@ import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
 import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { inspectorGrantTtl } from './release-engine-session.ts';
+import {releaseBusinessContext} from './publication-context.ts';
+import {issueProtectedReleaseAccess,withProtectedReleaseAccess} from './protected-release-access.ts';
+import {renderControlledAgentInstructions} from '../../shared/agent-instructions.ts';
+import {runProtectedMaterialJob} from './protected-material-job.ts';
 
 export interface ReleaseAccessEngineDeps {
   store: WorkspaceStore;
@@ -23,6 +27,7 @@ export interface ReleaseAccessBinding {
   workspaceId: string;
   releaseId: string;
   manifestSha256: string;
+  privateSessionId?:string;
 }
 
 function binding(workspaceId: string): GrantBinding {
@@ -39,9 +44,10 @@ function sameVersion(left: { releaseId: string; manifestSha256: string },
 /** Grant issuance observes a fully checked published version, then immediately
  * reclaims that probe. The caller stores only its public version/digest pair. */
 export async function issueReleaseAccessBinding(deps: ReleaseAccessEngineDeps,
-  workspaceId: string, signal: AbortSignal) {
+  workspaceId: string, signal: AbortSignal,ttlMs=60000) {
   if (signal.aborted) throw new SidecarError('CANCELLED');
-  const { caseRoot } = await deps.store.importContext(workspaceId);
+  const { caseRoot,storage } = await releaseBusinessContext(deps.store,workspaceId);
+  if(storage)return issueProtectedReleaseAccess(storage,ttlMs,signal);
   return await withCaseLock(caseRoot, async () => {
     const grants = new PathGrantService(deps.store);
     const owner = binding(workspaceId);
@@ -67,7 +73,9 @@ export async function readReleaseBoundary(deps: ReleaseAccessEngineDeps,
   input: ReleaseAccessBinding & { path: 'AGENTS.md' | 'current.json' },
   signal: AbortSignal): Promise<Buffer> {
   if (signal.aborted) throw new SidecarError('CANCELLED');
-  const { caseRoot } = await deps.store.importContext(input.workspaceId);
+  const { caseRoot,storage } = await releaseBusinessContext(deps.store,input.workspaceId);
+  if(storage)return withProtectedReleaseAccess(input,signal,async()=>Buffer.from(input.path==='AGENTS.md'
+    ?renderControlledAgentInstructions():JSON.stringify({schemaVersion:1,releaseId:input.releaseId,manifestSha256:input.manifestSha256})+'\n'));
   return await withCaseLock(caseRoot, async () => {
     const grants = new PathGrantService(deps.store);
     const owner = binding(input.workspaceId);
@@ -93,9 +101,11 @@ export async function readReleaseBoundary(deps: ReleaseAccessEngineDeps,
  * Main reissues a checking grant after the worker exits before returning text. */
 export async function runReleaseAccessMaterialJob(deps: ReleaseAccessEngineDeps,
   input: ReleaseAccessBinding & { path: string }, signal: AbortSignal) {
+  const context=await releaseBusinessContext(deps.store,input.workspaceId);
+  if(context.storage)return runProtectedMaterialJob(deps,input,signal);
   const timeoutMs = deps.timeoutMs ?? 60_000;
   const ttlMs = inspectorGrantTtl(timeoutMs);
-  const { caseRoot, publishRoot } = await deps.store.importContext(input.workspaceId);
+  const { caseRoot, publishRoot } = context;
   return await withCaseLock(caseRoot, async () => {
     const grants = new PathGrantService(deps.store);
     const owner = binding(input.workspaceId);

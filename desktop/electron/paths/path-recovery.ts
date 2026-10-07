@@ -13,6 +13,7 @@ import { publicationLogPaths, publisherPaths } from './publisher-paths.ts';
 import { containedRecoveryLeaseSchema, reclaimContainedRecoveryAcl } from './contained-recovery-lease.ts';
 import {privateCandidateOwnershipSchema,cleanupPrivatePublicationCandidate} from '../release/private-publication-candidate.ts';
 import type {V2StorageContext} from '../workspace/v2-workspace.ts';
+import {controlledMaterialLeaseSchema,reclaimControlledMaterialAcl} from './controlled-material-lease.ts';
 
 const identity=z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
 const resource=z.strictObject({path:z.string().max(1024),identity,anchor:z.string().max(1024),anchorIdentity:identity,sha256:z.string().regex(/^[0-9a-f]{64}$/).optional()});
@@ -81,7 +82,7 @@ const leaseV9=z.strictObject({schemaVersion:z.literal(9),role:z.literal('publish
 const leaseV11=leaseV8.extend({schemaVersion:z.literal(11),role:z.literal('preparer-safe-text'),candidateIdentity:identity,
   targets:z.array(z.strictObject({resource,access:z.enum(['anchor','output'])})).min(8).max(10)});
 const leaseV12=leaseV11.extend({schemaVersion:z.literal(12),privateCandidate:privateCandidateOwnershipSchema});
-const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5,leaseV6,leaseV7,leaseV8,leaseV9,containedRecoveryLeaseSchema,leaseV11,leaseV12]);
+const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5,leaseV6,leaseV7,leaseV8,leaseV9,containedRecoveryLeaseSchema,leaseV11,leaseV12,controlledMaterialLeaseSchema]);
 // Match the Native broker's single-read ceiling. Reject oversized UTF-8 records
 // before a journal or an ACE exists; ordinary workspace records stay at 256 KiB.
 export const PATH_LEASE_MAX_BYTES=1024*1024;
@@ -184,6 +185,11 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
       await removeOwned(broker,journal,root);return 1;
     }
     const {publishRoot,storage}=await context();
+    if(lease.schemaVersion===13){
+      if(!storage||storage.caseRoot!==root||storage.publishRoot!==publishRoot||storage.workspaceId!==id)recoveryFailed();
+      try{await reclaimControlledMaterialAcl(broker,storage,lease);}catch{recoveryFailed();}
+      await removeOwned(broker,journal,root);return 1;
+    }
     let missingCandidate:string|undefined;
     if(lease.schemaVersion===12&&(!storage||storage.caseRoot!==root||storage.workspaceId!==id||storage.case.rootIdentity!==caseIdentity||
       lease.privateCandidate.jobId!==lease.binding.jobId))recoveryFailed();

@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: WB05 real zero-capability SID reads only its leaf and loses access after reclaim
+not ok 1 - WB05 real zero-capability SID reads only its leaf and loses access after reclaim
+  ---
+  duration_ms: 1935.758
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-controlled-material-sid.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: 'Harness failed: ACL_PROBE_FAILED at probe'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/fixtures/path-acl-harness.mjs:14:57)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2230.8283

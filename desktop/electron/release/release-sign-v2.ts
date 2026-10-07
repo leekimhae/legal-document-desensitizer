@@ -52,6 +52,6 @@ export async function runReleaseSignV2(deps:ReleaseSignJobDeps,context:V2Storage
    await appendArtifactLine(scope.broker,context.caseRoot,SIGNATURE_ARTIFACT,prepared.line,
     intent.before?.length??null,intent.before===null?null:normalizedDigest(intent.before));
    return await intent.complete();
-  },undefined,scope);}catch(error){if(pending)throw new SignatureOutcomeUncertain(intent.operationId);throw error;}
+  },undefined,scope);}catch(error){if(pending||intent.hasPending())throw new SignatureOutcomeUncertain(intent.operationId);throw error;}
  }finally{await publication.releaseHead(head.leaseId);}
 }

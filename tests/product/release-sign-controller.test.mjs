@@ -65,3 +65,8 @@ test('signature record digest keeps its pinned 32 hex width; release bindings ke
   assert.equal(releaseResponseSchema.safeParse({ ...response,
     result: { ...result, recordDigest: 'c'.repeat(64) } }).success, false);
 });
+test('sign controller preserves a committed signature when cancellation arrives after completion',async()=>{
+ const {createReleaseSignController}=await import('../../desktop/electron/release/release-sign-controller.ts');
+ const abort=new AbortController(),controller=createReleaseSignController({signJob:async()=>{abort.abort();return result;}});
+ assert.equal((await controller.sign(input,()=>true,abort.signal)).ok,true);
+});

@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: grant binds the issued version; material read uses that exact binding
+ok 1 - grant binds the issued version; material read uses that exact binding
+  ---
+  duration_ms: 2.9521
+  type: 'test'
+  ...
+# Subtest: a lease expiring during a physical read returns no material or marker
+ok 2 - a lease expiring during a physical read returns no material or marker
+  ---
+  duration_ms: 0.4478
+  type: 'test'
+  ...
+# Subtest: revoke during an in-flight read prevents its answer from escaping
+ok 3 - revoke during an in-flight read prevents its answer from escaping
+  ---
+  duration_ms: 1.8396
+  type: 'test'
+  ...
+# Subtest: revoke reports recovery failure when an in-flight physical cleanup fails
+ok 4 - revoke reports recovery failure when an in-flight physical cleanup fails
+  ---
+  duration_ms: 0.5975
+  type: 'test'
+  ...
+# Subtest: version switch, expiry, revoke and case invalidation reject before a material returns
+ok 5 - version switch, expiry, revoke and case invalidation reject before a material returns
+  ---
+  duration_ms: 0.927
+  type: 'test'
+  ...
+# Subtest: root markers are Main-mediated and still bind the original version
+ok 6 - root markers are Main-mediated and still bind the original version
+  ---
+  duration_ms: 0.9761
+  type: 'test'
+  ...
+# Subtest: a different version never reaches a material read job
+ok 7 - a different version never reaches a material read job
+  ---
+  duration_ms: 0.1625
+  type: 'test'
+  ...
+# Subtest: sign request admits exactly the approved scalar binding
+ok 8 - sign request admits exactly the approved scalar binding
+  ---
+  duration_ms: 2.7137
+  type: 'test'
+  ...
+# Subtest: sign returns fixed metadata bound to request, never document or ledger
+ok 9 - sign returns fixed metadata bound to request, never document or ledger
+  ---
+  duration_ms: 3.5772
+  type: 'test'
+  ...
+# Subtest: existing signature refusals remain named channel responses
+ok 10 - existing signature refusals remain named channel responses
+  ---
+  duration_ms: 0.8303
+  type: 'test'
+  ...
+# Subtest: sign controller checks liveness, cancellation and the exact job answer
+ok 11 - sign controller checks liveness, cancellation and the exact job answer
+  ---
+  duration_ms: 64.1113
+  type: 'test'
+  ...
+# Subtest: signature record digest keeps its pinned 32 hex width; release bindings keep 64
+ok 12 - signature record digest keeps its pinned 32 hex width; release bindings keep 64
+  ---
+  duration_ms: 0.5135
+  type: 'test'
+  ...
+# Subtest: sign controller preserves a committed signature when cancellation arrives after completion
+ok 13 - sign controller preserves a committed signature when cancellation arrives after completion
+  ---
+  duration_ms: 0.194
+  type: 'test'
+  ...
+# Subtest: WB05 publication activation retires protected access with PUBLICATION_CHANGED
+ok 14 - WB05 publication activation retires protected access with PUBLICATION_CHANGED
+  ---
+  duration_ms: 1.2305
+  type: 'test'
+  ...
+# Subtest: WB05 controlled access keeps its protected session private and releases exactly once
+ok 15 - WB05 controlled access keeps its protected session private and releases exactly once
+  ---
+  duration_ms: 1.978
+  type: 'test'
+  ...
+# Subtest: WB05 revoke waits for an active read before closing its protected material handles
+ok 16 - WB05 revoke waits for an active read before closing its protected material handles
+  ---
+  duration_ms: 0.269
+  type: 'test'
+  ...
+# Subtest: WB05 idle expiration reclaims the protected session without another read
+ok 17 - WB05 idle expiration reclaims the protected session without another read
+  ---
+  duration_ms: 69.2683
+  type: 'test'
+  ...
+# Subtest: WB05 cancellation after issuing a session releases it before returning cancellation
+ok 18 - WB05 cancellation after issuing a session releases it before returning cancellation
+  ---
+  duration_ms: 0.508
+  type: 'test'
+  ...
+# Subtest: WB05 a failed protected-session cleanup closes further access and cannot report reclaimed
+ok 19 - WB05 a failed protected-session cleanup closes further access and cannot report reclaimed
+  ---
+  duration_ms: 0.2884
+  type: 'test'
+  ...
+# Subtest: WB05 invalidation while issuing a session reclaims the late result instead of creating a grant
+ok 20 - WB05 invalidation while issuing a session reclaims the late result instead of creating a grant
+  ---
+  duration_ms: 0.1875
+  type: 'test'
+  ...
+# Subtest: WB05 Main signs protected v2 facts and replays one exact head attestation
+ok 21 - WB05 Main signs protected v2 facts and replays one exact head attestation
+  ---
+  duration_ms: 3357.0025
+  type: 'test'
+  ...
+# Subtest: WB05 a new activated head during calculation refuses before signature append
+ok 22 - WB05 a new activated head during calculation refuses before signature append
+  ---
+  duration_ms: 2555.3549
+  type: 'test'
+  ...
+# Subtest: WB05 rollback to identical material requires a fresh head signature and token
+ok 23 - WB05 rollback to identical material requires a fresh head signature and token
+  ---
+  duration_ms: 4538.0614
+  type: 'test'
+  ...
+# Subtest: WB05 signature append excludes a token already used by a case generation
+ok 24 - WB05 signature append excludes a token already used by a case generation
+  ---
+  duration_ms: 2195.2025
+  type: 'test'
+  ...
+# Subtest: WB05 lost signature append reply retains operationId and retry observes the exact line
+ok 25 - WB05 lost signature append reply retains operationId and retry observes the exact line
+  ---
+  duration_ms: 3192.8388
+  type: 'test'
+  ...
+# Subtest: WB05 lost pending-intent acknowledgement returns its operationId before any signature append
+ok 26 - WB05 lost pending-intent acknowledgement returns its operationId before any signature append
+  ---
+  duration_ms: 3534.9201
+  type: 'test'
+  ...
+# Subtest: WB05 Main commits an actual isolated v2 calculation and replays without another host
+ok 27 - WB05 Main commits an actual isolated v2 calculation and replays without another host
+  ---
+  duration_ms: 93103.5118
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113737.8088

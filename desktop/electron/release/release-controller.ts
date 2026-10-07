@@ -32,6 +32,7 @@ import { createReleaseAccessController, type ReleaseAccessDeps }
   from './release-access-controller.ts';
 import { issueReleaseAccessBinding, readReleaseBoundary,
   runReleaseAccessMaterialJob } from './release-access-engine-session.ts';
+import {releaseProtectedReleaseAccess} from './protected-release-access.ts';
 import { createReleaseSignController, type ReleaseSignDeps } from './release-sign-controller.ts';
 import { runReleaseSignJob, readPublishedSigningBinding } from './release-sign-job.ts';
 import { signRequestDigest } from './release-sign-intent.ts';
@@ -61,6 +62,7 @@ export interface ReleaseControllerOptions {
   accessIssue?: ReleaseAccessDeps['issue'];
   accessRead?: ReleaseAccessDeps['read'];
   accessBoundary?: ReleaseAccessDeps['readBoundary'];
+  accessRelease?:ReleaseAccessDeps['release'];
   signJob?: ReleaseSignDeps['signJob'];
   recoveryOpen?: ReleaseRecoveryDeps['open'];
   recoveryReplay?: ReleaseRecoveryDeps['replay'];
@@ -140,14 +142,15 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
     readPointer: (workspaceId) => readAdoptionPointer(deps.store, workspaceId),
     recoverJob: (input, signal) => recoverJob(input, signal) });
   const access = createReleaseAccessController({
-    issue: deps.accessIssue ?? ((workspaceId, signal) =>
+    issue: deps.accessIssue ?? ((workspaceId, signal,ttlMs) =>
       issueReleaseAccessBinding({ store: deps.store,
         installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot },
-      workspaceId, signal)),
+      workspaceId, signal,ttlMs)),
     read: deps.accessRead ?? ((input, signal) =>
       runReleaseAccessMaterialJob({ store: deps.store,
         installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot },
       input, signal)),
+    release:deps.accessRelease??releaseProtectedReleaseAccess,
     readBoundary: deps.accessBoundary ?? ((input, signal) =>
       readReleaseBoundary({ store: deps.store,
         installRoot: deps.installRoot, recoveryRoot: deps.recoveryRoot },
@@ -178,6 +181,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
       // Native supervision owns prepare/run/cleanup deadlines. A second 30s
       // timer reported legitimate measured 34-40s cleanup as failed isolation.
       await Promise.allSettled([...completing]);
+      if(!(await access.reclaim())){isolationFailed=true;return false;}
       return running.size === 0 && !isolationFailed;
     },
     async handle(raw: unknown, alive: () => boolean): Promise<ReleaseResponse> {
@@ -256,7 +260,7 @@ export function createReleaseController(deps: ReleaseControllerOptions): Release
              input.action === 'release.rollback' && rollback.wasApplied(result) ||
              input.action === 'release.recover' && input.adopt && adoption.wasApplied(result)) &&
             response.success && response.data.ok)
-          access.invalidateAll();
+          access.publicationChanged();
         if (response.success && !response.data.ok &&
           (response.data.error.code === 'ISOLATION_REQUIRED' ||
             response.data.error.code === 'PATH_RECOVERY')) {

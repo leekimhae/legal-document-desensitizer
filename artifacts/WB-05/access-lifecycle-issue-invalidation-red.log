@@ -1,0 +1,23 @@
+✔ WB05 controlled access keeps its protected session private and releases exactly once (3.3554ms)
+✔ WB05 revoke waits for an active read before closing its protected material handles (0.3105ms)
+✔ WB05 idle expiration reclaims the protected session without another read (60.8874ms)
+✔ WB05 cancellation after issuing a session releases it before returning cancellation (0.3239ms)
+✔ WB05 a failed protected-session cleanup closes further access and cannot report reclaimed (0.3051ms)
+✖ WB05 invalidation while issuing a session reclaims the late result instead of creating a grant (0.3141ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 412.3895
+
+✖ failing tests:
+
+test at tests\product\wb05-access-lifecycle.test.mjs:51:1
+✖ WB05 invalidation while issuing a session reclaims the late result instead of creating a grant (0.3141ms)
+  TypeError: Cannot read properties of undefined (reading 'code')
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-access-lifecycle.test.mjs:56:35)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

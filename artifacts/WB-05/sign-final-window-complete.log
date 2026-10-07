@@ -1,0 +1,31 @@
+✔ sign request admits exactly the approved scalar binding (2.6994ms)
+✔ sign returns fixed metadata bound to request, never document or ledger (3.5803ms)
+✔ existing signature refusals remain named channel responses (0.8855ms)
+✔ sign controller checks liveness, cancellation and the exact job answer (66.827ms)
+✔ signature record digest keeps its pinned 32 hex width; release bindings keep 64 (0.5729ms)
+✔ sign controller preserves a committed signature when cancellation arrives after completion (0.1842ms)
+✔ append before acknowledgement is reconciled once on restart and token replay (341.2007ms)
+✔ a partial signing line is indeterminate and never silently repaired (205.0855ms)
+✔ standalone truncated ledger preserves bytes and records only safe refusal metadata (114.3243ms)
+✔ malformed complete line remains invalid, and empty ledger permits signing (215.2304ms)
+✔ refusal receipt directory replacement is denied without writing outside (116.3198ms)
+✔ replay survives a later signature but detects mutation of its own segment (351.0841ms)
+✔ WB05 final case fences reserve all six successor slots and both ledgers until Native linearization (965.8664ms)
+✔ WB05 interrupted owned fences recover by exact identity (1048.1239ms)
+✔ WB05 recovery refuses a same-byte replacement and preserves every unverified successor slot (1086.5835ms)
+✔ WB05 Main signs protected v2 facts and replays one exact head attestation (3262.1549ms)
+✔ WB05 a new activated head during calculation refuses before signature append (2346.0315ms)
+✔ WB05 signature append prevents a competing case successor in its final write window (2460.0443ms)
+✔ WB05 rollback to identical material requires a fresh head signature and token (4179.7136ms)
+✔ WB05 signature append excludes a token already used by a case generation (2016.0393ms)
+✔ WB05 lost signature append reply retains operationId and retry observes the exact line (3026.6706ms)
+✔ WB05 lost pending-intent acknowledgement returns its operationId before any signature append (3252.466ms)
+✔ WB05 Main commits an actual isolated v2 calculation and replays without another host (76647.2061ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102806.2646

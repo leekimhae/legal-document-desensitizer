@@ -1,0 +1,698 @@
+{
+  "session": "restart",
+  "pid": 24040,
+  "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67",
+  "materialIds": [
+    "19df62cf-f25f-4ac2-b534-7bf1ce29bd99"
+  ],
+  "status": "passed",
+  "steps": [
+    {
+      "ipcChannel": "case-redactor:workspace:v1",
+      "channel": "caseWorkspace",
+      "action": "status",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "884433b2-69a2-4cb9-8b7d-badd057f177c",
+        "action": "status"
+      },
+      "origin": {
+        "seq": 1,
+        "id": "open-case",
+        "kind": "click",
+        "selector": "[data-action=\"open-workspace\"]"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "884433b2-69a2-4cb9-8b7d-badd057f177c",
+        "ok": true,
+        "workspace": null,
+        "cancelled": false
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:workspace:v1",
+      "channel": "caseWorkspace",
+      "action": "open",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "f17b69c1-3b38-47f2-b977-63811f72ff1a",
+        "action": "open"
+      },
+      "origin": {
+        "seq": 1,
+        "id": "open-case",
+        "kind": "click",
+        "selector": "[data-action=\"open-workspace\"]"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "f17b69c1-3b38-47f2-b977-63811f72ff1a",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished",
+          "storageFormat": "activation-v2"
+        },
+        "cancelled": false
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:release:v1",
+      "channel": "caseRelease",
+      "action": "release.status",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "455159d3-e3c0-4f19-ba1c-17efe04b9fab",
+        "action": "release.status",
+        "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67"
+      },
+      "origin": {
+        "seq": 4,
+        "id": "read-status",
+        "kind": "click",
+        "selector": "[data-release-tab=\"publish\"] .release-actions button"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "455159d3-e3c0-4f19-ba1c-17efe04b9fab",
+        "ok": true,
+        "result": {
+          "current": {
+            "releaseId": "899f2583-e930-4703-9fd6-2e843259da52",
+            "manifestSha256": "af4f77c9dcd75c48912375364f0581eb3a922bc0aa04485fd7aba132b923eef6"
+          },
+          "signing": {
+            "releaseId": "899f2583-e930-4703-9fd6-2e843259da52",
+            "manifestSha256": "af4f77c9dcd75c48912375364f0581eb3a922bc0aa04485fd7aba132b923eef6",
+            "safetyReportDigest": "5492ea5f77be3bade05280f61be767f4b7240f1f2fdce5f27153486b2bf25ab0"
+          },
+          "versions": [
+            "899f2583-e930-4703-9fd6-2e843259da52"
+          ],
+          "unclaimed": [],
+          "issues": []
+        }
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:workspace:v1",
+      "channel": "caseWorkspace",
+      "action": "list-imports",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "5aac407d-e5d3-4abb-85fa-488dd7d27db8",
+        "action": "list-imports"
+      },
+      "origin": {
+        "seq": 1,
+        "id": "open-case",
+        "kind": "click",
+        "selector": "[data-action=\"open-workspace\"]"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "5aac407d-e5d3-4abb-85fa-488dd7d27db8",
+        "ok": false,
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "此页面无权操作工作区。"
+        }
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:release:v1",
+      "channel": "caseRelease",
+      "action": "access.grant",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "0b83e037-7004-48dc-99eb-b99a164fc444",
+        "action": "access.grant",
+        "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67",
+        "ttlMs": 300000,
+        "clientToken": "6776add7-1e58-4485-b290-27d917a94fff"
+      },
+      "origin": {
+        "seq": 6,
+        "id": "grant-access",
+        "kind": "click",
+        "selector": "[data-release-tab=\"access\"] button"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "0b83e037-7004-48dc-99eb-b99a164fc444",
+        "ok": true,
+        "result": {
+          "grantId": "d62eed74-5f6e-4c5f-8927-d885708b8b4c",
+          "releaseId": "899f2583-e930-4703-9fd6-2e843259da52",
+          "manifestSha256": "af4f77c9dcd75c48912375364f0581eb3a922bc0aa04485fd7aba132b923eef6",
+          "ttlMs": 300000
+        }
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:workspace:v1",
+      "channel": "caseWorkspace",
+      "action": "list-imports",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "3ded70dd-4e81-4c67-b5dc-276033c2f5be",
+        "action": "list-imports"
+      },
+      "origin": {
+        "seq": 7,
+        "id": "list-materials",
+        "kind": "click",
+        "selector": "[data-release-tab=\"access\"] button"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "3ded70dd-4e81-4c67-b5dc-276033c2f5be",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished",
+          "storageFormat": "activation-v2"
+        },
+        "cancelled": false,
+        "imports": {
+          "documents": [
+            {
+              "materialId": "19df62cf-f25f-4ac2-b534-7bf1ce29bd99",
+              "name": "synthetic-small-scan.pdf",
+              "bytes": 46383,
+              "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+              "extension": ".pdf",
+              "importedAt": "2026-10-07T14:17:09.496Z"
+            }
+          ],
+          "lastBatch": {
+            "batchId": "5f836ab2-1cdd-4ad4-ba97-b400721706f5",
+            "importedAt": "2026-10-07T14:17:09.496Z",
+            "accepted": 1,
+            "rejected": []
+          }
+        }
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:release:v1",
+      "channel": "caseRelease",
+      "action": "access.read",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "9dfba9a0-2745-4c8b-b26f-0444ff4621c8",
+        "action": "access.read",
+        "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67",
+        "grantId": "d62eed74-5f6e-4c5f-8927-d885708b8b4c",
+        "path": "versions/899f2583-e930-4703-9fd6-2e843259da52/documents/487f6973-61ec-4741-aec7-8cb67664dccd.md"
+      },
+      "origin": {
+        "seq": 9,
+        "id": "read-access",
+        "kind": "click",
+        "selector": "[data-release-tab=\"access\"] button"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "9dfba9a0-2745-4c8b-b26f-0444ff4621c8",
+        "ok": true,
+        "result": {
+          "documentId": "487f6973-61ec-4741-aec7-8cb67664dccd",
+          "path": "documents/487f6973-61ec-4741-aec7-8cb67664dccd.md",
+          "digest": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89",
+          "byteSize": 261,
+          "heading": "合成验收单据\n当事人：【企业1】\n事由：办公用品采购\n日期：2026年9月1日\n金额：100元\n仅用于合成验收\n合成材料说明\n当事人：【企业1】\n编号：WB04002\n本页用于应用流程验收\n不含真实案件信息\n第2页",
+          "paragraphs": [
+            "合成验收单据\n当事人：【企业1】\n事由：办公用品采购\n日期：2026年9月1日\n金额：100元\n仅用于合成验收\n合成材料说明\n当事人：【企业1】\n编号：WB04002\n本页用于应用流程验收\n不含真实案件信息\n第2页"
+          ]
+        }
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:release:v1",
+      "channel": "caseRelease",
+      "action": "access.revoke",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "3d1fb5e9-c882-4538-8a32-e85ab96602d5",
+        "action": "access.revoke",
+        "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67",
+        "grantId": "d62eed74-5f6e-4c5f-8927-d885708b8b4c",
+        "clientToken": "59d3776c-a3c1-4556-8843-1818de4fbb45"
+      },
+      "origin": {
+        "seq": 10,
+        "id": "revoke-access",
+        "kind": "click",
+        "selector": "[data-release-tab=\"access\"] button"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "3d1fb5e9-c882-4538-8a32-e85ab96602d5",
+        "ok": true,
+        "result": {
+          "revoked": true
+        }
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:release:v1",
+      "channel": "caseRelease",
+      "action": "access.read",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "62651fb7-d581-4d41-96cf-a1bd6aac6df7",
+        "action": "access.read",
+        "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67",
+        "grantId": "d62eed74-5f6e-4c5f-8927-d885708b8b4c",
+        "path": "versions/899f2583-e930-4703-9fd6-2e843259da52/documents/487f6973-61ec-4741-aec7-8cb67664dccd.md"
+      },
+      "origin": {
+        "kind": "revocation-probe",
+        "id": "revoked-read-probe"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "62651fb7-d581-4d41-96cf-a1bd6aac6df7",
+        "ok": false,
+        "error": {
+          "code": "PATH_REVOKED",
+          "message": "该授权已被撤权或会话已关闭。"
+        }
+      }
+    },
+    {
+      "ipcChannel": "case-redactor:release:v1",
+      "channel": "caseRelease",
+      "action": "release.status",
+      "request": {
+        "protocolVersion": 1,
+        "requestId": "9df4104d-69a3-438b-9d3d-635b4473d2de",
+        "action": "release.status",
+        "workspaceId": "1fde7eb5-d557-4798-9369-00008ab40d67"
+      },
+      "origin": {
+        "seq": 12,
+        "id": "read-status",
+        "kind": "click",
+        "selector": "[data-release-tab=\"publish\"] .release-actions button"
+      },
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "9df4104d-69a3-438b-9d3d-635b4473d2de",
+        "ok": true,
+        "result": {
+          "current": {
+            "releaseId": "899f2583-e930-4703-9fd6-2e843259da52",
+            "manifestSha256": "af4f77c9dcd75c48912375364f0581eb3a922bc0aa04485fd7aba132b923eef6"
+          },
+          "signing": {
+            "releaseId": "899f2583-e930-4703-9fd6-2e843259da52",
+            "manifestSha256": "af4f77c9dcd75c48912375364f0581eb3a922bc0aa04485fd7aba132b923eef6",
+            "safetyReportDigest": "5492ea5f77be3bade05280f61be767f4b7240f1f2fdce5f27153486b2bf25ab0"
+          },
+          "versions": [
+            "899f2583-e930-4703-9fd6-2e843259da52"
+          ],
+          "unclaimed": [],
+          "issues": []
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "seq": 1,
+      "id": "open-case",
+      "kind": "click",
+      "selector": "[data-action=\"open-workspace\"]",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "",
+        "label": "打开已有工作区"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "",
+        "label": "打开已有工作区"
+      },
+      "label": "打开已有工作区"
+    },
+    {
+      "seq": 2,
+      "id": "publication-navigation",
+      "kind": "navigate",
+      "selector": "aside.workflow-rail a[href=\"#publish\"]",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "A",
+        "hash": "",
+        "label": "04发布给 Agent仅发布脱敏后的材料"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "A",
+        "hash": "#publish",
+        "label": "04发布给 Agent仅发布脱敏后的材料"
+      },
+      "label": "04发布给 Agent仅发布脱敏后的材料"
+    },
+    {
+      "seq": 3,
+      "id": "publish-tab",
+      "kind": "click",
+      "selector": "[data-release-panel] .release-tabs button",
+      "label": "发布",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "发布"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "发布"
+      }
+    },
+    {
+      "seq": 4,
+      "id": "read-status",
+      "kind": "click",
+      "selector": "[data-release-tab=\"publish\"] .release-actions button",
+      "label": "读取发布状态",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "读取发布状态"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "读取发布状态"
+      }
+    },
+    {
+      "seq": 5,
+      "id": "access-tab",
+      "kind": "click",
+      "selector": "[data-release-panel] .release-tabs button",
+      "label": "授权读取",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "授权读取"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "授权读取"
+      }
+    },
+    {
+      "seq": 6,
+      "id": "grant-access",
+      "kind": "click",
+      "selector": "[data-release-tab=\"access\"] button",
+      "label": "授权读取当前版本",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "授权读取当前版本"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "授权读取当前版本"
+      }
+    },
+    {
+      "seq": 7,
+      "id": "list-materials",
+      "kind": "click",
+      "selector": "[data-release-tab=\"access\"] button",
+      "label": "列出已导入材料",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "列出已导入材料"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "列出已导入材料"
+      }
+    },
+    {
+      "seq": 8,
+      "id": "select-material",
+      "kind": "change",
+      "selector": "[data-release-tab=\"access\"] select",
+      "value": "versions/899f2583-e930-4703-9fd6-2e843259da52/documents/487f6973-61ec-4741-aec7-8cb67664dccd.md",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "SELECT",
+        "hash": "#publish",
+        "label": "选择要读取的内容 Agent 使用说明当前版本标记synthetic-small-scan.pdf"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "SELECT",
+        "hash": "#publish",
+        "label": "选择要读取的内容 Agent 使用说明当前版本标记synthetic-small-scan.pdf"
+      },
+      "label": "选择要读取的内容 Agent 使用说明当前版本标记synthetic-small-scan.pdf"
+    },
+    {
+      "seq": 9,
+      "id": "read-access",
+      "kind": "click",
+      "selector": "[data-release-tab=\"access\"] button",
+      "label": "读取授权材料",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "读取授权材料"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "读取授权材料"
+      }
+    },
+    {
+      "seq": 10,
+      "id": "revoke-access",
+      "kind": "click",
+      "selector": "[data-release-tab=\"access\"] button",
+      "label": "撤销授权",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "撤销授权"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "撤销授权"
+      }
+    },
+    {
+      "seq": 11,
+      "id": "publish-tab",
+      "kind": "click",
+      "selector": "[data-release-panel] .release-tabs button",
+      "label": "发布",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "发布"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "发布"
+      }
+    },
+    {
+      "seq": 12,
+      "id": "read-status",
+      "kind": "click",
+      "selector": "[data-release-tab=\"publish\"] .release-actions button",
+      "label": "读取发布状态",
+      "before": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "读取发布状态"
+      },
+      "after": {
+        "found": true,
+        "enabled": true,
+        "tag": "BUTTON",
+        "hash": "#publish",
+        "label": "读取发布状态"
+      }
+    }
+  ],
+  "dialogs": [
+    {
+      "kind": "open-case",
+      "title": "选择已有的内部工作区（UUID 文件夹）",
+      "matched": true,
+      "caseRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-packaged-1t5CQF\\local\\CaseRedactor\\workspaces\\1fde7eb5-d557-4798-9369-00008ab40d67"
+    }
+  ],
+  "dom": {
+    "publication": {
+      "hash": "#publish",
+      "panelPresent": true,
+      "visibleText": "读取发布状态检查发布计划当前版本：899f2583-e930-4703-9fd6-2e843259da52安全检查：尚未运行复核人标识 发布当前计划回退到已发布版本 选择版本回退到所选版本",
+      "badgeText": null,
+      "publicationHintText": null,
+      "workspaceIdText": null,
+      "readText": null,
+      "readControlPresent": false
+    },
+    "accessGranted": {
+      "hash": "#publish",
+      "panelPresent": true,
+      "visibleText": "授权固定在签发时的当前版本；发布或回退后需重新授权。授权读取当前版本授权版本：899f2583-e930-4703-9fd6-2e843259da52列出已导入材料选择要读取的内容 Agent 使用说明当前版本标记读取授权材料撤销授权",
+      "badgeText": null,
+      "publicationHintText": null,
+      "workspaceIdText": null,
+      "readText": null,
+      "readControlPresent": true
+    },
+    "materialRead": {
+      "hash": "#publish",
+      "panelPresent": true,
+      "visibleText": "授权固定在签发时的当前版本；发布或回退后需重新授权。授权读取当前版本授权版本：899f2583-e930-4703-9fd6-2e843259da52列出已导入材料选择要读取的内容 Agent 使用说明当前版本标记synthetic-small-scan.pdf读取授权材料撤销授权合成验收单据\n当事人：【企业1】\n事由：办公用品采购\n日期：2026年9月1日\n金额：100元\n仅用于合成验收\n合成材料说明\n当事人：【企业1】\n编号：WB04002\n本页用于应用流程验收\n不含真实案件信息\n第2页\n\n合成验收单据\n当事人：【企业1】\n事由：办公用品采购\n日期：2026年9月1日\n金额：100元\n仅用于合成验收\n合成材料说明\n当事人：【企业1】\n编号：WB04002\n本页用于应用流程验收\n不含真实案件信息\n第2页",
+      "badgeText": null,
+      "publicationHintText": null,
+      "workspaceIdText": null,
+      "readText": "合成验收单据\n当事人：【企业1】\n事由：办公用品采购\n日期：2026年9月1日\n金额：100元\n仅用于合成验收\n合成材料说明\n当事人：【企业1】\n编号：WB04002\n本页用于应用流程验收\n不含真实案件信息\n第2页\n\n合成验收单据\n当事人：【企业1】\n事由：办公用品采购\n日期：2026年9月1日\n金额：100元\n仅用于合成验收\n合成材料说明\n当事人：【企业1】\n编号：WB04002\n本页用于应用流程验收\n不含真实案件信息\n第2页",
+      "readControlPresent": true
+    },
+    "revoked": {
+      "hash": "#publish",
+      "panelPresent": true,
+      "visibleText": "步骤 04受控发布给 Agent只使用已确认的安全材料。切换标签页不会执行发布或恢复。发布签署授权读取恢复授权已撤销。授权固定在签发时的当前版本；发布或回退后需重新授权。授权读取当前版本版本内容不可变；current.json 是唯一当前指针。",
+      "badgeText": null,
+      "publicationHintText": null,
+      "workspaceIdText": null,
+      "readText": null,
+      "readControlPresent": false
+    },
+    "workspacePublication": {
+      "hash": "#publish",
+      "panelPresent": true,
+      "visibleText": "本地工作区工作区已创建内部材料分区保存；Agent 发布区独立创建，仅用于后续通过复核的脱敏成果。案件代号创建工作区打开已有工作区创建时选择发布父目录；打开时选择内部工作区的 UUID 文件夹。T09.4 全新目录旅程内部区：6 个固定分区发布状态：请在“发布给 Agent”查看配置清单：第 1 版工作区编号：1fde7eb5-d557-4798-9369-00008ab40d67",
+      "badgeText": "工作区已创建",
+      "publicationHintText": "发布状态：请在“发布给 Agent”查看",
+      "workspaceIdText": "工作区编号：1fde7eb5-d557-4798-9369-00008ab40d67",
+      "readText": null,
+      "readControlPresent": false
+    }
+  },
+  "checks": {
+    "openedSameCase": true,
+    "currentVersionDisplayed": true,
+    "persistedPublication": true,
+    "isolatedMaterialRead": true,
+    "revokedLeaseRefused": true
+  },
+  "directEngineInvocation": false,
+  "identity": {
+    "name": "legal-document-desensitizer",
+    "version": "0.1.0",
+    "matches": true
+  },
+  "ipcObservation": {
+    "mode": "transparent-main-handler",
+    "forwardedUnchanged": true,
+    "recordedRealResponses": true,
+    "registeredChannels": [
+      "case-redactor:workspace:v1",
+      "case-redactor:case:v1",
+      "case-redactor:release:v1"
+    ]
+  },
+  "packageEntry": {
+    "path": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-packaged-1t5CQF\\package\\法律文书脱敏助手-便携版\\out\\main\\index.js",
+    "sha256": "7c343aae897288e17b1b7b0addde6fed4a2b3af65d08724150c618b2fdf12566"
+  },
+  "renderer": {
+    "url": "file:///C:/Users/29628/AppData/Local/Temp/wb05-packaged-1t5CQF/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html"
+  },
+  "stage": "read-status",
+  "publicationCurrent": {
+    "releaseId": "899f2583-e930-4703-9fd6-2e843259da52",
+    "manifestSha256": "af4f77c9dcd75c48912375364f0581eb3a922bc0aa04485fd7aba132b923eef6"
+  },
+  "publicationPage": {
+    "hash": "#publish",
+    "panelPresent": true,
+    "visibleText": "读取发布状态检查发布计划当前版本：899f2583-e930-4703-9fd6-2e843259da52安全检查：尚未运行复核人标识 发布当前计划回退到已发布版本 选择版本回退到所选版本",
+    "badgeText": null,
+    "publicationHintText": null,
+    "workspaceIdText": null,
+    "readText": null,
+    "readControlPresent": false
+  },
+  "materialRead": {
+    "path": "versions/899f2583-e930-4703-9fd6-2e843259da52/documents/487f6973-61ec-4741-aec7-8cb67664dccd.md",
+    "documentId": "487f6973-61ec-4741-aec7-8cb67664dccd",
+    "digest": "ecfa02e4a3d04da28cc7eba740408677cbf329a5b74aad7abfea5fbd4b701d89",
+    "byteSize": 261
+  },
+  "screenshot": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-05\\packaged-restart-cb03c2e7-0005-4ac9-9338-5ad8215c0d5b.png",
+    "sha256": "d93a9b720a9f765ebdbb7e2df2cb3c12441ff328d12ff6a570da4061ff34fe1c"
+  }
+}

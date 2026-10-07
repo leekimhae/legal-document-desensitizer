@@ -12,6 +12,8 @@ import {buildPublicationManifest,publicationManifestBytes} from '../../desktop/e
 import {runReleaseSignJob} from '../../desktop/electron/release/release-sign-job.ts';
 import {NativePathBroker} from '../../desktop/electron/paths/native-broker.ts';
 import {createReleaseSignController} from '../../desktop/electron/release/release-sign-controller.ts';
+import {CaseGenerationStore} from '../../desktop/electron/case/generation-store.ts';
+import {buildContainer,containerBytes} from '../../desktop/electron/case/commit-container.ts';
 
 async function fixture(t){
  const f=await publicationV2Fixture(t),context=f.context.storage,seedToken=randomUUID(),signal=new AbortController().signal;
@@ -57,6 +59,28 @@ test('WB05 a new activated head during calculation refuses before signature appe
  f.afterCalculation(f.activateOther);
  await assert.rejects(runReleaseSignJob(f.deps,f.input,f.signal),error=>error.code==='PATH_CHANGED');
  await assert.rejects(access(f.ledger));assert.equal(f.calls(),1);
+});
+
+test('WB05 signature append prevents a competing case successor in its final write window',async t=>{
+ const f=await fixture(t),original=NativePathBroker.prototype.writeNew;let attempted=false,blocked=false;
+ const store=await CaseGenerationStore.open(f.broker,f.context.caseRoot,f.context.workspaceId,f.context.case.rootIdentity,f.context.case.formatSha256);
+ const before=await store.resolveHead('policy');await store.releaseHead(before.leaseId);
+ t.after(()=>{NativePathBroker.prototype.writeNew=original;});
+ NativePathBroker.prototype.writeNew=async function(path,...args){
+  if(path===f.ledger){attempted=true;const other=new NativePathBroker();
+   try{const generations=await CaseGenerationStore.open(other,f.context.caseRoot,f.context.workspaceId,f.context.case.rootIdentity,f.context.case.formatSha256);
+    const head=await generations.resolveHead('policy'),hash=sha('foreign signature-window successor');
+    await generations.commitContainerGeneration(head.leaseId,containerBytes(buildContainer({action:'policy.set',operationId:randomUUID(),requestDigest:hash,
+     preStateDigest:sha(head.bytes),inputDigest:hash,stableDigest:hash,payload:{changed:true},resultPayload:{changed:true}})),{tokenDigest:hash});
+   }catch(error){blocked=true;assert.ok(['PATH_BUSY','PATH_COLLISION','PATH_CHANGED','ACTIVATION_INVALID'].includes(error.code),String(error));}
+   finally{await other.close();}
+  }
+  return original.call(this,path,...args);
+ };
+ await runReleaseSignJob(f.deps,f.input,f.signal);
+ assert.equal(attempted,true);assert.equal(blocked,true,'case heads must stay fixed through the signature append');
+ const after=await store.resolveHead('policy');try{assert.equal(after.headDigest,before.headDigest);}finally{await store.releaseHead(after.leaseId);}
+ assert.equal((await readFile(f.ledger,'utf8')).trim().split('\n').length,1);
 });
 test('WB05 rollback to identical material requires a fresh head signature and token',async t=>{
  const f=await fixture(t);await runReleaseSignJob(f.deps,f.input,f.signal);

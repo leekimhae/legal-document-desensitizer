@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import type {V2StorageContext} from '../workspace/v2-workspace.ts';
 import type {CaseController} from '../case/case-controller.ts';
-import {registeredCaseStorage} from '../case/case-storage.ts';
+import {registeredCaseStorage,withFinalCaseFences} from '../case/case-storage.ts';
 import {appendArtifactLine,normalizedDigest} from '../case/commit-store.ts';
 import {canonicalJson} from '../case/commit-container.ts';
 import {SidecarError} from '../sidecar/supervisor.ts';
@@ -49,8 +49,11 @@ export async function runReleaseSignV2(deps:ReleaseSignJobDeps,context:V2Storage
    if(active.aborted)throw new SidecarError('CANCELLED');
    await intent.begin(prepared,sha(canonicalJson({caseContext:snapshot.finalContextDigest,publicationBinding:binding})));pending=true;
    if(active.aborted)throw new SidecarError('CANCELLED');
-   await appendArtifactLine(scope.broker,context.caseRoot,SIGNATURE_ARTIFACT,prepared.line,
-    intent.before?.length??null,intent.before===null?null:normalizedDigest(intent.before));
+   await withFinalCaseFences(scope.broker,context,async()=>{
+    if(active.aborted)throw new SidecarError('CANCELLED');
+    await appendArtifactLine(scope.broker,context.caseRoot,SIGNATURE_ARTIFACT,prepared.line,
+     intent.before?.length??null,intent.before===null?null:normalizedDigest(intent.before));
+   });
    return await intent.complete();
   },undefined,scope);}catch(error){if(pending||intent.hasPending())throw new SignatureOutcomeUncertain(intent.operationId);throw error;}
  }finally{await publication.releaseHead(head.leaseId);}

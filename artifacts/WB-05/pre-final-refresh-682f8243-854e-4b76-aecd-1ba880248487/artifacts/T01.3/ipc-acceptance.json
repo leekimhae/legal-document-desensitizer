@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "task": "T01.3",
+  "status": "passed",
+  "capturedAt": "2026-10-05T01:28:57.990Z",
+  "runtime": {
+    "electron": "44.1.1",
+    "node": "24.19.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "checks": {
+    "narrowProductionBridge": true,
+    "nodeGlobalsUnavailable": true,
+    "statusRoundTrip": true,
+    "preloadRejectsInvalidInput": true,
+    "replayRejected": true,
+    "blockedNavigationPreservesReplayGuard": true,
+    "invalidOutputAndExceptionSanitized": true,
+    "cancellationAndAcknowledgement": true,
+    "mainDeadline": true,
+    "abortReachedHandler": true,
+    "crossWindowCancellationRejected": true,
+    "reloadCancelsPendingWork": true,
+    "mainRejectsRawInvalidRequests": true,
+    "untrustedDocumentRejected": true,
+    "destroyCancelsPendingWork": true
+  },
+  "sourceSha256": {
+    "desktop/shared/ipc-contract.ts": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+    "desktop/shared/ipc-client.ts": "54ad7e4858c9249e20d96ec6ac17e5b5dca60486ba7a365effe0b1d12aa05ada",
+    "desktop/shared/sidecar-contract.ts": "cc8d5fbf44d4632fa440904d457e05fea06b3c76eb43ed011bb79702b59ac830",
+    "desktop/electron/ipc/dispatcher.ts": "0c82a590a2102f7786a83f16baeafe4fae8aa2e458ce5c52e02731c196597bc3",
+    "desktop/electron/ipc/register.ts": "e717d5cc6cdbde8df2a35bf68ee0e1038dadcb7c24fb01929d03b9ffeb50915b",
+    "desktop/electron/ipc/sender.ts": "6b5d0b5feed0c10f70ec1d5138aeab52fac6dba98b8db31a0a09a26c91b4d4b0",
+    "desktop/electron/ipc/sidecar-codec.ts": "064de800a1c52ad68713c08a28ce6d708d4287b7ef2533b9ddab99505c4f076a",
+    "desktop/electron/preload.ts": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/ipc-acceptance.ts": "9cf940ae7f8affdee8c28ee70f2f9a920f0f5f909cbd7d99f13b3466145515ae",
+    "desktop/electron/ipc-acceptance-preload.ts": "f3252c1e215d4d06302310e56a035282c291fb2341da4df7745f20fba1f02f8d",
+    "desktop/electron.vite.config.ts": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+    "tools/acceptance/run-ipc-window.mjs": "11528cf304219ee356f717dea4e63aa0cf3f71f8b9b7bdd2447515e5d67f8dd2",
+    "tools/acceptance/ipc-index.js": "215ed87954dd9dfb630aa734c0b41084438a8fd7f9c3c9f6aa825f9b13ddfefa",
+    "tools/ipc/export-schemas.mjs": "e84d463e3e5e9ed995fecf0379e295767af6ae953935095c74de1ed5bafbdd20",
+    "package.json": "9ce909e75a4f7d7dea930140a0d7285dd40ecc994d0be792c1c573024f45f788",
+    "pnpm-lock.yaml": "a0de3785e690f41690b3ce96111f7eecefc2ce2772510d9d083918dbab23b2c7"
+  },
+  "screenshot": {
+    "file": "workbench-1366x768.png",
+    "width": 1366,
+    "height": 768,
+    "bytes": 137230,
+    "sha256": "32896cc19378157a3eca5de452ea12926a4202e368e43893dba3b3b9dc2260ce"
+  }
+}

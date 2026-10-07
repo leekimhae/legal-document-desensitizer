@@ -12,6 +12,7 @@ import { capturePagePng } from './capture-page.mjs';
 import { observeIpcRegistrations } from './ui-ipc-observer.mjs';
 import { controlScript, waitForDeliveredUi } from './ui-controls.mjs';
 import { verifySensitiveBootstrap } from './verify-sensitive-bootstrap.mjs';
+import {wb05ReplyBudgetMs} from './wb05-reply-budget.mjs';
 
 const packageRoot = process.env.WB04A_UI_PACKAGE, resultPath = process.env.WB04A_UI_RESULT;
 const savedPath = process.env.WB04A_UI_SAVED, session = process.env.WB04A_UI_SESSION;
@@ -71,12 +72,14 @@ const click = (id, selector, label) => control(id, 'click', selector, label ? { 
 async function response(id, action, allowFailure = false) {
   const sequence = transcript.controls.findLast((item) => item.id === id)?.seq;
   assert.ok(sequence, `control receipt absent for ${id}`);
-  const budget=process.env.WB04B_UI==='1'&&/^(?:release\.|recovery\.|audit\.|access\.)|^list-imports$/u.test(action)
+  const budget=process.env.WB05_UI==='1'?wb05ReplyBudgetMs(action):process.env.WB04B_UI==='1'&&/^(?:release\.|recovery\.|audit\.|access\.)|^list-imports$/u.test(action)
     ?(await import('./release-sensitive-budget.mjs')).replyBudgetMs(action):300000;
-  const row = await waitForDeliveredUi('observed IPC', { stage: `${id}/${action}`,budgetMs:budget,
+  const started=Date.now();let row;
+  try{row = await waitForDeliveredUi('observed IPC', { stage: `${id}/${action}`,budgetMs:budget,
     evaluate: (script) => script === 'observed IPC' ? transcript.steps.findLast((s) => s.origin?.id === id
       && s.origin.seq === sequence && s.action === action
       && (s.response || s.error)) : evaluate(script) });
+  }finally{(transcript.replyTimings??=[]).push({id,action,budgetMs:budget,waitedMs:Date.now()-started});await flush();}
   if (row.error) throw row.error;
   if (!allowFailure) assert.equal(row.response.ok, true, `${action}: ${JSON.stringify(row.response.error)}`);
   await flush(); return row.response;

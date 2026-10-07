@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "task": "T05.4",
+  "generatedAt": "2026-10-05T02:17:45.956Z",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "normalizationVersion": "resolution-normalization-v1",
+  "ruleSetVersion": "sensitive-rules-v4",
+  "policyVersion": "sensitive-policy-v2",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "caseCorpus": "sensitive-case-corpus-v1",
+    "caseCorpusPath": "python-core/tests/fixtures/sensitive-case-corpus-v1.json",
+    "cases": 4,
+    "documents": 10,
+    "textLength": 363,
+    "mentionCount": 20,
+    "entityCount": 14,
+    "unifiedEntityCount": 4,
+    "conflictCount": 1,
+    "unresolvedMentionCount": 1,
+    "decidedCaseCount": 1,
+    "decisionRefusalCodeCount": 3,
+    "inputRefusalEntryCount": 5,
+    "inputRefusalCodeCount": 1,
+    "probeCount": 8,
+    "probeMismatchCount": 0,
+    "byCase": [
+      {
+        "caseId": "case-a",
+        "kind": "同一自然人跨三份文书（同实体统一代称）",
+        "documents": 3,
+        "entityCount": 4,
+        "unifiedEntityCount": 2,
+        "conflictCount": 0,
+        "unresolvedMentionCount": 0,
+        "decisionCount": 0,
+        "groupOutcomes": [
+          "identity",
+          "single"
+        ]
+      },
+      {
+        "caseId": "case-b",
+        "kind": "同名异人（按身份标识拆分，无需律师介入）",
+        "documents": 2,
+        "entityCount": 4,
+        "unifiedEntityCount": 0,
+        "conflictCount": 0,
+        "unresolvedMentionCount": 0,
+        "decisionCount": 0,
+        "groupOutcomes": [
+          "identity",
+          "split"
+        ]
+      },
+      {
+        "caseId": "case-c",
+        "kind": "无身份标识的同名者（冲突，必须由律师决定）",
+        "documents": 3,
+        "entityCount": 4,
+        "unifiedEntityCount": 0,
+        "conflictCount": 1,
+        "unresolvedMentionCount": 1,
+        "decisionCount": 1,
+        "groupOutcomes": [
+          "conflict",
+          "identity",
+          "split"
+        ]
+      },
+      {
+        "caseId": "case-d",
+        "kind": "同一实体的不同书写形式（归一化后归并）",
+        "documents": 2,
+        "entityCount": 2,
+        "unifiedEntityCount": 2,
+        "conflictCount": 0,
+        "unresolvedMentionCount": 0,
+        "decisionCount": 0,
+        "groupOutcomes": [
+          "identity"
+        ]
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "one-person-three-documents",
+      "kind": "交付要求",
+      "fingerprint": "03144f01a7cb5c25",
+      "ok": true,
+      "resolved": true,
+      "entityCount": 2,
+      "conflictCount": 0,
+      "refusal": null,
+      "afterResolved": null,
+      "afterEntityCount": null,
+      "afterConflictCount": null
+    },
+    {
+      "id": "two-people-one-name",
+      "kind": "交付要求",
+      "fingerprint": "6dc8fc7941dd2872",
+      "ok": true,
+      "resolved": true,
+      "entityCount": 4,
+      "conflictCount": 0,
+      "refusal": null,
+      "afterResolved": null,
+      "afterEntityCount": null,
+      "afterConflictCount": null
+    },
+    {
+      "id": "a-name-no-identifier-speaks-for",
+      "kind": "交付要求",
+      "fingerprint": "6531a350b92e69f3",
+      "ok": true,
+      "resolved": false,
+      "entityCount": 4,
+      "conflictCount": 1,
+      "refusal": "SENSITIVE_RESOLUTION_INCOMPLETE",
+      "afterResolved": null,
+      "afterEntityCount": null,
+      "afterConflictCount": null
+    },
+    {
+      "id": "a-lawyer-decision-completes-the-case",
+      "kind": "决定校验",
+      "fingerprint": "cc413273eb310140",
+      "ok": true,
+      "resolved": false,
+      "entityCount": 4,
+      "conflictCount": 1,
+      "refusal": "SENSITIVE_RESOLUTION_INCOMPLETE",
+      "afterResolved": true,
+      "afterEntityCount": 4,
+      "afterConflictCount": 0
+    },
+    {
+      "id": "a-decision-cannot-touch-an-identity-category",
+      "kind": "决定校验",
+      "fingerprint": "d1a918e7e76b928d",
+      "ok": true,
+      "resolved": false,
+      "entityCount": 4,
+      "conflictCount": 1,
+      "refusal": "SENSITIVE_RESOLUTION_INCOMPLETE",
+      "afterResolved": null,
+      "afterEntityCount": null,
+      "afterConflictCount": null
+    },
+    {
+      "id": "only-a-verified-identifier-anchors-a-name",
+      "kind": "定义性条件",
+      "fingerprint": "63f79915f401863e",
+      "ok": true,
+      "resolved": true,
+      "entityCount": 2,
+      "conflictCount": 0,
+      "refusal": null,
+      "afterResolved": null,
+      "afterEntityCount": null,
+      "afterConflictCount": null
+    },
+    {
+      "id": "whitespace-carries-no-identity",
+      "kind": "归一化",
+      "fingerprint": "980b51d0b541df56",
+      "ok": true,
+      "resolved": true,
+      "entityCount": 1,
+      "conflictCount": 0,
+      "refusal": null,
+      "afterResolved": null,
+      "afterEntityCount": null,
+      "afterConflictCount": null
+    },
+    {
+      "id": "full-width-and-half-width-are-one-case",
+      "kind": "归一化",
+      "fingerprint": "83a8dc1ecc96e9c3",
+      "ok": true,
+      "resolved": true,
+      "entityCount": 1,
+      "conflictCount": 0,
+      "refusal": null,
+      "afterResolved": null,
+      "afterEntityCount": null,
+      "afterConflictCount": null
+    }
+  ],
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+    "python-core/tests/test_sensitive_source_binding.py": "7332c0a4ea889569f8f46b0ab57a785758fd6b54be5160aa9a9736065a9be723",
+    "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/context.py": "3fc6b6eb044727a87f68f436a1c6d761ac9d6f4a7ceb4820b308ee433de0b177",
+    "python-core/desensitizer_core/sensitive/resolution.py": "59a395b2ad459ad6949cec9c0a3775171e007790868e060889da5c819337c724",
+    "python-core/desensitizer_core/sensitive/scan.py": "e12dc359271e12d8e44d49c664365103aae2a1051db8357ff7a0e8f0aa92aec1",
+    "python-core/desensitizer_core/sensitive/rules/__init__.py": "d1ad3c7bb3c774c13d8f5b17b2b273ce5ee3162ebdcf2ee2a722974c636e3a82",
+    "python-core/desensitizer_core/sensitive/rules/_claim.py": "1d210b9a622c4f9f5887c3f6905fd2dfadce718376948b9f003d2d8b19929d6c",
+    "python-core/desensitizer_core/sensitive/rules/_checks.py": "0cf9a479de36ce627a92ce7ef6a8921f163da40e81766ac90fb945f812257912",
+    "python-core/desensitizer_core/sensitive/rules/_entity.py": "8c68a1cc0bab5bc3c7052c3cb196b7614a3135e07aedc94950b21e20be2121d4",
+    "python-core/desensitizer_core/sensitive/rules/_evidence.py": "d737dc07b542d51798021716a9f9fe92c4873179c4aaf899a0fa9f66b31efab3",
+    "python-core/desensitizer_core/sensitive/rules/_lexicon.py": "6be5574486597255e9fb610f29f1078c9c0c5d471c5405d8f2ca4dbcd7998715",
+    "python-core/desensitizer_core/sensitive/rules/id_card.py": "6904f509920304eb16f30842c57aa29dfa06604255c54ec95a8fe4420e7fd48e",
+    "python-core/desensitizer_core/sensitive/rules/credit_code.py": "ccd8e560186e1c86206b11b072721e1b1bb21c6ad5fe12d823c3314aa23871ce",
+    "python-core/desensitizer_core/sensitive/rules/bank_card.py": "928b7a3b8104245a92d3764374a371cf481876ede0a089739ddf7815025930c6",
+    "python-core/desensitizer_core/sensitive/rules/plate.py": "c87acd3a2bf662b5ecf6c036134f57ff1699e657a52b9dd1f7a25334a8c479d8",
+    "python-core/desensitizer_core/sensitive/rules/phone.py": "c71b9b721bc31a24a25c5760a54e102b416db99831ecfae24d6fa988c3bb9683",
+    "python-core/desensitizer_core/sensitive/rules/email.py": "e3440178e38a3834cbd0bb8d5239132177b286ad948f9422c645bf9a5a9519be",
+    "python-core/desensitizer_core/sensitive/rules/name.py": "7b5ddcf54ad361c038689dd740805eadbbbc4b72d6f7eaf9cab361ced0692cbd",
+    "python-core/desensitizer_core/sensitive/rules/organization.py": "610db855d4e6519737f0b2c7e9ce061487ec2a1cf5519127364fb7709e1d2a34",
+    "python-core/desensitizer_core/sensitive/rules/court.py": "2793c249f48faca0ff7ea2644616d1106c512eb64d8c990520fac767e3ec8419",
+    "python-core/desensitizer_core/sensitive/rules/case_number.py": "b808f2dd3d0fd07af65d433c6c1ac7c46af1672f07763841e2b75cfac0eb577a",
+    "python-core/desensitizer_core/sensitive/rules/address.py": "d593a7d520390a0f1410dd504d65ef190f3e18644d56edca40989d1c0c393f1b",
+    "python-core/desensitizer_core/sensitive/rules/account.py": "91a40d48430639e63efb713c67bec5b1dda5db10677eadc470ea47d40c84f6d7",
+    "tools/sensitive/sensitive_harness.py": "354883602447ee42bf007c4c6bd2a38fe7be63b73e3cc3cb30173dd575c7da0e",
+    "python-core/tests/test_sensitive_resolution.py": "6821ad6e5dd03438d603cc37bb78909025c0bce4d4c2a5d62d5214075827cccd"
+  },
+  "caseCorpusSha256": {
+    "python-core/tests/fixtures/sensitive-case-corpus-v1.json": "e1058ddd2002c94857ae7a397988a1e73d9a27d3bf7e396020c81d11afdac4d2"
+  },
+  "checks": [
+    {
+      "id": "unit-test_sensitive_categories",
+      "ok": true,
+      "detail": "test_sensitive_categories.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_checks",
+      "ok": true,
+      "detail": "test_sensitive_checks.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_context",
+      "ok": true,
+      "detail": "test_sensitive_context.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_entities",
+      "ok": true,
+      "detail": "test_sensitive_entities.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_resolution",
+      "ok": true,
+      "detail": "test_sensitive_resolution.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_rules",
+      "ok": true,
+      "detail": "test_sensitive_rules.py 通过"
+    },
+    {
+      "id": "unit-test_sensitive_scan",
+      "ok": true,
+      "detail": "test_sensitive_scan.py 通过"
+    },
+    {
+      "id": "case-report-case-corpus-shape",
+      "ok": true,
+      "detail": "4 个案件、10 份文书、363 字符"
+    },
+    {
+      "id": "case-report-case-corpus-covers-both-outcomes",
+      "ok": true,
+      "detail": "3 个案件自动解析完成、1 个案件升级为待律师决定"
+    },
+    {
+      "id": "case-report-case-anchors-are-unambiguous",
+      "ok": true,
+      "detail": "每个期望锚点在各自文书中唯一出现，否则期待无法判定"
+    },
+    {
+      "id": "case-report-every-case-matches-its-declared-expectation",
+      "ok": true,
+      "detail": "四个案件全部符合声明期望"
+    },
+    {
+      "id": "case-report-resolution-receipt-keeps-one-shape-per-layer",
+      "ok": true,
+      "detail": "发现层只有一种键集合、实体层只有一种键集合、冲突层至多一种键集合"
+    },
+    {
+      "id": "case-report-case-invariants-hold",
+      "ok": true,
+      "detail": "每个发现要么被安置、要么被报为未决；没有发现凭空多出或丢失"
+    },
+    {
+      "id": "case-report-distinct-entities-never-share-a-token",
+      "ok": true,
+      "detail": "代称与实体一一对应：两个不同实体不会印出同一个代称"
+    },
+    {
+      "id": "case-report-a-conflicted-case-refuses-to-be-redacted",
+      "ok": true,
+      "detail": "未决案件拒绝产出脱敏稿，而不是退回按文书编号的旧代称（1 个案件）"
+    },
+    {
+      "id": "case-report-a-resolved-case-redacts-without-residue",
+      "ok": true,
+      "detail": "全部 3 个已解析案件按全案代称替换后再次扫描，残留命中为零"
+    },
+    {
+      "id": "case-report-lawyer-decisions-resolve-the-conflict",
+      "ok": true,
+      "detail": "1 个案件在律师给出分组后全案解析，且决定逐条记录在回执里"
+    },
+    {
+      "id": "case-report-an-insufficient-decision-leaves-the-case-unresolved",
+      "ok": true,
+      "detail": "只安置一部分冲突发现的决定不会让案件变成已完成"
+    },
+    {
+      "id": "case-report-invalid-decisions-are-refused-by-name",
+      "ok": true,
+      "detail": "3 类决定拒绝码被真实触发并逐条核对：SENSITIVE_RESOLUTION_DECISION_CONFLICT,SENSITIVE_RESOLUTION_DECISION_INVALID,SENSITIVE_RESOLUTION_DECISION_UNKNOWN"
+    },
+    {
+      "id": "case-report-unusable-case-input-is-refused-by-name",
+      "ok": true,
+      "detail": "逐条测量 5 条输入拒绝，覆盖 1 类拒绝码：SENSITIVE_RESOLUTION_INPUT_INVALID"
+    },
+    {
+      "id": "the-case-report-checks-are-actually-present",
+      "ok": true,
+      "detail": "跨文件解析的 13 项检查都出现在报告里"
+    },
+    {
+      "id": "the-resolution-contract-agrees-across-three-languages",
+      "ok": true,
+      "detail": "Python 引擎、contracts/sensitive/entity-resolution-v1.json 与 TypeScript 副本三方一致（含 6 类拒绝码、11 类值识别类别）"
+    },
+    {
+      "id": "the-pinned-contract-is-valid-under-its-own-schema",
+      "ok": true,
+      "detail": "入库契约通过其自身 schema 的校验"
+    },
+    {
+      "id": "the-decision-validator-can-produce-its-own-refusals",
+      "ok": true,
+      "detail": "决定校验器逐条产出了 SENSITIVE_RESOLUTION_DECISION_CONFLICT、SENSITIVE_RESOLUTION_DECISION_INVALID、SENSITIVE_RESOLUTION_DECISION_UNKNOWN，并接受空决定"
+    },
+    {
+      "id": "every-resolution-refusal-code-has-a-message",
+      "ok": true,
+      "detail": "6 类拒绝码各有中文说明，可供界面逐条呈现"
+    },
+    {
+      "id": "engine-receipts-satisfy-the-offline-contract",
+      "ok": true,
+      "detail": "5 份真实回执通过离线契约校验"
+    },
+    {
+      "id": "the-corpus-declared-totals-match-what-the-engine-produced",
+      "ok": true,
+      "detail": "4 个案件共声明 14 个实体、1 条冲突，引擎产出 14 个实体、1 条冲突；其中 4 个实体跨文书统一，1 处发现待律师决定"
+    },
+    {
+      "id": "every-probe-holds",
+      "ok": true,
+      "detail": "8 条向量在引擎入口处表现符合设计（含 3 条交付要求）"
+    },
+    {
+      "id": "probe-receipts-satisfy-the-offline-contract",
+      "ok": true,
+      "detail": "9/9 份探针回执通过离线契约校验"
+    },
+    {
+      "id": "the-artifact-records-no-corpus-content",
+      "ok": true,
+      "detail": "产物只含计数、指纹与校验和；8 条已知限制已记录"
+    },
+    {
+      "id": "the-handover-to-later-boards-is-named",
+      "ok": true,
+      "detail": "移交账目点名了 T05.5、T05.6、P06 与 artifacts/T05.3/，不留隐含工作"
+    }
+  ],
+  "knownLimitations": [
+    "本产物是 T05.4 的交付证据：解析版本 sensitive-resolution-v1、归一化版本 resolution-normalization-v1、规则集 sensitive-rules-v4、策略 sensitive-policy-v2。引擎整体验收仍是 artifacts/T05.1/，实体识别移交账目是 artifacts/T05.3/。",
+    "只有身份证能锚定姓名：一个人只有一张身份证，却可能有多个电话、卡号、账户与住址。用通用个人标识锚定会把同一个人拆到自己的身份证与自己的账户两边，与本题目标相反。企业与法院类别本身就是值识别，另按登记名称归并。",
+    "姓名相容判定要求姓氏之后仍然一致（共同前缀长于姓氏长度），因此「张三／张四」「欧阳锋／欧阳明」不会被认作同一人；这是姓名规则的已知多取所要求的，收紧到只比前缀会把同姓不同人合并。",
+    "锚点必须在同一句内（句读为。！？；与换行，逗号不算，因为法律句子里一个人的多个标识用逗号连写），且必须校验位成立。跨句、跨段落的姓名与号码不会被关联——宁可留给律师，也不猜。",
+    "未决冲突只报为冲突，不分配代称；案件记为未完成并拒绝产出脱敏稿。引擎不在「并为一个」与「拆为数个」之间替律师猜：两种错法都是虚假陈述，且错误的代称比一份写着「待决定」的案件更糟。",
+    "归一化只做空白、全角半角、连字符与括号变体、拉丁字母大小写。繁简体折叠、OCR 混淆修复、地址简称都会在猜测的前提下合并实体，属 T05.6 的红队语料范围。",
+    "跨文书解析只按文书编号与正文工作，不接触文件系统、不读路径，因此同一份材料的两条录入（不同编号、同一内容）会被当作两份文书；识别重复录入属导入层职责。",
+    "本轮未接入 IPC 与渲染进程，律师面对冲突时的选择界面、决定的下发与留痕属 P06。密钥与凭证类信息属 T05.5。真实文书的误报率与召回率仍未测量。"
+  ],
+  "status": "passed"
+}

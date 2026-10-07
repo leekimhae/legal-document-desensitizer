@@ -6,7 +6,8 @@ import {join,resolve,relative,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {MEMBERSHIP,CATEGORY_NAMES,CLOSING_CHECK} from '../regression/categories.mjs';
-import {validPackagedWB05} from './run-packaged-acceptance.mjs';
+import {strictPackagedEvidence} from './packaged-proof.mjs';
+export {strictPackagedEvidence} from './packaged-proof.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),evidence=join(root,'artifacts/WB-05');
 export const REQUIRED_WB05_FILES=[
  'wb05-native-activation','wb05-native-publication','wb05-case-business','region-case-chain','wb05-head-fences',
@@ -32,20 +33,6 @@ export function fullRegressionPassed(r){
        row.fail===0&&row.cancelled===0&&row.skipped===0&&row.measuredAt&&row.channel);
  }catch{return false;}
 }
-export function strictPackagedEvidence(v){try{
-  if(!validPackagedWB05(v))return false;
-  const publish=v.phases.find(row=>row.name==='publish').transcript,restart=v.phases.find(row=>row.name==='restart').transcript;
-  const observed=(transcript,pairs)=>transcript.ipcObservation?.mode==='transparent-main-handler'&&transcript.ipcObservation.forwardedUnchanged===true&&
-    transcript.ipcObservation.recordedRealResponses===true&&pairs.every(([id,action])=>transcript.controls.some(row=>row.id===id&&row.kind==='click')&&
-      transcript.steps.some(row=>row.origin?.id===id&&row.action===action&&row.response?.ok===true));
-  return ['ready','safePagesDisplayed','publishedThroughIpc','signedThroughUi'].every(key=>publish.checks[key]===true)&&
-    publish.safePageCount===2&&JSON.stringify(publish.safePagesDisplayed)==='[1,2]'&&
-    publish.signature.releaseId===publish.publicationCurrent.releaseId&&publish.signature.manifestSha256===publish.publicationCurrent.manifestSha256&&
-    JSON.stringify(restart.publicationCurrent)===JSON.stringify(publish.publicationCurrent)&&
-    observed(publish,[['final-region-plan','region.final-plan'],['safe-render','region.render'],['confirm-preview','review.confirm-preview'],
-      ['check-readiness','review.readiness'],['inspect-plan','release.plan'],['publish','release.publish'],['sign-current','release.sign']])&&
-    observed(restart,[['grant-access','access.grant'],['read-access','access.read'],['revoke-access','access.revoke']]);
- }catch{return false;}}
 export function finalAcceptancePassed(v){
  try{return v.scope==='wb05-local-windows-synthetic-final'&&v.productionReady===false&&v.powerLossTested===false&&
    v.runId&&/^[a-f0-9]{40}$/u.test(v.base)&&Date.parse(v.endedAt)>=Date.parse(v.startedAt)&&

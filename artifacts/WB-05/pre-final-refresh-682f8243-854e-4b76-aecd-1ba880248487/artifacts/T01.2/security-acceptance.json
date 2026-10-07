@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "task": "T01.2",
+  "capturedAt": "2026-10-05T01:28:54.743Z",
+  "runtime": {
+    "electron": "44.1.1",
+    "chrome": "152.0.7977.65",
+    "node": "24.19.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "sourceSha256": {
+    "desktop/electron/security.ts": "79311eb3fc3270fe97ed327ea646fb88d551506fb8a51bd2baa3cd20b25b780a",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/security-acceptance.ts": "3d3c526e37f97144ce4711a4653d4f027d1d72bebe55a45bfdaa02cd93013bfc",
+    "desktop/electron/security-acceptance-preload.ts": "2dafe12bcc32dc376bcb8f475e1f43d43a8b655b05ffa04374da3376d36536df",
+    "desktop/electron.vite.config.ts": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+    "tools/acceptance/run-security-window.mjs": "3fbee41702fe16f362c4ce181abcc95bc95e737c34430041915879d1cad14e6a",
+    "tools/acceptance/security-index.js": "6ad4eeb58ab74fa937c67cfbd2626f1211c1af960e1a12cffd599e5840b2b2b6",
+    "package.json": "9ce909e75a4f7d7dea930140a0d7285dd40ecc994d0be792c1c573024f45f788"
+  },
+  "rendererSecurity": {
+    "contextIsolated": true,
+    "sandboxed": true,
+    "processType": "undefined",
+    "requireType": "undefined"
+  },
+  "workbenchVisible": true,
+  "windowOpen": {
+    "returnedNull": true,
+    "windowsBefore": 1,
+    "windowsAfter": 1,
+    "blocked": true
+  },
+  "navigation": {
+    "attemptedProtocol": "file:",
+    "attemptedQuery": "?security-acceptance-navigation=blocked",
+    "finalUrlUnchanged": true,
+    "blocked": true
+  },
+  "frameNavigation": {
+    "attemptedProtocol": "file:",
+    "attemptedQuery": "?security-acceptance-frame-navigation=blocked",
+    "finalUrl": "about:blank",
+    "blocked": true
+  },
+  "permissions": {
+    "notifications": "denied",
+    "geolocation": "denied",
+    "displayCapture": {
+      "apiAvailable": true,
+      "granted": false,
+      "trackCount": 0,
+      "errorName": "NotAllowedError"
+    }
+  },
+  "screenshot": {
+    "file": "workbench-1366x768.png",
+    "width": 1366,
+    "height": 768,
+    "bytes": 137230
+  },
+  "status": "passed"
+}

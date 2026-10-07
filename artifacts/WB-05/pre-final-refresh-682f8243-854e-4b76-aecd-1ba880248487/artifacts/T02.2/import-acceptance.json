@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "task": "T02.2",
+  "status": "passed",
+  "runId": "8b323ec4-d6d4-4c57-affc-42bb52603f99",
+  "capturedAt": "2026-10-05T01:29:29.664Z",
+  "runtime": {
+    "electron": "44.1.1",
+    "platform": "win32"
+  },
+  "checks": {
+    "narrowImportBridge": true,
+    "keyboardFileImport": true,
+    "originalUnchangedAndReadonlyCopy": true,
+    "sha256SourceReceipt": true,
+    "cancelPreservesRecords": true,
+    "folderRejectsLinksAndDisguisedFiles": true,
+    "sameNamesPreserved": true,
+    "traversalRejected": true,
+    "publishAreaEmpty": true,
+    "reopenRestoresVerifiedRecords": true,
+    "laterStagesUnavailable": true,
+    "busyWorkspaceCanRetry": true,
+    "tamperedCopyInvalidatesWorkspace": true
+  },
+  "sourceSha256": {
+    "desktop/electron/import/source-path.ts": "48c5ab84de67dd002f4de6ab39abdbae8e4130e8fe91c948d7c2efca1059548f",
+    "desktop/electron/import/source-copy.ts": "d486caf775892956d478c92a732ae7a4f56e2ffc1a7d8b8d64e0508c9a59326b",
+    "desktop/electron/import/file-kind.ts": "a1da1963afdd7f094303e89261873d2b86e578dd7c935f68150bc98b473dcb84",
+    "desktop/electron/import/collect-sources.ts": "7a0379599e3be2a5ddac5240f8e1722a8e7807ad2c9e0bdb27d323ec4d88d429",
+    "desktop/electron/import/import-store.ts": "09df55dabf20cfd18bedf1ed9316999f587517d24a0e5a69546e0280f58d507f",
+    "desktop/shared/import-contract.ts": "049136411ea8e20cebdc27651f281ae103385a7ce74840aae2e2b5d8534ab074",
+    "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+    "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+    "desktop/electron/workspace/workspace-store.ts": "a4d32ec6e6dc1aaade899d1f27da56724a9fb4cf8c67f030589f2e1b1f12486d",
+    "desktop/electron/workspace/workspace-controller.ts": "d91f8d80025eb94b8a20e406ceb230e9f10b0b8ee90f654b9a8dfa30b38cfc46",
+    "desktop/electron/workspace/register.ts": "3de2ac1fdb15210b5d4d93116ecb06df3fd0f7b2a7afff3d80daf1aaafd91ffc",
+    "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
+    "desktop/shared/workspace-client.ts": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+    "desktop/renderer/src/WorkspacePanel.tsx": "3f5fac136465c986d2acdcd18e95aded37cdde334952d7d7e04ca4cbe41678bb",
+    "desktop/renderer/src/ImportPanel.tsx": "0549cb304bd8d53721fec4c0110bb248701e37843c1374a374d69af81ed50d17",
+    "desktop/renderer/src/App.tsx": "c21ecab6e1b3cd36de11de8a27c3fac6cf174f84cb80f4e6b623ac069bc1af42",
+    "desktop/renderer/src/styles.css": "dade5eba2acb1a77f9ec889448fb44dff9cd535762478137334de58a92c0dfeb",
+    "desktop/electron/preload.ts": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/import-acceptance.ts": "8d133ce49cc97c3b9e288638ee30fe377c8d621f98883e2a777da1f59f3fa479",
+    "desktop/electron.vite.config.ts": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+    "tools/acceptance/run-import-window.mjs": "f4001c364c8dc37d8092a2017438a49afa01fc86aded0a2981d4c6ed4fd74c54",
+    "tools/acceptance/import-index.js": "490185e3ac808b15493ecd00a98cb3b18547e7d3b7a4651118ddf8e1d5a62a78",
+    "contracts/ipc/import-receipt-v1.json": "7c3f715caed9cab6c61595b0f2c59cad26a00d673ae3742e199561adffa5dc34",
+    "contracts/ipc/workspace-request-v1.json": "cbc36dfaeccba37ed8351e61c6fda5ea408dab1fc745f9f8e2a29a7e44aec214",
+    "contracts/ipc/workspace-response-v1.json": "9ac586cc7cb1d63ba4c6a5a8a1ba5fe1c15f34225c5e6c72e82746f620d27320"
+  },
+  "screenshots": [
+    {
+      "file": "import-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "e6bd03ae7475521a76c548589f8f8d01f08174760e75e5802c618fe8793c00a7"
+    },
+    {
+      "file": "rejections-960x640.png",
+      "width": 960,
+      "height": 640,
+      "sha256": "bf53273542634dc899e0c4f12cd53bbfacfeb00e529ff8445093130d6888436c"
+    },
+    {
+      "file": "reopened-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2ee3c0c2445e9413714ff73247737e4af9f9e02bd98d5c5788d0f0fb46be34e0"
+    }
+  ],
+  "boundary": "Native picker responses substituted with synthetic paths. Production renderer/preload/IPC/import store, actual Windows filesystem and keyboard events exercised. No original case documents, OS ACL authorization, document parsing or crash recovery tested."
+}

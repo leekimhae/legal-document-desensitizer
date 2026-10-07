@@ -190,6 +190,7 @@ export const MEMBERSHIP = {
   // so the rule that puts them here is a rule about their name.
   契约: [
     'tests/product/wb05-final-proof.test.mjs',
+    'tests/product/wb05-packaged-reply-budget.test.mjs',
     'tests/product/wb05-activation-contract.test.mjs',
     'tests/product/wb05-implementation-dashboard.test.mjs',
     'tests/product/wb05-prepare-protocol.test.mjs',

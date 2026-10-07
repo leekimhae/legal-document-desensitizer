@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "task": "T02.1",
+  "status": "passed",
+  "capturedAt": "2026-10-05T01:29:20.992Z",
+  "runtime": {
+    "electron": "44.1.1",
+    "platform": "win32"
+  },
+  "checks": {
+    "cancelCreatesNothing": true,
+    "createWritesRealTrees": true,
+    "narrowBridge": true,
+    "honestBoundaryAndNoInternalPaths": true,
+    "navigationAndReload": true,
+    "collisionPreservesCase": true,
+    "reopenFromNewWindow": true,
+    "corruptionFailsSafely": true
+  },
+  "sourceSha256": {
+    "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+    "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+    "desktop/electron/workspace/workspace-store.ts": "a4d32ec6e6dc1aaade899d1f27da56724a9fb4cf8c67f030589f2e1b1f12486d",
+    "desktop/electron/workspace/workspace-controller.ts": "d91f8d80025eb94b8a20e406ceb230e9f10b0b8ee90f654b9a8dfa30b38cfc46",
+    "desktop/electron/workspace/register.ts": "3de2ac1fdb15210b5d4d93116ecb06df3fd0f7b2a7afff3d80daf1aaafd91ffc",
+    "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
+    "desktop/shared/workspace-client.ts": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+    "desktop/renderer/src/WorkspacePanel.tsx": "3f5fac136465c986d2acdcd18e95aded37cdde334952d7d7e04ca4cbe41678bb",
+    "desktop/renderer/src/App.tsx": "c21ecab6e1b3cd36de11de8a27c3fac6cf174f84cb80f4e6b623ac069bc1af42",
+    "desktop/renderer/src/styles.css": "dade5eba2acb1a77f9ec889448fb44dff9cd535762478137334de58a92c0dfeb",
+    "desktop/electron/window.ts": "6cfd0263cc825a978a456e18fffe3769539f389eb343f681cd90bcc3f39869c8",
+    "desktop/electron/preload.ts": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+    "desktop/electron/workspace-acceptance.ts": "f86845055e02347c63db2af20abbd30c55df1ff44fe6716442581736d39ed2b3",
+    "desktop/electron.vite.config.ts": "813e30bc2300e4fd9597641d0270ea79929d29ae13f7660252d812b7acaef451",
+    "tools/acceptance/run-workspace-window.mjs": "4aed277b530c16bc572867e5a4de00af581274309272d4fe0107e7f91d33cb9d",
+    "tools/acceptance/workspace-index.js": "8b4f4377b22486509f33acf68f1825054c3a82e62ad99fdb9d3efb7b48a71ff9"
+  },
+  "screenshots": [
+    {
+      "file": "workspace-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "4efef00809cbe100915ac2b693533ce1ae1a3e9fc86e4242dbcb1f6306ed2c32"
+    },
+    {
+      "file": "collision-960x640.png",
+      "width": 960,
+      "height": 640,
+      "sha256": "f881eea046b25c9e66d23dbba17af45b31dc66e8090ea6c1387d9afc9c387e71"
+    },
+    {
+      "file": "workspace-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8f7e5a505c79623669b0cc620631aba741b92f76ca69e5cb506d0f2c78f40610"
+    }
+  ],
+  "pickerBoundary": "Native folder picker selection substituted with synthetic paths; production renderer, preload, IPC, controller and filesystem store run unchanged."
+}

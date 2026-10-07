@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "task": "T03.2",
+  "passed": true,
+  "probeOnly": true,
+  "sourceSha256": {
+    "desktop/native/SidecarHost.cs": "bfb050ee46b404528162f526b65bf18c1d26b5ece56c92239ba7b44be2c75c38",
+    "tools/acceptance/run-sidecar-native-tree.mjs": "6a356568ba2cf3409384611e51d3fee7af1ad721bde8eb1145d6f88dd663833e",
+    "tests/product/sidecar-native-acceptance-contract.test.mjs": "0b7bfade50be24637c700c13ac42ad8f37ef07c021cfe5dc1ea48d7bbe43ad39"
+  },
+  "generatedSha256": {
+    "probe": "f60bb7fa1bef87fa8173474cab9188b1a3371c0973eded3dc4097f104bd8bc54",
+    "integrity": "bffd0e5d1179001fb45514349f3e22123bf2bce8a607ecaa461e78216331a40c",
+    "binary": "ebf1819aab0784d539bb65d104136df2ad2cea60162904d4539de32e34d64c1e"
+  },
+  "evidence": [
+    {
+      "mode": "terminate",
+      "passed": true,
+      "pids": [
+        7408,
+        24736
+      ],
+      "checks": {
+        "parentAndChildDead": true,
+        "journalAbsent": true,
+        "profileMappingAbsent": true,
+        "stdoutSecretAbsent": true,
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "cleanupAcknowledged": true,
+        "recoveredJobs": 0
+      },
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "0b2ee02c-8f7c-4d51-80c9-540f54e2a5d0",
+          "sid": "S-1-15-2-1203458325-1982638914-3396509066-3725641596-68637952-1273233799-4069582837"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "0b2ee02c-8f7c-4d51-80c9-540f54e2a5d0",
+          "pid": 7408
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "exited",
+          "jobId": "0b2ee02c-8f7c-4d51-80c9-540f54e2a5d0",
+          "exitCode": 125,
+          "stderrBytes": 22,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "cleaned",
+          "jobId": "0b2ee02c-8f7c-4d51-80c9-540f54e2a5d0",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        }
+      ],
+      "recovery": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "mode": "parent-eof",
+      "passed": true,
+      "pids": [
+        17600,
+        17208
+      ],
+      "checks": {
+        "parentAndChildDead": true,
+        "journalAbsent": true,
+        "profileMappingAbsent": true,
+        "stdoutSecretAbsent": true,
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "cleanupAcknowledged": false,
+        "recoveredJobs": 1
+      },
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "6520d407-ccbc-4382-8d70-437170125cd6",
+          "sid": "S-1-15-2-3397092890-3228097676-1262751933-3780109704-2165136532-2970291167-2255989412"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "6520d407-ccbc-4382-8d70-437170125cd6",
+          "pid": 17600
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "failed",
+          "code": "HOST_REAP"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "exited",
+          "jobId": "6520d407-ccbc-4382-8d70-437170125cd6",
+          "exitCode": 125,
+          "stderrBytes": 22,
+          "treeReaped": true
+        }
+      ],
+      "recovery": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 1
+        }
+      ]
+    },
+    {
+      "mode": "host-kill",
+      "passed": true,
+      "pids": [
+        8312,
+        544
+      ],
+      "checks": {
+        "parentAndChildDead": true,
+        "journalAbsent": true,
+        "profileMappingAbsent": true,
+        "stdoutSecretAbsent": true,
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "cleanupAcknowledged": false,
+        "recoveredJobs": 1
+      },
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "89fba5f0-8914-40ca-987a-a50ee6bac326",
+          "sid": "S-1-15-2-4114935253-1506060755-3911483874-2429419344-3906283173-299108806-913084448"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "89fba5f0-8914-40ca-987a-a50ee6bac326",
+          "pid": 8312
+        }
+      ],
+      "recovery": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 1
+        }
+      ]
+    },
+    {
+      "mode": "bad-header",
+      "passed": true,
+      "pids": [
+        24280,
+        19580
+      ],
+      "checks": {
+        "parentAndChildDead": true,
+        "journalAbsent": true,
+        "profileMappingAbsent": true,
+        "stdoutSecretAbsent": true,
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "cleanupAcknowledged": true,
+        "recoveredJobs": 0
+      },
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "d189aa97-6081-4738-ab38-6e62f7d06b71",
+          "sid": "S-1-15-2-3779946163-1138392466-296820170-1184703699-3173117273-1522502985-3060499574"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "d189aa97-6081-4738-ab38-6e62f7d06b71",
+          "pid": 24280
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "failed",
+          "code": "HOST_PROTOCOL"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "exited",
+          "jobId": "d189aa97-6081-4738-ab38-6e62f7d06b71",
+          "exitCode": 125,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "cleaned",
+          "jobId": "d189aa97-6081-4738-ab38-6e62f7d06b71",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        }
+      ],
+      "recovery": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "mode": "bad-type",
+      "passed": true,
+      "pids": [
+        14412,
+        3388
+      ],
+      "checks": {
+        "parentAndChildDead": true,
+        "journalAbsent": true,
+        "profileMappingAbsent": true,
+        "stdoutSecretAbsent": true,
+        "metadataDenied": true,
+        "listingDenied": true,
+        "ungrantedReadDenied": true,
+        "cleanupAcknowledged": true,
+        "recoveredJobs": 0
+      },
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "prepared",
+          "jobId": "cf947838-0566-47c7-80ac-8c1d1ca55b0c",
+          "sid": "S-1-15-2-476378857-544679392-3057493553-154556829-3307333625-3429496794-2936945733"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "started",
+          "jobId": "cf947838-0566-47c7-80ac-8c1d1ca55b0c",
+          "pid": 14412
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "failed",
+          "code": "HOST_PROTOCOL"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "exited",
+          "jobId": "cf947838-0566-47c7-80ac-8c1d1ca55b0c",
+          "exitCode": 125,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "cleaned",
+          "jobId": "cf947838-0566-47c7-80ac-8c1d1ca55b0c",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        }
+      ],
+      "recovery": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1349 @@
+{
+  "task": "T04.4",
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionReady": false,
+  "policyVersion": "pdf-route-v1",
+  "capturedAt": "2026-10-05T01:54:06.700Z",
+  "sourceSha256": {
+    "desktop/shared/routing-contract.ts": "3c3de77580cd395c681506c7b806e91328d58ec66a6069fe9dae93c9f8463431",
+    "desktop/shared/workspace-contract.ts": "20270ee9d116bc39f5ccde1bdacb3ca60304206c211c276a9125e776ab8a3d3e",
+    "desktop/shared/workspace-client.ts": "03da34a700855848fde1e3adcbea1261eac5c4098ed91f6e64d5495ed4ea7f2d",
+    "desktop/shared/ipc-contract.ts": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+    "desktop/electron/sidecar/document-routing-service.ts": "e3759dc9cca606e71b16a06ed0d7f6cd09163c64761966efc211df341be28dd6",
+    "desktop/electron/sidecar/route-record-store.ts": "c1649f01ceddaeee0b1dea1db6a57836193473bb5c63882515ed054752c670e1",
+    "desktop/electron/sidecar/service.ts": "3617b8593afda92d99b9a6128d597e4af5c9f8c6f639d39cef6e68807e095136",
+    "desktop/electron/sidecar/mineru-ocr-service.ts": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+    "desktop/electron/sidecar/mineru-handoff.ts": "796958900a91ef48c1e6d7afaf3de1bdc3707a76e1faffed6bacba6d7e32c9d7",
+    "desktop/electron/workspace/workspace-controller.ts": "d91f8d80025eb94b8a20e406ceb230e9f10b0b8ee90f654b9a8dfa30b38cfc46",
+    "desktop/electron/workspace/register.ts": "3de2ac1fdb15210b5d4d93116ecb06df3fd0f7b2a7afff3d80daf1aaafd91ffc",
+    "desktop/renderer/src/RecognitionPanel.tsx": "33e833c0055bc2db8cbe49575ad6372494309b7f2e9366ff541cd1c35fad7fb2",
+    "desktop/renderer/src/shell-model.ts": "7346e0dfa8d5ef0f79c04878fe150d4299ea87c0403537d309b559ccec1780f8",
+    "desktop/electron/preload.ts": "e45e05a830aa7e39e67abcf544c89cb3e8d08fbbbbb595d4e8e9feb57c67b550",
+    "desktop/native/SidecarHost.cs": "bfb050ee46b404528162f526b65bf18c1d26b5ece56c92239ba7b44be2c75c38",
+    "python-core/desensitizer_core/markitdown_adapter.py": "ad4a4339a588d3036a906ae3181675e5af77b8fe9c3025425c8304c3ac955ea0",
+    "python-core/desensitizer_core/sidecar_worker.py": "02b73163082184da8c468fcf98c9c55d16127e3d419b7c7b2f4ca0b1ff3721cf",
+    "references/mineru/ocr-policy.json": "3a3c711624b5d1ee505ac177318d1cda4aa4e1d41bf0530b111613910fe34e92",
+    "tools/acceptance/run-document-routing.mjs": "ef96f43dffc31854a7d08cf350fa1450acffe2c31c21420373cf8ec28e7cb2d7"
+  },
+  "nativeBinarySha256": {
+    "out/native/SidecarHost.exe": "43f6309b58b2205f42b0221649e9b35c7880b1b9efbb6632043084ebd1585f05",
+    "out/native/PathBroker.exe": "d47020ea7b684b783491393a4a624733ac39504791e9659b1862fcbe0d68c478",
+    "out/native/MineruHost.exe": "d2df0240647fcf3a5102be41cbca41a6b868e4001f1410a46cc7ccc9a5c1dded"
+  },
+  "runtimeSha256": {
+    ".runtime/python/python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "references/mineru/runtime-lock.json": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa"
+  },
+  "jobs": {
+    "textAuto": {
+      "attemptCount": 1,
+      "mode": "auto",
+      "status": "succeeded",
+      "finalEngine": "markitdown",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "markitdown"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "d98cdb32-7618-4d05-b40c-dcb6000d558e"
+      ],
+      "attemptVersions": [
+        "0.1.7"
+      ],
+      "routeJobId": "fae37673-aa0c-4105-b32f-b89fcb5556c3",
+      "routeSha256": "61bfe440f5386dfc8687d1458c393b77c7a906da0af99102c814abdd62ce10b1",
+      "samplePages": [
+        1
+      ],
+      "reasons": [],
+      "productionReady": false,
+      "durationMs": 118054,
+      "artifact": {
+        "name": "document.md",
+        "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
+        "bytes": 21
+      }
+    },
+    "scanAuto": {
+      "attemptCount": 1,
+      "mode": "auto",
+      "status": "succeeded",
+      "finalEngine": "mineru",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "mineru"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "8da44129-d9d8-4025-98fc-80a7d848f3ed"
+      ],
+      "attemptVersions": [
+        "3.4.5"
+      ],
+      "routeJobId": "1e0f8a86-0d39-423f-8784-27b32302c3d5",
+      "routeSha256": "4b8fdf190958eb13c14398da1246d86b30c95d70bd5452da1d8965cd2c6554b9",
+      "samplePages": [
+        1,
+        2
+      ],
+      "reasons": [
+        "IMAGE_DOMINANT",
+        "NO_TEXT_LAYER"
+      ],
+      "productionReady": false,
+      "durationMs": 347064,
+      "artifact": {
+        "name": "ocr.json",
+        "sha256": "4227e3042e70f515637450f639e7809c123836579621a04b96a9f1719f2e0d8d",
+        "bytes": 3755
+      }
+    },
+    "forceMarkitdown": {
+      "attemptCount": 1,
+      "mode": "force-markitdown",
+      "status": "succeeded",
+      "finalEngine": "markitdown",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "markitdown"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "4b5c0bc1-9f36-4043-9e99-e04daef75969"
+      ],
+      "attemptVersions": [
+        "0.1.7"
+      ],
+      "routeJobId": "0c0b06b6-9e25-4c4a-986c-600d9510b88f",
+      "routeSha256": "d6400644f75731bd1abe6a46e5387f8744a98fb11ab18ca1e75c1672b780684e",
+      "samplePages": null,
+      "reasons": null,
+      "productionReady": false,
+      "durationMs": 61241,
+      "artifact": {
+        "name": "document.md",
+        "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
+        "bytes": 21
+      }
+    },
+    "forceMineru": {
+      "attemptCount": 1,
+      "mode": "force-mineru",
+      "status": "succeeded",
+      "finalEngine": "mineru",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "mineru"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "602611dd-5c1b-476e-b516-88da488bf15f"
+      ],
+      "attemptVersions": [
+        "3.4.5"
+      ],
+      "routeJobId": "0c5ea627-2e99-41f2-a7f3-8e99d9c5c993",
+      "routeSha256": "c8ae8dc882b1d4b3270d11214053ecba5b23af219b6c159f281394c59f105e9f",
+      "samplePages": null,
+      "reasons": null,
+      "productionReady": false,
+      "durationMs": 290548,
+      "artifact": {
+        "name": "ocr.json",
+        "sha256": "4227e3042e70f515637450f639e7809c123836579621a04b96a9f1719f2e0d8d",
+        "bytes": 3755
+      }
+    },
+    "retry": {
+      "attemptCount": 1,
+      "mode": "auto",
+      "status": "succeeded",
+      "finalEngine": "markitdown",
+      "errorCode": null,
+      "failureStage": null,
+      "attempts": [
+        "markitdown"
+      ],
+      "attemptStatuses": [
+        "succeeded"
+      ],
+      "attemptCodes": [
+        null
+      ],
+      "attemptJobIds": [
+        "1a8df8e0-e44b-4183-84f1-49b383b7dc50"
+      ],
+      "attemptVersions": [
+        "0.1.7"
+      ],
+      "routeJobId": "f900bc3f-25ea-4811-b45b-eb6af940ee8a",
+      "routeSha256": "b4a3af2127f2718fe7c377709c234f1e3d00632b35c8237d7e301a2118f78ba2",
+      "samplePages": [
+        1
+      ],
+      "reasons": [],
+      "productionReady": false,
+      "durationMs": 118192,
+      "artifact": {
+        "name": "document.md",
+        "sha256": "bc9400121fffa8470b594972b871e0e120017ec7a0892e342f698042fa0146a3",
+        "bytes": 21
+      }
+    },
+    "fallback": {
+      "injectedRecoverableFault": "mineru:INTERNAL_ERROR",
+      "attemptCount": 2,
+      "mode": "auto",
+      "status": "failed",
+      "finalEngine": null,
+      "errorCode": "INVALID_RESPONSE",
+      "failureStage": "engine",
+      "attempts": [
+        "mineru",
+        "markitdown"
+      ],
+      "attemptStatuses": [
+        "failed",
+        "quality-rejected"
+      ],
+      "attemptCodes": [
+        "INTERNAL_ERROR",
+        "INVALID_RESPONSE"
+      ],
+      "attemptJobIds": [
+        null,
+        "8d41063b-a921-4eae-99a1-bf9d13bcad74"
+      ],
+      "attemptVersions": [
+        "3.4.5",
+        "0.1.7"
+      ],
+      "routeJobId": "e14e4319-13a1-4733-89cd-178b3aaa1dfe",
+      "routeSha256": "188fa5d26f65abb2751e77dcc651b8849e9cf61110d2d54cb4cded03c52780a0",
+      "samplePages": [
+        1,
+        2
+      ],
+      "reasons": [
+        "IMAGE_DOMINANT",
+        "NO_TEXT_LAYER"
+      ],
+      "productionReady": false,
+      "durationMs": 116752,
+      "artifact": null,
+      "childDirectoriesCreated": 2,
+      "fallbackCode": "INTERNAL_ERROR",
+      "samplePreferredEngine": "mineru",
+      "thirdAttemptAbsent": true
+    }
+  },
+  "startupRecoveryIdempotent": true,
+  "retry": {
+    "firstRouteJobId": "fae37673-aa0c-4105-b32f-b89fcb5556c3",
+    "secondRouteJobId": "f900bc3f-25ea-4811-b45b-eb6af940ee8a",
+    "distinctRouteJobIds": true,
+    "previousRouteSha256": "61bfe440f5386dfc8687d1458c393b77c7a906da0af99102c814abdd62ce10b1",
+    "previousRouteBytesUnchanged": true,
+    "listedCount": 5
+  },
+  "recovery": {
+    "runs": 2,
+    "idempotent": true,
+    "journalAbsent": true
+  },
+  "cleanup": {
+    "workerExited": true,
+    "profileMappingAbsent": true,
+    "processLeakAbsent": true,
+    "cleanupEvidence": {
+      "nativeCleanedReceipts": 10,
+      "preExistingNativeHelpers": 0,
+      "registryProbe": "unavailable:reg.exe-blocked-by-local-policy"
+    }
+  },
+  "immutability": {
+    "recordsNeverOverwritten": true,
+    "artifactCountStable": true
+  },
+  "runtimeUnchanged": true,
+  "nativeEvents": [
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-2773281122-1145443858-471647401-615343243-165698985-1302338122-3547204627"
+    },
+    {
+      "event": "started",
+      "pid": 14652
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-1785012649-1022683227-3835663453-1072508827-1501112767-1516219074-3160313021"
+    },
+    {
+      "event": "started",
+      "pid": 25104
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-2854171093-2164569485-2777685771-3328560903-2160261981-282093394-3515903104"
+    },
+    {
+      "event": "started",
+      "pid": 25580
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-2888278077-1609041930-1029909230-1238629508-3592055115-2614866799-1297497507"
+    },
+    {
+      "event": "started",
+      "pid": 9976
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-2495266204-160804391-3092036314-3750283861-710043072-3245101162-2875319905"
+    },
+    {
+      "event": "started",
+      "pid": 13944
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-3308962692-925915822-197430662-2409845258-1404712541-1202520434-93975916"
+    },
+    {
+      "event": "started",
+      "pid": 23080
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-3133225019-1193512008-2935459382-61398896-1785745556-1320692449-1739176225"
+    },
+    {
+      "event": "started",
+      "pid": 8236
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-3348179204-4251231635-569241499-3732300569-2918505802-2794433806-812785665"
+    },
+    {
+      "event": "started",
+      "pid": 7688
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-1505960723-3717744544-2581423653-1591977463-211818375-3385148421-2568884027"
+    },
+    {
+      "event": "started",
+      "pid": 15292
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "prepared",
+      "sid": "S-1-15-2-4007370921-1999577373-460427100-1717119061-2038223690-1036786948-655175919"
+    },
+    {
+      "event": "started",
+      "pid": 20952
+    },
+    {
+      "event": "exited",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    },
+    {
+      "event": "recovered",
+      "jobs": 0
+    }
+  ],
+  "workerMessages": [
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "result",
+      "sequence": 5
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "type": "result",
+      "sequence": 4
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "result",
+      "sequence": 5
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "loading-model",
+      "percent": 40
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "rendering",
+      "percent": 50
+    },
+    {
+      "type": "progress",
+      "sequence": 5,
+      "stage": "recognizing",
+      "percent": 60
+    },
+    {
+      "type": "progress",
+      "sequence": 6,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "progress",
+      "sequence": 7,
+      "stage": "complete",
+      "percent": 100
+    },
+    {
+      "type": "result",
+      "sequence": 8
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "type": "result",
+      "sequence": 4
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "loading-model",
+      "percent": 40
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "rendering",
+      "percent": 50
+    },
+    {
+      "type": "progress",
+      "sequence": 5,
+      "stage": "recognizing",
+      "percent": 60
+    },
+    {
+      "type": "progress",
+      "sequence": 6,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "progress",
+      "sequence": 7,
+      "stage": "complete",
+      "percent": 100
+    },
+    {
+      "type": "result",
+      "sequence": 8
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "result",
+      "sequence": 5
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "type": "result",
+      "sequence": 4
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "sampling",
+      "percent": 20
+    },
+    {
+      "type": "progress",
+      "sequence": 4,
+      "stage": "writing",
+      "percent": 90
+    },
+    {
+      "type": "result",
+      "sequence": 5
+    },
+    {
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "type": "progress",
+      "sequence": 3,
+      "stage": "converting",
+      "percent": 20
+    },
+    {
+      "type": "result",
+      "sequence": 4
+    }
+  ],
+  "hostLifecycle": [
+    {
+      "hostId": 1,
+      "step": null,
+      "elapsedMs": 842,
+      "event": "recovered"
+    },
+    {
+      "hostId": 2,
+      "step": null,
+      "elapsedMs": 844,
+      "event": "recovered"
+    },
+    {
+      "hostId": 1,
+      "step": null,
+      "elapsedMs": 845,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 2,
+      "step": null,
+      "elapsedMs": 849,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 3,
+      "step": null,
+      "elapsedMs": 1181,
+      "event": "recovered"
+    },
+    {
+      "hostId": 3,
+      "step": null,
+      "elapsedMs": 1185,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 4,
+      "step": null,
+      "elapsedMs": 2048,
+      "event": "recovered"
+    },
+    {
+      "hostId": 5,
+      "step": null,
+      "elapsedMs": 2048,
+      "event": "recovered"
+    },
+    {
+      "hostId": 4,
+      "step": null,
+      "elapsedMs": 2052,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 5,
+      "step": null,
+      "elapsedMs": 2053,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 6,
+      "step": null,
+      "elapsedMs": 2391,
+      "event": "recovered"
+    },
+    {
+      "hostId": 6,
+      "step": null,
+      "elapsedMs": 2397,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 7,
+      "step": "textAuto",
+      "elapsedMs": 32862,
+      "event": "prepared"
+    },
+    {
+      "hostId": 7,
+      "step": "textAuto",
+      "elapsedMs": 32999,
+      "event": "started"
+    },
+    {
+      "hostId": 7,
+      "step": "textAuto",
+      "elapsedMs": 36147,
+      "event": "exited"
+    },
+    {
+      "hostId": 7,
+      "step": "textAuto",
+      "elapsedMs": 63498,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 7,
+      "step": "textAuto",
+      "elapsedMs": 63504,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 8,
+      "step": "textAuto",
+      "elapsedMs": 92694,
+      "event": "prepared"
+    },
+    {
+      "hostId": 8,
+      "step": "textAuto",
+      "elapsedMs": 92835,
+      "event": "started"
+    },
+    {
+      "hostId": 8,
+      "step": "textAuto",
+      "elapsedMs": 94246,
+      "event": "exited"
+    },
+    {
+      "hostId": 8,
+      "step": "textAuto",
+      "elapsedMs": 121133,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 8,
+      "step": "textAuto",
+      "elapsedMs": 121138,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 9,
+      "step": "scanAuto",
+      "elapsedMs": 150705,
+      "event": "prepared"
+    },
+    {
+      "hostId": 9,
+      "step": "scanAuto",
+      "elapsedMs": 150840,
+      "event": "started"
+    },
+    {
+      "hostId": 9,
+      "step": "scanAuto",
+      "elapsedMs": 152055,
+      "event": "exited"
+    },
+    {
+      "hostId": 9,
+      "step": "scanAuto",
+      "elapsedMs": 179327,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 9,
+      "step": "scanAuto",
+      "elapsedMs": 179332,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 10,
+      "step": "scanAuto",
+      "elapsedMs": 179586,
+      "event": "recovered"
+    },
+    {
+      "hostId": 10,
+      "step": "scanAuto",
+      "elapsedMs": 179591,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 11,
+      "step": "scanAuto",
+      "elapsedMs": 234688,
+      "event": "prepared"
+    },
+    {
+      "hostId": 11,
+      "step": "scanAuto",
+      "elapsedMs": 234828,
+      "event": "started"
+    },
+    {
+      "hostId": 11,
+      "step": "scanAuto",
+      "elapsedMs": 424059,
+      "event": "exited"
+    },
+    {
+      "hostId": 11,
+      "step": "scanAuto",
+      "elapsedMs": 468627,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 11,
+      "step": "scanAuto",
+      "elapsedMs": 468635,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 12,
+      "step": "forceMarkitdown",
+      "elapsedMs": 499139,
+      "event": "prepared"
+    },
+    {
+      "hostId": 12,
+      "step": "forceMarkitdown",
+      "elapsedMs": 499281,
+      "event": "started"
+    },
+    {
+      "hostId": 12,
+      "step": "forceMarkitdown",
+      "elapsedMs": 502589,
+      "event": "exited"
+    },
+    {
+      "hostId": 12,
+      "step": "forceMarkitdown",
+      "elapsedMs": 530364,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 12,
+      "step": "forceMarkitdown",
+      "elapsedMs": 530370,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 13,
+      "step": "forceMineru",
+      "elapsedMs": 531215,
+      "event": "recovered"
+    },
+    {
+      "hostId": 13,
+      "step": "forceMineru",
+      "elapsedMs": 531220,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 14,
+      "step": "forceMineru",
+      "elapsedMs": 585706,
+      "event": "prepared"
+    },
+    {
+      "hostId": 14,
+      "step": "forceMineru",
+      "elapsedMs": 585850,
+      "event": "started"
+    },
+    {
+      "hostId": 14,
+      "step": "forceMineru",
+      "elapsedMs": 776202,
+      "event": "exited"
+    },
+    {
+      "hostId": 14,
+      "step": "forceMineru",
+      "elapsedMs": 821344,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 14,
+      "step": "forceMineru",
+      "elapsedMs": 821354,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 15,
+      "step": "retry",
+      "elapsedMs": 851477,
+      "event": "prepared"
+    },
+    {
+      "hostId": 15,
+      "step": "retry",
+      "elapsedMs": 851620,
+      "event": "started"
+    },
+    {
+      "hostId": 15,
+      "step": "retry",
+      "elapsedMs": 854750,
+      "event": "exited"
+    },
+    {
+      "hostId": 15,
+      "step": "retry",
+      "elapsedMs": 881994,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 15,
+      "step": "retry",
+      "elapsedMs": 882000,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 16,
+      "step": "retry",
+      "elapsedMs": 911346,
+      "event": "prepared"
+    },
+    {
+      "hostId": 16,
+      "step": "retry",
+      "elapsedMs": 911487,
+      "event": "started"
+    },
+    {
+      "hostId": 16,
+      "step": "retry",
+      "elapsedMs": 912886,
+      "event": "exited"
+    },
+    {
+      "hostId": 16,
+      "step": "retry",
+      "elapsedMs": 940008,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 16,
+      "step": "retry",
+      "elapsedMs": 940013,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 17,
+      "step": "fallback",
+      "elapsedMs": 970446,
+      "event": "prepared"
+    },
+    {
+      "hostId": 17,
+      "step": "fallback",
+      "elapsedMs": 970589,
+      "event": "started"
+    },
+    {
+      "hostId": 17,
+      "step": "fallback",
+      "elapsedMs": 971836,
+      "event": "exited"
+    },
+    {
+      "hostId": 17,
+      "step": "fallback",
+      "elapsedMs": 999099,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 17,
+      "step": "fallback",
+      "elapsedMs": 999105,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 18,
+      "step": "fallback",
+      "elapsedMs": 999376,
+      "event": "recovered"
+    },
+    {
+      "hostId": 18,
+      "step": "fallback",
+      "elapsedMs": 999382,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 19,
+      "step": "fallback",
+      "elapsedMs": 1028853,
+      "event": "prepared"
+    },
+    {
+      "hostId": 19,
+      "step": "fallback",
+      "elapsedMs": 1029007,
+      "event": "started"
+    },
+    {
+      "hostId": 19,
+      "step": "fallback",
+      "elapsedMs": 1030396,
+      "event": "exited"
+    },
+    {
+      "hostId": 19,
+      "step": "fallback",
+      "elapsedMs": 1057672,
+      "event": "cleaned"
+    },
+    {
+      "hostId": 19,
+      "step": "fallback",
+      "elapsedMs": 1057677,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 20,
+      "step": "fallback",
+      "elapsedMs": 1058374,
+      "event": "recovered"
+    },
+    {
+      "hostId": 21,
+      "step": "fallback",
+      "elapsedMs": 1058374,
+      "event": "recovered"
+    },
+    {
+      "hostId": 21,
+      "step": "fallback",
+      "elapsedMs": 1058378,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 20,
+      "step": "fallback",
+      "elapsedMs": 1058379,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 22,
+      "step": "fallback",
+      "elapsedMs": 1058713,
+      "event": "recovered"
+    },
+    {
+      "hostId": 22,
+      "step": "fallback",
+      "elapsedMs": 1058719,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 23,
+      "step": "fallback",
+      "elapsedMs": 1059843,
+      "event": "recovered"
+    },
+    {
+      "hostId": 24,
+      "step": "fallback",
+      "elapsedMs": 1059845,
+      "event": "recovered"
+    },
+    {
+      "hostId": 23,
+      "step": "fallback",
+      "elapsedMs": 1059847,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 24,
+      "step": "fallback",
+      "elapsedMs": 1059851,
+      "event": "close",
+      "exitCode": 0
+    },
+    {
+      "hostId": 25,
+      "step": "fallback",
+      "elapsedMs": 1060180,
+      "event": "recovered"
+    },
+    {
+      "hostId": 25,
+      "step": "fallback",
+      "elapsedMs": 1060185,
+      "event": "close",
+      "exitCode": 0
+    }
+  ],
+  "temporaryRemoved": true
+}

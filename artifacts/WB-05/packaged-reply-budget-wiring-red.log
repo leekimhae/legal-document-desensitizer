@@ -1,0 +1,49 @@
+✖ WB05 packaged plan publication and signing have bounded time for sequential isolated jobs (0.9356ms)
+✔ WB05 packaged ordinary operations keep their existing five minute deadline (0.1249ms)
+✖ WB05 packaged driver actually uses and records the action deadline (4.3732ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.9717
+
+✖ failing tests:
+
+test at tests\product\wb05-packaged-reply-budget.test.mjs:7:1
+✖ WB05 packaged plan publication and signing have bounded time for sequential isolated jobs (0.9356ms)
+  AssertionError [ERR_ASSERTION]: release.plan
+  
+  300000 !== 900000
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-packaged-reply-budget.test.mjs:8:79)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 300000,
+    expected: 900000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-packaged-reply-budget.test.mjs:13:1
+✖ WB05 packaged driver actually uses and records the action deadline (4.3732ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  300000 !== 900000
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-packaged-reply-budget.test.mjs:21:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 300000,
+    expected: 900000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

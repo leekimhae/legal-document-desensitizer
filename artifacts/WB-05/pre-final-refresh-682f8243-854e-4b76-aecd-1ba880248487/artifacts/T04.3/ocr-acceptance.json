@@ -1,0 +1,583 @@
+{
+  "task": "T04.3",
+  "status": "passed",
+  "syntheticOnly": true,
+  "productionReady": false,
+  "capturedAt": "2026-10-05T01:44:50.327Z",
+  "sourceSha256": {
+    "desktop/shared/ocr-contract.ts": "cfde877841d62197a8812b7cbdd340ebbc44484f9508fa183201056a512a8c1e",
+    "desktop/shared/sidecar-contract.ts": "cc8d5fbf44d4632fa440904d457e05fea06b3c76eb43ed011bb79702b59ac830",
+    "desktop/electron/ipc/sidecar-codec.ts": "064de800a1c52ad68713c08a28ce6d708d4287b7ef2533b9ddab99505c4f076a",
+    "desktop/electron/sidecar/mineru-ocr-service.ts": "431ae64ee7e84ef46d8c054b1107eef7b19f53cb8c4f7eaa21700ff9866c0886",
+    "desktop/native/SidecarHost.cs": "bfb050ee46b404528162f526b65bf18c1d26b5ece56c92239ba7b44be2c75c38",
+    "tools/windows/build-mineru-host.mjs": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+    "python-core/desensitizer_core/mineru_ocr.py": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+    "python-core/desensitizer_core/mineru_worker.py": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+    "python-core/desensitizer_core/mineru_adapter.py": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+    "references/mineru/ocr-policy.json": "3a3c711624b5d1ee505ac177318d1cda4aa4e1d41bf0530b111613910fe34e92",
+    "tools/acceptance/run-mineru-ocr.mjs": "bceb3436b46d0ca5beb74111650336a7066ee38bd99869049b44d3dc5f24a008"
+  },
+  "nativeBinarySha256": "d2df0240647fcf3a5102be41cbca41a6b868e4001f1410a46cc7ccc9a5c1dded",
+  "jobs": {
+    "ready": {
+      "passed": true,
+      "durationMs": 290594,
+      "progress": [
+        {
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "stage": "checking",
+          "percent": 10
+        },
+        {
+          "stage": "loading-model",
+          "percent": 40
+        },
+        {
+          "stage": "rendering",
+          "percent": 50
+        },
+        {
+          "stage": "recognizing",
+          "percent": 60
+        },
+        {
+          "stage": "writing",
+          "percent": 90
+        },
+        {
+          "stage": "complete",
+          "percent": 100
+        }
+      ],
+      "cleanup": {
+        "workerExited": true,
+        "profileMappingAbsent": true
+      },
+      "journalAbsent": true,
+      "recoveryIdempotent": true,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "event": "prepared",
+          "sid": "S-1-15-2-3830878282-268601608-2540296477-848321674-2449473299-3786275918-602551984"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "event": "started",
+          "pid": 5652
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "21aaa6e7-185f-4218-9db9-3f24b3a15032",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 1,
+          "type": "progress",
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "21aaa6e7-185f-4218-9db9-3f24b3a15032",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 2,
+          "type": "progress",
+          "stage": "checking",
+          "percent": 10
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "21aaa6e7-185f-4218-9db9-3f24b3a15032",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 3,
+          "type": "progress",
+          "stage": "loading-model",
+          "percent": 40
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "21aaa6e7-185f-4218-9db9-3f24b3a15032",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 4,
+          "type": "progress",
+          "stage": "rendering",
+          "percent": 50
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "21aaa6e7-185f-4218-9db9-3f24b3a15032",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 5,
+          "type": "progress",
+          "stage": "recognizing",
+          "percent": 60
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "21aaa6e7-185f-4218-9db9-3f24b3a15032",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 6,
+          "type": "progress",
+          "stage": "writing",
+          "percent": 90
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "21aaa6e7-185f-4218-9db9-3f24b3a15032",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 7,
+          "type": "progress",
+          "stage": "complete",
+          "percent": 100
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "21aaa6e7-185f-4218-9db9-3f24b3a15032",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 8,
+          "type": "result",
+          "result": {
+            "engine": "mineru",
+            "state": "ocr-complete",
+            "output": "ocr.json",
+            "sha256": "4227e3042e70f515637450f639e7809c123836579621a04b96a9f1719f2e0d8d",
+            "bytes": 3755,
+            "sourceSha256": "a31356d5a034ae732074a6e086319a4122213510d0e828f0631bd5995e0fb7b3",
+            "pageCount": 2,
+            "quality": {
+              "policyVersion": "ocr-quality-v1",
+              "pageCount": 2,
+              "totalChars": 70,
+              "totalBadChars": 0,
+              "blankRatePermille": 0,
+              "garbledRatePermille": 0,
+              "blankPages": [],
+              "lowConfidencePages": [],
+              "confidence": {
+                "available": true,
+                "tokenCount": 71,
+                "meanLogprobMilli": -9,
+                "minLogprobMilli": -350,
+                "perplexityMilli": 1009,
+                "scoredBlocks": 8,
+                "totalBlocks": 9,
+                "reason": null
+              },
+              "pages": [
+                {
+                  "page": 1,
+                  "chars": 35,
+                  "badChars": 0,
+                  "blank": false,
+                  "lowConfidence": false,
+                  "confidence": {
+                    "available": true,
+                    "tokenCount": 39,
+                    "meanLogprobMilli": -7,
+                    "minLogprobMilli": -267,
+                    "perplexityMilli": 1007,
+                    "scoredBlocks": 4,
+                    "totalBlocks": 4,
+                    "reason": null
+                  }
+                },
+                {
+                  "page": 2,
+                  "chars": 35,
+                  "badChars": 0,
+                  "blank": false,
+                  "lowConfidence": false,
+                  "confidence": {
+                    "available": true,
+                    "tokenCount": 32,
+                    "meanLogprobMilli": -11,
+                    "minLogprobMilli": -350,
+                    "perplexityMilli": 1011,
+                    "scoredBlocks": 4,
+                    "totalBlocks": 5,
+                    "reason": null
+                  }
+                }
+              ]
+            },
+            "productionReady": false
+          }
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "event": "exited",
+          "exitCode": 0,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+          "event": "cleaned",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    },
+    "cancel": {
+      "passed": true,
+      "durationMs": 161869,
+      "progress": [
+        {
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "stage": "checking",
+          "percent": 10
+        },
+        {
+          "stage": "loading-model",
+          "percent": 40
+        },
+        {
+          "stage": "rendering",
+          "percent": 50
+        },
+        {
+          "stage": "recognizing",
+          "percent": 60
+        }
+      ],
+      "cleanup": {
+        "workerExited": true,
+        "profileMappingAbsent": true
+      },
+      "journalAbsent": true,
+      "recoveryIdempotent": true,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "event": "prepared",
+          "sid": "S-1-15-2-2475416152-493764239-3883679842-67419304-3239550455-4194032322-1365883861"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "event": "started",
+          "pid": 24676
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "de48f74c-80f5-48c9-a940-6de9f2970292",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 1,
+          "type": "progress",
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "de48f74c-80f5-48c9-a940-6de9f2970292",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 2,
+          "type": "progress",
+          "stage": "checking",
+          "percent": 10
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "de48f74c-80f5-48c9-a940-6de9f2970292",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 3,
+          "type": "progress",
+          "stage": "loading-model",
+          "percent": 40
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "de48f74c-80f5-48c9-a940-6de9f2970292",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 4,
+          "type": "progress",
+          "stage": "rendering",
+          "percent": 50
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "de48f74c-80f5-48c9-a940-6de9f2970292",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 5,
+          "type": "progress",
+          "stage": "recognizing",
+          "percent": 60
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "de48f74c-80f5-48c9-a940-6de9f2970292",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 6,
+          "type": "error",
+          "error": {
+            "code": "CANCELLED",
+            "message": "操作已取消。"
+          }
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "event": "exited",
+          "exitCode": 2,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "21802945-b0b9-41f9-b953-d883ad1fad43",
+          "event": "cleaned",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    },
+    "timeout": {
+      "passed": true,
+      "durationMs": 101787,
+      "progress": [],
+      "cleanup": {
+        "workerExited": true,
+        "profileMappingAbsent": true
+      },
+      "journalAbsent": true,
+      "recoveryIdempotent": true,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "5e033b76-1933-4009-b6d9-6bcff748aadf",
+          "event": "prepared",
+          "sid": "S-1-15-2-2561762287-3881182754-3805925890-4293066138-464553626-740290300-2139617747"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "5e033b76-1933-4009-b6d9-6bcff748aadf",
+          "event": "started",
+          "pid": 16476
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "36bac608-7abc-45b6-865c-b93875b77036",
+          "jobId": "5e033b76-1933-4009-b6d9-6bcff748aadf",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 1,
+          "type": "progress",
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "36bac608-7abc-45b6-865c-b93875b77036",
+          "jobId": "5e033b76-1933-4009-b6d9-6bcff748aadf",
+          "caseId": "dff7457a-9cec-4fc8-8f52-923775dd4b4e",
+          "sequence": 2,
+          "type": "error",
+          "error": {
+            "code": "TIMEOUT",
+            "message": "操作已超时。"
+          }
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "5e033b76-1933-4009-b6d9-6bcff748aadf",
+          "event": "exited",
+          "exitCode": 2,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "5e033b76-1933-4009-b6d9-6bcff748aadf",
+          "event": "cleaned",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    }
+  },
+  "unlistedInputRejected": true,
+  "regions": [
+    {
+      "page": 1,
+      "kind": "paragraph",
+      "intersectionOverUnion": 0.22250792363063857,
+      "contentMatched": true
+    },
+    {
+      "page": 1,
+      "kind": "table",
+      "intersectionOverUnion": 0.9638196915776991,
+      "contentMatched": true
+    },
+    {
+      "page": 2,
+      "kind": "paragraph",
+      "intersectionOverUnion": 0.28741913973616,
+      "contentMatched": true
+    },
+    {
+      "page": 2,
+      "kind": "image",
+      "intersectionOverUnion": 0.9765743470296369,
+      "contentMatched": true
+    }
+  ],
+  "result": {
+    "engine": "mineru",
+    "state": "ocr-complete",
+    "output": "ocr.json",
+    "sha256": "4227e3042e70f515637450f639e7809c123836579621a04b96a9f1719f2e0d8d",
+    "bytes": 3755,
+    "sourceSha256": "a31356d5a034ae732074a6e086319a4122213510d0e828f0631bd5995e0fb7b3",
+    "pageCount": 2,
+    "quality": {
+      "policyVersion": "ocr-quality-v1",
+      "pageCount": 2,
+      "totalChars": 70,
+      "totalBadChars": 0,
+      "blankRatePermille": 0,
+      "garbledRatePermille": 0,
+      "blankPages": [],
+      "lowConfidencePages": [],
+      "confidence": {
+        "available": true,
+        "tokenCount": 71,
+        "meanLogprobMilli": -9,
+        "minLogprobMilli": -350,
+        "perplexityMilli": 1009,
+        "scoredBlocks": 8,
+        "totalBlocks": 9,
+        "reason": null
+      },
+      "pages": [
+        {
+          "page": 1,
+          "chars": 35,
+          "badChars": 0,
+          "blank": false,
+          "lowConfidence": false,
+          "confidence": {
+            "available": true,
+            "tokenCount": 39,
+            "meanLogprobMilli": -7,
+            "minLogprobMilli": -267,
+            "perplexityMilli": 1007,
+            "scoredBlocks": 4,
+            "totalBlocks": 4,
+            "reason": null
+          }
+        },
+        {
+          "page": 2,
+          "chars": 35,
+          "badChars": 0,
+          "blank": false,
+          "lowConfidence": false,
+          "confidence": {
+            "available": true,
+            "tokenCount": 32,
+            "meanLogprobMilli": -11,
+            "minLogprobMilli": -350,
+            "perplexityMilli": 1011,
+            "scoredBlocks": 4,
+            "totalBlocks": 5,
+            "reason": null
+          }
+        }
+      ]
+    },
+    "productionReady": false,
+    "jobId": "9bc3e130-44c1-4315-9a17-a8866ce72595",
+    "materialId": "2f8eab19-2bbc-4f03-9502-2803520f1ccc"
+  },
+  "temporaryRemoved": true
+}

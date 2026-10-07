@@ -1,0 +1,197 @@
+✖ WB05 packaged plan publication and signing have bounded time for sequential isolated jobs (0.9756ms)
+✔ WB05 packaged ordinary operations keep their existing five minute deadline (0.1192ms)
+✖ WB05 packaged driver actually uses and records the action deadline (5.2783ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.1585
+
+✖ failing tests:
+
+test at tests\product\wb05-packaged-reply-budget.test.mjs:6:1
+✖ WB05 packaged plan publication and signing have bounded time for sequential isolated jobs (0.9756ms)
+  AssertionError [ERR_ASSERTION]: release.plan
+  
+  300000 !== 900000
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-packaged-reply-budget.test.mjs:7:79)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 300000,
+    expected: 900000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-packaged-reply-budget.test.mjs:12:1
+✖ WB05 packaged driver actually uses and records the action deadline (5.2783ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /WB05_UI==='1'\?wb05ReplyBudgetMs\(action\)/u. Input:
+  
+  '// Independent QA driver: critical publication/access actions use the delivered\n' +
+    '// React controls. Only synthetic review preparation and the revoked-grant probe\n' +
+    '// use the unchanged bridge; every handler request/response is observed in Main.\n' +
+    "import assert from 'node:assert/strict';\n" +
+    "import { app, dialog, ipcMain } from 'electron';\n" +
+    "import { createHash, randomUUID } from 'node:crypto';\n" +
+    "import { readFile, writeFile } from 'node:fs/promises';\n" +
+    "import { join } from 'node:path';\n" +
+    "import { pathToFileURL } from 'node:url';\n" +
+    "import { setTimeout as delay } from 'node:timers/promises';\n" +
+    "import { capturePagePng } from './capture-page.mjs';\n" +
+    "import { observeIpcRegistrations } from './ui-ipc-observer.mjs';\n" +
+    "import { controlScript, waitForDeliveredUi } from './ui-controls.mjs';\n" +
+    "import { verifySensitiveBootstrap } from './verify-sensitive-bootstrap.mjs';\n" +
+    '\n' +
+    'const packageRoot = process.env.WB04A_UI_PACKAGE, resultPath = process.env.WB04A_UI_RESULT;\n' +
+    'const savedPath = process.env.WB04A_UI_SAVED, session = process.env.WB04A_UI_SESSION;\n' +
+    'const workspaceId = process.env.WB04A_UI_WORKSPACE, caseRoot = process.env.WB04A_UI_CASE;\n' +
+    "const materialIds = JSON.parse(process.env.WB04A_UI_MATERIALS ?? '[]');\n" +
+    "const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');\n" +
+    "const canonical = (value) => JSON.stringify(value, (_key, item) => item && typeof item === 'object'\n" +
+    '  && !Array.isArray(item) ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : item);\n' +
+    'const digest = (value) => sha(Buffer.from(canonical(value)));\n' +
+    "const transcript = { session, pid: process.pid, workspaceId, materialIds, status: 'running', steps: [], controls: [],\n" +
+    '  dialogs: [], dom: {}, checks: {}, directEngineInvocation: false, identity: null,\n' +
+    "  ipcObservation: { mode: 'transparent-main-handler', forwardedUnchanged: true, recordedRealResponses: true, registeredChannels: [] } };\n" +
+    "const flush = () => writeFile(resultPath, JSON.stringify(transcript, null, 2) + '\\n');\n" +
+    "let currentOrigin = null, currentStage = 'load delivered application', window, loaded = false;\n" +
+    'const record = (row) => {\n' +
+    '  transcript.steps.push(row);\n' +
+    '  if (!transcript.ipcObservation.registeredChannels.includes(row.ipcChannel))\n' +
+    '    transcript.ipcObservation.registeredChannels.push(row.ipcChannel);\n' +
+    '};\n' +
+    'const registered = (channel) => {\n' +
+    '  if (!transcript.ipcObservation.registeredChannels.includes(channel)) transcript.ipcObservation.registeredChannels.push(channel);\n' +
+    '};\n' +
+    'const restores = [observeIpcRegistrations(ipcMain, { origin: () => currentOrigin, record, registered })];\n' +
+    "app.on('browser-window-created', (_event, created) => {\n" +
+    '  restores.push(observeIpcRegistrations(created.webContents.ipc, { origin: () => currentOrigin, record, registered }));\n' +
+    "  window ??= created; created.webContents.on('did-finish-load', () => { loaded = true; });\n" +
+    '});\n' +
+    'dialog.showOpenDialog = async (_window, options) => {\n' +
+    "  const matched = String(options?.title).includes('已有的内部工作区');\n" +
+    "  transcript.dialogs.push({ kind: 'open-case', title: options?.title, matched, caseRoot: matched ? caseRoot : null });\n" +
+    '  return { canceled: !matched, filePaths: matched ? [caseRoot] : [] };\n' +
+    '};\n' +
+    'function confirmDialog(...args) {\n' +
+    '  const options = args.at(-1);\n' +
+    "  assert.equal(options.message, '确认发布当前已复核的安全材料？发布后 Agent 可按授权读取。');\n" +
+    "  assert.equal(currentOrigin?.id, 'publish');\n" +
+    '  assert.ok(Array.isArray(options.buttons) && options.buttons.length >= 2);\n' +
+    "  transcript.dialogs.push({ kind: 'native-confirm', message: options.message, buttons: options.buttons,\n" +
+    '    response: 0, confirmed: true, origin: { ...currentOrigin } });\n' +
+    '  return 0;\n' +
+    '}\n' +
+    'dialog.showMessageBoxSync = confirmDialog;\n' +
+    'dialog.showMessageBox = async (...args) => ({ response: confirmDialog(...args), checkboxChecked: false });\n' +
+    'const evaluate = (script) => window.webContents.executeJavaScript(script, true);\n' +
+    'const until = (expression, budgetMs = 300_000) => waitForDeliveredUi(expression,\n' +
+    '  { evaluate, stage: currentStage, budgetMs });\n' +
+    'async function stage(name) { currentStage = name; transcript.stage = name; console.log(`[packaged UI] ${name}`); await flush(); }\n' +
+    'async function control(id, kind, selector, options = {}) {\n' +
+    '  await stage(id);\n' +
+    '  const item = { seq: transcript.controls.length + 1, id, kind, selector, ...options };\n' +
+    '  currentOrigin = { seq: item.seq, id, kind, selector };\n' +
+    '  const receipt = await until(controlScript(item)); Object.assign(item, receipt);\n' +
+    '  item.label ??= receipt.before.label;\n' +
+    '  transcript.controls.push(item); await flush(); return item;\n' +
+    '}\n' +
+    "const click = (id, selector, label) => control(id, 'click', selector, label ? { label } : {});\n" +
+    'async function response(id, action, allowFailure = false) {\n' +
+    '  const sequence = transcript.controls.findLast((item) => item.id === id)?.seq;\n' +
+    '  assert.ok(sequence, `control receipt absent for ${id}`);\n' +
+    "  const budget=process.env.WB04B_UI==='1'&&/^(?:release\\.|recovery\\.|audit\\.|access\\.)|^list-imports$/u.test(action)\n" +
+    "    ?(await import('./release-sensitive-budget.mjs')).replyBudgetMs(action):300000;\n" +
+    "  const row = await waitForDeliveredUi('observed IPC', { stage: `${id}/${action}`,budgetMs:budget,\n" +
+    "    evaluate: (script) => script === 'observed IPC' ? transcript.steps.findLast((s) => s.origin?.id === id\n" +
+    '      && s.origin.seq === sequence && s.action === action\n' +
+    '      && (s.response || s.error)) : evaluate(script) });\n' +
+    '  if (row.error) throw row.error;\n' +
+    '  if (!allowFailure) assert.equal(row.response.ok, true, `${action}: ${JSON.stringify(row.response.error)}`);\n' +
+    '  await flush(); return row.response;\n' +
+    '}\n' +
+    'async function snapshot(name, selector) {\n' +
+    '  transcript.dom[name] = await evaluate(`(() => { const panel=document.querySelector(${JSON.stringify(selector)});\n' +
+    "    return {hash:location.hash,panelPresent:panel!==null,visibleText:panel?.textContent ?? '',\n" +
+    "      badgeText:panel?.querySelector('.task-badge')?.textContent ?? null,\n" +
+    "      publicationHintText:Array.from(panel?.querySelectorAll('.workspace-summary > span') ?? [])\n" +
+    "        .find(node=>(node.textContent?.trim() ?? '').startsWith('发布状态：'))?.textContent ?? null,\n" +
+    "      workspaceIdText:panel?.querySelector('.workspace-summary > small')?.textContent ?? null,\n" +
+    "      readText:panel?.querySelector('.release-read-result')?.textContent ?? null,\n" +
+    "      readControlPresent:Array.from(panel?.querySelectorAll('button') ?? []).some(b=>b.textContent.trim()==='读取授权材料')}; })()`);\n" +
+    '  await flush(); return transcript.dom[name];\n' +
+    '}\n' +
+    'async function ask(channel, action, fields = {}, allowFailure = false, probe = false) {\n' +
+    "  await stage(`${probe ? 'negative probe' : 'synthetic preparation'} ${action}`);\n" +
+    "  currentOrigin = { kind: probe ? 'revocation-probe' : 'synthetic-preparation', id: probe ? 'revoked-read-probe' : action };\n" +
+    '  const input = { protocolVersion: 1, requestId: randomUUID(), workspaceId, action, ...fields };\n' +
+    '  let reply;\n' +
+    '  for (let attempt = 1; attempt <= 4; attempt += 1) {\n' +
+    '    reply = await evaluate(`window.${channel}.request(${JSON.stringify({ ...input, requestId: randomUUID() })})`);\n' +
+    '    await flush();\n' +
+    "    if (reply.ok || reply.error?.code !== 'BUSY' || attempt === 4) break;\n" +
+    '    await delay(500 * attempt);\n' +
+    '  }\n' +
+    '  if (!allowFailure) assert.equal(reply.ok, true, `${action}: ${JSON.stringify(reply.error)}`);\n' +
+    '  return allowFailure ? reply : reply.result;\n' +
+    '}\n' +
+    'async function navigate(id, hash) {\n' +
+    '  await control(id, \'navigate\', `aside.workflow-rail a[href="${hash}"]`);\n' +
+    '  await until(`location.hash === ${JSON.stringify(hash)}`);\n' +
+    '}\n' +
+    'async function showPublication() {\n' +
+    "  await click('publish-tab', '[data-release-panel] .release-tabs button', '发布');\n" +
+    `  await click('read-status', '[data-release-tab="publish"] .release-actions button', '读取发布状态');\n` +
+    "  const status = (await response('read-status', 'release.status')).result;\n" +
+    '  assert.deepEqual(status.current, transcript.publicationCurrent);\n' +
+    '  const currentLabel = `当前版本：${transcript.publicationCurrent.releaseId}`;\n' +
+    '  await until(`document.querySelector(\'[data-release-tab="publish"]\')?.textContent?.includes(${JSON.stringify(currentLabel)}) === true`);\n' +
+    `  transcript.publicationPage = await snapshot('publication', '[data-release-tab="publish"]');\n` +
+    '  transcript.checks.currentVersionDisplayed = true;\n' +
+    '}\n' +
+    'async function journey() {\n' +
+    "  const identity = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));\n" +
+    '  assert.equal(app.getName(), identity.name); assert.equal(app.getVersion(), identity.version);\n' +
+    '  transcript.identity = { name: app.getName(), version: app.getVersion(), matches: true };\n' +
+    "  const entry = join(packageRoot, 'out/main/index.js');\n" +
+    '  transcript.packageEntry = { path: entry, sha256: sha(await readFile(entry)) };\n' +
+    "  if(process.env.WB04B_UI==='1'){\n" +
+    '    transcript.bootstrap=await verifySensitiveBootstrap(process.env.WB04B_BOOT_MANIFEST,process.env.WB04B_BOOT_SHA);await flush();\n' +
+    '  }\n' +
+    '  await import(pathToFileURL(entry).href);\n' +
+    '  const deadline = Date.now() + 60_000;\n' +
+    '  while ((!window || !loaded) && Date.now() < deadline) await delay(50);\n' +
+    "  assert.ok(window && loaded, 'delivered renderer did not load');\n" +
+    '  for (const restore of restores) restore();\n' +
+    '  transcript.renderer = { url: window.webContents.getURL(), preload: window.webContents.getLastWebPreferences().preload };\n' +
+    `  await click('open-case', '[data-action="open-workspace"]');\n` +
+    "  await until(`document.querySelector('.workspace-summary')?.textContent?.includes(${JSON.stringify(workspaceId)}) === true`);\n" +
+    '  transcript.checks.openedSameCase = true;\n' +
+    "  if (session === 'publish') {\n" +
+    "    const policy = await ask('caseActions', 'policy.get');\n" +
+    '    const catalog = JSON.parse(process.env.WB04A_UI_CATALOG);\n' +
+    "    const updated = await ask('caseActions', 'policy.set', { expectedPolicyDigest: policy.policyDigest,\n" +
+    '      policy: { policyVersion: catalog.policyVersion, enabled: catalog.categories.map((item) => item.id) }, clientToken: randomUUID() });\n' +
+    "    const scan = await ask('caseActions', 'scan.run', { policyDigest: updated.policyDigest, materialIds,\n" +
+    '      timeoutMs: 180_000, clientToken: randomUUID() });\n' +
+    '    const { policyDigest: _policyDigest, ...receipt } = scan;\n' +
+    "    await ask('caseActions', 'resolve.run', { scanReceiptDigest: digest(receipt"... 12088 more characters
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-packaged-reply-budget.test.mjs:14:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '// Independent QA driver: critical publication/access actions use the delivered\n// React controls. Only synthetic review preparation and the revoked-grant probe\n// use the unchanged bridge; every handler request/response is observed in Main.\nimport assert from \'node:assert/strict\';\nimport { app, dialog, ipcMain } from \'electron\';\nimport { createHash, randomUUID } from \'node:crypto\';\nimport { readFile, writeFile } from \'node:fs/promises\';\nimport { join } from \'node:path\';\nimport { pathToFileURL } from \'node:url\';\nimport { setTimeout as delay } from \'node:timers/promises\';\nimport { capturePagePng } from \'./capture-page.mjs\';\nimport { observeIpcRegistrations } from \'./ui-ipc-observer.mjs\';\nimport { controlScript, waitForDeliveredUi } from \'./ui-controls.mjs\';\nimport { verifySensitiveBootstrap } from \'./verify-sensitive-bootstrap.mjs\';\n\nconst packageRoot = process.env.WB04A_UI_PACKAGE, resultPath = process.env.WB04A_UI_RESULT;\nconst savedPath = process.env.WB04A_UI_SAVED, session = process.env.WB04A_UI_SESSION;\nconst workspaceId = process.env.WB04A_UI_WORKSPACE, caseRoot = process.env.WB04A_UI_CASE;\nconst materialIds = JSON.parse(process.env.WB04A_UI_MATERIALS ?? \'[]\');\nconst sha = (bytes) => createHash(\'sha256\').update(bytes).digest(\'hex\');\nconst canonical = (value) => JSON.stringify(value, (_key, item) => item && typeof item === \'object\'\n  && !Array.isArray(item) ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : item);\nconst digest = (value) => sha(Buffer.from(canonical(value)));\nconst transcript = { session, pid: process.pid, workspaceId, materialIds, status: \'running\', steps: [], controls: [],\n  dialogs: [], dom: {}, checks: {}, directEngineInvocation: false, identity: null,\n  ipcObservation: { mode: \'transparent-main-handler\', forwardedUnchanged: true, recordedRealResponses: true, registeredChannels: [] } };\nconst flush = () => writeFile(resultPath, JSON.stringify(transcript, null, 2) + \'\\n\');\nlet currentOrigin = null, currentStage = \'load delivered application\', window, loaded = false;\nconst record = (row) => {\n  transcript.steps.push(row);\n  if (!transcript.ipcObservation.registeredChannels.includes(row.ipcChannel))\n    transcript.ipcObservation.registeredChannels.push(row.ipcChannel);\n};\nconst registered = (channel) => {\n  if (!transcript.ipcObservation.registeredChannels.includes(channel)) transcript.ipcObservation.registeredChannels.push(channel);\n};\nconst restores = [observeIpcRegistrations(ipcMain, { origin: () => currentOrigin, record, registered })];\napp.on(\'browser-window-created\', (_event, created) => {\n  restores.push(observeIpcRegistrations(created.webContents.ipc, { origin: () => currentOrigin, record, registered }));\n  window ??= created; created.webContents.on(\'did-finish-load\', () => { loaded = true; });\n});\ndialog.showOpenDialog = async (_window, options) => {\n  const matched = String(options?.title).includes(\'已有的内部工作区\');\n  transcript.dialogs.push({ kind: \'open-case\', title: options?.title, matched, caseRoot: matched ? caseRoot : null });\n  return { canceled: !matched, filePaths: matched ? [caseRoot] : [] };\n};\nfunction confirmDialog(...args) {\n  const options = args.at(-1);\n  assert.equal(options.message, \'确认发布当前已复核的安全材料？发布后 Agent 可按授权读取。\');\n  assert.equal(currentOrigin?.id, \'publish\');\n  assert.ok(Array.isArray(options.buttons) && options.buttons.length >= 2);\n  transcript.dialogs.push({ kind: \'native-confirm\', message: options.message, buttons: options.buttons,\n    response: 0, confirmed: true, origin: { ...currentOrigin } });\n  return 0;\n}\ndialog.showMessageBoxSync = confirmDialog;\ndialog.showMessageBox = async (...args) => ({ response: confirmDialog(...args), checkboxChecked: false });\nconst evaluate = (script) => window.webContents.executeJavaScript(script, true);\nconst until = (expression, budgetMs = 300_000) => waitForDeliveredUi(expression,\n  { evaluate, stage: currentStage, budgetMs });\nasync function stage(name) { currentStage = name; transcript.stage = name; console.log(`[packaged UI] ${name}`); await flush(); }\nasync function control(id, kind, selector, options = {}) {\n  await stage(id);\n  const item = { seq: transcript.controls.length + 1, id, kind, selector, ...options };\n  currentOrigin = { seq: item.seq, id, kind, selector };\n  const receipt = await until(controlScript(item)); Object.assign(item, receipt);\n  item.label ??= receipt.before.label;\n  transcript.controls.push(item); await flush(); return item;\n}\nconst click = (id, selector, label) => control(id, \'click\', selector, label ? { label } : {});\nasync function response(id, action, allowFailure = false) {\n  const sequence = transcript.controls.findLast((item) => item.id === id)?.seq;\n  assert.ok(sequence, `control receipt absent for ${id}`);\n  const budget=process.env.WB04B_UI===\'1\'&&/^(?:release\\.|recovery\\.|audit\\.|access\\.)|^list-imports$/u.test(action)\n    ?(await import(\'./release-sensitive-budget.mjs\')).replyBudgetMs(action):300000;\n  const row = await waitForDeliveredUi(\'observed IPC\', { stage: `${id}/${action}`,budgetMs:budget,\n    evaluate: (script) => script === \'observed IPC\' ? transcript.steps.findLast((s) => s.origin?.id === id\n      && s.origin.seq === sequence && s.action === action\n      && (s.response || s.error)) : evaluate(script) });\n  if (row.error) throw row.error;\n  if (!allowFailure) assert.equal(row.response.ok, true, `${action}: ${JSON.stringify(row.response.error)}`);\n  await flush(); return row.response;\n}\nasync function snapshot(name, selector) {\n  transcript.dom[name] = await evaluate(`(() => { const panel=document.querySelector(${JSON.stringify(selector)});\n    return {hash:location.hash,panelPresent:panel!==null,visibleText:panel?.textContent ?? \'\',\n      badgeText:panel?.querySelector(\'.task-badge\')?.textContent ?? null,\n      publicationHintText:Array.from(panel?.querySelectorAll(\'.workspace-summary > span\') ?? [])\n        .find(node=>(node.textContent?.trim() ?? \'\').startsWith(\'发布状态：\'))?.textContent ?? null,\n      workspaceIdText:panel?.querySelector(\'.workspace-summary > small\')?.textContent ?? null,\n      readText:panel?.querySelector(\'.release-read-result\')?.textContent ?? null,\n      readControlPresent:Array.from(panel?.querySelectorAll(\'button\') ?? []).some(b=>b.textContent.trim()===\'读取授权材料\')}; })()`);\n  await flush(); return transcript.dom[name];\n}\nasync function ask(channel, action, fields = {}, allowFailure = false, probe = false) {\n  await stage(`${probe ? \'negative probe\' : \'synthetic preparation\'} ${action}`);\n  currentOrigin = { kind: probe ? \'revocation-probe\' : \'synthetic-preparation\', id: probe ? \'revoked-read-probe\' : action };\n  const input = { protocolVersion: 1, requestId: randomUUID(), workspaceId, action, ...fields };\n  let reply;\n  for (let attempt = 1; attempt <= 4; attempt += 1) {\n    reply = await evaluate(`window.${channel}.request(${JSON.stringify({ ...input, requestId: randomUUID() })})`);\n    await flush();\n    if (reply.ok || reply.error?.code !== \'BUSY\' || attempt === 4) break;\n    await delay(500 * attempt);\n  }\n  if (!allowFailure) assert.equal(reply.ok, true, `${action}: ${JSON.stringify(reply.error)}`);\n  return allowFailure ? reply : reply.result;\n}\nasync function navigate(id, hash) {\n  await control(id, \'navigate\', `aside.workflow-rail a[href="${hash}"]`);\n  await until(`location.hash === ${JSON.stringify(hash)}`);\n}\nasync function showPublication() {\n  await click(\'publish-tab\', \'[data-release-panel] .release-tabs button\', \'发布\');\n  await click(\'read-status\', \'[data-release-tab="publish"] .release-actions button\', \'读取发布状态\');\n  const status = (await response(\'read-status\', \'release.status\')).result;\n  assert.deepEqual(status.current, transcript.publicationCurrent);\n  const currentLabel = `当前版本：${transcript.publicationCurrent.releaseId}`;\n  await until(`document.querySelector(\'[data-release-tab="publish"]\')?.textContent?.includes(${JSON.stringify(currentLabel)}) === true`);\n  transcript.publicationPage = await snapshot(\'publication\', \'[data-release-tab="publish"]\');\n  transcript.checks.currentVersionDisplayed = true;\n}\nasync function journey() {\n  const identity = JSON.parse(await readFile(join(packageRoot, \'package.json\'), \'utf8\'));\n  assert.equal(app.getName(), identity.name); assert.equal(app.getVersion(), identity.version);\n  transcript.identity = { name: app.getName(), version: app.getVersion(), matches: true };\n  const entry = join(packageRoot, \'out/main/index.js\');\n  transcript.packageEntry = { path: entry, sha256: sha(await readFile(entry)) };\n  if(process.env.WB04B_UI===\'1\'){\n    transcript.bootstrap=await verifySensitiveBootstrap(process.env.WB04B_BOOT_MANIFEST,process.env.WB04B_BOOT_SHA);await flush();\n  }\n  await import(pathToFileURL(entry).href);\n  const deadline = Date.now() + 60_000;\n  while ((!window || !loaded) && Date.now() < deadline) await delay(50);\n  assert.ok(window && loaded, \'delivered renderer did not load\');\n  for (const restore of restores) restore();\n  transcript.renderer = { url: window.webContents.getURL(), preload: window.webContents.getLastWebPreferences().preload };\n  await click(\'open-case\', \'[data-action="open-workspace"]\');\n  await until(`document.querySelector(\'.workspace-summary\')?.textContent?.includes(${JSON.stringify(workspaceId)}) === true`);\n  transcript.checks.openedSameCase = true;\n  if (session === \'publish\') {\n    const policy = await ask(\'caseActions\', \'policy.get\');\n    const catalog = JSON.parse(process.env.WB04A_UI_CATALOG);\n    const updated = await ask(\'caseActions\', \'policy.set\', { expectedPolicyDigest: policy.policyDigest,\n      policy: { policyVersion: catalog.policyVersion, enabled: catalog.categories.map((item) => item.id) }, clientToken: randomUUID() });\n    const scan = await ask(\'caseActions\', \'scan.run\', { policyDigest: updated.policyDigest, materialIds,\n      timeoutMs: 180_000, clientToken: randomUUID() });\n    const { policyDigest: _policyDigest, ...receipt } = scan;\n    await ask(\'caseActions\', \'resolve.run\', { scanReceiptDigest: digest(receipt'... 12088 more characters,
+    expected: /WB05_UI==='1'\?wb05ReplyBudgetMs\(action\)/u,
+    operator: 'match',
+    diff: 'simple'
+  }

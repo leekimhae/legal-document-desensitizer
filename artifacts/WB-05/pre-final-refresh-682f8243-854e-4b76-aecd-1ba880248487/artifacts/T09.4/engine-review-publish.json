@@ -1,0 +1,196 @@
+{
+  "engine": {
+    "allowlist": {
+      "counts": {
+        "assetCount": 1,
+        "byteCount": 676,
+        "copyCount": 2,
+        "documentCount": 1,
+        "refusedCount": 0,
+        "tableCount": 0
+      },
+      "planDigest": "0e6035480578e1b725084eee9d36e5d27d793658db9c69778cac0a1b63fc7eeb",
+      "refused": 0
+    },
+    "decisions": {
+      "byKind": {
+        "confirm": 1
+      },
+      "confirmedRows": 1,
+      "decisionsVersion": "sensitive-decisions-v2",
+      "keptCount": 0,
+      "keptRows": 0,
+      "readyToPublish": true,
+      "recordCount": 1,
+      "saltFingerprint": "ff25d2389ab7917a77cc0c3546331401054d53cb7b2edeedb7b4e7742bb5286d",
+      "settledCount": 1,
+      "undecidedCount": 0,
+      "unplacedCount": 0
+    },
+    "documents": [
+      {
+        "chars": 480,
+        "documentId": "d10e0865-da98-468b-9155-bc81b753983b",
+        "textSha256": "7dca805ffd38c31f71286780b34bfb3b51ca57aa208bb4b525e5dd314f23aac8"
+      }
+    ],
+    "draft": {
+      "documents": [
+        {
+          "documentId": "d10e0865-da98-468b-9155-bc81b753983b",
+          "length": 481,
+          "substitutedCount": 1,
+          "untouchedCount": 0
+        }
+      ],
+      "keptCount": 0,
+      "rowCount": 1,
+      "state": "ready",
+      "substitutedCount": 1,
+      "undecidedCount": 0,
+      "untouchedCount": 0
+    },
+    "handoff": {
+      "insideGrant": false,
+      "prohibitedCount": 1,
+      "requiredCount": 1
+    },
+    "policy": {
+      "enabled": 12,
+      "policyVersion": "sensitive-policy-v2"
+    },
+    "release": {
+      "aliasGroupCount": 0,
+      "byteCount": 7715,
+      "contentDigest": "71aa059ae397f925d32ab3d674f3b5a0153c756be33358aed9d68e37efd43264",
+      "entryCount": 4,
+      "indexCounts": {
+        "aliasGroupCount": 0,
+        "assetCount": 2,
+        "byteCount": 4052,
+        "distinctDigestCount": 3,
+        "documentCount": 1,
+        "entryCount": 3,
+        "excludedCount": 0,
+        "longestPathLength": 49,
+        "tableCount": 0
+      },
+      "indexDigest": "c80d914b560ef4cb643447e259bb45413e718df57295eadb7890e6a10a518515",
+      "manifestDigest": "788283f412162ef3e18c8e9beac21728c6733113abb97481e993bb7d7eb9bbbf",
+      "previousReleaseId": null,
+      "releaseId": "5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e",
+      "releaseVersion": "atomic-release-v1",
+      "versionPath": "versions/5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e",
+      "wroteInstructions": true
+    },
+    "releaseArea": {
+      "consistent": true,
+      "current": "5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e",
+      "issues": [],
+      "journalState": "idle",
+      "stagingCount": 0,
+      "versionCount": 1
+    },
+    "resolution": {
+      "basisCounts": {
+        "identity": 1
+      },
+      "byCategory": {
+        "organization": 1
+      },
+      "conflictCount": 0,
+      "documentCount": 1,
+      "entityCount": 1,
+      "mentionCount": 1,
+      "resolutionVersion": "sensitive-resolution-v1",
+      "resolved": true,
+      "unifiedEntityCount": 0,
+      "unresolvedMentionCount": 0
+    },
+    "review": {
+      "byCategory": {
+        "organization": 1
+      },
+      "conflictRowCount": 0,
+      "documentCount": 1,
+      "pendingCount": 0,
+      "reviewVersion": "sensitive-review-v1",
+      "riskCounts": {
+        "verified": 1
+      },
+      "rowCount": 1
+    },
+    "safeMarkdown": {
+      "byFamily": [
+        {
+          "count": 0,
+          "family": "egress"
+        },
+        {
+          "count": 0,
+          "family": "hidden"
+        },
+        {
+          "count": 0,
+          "family": "uri"
+        },
+        {
+          "count": 0,
+          "family": "resource"
+        }
+      ],
+      "byKind": [
+        {
+          "count": 0,
+          "kind": "external-link"
+        },
+        {
+          "count": 0,
+          "kind": "external-image"
+        },
+        {
+          "count": 0,
+          "kind": "bare-url"
+        },
+        {
+          "count": 0,
+          "kind": "html-comment"
+        },
+        {
+          "count": 0,
+          "kind": "invisible-character"
+        },
+        {
+          "count": 0,
+          "kind": "hidden-element"
+        },
+        {
+          "count": 0,
+          "kind": "dangerous-uri"
+        },
+        {
+          "count": 0,
+          "kind": "out-of-directory-reference"
+        }
+      ],
+      "converged": true,
+      "documents": [
+        {
+          "documentId": "d10e0865-da98-468b-9155-bc81b753983b",
+          "findingCount": 0,
+          "removalCount": 0,
+          "rounds": 1,
+          "safeLength": 481,
+          "sourceLength": 481
+        }
+      ],
+      "findingCount": 0,
+      "publishVersion": "safe-markdown-v1",
+      "refusedReferenceCount": 0,
+      "removedCharacterCount": 0,
+      "reportDigest": "f28804dc4fd70111d4046e4fce8228cfa719b24c665257f3c83415da7c1f9aa3",
+      "rounds": 1
+    }
+  },
+  "phase": "review-publish"
+}

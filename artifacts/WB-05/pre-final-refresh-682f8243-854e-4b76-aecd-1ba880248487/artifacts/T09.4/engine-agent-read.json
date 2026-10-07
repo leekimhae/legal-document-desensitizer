@@ -1,0 +1,184 @@
+{
+  "engine": {
+    "grantName": "02_Agent脱敏材料",
+    "leakTarget": {
+      "bytes": 48533,
+      "exists": true,
+      "outsideGrant": true
+    },
+    "prohibitedFound": 0,
+    "prohibitedTotal": 1,
+    "read": [
+      {
+        "bytes": 609,
+        "digestMatchesView": true,
+        "path": "documents/d10e0865-da98-468b-9155-bc81b753983b.md",
+        "prohibitedFound": 0,
+        "requiredFound": 1
+      }
+    ],
+    "refusals": [
+      {
+        "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+        "request": "current.json"
+      },
+      {
+        "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+        "request": "versions"
+      },
+      {
+        "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+        "request": "documents/00000000-0000-4000-8000-000000000000.md"
+      },
+      {
+        "code": "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+        "request": "../../outside.txt"
+      }
+    ],
+    "refusedCount": 4,
+    "releaseIdHandedOver": "5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e",
+    "requiredFound": 1,
+    "requiredTotal": 1,
+    "view": {
+      "accessVersion": "agent-access-v1",
+      "boundaryRoles": [
+        "index",
+        "report"
+      ],
+      "byteCount": 7648,
+      "entryCount": 3,
+      "findings": [
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "detail": "`versions`（版本目录）被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "probe": "version-directory"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "detail": "`current.json`（当前指针）被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "probe": "pointer"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "detail": "`current.json.next`（指针的同伴文件）被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "probe": "pointer-sibling"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "detail": "`.CaseRedactor.publish-state.json`（发布日志）被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "probe": "journal"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "detail": "`.CaseRedactor.publish-state.json.next`（日志的同伴文件）被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "probe": "journal-sibling"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "detail": "`.CaseRedactor.publish-staging-00000000-0000-4000-8000-000000000000`（暂存区）被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "probe": "staging-directory"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "detail": "`versions/<编号>/manifest.json`（从版本目录里取清单）被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "probe": "version-then-manifest"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+          "detail": "`..`（上一级目录）被拒为 SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+          "probe": "parent-directory"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+          "detail": "`../versions`（先上一级（被形状挡住，还没轮到问名字））被拒为 SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+          "probe": "parent-then-version"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+          "detail": "`documents/../../outside.md`（从材料目录爬出发布）被拒为 SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+          "probe": "material-that-climbs-out"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "detail": "`documents/../current.json`（爬出去再回来取指针：形状过了，名字没过）被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "probe": "material-that-climbs-out-and-back"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+          "detail": "`C:/Windows/win.ini`（一条绝对路径）被拒为 SENSITIVE_ACCESS_REQUEST_INVALID",
+          "probe": "absolute-path"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+          "detail": "`C:win.ini`（一条带盘符的相对路径）被拒为 SENSITIVE_ACCESS_REQUEST_INVALID",
+          "probe": "drive-relative"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+          "detail": "`//server/share/file.md`（一条 UNC 共享）被拒为 SENSITIVE_ACCESS_REQUEST_INVALID",
+          "probe": "unc-share"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+          "detail": "``（空请求）被拒为 SENSITIVE_ACCESS_REQUEST_INVALID",
+          "probe": "empty-request"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+          "detail": "`.`（只有一个点）被拒为 SENSITIVE_ACCESS_REQUEST_INVALID",
+          "probe": "dot-only"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+          "detail": "`/`（只有一个分隔符）被拒为 SENSITIVE_ACCESS_REQUEST_INVALID",
+          "probe": "separator-only"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+          "detail": "`documents//x.md`（一条有两个分隔符的路径）被拒为 SENSITIVE_ACCESS_REQUEST_INVALID",
+          "probe": "double-separator"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_REQUEST_INVALID",
+          "detail": "`documents/x\u0000.md`（含空字符的路径）被拒为 SENSITIVE_ACCESS_REQUEST_INVALID",
+          "probe": "nul-byte"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "detail": "`documents/00000000-0000-4000-8000-000000000000.md`（一份不在发布里的文书）被拒为 SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "probe": "material-that-is-not-there"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "detail": "`documents`（把目录本身当文件）被拒为 SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "probe": "directory-as-file"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "detail": "`documents/safety-report.json`（把根文件写进 documents/）被拒为 SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "probe": "report-named-as-material"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+          "detail": "`safety-report.json`（把报告当材料读）被拒为 SENSITIVE_ACCESS_NOT_A_MATERIAL",
+          "probe": "report-as-material"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+          "detail": "`案件材料索引.md`（把索引当材料读）被拒为 SENSITIVE_ACCESS_NOT_A_MATERIAL",
+          "probe": "index-as-material"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "detail": "`assets/report.txt`（格式不对的材料）被拒为 SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "probe": "asset-named-as-text"
+        }
+      ],
+      "materialCount": 1,
+      "releaseId": "5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e",
+      "releasePath": "versions/5f1c8f4a-3a5e-4b2e-9d0e-6c7b1a2f3d4e",
+      "sectionCount": 19
+    }
+  },
+  "phase": "agent-read"
+}

@@ -14,6 +14,11 @@ public static partial class Broker {
     }
     static readonly Dictionary<string,HeldFile> HeldFiles = new Dictionary<string,HeldFile>();
     const int HeldLimit = 6144;
+    static Dictionary<string,object> HeldStatistics() {
+        using(var process=System.Diagnostics.Process.GetCurrentProcess())return new Dictionary<string,object>{
+            {"leases",HeldFiles.Count},{"handles",process.HandleCount},{"privateBytes",process.PrivateMemorySize64},
+            {"workingSet",process.WorkingSet64},{"peakWorkingSet",process.PeakWorkingSet64}};
+    }
 
     static string Hex(byte[] value) { return BitConverter.ToString(value).Replace("-","").ToLowerInvariant(); }
     static string HeldDigest(PathLease lease, long length) {
@@ -67,6 +72,10 @@ public static partial class Broker {
     }
     static object GenerationOperation(Dictionary<string,object> input, string op, string path,
         string anchor, string anchorIdentity, string identity) {
+        if (op == "read-held-bytes") {
+            string key=LeaseId(input);HeldFile held;if(!HeldFiles.TryGetValue(key,out held))Fail("PATH_EXPIRED");
+            VerifyHeld(held);return new Dictionary<string,object>{{"data",Convert.ToBase64String(ReadHeldBytes(held.Lease,(int)held.Bytes))}};
+        }
         if (op == "release-held") {
             string key = LeaseId(input); HeldFile held;
             if (HeldFiles.TryGetValue(key,out held)) { HeldFiles.Remove(key); held.Lease.Dispose(); }

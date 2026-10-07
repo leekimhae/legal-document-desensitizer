@@ -12,6 +12,13 @@ export interface PathCheck { identity?: string; anchor?: string; anchorIdentity?
 const heldFileSchema = z.strictObject({ leaseId: z.uuid(), identity: nativeInfoSchema.shape.identity,
   bytes: z.number().int().min(0).max(1048576), sha256: z.string().regex(/^[a-f0-9]{64}$/) });
 export type HeldFile = z.infer<typeof heldFileSchema>;
+const heldStatsSchema=z.strictObject({leases:z.number().int().min(0).max(6144),handles:z.number().int().nonnegative(),
+  privateBytes:z.number().int().nonnegative(),workingSet:z.number().int().nonnegative(),peakWorkingSet:z.number().int().nonnegative()});
+export interface PublicationCopyCheck extends RootCheck {
+  sourceAnchor: string; sourceAnchorIdentity: string;
+  files: Array<{relative:string;path:string;identity:string;bytes:number;sha256:string}>;
+  manifest: Buffer; activation: Buffer; activationPath: string; operationPath: string; leases: string[];
+}
 type RootCheck = Required<Pick<PathCheck, 'anchor' | 'anchorIdentity'>>;
 // WB-02.  Appending needs the two readings taken when the file was read, because
 // identity binding answers "is this still the object I opened", never "did its
@@ -51,12 +58,20 @@ export class NativePathBroker {
     this.closed = true; this.child?.kill();
     for (const item of this.pending.values()) { clearTimeout(item.timer); item.reject(new PathError('PATH_IO')); } this.pending.clear();
   }
-  private async request(op: string, path: string, options: Record<string, unknown> = {}): Promise<unknown> {
+  private async request(op: string, path: string, options: Record<string, unknown> = {}, timeoutMs = 15000): Promise<unknown> {
     if (this.closed) throw new PathError('PATH_IO'); if (this.pending.size >= 32) throw new PathError('PATH_LIMIT'); this.start();
     const id = randomUUID(); const data = JSON.stringify({ id, op, path, ...options }) + '\n'; if (Buffer.byteLength(data) > 2 * 1024 * 1024) throw new PathError('PATH_LIMIT');
-    return new Promise((resolve, reject) => { const timer = setTimeout(() => this.fail(), 15000); this.pending.set(id, { resolve, reject, timer }); this.child!.stdin.write(data, (error) => { if (error) this.fail(); }); });
+    return new Promise((resolve, reject) => { const timer = setTimeout(() => this.fail(), timeoutMs); this.pending.set(id, { resolve, reject, timer }); this.child!.stdin.write(data, (error) => { if (error) this.fail(); }); });
   }
   async inspect(path: string, check: PathCheck = {}): Promise<NativeInfo> { return nativeInfoSchema.parse(await this.request('inspect', path, { ...check })); }
+  async listNames(path:string,check:PathCheck):Promise<string[]> {
+    return z.strictObject({names:z.array(z.string().min(1).max(255)).max(8192)})
+      .parse(await this.request('list-names',path,{...check})).names;
+  }
+  async heldStats():Promise<{leases:number;handles:number;privateBytes:number;workingSet:number;peakWorkingSet:number}> {
+    return heldStatsSchema
+      .parse(await this.request('held-stats',''));
+  }
   async read(path: string, check: PathCheck = {}): Promise<Buffer> {
     const result = z.strictObject({ data: z.string().max(1398104).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).parse(await this.request('read', path, { maxBytes: 1048576, ...check })); return Buffer.from(result.data,'base64');
   }
@@ -110,6 +125,24 @@ export class NativePathBroker {
   }
   async releaseHeld(leaseId: string): Promise<void> {
     z.strictObject({ applied: z.literal(true) }).parse(await this.request('release-held', '', { leaseId }));
+  }
+  async readHeldFile(leaseId:string):Promise<Buffer>{
+    const result=z.strictObject({data:z.string().max(1398104).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/u)})
+      .parse(await this.request('read-held-bytes','',{leaseId}));return Buffer.from(result.data,'base64');
+  }
+  async commitPublicationHeld(path: string, check: PublicationCopyCheck): Promise<{
+    leases: string[]; materials: Array<HeldFile & {relative:string}>;
+    manifest: HeldFile; activation: HeldFile; ownership: HeldFile;
+    resources:z.infer<typeof heldStatsSchema>;
+  }> {
+    if(check.files.length<1||check.files.length>512||check.manifest.length>1048576||
+      check.activation.length<1||check.activation.length>4096)throw new PathError('PATH_LIMIT');
+    const {manifest,activation,...options}=check;
+    return z.strictObject({leases:z.array(z.uuid()).max(1028),
+      materials:z.array(heldFileSchema.extend({relative:z.string()})).max(512),
+      manifest:heldFileSchema,activation:heldFileSchema,ownership:heldFileSchema,resources:heldStatsSchema}).parse(
+        await this.request('commit-publication-held',path,{...options,
+          manifestData:manifest.toString('base64'),activationData:activation.toString('base64')},120000));
   }
   /** Atomic publication through a pinned parent, after checking the previous target. */
   async atomicWrite(path: string, bytes: Buffer, check: Pick<PathCheck, 'anchor' | 'anchorIdentity'> & (

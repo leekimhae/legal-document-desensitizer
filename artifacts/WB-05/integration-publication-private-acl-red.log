@@ -1,0 +1,48 @@
+TAP version 13
+# Get-Acl : ��ģ�顰Microsoft.PowerShell.Security�����ҵ���Get-Acl��������޷����ظ�ģ�顣�й���ϸ��Ϣ�������С�Import-Module
+#  Microsoft.PowerShell.Security����
+# ����λ�� ��:1 �ַ�: 6
+# + $acl=Get-Acl -LiteralPath 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-pub ...
+# +      ~~~~~~~
+#     + CategoryInfo          : ObjectNotFound: (Get-Acl:String) [], CommandNotFoundException
+#     + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule
+#  
+# ���ܶ� Null ֵ����ʽ���÷�����
+# ����λ�� ��:1 �ַ�: 232
+# + ... ach-Object {$_.IdentityReference.Translate([System.Security.Principal ...
+# +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#     + CategoryInfo          : InvalidOperation: (:) []��RuntimeException
+#     + FullyQualifiedErrorId : InvokeMethodOnNull
+#  
+# Subtest: WB05 final release directory is born with a protected owner-only ACL boundary
+not ok 1 - WB05 final release directory is born with a protected owner-only ACL boundary
+  ---
+  duration_ms: 581.9087
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-native-publication.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    null !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-publication.test.mjs:45:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 773.8979

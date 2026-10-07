@@ -80,8 +80,8 @@ export async function implementationSnapshot(root) {
       description: '规范字节、可信格式绑定、不可变保存与一次消费的保存凭据；损坏或缺失数据拒绝读取。' },
     { id: 'readers', group: 'integration', title: '工作区与全部案件读者', status: 'in-progress',
       description: '独立工作区、容器保存与幂等对账，以及案件业务、密文审计与受控恢复已接线，限定文本业务链验证通过。区域图像、界面及最终复验仍待完成；此卡不登记验收通过。' },
-    { id: 'publication', group: 'integration', title: '发布与受控授权', status: 'pending',
-      description: '接入最终发布、签署与受控 Agent 读取，只授权完整且验证一致的发布材料。' },
+    { id: 'publication', group: 'integration', title: '发布与受控授权', status: 'in-progress',
+      description: '单次原生构建、保护快照、代次激活/回滚与归属清理已限定验证，最大链及材料容量已量测。发布业务、签署、受控 Agent 与界面仍待接线。' },
     { id: 'migration', group: 'integration', title: '显式副本迁移', status: 'pending',
       description: '保留原件，新身份重新认证加密；新副本重新复核和签署，不自动迁移。' },
     { id: 'acceptance', group: 'acceptance', title: '最终产品复验', status: 'pending',
@@ -89,7 +89,7 @@ export async function implementationSnapshot(root) {
   ];
   return { task: 'WB-05', generatedAt: r.generatedAt, currentSource, driftedSources, stages,
     scopedTests: currentSource ? { passed: 38, failed: 0, exitCode: 0 } : null,
-    counts: { scoped: currentSource ? 2 : 0, historical: currentSource ? 0 : 2, inProgress: 1, pending: 3 },
+    counts: { scoped: currentSource ? 2 : 0, historical: currentSource ? 0 : 2, inProgress: 2, pending: 2 },
     closed: false, productionReady: false, productIntegrationComplete: false, dataMigrated: false };
 }
 

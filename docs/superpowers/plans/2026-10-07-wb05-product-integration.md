@@ -55,8 +55,10 @@
 **Files:** 新建 `desktop/electron/release/publication-generation-store.ts` / `publication-snapshot.ts`；扩展 `desktop/native/GenerationLeases.cs` / `PathBroker.cs` 与 `native-broker.ts`；共享/Python 激活清单契约及针对测试。
 
 - [ ] RED：实际源/目标句柄、精确允许集合、内容变化/多链接/路径别名/竞争后继拒绝、正常激活、历史回滚、缺损不回退。
-- [ ] Native 一个请求内固定所有候选和祖先、首建最终材料/清单并同句柄验证、最后首建 publication 后继；不移动整个目录。
+- [x] Native 一个请求内固定所有候选和祖先、首建最终材料/清单并同句柄验证、最后首建 publication 后继；不移动整个目录。
 - [ ] 所有权与中断恢复、最大 4096 链/512 材料资源量测；真实原生串行 GREEN、构建复现及本地提交。
+
+**发布基础检查点**：单次 Native 目标事实重建清单、前驱/激活对象核验、首建最小 DACL、按原句柄按需读取、历史回滚和归属清理已限定验证。33/33、最大容量 1/1、Python 5/78/38 项均 exit 0，28 项来源前后一致、清理 0。完整业务/UI/真实 SID/中断攻击复验仍待后续 Task 4–8；此处不宣布 Task 3 全产品门槛完成。
 
 ## Task 4: Main 发布计划/提交/回滚/接管
 

@@ -1,0 +1,203 @@
+TAP version 13
+# Subtest: WB05 final publication construction is one Main-only native operation
+ok 1 - WB05 final publication construction is one Main-only native operation
+  ---
+  duration_ms: 0.4468
+  type: 'test'
+  ...
+# Subtest: WB05 native publication copies protected source and keeps final material through activation
+not ok 2 - WB05 native publication copies protected source and keeps final material through activation
+  ---
+  duration_ms: 170.627
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-native-publication.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: 'PATH_PROTOCOL'
+  code: 'PATH_PROTOCOL'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:49:82)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+# Subtest: WB05 native publication refuses a manifest or activation inconsistent with actual output facts
+not ok 3 - WB05 native publication refuses a manifest or activation inconsistent with actual output facts
+  ---
+  duration_ms: 148.158
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-native-publication.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'PATH_PROTOCOL'
+    -   code: 'PATH_CHANGED'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'PATH_CHANGED'
+  actual:
+  error: 'PATH_PROTOCOL'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:49:82)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-publication.test.mjs:48:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 native publication refuses changed source and never overwrites occupied successor
+not ok 4 - WB05 native publication refuses changed source and never overwrites occupied successor
+  ---
+  duration_ms: 151.5451
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-native-publication.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'PATH_PROTOCOL'
+    -   code: 'PATH_COLLISION'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'PATH_COLLISION'
+  actual:
+  error: 'PATH_PROTOCOL'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/paths/native-broker.ts:49:82)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-native-publication.test.mjs:57:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 publication v2 manifest binds epoch/workspace/plan and canonical exact material entries
+ok 5 - WB05 publication v2 manifest binds epoch/workspace/plan and canonical exact material entries
+  ---
+  duration_ms: 13.156
+  type: 'test'
+  ...
+# Subtest: WB05 publication manifest rejects unbound provenance, duplicate aliases, traversal and inconsistent bytes
+ok 6 - WB05 publication manifest rejects unbound provenance, duplicate aliases, traversal and inconsistent bytes
+  ---
+  duration_ms: 2.7046
+  type: 'test'
+  ...
+# Subtest: WB05 publication manifest preserves scalar path order and refuses above the material capacity
+ok 7 - WB05 publication manifest preserves scalar path order and refuses above the material capacity
+  ---
+  duration_ms: 15.9052
+  type: 'test'
+  ...
+# Subtest: WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+not ok 8 - WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+  ---
+  duration_ms: 826.8119
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-store.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: 'OUTCOME_UNCERTAIN'
+  code: 'OUTCOME_UNCERTAIN'
+  stack: |-
+    PublicationGenerationStore.commit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-generation-store.ts:161:36)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-store.test.mjs:27:15)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+not ok 9 - WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+  ---
+  duration_ms: 795.1822
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-store.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'OUTCOME_UNCERTAIN'
+  code: 'OUTCOME_UNCERTAIN'
+  stack: |-
+    PublicationGenerationStore.commit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-generation-store.ts:161:36)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-store.test.mjs:38:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 rollback activates a new successor only to an already activated protected release
+not ok 10 - WB05 rollback activates a new successor only to an already activated protected release
+  ---
+  duration_ms: 799.4276
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-store.test.mjs:48:1'
+  failureType: 'testCodeFailure'
+  error: 'OUTCOME_UNCERTAIN'
+  code: 'OUTCOME_UNCERTAIN'
+  stack: |-
+    PublicationGenerationStore.commit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-generation-store.ts:161:36)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-store.test.mjs:49:67)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+not ok 11 - WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+  ---
+  duration_ms: 880.2757
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-store.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: 'OUTCOME_UNCERTAIN'
+  code: 'OUTCOME_UNCERTAIN'
+  stack: |-
+    PublicationGenerationStore.commit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-generation-store.ts:161:36)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-store.test.mjs:62:2)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 recovery observes an activated operation without deleting it
+not ok 12 - WB05 recovery observes an activated operation without deleting it
+  ---
+  duration_ms: 756.9538
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-publication-store.test.mjs:71:1'
+  failureType: 'testCodeFailure'
+  error: 'OUTCOME_UNCERTAIN'
+  code: 'OUTCOME_UNCERTAIN'
+  stack: |-
+    PublicationGenerationStore.commit (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-generation-store.ts:161:36)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-publication-store.test.mjs:73:85)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 4
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109790.5576

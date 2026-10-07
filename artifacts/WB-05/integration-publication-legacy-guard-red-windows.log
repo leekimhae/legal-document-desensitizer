@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_legacy_publish_and_pointer_entrypoints_refuse_v2_marker_even_if_corrupt (__main__.PublicationV2ContractTests.test_legacy_publish_and_pointer_entrypoints_refuse_v2_marker_even_if_corrupt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publication_v2.py", line 75, in test_legacy_publish_and_pointer_entrypoints_refuse_v2_marker_even_if_corrupt
+    with self.assertRaises(ar.AtomicReleaseError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AtomicReleaseError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)

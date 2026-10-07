@@ -370,6 +370,14 @@ def read_pointer(root):
     here", which is exactly what "absent" already means.  Calling it damage would
     tell a reader that a case which has never been published is a broken one.
     """
+    try:
+        os.lstat(os.path.join(root, 'publication-format.v2.json'))
+    except FileNotFoundError:
+        pass
+    except OSError:
+        raise AgentAccessError(CODE_POINTER_INVALID, '新版发布必须使用受控授权快照') from None
+    else:
+        raise AgentAccessError(CODE_POINTER_INVALID, '新版发布必须使用受控授权快照')
     path = os.path.join(root, ar.POINTER_NAME)
     if not os.path.exists(path):
         raise AgentAccessError(CODE_POINTER_ABSENT, '`%s` 不在' % ar.POINTER_NAME)

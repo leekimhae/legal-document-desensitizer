@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: WB05 activation primitives are exposed only on the Main native broker
+ok 1 - WB05 activation primitives are exposed only on the Main native broker
+  ---
+  duration_ms: 0.6349
+  type: 'test'
+  ...
+# Subtest: WB05 activation keeps predecessor and newly written material protected through insertion
+ok 2 - WB05 activation keeps predecessor and newly written material protected through insertion
+  ---
+  duration_ms: 137.7723
+  type: 'test'
+  ...
+# Subtest: WB05 two real broker processes contend for one successor without overwriting the winner
+ok 3 - WB05 two real broker processes contend for one successor without overwriting the winner
+  ---
+  duration_ms: 210.3727
+  type: 'test'
+  ...
+# Subtest: WB05 a pre-existing successor remains untouched and no temporary record remains
+ok 4 - WB05 a pre-existing successor remains untouched and no temporary record remains
+  ---
+  duration_ms: 111.528
+  type: 'test'
+  ...
+# Subtest: WB05 held-file checks refuse wrong digest, identity, size and changed roots
+ok 5 - WB05 held-file checks refuse wrong digest, identity, size and changed roots
+  ---
+  duration_ms: 100.0412
+  type: 'test'
+  ...
+# Subtest: WB05 empty files are valid and invalid or cross-session leases cannot activate
+ok 6 - WB05 empty files are valid and invalid or cross-session leases cannot activate
+  ---
+  duration_ms: 189.3569
+  type: 'test'
+  ...
+# Subtest: WB05 record bounds and create-only collisions fail without modifying owned objects
+ok 7 - WB05 record bounds and create-only collisions fail without modifying owned objects
+  ---
+  duration_ms: 100.1653
+  type: 'test'
+  ...
+# Subtest: WB05 closing the native pipe releases held files without deleting their bytes
+ok 8 - WB05 closing the native pipe releases held files without deleting their bytes
+  ---
+  duration_ms: 112.108
+  type: 'test'
+  ...
+# Subtest: WB05 createHeldFile refuses a leaf used as its own anchor before creating any file
+ok 9 - WB05 createHeldFile refuses a leaf used as its own anchor before creating any file
+  ---
+  duration_ms: 103.4151
+  type: 'test'
+  ...
+# Subtest: WB05 final publication construction is one Main-only native operation
+ok 10 - WB05 final publication construction is one Main-only native operation
+  ---
+  duration_ms: 0.5119
+  type: 'test'
+  ...
+# Subtest: WB05 native publication copies protected source and keeps final material through activation
+ok 11 - WB05 native publication copies protected source and keeps final material through activation
+  ---
+  duration_ms: 150.2819
+  type: 'test'
+  ...
+# Subtest: WB05 native publication refuses changed source and never overwrites occupied successor
+ok 12 - WB05 native publication refuses changed source and never overwrites occupied successor
+  ---
+  duration_ms: 138.0112
+  type: 'test'
+  ...
+# Subtest: WB05 publication v2 manifest binds epoch/workspace/plan and canonical exact material entries
+ok 13 - WB05 publication v2 manifest binds epoch/workspace/plan and canonical exact material entries
+  ---
+  duration_ms: 12.3404
+  type: 'test'
+  ...
+# Subtest: WB05 publication manifest rejects unbound provenance, duplicate aliases, traversal and inconsistent bytes
+ok 14 - WB05 publication manifest rejects unbound provenance, duplicate aliases, traversal and inconsistent bytes
+  ---
+  duration_ms: 3.4904
+  type: 'test'
+  ...
+# Subtest: WB05 publication manifest preserves scalar path order and refuses above the material capacity
+ok 15 - WB05 publication manifest preserves scalar path order and refuses above the material capacity
+  ---
+  duration_ms: 14.5576
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1898.3399

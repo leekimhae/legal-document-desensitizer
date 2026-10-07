@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: WB05 final publication construction is one Main-only native operation
+ok 1 - WB05 final publication construction is one Main-only native operation
+  ---
+  duration_ms: 0.5394
+  type: 'test'
+  ...
+# Subtest: WB05 protected publication reads use the original held handle on demand
+ok 2 - WB05 protected publication reads use the original held handle on demand
+  ---
+  duration_ms: 128.4607
+  type: 'test'
+  ...
+# Subtest: WB05 native publication copies protected source and keeps final material through activation
+ok 3 - WB05 native publication copies protected source and keeps final material through activation
+  ---
+  duration_ms: 174.5568
+  type: 'test'
+  ...
+# Subtest: WB05 native publication refuses a manifest or activation inconsistent with actual output facts
+ok 4 - WB05 native publication refuses a manifest or activation inconsistent with actual output facts
+  ---
+  duration_ms: 152.6168
+  type: 'test'
+  ...
+# Subtest: WB05 native publication refuses changed source and never overwrites occupied successor
+ok 5 - WB05 native publication refuses changed source and never overwrites occupied successor
+  ---
+  duration_ms: 161.9111
+  type: 'test'
+  ...
+# Subtest: WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+ok 6 - WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+  ---
+  duration_ms: 898.7206
+  type: 'test'
+  ...
+# Subtest: WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+ok 7 - WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+  ---
+  duration_ms: 913.9618
+  type: 'test'
+  ...
+# Subtest: WB05 rollback activates a new successor only to an already activated protected release
+ok 8 - WB05 rollback activates a new successor only to an already activated protected release
+  ---
+  duration_ms: 1014.5837
+  type: 'test'
+  ...
+# Subtest: WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+ok 9 - WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+  ---
+  duration_ms: 1049.4517
+  type: 'test'
+  ...
+# Subtest: WB05 recovery observes an activated operation without deleting it
+ok 10 - WB05 recovery observes an activated operation without deleting it
+  ---
+  duration_ms: 855.5306
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5786.2808

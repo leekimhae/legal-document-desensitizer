@@ -87,6 +87,7 @@ public static partial class Broker {
                     string name = Marshal.PtrToStringUni(new IntPtr(data.ToInt64() + FindNameOffset));
                     if (String.IsNullOrEmpty(name)) break;
                     if (name != "." && name != "..") names.Add(name);
+                    if (names.Count > 8192) Fail("PATH_LIMIT");
                 } while (FindNextFileW(find, data));
             } finally { FindClose(find); }
         } finally { Marshal.FreeHGlobal(data); }
@@ -494,12 +495,22 @@ public static partial class Broker {
         }
     }
     static object Execute(Dictionary<string, object> input) {
-        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","offset","chunkBytes","data","sid","access","destination","destinationAnchor","destinationAnchorIdentity","expectedSha256","expectedBytes","expectedDigest","leaseId","leases"};
+        var allowed = new HashSet<string> {"id","op","path","identity","anchor","anchorIdentity","maxBytes","prefixBytes","offset","chunkBytes","data","sid","access","destination","destinationAnchor","destinationAnchorIdentity","expectedSha256","expectedBytes","expectedDigest","leaseId","leases","sourceAnchor","sourceAnchorIdentity","files","manifestData","activationData","activationPath","operationPath"};
         foreach (string key in input.Keys) if (!allowed.Contains(key)) Fail("PATH_PROTOCOL");
         string op = Str(input,"op"), path = Str(input,"path"), anchor = Str(input,"anchor",true), anchorIdentity = Str(input,"anchorIdentity",true);
         string identity = Str(input,"identity",true);
         if ((anchor == null) != (anchorIdentity == null)) Fail("PATH_PROTOCOL");
-        if (op == "hold-file" || op == "read-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held")
+        if (op == "held-stats") return HeldStatistics();
+        if (op == "list-names") {
+            using (PathLease directory=Open(path,0x80u,3u,anchor,anchorIdentity)) {
+                Expected(directory,identity); if((directory.Info.Attributes&0x10)==0)Fail("PATH_DENIED");
+                return new Dictionary<string,object>{{"names",Children(directory.Path).ToArray()}};
+            }
+        }
+        if (op == "commit-publication-held") return CommitPublicationHeld(input,path,anchor,anchorIdentity);
+        foreach (string key in new string[]{"sourceAnchor","sourceAnchorIdentity","files","manifestData","activationData","activationPath","operationPath"})
+            if (input.ContainsKey(key)) Fail("PATH_PROTOCOL");
+        if (op == "hold-file" || op == "read-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held" || op == "read-held-bytes")
             return GenerationOperation(input,op,path,anchor,anchorIdentity,identity);
         if (input.ContainsKey("leaseId") || input.ContainsKey("leases")) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");

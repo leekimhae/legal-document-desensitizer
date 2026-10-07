@@ -543,6 +543,14 @@ def _checked_root(agent_root):
     if _lands_elsewhere(root):
         raise AtomicReleaseError(CODE_ROOT_INVALID,
                                  '`%s` 的落点在 `%s`' % (agent_root, os.path.realpath(root)))
+    try:
+        os.lstat(os.path.join(root, 'publication-format.v2.json'))
+    except FileNotFoundError:
+        pass
+    except OSError:
+        raise AtomicReleaseError(CODE_ROOT_INVALID, '新版发布根只能由受控代次入口读取') from None
+    else:
+        raise AtomicReleaseError(CODE_ROOT_INVALID, '新版发布根只能由受控代次入口读取')
     return root
 
 

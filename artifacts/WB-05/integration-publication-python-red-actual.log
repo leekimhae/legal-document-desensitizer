@@ -1,0 +1,17 @@
+E
+======================================================================
+ERROR: test_publication_v2 (unittest.loader._FailedTest.test_publication_v2)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_publication_v2
+Traceback (most recent call last):
+  File "unittest\loader.py", line 396, in _find_test_path
+  File "unittest\loader.py", line 339, in _get_module_from_name
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publication_v2.py", line 9, in <module>
+    from desensitizer_core.publish import publication_v2 as v2
+ImportError: cannot import name 'publication_v2' from 'desensitizer_core.publish' (C:\Users\29628\Desktop\2026案件脱敏软件\python-core\desensitizer_core\publish\__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

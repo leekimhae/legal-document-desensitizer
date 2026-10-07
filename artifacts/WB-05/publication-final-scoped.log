@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: native hosts rebuild byte-identically so binary-bound evidence cannot go stale
+ok 1 - native hosts rebuild byte-identically so binary-bound evidence cannot go stale
+  ---
+  duration_ms: 1335.0871
+  type: 'test'
+  ...
+# Subtest: every native builder on disk is compiled here and named by the build path
+ok 2 - every native builder on disk is compiled here and named by the build path
+  ---
+  duration_ms: 1.1602
+  type: 'test'
+  ...
+# Subtest: the wiring check reports a builder the chain leaves out
+ok 3 - the wiring check reports a builder the chain leaves out
+  ---
+  duration_ms: 0.093
+  type: 'test'
+  ...
+# Subtest: native path broker locks identity and rejects traversal, links and collisions
+ok 4 - native path broker locks identity and rejects traversal, links and collisions
+  ---
+  duration_ms: 217.1101
+  type: 'test'
+  ...
+# Subtest: native operations verify the granted root identity and bounded reads
+ok 5 - native operations verify the granted root identity and bounded reads
+  ---
+  duration_ms: 100.9676
+  type: 'test'
+  ...
+# Subtest: native checked chunks read a safe page above the one MiB pipe frame
+ok 6 - native checked chunks read a safe page above the one MiB pipe frame
+  ---
+  duration_ms: 130.459
+  type: 'test'
+  ...
+# Subtest: failed ACL grants cannot revoke a pre-existing lease owned by another broker
+ok 7 - failed ACL grants cannot revoke a pre-existing lease owned by another broker
+  ---
+  duration_ms: 183.4038
+  type: 'test'
+  ...
+# Subtest: ACL revocation works for large untrusted output and does not touch junction targets
+ok 8 - ACL revocation works for large untrusted output and does not touch junction targets
+  ---
+  duration_ms: 905.3421
+  type: 'test'
+  ...
+# Subtest: an anchor grant is the directory itself and reaches nothing under it
+ok 9 - an anchor grant is the directory itself and reaches nothing under it
+  ---
+  duration_ms: 163.4519
+  type: 'test'
+  ...
+# Subtest: publisher parent create grant does not inherit into existing children
+ok 10 - publisher parent create grant does not inherit into existing children
+  ---
+  duration_ms: 198.8594
+  type: 'test'
+  ...
+# Subtest: WB05 activation primitives are exposed only on the Main native broker
+ok 11 - WB05 activation primitives are exposed only on the Main native broker
+  ---
+  duration_ms: 0.5256
+  type: 'test'
+  ...
+# Subtest: WB05 activation keeps predecessor and newly written material protected through insertion
+ok 12 - WB05 activation keeps predecessor and newly written material protected through insertion
+  ---
+  duration_ms: 137.3505
+  type: 'test'
+  ...
+# Subtest: WB05 two real broker processes contend for one successor without overwriting the winner
+ok 13 - WB05 two real broker processes contend for one successor without overwriting the winner
+  ---
+  duration_ms: 209.9498
+  type: 'test'
+  ...
+# Subtest: WB05 a pre-existing successor remains untouched and no temporary record remains
+ok 14 - WB05 a pre-existing successor remains untouched and no temporary record remains
+  ---
+  duration_ms: 110.4377
+  type: 'test'
+  ...
+# Subtest: WB05 held-file checks refuse wrong digest, identity, size and changed roots
+ok 15 - WB05 held-file checks refuse wrong digest, identity, size and changed roots
+  ---
+  duration_ms: 104.048
+  type: 'test'
+  ...
+# Subtest: WB05 empty files are valid and invalid or cross-session leases cannot activate
+ok 16 - WB05 empty files are valid and invalid or cross-session leases cannot activate
+  ---
+  duration_ms: 187.5543
+  type: 'test'
+  ...
+# Subtest: WB05 record bounds and create-only collisions fail without modifying owned objects
+ok 17 - WB05 record bounds and create-only collisions fail without modifying owned objects
+  ---
+  duration_ms: 99.2728
+  type: 'test'
+  ...
+# Subtest: WB05 closing the native pipe releases held files without deleting their bytes
+ok 18 - WB05 closing the native pipe releases held files without deleting their bytes
+  ---
+  duration_ms: 99.6496
+  type: 'test'
+  ...
+# Subtest: WB05 createHeldFile refuses a leaf used as its own anchor before creating any file
+ok 19 - WB05 createHeldFile refuses a leaf used as its own anchor before creating any file
+  ---
+  duration_ms: 86.3705
+  type: 'test'
+  ...
+# Subtest: WB05 final publication construction is one Main-only native operation
+ok 20 - WB05 final publication construction is one Main-only native operation
+  ---
+  duration_ms: 0.5285
+  type: 'test'
+  ...
+# Subtest: WB05 protected publication reads use the original held handle on demand
+ok 21 - WB05 protected publication reads use the original held handle on demand
+  ---
+  duration_ms: 132.3711
+  type: 'test'
+  ...
+# Subtest: WB05 final release directory is born with a protected owner-only ACL boundary
+ok 22 - WB05 final release directory is born with a protected owner-only ACL boundary
+  ---
+  duration_ms: 432.3271
+  type: 'test'
+  ...
+# Subtest: WB05 native publication copies protected source and keeps final material through activation
+ok 23 - WB05 native publication copies protected source and keeps final material through activation
+  ---
+  duration_ms: 193.4159
+  type: 'test'
+  ...
+# Subtest: WB05 native publication refuses a manifest or activation inconsistent with actual output facts
+ok 24 - WB05 native publication refuses a manifest or activation inconsistent with actual output facts
+  ---
+  duration_ms: 173.017
+  type: 'test'
+  ...
+# Subtest: WB05 native publication refuses changed source and never overwrites occupied successor
+ok 25 - WB05 native publication refuses changed source and never overwrites occupied successor
+  ---
+  duration_ms: 195.6907
+  type: 'test'
+  ...
+# Subtest: WB05 publication v2 manifest binds epoch/workspace/plan and canonical exact material entries
+ok 26 - WB05 publication v2 manifest binds epoch/workspace/plan and canonical exact material entries
+  ---
+  duration_ms: 13.0103
+  type: 'test'
+  ...
+# Subtest: WB05 publication manifest rejects unbound provenance, duplicate aliases, traversal and inconsistent bytes
+ok 27 - WB05 publication manifest rejects unbound provenance, duplicate aliases, traversal and inconsistent bytes
+  ---
+  duration_ms: 3.0039
+  type: 'test'
+  ...
+# Subtest: WB05 publication manifest preserves scalar path order and refuses above the material capacity
+ok 28 - WB05 publication manifest preserves scalar path order and refuses above the material capacity
+  ---
+  duration_ms: 15.0297
+  type: 'test'
+  ...
+# Subtest: WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+ok 29 - WB05 publication snapshot and one-request commit use registered roots and exact manifest files
+  ---
+  duration_ms: 941.6855
+  type: 'test'
+  ...
+# Subtest: WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+ok 30 - WB05 publication refuses extra/missing material, malformed successor and changed anchor without fallback
+  ---
+  duration_ms: 942.6071
+  type: 'test'
+  ...
+# Subtest: WB05 rollback activates a new successor only to an already activated protected release
+ok 31 - WB05 rollback activates a new successor only to an already activated protected release
+  ---
+  duration_ms: 1081.6276
+  type: 'test'
+  ...
+# Subtest: WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+ok 32 - WB05 losing publication cleans only journal-bound candidate and preserves the activated winner
+  ---
+  duration_ms: 1060.1468
+  type: 'test'
+  ...
+# Subtest: WB05 recovery observes an activated operation without deleting it
+ok 33 - WB05 recovery observes an activated operation without deleting it
+  ---
+  duration_ms: 900.1034
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11238.0489

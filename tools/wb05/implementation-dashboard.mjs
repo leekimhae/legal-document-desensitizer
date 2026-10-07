@@ -92,8 +92,18 @@ export async function implementationSnapshot(root) {
     scopedTests: currentSource ? { passed: 38, failed: 0, exitCode: 0 } : null,
     counts: { scoped: currentSource ? 2 : 0, historical: currentSource ? 0 : 2, inProgress: 3, pending: 1 },
     closed: false, productionReady: false, productIntegrationComplete: false, dataMigrated: false };
-  const final=await currentFinalAcceptance(root);return applyFinalAcceptance(model,final);
+  const final=await currentFinalAcceptance(root),result=applyFinalAcceptance(model,final);
+  if(final.value?.runningStep==='full-regression')try{const progress=finalRegressionProgress(final.value,await readJson(root,'artifacts/T09.1/full-regression-acceptance.json'));
+    if(progress)result.phase+=`：已测 ${progress.measured} 个文件，待测 ${progress.pending} 个文件`;
+  }catch{/* The current gate remains running without borrowing old progress. */}
+  return result;
 }
+export function finalRegressionProgress(final,regression){try{
+  const m=regression.measurements,targets=m.byCategory.flatMap(row=>row.targets),pending=m.byCategory.reduce((total,row)=>total+row.pending.length,0);
+  if(final.runningStep!=='full-regression'||!final.runId||targets.length===0||targets.length!==m.filesMeasured||pending!==m.filesPending||
+    !targets.every(row=>row.channel===`wb05-final-${final.runId}`&&row.measuredAt)||!Number.isSafeInteger(pending)||pending<0)return null;
+  return {measured:targets.length,pending};
+}catch{return null;}}
 export function applyFinalAcceptance(model,final){
   if(final.current&&final.value?.closed===true&&final.value.status==='passed-local-synthetic'&&finalAcceptancePassed(final.value)){
     return {...model,currentSource:true,closed:true,productIntegrationComplete:true,generatedAt:final.value.endedAt,scopedTests:null,

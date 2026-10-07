@@ -19,6 +19,14 @@ test('WB05 board closes only with strict current final evidence and retains loca
  assert.match(implementationPage(accepted),/真实断电未实测/);assert.match(implementationPage(accepted),/productionReady=false/);
  value.sourcesAfter['out/native/PathBroker.exe']='f'.repeat(64);assert.equal(applyFinalAcceptance(model,{current:true,value}).closed,false);
 });
+test('WB05 board displays current regression file progress without borrowing another run',async()=>{
+ const {finalRegressionProgress}=await api(),final={runningStep:'full-regression',runId:'current'},regression={measurements:{filesMeasured:1,filesPending:2,
+   byCategory:[{targets:[{channel:'wb05-final-current',measuredAt:'2026-10-07T00:00:00Z'}],pending:['b','c']}]}};
+ assert.deepEqual(finalRegressionProgress(final,regression),{measured:1,pending:2});
+ regression.measurements.byCategory[0].targets[0].channel='wb05-final-old';assert.equal(finalRegressionProgress(final,regression),null);
+ regression.measurements.byCategory[0].targets[0].channel='wb05-final-current';regression.measurements.filesMeasured=2;
+ assert.equal(finalRegressionProgress(final,regression),null);
+});
 async function fixture(t) {
   const a = await api(), root = await mkdtemp(join(tmpdir(), 'wb05-board-'));
   t.after(() => rm(root, { recursive: true, force: true }));

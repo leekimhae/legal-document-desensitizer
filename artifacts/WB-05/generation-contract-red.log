@@ -1,0 +1,82 @@
+✖ WB05 v2 activation contract module exists (1.0231ms)
+✖ WB05 v2 canonical byte spelling matches Python for Chinese, U+2028 and escapes (1.0353ms)
+✖ WB05 v2 exact format and activation round-trip, aliases share one resource (0.3718ms)
+✖ WB05 v2 rejects duplicate keys, noncanonical bytes and incorrect object/resource bindings (0.3578ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.1826
+
+✖ failing tests:
+
+test at tests\product\wb05-activation-contract.test.mjs:14:1
+✖ WB05 v2 activation contract module exists (1.0231ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\shared\activation-contract.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-activation-contract.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/activation-contract.ts'
+  }
+
+test at tests\product\wb05-activation-contract.test.mjs:18:1
+✖ WB05 v2 canonical byte spelling matches Python for Chinese, U+2028 and escapes (1.0353ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\shared\activation-contract.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-activation-contract.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/activation-contract.ts'
+  }
+
+test at tests\product\wb05-activation-contract.test.mjs:31:1
+✖ WB05 v2 exact format and activation round-trip, aliases share one resource (0.3718ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\shared\activation-contract.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-activation-contract.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/activation-contract.ts'
+  }
+
+test at tests\product\wb05-activation-contract.test.mjs:45:1
+✖ WB05 v2 rejects duplicate keys, noncanonical bytes and incorrect object/resource bindings (0.3578ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\shared\activation-contract.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-activation-contract.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/shared/activation-contract.ts'
+  }

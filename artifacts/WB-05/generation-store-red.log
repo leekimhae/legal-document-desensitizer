@@ -1,0 +1,122 @@
+✖ WB05 native held reads distinguish only real absence and retain inserted records (1.1915ms)
+✖ WB05 store initializes only empty roots and commits immutable consecutive generations (3.7687ms)
+✖ WB05 two stores from one head produce exactly one successor and do not rebase automatically (1.5267ms)
+✖ WB05 damaged successor and missing current object refuse instead of falling back (1.3059ms)
+✖ WB05 object digest and container action/precondition bindings cannot be bypassed (1.0879ms)
+✖ WB05 v2 format workspace/epoch binding and unresolved v1 roots refuse (1.0081ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200.1427
+
+✖ failing tests:
+
+test at tests\product\wb05-generation-store.test.mjs:24:1
+✖ WB05 native held reads distinguish only real absence and retain inserted records (1.1915ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-store.test.mjs:25:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:46:1
+✖ WB05 store initializes only empty roots and commits immutable consecutive generations (3.7687ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\electron\case\generation-store.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-generation-store.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:61:1
+✖ WB05 two stores from one head produce exactly one successor and do not rebase automatically (1.5267ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\electron\case\generation-store.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-generation-store.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:77:1
+✖ WB05 damaged successor and missing current object refuse instead of falling back (1.3059ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\electron\case\generation-store.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-generation-store.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:91:1
+✖ WB05 object digest and container action/precondition bindings cannot be bypassed (1.0879ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\electron\case\generation-store.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-generation-store.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:106:1
+✖ WB05 v2 format workspace/epoch binding and unresolved v1 roots refuse (1.0081ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\electron\case\generation-store.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-generation-store.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts'
+  }

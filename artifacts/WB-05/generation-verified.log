@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: native hosts rebuild byte-identically so binary-bound evidence cannot go stale
+ok 1 - native hosts rebuild byte-identically so binary-bound evidence cannot go stale
+  ---
+  duration_ms: 1158.9945
+  type: 'test'
+  ...
+# Subtest: every native builder on disk is compiled here and named by the build path
+ok 2 - every native builder on disk is compiled here and named by the build path
+  ---
+  duration_ms: 1.0748
+  type: 'test'
+  ...
+# Subtest: the wiring check reports a builder the chain leaves out
+ok 3 - the wiring check reports a builder the chain leaves out
+  ---
+  duration_ms: 0.1715
+  type: 'test'
+  ...
+# Subtest: native path broker locks identity and rejects traversal, links and collisions
+ok 4 - native path broker locks identity and rejects traversal, links and collisions
+  ---
+  duration_ms: 213.6437
+  type: 'test'
+  ...
+# Subtest: native operations verify the granted root identity and bounded reads
+ok 5 - native operations verify the granted root identity and bounded reads
+  ---
+  duration_ms: 97.8636
+  type: 'test'
+  ...
+# Subtest: native checked chunks read a safe page above the one MiB pipe frame
+ok 6 - native checked chunks read a safe page above the one MiB pipe frame
+  ---
+  duration_ms: 129.1335
+  type: 'test'
+  ...
+# Subtest: failed ACL grants cannot revoke a pre-existing lease owned by another broker
+ok 7 - failed ACL grants cannot revoke a pre-existing lease owned by another broker
+  ---
+  duration_ms: 178.9358
+  type: 'test'
+  ...
+# Subtest: ACL revocation works for large untrusted output and does not touch junction targets
+ok 8 - ACL revocation works for large untrusted output and does not touch junction targets
+  ---
+  duration_ms: 802.7564
+  type: 'test'
+  ...
+# Subtest: an anchor grant is the directory itself and reaches nothing under it
+ok 9 - an anchor grant is the directory itself and reaches nothing under it
+  ---
+  duration_ms: 142.1301
+  type: 'test'
+  ...
+# Subtest: publisher parent create grant does not inherit into existing children
+ok 10 - publisher parent create grant does not inherit into existing children
+  ---
+  duration_ms: 168.8527
+  type: 'test'
+  ...
+# Subtest: WB05 v2 activation contract module exists
+ok 11 - WB05 v2 activation contract module exists
+  ---
+  duration_ms: 81.3926
+  type: 'test'
+  ...
+# Subtest: WB05 v2 canonical byte spelling matches Python for Chinese, U+2028 and escapes
+ok 12 - WB05 v2 canonical byte spelling matches Python for Chinese, U+2028 and escapes
+  ---
+  duration_ms: 52.637
+  type: 'test'
+  ...
+# Subtest: WB05 v2 exact format and activation round-trip, aliases share one resource
+ok 13 - WB05 v2 exact format and activation round-trip, aliases share one resource
+  ---
+  duration_ms: 3.5978
+  type: 'test'
+  ...
+# Subtest: WB05 v2 rejects duplicate keys, noncanonical bytes and incorrect object/resource bindings
+ok 14 - WB05 v2 rejects duplicate keys, noncanonical bytes and incorrect object/resource bindings
+  ---
+  duration_ms: 1.9995
+  type: 'test'
+  ...
+# Subtest: WB05 native held reads distinguish only real absence and retain inserted records
+ok 15 - WB05 native held reads distinguish only real absence and retain inserted records
+  ---
+  duration_ms: 127.7383
+  type: 'test'
+  ...
+# Subtest: WB05 store initializes only empty roots and commits immutable consecutive generations
+ok 16 - WB05 store initializes only empty roots and commits immutable consecutive generations
+  ---
+  duration_ms: 209.1375
+  type: 'test'
+  ...
+# Subtest: WB05 two stores from one head produce exactly one successor and do not rebase automatically
+ok 17 - WB05 two stores from one head produce exactly one successor and do not rebase automatically
+  ---
+  duration_ms: 272.1059
+  type: 'test'
+  ...
+# Subtest: WB05 a head lease is consumed once before any asynchronous preparation
+ok 18 - WB05 a head lease is consumed once before any asynchronous preparation
+  ---
+  duration_ms: 175.5449
+  type: 'test'
+  ...
+# Subtest: WB05 failed second native read releases its unpublished lease while the session stays alive
+ok 19 - WB05 failed second native read releases its unpublished lease while the session stays alive
+  ---
+  duration_ms: 320.7521
+  type: 'test'
+  ...
+# Subtest: WB05 damaged successor and missing current object refuse instead of falling back
+ok 20 - WB05 damaged successor and missing current object refuse instead of falling back
+  ---
+  duration_ms: 175.6126
+  type: 'test'
+  ...
+# Subtest: WB05 object digest and container action/precondition bindings cannot be bypassed
+ok 21 - WB05 object digest and container action/precondition bindings cannot be bypassed
+  ---
+  duration_ms: 181.5737
+  type: 'test'
+  ...
+# Subtest: WB05 unresolved v1 roots refuse without changing legacy bytes
+ok 22 - WB05 unresolved v1 roots refuse without changing legacy bytes
+  ---
+  duration_ms: 94.7813
+  type: 'test'
+  ...
+# Subtest: WB05 format registration binds workspace and epoch even if a replacement is canonical
+ok 23 - WB05 format registration binds workspace and epoch even if a replacement is canonical
+  ---
+  duration_ms: 151.2517
+  type: 'test'
+  ...
+# Subtest: WB05 Main rejects mismatched Native data and digest instead of accepting a false empty chain
+ok 24 - WB05 Main rejects mismatched Native data and digest instead of accepting a false empty chain
+  ---
+  duration_ms: 144.6046
+  type: 'test'
+  ...
+# Subtest: mapping replacement refuses a real junction installed after the final directory inspection without external writes
+ok 25 - mapping replacement refuses a real junction installed after the final directory inspection without external writes
+  ---
+  duration_ms: 496.4715
+  type: 'test'
+  ...
+# Subtest: salt record rejects a valid external hard-linked record instead of adopting its content
+ok 26 - salt record rejects a valid external hard-linked record instead of adopting its content
+  ---
+  duration_ms: 85.3958
+  type: 'test'
+  ...
+# Subtest: salt creation refuses a real directory junction before emitting any external temporary bytes
+ok 27 - salt creation refuses a real directory junction before emitting any external temporary bytes
+  ---
+  duration_ms: 8.0989
+  type: 'test'
+  ...
+# Subtest: native atomic mapping publication keeps normal replacement, CAS refusal, collisions and hard-link refusal
+ok 28 - native atomic mapping publication keeps normal replacement, CAS refusal, collisions and hard-link refusal
+  ---
+  duration_ms: 130.4136
+  type: 'test'
+  ...
+# Subtest: native validation failure after CREATE_NEW removes its own unpromoted temporary file
+ok 29 - native validation failure after CREATE_NEW removes its own unpromoted temporary file
+  ---
+  duration_ms: 255.7082
+  type: 'test'
+  ...
+# Subtest: WB05 activation primitives are exposed only on the Main native broker
+ok 30 - WB05 activation primitives are exposed only on the Main native broker
+  ---
+  duration_ms: 0.5359
+  type: 'test'
+  ...
+# Subtest: WB05 activation keeps predecessor and newly written material protected through insertion
+ok 31 - WB05 activation keeps predecessor and newly written material protected through insertion
+  ---
+  duration_ms: 133.1967
+  type: 'test'
+  ...
+# Subtest: WB05 two real broker processes contend for one successor without overwriting the winner
+ok 32 - WB05 two real broker processes contend for one successor without overwriting the winner
+  ---
+  duration_ms: 197.8857
+  type: 'test'
+  ...
+# Subtest: WB05 a pre-existing successor remains untouched and no temporary record remains
+ok 33 - WB05 a pre-existing successor remains untouched and no temporary record remains
+  ---
+  duration_ms: 103.3858
+  type: 'test'
+  ...
+# Subtest: WB05 held-file checks refuse wrong digest, identity, size and changed roots
+ok 34 - WB05 held-file checks refuse wrong digest, identity, size and changed roots
+  ---
+  duration_ms: 95.8172
+  type: 'test'
+  ...
+# Subtest: WB05 empty files are valid and invalid or cross-session leases cannot activate
+ok 35 - WB05 empty files are valid and invalid or cross-session leases cannot activate
+  ---
+  duration_ms: 176.6495
+  type: 'test'
+  ...
+# Subtest: WB05 record bounds and create-only collisions fail without modifying owned objects
+ok 36 - WB05 record bounds and create-only collisions fail without modifying owned objects
+  ---
+  duration_ms: 97.8961
+  type: 'test'
+  ...
+# Subtest: WB05 closing the native pipe releases held files without deleting their bytes
+ok 37 - WB05 closing the native pipe releases held files without deleting their bytes
+  ---
+  duration_ms: 94.463
+  type: 'test'
+  ...
+# Subtest: WB05 createHeldFile refuses a leaf used as its own anchor before creating any file
+ok 38 - WB05 createHeldFile refuses a leaf used as its own anchor before creating any file
+  ---
+  duration_ms: 89.1174
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7621.7613

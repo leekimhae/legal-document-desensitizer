@@ -90,9 +90,22 @@ export class NativePathBroker {
     return heldFileSchema.extend({ bytes: z.literal(bytes.length) })
       .parse(await this.request('create-held-file', path, { ...check, data: bytes.toString('base64') }));
   }
-  async activateHeld(path: string, record: Buffer, check: RootCheck & { leases: string[] }): Promise<Omit<HeldFile, 'leaseId'>> {
+  async tryReadHeldFile(path: string, check: RootCheck): Promise<
+    { present: false } | { present: true; file: HeldFile; data: Buffer }
+  > {
+    const result = z.discriminatedUnion('present', [z.strictObject({ present: z.literal(false) }),
+      heldFileSchema.extend({ present: z.literal(true), data: z.string().max(1398104)
+        .regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) })])
+      .parse(await this.request('read-held-file', path, { ...check }));
+    if (!result.present) return result;
+    const { present, data, ...file } = result;
+    const bytes = Buffer.from(data, 'base64');
+    if (bytes.length !== file.bytes) throw new PathError('PATH_PROTOCOL');
+    return { present, file, data: bytes };
+  }
+  async activateHeld(path: string, record: Buffer, check: RootCheck & { leases: string[] }): Promise<HeldFile> {
     if (record.length === 0 || record.length > 4096) throw new PathError('PATH_LIMIT');
-    return heldFileSchema.omit({ leaseId: true }).extend({ bytes: z.literal(record.length) })
+    return heldFileSchema.extend({ bytes: z.literal(record.length) })
       .parse(await this.request('activate-held', path, { ...check, data: record.toString('base64') }));
   }
   async releaseHeld(leaseId: string): Promise<void> {

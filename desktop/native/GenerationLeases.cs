@@ -51,6 +51,17 @@ public static partial class Broker {
         if (written != bytes.Length) Fail("PATH_IO");
         if (!FlushFileBuffers(lease.Handle)) NativeFailure();
     }
+    static byte[] ReadHeldBytes(PathLease lease, int length) {
+        if (!SetFilePointerEx(lease.Handle,0,IntPtr.Zero,0)) NativeFailure();
+        byte[] bytes = new byte[length]; int offset = 0;
+        while (offset < length) {
+            uint read; byte[] chunk = new byte[Math.Min(length-offset,65536)];
+            if (!ReadFile(lease.Handle,chunk,(uint)chunk.Length,out read,IntPtr.Zero)) NativeFailure();
+            if (read == 0) Fail("PATH_CHANGED");
+            Array.Copy(chunk,0,bytes,offset,(int)read); offset += (int)read;
+        }
+        return bytes;
+    }
     static void DeleteOwnedTemporary(PathLease lease) {
         if (!SetFileInformationByHandle(lease.Handle,4,new byte[]{1},1)) NativeFailure();
     }
@@ -68,25 +79,36 @@ public static partial class Broker {
         if (String.Equals(path,Validate(anchor),StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
         if (op == "activate-held") return ActivateHeld(input,path,anchor,anchorIdentity);
         if (HeldFiles.Count >= HeldLimit) Fail("PATH_LIMIT");
-        PathLease lease = null; bool retained = false, created = op == "create-held-file";
+        PathLease lease = null, parent = null;
+        bool retained = false, created = op == "create-held-file", observed = op == "read-held-file";
         try {
             byte[] bytes = null;
             if (created) {
                 bytes = Convert.FromBase64String(Str(input,"data"));
                 if (bytes.Length > 1048576) Fail("PATH_LIMIT");
-            } else if (identity == null) Fail("PATH_PROTOCOL");
-            lease = Open(path,created ? 0xc0010080u : 0x80000000u,created ? 1u : 3u,anchor,anchorIdentity);
+            } else if (!observed && identity == null) Fail("PATH_PROTOCOL");
+            if (observed) {
+                parent = Open(Parent(path),0x80u,3u,anchor,anchorIdentity);
+                if ((parent.Info.Attributes & 0x10) == 0) Fail("PATH_DENIED");
+            }
+            try { lease = Open(path,created ? 0xc0010080u : 0x80000000u,created ? 1u : 3u,anchor,anchorIdentity,observed); }
+            catch (PathFailure error) {
+                if (observed && error.Message == "PATH_ABSENT") return new Dictionary<string,object>{{"present",false}};
+                throw;
+            }
             Expected(lease,identity);
             if ((lease.Info.Attributes & 0x10) != 0) Fail("PATH_DENIED");
             long length;
             if (created) { WriteHeld(lease,bytes); length = bytes.Length; }
-            else {
+            else if (observed) {
+                length = Size(lease.Info); if (length > 1048576) Fail("PATH_LIMIT");
+            } else {
                 length = Long(input,"expectedBytes");
                 if (length > 1048576) Fail("PATH_LIMIT");
                 if (Size(lease.Info) != length) Fail("PATH_CHANGED");
             }
             string digest = HeldDigest(lease,length);
-            if (!created) {
+            if (!created && !observed) {
                 string expected = Str(input,"expectedSha256");
                 if (!Regex.IsMatch(expected,"^[a-f0-9]{64}$")) Fail("PATH_PROTOCOL");
                 if (digest != expected) Fail("PATH_CHANGED");
@@ -96,14 +118,22 @@ public static partial class Broker {
             if (Size(lease.Info) != length) Fail("PATH_CHANGED");
             string id = Guid.NewGuid().ToString("D");
             var held = new HeldFile {Lease=lease,Bytes=length,Digest=digest};
-            HeldFiles.Add(id,held); retained = true; return HeldInfo(id,held);
+            var result = HeldInfo(id,held);
+            if (observed) {
+                result.Add("present",true); result.Add("data",Convert.ToBase64String(ReadHeldBytes(lease,(int)length)));
+            }
+            // A failed second read must not leave an undisclosed lease behind.
+            HeldFiles.Add(id,held); retained = true;
+            return result;
         } finally {
+            if (parent != null) parent.Dispose();
             if (lease != null && !retained) {
                 try { if (created) DeleteOwnedTemporary(lease); } finally { lease.Dispose(); }
             }
         }
     }
     static object ActivateHeld(Dictionary<string,object> input, string path, string anchor, string anchorIdentity) {
+        if (HeldFiles.Count >= HeldLimit) Fail("PATH_LIMIT");
         byte[] bytes = Convert.FromBase64String(Str(input,"data"));
         if (bytes.Length > 4096 || bytes.Length == 0) Fail("PATH_LIMIT");
         object raw; if (!input.TryGetValue("leases",out raw)) Fail("PATH_PROTOCOL");
@@ -119,8 +149,8 @@ public static partial class Broker {
         using (PathLease parent = Open(Parent(path),0x80u,3u,anchor,anchorIdentity)) {
             if ((parent.Info.Attributes & 0x10) == 0) Fail("PATH_DENIED");
             string temporary = Parent(path) + "\\.activation-" + Guid.NewGuid().ToString("N") + ".tmp";
-            using (PathLease staged = Open(temporary,0xc0010080u,1u,anchor,anchorIdentity)) {
-                bool inserted = false;
+            PathLease staged = Open(temporary,0xc0010080u,1u,anchor,anchorIdentity);
+            bool inserted = false, retained = false;
                 try {
                     WriteHeld(staged,bytes);
                     string digest = HeldDigest(staged,bytes.Length);
@@ -133,10 +163,15 @@ public static partial class Broker {
                     Array.Copy(name,0,rename,offset,name.Length);
                     if (!SetFileInformationByHandle(staged.Handle,3,rename,(uint)rename.Length)) NativeFailure();
                     inserted = true;
-                    return new Dictionary<string,object> {{"identity",Identity(staged.Info)},
-                        {"bytes",bytes.Length},{"sha256",digest}};
-                } finally { if (!inserted) DeleteOwnedTemporary(staged); }
-            }
+                    staged.Path = path; staged.Info = Check(staged.Handle,path);
+                    string id = Guid.NewGuid().ToString("D");
+                    var held = new HeldFile {Lease=staged,Bytes=bytes.Length,Digest=digest};
+                    HeldFiles.Add(id,held); retained = true; return HeldInfo(id,held);
+                } finally {
+                    if (!retained) {
+                        try { if (!inserted) DeleteOwnedTemporary(staged); } finally { staged.Dispose(); }
+                    }
+                }
         }
     }
 }

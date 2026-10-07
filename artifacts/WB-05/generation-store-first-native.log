@@ -1,0 +1,135 @@
+✔ WB05 native held reads distinguish only real absence and retain inserted records (139.2391ms)
+✖ WB05 store initializes only empty roots and commits immutable consecutive generations (4.7878ms)
+✖ WB05 two stores from one head produce exactly one successor and do not rebase automatically (2.7256ms)
+✖ WB05 damaged successor and missing current object refuse instead of falling back (1.8457ms)
+✖ WB05 object digest and container action/precondition bindings cannot be bypassed (2.0357ms)
+✖ WB05 v2 format workspace/epoch binding and unresolved v1 roots refuse (1.7538ms)
+✔ WB05 activation primitives are exposed only on the Main native broker (0.5341ms)
+✔ WB05 activation keeps predecessor and newly written material protected through insertion (136.8521ms)
+✔ WB05 two real broker processes contend for one successor without overwriting the winner (197.2556ms)
+✔ WB05 a pre-existing successor remains untouched and no temporary record remains (102.6217ms)
+✔ WB05 held-file checks refuse wrong digest, identity, size and changed roots (97.0425ms)
+✔ WB05 empty files are valid and invalid or cross-session leases cannot activate (182.6214ms)
+✔ WB05 record bounds and create-only collisions fail without modifying owned objects (102.1505ms)
+✔ WB05 closing the native pipe releases held files without deleting their bytes (98.0894ms)
+✔ WB05 createHeldFile refuses a leaf used as its own anchor before creating any file (81.8788ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 10
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1494.2259
+
+✖ failing tests:
+
+test at tests\product\wb05-generation-store.test.mjs:46:1
+✖ WB05 store initializes only empty roots and commits immutable consecutive generations (4.7878ms)
+  file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts:32
+    private heads = new Map<string, HeadState>();
+    private constructor(private broker: NativePathBroker, private root: string, private workspaceId: string,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+      private identity: string, readonly formatSha256: string) {}
+  
+  SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
+      at parseTypeScript (node:internal/modules/typescript:68:40)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12) {
+    code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:61:1
+✖ WB05 two stores from one head produce exactly one successor and do not rebase automatically (2.7256ms)
+  file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts:32
+    private heads = new Map<string, HeadState>();
+    private constructor(private broker: NativePathBroker, private root: string, private workspaceId: string,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+      private identity: string, readonly formatSha256: string) {}
+  
+  SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
+      at parseTypeScript (node:internal/modules/typescript:68:40)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12) {
+    code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:77:1
+✖ WB05 damaged successor and missing current object refuse instead of falling back (1.8457ms)
+  file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts:32
+    private heads = new Map<string, HeadState>();
+    private constructor(private broker: NativePathBroker, private root: string, private workspaceId: string,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+      private identity: string, readonly formatSha256: string) {}
+  
+  SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
+      at parseTypeScript (node:internal/modules/typescript:68:40)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12) {
+    code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:91:1
+✖ WB05 object digest and container action/precondition bindings cannot be bypassed (2.0357ms)
+  file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts:32
+    private heads = new Map<string, HeadState>();
+    private constructor(private broker: NativePathBroker, private root: string, private workspaceId: string,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+      private identity: string, readonly formatSha256: string) {}
+  
+  SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
+      at parseTypeScript (node:internal/modules/typescript:68:40)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12) {
+    code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
+  }
+
+test at tests\product\wb05-generation-store.test.mjs:106:1
+✖ WB05 v2 format workspace/epoch binding and unresolved v1 roots refuse (1.7538ms)
+  file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts:32
+    private heads = new Map<string, HeadState>();
+    private constructor(private broker: NativePathBroker, private root: string, private workspaceId: string,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+      private identity: string, readonly formatSha256: string) {}
+  
+  SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
+      at parseTypeScript (node:internal/modules/typescript:68:40)
+      at processTypeScriptCode (node:internal/modules/typescript:146:42)
+      at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
+      at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
+      at #translate (node:internal/modules/esm/loader:434:20)
+      at afterLoad (node:internal/modules/esm/loader:502:29)
+      at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+      at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+      at afterResolve (node:internal/modules/esm/loader:607:52)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12) {
+    code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
+  }

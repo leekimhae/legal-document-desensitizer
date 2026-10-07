@@ -112,7 +112,7 @@ public static partial class Broker {
         if (!String.Equals(path, expected, StringComparison.OrdinalIgnoreCase)) Fail("PATH_CHANGED");
         return info;
     }
-    static PathLease Open(string path, uint access, uint disposition, string anchor, string anchorIdentity) {
+    static PathLease Open(string path, uint access, uint disposition, string anchor, string anchorIdentity, bool allowMissingLeaf = false) {
         path = Validate(path); if (anchor != null) anchor = Validate(anchor);
         if (anchor != null && !String.Equals(path, anchor, StringComparison.OrdinalIgnoreCase) && !path.StartsWith(anchor.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
         PathLease lease = new PathLease(); lease.Path = path;
@@ -129,7 +129,11 @@ public static partial class Broker {
                 // Actual content I/O still disallows concurrent writers.
                 SafeFileHandle handle = CreateFileW(@"\\?\" + current, desired, last && access != 0x80 ? 1u : 3u,
                     IntPtr.Zero, last ? disposition : 3u, 0x02200000, IntPtr.Zero);
-                if (handle.IsInvalid) { handle.Dispose(); NativeFailure(); }
+                if (handle.IsInvalid) {
+                    int error = Marshal.GetLastWin32Error(); handle.Dispose();
+                    if (allowMissingLeaf && last && error == 2) Fail("PATH_ABSENT");
+                    NativeFailure();
+                }
                 lease.Handles.Add(handle); FileInfo info;
                 try { info = Check(handle, current); }
                 catch {
@@ -495,7 +499,7 @@ public static partial class Broker {
         string op = Str(input,"op"), path = Str(input,"path"), anchor = Str(input,"anchor",true), anchorIdentity = Str(input,"anchorIdentity",true);
         string identity = Str(input,"identity",true);
         if ((anchor == null) != (anchorIdentity == null)) Fail("PATH_PROTOCOL");
-        if (op == "hold-file" || op == "create-held-file" || op == "activate-held" || op == "release-held")
+        if (op == "hold-file" || op == "read-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held")
             return GenerationOperation(input,op,path,anchor,anchorIdentity,identity);
         if (input.ContainsKey("leaseId") || input.ContainsKey("leases")) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");

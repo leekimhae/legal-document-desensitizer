@@ -1,0 +1,17 @@
+✔ WB05 native held reads distinguish only real absence and retain inserted records (130.2114ms)
+✔ WB05 store initializes only empty roots and commits immutable consecutive generations (208.433ms)
+✔ WB05 two stores from one head produce exactly one successor and do not rebase automatically (270.9636ms)
+✔ WB05 a head lease is consumed once before any asynchronous preparation (173.5336ms)
+✔ WB05 failed second native read releases its unpublished lease while the session stays alive (327.5281ms)
+✔ WB05 damaged successor and missing current object refuse instead of falling back (173.1766ms)
+✔ WB05 object digest and container action/precondition bindings cannot be bypassed (179.782ms)
+✔ WB05 v2 format workspace/epoch binding and unresolved v1 roots refuse (95.1687ms)
+✔ WB05 Main rejects mismatched Native data and digest instead of accepting a false empty chain (140.9259ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1895.5087

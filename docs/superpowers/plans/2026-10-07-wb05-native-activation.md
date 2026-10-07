@@ -44,17 +44,17 @@
 
 `createHeldFile(path, data: Buffer, check: Required<Pick<PathCheck,'anchor'|'anchorIdentity'>>): Promise<HeldFile>` 原地首建独立对象、flush、同句柄复算并持有；文件在 activation 前仅是候选对象，通用原语不替它决定业务可读性。
 
-`activateHeld(path, record: Buffer, check: Required<Pick<PathCheck,'anchor'|'anchorIdentity'>> & {leases: string[]}): Promise<{identity: NativeIdentity, bytes: number, sha256: Hex64}>` 至少一个已持有租约，全部在同会话有效；从同一保护句柄复算各对象，与取得时事实匹配；临时记录首建/flush/复算后不覆盖改名，所有租约一直保持。这里只把记录当作 Main 已校验的有界字节，完整 v2 schema/链解析另一个计划实现，不暗示该原语自己提供前驱选举。
+`activateHeld(path, record: Buffer, check: Required<Pick<PathCheck,'anchor'|'anchorIdentity'>> & {leases: string[]}): Promise<HeldFile>` 至少一个已持有租约，全部在同会话有效；从同一保护句柄复算各对象，与取得时事实匹配；临时记录首建/flush/复算后不覆盖改名，所有租约一直保持。后续存储阶段扩展为返回记录租约并保持至 Main 确认，避免原 RW 生产句柄与新 deny-write 读取句柄相互冲突。这里只把记录当作 Main 已校验的有界字节，完整 v2 schema/链解析由下一计划实现，不暗示该原语自己提供前驱选举。
 
 `releaseHeld(leaseId: string): Promise<void>` 幂等释放；不删除对象。未激活对象由上层所有权 journal 清理，不由通用租约猜测其是否业务已提交。
 
 ## Task 1: 原生关键原语与真实攻击对照
 
-- [ ] Step 1: 写真实失败测试：能力缺失应断言失败；正常 hold/create/activate；持有期间 old/new 写入和 rename 拒绝；释放后写入正常；冲突槽位原字节不变；两个 Native 同槽位仅一个成功；空文件、超限、错误身份/摘要、跨会话租约拒绝。
-- [ ] Step 2: 运行 `node --test tests/product/wb05-native-activation.test.mjs`，确认因原语缺失失败，保存 RED 日志/退出码。
-- [ ] Step 3: 实现上述四个接口及 partial C#，所有临时记录在异常路径按自身句柄删除；已成功改名的记录永不由 finally 删除。
-- [ ] Step 4: 编译 Native 并串行运行新测试及旧 native-path-broker/wb05-mapping-race，证明新增原语未破坏旧读取、追加、ACL 和竞态测试。
-- [ ] Step 5: 运行 lint/typecheck/schema、导航与构建可复现检查，修复实际问题；真实来源冻结的本阶段收据明确不等同完整产品接线验收。
+- [x] Step 1: 写真实失败测试：能力缺失应断言失败；正常 hold/create/activate；持有期间 old/new 写入和 rename 拒绝；释放后写入正常；冲突槽位原字节不变；两个 Native 同槽位仅一个成功；空文件、超限、错误身份/摘要、跨会话租约拒绝。
+- [x] Step 2: 运行 `node --test tests/product/wb05-native-activation.test.mjs`，确认因原语缺失失败，保存 RED 日志/退出码。
+- [x] Step 3: 实现上述四个接口及 partial C#，所有临时记录在异常路径按自身句柄删除；已成功改名的记录永不由 finally 删除。
+- [x] Step 4: 编译 Native 并串行运行新测试及旧 native-path-broker/wb05-mapping-race，证明新增原语未破坏旧读取、追加、ACL 和竞态测试。
+- [x] Step 5: 运行 lint/typecheck/schema、导航与构建可复现检查，修复实际问题；真实来源冻结的本阶段收据明确不等同完整产品接线验收。
 - [ ] Step 6: 写阶段日志、更新任务与看板为“实施中/旧来源历史”，仅本阶段文件本地提交。
 
 ## 后续依赖计划

@@ -1,0 +1,92 @@
+✖ WB05 planned generation and protected history identify the original operation after later commits (181.5099ms)
+✖ WB05 invalid planned generation ID consumes the lease without creating an object (159.2451ms)
+✖ WB05 historical container corruption cannot be used as an idempotency result (185.0845ms)
+✖ WB05 unactivated candidate cleanup uses persistent ownership and exact Native identities (150.6185ms)
+✖ WB05 missing ownership or changed candidate identity never deletes existing material (153.6868ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1033.7157
+
+✖ failing tests:
+
+test at tests\product\wb05-generation-recovery.test.mjs:31:1
+✖ WB05 planned generation and protected history identify the original operation after later commits (181.5099ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '5efdc22a-f615-4776-a93f-80a83fc359d0'
+  - '631895c7-2f91-4e76-bef2-cec127714882'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-recovery.test.mjs:34:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '5efdc22a-f615-4776-a93f-80a83fc359d0',
+    expected: '631895c7-2f91-4e76-bef2-cec127714882',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-generation-recovery.test.mjs:51:1
+✖ WB05 invalid planned generation ID consumes the lease without creating an object (159.2451ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-recovery.test.mjs:53:3)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { code: 'ACTIVATION_INVALID' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\product\wb05-generation-recovery.test.mjs:58:1
+✖ WB05 historical container corruption cannot be used as an idempotency result (185.0845ms)
+  TypeError: f.store.readActivatedSuccessor is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-recovery.test.mjs:65:38)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\wb05-generation-recovery.test.mjs:78:1
+✖ WB05 unactivated candidate cleanup uses persistent ownership and exact Native identities (150.6185ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\electron\case\generation-recovery.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-generation-recovery.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-recovery.ts'
+  }
+
+test at tests\product\wb05-generation-recovery.test.mjs:85:1
+✖ WB05 missing ownership or changed candidate identity never deletes existing material (153.6868ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\desktop\electron\case\generation-recovery.ts' imported from C:\Users\29628\Desktop\2026案件脱敏软件\tests\product\wb05-generation-recovery.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+      at #resolve (node:internal/modules/esm/loader:683:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+      at node:internal/modules/esm/loader:632:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-recovery.ts'
+  }

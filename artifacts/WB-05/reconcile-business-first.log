@@ -1,0 +1,51 @@
+✖ WB05 v2 business commit replays the original result after restart and later advancement without repeating body (1089.9365ms)
+✖ WB05 v2 token reuse and concurrent same-session requests cannot rerun business work (880.5776ms)
+✖ WB05 committed activation with failed terminal append returns operation identity and reconciles once (822.6134ms)
+✖ WB05 deleted truncated and rebound ledger cannot erase activation history or authorize a repeated body (833.2375ms)
+✖ WB05 legacy fixed-path readers and commits refuse registered v2 without writing old products (731.2941ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97767.1039
+
+✖ failing tests:
+
+test at tests\product\wb05-generation-commit.test.mjs:29:1
+✖ WB05 v2 business commit replays the original result after restart and later advancement without repeating body (1089.9365ms)
+  [Error: EBUSY: resource busy or locked, rmdir 'C:\Users\29628\AppData\Local\Temp\wb05-generation-commit-r6hIQQ'] { errno: -4082, code: 'EBUSY', syscall: 'rmdir', path: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-generation-commit-r6hIQQ' }
+
+test at tests\product\wb05-generation-commit.test.mjs:42:1
+✖ WB05 v2 token reuse and concurrent same-session requests cannot rerun business work (880.5776ms)
+  [Error: EBUSY: resource busy or locked, rmdir 'C:\Users\29628\AppData\Local\Temp\wb05-generation-commit-3v7IVT'] { errno: -4082, code: 'EBUSY', syscall: 'rmdir', path: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-generation-commit-3v7IVT' }
+
+test at tests\product\wb05-generation-commit.test.mjs:50:1
+✖ WB05 committed activation with failed terminal append returns operation identity and reconciles once (822.6134ms)
+  [Error: EBUSY: resource busy or locked, rmdir 'C:\Users\29628\AppData\Local\Temp\wb05-generation-commit-aWCPb9'] { errno: -4082, code: 'EBUSY', syscall: 'rmdir', path: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-generation-commit-aWCPb9' }
+
+test at tests\product\wb05-generation-commit.test.mjs:59:1
+✖ WB05 deleted truncated and rebound ledger cannot erase activation history or authorize a repeated body (833.2375ms)
+  [Error: EBUSY: resource busy or locked, rmdir 'C:\Users\29628\AppData\Local\Temp\wb05-generation-commit-8HHQmw'] { errno: -4082, code: 'EBUSY', syscall: 'rmdir', path: 'C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-generation-commit-8HHQmw' }
+
+test at tests\product\wb05-generation-commit.test.mjs:83:1
+✖ WB05 legacy fixed-path readers and commits refuse registered v2 without writing old products (731.2941ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'committed'
+  - 'refused'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:85:28)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'committed',
+    expected: 'refused',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

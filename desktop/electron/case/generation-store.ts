@@ -3,6 +3,7 @@ import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { NativePathBroker, PathError } from '../paths/native-broker.ts';
 import { verifyContainer } from './commit-container.ts';
+import { generationIdSchema, recordGenerationOwnership } from './generation-recovery.ts';
 import {
   ACTIVATION_MAX_CHAIN, ACTIVATION_PROTOCOL, ActivationError, CASE_RESOURCE_KEYS, actionResource,
   formatBytes, parseActivation, parseFormat, recordBytes,
@@ -21,6 +22,7 @@ export interface GenerationHead {
 }
 interface HeadState extends GenerationHead {
   resource: CaseResourceKey; heldIds: string[]; objectDigest: string | null;
+  history: Array<{headDigest:string;record:ActivationRecord}>;
 }
 export interface CommittedGeneration {
   headDigest: string; sequence: number; generationId: string; objectPath: string; activationPath: string;
@@ -88,6 +90,7 @@ export class CaseGenerationStore {
       const format = parseFormat(anchor.data);
       if (format.rootRole !== 'case' || format.workspaceId !== this.workspaceId) throw new ActivationError('FORMAT_UNSUPPORTED');
       let headDigest = genesisDigest(anchor.data, resource), sequence = 0;
+      const history:HeadState['history']=[];
       let current: ActivationRecord | null = null, previousObjectDigest: string | null = null;
       for (;;) {
         const path = join(statePath(this.root), resource, 'successors', `next-${headDigest}.json`);
@@ -102,6 +105,7 @@ export class CaseGenerationStore {
             record.object.kind !== 'container') throw new ActivationError('ACTIVATION_INVALID');
         previousObjectDigest = current?.object.kind === 'container' ? current.object.sha256 : null;
         current = record; headDigest = next.file.sha256; sequence = record.sequence;
+        history.push({headDigest,record});
       }
       let bytes: Buffer | null = null, objectDigest: string | null = null;
       if (current) {
@@ -120,7 +124,7 @@ export class CaseGenerationStore {
       }
       const leaseId = randomUUID();
       const state: HeadState = { leaseId, headDigest, sequence, epochId: format.epochId,
-        bytes, object: current?.object ?? null, heldIds, resource, objectDigest };
+        bytes, object: current?.object ?? null, heldIds, resource, objectDigest, history };
       this.heads.set(leaseId, state);
       return { leaseId, headDigest, sequence, epochId: state.epochId,
         bytes: bytes === null ? null : Buffer.from(bytes), object: state.object ? structuredClone(state.object) : null };
@@ -128,7 +132,29 @@ export class CaseGenerationStore {
       await this.release(heldIds); throw error;
     }
   }
-  async commitContainerGeneration(leaseId: string, supplied: Buffer, metadata: { tokenDigest: string }): Promise<CommittedGeneration> {
+  activationHistory(leaseId:string):HeadState['history'] {
+    const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');
+    return structuredClone(state.history);
+  }
+  async readActivatedSuccessor(leaseId:string,predecessorDigest:string):Promise<{record:ActivationRecord;headDigest:string;bytes:Buffer}|null> {
+    const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');
+    const index=state.history.findIndex(entry=>entry.record.predecessorDigest===predecessorDigest);
+    if(index<0){if(state.headDigest===predecessorDigest)return null;throw new ActivationError('ACTIVATION_INVALID');}
+    const entry=state.history[index],object=entry.record.object;
+    if(object.kind!=='container')throw new ActivationError('ACTIVATION_INVALID');
+    const path=join(statePath(this.root),state.resource,'objects',object.generationId,'container.json');
+    const read=await this.broker.tryReadHeldFile(path,this.check());
+    if(!read.present)throw new ActivationError('OBJECT_INCOMPLETE');state.heldIds.push(read.file.leaseId);
+    const prior=index?state.history[index-1].record.object:null;
+    const verified=verifyContainer(read.data);
+    if(read.file.bytes!==object.bytes||read.file.sha256!==object.sha256||sha(read.data)!==object.sha256||!verified.ok||
+      verified.container.action!==object.containerAction||verified.container.operationId!==entry.record.operationId||
+      verified.container.requestDigest!==entry.record.requestDigest||verified.container.preStateDigest!==(prior?.kind==='container'?prior.sha256:null))
+      throw new ActivationError('OBJECT_INCOMPLETE');
+    return {...structuredClone(entry),bytes:read.data};
+  }
+  async commitContainerGeneration(leaseId: string, supplied: Buffer, metadata: { tokenDigest: string;generationId?:string;
+    checkpoint?:(phase:string)=>Promise<void> }): Promise<CommittedGeneration> {
     const state = this.heads.get(leaseId);
     if (!state) throw new ActivationError('STATE_CONFLICT');
     // Claim before the first await: neither a duplicate commit nor releaseHead
@@ -136,14 +162,15 @@ export class CaseGenerationStore {
     this.heads.delete(leaseId);
     let activationStarted = false;
     let candidate: { directory: string; directoryIdentity: string; path: string;
-      identity?: string; leaseId?: string } | undefined;
+      identity?: string; leaseId?: string;ownership?:Awaited<ReturnType<typeof recordGenerationOwnership>> } | undefined;
     try {
       const bytes = Buffer.from(supplied), verdict = verifyContainer(bytes);
       if (!verdict.ok || actionResource(verdict.container.action) !== state.resource || !/^[0-9a-f]{64}$/.test(metadata.tokenDigest))
         throw new ActivationError('ACTIVATION_INVALID');
       if (verdict.container.preStateDigest !== state.objectDigest) throw new ActivationError('STATE_CONFLICT');
+      if(metadata.generationId!==undefined&&!generationIdSchema.safeParse(metadata.generationId).success)throw new ActivationError('ACTIVATION_INVALID');
       if (state.sequence >= ACTIVATION_MAX_CHAIN) throw new ActivationError('CHAIN_LIMIT');
-      const generationId = randomUUID();
+      const generationId = metadata.generationId ?? randomUUID();
       const objectDirectory = join(statePath(this.root), state.resource, 'objects', generationId);
       const directory = await this.broker.mkdir(objectDirectory, this.check());
       const objectPath = join(objectDirectory, 'container.json');
@@ -154,6 +181,18 @@ export class CaseGenerationStore {
       state.heldIds.push(object.leaseId);
       candidate.identity = object.identity; candidate.leaseId = object.leaseId;
       if (object.sha256 !== sha(bytes)) throw new ActivationError('OBJECT_INCOMPLETE');
+      await metadata.checkpoint?.('generation:object');
+      // Explicit planned generations carry durable cleanup provenance. Old
+      // low-level callers retain their existing random-generation behavior.
+      if(metadata.generationId!==undefined){
+        candidate.ownership=await recordGenerationOwnership(this.broker,this.root,this.identity,{
+          workspaceId:this.workspaceId,epochId:state.epochId,resourceKey:state.resource,predecessorDigest:state.headDigest,
+          operationId:verdict.container.operationId,generationId,tokenDigest:metadata.tokenDigest,
+          requestDigest:verdict.container.requestDigest,objectSha256:object.sha256,objectBytes:object.bytes,
+        },directory.identity,object.identity);
+        state.heldIds.push(candidate.ownership.leaseId);
+      }
+      await metadata.checkpoint?.('generation:ownership');
       const record = Buffer.from(recordBytes({ schemaVersion: 2, protocol: ACTIVATION_PROTOCOL,
         workspaceId: this.workspaceId, epochId: state.epochId, resourceKey: state.resource,
         sequence: state.sequence + 1, predecessorDigest: state.headDigest, operationId: verdict.container.operationId,
@@ -165,6 +204,7 @@ export class CaseGenerationStore {
       const activated = await this.broker.activateHeld(activationPath, record, { ...this.check(), leases: state.heldIds });
       state.heldIds.push(activated.leaseId);
       if (activated.sha256 !== sha(record)) throw new ActivationError('OUTCOME_UNCERTAIN');
+      await metadata.checkpoint?.('generation:activated');
       return { headDigest: activated.sha256, sequence: state.sequence + 1, generationId, objectPath, activationPath };
     } catch (error) {
       const collision = error instanceof PathError && error.code === 'PATH_COLLISION';
@@ -179,6 +219,10 @@ export class CaseGenerationStore {
           identity: candidate.identity, anchor: candidate.directory, anchorIdentity: candidate.directoryIdentity,
         });
         await this.broker.remove(candidate.directory, { ...this.check(), identity: candidate.directoryIdentity }, true);
+        if(candidate.ownership){const owner=candidate.ownership;
+          state.heldIds=state.heldIds.filter(id=>id!==owner.leaseId);await this.broker.releaseHeld(owner.leaseId);
+          await this.broker.remove(owner.path,{...this.check(),identity:owner.identity});
+          await this.broker.remove(owner.directory,{...this.check(),identity:owner.directoryIdentity},true);}
       }
       if (collision) throw new ActivationError('STATE_CONFLICT');
       if (activationStarted && !(error instanceof ActivationError)) throw new ActivationError('OUTCOME_UNCERTAIN');

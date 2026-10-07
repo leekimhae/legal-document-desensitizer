@@ -1,0 +1,22 @@
+node:fs:1282
+  const opts = validateRmOptionsSync(path, options, false);
+               ^
+
+SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\case-engine-recovery\4dc46829-f43c-41a3-972b-8886234fc388
+    at rmSync (node:fs:1282:16)
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/.superpowers/sdd/2026-10-07-wb05-container-reconciliation/verify.mjs:51:75
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  code: 'ERR_FS_EISDIR',
+  info: {
+    code: 'EISDIR',
+    message: 'is a directory',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\case-engine-recovery\\4dc46829-f43c-41a3-972b-8886234fc388',
+    syscall: 'rm',
+    errno: 21
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter],
+  path: [Getter/Setter]
+}
+
+Node.js v24.19.0

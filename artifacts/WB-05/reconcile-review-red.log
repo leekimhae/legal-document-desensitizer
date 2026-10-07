@@ -1,0 +1,143 @@
+TAP version 13
+# Subtest: WB05 release failure preserves operation identity and closes all leases (terminal failure false)
+not ok 1 - WB05 release failure preserves operation identity and closes all leases (terminal failure false)
+  ---
+  duration_ms: 921.6817
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-generation-commit.test.mjs:105:43'
+  failureType: 'testCodeFailure'
+  error: 'PATH_IO'
+  code: 'PATH_IO'
+  stack: |-
+    NativePathBroker.releaseHeld (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:108:112)
+    V2CaseCommitStore.releaseLedger (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-commit-store.ts:51:98)
+    V2CaseCommitStore.perform (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-commit-store.ts:171:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:111:15)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: WB05 release failure preserves operation identity and closes all leases (terminal failure true)
+not ok 2 - WB05 release failure preserves operation identity and closes all leases (terminal failure true)
+  ---
+  duration_ms: 833.2511
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-generation-commit.test.mjs:105:43'
+  failureType: 'testCodeFailure'
+  error: 'PATH_IO'
+  code: 'PATH_IO'
+  stack: |-
+    NativePathBroker.releaseHeld (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:108:112)
+    CaseGenerationStore.release (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts:73:31)
+    CaseGenerationStore.releaseHead (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-store.ts:79:44)
+    V2CaseCommitStore.perform (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-commit-store.ts:171:103)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:111:15)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted
+not ok 3 - WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted
+  ---
+  duration_ms: 1222.6899
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-generation-commit.test.mjs:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   code: 'IDEMPOTENCY_INDETERMINATE',
+    +   kind: 'uncertain',
+    +   operationId: '22cc7d8e-36d1-40cf-bce3-4a9c08c391a6'
+    -   code: 'IDEMPOTENCY_LIMIT',
+    -   kind: 'refused'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    kind: 'refused'
+    code: 'IDEMPOTENCY_LIMIT'
+  actual:
+    kind: 'uncertain'
+    code: 'IDEMPOTENCY_INDETERMINATE'
+    operationId: '22cc7d8e-36d1-40cf-bce3-4a9c08c391a6'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:122:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 oversized container refuses before any pending row or generation is created
+not ok 4 - WB05 oversized container refuses before any pending row or generation is created
+  ---
+  duration_ms: 784.2924
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-generation-commit.test.mjs:134:1'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    buildGenerationRow (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-ledger.ts:16:36)
+    V2CaseCommitStore.perform (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/case/generation-commit-store.ts:157:21)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:136:20)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 close waits for accepted reads and concurrent close callers share completion
+not ok 5 - WB05 close waits for accepted reads and concurrent close callers share completion
+  ---
+  duration_ms: 818.7816
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-generation-commit.test.mjs:140:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:147:96)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB05 every close caller waits for the running commit and native lock exit
+not ok 6 - WB05 every close caller waits for the running commit and native lock exit
+  ---
+  duration_ms: 753.498
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\wb05-generation-commit.test.mjs:152:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/wb05-generation-commit.test.mjs:157:64)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5649.1806

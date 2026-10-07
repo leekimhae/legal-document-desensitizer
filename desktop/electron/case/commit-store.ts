@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { exists } from '../workspace/recovery-io.ts';
 import { plainDirectory, WorkspaceError } from '../workspace/layout.ts';
 import { NativePathBroker, PathError } from '../paths/native-broker.ts';
@@ -55,6 +55,10 @@ export const CASE_ARTIFACTS = Object.freeze({
 });
 
 export const ledgerPath = (caseRoot: string): string => join(caseRoot, IDEMPOTENCY_SECTION, IDEMPOTENCY_NAME);
+// A root registered for activation-v2 cannot be served by the fixed-path v1
+// protocol, even when its old product/ledger does not exist yet.
+const isV2Root=async(caseRoot:string):Promise<boolean>=>await exists(join(caseRoot,'storage-format.v2.json'))||
+  await exists(join(dirname(caseRoot),`.v2-creation-${basename(caseRoot)}`));
 
 /** The line-ending-normalised SHA-256 the ledger stores for an append product.
  *  Kept local to this module so that "what the digest is over" is written once. */
@@ -177,6 +181,7 @@ async function readArtifact(broker: Readonly<NativePathBroker>, path: string, ca
  *  rather than skipped - skipping it would drop the record of an attempt. */
 export async function readLedger(broker: NativePathBroker, caseRoot: string): Promise<
   { ok: true; rows: LedgerRow[] } | { ok: false; code: CaseErrorCode; detail: string }> {
+  if(await isV2Root(caseRoot))return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'FORMAT_UNSUPPORTED'};
   const path = ledgerPath(caseRoot);
   if (!(await exists(path))) return { ok: true, rows: [] };
   let text: string;
@@ -396,6 +401,7 @@ async function reconcile(broker: NativePathBroker, caseRoot: string, row: Ledger
  *  even to report its `resultPayload`. */
 export async function readCommitted(broker: Readonly<NativePathBroker>, caseRoot: string,
   action: keyof typeof CASE_ARTIFACTS): Promise<{ kind: 'ok'; container: CommitContainer } | { kind: 'none' } | { kind: 'refused'; code: CaseErrorCode }> {
+  if(await isV2Root(caseRoot))return {kind:'refused',code:'IDEMPOTENCY_LEDGER_INVALID'};
   const relative = CASE_ARTIFACTS[action];
   const target = join(caseRoot, ...relative.split('/'));
   const artifact = await readArtifact(broker, target, caseRoot);

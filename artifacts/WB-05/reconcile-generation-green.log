@@ -1,0 +1,23 @@
+✔ WB05 planned generation and protected history identify the original operation after later commits (232.4396ms)
+✔ WB05 invalid planned generation ID consumes the lease without creating an object (151.6077ms)
+✔ WB05 historical container corruption cannot be used as an idempotency result (199.3354ms)
+✔ WB05 unactivated candidate cleanup uses persistent ownership and exact Native identities (169.9901ms)
+✔ WB05 missing ownership or changed candidate identity never deletes existing material (174.3187ms)
+✔ WB05 native held reads distinguish only real absence and retain inserted records (126.9073ms)
+✔ WB05 store initializes only empty roots and commits immutable consecutive generations (204.8949ms)
+✔ WB05 two stores from one head produce exactly one successor and do not rebase automatically (263.0116ms)
+✔ WB05 a head lease is consumed once before any asynchronous preparation (161.7062ms)
+✔ WB05 failed second native read releases its unpublished lease while the session stays alive (342.9497ms)
+✔ WB05 damaged successor and missing current object refuse instead of falling back (177.399ms)
+✔ WB05 object digest and container action/precondition bindings cannot be bypassed (180.7514ms)
+✔ WB05 unresolved v1 roots refuse without changing legacy bytes (91.1817ms)
+✔ WB05 format registration binds workspace and epoch even if a replacement is canonical (156.1214ms)
+✔ WB05 Main rejects mismatched Native data and digest instead of accepting a false empty chain (146.172ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3210.0033

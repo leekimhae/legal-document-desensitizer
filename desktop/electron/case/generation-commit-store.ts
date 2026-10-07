@@ -1,0 +1,204 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import { z } from 'zod';
+import { NativePathBroker } from '../paths/native-broker.ts';
+import type { V2StorageContext } from '../workspace/v2-workspace.ts';
+import { ActivationError, ACTIVATION_PROTOCOL, CASE_RESOURCE_KEYS, actionResource, type CaseResourceKey } from '../../shared/activation-contract.ts';
+import type { CaseErrorCode } from '../../shared/case-contract.ts';
+import { CaseGenerationStore, type GenerationHead } from './generation-store.ts';
+import { inspectOwnedCandidate, type CandidateBinding } from './generation-recovery.ts';
+import { GenerationLedgerError, buildGenerationRow, legacyAdmissionRow, parseGenerationLedger, serializeGenerationRow,
+  settledGenerationRow, type GenerationRow } from './generation-ledger.ts';
+import { IDEMPOTENCY_MAX_ROWS, admit, foldLedger } from './idempotency-ledger.ts';
+import { bytesDigest, buildContainer, containerBytes, verifyContainer, type CommitContainer } from './commit-container.ts';
+import { ADMISSION_CODES, type CommitBody, type CommitRequest } from './commit-store.ts';
+
+export interface V2CommitRequest {
+  action:CommitRequest['action'];token:string;requestId:string;requestDigest:string;
+  body:(snapshot:{headDigest:string;container:CommitContainer|null})=>Promise<CommitBody>;
+  checkpoint?:(phase:string)=>Promise<void>;
+}
+export type V2CommitOutcome={kind:'committed';payload:Record<string,unknown>;replay:boolean}|{kind:'refused';code:CaseErrorCode}|
+  {kind:'uncertain';code:'IDEMPOTENCY_INDETERMINATE';operationId:string};
+interface LedgerSnapshot { rows:GenerationRow[];bytes:Buffer;identity?:string;leaseId?:string }
+type Activated=NonNullable<Awaited<ReturnType<CaseGenerationStore['readActivatedSuccessor']>>>;
+const sha=(bytes:Uint8Array|string):string=>createHash('sha256').update(bytes).digest('hex');
+function invalid():never{throw new GenerationLedgerError();}
+const refusal=(code:CaseErrorCode):V2CommitOutcome=>({kind:'refused',code});
+const uncertain=(operationId:string):V2CommitOutcome=>({kind:'uncertain',code:'IDEMPOTENCY_INDETERMINATE',operationId});
+
+/** Main-only session. The caller obtains context from trusted workspace registration. */
+export class V2CaseCommitStore {
+  private broker:NativePathBroker;
+  private context:V2StorageContext;
+  private generations:CaseGenerationStore;
+  private running:Promise<V2CommitOutcome>|null=null;
+  private readings=new Set<Promise<CommitContainer|null>>();
+  private closing?:Promise<void>;
+  private brokerClosing?:Promise<void>;
+  private closed=false;
+  private constructor(broker:NativePathBroker,context:V2StorageContext,generations:CaseGenerationStore){
+    this.broker=broker;this.context=context;this.generations=generations;
+  }
+  static async open(supplied:V2StorageContext):Promise<V2CaseCommitStore>{
+    const context=structuredClone(supplied),broker=new NativePathBroker();
+    try{await broker.lock(context.caseRoot,'workspace');
+      const generations=await CaseGenerationStore.open(broker,context.caseRoot,context.workspaceId,context.case.rootIdentity,context.case.formatSha256);
+      return new V2CaseCommitStore(broker,context,generations);
+    }catch(error){await broker.close();throw error;}
+  }
+  private check(){return {anchor:this.context.caseRoot,anchorIdentity:this.context.case.rootIdentity};}
+  private ledgerPath(){return join(this.context.caseRoot,'04_审计与恢复/state-v2/.idempotency.v2.jsonl');}
+  private async releaseLedger(snapshot:LedgerSnapshot|undefined):Promise<void>{
+    if(snapshot?.leaseId){await this.broker.releaseHeld(snapshot.leaseId);snapshot.leaseId=undefined;}
+  }
+  private async ledger():Promise<LedgerSnapshot>{
+    const read=await this.broker.tryReadHeldFile(this.ledgerPath(),this.check());
+    if(!read.present)return {rows:[],bytes:Buffer.alloc(0)};
+    try{if(sha(read.data)!==read.file.sha256)invalid();
+      return {rows:parseGenerationLedger(read.data),bytes:read.data,identity:read.file.identity,leaseId:read.file.leaseId};
+    }catch(error){await this.broker.releaseHeld(read.file.leaseId);throw error;}
+  }
+  private async append(snapshot:LedgerSnapshot,row:GenerationRow):Promise<LedgerSnapshot>{
+    const line=Buffer.from(serializeGenerationRow(row)),expected=Buffer.concat([snapshot.bytes,line]);
+    parseGenerationLedger(expected);await this.releaseLedger(snapshot);
+    if(snapshot.identity)await this.broker.append(this.ledgerPath(),line,{...this.check(),identity:snapshot.identity,
+      expectedBytes:snapshot.bytes.length,expectedDigest:sha(snapshot.bytes)});
+    else await this.broker.writeNew(this.ledgerPath(),line,this.check());
+    const observed=await this.ledger();
+    if(!observed.bytes.equals(expected)){await this.releaseLedger(observed);invalid();}
+    return observed;
+  }
+  private async head(resource:CaseResourceKey):Promise<GenerationHead>{
+    const head=await this.generations.resolveHead(resource);
+    if(head.epochId!==this.context.case.epochId){await this.generations.releaseHead(head.leaseId);throw new ActivationError('FORMAT_UNSUPPORTED');}
+    return head;
+  }
+  read(action:V2CommitRequest['action']):Promise<CommitContainer|null>{
+    if(this.closed||this.running)return Promise.reject(new ActivationError('STATE_CONFLICT'));
+    const reading=this.readCurrent(action).finally(()=>{this.readings.delete(reading);});
+    this.readings.add(reading);return reading;
+  }
+  private async readCurrent(action:V2CommitRequest['action']):Promise<CommitContainer|null>{
+    const head=await this.head(actionResource(action));
+    try{if(head.bytes===null)return null;const verified=verifyContainer(head.bytes);if(!verified.ok)invalid();return structuredClone(verified.container);}
+    finally{await this.generations.releaseHead(head.leaseId);}
+  }
+  commit(request:V2CommitRequest):Promise<V2CommitOutcome>{
+    if(this.closed)return Promise.resolve(refusal('IDEMPOTENCY_INDETERMINATE'));
+    if(this.running||this.readings.size)return Promise.resolve(refusal('DUPLICATE_IN_FLIGHT'));
+    this.running=this.perform(request).finally(()=>{this.running=null;});return this.running;
+  }
+  private closeBroker():Promise<void>{return this.brokerClosing??=this.broker.close();}
+  close():Promise<void>{
+    if(this.closing)return this.closing;this.closed=true;
+    this.closing=(async()=>{await Promise.allSettled([...(this.running?[this.running]:[]),...this.readings]);await this.closeBroker();})();
+    return this.closing;
+  }
+  private verifyActivation(row:GenerationRow,activation:Activated,head:GenerationHead):CommitContainer{
+    const record=activation.record,object=record.object,binding=row.binding;
+    const history=this.generations.activationHistory(head.leaseId),index=history.findIndex(entry=>entry.headDigest===activation.headDigest);
+    const previous=index>0?history[index-1].record.object:null;
+    const verified=verifyContainer(activation.bytes);
+    if(index<0||object.kind!=='container'||record.operationId!==binding.operationId||record.requestDigest!==binding.requestDigest||
+      record.tokenDigest!==sha(row.token)||record.predecessorDigest!==binding.predecessorDigest||object.generationId!==binding.generationId||
+      object.bytes!==binding.objectBytes||object.sha256!==binding.objectSha256||object.containerAction!==row.action||!verified.ok||
+      verified.container.inputDigest!==row.inputDigest||verified.container.preStateDigest!==row.preStateDigest||
+      row.preStateBytes!==(previous?.kind==='container'?previous.bytes:null)||sha(activation.bytes)!==row.intendedWriteDigest)invalid();
+    if(row.state==='committed'&&(row.activationDigest!==activation.headDigest||row.stableDigest!==verified.container.stableDigest||
+      !isDeepStrictEqual(row.resultPayload,verified.container.resultPayload)))invalid();
+    return verified.container;
+  }
+  private async perform(request:V2CommitRequest):Promise<V2CommitOutcome>{
+    let ledger:LedgerSnapshot|undefined,operationId:string|undefined,durableOperationId:string|undefined;
+    const heads=new Map<CaseResourceKey,GenerationHead>();
+    const execute=async():Promise<V2CommitOutcome>=>{
+    try{
+      if(!z.uuid().safeParse(request.token).success||!z.uuid().safeParse(request.requestId).success||!/^([0-9a-f]{64})$/.test(request.requestDigest))return refusal('INVALID_REQUEST');
+      const resource=actionResource(request.action);ledger=await this.ledger();
+      for(const key of CASE_RESOURCE_KEYS)heads.set(key,await this.head(key));
+      const applied=new Map<string,Activated>();
+      for(const row of ledger.rows)if(row.workspaceId!==this.context.workspaceId||row.binding.epochId!==this.context.case.epochId||row.binding.tokenDigest!==sha(row.token))invalid();
+      for(const [key,head] of heads)for(const entry of this.generations.activationHistory(head.leaseId)){
+        const row=ledger.rows.find(row=>row.state==='pending'&&row.operationId===entry.record.operationId);
+        if(!row||row.binding.resourceKey!==key)invalid();
+        const activation=await this.generations.readActivatedSuccessor(head.leaseId,entry.record.predecessorDigest);if(!activation)invalid();
+        this.verifyActivation(row,activation,head);applied.set(row.operationId,activation);
+      }
+      for(const row of ledger.rows)if(row.state!=='pending'){
+        const activation=applied.get(row.operationId);
+        if(row.state==='committed'){if(!activation)invalid();this.verifyActivation(row,activation,heads.get(row.binding.resourceKey)!);}
+        else if(activation)invalid();
+      }
+      const terminals=new Set(ledger.rows.filter(row=>row.state!=='pending').map(row=>row.operationId));
+      for(const row of [...ledger.rows].filter(row=>row.state==='abandoned')){
+        durableOperationId=operationId=row.operationId;const owned=await inspectOwnedCandidate(this.broker,this.context.caseRoot,this.context.case.rootIdentity,row.binding);
+        if(owned)try{await owned.cleanup();}finally{await owned.close();}operationId=undefined;
+      }
+      for(const row of [...ledger.rows].filter(row=>row.state==='pending'&&!terminals.has(row.operationId))){
+        durableOperationId=operationId=row.operationId;const activation=applied.get(row.operationId);
+        if(activation)ledger=await this.append(ledger,settledGenerationRow(row,ledger.rows.length+1,activation));
+        else{
+          // A bound slot either is empty at the retained head or has a checked
+          // competing successor. Unknown predecessors never become abandonment.
+          await this.generations.readActivatedSuccessor(heads.get(row.binding.resourceKey)!.leaseId,row.binding.predecessorDigest);
+          const owned=await inspectOwnedCandidate(this.broker,this.context.caseRoot,this.context.case.rootIdentity,row.binding);
+          try{ledger=await this.append(ledger,settledGenerationRow(row,ledger.rows.length+1,null));if(owned)await owned.cleanup();}
+          finally{await owned?.close();}
+        }
+        operationId=undefined;
+      }
+      const admission=admit(foldLedger(ledger.rows.map(legacyAdmissionRow)),{...request,workspaceId:this.context.workspaceId});
+      if(admission.kind==='replay'){
+        durableOperationId=admission.row.operationId;
+        const activation=applied.get(admission.row.operationId);if(!activation)invalid();
+        const row=ledger.rows.find(row=>row.state==='committed'&&row.operationId===admission.row.operationId);if(!row)invalid();
+        return {kind:'committed',payload:structuredClone(this.verifyActivation(row,activation,heads.get(row.binding.resourceKey)!).resultPayload),replay:true};
+      }
+      if(admission.kind!=='proceed')return refusal(ADMISSION_CODES[admission.kind]??'IDEMPOTENCY_INDETERMINATE');
+      if(ledger.rows.length>IDEMPOTENCY_MAX_ROWS-2)return refusal('IDEMPOTENCY_LIMIT');
+      const head=heads.get(resource)!,old=head.bytes===null?null:verifyContainer(head.bytes);
+      if(old!==null&&!old.ok)invalid();
+      const body=await request.body({headDigest:head.headDigest,container:old?.ok?structuredClone(old.container):null});
+      const plannedOperationId=randomUUID(),generationId=randomUUID();
+      const bytes=containerBytes(buildContainer({...body,action:request.action,operationId:plannedOperationId,requestDigest:request.requestDigest,
+        preStateDigest:head.bytes===null?null:bytesDigest(head.bytes)}));
+      if(bytes.length>1048576)return refusal('IDEMPOTENCY_LIMIT');
+      const binding:CandidateBinding={workspaceId:this.context.workspaceId,epochId:head.epochId,resourceKey:resource,
+        predecessorDigest:head.headDigest,operationId:plannedOperationId,generationId,tokenDigest:sha(request.token),requestDigest:request.requestDigest,
+        objectSha256:sha(bytes),objectBytes:bytes.length};
+      const pending=buildGenerationRow({schemaVersion:3,protocol:ACTIVATION_PROTOCOL,seq:ledger.rows.length+1,token:request.token,
+        workspaceId:this.context.workspaceId,action:request.action,operationId:plannedOperationId,requestDigest:request.requestDigest,inputDigest:body.inputDigest,
+        preStateDigest:head.bytes===null?null:sha(head.bytes),preStateBytes:head.bytes?.length??null,commitKind:'replace',intendedWriteBytes:bytes.length,
+        intendedWriteDigest:sha(bytes),acceptedResult:{},state:'pending',artifactBytes:null,artifactDigest:null,resultPayload:{},stableDigest:null,
+        requestId:request.requestId,startedAt:new Date().toISOString(),settledAt:null,binding,activationDigest:null});
+      // Reserve the full terminal row before pending or activation. The digest
+      // has fixed width; both terminal paths have fixed-width ISO timestamps.
+      const terminal=settledGenerationRow(pending,ledger.rows.length+2,{headDigest:'0'.repeat(64),bytes});
+      if(ledger.bytes.length+Buffer.byteLength(serializeGenerationRow(pending))+Buffer.byteLength(serializeGenerationRow(terminal))>1048576)
+        return refusal('IDEMPOTENCY_LIMIT');
+      durableOperationId=operationId=plannedOperationId;ledger=await this.append(ledger,pending);await request.checkpoint?.('commit:pending');
+      await this.generations.commitContainerGeneration(head.leaseId,bytes,{tokenDigest:binding.tokenDigest,generationId,checkpoint:request.checkpoint});
+      const actualHead=await this.head(resource);heads.set(resource,actualHead);
+      const actual=await this.generations.readActivatedSuccessor(actualHead.leaseId,binding.predecessorDigest);if(!actual)invalid();
+      const container=this.verifyActivation(pending,actual,actualHead);
+      ledger=await this.append(ledger,settledGenerationRow(pending,ledger.rows.length+1,actual));await request.checkpoint?.('commit:settled');
+      operationId=undefined;return {kind:'committed',payload:structuredClone(container.resultPayload),replay:false};
+    }catch(error){if(operationId)return uncertain(operationId);
+      if(error instanceof GenerationLedgerError||error instanceof ActivationError)return refusal('IDEMPOTENCY_LEDGER_INVALID');throw error;
+    }};
+    let outcome:V2CommitOutcome|undefined,failure:unknown,releaseFailed=false;
+    try{outcome=await execute();}catch(error){failure=error;}
+    try{await this.releaseLedger(ledger);}catch{releaseFailed=true;}
+    for(const head of heads.values())try{await this.generations.releaseHead(head.leaseId);}catch{releaseFailed=true;}
+    if(releaseFailed){
+      // Complete all release attempts, then dispose the owning Native session.
+      // Cleanup cannot erase a durable operation's identity or allow reuse of
+      // a session whose remaining handles can no longer be accounted for.
+      this.closed=true;await this.closeBroker();
+      return durableOperationId?uncertain(durableOperationId):refusal('IDEMPOTENCY_INDETERMINATE');
+    }
+    if(failure)throw failure;return outcome!;
+  }
+}

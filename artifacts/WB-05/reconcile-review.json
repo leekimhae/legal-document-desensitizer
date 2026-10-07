@@ -1,0 +1,28 @@
+{
+  "task": "WB-05",
+  "scope": "container-commit-reconciliation",
+  "reviewer": "wb05_reconcile_final_review",
+  "mode": "one-fresh-read-only-review",
+  "importantFound": 3,
+  "criticalFound": 0,
+  "minorFound": 0,
+  "fixed": 3,
+  "remaining": 0,
+  "reviewerRanNative": false,
+  "reviewerEditedFiles": false,
+  "secondReviewRequested": false,
+  "findings": [
+    "Final release failure erased the durable outcome and skipped remaining head releases.",
+    "Ledger row-count reservation did not reserve the pending plus full committed byte capacity before activation.",
+    "Close did not wait for accepted reads and concurrent close callers did not share completion."
+  ],
+  "fixes": [
+    "Keep durable operation identity, attempt all final releases, close the owning Native session after release failure and return operation-bound uncertain.",
+    "Preflight object size and serialized pending plus committed bytes before creating pending or activating; preserve existing token replay at capacity.",
+    "Track accepted read promises, reject new work after closing begins and share one close promise through Native exit."
+  ],
+  "red": { "log": "artifacts/WB-05/reconcile-review-red.log", "exit": 1, "tests": 6, "failed": 6 },
+  "green": { "log": "artifacts/WB-05/reconcile-review-green.log", "exit": 0, "tests": 6, "passed": 6 },
+  "deferredFindings": [],
+  "outsideScope": ["All business consumers and worker integration", "Publication signing and controlled Agent authorization", "Explicit copy migration with new-identity re-encryption", "WB05-11/12 formal current-source product acceptance", "Long-chain performance and Native handle capacity"]
+}

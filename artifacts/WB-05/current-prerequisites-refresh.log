@@ -1,0 +1,70 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: file C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-05\current-prerequisites-plan.json
+stale artifacts on disk: 164
+
+run-environment-mutations …
+  passed (15s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-environment-mutations.log
+run-mineru-service …
+    … 20s · 2 log lines · Starting ready
+    … 40s · 2 log lines · Starting ready
+    … 60s · 2 log lines · Starting ready
+    … 80s · 6 log lines · ready: checking 10
+    … 100s · 6 log lines · ready: checking 10
+    … 120s · 7 log lines · ready: loading-model 40
+    … 140s · 9 log lines · Native: exited exitCode=0
+    … 160s · 9 log lines · Native: exited exitCode=0
+    … 180s · 9 log lines · Native: exited exitCode=0
+    … 200s · 15 log lines · Starting cancel
+    … 220s · 15 log lines · Starting cancel
+    … 240s · 15 log lines · Starting cancel
+    … 260s · 19 log lines · cancel: checking 10
+    … 280s · 19 log lines · cancel: checking 10
+    … 300s · 22 log lines · Native: exited exitCode=2
+    … 320s · 22 log lines · Native: exited exitCode=2
+    … 340s · 22 log lines · Native: exited exitCode=2
+    … 360s · 28 log lines · Starting timeout
+    … 380s · 28 log lines · Starting timeout
+    … 400s · 28 log lines · Starting timeout
+    … 420s · 32 log lines · Native: exited exitCode=2
+    … 440s · 32 log lines · Native: exited exitCode=2
+    … 460s · 32 log lines · Native: exited exitCode=2
+  passed (470s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-mineru-service.log
+run-mineru-ocr …
+    … 20s · 4 log lines · Native: recovered
+    … 40s · 4 log lines · Native: recovered
+    … 60s · 4 log lines · Native: recovered
+    … 80s · 8 log lines · ready checking 10
+    … 100s · 8 log lines · ready checking 10
+    … 120s · 9 log lines · ready loading-model 40
+    … 140s · 11 log lines · ready recognizing 60
+    … 160s · 11 log lines · ready recognizing 60
+    … 180s · 11 log lines · ready recognizing 60
+    … 200s · 11 log lines · ready recognizing 60
+    … 220s · 11 log lines · ready recognizing 60
+    … 240s · 11 log lines · ready recognizing 60
+    … 260s · 14 log lines · Native: exited
+    … 280s · 14 log lines · Native: exited
+    … 300s · 14 log lines · Native: exited
+    … 320s · 20 log lines · Native: recovered
+    … 340s · 20 log lines · Native: recovered
+    … 360s · 20 log lines · Native: recovered
+    … 380s · 24 log lines · cancel checking 10
+    … 400s · 24 log lines · cancel checking 10
+    … 420s · 24 log lines · cancel checking 10
+    … 440s · 25 log lines · cancel loading-model 40
+    … 460s · 28 log lines · Native: exited
+    … 480s · 28 log lines · Native: exited
+    … 500s · 34 log lines · Native: recovered
+    … 520s · 34 log lines · Native: recovered
+    … 540s · 34 log lines · Native: recovered
+    … 560s · 34 log lines · Native: recovered
+    … 580s · 37 log lines · Native: exited
+    … 600s · 37 log lines · Native: exited
+  passed (619s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-mineru-ocr.log
+run-mineru-quality …
+    … 20s · 1 log lines · Starting the real automatic route
+    … 40s · 4 log lines · sampling 20
+    … 60s · 5 log lines · writing 90

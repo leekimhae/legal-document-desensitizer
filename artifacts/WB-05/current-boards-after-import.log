@@ -1,0 +1,146 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: boards (from run-sidecar-service)
+stale artifacts on disk: 170
+
+run-sidecar-service …
+    … 20s · 0 log lines
+    … 40s · 0 log lines
+    … 60s · 0 log lines
+    … 80s · 0 log lines
+    … 100s · 1 log lines · {"task":"T03.2","check":"convert-txt","status":"passed"}
+    … 120s · 1 log lines · {"task":"T03.2","check":"convert-txt","status":"passed"}
+    … 140s · 1 log lines · {"task":"T03.2","check":"convert-txt","status":"passed"}
+    … 160s · 1 log lines · {"task":"T03.2","check":"convert-txt","status":"passed"}
+    … 180s · 2 log lines · {"task":"T03.2","check":"convert-docx","status":"passed"}
+    … 200s · 2 log lines · {"task":"T03.2","check":"convert-docx","status":"passed"}
+    … 220s · 2 log lines · {"task":"T03.2","check":"convert-docx","status":"passed"}
+    … 240s · 2 log lines · {"task":"T03.2","check":"convert-docx","status":"passed"}
+    … 260s · 3 log lines · {"task":"T03.2","check":"convert-html","status":"passed"}
+    … 280s · 3 log lines · {"task":"T03.2","check":"convert-html","status":"passed"}
+    … 300s · 3 log lines · {"task":"T03.2","check":"convert-html","status":"passed"}
+    … 320s · 3 log lines · {"task":"T03.2","check":"convert-html","status":"passed"}
+    … 340s · 4 log lines · {"task":"T03.2","check":"convert-pdf","status":"passed"}
+    … 360s · 4 log lines · {"task":"T03.2","check":"convert-pdf","status":"passed"}
+    … 380s · 4 log lines · {"task":"T03.2","check":"convert-pdf","status":"passed"}
+    … 400s · 5 log lines · {"task":"T03.2","check":"cancel-running-conversion","status":"passed"}
+    … 420s · 5 log lines · {"task":"T03.2","check":"cancel-running-conversion","status":"passed"}
+    … 440s · 5 log lines · {"task":"T03.2","check":"cancel-running-conversion","status":"passed"}
+    … 460s · 5 log lines · {"task":"T03.2","check":"cancel-running-conversion","status":"passed"}
+    … 480s · 6 log lines · {"task":"T03.2","check":"deadline","status":"passed"}
+    … 500s · 6 log lines · {"task":"T03.2","check":"deadline","status":"passed"}
+    … 520s · 6 log lines · {"task":"T03.2","check":"deadline","status":"passed"}
+    … 540s · 6 log lines · {"task":"T03.2","check":"deadline","status":"passed"}
+    … 560s · 6 log lines · {"task":"T03.2","check":"deadline","status":"passed"}
+  passed (561s) - exit=0; 3/3 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-sidecar-service.log
+run-mineru-native-tree …
+    … 20s · 1 log lines · terminate: passed
+  passed (34s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-mineru-native-tree.log
+run-findings-window …
+    … 20s · 0 log lines
+  passed (33s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-findings-window.log
+run-findings-acceptance …
+  passed (4s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-findings-acceptance.log
+run-preview-window …
+    … 20s · 0 log lines
+  passed (35s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-preview-window.log
+run-preview-acceptance …
+  passed (2s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-preview-acceptance.log
+run-document-routing …
+    … 20s · 21 log lines · Starting textAuto
+    … 40s · 21 log lines · Starting textAuto
+    … 60s · 32 log lines · Native: exited
+    … 80s · 32 log lines · Native: exited
+    … 100s · 35 log lines · Host lifecycle: {"hostId":7,"step":"textAuto","elapsedMs":82809,"event":"close","exitCode"
+    … 120s · 35 log lines · Host lifecycle: {"hostId":7,"step":"textAuto","elapsedMs":82809,"event":"close","exitCode"
+    … 140s · 45 log lines · Native: exited
+    … 160s · 45 log lines · Native: exited
+    … 180s · 50 log lines · Starting scanAuto
+    … 200s · 50 log lines · Starting scanAuto
+    … 220s · 61 log lines · Native: exited
+    … 240s · 61 log lines · Native: exited
+    … 260s · 67 log lines · Host lifecycle: {"hostId":10,"step":"scanAuto","elapsedMs":243880,"event":"close","exitCod
+    … 280s · 67 log lines · Host lifecycle: {"hostId":10,"step":"scanAuto","elapsedMs":243880,"event":"close","exitCod
+    … 300s · 67 log lines · Host lifecycle: {"hostId":10,"step":"scanAuto","elapsedMs":243880,"event":"close","exitCod
+    … 320s · 73 log lines · Worker: progress checking
+    … 340s · 73 log lines · Worker: progress checking
+    … 360s · 73 log lines · Worker: progress checking
+    … 380s · 74 log lines · Worker: progress loading-model
+    … 400s · 76 log lines · Worker: progress recognizing
+    … 420s · 76 log lines · Worker: progress recognizing
+    … 440s · 76 log lines · Worker: progress recognizing
+    … 460s · 76 log lines · Worker: progress recognizing
+    … 480s · 76 log lines · Worker: progress recognizing
+    … 500s · 76 log lines · Worker: progress recognizing
+    … 520s · 81 log lines · Native: exited
+    … 540s · 81 log lines · Native: exited
+    … 560s · 81 log lines · Native: exited
+    … 580s · 86 log lines · Starting forceMarkitdown
+    … 600s · 86 log lines · Starting forceMarkitdown
+    … 620s · 96 log lines · Native: exited
+    … 640s · 96 log lines · Native: exited
+    … 660s · 104 log lines · Host lifecycle: {"hostId":13,"step":"forceMineru","elapsedMs":651279,"event":"close","exit
+    … 680s · 104 log lines · Host lifecycle: {"hostId":13,"step":"forceMineru","elapsedMs":651279,"event":"close","exit
+    … 700s · 104 log lines · Host lifecycle: {"hostId":13,"step":"forceMineru","elapsedMs":651279,"event":"close","exit
+    … 720s · 110 log lines · Worker: progress checking
+    … 740s · 110 log lines · Worker: progress checking
+    … 760s · 110 log lines · Worker: progress checking
+    … 780s · 111 log lines · Worker: progress loading-model
+    … 800s · 113 log lines · Worker: progress recognizing
+    … 820s · 113 log lines · Worker: progress recognizing
+    … 840s · 113 log lines · Worker: progress recognizing
+    … 860s · 113 log lines · Worker: progress recognizing
+    … 880s · 113 log lines · Worker: progress recognizing
+    … 900s · 113 log lines · Worker: progress recognizing
+    … 920s · 118 log lines · Native: exited
+    … 940s · 118 log lines · Native: exited
+    … 960s · 118 log lines · Native: exited
+    … 980s · 123 log lines · Starting retry
+    … 1000s · 123 log lines · Starting retry
+    … 1020s · 134 log lines · Native: exited
+    … 1040s · 134 log lines · Native: exited
+    … 1060s · 137 log lines · Host lifecycle: {"hostId":15,"step":"retry","elapsedMs":1053281,"event":"close","exitCode"
+    … 1080s · 137 log lines · Host lifecycle: {"hostId":15,"step":"retry","elapsedMs":1053281,"event":"close","exitCode"
+    … 1100s · 147 log lines · Native: exited
+    … 1120s · 147 log lines · Native: exited
+    … 1140s · 152 log lines · Starting fallback
+    … 1160s · 152 log lines · Starting fallback
+    … 1180s · 163 log lines · Native: exited
+    … 1200s · 163 log lines · Native: exited
+    … 1220s · 169 log lines · Host lifecycle: {"hostId":18,"step":"fallback","elapsedMs":1210162,"event":"close","exitCo
+    … 1240s · 169 log lines · Host lifecycle: {"hostId":18,"step":"fallback","elapsedMs":1210162,"event":"close","exitCo
+    … 1260s · 179 log lines · Native: exited
+    … 1280s · 179 log lines · Native: exited
+  passed (1293s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-document-routing.log
+run-environment …
+  failed (2s) - exit=1; not passed artifacts/T09.2/offline-permission-acceptance.json
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-environment.log
+
+summary
+  run-sidecar-service        passed                   exit=0; 3/3 artifact(s) rewritten by this run
+      rewrote artifacts/T03.2/sidecar-service-acceptance.json (status=passed) 2026-10-07T15:25:43.389Z
+      rewrote artifacts/T03.3/office-service-acceptance.json (status=passed) 2026-10-07T15:25:43.389Z
+      rewrote artifacts/T03.4/pdf-routing-acceptance.json (status=passed) 2026-10-07T15:25:43.389Z
+  run-mineru-native-tree     passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T04.2/native-tree.json (status=passed)
+  run-findings-window        passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T06.1/findings-window.json (status=passed) 2026-10-07T15:35:38.406Z
+  run-findings-acceptance    passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T06.1/findings-list-acceptance.json (status=passed) 2026-10-07T15:36:14.495Z
+  run-preview-window         passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T06.2/preview-window.json (status=passed) 2026-10-07T15:36:14.790Z
+  run-preview-acceptance     passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T06.2/preview-acceptance.json (status=passed) 2026-10-07T15:36:51.465Z
+  run-document-routing       passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T04.4/routing-acceptance.json (status=passed) 2026-10-07T15:36:52.000Z
+  run-environment            failed                   exit=1; not passed artifacts/T09.2/offline-permission-acceptance.json
+      rewrote artifacts/T09.2/offline-permission-acceptance.json (status=failed) 2026-10-07T15:58:26.689Z
+
+stopped at run-environment; everything before it was taken. Resume with --from run-environment
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

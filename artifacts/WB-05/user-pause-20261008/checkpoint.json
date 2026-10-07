@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-05",
+  "scope": "user-requested-acceptance-pause",
+  "pausedAt": "2026-10-07T16:25:04.9491229Z",
+  "status": "paused",
+  "sourceHeadBeforePause": "d2fd23136565b06b5d9893c952f9d722c657df61",
+  "productionReady": false,
+  "powerLossTested": false,
+  "finalAcceptanceCompleted": false,
+  "queue": {
+    "plan": "artifacts/WB-05/current-prerequisites-plan.json",
+    "logs": ".runtime/wb05-current-prerequisites",
+    "total": 14,
+    "completed": [
+      {
+        "name": "run-environment-mutations",
+        "verdict": "passed",
+        "exitCode": 0,
+        "seconds": 15,
+        "at": "2026-10-07T16:03:50.502Z"
+      },
+      {
+        "name": "run-mineru-service",
+        "verdict": "passed",
+        "exitCode": 0,
+        "seconds": 470,
+        "at": "2026-10-07T16:11:40.029Z"
+      },
+      {
+        "name": "run-mineru-ocr",
+        "verdict": "passed",
+        "exitCode": 0,
+        "seconds": 619,
+        "at": "2026-10-07T16:21:58.912Z"
+      }
+    ],
+    "interrupted": "run-mineru-quality",
+    "interruptedVerdict": "not-passed",
+    "remainingIncludingInterrupted": 11,
+    "terminalQueueExitCode": 1,
+    "exitReason": "user-requested process-tree stop"
+  },
+  "stop": {
+    "queuePid": 31020,
+    "verifiedCommand": "tools/acceptance/run-refresh-remaining.mjs --plan artifacts/WB-05/current-prerequisites-plan.json --logs .runtime/wb05-current-prerequisites",
+    "terminatedOwnedTree": true,
+    "ownedOrNativeWorkersObservedAfterStop": [],
+    "processAbsenceChecked": true,
+    "dashboardStopped": false
+  },
+  "recovery": {
+    "preservedOwnedRoot": ".t04.5-quality-Mr9bs4",
+    "observedRootCreatedAtUtc": "2026-10-07T16:21:59Z",
+    "interruptedReceiptCapturedAt": "2026-10-07T16:21:59.224Z",
+    "temporaryRemoved": false,
+    "nativeJournalState": "not-yet-audited",
+    "cleanupConfirmed": false,
+    "nextSteps": [
+      "Audit the preserved interrupted quality workspace and its own Native journals/leases before resuming; do not touch older unrelated roots.",
+      "Confirm source fingerprints and retain only matching completed gates.",
+      "Resume the same serial plan from run-mineru-quality, treating the interrupted running receipt as not passed.",
+      "After remaining prerequisites, rebuild and accept the current full package, then freeze sources and run one fresh formal WB05-11/12 full regression."
+    ],
+    "resumeCommand": "node tools/acceptance/run-refresh-remaining.mjs --plan artifacts/WB-05/current-prerequisites-plan.json --logs .runtime/wb05-current-prerequisites --from run-mineru-quality"
+  },
+  "latestProtocolChecks": {
+    "scope": "tool protocol only",
+    "passed": 50,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "log": "artifacts/WB-05/final-run-identity-green.log",
+    "note": "Passed before pause; no further acceptance was started for pause bookkeeping."
+  },
+  "files": [
+    {
+      "source": "artifacts/WB-05/current-prerequisites-plan.json",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/artifacts/WB-05/current-prerequisites-plan.json",
+      "sha256": "036eede5f0156bc1041e34dcf00804eef19971e7abc0eadfdc6f586e48134aa8",
+      "bytes": 3800
+    },
+    {
+      "source": "artifacts/WB-05/current-prerequisites-refresh.log",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/artifacts/WB-05/current-prerequisites-refresh.log",
+      "sha256": "e4420f21ef5ee2b025161da2cb2e0c8ac8698659f1bd89992077594f2247108e",
+      "bytes": 3736
+    },
+    {
+      "source": ".runtime/wb05-current-prerequisites/state.json",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/.runtime/wb05-current-prerequisites/state.json",
+      "sha256": "930251a99f1ba723dae9b32529b7e70cf687764fbe53c743949959ffd50ee8e4",
+      "bytes": 1744
+    },
+    {
+      "source": ".runtime/wb05-current-prerequisites/run-environment-mutations.log",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/.runtime/wb05-current-prerequisites/run-environment-mutations.log",
+      "sha256": "2cd8d4f6d003d8995b9fc63cefb837af27203387d0f13107fa4f0edb05b7f653",
+      "bytes": 2128
+    },
+    {
+      "source": ".runtime/wb05-current-prerequisites/run-mineru-service.log",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/.runtime/wb05-current-prerequisites/run-mineru-service.log",
+      "sha256": "c654df617907f3c873a61b033936bbc5d0f1439a8ea7a58646a1d2c78dec0226",
+      "bytes": 777
+    },
+    {
+      "source": ".runtime/wb05-current-prerequisites/run-mineru-ocr.log",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/.runtime/wb05-current-prerequisites/run-mineru-ocr.log",
+      "sha256": "fe70de0edefe8b629c9b5b7bab04c31b928f5b2d20a8b36e27bf8828d258758c",
+      "bytes": 796
+    },
+    {
+      "source": ".runtime/wb05-current-prerequisites/run-mineru-quality.log",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/.runtime/wb05-current-prerequisites/run-mineru-quality.log",
+      "sha256": "1a5211507151e9fcdbf7460978a43938f9c885e7732fe1134ff9c07a11873335",
+      "bytes": 167
+    },
+    {
+      "source": "artifacts/T09.2/offline-permission-mutations.json",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/artifacts/T09.2/offline-permission-mutations.json",
+      "sha256": "7837a12550e6bfc336b1aded3d4d6ffb3c8652929a3f429f4f87f61bb4670eb1",
+      "bytes": 9011
+    },
+    {
+      "source": "artifacts/T04.2/mineru-service.json",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/artifacts/T04.2/mineru-service.json",
+      "sha256": "d11afa26cc5fd4ae36562fcf58a92da4f9cc69b58561aaa6c9c06047dcaafa5f",
+      "bytes": 11478
+    },
+    {
+      "source": "artifacts/T04.3/ocr-acceptance.json",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/artifacts/T04.3/ocr-acceptance.json",
+      "sha256": "13b5219f92843549a83fcbc8a6ca987b6de2494f3742c683a6cf62d3e065f1b0",
+      "bytes": 17699
+    },
+    {
+      "source": "artifacts/T04.5/ocr-quality-acceptance.json",
+      "snapshot": "artifacts/WB-05/user-pause-20261008/artifacts/T04.5/ocr-quality-acceptance.json",
+      "sha256": "15443d7e5d29f2b40a92de8acba3dc67f2700397d3e11654612caa46f69c5902",
+      "bytes": 1834
+    }
+  ]
+}

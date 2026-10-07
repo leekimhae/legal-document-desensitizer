@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "plan": "final",
+ "updatedAt": "2026-10-07T16:21:58.912Z",
+ "items": {
+  "run-environment-mutations": {
+   "verdict": "passed",
+   "detail": "exit=0; 1/1 artifact(s) rewritten by this run",
+   "fingerprint": "3ba8d3ff35678d6c",
+   "seconds": 15,
+   "exitCode": 0,
+   "signal": null,
+   "at": "2026-10-07T16:03:50.502Z",
+   "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\wb05-current-prerequisites\\run-environment-mutations.log",
+   "artifacts": {
+    "artifacts/T09.2/offline-permission-mutations.json": {
+     "status": "passed",
+     "capturedAt": "2026-10-07T16:03:50.489Z",
+     "rewritten": true
+    }
+   }
+  },
+  "run-mineru-service": {
+   "verdict": "passed",
+   "detail": "exit=0; 1/1 artifact(s) rewritten by this run",
+   "fingerprint": "1056530d1396a8f8",
+   "seconds": 470,
+   "exitCode": 0,
+   "signal": null,
+   "at": "2026-10-07T16:11:40.029Z",
+   "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\wb05-current-prerequisites\\run-mineru-service.log",
+   "artifacts": {
+    "artifacts/T04.2/mineru-service.json": {
+     "status": "passed",
+     "capturedAt": "2026-10-07T16:03:50.769Z",
+     "rewritten": true
+    }
+   }
+  },
+  "run-mineru-ocr": {
+   "verdict": "passed",
+   "detail": "exit=0; 1/1 artifact(s) rewritten by this run",
+   "fingerprint": "be48b173a3e1d8e9",
+   "seconds": 619,
+   "exitCode": 0,
+   "signal": null,
+   "at": "2026-10-07T16:21:58.912Z",
+   "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\.runtime\\wb05-current-prerequisites\\run-mineru-ocr.log",
+   "artifacts": {
+    "artifacts/T04.3/ocr-acceptance.json": {
+     "status": "passed",
+     "capturedAt": "2026-10-07T16:11:40.379Z",
+     "rewritten": true
+    }
+   }
+  }
+ }
+}

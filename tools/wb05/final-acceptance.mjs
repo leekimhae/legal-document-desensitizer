@@ -49,6 +49,8 @@ export function finalAcceptancePassed(v){
    v.cleanup.newOwnedRoots.length===0&&v.cleanup.newUnattributedTempEntries.length===0&&v.cleanup.newWorkspaceDirectories.length===0&&
    v.steps.length===4&&['full-regression','typecheck','lint','schema:check'].every(name=>v.steps.filter(row=>row.name===name&&row.exitCode===0&&!row.signal&&!row.timedOut&&/^[a-f0-9]{64}$/u.test(row.logSha256)).length===1)&&
    fullRegressionPassed(v.fullRegression)&&strictPackagedEvidence(v.packaged)&&v.packageCurrent===true&&validHistoricalV1Records(v.legacyEvidence)&&
+   v.fullRegression.environment.channel===`wb05-final-${v.runId}`&&v.fullRegression.measurements.byCategory.every(category=>category.targets.every(row=>
+    row.channel===`wb05-final-${v.runId}`&&Date.parse(row.measuredAt)>=Date.parse(v.startedAt)&&Date.parse(row.measuredAt)<=Date.parse(v.endedAt)))&&
    ['WB05-11','WB05-12'].every(id=>v.findings.filter(row=>row.id===id&&row.status==='passed-current-source'&&row.normalControl===true&&row.mutationRefused===true).length===1)&&
    v.findings.length===2&&Object.keys(v.artifactBindings).length>=6&&Object.values(v.artifactBindings).every(hash=>/^[a-f0-9]{64}$/u.test(hash));
  }catch{return false;}

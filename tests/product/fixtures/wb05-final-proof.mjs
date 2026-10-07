@@ -24,10 +24,13 @@ export function packagedProof(){const workspaceId=randomUUID(),materialId=random
  return {scope:'wb05-packaged-real-ipc-ui',status:'passed',productionReady:false,fixture,phases,storageFormat:'activation-v2',archive:{before:hash,after:hash},
    packageBindings:Object.fromEntries(Object.keys(bindings(21)).map(key=>[key,{current:hash,packaged:hash}])),sourceBindingsBefore:bindings(101),sourceBindingsAfter:bindings(101),
    cleanup:{absent:true,nativeJournalCount:0,caseLeaseCount:0}};}
-export function finalProof(){const sources={...bindings(201),...Object.fromEntries(REQUIRED_SOURCE_KEYS.map(key=>[key,hash]))};return {
- scope:'wb05-local-windows-synthetic-final',runId:randomUUID(),base:'a'.repeat(40),productionReady:false,powerLossTested:false,
+export function finalProof(){const sources={...bindings(201),...Object.fromEntries(REQUIRED_SOURCE_KEYS.map(key=>[key,hash]))},runId=randomUUID(),fullRegression=regressionProof();
+ fullRegression.environment.channel=`wb05-final-${runId}`;
+ for(const category of fullRegression.measurements.byCategory)for(const target of category.targets)target.channel=`wb05-final-${runId}`;
+ return {
+ scope:'wb05-local-windows-synthetic-final',runId,base:'a'.repeat(40),productionReady:false,powerLossTested:false,
  startedAt:'2026-10-07T00:00:00Z',endedAt:'2026-10-07T01:00:00Z',sourcesBefore:sources,sourcesAfter:structuredClone(sources),
  legacyEvidence:Object.entries(HISTORICAL_V1_PINS.receipts).map(([path,sha256])=>({path,sha256,scope:HISTORICAL_V1_PINS.scope,commit:HISTORICAL_V1_PINS.commit,currentSource:false})),
- cleanup:{nativeBefore:[],nativeAfter:[],newOwnedRoots:[],newUnattributedTempEntries:[],newWorkspaceDirectories:[]},packageCurrent:true,packaged:packagedProof(),fullRegression:regressionProof(),
+ cleanup:{nativeBefore:[],nativeAfter:[],newOwnedRoots:[],newUnattributedTempEntries:[],newWorkspaceDirectories:[]},packageCurrent:true,packaged:packagedProof(),fullRegression,
  steps:['full-regression','typecheck','lint','schema:check'].map(name=>({name,exitCode:0,signal:null,timedOut:false,logSha256:hash})),artifactBindings:bindings(6),
  findings:['WB05-11','WB05-12'].map(id=>({id,status:'passed-current-source',normalControl:true,mutationRefused:true}))};}

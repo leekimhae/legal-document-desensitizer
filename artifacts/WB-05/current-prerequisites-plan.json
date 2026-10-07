@@ -1,0 +1,158 @@
+{
+  "items": [
+    {
+      "cmd": "node",
+      "takes": [
+        "artifacts/T09.2/offline-permission-mutations.json"
+      ],
+      "name": "run-environment-mutations",
+      "timeoutMs": 900000,
+      "args": [
+        "tools/environment/run-environment-mutations.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-mineru-service",
+      "takes": [
+        "artifacts/T04.2/mineru-service.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/acceptance/run-mineru-service.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-mineru-ocr",
+      "takes": [
+        "artifacts/T04.3/ocr-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/acceptance/run-mineru-ocr.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-mineru-quality",
+      "takes": [
+        "artifacts/T04.5/ocr-quality-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/acceptance/run-mineru-quality.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-routing-window",
+      "takes": [
+        "artifacts/T04.4/routing-window.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/acceptance/run-routing-window.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-resolution-acceptance",
+      "takes": [
+        "artifacts/T05.4/sensitive-resolution-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/sensitive/run-resolution-acceptance.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-vault-acceptance",
+      "takes": [
+        "artifacts/T05.5/sensitive-vault-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/sensitive/run-vault-acceptance.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-decision-acceptance",
+      "takes": [
+        "artifacts/T06.3/decision-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/review/run-decision-acceptance.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-atomic-release-acceptance",
+      "takes": [
+        "artifacts/T07.4/atomic-release-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/review/run-atomic-release-acceptance.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-agent-access-acceptance",
+      "takes": [
+        "artifacts/T07.5/agent-access-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/review/run-agent-access-acceptance.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-verify-acceptance",
+      "takes": [
+        "artifacts/T08.1/mapping-integrity-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/sensitive/run-verify-acceptance.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-recovery-acceptance",
+      "takes": [
+        "artifacts/T08.2/recovery-flow-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/sensitive/run-recovery-acceptance.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-audit-acceptance",
+      "takes": [
+        "artifacts/T08.3/audit-log-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/sensitive/run-audit-acceptance.mjs"
+      ]
+    },
+    {
+      "cmd": "node",
+      "name": "run-signature-acceptance",
+      "takes": [
+        "artifacts/T08.4/release-signature-acceptance.json"
+      ],
+      "timeoutMs": 2700000,
+      "args": [
+        "tools/sensitive/run-signature-acceptance.mjs"
+      ]
+    }
+  ]
+}

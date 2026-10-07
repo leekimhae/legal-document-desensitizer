@@ -1,0 +1,23 @@
+# run-environment-mutations: node tools/environment/run-environment-mutations.mjs
+# timeout 900000ms
+ok   M1-retry-list-drops-the-contention-codes
+      declared: the-declared-expectations-are-exactly-what-was-observed
+      observed: the-declared-expectations-are-exactly-what-was-observed
+ok   M2-failed-write-keeps-its-temporary-file
+      declared: a-failed-write-left-no-partial-file, the-declared-expectations-are-exactly-what-was-observed
+      observed: a-failed-write-left-no-partial-file, the-declared-expectations-are-exactly-what-was-observed
+ok   M3-python-network-guard-is-never-installed
+      declared: the-declared-expectations-are-exactly-what-was-observed, the-offline-condition-was-imposed-rather-than-assumed
+      observed: the-declared-expectations-are-exactly-what-was-observed, the-offline-condition-was-imposed-rather-than-assumed
+ok   M4-node-network-guard-stops-counting
+      declared: the-declared-expectations-are-exactly-what-was-observed, the-offline-condition-was-imposed-rather-than-assumed
+      observed: the-declared-expectations-are-exactly-what-was-observed, the-offline-condition-was-imposed-rather-than-assumed
+ok   M5-long-path-condition-falls-below-the-limit
+      declared: the-declared-expectations-are-exactly-what-was-observed, the-long-path-is-actually-longer-than-the-legacy-limit
+      observed: the-declared-expectations-are-exactly-what-was-observed, the-long-path-is-actually-longer-than-the-legacy-limit
+ok   M6-exclusive-holder-never-runs
+      declared: a-failed-write-left-no-partial-file, every-declared-key-was-measured, every-probe-reached-its-own-conclusion, the-declared-expectations-are-exactly-what-was-observed, the-exclusive-handle-was-really-exclusive
+      observed: a-failed-write-left-no-partial-file, every-declared-key-was-measured, every-probe-reached-its-own-conclusion, the-declared-expectations-are-exactly-what-was-observed, the-exclusive-handle-was-really-exclusive
+clean control: before=[] after=[]
+restored: true
+T09.2 mutation attribution: passed (6/6 mutations landed exactly where declared) -> artifacts/T09.2/offline-permission-mutations.json

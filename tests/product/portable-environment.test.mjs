@@ -1,11 +1,27 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join,resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { EXCLUSIONS, EXPECTED_BITING_EXCLUSIONS } from '../../tools/portable/profile.mjs';
 import { selectRoots } from '../../tools/portable/walk.mjs';
+
+test('audit disk-full guard reaches the actual checked handle and preserves normal and unrelated writes',async t=>{
+ const directory=await mkdtemp(join(tmpdir(),'wb05-audit-fault-'));t.after(()=>rm(directory,{recursive:true,force:true}));
+ for(const [name,mode,suffix,expected] of [
+  ['injected','write','audit-log.jsonl','SENSITIVE_AUDIT_WRITE_FAILED'],
+  ['control','','',null],['unrelated','write','unrelated.jsonl',null]]){
+  const out=join(directory,`${name}.json`),guard=join(directory,`${name}-guard.json`);
+  const child=spawnSync(resolve('.runtime/python/python.exe'),['-X','utf8','-B',resolve('tools/environment/probes/python_work_probe.py'),
+   'audit-enospc',join(directory,name),out],{encoding:'utf8',windowsHide:true,timeout:30000,
+    env:{...process.env,FAULT_MODE:mode,FAULT_TARGET_SUFFIX:suffix,FAULT_OUT:guard}});
+  assert.equal(child.status,0,child.stderr);const reading=JSON.parse(await readFile(out,'utf8'));
+  assert.equal(reading.errorCode,expected);assert.equal(reading.completeLinesAfterFailure,expected?0:1);
+  const faults=JSON.parse(await readFile(guard,'utf8'));assert.equal(faults.attempts,expected?1:0);
+  if(expected){assert.equal(reading.bytesAfterFailure,0);assert.deepEqual(faults.seams,['fdopen.write']);}
+ }
+});
 
 test('normal build exclusions agree without transient residue, and optional residue is still excluded', async t => {
   const root = await mkdtemp(join(tmpdir(), 'wb04a-portable-selection-'));

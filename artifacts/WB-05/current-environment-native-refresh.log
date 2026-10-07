@@ -1,0 +1,22 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: boards (from run-environment)
+stale artifacts on disk: 165
+
+run    run-environment - the last run was recorded as failed, so its artifacts do not show it finished; taking it again
+run-environment …
+  passed (2s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-environment.log
+run-sidecar-native-tree …
+    … 20s · 1 log lines · terminate: passed
+    … 40s · 1 log lines · terminate: passed
+    … 60s · 3 log lines · host-kill: passed
+  passed (68s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\refresh-remaining\run-sidecar-native-tree.log
+
+summary
+  run-environment            passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T09.2/offline-permission-acceptance.json (status=passed) 2026-10-07T16:01:51.069Z
+  run-sidecar-native-tree    passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T03.2/native-tree-acceptance.json
+
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

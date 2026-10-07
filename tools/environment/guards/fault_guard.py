@@ -43,6 +43,7 @@ _MODE = os.environ.get('FAULT_MODE', '')
 _OUT = os.environ.get('FAULT_OUT')
 _SUFFIX = os.environ.get('FAULT_TARGET_SUFFIX', '')
 _REAL_OPEN = builtins.open
+_REAL_FDOPEN = os.fdopen
 
 _attempts = []
 _real_socket_connect = socket.socket.connect
@@ -76,21 +77,42 @@ def _install_net():
     socket.getaddrinfo = getaddrinfo
 
 
+def _descriptor_name(descriptor):
+    """Identify the real handle, including Windows checked_io's CreateFileW path."""
+    try:
+        if os.name == 'nt':
+            import ctypes
+            import msvcrt
+            kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+            query = kernel.GetFinalPathNameByHandleW
+            query.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32]
+            query.restype = ctypes.c_uint32
+            buffer = ctypes.create_unicode_buffer(32768)
+            count = query(msvcrt.get_osfhandle(descriptor), buffer, len(buffer), 0)
+            return buffer.value if 0 < count < len(buffer) else ''
+        return os.readlink('/proc/self/fd/%d' % descriptor)
+    except (OSError, ValueError):
+        return ''
+
+
 def _install_write():
-    def open_guarded(file, mode='r', *args, **kwargs):
-        handle = _REAL_OPEN(file, mode, *args, **kwargs)
+    def guarded(handle, file, mode, seam):
         if _SUFFIX and str(file).endswith(_SUFFIX) and ('w' in mode or 'a' in mode or '+' in mode):
-            real_write = handle.write
-
             def write(data):
-                _attempts.append({'seam': 'file.write', 'detail': os.path.basename(str(file))})
+                _attempts.append({'seam': seam, 'detail': os.path.basename(str(file))})
                 raise OSError(errno.ENOSPC, 'FAULT_DISK_FULL: no space left on device')
-
             handle.write = write
-            del real_write
         return handle
 
+    def open_guarded(file, mode='r', *args, **kwargs):
+        return guarded(_REAL_OPEN(file, mode, *args, **kwargs), file, mode, 'file.write')
+
+    def fdopen_guarded(descriptor, mode='r', *args, **kwargs):
+        name = _descriptor_name(descriptor)
+        return guarded(_REAL_FDOPEN(descriptor, mode, *args, **kwargs), name, mode, 'fdopen.write')
+
     builtins.open = open_guarded
+    os.fdopen = fdopen_guarded
 
 
 def _reading():

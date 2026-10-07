@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.2",
   "status": "passed",
-  "generatedAt": "2026-09-27T16:01:07.234Z",
-  "elapsedMs": 1682,
+  "generatedAt": "2026-10-07T16:03:50.478Z",
+  "elapsedMs": 1844,
   "plan": {
     "scenarioCellFromTaskBook": "断网、普通用户权限、中文长路径、磁盘不足和杀毒拦截场景",
     "scenarioNamesFromTaskBook": [
@@ -113,8 +113,8 @@
     "channel": "open",
     "integritySid": "S-1-16-8192",
     "longPathsEnabledInRegistry": 1,
-    "freeBytesOnScratchVolume": 222612086784,
-    "scratchRelative": ".runtime/tmp-t092/run-1790524865553"
+    "freeBytesOnScratchVolume": 174840610816,
+    "scratchRelative": ".runtime/tmp-t092/run-1791389028634"
   },
   "readings": [
     {
@@ -581,7 +581,7 @@
         }
       ],
       "observed": {
-        "freeBytes": 222612086784,
+        "freeBytes": 174840610816,
         "blockSize": 4096
       },
       "finished": true,
@@ -847,7 +847,7 @@
       "observed": {
         "threwWhileHeld": true,
         "thrownCode": "EPERM",
-        "elapsedMs": 185,
+        "elapsedMs": 217,
         "renameAttempts": 6,
         "temporaryFilesLeftBehind": 0,
         "targetBytesUnchangedAfterFailedAttempts": true,
@@ -938,7 +938,7 @@
     {
       "id": "the-exclusive-handle-was-really-exclusive",
       "passed": true,
-      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 185 ms 后放弃并保留原字节，释放后同一打开成功"
+      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 217 ms 后放弃并保留原字节，释放后同一打开成功"
     },
     {
       "id": "the-process-holds-no-elevated-rights",
@@ -996,14 +996,14 @@
     "tools/environment/scenarios.mjs": "42ece4023ff762e3dc389b47129b67f8edeee8d8ebbf5a3553c289223a380fa0",
     "tools/environment/run-environment-acceptance.mjs": "fe4171b85021c4de6475c08dae3aa256a59b9bec4dabdc6b241ecb3305423c04",
     "tools/environment/guards/net_guard.cjs": "2546571fb1232ec7405d06095618b433b3d6e6adce70402e9140eb761ae1a76c",
-    "tools/environment/guards/fault_guard.py": "886e05b9af2e4e9ae8949745cf4603d2d76d7e6d3016c663b2e6331818351ace",
+    "tools/environment/guards/fault_guard.py": "ae099ccd673a8e4c0cba9d2f100f062340e68ac281ee9531010d686d140301ff",
     "tools/environment/probes/node-work-probe.mjs": "12d53847d0ca7386463063d4a8a10d32021975572b5ba52a35ea6e7ddc4f162b",
     "tools/environment/probes/python_work_probe.py": "5d858f0d231bf5f3f5ce77136c4c5627f2121b387b9d66cdd4cb4d53b8f37dcd",
     "tools/environment/probes/hold-exclusive.ps1": "b5ef2c93fb3c6fa101c789de841abfa4222d67993037d52d36e8d63b5168941c",
     "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
     "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
-    "desktop/electron/paths/native-broker.ts": "3779caca4942d12b8c99602cf8d944b452aa4b7e04c0244a0bc309ada978a7ad",
-    "python-core/desensitizer_core/sensitive/audit.py": "4d842bcf2f01b2b71b251c00206417cf125a8c986bdac55cf0f39c805f423a08",
+    "desktop/electron/paths/native-broker.ts": "32e2263d49339d37dbd4fa87abe56a1ffe301bd6df54adfb8623fc50b4d446ab",
+    "python-core/desensitizer_core/sensitive/audit.py": "86c54ce7e65226f9001e191d894efff1c52d97a27931f6e70bca3a31d53ef536",
     "tests/product/environment-acceptance-contract.test.mjs": "e45ef13808b5c1e3c5acee91d611908c9b5d186d78521de20abe75607c1f76be"
   }
 }

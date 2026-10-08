@@ -186,6 +186,39 @@ test('isolated launcher creates and removes only its explicitly owned library ca
   await assert.rejects(lstat(result.managedCacheRoot), { code: 'ENOENT' });
 });
 
+test('isolated launcher contains the real Node compile cache inside its owned cache', async t => {
+  const { runWithIsolatedTemp } = await import('../../tools/regression/run-isolated-wb05-final.mjs');
+  const parent = await tempParent(t), output = join(parent, 'node-cache.json');
+  const outside = join(parent, 'unrelated-cache'); await mkdir(outside);
+  await writeFile(join(outside, 'keep.txt'), 'unrelated');
+  const env = processPolicy.testEnvironment(); delete env.NODE_DISABLE_COMPILE_CACHE;
+  const result = await runWithIsolatedTemp({ command: process.execPath, args: ['-e',
+    "const fs=require('fs'),m=require('node:module');m.enableCompileCache();fs.writeFileSync(process.argv[1],JSON.stringify({directory:m.getCompileCacheDir(),entries:fs.readdirSync(require('os').tmpdir())}))", output],
+    parent, env: { ...env, NODE_COMPILE_CACHE: outside } });
+  assert.equal(result.exitCode, 0, result.failure);
+  const recorded = JSON.parse(await readFile(output, 'utf8'));
+  const part = relative(result.managedCacheRoot, recorded.directory);
+  assert.ok(part === 'node' || part.startsWith(`node${process.platform === 'win32' ? '\\' : '/'}`),
+    'Node compile cache must be under the explicitly owned cache');
+  assert.deepEqual(recorded.entries, [basename(result.managedCacheRoot)]);
+  assert.equal(await readFile(join(outside, 'keep.txt'), 'utf8'), 'unrelated');
+  assert.equal(result.managedCacheRemoved, true); assert.equal(result.removed, true);
+});
+
+test('actual review restore scenario leaves no copied workspace in private TEMP', { timeout: 120_000 }, async t => {
+  const { runWithIsolatedTemp } = await import('../../tools/regression/run-isolated-wb05-final.mjs');
+  const parent = await tempParent(t), output = join(parent, 'restore.log');
+  const result = await runWithIsolatedTemp({ command: process.execPath, args: ['-e',
+    "const fs=require('fs'),{spawnSync}=require('child_process');const run=spawnSync(process.execPath,['--test','--test-reporter=tap','--test-name-pattern=^a restore that copies the case','tests/product/review-salt-boundary.test.mjs'],{cwd:process.cwd(),env:process.env,encoding:'utf8',timeout:90000});fs.writeFileSync(process.argv[1],(run.stdout||'')+(run.stderr||''));process.exit(run.status===0?0:1)", output],
+    parent, cwd: process.cwd(), env: processPolicy.testEnvironment() });
+  const transcript = await readFile(output, 'utf8');
+  assert.equal(result.childExitCode, 0, transcript);
+  assert.match(transcript, /# pass 1\b/);
+  assert.equal(result.exitCode, 0, result.failure);
+  assert.equal(result.removed, true, 'the restored copy must be removed by its scenario');
+  await assert.rejects(lstat(result.tempRoot), { code: 'ENOENT' });
+});
+
 test('isolated launcher refuses a replaced library-cache junction and preserves unrelated files', async t => {
   const { runWithIsolatedTemp } = await import('../../tools/regression/run-isolated-wb05-final.mjs');
   const parent = await tempParent(t), outside=join(parent,'outside-cache');await mkdir(outside);

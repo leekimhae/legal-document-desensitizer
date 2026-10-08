@@ -1,0 +1,88 @@
+{
+  "runId": "f5ad530f-4c24-4150-bea3-6ecd5ceed329",
+  "base": "ef658ffb632880088ad50cabe481a964d2f1d129",
+  "status": "incomplete",
+  "closed": false,
+  "sourceBefore": 1357,
+  "sourceAfter": 1357,
+  "sourcesUnchanged": true,
+  "steps": [
+    {
+      "name": "full-regression",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "artifacts/WB-05/final-full-regression-f5ad530f-4c24-4150-bea3-6ecd5ceed329.log",
+      "logSha256": "6df0528040aaefa45829a0fc750740c401cf2fa85a7a9e7f968bf288c24f2941"
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "artifacts/WB-05/final-typecheck-f5ad530f-4c24-4150-bea3-6ecd5ceed329.log",
+      "logSha256": "c9203fa6e2a5b8857729e47efdfaf80b6fddcb163bc982961762b35baf12f212"
+    },
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "artifacts/WB-05/final-lint-f5ad530f-4c24-4150-bea3-6ecd5ceed329.log",
+      "logSha256": "7ee4483d12d1d6b3669255ea1e0e411a349e24f601c5aa3d479a8391534d0dda"
+    },
+    {
+      "name": "schema:check",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "artifacts/WB-05/final-schema-check-f5ad530f-4c24-4150-bea3-6ecd5ceed329.log",
+      "logSha256": "3efa555a67119f0261b152dc7eb618de162b45b77a93f2909b017655efa1ff6f"
+    }
+  ],
+  "filesMeasured": 413,
+  "filesPending": 0,
+  "casesPassed": 3483,
+  "casesFailed": 0,
+  "cleanup": {
+    "nativeBefore": [],
+    "nativeAfter": [],
+    "newOwnedRoots": [],
+    "newUnattributedTempEntries": [
+      "node-compile-cache",
+      "wb03-restore-a3Fn8I"
+    ],
+    "newWorkspaceDirectories": []
+  },
+  "isolated": {
+    "startedAt": "2026-10-08T14:02:23.591Z",
+    "endedAt": "2026-10-08T18:45:26.500Z",
+    "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-pM6g2l",
+    "managedCacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-pM6g2l\\library-cache-PuyhWm",
+    "managedCacheRemoved": false,
+    "childExitCode": 1,
+    "signal": null,
+    "removed": false,
+    "exitCode": 1,
+    "failure": null,
+    "base": "ef658ffb632880088ad50cabe481a964d2f1d129",
+    "launcherSha256": "d390fdf6c6644910add3e8825af09f510bba10f27c48f34eabaf1f369d05523f"
+  },
+  "preservedEntries": [
+    {
+      "name": "library-cache-PuyhWm",
+      "directory": true,
+      "symlink": false
+    },
+    {
+      "name": "node-compile-cache",
+      "directory": true,
+      "symlink": false
+    },
+    {
+      "name": "wb03-restore-a3Fn8I",
+      "directory": true,
+      "symlink": false
+    }
+  ]
+}

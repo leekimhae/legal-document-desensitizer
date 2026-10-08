@@ -14,7 +14,7 @@ export async function runWithIsolatedTemp({ command, args, cwd, parent, env = pr
     childExitCode: null, signal: null, removed: false, exitCode: 1, failure: null };
   if (receiptPath) await writeFile(receiptPath, JSON.stringify(receipt, null, 2) + '\n');
   try {
-    // Some Python imports initialize an empty compiler cache. Establish its
+    // Python imports and package-manager Node processes initialize caches. Establish their
     // exact ownership before the formal temp baseline, rather than ignoring a
     // discovered cache name or sweeping the child's temporary directory.
     const cache = await createOwnedTestRoot('library-cache-', owned.path);
@@ -23,7 +23,7 @@ export async function runWithIsolatedTemp({ command, args, cwd, parent, env = pr
     const result = await new Promise((done, fail) => {
       const child = spawn(command, args, { cwd, windowsHide: true, stdio: 'inherit',
         env: { ...env, TEMP: owned.path, TMP: owned.path, TMPDIR: owned.path,
-          TORCHINDUCTOR_CACHE_DIR: cache.path } });
+          TORCHINDUCTOR_CACHE_DIR: cache.path, NODE_COMPILE_CACHE: join(cache.path, 'node') } });
       child.once('error', fail);
       child.once('close', (code, signal) => done({ code, signal }));
     });

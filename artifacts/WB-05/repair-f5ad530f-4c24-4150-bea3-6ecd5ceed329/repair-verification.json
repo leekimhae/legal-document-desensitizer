@@ -1,0 +1,77 @@
+{
+  "scope": "wb05-formal-f5-cleanup-repair-only",
+  "formalRun": "f5ad530f-4c24-4150-bea3-6ecd5ceed329",
+  "formalStatus": "incomplete",
+  "formalChecks": {
+    "files": 413,
+    "cases": 3483,
+    "closingChecks": 20
+  },
+  "validRed": {
+    "tests": 2,
+    "failed": 2
+  },
+  "related": {
+    "tests": 77,
+    "passed": 77,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "privateStatic": [
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "name": "schema:check",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "privateLaunch": {
+    "startedAt": "2026-10-08T18:51:36.156Z",
+    "endedAt": "2026-10-08T18:51:43.205Z",
+    "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-YgLmso",
+    "managedCacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-YgLmso\\library-cache-2n4qDE",
+    "managedCacheRemoved": true,
+    "childExitCode": 0,
+    "signal": null,
+    "removed": true,
+    "exitCode": 0,
+    "failure": null
+  },
+  "sourceDelta": {
+    "sourceCount": 1357,
+    "changed": [
+      {
+        "file": "tests/product/regression-file-budget.test.mjs",
+        "before": "c83bd0efc3010f07b0b2dbdf876aecd65287c88167a88388924adc1af8750fff",
+        "after": "279ae0d3c95bb5a1f431e260878dfc6398770750fd68aeb486b3f6b19eb83c61"
+      },
+      {
+        "file": "tests/product/review-salt-boundary.test.mjs",
+        "before": "963a4a4632f77466b83190ad4ce41dff42b76c73f8c36fbf13d3d20d8eb9aecd",
+        "after": "e4aa14ad0db12e9c1e35ed00668fa8490296b3d769130e4d0bd9256e82e2c7ec"
+      },
+      {
+        "file": "tools/regression/run-isolated-wb05-final.mjs",
+        "before": "d390fdf6c6644910add3e8825af09f510bba10f27c48f34eabaf1f369d05523f",
+        "after": "8aeb89ee7253b9f35efd100b84de3768c5b335bdc5459b2e76a10b7c913cb8a9"
+      }
+    ],
+    "expectedOnly": true
+  },
+  "productChanged": false,
+  "productionReady": false,
+  "powerLossTested": false
+}

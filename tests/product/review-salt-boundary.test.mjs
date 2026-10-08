@@ -36,9 +36,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { createOwnedTestRoot } from '../../tools/regression/owned-test-temp.mjs';
 
 import { ensureReviewSalt, readReviewSalt } from '../../desktop/electron/case/review-salt.ts';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
@@ -250,7 +250,7 @@ test('no action the renderer or the Agent may call hands back the value', async 
   assert.equal(JSON.stringify(state).includes(saltSha256), true, 'the state carries the fingerprint');
 });
 
-test('a restore that copies the case replays its decisions, so the salt travelled with it', async () => {
+test('a restore that copies the case replays its decisions, so the salt travelled with it', async t => {
   const info = await makeReviewCase('边界备份');
   const controller = await makeReviewController(info);
   await fullCycle(info, controller);
@@ -258,7 +258,12 @@ test('a restore that copies the case replays its decisions, so the salt travelle
   assert.equal(before.ok, true, JSON.stringify(before));
   const original = await readFile(saltFile(info));
 
-  const restoreBase = await mkdtemp(join(tmpdir(), 'wb03-restore-'));
+  const restoredRoot = await createOwnedTestRoot('wb03-restore-');
+  const restoreBase = restoredRoot.path;
+  t.after(async () => {
+    await restoredRoot.remove({ recursive: true });
+    assert.equal(await exists(restoreBase), false, 'restored workspace must not remain');
+  });
   const copied = await copyTree(info.base, restoreBase);
   const restored = infoAt(info, restoreBase);
   assert.deepEqual(await readFile(saltFile(restored)), original, 'the record travelled byte for byte');

@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 1 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.6517
+  type: 'test'
+  ...
+# Subtest: both sequential region formats retain their declared hour and cleanup margin
+ok 2 - both sequential region formats retain their declared hour and cleanup margin
+  ---
+  duration_ms: 0.0776
+  type: 'test'
+  ...
+# Subtest: sequential regroup cases retain their deadlines and native recovery margin
+ok 3 - sequential regroup cases retain their deadlines and native recovery margin
+  ---
+  duration_ms: 0.0634
+  type: 'test'
+  ...
+# Subtest: every native fixture recovery consumer reserves a complete cleanup phase
+ok 4 - every native fixture recovery consumer reserves a complete cleanup phase
+  ---
+  duration_ms: 53.4844
+  type: 'test'
+  ...
+# Subtest: outer native deadlines cover the existing sequential case deadlines before cleanup
+ok 5 - outer native deadlines cover the existing sequential case deadlines before cleanup
+  ---
+  duration_ms: 0.7925
+  type: 'test'
+  ...
+# Subtest: requested run channel stays distinct from deduplicated observed channels
+ok 6 - requested run channel stays distinct from deduplicated observed channels
+  ---
+  duration_ms: 0.5613
+  type: 'test'
+  ...
+# Subtest: an invocation keeps its channel before the first measurement exists
+ok 7 - an invocation keeps its channel before the first measurement exists
+  ---
+  duration_ms: 0.0821
+  type: 'test'
+  ...
+# Subtest: failure diagnostics retain actual child stdout and the complete error stack
+ok 8 - failure diagnostics retain actual child stdout and the complete error stack
+  ---
+  duration_ms: 81.563
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 9 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.1296
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 10 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.1148
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 11 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.0601
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 12 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.1668
+  type: 'test'
+  ...
+# Subtest: fixture removal is limited to its created directory and refuses a replacement junction
+ok 13 - fixture removal is limited to its created directory and refuses a replacement junction
+  ---
+  duration_ms: 11.0203
+  type: 'test'
+  ...
+# Subtest: an isolated child sees a private TEMP and TMP and only its empty root is removed
+ok 14 - an isolated child sees a private TEMP and TMP and only its empty root is removed
+  ---
+  duration_ms: 74.5902
+  type: 'test'
+  ...
+# Subtest: isolated launcher preserves child failure and successful child residue as failed evidence
+ok 15 - isolated launcher preserves child failure and successful child residue as failed evidence
+  ---
+  duration_ms: 130.3304
+  type: 'test'
+  ...
+# Subtest: isolated launcher creates and removes only its explicitly owned library cache
+ok 16 - isolated launcher creates and removes only its explicitly owned library cache
+  ---
+  duration_ms: 70.2118
+  type: 'test'
+  ...
+# Subtest: isolated launcher contains the real Node compile cache inside its owned cache
+ok 17 - isolated launcher contains the real Node compile cache inside its owned cache
+  ---
+  duration_ms: 66.3229
+  type: 'test'
+  ...
+# Subtest: actual review restore scenario leaves no copied workspace in private TEMP
+ok 18 - actual review restore scenario leaves no copied workspace in private TEMP
+  ---
+  duration_ms: 5284.4643
+  type: 'test'
+  ...
+# Subtest: isolated launcher refuses a replaced library-cache junction and preserves unrelated files
+ok 19 - isolated launcher refuses a replaced library-cache junction and preserves unrelated files
+  ---
+  duration_ms: 70.5245
+  type: 'test'
+  ...
+# Subtest: native recovery budget scales with queued jobs without shortening the original allowance
+ok 20 - native recovery budget scales with queued jobs without shortening the original allowance
+  ---
+  duration_ms: 0.9556
+  type: 'test'
+  ...
+# Subtest: no shape the renderer, the Agent or the publication reads carries the value
+ok 21 - no shape the renderer, the Agent or the publication reads carries the value
+  ---
+  duration_ms: 32.7791
+  type: 'test'
+  ...
+# Subtest: a full review cycle leaves the value in exactly one file, and the fingerprint in the trail
+ok 22 - a full review cycle leaves the value in exactly one file, and the fingerprint in the trail
+  ---
+  duration_ms: 3611.1894
+  type: 'test'
+  ...
+# Subtest: a review cycle does not touch the sections a publication copies
+ok 23 - a review cycle does not touch the sections a publication copies
+  ---
+  duration_ms: 2949.9212
+  type: 'test'
+  ...
+# Subtest: no action the renderer or the Agent may call hands back the value
+ok 24 - no action the renderer or the Agent may call hands back the value
+  ---
+  duration_ms: 6292.8692
+  type: 'test'
+  ...
+# Subtest: a restore that copies the case replays its decisions, so the salt travelled with it
+ok 25 - a restore that copies the case replays its decisions, so the salt travelled with it
+  ---
+  duration_ms: 4015.534
+  type: 'test'
+  ...
+# Subtest: a restored trail without its salt is refused, and nothing is created to cover for it
+ok 26 - a restored trail without its salt is refused, and nothing is created to cover for it
+  ---
+  duration_ms: 1917.3589
+  type: 'test'
+  ...
+# Subtest: the review salt is in no grant a job is given, and the passphrase record is
+ok 27 - the review salt is in no grant a job is given, and the passphrase record is
+  ---
+  duration_ms: 1.1367
+  type: 'test'
+  ...
+# Subtest: a salt without a trail is a case nobody decided in, and the first write keeps that salt
+ok 28 - a salt without a trail is a case nobody decided in, and the first write keeps that salt
+  ---
+  duration_ms: 1589.1658
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20861.2356

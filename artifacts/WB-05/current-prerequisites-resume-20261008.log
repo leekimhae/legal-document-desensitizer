@@ -1,0 +1,61 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: file C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-05\current-prerequisites-plan.json (from run-mineru-quality)
+stale artifacts on disk: 160
+
+run-mineru-quality …
+    … 20s · 1 log lines · Starting the real automatic route
+    … 40s · 1 log lines · Starting the real automatic route
+    … 60s · 5 log lines · writing 90
+    … 80s · 5 log lines · writing 90
+    … 100s · 5 log lines · writing 90
+    … 120s · 5 log lines · writing 90
+    … 140s · 5 log lines · writing 90
+    … 160s · 7 log lines · checking 10
+    … 180s · 7 log lines · checking 10
+    … 200s · 8 log lines · loading-model 40
+    … 220s · 10 log lines · recognizing 60
+    … 240s · 10 log lines · recognizing 60
+    … 260s · 10 log lines · recognizing 60
+    … 280s · 10 log lines · recognizing 60
+    … 300s · 10 log lines · recognizing 60
+    … 320s · 10 log lines · recognizing 60
+    … 340s · 10 log lines · recognizing 60
+    … 360s · 12 log lines · complete 100
+    … 380s · 12 log lines · complete 100
+  passed (391s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-mineru-quality.log
+run-routing-window …
+  passed (3s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-routing-window.log
+run-resolution-acceptance …
+  passed (3s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-resolution-acceptance.log
+run-vault-acceptance …
+  passed (6s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-vault-acceptance.log
+run-decision-acceptance …
+  passed (5s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-decision-acceptance.log
+run-atomic-release-acceptance …
+    … 20s · 14 log lines · [08:28:43] mutation 1: engine written, sweeping under it
+    … 40s · 24 log lines · [08:29:02] mutation 4: unit suite under the mutation
+    … 60s · 43 log lines · [08:29:24] mutation 9: engine written, sweeping under it
+  failed (71s) - exit=1; not passed artifacts/T07.4/atomic-release-acceptance.json
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-atomic-release-acceptance.log
+
+summary
+  run-mineru-quality         passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T04.5/ocr-quality-acceptance.json (status=passed) 2026-10-08T00:21:35.466Z
+  run-routing-window         passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T04.4/routing-window.json (status=passed) 2026-10-08T00:28:06.976Z
+  run-resolution-acceptance  passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T05.4/sensitive-resolution-acceptance.json (status=passed) 2026-10-08T00:28:13.160Z
+  run-vault-acceptance       passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T05.5/sensitive-vault-acceptance.json (status=passed) 2026-10-08T00:28:19.532Z
+  run-decision-acceptance    passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T06.3/decision-acceptance.json (status=passed) 2026-10-08T00:28:24.623Z
+  run-atomic-release-acceptance failed                   exit=1; not passed artifacts/T07.4/atomic-release-acceptance.json
+      rewrote artifacts/T07.4/atomic-release-acceptance.json (status=failed) 2026-10-08T00:29:35.671Z
+
+stopped at run-atomic-release-acceptance; everything before it was taken. Resume with --from run-atomic-release-acceptance
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

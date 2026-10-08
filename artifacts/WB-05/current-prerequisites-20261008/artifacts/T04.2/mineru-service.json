@@ -1,0 +1,370 @@
+{
+  "task": "T04.2",
+  "status": "passed",
+  "syntheticOnly": true,
+  "capturedAt": "2026-10-07T16:03:50.769Z",
+  "jobs": {
+    "ready": {
+      "passed": true,
+      "durationMs": 185082,
+      "progress": [
+        {
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "stage": "checking",
+          "percent": 10
+        },
+        {
+          "stage": "loading-model",
+          "percent": 40
+        },
+        {
+          "stage": "ready",
+          "percent": 100
+        }
+      ],
+      "cleanup": {
+        "workerExited": true,
+        "profileMappingAbsent": true,
+        "runtimeReadableAfterCleanup": true
+      },
+      "journalAbsent": true,
+      "recoveryIdempotent": true,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "event": "prepared",
+          "sid": "S-1-15-2-3248644054-1054330381-390840551-1326194920-1745499866-3893408963-2653881788"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "event": "started",
+          "pid": 29224
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "84bfc605-edc8-4cec-b4cb-bd415687c72f",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "caseId": "059d650c-b168-4cd1-ac78-b99c3cbe0357",
+          "sequence": 1,
+          "type": "progress",
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "84bfc605-edc8-4cec-b4cb-bd415687c72f",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "caseId": "059d650c-b168-4cd1-ac78-b99c3cbe0357",
+          "sequence": 2,
+          "type": "progress",
+          "stage": "checking",
+          "percent": 10
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "84bfc605-edc8-4cec-b4cb-bd415687c72f",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "caseId": "059d650c-b168-4cd1-ac78-b99c3cbe0357",
+          "sequence": 3,
+          "type": "progress",
+          "stage": "loading-model",
+          "percent": 40
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "84bfc605-edc8-4cec-b4cb-bd415687c72f",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "caseId": "059d650c-b168-4cd1-ac78-b99c3cbe0357",
+          "sequence": 4,
+          "type": "progress",
+          "stage": "ready",
+          "percent": 100
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "84bfc605-edc8-4cec-b4cb-bd415687c72f",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "caseId": "059d650c-b168-4cd1-ac78-b99c3cbe0357",
+          "sequence": 5,
+          "type": "result",
+          "result": {
+            "engine": "mineru",
+            "state": "ready",
+            "device": "cpu",
+            "modelRevision": "bff20d4ae2bf202df9f45284b4d43681555a97ed",
+            "productionReady": false
+          }
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "event": "exited",
+          "exitCode": 0,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fe7ca14f-faf6-4305-869c-1300ea76b093",
+          "event": "cleaned",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    },
+    "cancel": {
+      "passed": true,
+      "durationMs": 165576,
+      "progress": [
+        {
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "stage": "checking",
+          "percent": 10
+        },
+        {
+          "stage": "loading-model",
+          "percent": 40
+        }
+      ],
+      "cleanup": {
+        "workerExited": true,
+        "profileMappingAbsent": true,
+        "runtimeReadableAfterCleanup": true
+      },
+      "journalAbsent": true,
+      "recoveryIdempotent": true,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fb8ee5ce-9b4e-4e62-8fe7-2dd558d6e78f",
+          "event": "prepared",
+          "sid": "S-1-15-2-944487782-935932702-747190329-3691097712-138575245-1168116899-1952695000"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fb8ee5ce-9b4e-4e62-8fe7-2dd558d6e78f",
+          "event": "started",
+          "pid": 3216
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "c998015f-12a1-4ca3-b19e-bc57cb2b5e6b",
+          "jobId": "fb8ee5ce-9b4e-4e62-8fe7-2dd558d6e78f",
+          "caseId": "af735d1f-f164-4a79-884b-ff31f2b74cea",
+          "sequence": 1,
+          "type": "progress",
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "c998015f-12a1-4ca3-b19e-bc57cb2b5e6b",
+          "jobId": "fb8ee5ce-9b4e-4e62-8fe7-2dd558d6e78f",
+          "caseId": "af735d1f-f164-4a79-884b-ff31f2b74cea",
+          "sequence": 2,
+          "type": "progress",
+          "stage": "checking",
+          "percent": 10
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "c998015f-12a1-4ca3-b19e-bc57cb2b5e6b",
+          "jobId": "fb8ee5ce-9b4e-4e62-8fe7-2dd558d6e78f",
+          "caseId": "af735d1f-f164-4a79-884b-ff31f2b74cea",
+          "sequence": 3,
+          "type": "progress",
+          "stage": "loading-model",
+          "percent": 40
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "c998015f-12a1-4ca3-b19e-bc57cb2b5e6b",
+          "jobId": "fb8ee5ce-9b4e-4e62-8fe7-2dd558d6e78f",
+          "caseId": "af735d1f-f164-4a79-884b-ff31f2b74cea",
+          "sequence": 4,
+          "type": "error",
+          "error": {
+            "code": "CANCELLED",
+            "message": "操作已取消。"
+          }
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fb8ee5ce-9b4e-4e62-8fe7-2dd558d6e78f",
+          "event": "exited",
+          "exitCode": 2,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fb8ee5ce-9b4e-4e62-8fe7-2dd558d6e78f",
+          "event": "cleaned",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    },
+    "timeout": {
+      "passed": true,
+      "durationMs": 118566,
+      "progress": [],
+      "cleanup": {
+        "workerExited": true,
+        "profileMappingAbsent": true,
+        "runtimeReadableAfterCleanup": true
+      },
+      "journalAbsent": true,
+      "recoveryIdempotent": true,
+      "events": [
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fcdfece5-9375-41ad-8adf-02fca6f5bf08",
+          "event": "prepared",
+          "sid": "S-1-15-2-3338596429-2629208182-1802681374-661187027-2131517246-1846056015-1066386430"
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fcdfece5-9375-41ad-8adf-02fca6f5bf08",
+          "event": "started",
+          "pid": 29000
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "2cb6e5e6-5238-4f1a-b5ab-284ba8b596a0",
+          "jobId": "fcdfece5-9375-41ad-8adf-02fca6f5bf08",
+          "caseId": "b7f20d66-bab5-4711-aca6-37edf8923b32",
+          "sequence": 1,
+          "type": "progress",
+          "stage": "starting",
+          "percent": 0
+        },
+        {
+          "protocolVersion": 1,
+          "requestId": "2cb6e5e6-5238-4f1a-b5ab-284ba8b596a0",
+          "jobId": "fcdfece5-9375-41ad-8adf-02fca6f5bf08",
+          "caseId": "b7f20d66-bab5-4711-aca6-37edf8923b32",
+          "sequence": 2,
+          "type": "error",
+          "error": {
+            "code": "TIMEOUT",
+            "message": "操作已超时。"
+          }
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fcdfece5-9375-41ad-8adf-02fca6f5bf08",
+          "event": "exited",
+          "exitCode": 2,
+          "stderrBytes": 0,
+          "treeReaped": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "jobId": "fcdfece5-9375-41ad-8adf-02fca6f5bf08",
+          "event": "cleaned",
+          "runtimeAclRemoved": true,
+          "profileDeleted": true
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        },
+        {
+          "protocolVersion": 1,
+          "type": "host",
+          "event": "recovered",
+          "jobs": 0
+        }
+      ]
+    }
+  },
+  "productionReady": false,
+  "scope": "Real pinned CPU model and MinerUClient initialization; no document API or case input",
+  "limits": {
+    "processMemoryGiB": 12,
+    "jobMemoryGiB": 14,
+    "processes": 2,
+    "cpuPercent": 50
+  },
+  "sourceSha256": {
+    "desktop/electron/sidecar/mineru-service.ts": "70c94483f0d042e430d189bf0ee01ab1a7e11f6029d96598c80b080ccc27d2e4",
+    "desktop/electron/sidecar/supervisor.ts": "8f45d2093f3641e8a4d29d349462920019602b586ec3bb9621074371bf78cccd",
+    "desktop/electron/sidecar/host-transport.ts": "86cd29f16d6377f05bed4f6ac01008ac11055acf40500973738907a20778124b",
+    "desktop/electron/ipc/sidecar-codec.ts": "e8ca127464dbcacc597488ee4552eaab7f7061a8e599a023843f66749b4ed005",
+    "desktop/shared/sidecar-contract.ts": "21b2f0f28897ac860dd8f216ebea42be4d3e7592a77cf78c106a46710f5b6fdb",
+    "desktop/shared/ipc-contract.ts": "8060b5efa18c302ab5f54e190649fd8d80a6c9fda68cc0cd74f38b0c24c0db5c",
+    "desktop/native/SidecarHost.cs": "e92da752f807fa59b7f56f5dd16f47edd67b59e63b2f9ec49897c982f4034eb3",
+    "python-core/desensitizer_core/mineru_adapter.py": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+    "python-core/desensitizer_core/mineru_worker.py": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70",
+    "tools/windows/build-mineru-host.mjs": "12e56d5b51abf6169168a1a5e8feae5bfa02cc8b525a8f88a6b82b1572d1fbcc",
+    "tools/acceptance/run-mineru-service.mjs": "38dd07da2ce5cffa5beff7021c9d0b9c5a1caa0aea0748b3f6a41085e1433b76"
+  },
+  "nativeBinarySha256": "be39a11179f44b7ace9d2e4371ee108ad958fccc41d8c43a5fe43d2be7272f25",
+  "lockSha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+  "temporaryRemoved": true
+}

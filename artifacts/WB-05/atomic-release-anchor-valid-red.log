@@ -1,0 +1,28 @@
+✖ the declared in-place pointer mutation changes the actual checked writer before its switch (3.486ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 463.7147
+
+✖ failing tests:
+
+test at tests\product\atomic-release-contract.test.mjs:259:1
+✖ the declared in-place pointer mutation changes the actual checked writer before its switch (3.486ms)
+  AssertionError [ERR_ASSERTION]: unique live mutation anchor:     os.replace(temporary, target)
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/atomic-release-contract.test.mjs:268:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

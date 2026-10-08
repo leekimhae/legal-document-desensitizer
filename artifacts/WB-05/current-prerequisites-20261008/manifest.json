@@ -1,0 +1,107 @@
+{
+  "scope": "current-prerequisite-producers-only",
+  "status": "passed",
+  "count": 14,
+  "productionReady": false,
+  "formalWB05Closed": false,
+  "receipts": [
+    {
+      "name": "run-environment-mutations",
+      "receipt": "artifacts/T09.2/offline-permission-mutations.json",
+      "sha256": "7837a12550e6bfc336b1aded3d4d6ffb3c8652929a3f429f4f87f61bb4670eb1",
+      "exitCode": 0,
+      "seconds": 15
+    },
+    {
+      "name": "run-mineru-service",
+      "receipt": "artifacts/T04.2/mineru-service.json",
+      "sha256": "d11afa26cc5fd4ae36562fcf58a92da4f9cc69b58561aaa6c9c06047dcaafa5f",
+      "exitCode": 0,
+      "seconds": 470
+    },
+    {
+      "name": "run-mineru-ocr",
+      "receipt": "artifacts/T04.3/ocr-acceptance.json",
+      "sha256": "13b5219f92843549a83fcbc8a6ca987b6de2494f3742c683a6cf62d3e065f1b0",
+      "exitCode": 0,
+      "seconds": 619
+    },
+    {
+      "name": "run-mineru-quality",
+      "receipt": "artifacts/T04.5/ocr-quality-acceptance.json",
+      "sha256": "b9dc2a952f0763c9f3a1b674540468ebc57b1d2afaf12a144d10ce088c850dfd",
+      "exitCode": 0,
+      "seconds": 391
+    },
+    {
+      "name": "run-routing-window",
+      "receipt": "artifacts/T04.4/routing-window.json",
+      "sha256": "dacd8b89dfb697e5651108b59b79f49a102c87ac485086f860561e395c0d64fa",
+      "exitCode": 0,
+      "seconds": 3
+    },
+    {
+      "name": "run-resolution-acceptance",
+      "receipt": "artifacts/T05.4/sensitive-resolution-acceptance.json",
+      "sha256": "97805f7983cd1fbec3f508d5a157e86806f85c66004d2d1d4783118926077342",
+      "exitCode": 0,
+      "seconds": 3
+    },
+    {
+      "name": "run-vault-acceptance",
+      "receipt": "artifacts/T05.5/sensitive-vault-acceptance.json",
+      "sha256": "fd848dbddf8460860ae07439f630c7e63bfe0e0a5f83e85a5822aa64d09a0449",
+      "exitCode": 0,
+      "seconds": 6
+    },
+    {
+      "name": "run-decision-acceptance",
+      "receipt": "artifacts/T06.3/decision-acceptance.json",
+      "sha256": "2102dc334c3b0cc9ab219ec42326c40751830f43110c1dff721807208064e662",
+      "exitCode": 0,
+      "seconds": 5
+    },
+    {
+      "name": "run-atomic-release-acceptance",
+      "receipt": "artifacts/T07.4/atomic-release-acceptance.json",
+      "sha256": "29a86d9643b0b75071694bc8904ec3652eae5af78ec428749234e78349711fd9",
+      "exitCode": 0,
+      "seconds": 78
+    },
+    {
+      "name": "run-agent-access-acceptance",
+      "receipt": "artifacts/T07.5/agent-access-acceptance.json",
+      "sha256": "1b7f2e8ae7126f70fb1b0858f4f2dc0bb5ec924cea25efb8ae8f38688e6189bd",
+      "exitCode": 0,
+      "seconds": 47
+    },
+    {
+      "name": "run-verify-acceptance",
+      "receipt": "artifacts/T08.1/mapping-integrity-acceptance.json",
+      "sha256": "91f47e928fbd98be7c8a371aabb4d03d4d5ca50e47bd433c61166cc92c4b892d",
+      "exitCode": 0,
+      "seconds": 2
+    },
+    {
+      "name": "run-recovery-acceptance",
+      "receipt": "artifacts/T08.2/recovery-flow-acceptance.json",
+      "sha256": "4b7883fbfbd8269cd107f672deedb2ae72bb31036ff9ae2c3a0cae4b48a88c64",
+      "exitCode": 0,
+      "seconds": 2
+    },
+    {
+      "name": "run-audit-acceptance",
+      "receipt": "artifacts/T08.3/audit-log-acceptance.json",
+      "sha256": "2ae0fa768cb40b3523f7f3817d8ccd353fcb6122224fa700ff7f108071197f1c",
+      "exitCode": 0,
+      "seconds": 2
+    },
+    {
+      "name": "run-signature-acceptance",
+      "receipt": "artifacts/T08.4/release-signature-acceptance.json",
+      "sha256": "ce1191ffe2ac557f4009c9d9646eb568f293baecaae73216f274254aad0b28e8",
+      "exitCode": 0,
+      "seconds": 15
+    }
+  ]
+}

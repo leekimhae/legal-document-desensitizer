@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "T08.2",
-  "generatedAt": "2026-09-20T01:04:16.409Z",
+  "generatedAt": "2026-10-08T00:34:36.779Z",
   "recoveryVersion": "sensitive-recovery-v1",
   "warningVersion": "recovery-warning-v1",
   "grantVersion": "recovery-grant-v1",
@@ -50,9 +50,11 @@
             "id_card",
             "name"
           ],
+          "containerSha256": "d3b0e951b764960cb7634d951f28cf8a24f23ea6ac1d38c639ee9529ddf83265",
           "fileName": "recovered-mapping.json",
-          "plaintextBytes": 230,
-          "plaintextSha256": "7437a55c3763ecfa73fbdc46d205fc4b3424d6962e63d41490435302780ca072",
+          "operationId": "12345678-1234-4234-8234-123456789abc",
+          "plaintextBytes": 995,
+          "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5",
           "receiptVersion": "recovery-receipt-v1",
           "recordCount": 2,
           "recoveryVersion": "sensitive-recovery-v1",
@@ -478,9 +480,11 @@
             "id_card",
             "name"
           ],
+          "containerSha256": "d3b0e951b764960cb7634d951f28cf8a24f23ea6ac1d38c639ee9529ddf83265",
           "fileName": "recovered-mapping.json",
-          "plaintextBytes": 230,
-          "plaintextSha256": "7437a55c3763ecfa73fbdc46d205fc4b3424d6962e63d41490435302780ca072",
+          "operationId": "12345678-1234-4234-8234-123456789abc",
+          "plaintextBytes": 995,
+          "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5",
           "receiptVersion": "recovery-receipt-v1",
           "recordCount": 2,
           "recoveryVersion": "sensitive-recovery-v1",
@@ -502,7 +506,7 @@
     ],
     "warningStable": true,
     "publishTargetFile": false,
-    "plaintextSha256": "7437a55c3763ecfa73fbdc46d205fc4b3424d6962e63d41490435302780ca072"
+    "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5"
   },
   "targets": [
     {
@@ -626,11 +630,11 @@
     "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
     "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
     "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
-    "python-core/desensitizer_core/sensitive/recovery.py": "220a00f892a097b6550aaf3fce83fb5d64db0232701adac5eae6cda2049975dc",
-    "tools/sensitive/sensitive_harness.py": "c188fa35c2a35721eb735fa97cac7aef9c453d9b86f6bea16c13228ebe42398c",
+    "python-core/desensitizer_core/sensitive/recovery.py": "fb3f20d85f1104c5f4544540c8a145431216e54cb49e018e13f7800d4a89e12e",
+    "tools/sensitive/sensitive_harness.py": "5c40d1a4351623729895cb3909042cae29b3b61257fb0dc93417f192e34ec10e",
     "tools/sensitive/export-recovery-contract.mjs": "e3e7a147744d7f3979f1b8a28257e3f837bf7e80cf3dda3fe5cac57bbc2ab727",
-    "python-core/tests/test_sensitive_recovery.py": "836eaf2ae134c587fc91e3251d8ca3019333e3a021207f51e3095434280201d3",
-    "desktop/shared/sensitive-contract.ts": "a854c6d25d871adf8adffda57a4cd5f1d371191341aa9409adb7b818cf4b4e9b"
+    "python-core/tests/test_sensitive_recovery.py": "fcb93f4514e8314f99244c3892f2a754f70780a7f28a9ae137b24af4c8c3fe13",
+    "desktop/shared/sensitive-contract.ts": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0"
   },
   "mutations": [
     {
@@ -940,7 +944,7 @@
     {
       "id": "the-receipt-describes-the-bytes-that-are-actually-on-disk",
       "ok": true,
-      "detail": "回执的摘要与本台独立重算的落盘摘要一致（47266ca1adb407f3…，235 字节）"
+      "detail": "回执的摘要与本台独立重算的落盘摘要一致（09a6f60cd9262d90…，1005 字节）"
     },
     {
       "id": "the-recovered-plaintext-is-the-one-that-was-sealed",

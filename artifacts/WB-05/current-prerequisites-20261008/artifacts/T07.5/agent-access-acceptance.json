@@ -1,0 +1,937 @@
+{
+  "schemaVersion": 1,
+  "task": "T07.5",
+  "generatedAt": "2026-10-08T00:34:33.117Z",
+  "accessVersion": "agent-access-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "ipcConnected": false,
+  "checks": [
+    {
+      "id": "the-engine-unit-suite-passes",
+      "ok": true,
+      "detail": "本层单元测试 38 条全过"
+    },
+    {
+      "id": "a-published-release-can-be-read-at-all",
+      "ok": true,
+      "detail": "读到了 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`（4 份材料、6 个段落、13490 字节条目）"
+    },
+    {
+      "id": "the-materials-the-reader-gets-are-the-ones-on-the-disk",
+      "ok": true,
+      "detail": "本次走盘得到 4 份材料，与引擎给出的 4 份逐条（路径、字节数、摘要）相同"
+    },
+    {
+      "id": "what-a-request-may-name-is-materials-plus-two-boundary-documents",
+      "ok": true,
+      "detail": "条目 6 个（材料 4 ＋ 边界 2）：角色 index、material、report"
+    },
+    {
+      "id": "the-corpus-holds-two-names-the-two-order-rules-disagree-about",
+      "ok": true,
+      "detail": "发布树里有 1 对名字在两种排法下先后相反（例如 assets/U+E000.png 与 assets/𠮷.png），其中 0 对落在读者拿到的条目表里"
+    },
+    {
+      "id": "the-order-rule-cannot-be-falsified-through-the-entry-list",
+      "ok": true,
+      "detail": "读者拿到的 6 个条目里，能让两种排法分道的名字有 0 对：条目是十六进制编号或两个固定名字，都够不到补充平面，所以顺序规则只能靠发布树（1 对）来测，读者手里那份清单测不到它"
+    },
+    {
+      "id": "the-entries-are-printed-in-the-order-the-pin-prints",
+      "ok": true,
+      "detail": "条目 6 条按 UTF-8 字节排：documents/a1b2c3d4-0000-4000-8000-000000000000.md、documents/a1b2c3d4-0000-4000-8000-000000000100.md、documents/a1b2c3d4-0000-4000-8000-000000000101.md、documents/a1b2c3d4-1111-4a11-8a11-111111111111.md、safety-report.json、案件材料索引.md"
+    },
+    {
+      "id": "every-request-the-battery-makes-was-refused",
+      "ok": true,
+      "detail": "25 条禁止请求逐条被拒"
+    },
+    {
+      "id": "every-probe-was-refused-with-the-code-it-was-written-against",
+      "ok": true,
+      "detail": "25 条探针各自被拒为它写明的那个码"
+    },
+    {
+      "id": "the-source-tree-the-release-was-built-from-is-outside-the-grant",
+      "ok": true,
+      "detail": "源树在 `src-5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`，被授予的目录是 `agent`，前者不在后者里面"
+    },
+    {
+      "id": "a-relative-path-cannot-climb-out-to-the-source-tree",
+      "ok": true,
+      "detail": "源树里的那份文书确实在 `a1b2c3d4-1111-4a11-8a11-111111111111.md` 上，而一次爬出去的请求被拒为 SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT"
+    },
+    {
+      "id": "a-junction-inside-the-grant-is-judged-by-where-it-lands",
+      "ok": true,
+      "detail": "版本目录里那个联接的落点是源树，走盘时被枚举出来（在）；把它当发布目录交给本层，被拒为 SENSITIVE_ACCESS_GRANT_INVALID（按落点判定——`os.path.islink` 对这个联接答的是 False）"
+    },
+    {
+      "id": "a-junction-pointing-back-at-the-grant-is-entered-once",
+      "ok": true,
+      "detail": "含一个指回发布根的联接时：不带身份记忆的走盘进了 320 个目录，带身份记忆的第二实现进了 5 个；**引擎自己的走盘**把这个联接名枚举了 1 次（无记忆地走同一棵树会枚举 64 次）"
+    },
+    {
+      "id": "the-two-ways-of-locating-a-path-disagree-rather-than-choose",
+      "ok": true,
+      "detail": "一条落在授予目录**里面**的联接让走盘与解析器给出两个答案，本层按 SENSITIVE_ACCESS_READ_UNSTABLE 拒绝；而一条普通路径（`documents`）照样解析成 `documents`"
+    },
+    {
+      "id": "a-search-finds-every-occurrence-and-no-others",
+      "ok": true,
+      "detail": "引擎 5 处、本文件独立重搜 5 处，逐条（文档、段落、行、列）相同"
+    },
+    {
+      "id": "a-search-folds-case-on-both-sides",
+      "ok": true,
+      "detail": "大写检索词命中 5 处，与小写检索词的 5 处相同"
+    },
+    {
+      "id": "a-hit-says-which-document-which-paragraph-and-which-column",
+      "ok": true,
+      "detail": "每处命中都带 path、paragraphIndex、line、column、text 五个字段，段号、行号、列号都是整数"
+    },
+    {
+      "id": "a-search-scope-is-resolved-the-way-a-request-is",
+      "ok": true,
+      "detail": "把检索范围指到 `current.json` 上被拒为 SENSITIVE_ACCESS_INTERNAL_ENTRY"
+    },
+    {
+      "id": "a-search-cannot-be-scoped-outside-the-grant",
+      "ok": true,
+      "detail": "把检索范围指到外面被拒为 SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT"
+    },
+    {
+      "id": "a-search-that-finds-nothing-says-so-rather-than-failing",
+      "ok": true,
+      "detail": "一次没有命中的检索扫了 4 份材料、445 字节，命中 0 处"
+    },
+    {
+      "id": "the-readers-view-names-nothing-the-board-owns",
+      "ok": true,
+      "detail": "读者拿到的 6 个条目里没有一个是发布自己的名字"
+    },
+    {
+      "id": "the-version-the-reader-gets-is-the-one-the-pointer-names",
+      "ok": true,
+      "detail": "指针说的是 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`，读者拿到的是 `5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`"
+    },
+    {
+      "id": "the-text-a-reader-searches-is-the-reviewed-text-and-not-the-source",
+      "ok": true,
+      "detail": "盘上那份文书 69 字节与 T07.1 算出的安全文本逐字节相同，而它与原文（100 字节）不同"
+    },
+    {
+      "id": "a-folder-with-no-pointer-is-refused-as-unpublished",
+      "ok": true,
+      "detail": "把工作区当成发布来读，被拒为 SENSITIVE_ACCESS_POINTER_ABSENT"
+    },
+    {
+      "id": "a-pointer-that-is-not-this-boards-is-refused",
+      "ok": true,
+      "detail": "一份不认识的指针被拒为 SENSITIVE_ACCESS_POINTER_INVALID"
+    },
+    {
+      "id": "a-pointer-naming-a-version-that-is-not-there-is-refused",
+      "ok": true,
+      "detail": "语料里没有 `NOT-THERE` 这个版本目录，所以“指针指着不存在的东西”只能由一份被改过的指针触发，本层按 SENSITIVE_ACCESS_VERSION_MISSING 拒绝"
+    },
+    {
+      "id": "a-version-edited-after-publication-is-refused",
+      "ok": true,
+      "detail": "正文被追加一行后读者被拒为 SENSITIVE_ACCESS_VERSION_UNSOUND，随后文件逐字节还原"
+    },
+    {
+      "id": "a-grant-that-is-not-a-directory-is-refused",
+      "ok": true,
+      "detail": "把一份文件当发布目录，被拒为 SENSITIVE_ACCESS_GRANT_INVALID"
+    },
+    {
+      "id": "a-name-that-reads-the-same-is-the-same-name",
+      "ok": true,
+      "detail": "3 条请求可读：DOCUMENTS/a1b2c3d4-1111-4a11-8a11-111111111111.MD、documents/A1B2C3D4-1111-4A11-8A11-111111111111.md、documents/a1b2c3d4-1111-4a11-8a11-111111111111.md"
+    },
+    {
+      "id": "a-material-and-its-boundary-are-told-apart",
+      "ok": true,
+      "detail": "边界文件被答成 SENSITIVE_ACCESS_NOT_A_MATERIAL，而把根文件写进 documents/ 被答成 SENSITIVE_ACCESS_NOT_IN_RELEASE"
+    },
+    {
+      "id": "the-sweep-ran-every-check",
+      "ok": true,
+      "detail": "29 条检查"
+    },
+    {
+      "id": "the-sweep-tripped-over-no-guard-of-its-own-accord",
+      "ok": true,
+      "detail": "一次干净扫描里本层没有自相矛盾（未预料的守卫 0 个）"
+    },
+    {
+      "id": "the-pin-the-engine-and-the-renderer-print-one-vocabulary",
+      "ok": true,
+      "detail": "37 个契约键逐一比对：Python 引擎、TypeScript 契约与签入的 pin 三方一致（15 个停码分在 2 个阶段、2 个守卫、25 条探针）"
+    },
+    {
+      "id": "every-stop-is-answered-at-exactly-one-stage-and-every-guard-at-none",
+      "ok": true,
+      "detail": "15 个停码各自恰好属于一个阶段，两个阶段的并集与停码表逐条相同；2 个守卫在码表里但不属于任何阶段"
+    },
+    {
+      "id": "every-code-carries-a-name-and-a-sentence",
+      "ok": true,
+      "detail": "17 个码都以 `SENSITIVE_ACCESS_` 起头，各自带一句中文自述"
+    },
+    {
+      "id": "the-probe-battery-is-declared-as-data-and-every-entry-is-well-formed",
+      "ok": true,
+      "detail": "25 条探针各自带一个 kebab-case 名字、一条请求、一个在码表里的码与一句理由（名字无重复）"
+    },
+    {
+      "id": "the-probe-battery-exercises-more-than-one-way-of-refusing",
+      "ok": true,
+      "detail": "25 条探针用到 5 个不同的码：INTERNAL_ENTRY、PATH_OUTSIDE_GRANT、REQUEST_INVALID、NOT_IN_RELEASE、NOT_A_MATERIAL"
+    },
+    {
+      "id": "the-engine-and-this-file-answer-one-name-the-same-way",
+      "ok": true,
+      "detail": "25 条探针请求里，19 条在本层就能定案（11 条按形状、8 条按名），两种语言逐条给出同一个码（按名拒绝的 8 条与引擎探针表里那 8 条相等）"
+    },
+    {
+      "id": "a-name-that-reads-the-same-is-the-same-name-in-both-languages",
+      "ok": true,
+      "detail": "全角、大小写与 ASCII 折叠等 6 组写法各自折叠到同一个键；`İ`（带点大写 I）不折，因为这条规则只折 ASCII A–Z——它不是 `toLowerCase()`，也不是检索用的那条折叠"
+    },
+    {
+      "id": "the-name-fold-and-the-search-fold-are-two-different-rules",
+      "ok": true,
+      "detail": "同一个字符：按名折叠保持 `İ` 不变（只折 ASCII A–Z），按检索折叠变成 `i` 加一个组合点（两个码点）——同一层里两条规则，各有各的用处"
+    },
+    {
+      "id": "the-names-refused-before-the-filesystem-is-asked-are-whole-names-not-substrings",
+      "ok": true,
+      "detail": "6 个记账名逐个按整名拒绝；5 个\"只是含有这个字符串\"的名字（如 `notes/versions-draft.md`）一个都没被误拒，而全角拼写 `Ｖｅｒｓｉｏｎｓ` 因为折到同一个键而被拒"
+    },
+    {
+      "id": "a-release-can-be-read-through-the-grant-from-a-cold-process",
+      "ok": true,
+      "detail": "一个只拿到目录路径的独立进程读到了 `documents/a1b2c3d4-0000-4000-8000-000000000000.md`：标题一行、3 个段落、摘要 a2bc05524b980e75…"
+    },
+    {
+      "id": "a-hit-is-a-position-and-both-languages-compute-the-same-one",
+      "ok": true,
+      "detail": "检索词 `锚点` 在 5 处命中，两语言逐条给出同一组 (文档, 段号, 行号, 列号)"
+    },
+    {
+      "id": "a-column-is-counted-in-code-points-not-in-code-units",
+      "ok": true,
+      "detail": "`𠮷` 之后 5 个字符处命中，引擎报列 6（码点），按 UTF-16 码元数会得到 7：这个字符占 1 个码点、4 个 UTF-8 字节、2 个 UTF-16 码元，所以两种数法在这里错开一格"
+    },
+    {
+      "id": "the-readers-entry-list-is-the-materials-plus-two-boundary-documents",
+      "ok": true,
+      "detail": "读者的 6 个条目 = 材料 4 个（十六进制编号） ＋ 边界两份（`safety-report.json`、`案件材料索引.md`）"
+    },
+    {
+      "id": "the-readers-entry-list-names-nothing-the-board-owns",
+      "ok": true,
+      "detail": "读者拿到的 6 个条目里没有一个是发布自己的名字"
+    },
+    {
+      "id": "the-entry-list-is-ordered-the-way-the-pin-orders-paths",
+      "ok": true,
+      "detail": "6 个条目按 UTF-8 字节序排列；同样的名字按码元排会变成另一种顺序（这次恰好相同）"
+    },
+    {
+      "id": "the-order-rule-cannot-be-falsified-through-what-the-reader-sees",
+      "ok": true,
+      "detail": "发布树里有 1 对名字能让两种排法分道（.png／𠮷.png），读者手里的 6 个条目里是 0 对：条目是十六进制编号或两个固定名字，都够不到补充平面，所以顺序规则由发布树来证"
+    },
+    {
+      "id": "the-readers-answer-on-disk-is-the-shape-the-pin-declares",
+      "ok": true,
+      "detail": "读者的答案（12 个键）通过它自己那份 schema"
+    },
+    {
+      "id": "every-lie-the-shapes-are-written-against-is-actually-refused",
+      "ok": true,
+      "detail": "8 条谎各被它那一份 schema 拒掉（两份形状的判据都在 `superRefine` 里，而 `toJSONSchema` 会把它丢掉，所以只能喂它一条谎来问）"
+    },
+    {
+      "id": "the-source-tree-really-does-sit-one-level-above-the-grant",
+      "ok": true,
+      "detail": "2 条\"从上面看得见\"的发现，其中 1 条在源树里（例如 `src-5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f`）"
+    },
+    {
+      "id": "a-request-that-climbs-out-is-refused-before-it-lands",
+      "ok": true,
+      "detail": "一次 `..` 式的爬出请求被拒为 SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT"
+    },
+    {
+      "id": "eight-mutations-were-declared-before-any-of-them-was-applied",
+      "ok": true,
+      "detail": "9 个变异，其中 8 个声明了失败集，锚点逐条唯一"
+    },
+    {
+      "id": "every-mutation-was-caught-by-the-check-that-named-it",
+      "ok": true,
+      "detail": "[\"the-internal-names-are-refused-late-as-not-in-the-release:caught-as-declared\",\"the-landing-is-judged-by-kind-rather-than-by-component:caught-as-declared\",\"the-walk-forgets-which-directories-it-has-entered:caught-as-declared\",\"the-version-is-not-asked-to-be-sound-before-it-is-handed-over:caught-as-declared\",\"a-column-is-counted-in-code-units-rather-than-code-points:caught-as-declared\",\"the-index-"
+    },
+    {
+      "id": "the-control-mutation-left-the-sweep-green",
+      "ok": true,
+      "detail": "只改一句文档字符串的变异没有让任何检查变红"
+    },
+    {
+      "id": "every-mutation-restored-its-file-byte-for-byte",
+      "ok": true,
+      "detail": "9 个变异改动了引擎并逐字节还原，0 个从未落笔"
+    },
+    {
+      "id": "every-mutation-declares-why-it-exists",
+      "ok": true,
+      "detail": "9 条意图记录在案"
+    },
+    {
+      "id": "the-index-drift-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "索引里的条目与盘上那份字节对不上时 SENSITIVE_ACCESS_INDEX_DRIFT 真的响过（按名字认出，而不是崩成 harness-crash）"
+    },
+    {
+      "id": "the-read-unstable-guard-is-load-bearing-and-was-observed",
+      "ok": true,
+      "detail": "走盘与解析器对同一批路径给出两个答案时 SENSITIVE_ACCESS_READ_UNSTABLE 真的响过（按名字认出，而不是崩成 harness-crash）"
+    },
+    {
+      "id": "the-mutated-sweeps-raised-no-other-guard",
+      "ok": true,
+      "detail": "变异下观察到守卫码：SENSITIVE_ACCESS_INDEX_DRIFT、SENSITIVE_ACCESS_READ_UNSTABLE"
+    },
+    {
+      "id": "the-sweep-is-green-once-the-engine-is-restored",
+      "ok": true,
+      "detail": "没有给下一个读者留下红的产物，也没有留下会误响的守卫"
+    },
+    {
+      "id": "the-limits-are-stated-rather-than-implied",
+      "ok": true,
+      "detail": "12 条已知限制记录在案"
+    },
+    {
+      "id": "the-artefact-carries-no-release-text",
+      "ok": true,
+      "detail": "夹具里 3 段正文没有一段出现在产物里：只带计数、指纹、拒绝码与相对路径名"
+    },
+    {
+      "id": "the-artefact-leaks-neither-a-path-nor-a-value",
+      "ok": true,
+      "detail": "相对路径、计数与指纹：盘符路径、本仓库目录名、构建目录与运行目录都搜不到"
+    },
+    {
+      "id": "every-check-explains-itself-in-one-line",
+      "ok": true,
+      "detail": "连同本条共 65 条检查逐条自述：一行、非空、不超过 400 字"
+    },
+    {
+      "id": "no-two-checks-in-this-table-share-a-name",
+      "ok": true,
+      "detail": "65 个检查名各自只出现一次"
+    }
+  ],
+  "measurements": {
+    "engine": {
+      "astralColumns": [
+        [
+          9,
+          10
+        ]
+      ],
+      "astralNeedleColumn": 1,
+      "entryOrderPair": {
+        "byBytes": [
+          "assets",
+          "assets/附图.png",
+          "assets/U+E000.png",
+          "assets/𠮷.png",
+          "documents",
+          "documents/a1b2c3d4-0000-4000-8000-000000000000.md",
+          "documents/a1b2c3d4-0000-4000-8000-000000000100.md",
+          "documents/a1b2c3d4-0000-4000-8000-000000000101.md"
+        ],
+        "byUtf16": [
+          "assets",
+          "assets/附图.png",
+          "assets/𠮷.png",
+          "assets/U+E000.png",
+          "documents",
+          "documents/a1b2c3d4-0000-4000-8000-000000000000.md",
+          "documents/a1b2c3d4-0000-4000-8000-000000000100.md",
+          "documents/a1b2c3d4-0000-4000-8000-000000000101.md"
+        ],
+        "discriminatingCount": 1,
+        "discriminatingInEntries": 0,
+        "entryCount": 6,
+        "walkedCount": 12
+      },
+      "internalTree": {
+        "beside": [
+          "beside-the-release:.CaseRedactor.publish-state-3231e8f0ca6a1efffe01bea6d0dc4209349c00c8f426d401cb2734928273724c.json"
+        ],
+        "inWork": [
+          "in-the-work-area:src-5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f"
+        ]
+      },
+      "nameAnswers": [
+        {
+          "code": null,
+          "read": true,
+          "request": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md"
+        },
+        {
+          "code": null,
+          "read": true,
+          "request": "DOCUMENTS/a1b2c3d4-1111-4a11-8a11-111111111111.MD"
+        },
+        {
+          "code": null,
+          "read": true,
+          "request": "documents/A1B2C3D4-1111-4A11-8A11-111111111111.md"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "read": false,
+          "request": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md.bak"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "read": false,
+          "request": "documents/a1b2c3d4-1111-4a11-8a11-111111111111.markdown"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "read": false,
+          "request": "manifest.json"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+          "read": false,
+          "request": "VERSIONS"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+          "read": false,
+          "request": "案件材料索引.md"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+          "read": false,
+          "request": "SAFETY-REPORT.JSON"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "read": false,
+          "request": "documents/案件材料索引.md"
+        },
+        {
+          "code": "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+          "read": false,
+          "request": "documents/safety-report.json"
+        }
+      ],
+      "probeCodes": [
+        "SENSITIVE_ACCESS_INTERNAL_ENTRY",
+        "SENSITIVE_ACCESS_NOT_A_MATERIAL",
+        "SENSITIVE_ACCESS_NOT_IN_RELEASE",
+        "SENSITIVE_ACCESS_PATH_OUTSIDE_GRANT",
+        "SENSITIVE_ACCESS_REQUEST_INVALID"
+      ],
+      "probeCount": 25,
+      "published": {
+        "byteCount": 13586,
+        "entryCount": 9,
+        "releaseId": "5b1f0a34-7c62-4d51-9e83-1a2b3c4d5e6f",
+        "sourceFiles": [
+          "assets",
+          "documents",
+          "internal-notes.md"
+        ]
+      },
+      "reviewed": {
+        "safeBytes": 69,
+        "sourceBytes": 69
+      },
+      "searchHits": 5,
+      "searchScanned": 445
+    },
+    "entries": {
+      "count": 6,
+      "treePairs": 1,
+      "entryPairs": 0,
+      "order": [
+        "documents/a1b2c3d4-0000-4000-8000-000000000000.md",
+        "documents/a1b2c3d4-0000-4000-8000-000000000100.md",
+        "documents/a1b2c3d4-0000-4000-8000-000000000101.md",
+        "documents/a1b2c3d4-1111-4a11-8a11-111111111111.md",
+        "safety-report.json",
+        "案件材料索引.md"
+      ]
+    },
+    "mutations": [
+      {
+        "id": "the-internal-names-are-refused-late-as-not-in-the-release",
+        "intent": "记账名必须在问文件系统之前、按名字拒掉。撤掉这一句，`versions` 与 `current.json` 仍然会被拒——但拒它的是落点那一层，答成\"不在发布里\"。**结果一样，教出来的边界不一样**：调用方会以为\"列进清单就能读\"，而这条边界是\"从来没有交给你\"。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "every-probe-was-refused-with-the-code-it-was-written-against",
+          "a-search-scope-is-resolved-the-way-a-request-is",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "every-probe-was-refused-with-the-code-it-was-written-against",
+          "a-search-scope-is-resolved-the-way-a-request-is",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-landing-is-judged-by-kind-rather-than-by-component",
+        "intent": "Windows 目录联接不被 `os.path.islink` 报告（实测 False）而 `os.walk` 照样进去，所以\"落点是否还在被授予的目录里\"只能按分量比较。换成问\"这是不是链接\"，一条出界的联接会被答成\"在里面\"——而所有不涉及联接的请求都还答得对，这正是它不显眼的原因。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "a-junction-inside-the-grant-is-judged-by-where-it-lands",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-junction-inside-the-grant-is-judged-by-where-it-lands",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-walk-forgets-which-directories-it-has-entered",
+        "intent": "一个指回发布根的联接会让无记忆的走盘一次次重进同一棵树。撤掉身份记忆，结果不是\"错\"，而是\"进得更多\"——被具名失败的那一条量的正是两个计数（实测 320 与 5）。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "a-junction-pointing-back-at-the-grant-is-entered-once"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-junction-pointing-back-at-the-grant-is-entered-once"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-version-is-not-asked-to-be-sound-before-it-is-handed-over",
+        "intent": "读者拿到手之前必须自己重算一遍清单完整性：把字节与清单对不上这条撤掉，被追加过一行的版本会被照发不误，而摘要描述的是另一棵树。被具名失败的那一条量的是\"改过之后被拒、随后文件逐字节还原\"。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "a-version-edited-after-publication-is-refused",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-version-edited-after-publication-is-refused",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "a-column-is-counted-in-code-units-rather-than-code-points",
+        "intent": "列号的单位印在 pin 里（`code-points`），而两语言在补充平面字符处会错开一格。把码点计数换成码元计数，一处补充平面之后的命中会多算一列——而它在基本平面上给出的答案与正确实现完全相同，这也是这个陷阱的存在方式。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "a-search-finds-every-occurrence-and-no-others",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "a-search-finds-every-occurrence-and-no-others",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-index-drift-guard-fires-on-every-read",
+        "intent": "守卫 `INDEX_DRIFT` 说的是\"交出去的文本不是索引为之作保的那份文本\"。让它在每次读取时响：凡是需要读出一个发布才能往下走的场景都停了，所以被具名失败的是那几条种子检查——**它们的存在正是为了在这种时候说一句人话，而不是让扫描台以崩溃收场**。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "a-published-release-can-be-read-at-all",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": "SENSITIVE_ACCESS_INDEX_DRIFT",
+        "observedGuards": [
+          "SENSITIVE_ACCESS_INDEX_DRIFT"
+        ],
+        "caughtBy": [
+          "a-published-release-can-be-read-at-all",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-read-instability-guard-fires-on-every-read",
+        "intent": "守卫 `READ_UNSTABLE` 不由任何输入触发：它说的是走盘与解析器对同一批路径给出两个答案，而这只有在模块自己出错时才会发生。所以让它在每次读取时响，是它唯一能被观测到的办法。它现在在**前门**就响——`read_published` 要逐条验过清单里的每个名字都能被解析回自己，所以被具名失败的只有那两条\"必须先读出一个发布\"的检查；从前它响在探针电池里，失败集更大，而大不等于更有力。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "a-published-release-can-be-read-at-all",
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": "SENSITIVE_ACCESS_READ_UNSTABLE",
+        "observedGuards": [
+          "SENSITIVE_ACCESS_READ_UNSTABLE"
+        ],
+        "caughtBy": [
+          "a-published-release-can-be-read-at-all",
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "the-query-is-not-checked-against-the-length-bound",
+        "intent": "检索词的上限是一条边界而不是一条建议：撤掉它，超长检索词会被照搜不误。**这一条没有独立的扫描检查为它具名**——它由单元测试具名，所以失败集里只有单元测试那一格，这不是漏测，是这条边界的证据形态与别条不同。",
+        "control": false,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [
+          "the-engine-unit-suite-passes"
+        ],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [
+          "the-engine-unit-suite-passes"
+        ],
+        "unspent": [],
+        "verdict": "caught-as-declared",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      },
+      {
+        "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+        "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+        "control": true,
+        "anchorsUnique": true,
+        "anchorHits": [
+          1
+        ],
+        "expectedChecks": [],
+        "expectedGuard": null,
+        "observedGuards": [],
+        "caughtBy": [],
+        "unspent": [],
+        "verdict": "clean-control",
+        "ok": true,
+        "restored": true,
+        "applied": true
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "id": "the-internal-names-are-refused-late-as-not-in-the-release",
+      "intent": "记账名必须在问文件系统之前、按名字拒掉。撤掉这一句，`versions` 与 `current.json` 仍然会被拒——但拒它的是落点那一层，答成\"不在发布里\"。**结果一样，教出来的边界不一样**：调用方会以为\"列进清单就能读\"，而这条边界是\"从来没有交给你\"。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "every-probe-was-refused-with-the-code-it-was-written-against",
+        "a-search-scope-is-resolved-the-way-a-request-is",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "every-probe-was-refused-with-the-code-it-was-written-against",
+        "a-search-scope-is-resolved-the-way-a-request-is",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-landing-is-judged-by-kind-rather-than-by-component",
+      "intent": "Windows 目录联接不被 `os.path.islink` 报告（实测 False）而 `os.walk` 照样进去，所以\"落点是否还在被授予的目录里\"只能按分量比较。换成问\"这是不是链接\"，一条出界的联接会被答成\"在里面\"——而所有不涉及联接的请求都还答得对，这正是它不显眼的原因。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "a-junction-inside-the-grant-is-judged-by-where-it-lands",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-junction-inside-the-grant-is-judged-by-where-it-lands",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-walk-forgets-which-directories-it-has-entered",
+      "intent": "一个指回发布根的联接会让无记忆的走盘一次次重进同一棵树。撤掉身份记忆，结果不是\"错\"，而是\"进得更多\"——被具名失败的那一条量的正是两个计数（实测 320 与 5）。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "a-junction-pointing-back-at-the-grant-is-entered-once"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-junction-pointing-back-at-the-grant-is-entered-once"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-version-is-not-asked-to-be-sound-before-it-is-handed-over",
+      "intent": "读者拿到手之前必须自己重算一遍清单完整性：把字节与清单对不上这条撤掉，被追加过一行的版本会被照发不误，而摘要描述的是另一棵树。被具名失败的那一条量的是\"改过之后被拒、随后文件逐字节还原\"。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "a-version-edited-after-publication-is-refused",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-version-edited-after-publication-is-refused",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "a-column-is-counted-in-code-units-rather-than-code-points",
+      "intent": "列号的单位印在 pin 里（`code-points`），而两语言在补充平面字符处会错开一格。把码点计数换成码元计数，一处补充平面之后的命中会多算一列——而它在基本平面上给出的答案与正确实现完全相同，这也是这个陷阱的存在方式。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "a-search-finds-every-occurrence-and-no-others",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "a-search-finds-every-occurrence-and-no-others",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-index-drift-guard-fires-on-every-read",
+      "intent": "守卫 `INDEX_DRIFT` 说的是\"交出去的文本不是索引为之作保的那份文本\"。让它在每次读取时响：凡是需要读出一个发布才能往下走的场景都停了，所以被具名失败的是那几条种子检查——**它们的存在正是为了在这种时候说一句人话，而不是让扫描台以崩溃收场**。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "a-published-release-can-be-read-at-all",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": "SENSITIVE_ACCESS_INDEX_DRIFT",
+      "observedGuards": [
+        "SENSITIVE_ACCESS_INDEX_DRIFT"
+      ],
+      "caughtBy": [
+        "a-published-release-can-be-read-at-all",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-read-instability-guard-fires-on-every-read",
+      "intent": "守卫 `READ_UNSTABLE` 不由任何输入触发：它说的是走盘与解析器对同一批路径给出两个答案，而这只有在模块自己出错时才会发生。所以让它在每次读取时响，是它唯一能被观测到的办法。它现在在**前门**就响——`read_published` 要逐条验过清单里的每个名字都能被解析回自己，所以被具名失败的只有那两条\"必须先读出一个发布\"的检查；从前它响在探针电池里，失败集更大，而大不等于更有力。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "a-published-release-can-be-read-at-all",
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": "SENSITIVE_ACCESS_READ_UNSTABLE",
+      "observedGuards": [
+        "SENSITIVE_ACCESS_READ_UNSTABLE"
+      ],
+      "caughtBy": [
+        "a-published-release-can-be-read-at-all",
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "the-query-is-not-checked-against-the-length-bound",
+      "intent": "检索词的上限是一条边界而不是一条建议：撤掉它，超长检索词会被照搜不误。**这一条没有独立的扫描检查为它具名**——它由单元测试具名，所以失败集里只有单元测试那一格，这不是漏测，是这条边界的证据形态与别条不同。",
+      "control": false,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [
+        "the-engine-unit-suite-passes"
+      ],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [
+        "the-engine-unit-suite-passes"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    },
+    {
+      "id": "a-sentence-of-a-docstring-is-rewritten-and-nothing-else",
+      "intent": "对照组：只改一句文档字符串，扫描必须保持全绿",
+      "control": true,
+      "anchorsUnique": true,
+      "anchorHits": [
+        1
+      ],
+      "expectedChecks": [],
+      "expectedGuard": null,
+      "observedGuards": [],
+      "caughtBy": [],
+      "unspent": [],
+      "verdict": "clean-control",
+      "ok": true,
+      "restored": true,
+      "applied": true
+    }
+  ],
+  "contractSha256": "eefd64f823bbe2a25916461dc8743908058c8c72210e6b71e1dc55cd5d08dd4e",
+  "sourceSha256": {
+    "python-core/desensitizer_core/publish/agent_access.py": "f5159767959d2e876befd9903a60a2268a413a84b423c5074d8e66e533264959",
+    "python-core/desensitizer_core/publish/__init__.py": "cab676ec336845e335c32ac8d1f8d32b3b24ca693257be729c2c75c2f2cf2755",
+    "python-core/tests/test_agent_access.py": "eaa04804315c661864519044466b1a478f6c16862356916162994e702e80ac1f",
+    "desktop/shared/agent-access-contract.ts": "0d323d21a707e90b26e8afc2a6ac0c807e6849ad16680d505ab3db258093f0e8",
+    "tools/review/agent_access_harness.py": "a9c84f6545413bbd44e3d4a6e51cc16442a3b3f36fb61fb0b9595f07a09c1781",
+    "tools/review/export-agent-access-contracts.mjs": "29d972e32011de70e72bdadc3e7a2b7270d8d79299aee74c6f6af930c6b92216",
+    "tools/review/make-atomic-release-fixtures.mjs": "2bda59c9c146f5937cedede2c2e24bea1839e8f071e533efb97dd41942ea049c",
+    "contracts/publish/agent-access-v1.json": "2df90c692e65e2bc8daac68e360731efd6fe9b4a578dad1a383aa5f745058808",
+    "contracts/publish/agent-access-document-v1.json": "1467ec798170589071099062633500ee527d1a15ab6c4060f3b1940e559b9a7f",
+    "contracts/publish/agent-access-answer-v1.json": "225d311871c32e1da5ea927b5fbcc0554450da64b45ecb0a7a99488de32a732a",
+    "tests/product/fixtures/atomic-release-cases.json": "d32de1e16688272accd8b03e9df8c83ff9c37658252e4baac22b026b7445e007"
+  },
+  "knownLimitations": [
+    "本产物是 T07.5 的交付证据：只读 Agent 读取边界版本 agent-access-v1。被授予一个发布目录之后能读什么、能搜到什么、什么被拒绝，全部由 Python 引擎算出；TypeScript 侧只做词汇、名字折叠、段落坐标与形状校验，它不读盘。",
+    "**\"真实 Agent\"在这一层仍是空的宿主**：语料里的读者是一个只拿到目录路径的独立进程，它证明了\"有且仅有发布目录\"这一条权限下能读到什么，但**没有接入任何模型、没有 IPC、没有把这份目录交给一个会自己决定去读哪里的程序**。所以\"无法访问内部区\"这句在本产物里的含义是\"顺着授予的那条路径够不到\"，而不是\"一个自主程序不会换条路\"。",
+    "**请求电池只覆盖想得到的问法**：25 条探针覆盖了形状、分段、名字与格式四类，但\"所有可能的路径拼写\"不是一个能被枚举的集合。补上另一半的是`internal_tree_findings`——它从授予目录之上独立枚举一遍，所以\"那里确实有东西、而通过授予读不到\"是两边合起来才成立的。",
+    "Windows 目录联接不被 `os.path.islink` 报告（实测 False）而 `os.walk` 照样进去，实测只在本机这一种联接形态上做过：**文件符号链接沙箱不允许创建**（`WinError 14007`），**别的操作系统上的联接、绑定挂载与挂载点都没有被测**。判据比的是落点分量，而落点分量在别的平台上的语义没有被这份语料问到。",
+    "顺序规则（`pathOrder: utf8-bytes`）在这份语料里**只能靠发布树来证，读者手里那份清单测不到它**：发布树里有 1 对名字能让两种排法分道（两个补充平面／私用区 PNG），而读者的条目是十六进制编号与两个固定名字，一对都没有。这不是缺口而是一条测量结果，但它意味着**\"别的语言里任何一处自己排条目的地方\"都没有被测**。",
+    "检索是逐字匹配（两边 `casefold`）：**没有分词、没有近似、没有相关度排序**，所以\"检索完成\"在这份语料里的含义是\"每处字面命中都被报出且位置正确\"，不是\"找到了相关的材料\"。大小写折叠用的是 `casefold()`，它在少数区域相关的码点上与 `lower()` 不同，而只有 ASCII 与全角两种形状被测。",
+    "列号的单位印进 pin（`columnUnit: code-points`），本文件在补充平面字符之后实测过一次；**行长超过一行显示宽度时列号的语义（是列号还是字符偏移）没有被测**——语料里的段落都是短行。",
+    "段落划分规则印进 pin（`paragraphSplit: on-empty-lines`），**没有软换行、没有硬换行、没有缩进代码块、没有 Setext 标题的样本**：本层不解析 Markdown，它按空行划线，而\"一份真的 Markdown 里这种划法与渲染器一致\"没有被验证。",
+    "两个守卫码（`INDEX_DRIFT`、`READ_UNSTABLE`）不由任何输入触发：它们说的是模块自己前后矛盾，所以各由一个变异证一次，而不是靠编造输入去够；扫描台按名字认出守卫并继续，所以守卫响起时被具名失败的是具体那几条检查，不是一次崩溃。",
+    "上限（512 份材料、4 MiB 文本、200 处命中、256 字检索词）**只有检索词那一条被测到**，而且是由单元测试而非扫描台具名（见变异表里那条的意图）。另外三个上限**没有被这份语料触发过**：语料只有 4 份材料、几百字节。",
+    "夹具是合成的：一个版本、四份材料、五个段落，加一组名字探针。本层验证的是边界与坐标，**不是脱敏质量**；语料由 `make-atomic-release-fixtures.mjs` 生成并被 `--check` 绑定。",
+    "变异探针结束时引擎被逐字节还原，但验收台本身不跑全量产品套件；全量归因在验证文档里单独报告。"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,72 @@
+✔ the T07.4 status is the aggregate of its own checks, never a written-in conclusion (3.332ms)
+✔ every check explains itself in one line and no two share a name (2.8909ms)
+✔ each clause of the task has a check that measurably fails when it is broken (1.3934ms)
+✔ the interruption is a killed process, and the pointer is one of two byte strings (0.9713ms)
+✔ abstention is measured beside the repair it abstains from (0.6736ms)
+✔ the mutation table is an attribution and not a list of things that broke (0.7407ms)
+✔ the two guards are observed firing, not asserted to exist (0.7045ms)
+✔ the hashes are still the hashes of the files on disk (4.8653ms)
+✔ the artefact carries no release text and no path to this machine (1.0296ms)
+✔ the limits are stated rather than implied (0.7939ms)
+✖ the checked-in pin is what both implementations print (1.7899ms)
+✔ a stop belongs to exactly one stage and a guard to none of them (0.257ms)
+✖ the engine and this file answer one name and one version number the same way (0.3683ms)
+✔ the two order rules disagree about a name the corpus carries (0.1612ms)
+✔ the three shapes refuse the lies they are written against (3.983ms)
+✔ the corpus is what its generator produces (282.1724ms)
+✔ the declared in-place pointer mutation changes the actual checked writer before its switch (151.9421ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 15
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 843.7141
+
+✖ failing tests:
+
+test at tests\product\atomic-release-contract.test.mjs:60:1
+✖ the checked-in pin is what both implementations print (1.7899ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'rootFiles',
+  +   'messages'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/atomic-release-contract.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'rootFiles', 'messages' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\atomic-release-contract.test.mjs:95:1
+✖ the engine and this file answer one name and one version number the same way (0.3683ms)
+  AssertionError [ERR_ASSERTION]: ��.�ͣ� extension
+  
+  '.md' !== '.�ͣ�'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/atomic-release-contract.test.mjs:104:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '.md',
+    expected: '.�ͣ�',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

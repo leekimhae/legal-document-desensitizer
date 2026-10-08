@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "task": "T08.1",
+  "generatedAt": "2026-10-08T00:34:35.010Z",
+  "integrityVersion": "sensitive-integrity-v1",
+  "vaultVersion": "sensitive-vault-v1",
+  "cipherVersion": "vault-cipher-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "unitSuites": 2,
+    "unitTestCount": 158,
+    "batteryCaseCount": 16,
+    "batteryMismatchCount": 0,
+    "claimCount": 3,
+    "refusalCodeCount": 13,
+    "observedRefusalCodeCount": 10,
+    "tokenIssueCodeCount": 8,
+    "envelopeIssueCodeCount": 5,
+    "tokenVectorCount": 11,
+    "probeCount": 9,
+    "contractKeyCount": 15,
+    "goldenEntityCount": 2,
+    "goldenTokenCount": 2
+  },
+  "cases": [
+    {
+      "id": "the-honest-mapping-verifies",
+      "claim": null,
+      "expect": null,
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": true
+      },
+      "codes": [],
+      "raised": null
+    },
+    {
+      "id": "two-entities-that-share-a-token-are-refused",
+      "claim": "tokens",
+      "expect": "SENSITIVE_INTEGRITY_TOKEN_DUPLICATE",
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": false
+      },
+      "codes": [
+        "SENSITIVE_INTEGRITY_TOKEN_DUPLICATE"
+      ],
+      "raised": null
+    },
+    {
+      "id": "a-token-that-names-another-category-is-refused",
+      "claim": "tokens",
+      "expect": "SENSITIVE_INTEGRITY_TOKEN_LABEL_MISMATCH",
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": false
+      },
+      "codes": [
+        "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+        "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+        "SENSITIVE_INTEGRITY_TOKEN_LABEL_MISMATCH"
+      ],
+      "raised": null
+    },
+    {
+      "id": "a-token-whose-ordinal-belongs-to-nobody-is-refused",
+      "claim": "tokens",
+      "expect": "SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH",
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": false
+      },
+      "codes": [
+        "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+        "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+        "SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH"
+      ],
+      "raised": null
+    },
+    {
+      "id": "a-string-that-is-not-a-token-is-refused",
+      "claim": "tokens",
+      "expect": "SENSITIVE_INTEGRITY_TOKEN_MALFORMED",
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": false
+      },
+      "codes": [
+        "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+        "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+        "SENSITIVE_INTEGRITY_TOKEN_MALFORMED"
+      ],
+      "raised": null
+    },
+    {
+      "id": "a-finding-that-prints-another-entity-token-is-refused",
+      "claim": "tokens",
+      "expect": "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": false
+      },
+      "codes": [
+        "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH"
+      ],
+      "raised": null
+    },
+    {
+      "id": "a-finding-that-names-an-absent-entity-is-refused",
+      "claim": "tokens",
+      "expect": "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": false
+      },
+      "codes": [
+        "SENSITIVE_INTEGRITY_FINDING_ORPHANED"
+      ],
+      "raised": null
+    },
+    {
+      "id": "a-finding-that-carries-only-half-a-placement-is-refused",
+      "claim": "tokens",
+      "expect": "SENSITIVE_INTEGRITY_FINDING_UNPAIRED",
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": false
+      },
+      "codes": [
+        "SENSITIVE_INTEGRITY_FINDING_UNPAIRED"
+      ],
+      "raised": null
+    },
+    {
+      "id": "an-entity-outside-the-catalogue-is-refused",
+      "claim": "tokens",
+      "expect": "SENSITIVE_INTEGRITY_ENTITY_INVALID",
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": false
+      },
+      "codes": [
+        "SENSITIVE_INTEGRITY_ENTITY_INVALID",
+        "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+        "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH"
+      ],
+      "raised": null
+    },
+    {
+      "id": "an-abstention-is-not-a-fault",
+      "claim": null,
+      "expect": null,
+      "ok": true,
+      "claims": {
+        "binding": true,
+        "envelope": true,
+        "tokens": true
+      },
+      "codes": [],
+      "raised": null
+    },
+    {
+      "id": "one-flipped-ciphertext-byte-is-refused",
+      "claim": "envelope",
+      "expect": "SENSITIVE_VAULT_AUTH_FAILED",
+      "ok": true,
+      "claims": {
+        "binding": false,
+        "envelope": false,
+        "tokens": true
+      },
+      "codes": [
+        "SENSITIVE_VAULT_AUTH_FAILED"
+      ],
+      "raised": null
+    },
+    {
+      "id": "one-flipped-tag-byte-is-refused",
+      "claim": "envelope",
+      "expect": "SENSITIVE_VAULT_AUTH_FAILED",
+      "ok": true,
+      "claims": {
+        "binding": false,
+        "envelope": false,
+        "tokens": true
+      },
+      "codes": [
+        "SENSITIVE_VAULT_AUTH_FAILED"
+      ],
+      "raised": null
+    },
+    {
+      "id": "one-flipped-nonce-byte-is-refused",
+      "claim": "envelope",
+      "expect": "SENSITIVE_VAULT_AUTH_FAILED",
+      "ok": true,
+      "claims": {
+        "binding": false,
+        "envelope": false,
+        "tokens": true
+      },
+      "codes": [
+        "SENSITIVE_VAULT_AUTH_FAILED"
+      ],
+      "raised": null
+    },
+    {
+      "id": "a-wrong-master-does-not-verify",
+      "claim": "envelope",
+      "expect": "SENSITIVE_VAULT_AUTH_FAILED",
+      "ok": true,
+      "claims": {
+        "binding": false,
+        "envelope": false,
+        "tokens": true
+      },
+      "codes": [
+        "SENSITIVE_VAULT_AUTH_FAILED"
+      ],
+      "raised": null
+    },
+    {
+      "id": "an-envelope-relabelled-into-another-case-is-refused",
+      "claim": "binding",
+      "expect": "SENSITIVE_VAULT_REALM_MISMATCH",
+      "ok": true,
+      "claims": {
+        "binding": false,
+        "envelope": false,
+        "tokens": true
+      },
+      "codes": [
+        "SENSITIVE_VAULT_AUTH_FAILED",
+        "SENSITIVE_VAULT_REALM_MISMATCH"
+      ],
+      "raised": null
+    },
+    {
+      "id": "an-envelope-with-another-cases-salt-is-refused",
+      "claim": "binding",
+      "expect": "SENSITIVE_VAULT_AUTH_FAILED",
+      "ok": true,
+      "claims": {
+        "binding": false,
+        "envelope": false,
+        "tokens": true
+      },
+      "codes": [
+        "SENSITIVE_VAULT_AUTH_FAILED"
+      ],
+      "raised": null
+    }
+  ],
+  "claimsCovered": {
+    "tokens": [
+      "two-entities-that-share-a-token-are-refused",
+      "a-token-that-names-another-category-is-refused",
+      "a-token-whose-ordinal-belongs-to-nobody-is-refused",
+      "a-string-that-is-not-a-token-is-refused",
+      "a-finding-that-prints-another-entity-token-is-refused",
+      "a-finding-that-names-an-absent-entity-is-refused"
+    ],
+    "envelope": [
+      "one-flipped-ciphertext-byte-is-refused",
+      "one-flipped-tag-byte-is-refused",
+      "one-flipped-nonce-byte-is-refused",
+      "a-wrong-master-does-not-verify"
+    ],
+    "binding": [
+      "an-envelope-relabelled-into-another-case-is-refused",
+      "an-envelope-with-another-cases-salt-is-refused"
+    ]
+  },
+  "probes": [
+    {
+      "id": "two-entities-that-share-a-token-are-refused-on-the-engine-entry-point",
+      "claim": "tokens",
+      "code": "SENSITIVE_INTEGRITY_TOKEN_DUPLICATE",
+      "fingerprint": "2ad3c6b4d1ac3ee2",
+      "ok": true
+    },
+    {
+      "id": "a-token-whose-ordinal-belongs-to-nobody-is-refused-on-the-engine-entry-point",
+      "claim": "tokens",
+      "code": "SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH",
+      "fingerprint": "c4dce1b0997c84d6",
+      "ok": true
+    },
+    {
+      "id": "a-finding-printing-another-entity-token-is-refused-on-the-engine-entry-point",
+      "claim": "tokens",
+      "code": "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+      "fingerprint": "abd22c44965f8476",
+      "ok": true
+    },
+    {
+      "id": "one-flipped-ciphertext-byte-is-refused-on-the-engine-entry-point",
+      "claim": "envelope",
+      "code": "SENSITIVE_VAULT_AUTH_FAILED",
+      "fingerprint": "1d4b93e991e9358e",
+      "ok": true
+    },
+    {
+      "id": "one-flipped-tag-byte-is-refused-on-the-engine-entry-point",
+      "claim": "envelope",
+      "code": "SENSITIVE_VAULT_AUTH_FAILED",
+      "fingerprint": "ebb3e6f67074ea49",
+      "ok": true
+    },
+    {
+      "id": "one-flipped-nonce-byte-is-refused-on-the-engine-entry-point",
+      "claim": "envelope",
+      "code": "SENSITIVE_VAULT_AUTH_FAILED",
+      "fingerprint": "7ad1b6dd93c0d210",
+      "ok": true
+    },
+    {
+      "id": "a-wrong-master-of-sufficient-length-is-refused-on-the-engine-entry-point",
+      "claim": "envelope",
+      "code": "SENSITIVE_VAULT_AUTH_FAILED",
+      "fingerprint": "b8035888f84ecaaf",
+      "ok": true
+    },
+    {
+      "id": "an-envelope-relabelled-into-another-case-is-refused-on-the-engine-entry-point",
+      "claim": "binding",
+      "code": "SENSITIVE_VAULT_REALM_MISMATCH",
+      "fingerprint": "113647beb346fa47",
+      "ok": true
+    },
+    {
+      "id": "an-envelope-carrying-another-cases-salt-is-refused-on-the-engine-entry-point",
+      "claim": "binding",
+      "code": "SENSITIVE_VAULT_AUTH_FAILED",
+      "fingerprint": "a06264743a33b965",
+      "ok": true
+    }
+  ],
+  "contract": {
+    "path": "contracts/sensitive/mapping-integrity-v1.json",
+    "sha256": "b9fa38a9a299513ff142b88e6744fe76895f13ab3afdb4cbbd969fa199c510c2",
+    "issueCodes": [
+      "SENSITIVE_INTEGRITY_ENTITY_INVALID",
+      "SENSITIVE_INTEGRITY_TOKEN_MALFORMED",
+      "SENSITIVE_INTEGRITY_TOKEN_DUPLICATE",
+      "SENSITIVE_INTEGRITY_TOKEN_LABEL_MISMATCH",
+      "SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH",
+      "SENSITIVE_INTEGRITY_FINDING_UNPAIRED",
+      "SENSITIVE_INTEGRITY_FINDING_ORPHANED",
+      "SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH",
+      "SENSITIVE_INTEGRITY_ENVELOPE_DIGEST_MISMATCH",
+      "SENSITIVE_VAULT_AUTH_FAILED",
+      "SENSITIVE_VAULT_REALM_MISMATCH",
+      "SENSITIVE_VAULT_INPUT_INVALID",
+      "SENSITIVE_INTEGRITY_BINDING_DECLARATION_DRIFT"
+    ],
+    "claims": [
+      "tokens",
+      "envelope",
+      "binding"
+    ],
+    "tokenLabels": [
+      "id_card",
+      "credit_code",
+      "bank_card",
+      "plate",
+      "phone",
+      "email",
+      "name",
+      "organization",
+      "court",
+      "case_number",
+      "address",
+      "account"
+    ]
+  },
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+    "python-core/desensitizer_core/sensitive/verify.py": "7465b7a1f3ad069bd5f6c3ffaa8ea9a45a83ddd2edb450eebf72775a7fd037e3",
+    "tools/sensitive/sensitive_harness.py": "5c40d1a4351623729895cb3909042cae29b3b61257fb0dc93417f192e34ec10e",
+    "tools/sensitive/export-integrity-contract.mjs": "9d3ef0313466aba8fe71bff9a23b6e54861079d9634affb8811aa9d72a6d40de",
+    "python-core/tests/test_sensitive_verify.py": "f54a9fcdaa90efb7327ed36d351c3318330c4b85edf0ac71c9e04aacdc538e53",
+    "desktop/shared/sensitive-contract.ts": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0"
+  },
+  "mutations": [
+    {
+      "id": "M1",
+      "file": "python-core/desensitizer_core/sensitive/verify.py",
+      "change": "verify_tokens 不再对重复代称报 TOKEN_DUPLICATE",
+      "declared": [
+        "unit-test_sensitive_verify",
+        "every-declared-case-holds",
+        "every-refusal-code-the-layer-can-report-is-reachable",
+        "two-entities-that-share-a-token-are-refused-on-the-engine-entry-point",
+        "every-probe-holds"
+      ],
+      "observed": [
+        "unit-test_sensitive_verify",
+        "every-declared-case-holds",
+        "every-refusal-code-the-layer-can-report-is-reachable",
+        "two-entities-that-share-a-token-are-refused-on-the-engine-entry-point",
+        "every-probe-holds"
+      ],
+      "note": "首轮跑出 6 条红，多出的 the-artifact-records-no-key-material-and-no-absolute-path 与 every-probe-holds 的自述同 ok 相反——两处真缺陷，已修，见 M1 的两次重放。"
+    },
+    {
+      "id": "M2",
+      "file": "python-core/desensitizer_core/sensitive/verify.py",
+      "change": "verify_envelope 不再重开信封，改为信任存储的密文与标签",
+      "declared": [
+        "unit-test_sensitive_verify",
+        "every-declared-case-holds",
+        "one-flipped-ciphertext-byte-is-refused-on-the-engine-entry-point",
+        "one-flipped-tag-byte-is-refused-on-the-engine-entry-point",
+        "one-flipped-nonce-byte-is-refused-on-the-engine-entry-point",
+        "a-wrong-master-of-sufficient-length-is-refused-on-the-engine-entry-point",
+        "every-probe-holds"
+      ],
+      "observed": [
+        "unit-test_sensitive_verify",
+        "every-declared-case-holds",
+        "one-flipped-ciphertext-byte-is-refused-on-the-engine-entry-point",
+        "one-flipped-tag-byte-is-refused-on-the-engine-entry-point",
+        "one-flipped-nonce-byte-is-refused-on-the-engine-entry-point",
+        "a-wrong-master-of-sufficient-length-is-refused-on-the-engine-entry-point",
+        "every-probe-holds"
+      ],
+      "note": "every-refusal-code 那条没有跟着红：SENSITIVE_VAULT_AUTH_FAILED 仍由异案盐那条用例触发，可达性不受这一处影响——事先想清楚因果，才没把\"多出的红\"当成好消息。"
+    },
+    {
+      "id": "M3",
+      "file": "python-core/desensitizer_core/sensitive/verify.py",
+      "change": "verify_case_binding 重建关联数据时丢掉 kind 分量",
+      "declared": [
+        "unit-test_sensitive_verify",
+        "the-associated-data-is-what-the-contract-declares"
+      ],
+      "observed": [
+        "unit-test_sensitive_verify",
+        "the-associated-data-is-what-the-contract-declares"
+      ],
+      "note": "修好关联数据那条检查之前，这个变异一条红都测不出：原检查自己重建了一遍再跟自己比，实际只在测 vault.py 与 vault.py 一致。修复后失败集才等于声明集。"
+    },
+    {
+      "id": "M4",
+      "file": "desktop/shared/sensitive-contract.ts",
+      "change": "tokenParts 两道防线同时失效：按 \\p{Nd} 收数字，并把全角数字归一化成半角",
+      "declared": [
+        "both-languages-agree-about-what-a-token-is, including-the-full-width-trap",
+        "the-artifact-explains-every-check-and-records-its-limits"
+      ],
+      "observed": [
+        "both-languages-agree-about-what-a-token-is, including-the-full-width-trap",
+        "the-artifact-explains-every-check-and-records-its-limits"
+      ],
+      "note": "前两次尝试（改 /\\d/、只改 /\\p{Nd}/u）都是无效变异——行为没变，因为 JS 的 \\d 不匹配全角、Number() 也不认全角，第二道防线兜住了。无效变异不是检查失效，三次才拿到一次有效变异。"
+    },
+    {
+      "id": "M5",
+      "file": "tools/sensitive/sensitive_harness.py",
+      "change": "_flip 不再翻转任何字节（翻字节用例全部变成完好信封）",
+      "declared": [
+        "every-declared-case-holds",
+        "one-flipped-ciphertext-byte-is-refused-on-the-engine-entry-point",
+        "one-flipped-tag-byte-is-refused-on-the-engine-entry-point",
+        "one-flipped-nonce-byte-is-refused-on-the-engine-entry-point",
+        "every-probe-holds"
+      ],
+      "observed": [
+        "every-declared-case-holds",
+        "one-flipped-ciphertext-byte-is-refused-on-the-engine-entry-point",
+        "one-flipped-tag-byte-is-refused-on-the-engine-entry-point",
+        "one-flipped-nonce-byte-is-refused-on-the-engine-entry-point",
+        "every-probe-holds"
+      ],
+      "note": "单测不受影响：test_sensitive_verify.py 里的 _flip 是它自己的局部函数，与 harness 同名不同源。"
+    },
+    {
+      "id": "M6",
+      "file": "python-core/desensitizer_core/sensitive/verify.py",
+      "change": "verify_finding_tokens 不再检查出现处指向的实体是否存在",
+      "declared": [
+        "unit-test_sensitive_verify",
+        "every-declared-case-holds",
+        "every-refusal-code-the-layer-can-report-is-reachable"
+      ],
+      "observed": [
+        "unit-test_sensitive_verify",
+        "every-declared-case-holds",
+        "every-refusal-code-the-layer-can-report-is-reachable"
+      ],
+      "note": "没有对应探针：PROBES 只钉住 9 条具名用例，a-finding-that-names-an-absent-entity-is-refused 不在其中，所以失败集到此为止——声明时就算清了。"
+    },
+    {
+      "id": "M7",
+      "file": "python-core/desensitizer_core/sensitive/verify.py",
+      "change": "对照：只在文件里加一行注释，行为不变",
+      "declared": [],
+      "observed": [],
+      "note": "对照必须全绿。它绿了，说明这套检查响应的是行为而不是文件哈希——否则源码绑定会让任何改动无差别变红，变异测试就失去意义。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "unit-test_sensitive_verify",
+      "ok": true,
+      "detail": "test_sensitive_verify.py 通过（Ran 45 tests, OK）"
+    },
+    {
+      "id": "unit-test_sensitive_vault",
+      "ok": true,
+      "detail": "test_sensitive_vault.py 通过（Ran 113 tests, OK）"
+    },
+    {
+      "id": "the-battery-runs",
+      "ok": true,
+      "detail": "完整性电池返回 16 条用例"
+    },
+    {
+      "id": "every-declared-case-holds",
+      "ok": true,
+      "detail": "16 条用例在引擎真实入口处表现符合声明"
+    },
+    {
+      "id": "the-honest-mapping-passes-all-three-claims-so-the-refusals-mean-something",
+      "ok": true,
+      "detail": "完好映射的三项断言全部成立：{\"binding\":true,\"envelope\":true,\"tokens\":true}，且未报告任何问题"
+    },
+    {
+      "id": "an-abstention-is-not-reported-as-a-defect",
+      "ok": true,
+      "detail": "引擎弃权的那一处（既无实体也无代称）未被报为缺陷"
+    },
+    {
+      "id": "the-declared-cases-belong-to-the-claims-they-test",
+      "ok": true,
+      "detail": "三条断言各由 6/4/2 条用例覆盖，且每条用例声明的断言与它实际测的断言一致"
+    },
+    {
+      "id": "every-refusal-code-the-layer-can-report-is-reachable",
+      "ok": true,
+      "detail": "产物中观测到 10 类拒绝码，覆盖了除 3 条构造性拒绝之外的全部词汇：SENSITIVE_INTEGRITY_ENTITY_INVALID、SENSITIVE_INTEGRITY_FINDING_ORPHANED、SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH、SENSITIVE_INTEGRITY_FINDING_UNPAIRED、SENSITIVE_INTEGRITY_TOKEN_DUPLICATE、SENSITIVE_INTEGRITY_TOKEN_LABEL_MISMATCH、SENSITIVE_INTEGRITY_TOKEN_MALFORMED、SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH、SENSITIVE_VAULT_AUTH_FAILED、SENSITIVE_VAULT_REALM_MISMATCH"
+    },
+    {
+      "id": "the-battery-can-declare-a-failure",
+      "ok": true,
+      "detail": "14 条用例声明了必须失败在某条断言与某个拒绝码上，另有 2 条（完好映射、弃权）声明必须全部通过"
+    },
+    {
+      "id": "the-integrity-contract-agrees-across-three-languages",
+      "ok": true,
+      "detail": "Python 引擎、contracts/sensitive/mapping-integrity-v1.json 与 TypeScript 副本三方一致（含 13 类拒绝码、12 类代称字样）"
+    },
+    {
+      "id": "the-pinned-contract-is-valid-under-its-own-schema",
+      "ok": true,
+      "detail": "入库契约通过其自身 schema 的校验"
+    },
+    {
+      "id": "a-tampered-pin-is-refused-by-the-schema",
+      "ok": true,
+      "detail": "3 份被篡改的契约全部被 schema 拒绝"
+    },
+    {
+      "id": "the-pin-generator-refuses-to-write-a-stale-pin",
+      "ok": true,
+      "detail": "自带生成器的 --check 确认入库契约与引擎当前输出一致"
+    },
+    {
+      "id": "every-integrity-refusal-code-has-a-sentence",
+      "ok": true,
+      "detail": "13 类本层拒绝码与 3 类沿用金库词汇的拒绝码各有中文说明"
+    },
+    {
+      "id": "the-token-and-envelope-code-sets-partition-the-layer-without-overlapping",
+      "ok": true,
+      "detail": "代称一侧 8 码、信封一侧 5 码，两侧不相交，合并后无重复"
+    },
+    {
+      "id": "both-languages-agree-about-what-a-token-is, including-the-full-width-trap",
+      "ok": true,
+      "detail": "11 条代称向量在 Python 与 TypeScript 两侧答案相同，且都与声明一致（含 8 条必须被拒的向量）"
+    },
+    {
+      "id": "the-naive-digit-test-would-accept-the-trap",
+      "ok": true,
+      "detail": "按 Number.isInteger(Number(...)) 的朴素写法会接受「【姓名０】」与「【姓名１】」，两种语言都必须手工按码点判断才与之相反"
+    },
+    {
+      "id": "the-associated-data-is-what-the-contract-declares",
+      "ok": true,
+      "detail": "按契约声明的 3 个组成部分（vaultVersion、kind、caseId）重建，重建值与引擎访问器逐字节一致，且验证层报出的组成部分与契约相同"
+    },
+    {
+      "id": "each-mutation-failed-exactly-where-it-was-declared-to",
+      "ok": true,
+      "detail": "7 处变异（含 1 处对照）的失败集逐条等于事先声明集：M1:5、M2:7、M3:2、M4:2、M5:5、M6:3、M7:0"
+    },
+    {
+      "id": "the-mutation-run-left-the-sources-byte-for-byte-as-they-were",
+      "ok": true,
+      "detail": "每处变异都点名了被改的文件与改法，收尾后三份源文件与基线逐字节相同，验收台复跑全绿"
+    },
+    {
+      "id": "two-entities-that-share-a-token-are-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "tokens 断言在引擎真实入口处被具名拒绝为 SENSITIVE_INTEGRITY_TOKEN_DUPLICATE"
+    },
+    {
+      "id": "a-token-whose-ordinal-belongs-to-nobody-is-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "tokens 断言在引擎真实入口处被具名拒绝为 SENSITIVE_INTEGRITY_TOKEN_ORDINAL_MISMATCH"
+    },
+    {
+      "id": "a-finding-printing-another-entity-token-is-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "tokens 断言在引擎真实入口处被具名拒绝为 SENSITIVE_INTEGRITY_FINDING_TOKEN_MISMATCH"
+    },
+    {
+      "id": "one-flipped-ciphertext-byte-is-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "envelope 断言在引擎真实入口处被具名拒绝为 SENSITIVE_VAULT_AUTH_FAILED"
+    },
+    {
+      "id": "one-flipped-tag-byte-is-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "envelope 断言在引擎真实入口处被具名拒绝为 SENSITIVE_VAULT_AUTH_FAILED"
+    },
+    {
+      "id": "one-flipped-nonce-byte-is-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "envelope 断言在引擎真实入口处被具名拒绝为 SENSITIVE_VAULT_AUTH_FAILED"
+    },
+    {
+      "id": "a-wrong-master-of-sufficient-length-is-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "envelope 断言在引擎真实入口处被具名拒绝为 SENSITIVE_VAULT_AUTH_FAILED"
+    },
+    {
+      "id": "an-envelope-relabelled-into-another-case-is-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "binding 断言在引擎真实入口处被具名拒绝为 SENSITIVE_VAULT_REALM_MISMATCH"
+    },
+    {
+      "id": "an-envelope-carrying-another-cases-salt-is-refused-on-the-engine-entry-point",
+      "ok": true,
+      "detail": "binding 断言在引擎真实入口处被具名拒绝为 SENSITIVE_VAULT_AUTH_FAILED"
+    },
+    {
+      "id": "every-probe-holds",
+      "ok": true,
+      "detail": "9 条探针在引擎真实入口处表现符合声明"
+    },
+    {
+      "id": "the-three-claims-are-each-probed-from-outside",
+      "ok": true,
+      "detail": "三条断言各有探针：tokens、envelope、binding"
+    },
+    {
+      "id": "the-verifier-accepts-the-resolution-layers-own-output",
+      "ok": true,
+      "detail": "跨文书解析产出的 2 个实体的代称在真实回执上通过唯一性校验"
+    },
+    {
+      "id": "the-engines-own-tokens-are-unique-and-well-formed",
+      "ok": true,
+      "detail": "2 个代称互不相同、形状成立，且序号与实体序号一致"
+    },
+    {
+      "id": "the-artifact-records-no-key-material-and-no-absolute-path",
+      "ok": true,
+      "detail": "产物中不含 5 项密钥材料或还原值，且不含绝对路径与构建路径"
+    },
+    {
+      "id": "the-handover-to-later-boards-is-named",
+      "ok": true,
+      "detail": "已知限制点名了 T08.2、T08.3、T08.4 与 artifacts/T05.5/，不留隐含工作"
+    },
+    {
+      "id": "the-eight-requirements-are-each-pinned-by-named-checks",
+      "ok": true,
+      "detail": "三项交付要求各由 4/4/3 条具名检查钉住，逐条出现在产物里"
+    },
+    {
+      "id": "the-artifact-explains-every-check-and-records-its-limits",
+      "ok": true,
+      "detail": "36 条检查各有自述且标识唯一，8 条已知限制已记录，无失败检查在自述中报成功"
+    }
+  ],
+  "knownLimitations": [
+    "本产物是 T08.1 的交付证据：完整性校验版本 sensitive-integrity-v1、代称唯一性 token-uniqueness-v1、信封完整性 envelope-integrity-v1、案件绑定 case-binding-v1，站在 sensitive-vault-v1 与 vault-cipher-v1 之上。引擎整体验收仍是 artifacts/T05.1/，跨文书解析是 artifacts/T05.4/，金库是 artifacts/T05.5/。",
+    "本层只回答「这份产物是不是它自称的东西」，不回答「这份产物够不够」：一个代称唯一、校验和成立、绑定正确的映射，仍然可能漏掉某个实体或把某个值归错类别。完整性不是正确性，后者由 T05.4 与 T05.3 各自负责。",
+    "校验和的重算用的是本仓库的标准库 AES-256-GCM 实现，它与 OpenSSL 的逐字节一致由 artifacts/T05.5/ 交叉验证；本层不重复那次比对，只依赖它。若该实现有误，两层的证据会同向出错——这是验收分层本身的已知边界。",
+    "SENSITIVE_INTEGRITY_ENVELOPE_DIGEST_MISMATCH 与 SENSITIVE_INTEGRITY_BINDING_DECLARATION_DRIFT 在本轮电池中未被触发：前者要求信封整体与签发摘要不符而各字段仍各自合法（GCM 先拒绝，摘要检查是其后的第二意见），后者要求契约声明的组成与实际使用的不一致（本轮契约与实现一致）。两条都由单元测试直接覆盖，在变异测试中各有一次真的响过，故不是在册却无人走的路径。",
+    "SENSITIVE_VAULT_INPUT_INVALID 在电池中的触发者是「结构不合法的信封」，它在到达校验和之前就被 _checked_envelope 拒掉——这条顺序是有意的（先问形状再问密码），所以它无法与「校验和失败」在同一条用例上同时观测。",
+    "代称唯一性只覆盖 T05.4 全案实体表与解析层回执上的发现。扫描层的 suggestedToken 是逐文书编号、不是全案代称（scan.py 的注释写明），把它当全案身份来查会得到相反的结论，本层不这样做。",
+    "本层持有调用方传入的主密钥，并在校验期间从中派生出案件密钥；它不缓存、不落盘、不写日志，但「谁可以持有主密钥」仍是宿主的供给问题，与 artifacts/T05.5/ 的已知限制同源。",
+    "恢复流程本身（何时允许复原、复原后输出到哪里、失败如何安全关闭）属 T08.2；审计日志与发布签署属 T08.3 与 T08.4。本层不写日志、不发布、不接触文件系统。"
+  ],
+  "status": "passed"
+}

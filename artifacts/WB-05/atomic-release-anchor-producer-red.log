@@ -1,0 +1,51 @@
+# run-atomic-release-acceptance: node tools/review/run-atomic-release-acceptance.mjs
+# timeout 2700000ms
+[08:28:24] the engine unit suite (test_atomic_release.py)
+[08:28:30] the sweep, on the unrestored engine
+[08:28:34] the fixture and the contract pins, asked of their own generators
+[08:28:35] (D) eight interrupted publishes, each killed at one checkpoint
+[08:28:35] (D) checkpoint staging-created
+[08:28:36] (D) checkpoint candidate-filled
+[08:28:37] (D) checkpoint candidate-prepared
+[08:28:38] (D) checkpoint version-committed
+[08:28:39] (D) checkpoint pointer-written
+[08:28:40] (D) checkpoint pointer-switched
+[08:28:41] (D) checkpoint instructions-written
+[08:28:42] (D) checkpoint done
+[08:28:43] mutation 1/9 the-candidate-is-staged-inside-the-release-root: applying
+[08:28:43] mutation 1: engine written, sweeping under it
+[08:28:47] mutation 1: unit suite under the mutation
+[08:28:51] mutation 1: restored
+[08:28:51] mutation 2/9 a-taken-version-number-is-not-asked-about: applying
+[08:28:51] mutation 2: engine written, sweeping under it
+[08:28:55] mutation 2: unit suite under the mutation
+[08:28:58] mutation 2: restored
+[08:28:58] mutation 3/9 the-pointer-is-written-in-place: applying
+[08:28:58] mutation 4/9 the-candidate-drift-guard-is-removed: applying
+[08:28:58] mutation 4: engine written, sweeping under it
+[08:29:02] mutation 4: unit suite under the mutation
+[08:29:05] mutation 4: restored
+[08:29:05] mutation 5/9 the-candidate-drift-guard-fires-on-every-commit: applying
+[08:29:05] mutation 5: engine written, sweeping under it
+[08:29:06] mutation 5: unit suite under the mutation
+[08:29:07] mutation 5: restored
+[08:29:07] mutation 6/9 the-pointer-drift-guard-fires-on-every-switch: applying
+[08:29:07] mutation 6: engine written, sweeping under it
+[08:29:08] mutation 6: unit suite under the mutation
+[08:29:10] mutation 6: restored
+[08:29:10] mutation 7/9 recovery-picks-a-version-when-there-is-more-than-one: applying
+[08:29:10] mutation 7: engine written, sweeping under it
+[08:29:13] mutation 7: unit suite under the mutation
+[08:29:17] mutation 7: restored
+[08:29:17] mutation 8/9 the-ledger-does-not-remember-where-the-release-came-from: applying
+[08:29:17] mutation 8: engine written, sweeping under it
+[08:29:20] mutation 8: unit suite under the mutation
+[08:29:24] mutation 8: restored
+[08:29:24] mutation 9/9 a-sentence-of-a-docstring-is-rewritten-and-nothing-else: applying
+[08:29:24] mutation 9: engine written, sweeping under it
+[08:29:27] mutation 9: unit suite under the mutation
+[08:29:31] mutation 9: restored
+[08:29:35] the table
+failed: 75/77 checks, 7 caught-as-declared, 1 clean-control, guards observed: SENSITIVE_PUBLISH_CANDIDATE_DRIFT,SENSITIVE_PUBLISH_POINTER_DRIFT
+  FAILED eight-mutations-were-declared-before-any-of-them-was-applied: 9 个变异，其中 8 个声明了失败集，锚点逐条唯一
+  FAILED every-mutation-was-caught-by-the-check-that-named-it: ["the-candidate-is-staged-inside-the-release-root:caught-as-declared","a-taken-version-number-is-not-asked-about:caught-as-declared","the-pointer-is-written-in-place:anchor-not-unique","the-candidate-drift-guard-is-removed:caught-as-declared","the-candidate-drift-guard-fires-on-every-commit:caught-as-declared","the-pointer-drift-guard-fires-on-every-switch:caught-as-declared","recovery-picks-a-ver

@@ -1,0 +1,1130 @@
+{
+  "schemaVersion": 1,
+  "task": "T08.2",
+  "generatedAt": "2026-10-08T00:34:36.779Z",
+  "recoveryVersion": "sensitive-recovery-v1",
+  "warningVersion": "recovery-warning-v1",
+  "grantVersion": "recovery-grant-v1",
+  "vaultVersion": "sensitive-vault-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "measurements": {
+    "unitSuites": 2,
+    "unitTestCount": 178,
+    "batteryCaseCount": 22,
+    "batteryDisagreementCount": 0,
+    "namedRefusalCount": 14,
+    "observedRefusalCount": 14,
+    "warningFactCount": 5,
+    "stepCount": 4,
+    "targetVectorCount": 16,
+    "targetVerdictKinds": 3,
+    "contractKeyCount": 16,
+    "categoryCount": 12
+  },
+  "cases": [
+    {
+      "caseId": "honest",
+      "declared": {
+        "fileWritten": true,
+        "refused": null,
+        "reopenCalls": 1,
+        "unsealCalls": 1
+      },
+      "observed": {
+        "cause": null,
+        "closed": true,
+        "fileWritten": true,
+        "keyLoaded": false,
+        "refused": null,
+        "reopenCalls": 1,
+        "residue": [
+          "recovered-mapping.json"
+        ],
+        "spent": true,
+        "unsealCalls": 1,
+        "witnessed": {
+          "actor": "刘律师",
+          "caseId": "case-recovery",
+          "categories": [
+            "id_card",
+            "name"
+          ],
+          "containerSha256": "d3b0e951b764960cb7634d951f28cf8a24f23ea6ac1d38c639ee9529ddf83265",
+          "fileName": "recovered-mapping.json",
+          "operationId": "12345678-1234-4234-8234-123456789abc",
+          "plaintextBytes": 995,
+          "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5",
+          "receiptVersion": "recovery-receipt-v1",
+          "recordCount": 2,
+          "recoveryVersion": "sensitive-recovery-v1",
+          "section": "04_审计与恢复",
+          "valueCount": 2,
+          "warningSha256": "d6dfab9f56716d080dc0acc3552f3a64837b523008213bffacdc27d5b4065a10"
+        }
+      },
+      "watch": []
+    },
+    {
+      "caseId": "confirmation-required",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED"
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "warning-absent",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_WARNING_ABSENT"
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_WARNING_ABSENT",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "warning-drift",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_WARNING_DRIFT"
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_WARNING_DRIFT",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "acknowledgement-mismatch",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH"
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "confirmation-replay",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_CONFIRMATION_REPLAY"
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_CONFIRMATION_REPLAY",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "publish-forbidden",
+      "declared": {
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN",
+        "reopenCalls": 0,
+        "unsealCalls": 0
+      },
+      "observed": {
+        "cause": "SENSITIVE_VAULT_PUBLISH_FORBIDDEN",
+        "closed": false,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN",
+        "reopenCalls": 0,
+        "residue": [],
+        "spent": false,
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": [
+        "reopenCalls",
+        "unsealCalls"
+      ]
+    },
+    {
+      "caseId": "target-forbidden",
+      "declared": {
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+        "reopenCalls": 0,
+        "unsealCalls": 0
+      },
+      "observed": {
+        "cause": "SENSITIVE_VAULT_TARGET_FORBIDDEN",
+        "closed": false,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+        "reopenCalls": 0,
+        "residue": [],
+        "spent": false,
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": [
+        "reopenCalls",
+        "unsealCalls"
+      ]
+    },
+    {
+      "caseId": "target-name-forbidden",
+      "declared": {
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+        "reopenCalls": 0
+      },
+      "observed": {
+        "cause": null,
+        "closed": false,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+        "reopenCalls": 0,
+        "residue": [],
+        "spent": false,
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "decrypt-failed",
+      "declared": {
+        "cause": "SENSITIVE_VAULT_AUTH_FAILED",
+        "closed": true,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_DECRYPT_FAILED",
+        "reopenCalls": 1,
+        "residue": [],
+        "unsealCalls": 1
+      },
+      "observed": {
+        "cause": "SENSITIVE_VAULT_AUTH_FAILED",
+        "closed": true,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_DECRYPT_FAILED",
+        "reopenCalls": 1,
+        "residue": [],
+        "spent": true,
+        "unsealCalls": 1,
+        "witnessed": null
+      },
+      "watch": [
+        "unsealCalls"
+      ]
+    },
+    {
+      "caseId": "grant-spent",
+      "declared": {
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_GRANT_SPENT"
+      },
+      "observed": {
+        "cause": null,
+        "closed": true,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_GRANT_SPENT",
+        "reopenCalls": 0,
+        "residue": [],
+        "spent": true,
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "grant-unknown",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_GRANT_UNKNOWN",
+        "reopenCalls": 0
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_GRANT_UNKNOWN",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "realm-mismatch",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_REALM_MISMATCH",
+        "reopenCalls": 0
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_REALM_MISMATCH",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "grant-retargeted",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH",
+        "reopenCalls": 0
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "grant-not-portable",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_GRANT_UNKNOWN",
+        "reopenCalls": 0
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_GRANT_UNKNOWN",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "session-closed",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_SESSION_CLOSED",
+        "reopenCalls": 0
+      },
+      "observed": {
+        "cause": null,
+        "closed": true,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_SESSION_CLOSED",
+        "reopenCalls": 0,
+        "residue": [],
+        "spent": false,
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "close-before-confirm",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_SESSION_CLOSED"
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_SESSION_CLOSED",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "short-master",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_INPUT_INVALID",
+        "reopenCalls": 0
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_INPUT_INVALID",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "callback-invalid",
+      "declared": {
+        "refused": "SENSITIVE_RECOVERY_INPUT_INVALID",
+        "reopenCalls": 0
+      },
+      "observed": {
+        "cause": null,
+        "fileWritten": false,
+        "refused": "SENSITIVE_RECOVERY_INPUT_INVALID",
+        "reopenCalls": 0,
+        "residue": [],
+        "unsealCalls": 0,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "write-failed",
+      "declared": {
+        "closed": true,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_WRITE_FAILED"
+      },
+      "observed": {
+        "cause": null,
+        "closed": true,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": "SENSITIVE_RECOVERY_WRITE_FAILED",
+        "reopenCalls": 1,
+        "residue": [],
+        "spent": true,
+        "unsealCalls": 1,
+        "witnessed": null
+      },
+      "watch": []
+    },
+    {
+      "caseId": "interrupted-before-publish",
+      "declared": {
+        "closed": true,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "residue": [],
+        "unsealCalls": 1,
+        "witnessed": {
+          "interrupted": true
+        }
+      },
+      "observed": {
+        "cause": null,
+        "closed": true,
+        "fileWritten": false,
+        "keyLoaded": false,
+        "refused": null,
+        "reopenCalls": 1,
+        "residue": [],
+        "spent": true,
+        "unsealCalls": 1,
+        "witnessed": {
+          "interrupted": true
+        }
+      },
+      "watch": [
+        "residue"
+      ]
+    },
+    {
+      "caseId": "honest-again",
+      "declared": {
+        "closed": true,
+        "fileWritten": true,
+        "refused": null
+      },
+      "observed": {
+        "cause": null,
+        "closed": true,
+        "fileWritten": true,
+        "keyLoaded": false,
+        "refused": null,
+        "reopenCalls": 1,
+        "residue": [
+          "recovered-mapping.json"
+        ],
+        "spent": true,
+        "unsealCalls": 1,
+        "witnessed": {
+          "actor": "刘律师",
+          "caseId": "case-recovery",
+          "categories": [
+            "id_card",
+            "name"
+          ],
+          "containerSha256": "d3b0e951b764960cb7634d951f28cf8a24f23ea6ac1d38c639ee9529ddf83265",
+          "fileName": "recovered-mapping.json",
+          "operationId": "12345678-1234-4234-8234-123456789abc",
+          "plaintextBytes": 995,
+          "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5",
+          "receiptVersion": "recovery-receipt-v1",
+          "recordCount": 2,
+          "recoveryVersion": "sensitive-recovery-v1",
+          "section": "04_审计与恢复",
+          "valueCount": 2,
+          "warningSha256": "d6dfab9f56716d080dc0acc3552f3a64837b523008213bffacdc27d5b4065a10"
+        }
+      },
+      "watch": []
+    }
+  ],
+  "control": {
+    "warningFacts": [
+      "reveals-real-identities",
+      "identity-count",
+      "stays-internal",
+      "is-recorded",
+      "no-sharing"
+    ],
+    "warningStable": true,
+    "publishTargetFile": false,
+    "plaintextSha256": "78fd540a8871737f4462f13e0a7e9f38442dbb6eab0a04cb140f0b6348373aa5"
+  },
+  "targets": [
+    {
+      "path": "内部/案件A/04_审计与恢复/recovered-mapping.json",
+      "python": "ok",
+      "typescript": "ok"
+    },
+    {
+      "path": "04_审计与恢复/recovered-mapping.json",
+      "python": "ok",
+      "typescript": "ok"
+    },
+    {
+      "path": "内部/案件A/03_实体与映射/recovered-mapping.json",
+      "python": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN"
+    },
+    {
+      "path": "内部\\案件A\\04_审计与恢复\\recovered-mapping.json",
+      "python": "ok",
+      "typescript": "ok"
+    },
+    {
+      "path": "内部/案件A\\04_审计与恢复/recovered-mapping.json",
+      "python": "ok",
+      "typescript": "ok"
+    },
+    {
+      "path": ".\\内部\\04_审计与恢复\\recovered-mapping.json",
+      "python": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN"
+    },
+    {
+      "path": "内部\\案件A\\03_实体与映射\\recovered-mapping.json",
+      "python": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN"
+    },
+    {
+      "path": "内部\\案件A\\04_审计与恢复",
+      "python": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN"
+    },
+    {
+      "path": "内部/案件A/04_审计与恢复/recovered.json",
+      "python": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN"
+    },
+    {
+      "path": "内部/案件A/04_审计与恢复",
+      "python": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN"
+    },
+    {
+      "path": "内部/案件A/04_审计与恢复/sub/recovered-mapping.json",
+      "python": "ok",
+      "typescript": "ok"
+    },
+    {
+      "path": "发布/02_Agent脱敏材料/04_审计与恢复/recovered-mapping.json",
+      "python": "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN"
+    },
+    {
+      "path": "02_Agent脱敏材料/documents/x.md",
+      "python": "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN"
+    },
+    {
+      "path": "02_Agent脱敏材料/03_实体与映射/recovered-mapping.json",
+      "python": "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN"
+    },
+    {
+      "path": "内部/../etc/recovered-mapping.json",
+      "python": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN"
+    },
+    {
+      "path": "",
+      "python": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "typescript": "SENSITIVE_RECOVERY_TARGET_FORBIDDEN"
+    }
+  ],
+  "contract": {
+    "path": "contracts/sensitive/recovery-flow-v1.json",
+    "sha256": "bda29683e98ec2e36049a09dfc2d16ce794b0363c1b608172e8c31a4f1c4259c",
+    "schemaVersion": 1,
+    "recoverySection": "04_审计与恢复",
+    "recoveredName": "recovered-mapping.json",
+    "steps": [
+      "warning",
+      "confirmation",
+      "internal-output",
+      "fail-safe-close"
+    ],
+    "warningFacts": [
+      "reveals-real-identities",
+      "identity-count",
+      "stays-internal",
+      "is-recorded",
+      "no-sharing"
+    ],
+    "codes": [
+      "SENSITIVE_RECOVERY_INPUT_INVALID",
+      "SENSITIVE_RECOVERY_SESSION_CLOSED",
+      "SENSITIVE_RECOVERY_WARNING_ABSENT",
+      "SENSITIVE_RECOVERY_WARNING_DRIFT",
+      "SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED",
+      "SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH",
+      "SENSITIVE_RECOVERY_CONFIRMATION_REPLAY",
+      "SENSITIVE_RECOVERY_GRANT_UNKNOWN",
+      "SENSITIVE_RECOVERY_GRANT_SPENT",
+      "SENSITIVE_RECOVERY_REALM_MISMATCH",
+      "SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN",
+      "SENSITIVE_RECOVERY_TARGET_FORBIDDEN",
+      "SENSITIVE_RECOVERY_DECRYPT_FAILED",
+      "SENSITIVE_RECOVERY_WRITE_FAILED"
+    ]
+  },
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/__init__.py": "f62e7c56a561da28fdfc12fc1233887dff1b3b2f608d329cc4df59e29c00b64a",
+    "python-core/desensitizer_core/sensitive/categories.py": "c755afcb45775dd327f7e290f73c8ef8bed0981bb15d1bf5dae66e4d8dfe3f2f",
+    "python-core/desensitizer_core/sensitive/vault.py": "aa1f645762095fd8625c6f9ff154ab8c8627e37553ba7caab4ac1f7d2b8fc18b",
+    "python-core/desensitizer_core/sensitive/recovery.py": "fb3f20d85f1104c5f4544540c8a145431216e54cb49e018e13f7800d4a89e12e",
+    "tools/sensitive/sensitive_harness.py": "5c40d1a4351623729895cb3909042cae29b3b61257fb0dc93417f192e34ec10e",
+    "tools/sensitive/export-recovery-contract.mjs": "e3e7a147744d7f3979f1b8a28257e3f837bf7e80cf3dda3fe5cac57bbc2ab727",
+    "python-core/tests/test_sensitive_recovery.py": "fcb93f4514e8314f99244c3892f2a754f70780a7f28a9ae137b24af4c8c3fe13",
+    "desktop/shared/sensitive-contract.ts": "3bb83055da8d07c1d96475a8684f277f7bcda7a267c8deb9089cc6c69ba92ec0"
+  },
+  "mutations": [
+    {
+      "id": "M1",
+      "file": "python-core/desensitizer_core/sensitive/recovery.py",
+      "change": "confirm 里删掉「所附警示内容必须与其摘要相符」这一步，于是被改动过的警示不再被 WARNING_DRIFT 拦下",
+      "declared": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "every-named-refusal-was-actually-raised",
+        "a-tampered-warning-is-refused"
+      ],
+      "observed": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "every-named-refusal-was-actually-raised",
+        "a-tampered-warning-is-refused"
+      ],
+      "note": "警示的完整性只由这一处保证。声明四条的理由：篡改体能通过了，所以用例自身那条红（a-tampered-warning-is-refused）；电池里该用例声明它会被拒，实得 null，声明值对不上（every-case-observed-…）；这一删使 WARNING_DRIFT 在整个电池里不再被任何用例触发（every-named-refusal-…，「定义了却到不了」正是本项目的老毛病）；单测也覆盖此点。未声明的那些检查都不看确认体，故不在集合里。"
+    },
+    {
+      "id": "M2",
+      "file": "python-core/desensitizer_core/sensitive/recovery.py",
+      "change": "把落点判定挪到密钥派生之后（先 reopen 再 classify_target），结果相同、代价不同",
+      "declared": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "every-named-refusal-was-actually-raised",
+        "a-forbidden-destination-is-refused-before-any-key-exists",
+        "a-target-outside-the-internal-section-is-refused-unnamed",
+        "a-recovered-file-under-another-name-is-refused",
+        "a-failed-attempt-consumes-the-confirmation"
+      ],
+      "observed": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "every-named-refusal-was-actually-raised",
+        "a-forbidden-destination-is-refused-before-any-key-exists",
+        "a-target-outside-the-internal-section-is-refused-unnamed",
+        "a-recovered-file-under-another-name-is-refused",
+        "a-failed-attempt-consumes-the-confirmation"
+      ],
+      "note": "本例量的正是「代价」：拒绝码一模一样，但此时案件密钥已经存在。三条「落点」检查各自盯着一个用例的 reopen/unseal 计数，电池则盯住声明里的 0；GRANT_SPENT 之所以也不再出现，是因为设 spent 的那一行被挪到了解密尝试之后 —— 解密先失败并关掉会话，重试于是撞上 SESSION_CLOSED 而不是 GRANT_SPENT。一条赋值语句的位置，把「凭据已被消费」降级成了「会话已关」。"
+    },
+    {
+      "id": "M3",
+      "file": "python-core/desensitizer_core/sensitive/recovery.py",
+      "change": "中断路径上不再丢弃暂存文件",
+      "declared": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "an-interrupted-write-leaves-the-destination-untouched-and-no-residue"
+      ],
+      "observed": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "an-interrupted-write-leaves-the-destination-untouched-and-no-residue"
+      ],
+      "note": "目标文件两种写法都不会出现，唯一能分辨的就是目录里有没有留下半份明文。声明三条：中断检查（残留里出现了 .staging）、电池声明（residue 期望 [] 实得一项）、单测同名用例。落点类检查不变红，因为拒绝确实发生了、密钥也确实没派生。"
+    },
+    {
+      "id": "M4",
+      "file": "desktop/shared/sensitive-contract.ts",
+      "change": "classifyRecoveryTarget 里把分节检查提到发布区检查之前",
+      "declared": [
+        "both-languages-answer-the-destination-question-the-same-way",
+        "the-publish-refusal-takes-precedence-over-the-section-refusal"
+      ],
+      "observed": [
+        "both-languages-answer-the-destination-question-the-same-way",
+        "the-publish-refusal-takes-precedence-over-the-section-refusal"
+      ],
+      "note": "改的是 TS 孪生，Python 侧不动，所以只有对照表两条能抓住：一条看两种语言给的码是否相同，一条专门盯「两处都错」的路径该报哪个码。单测与电池都是 Python 侧，因此不在集合里 —— 这也正说明这一处必须由跨语言对照来钉，而不是靠引擎自己的测试。"
+    },
+    {
+      "id": "M5",
+      "file": "python-core/desensitizer_core/sensitive/recovery.py",
+      "change": "凭据编号改成由案件与警示确定性派生（去掉随机数）",
+      "declared": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "a-grant-issued-to-one-session-is-not-accepted-by-another"
+      ],
+      "observed": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "a-grant-issued-to-one-session-is-not-accepted-by-another"
+      ],
+      "note": "确定性编号是可复现的，因而可移植：另一会话持有同一案件、同一警示的凭据不再被GRANT_UNKNOWN 拒（reopen 计数也从 0 变成 1，密钥真的被派生了）。声明单测与电池两条是因为它们同样覆盖此点；「同案两个凭据不同」那条检查仍绿，它只比两个凭据，不比它们是否可跨会话。"
+    },
+    {
+      "id": "M6",
+      "file": "python-core/desensitizer_core/sensitive/recovery.py",
+      "change": "close() 不再丢弃密钥（只置标志位）",
+      "declared": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "a-failed-decryption-terminates-with-the-world-untouched",
+        "an-interrupted-write-leaves-the-destination-untouched-and-no-residue",
+        "the-recovered-plaintext-is-the-one-that-was-sealed"
+      ],
+      "observed": [
+        "unit-test_sensitive_recovery",
+        "every-case-observed-exactly-what-it-declared",
+        "a-failed-decryption-terminates-with-the-world-untouched",
+        "an-interrupted-write-leaves-the-destination-untouched-and-no-residue",
+        "the-recovered-plaintext-is-the-one-that-was-sealed"
+      ],
+      "note": "关闭于是变成一个布尔量而不是一件事：会话说自己关了，密钥还在。声明五条 = 三条分别读 keyLoaded 的检查（失败、中断、成功路径各一），加上电池对三个用例 keyLoaded 的声明，加上单测。值得注意的是它没有触发 a-write-that-cannot-complete-…：那条只看closed 标志，而标志位照旧为真 —— 抓得住它的是量「密钥」的那些检查。（本轮这条变异还抓出了本文件自己的一个缺陷：上面三条里的两条，失败分支曾把成功句子照抄出来，被 the-artifact-explains-… 这条元检查逮到，已改为逐条读出实测值。）"
+    },
+    {
+      "id": "M7",
+      "file": "python-core/desensitizer_core/sensitive/recovery.py",
+      "change": "warning_payload 里把句子用调用方给的计数渲染（改成 warning_lines(0, 0)），信封里的计数照旧写在字段上——于是「单据对得上、律师读到的是另一回事」",
+      "declared": [
+        "unit-test_sensitive_recovery",
+        "the-warning-counts-come-from-the-envelope-rather-than-the-caller",
+        "both-languages-render-the-warning-the-same-way"
+      ],
+      "observed": [
+        "unit-test_sensitive_recovery",
+        "the-warning-counts-come-from-the-envelope-rather-than-the-caller",
+        "both-languages-render-the-warning-the-same-way"
+      ],
+      "note": "这是唯一一处专打「明确警示」这一条交付要求的变异：在此之前，四项要求里只有这一项没有任何变异瞄过它，而没有变异瞄过的检查等于没人测过。声明三条的理由：句子里的计数不再与信封一致（the-warning-counts-…）；TypeScript 用回执里的真实计数渲染，两种语言于是逐字不同（both-languages-render-…）——这正是「摘要描述的是没人看过的文本」那类故障；单测两条同名用例也红。注意 the-warning-is-a-function-of-the-case-… 仍然绿：它只比两个会话是否得到同一份警示，两个会话都错成 0 项照样稳定。"
+    },
+    {
+      "id": "M8",
+      "file": "python-core/desensitizer_core/sensitive/recovery.py",
+      "change": "对照：在模块注释里加一行字，不改任何行为",
+      "declared": [],
+      "observed": [],
+      "note": "对照必须全绿。它证明这些检查响应的是行为，而不是「文件被动过」这件事本身：加注释也改动了源码摘要，但失败集是空的。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "unit-test_sensitive_recovery",
+      "ok": true,
+      "detail": "test_sensitive_recovery.py 通过（Ran 65 tests, OK）"
+    },
+    {
+      "id": "unit-test_sensitive_vault",
+      "ok": true,
+      "detail": "test_sensitive_vault.py 通过（Ran 113 tests, OK）"
+    },
+    {
+      "id": "the-battery-runs",
+      "ok": true,
+      "detail": "电池跑出 22 个用例，每个都带声明与实测"
+    },
+    {
+      "id": "every-case-observed-exactly-what-it-declared",
+      "ok": true,
+      "detail": "22 个用例的实测与事前声明逐键相等（含调用计数与失败码）"
+    },
+    {
+      "id": "the-battery-contains-a-case-that-succeeds",
+      "ok": true,
+      "detail": "2 个用例真的写成了（honest、honest-again），因此「都被拒绝」不是本电池的普遍答案"
+    },
+    {
+      "id": "every-named-refusal-was-actually-raised",
+      "ok": true,
+      "detail": "14 个失败码各有用例真的触发过"
+    },
+    {
+      "id": "the-warning-says-every-fact-it-declares-and-nothing-else",
+      "ok": true,
+      "detail": "警示覆盖 5 项事实且每项都有非空句子：reveals-real-identities、identity-count、stays-internal、is-recorded、no-sharing"
+    },
+    {
+      "id": "the-warning-is-a-function-of-the-case-and-not-of-the-session",
+      "ok": true,
+      "detail": "同一案件的两个会话得出同一个警示摘要，确认因此指向确定的对象"
+    },
+    {
+      "id": "the-warning-counts-come-from-the-envelope-rather-than-the-caller",
+      "ok": true,
+      "detail": "条目数与取值数取自信封（将被还原的条目数为 2 项，涉及 2 个取值。…），非调用方提供"
+    },
+    {
+      "id": "the-warning-names-the-internal-destination-it-will-use",
+      "ok": true,
+      "detail": "警示点名了实际写入的内部区「04_审计与恢复」"
+    },
+    {
+      "id": "a-confirmation-with-no-warning-is-refused",
+      "ok": true,
+      "detail": "用例 warning-absent 被具名拒绝为 SENSITIVE_RECOVERY_WARNING_ABSENT"
+    },
+    {
+      "id": "a-tampered-warning-is-refused",
+      "ok": true,
+      "detail": "用例 warning-drift 被具名拒绝为 SENSITIVE_RECOVERY_WARNING_DRIFT"
+    },
+    {
+      "id": "a-foreign-warning-is-refused",
+      "ok": true,
+      "detail": "用例 acknowledgement-mismatch 被具名拒绝为 SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH"
+    },
+    {
+      "id": "a-missing-confirmation-is-refused",
+      "ok": true,
+      "detail": "用例 confirmation-required 被具名拒绝为 SENSITIVE_RECOVERY_CONFIRMATION_REQUIRED"
+    },
+    {
+      "id": "a-challenge-confirms-only-once",
+      "ok": true,
+      "detail": "用例 confirmation-replay 被具名拒绝为 SENSITIVE_RECOVERY_CONFIRMATION_REPLAY"
+    },
+    {
+      "id": "the-publish-area-is-refused-by-its-own-code",
+      "ok": true,
+      "detail": "发布区目标被 SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN 拒绝，且发布目录里没有出现 recovered-mapping.json"
+    },
+    {
+      "id": "a-forbidden-destination-is-refused-before-any-key-exists",
+      "ok": true,
+      "detail": "用例 publish-forbidden：key 未派生（reopen 0 次、解密 0 次）、未落盘、会话无密钥"
+    },
+    {
+      "id": "a-target-outside-the-internal-section-is-refused-unnamed",
+      "ok": true,
+      "detail": "用例 target-forbidden：key 未派生（reopen 0 次、解密 0 次）、未落盘、会话无密钥"
+    },
+    {
+      "id": "a-recovered-file-under-another-name-is-refused",
+      "ok": true,
+      "detail": "用例 target-name-forbidden：key 未派生（reopen 0 次、解密 0 次）、未落盘、会话无密钥"
+    },
+    {
+      "id": "a-refusal-that-produced-nothing-does-not-spend-the-confirmation",
+      "ok": true,
+      "detail": "发布区与错误分节的拒绝都未消费确认凭据，会话仍开着（未产生任何密文）"
+    },
+    {
+      "id": "the-two-forbidden-target-cases-are-told-apart",
+      "ok": true,
+      "detail": "「不在分节」与「文件名不符」都以 SENSITIVE_RECOVERY_TARGET_FORBIDDEN 报出（同一句话：目标不是一个合法的恢复落点），而发布区另有其名"
+    },
+    {
+      "id": "a-failed-decryption-terminates-with-the-world-untouched",
+      "ok": true,
+      "detail": "解密失败后：会话关闭、密钥已丢、目标未创建、目录为空（[]），底层原因保留为 SENSITIVE_VAULT_AUTH_FAILED"
+    },
+    {
+      "id": "the-decryption-really-was-attempted-before-it-failed",
+      "ok": true,
+      "detail": "该用例确实派生了一次密钥并打开了一次信封，因此「未写出内容」是失败路径清理的结果，而不是在更早一步就退出了"
+    },
+    {
+      "id": "a-failed-attempt-consumes-the-confirmation",
+      "ok": true,
+      "detail": "同一会话再试（即使主密钥正确）被 GRANT_SPENT 拒绝：失败即关闭，需重新确认"
+    },
+    {
+      "id": "an-interrupted-write-leaves-the-destination-untouched-and-no-residue",
+      "ok": true,
+      "detail": "明文已写入暂存文件后被中断：目标文件未出现，目录里也没有留下暂存残留"
+    },
+    {
+      "id": "the-interrupted-write-really-had-staged-its-plaintext",
+      "ok": true,
+      "detail": "该用例确实解密并写下了明文才被中断，「目录为空」因此是清理的结果而不是从未开始"
+    },
+    {
+      "id": "a-write-that-cannot-complete-is-named-and-closes-the-session",
+      "ok": true,
+      "detail": "写入失败被命名为 WRITE_FAILED、未留下部分文件，且会话随即关闭"
+    },
+    {
+      "id": "a-grant-this-session-never-issued-is-refused",
+      "ok": true,
+      "detail": "用例 grant-unknown 被具名拒绝为 SENSITIVE_RECOVERY_GRANT_UNKNOWN"
+    },
+    {
+      "id": "a-grant-retargeted-to-another-case-is-refused",
+      "ok": true,
+      "detail": "用例 realm-mismatch 被具名拒绝为 SENSITIVE_RECOVERY_REALM_MISMATCH"
+    },
+    {
+      "id": "a-grant-retargeted-to-another-warning-is-refused",
+      "ok": true,
+      "detail": "用例 grant-retargeted 被具名拒绝为 SENSITIVE_RECOVERY_ACKNOWLEDGEMENT_MISMATCH"
+    },
+    {
+      "id": "a-closed-session-refuses-further-work",
+      "ok": true,
+      "detail": "用例 session-closed 被具名拒绝为 SENSITIVE_RECOVERY_SESSION_CLOSED"
+    },
+    {
+      "id": "an-invalid-argument-is-refused-rather-than-guessed",
+      "ok": true,
+      "detail": "用例 short-master 被具名拒绝为 SENSITIVE_RECOVERY_INPUT_INVALID"
+    },
+    {
+      "id": "an-invalid-callback-is-refused-rather-than-ignored",
+      "ok": true,
+      "detail": "用例 callback-invalid 被具名拒绝为 SENSITIVE_RECOVERY_INPUT_INVALID"
+    },
+    {
+      "id": "a-grant-issued-to-one-session-is-not-accepted-by-another",
+      "ok": true,
+      "detail": "另一会话持有同一案件、同一警示的凭据仍被 GRANT_UNKNOWN 拒绝：凭据标识的是一次授权而不是一个问句"
+    },
+    {
+      "id": "the-receipt-describes-the-bytes-that-are-actually-on-disk",
+      "ok": true,
+      "detail": "回执的摘要与本台独立重算的落盘摘要一致（09a6f60cd9262d90…，1005 字节）"
+    },
+    {
+      "id": "the-recovered-plaintext-is-the-one-that-was-sealed",
+      "ok": true,
+      "detail": "复原出的 2 条记录各带取值，写完即关闭且不再持有密钥"
+    },
+    {
+      "id": "the-workspace-holds-only-the-recovered-file-after-a-successful-run",
+      "ok": true,
+      "detail": "内部区目录内容为 [\"recovered-mapping.json\"]，暂存文件未留下"
+    },
+    {
+      "id": "both-languages-answer-the-destination-question-the-same-way",
+      "ok": true,
+      "detail": "16 条路径上两种语言逐条同答（含发布区、越界、错误分节、错误文件名与空路径）"
+    },
+    {
+      "id": "the-destination-table-contains-both-acceptances-and-refusals",
+      "ok": true,
+      "detail": "该表包含 3 种不同判定（含「接受」），不是一个只会说「不行」的分类器"
+    },
+    {
+      "id": "the-publish-refusal-takes-precedence-over-the-section-refusal",
+      "ok": true,
+      "detail": "一条既在发布区、分节也错的路径，两种语言都报发布区（SENSITIVE_RECOVERY_PUBLISH_FORBIDDEN）——先问会不会泄漏，再问落点合不合规"
+    },
+    {
+      "id": "the-pin-is-the-python-engines-own-contract",
+      "ok": true,
+      "detail": "pin 与引擎 contract() 的 16 个键逐字段相等（按数据比较，不比字符串）"
+    },
+    {
+      "id": "the-pin-passes-its-own-schema",
+      "ok": true,
+      "detail": "pin 通过 TypeScript 侧 schema（含 superRefine 的各项一致性检查）"
+    },
+    {
+      "id": "a-pin-that-lost-a-step-or-moved-the-destination-is-refused",
+      "ok": true,
+      "detail": "把发布区写成落点、或删掉 internal-output 一步的 pin 都被 schema 拒绝"
+    },
+    {
+      "id": "the-pin-and-the-typescript-document-are-the-same-document",
+      "ok": true,
+      "detail": "pin 与 desktop/shared/sensitive-contract.ts 的声明逐字段相等（含警告模板与四步），按数据比较以避开 Python 的键序与 TS 声明序之差"
+    },
+    {
+      "id": "every-refusal-code-has-a-sentence-and-no-sentence-is-orphaned",
+      "ok": true,
+      "detail": "14 个失败码各有中文自述，且没有多余的句子"
+    },
+    {
+      "id": "the-contract-declares-the-four-clauses-of-the-task-as-four-steps",
+      "ok": true,
+      "detail": "契约声明四步：warning、confirmation、internal-output、fail-safe-close"
+    },
+    {
+      "id": "the-warning-templates-are-the-same-in-both-languages",
+      "ok": true,
+      "detail": "5 条警示模板两语言逐字相同（含 %d 占位符）"
+    },
+    {
+      "id": "both-languages-render-the-warning-the-same-way",
+      "ok": true,
+      "detail": "以引擎实际使用的计数（2 项／2 个取值）渲染，两语言 5 条句子逐字相同"
+    },
+    {
+      "id": "the-recovery-section-is-one-the-workspace-actually-has",
+      "ok": true,
+      "detail": "落点分节「04_审计与恢复」是工作区声明的内部目录之一（共 6 个；发布区不在其中，故写入发布区必然是越界）"
+    },
+    {
+      "id": "the-boards-own-generator-refuses-a-stale-pin",
+      "ok": true,
+      "detail": "export-recovery-contract.mjs --check 认为 pin 与引擎一致（sensitive-recovery-v1）"
+    },
+    {
+      "id": "each-mutation-failed-exactly-where-it-was-declared-to",
+      "ok": true,
+      "detail": "8 处变异逐条命中：失败集恰好等于事前声明的集合（多一条＝有未预料的检查被触发，少一条＝该检查没被测到），且没有一行的集合里含自指的记录检查"
+    },
+    {
+      "id": "every-source-a-mutation-touched-is-bound-by-this-artifact",
+      "ok": true,
+      "detail": "变异触动的 2 份源码全部在 sourceSha256 里，「源没被动过」因此有对象可查"
+    },
+    {
+      "id": "the-mutation-record-carries-exactly-one-control",
+      "ok": true,
+      "detail": "恰有一处对照（M8：加注释不改行为），其声明与实得都是空集——因此另 7 处的命中不是「随便改点什么都会红」"
+    },
+    {
+      "id": "the-artifact-records-no-key-material-no-value-and-no-absolute-path",
+      "ok": true,
+      "detail": "产物中不含主密钥，也不含被还原的取值与绝对路径、构建路径（针 1 项，均 ≥32 字符）"
+    },
+    {
+      "id": "the-artifact-explains-every-check-and-records-its-limits",
+      "ok": true,
+      "detail": "54 条检查各有自述且标识唯一，9 条已知限制已记录，无失败检查在自述中报成功"
+    },
+    {
+      "id": "the-four-clauses-of-the-task-are-each-pinned-by-named-checks",
+      "ok": true,
+      "detail": "四项交付要求各由 6/9/8/7 条具名检查钉住"
+    },
+    {
+      "id": "every-clause-of-the-task-has-a-break-aimed-at-it",
+      "ok": true,
+      "detail": "四项交付要求各有变异瞄准：明确警示=M7，律师确认=M1/M5，内部输出=M2/M4，失败安全关闭=M2/M3/M6"
+    }
+  ],
+  "knownLimitations": [
+    "本产物是 T08.2 的交付证据：恢复流程版本 sensitive-recovery-v1，站在 sensitive-vault-v1 与 T08.1 的完整性校验之上。金库自身验收是 artifacts/T05.5/，完整性校验是 artifacts/T08.1/。",
+    "本层保证的是「谁能恢复、必须先被告知什么、结果落在哪里、失败后留下什么」，不保证「这份映射是否可信」——后者是 T08.1 的问题，两条问题各自有产物。一个解密成功、但代称重复或实体归属错误的映射，在本层看起来与正常映射没有区别。",
+    "确认人与时间只作为字段记录在回执与凭据里，本层不做身份认证：「确认人是刘律师」是调用方说的，产品如何确认这个身份属界面与会话层。持久化的审计记录属 T08.3，本层不写日志。",
+    "凭据的「一次性」是会话内的：一个凭据在本会话被用掉后即失效且会话关闭，另一会话持有同一案件、同一警示的凭据会被拒（凭据带随机数、不可复现），但本层不维护跨进程的已用凭据表——那需要持久状态，属 T08.3 的审计日志。",
+    "写入的原子性依赖「暂存文件与目标同目录、因而同卷」这一前提；os.replace 在同卷上是原子的。跨卷写入未被测试，也未被支持：暂存文件永远建在目标目录里，调用方无法把它指到别处。",
+    "目标分节的存在性由调用方保证（本层只检查该目录是否为目录）；不自动创建内部区目录，因为「替调用方造出一个落点」会掩盖它指错了地方。",
+    "本层持有调用方传入的主密钥并在写入期间派生出案件密钥；密钥用完即丢，不缓存、不落盘、不写日志，但「谁可以持有主密钥」仍是宿主的供给问题，与 artifacts/T05.5/ 的已知限制同源。",
+    "变异表是「记录」而不是「施加」：本台不做变异，声明集与实测集由一次离线测量得出后写进源码。记录本身无法证明被变异过的源文件已被逐字节还原——读一棵自己正在评分的树，证明不了这件事（留在原处的变异就是那棵树）——还原由「同一版本已提交」与交付时 git status 干净来认证。",
+    "界面与 IPC 未接：本层是 main 进程可调用的库，没有面板、没有对话框，「律师主动进入专用流程」在界面上长什么样属 P06 的延伸；隐私审计日志属 T08.3，律师发布签署属 T08.4。语料全部合成，productionReady=false，正式案件门禁保持关闭。"
+  ],
+  "clauses": {
+    "明确警示": [
+      "the-warning-says-every-fact-it-declares-and-nothing-else",
+      "the-warning-is-a-function-of-the-case-and-not-of-the-session",
+      "the-warning-counts-come-from-the-envelope-rather-than-the-caller",
+      "the-warning-names-the-internal-destination-it-will-use",
+      "the-warning-templates-are-the-same-in-both-languages",
+      "both-languages-render-the-warning-the-same-way"
+    ],
+    "律师确认": [
+      "a-confirmation-with-no-warning-is-refused",
+      "a-tampered-warning-is-refused",
+      "a-foreign-warning-is-refused",
+      "a-missing-confirmation-is-refused",
+      "a-challenge-confirms-only-once",
+      "a-grant-issued-to-one-session-is-not-accepted-by-another",
+      "a-grant-this-session-never-issued-is-refused",
+      "a-grant-retargeted-to-another-case-is-refused",
+      "a-grant-retargeted-to-another-warning-is-refused"
+    ],
+    "内部输出": [
+      "the-publish-area-is-refused-by-its-own-code",
+      "a-forbidden-destination-is-refused-before-any-key-exists",
+      "a-target-outside-the-internal-section-is-refused-unnamed",
+      "a-recovered-file-under-another-name-is-refused",
+      "a-refusal-that-produced-nothing-does-not-spend-the-confirmation",
+      "both-languages-answer-the-destination-question-the-same-way",
+      "the-publish-refusal-takes-precedence-over-the-section-refusal",
+      "the-recovery-section-is-one-the-workspace-actually-has"
+    ],
+    "失败安全关闭": [
+      "a-failed-decryption-terminates-with-the-world-untouched",
+      "the-decryption-really-was-attempted-before-it-failed",
+      "a-failed-attempt-consumes-the-confirmation",
+      "an-interrupted-write-leaves-the-destination-untouched-and-no-residue",
+      "the-interrupted-write-really-had-staged-its-plaintext",
+      "a-write-that-cannot-complete-is-named-and-closes-the-session",
+      "a-closed-session-refuses-further-work"
+    ]
+  },
+  "clauseCoverage": {
+    "明确警示": [
+      "M7"
+    ],
+    "律师确认": [
+      "M1",
+      "M5"
+    ],
+    "内部输出": [
+      "M2",
+      "M4"
+    ],
+    "失败安全关闭": [
+      "M2",
+      "M3",
+      "M6"
+    ]
+  },
+  "status": "passed"
+}

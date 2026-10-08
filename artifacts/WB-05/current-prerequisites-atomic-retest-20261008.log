@@ -1,0 +1,44 @@
+repository: C:\Users\29628\Desktop\2026案件脱敏软件
+plan: file C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-05\current-prerequisites-plan.json (from run-atomic-release-acceptance)
+stale artifacts on disk: 155
+
+run    run-atomic-release-acceptance - the last run was recorded as failed, so its artifacts do not show it finished; taking it again
+run-atomic-release-acceptance …
+    … 20s · 14 log lines · [08:32:47] mutation 1: engine written, sweeping under it
+    … 40s · 26 log lines · [08:33:08] mutation 4: engine written, sweeping under it
+    … 60s · 42 log lines · [08:33:26] mutation 8: engine written, sweeping under it
+  passed (78s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-atomic-release-acceptance.log
+run-agent-access-acceptance …
+    … 20s · 0 log lines
+    … 40s · 0 log lines
+  passed (47s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-agent-access-acceptance.log
+run-verify-acceptance …
+  passed (2s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-verify-acceptance.log
+run-recovery-acceptance …
+  passed (2s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-recovery-acceptance.log
+run-audit-acceptance …
+  passed (2s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-audit-acceptance.log
+run-signature-acceptance …
+  passed (15s) - exit=0; 1/1 artifact(s) rewritten by this run
+  log C:\Users\29628\Desktop\2026案件脱敏软件\.runtime\wb05-current-prerequisites\run-signature-acceptance.log
+
+summary
+  run-atomic-release-acceptance passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T07.4/atomic-release-acceptance.json (status=passed) 2026-10-08T00:33:46.461Z
+  run-agent-access-acceptance passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T07.5/agent-access-acceptance.json (status=passed) 2026-10-08T00:34:33.117Z
+  run-verify-acceptance      passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T08.1/mapping-integrity-acceptance.json (status=passed) 2026-10-08T00:34:35.010Z
+  run-recovery-acceptance    passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T08.2/recovery-flow-acceptance.json (status=passed) 2026-10-08T00:34:36.779Z
+  run-audit-acceptance       passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T08.3/audit-log-acceptance.json (status=passed) 2026-10-08T00:34:38.506Z
+  run-signature-acceptance   passed                   exit=0; 1/1 artifact(s) rewritten by this run
+      rewrote artifacts/T08.4/release-signature-acceptance.json (status=passed) 2026-10-08T00:34:53.813Z
+
+Next: node tools/acceptance/audit-source-bindings.mjs  (stale count should drop)

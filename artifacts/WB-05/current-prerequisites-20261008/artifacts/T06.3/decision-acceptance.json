@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "task": "T06.3",
+  "generatedAt": "2026-10-08T00:28:24.623Z",
+  "decisionsVersion": "sensitive-decisions-v2",
+  "resolutionVersion": "sensitive-resolution-v1",
+  "productionReady": false,
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "id": "the-engine-unit-suite-passes",
+      "ok": true,
+      "detail": "OK\r "
+    },
+    {
+      "id": "the-trail-verifies-from-its-bytes-alone",
+      "ok": true,
+      "detail": "decode(encode(j)) is j, and re-encoding is byte-identical"
+    },
+    {
+      "id": "encoding-is-a-fixpoint",
+      "ok": true,
+      "detail": "reading the bytes and writing them again yields the same 4587 bytes"
+    },
+    {
+      "id": "a-decision-cannot-be-moved-onto-another-value",
+      "ok": true,
+      "detail": "repaired chain still refused, code SENSITIVE_DECISION_VALUE_MISMATCH"
+    },
+    {
+      "id": "a-revoke-is-a-new-record-and-the-count-only-grows",
+      "ok": true,
+      "detail": "10 records for 9 rows"
+    },
+    {
+      "id": "the-records-before-a-withdraw-are-untouched",
+      "ok": true,
+      "detail": "the prefix is byte-identical after the revoke was appended"
+    },
+    {
+      "id": "a-withdrawn-row-is-undecided-and-nothing-comes-back-to-life",
+      "ok": true,
+      "detail": "row p2#p2:3 is undecided after revoke 3"
+    },
+    {
+      "id": "undo-does-not-disturb-the-other-rows-of-the-same-entity",
+      "ok": true,
+      "detail": "other rows of one entity: ['p1#p1:3']"
+    },
+    {
+      "id": "the-state-of-a-row-is-the-fold-of-its-records",
+      "ok": true,
+      "detail": "independent fold agrees on all 9 rows"
+    },
+    {
+      "id": "the-draft-is-the-fold-and-not-a-second-opinion",
+      "ok": true,
+      "detail": "draft recomputed from records; 6 substitutions"
+    },
+    {
+      "id": "keep-and-undecided-add-up-to-every-untouched-span",
+      "ok": true,
+      "detail": "kept 2 + undecided 1 = untouched 3 of 9 rows"
+    },
+    {
+      "id": "a-case-with-a-row-still-undecided-is-blocked",
+      "ok": true,
+      "detail": "one withdrawn row leaves the case unpublishable"
+    },
+    {
+      "id": "a-case-with-nothing-undecided-is-ready",
+      "ok": true,
+      "detail": "every row answered: state ready"
+    },
+    {
+      "id": "the-trail-carries-no-raw-value",
+      "ok": true,
+      "detail": "7 reported values, 0 leaked, salt absent"
+    },
+    {
+      "id": "the-record-shape-cannot-hold-a-recovered-value",
+      "ok": true,
+      "detail": "every record carries exactly its own keys, and none of the four the internal side adds"
+    },
+    {
+      "id": "the-same-value-under-two-salts-digests-to-two-names",
+      "ok": true,
+      "detail": "salt and category both inside the binding"
+    },
+    {
+      "id": "a-rewritten-trail-is-refused-by-name",
+      "ok": true,
+      "detail": "{\"edited\": \"SENSITIVE_DECISION_JOURNAL_TAMPERED\", \"dropped\": \"SENSITIVE_DECISION_JOURNAL_TAMPERED\", \"reordered\": \"SENSITIVE_DECISION_JOURNAL_TAMPERED\", \"truncated\": \"SENSITIVE_DECISION_JOURNAL_TAMPERED\", \"extra-field\": \"SENSITIVE_DECISION_JOURNAL_TAMPERED\"}"
+    },
+    {
+      "id": "a-restart-reproduces-the-same-state",
+      "ok": true,
+      "detail": "replayed state equals the state before the round trip"
+    },
+    {
+      "id": "every-refusal-code-is-producible",
+      "ok": true,
+      "detail": "reached 9 of 9: SENSITIVE_DECISION_INPUT_INVALID,SENSITIVE_DECISION_JOURNAL_TAMPERED,SENSITIVE_DECISION_KIND_INVALID,SENSITIVE_DECISION_REVOKE_STALE,SENSITIVE_DECISION_ROW_UNKNOWN,SENSITIVE_DECISION_ROW_UNPLACED,SENSITIVE_DECISION_TOKEN_CONFLICT,SENSITIVE_DECISION_TOKEN_INVALID,SENSITIVE_DECISION_VALUE_MISMATCH"
+    },
+    {
+      "id": "an-unplaced-row-is-settled-but-never-confirmed",
+      "ok": true,
+      "detail": "row b3#b3:4 has no token, so confirm is refused and keep/edit are not"
+    },
+    {
+      "id": "the-measurement-is-not-vacuous",
+      "ok": true,
+      "detail": "all four acts really happened on this case"
+    },
+    {
+      "id": "the-contract-is-derivable-from-the-module",
+      "ok": true,
+      "detail": "the checked-in pin and the engine agree on all 19 keys"
+    },
+    {
+      "id": "the-sweep-ran-every-check",
+      "ok": true,
+      "detail": "21 checks"
+    },
+    {
+      "id": "both-languages-write-the-same-trail-byte-for-byte",
+      "ok": true,
+      "detail": "4587 bytes from the engine, 4587 from the main process"
+    },
+    {
+      "id": "the-main-process-can-read-back-what-the-engine-wrote",
+      "ok": true,
+      "detail": "10 records both ways"
+    },
+    {
+      "id": "both-languages-refuse-the-same-inputs-by-the-same-name",
+      "ok": true,
+      "detail": "[\"SENSITIVE_DECISION_TOKEN_INVALID\",\"SENSITIVE_DECISION_ROW_UNKNOWN\",\"SENSITIVE_DECISION_KIND_INVALID\",\"SENSITIVE_DECISION_REVOKE_STALE\",\"SENSITIVE_DECISION_INPUT_INVALID\"]"
+    },
+    {
+      "id": "the-two-languages-answer-the-same-bad-inputs-the-same-way",
+      "ok": true,
+      "detail": "the engine asked its own five inputs: [\"SENSITIVE_DECISION_TOKEN_INVALID\",\"SENSITIVE_DECISION_ROW_UNKNOWN\",\"SENSITIVE_DECISION_KIND_INVALID\",\"SENSITIVE_DECISION_REVOKE_STALE\",\"SENSITIVE_DECISION_INPUT_INVALID\"], the main process: [\"SENSITIVE_DECISION_TOKEN_INVALID\",\"SENSITIVE_DECISION_ROW_UNKNOWN\",\"SENSITIVE_DECISION_KIND_INVALID\",\"SENSITIVE_DECISION_REVOKE_STALE\",\"SENSITIVE_DECISION_INPUT_INVALID"
+    },
+    {
+      "id": "the-three-copies-of-the-contract-agree",
+      "ok": true,
+      "detail": "engine, TypeScript and contracts/review/decision-v1.json over 19 keys"
+    },
+    {
+      "id": "the-pin-is-the-current-version",
+      "ok": true,
+      "detail": "sensitive-decisions-v2"
+    },
+    {
+      "id": "committing-a-trail-writes-one-file-per-record",
+      "ok": true,
+      "detail": "10 files for 10 records"
+    },
+    {
+      "id": "the-store-keeps-the-audit-directory-it-was-given",
+      "ok": true,
+      "detail": "11 entries in 04_审计与恢复, 10 of them record files for 10 records"
+    },
+    {
+      "id": "the-trail-survives-a-restart-byte-for-byte",
+      "ok": true,
+      "detail": "4587 bytes read back"
+    },
+    {
+      "id": "the-state-after-the-restart-is-the-state-before-it",
+      "ok": true,
+      "detail": "10 records, 1 undecided, both times"
+    },
+    {
+      "id": "committing-an-unchanged-trail-appends-nothing",
+      "ok": true,
+      "detail": "0 files written for a trail already on disk"
+    },
+    {
+      "id": "one-more-decision-writes-one-more-file-and-nothing-else",
+      "ok": true,
+      "detail": "appended 1, trail now 11 records"
+    },
+    {
+      "id": "a-tampered-record-file-is-refused-on-load",
+      "ok": true,
+      "detail": "load reported INVALID_RESPONSE"
+    },
+    {
+      "id": "restoring-the-file-restores-the-trail",
+      "ok": true,
+      "detail": "the directory reads back as it did before the tamper"
+    },
+    {
+      "id": "seven-mutations-were-declared-before-any-of-them-was-applied",
+      "ok": true,
+      "detail": "8 mutations, 7 of them with a declared failing set"
+    },
+    {
+      "id": "every-mutation-was-caught-by-the-check-that-named-it",
+      "ok": true,
+      "detail": "[\"the-fold-lets-a-withdrawn-decision-stand:caught-as-declared\",\"the-digest-stops-covering-the-actor:caught-as-declared\",\"a-kept-row-is-redacted-anyway:caught-as-declared\",\"the-token-conflict-check-is-dropped:caught-as-declared\",\"the-value-digest-is-not-salted:caught-as-declared\",\"an-undecided-row-is-reported-as-settled:caught-as-declared\",\"an-unplaced-row-may-be-confirmed:caught-as-declared\",\"a-co"
+    },
+    {
+      "id": "the-control-mutation-left-the-sweep-green",
+      "ok": true,
+      "detail": "one mutation changes a comment and nothing else"
+    },
+    {
+      "id": "every-mutation-restored-its-file-byte-for-byte",
+      "ok": true,
+      "detail": "the engine is back exactly as it was"
+    },
+    {
+      "id": "every-mutation-declares-why-it-exists",
+      "ok": true,
+      "detail": "8 intentions recorded"
+    },
+    {
+      "id": "the-sweep-is-green-once-the-engine-is-restored",
+      "ok": true,
+      "detail": "no red artefact is left behind for the next reader"
+    },
+    {
+      "id": "the-limits-are-stated-rather-than-implied",
+      "ok": true,
+      "detail": "8 known limitations recorded"
+    },
+    {
+      "id": "the-artefact-carries-no-document-text",
+      "ok": true,
+      "detail": "counts, digests and ids only"
+    },
+    {
+      "id": "the-artefact-leaks-neither-a-path-nor-a-value",
+      "ok": true,
+      "detail": "相对路径、计数与指纹"
+    }
+  ],
+  "measurements": {
+    "rowCount": 9,
+    "recordCount": 10,
+    "byKind": {
+      "confirm": 5,
+      "revoke": 1,
+      "keep": 2,
+      "edit": 2
+    },
+    "undecidedCount": 1,
+    "keptCount": 2,
+    "untouchedCount": 3,
+    "substitutedCount": 6,
+    "journalBytes": 4587,
+    "documentCount": 3,
+    "entityCount": 7,
+    "engine": {
+      "rowCount": 9,
+      "recordCount": 10,
+      "byKind": {
+        "confirm": 5,
+        "revoke": 1,
+        "keep": 2,
+        "edit": 2
+      },
+      "journalBytes": 4587,
+      "undecidedCount": 1,
+      "keptCount": 2,
+      "editedCount": 2,
+      "confirmedCount": 5,
+      "revokedCount": 1,
+      "revisedRowCount": 1,
+      "documentCount": 3,
+      "entityCount": 7
+    },
+    "refusalInputs": [
+      "a token that is not a token",
+      "a row this case does not have",
+      "an act outside the vocabulary",
+      "a withdrawal of nothing",
+      "a name under a salt this trail was not sealed with"
+    ],
+    "refusalAnswers": {
+      "engine": [
+        "SENSITIVE_DECISION_TOKEN_INVALID",
+        "SENSITIVE_DECISION_ROW_UNKNOWN",
+        "SENSITIVE_DECISION_KIND_INVALID",
+        "SENSITIVE_DECISION_REVOKE_STALE",
+        "SENSITIVE_DECISION_INPUT_INVALID"
+      ],
+      "mainProcess": [
+        "SENSITIVE_DECISION_TOKEN_INVALID",
+        "SENSITIVE_DECISION_ROW_UNKNOWN",
+        "SENSITIVE_DECISION_KIND_INVALID",
+        "SENSITIVE_DECISION_REVOKE_STALE",
+        "SENSITIVE_DECISION_INPUT_INVALID"
+      ]
+    }
+  },
+  "mutations": [
+    {
+      "id": "the-fold-lets-a-withdrawn-decision-stand",
+      "intent": "撤销是追加的一条记录，不是删除：被撤销的那一行必须回到未决定，且旧决定不得复活",
+      "file": "python-core/desensitizer_core/sensitive/decisions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-withdrawn-row-is-undecided-and-nothing-comes-back-to-life",
+        "the-state-of-a-row-is-the-fold-of-its-records",
+        "the-draft-is-the-fold-and-not-a-second-opinion",
+        "keep-and-undecided-add-up-to-every-untouched-span",
+        "a-case-with-a-row-still-undecided-is-blocked",
+        "the-measurement-is-not-vacuous"
+      ],
+      "caughtBy": [
+        "a-withdrawn-row-is-undecided-and-nothing-comes-back-to-life",
+        "the-state-of-a-row-is-the-fold-of-its-records",
+        "the-draft-is-the-fold-and-not-a-second-opinion",
+        "keep-and-undecided-add-up-to-every-untouched-span",
+        "a-case-with-a-row-still-undecided-is-blocked",
+        "the-measurement-is-not-vacuous"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "a-withdrawn-row-is-undecided-and-nothing-comes-back-to-life",
+        "the-state-of-a-row-is-the-fold-of-its-records",
+        "the-draft-is-the-fold-and-not-a-second-opinion",
+        "keep-and-undecided-add-up-to-every-untouched-span",
+        "a-case-with-a-row-still-undecided-is-blocked",
+        "the-measurement-is-not-vacuous"
+      ],
+      "restored": true
+    },
+    {
+      "id": "the-digest-stops-covering-the-actor",
+      "intent": "摘要覆盖除 digest 外的全部字段：谁做的决定是决定的一部分",
+      "file": "python-core/desensitizer_core/sensitive/decisions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "a-rewritten-trail-is-refused-by-name"
+      ],
+      "caughtBy": [
+        "a-rewritten-trail-is-refused-by-name"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "a-rewritten-trail-is-refused-by-name"
+      ],
+      "restored": true
+    },
+    {
+      "id": "a-kept-row-is-redacted-anyway",
+      "intent": "保留是有行为人与时间的决定，原值必须留在草稿里",
+      "file": "python-core/desensitizer_core/sensitive/decisions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-draft-is-the-fold-and-not-a-second-opinion",
+        "keep-and-undecided-add-up-to-every-untouched-span"
+      ],
+      "caughtBy": [
+        "the-draft-is-the-fold-and-not-a-second-opinion",
+        "keep-and-undecided-add-up-to-every-untouched-span"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "the-draft-is-the-fold-and-not-a-second-opinion",
+        "keep-and-undecided-add-up-to-every-untouched-span"
+      ],
+      "restored": true
+    },
+    {
+      "id": "the-token-conflict-check-is-dropped",
+      "intent": "一个实体一个代称、一个代称一个实体，双向都要拒绝",
+      "file": "python-core/desensitizer_core/sensitive/decisions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "every-refusal-code-is-producible"
+      ],
+      "caughtBy": [
+        "every-refusal-code-is-producible"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "every-refusal-code-is-producible"
+      ],
+      "restored": true
+    },
+    {
+      "id": "the-value-digest-is-not-salted",
+      "intent": "值的摘要在每案盐下计算，同一个值在两个案子里不得同名",
+      "file": "python-core/desensitizer_core/sensitive/decisions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "the-same-value-under-two-salts-digests-to-two-names"
+      ],
+      "caughtBy": [
+        "the-same-value-under-two-salts-digests-to-two-names"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "the-same-value-under-two-salts-digests-to-two-names"
+      ],
+      "restored": true
+    },
+    {
+      "id": "an-undecided-row-is-reported-as-settled",
+      "intent": "没人决定的案件是 blocked，不是「全部保留、可以发布」",
+      "file": "python-core/desensitizer_core/sensitive/decisions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "keep-and-undecided-add-up-to-every-untouched-span",
+        "a-case-with-a-row-still-undecided-is-blocked",
+        "the-measurement-is-not-vacuous"
+      ],
+      "caughtBy": [
+        "keep-and-undecided-add-up-to-every-untouched-span",
+        "a-case-with-a-row-still-undecided-is-blocked",
+        "the-measurement-is-not-vacuous"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "keep-and-undecided-add-up-to-every-untouched-span",
+        "a-case-with-a-row-still-undecided-is-blocked",
+        "the-measurement-is-not-vacuous"
+      ],
+      "restored": true
+    },
+    {
+      "id": "an-unplaced-row-may-be-confirmed",
+      "intent": "没有建议代称的行不能被「确认」，否则确认会退化成保留",
+      "file": "python-core/desensitizer_core/sensitive/decisions.py",
+      "control": false,
+      "anchorsUnique": true,
+      "expectedChecks": [
+        "an-unplaced-row-is-settled-but-never-confirmed",
+        "every-refusal-code-is-producible"
+      ],
+      "caughtBy": [
+        "every-refusal-code-is-producible",
+        "an-unplaced-row-is-settled-but-never-confirmed"
+      ],
+      "unspent": [],
+      "verdict": "caught-as-declared",
+      "ok": true,
+      "observed": [
+        "every-refusal-code-is-producible",
+        "an-unplaced-row-is-settled-but-never-confirmed"
+      ],
+      "restored": true
+    },
+    {
+      "id": "a-comment-is-rewritten-and-nothing-else",
+      "intent": "对照组：只改注释，扫描必须保持全绿",
+      "file": "python-core/desensitizer_core/sensitive/decisions.py",
+      "control": true,
+      "anchorsUnique": true,
+      "expectedChecks": [],
+      "caughtBy": [],
+      "unspent": [],
+      "verdict": "clean-control",
+      "ok": true,
+      "observed": [],
+      "restored": true
+    }
+  ],
+  "trailSha256": "c0e1febb67730c4152d8f8000940b8f60719eb6567520ad5768ab3c0e47c15dc",
+  "unitSuites": [
+    "python-core/tests/test_sensitive_decisions.py"
+  ],
+  "sourceSha256": {
+    "python-core/desensitizer_core/sensitive/source_binding.py": "7bbd8019394b90d9bf4e7c4c881ed8f1ef4fd81439e4a2261081e369c84d436b",
+    "python-core/tests/test_sensitive_source_binding.py": "7332c0a4ea889569f8f46b0ab57a785758fd6b54be5160aa9a9736065a9be723",
+    "desktop/shared/source-binding.ts": "da5aab1b06d2f9822c0a06c829060d3702613b50da00d8b2bb37321cffc0f510",
+    "tests/product/source-binding.test.mjs": "00e3fe56b2f0cf21acb6a4dedf8548deda9bb5080acf68c25d994cadd4073c08",
+    "python-core/desensitizer_core/sensitive/decisions.py": "eedc04033841335c1ce37e636c50a30a065e090af1231373a163e11b16900535",
+    "python-core/tests/test_sensitive_decisions.py": "ed9675168406fbafc60d79c8d5f0fdfdfd873043b1bcbae81164a87e794b917e",
+    "desktop/shared/decision-contract.ts": "030e57eab0ffa4b96a26fc64dfffcee33a03ea91bf33b06ea84ca3d25a443e2c",
+    "desktop/electron/review/decision-journal.ts": "498998efe4aa981af79b93a99f78508e15615cbda5d5ddd9b2c6837517428d15",
+    "desktop/electron/review/decision-journal-store.ts": "5672a5a03e8ed4a56772006342101a8b0c74cb1e747849f890d30a832fc5d807",
+    "tools/review/decision_harness.py": "e5c3ae60ff1738b1affc1d1919c1f075b3b08139d1e72110231ad1a5a182a898",
+    "tools/review/run-decision-acceptance.mjs": "f04e47a949aed73574f64469f5fb70327f0f89559402c01a945ad1653b513423",
+    "tools/review/export-decision-contracts.mjs": "e5e168008de4da83693678c60622dc1ad554f4a8158276986716ad155fc369c1",
+    "contracts/review/decision-v1.json": "2b9a7625e92cd4a6d4031165e239559e931d80256b9c5eee9c19c3cbbf13eeed",
+    "contracts/review/decision-journal-v1.json": "a277f0e22f2f6dfb7828e4472a5aba11a0f2f81fb445af2353c0f2007d409a18",
+    "tests/product/fixtures/decision-case.mjs": "b1af3b8b8366024d50a63574c8f75c6d11fdf9fd19790ab4e52e1c86b8eb5779",
+    "tests/product/fixtures/decision-documents.json": "0382ded8d9fde0d6d4d361e31a09bc3315b617cb461e6afae7a6ec41f11d4f48"
+  },
+  "knownLimitations": [
+    "本产物是 T06.3 的交付证据：决定版本 sensitive-decisions-v2、清单版本 sensitive-resolution-v1。四种决定由引擎（Python）与 main 进程（node:crypto）各自独立实现，并逐字节比对；渲染进程只做词汇、形状与链结构校验，不重算任何摘要。",
+    "本层尚未接入 IPC 与界面：引擎是 main 进程调用的库，今天还没有任何面板让律师下决定。决定界面属 T06.4，批量复核与影响范围预览属 T06.5/T06.6，IPC 通道属 P06 后续任务。",
+    "核对「一条记录指向的值确实是它声称的那个值」需要案件盐，而盐刻意不进日记（只留 saltFingerprint）。只有字节的读者能证明历史没有被改写，但无法核出记录名的是哪个值——那需要盐与原案。这是刻意保留的代价，不是缺陷。",
+    "共享契约把摘要当字符串比较、绝不重算（渲染进程没有哈希）。因此「改了内容又修好整条链」的轨迹在共享层按设计通过，只在持有哈希处被拒——验收台用一处变异演示了这条边界。",
+    "日记一条记录一行、每次读取全量重放。数万条决定的案件需要折叠缓存，本轮没有建。",
+    "合成本案没有未放置行，因此「未放置行由保留或修改了结、确认被具名拒绝」由扫描里另一个 blocked 案件行使，而不是由被测计划行使。",
+    "行为人只做形状校验：本层能拒绝空名字，拒绝不了假名字。",
+    "变异探针结束时引擎被逐字节还原，但验收台本身不跑全量产品套件；全量归因在验证文档里单独报告。"
+  ],
+  "status": "passed"
+}

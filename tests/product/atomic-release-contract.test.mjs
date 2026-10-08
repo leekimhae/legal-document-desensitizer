@@ -25,6 +25,7 @@ import { spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import {
   ATOMIC_RELEASE_VERSION, PUBLISH_CHECKPOINTS, PUBLISH_CODES, PUBLISH_GUARD_CODES,
   PUBLISH_MANIFEST_NAME, PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, PUBLISH_POINTER_KEYS,
@@ -253,4 +254,40 @@ test('the corpus is what its generator produces', () => {
   assert.equal(fixture.releaseVersion, ATOMIC_RELEASE_VERSION);
   assert.equal(fixture.releases.length, 3, 'three releases, so "the previous one" is a different tree');
   assert.deepEqual(fixture.rootFiles, [...atomicReleaseContract.rootFiles]);
+});
+
+test('the declared in-place pointer mutation changes the actual checked writer before its switch', async () => {
+  const producer = await readFile(join(root, 'tools/review/run-atomic-release-acceptance.mjs'), 'utf8');
+  const declaration = producer.slice(producer.indexOf('const MUTATIONS = ['), producer.indexOf('const MUTATION_INTENTS ='));
+  const mutations = runInNewContext(`${declaration}\nMUTATIONS;`);
+  const mutation = mutations.find(row => row.id === 'the-pointer-is-written-in-place');
+  assert.ok(mutation);
+  const engine = (await readFile(join(root, 'python-core/desensitizer_core/publish/atomic_release.py'), 'utf8')).replaceAll('\r\n', '\n');
+  let modified = engine;
+  for (const edit of [{find: mutation.find, replace: mutation.replace}, ...mutation.and]) {
+    assert.equal(engine.split(edit.find).length - 1, 1, `unique live mutation anchor: ${edit.find}`);
+    modified = modified.replace(edit.find, edit.replace);
+  }
+  const script = `import ast, json, os, sys, tempfile
+sys.path.insert(0, os.path.join(os.getcwd(), 'python-core'))
+from desensitizer_core.publish import atomic_release as actual
+source = sys.stdin.buffer.read().decode('utf-8')
+function = next(node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef) and node.name == '_write_by_single_rename')
+namespace = dict(vars(actual))
+exec(compile(ast.Module(body=[function], type_ignores=[]), '<declared-pointer-mutation>', 'exec'), namespace)
+with tempfile.TemporaryDirectory(prefix='t074-mutation-control-') as directory:
+    results = {}
+    for name, writer in [('normal', actual._write_by_single_rename), ('mutated', namespace['_write_by_single_rename'])]:
+        target = os.path.join(directory, name + '.json')
+        events = {}
+        writer(target, b'{"release":1}', checkpoint=lambda stage: events.update({stage: os.path.exists(target)}), flushed='flushed', switched='switched')
+        assert open(target, 'rb').read() == b'{"release":1}'
+        results[name] = events
+    assert results['normal'] == {'flushed': False, 'switched': True}, results
+    assert results['mutated'] == {'flushed': True, 'switched': True}, results
+    print(json.dumps(results))
+`;
+  const result = spawnSync(python, ['-B', '-c', script], {cwd: root, input: modified, encoding: 'utf8'});
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  assert.deepEqual(JSON.parse(result.stdout), {normal: {flushed: false, switched: true}, mutated: {flushed: true, switched: true}});
 });

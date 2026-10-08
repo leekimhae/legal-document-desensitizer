@@ -1,0 +1,52 @@
+# run-atomic-release-acceptance: node tools/review/run-atomic-release-acceptance.mjs
+# timeout 2700000ms
+[08:32:28] the engine unit suite (test_atomic_release.py)
+[08:32:34] the sweep, on the unrestored engine
+[08:32:38] the fixture and the contract pins, asked of their own generators
+[08:32:39] (D) eight interrupted publishes, each killed at one checkpoint
+[08:32:39] (D) checkpoint staging-created
+[08:32:40] (D) checkpoint candidate-filled
+[08:32:41] (D) checkpoint candidate-prepared
+[08:32:42] (D) checkpoint version-committed
+[08:32:43] (D) checkpoint pointer-written
+[08:32:44] (D) checkpoint pointer-switched
+[08:32:45] (D) checkpoint instructions-written
+[08:32:46] (D) checkpoint done
+[08:32:47] mutation 1/9 the-candidate-is-staged-inside-the-release-root: applying
+[08:32:47] mutation 1: engine written, sweeping under it
+[08:32:51] mutation 1: unit suite under the mutation
+[08:32:55] mutation 1: restored
+[08:32:55] mutation 2/9 a-taken-version-number-is-not-asked-about: applying
+[08:32:55] mutation 2: engine written, sweeping under it
+[08:32:59] mutation 2: unit suite under the mutation
+[08:33:02] mutation 2: restored
+[08:33:02] mutation 3/9 the-pointer-is-written-in-place: applying
+[08:33:02] mutation 3: engine written, sweeping under it
+[08:33:05] mutation 3: unit suite under the mutation
+[08:33:08] mutation 3: restored
+[08:33:08] mutation 4/9 the-candidate-drift-guard-is-removed: applying
+[08:33:08] mutation 4: engine written, sweeping under it
+[08:33:12] mutation 4: unit suite under the mutation
+[08:33:15] mutation 4: restored
+[08:33:15] mutation 5/9 the-candidate-drift-guard-fires-on-every-commit: applying
+[08:33:15] mutation 5: engine written, sweeping under it
+[08:33:15] mutation 5: unit suite under the mutation
+[08:33:17] mutation 5: restored
+[08:33:17] mutation 6/9 the-pointer-drift-guard-fires-on-every-switch: applying
+[08:33:17] mutation 6: engine written, sweeping under it
+[08:33:17] mutation 6: unit suite under the mutation
+[08:33:20] mutation 6: restored
+[08:33:20] mutation 7/9 recovery-picks-a-version-when-there-is-more-than-one: applying
+[08:33:20] mutation 7: engine written, sweeping under it
+[08:33:23] mutation 7: unit suite under the mutation
+[08:33:26] mutation 7: restored
+[08:33:26] mutation 8/9 the-ledger-does-not-remember-where-the-release-came-from: applying
+[08:33:26] mutation 8: engine written, sweeping under it
+[08:33:30] mutation 8: unit suite under the mutation
+[08:33:33] mutation 8: restored
+[08:33:33] mutation 9/9 a-sentence-of-a-docstring-is-rewritten-and-nothing-else: applying
+[08:33:33] mutation 9: engine written, sweeping under it
+[08:33:37] mutation 9: unit suite under the mutation
+[08:33:42] mutation 9: restored
+[08:33:46] the table
+passed: 77/77 checks, 8 caught-as-declared, 1 clean-control, guards observed: SENSITIVE_PUBLISH_CANDIDATE_DRIFT,SENSITIVE_PUBLISH_POINTER_DRIFT

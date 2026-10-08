@@ -1,0 +1,31 @@
+✖ the declared in-place pointer mutation changes the actual checked writer before its switch (48.6423ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 421.6183
+
+✖ failing tests:
+
+test at tests\product\atomic-release-contract.test.mjs:259:1
+✖ the declared in-place pointer mutation changes the actual checked writer before its switch (48.6423ms)
+  AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+    File "<string>", line 2, in <module>
+  ModuleNotFoundError: No module named 'desensitizer_core'
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/atomic-release-contract.test.mjs:290:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

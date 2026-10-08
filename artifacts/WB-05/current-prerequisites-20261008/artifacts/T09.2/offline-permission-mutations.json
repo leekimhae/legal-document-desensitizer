@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.2",
+  "generatedAt": "2026-10-07T16:03:50.489Z",
+  "role": "mutation-attribution-report",
+  "control": {
+    "failedChecksBeforeAnyMutation": [],
+    "failedChecksAfterAllMutations": [],
+    "clean": true
+  },
+  "mutations": [
+    {
+      "id": "M1-retry-list-drops-the-contention-codes",
+      "kind": "product",
+      "what": "把原子替换的重试名单从 EPERM/EACCES/EBUSY 收窄到只剩 EACCES，于是被杀毒软件独占持有时第一次 rename 失败就直接抛出，不再重试",
+      "declared": [
+        "the-declared-expectations-are-exactly-what-was-observed"
+      ],
+      "observed": [
+        "the-declared-expectations-are-exactly-what-was-observed"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the-declared-expectations-are-exactly-what-was-observed": "有 1 条读数与声明不是逐键相同（声明在前、实测在后）：antivirus-atomic-replace-retries-and-recovers-after-release=renameAttempts"
+      }
+    },
+    {
+      "id": "M2-failed-write-keeps-its-temporary-file",
+      "kind": "product",
+      "what": "把原子写在失败分支里的 unlink 去掉，于是失败写盘会把自己的临时文件留在目录里",
+      "declared": [
+        "a-failed-write-left-no-partial-file",
+        "the-declared-expectations-are-exactly-what-was-observed"
+      ],
+      "observed": [
+        "a-failed-write-left-no-partial-file",
+        "the-declared-expectations-are-exactly-what-was-observed"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the-declared-expectations-are-exactly-what-was-observed": "有 2 条读数与声明不是逐键相同（声明在前、实测在后）：disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes=temporaryFilesLeftBehind、directoryEntriesUnchanged；disk-full-atomic-create-leaves-no-target=temporaryFilesLeftBehind",
+        "a-failed-write-left-no-partial-file": "有 2 处失败写盘留下了临时文件，而不是零残留：disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes=1，disk-full-atomic-create-leaves-no-target=2"
+      }
+    },
+    {
+      "id": "M3-python-network-guard-is-never-installed",
+      "kind": "guard",
+      "what": "让 Python 故障注入的 net 模式不再装配补丁，于是「工作期间 0 次连接」变成一句未经证明的话，对照尝试也不会再被拒",
+      "declared": [
+        "the-declared-expectations-are-exactly-what-was-observed",
+        "the-offline-condition-was-imposed-rather-than-assumed"
+      ],
+      "observed": [
+        "the-declared-expectations-are-exactly-what-was-observed",
+        "the-offline-condition-was-imposed-rather-than-assumed"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the-declared-expectations-are-exactly-what-was-observed": "有 1 条读数与声明不是逐键相同（声明在前、实测在后）：offline-python-engine-completes-with-sockets-denied=connectionAttemptsAfterControl、controlAttemptWasRefused、guardCountedTheControlAttempt",
+        "the-offline-condition-was-imposed-rather-than-assumed": "断网这一条件的成立与否没有全部落实：本机连通（DNS=true，TCP=true），工作期间尝试 0／0，守卫计数到对照尝试 false／true（连接被拒本身不算数，那在没有守卫的进程里也成立：false／true）"
+      }
+    },
+    {
+      "id": "M4-node-network-guard-stops-counting",
+      "kind": "guard",
+      "what": "让 Node 网络守卫照旧拒绝连接但不再记账，于是「零次尝试」与「没有测量」再次同形",
+      "declared": [
+        "the-declared-expectations-are-exactly-what-was-observed",
+        "the-offline-condition-was-imposed-rather-than-assumed"
+      ],
+      "observed": [
+        "the-declared-expectations-are-exactly-what-was-observed",
+        "the-offline-condition-was-imposed-rather-than-assumed"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the-declared-expectations-are-exactly-what-was-observed": "有 1 条读数与声明不是逐键相同（声明在前、实测在后）：offline-node-workspace-completes-with-sockets-denied=connectionAttemptsAfterControl、guardCountedTheControlAttempt",
+        "the-offline-condition-was-imposed-rather-than-assumed": "断网这一条件的成立与否没有全部落实：本机连通（DNS=true，TCP=true），工作期间尝试 0／0，守卫计数到对照尝试 true／false（连接被拒本身不算数，那在没有守卫的进程里也成立：true／true）"
+      }
+    },
+    {
+      "id": "M5-long-path-condition-falls-below-the-limit",
+      "kind": "harness",
+      "what": "把长路径探针的构造目标从 300 字符压到 120 字符，路径不再越过 260 的旧上限，于是「被测路径确实很长」这句话不再成立",
+      "declared": [
+        "the-declared-expectations-are-exactly-what-was-observed",
+        "the-long-path-is-actually-longer-than-the-legacy-limit"
+      ],
+      "observed": [
+        "the-declared-expectations-are-exactly-what-was-observed",
+        "the-long-path-is-actually-longer-than-the-legacy-limit"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "the-declared-expectations-are-exactly-what-was-observed": "有 1 条读数与声明不是逐键相同（声明在前、实测在后）：longpath-condition-exceeds-the-legacy-limit=pathLength",
+        "the-long-path-is-actually-longer-than-the-legacy-limit": "被测路径没有构成长路径条件：长度 121，含中文成员比例 all"
+      }
+    },
+    {
+      "id": "M6-exclusive-holder-never-runs",
+      "kind": "harness",
+      "what": "把独占句柄的持有脚本指向一个不存在的文件并把等待压到 1 毫秒，于是「另一个进程真的持有了句柄」这个条件从未成立，四条读数里有三条拿不到值",
+      "declared": [
+        "a-failed-write-left-no-partial-file",
+        "every-declared-key-was-measured",
+        "every-probe-reached-its-own-conclusion",
+        "the-declared-expectations-are-exactly-what-was-observed",
+        "the-exclusive-handle-was-really-exclusive"
+      ],
+      "observed": [
+        "a-failed-write-left-no-partial-file",
+        "every-declared-key-was-measured",
+        "every-probe-reached-its-own-conclusion",
+        "the-declared-expectations-are-exactly-what-was-observed",
+        "the-exclusive-handle-was-really-exclusive"
+      ],
+      "agrees": true,
+      "unexpected": [],
+      "unreached": [],
+      "error": null,
+      "observedDetail": {
+        "every-probe-reached-its-own-conclusion": "有 3 条探针没有走到结论，它们不是「没有失败」而是「没有测量」：antivirus-broker-names-the-contention、antivirus-atomic-replace-retries-and-recovers-after-release、antivirus-readonly-attribute-is-cleared-before-deletion",
+        "every-declared-key-was-measured": "有声明却没有实测值的期望，说明声明与探针已经不同步：antivirus-exclusive-handle-is-real（plainOpenRefusedWhileHeld、refusalCode、plainOpenSucceededAfterRelease）；antivirus-broker-names-the-contention（inspectCode、hashCode）；antivirus-atomic-replace-retries-and-recovers-after-release（threwWhileHeld、thrownCode、renameAttempts、targetBytesUnchangedAfterFailedAttempts、temporaryFilesLeftBehind、sameWriteSucceededAfterRelease）；antivirus-readonly-attribute-is-cleared-before-deletion（readonlyAttributeSet、removalSucceeded、entryGone）",
+        "the-declared-expectations-are-exactly-what-was-observed": "有 1 条读数与声明不是逐键相同（声明在前、实测在后）：antivirus-exclusive-handle-is-real=holderAcquiredHandle",
+        "the-exclusive-handle-was-really-exclusive": "独占句柄这一条件没有成立：取得句柄 false，持有期间普通打开被拒 undefined，释放后成功 undefined",
+        "a-failed-write-left-no-partial-file": "有 1 处失败写盘留下了临时文件，而不是零残留：antivirus-atomic-replace-retries-and-recovers-after-release=undefined"
+      }
+    }
+  ],
+  "disagreements": [],
+  "restored": true,
+  "unrestored": [],
+  "sourceSha256": {
+    "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+    "tools/environment/guards/fault_guard.py": "ae099ccd673a8e4c0cba9d2f100f062340e68ac281ee9531010d686d140301ff",
+    "tools/environment/guards/net_guard.cjs": "2546571fb1232ec7405d06095618b433b3d6e6adce70402e9140eb761ae1a76c",
+    "tools/environment/run-environment-acceptance.mjs": "fe4171b85021c4de6475c08dae3aa256a59b9bec4dabdc6b241ecb3305423c04"
+  },
+  "status": "passed"
+}

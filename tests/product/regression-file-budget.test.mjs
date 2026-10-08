@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, lstat, realpath } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rm, symlink, lstat, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, relative } from 'node:path';
 import * as processPolicy from '../../tools/regression/test-process.mjs';
@@ -26,7 +26,36 @@ test('sequential regroup cases retain their deadlines and native recovery margin
   const bodyDeadlines = 2 * 900_000;
   assert.ok(budget('tests/product/decision-regroup.test.mjs') >= bodyDeadlines + 600_000);
   assert.equal(budget('tests/product/decision-regroup.test.mjs', ordinary, 60_000), 60_000);
-  assert.equal(budget('tests/product/manual-case-chain.test.mjs'), 900_000);
+  assert.ok(budget('tests/product/manual-case-chain.test.mjs') >= 900_000 + 1_800_000);
+});
+
+test('every native fixture recovery consumer reserves a complete cleanup phase', async () => {
+  const files = (await readdir('tests/product')).filter(name => name.endsWith('.test.mjs'));
+  const consumers = [];
+  for (const file of files) {
+    if (/from\s*['"]\.\/fixtures\/case-engine-(?:chain|recovery)\.mjs['"]/u.test(await readFile('tests/product/' + file, 'utf8'))) consumers.push(file);
+  }
+  assert.ok(consumers.includes('case-controller-chain.test.mjs'));
+  assert.ok(consumers.includes('wb05-case-business.test.mjs'));
+  assert.ok(consumers.includes('sidecar-integrity.test.mjs'));
+  assert.ok(consumers.includes('release-recover-engine-session.test.mjs'));
+  for (const file of consumers) {
+    assert.ok(budget('tests/product/' + file, 900_000) >= 900_000 + 1_800_000,
+      file + ' must permit business execution plus the existing 30-minute native cleanup hook');
+    assert.equal(budget('tests/product/' + file, 900_000, 60_000), 60_000);
+  }
+  assert.ok(budget('tests/product/case-engine-integration.test.mjs') >= 1_800_000 + 1_800_000);
+  assert.equal(budget('tests/product/project-navigation.test.mjs'), ordinary);
+});
+
+test('outer native deadlines cover the existing sequential case deadlines before cleanup', async () => {
+  for (const [file, expectedCases] of [['case-controller-chain.test.mjs', 10], ['release-safe-text-case.test.mjs', 2]]) {
+    const source = await readFile('tests/product/' + file, 'utf8');
+    const deadlines = [...source.matchAll(/timeout:\s*([\d_]+)/gu)].map(match => Number(match[1].replaceAll('_', '')));
+    assert.equal(deadlines.length, expectedCases, 'review new timer declarations explicitly');
+    assert.ok(budget('tests/product/' + file) >= deadlines.reduce((sum, value) => sum + value, 0) + 1_800_000,
+      file + ' must retain the existing sequential case deadlines plus the cleanup hook');
+  }
 });
 
 test('requested run channel stays distinct from deduplicated observed channels', () => {
@@ -70,7 +99,7 @@ test('six sequential native recovery scenarios fit their existing case deadlines
 test('ordinary files retain the requested limit and a larger explicit limit is respected', () => {
   assert.equal(budget('tests/product/project-navigation.test.mjs'), ordinary);
   assert.equal(budget('tests/product/project-navigation.test.mjs', 1_000), 1_000);
-  const larger = 60 * 60 * 1000;
+  const larger = 3 * 60 * 60 * 1000;
   assert.equal(budget('tests/product/release-safe-text-case.test.mjs', larger), larger);
 });
 

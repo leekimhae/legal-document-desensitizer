@@ -1,0 +1,54 @@
+{
+  "scope": "failed-formal-and-budget-repair-only",
+  "runId": "89d28394-2da8-43da-a176-15fc7c24d265",
+  "base": "9d7935a48990184d71f0040d868f66defbfffd82",
+  "status": "incomplete",
+  "closed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "sourceCount": 1357,
+  "sourcesUnchanged": true,
+  "measuredFiles": 278,
+  "pendingFiles": 135,
+  "passedCases": 2311,
+  "failedCases": 0,
+  "timedOutTargets": [
+    "tests/product/case-controller-chain.test.mjs"
+  ],
+  "controllerBusinessCasesPassedBeforeCleanup": 10,
+  "recoveredRecords": 14,
+  "recoverySourcesUnchanged": true,
+  "repair": {
+    "actualRecoveryConsumers": 13,
+    "deadlineAndStrictChecksPassed": 55,
+    "relatedCasesPassed": 104,
+    "staticChecksExitCodes": {
+      "lint": 0,
+      "typecheck": 0,
+      "schema": 0
+    },
+    "navigationCasesPassed": 3,
+    "productSourcesChanged": false,
+    "nativeRetest": "Normal full-file cleanup remains a gate of the next fresh formal run."
+  },
+  "preservedTempRoot": "C:/Users/29628/AppData/Local/Temp/wb05-final-temp-JZDPBM",
+  "artifactSha256": {
+    "formal-after-stop.json": "ced72377a25c259da6e49dda85d9c6c5084451490406a24e6011001baa8ef544",
+    "regression-after-stop.json": "cbde5f9213b27c4b5980729a9f67d12708ffcb56f229ea1cc0d6ee0bf2883179",
+    "regression-after-stop.log": "342021df8418d13fc173f75950fd5caef067f43d146a86723111d804d48eb018",
+    "isolated-after-stop.json": "e79cb220689b474333e00982b69a6e9eaf30f8e326e76008d43784ea5b7f9d7c",
+    "controlled-stop.json": "0933b1505d96f89e6a586d6953846ed2a01a8ec57abf8679e15fd108233fc5e9",
+    "pre-stop-owned-process-tree.json": "fcfb1728ca2cfe58aea826298f4486e6d2b3e3e18b02367350bd9269c6773ba2",
+    "owned-recovery.log": "9d5c3f363e5673c315748f7d83ae03eb70f126223f0edbd29bf4ec2b20afd280",
+    "recovery-summary.json": "be8745ab7d492b92e2b7b674600454d06e58d60373b548e237e1a5783f176745",
+    "native-cleanup-policy-red.log": "99b1fe0a3e7b9f9a700afc439891033100e63aae7e09b698e77c112111b7a51a",
+    "direct-recovery-consumers-red.log": "138cad175331138d57939f34ca0794e641c117ac0c62e498bb4f0b81ecc3f5b5",
+    "sequential-native-deadlines-red.log": "a5a26a71e032b30b165ff975318e2a1e7dedffc5d5603b86f042e538f355752c",
+    "deadline-audit-final-green.log": "c1b2082429076b3b022df0ceb9b1f81c78c2946b5fbce1515737458805ad9865",
+    "related-final-green.log": "137ba2a20821cd385a764415e3fc7bd1c27c952763e30327b7740d411668ec5d",
+    "lint-final.log": "a5588d6c03a4b47d7308d8c445208a15ff47f8fa6ed3de0d84a6083417a19f2e",
+    "typecheck-final.log": "76fbdc860e1b6d9f7e82317da187296041b7393b40bfb6fac9b6f6003fd17647",
+    "schema-final.log": "9fa0fba1953cfedef53402a2630c26aae97e3ec7e212aa5d061db2c39e3e9bed",
+    "navigation-final.log": "842ce3174fe19046a92689eca379cc88dc05bf65deb6f7ce6ac1c779850b4273"
+  }
+}

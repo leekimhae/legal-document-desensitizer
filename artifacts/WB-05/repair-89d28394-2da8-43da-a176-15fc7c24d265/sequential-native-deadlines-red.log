@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: outer native deadlines cover the existing sequential case deadlines before cleanup
+not ok 1 - outer native deadlines cover the existing sequential case deadlines before cleanup
+  ---
+  duration_ms: 3.2258
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: 'case-controller-chain.test.mjs must retain the existing sequential case deadlines plus the cleanup hook'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:56:12)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.0473

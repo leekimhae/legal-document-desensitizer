@@ -1,19 +1,30 @@
 // Test output is a protocol: do not depend on the terminal's reporter or codepage.
 export const nodeTestArguments = (files) => ['--test', '--test-reporter=tap', ...files];
 
-// These native chains already exceeded the ordinary eight-minute budget.
-// Keep exceptions local to their files; ordinary tests retain their limit.
+// The shared native fixture and the engine transport fixture both declare a
+// 30-minute after hook. A file deadline covers business AND that cleanup; it
+// must not kill recovery after all business assertions have already passed.
+const NATIVE_CLEANUP_MARGIN = 30 * 60 * 1000;
+// Keep these exceptions local to the actual fixture consumers. Individual
+// case deadlines, ordinary files and the overall run window stay enforced.
 const LONG_FILE_BUDGETS = new Map([
-  ['tests/product/case-controller-chain.test.mjs', 15 * 60 * 1000],
-  ['tests/product/case-engine-integration.test.mjs', 30 * 60 * 1000],
-  // Two sequential 15-minute cases plus recovery of their owned native jobs.
-  ['tests/product/decision-regroup.test.mjs', 40 * 60 * 1000],
-  ['tests/product/manual-case-chain.test.mjs', 15 * 60 * 1000],
+  // Ten existing case deadlines total 67 minutes; none is extended here.
+  ['tests/product/case-controller-chain.test.mjs', 67 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/case-engine-integration.test.mjs', 30 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/decision-regroup.test.mjs', 40 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/manual-case-chain.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   // Two formats run sequentially, each with its existing one-hour deadline.
-  ['tests/product/region-case-chain.test.mjs', 130 * 60 * 1000],
+  ['tests/product/region-case-chain.test.mjs', 130 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
   // Six sequential native scenarios have 18 minutes of existing case deadlines.
-  ['tests/product/release-recover-engine-session.test.mjs', 20 * 60 * 1000],
-  ['tests/product/release-safe-text-case.test.mjs', 40 * 60 * 1000],
+  ['tests/product/release-recover-engine-session.test.mjs', 20 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/release-rollback-engine-session.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/sidecar-integrity.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  // Existing sequential case deadlines are three minutes and one hour.
+  ['tests/product/release-safe-text-case.test.mjs', 63 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/case-navigation-task-state.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/region-export-block.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/review-readiness-case.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
+  ['tests/product/wb05-case-business.test.mjs', 15 * 60 * 1000 + NATIVE_CLEANUP_MARGIN],
 ]);
 
 export function regressionFileBudget(file, requestedBudgetMs, windowBudgetMs = Infinity) {

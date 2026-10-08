@@ -1,0 +1,828 @@
+T09.1 regression: 408 test files, 408 claimed, measuring 单元、契约、集成、端到端、隐私、恶意文件 — 413 file(s) without a reading
+  单元/test_publication_v2.py — starting (budget 900s)
+  单元/test_publication_v2.py: 5/5 cases, 0 failed, 0.1s
+  单元/test_publish_prepare_v2.py — starting (budget 900s)
+  单元/test_publish_prepare_v2.py: 6/6 cases, 0 failed, 0.3s
+  单元/test_signature_v2.py — starting (budget 900s)
+  单元/test_signature_v2.py: 6/6 cases, 0 failed, 0.2s
+  单元/test_migration_v2.py — starting (budget 900s)
+  单元/test_migration_v2.py: 5/5 cases, 0 failed, 0.7s
+  单元/test_sensitive_batch.py — starting (budget 900s)
+  单元/test_sensitive_batch.py: 50/50 cases, 0 failed, 0.2s
+  单元/test_sensitive_categories.py — starting (budget 900s)
+  单元/test_sensitive_categories.py: 6/6 cases, 0 failed, 0.1s
+  单元/test_sensitive_checks.py — starting (budget 900s)
+  单元/test_sensitive_checks.py: 11/11 cases, 0 failed, 0.1s
+  单元/test_sensitive_context.py — starting (budget 900s)
+  单元/test_sensitive_context.py: 15/15 cases, 0 failed, 0.1s
+  单元/test_sensitive_decisions.py — starting (budget 900s)
+  单元/test_sensitive_decisions.py: 47/47 cases, 0 failed, 0.2s
+  单元/test_sensitive_entities.py — starting (budget 900s)
+  单元/test_sensitive_entities.py: 26/26 cases, 0 failed, 0.1s
+  单元/test_sensitive_folding.py — starting (budget 900s)
+  单元/test_sensitive_folding.py: 18/18 cases, 0 failed, 0.2s
+  单元/test_sensitive_manual.py — starting (budget 900s)
+  单元/test_sensitive_manual.py: 47/47 cases, 0 failed, 0.2s
+  单元/test_sensitive_preview.py — starting (budget 900s)
+  单元/test_sensitive_preview.py: 21/21 cases, 0 failed, 0.1s
+  单元/test_final_regions.py — starting (budget 900s)
+  单元/test_final_regions.py: 15/15 cases, 0 failed, 0.3s
+  单元/test_region_safe_pixels.py — starting (budget 900s)
+  单元/test_region_safe_pixels.py: 1/1 cases, 0 failed, 0.2s
+  单元/test_region_worker_products.py — starting (budget 900s)
+  单元/test_region_worker_products.py: 8/8 cases, 0 failed, 0.4s
+  单元/test_publish_plan_worker.py — starting (budget 900s)
+  单元/test_publish_plan_worker.py: 5/5 cases, 0 failed, 0.3s
+  单元/test_sensitive_regions.py — starting (budget 900s)
+  单元/test_sensitive_regions.py: 25/25 cases, 0 failed, 0.3s
+  单元/test_sensitive_resolution.py — starting (budget 900s)
+  单元/test_sensitive_resolution.py: 55/55 cases, 0 failed, 0.2s
+  单元/test_sensitive_review.py — starting (budget 900s)
+  单元/test_sensitive_review.py: 26/26 cases, 0 failed, 0.1s
+  单元/test_sensitive_rules.py — starting (budget 900s)
+  单元/test_sensitive_rules.py: 9/9 cases, 0 failed, 0.1s
+  单元/test_sensitive_scan.py — starting (budget 900s)
+  单元/test_sensitive_scan.py: 15/15 cases, 0 failed, 0.2s
+  单元/test_sensitive_source_binding.py — starting (budget 900s)
+  单元/test_sensitive_source_binding.py: 6/6 cases, 0 failed, 0.1s
+  单元/test_sensitive_vault.py — starting (budget 900s)
+  单元/test_sensitive_vault.py: 113/113 cases, 0 failed, 0.5s
+  单元/test_atomic_release.py — starting (budget 900s)
+  单元/test_atomic_release.py: 78/78 cases, 0 failed, 3.3s
+  单元/test_publication_history_witness.py — starting (budget 900s)
+  单元/test_publication_history_witness.py: 9/9 cases, 0 failed, 1.1s
+  单元/test_adopted_version_history.py — starting (budget 900s)
+  单元/test_adopted_version_history.py: 2/2 cases, 0 failed, 0.5s
+  单元/test_publish_final_text.py — starting (budget 900s)
+  单元/test_publish_final_text.py: 8/8 cases, 0 failed, 0.3s
+  单元/test_publish_sealed_package_worker.py — starting (budget 900s)
+  单元/test_publish_sealed_package_worker.py: 6/6 cases, 0 failed, 0.3s
+  单元/test_publish_sealed_case_binding.py — starting (budget 900s)
+  单元/test_publish_sealed_case_binding.py: 1/1 cases, 0 failed, 0.1s
+  单元/test_agent_bound_material.py — starting (budget 900s)
+  单元/test_agent_bound_material.py: 1/1 cases, 0 failed, 0.1s
+  单元/test_agent_material_frame_budget.py — starting (budget 900s)
+  单元/test_agent_material_frame_budget.py: 1/1 cases, 0 failed, 0.2s
+  单元/release-publication-lock.test.mjs — starting (budget 900s)
+  单元/release-publication-lock.test.mjs: 15/15 cases, 0 failed, 0.4s
+  单元/release-safe-pages.test.mjs — starting (budget 900s)
+  单元/release-safe-pages.test.mjs: 3/3 cases, 0 failed, 0.3s
+  单元/test_ocr_quality.py — starting (budget 900s)
+  单元/test_ocr_quality.py: 9/9 cases, 0 failed, 0.1s
+  单元/test_office_text.py — starting (budget 900s)
+  单元/test_office_text.py: 31/31 cases, 0 failed, 1.4s
+  单元/test_self_check.py — starting (budget 900s)
+  单元/test_self_check.py: 2/2 cases, 0 failed, 0.1s
+  单元/test_secret_prompt_driver.py — starting (budget 900s)
+  单元/test_secret_prompt_driver.py: 2/2 cases, 0 failed, 0.1s
+  单元/test_vault_passphrase_kdf.py — starting (budget 900s)
+  单元/test_vault_passphrase_kdf.py: 43/43 cases, 0 failed, 1.9s
+  单元/acceptance-timeout.test.mjs — starting (budget 900s)
+  单元/acceptance-timeout.test.mjs: 12/12 cases, 0 failed, 0.5s
+  单元/acceptance-material-pdf.test.mjs — starting (budget 900s)
+  单元/acceptance-material-pdf.test.mjs: 1/1 cases, 0 failed, 0.2s
+  单元/atomic-file.test.mjs — starting (budget 900s)
+  单元/atomic-file.test.mjs: 2/2 cases, 0 failed, 1.4s
+  单元/case-diagnostic-attribution.test.mjs — starting (budget 900s)
+  单元/case-diagnostic-attribution.test.mjs: 2/2 cases, 0 failed, 1.5s
+  单元/case-digest.test.mjs — starting (budget 900s)
+  单元/case-digest.test.mjs: 1/1 cases, 0 failed, 0.3s
+  单元/case-error-code-closure.test.mjs — starting (budget 900s)
+  单元/case-error-code-closure.test.mjs: 4/4 cases, 0 failed, 0.3s
+  单元/case-failure-diagnostics.test.mjs — starting (budget 900s)
+  单元/case-failure-diagnostics.test.mjs: 5/5 cases, 0 failed, 108.5s
+  单元/case-switch-while-reading.test.mjs — starting (budget 900s)
+  单元/case-switch-while-reading.test.mjs: 3/3 cases, 0 failed, 4.0s
+  单元/case-idempotency.test.mjs — starting (budget 900s)
+  单元/case-idempotency.test.mjs: 20/20 cases, 0 failed, 4.9s
+  单元/case-read-retry.test.mjs — starting (budget 900s)
+  单元/case-read-retry.test.mjs: 3/3 cases, 0 failed, 0.3s
+  单元/case-ipc-window-ocr-fixture.test.mjs — starting (budget 900s)
+  单元/case-ipc-window-ocr-fixture.test.mjs: 1/1 cases, 0 failed, 2.3s
+  单元/case-ipc-window-report.test.mjs — starting (budget 900s)
+  单元/case-ipc-window-report.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/case-session-envelope.test.mjs — starting (budget 900s)
+  单元/case-session-envelope.test.mjs: 2/2 cases, 0 failed, 5.4s
+  单元/case-session-epoch.test.mjs — starting (budget 900s)
+  单元/case-session-epoch.test.mjs: 6/6 cases, 0 failed, 0.2s
+  单元/case-window-runner.test.mjs — starting (budget 900s)
+  单元/case-window-runner.test.mjs: 23/23 cases, 0 failed, 0.2s
+  单元/checkout-line-endings.test.mjs — starting (budget 900s)
+  单元/checkout-line-endings.test.mjs: 11/11 cases, 0 failed, 1.9s
+  单元/document-routing.test.mjs — starting (budget 900s)
+  单元/document-routing.test.mjs: 22/22 cases, 0 failed, 0.4s
+  单元/import-ipc.test.mjs — starting (budget 900s)
+  单元/import-ipc.test.mjs: 2/2 cases, 0 failed, 11.2s
+  单元/ipc-client.test.mjs — starting (budget 900s)
+  单元/ipc-client.test.mjs: 8/8 cases, 0 failed, 1.4s
+  单元/ipc-sender.test.mjs — starting (budget 900s)
+  单元/ipc-sender.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/ledger-append-race.test.mjs — starting (budget 900s)
+  单元/ledger-append-race.test.mjs: 3/3 cases, 0 failed, 1.5s
+  单元/ledger-cas.test.mjs — starting (budget 900s)
+  单元/ledger-cas.test.mjs: 3/3 cases, 0 failed, 0.7s
+  单元/ledger-lock.test.mjs — starting (budget 900s)
+  单元/ledger-lock.test.mjs: 3/3 cases, 0 failed, 1.5s
+  单元/mineru-protocol.test.mjs — starting (budget 900s)
+  单元/mineru-protocol.test.mjs: 4/4 cases, 0 failed, 0.3s
+  单元/ocr-quality.test.mjs — starting (budget 900s)
+  单元/ocr-quality.test.mjs: 6/6 cases, 0 failed, 0.2s
+  单元/project-navigation.test.mjs — starting (budget 900s)
+  单元/project-navigation.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/regression-file-budget.test.mjs — starting (budget 900s)
+  单元/regression-file-budget.test.mjs: 20/20 cases, 0 failed, 6.3s
+  单元/native-host-event-wait.test.mjs — starting (budget 900s)
+  单元/native-host-event-wait.test.mjs: 4/4 cases, 0 failed, 0.2s
+  单元/historical-sidecar-acl-maintenance.test.mjs — starting (budget 900s)
+  单元/historical-sidecar-acl-maintenance.test.mjs: 1/1 cases, 0 failed, 0.5s
+  单元/portable-zip-crc.test.mjs — starting (budget 900s)
+  单元/portable-zip-crc.test.mjs: 3/3 cases, 0 failed, 9.3s
+  单元/portable-environment.test.mjs — starting (budget 900s)
+  单元/portable-environment.test.mjs: 3/3 cases, 0 failed, 0.8s
+  单元/portable-capture-page.test.mjs — starting (budget 900s)
+  单元/portable-capture-page.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/release-client.test.mjs — starting (budget 900s)
+  单元/release-client.test.mjs: 4/4 cases, 0 failed, 0.3s
+  单元/release-plan-controller.test.mjs — starting (budget 900s)
+  单元/release-plan-controller.test.mjs: 12/12 cases, 0 failed, 0.3s
+  单元/release-sign-controller.test.mjs — starting (budget 900s)
+  单元/release-sign-controller.test.mjs: 6/6 cases, 0 failed, 0.3s
+  单元/release-recovery-controller.test.mjs — starting (budget 900s)
+  单元/release-recovery-controller.test.mjs: 7/7 cases, 0 failed, 0.3s
+  单元/release-audit-controller.test.mjs — starting (budget 900s)
+  单元/release-audit-controller.test.mjs: 2/2 cases, 0 failed, 0.3s
+  单元/release-sign-recovery-window-report.test.mjs — starting (budget 900s)
+  单元/release-sign-recovery-window-report.test.mjs: 7/7 cases, 0 failed, 0.3s
+  单元/release-sensitive-budget.test.mjs — starting (budget 900s)
+  单元/release-sensitive-budget.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/packaged-sensitive-report.test.mjs — starting (budget 900s)
+  单元/packaged-sensitive-report.test.mjs: 4/4 cases, 0 failed, 0.2s
+  单元/secret-frame-length.test.mjs — starting (budget 900s)
+  单元/secret-frame-length.test.mjs: 1/1 cases, 0 failed, 0.3s
+  单元/recovery-session-protocol.test.mjs — starting (budget 900s)
+  单元/recovery-session-protocol.test.mjs: 3/3 cases, 0 failed, 0.3s
+  单元/release-plan-job-cleanup.test.mjs — starting (budget 900s)
+  单元/release-plan-job-cleanup.test.mjs: 6/6 cases, 0 failed, 0.2s
+  单元/release-plan-cleanup-priority.test.mjs — starting (budget 900s)
+  单元/release-plan-cleanup-priority.test.mjs: 6/6 cases, 0 failed, 0.4s
+  单元/release-panel.test.mjs — starting (budget 900s)
+  单元/release-panel.test.mjs: 1/1 cases, 0 failed, 1.1s
+  单元/release-material-path.test.mjs — starting (budget 900s)
+  单元/release-material-path.test.mjs: 3/3 cases, 0 failed, 0.3s
+  单元/release-pointer-intent.test.mjs — starting (budget 900s)
+  单元/release-pointer-intent.test.mjs: 8/8 cases, 0 failed, 0.4s
+  单元/release-publication-history-witness.test.mjs — starting (budget 900s)
+  单元/release-publication-history-witness.test.mjs: 5/5 cases, 0 failed, 0.3s
+  单元/release-publish-controller.test.mjs — starting (budget 900s)
+  单元/release-publish-controller.test.mjs: 7/7 cases, 0 failed, 0.4s
+  单元/release-ipc-window-report.test.mjs — starting (budget 900s)
+  单元/release-ipc-window-report.test.mjs: 5/5 cases, 0 failed, 0.2s
+  单元/release-ipc-window-budget.test.mjs — starting (budget 900s)
+  单元/release-ipc-window-budget.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/release-status-window-report.test.mjs — starting (budget 900s)
+  单元/release-status-window-report.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/release-discard-window-report.test.mjs — starting (budget 900s)
+  单元/release-discard-window-report.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/release-adoption-matrix-report.test.mjs — starting (budget 900s)
+  单元/release-adoption-matrix-report.test.mjs: 4/4 cases, 0 failed, 0.2s
+  单元/release-adoption-unsafe-outcome.test.mjs — starting (budget 900s)
+  单元/release-adoption-unsafe-outcome.test.mjs: 10/10 cases, 0 failed, 0.7s
+  单元/release-checkpoint-runtime.test.mjs — starting (budget 900s)
+  单元/release-checkpoint-runtime.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/release-cancel-matrix-report.test.mjs — starting (budget 900s)
+  单元/release-cancel-matrix-report.test.mjs: 11/11 cases, 0 failed, 0.2s
+  单元/route-record-list-busy.test.mjs — starting (budget 900s)
+  单元/route-record-list-busy.test.mjs: 4/4 cases, 0 failed, 0.3s
+  单元/release-window-cleanup.test.mjs — starting (budget 900s)
+  单元/release-window-cleanup.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/release-matrix-cleanup.test.mjs — starting (budget 900s)
+  单元/release-matrix-cleanup.test.mjs: 17/17 cases, 0 failed, 0.3s
+  单元/release-matrix-preparation-proof.test.mjs — starting (budget 900s)
+  单元/release-matrix-preparation-proof.test.mjs: 8/8 cases, 0 failed, 0.2s
+  单元/packaged-release-ipc-report.test.mjs — starting (budget 900s)
+  单元/packaged-release-ipc-report.test.mjs: 17/17 cases, 0 failed, 0.2s
+  单元/packaged-release-ui-report.test.mjs — starting (budget 900s)
+  单元/packaged-release-ui-report.test.mjs: 28/28 cases, 0 failed, 0.2s
+  单元/packaged-release-ui-runner.test.mjs — starting (budget 900s)
+  单元/packaged-release-ui-runner.test.mjs: 4/4 cases, 0 failed, 0.2s
+  单元/packaged-ui-ipc-observer.test.mjs — starting (budget 900s)
+  单元/packaged-ui-ipc-observer.test.mjs: 3/3 cases, 0 failed, 0.2s
+  单元/packaged-ui-controls.test.mjs — starting (budget 900s)
+  单元/packaged-ui-controls.test.mjs: 8/8 cases, 0 failed, 0.2s
+  单元/packaged-ui-wait.test.mjs — starting (budget 900s)
+  单元/packaged-ui-wait.test.mjs: 5/5 cases, 0 failed, 0.2s
+  单元/packaged-ipc-fixture.test.mjs — starting (budget 900s)
+  单元/packaged-ipc-fixture.test.mjs: 4/4 cases, 0 failed, 0.4s
+  单元/journey-process.test.mjs — starting (budget 900s)
+  单元/journey-process.test.mjs: 3/3 cases, 0 failed, 2.5s
+  单元/archive-identity.test.mjs — starting (budget 900s)
+  单元/archive-identity.test.mjs: 1/1 cases, 0 failed, 0.2s
+  单元/release-session-isolation.test.mjs — starting (budget 900s)
+  单元/release-session-isolation.test.mjs: 3/3 cases, 0 failed, 1.4s
+  单元/review-grouping.test.mjs — starting (budget 900s)
+  单元/review-grouping.test.mjs: 2/2 cases, 0 failed, 0.2s
+  单元/review-readiness-image-artifact.test.mjs — starting (budget 900s)
+  单元/review-readiness-image-artifact.test.mjs: 44/44 cases, 0 failed, 0.5s
+  单元/refresh-runner.test.mjs — starting (budget 900s)
+  单元/refresh-runner.test.mjs: 17/17 cases, 0 failed, 37.3s
+  单元/sensitive-engine.test.mjs — starting (budget 900s)
+  单元/sensitive-engine.test.mjs: 5/5 cases, 0 failed, 1.6s
+  单元/sidecar-protocol.test.mjs — starting (budget 900s)
+  单元/sidecar-protocol.test.mjs: 16/16 cases, 0 failed, 0.3s
+  单元/sidecar-supervisor.test.mjs — starting (budget 900s)
+  单元/sidecar-supervisor.test.mjs: 11/11 cases, 0 failed, 2.4s
+  单元/sidecar-worker.test.mjs — starting (budget 900s)
+  单元/sidecar-worker.test.mjs: 1/1 cases, 0 failed, 14.1s
+  单元/workspace-create-parent.test.mjs — starting (budget 900s)
+  单元/workspace-create-parent.test.mjs: 5/5 cases, 0 failed, 2.4s
+  单元/workspace-ipc.test.mjs — starting (budget 900s)
+  单元/workspace-ipc.test.mjs: 4/4 cases, 0 failed, 1.8s
+  单元/workspace-store.test.mjs — starting (budget 900s)
+  单元/workspace-store.test.mjs: 8/8 cases, 0 failed, 5.3s
+  单元/workspace-publication-status.test.mjs — starting (budget 900s)
+  单元/workspace-publication-status.test.mjs: 2/2 cases, 0 failed, 0.4s
+  单元/workspace-switch-guard-contention.test.mjs — starting (budget 900s)
+  单元/workspace-switch-guard-contention.test.mjs: 2/2 cases, 0 failed, 1.6s
+  单元/workspace-switch-guard-holder.test.mjs — starting (budget 900s)
+  单元/workspace-switch-guard-holder.test.mjs: 4/4 cases, 0 failed, 2.5s
+  单元/workspace-switch-steps.test.mjs — starting (budget 900s)
+  单元/workspace-switch-steps.test.mjs: 4/4 cases, 0 failed, 0.2s
+  契约/wb05-final-proof.test.mjs — starting (budget 900s)
+  契约/wb05-final-proof.test.mjs: 37/37 cases, 0 failed, 0.2s
+  契约/wb05-current-package-evidence.test.mjs — starting (budget 900s)
+  契约/wb05-current-package-evidence.test.mjs: 6/6 cases, 0 failed, 0.2s
+  契约/wb05-historical-evidence.test.mjs — starting (budget 900s)
+  契约/wb05-historical-evidence.test.mjs: 6/6 cases, 0 failed, 0.9s
+  契约/wb05-packaged-reply-budget.test.mjs — starting (budget 900s)
+  契约/wb05-packaged-reply-budget.test.mjs: 4/4 cases, 0 failed, 0.2s
+  契约/wb05-activation-contract.test.mjs — starting (budget 900s)
+  契约/wb05-activation-contract.test.mjs: 4/4 cases, 0 failed, 0.3s
+  契约/wb05-implementation-dashboard.test.mjs — starting (budget 900s)
+  契约/wb05-implementation-dashboard.test.mjs: 8/8 cases, 0 failed, 0.5s
+  契约/wb05-prepare-protocol.test.mjs — starting (budget 900s)
+  契约/wb05-prepare-protocol.test.mjs: 4/4 cases, 0 failed, 0.3s
+  契约/wb05-publication-integration-proof.test.mjs — starting (budget 900s)
+  契约/wb05-publication-integration-proof.test.mjs: 2/2 cases, 0 failed, 0.2s
+  契约/wb05-regression-membership.test.mjs — starting (budget 900s)
+  契约/wb05-regression-membership.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/wb05-signature-v2-contract.test.mjs — starting (budget 900s)
+  契约/wb05-signature-v2-contract.test.mjs: 3/3 cases, 0 failed, 0.3s
+  契约/publish-sealed-protocol.test.mjs — starting (budget 900s)
+  契约/publish-sealed-protocol.test.mjs: 2/2 cases, 0 failed, 0.3s
+  契约/release-publication-case-contract.test.mjs — starting (budget 900s)
+  契约/release-publication-case-contract.test.mjs: 1/1 cases, 0 failed, 0.8s
+  契约/acceptance-contract.test.mjs — starting (budget 900s)
+  契约/acceptance-contract.test.mjs: 3/3 cases, 0 failed, 0.2s
+  契约/agent-access-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/agent-access-acceptance-contract.test.mjs: 11/11 cases, 0 failed, 0.2s
+  契约/agent-access-contract.test.mjs — starting (budget 900s)
+  契约/agent-access-contract.test.mjs: 9/9 cases, 0 failed, 2.5s
+  契约/sidecar-agent-read-contract.test.mjs — starting (budget 900s)
+  契约/sidecar-agent-read-contract.test.mjs: 2/2 cases, 0 failed, 0.3s
+  契约/agent-index-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/agent-index-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.2s
+  契约/agent-index-contract.test.mjs — starting (budget 900s)
+  契约/agent-index-contract.test.mjs: 8/8 cases, 0 failed, 2.5s
+  契约/agent-policy-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/agent-policy-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/appcontainer-contract.test.mjs — starting (budget 900s)
+  契约/appcontainer-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/atomic-release-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/atomic-release-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.2s
+  契约/atomic-release-contract.test.mjs — starting (budget 900s)
+  契约/atomic-release-contract.test.mjs: 7/7 cases, 0 failed, 0.8s
+  契约/batch-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/batch-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.3s
+  契约/batch-contract.test.mjs — starting (budget 900s)
+  契约/batch-contract.test.mjs: 12/12 cases, 0 failed, 0.3s
+  契约/case-ipc-contract.test.mjs — starting (budget 900s)
+  契约/case-ipc-contract.test.mjs: 8/8 cases, 0 failed, 0.3s
+  契约/case-engine-refusal-contract.test.mjs — starting (budget 900s)
+  契约/case-engine-refusal-contract.test.mjs: 5/5 cases, 0 failed, 0.5s
+  契约/config-contract.test.mjs — starting (budget 900s)
+  契约/config-contract.test.mjs: 4/4 cases, 0 failed, 0.2s
+  契约/decision-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/decision-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.3s
+  契约/decision-contract.test.mjs — starting (budget 900s)
+  契约/decision-contract.test.mjs: 7/7 cases, 0 failed, 0.4s
+  契约/electron-window-contract.test.mjs — starting (budget 900s)
+  契约/electron-window-contract.test.mjs: 2/2 cases, 0 failed, 0.2s
+  契约/environment-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/environment-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.2s
+  契约/import-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/import-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/ipc-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/ipc-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 0.4s
+  契约/ipc-contract.test.mjs — starting (budget 900s)
+  契约/ipc-contract.test.mjs: 13/13 cases, 0 failed, 0.4s
+  契约/journey-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/journey-acceptance-contract.test.mjs: 8/8 cases, 0 failed, 4.4s
+  契约/manual-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/manual-acceptance-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/manual-contract.test.mjs — starting (budget 900s)
+  契约/manual-contract.test.mjs: 9/9 cases, 0 failed, 0.7s
+  契约/ocr-quality-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/ocr-quality-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 0.5s
+  契约/office-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/office-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/passphrase-record.test.mjs — starting (budget 900s)
+  契约/passphrase-record.test.mjs: 8/8 cases, 0 failed, 3.1s
+  契约/path-grants-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/path-grants-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/portable-package-contract.test.mjs — starting (budget 900s)
+  契约/portable-package-contract.test.mjs: 16/16 cases, 0 failed, 0.5s
+  契约/preview-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/preview-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.2s
+  契约/preview-contract.test.mjs — starting (budget 900s)
+  契约/preview-contract.test.mjs: 7/7 cases, 0 failed, 0.5s
+  契约/python-runtime-contract.test.mjs — starting (budget 900s)
+  契约/python-runtime-contract.test.mjs: 3/3 cases, 0 failed, 0.2s
+  契约/recovery-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/recovery-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 3.4s
+  契约/region-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/region-acceptance-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/region-contract.test.mjs — starting (budget 900s)
+  契约/region-contract.test.mjs: 9/9 cases, 0 failed, 1.0s
+  契约/release-allowlist-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/release-allowlist-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.2s
+  契约/release-allowlist-contract.test.mjs — starting (budget 900s)
+  契约/release-allowlist-contract.test.mjs: 11/11 cases, 0 failed, 1.1s
+  契约/release-ipc-contract.test.mjs — starting (budget 900s)
+  契约/release-ipc-contract.test.mjs: 23/23 cases, 0 failed, 0.3s
+  契约/release-discard-window-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/release-discard-window-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 3.9s
+  契约/release-matrices-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/release-matrices-acceptance-contract.test.mjs: 3/3 cases, 0 failed, 5.3s
+  契约/packaged-release-ipc-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/packaged-release-ipc-acceptance-contract.test.mjs: 2/2 cases, 0 failed, 3.3s
+  契约/packaged-release-ui-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/packaged-release-ui-acceptance-contract.test.mjs: 3/3 cases, 0 failed, 4.4s
+  契约/release-sign-recovery-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/release-sign-recovery-acceptance-contract.test.mjs: 3/3 cases, 0 failed, 4.7s
+  契约/release-access-controller.test.mjs — starting (budget 900s)
+  契约/release-access-controller.test.mjs: 7/7 cases, 0 failed, 0.3s
+  契约/release-access-boundary-contract.test.mjs — starting (budget 900s)
+  契约/release-access-boundary-contract.test.mjs: 1/1 cases, 0 failed, 0.3s
+  契约/publish-plan-protocol.test.mjs — starting (budget 900s)
+  契约/publish-plan-protocol.test.mjs: 4/4 cases, 0 failed, 0.3s
+  契约/release-manifest-contract.test.mjs — starting (budget 900s)
+  契约/release-manifest-contract.test.mjs: 14/14 cases, 0 failed, 1.8s
+  契约/release-status-engine-contract.test.mjs — starting (budget 900s)
+  契约/release-status-engine-contract.test.mjs: 1/1 cases, 0 failed, 0.3s
+  契约/review-list-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/review-list-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.2s
+  契约/review-list-contract.test.mjs — starting (budget 900s)
+  契约/review-list-contract.test.mjs: 13/13 cases, 0 failed, 0.2s
+  契约/safe-markdown-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/safe-markdown-acceptance-contract.test.mjs: 9/9 cases, 0 failed, 0.2s
+  契约/safe-markdown-contract.test.mjs — starting (budget 900s)
+  契约/safe-markdown-contract.test.mjs: 9/9 cases, 0 failed, 0.7s
+  契约/security-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/security-acceptance-contract.test.mjs: 3/3 cases, 0 failed, 0.2s
+  契约/sensitive-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-acceptance-contract.test.mjs: 4/4 cases, 0 failed, 0.2s
+  契约/sensitive-audit-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-audit-acceptance-contract.test.mjs: 10/10 cases, 0 failed, 0.2s
+  契约/sensitive-audit-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-audit-contract.test.mjs: 10/10 cases, 0 failed, 0.4s
+  契约/sensitive-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-contract.test.mjs: 7/7 cases, 0 failed, 0.5s
+  契约/sensitive-entity-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-entity-acceptance-contract.test.mjs: 7/7 cases, 0 failed, 0.2s
+  契约/sensitive-integrity-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-integrity-acceptance-contract.test.mjs: 9/9 cases, 0 failed, 0.2s
+  契约/sensitive-integrity-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-integrity-contract.test.mjs: 8/8 cases, 0 failed, 0.2s
+  契约/sensitive-recovery-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-recovery-acceptance-contract.test.mjs: 9/9 cases, 0 failed, 0.2s
+  契约/sensitive-recovery-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-recovery-contract.test.mjs: 8/8 cases, 0 failed, 0.4s
+  契约/sensitive-redteam-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-redteam-acceptance-contract.test.mjs: 7/7 cases, 0 failed, 0.2s
+  契约/sensitive-resolution-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-resolution-acceptance-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/sensitive-resolution-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-resolution-contract.test.mjs: 8/8 cases, 0 failed, 1.5s
+  契约/sensitive-rule-evidence-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-rule-evidence-acceptance-contract.test.mjs: 6/6 cases, 0 failed, 0.2s
+  契约/sensitive-signature-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-signature-acceptance-contract.test.mjs: 12/12 cases, 0 failed, 0.2s
+  契约/sensitive-signature-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-signature-contract.test.mjs: 11/11 cases, 0 failed, 0.6s
+  契约/sensitive-vault-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-vault-acceptance-contract.test.mjs: 7/7 cases, 0 failed, 0.2s
+  契约/sensitive-vault-contract.test.mjs — starting (budget 900s)
+  契约/sensitive-vault-contract.test.mjs: 9/9 cases, 0 failed, 1.5s
+  契约/secret-prompt-contract.test.mjs — starting (budget 900s)
+  契约/secret-prompt-contract.test.mjs: 8/8 cases, 0 failed, 5.1s
+  契约/shell-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/shell-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/sidecar-integrity.test.mjs — starting (budget 2700s)
+  契约/sidecar-integrity.test.mjs: 3/3 cases, 0 failed, 70.0s
+  契约/sidecar-native-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sidecar-native-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/sidecar-service-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/sidecar-service-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/workspace-acceptance-contract.test.mjs — starting (budget 900s)
+  契约/workspace-acceptance-contract.test.mjs: 1/1 cases, 0 failed, 0.2s
+  契约/architecture-decisions.test.mjs — starting (budget 900s)
+  契约/architecture-decisions.test.mjs: 14/14 cases, 0 failed, 3.7s
+  契约/demo-contract.test.mjs — starting (budget 900s)
+  契约/demo-contract.test.mjs: 9/9 cases, 0 failed, 0.2s
+  契约/license-baseline.test.mjs — starting (budget 900s)
+  契约/license-baseline.test.mjs: 8/8 cases, 0 failed, 1.0s
+  契约/security-baseline.test.mjs — starting (budget 900s)
+  契约/security-baseline.test.mjs: 11/11 cases, 0 failed, 1.5s
+  契约/t01-1-design-contract.test.mjs — starting (budget 900s)
+  契约/t01-1-design-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/t01-1-plan-contract.test.mjs — starting (budget 900s)
+  契约/t01-1-plan-contract.test.mjs: 5/5 cases, 0 failed, 0.2s
+  契约/test-baseline.test.mjs — starting (budget 900s)
+  契约/test-baseline.test.mjs: 10/10 cases, 0 failed, 1.1s
+  契约/upstream-lock.test.mjs — starting (budget 900s)
+  契约/upstream-lock.test.mjs: 6/6 cases, 0 failed, 0.9s
+  契约/worktree-ignore.test.mjs — starting (budget 900s)
+  契约/worktree-ignore.test.mjs: 1/1 cases, 0 failed, 0.2s
+  集成/wb05-crash-recovery.test.mjs — starting (budget 900s)
+  集成/wb05-crash-recovery.test.mjs: 4/4 cases, 0 failed, 11.3s
+  集成/wb05-legacy-client.test.mjs — starting (budget 900s)
+  集成/wb05-legacy-client.test.mjs: 1/1 cases, 0 failed, 1.5s
+  集成/wb05-access-engine.test.mjs — starting (budget 900s)
+  集成/wb05-access-engine.test.mjs: 2/2 cases, 0 failed, 72.0s
+  集成/wb05-access-lifecycle.test.mjs — starting (budget 900s)
+  集成/wb05-access-lifecycle.test.mjs: 8/8 cases, 0 failed, 0.3s
+  集成/wb05-case-business.test.mjs — starting (budget 2700s)
+  集成/wb05-case-business.test.mjs: 3/3 cases, 0 failed, 676.9s
+  集成/wb05-case-storage.test.mjs — starting (budget 900s)
+  集成/wb05-case-storage.test.mjs: 14/14 cases, 0 failed, 18.8s
+  集成/wb05-controlled-material-lease.test.mjs — starting (budget 900s)
+  集成/wb05-controlled-material-lease.test.mjs: 3/3 cases, 0 failed, 4.7s
+  集成/wb05-controlled-material-sid.test.mjs — starting (budget 900s)
+  集成/wb05-controlled-material-sid.test.mjs: 1/1 cases, 0 failed, 2.4s
+  集成/wb05-generation-commit.test.mjs — starting (budget 900s)
+  集成/wb05-generation-commit.test.mjs: 18/18 cases, 0 failed, 20.1s
+  集成/wb05-generation-recovery.test.mjs — starting (budget 900s)
+  集成/wb05-generation-recovery.test.mjs: 5/5 cases, 0 failed, 1.2s
+  集成/wb05-generation-store.test.mjs — starting (budget 900s)
+  集成/wb05-generation-store.test.mjs: 10/10 cases, 0 failed, 2.2s
+  集成/wb05-head-fences.test.mjs — starting (budget 900s)
+  集成/wb05-head-fences.test.mjs: 3/3 cases, 0 failed, 3.5s
+  集成/wb05-migration-coordinator.test.mjs — starting (budget 900s)
+  集成/wb05-migration-coordinator.test.mjs: 7/7 cases, 0 failed, 24.3s
+  集成/wb05-migration-engine.test.mjs — starting (budget 900s)
+  集成/wb05-migration-engine.test.mjs: 1/1 cases, 0 failed, 0.3s
+  集成/wb05-migration-ipc.test.mjs — starting (budget 900s)
+  集成/wb05-migration-ipc.test.mjs: 4/4 cases, 0 failed, 5.2s
+  集成/wb05-migration-native.test.mjs — starting (budget 900s)
+  集成/wb05-migration-native.test.mjs: 1/1 cases, 0 failed, 135.6s
+  集成/wb05-migration-registration.test.mjs — starting (budget 900s)
+  集成/wb05-migration-registration.test.mjs: 1/1 cases, 0 failed, 2.4s
+  集成/wb05-migration-source-lease.test.mjs — starting (budget 900s)
+  集成/wb05-migration-source-lease.test.mjs: 1/1 cases, 0 failed, 0.3s
+  集成/wb05-migration-source.test.mjs — starting (budget 900s)
+  集成/wb05-migration-source.test.mjs: 4/4 cases, 0 failed, 6.0s
+  集成/wb05-migration-ui.test.mjs — starting (budget 900s)
+  集成/wb05-migration-ui.test.mjs: 1/1 cases, 0 failed, 2.5s
+  集成/wb05-native-activation.test.mjs — starting (budget 900s)
+  集成/wb05-native-activation.test.mjs: 9/9 cases, 0 failed, 1.3s
+  集成/wb05-native-publication.test.mjs — starting (budget 900s)
+  集成/wb05-native-publication.test.mjs: 6/6 cases, 0 failed, 1.4s
+  集成/wb05-prepare-engine.test.mjs — starting (budget 900s)
+  集成/wb05-prepare-engine.test.mjs: 1/1 cases, 0 failed, 135.5s
+  集成/wb05-preparer-grant.test.mjs — starting (budget 900s)
+  集成/wb05-preparer-grant.test.mjs: 4/4 cases, 0 failed, 9.6s
+  集成/wb05-private-candidate.test.mjs — starting (budget 900s)
+  集成/wb05-private-candidate.test.mjs: 3/3 cases, 0 failed, 3.9s
+  集成/wb05-product-format.test.mjs — starting (budget 900s)
+  集成/wb05-product-format.test.mjs: 4/4 cases, 0 failed, 2.6s
+  集成/wb05-protected-access.test.mjs — starting (budget 900s)
+  集成/wb05-protected-access.test.mjs: 4/4 cases, 0 failed, 6.1s
+  集成/wb05-publication-capacity.test.mjs — starting (budget 900s)
+  集成/wb05-publication-capacity.test.mjs: 1/1 cases, 0 failed, 49.2s
+  集成/wb05-publication-intent.test.mjs — starting (budget 900s)
+  集成/wb05-publication-intent.test.mjs: 5/5 cases, 0 failed, 9.4s
+  集成/wb05-publication-manifest.test.mjs — starting (budget 900s)
+  集成/wb05-publication-manifest.test.mjs: 3/3 cases, 0 failed, 0.2s
+  集成/wb05-publication-plan-binding.test.mjs — starting (budget 900s)
+  集成/wb05-publication-plan-binding.test.mjs: 1/1 cases, 0 failed, 0.3s
+  集成/wb05-publication-recover.test.mjs — starting (budget 900s)
+  集成/wb05-publication-recover.test.mjs: 6/6 cases, 0 failed, 21.1s
+  集成/wb05-publication-status.test.mjs — starting (budget 900s)
+  集成/wb05-publication-status.test.mjs: 1/1 cases, 0 failed, 1.6s
+  集成/wb05-publication-store.test.mjs — starting (budget 900s)
+  集成/wb05-publication-store.test.mjs: 7/7 cases, 0 failed, 7.6s
+  集成/wb05-publish-controller.test.mjs — starting (budget 900s)
+  集成/wb05-publish-controller.test.mjs: 6/6 cases, 0 failed, 18.7s
+  集成/wb05-sign-job.test.mjs — starting (budget 900s)
+  集成/wb05-sign-job.test.mjs: 8/8 cases, 0 failed, 91.5s
+  集成/wb05-signature-native-protocol.test.mjs — starting (budget 900s)
+  集成/wb05-signature-native-protocol.test.mjs: 1/1 cases, 0 failed, 1.2s
+  集成/wb05-v2-workspace.test.mjs — starting (budget 900s)
+  集成/wb05-v2-workspace.test.mjs: 13/13 cases, 0 failed, 18.6s
+  集成/test_markitdown_adapter.py — starting (budget 900s)
+  集成/test_markitdown_adapter.py: 7/7 cases, 0 failed, 1.4s
+  集成/test_markitdown_bundle.py — starting (budget 900s)
+  集成/test_markitdown_bundle.py: 1/1 cases, 0 failed, 0.4s
+  集成/test_markitdown_lock.py — starting (budget 900s)
+  集成/test_markitdown_lock.py: 2/2 cases, 0 failed, 0.2s
+  集成/test_markitdown_runtime.py — starting (budget 900s)
+  集成/test_markitdown_runtime.py: 10/10 cases, 0 failed, 18.3s
+  集成/test_mineru_adapter.py — starting (budget 900s)
+  集成/test_mineru_adapter.py: 11/11 cases, 0 failed, 0.4s
+  集成/test_mineru_bundle.py — starting (budget 900s)
+  集成/test_mineru_bundle.py: 2/2 cases, 0 failed, 0.5s
+  集成/test_mineru_geometry.py — starting (budget 900s)
+  集成/test_mineru_geometry.py: 2/2 cases, 0 failed, 0.2s
+  集成/test_mineru_install.py — starting (budget 900s)
+  集成/test_mineru_install.py: 29/29 cases, 0 failed, 0.7s
+  集成/test_mineru_lock.py — starting (budget 900s)
+  集成/test_mineru_lock.py: 2/2 cases, 0 failed, 0.2s
+  集成/test_mineru_ocr.py — starting (budget 900s)
+  集成/test_mineru_ocr.py: 15/15 cases, 0 failed, 8.7s
+  集成/test_mineru_policy.py — starting (budget 900s)
+  集成/test_mineru_policy.py: 2/2 cases, 0 failed, 0.1s
+  集成/test_mineru_scored.py — starting (budget 900s)
+  集成/test_mineru_scored.py: 16/16 cases, 0 failed, 2.6s
+  集成/test_mineru_sources.py — starting (budget 900s)
+  集成/test_mineru_sources.py: 2/2 cases, 0 failed, 0.1s
+  集成/test_mineru_worker.py — starting (budget 900s)
+  集成/test_mineru_worker.py: 12/12 cases, 0 failed, 3.3s
+  集成/test_sidecar_worker.py — starting (budget 900s)
+  集成/test_sidecar_worker.py: 48/48 cases, 0 failed, 14.2s
+  集成/test_publish_safe_text_worker.py — starting (budget 900s)
+  集成/test_publish_safe_text_worker.py: 12/12 cases, 0 failed, 0.6s
+  集成/test_publish_windows_acl.py — starting (budget 900s)
+  集成/test_publish_windows_acl.py: 5/5 cases, 0 failed, 0.2s
+  集成/test_pdf_quality.py — starting (budget 900s)
+  集成/test_pdf_quality.py: 20/20 cases, 0 failed, 1.5s
+  集成/case-controller-chain.test.mjs — starting (budget 5820s)
+  集成/case-controller-chain.test.mjs: 10/10 cases, 0 failed, 683.0s
+  集成/case-engine-integration.test.mjs — starting (budget 3600s)
+  集成/case-engine-integration.test.mjs: 11/11 cases, 0 failed, 1450.8s
+  集成/case-review-channel.test.mjs — starting (budget 900s)
+  集成/case-review-channel.test.mjs: 8/8 cases, 0 failed, 8.9s
+  集成/case-review-snapshot.test.mjs — starting (budget 900s)
+  集成/case-review-snapshot.test.mjs: 5/5 cases, 0 failed, 31.3s
+  集成/case-review-write-interruption.test.mjs — starting (budget 900s)
+  集成/case-review-write-interruption.test.mjs: 4/4 cases, 0 failed, 11.2s
+  集成/case-review-recovery.test.mjs — starting (budget 900s)
+  集成/case-review-recovery.test.mjs: 6/6 cases, 0 failed, 16.0s
+  集成/case-review-writes.test.mjs — starting (budget 900s)
+  集成/case-review-writes.test.mjs: 11/11 cases, 0 failed, 30.1s
+  集成/crash-recovery.test.mjs — starting (budget 900s)
+  集成/crash-recovery.test.mjs: 42/42 cases, 0 failed, 71.9s
+  集成/agent-fixed-version.test.mjs — starting (budget 900s)
+  集成/agent-fixed-version.test.mjs: 6/6 cases, 0 failed, 0.4s
+  集成/agent-fixed-version-windows.test.mjs — starting (budget 900s)
+  集成/agent-fixed-version-windows.test.mjs: 3/3 cases, 0 failed, 3.4s
+  集成/inspector-grant.test.mjs — starting (budget 900s)
+  集成/inspector-grant.test.mjs: 5/5 cases, 0 failed, 0.4s
+  集成/markitdown-adapter.test.mjs — starting (budget 900s)
+  集成/markitdown-adapter.test.mjs: 2/2 cases, 0 failed, 16.8s
+  集成/mineru-adapter.test.mjs — starting (budget 900s)
+  集成/mineru-adapter.test.mjs: 3/3 cases, 0 failed, 4.2s
+  集成/mineru-management.test.mjs — starting (budget 900s)
+  集成/mineru-management.test.mjs: 3/3 cases, 0 failed, 1.9s
+  集成/mineru-native.test.mjs — starting (budget 900s)
+  集成/mineru-native.test.mjs: 10/10 cases, 0 failed, 7.6s
+  集成/mineru-ocr-evidence.test.mjs — starting (budget 900s)
+  集成/mineru-ocr-evidence.test.mjs: 2/2 cases, 0 failed, 0.3s
+  集成/mineru-ocr.test.mjs — starting (budget 900s)
+  集成/mineru-ocr.test.mjs: 8/8 cases, 0 failed, 9.3s
+  集成/mineru-service.test.mjs — starting (budget 900s)
+  集成/mineru-service.test.mjs: 7/7 cases, 0 failed, 0.6s
+  集成/native-build-reproducibility.test.mjs — starting (budget 900s)
+  集成/native-build-reproducibility.test.mjs: 3/3 cases, 0 failed, 1.4s
+  集成/office-import.test.mjs — starting (budget 900s)
+  集成/office-import.test.mjs: 3/3 cases, 0 failed, 0.5s
+  集成/office-text.test.mjs — starting (budget 900s)
+  集成/office-text.test.mjs: 1/1 cases, 0 failed, 2.2s
+  集成/pdf-routing.test.mjs — starting (budget 900s)
+  集成/pdf-routing.test.mjs: 8/8 cases, 0 failed, 1.8s
+  集成/publish-inspect-acl-windows.test.mjs — starting (budget 900s)
+  集成/publish-inspect-acl-windows.test.mjs: 2/2 cases, 0 failed, 3.1s
+  集成/publisher-acl-windows.test.mjs — starting (budget 900s)
+  集成/publisher-acl-windows.test.mjs: 3/3 cases, 0 failed, 4.7s
+  集成/publisher-root-binding-windows.test.mjs — starting (budget 900s)
+  集成/publisher-root-binding-windows.test.mjs: 6/6 cases, 0 failed, 2.9s
+  集成/publisher-root-key.test.mjs — starting (budget 900s)
+  集成/publisher-root-key.test.mjs: 1/1 cases, 0 failed, 0.3s
+  集成/release-register.test.mjs — starting (budget 900s)
+  集成/release-register.test.mjs: 2/2 cases, 0 failed, 0.4s
+  集成/release-safe-text-case.test.mjs — starting (budget 5580s)
+  集成/release-safe-text-case.test.mjs: 2/2 cases, 0 failed, 1172.1s
+  集成/release-locked-plan-cache.test.mjs — starting (budget 900s)
+  集成/release-locked-plan-cache.test.mjs: 10/10 cases, 0 failed, 0.7s
+  集成/release-safe-text-package.test.mjs — starting (budget 900s)
+  集成/release-safe-text-package.test.mjs: 5/5 cases, 0 failed, 0.9s
+  集成/release-adoption-gate.test.mjs — starting (budget 900s)
+  集成/release-adoption-gate.test.mjs: 6/6 cases, 0 failed, 0.2s
+  集成/release-adoption-controller.test.mjs — starting (budget 900s)
+  集成/release-adoption-controller.test.mjs: 7/7 cases, 0 failed, 0.4s
+  集成/release-adoption-io.test.mjs — starting (budget 900s)
+  集成/release-adoption-io.test.mjs: 2/2 cases, 0 failed, 0.3s
+  集成/release-discard-controller.test.mjs — starting (budget 900s)
+  集成/release-discard-controller.test.mjs: 2/2 cases, 0 failed, 0.3s
+  集成/release-recover-engine-session.test.mjs — starting (budget 3000s)
+  集成/release-recover-engine-session.test.mjs: 6/6 cases, 0 failed, 543.3s
+  集成/release-rollback-controller.test.mjs — starting (budget 900s)
+  集成/release-rollback-controller.test.mjs: 3/3 cases, 0 failed, 0.4s
+  集成/release-rollback-engine-session.test.mjs — starting (budget 2700s)
+  集成/release-rollback-engine-session.test.mjs: 2/2 cases, 0 failed, 136.9s
+  集成/release-publish-engine-session.test.mjs — starting (budget 900s)
+  集成/release-publish-engine-session.test.mjs: 1/1 cases, 0 failed, 273.1s
+  集成/release-access-engine-session.test.mjs — starting (budget 900s)
+  集成/release-access-engine-session.test.mjs: 1/1 cases, 0 failed, 69.5s
+  集成/release-sign-engine-session.test.mjs — starting (budget 900s)
+  集成/release-sign-engine-session.test.mjs: 3/3 cases, 0 failed, 67.6s
+  集成/release-sign-intent.test.mjs — starting (budget 900s)
+  集成/release-sign-intent.test.mjs: 6/6 cases, 0 failed, 1.6s
+  集成/signature-native-writer.test.mjs — starting (budget 900s)
+  集成/signature-native-writer.test.mjs: 6/6 cases, 0 failed, 1.8s
+  集成/wb05-mapping-race.test.mjs — starting (budget 900s)
+  集成/wb05-mapping-race.test.mjs: 5/5 cases, 0 failed, 1.2s
+  集成/wb05-remaining-entries.test.mjs — starting (budget 900s)
+  集成/wb05-remaining-entries.test.mjs: 3/3 cases, 0 failed, 0.5s
+  集成/wb05-runtime-privacy.test.mjs — starting (budget 900s)
+  集成/wb05-runtime-privacy.test.mjs: 10/10 cases, 0 failed, 0.2s
+  集成/release-sign-process-restart.test.mjs — starting (budget 900s)
+  集成/release-sign-process-restart.test.mjs: 1/1 cases, 0 failed, 0.9s
+  集成/release-sign-job.test.mjs — starting (budget 900s)
+  集成/release-sign-job.test.mjs: 4/4 cases, 0 failed, 68.8s
+  集成/release-recovery-engine-session.test.mjs — starting (budget 900s)
+  集成/release-recovery-engine-session.test.mjs: 12/12 cases, 0 failed, 415.9s
+  集成/release-audit-engine-session.test.mjs — starting (budget 900s)
+  集成/release-audit-engine-session.test.mjs: 17/17 cases, 0 failed, 280.7s
+  集成/release-recovery-intent.test.mjs — starting (budget 900s)
+  集成/release-recovery-intent.test.mjs: 4/4 cases, 0 failed, 0.8s
+  集成/release-recovery-process-restart.test.mjs — starting (budget 900s)
+  集成/release-recovery-process-restart.test.mjs: 2/2 cases, 0 failed, 137.7s
+  集成/contained-recovery-grant.test.mjs — starting (budget 900s)
+  集成/contained-recovery-grant.test.mjs: 2/2 cases, 0 failed, 1.4s
+  集成/release-status-controller.test.mjs — starting (budget 900s)
+  集成/release-status-controller.test.mjs: 18/18 cases, 0 failed, 0.5s
+  集成/release-status-lock-regression.test.mjs — starting (budget 900s)
+  集成/release-status-lock-regression.test.mjs: 3/3 cases, 0 failed, 0.9s
+  集成/release-sign-recovery-metadata-history.test.mjs — starting (budget 900s)
+  集成/release-sign-recovery-metadata-history.test.mjs: 3/3 cases, 0 failed, 5.1s
+  集成/route-record-store.test.mjs — starting (budget 900s)
+  集成/route-record-store.test.mjs: 11/11 cases, 0 failed, 20.2s
+  集成/sidecar-host-contention.test.mjs — starting (budget 900s)
+  集成/sidecar-host-contention.test.mjs: 3/3 cases, 0 failed, 0.3s
+  集成/sidecar-native.test.mjs — starting (budget 900s)
+  集成/sidecar-native.test.mjs: 13/13 cases, 0 failed, 13.8s
+  集成/sidecar-service.test.mjs — starting (budget 900s)
+  集成/sidecar-service.test.mjs: 5/5 cases, 0 failed, 0.4s
+  端到端/production-entry-root.test.mjs — starting (budget 900s)
+  端到端/production-entry-root.test.mjs: 1/1 cases, 0 failed, 3.3s
+  端到端/document-routing-acceptance.test.mjs — starting (budget 900s)
+  端到端/document-routing-acceptance.test.mjs: 4/4 cases, 0 failed, 0.4s
+  端到端/findings-list-window.test.mjs — starting (budget 900s)
+  端到端/findings-list-window.test.mjs: 7/7 cases, 0 failed, 2.4s
+  端到端/import-panel-trace.test.mjs — starting (budget 900s)
+  端到端/import-panel-trace.test.mjs: 4/4 cases, 0 failed, 0.5s
+  端到端/manual-panel.test.mjs — starting (budget 900s)
+  端到端/manual-panel.test.mjs: 7/7 cases, 0 failed, 0.8s
+  端到端/preview-window.test.mjs — starting (budget 900s)
+  端到端/preview-window.test.mjs: 8/8 cases, 0 failed, 2.4s
+  端到端/region-panel.test.mjs — starting (budget 900s)
+  端到端/region-panel.test.mjs: 6/6 cases, 0 failed, 0.7s
+  端到端/renderer-shell.test.mjs — starting (budget 900s)
+  端到端/renderer-shell.test.mjs: 14/14 cases, 0 failed, 2.1s
+  端到端/workspace-channel-busy.test.mjs — starting (budget 900s)
+  端到端/workspace-channel-busy.test.mjs: 6/6 cases, 0 failed, 0.5s
+  端到端/manual-redaction.test.mjs — starting (budget 900s)
+  端到端/manual-redaction.test.mjs: 8/8 cases, 0 failed, 0.2s
+  端到端/offline-demo.test.mjs — starting (budget 900s)
+  端到端/offline-demo.test.mjs: 4/4 cases, 0 failed, 0.2s
+  隐私/test_agent_access.py — starting (budget 900s)
+  隐私/test_agent_access.py: 38/38 cases, 0 failed, 3.1s
+  隐私/test_agent_index.py — starting (budget 900s)
+  隐私/test_agent_index.py: 64/64 cases, 0 failed, 2.8s
+  隐私/test_release_allowlist.py — starting (budget 900s)
+  隐私/test_release_allowlist.py: 37/37 cases, 0 failed, 1.1s
+  隐私/test_publish_sealed_package_worker.py — starting (budget 900s)
+  隐私/test_publish_sealed_package_worker.py: 6/6 cases, 0 failed, 0.4s
+  隐私/test_sensitive_audit.py — starting (budget 900s)
+  隐私/test_sensitive_audit.py: 42/42 cases, 0 failed, 0.2s
+  隐私/test_checked_io.py — starting (budget 900s)
+  隐私/test_checked_io.py: 15/15 cases, 0 failed, 0.3s
+  隐私/test_wb05_remaining_io.py — starting (budget 900s)
+  隐私/test_wb05_remaining_io.py: 5/5 cases, 0 failed, 0.2s
+  隐私/test_sensitive_recovery.py — starting (budget 900s)
+  隐私/test_sensitive_recovery.py: 65/65 cases, 0 failed, 0.3s
+  隐私/test_recovery_worker.py — starting (budget 900s)
+  隐私/test_recovery_worker.py: 4/4 cases, 0 failed, 0.2s
+  隐私/test_audit_product_reader.py — starting (budget 900s)
+  隐私/test_audit_product_reader.py: 6/6 cases, 0 failed, 0.1s
+  隐私/test_audit_worker.py — starting (budget 900s)
+  隐私/test_audit_worker.py: 5/5 cases, 0 failed, 0.2s
+  隐私/test_recovery_container.py — starting (budget 900s)
+  隐私/test_recovery_container.py: 10/10 cases, 0 failed, 0.2s
+  隐私/recovery-container-harness.test.mjs — starting (budget 900s)
+  隐私/recovery-container-harness.test.mjs: 1/1 cases, 0 failed, 0.6s
+  隐私/test_sensitive_signature.py — starting (budget 900s)
+  隐私/test_sensitive_signature.py: 72/72 cases, 0 failed, 8.1s
+  隐私/test_sensitive_io_split.py — starting (budget 900s)
+  隐私/test_sensitive_io_split.py: 3/3 cases, 0 failed, 0.2s
+  隐私/test_signature_snapshot.py — starting (budget 900s)
+  隐私/test_signature_snapshot.py: 9/9 cases, 0 failed, 0.2s
+  隐私/test_signature_worker.py — starting (budget 900s)
+  隐私/test_signature_worker.py: 4/4 cases, 0 failed, 0.2s
+  隐私/test_sensitive_verify.py — starting (budget 900s)
+  隐私/test_sensitive_verify.py: 45/45 cases, 0 failed, 0.2s
+  隐私/test_sidecar_case_review.py — starting (budget 900s)
+  隐私/test_sidecar_case_review.py: 3/3 cases, 0 failed, 0.2s
+  隐私/agent-policy.test.mjs — starting (budget 900s)
+  隐私/agent-policy.test.mjs: 6/6 cases, 0 failed, 0.2s
+  隐私/renderer-secret-surface.test.mjs — starting (budget 900s)
+  隐私/renderer-secret-surface.test.mjs: 3/3 cases, 0 failed, 0.3s
+  隐私/agent-policy-export.test.mjs — starting (budget 900s)
+  隐私/agent-policy-export.test.mjs: 2/2 cases, 0 failed, 0.7s
+  隐私/batch-journal-store.test.mjs — starting (budget 900s)
+  隐私/batch-journal-store.test.mjs: 5/5 cases, 0 failed, 8.1s
+  隐私/crash-recovery.test.mjs — starting (budget 900s)
+  隐私/crash-recovery.test.mjs: 42/42 cases, 0 failed, 72.5s
+  隐私/decision-journal-store.test.mjs — starting (budget 900s)
+  隐私/decision-journal-store.test.mjs: 9/9 cases, 0 failed, 13.2s
+  隐私/decision-generation-witness.test.mjs — starting (budget 900s)
+  隐私/decision-generation-witness.test.mjs: 2/2 cases, 0 failed, 0.4s
+  隐私/decision-rebinding.test.mjs — starting (budget 900s)
+  隐私/decision-rebinding.test.mjs: 3/3 cases, 0 failed, 0.2s
+  隐私/decision-regroup.test.mjs — starting (budget 4200s)
+  隐私/decision-regroup.test.mjs: 2/2 cases, 0 failed, 555.4s
+  隐私/manual-case-chain.test.mjs — starting (budget 2700s)
+  隐私/manual-case-chain.test.mjs: 1/1 cases, 0 failed, 485.5s
+  隐私/case-navigation-task-state.test.mjs — starting (budget 2700s)
+  隐私/case-navigation-task-state.test.mjs: 1/1 cases, 0 failed, 1.3s
+  隐私/manual-selection.test.mjs — starting (budget 900s)
+  隐私/manual-selection.test.mjs: 1/1 cases, 0 failed, 0.2s
+  隐私/native-prefix-read.test.mjs — starting (budget 900s)
+  隐私/native-prefix-read.test.mjs: 1/1 cases, 0 failed, 0.3s
+  隐私/manual-journal-store.test.mjs — starting (budget 900s)
+  隐私/manual-journal-store.test.mjs: 2/2 cases, 0 failed, 2.4s
+  隐私/region-export-block.test.mjs — starting (budget 2700s)
+  隐私/region-export-block.test.mjs: 2/2 cases, 0 failed, 1.7s
+  隐私/region-case-chain.test.mjs — starting (budget 9600s)
+  隐私/region-case-chain.test.mjs: 2/2 cases, 0 failed, 5209.9s
+  隐私/region-artifact-store.test.mjs — starting (budget 900s)
+  隐私/region-artifact-store.test.mjs: 5/5 cases, 0 failed, 2.1s
+  隐私/region-render-channel-contract.test.mjs — starting (budget 900s)
+  隐私/region-render-channel-contract.test.mjs: 1/1 cases, 0 failed, 0.3s
+  隐私/region-scan-binding.test.mjs — starting (budget 900s)
+  隐私/region-scan-binding.test.mjs: 1/1 cases, 0 failed, 0.2s
+  隐私/review-readiness.test.mjs — starting (budget 900s)
+  隐私/review-readiness.test.mjs: 2/2 cases, 0 failed, 0.2s
+  隐私/review-readiness-channel-contract.test.mjs — starting (budget 900s)
+  隐私/review-readiness-channel-contract.test.mjs: 2/2 cases, 0 failed, 0.3s
+  隐私/review-readiness-case.test.mjs — starting (budget 2700s)
+  隐私/review-readiness-case.test.mjs: 1/1 cases, 0 failed, 1.2s
+  隐私/preview-confirmation-contract.test.mjs — starting (budget 900s)
+  隐私/preview-confirmation-contract.test.mjs: 3/3 cases, 0 failed, 0.3s
+  隐私/preview-witness-readiness.test.mjs — starting (budget 900s)
+  隐私/preview-witness-readiness.test.mjs: 4/4 cases, 0 failed, 0.4s
+  隐私/region-native-methods.test.mjs — starting (budget 900s)
+  隐私/region-native-methods.test.mjs: 1/1 cases, 0 failed, 0.3s
+  隐私/region-input-stage.test.mjs — starting (budget 900s)
+  隐私/region-input-stage.test.mjs: 4/4 cases, 0 failed, 3.3s
+  隐私/region-plan-schema.test.mjs — starting (budget 900s)
+  隐私/region-plan-schema.test.mjs: 1/1 cases, 0 failed, 0.3s
+  隐私/final-region-contract.test.mjs — starting (budget 900s)
+  隐私/final-region-contract.test.mjs: 1/1 cases, 0 failed, 0.4s
+  隐私/region-plan-panel.test.mjs — starting (budget 900s)
+  隐私/region-plan-panel.test.mjs: 1/1 cases, 0 failed, 0.5s
+  隐私/region-safe-image-window.test.mjs — starting (budget 900s)
+  隐私/region-safe-image-window.test.mjs: 1/1 cases, 0 failed, 0.6s
+  隐私/release-safe-text-case.test.mjs — starting (budget 5580s)
+  隐私/release-safe-text-case.test.mjs: 2/2 cases, 0 failed, 1178.9s
+  隐私/release-safe-text-package.test.mjs — starting (budget 900s)
+  隐私/release-safe-text-package.test.mjs: 5/5 cases, 0 failed, 0.9s
+  隐私/review-context.test.mjs — starting (budget 900s)
+  隐私/review-context.test.mjs: 2/2 cases, 0 failed, 0.2s
+  隐私/review-panel.test.mjs — starting (budget 900s)
+  隐私/review-panel.test.mjs: 10/10 cases, 0 failed, 4.0s
+  隐私/review-salt.test.mjs — starting (budget 900s)
+  隐私/review-salt.test.mjs: 5/5 cases, 0 failed, 0.6s
+  隐私/review-salt-boundary.test.mjs — starting (budget 900s)
+  隐私/review-salt-boundary.test.mjs: 8/8 cases, 0 failed, 21.6s
+  隐私/secret-prompt-contract.test.mjs — starting (budget 900s)
+  隐私/secret-prompt-contract.test.mjs: 8/8 cases, 0 failed, 5.1s
+  隐私/source-binding.test.mjs — starting (budget 900s)
+  隐私/source-binding.test.mjs: 4/4 cases, 0 failed, 0.4s
+  恶意文件/test_pdf_quality.py — starting (budget 900s)
+  恶意文件/test_pdf_quality.py: 20/20 cases, 0 failed, 1.5s
+  恶意文件/test_safe_markdown.py — starting (budget 900s)
+  恶意文件/test_safe_markdown.py: 77/77 cases, 0 failed, 0.2s
+  恶意文件/import-file-kind.test.mjs — starting (budget 900s)
+  恶意文件/import-file-kind.test.mjs: 2/2 cases, 0 failed, 0.2s
+  恶意文件/native-path-broker.test.mjs — starting (budget 900s)
+  恶意文件/native-path-broker.test.mjs: 7/7 cases, 0 failed, 2.0s
+  恶意文件/region-worker-products.test.mjs — starting (budget 900s)
+  恶意文件/region-worker-products.test.mjs: 1/1 cases, 0 failed, 0.4s
+  恶意文件/path-grants.test.mjs — starting (budget 900s)
+  恶意文件/path-grants.test.mjs: 33/33 cases, 0 failed, 40.0s
+  恶意文件/safe-import.test.mjs — starting (budget 900s)
+  恶意文件/safe-import.test.mjs: 15/15 cases, 0 failed, 14.7s
+  恶意文件/window-security-policy.test.mjs — starting (budget 900s)
+  恶意文件/window-security-policy.test.mjs: 3/3 cases, 0 failed, 0.2s
+T09.1 full regression: passed (20/20 checks) — 3485/3485 cases — 单元=passed 契约=passed 集成=passed 端到端=passed 隐私=passed 恶意文件=passed

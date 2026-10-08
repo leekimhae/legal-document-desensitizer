@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { publisherPaths } from '../../desktop/electron/paths/publisher-paths.ts';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
 import { PathGrantService } from '../../desktop/electron/paths/path-grant-service.ts';
+import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -41,7 +42,6 @@ function harness() {
 }
 
 test('zero-capability publisher can commit a synthetic version without access to unrelated files', async () => {
-  const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
   const root = await mkdtemp(join(repo, '.t02.3-smoke-'));
   assert.match(relative(repo, root), /^\.t02\.3-smoke-[A-Za-z0-9]+$/);
   const parent = join(root, '发布'), publication = join(parent, '02_Agent脱敏材料');
@@ -61,7 +61,7 @@ test('zero-capability publisher can commit a synthetic version without access to
     const paths = [parent, publication, unrelated, journal, original, mapping];
     const jobId = randomUUID(), releaseId = randomUUID();
     const { rootKey } = await publisherPaths(publication, jobId, releaseId);
-    const request = { op: 'publish-probe', paths, jobId, releaseId, rootKey };
+    const request = { op: 'publish-probe', paths, jobId, releaseId, rootKey, rootIdentity: publicationInfo.identity };
     const granted = (await worker.request({ ...request, mode: 'granted' })).result;
     const { engineVersionName, engineJournalName, engineLedgerName, ...grantedChecks } = granted;
     assert.equal(engineVersionName, releaseId);
@@ -125,7 +125,7 @@ test('production publisher lease carries a full AppContainer release and revokes
   const internal = join(root, 'internal'), parent = join(root, '发布');
   await mkdir(internal); await mkdir(parent);
   const store = new WorkspaceStore(internal, '0.1.0');
-  const workspace = await store.create(parent, '合成发布案件');
+    const workspace = await store.create(parent, '合成发布案件');
   const publication = join(parent, '02_Agent脱敏材料');
   const caseRoot = join(internal, workspace.workspaceId);
   const unrelated = join(parent, 'unrelated.txt');
@@ -149,6 +149,9 @@ test('production publisher lease carries a full AppContainer release and revokes
   await writeFile(selected, selectedBytes);
   await writeFile(other, otherBytes);
   const service = new PathGrantService(store);
+  const inspector = new NativePathBroker();
+  const publicationIdentity = (await inspector.inspect(publication)).identity;
+  await inspector.close();
   const binding = { owner: randomUUID(), workspaceId: workspace.workspaceId, jobId: randomUUID() };
   const releaseId = randomUUID();
   let worker;
@@ -165,7 +168,7 @@ test('production publisher lease carries a full AppContainer release and revokes
     { selectedRead: true, reportRead: false, lateRead: false,
       rawOcrRead: false, decisionsRead: false, packageList: false });
     const request = { op: 'publish-probe', mode: 'service',
-      jobId: binding.jobId, releaseId, rootKey: names.rootKey,
+      jobId: binding.jobId, releaseId, rootKey: names.rootKey, rootIdentity: publicationIdentity,
       paths: [parent, publication, unrelated, genericJournal, original, mapping, selected, other] };
     const result = (await worker.request(request)).result;
     assert.equal(result.enginePublish, true, JSON.stringify(result));

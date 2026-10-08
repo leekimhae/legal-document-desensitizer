@@ -1,0 +1,778 @@
+TAP version 13
+# Subtest: a refusal inside the handler leaves a record that names the request and the call site
+ok 1 - a refusal inside the handler leaves a record that names the request and the call site
+  ---
+  duration_ms: 3192.9415
+  type: 'test'
+  ...
+# Subtest: nothing from the case travels into the record
+ok 2 - nothing from the case travels into the record
+  ---
+  duration_ms: 2707.0699
+  type: 'test'
+  ...
+# Subtest: the record is bounded: the last thirty-two survive
+ok 3 - the record is bounded: the last thirty-two survive
+  ---
+  duration_ms: 90759.3937
+  type: 'test'
+  ...
+# Subtest: a recorder that fails does not change the answer it was observing
+ok 4 - a recorder that fails does not change the answer it was observing
+  ---
+  duration_ms: 7190.705
+  type: 'test'
+  ...
+# Subtest: a record carries a number that never repeats, so a lost one can be seen
+ok 5 - a record carries a number that never repeats, so a lost one can be seen
+  ---
+  duration_ms: 7138.5597
+  type: 'test'
+  ...
+# Subtest: the session moves by settling, and the channel answers for the case it is on
+ok 6 - the session moves by settling, and the channel answers for the case it is on
+  ---
+  duration_ms: 2862.5552
+  type: 'test'
+  ...
+# Subtest: preparing materials does not change the manifest version
+ok 7 - preparing materials does not change the manifest version
+  ---
+  duration_ms: 2543.9102
+  type: 'test'
+  ...
+# Subtest: the actual production entry uses shipped Native runtime roots with a fresh profile
+ok 8 - the actual production entry uses shipped Native runtime roots with a fresh profile
+  ---
+  duration_ms: 2951.0041
+  type: 'test'
+  ...
+# Subtest: zero-capability publisher can commit a synthetic version without access to unrelated files
+not ok 9 - zero-capability publisher can commit a synthetic version without access to unrelated files
+  ---
+  duration_ms: 796.319
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\publisher-acl-windows.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ACL_PROBE_FAILED: Publish probe failed: exit=1 stderr=:\Users\29628\Desktop\2026�����������\python-core\desensitizer_core\publish\atomic_release.py", line 1145, in _write_journal
+        _write_by_single_rename(_journal_path(agent_root), _encode(document),
+      File "C:\Users\29628\Desktop\2026�����������\python-core\desensitizer_core\publish\atomic_release.py", line 505, in _write_by_single_rename
+        from desensitizer_core.sensitive import checked_io
+    ImportError: cannot import name 'checked_io' from 'desensitizer_core.sensitive' (unknown location)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/publisher-acl-windows.test.mjs:31:66)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+# Subtest: production publisher lease carries a full AppContainer release and revokes every dynamic ACE
+not ok 10 - production publisher lease carries a full AppContainer release and revokes every dynamic ACE
+  ---
+  duration_ms: 1318.5573
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\publisher-acl-windows.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ACL_PROBE_FAILED: Publish probe failed: exit=1 stderr=^
+      File "C:\Users\29628\Desktop\2026�����������\python-core\desensitizer_core\publish\atomic_release.py", line 996, in _read_pointer
+        document = _read_document(path)
+                   ^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\29628\Desktop\2026�����������\python-core\desensitizer_core\publish\atomic_release.py", line 466, in _read_document
+        from desensitizer_core.sensitive import checked_io
+    ImportError: cannot import name 'checked_io' from 'desensitizer_core.sensitive' (unknown location)
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/publisher-acl-windows.test.mjs:31:66)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+# Subtest: publisher AppContainer reads only named safe-text files, not late files, OCR or decisions
+ok 11 - publisher AppContainer reads only named safe-text files, not late files, OCR or decisions
+  ---
+  duration_ms: 1508.7694
+  type: 'test'
+  ...
+# Subtest: production CaseController cannot enter publisher callback without a durable witness verifier
+ok 12 - production CaseController cannot enter publisher callback without a durable witness verifier
+  ---
+  duration_ms: 449.7706
+  type: 'test'
+  ...
+# Subtest: case cancellation closes an owned live prompt and a cancelled call never opens another
+ok 13 - case cancellation closes an owned live prompt and a cancelled call never opens another
+  ---
+  duration_ms: 364.1149
+  type: 'test'
+  ...
+# Subtest: the native prompt is built and the bridge names it
+ok 14 - the native prompt is built and the bridge names it
+  ---
+  duration_ms: 0.6776
+  type: 'test'
+  ...
+# Subtest: an unanswered prompt keeps waiting instead of answering itself
+ok 15 - an unanswered prompt keeps waiting instead of answering itself
+  ---
+  duration_ms: 4017.2736
+  type: 'test'
+  ...
+# Subtest: an answered prompt returns the typed passphrase on fd 3 and only counts on stdout
+ok 16 - an answered prompt returns the typed passphrase on fd 3 and only counts on stdout
+  ---
+  duration_ms: 103.7103
+  type: 'test'
+  ...
+# Subtest: the cancel button and the caption-bar close both read as a cancellation
+ok 17 - the cancel button and the caption-bar close both read as a cancellation
+  ---
+  duration_ms: 179.853
+  type: 'test'
+  ...
+# Subtest: the bridge returns the typed bytes, and turns a cancellation into null
+ok 18 - the bridge returns the typed bytes, and turns a cancellation into null
+  ---
+  duration_ms: 181.2539
+  type: 'test'
+  ...
+# Subtest: the frame reader refuses a truncated or over-long frame
+ok 19 - the frame reader refuses a truncated or over-long frame
+  ---
+  duration_ms: 1.1617
+  type: 'test'
+  ...
+# Subtest: the source keeps the passphrase off stdout and pins the measured defects shut
+not ok 20 - the source keeps the passphrase off stdout and pins the measured defects shut
+  ---
+  duration_ms: 1.097
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\secret-prompt-contract.test.mjs:273:1'
+  failureType: 'testCodeFailure'
+  error: 'Main does not convert an unhandled fault into PROMPT_UNAVAILABLE'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    using System;
+    using System.IO;
+    using System.Text;
+    using System.Runtime.InteropServices;
+    
+    // WB-02, C3.  The native passphrase prompt.
+    //
+    // Why this is not a renderer dialog.  The passphrase is the one input whose whole
+    // value is that it never enters a JavaScript heap: the renderer runs the app's own
+    // code, and a value that passes through it has been inside a garbage-collected
+    // string, may have been copied by the devtools protocol, and cannot be wiped.  The
+    // dialog therefore lives in this process, reads the keystrokes, and hands back a
+    // byte array the caller is required to zero.
+    //
+    // What this file deliberately does not do:
+    //   * no logging, at any level.  There is no code path here that writes the
+    //     passphrase, its length, or a digest of it to a file, a pipe or the console.
+    //     A length is a real disclosure when the search space is a phrase.
+    //   * no clipboard, no command line, no environment variable.  Each of those is a
+    //     durable copy that outlives the process.
+    //   * no "remember me".  The salt lives in `vault-passphrase.json`; the passphrase
+    //     itself is re-collected per seal, which is what makes a single disclosure
+    //     worth only one case.
+    //
+    // The protocol is one JSON line on stdout, because that is how the other native
+    // helper (`PathBroker.exe`) talks to Main and a second protocol would be a second
+    // parser.  The passphrase is *not* in the JSON.  It is written as raw bytes,
+    // length-prefixed, on fd 3 - a channel the protocol has no field for - so that a
+    // consumer which logs the JSON cannot log the secret by accident.
+    
+    namespace CaseRedactor.Secret {
+    public static class Program {
+        const int Maximum = 4096;
+    
+        // ---- The window -------------------------------------------------------
+        const int WS_POPUP = unchecked((int)0x80000000);
+        const int WS_CAPTION = 0x00C00000, WS_SYSMENU = 0x00080000, WS_VISIBLE = 0x10000000;
+        const int WS_EX_TOPMOST = 0x00000008, WS_EX_DLGMODALFRAME = 0x00000001, WS_EX_APPWINDOW = 0x00040000;
+        const int ES_PASSWORD = 0x0020, ES_AUTOHSCROLL = 0x0080, WS_CHILD = 0x40000000;
+        const int WS_TABSTOP = 0x00010000, WS_BORDER = 0x00800000, SS_LEFT = 0;
+        const int WM_COMMAND = 0x0111, WM_CLOSE = 0x0010, WM_DESTROY = 0x0002;
+        const int WM_SETFOCUS = 0x0007, WM_CTLCOLORSTATIC = 0x0138, WM_CTLCOLOREDIT = 0x0133;
+        const int DM_SETDEFID = 0x0401, EM_SETSEL = 0x00B1, EM_LIMITTEXT = 0x00C5;
+        const int IDOK = 1, IDCANCEL = 2, IdField = 1001;
+        const int GWL_STYLE = -16, GWL_EXSTYLE = -20;
+        const uint SW_SHOW = 5, SW_NORMAL = 1;
+    
+        static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
+        const uint SWP_NOMOVE = 0x0002, SWP_NOSIZE = 0x0001, SWP_SHOWWINDOW = 0x0040;
+    
+        [StructLayout(LayoutKind.Sequential)] struct RECT { public int left, top, right, bottom; }
+        [StructLayout(LayoutKind.Sequential)] struct POINT { public int x, y; }
+        [StructLayout(LayoutKind.Sequential)] struct MSG {
+            public IntPtr hwnd; public uint message; public IntPtr wParam, lParam; public uint time; public POINT pt;
+        }
+    
+        delegate IntPtr WndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+        [DllImport("user32.dll", CharSet=CharSet.Unicode, SetLastError=true)] static extern ushort RegisterClassW(ref WNDCLASS cls);
+        [DllImport("user32.dll", CharSet=CharSet.Unicode, SetLastError=true)] static extern IntPtr CreateWindowExW(int ex, string cls, string text, int style, int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
+        [DllImport("user32.dll", SetLastError=true)] static extern bool DestroyWindow(IntPtr hwnd);
+        [DllImport("user32.dll")] static extern IntPtr DefWindowProcW(IntPtr hwnd, uint msg, IntPtr w, IntPtr l);
+        [DllImport("user32.dll")] static extern bool GetMessageW(out MSG msg, IntPtr hwnd, uint min, uint max);
+        [DllImport("user32.dll")] static extern bool TranslateMessage(ref MSG msg);
+        [DllImport("user32.dll")] static extern IntPtr DispatchMessageW(ref MSG msg);
+        [DllImport("user32.dll")] static extern void PostQuitMessage(int code);
+        [DllImport("user32.dll")] static extern bool PostMessageW(IntPtr hwnd, uint msg, IntPtr w, IntPtr l);
+        [DllImport("user32.dll")] static extern bool IsDialogMessageW(IntPtr hwnd, ref MSG msg);
+        [DllImport("user32.dll")] static extern bool SetFocus(IntPtr hwnd);
+        [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hwnd);
+        [DllImport("user32.dll")] static extern IntPtr SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+        [DllImport("user32.dll")] static extern int GetWindowLongW(IntPtr hwnd, int index);
+        [DllImport("user32.dll")] static extern int SetWindowLongW(IntPtr hwnd, int index, int value);
+        [DllImport("user32.dll")] static extern IntPtr SendMessageW(IntPtr hwnd, uint msg, IntPtr w, IntPtr l);
+        [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr SendMessageW(IntPtr hwnd, uint msg, IntPtr w, string l);
+        [DllImport("user32.dll")] static extern int GetWindowTextLengthW(IntPtr hwnd);
+        [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowTextW(IntPtr hwnd, StringBuilder text, int count);
+        [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
+        [DllImport("user32.dll")] static extern IntPtr GetStockObject(int index);
+        // `GetModuleHandleW` lives in kernel32, not user32.  Declaring it against
+        // user32 compiles and then fails at *call* time with
+        // `EntryPointNotFoundException`, which is the worst place for it: the
+        // failure lands after the process has started and after `PROMPT_UNAVAILABLE`
+        // could still have been reported, so a missing passphrase window would look
+        // like a crash instead of a refusal.  `null` returns this process's own
+        // module handle, which is what `WNDCLASS.hInstance` wants.
+        [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)] static extern IntPtr GetModuleHandleW(string name);
+        [DllImport("gdi32.dll")] static extern IntPtr CreateSolidBrush(int color);
+        [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr obj);
+        [DllImport("kernel32.dll")] static extern IntPtr GetConsoleWindow();
+        [DllImport("kernel32.dll", SetLastError=true)] static extern bool FreeConsole();
+    
+        [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
+        struct WNDCLASS {
+            public uint style; public WndProc proc; public int clsExtra, wndExtra;
+            public IntPtr instance, icon, cursor, background; public string menuName, className;
+        }
+    
+        // ---- The prompt -------------------------------------------------------
+        // Two lines of text and one password field.  The second line is not decoration:
+        // a lawyer sealing a case needs to know that an empty answer seals nothing and
+        // that cancelling leaves the case unsealed, because both are recoverable
+        // refusals rather than failures.
+        const int Width = 460, Height = 208, Pad = 18;
+        static IntPtr window, edit, okButton, cancelButton, prompt, hint;
+        static IntPtr backdrop, fieldBack;
+        static StringBuilder answer = new StringBuilder(Maximum);
+        static bool accepted;
+    
+        static string purpose = "";
+        public static int Main(string[] args) {
+            // Every way this process can fail before the dialog is answered has to
+            // leave through the pinned refusal, because the caller's contract is
+            // `{"ok":false,"code":...}` on stdout.  An entry point that does not
+            // exist, a missing class registration or any other start-up fault would
+            // otherwise print a stack trace on stderr and exit with a CLR code that
+            // no caller recognises - and "the prompt crashed" would reach the lawyer
+            // as an unhandled exception number rather than as
+            // `SENSITIVE_VAULT_KEY_UNAVAILABLE`.  The dialog itself is inside this
+            // boundary; `Fail` is idempotent, so a refusal already reported stays
+            // the one that was reported.
+            try {
+                if(args.Length>1)return Fail("PROMPT_UNAVAILABLE");
+                if(args.Length==1){purpose=args[0];if(purpose!="migration-source"&&purpose!="migration-target"&&purpose!="migration-confirm")return Fail("PROMPT_UNAVAILABLE");}
+                return Run();
+            } catch (Exception) {
+                return Fail("PROMPT_UNAVAILABLE");
+            }
+        }
+    
+        static int Run() {
+            // A console window that outlives the dialog would be a place the passphrase
+            // could be echoed into by a future mistake; there is no console here.
+            try { if (GetConsoleWindow() != IntPtr.Zero) FreeConsole(); } catch {}
+    
+            IntPtr instance = GetModuleHandleW(null);
+            var cls = new WNDCLASS {
+                proc = WindowProc, instance = instance, className = "CaseRedactorSecretPrompt",
+                cursor = LoadCursor(IntPtr.Zero, 32512), background = CreateSolidBrush(0x00FAF0F3),
+            };
+            if (RegisterClassW(ref cls) == 0) return Fail("PROMPT_UNAVAILABLE");
+    
+            int screenW = GetSystemMetrics(0), screenH = GetSystemMetrics(1);
+            int x = Math.Max(0, (screenW - Width) / 2), y = Math.Max(0, (screenH - Height) / 2);
+            window = CreateWindowExW(WS_EX_TOPMOST | WS_EX_DLGMODALFRAME | WS_EX_APPWINDOW,
+                cls.className, purpose=="migration-source"?"迁移：验证原工作区口令":purpose=="migration-target"?"迁移：设置新副本口令":purpose=="migration-confirm"?"迁移：再次输入新副本口令":"设置案件封印口令", WS_POPUP | WS_CAPTION | WS_SYSMENU,
+                x, y, Width, Height, IntPtr.Zero, IntPtr.Zero, instance, IntPtr.Zero);
+            if (window == IntPtr.Zero) return Fail("PROMPT_UNAVAILABLE");
+    
+            // The caption bar's close button is a cancel, not a silent success: a
+            // dialog that closed without answering must never read as "here is the
+            // passphrase, it happens to be empty".
+            prompt = CreateWindowExW(0, "STATIC", purpose=="migration-source"?"请输入原工作区口令，用于认证解密原映射。":purpose=="migration-target"?"请为新副本设置口令，并妥善保管。":purpose=="migration-confirm"?"请再次输入新副本口令，确认两次输入一致。":"请输入本案件的封印口令。口令不会保存，也不会离开本机。",
+                WS_CHILD | WS_VISIBLE | SS_LEFT, Pad, Pad, Width - 2 * Pad, 40, window, IntPtr.Zero, instance, IntPtr.Zero);
+            hint = CreateWindowExW(0, "STATIC", "口令仅用于本次封印；未设置口令的条目将无法解开。",
+                WS_CHILD | WS_VISIBLE | SS_LEFT, Pad, Pad + 40, Width - 2 * Pad, 20, window, IntPtr.Zero, instance, IntPtr.Zero);
+            edit = CreateWindowExW(0, "EDIT", "", WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_BORDER
+                | ES_PASSWORD | ES_AUTOHSCROLL, Pad, Pad + 74, Width - 2 * Pad, 26,
+                window, new IntPtr(IdField), instance, IntPtr.Zero);
+            okButton = CreateWindowExW(0, "BUTTON", "确定", WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                Width - 2 * Pad - 190, Pad + 116, 90, 30, window, new IntPtr(IDOK), instance, IntPtr.Zero);
+            cancelButton = CreateWindowExW(0, "BUTTON", "取消", WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+                Width - 2 * Pad - 90, Pad + 116, 90, 30, window, new IntPtr(IDCANCEL), instance, IntPtr.Zero);
+            fieldBack = CreateSolidBrush(0x00FFFFFF);
+            SendMessageW(edit, EM_LIMITTEXT, new IntPtr(Maximum), IntPtr.Zero);
+    
+            ShowWindow(window, SW_SHOW);
+            SetForegroundWindow(window);
+            SetFocus(edit);
+    
+            MSG msg;
+            while (GetMessageW(out msg, IntPtr.Zero, 0, 0)) {
+                if (IsDialogMessageW(window, ref msg)) continue;
+                TranslateMessage(ref msg);
+                DispatchMessageW(ref msg);
+            }
+    
+            if (!accepted || answer.Length == 0) return Fail("CANCELLED");
+    
+            // The buffer is written as raw bytes on a channel the JSON line does not
+            // carry, then zeroed.  `.NET string` cannot be wiped - the bytes can, and
+            // the bytes are what the caller gets.
+            byte[] secret = Encoding.UTF8.GetBytes(answer.ToString());
+            for (int i = 0; i < answer.Length; i++) answer[i] = '\0';
+            try { Emit(secret); } finally { Array.Clear(secret, 0, secret.Length); }
+            return 0;
+        }
+    
+        static IntPtr WindowProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam) {
+            switch (msg) {
+                case WM_COMMAND:
+                    // The notification code lives in the high word of `wParam`, and
+                    // the two kinds of child that speak here report differently: a
+                    // button reports `BN_CLICKED` (0), an edit reports `EN_*`
+                    // (0x0100 and up).  Masking the code off would make every
+                    // notification read as a click on whichever control carries the
+                    // same low word.  That is not hypothetical: the field used to be
+                    // created with id 1, so `SetFocus` on it - the last thing this
+                    // function does before the message loop - reported
+                    // `EN_SETFOCUS` (`wParam` 0x00010001), which read as a click on
+                    // the OK button, and the dialog answered "OK" with an empty
+                    // passphrase before a character could be typed.  The field is
+                    // given its own id below, and the code is checked here, because
+                    // either one alone would leave the same shape reachable.
+                    int id = wParam.ToInt32() & 0xFFFF;
+                    if (((wParam.ToInt32() >> 16) & 0xFFFF) != 0) break;
+                    if (id == IDOK) { ReadAnswer(); accepted = true; PostMessageW(hwnd, WM_CLOSE, IntPtr.Zero, IntPtr.Zero); return IntPtr.Zero; }
+                    if (id == IDCANCEL) { accepted = false; PostMessageW(hwnd, WM_CLOSE, IntPtr.Zero, IntPtr.Zero); return IntPtr.Zero; }
+                    break;
+                case WM_CLOSE:
+                    DestroyWindow(hwnd); return IntPtr.Zero;
+                case WM_DESTROY:
+                    if (backdrop != IntPtr.Zero) DeleteObject(backdrop);
+                    if (fieldBack != IntPtr.Zero) DeleteObject(fieldBack);
+                    PostQuitMessage(0); return IntPtr.Zero;
+                case WM_CTLCOLORSTATIC:
+                case WM_CTLCOLOREDIT:
+                    return backdrop;
+            }
+            return DefWindowProcW(hwnd, msg, wParam, lParam);
+        }
+    
+        static void ReadAnswer() {
+            int length = GetWindowTextLengthW(edit);
+            if (length <= 0) return;
+            var text = new StringBuilder(length + 1);
+            GetWindowTextW(edit, text, text.Capacity);
+            answer.Length = 0;
+            answer.Append(text.ToString());
+            for (int i = 0; i < text.Length; i++) text[i] = '\0';
+            // And the control is cleared before the window is destroyed, so the value
+            // is not left in a window that something else could query.
+            SendMessageW(edit, 0x000C /* WM_SETTEXT */, IntPtr.Zero, "");
+        }
+    
+        static bool reported;
+    
+        static int Fail(string code) {
+            // Once a refusal is on stdout it is the answer, and a second one would
+            // make stdout two JSON lines - which the caller's strict schema rejects
+            // wholesale, turning a clean `CANCELLED` into "the prompt said something
+            // unparseable".  The start-up guard in `Main` relies on this: it reports
+            // `PROMPT_UNAVAILABLE` only when the dialog had not already spoken.
+            if (reported) return code == "CANCELLED" ? 3 : 2;
+            reported = true;
+            Console.Out.Write("{\"ok\":false,\"code\":\"" + code + "\"}\n");
+            Console.Out.Flush();
+            return code == "CANCELLED" ? 3 : 2;
+        }
+    
+        static void Emit(byte[] secret) {
+            // fd 3 is the secret channel.  If it is not open the passphrase has nowhere
+            // to go, and reporting success would leave the caller sealing under a key
+            // derived from nothing - so an unopenable channel is a refusal.
+            //
+            // The descriptor is resolved to an OS handle and written through `WriteFile`
+            // rather than wrapped in a `FileStream`: `SafeFileHandle` is sealed in .NET
+            // Framework, so there is no way to give `FileStream` a bare descriptor, and
+            // a managed wrapper would also be a copy of the secret in a second buffer.
+            IntPtr handle = _get_osfhandle(3);
+            if (handle == new IntPtr(-1) || handle == IntPtr.Zero) throw new IOException("SECRET_CHANNEL_UNAVAILABLE");
+            byte[] head = new byte[4];
+            head[0] = (byte)(secret.Length >> 24); head[1] = (byte)(secret.Length >> 16);
+            head[2] = (byte)(secret.Length >> 8); head[3] = (byte)secret.Length;
+            Write(handle, head);
+            Write(handle, secret);
+            Console.Out.Write("{\"ok\":true,\"bytes\":" + secret.Length + "}\n");
+            Console.Out.Flush();
+        }
+    
+        static void Write(IntPtr handle, byte[] bytes) {
+            int offset = 0;
+            while (offset < bytes.Length) {
+                // `WriteFile` takes *a buffer and a count*, and a short write has to be
+                // followed by the remainder - which is a slice, and a slice is not
+                // something this marshal can express: the array is passed by its base
+                // address.  The remainder is therefore copied, and only when a write
+                // came up short, so the passphrase is duplicated at most once and only
+                // on the path that needs it.  The copy is cleared before it goes out
+                // of scope for the same reason `Emit` clears its own buffer.
+                byte[] window = bytes;
+                if (offset != 0) {
+                    window = new byte[bytes.Length - offset];
+                    Buffer.BlockCopy(bytes, offset, window, 0, window.Length);
+                }
+                int written;
+                bool ok = WriteFile(handle, window, window.Length, out written, IntPtr.Zero);
+                if (!ReferenceEquals(window, bytes)) Array.Clear(window, 0, window.Length);
+                if (!ok) throw new IOException("SECRET_CHANNEL_WRITE");
+                if (written <= 0) throw new IOException("SECRET_CHANNEL_WRITE");
+                offset += written;
+            }
+        }
+    
+        [DllImport("msvcrt.dll", SetLastError=true)] static extern IntPtr _get_osfhandle(int descriptor);
+        // `WriteFile(HANDLE, LPCVOID, DWORD count, LPDWORD written, LPOVERLAPPED)`.  The
+        // fifth argument is a pointer and the third is the *count*: a declaration that
+        // put an offset third and the count fourth would tell the kernel to write the
+        // wrong number of bytes and to store the count at that number read as an
+        // address.  That is a fault inside the process, which `Main` reports as
+        // `PROMPT_UNAVAILABLE` - so a misdeclaration here reads as "the prompt could
+        // not start" rather than as "the secret never left".
+        [DllImport("kernel32.dll", SetLastError=true)]
+        static extern bool WriteFile(IntPtr handle, byte[] buffer, int count, out int written, IntPtr overlapped);
+    
+        [DllImport("user32.dll")] static extern IntPtr LoadCursor(IntPtr instance, int name);
+        [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr hwnd, uint cmd);
+    }
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/secret-prompt-contract.test.mjs:319:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1382:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+    Test.postRun (node:internal/test_runner/test:1522:19)
+    Test.run (node:internal/test_runner/test:1447:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: WB-04a binds every publish engine module into the native host
+ok 21 - WB-04a binds every publish engine module into the native host
+  ---
+  duration_ms: 183.8726
+  type: 'test'
+  ...
+# Subtest: the manifest binds every module of the engine sensitive package
+ok 22 - the manifest binds every module of the engine sensitive package
+  ---
+  duration_ms: 182.6449
+  type: 'test'
+  ...
+# Subtest: a pin that no longer matches its file stops the job before it is prepared
+ok 23 - a pin that no longer matches its file stops the job before it is prepared
+  ---
+  duration_ms: 38888.9689
+  type: 'test'
+  ...
+# Subtest: WB05 v2 business commit replays the original result after restart and later advancement without repeating body
+ok 24 - WB05 v2 business commit replays the original result after restart and later advancement without repeating body
+  ---
+  duration_ms: 1183.8661
+  type: 'test'
+  ...
+# Subtest: WB05 v2 token reuse and concurrent same-session requests cannot rerun business work
+ok 25 - WB05 v2 token reuse and concurrent same-session requests cannot rerun business work
+  ---
+  duration_ms: 1013.7519
+  type: 'test'
+  ...
+# Subtest: WB05 committed activation with failed terminal append returns operation identity and reconciles once
+ok 26 - WB05 committed activation with failed terminal append returns operation identity and reconciles once
+  ---
+  duration_ms: 889.6302
+  type: 'test'
+  ...
+# Subtest: WB05 deleted truncated and rebound ledger cannot erase activation history or authorize a repeated body
+ok 27 - WB05 deleted truncated and rebound ledger cannot erase activation history or authorize a repeated body
+  ---
+  duration_ms: 951.1308
+  type: 'test'
+  ...
+# Subtest: WB05 a valid competing successor is never adopted as the pending token or removed during reconciliation
+ok 28 - WB05 a valid competing successor is never adopted as the pending token or removed during reconciliation
+  ---
+  duration_ms: 1047.1638
+  type: 'test'
+  ...
+# Subtest: WB05 body snapshot remains protected until activation and close waits for the running commit
+ok 29 - WB05 body snapshot remains protected until activation and close waits for the running commit
+  ---
+  duration_ms: 945.7171
+  type: 'test'
+  ...
+# Subtest: WB05 release failure preserves operation identity and closes all leases (terminal failure false)
+ok 30 - WB05 release failure preserves operation identity and closes all leases (terminal failure false)
+  ---
+  duration_ms: 967.6086
+  type: 'test'
+  ...
+# Subtest: WB05 release failure preserves operation identity and closes all leases (terminal failure true)
+ok 31 - WB05 release failure preserves operation identity and closes all leases (terminal failure true)
+  ---
+  duration_ms: 996.326
+  type: 'test'
+  ...
+# Subtest: WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted
+ok 32 - WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted
+  ---
+  duration_ms: 1727.2867
+  type: 'test'
+  ...
+# Subtest: WB05 oversized container refuses before any pending row or generation is created
+ok 33 - WB05 oversized container refuses before any pending row or generation is created
+  ---
+  duration_ms: 817.3022
+  type: 'test'
+  ...
+# Subtest: WB05 close waits for accepted reads and concurrent close callers share completion
+ok 34 - WB05 close waits for accepted reads and concurrent close callers share completion
+  ---
+  duration_ms: 843.2243
+  type: 'test'
+  ...
+# Subtest: WB05 every close caller waits for the running commit and native lock exit
+ok 35 - WB05 every close caller waits for the running commit and native lock exit
+  ---
+  duration_ms: 838.2875
+  type: 'test'
+  ...
+# Subtest: WB05 legacy fixed-path readers and commits refuse registered v2 without writing old products
+ok 36 - WB05 legacy fixed-path readers and commits refuse registered v2 without writing old products
+  ---
+  duration_ms: 667.1742
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: commit:pending
+ok 37 - WB05 v2 real process stop recovers by original token: commit:pending
+  ---
+  duration_ms: 1431.1755
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:ownership
+ok 38 - WB05 v2 real process stop recovers by original token: generation:ownership
+  ---
+  duration_ms: 1527.5036
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:activated
+ok 39 - WB05 v2 real process stop recovers by original token: generation:activated
+  ---
+  duration_ms: 1506.4727
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: commit:settled
+ok 40 - WB05 v2 real process stop recovers by original token: commit:settled
+  ---
+  duration_ms: 1518.3118
+  type: 'test'
+  ...
+# Subtest: WB05 v2 real process stop recovers by original token: generation:object
+ok 41 - WB05 v2 real process stop recovers by original token: generation:object
+  ---
+  duration_ms: 1455.0776
+  type: 'test'
+  ...
+# Subtest: WB05 native held reads distinguish only real absence and retain inserted records
+ok 42 - WB05 native held reads distinguish only real absence and retain inserted records
+  ---
+  duration_ms: 132.476
+  type: 'test'
+  ...
+# Subtest: WB05 store initializes only empty roots and commits immutable consecutive generations
+ok 43 - WB05 store initializes only empty roots and commits immutable consecutive generations
+  ---
+  duration_ms: 219.1793
+  type: 'test'
+  ...
+# Subtest: WB05 two stores from one head produce exactly one successor and do not rebase automatically
+ok 44 - WB05 two stores from one head produce exactly one successor and do not rebase automatically
+  ---
+  duration_ms: 278.3883
+  type: 'test'
+  ...
+# Subtest: WB05 a head lease is consumed once before any asynchronous preparation
+ok 45 - WB05 a head lease is consumed once before any asynchronous preparation
+  ---
+  duration_ms: 176.9561
+  type: 'test'
+  ...
+# Subtest: WB05 failed second native read releases its unpublished lease while the session stays alive
+ok 46 - WB05 failed second native read releases its unpublished lease while the session stays alive
+  ---
+  duration_ms: 344.5547
+  type: 'test'
+  ...
+# Subtest: WB05 damaged successor and missing current object refuse instead of falling back
+ok 47 - WB05 damaged successor and missing current object refuse instead of falling back
+  ---
+  duration_ms: 179.4038
+  type: 'test'
+  ...
+# Subtest: WB05 object digest and container action/precondition bindings cannot be bypassed
+ok 48 - WB05 object digest and container action/precondition bindings cannot be bypassed
+  ---
+  duration_ms: 191.4546
+  type: 'test'
+  ...
+# Subtest: WB05 unresolved v1 roots refuse without changing legacy bytes
+ok 49 - WB05 unresolved v1 roots refuse without changing legacy bytes
+  ---
+  duration_ms: 94.798
+  type: 'test'
+  ...
+# Subtest: WB05 format registration binds workspace and epoch even if a replacement is canonical
+ok 50 - WB05 format registration binds workspace and epoch even if a replacement is canonical
+  ---
+  duration_ms: 158.3143
+  type: 'test'
+  ...
+# Subtest: WB05 Main rejects mismatched Native data and digest instead of accepting a false empty chain
+ok 51 - WB05 Main rejects mismatched Native data and digest instead of accepting a false empty chain
+  ---
+  duration_ms: 151.6603
+  type: 'test'
+  ...
+# Subtest: mapping replacement refuses a real junction installed after the final directory inspection without external writes
+ok 52 - mapping replacement refuses a real junction installed after the final directory inspection without external writes
+  ---
+  duration_ms: 503.9678
+  type: 'test'
+  ...
+# Subtest: salt record rejects a valid external hard-linked record instead of adopting its content
+ok 53 - salt record rejects a valid external hard-linked record instead of adopting its content
+  ---
+  duration_ms: 88.3794
+  type: 'test'
+  ...
+# Subtest: salt creation refuses a real directory junction before emitting any external temporary bytes
+ok 54 - salt creation refuses a real directory junction before emitting any external temporary bytes
+  ---
+  duration_ms: 9.5428
+  type: 'test'
+  ...
+# Subtest: native atomic mapping publication keeps normal replacement, CAS refusal, collisions and hard-link refusal
+ok 55 - native atomic mapping publication keeps normal replacement, CAS refusal, collisions and hard-link refusal
+  ---
+  duration_ms: 121.5961
+  type: 'test'
+  ...
+# Subtest: native validation failure after CREATE_NEW removes its own unpromoted temporary file
+ok 56 - native validation failure after CREATE_NEW removes its own unpromoted temporary file
+  ---
+  duration_ms: 268.9101
+  type: 'test'
+  ...
+# Subtest: the reported failure reproduces: an existing case root is not a legal creation parent
+ok 57 - the reported failure reproduces: an existing case root is not a legal creation parent
+  ---
+  duration_ms: 639.8418
+  type: 'test'
+  ...
+# Subtest: what makes it illegal is being inside the internal root, not being a case root
+ok 58 - what makes it illegal is being inside the internal root, not being a case root
+  ---
+  duration_ms: 293.7753
+  type: 'test'
+  ...
+# Subtest: an occupied parent is a different branch, with its own code
+ok 59 - an occupied parent is a different branch, with its own code
+  ---
+  duration_ms: 299.9392
+  type: 'test'
+  ...
+# Subtest: a fresh parent outside the internal root creates the case, with the fixed tree
+not ok 60 - a fresh parent outside the internal root creates the case, with the fixed tree
+  ---
+  duration_ms: 512.1793
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\workspace-create-parent.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   'storage-format.v2.json',
+        '00_任务配置',
+        '01_原始材料',
+        '02_解析中间产物',
+        '03_实体与映射',
+        '04_审计与恢复',
+        '05_发布暂存',
+    +   'storage-format.v2.json'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'storage-format.v2.json'
+    1: '00_任务配置'
+    2: '01_原始材料'
+    3: '02_解析中间产物'
+    4: '03_实体与映射'
+    5: '04_审计与恢复'
+    6: '05_发布暂存'
+  actual:
+    0: '00_任务配置'
+    1: '01_原始材料'
+    2: '02_解析中间产物'
+    3: '03_实体与映射'
+    4: '04_审计与恢复'
+    5: '05_发布暂存'
+    6: 'storage-format.v2.json'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/workspace-create-parent.test.mjs:92:10)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: the same constant the board injects is right for open, which is why it survived
+ok 61 - the same constant the board injects is right for open, which is why it survived
+  ---
+  duration_ms: 411.9801
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 57
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 235051.8799

@@ -8,7 +8,8 @@ const LONG_FILE_BUDGETS = new Map([
   ['tests/product/case-engine-integration.test.mjs', 30 * 60 * 1000],
   ['tests/product/decision-regroup.test.mjs', 15 * 60 * 1000],
   ['tests/product/manual-case-chain.test.mjs', 15 * 60 * 1000],
-  ['tests/product/region-case-chain.test.mjs', 45 * 60 * 1000],
+  // Two formats run sequentially, each with its existing one-hour deadline.
+  ['tests/product/region-case-chain.test.mjs', 130 * 60 * 1000],
   // Six sequential native scenarios have 18 minutes of existing case deadlines.
   ['tests/product/release-recover-engine-session.test.mjs', 20 * 60 * 1000],
   ['tests/product/release-safe-text-case.test.mjs', 40 * 60 * 1000],
@@ -27,4 +28,13 @@ export function testEnvironment(parent = process.env) {
   // This is an independent test invocation, not a nested node:test worker.
   delete env.NODE_TEST_CONTEXT;
   return env;
+}
+
+export function regressionChannels(channel, targetReadings = {}) {
+  return { channel, channels: [...new Set(Object.values(targetReadings)
+    .flatMap(readings => Object.values(readings).map(target => target.channel)))].filter(Boolean).sort() };
+}
+
+export function testFailureTranscript(run) {
+  return `--- child stdout ---\n${run.stdout ?? ''}\n--- child stderr ---\n${run.stderr ?? ''}`;
 }

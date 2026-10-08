@@ -316,7 +316,8 @@ test('the source keeps the passphrase off stdout and pins the measured defects s
   // The refusal has to be reportable once: two reports on stdout is two lines.
   assert.match(text, /if \(reported\) return/, 'Fail is not idempotent, so a late fault doubles the reply');
   // And a start-up fault has to leave through the pinned refusal.
-  assert.match(text, /static int Main\(\)[\s\S]{0,900}catch \(Exception\)[\s\S]{0,200}PROMPT_UNAVAILABLE/,
+  const main = text.slice(text.indexOf('public static int Main(string[] args)'), text.indexOf('static int Run()'));
+  assert.match(main, /try\s*\{[\s\S]*return Run\(\);\s*\}\s*catch \(Exception\)\s*\{\s*return Fail\("PROMPT_UNAVAILABLE"\);/,
     'Main does not convert an unhandled fault into PROMPT_UNAVAILABLE');
 
   // The bridge reads the body of the frame rather than counting the whole frame.

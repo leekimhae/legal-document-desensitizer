@@ -122,9 +122,10 @@ test('WB05 failed second native read releases its unpublished lease while the se
   await writeFile(source, original.replace(marker,
     `${marker}\n        if (lease.Path.EndsWith("read-fault",StringComparison.Ordinal)) Fail("PATH_CHANGED");`));
   const compiler = join(process.env.SystemRoot, 'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
-  const built = spawnSync(compiler, ['/nologo', '/target:exe', '/platform:x64',
+  const built = spawnSync(compiler, ['/nologo', '/codepage:65001', '/target:exe', '/platform:x64',
     '/reference:System.Web.Extensions.dll', `/out:${executable}`,
-    join(process.cwd(), 'desktop/native/PathBroker.cs'), source], { encoding: 'utf8', windowsHide: true });
+    join(process.cwd(), 'desktop/native/PathBroker.cs'), source,
+    join(process.cwd(), 'desktop/native/PublicationGeneration.cs')], { encoding: 'utf8', windowsHide: true });
   assert.equal(built.status, 0, built.stdout + built.stderr);
   const path = join(root, 'read-fault'); await writeFile(path, 'synthetic');
   const identity = (await broker.inspect(root)).identity;

@@ -34,7 +34,11 @@ test('the actual production entry uses shipped Native runtime roots with a fresh
     assert.ok(evidence.nativeCalls.some((call) => call.executable === join(repo, 'out/native/SidecarHost.exe')
       && Number.isInteger(call.pid) && call.errors.length === 0), 'status did not use the shipped native host');
     assert.deepEqual(await readdir(join(root, 'local/CaseRedactor/workspaces/.sidecar-runtime')), []);
-    assert.deepEqual(await readdir(join(root, 'profile/engine/recovery')), []);
+    const recoveryEntries = await readdir(join(root, 'profile/engine/recovery')).catch(error => {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    });
+    assert.deepEqual(recoveryEntries, []);
     assert.equal(existsSync(join(root, 'local/CaseRedactor/workspaces', evidence.created.workspace.workspaceId,
       '04_审计与恢复/.path-lease.json')), false);
     await rm(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 500 });

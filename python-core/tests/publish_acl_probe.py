@@ -9,7 +9,8 @@ import types
 mode = sys.argv[1]
 sid = sys.argv[2]
 job_id, release_id, root_key = sys.argv[3:6]
-paths = list(map(Path, sys.argv[6:]))
+root_identity = sys.argv[6]
+paths = list(map(Path, sys.argv[7:]))
 parent, publication, unrelated, journal, original, mapping = paths[:6]
 module_path = Path(__file__).resolve().parents[1] / 'desensitizer_core' / 'publish' / 'windows_acl.py'
 core = types.ModuleType('desensitizer_core')
@@ -18,6 +19,16 @@ package = types.ModuleType('desensitizer_core.publish')
 package.__path__ = [str(module_path.parent)]
 sys.modules[core.__name__] = core
 sys.modules[package.__name__] = package
+sensitive = types.ModuleType('desensitizer_core.sensitive')
+sensitive.__path__ = [str(module_path.parent.parent / 'sensitive')]
+sys.modules[sensitive.__name__] = sensitive
+# A file-only code lease deliberately grants no directory enumeration. Load
+# this exact granted dependency instead of asking PathFinder to list siblings.
+checked_spec = importlib.util.spec_from_file_location(
+    'desensitizer_core.sensitive.checked_io', module_path.parent.parent / 'sensitive' / 'checked_io.py')
+checked_io = importlib.util.module_from_spec(checked_spec)
+sys.modules[checked_spec.name] = checked_io
+checked_spec.loader.exec_module(checked_io)
 spec = importlib.util.spec_from_file_location('desensitizer_core.publish.windows_acl', module_path)
 acl = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = acl
@@ -120,12 +131,16 @@ if mode in ('granted', 'service'):
             '{}\n', encoding='utf-8')
 
     def engine_publish():
-        engine_result.update(release.publish(str(publication), release_id,
+        with checked_io.pinned_directory(str(publication), root_identity):
+            engine_result.update(release.publish(str(publication), release_id,
                                              fill_safe, secure_sid=sid,
                                              staging_uuid=job_id,
                                              expected_root_key=root_key))
 
-    checks['enginePublish'] = allowed(engine_publish)
+    # Positive engine control must retain its actual failure, unlike the
+    # intentionally denied individual file operations above.
+    engine_publish()
+    checks['enginePublish'] = True
     if checks['enginePublish']:
         checks['engineVersionName'] = engine_result['releaseId']
         checks['engineJournalName'] = Path(release._journal_path(str(publication))).name

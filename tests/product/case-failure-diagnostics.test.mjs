@@ -52,7 +52,8 @@ async function fixture(t) {
   const parent = join(base, '成果');
   await mkdir(parent);
   const caseLabel = '记录用合成案件';
-  const created = await store.create(parent, caseLabel);
+  const created = await store.createV2(parent, caseLabel);
+  assert.equal(created.storageFormat, 'activation-v2');
   const session = new CaseSessionRegistry();
   await session.settle(created.workspaceId);
   const channel = nativeCaseChannel(store, {

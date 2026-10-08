@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: zero-capability publisher can commit a synthetic version without access to unrelated files
+not ok 1 - zero-capability publisher can commit a synthetic version without access to unrelated files
+  ---
+  duration_ms: 783.4058
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\publisher-acl-windows.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - '135a4970-6ecd-4bdf-9f97-3b2e9f532fa7'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '135a4970-6ecd-4bdf-9f97-3b2e9f532fa7'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/publisher-acl-windows.test.mjs:67:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: production publisher lease carries a full AppContainer release and revokes every dynamic ACE
+not ok 2 - production publisher lease carries a full AppContainer release and revokes every dynamic ACE
+  ---
+  duration_ms: 1275.4569
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\publisher-acl-windows.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ACL_PROBE_FAILED: Publish probe failed: exit=1 stderr=thon-core\desensitizer_core\publish\atomic_release.py", line 1240, in publish
+        existing = _read_pointer(root)
+                   ^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\29628\Desktop\2026�����������\python-core\desensitizer_core\publish\atomic_release.py", line 1003, in _read_pointer
+        raise AtomicReleaseError(CODE_POINTER_INVALID, '`%s` ���Ǳ���д��ָ��' % POINTER_NAME)
+    desensitizer_core.publish.atomic_release.AtomicReleaseError: SENSITIVE_PUBLISH_POINTER_INVALID��`current.json` ���Ǳ���д��ָ��
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/publisher-acl-windows.test.mjs:31:66)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+# Subtest: publisher AppContainer reads only named safe-text files, not late files, OCR or decisions
+ok 3 - publisher AppContainer reads only named safe-text files, not late files, OCR or decisions
+  ---
+  duration_ms: 1430.4127
+  type: 'test'
+  ...
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 4 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.6309
+  type: 'test'
+  ...
+# Subtest: both sequential region formats retain their declared hour and cleanup margin
+ok 5 - both sequential region formats retain their declared hour and cleanup margin
+  ---
+  duration_ms: 0.6128
+  type: 'test'
+  ...
+# Subtest: requested run channel stays distinct from deduplicated observed channels
+ok 6 - requested run channel stays distinct from deduplicated observed channels
+  ---
+  duration_ms: 0.5661
+  type: 'test'
+  ...
+# Subtest: an invocation keeps its channel before the first measurement exists
+ok 7 - an invocation keeps its channel before the first measurement exists
+  ---
+  duration_ms: 0.0924
+  type: 'test'
+  ...
+# Subtest: failure diagnostics retain actual child stdout and the complete error stack
+ok 8 - failure diagnostics retain actual child stdout and the complete error stack
+  ---
+  duration_ms: 81.1345
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 9 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.1009
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 10 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.0833
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 11 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.0722
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 12 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.099
+  type: 'test'
+  ...
+# Subtest: case cancellation closes an owned live prompt and a cancelled call never opens another
+ok 13 - case cancellation closes an owned live prompt and a cancelled call never opens another
+  ---
+  duration_ms: 371.9569
+  type: 'test'
+  ...
+# Subtest: the native prompt is built and the bridge names it
+ok 14 - the native prompt is built and the bridge names it
+  ---
+  duration_ms: 0.6803
+  type: 'test'
+  ...
+# Subtest: an unanswered prompt keeps waiting instead of answering itself
+ok 15 - an unanswered prompt keeps waiting instead of answering itself
+  ---
+  duration_ms: 4021.8471
+  type: 'test'
+  ...
+# Subtest: an answered prompt returns the typed passphrase on fd 3 and only counts on stdout
+ok 16 - an answered prompt returns the typed passphrase on fd 3 and only counts on stdout
+  ---
+  duration_ms: 109.1663
+  type: 'test'
+  ...
+# Subtest: the cancel button and the caption-bar close both read as a cancellation
+ok 17 - the cancel button and the caption-bar close both read as a cancellation
+  ---
+  duration_ms: 183.7768
+  type: 'test'
+  ...
+# Subtest: the bridge returns the typed bytes, and turns a cancellation into null
+ok 18 - the bridge returns the typed bytes, and turns a cancellation into null
+  ---
+  duration_ms: 181.9131
+  type: 'test'
+  ...
+# Subtest: the frame reader refuses a truncated or over-long frame
+ok 19 - the frame reader refuses a truncated or over-long frame
+  ---
+  duration_ms: 1.1466
+  type: 'test'
+  ...
+# Subtest: the source keeps the passphrase off stdout and pins the measured defects shut
+ok 20 - the source keeps the passphrase off stdout and pins the measured defects shut
+  ---
+  duration_ms: 0.8513
+  type: 'test'
+  ...
+# Subtest: the reported failure reproduces: an existing case root is not a legal creation parent
+ok 21 - the reported failure reproduces: an existing case root is not a legal creation parent
+  ---
+  duration_ms: 646.2413
+  type: 'test'
+  ...
+# Subtest: what makes it illegal is being inside the internal root, not being a case root
+ok 22 - what makes it illegal is being inside the internal root, not being a case root
+  ---
+  duration_ms: 307.5089
+  type: 'test'
+  ...
+# Subtest: an occupied parent is a different branch, with its own code
+ok 23 - an occupied parent is a different branch, with its own code
+  ---
+  duration_ms: 295.7813
+  type: 'test'
+  ...
+# Subtest: a fresh parent outside the internal root creates the case, with the fixed tree
+ok 24 - a fresh parent outside the internal root creates the case, with the fixed tree
+  ---
+  duration_ms: 519.3487
+  type: 'test'
+  ...
+# Subtest: the same constant the board injects is right for open, which is why it survived
+ok 25 - the same constant the board injects is right for open, which is why it survived
+  ---
+  duration_ms: 406.901
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 23
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11322.3439

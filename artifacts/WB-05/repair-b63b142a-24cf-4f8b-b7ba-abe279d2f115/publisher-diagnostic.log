@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: zero-capability publisher can commit a synthetic version without access to unrelated files
+not ok 1 - zero-capability publisher can commit a synthetic version without access to unrelated files
+  ---
+  duration_ms: 760.1803
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\publisher-acl-windows.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ACL_PROBE_FAILED: Publish probe failed: exit=1 stderr= in pinned_directory
+        identity, volume = _check(k, handle, path, True, expected_identity)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\29628\Desktop\2026�����������\python-core\desensitizer_core\sensitive\checked_io.py", line 75, in _check
+        _refuse()
+      File "C:\Users\29628\Desktop\2026�����������\python-core\desensitizer_core\sensitive\checked_io.py", line 19, in _refuse
+        raise OSError('CHECKED_IO_REFUSED')
+    OSError: CHECKED_IO_REFUSED
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/publisher-acl-windows.test.mjs:31:66)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+# Subtest: production publisher lease carries a full AppContainer release and revokes every dynamic ACE
+not ok 2 - production publisher lease carries a full AppContainer release and revokes every dynamic ACE
+  ---
+  duration_ms: 1266.5064
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\publisher-acl-windows.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ACL_PROBE_FAILED: Publish probe failed: exit=1 stderr=thon-core\desensitizer_core\publish\atomic_release.py", line 1240, in publish
+        existing = _read_pointer(root)
+                   ^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\29628\Desktop\2026�����������\python-core\desensitizer_core\publish\atomic_release.py", line 1003, in _read_pointer
+        raise AtomicReleaseError(CODE_POINTER_INVALID, '`%s` ���Ǳ���д��ָ��' % POINTER_NAME)
+    desensitizer_core.publish.atomic_release.AtomicReleaseError: SENSITIVE_PUBLISH_POINTER_INVALID��`current.json` ���Ǳ���д��ָ��
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Socket.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/publisher-acl-windows.test.mjs:31:66)
+    Socket.emit (node:events:509:28)
+    addChunk (node:internal/streams/readable:563:12)
+    readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    Readable.push (node:internal/streams/readable:394:5)
+    Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ...
+# Subtest: publisher AppContainer reads only named safe-text files, not late files, OCR or decisions
+ok 3 - publisher AppContainer reads only named safe-text files, not late files, OCR or decisions
+  ---
+  duration_ms: 1358.7883
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3681.3554

@@ -41,8 +41,10 @@ async function fixture(t) {
   // Two cases: the one the board opens at startup, and the one the interface creates later.
   const publishA = join(base, '成果甲'); const publishB = join(base, '成果乙');
   await mkdir(publishA); await mkdir(publishB);
-  const first = await store.create(publishA, '启动时的案件');
-  const created = await store.create(publishB, '界面创建的案件');
+  const first = await store.createV2(publishA, '启动时的案件');
+  const created = await store.createV2(publishB, '界面创建的案件');
+  assert.equal(first.storageFormat, 'activation-v2');
+  assert.equal(created.storageFormat, 'activation-v2');
   const session = new CaseSessionRegistry();
   const channel = nativeCaseChannel(store, {
     installRoot: root, recoveryRoot: join(base, 'recovery'), scanTimeoutMs: 180_000,

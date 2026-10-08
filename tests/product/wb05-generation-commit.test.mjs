@@ -133,8 +133,13 @@ test('WB05 reserves terminal ledger bytes before activation and still replays wh
 
 test('WB05 oversized container refuses before any pending row or generation is created',async t=>{
   const f=await fixture(t),store=await session(t,f);
+  const stateRoot=join(f.context.caseRoot,'04_审计与恢复/state-v2');
+  const beforeLedger=await readFile(f.ledger),beforeEntries=(await readdir(stateRoot,{recursive:true})).sort();
+  assert.equal((await ledgerApi()).parseGenerationLedger(beforeLedger).length,0);
   assert.deepEqual(await store.commit(request(async()=>({...readings,payload:{text:'x'.repeat(1048576)}}))),{kind:'refused',code:'IDEMPOTENCY_LIMIT'});
-  await assert.rejects(readFile(f.ledger),{code:'ENOENT'});assert.equal(await store.read('policy.set'),null);
+  assert.deepEqual(await readFile(f.ledger),beforeLedger,'refusal must leave the provisioned empty ledger unchanged');
+  assert.deepEqual((await readdir(stateRoot,{recursive:true})).sort(),beforeEntries,'refusal must create no pending row or generation');
+  assert.equal(await store.read('policy.set'),null);
 });
 
 test('WB05 close waits for accepted reads and concurrent close callers share completion',async t=>{

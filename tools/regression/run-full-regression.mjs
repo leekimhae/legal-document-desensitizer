@@ -66,7 +66,7 @@ import { cpus } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { nodeTestArguments, regressionFileBudget, testEnvironment } from './test-process.mjs';
+import { nodeTestArguments, regressionChannels, regressionFileBudget, testEnvironment, testFailureTranscript } from './test-process.mjs';
 import {
   CATEGORY_NAMES, CLOSING_CHECK, KNOWN_RED_REGISTER, MALICIOUS_KINDS, MEMBERSHIP, TEST_ROOTS,
 } from './categories.mjs';
@@ -224,7 +224,11 @@ const measureFile = (file, timeoutMs) => {
 
   target.durationMs = run.durationMs;
   target.status = run.status;
-  if (run.timedOut) { target.timedOut = true; return target; }
+  if (run.timedOut) {
+    console.log(testFailureTranscript(run));
+    target.timedOut = true;
+    return target;
+  }
 
   if (rootKey === 'python') {
     const ran = Number((run.stderr.match(/^Ran (\d+) tests?/m) ?? [])[1] ?? 0);
@@ -235,8 +239,7 @@ const measureFile = (file, timeoutMs) => {
     if (!ok) {
       target.red.push(file);
       target.crash = ran === 0;
-      const tail = run.stderr.trim().split('\n').slice(-6).join(' | ');
-      if (tail.length > 0) console.log(`    stderr tail: ${tail.slice(0, 600)}`);
+      console.log(testFailureTranscript(run));
     }
   } else {
     const counts = tapCounts(run.stdout);
@@ -253,8 +256,7 @@ const measureFile = (file, timeoutMs) => {
     if (target.red.length > 0) {
       const firstCase = tapFailures(run.stdout)[0] ?? 'no case name reported';
       console.log(`    first failing case: ${firstCase}`);
-      const tail = run.stderr.trim().split('\n').slice(-6).join(' | ');
-      if (tail.length > 0) console.log(`    stderr tail: ${tail.slice(0, 600)}`);
+      console.log(testFailureTranscript(run));
     }
   }
   target.measuredAt = now();
@@ -653,8 +655,7 @@ function buildArtifact() {
       cpus: cpus().length, workspaceReach,
       targetTimeoutMs, windowMs, reserveMs, stoppedEarly, redo,
       elapsedMs: Date.now() - startedAt, plannedFiles: planned, attemptedFiles: executed,
-      channels: [...new Set(Object.values(targetReadings)
-        .flatMap((readings) => Object.values(readings).map((target) => target.channel)))].filter(Boolean).sort(),
+      ...regressionChannels(channel, targetReadings),
     },
     plan: {
       discoveredTestFiles: discovered.length,

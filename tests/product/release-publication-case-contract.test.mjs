@@ -19,9 +19,9 @@ test('production CaseController cannot enter publisher callback without a durabl
     const { workspaceId } = await actualStore.create(publication, '合成见证缺失');
     const calls = [];
     const controller = createCaseController({
-      store: { async importContext(workspaceId) {
+      store: { async businessContext(workspaceId) {
         calls.push(['case', workspaceId]);
-        return await actualStore.importContext(workspaceId);
+        return await actualStore.businessContext(workspaceId);
       } },
       session: { permits: () => true,
         snapshot: () => ({ workspaceId, epoch: 1, state: 'open' }),

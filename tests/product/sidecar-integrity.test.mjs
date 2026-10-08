@@ -21,20 +21,39 @@
 // `Prepare` reached `Prepared`, so a prepare that never emits `prepared` is a job
 // that cannot be started at all.
 
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, writeFile, rm, lstat, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, resolve, relative, isAbsolute } from 'node:path';
 
 import { buildSidecarHost } from '../../tools/windows/build-sidecar-host.mjs';
+import { recoverCaseEngineTestJobs } from './fixtures/case-engine-recovery.mjs';
 
 const root = resolve('.');
 const SOURCE = join(root, 'desktop/native/SidecarHost.cs');
 const SENSITIVE = 'python-core/desensitizer_core/sensitive';
 const PUBLISH = 'python-core/desensitizer_core/publish';
+const ownedRoots = [], recoveryRoots = [];
+async function ownedTemp(prefix) {
+  const directory = await mkdtemp(join(tmpdir(), prefix));
+  ownedRoots.push(directory);
+  return directory;
+}
+after(async () => {
+  for (const recoveryRoot of recoveryRoots) recoverCaseEngineTestJobs(root, recoveryRoot);
+  const parent = await realpath(tmpdir());
+  for (const directory of ownedRoots) {
+    assert.equal((await lstat(directory)).isSymbolicLink(), false);
+    const actual = await realpath(directory), part = relative(parent, actual);
+    assert.ok(part && !isAbsolute(part) && !part.startsWith('..'));
+    assert.equal(resolve(actual).toLowerCase(), resolve(directory).toLowerCase());
+    await rm(directory, { recursive: true, force: true });
+    await assert.rejects(lstat(directory), { code: 'ENOENT' });
+  }
+}, { timeout: 600_000 });
 const PIN = /\{"([^"]+)","([0-9a-f]{64})"\}/g;
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -57,11 +76,13 @@ async function pythonModules(relative) {
 const pinsOf = (text) => new Map([...text.matchAll(PIN)].map((match) => [match[1], match[2]]));
 
 test('WB-04a binds every publish engine module into the native host', async () => {
-  const outDir = await mkdtemp(join(tmpdir(), 'wb04-publish-integrity-'));
+  const outDir = await ownedTemp('wb04-publish-integrity-');
   buildSidecarHost({ outDir });
   const pinned = pinsOf(await readFile(join(outDir, 'SidecarIntegrity.cs'), 'utf8'));
   const modules = await pythonModules(PUBLISH);
-  assert.equal(modules.length, 8, 'publish package inventory changed; review the trust boundary');
+  assert.equal(modules.length, 10, 'publish package inventory changed; review the trust boundary');
+  assert.ok(modules.includes(`${PUBLISH}/publication_v2.py`));
+  assert.ok(modules.includes(`${PUBLISH}/signature_v2.py`));
   assert.deepEqual([...pinned.keys()].filter((path) => path.startsWith(`${PUBLISH}/`)).sort(),
     [...modules].sort(), 'every executable publish module must be in the host manifest');
   for (const path of modules)
@@ -69,7 +90,7 @@ test('WB-04a binds every publish engine module into the native host', async () =
 });
 
 test('the manifest binds every module of the engine sensitive package', async () => {
-  const outDir = await mkdtemp(join(tmpdir(), 'wb02-integrity-manifest-'));
+  const outDir = await ownedTemp('wb02-integrity-manifest-');
   buildSidecarHost({ outDir });
   const pinned = pinsOf(await readFile(join(outDir, 'SidecarIntegrity.cs'), 'utf8'));
 
@@ -98,7 +119,7 @@ test('the manifest binds every module of the engine sensitive package', async ()
  *  code should not grow a parameter whose only purpose is to produce a host that
  *  refuses to run. */
 async function hostWithManifest(text, label) {
-  const outDir = await mkdtemp(join(tmpdir(), `wb02-integrity-${label}-`));
+  const outDir = await ownedTemp(`wb02-integrity-${label}-`);
   const integrity = join(outDir, 'SidecarIntegrity.cs');
   await writeFile(integrity, text);
   const executable = join(outDir, 'SidecarHost.exe');
@@ -132,7 +153,8 @@ const decodeFrames = (buffer) => {
 /** Ask one host to prepare a job against the real install root, and report every
  *  event it sent back. */
 async function prepare(executable, label) {
-  const recoveryRoot = join(await mkdtemp(join(tmpdir(), `wb02-integrity-recovery-${label}-`)), 'recovery');
+  const recoveryRoot = join(await ownedTemp(`wb02-integrity-recovery-${label}-`), 'recovery');
+  recoveryRoots.push(recoveryRoot);
   await mkdir(recoveryRoot, { recursive: true });
   const jobId = crypto.randomUUID();
   const child = spawnSync(executable, [], { encoding: 'buffer', timeout: 120_000,
@@ -144,7 +166,7 @@ async function prepare(executable, label) {
 }
 
 test('a pin that no longer matches its file stops the job before it is prepared', async () => {
-  const outDir = await mkdtemp(join(tmpdir(), 'wb02-integrity-control-'));
+  const outDir = await ownedTemp('wb02-integrity-control-');
   buildSidecarHost({ outDir });
   const honest = await readFile(join(outDir, 'SidecarIntegrity.cs'), 'utf8');
 

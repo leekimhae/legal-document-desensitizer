@@ -88,9 +88,11 @@ test('a fresh parent outside the internal root creates the case, with the fixed 
   const { response } = await create(controller, freshOutside);
   assert.equal(response.ok, true, JSON.stringify(response));
   assert.equal(response.workspace.caseLabel, '最小创建场景');
+  assert.equal(response.workspace.storageFormat, 'activation-v2');
   assert.deepEqual((await readdir(join(internal, response.workspace.workspaceId))).sort(),
-    ['00_任务配置', '01_原始材料', '02_解析中间产物', '03_实体与映射', '04_审计与恢复', '05_发布暂存']);
-  assert.deepEqual(await readdir(join(freshOutside, '02_Agent脱敏材料')), ['current.json', 'versions']);
+    ['00_任务配置', '01_原始材料', '02_解析中间产物', '03_实体与映射', '04_审计与恢复', '05_发布暂存', 'storage-format.v2.json']);
+  assert.deepEqual((await readdir(join(freshOutside, '02_Agent脱敏材料'))).sort(),
+    ['activation-v2', 'publication-format.v2.json', 'versions']);
   // The two trees are disjoint: neither one is inside the other.
   const inside = (a, b) => { const rel = relative(a, b); return rel === '' || (!isAbsolute(rel) && !rel.startsWith('..')); };
   assert.equal(inside(join(root, '内部'), freshOutside), false);

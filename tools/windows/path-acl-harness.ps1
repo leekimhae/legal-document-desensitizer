@@ -40,6 +40,7 @@ try {
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo '.runtime/python'),$sid)))
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/publish_acl_probe.py'),$sid)))
                     $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/tests/publish_safe_text_acl_probe.py'),$sid)))
+                    $leases.Add((Invoke-Harness 'GrantReadExecute' @((Join-Path $repo 'python-core/desensitizer_core/sensitive/checked_io.py'),$sid)))
                     foreach ($source in (Get-ChildItem -LiteralPath (Join-Path $repo 'python-core/desensitizer_core/publish') -Filter '*.py' -File)) {
                         $leases.Add((Invoke-Harness 'GrantReadExecute' @($source.FullName,$sid)))
                     }
@@ -86,7 +87,8 @@ try {
                         if (-not [guid]::TryParse([string]$request.$field,[ref]$parsed)) { throw 'Invalid publish job identifiers' }
                     }
                     if ([string]$request.rootKey -notmatch '^[a-f0-9]{64}$') { throw 'Invalid publish root key' }
-                    $arguments = [string[]](@('-I','-S','-B',(Join-Path $repo 'python-core/tests/publish_acl_probe.py'),[string]$request.mode,$sid.Value,[string]$request.jobId,[string]$request.releaseId,[string]$request.rootKey) + $paths)
+                    if ([string]$request.rootIdentity -notmatch '^[a-f0-9]{8}:[a-f0-9]{16}$') { throw 'Invalid publish root identity' }
+                    $arguments = [string[]](@('-I','-S','-B',(Join-Path $repo 'python-core/tests/publish_acl_probe.py'),[string]$request.mode,$sid.Value,[string]$request.jobId,[string]$request.releaseId,[string]$request.rootKey,[string]$request.rootIdentity) + $paths)
                     $profile = Invoke-Harness 'GetProfileDirectory' @($sid)
                     $process = Invoke-Harness 'LaunchAppContainer' @((Join-Path $repo '.runtime/python/python.exe'),$arguments,$profile,$sid)
                     if ($process.ExitCode -ne 0 -or $process.Stderr.Length -ne 0) { throw ('Publish probe failed: exit=' + $process.ExitCode + ' stderr=' + $process.Stderr.Substring([Math]::Max(0,$process.Stderr.Length-500))) }

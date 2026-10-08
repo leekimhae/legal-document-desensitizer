@@ -1,0 +1,376 @@
+TAP version 13
+# Subtest: a case nobody has resolved refuses by name, and the reads write nothing
+ok 1 - a case nobody has resolved refuses by name, and the reads write nothing
+  ---
+  duration_ms: 856.4508
+  type: 'test'
+  ...
+# Subtest: resolve.receipt refuses a damaged committed grouping by name
+ok 2 - resolve.receipt refuses a damaged committed grouping by name
+  ---
+  duration_ms: 522.4548
+  type: 'test'
+  ...
+# Subtest: a damaged salt refuses decisions.state even when there is no trail
+ok 3 - a damaged salt refuses decisions.state even when there is no trail
+  ---
+  duration_ms: 2468.4674
+  type: 'test'
+  ...
+# Subtest: an absent salt with no trail answers the empty state, and creates nothing
+ok 4 - an absent salt with no trail answers the empty state, and creates nothing
+  ---
+  duration_ms: 793.6628
+  type: 'test'
+  ...
+# Subtest: a present salt is the one the state is folded under, and survives a restart
+ok 5 - a present salt is the one the state is folded under, and survives a restart
+  ---
+  duration_ms: 1134.4023
+  type: 'test'
+  ...
+# Subtest: review.list answers the receipt and names a filter that points nowhere
+ok 6 - review.list answers the receipt and names a filter that points nowhere
+  ---
+  duration_ms: 1405.583
+  type: 'test'
+  ...
+# Subtest: review.preview builds the panes from the case’s own documents
+ok 7 - review.preview builds the panes from the case’s own documents
+  ---
+  duration_ms: 1257.7799
+  type: 'test'
+  ...
+# Subtest: an unwired review action is still refused at the door
+ok 8 - an unwired review action is still refused at the door
+  ---
+  duration_ms: 461.7414
+  type: 'test'
+  ...
+# Subtest: a half-written act that can be re-run is finished, with no second copy of anything
+ok 9 - a half-written act that can be re-run is finished, with no second copy of anything
+  ---
+  duration_ms: 2471.3959
+  type: 'test'
+  ...
+# Subtest: a batch interrupted between its records blocks, and says which refusal
+ok 10 - a batch interrupted between its records blocks, and says which refusal
+  ---
+  duration_ms: 3877.4051
+  type: 'test'
+  ...
+# Subtest: a batch interrupted between its two ledgers blocks the same way
+ok 11 - a batch interrupted between its two ledgers blocks the same way
+  ---
+  duration_ms: 3254.3022
+  type: 'test'
+  ...
+# Subtest: a fresh read then a write is refused by the gate, not by a stale digest
+ok 12 - a fresh read then a write is refused by the gate, not by a stale digest
+  ---
+  duration_ms: 3639.5015
+  type: 'test'
+  ...
+# Subtest: records without a seal are damaged, and the refusal does not wait on a digest
+ok 13 - records without a seal are damaged, and the refusal does not wait on a digest
+  ---
+  duration_ms: 2131.3377
+  type: 'test'
+  ...
+# Subtest: the readings a recovery rule needs are all on the case
+ok 14 - the readings a recovery rule needs are all on the case
+  ---
+  duration_ms: 1467.2451
+  type: 'test'
+  ...
+# Subtest: the snapshot answers with both readings from one moment
+ok 15 - the snapshot answers with both readings from one moment
+  ---
+  duration_ms: 1865.0807
+  type: 'test'
+  ...
+# Subtest: a snapshot is wholly old or wholly new, and a contended read is refused by name
+ok 16 - a snapshot is wholly old or wholly new, and a contended read is refused by name
+  ---
+  duration_ms: 13211.4651
+  type: 'test'
+  ...
+# Subtest: a refused or abandoned read leaves no lock behind
+ok 17 - a refused or abandoned read leaves no lock behind
+  ---
+  duration_ms: 3679.7279
+  type: 'test'
+  ...
+# Subtest: a case switch between requests does not show the previous case
+ok 18 - a case switch between requests does not show the previous case
+  ---
+  duration_ms: 2417.2187
+  type: 'test'
+  ...
+# Subtest: a read holds the case lock, and a write arriving meanwhile is refused without changing state
+ok 19 - a read holds the case lock, and a write arriving meanwhile is refused without changing state
+  ---
+  duration_ms: 1146.025
+  type: 'test'
+  ...
+# Subtest: Main independently rejects a stale full-case context before appending
+ok 20 - Main independently rejects a stale full-case context before appending
+  ---
+  duration_ms: 2733.943
+  type: 'test'
+  ...
+# Subtest: ordinary reads and a new write refuse deletion of the final committed decision record
+ok 21 - ordinary reads and a new write refuse deletion of the final committed decision record
+  ---
+  duration_ms: 2899.3016
+  type: 'test'
+  ...
+# Subtest: Main refuses single-sided loss of the v2 witness or audit header
+ok 22 - Main refuses single-sided loss of the v2 witness or audit header
+  ---
+  duration_ms: 4917.745
+  type: 'test'
+  ...
+# Subtest: a decision commits through the real controller, and the ledger witnesses the tree
+ok 23 - a decision commits through the real controller, and the ledger witnesses the tree
+  ---
+  duration_ms: 2126.3046
+  type: 'test'
+  ...
+# Subtest: the second decision’s pre-state is the first decision’s product
+ok 24 - the second decision’s pre-state is the first decision’s product
+  ---
+  duration_ms: 2428.7749
+  type: 'test'
+  ...
+# Subtest: a retry with the same token is answered from the ledger and appends nothing
+ok 25 - a retry with the same token is answered from the ledger and appends nothing
+  ---
+  duration_ms: 2481.1574
+  type: 'test'
+  ...
+# Subtest: a stale expected digest refuses and leaves the case exactly as it found it
+ok 26 - a stale expected digest refuses and leaves the case exactly as it found it
+  ---
+  duration_ms: 2001.4141
+  type: 'test'
+  ...
+# Subtest: a crash that finished the work but not the ledger settles as committed
+ok 27 - a crash that finished the work but not the ledger settles as committed
+  ---
+  duration_ms: 2118.6531
+  type: 'test'
+  ...
+# Subtest: a crash before the write settles as abandoned and lets the same token through
+ok 28 - a crash before the write settles as abandoned and lets the same token through
+  ---
+  duration_ms: 3190.1238
+  type: 'test'
+  ...
+# Subtest: a record whose bytes were changed is refused by name, before the ledger is asked
+ok 29 - a record whose bytes were changed is refused by name, before the ledger is asked
+  ---
+  duration_ms: 2075.4647
+  type: 'test'
+  ...
+# Subtest: a batch is planned, applied, and both ledgers carry the act
+ok 30 - a batch is planned, applied, and both ledgers carry the act
+  ---
+  duration_ms: 4165.5301
+  type: 'test'
+  ...
+# Subtest: the pin, this side, and the engine are the same facts
+ok 31 - the pin, this side, and the engine are the same facts
+  ---
+  duration_ms: 3.997
+  type: 'test'
+  ...
+# Subtest: the bytes this side writes are the bytes the engine reads back
+ok 32 - the bytes this side writes are the bytes the engine reads back
+  ---
+  duration_ms: 180.6872
+  type: 'test'
+  ...
+# Subtest: a spelling the engine does not accept is refused by both readers, by name
+ok 33 - a spelling the engine does not accept is refused by both readers, by name
+  ---
+  duration_ms: 713.2381
+  type: 'test'
+  ...
+# Subtest: both sides agree on every boundary of the parameter table
+ok 34 - both sides agree on every boundary of the parameter table
+  ---
+  duration_ms: 1580.5812
+  type: 'test'
+  ...
+# Subtest: the first seal creates the record, and nothing else does
+ok 35 - the first seal creates the record, and nothing else does
+  ---
+  duration_ms: 186.5256
+  type: 'test'
+  ...
+# Subtest: a sealed case with no record is refused, not handed a new salt
+ok 36 - a sealed case with no record is refused, not handed a new salt
+  ---
+  duration_ms: 1.8156
+  type: 'test'
+  ...
+# Subtest: a damaged record is refused by its own name, and never overwritten
+ok 37 - a damaged record is refused by its own name, and never overwritten
+  ---
+  duration_ms: 23.8462
+  type: 'test'
+  ...
+# Subtest: two racing first seals end on one salt, and it is the one on disk
+ok 38 - two racing first seals end on one salt, and it is the one on disk
+  ---
+  duration_ms: 111.1523
+  type: 'test'
+  ...
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 39 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.6344
+  type: 'test'
+  ...
+# Subtest: both sequential region formats retain their declared hour and cleanup margin
+ok 40 - both sequential region formats retain their declared hour and cleanup margin
+  ---
+  duration_ms: 0.0843
+  type: 'test'
+  ...
+# Subtest: requested run channel stays distinct from deduplicated observed channels
+ok 41 - requested run channel stays distinct from deduplicated observed channels
+  ---
+  duration_ms: 0.4882
+  type: 'test'
+  ...
+# Subtest: an invocation keeps its channel before the first measurement exists
+ok 42 - an invocation keeps its channel before the first measurement exists
+  ---
+  duration_ms: 0.0773
+  type: 'test'
+  ...
+# Subtest: failure diagnostics retain actual child stdout and the complete error stack
+ok 43 - failure diagnostics retain actual child stdout and the complete error stack
+  ---
+  duration_ms: 75.8726
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 44 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.095
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 45 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.0788
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 46 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.0875
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 47 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.0832
+  type: 'test'
+  ...
+# Subtest: fixture removal is limited to its created directory and refuses a replacement junction
+ok 48 - fixture removal is limited to its created directory and refuses a replacement junction
+  ---
+  duration_ms: 13.694
+  type: 'test'
+  ...
+# Subtest: an isolated child sees a private TEMP and TMP and only its empty root is removed
+ok 49 - an isolated child sees a private TEMP and TMP and only its empty root is removed
+  ---
+  duration_ms: 71.9649
+  type: 'test'
+  ...
+# Subtest: isolated launcher preserves child failure and successful child residue as failed evidence
+ok 50 - isolated launcher preserves child failure and successful child residue as failed evidence
+  ---
+  duration_ms: 122.279
+  type: 'test'
+  ...
+# Subtest: native recovery budget scales with queued jobs without shortening the original allowance
+ok 51 - native recovery budget scales with queued jobs without shortening the original allowance
+  ---
+  duration_ms: 0.9972
+  type: 'test'
+  ...
+# Subtest: one read, one table, and no second source to reconcile
+ok 52 - one read, one table, and no second source to reconcile
+  ---
+  duration_ms: 1298.0551
+  type: 'test'
+  ...
+# Subtest: the page carries no go-ahead, and no claim that a record is still in force
+ok 53 - the page carries no go-ahead, and no claim that a record is still in force
+  ---
+  duration_ms: 808.5146
+  type: 'test'
+  ...
+# Subtest: a case switch during the read leaves nothing to show
+ok 54 - a case switch during the read leaves nothing to show
+  ---
+  duration_ms: 803.7477
+  type: 'test'
+  ...
+# Subtest: a refusal is the refusal, not an empty case
+ok 55 - a refusal is the refusal, not an empty case
+  ---
+  duration_ms: 3.6958
+  type: 'test'
+  ...
+# Subtest: being busy blocks the read, and that is a behaviour rather than an attribute
+ok 56 - being busy blocks the read, and that is a behaviour rather than an attribute
+  ---
+  duration_ms: 3.3879
+  type: 'test'
+  ...
+# Subtest: what the page can call is one read and nothing that writes
+ok 57 - what the page can call is one read and nothing that writes
+  ---
+  duration_ms: 2.386
+  type: 'test'
+  ...
+# Subtest: a busy read is met again, and only busy is
+ok 58 - a busy read is met again, and only busy is
+  ---
+  duration_ms: 806.3833
+  type: 'test'
+  ...
+# Subtest: a refusal that is not busy is returned as it came, without a second read
+ok 59 - a refusal that is not busy is returned as it came, without a second read
+  ---
+  duration_ms: 3.1963
+  type: 'test'
+  ...
+# Subtest: a case switch stops the sequence, before the first attempt and between attempts
+ok 60 - a case switch stops the sequence, before the first attempt and between attempts
+  ---
+  duration_ms: 2.5902
+  type: 'test'
+  ...
+# Subtest: a switch during the wait is caught after the wait, before the next request
+ok 61 - a switch during the wait is caught after the wait, before the next request
+  ---
+  duration_ms: 57.0361
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98254.4254

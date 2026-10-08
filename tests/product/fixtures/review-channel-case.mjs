@@ -14,9 +14,10 @@
 // sources disagreed with the case is refused by `sourcesMatch`, which is the check
 // that exists to catch precisely that.
 import { createHash, randomUUID } from 'node:crypto';
-import { chmod, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { after } from 'node:test';
+import { createOwnedTestRoot } from '../../../tools/regression/owned-test-temp.mjs';
 
 import { createCaseController } from '../../../desktop/electron/case/case-controller.ts';
 import { commitReplace, withCaseLock } from '../../../desktop/electron/case/commit-store.ts';
@@ -28,6 +29,10 @@ import { CaseSessionRegistry } from '../../../desktop/electron/case/session-regi
 import { WorkspaceStore } from '../../../desktop/electron/workspace/workspace-store.ts';
 
 export const repoRoot = process.cwd();
+const ownedFixtures = [];
+after(async () => {
+  for (const owned of ownedFixtures) await owned.remove({ recursive: true });
+}, { timeout: 120_000 });
 export const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex');
 export const digestOf = (value) => sha256(Buffer.from(canonicalJson(value), 'utf8'));
 export const readFixture = async (name) =>
@@ -48,7 +53,9 @@ export function renameDocuments(value, mapping) {
 }
 
 export async function makeReviewCase(label, { resolution = true, materials = true } = {}) {
-  const base = await mkdtemp(join(tmpdir(), 'wb03-review-'));
+  const owned = await createOwnedTestRoot('wb03-review-');
+  ownedFixtures.push(owned);
+  const base = owned.path;
   const internalRoot = join(base, 'internal');
   const publishParent = join(base, 'publish');
   await mkdir(internalRoot, { recursive: true });

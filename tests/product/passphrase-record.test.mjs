@@ -21,12 +21,12 @@
 // boundary rather than by eye: both sides are driven with the same values and have
 // to agree, so a one-sided edit fails a test instead of drifting silently.
 
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createOwnedTestRoot } from '../../tools/regression/owned-test-temp.mjs';
 import { join, resolve } from 'node:path';
 
 import {
@@ -36,6 +36,8 @@ import {
 import { SENSITIVE_MAPPING_SECTION } from '../../desktop/shared/sensitive-contract.ts';
 
 const root = resolve('.');
+const ownedFixtures = [];
+after(async () => { for (const owned of ownedFixtures) await owned.remove({ recursive: true }); });
 const python = join(root, '.runtime/python/python.exe');
 const PIN = JSON.parse(await readFile(join(root, 'contracts/sensitive/passphrase-kdf-v1.json'), 'utf8'));
 
@@ -86,7 +88,9 @@ const sha256Ascii = (text) => createHash('sha256').update(Buffer.from(text, 'asc
  *  not be able to create a directory, so the fixture has to lay the case out the
  *  way `WorkspaceStore` does. */
 const newCase = async () => {
-  const caseRoot = await mkdtemp(join(tmpdir(), 'wb02-salt-'));
+  const owned = await createOwnedTestRoot('wb02-salt-');
+  ownedFixtures.push(owned);
+  const caseRoot = owned.path;
   await mkdir(join(caseRoot, SENSITIVE_MAPPING_SECTION), { recursive: true });
   return caseRoot;
 };

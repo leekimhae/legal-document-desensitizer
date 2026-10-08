@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { commitContainerSchema } from '../../desktop/electron/case/commit-container.ts';
@@ -25,7 +25,7 @@ async function successful(controller, input) {
 test('only a trusted Main method may prepare safe text, and missing current OCR facts refuse',
   { skip: process.platform !== 'win32', timeout: 180_000 }, async (t) => {
     const info = await makeCase('安全文本准备');
-    t.after(async () => { await rm(info.base, { recursive: true, force: true }); });
+    t.after(info.cleanup);
     const controller = await makeController(info);
     assert.equal(typeof controller.preparePublishSafeText, 'function');
     await assert.rejects(controller.preparePublishSafeText({
@@ -52,7 +52,7 @@ test('current OCR, decisions and safe pages produce only a checked internal text
       .cases[0].materials[0];
     const info = await makeCase('安全文本真实作业', { extension: '.pdf',
       sourceBytes: await readFile('tests/fixtures/T03.4/text-short.pdf') });
-    t.after(async () => { await rm(info.base, { recursive: true, force: true }); });
+    t.after(info.cleanup);
     const recoveryRoot = join(info.base, 'recovery');
     await mkdir(recoveryRoot, { recursive: true });
     grantRecoveryRoot(recoveryRoot, prepareSid(randomUUID(), root, recoveryRoot));

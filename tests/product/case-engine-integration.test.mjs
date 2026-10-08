@@ -42,8 +42,9 @@ import { recoverCaseEngineTestJobs } from './fixtures/case-engine-recovery.mjs';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { rmdir } from 'node:fs/promises';
+import { createOwnedTestRoot } from '../../tools/regression/owned-test-temp.mjs';
 import { join, resolve } from 'node:path';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
 import { ENVELOPE_PRODUCT_NAME } from '../../desktop/electron/case/engine-session.ts';
@@ -56,10 +57,13 @@ const exe = resolve('out/native/SidecarHost.exe');
 // Give this invocation its own journal directory: a filtered or concurrent run
 // must never recover another invocation's still-active jobs.
 const recoveryRoot = join(root, '.runtime', 'case-engine-recovery', randomUUID());
+const ownedFixtures = [];
 const skip = existsSync(exe) ? false : 'out/native/SidecarHost.exe has not been built';
-after(() => {
+after(async () => {
   if (!skip) console.log(`case-engine recovery: ${recoverCaseEngineTestJobs(root, recoveryRoot)} test jobs reclaimed`);
-}, { timeout: 610_000 });
+  for (const owned of ownedFixtures) await owned.remove({ recursive: true });
+  if (existsSync(recoveryRoot)) await rmdir(recoveryRoot);
+}, { timeout: 1_800_000 });
 
 // A distinctive ASCII sentence: a match in any output is unambiguous, which a
 // short or common string would not give.
@@ -293,8 +297,10 @@ const revoke = (path, sid) => icacls(path, ['/remove:g', `*${sid}`]);
  *  The output directory sits at `<caseRoot>/02_解析中间产物/<jobId>`, which is
  *  where the grant service creates it; a test that placed it elsewhere would be
  *  measuring a layout the app never produces. */
-function caseRoot() {
-  const base = mkdtempSync(join(tmpdir(), 'case-engine-'));
+async function caseRoot() {
+  const owned = await createOwnedTestRoot('case-engine-');
+  ownedFixtures.push(owned);
+  const base = owned.path;
   const root = join(base, 'case');
   const output = join(root, '02_解析中间产物', randomUUID());
   mkdirSync(output, { recursive: true });
@@ -308,7 +314,7 @@ test('the delivered host is the artifact under test', { skip }, () => {
 });
 
 test('a scan reaches the engine and answers with a receipt', { skip }, async () => {
-  const { root: casePath, output } = caseRoot();
+  const { root: casePath, output } = await caseRoot();
   const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.scan',
     input: { policy: POLICY, documents: [{ documentId: 'm-1', text: DOCUMENT }] }, secret: null });
   assert.equal(run.stderr, '', 'the host wrote to stderr');
@@ -324,7 +330,7 @@ test('a scan reaches the engine and answers with a receipt', { skip }, async () 
 });
 
 test('a secret sent before the worker exists is refused by name, not queued', { skip }, async () => {
-  const { root: casePath, output } = caseRoot();
+  const { root: casePath, output } = await caseRoot();
   const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
     input: { records: [{ token: '【姓名1】', categoryId: 'name', values: ['甲'] }],
       envelopeSaltHex: 'ab'.repeat(16) },
@@ -340,7 +346,7 @@ test('a secret sent before the worker exists is refused by name, not queued', { 
 });
 
 test('a seal reads the delivered secret, and no passphrase reaches any output', { skip }, async () => {
-  const { root: casePath, output } = caseRoot();
+  const { root: casePath, output } = await caseRoot();
   const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
     input: { records: [{ token: '【姓名1】', categoryId: 'name', values: ['甲'] }],
       envelopeSaltHex: 'ab'.repeat(16) },
@@ -378,7 +384,7 @@ test('a seal reads the delivered secret, and no passphrase reaches any output', 
 });
 
 test('the same seal without a secret frame is refused by the key, not by the timeout', { skip }, async () => {
-  const { root: casePath, output } = caseRoot();
+  const { root: casePath, output } = await caseRoot();
   const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
     input: { records: [], envelopeSaltHex: 'ab'.repeat(16) }, secret: null,
     closeAfterRequest: true });
@@ -432,7 +438,7 @@ test('the frames already accepted reach the worker before the stream ends', { sk
   assert.ok(body < 1024 * 1024, `the frame exceeds the protocol's own limit: ${body} bytes`);
   const answers = [];
   for (let round = 0; round < ROUNDS; round += 1) {
-    const { root: casePath, output } = caseRoot();
+    const { root: casePath, output } = await caseRoot();
     // A payload big enough to keep the frame out of a single small write, and one
     // the worker has no reason to accept: the point is that it is *delivered*
     // whole, so whatever the worker says about it is its own name rather than the
@@ -510,7 +516,7 @@ test('a cancel queued behind the request is delivered before the stream ends', {
   const ROUNDS = 5;
   const rounds = [];
   for (let round = 0; round < ROUNDS; round += 1) {
-    const { root: casePath, output } = caseRoot();
+    const { root: casePath, output } = await caseRoot();
     const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
       input: { records: [], envelopeSaltHex: 'ab'.repeat(16) }, secret: null, cancelWithRequest: true });
     const refused = run.events.find((event) => event.type === 'error');
@@ -546,7 +552,7 @@ test('a cancel reaches the worker while the job is still running', { skip }, asy
   // control reader thread exists, so the cancel that follows is read by a thread
   // that is already running and no EOF competes with it.  The stream stays open,
   // which makes the answer the cancel's alone.
-  const { root: casePath, output } = caseRoot();
+  const { root: casePath, output } = await caseRoot();
   const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
     input: { records: [], envelopeSaltHex: 'ab'.repeat(16) }, secret: null, cancelAfterWorkerIsUp: true });
   assert.equal(run.stderr, '', 'the host wrote to stderr');
@@ -570,7 +576,7 @@ test('a worker that is gone before the stream ends is the worker\'s own end', { 
   // stream.  The drain therefore runs with a dead reader on the other end of the
   // pipe, which is the case that decides whether the new bound waits out a write
   // that can no longer succeed.
-  const { root: casePath, output } = caseRoot();
+  const { root: casePath, output } = await caseRoot();
   const run = await conversation({ caseRoot: casePath, output, method: 'sensitive.vault-seal',
     input: { records: [], envelopeSaltHex: 'ab'.repeat(16) }, secret: null, killWorker: true });
   const failed = run.events.find((event) => event.event === 'failed');
@@ -591,7 +597,7 @@ test('the caller ending the stream is not a claim that cleanup happened', { skip
   // `ISOLATION_REQUIRED`.  The same conversation with the cleanup frame is run
   // beside it, so the reading is a difference between two runs rather than an
   // assumption about what `cleaned` means.
-  const cancelled = caseRoot();
+  const cancelled = await caseRoot();
   const closed = await conversation({ caseRoot: cancelled.root, output: cancelled.output,
     method: 'sensitive.vault-seal', input: { records: [], envelopeSaltHex: 'ab'.repeat(16) },
     secret: null, cancelWithRequest: true });
@@ -600,7 +606,7 @@ test('the caller ending the stream is not a claim that cleanup happened', { skip
   assert.equal(runningPids().includes(String(closed.workerPid)), false,
     `the worker outlived the job: ${closed.workerPid}`);
 
-  const finished = caseRoot();
+  const finished = await caseRoot();
   const clean = await conversation({ caseRoot: finished.root, output: finished.output,
     method: 'sensitive.scan', input: { policy: POLICY, documents: [{ documentId: 'm-1', text: DOCUMENT }] },
     secret: null });

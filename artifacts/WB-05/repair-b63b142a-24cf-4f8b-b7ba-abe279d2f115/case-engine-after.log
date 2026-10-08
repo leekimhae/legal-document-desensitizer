@@ -1,0 +1,81 @@
+{"phase":"target-start","file":"tests/product/case-engine-integration.test.mjs","at":"2026-10-08T05:48:35.392Z"}
+TAP version 13
+# Subtest: the delivered host is the artifact under test
+ok 1 - the delivered host is the artifact under test
+  ---
+  duration_ms: 0.8288
+  type: 'test'
+  ...
+# Subtest: a scan reaches the engine and answers with a receipt
+ok 2 - a scan reaches the engine and answers with a receipt
+  ---
+  duration_ms: 73308.3451
+  type: 'test'
+  ...
+# Subtest: a secret sent before the worker exists is refused by name, not queued
+ok 3 - a secret sent before the worker exists is refused by name, not queued
+  ---
+  duration_ms: 37488.8606
+  type: 'test'
+  ...
+# Subtest: a seal reads the delivered secret, and no passphrase reaches any output
+ok 4 - a seal reads the delivered secret, and no passphrase reaches any output
+  ---
+  duration_ms: 73601.6785
+  type: 'test'
+  ...
+# Subtest: the same seal without a secret frame is refused by the key, not by the timeout
+ok 5 - the same seal without a secret frame is refused by the key, not by the timeout
+  ---
+  duration_ms: 37965.7711
+  type: 'test'
+  ...
+# Subtest: the frames already accepted reach the worker before the stream ends
+ok 6 - the frames already accepted reach the worker before the stream ends
+  ---
+  duration_ms: 305054.9699
+  type: 'test'
+  ...
+# Subtest: the host refuses a case request before the job is prepared
+ok 7 - the host refuses a case request before the job is prepared
+  ---
+  duration_ms: 90.8141
+  type: 'test'
+  ...
+# Subtest: a cancel queued behind the request is delivered before the stream ends
+ok 8 - a cancel queued behind the request is delivered before the stream ends
+  ---
+  duration_ms: 191022.6177
+  type: 'test'
+  ...
+# Subtest: a cancel reaches the worker while the job is still running
+ok 9 - a cancel reaches the worker while the job is still running
+  ---
+  duration_ms: 74866.435
+  type: 'test'
+  ...
+# Subtest: a worker that is gone before the stream ends is the worker's own end
+ok 10 - a worker that is gone before the stream ends is the worker's own end
+  ---
+  duration_ms: 39201.683
+  type: 'test'
+  ...
+# {"phase":"test-recovery-start","jobs":17,"budgetMs":1530000,"at":"2026-10-08T06:04:21.548Z"}
+# {"phase":"test-recovery-complete","jobs":17,"elapsedMs":627988}
+# case-engine recovery: 17 test jobs reclaimed
+# Subtest: the caller ending the stream is not a claim that cleanup happened
+ok 11 - the caller ending the stream is not a claim that cleanup happened
+  ---
+  duration_ms: 113206.6543
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1574137.2553
+{"phase":"target-complete","file":"tests/product/case-engine-integration.test.mjs","startedAt":"2026-10-08T05:48:35.394Z","endedAt":"2026-10-08T06:14:49.604Z","tempRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-9Ch2as","childExitCode":0,"signal":null,"removed":true,"exitCode":0,"failure":null}

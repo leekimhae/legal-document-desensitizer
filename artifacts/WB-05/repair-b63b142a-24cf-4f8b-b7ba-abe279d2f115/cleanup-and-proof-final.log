@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 1 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.6074
+  type: 'test'
+  ...
+# Subtest: both sequential region formats retain their declared hour and cleanup margin
+ok 2 - both sequential region formats retain their declared hour and cleanup margin
+  ---
+  duration_ms: 0.0758
+  type: 'test'
+  ...
+# Subtest: requested run channel stays distinct from deduplicated observed channels
+ok 3 - requested run channel stays distinct from deduplicated observed channels
+  ---
+  duration_ms: 0.5473
+  type: 'test'
+  ...
+# Subtest: an invocation keeps its channel before the first measurement exists
+ok 4 - an invocation keeps its channel before the first measurement exists
+  ---
+  duration_ms: 0.0944
+  type: 'test'
+  ...
+# Subtest: failure diagnostics retain actual child stdout and the complete error stack
+ok 5 - failure diagnostics retain actual child stdout and the complete error stack
+  ---
+  duration_ms: 80.1908
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 6 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.1039
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 7 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.0782
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 8 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.0915
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 9 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.0897
+  type: 'test'
+  ...
+# Subtest: fixture removal is limited to its created directory and refuses a replacement junction
+ok 10 - fixture removal is limited to its created directory and refuses a replacement junction
+  ---
+  duration_ms: 15.0112
+  type: 'test'
+  ...
+# Subtest: an isolated child sees a private TEMP and TMP and only its empty root is removed
+ok 11 - an isolated child sees a private TEMP and TMP and only its empty root is removed
+  ---
+  duration_ms: 71.912
+  type: 'test'
+  ...
+# Subtest: isolated launcher preserves child failure and successful child residue as failed evidence
+ok 12 - isolated launcher preserves child failure and successful child residue as failed evidence
+  ---
+  duration_ms: 125.7942
+  type: 'test'
+  ...
+# Subtest: native recovery budget scales with queued jobs without shortening the original allowance
+ok 13 - native recovery budget scales with queued jobs without shortening the original allowance
+  ---
+  duration_ms: 0.9394
+  type: 'test'
+  ...
+# Subtest: WB05 strict final proof accepts complete synthetic protocol evidence only
+ok 14 - WB05 strict final proof accepts complete synthetic protocol evidence only
+  ---
+  duration_ms: 3.3014
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses another final run channel
+ok 15 - WB05 final proof refuses another final run channel
+  ---
+  duration_ms: 0.9913
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses historical measurement time
+ok 16 - WB05 final proof refuses historical measurement time
+  ---
+  duration_ms: 0.5144
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses future measurement time
+ok 17 - WB05 final proof refuses future measurement time
+  ---
+  duration_ms: 0.47
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses reported verification failure
+ok 18 - WB05 final proof refuses reported verification failure
+  ---
+  duration_ms: 0.2825
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing OCR policy binding
+ok 19 - WB05 final proof refuses missing OCR policy binding
+  ---
+  duration_ms: 0.6551
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing historical identity
+ok 20 - WB05 final proof refuses missing historical identity
+  ---
+  duration_ms: 0.544
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history claimed as current
+ok 21 - WB05 final proof refuses history claimed as current
+  ---
+  duration_ms: 0.3829
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history scope relabeled
+ok 22 - WB05 final proof refuses history scope relabeled
+  ---
+  duration_ms: 0.3979
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history frozen commit replaced
+ok 23 - WB05 final proof refuses history frozen commit replaced
+  ---
+  duration_ms: 0.6323
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history digest changed
+ok 24 - WB05 final proof refuses history digest changed
+  ---
+  duration_ms: 0.38
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses source drift
+ok 25 - WB05 final proof refuses source drift
+  ---
+  duration_ms: 0.2618
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing native binding
+ok 26 - WB05 final proof refuses missing native binding
+  ---
+  duration_ms: 0.2634
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses nonzero exit
+ok 27 - WB05 final proof refuses nonzero exit
+  ---
+  duration_ms: 0.2931
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses timeout
+ok 28 - WB05 final proof refuses timeout
+  ---
+  duration_ms: 0.5083
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses skipped case
+ok 29 - WB05 final proof refuses skipped case
+  ---
+  duration_ms: 0.3847
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses cancelled case
+ok 30 - WB05 final proof refuses cancelled case
+  ---
+  duration_ms: 0.2896
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing suite
+ok 31 - WB05 final proof refuses missing suite
+  ---
+  duration_ms: 0.2548
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses carried historical readings
+ok 32 - WB05 final proof refuses carried historical readings
+  ---
+  duration_ms: 0.2442
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses unclaimed suite
+ok 33 - WB05 final proof refuses unclaimed suite
+  ---
+  duration_ms: 0.4852
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses remaining test
+ok 34 - WB05 final proof refuses remaining test
+  ---
+  duration_ms: 0.3036
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses new residue
+ok 35 - WB05 final proof refuses new residue
+  ---
+  duration_ms: 0.2385
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses live native child
+ok 36 - WB05 final proof refuses live native child
+  ---
+  duration_ms: 0.2103
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses unattributed temp residue
+ok 37 - WB05 final proof refuses unattributed temp residue
+  ---
+  duration_ms: 0.1978
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses new workspace directory
+ok 38 - WB05 final proof refuses new workspace directory
+  ---
+  duration_ms: 0.4055
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing normal control
+ok 39 - WB05 final proof refuses missing normal control
+  ---
+  duration_ms: 0.7865
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing refusal
+ok 40 - WB05 final proof refuses missing refusal
+  ---
+  duration_ms: 0.6493
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses archive drift
+ok 41 - WB05 final proof refuses archive drift
+  ---
+  duration_ms: 0.3517
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses stale package
+ok 42 - WB05 final proof refuses stale package
+  ---
+  duration_ms: 0.5346
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing signed UI
+ok 43 - WB05 final proof refuses missing signed UI
+  ---
+  duration_ms: 0.2896
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing real controls
+ok 44 - WB05 final proof refuses missing real controls
+  ---
+  duration_ms: 0.2755
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing actual IPC reply
+ok 45 - WB05 final proof refuses missing actual IPC reply
+  ---
+  duration_ms: 0.3837
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses cross-version signature
+ok 46 - WB05 final proof refuses cross-version signature
+  ---
+  duration_ms: 0.5076
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses failed OCR
+ok 47 - WB05 final proof refuses failed OCR
+  ---
+  duration_ms: 0.3448
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses incomplete package cleanup
+ok 48 - WB05 final proof refuses incomplete package cleanup
+  ---
+  duration_ms: 0.314
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses invented production readiness
+ok 49 - WB05 final proof refuses invented production readiness
+  ---
+  duration_ms: 0.1731
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses power loss substituted
+ok 50 - WB05 final proof refuses power loss substituted
+  ---
+  duration_ms: 0.1683
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 504.0222

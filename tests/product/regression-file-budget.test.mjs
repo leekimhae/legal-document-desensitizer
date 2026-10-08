@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
+import { mkdtemp, writeFile, readFile, rm, symlink, lstat, realpath } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { isAbsolute, join, relative } from 'node:path';
 import * as processPolicy from '../../tools/regression/test-process.mjs';
 
 const ordinary = 480_000;
@@ -74,4 +77,64 @@ test('a finite run window still bounds a file with an explicitly unlimited wait'
   assert.equal(budget('tests/product/release-safe-text-case.test.mjs', 0, 60_000), 60_000);
   assert.equal(budget('tests/product/project-navigation.test.mjs', 0, 60_000), 60_000);
   assert.equal(budget('tests/product/project-navigation.test.mjs', 30_000, 60_000), 30_000);
+});
+
+async function tempParent(t) {
+  const parent = await mkdtemp(join(tmpdir(), 'regression-policy-'));
+  t.after(async () => {
+    const part = relative(tmpdir(), parent);
+    assert.ok(!isAbsolute(part) && /^regression-policy-[A-Za-z0-9]+$/.test(part));
+    assert.equal((await lstat(parent)).isSymbolicLink(), false);
+    assert.equal(await realpath(parent), parent);
+    await rm(parent, { recursive: true });
+  });
+  return parent;
+}
+
+test('fixture removal is limited to its created directory and refuses a replacement junction', async t => {
+  const { createOwnedTestRoot } = await import('../../tools/regression/owned-test-temp.mjs');
+  const parent = await tempParent(t);
+  const outside = await createOwnedTestRoot('outside-', parent);
+  await writeFile(join(outside.path, 'keep.txt'), 'unrelated');
+  const owned = await createOwnedTestRoot('fixture-', parent);
+  await writeFile(join(owned.path, 'owned.txt'), 'fixture');
+  await owned.remove({ recursive: true });
+  assert.equal(await readFile(join(outside.path, 'keep.txt'), 'utf8'), 'unrelated');
+  const replaced = await createOwnedTestRoot('fixture-', parent);
+  await rm(replaced.path, { recursive: true });
+  await symlink(outside.path, replaced.path, process.platform === 'win32' ? 'junction' : 'dir');
+  await assert.rejects(replaced.remove({ recursive: true }), /owned temp root identity changed/);
+  assert.equal(await readFile(join(outside.path, 'keep.txt'), 'utf8'), 'unrelated');
+});
+
+test('an isolated child sees a private TEMP and TMP and only its empty root is removed', async t => {
+  const { runWithIsolatedTemp } = await import('../../tools/regression/run-isolated-wb05-final.mjs');
+  const parent = await tempParent(t), output = join(parent, 'child-env.json');
+  const result = await runWithIsolatedTemp({ command: process.execPath, args: ['-e',
+    "require('fs').writeFileSync(process.argv[1], JSON.stringify({temp:process.env.TEMP,tmp:process.env.TMP,actual:require('os').tmpdir()}))", output],
+    parent, env: processPolicy.testEnvironment() });
+  assert.equal(result.exitCode, 0);
+  assert.equal(result.removed, true);
+  assert.deepEqual(JSON.parse(await readFile(output, 'utf8')), { temp: result.tempRoot, tmp: result.tempRoot, actual: result.tempRoot });
+  await assert.rejects(lstat(result.tempRoot), { code: 'ENOENT' });
+});
+
+test('isolated launcher preserves child failure and successful child residue as failed evidence', async t => {
+  const { runWithIsolatedTemp } = await import('../../tools/regression/run-isolated-wb05-final.mjs');
+  const parent = await tempParent(t);
+  for (const childCode of [0, 7]) {
+    const result = await runWithIsolatedTemp({ command: process.execPath, args: ['-e',
+      `require('fs').writeFileSync(require('path').join(require('os').tmpdir(),'keep.txt'),'evidence');process.exit(${childCode})`],
+      parent, env: processPolicy.testEnvironment() });
+    assert.equal(result.childExitCode, childCode);
+    assert.notEqual(result.exitCode, 0);
+    assert.equal(result.removed, false);
+    assert.equal(await readFile(join(result.tempRoot, 'keep.txt'), 'utf8'), 'evidence');
+  }
+});
+
+test('native recovery budget scales with queued jobs without shortening the original allowance', async () => {
+  const { caseEngineRecoveryBudget } = await import('./fixtures/case-engine-recovery.mjs');
+  assert.equal(caseEngineRecoveryBudget(1), 600_000);
+  assert.equal(caseEngineRecoveryBudget(12), 1_080_000);
 });

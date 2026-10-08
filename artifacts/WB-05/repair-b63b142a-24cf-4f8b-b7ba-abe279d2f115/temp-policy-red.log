@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 1 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.633
+  type: 'test'
+  ...
+# Subtest: both sequential region formats retain their declared hour and cleanup margin
+ok 2 - both sequential region formats retain their declared hour and cleanup margin
+  ---
+  duration_ms: 0.0802
+  type: 'test'
+  ...
+# Subtest: requested run channel stays distinct from deduplicated observed channels
+ok 3 - requested run channel stays distinct from deduplicated observed channels
+  ---
+  duration_ms: 0.4537
+  type: 'test'
+  ...
+# Subtest: an invocation keeps its channel before the first measurement exists
+ok 4 - an invocation keeps its channel before the first measurement exists
+  ---
+  duration_ms: 0.0778
+  type: 'test'
+  ...
+# Subtest: failure diagnostics retain actual child stdout and the complete error stack
+ok 5 - failure diagnostics retain actual child stdout and the complete error stack
+  ---
+  duration_ms: 80.486
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 6 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.0999
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 7 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.085
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 8 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.089
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 9 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.1164
+  type: 'test'
+  ...
+# Subtest: fixture removal is limited to its created directory and refuses a replacement junction
+not ok 10 - fixture removal is limited to its created directory and refuses a replacement junction
+  ---
+  duration_ms: 0.7785
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\regression\\owned-test-temp.mjs' imported from C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    #resolve (node:internal/modules/esm/loader:683:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    node:internal/modules/esm/loader:632:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: an isolated child sees a private TEMP and TMP and only its empty root is removed
+not ok 11 - an isolated child sees a private TEMP and TMP and only its empty root is removed
+  ---
+  duration_ms: 0.4024
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\regression\\run-isolated-wb05-final.mjs' imported from C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    #resolve (node:internal/modules/esm/loader:683:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    node:internal/modules/esm/loader:632:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: isolated launcher preserves child failure and successful child residue as failed evidence
+not ok 12 - isolated launcher preserves child failure and successful child residue as failed evidence
+  ---
+  duration_ms: 0.3695
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tools\\regression\\run-isolated-wb05-final.mjs' imported from C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    moduleResolve (node:internal/modules/esm/resolve:865:10)
+    defaultResolve (node:internal/modules/esm/resolve:992:11)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    #resolve (node:internal/modules/esm/loader:683:17)
+    ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    node:internal/modules/esm/loader:632:32
+    TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+  ...
+# Subtest: native recovery budget scales with queued jobs without shortening the original allowance
+not ok 13 - native recovery budget scales with queued jobs without shortening the original allowance
+  ---
+  duration_ms: 1.8186
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:136:1'
+  failureType: 'testCodeFailure'
+  error: 'caseEngineRecoveryBudget is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:138:16)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 9
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176.0523

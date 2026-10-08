@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { commitContainerSchema } from '../../desktop/electron/case/commit-container.ts';
@@ -10,9 +10,17 @@ import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
 import { reviewContextDigest } from '../../desktop/shared/review-context.ts';
 import { RouteRecordStore } from '../../desktop/electron/sidecar/route-record-store.ts';
 import { qualityReport } from './fixtures/ocr-quality.mjs';
-import { recoverCaseEngineTestJobs } from './fixtures/case-engine-recovery.mjs';
 import { defaultPolicy, digestOf, grantRecoveryRoot, host, makeCase, makeController,
-  prepareSid, root, scanRequest, send, sha256 } from './fixtures/case-engine-chain.mjs';
+  prepareSid, root, scanRequest, send as sendCase, sha256 } from './fixtures/case-engine-chain.mjs';
+
+const send = async (controller, input) => {
+  const started = Date.now();
+  console.log(JSON.stringify({ phase: 'region-action-start', action: input.action, at: new Date().toISOString() }));
+  const answer = await sendCase(controller, input);
+  console.log(JSON.stringify({ phase: 'region-action-complete', action: input.action,
+    elapsedMs: Date.now() - started, ok: answer.ok, code: answer.error?.code }));
+  return answer;
+};
 
 const request = (info, action, rest = {}) => ({ protocolVersion: 1, requestId: randomUUID(),
   workspaceId: info.workspaceId, action, ...rest });
@@ -31,9 +39,7 @@ for(const storageVersion of [1,2])test(`${storageVersion===2?'WB05 v2 ':''}final
     sourceBytes: await readFile('tests/fixtures/T03.4/text-short.pdf') });
   const recoveryRoot = join(info.base, 'recovery');
   t.after(async () => {
-    recoverCaseEngineTestJobs(root, recoveryRoot);
-    await info.store.recover();
-    await rm(info.base, { recursive: true, force: true });
+    await info.cleanup();
     assert.equal(existsSync(info.base), false, 'completed region fixture must not remain');
   });
   await mkdir(recoveryRoot, { recursive: true });

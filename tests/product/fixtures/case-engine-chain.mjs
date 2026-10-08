@@ -19,9 +19,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, mkdtemp, chmod, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, chmod, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { after } from 'node:test';
+import { createOwnedTestRoot } from '../../../tools/regression/owned-test-temp.mjs';
+import { recoverCaseEngineTestJobs } from './case-engine-recovery.mjs';
 
 import { createCaseController } from '../../../desktop/electron/case/case-controller.ts';
 import { canonicalJson } from '../../../desktop/electron/case/commit-container.ts';
@@ -32,6 +34,12 @@ import { sensitiveCategoryCatalog, sensitivePolicySchema } from '../../../deskto
 export const root = process.cwd();
 export const host = join(root, 'out', 'native', 'SidecarHost.exe');
 export const PASSPHRASE = 'synthetic-passphrase-not-a-real-one';
+const fixtureCleanups = new Set();
+after(async () => {
+  const errors = [];
+  for (const cleanup of fixtureCleanups) try { await cleanup(); } catch (error) { errors.push(error); }
+  if (errors.length) throw new AggregateError(errors, 'case fixture cleanup failed; roots preserved');
+}, { timeout: 1_800_000 });
 
 /** The scan/resolve digests the controller compares are `sha256(canonical(...))`,
  *  not `sha256(JSON.stringify(..., sortedKeys))`: one canonicalisation of an
@@ -121,12 +129,21 @@ export function prepareSid(jobId, installRoot, recoveryRoot) {
  *  word carries them (原告/被告/证人/审判长) or an ID sits beside them.  The
  *  default is kept exactly as it was so the tests that came first are unmoved. */
 export async function makeCase(label, { text: materialText, extension = '.txt', sourceBytes, storageVersion = 1 } = {}) {
-  const base = await mkdtemp(join(tmpdir(), 'wb02-controller-'));
+  const owned = await createOwnedTestRoot('wb02-controller-');
+  const base = owned.path;
+  let store;
+  const cleanup = async () => {
+    recoverCaseEngineTestJobs(root, join(base, 'recovery'));
+    if (store) await store.recover();
+    await owned.remove({ recursive: true });
+    fixtureCleanups.delete(cleanup);
+  };
+  fixtureCleanups.add(cleanup);
   const internalRoot = join(base, 'internal');
   const publishParent = join(base, 'publish');
   await mkdir(internalRoot, { recursive: true });
   await mkdir(publishParent, { recursive: true });
-  const store = new WorkspaceStore(internalRoot, '1.0.0');
+  store = new WorkspaceStore(internalRoot, '1.0.0');
   const summary = await (storageVersion === 2 ? store.createV2(publishParent, label) : store.create(publishParent, label));
   const { caseRoot } = await (storageVersion === 2 ? store.storageContext(summary.workspaceId) : store.importContext(summary.workspaceId));
 
@@ -160,7 +177,7 @@ export async function makeCase(label, { text: materialText, extension = '.txt', 
   await mkdir(importDir, { recursive: true });
   await writeFile(join(importDir, `${batchId}.json`), JSON.stringify(receipt));
 
-  return { base, store, workspaceId: summary.workspaceId, caseRoot, materialId };
+  return { base, store, workspaceId: summary.workspaceId, caseRoot, materialId, cleanup };
 }
 
 /** The controller, wired the way `main.ts` wires it.  The session has to be

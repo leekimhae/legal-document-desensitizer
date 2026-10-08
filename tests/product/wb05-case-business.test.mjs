@@ -2,8 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {mkdir,rm,readFile,writeFile} from 'node:fs/promises';
-import {join,relative,isAbsolute} from 'node:path';
-import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {makeCase,makeController,send,defaultPolicy,digestOf,scanRequest,resolveRunRequest,
  sealRequest,PASSPHRASE,prepareSid,grantRecoveryRoot,root} from './fixtures/case-engine-chain.mjs';
 import {withRegisteredCaseStorage} from '../../desktop/electron/case/case-storage.ts';
@@ -13,7 +12,7 @@ import {decisionTrailDigest} from '../../desktop/shared/decision-contract.ts';
 import {caseRequestSchema} from '../../desktop/shared/case-contract.ts';
 const request=(f,action,extra={})=>({protocolVersion:1,requestId:randomUUID(),workspaceId:f.workspaceId,action,...extra});
 async function fixture(t){const f=await makeCase('WB05 synthetic business',{storageVersion:2});
- t.after(async()=>{const part=relative(tmpdir(),f.base);assert.ok(!isAbsolute(part)&&part.startsWith('wb02-controller-')&&!part.includes('..'));await rm(f.base,{recursive:true,force:true});});return f;}
+ t.after(f.cleanup);return f;}
 async function ok(controller,input){caseRequestSchema.parse(input);console.log(JSON.stringify({action:input.action,phase:'start',at:new Date().toISOString()}));
  const response=await send(controller,input);assert.equal(response.ok,true,`${input.action}: ${JSON.stringify(response)}`);
  console.log(JSON.stringify({action:input.action,phase:'complete',at:new Date().toISOString()}));return response.result;}

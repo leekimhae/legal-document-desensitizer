@@ -6,7 +6,8 @@ export const nodeTestArguments = (files) => ['--test', '--test-reporter=tap', ..
 const LONG_FILE_BUDGETS = new Map([
   ['tests/product/case-controller-chain.test.mjs', 15 * 60 * 1000],
   ['tests/product/case-engine-integration.test.mjs', 30 * 60 * 1000],
-  ['tests/product/decision-regroup.test.mjs', 15 * 60 * 1000],
+  // Two sequential 15-minute cases plus recovery of their owned native jobs.
+  ['tests/product/decision-regroup.test.mjs', 40 * 60 * 1000],
   ['tests/product/manual-case-chain.test.mjs', 15 * 60 * 1000],
   // Two formats run sequentially, each with its existing one-hour deadline.
   ['tests/product/region-case-chain.test.mjs', 130 * 60 * 1000],

@@ -1,0 +1,83 @@
+{
+  "scope": "failed-formal-checkpoint-only",
+  "runId": "a41d2900-4db1-4e30-8146-1ad208a81b77",
+  "base": "7337f03f3d911789151ef92c50bba34c33bd4a21",
+  "status": "incomplete",
+  "closed": false,
+  "sourceCount": 1357,
+  "sourcesUnchanged": true,
+  "nativeAfter": [],
+  "measurements": {
+    "uniqueTestFiles": 408,
+    "casesRead": 3237,
+    "casesPassed": 3235,
+    "casesFailed": 2,
+    "filesMeasured": 375,
+    "filesPending": 38,
+    "crashes": 0,
+    "observedRed": [
+      "tests/product/release-sign-recovery-metadata-history.test.mjs"
+    ],
+    "declaredRed": [],
+    "extraRed": [
+      "tests/product/release-sign-recovery-metadata-history.test.mjs"
+    ],
+    "missingRed": [],
+    "pendingRed": []
+  },
+  "failures": [
+    "historical metadata fixture: two failed cases",
+    "regroup file: 900-second limit cut off native cleanup, no valid reading"
+  ],
+  "knownRecovery": {
+    "path": "C:/Users/29628/AppData/Local/Temp/wb05-final-temp-mZAOXi/wb02-controller-KIJkQQ/recovery",
+    "jobsBefore": 1,
+    "jobsAfter": 0
+  },
+  "preservedTempRoot": "C:/Users/29628/AppData/Local/Temp/wb05-final-temp-mZAOXi",
+  "productionReady": false,
+  "powerLossTested": false,
+  "artifactSha256": {
+    "formal-after-stop.json": "9c2941f0d01246c7865cb5a9c9f75abfaddd8e1ea424a31062411af62ef16a0e",
+    "full-regression-after-stop.json": "e40a6b8a0431bf43e4a97412513708ac4ef123ba4e36ef8be33297e30dfdefc8",
+    "full-regression-after-stop.log": "6f962da2d37ca7f6ce0431de1140a915e5ec89f097af9248c0b011fee9c038d3",
+    "isolated-after-stop.json": "ba19d9b989b59f3679d964424a2369aee3e527bd0e497c1bf71245f8669c70ee",
+    "controlled-stop.json": "0689f3e1b6e40b680aa6e5913cd18be0beba7233166bfaf517efbf1051459c66",
+    "8b92d3db-c90f-4f72-ae44-ea608920cd25.sidecar.json": "13d8fec164d59b7bc6d3cfc083954880f20b5319c8d189d8de2809211250f632",
+    "owned-recovery.log": "24cd059c8279ea973c82531fc7ae3400e835fc069ef245b47006650a1823de9b",
+    "targeted-red.log": "bdc43f69ce4ac600e3d5e11fc2819e04fbe6a2f2bc38089c4d40ab14f2ab864e",
+    "related-green.log": "610309ecc5d1e024b33da0f8d27ddd1f34ecde53f1c69c1da754806d720e17fb",
+    "regroup-retest.log": "5a89682addb66ed00215d870b24dc8fcbf7c07d5d66aeb66ed357b595dcb3304",
+    "regroup-isolated.json": "a616d0a77c25e5265864268d084b239ad35313a23102ea43c0b229260378db2e",
+    "regroup-sources-before.json": "95301b13cc7abea154a4a040b72e0fc8e875a2a8154fe677f4ac60282f1d126e",
+    "regroup-sources-after.json": "95301b13cc7abea154a4a040b72e0fc8e875a2a8154fe677f4ac60282f1d126e",
+    "related-final-green.log": "f9858a92f79d14440d58c064b40d9ef5b2a702eb9959e6266a59a4abd53a629a",
+    "history-private-final.json": "a2ea3a64c5ec17f38dc4bc3766a095ac5b457aababd01c8f5d27cbdf2748d53a",
+    "history-private-final.log": "6078b9359237ea64c1abba0f5cc6e6ba7b40d1dc2192359b3259aff7c30423a3",
+    "history-mutable-binding-red.log": "f6413227048f269c8f6f16140ce153ac918db69051b301c481270a2afef0be06",
+    "lint-final.log": "afaa241fed28f4789d16a7718b37c31826c3466fedd460d9faff01ffc4bb760f",
+    "typecheck-final.log": "89954a4a4a73c96d8fc6e4340642b628f1df2c6c3f03b9f6bd76747d02cb0faf",
+    "schema-final.log": "9fa0fba1953cfedef53402a2630c26aae97e3ec7e212aa5d061db2c39e3e9bed",
+    "navigation-final.log": "05dbb9942146f4a13d40953c65005b26bf3aab2989d3b367e25babc3ba12d919",
+    "current-package-check.log": "672d87bbd8610a4dba542846c96d700d897f2d5dc0d8567659adfe8c3c15c6be"
+  },
+  "repairVerification": {
+    "relatedCasesPassed": 102,
+    "relatedCasesFailed": 0,
+    "privateTempHistoricalCasesPassed": 3,
+    "targetedNativeRegroupCasesPassed": 2,
+    "targetedNativeDurationMs": 885445.6489,
+    "targetedNativeSourceCount": 1357,
+    "targetedNativeSourcesUnchanged": true,
+    "targetedNativeTempRemoved": true,
+    "targetedNativeCacheRemoved": true,
+    "subsequentChanges": "Only historical QA immutable temporary binding strengthened and fast checks repeated; native target and product sources unchanged.",
+    "staticChecks": {
+      "lint": 0,
+      "typecheck": 0,
+      "schema": 0,
+      "navigationCasesPassed": 3
+    },
+    "formalClosed": false
+  }
+}

@@ -1,0 +1,622 @@
+TAP version 13
+# Subtest: frozen historical package validation uses its recorded temp parent without changing the current isolated environment
+ok 1 - frozen historical package validation uses its recorded temp parent without changing the current isolated environment
+  ---
+  duration_ms: 780.2763
+  type: 'test'
+  ...
+# Subtest: historical v1 actual-control UI journey retains frozen phases and screenshots without claiming current delivery
+ok 2 - historical v1 actual-control UI journey retains frozen phases and screenshots without claiming current delivery
+  ---
+  duration_ms: 618.8262
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 UI package independently requires every publication, signing and controlled reading button
+ok 3 - WB05 current v2 UI package independently requires every publication, signing and controlled reading button
+  ---
+  duration_ms: 4489.9183
+  type: 'test'
+  ...
+# Subtest: actual UI refuses bounded recovery IO omitted from both snapshots
+ok 4 - actual UI refuses bounded recovery IO omitted from both snapshots
+  ---
+  duration_ms: 5.991
+  type: 'test'
+  ...
+# Subtest: actual UI refuses a region artifact source omitted from both snapshots
+ok 5 - actual UI refuses a region artifact source omitted from both snapshots
+  ---
+  duration_ms: 0.7415
+  type: 'test'
+  ...
+# Subtest: accepts neutral workspace card evidence for both publication and restart without mutating it
+ok 6 - accepts neutral workspace card evidence for both publication and restart without mutating it
+  ---
+  duration_ms: 1.7021
+  type: 'test'
+  ...
+# Subtest: requires WorkspacePanel source binding in the real UI producer sources
+ok 7 - requires WorkspacePanel source binding in the real UI producer sources
+  ---
+  duration_ms: 0.6784
+  type: 'test'
+  ...
+# Subtest: refuses either missing workspace card snapshot or a missing real card
+ok 8 - refuses either missing workspace card snapshot or a missing real card
+  ---
+  duration_ms: 1.2444
+  type: 'test'
+  ...
+# Subtest: refuses old workspace publication badge or hint and wrong publication route
+ok 9 - refuses old workspace publication badge or hint and wrong publication route
+  ---
+  duration_ms: 0.9735
+  type: 'test'
+  ...
+# Subtest: binds the workspace card identifier to its actual transcript case
+ok 10 - binds the workspace card identifier to its actual transcript case
+  ---
+  duration_ms: 0.3416
+  type: 'test'
+  ...
+# Subtest: refuses workspace fields detached from the actual visible card text
+ok 11 - refuses workspace fields detached from the actual visible card text
+  ---
+  duration_ms: 1.7185
+  type: 'test'
+  ...
+# Subtest: refuses a bad restart workspace card even when publication card is correct
+ok 12 - refuses a bad restart workspace card even when publication card is correct
+  ---
+  duration_ms: 0.4153
+  type: 'test'
+  ...
+# Subtest: refuses historical UI payload without workspace evidence while retaining its raw passed status
+ok 13 - refuses historical UI payload without workspace evidence while retaining its raw passed status
+  ---
+  duration_ms: 1.4351
+  type: 'test'
+  ...
+# Subtest: plan inspection preserves the fail-closed null-digest observation before the bound plan
+ok 14 - plan inspection preserves the fail-closed null-digest observation before the bound plan
+  ---
+  duration_ms: 1.5143
+  type: 'test'
+  ...
+# Subtest: null-digest observations cannot conceal extra blockers, digest drift or unexpected readiness
+ok 15 - null-digest observations cannot conceal extra blockers, digest drift or unexpected readiness
+  ---
+  duration_ms: 1.5491
+  type: 'test'
+  ...
+# Subtest: actual material reading uses the version-scoped published document ID
+ok 16 - actual material reading uses the version-scoped published document ID
+  ---
+  duration_ms: 0.3528
+  type: 'test'
+  ...
+# Subtest: a document ID from another publication identity cannot satisfy the material read
+ok 17 - a document ID from another publication identity cannot satisfy the material read
+  ---
+  duration_ms: 0.8418
+  type: 'test'
+  ...
+# Subtest: accepts complete actual UI controls, native confirmation, raw IPC pairs and visible material/revocation
+ok 18 - accepts complete actual UI controls, native confirmation, raw IPC pairs and visible material/revocation
+  ---
+  duration_ms: 0.6295
+  type: 'test'
+  ...
+# Subtest: refuses a bridge-only critical action even with successful summary checks
+ok 19 - refuses a bridge-only critical action even with successful summary checks
+  ---
+  duration_ms: 1.414
+  type: 'test'
+  ...
+# Subtest: requires found enabled matching DOM control facts and observer forwarding evidence
+ok 20 - requires found enabled matching DOM control facts and observer forwarding evidence
+  ---
+  duration_ms: 2.4333
+  type: 'test'
+  ...
+# Subtest: requires raw request/response identity, case, protocol and real handler channel
+ok 21 - requires raw request/response identity, case, protocol and real handler channel
+  ---
+  duration_ms: 0.8387
+  type: 'test'
+  ...
+# Subtest: binds preview witness, plan, reviewer input, and current published version
+ok 22 - binds preview witness, plan, reviewer input, and current published version
+  ---
+  duration_ms: 1.737
+  type: 'test'
+  ...
+# Subtest: requires the actual affirmative native prompt paired to the publication click
+ok 23 - requires the actual affirmative native prompt paired to the publication click
+  ---
+  duration_ms: 0.9622
+  type: 'test'
+  ...
+# Subtest: requires actual DOM review, plan, publication, grant, material, and revoked states
+ok 24 - requires actual DOM review, plan, publication, grant, material, and revoked states
+  ---
+  duration_ms: 1.5611
+  type: 'test'
+  ...
+# Subtest: requires selected imported material and exact same-version grant/raw manifest read binding
+ok 25 - requires selected imported material and exact same-version grant/raw manifest read binding
+  ---
+  duration_ms: 3.0747
+  type: 'test'
+  ...
+# Subtest: requires revoke success before an explicitly labeled stale-grant negative probe
+ok 26 - requires revoke success before an explicitly labeled stale-grant negative probe
+  ---
+  duration_ms: 1.6907
+  type: 'test'
+  ...
+# Subtest: requires complete app/native/engine and current UI observer/source bindings
+ok 27 - requires complete app/native/engine and current UI observer/source bindings
+  ---
+  duration_ms: 5.8407
+  type: 'test'
+  ...
+# Subtest: retains the actual fresh OCR, all pages, process, archive and cleanup safeguards
+ok 28 - retains the actual fresh OCR, all pages, process, archive and cleanup safeguards
+  ---
+  duration_ms: 1.1612
+  type: 'test'
+  ...
+# Subtest: requires real final plan, safe render, both loaded page payloads, text preview, and readiness controls
+ok 29 - requires real final plan, safe render, both loaded page payloads, text preview, and readiness controls
+  ---
+  duration_ms: 1.8535
+  type: 'test'
+  ...
+# Subtest: accepts repeated real UI status and product readiness helpers while refusing extra bridge successes
+ok 30 - accepts repeated real UI status and product readiness helpers while refusing extra bridge successes
+  ---
+  duration_ms: 1.5393
+  type: 'test'
+  ...
+# Subtest: signing status requires its actual enabled signing-tab button, not an extra bridge success
+ok 31 - signing status requires its actual enabled signing-tab button, not an extra bridge success
+  ---
+  duration_ms: 2.5927
+  type: 'test'
+  ...
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 32 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.6938
+  type: 'test'
+  ...
+# Subtest: both sequential region formats retain their declared hour and cleanup margin
+ok 33 - both sequential region formats retain their declared hour and cleanup margin
+  ---
+  duration_ms: 0.0997
+  type: 'test'
+  ...
+# Subtest: sequential regroup cases retain their deadlines and native recovery margin
+ok 34 - sequential regroup cases retain their deadlines and native recovery margin
+  ---
+  duration_ms: 0.0755
+  type: 'test'
+  ...
+# Subtest: requested run channel stays distinct from deduplicated observed channels
+ok 35 - requested run channel stays distinct from deduplicated observed channels
+  ---
+  duration_ms: 0.528
+  type: 'test'
+  ...
+# Subtest: an invocation keeps its channel before the first measurement exists
+ok 36 - an invocation keeps its channel before the first measurement exists
+  ---
+  duration_ms: 0.1055
+  type: 'test'
+  ...
+# Subtest: failure diagnostics retain actual child stdout and the complete error stack
+ok 37 - failure diagnostics retain actual child stdout and the complete error stack
+  ---
+  duration_ms: 115.2175
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 38 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.3785
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 39 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.1271
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 40 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.0812
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 41 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.1119
+  type: 'test'
+  ...
+# Subtest: fixture removal is limited to its created directory and refuses a replacement junction
+ok 42 - fixture removal is limited to its created directory and refuses a replacement junction
+  ---
+  duration_ms: 30.0352
+  type: 'test'
+  ...
+# Subtest: an isolated child sees a private TEMP and TMP and only its empty root is removed
+ok 43 - an isolated child sees a private TEMP and TMP and only its empty root is removed
+  ---
+  duration_ms: 103.3251
+  type: 'test'
+  ...
+# Subtest: isolated launcher preserves child failure and successful child residue as failed evidence
+ok 44 - isolated launcher preserves child failure and successful child residue as failed evidence
+  ---
+  duration_ms: 173.1351
+  type: 'test'
+  ...
+# Subtest: isolated launcher creates and removes only its explicitly owned library cache
+ok 45 - isolated launcher creates and removes only its explicitly owned library cache
+  ---
+  duration_ms: 81.4258
+  type: 'test'
+  ...
+# Subtest: isolated launcher refuses a replaced library-cache junction and preserves unrelated files
+ok 46 - isolated launcher refuses a replaced library-cache junction and preserves unrelated files
+  ---
+  duration_ms: 91.6851
+  type: 'test'
+  ...
+# Subtest: native recovery budget scales with queued jobs without shortening the original allowance
+ok 47 - native recovery budget scales with queued jobs without shortening the original allowance
+  ---
+  duration_ms: 1.686
+  type: 'test'
+  ...
+# Subtest: historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing
+ok 48 - historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing
+  ---
+  duration_ms: 1418.7532
+  type: 'test'
+  ...
+# Subtest: historical v1 delivered sensitive window retains controls, claims and independent restart refusal
+ok 49 - historical v1 delivered sensitive window retains controls, claims and independent restart refusal
+  ---
+  duration_ms: 330.3753
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal
+ok 50 - WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal
+  ---
+  duration_ms: 4597.4468
+  type: 'test'
+  ...
+# Subtest: historical QA metadata rejects changed measurement, pin, peer, scope and raw closing
+ok 51 - historical QA metadata rejects changed measurement, pin, peer, scope and raw closing
+  ---
+  duration_ms: 8560.3769
+  type: 'test'
+  ...
+# Subtest: historical QA closing rejects incomplete peer journey, cleanup and missing repair graph
+ok 52 - historical QA closing rejects incomplete peer journey, cleanup and missing repair graph
+  ---
+  duration_ms: 347.5665
+  type: 'test'
+  ...
+# Subtest: historical QA uses its admitted temporary environment and restores it on exception
+ok 53 - historical QA uses its admitted temporary environment and restores it on exception
+  ---
+  duration_ms: 278.6793
+  type: 'test'
+  ...
+# Subtest: WB05 package binding protocol accepts complete matching source and delivered bytes
+ok 54 - WB05 package binding protocol accepts complete matching source and delivered bytes
+  ---
+  duration_ms: 1.4572
+  type: 'test'
+  ...
+# Subtest: WB05 package binding protocol refuses source removal and unregistered additions
+ok 55 - WB05 package binding protocol refuses source removal and unregistered additions
+  ---
+  duration_ms: 2.5286
+  type: 'test'
+  ...
+# Subtest: WB05 package binding protocol refuses missing binaries and changed extracted payload
+ok 56 - WB05 package binding protocol refuses missing binaries and changed extracted payload
+  ---
+  duration_ms: 0.7394
+  type: 'test'
+  ...
+# Subtest: WB05 package binding protocol rehashes current source and binaries rather than trusting the report
+ok 57 - WB05 package binding protocol rehashes current source and binaries rather than trusting the report
+  ---
+  duration_ms: 0.496
+  type: 'test'
+  ...
+# Subtest: WB05 delivered payload selection includes integrity bases and the actual renamed launcher
+ok 58 - WB05 delivered payload selection includes integrity bases and the actual renamed launcher
+  ---
+  duration_ms: 31.6551
+  type: 'test'
+  ...
+# Subtest: WB05 package source selection binds current application identity and dependency/build declarations
+ok 59 - WB05 package source selection binds current application identity and dependency/build declarations
+  ---
+  duration_ms: 9.0179
+  type: 'test'
+  ...
+# Subtest: WB05 strict final proof accepts complete synthetic protocol evidence only
+ok 60 - WB05 strict final proof accepts complete synthetic protocol evidence only
+  ---
+  duration_ms: 4.3161
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses another final run channel
+ok 61 - WB05 final proof refuses another final run channel
+  ---
+  duration_ms: 1.293
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses historical measurement time
+ok 62 - WB05 final proof refuses historical measurement time
+  ---
+  duration_ms: 0.5721
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses future measurement time
+ok 63 - WB05 final proof refuses future measurement time
+  ---
+  duration_ms: 0.534
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses reported verification failure
+ok 64 - WB05 final proof refuses reported verification failure
+  ---
+  duration_ms: 0.2921
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing OCR policy binding
+ok 65 - WB05 final proof refuses missing OCR policy binding
+  ---
+  duration_ms: 0.7136
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing historical identity
+ok 66 - WB05 final proof refuses missing historical identity
+  ---
+  duration_ms: 0.6305
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history claimed as current
+ok 67 - WB05 final proof refuses history claimed as current
+  ---
+  duration_ms: 1.1501
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history scope relabeled
+ok 68 - WB05 final proof refuses history scope relabeled
+  ---
+  duration_ms: 1.1221
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history frozen commit replaced
+ok 69 - WB05 final proof refuses history frozen commit replaced
+  ---
+  duration_ms: 2.0908
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history digest changed
+ok 70 - WB05 final proof refuses history digest changed
+  ---
+  duration_ms: 0.7578
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses source drift
+ok 71 - WB05 final proof refuses source drift
+  ---
+  duration_ms: 0.3543
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing native binding
+ok 72 - WB05 final proof refuses missing native binding
+  ---
+  duration_ms: 0.3253
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses nonzero exit
+ok 73 - WB05 final proof refuses nonzero exit
+  ---
+  duration_ms: 0.2712
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses timeout
+ok 74 - WB05 final proof refuses timeout
+  ---
+  duration_ms: 0.7351
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses skipped case
+ok 75 - WB05 final proof refuses skipped case
+  ---
+  duration_ms: 0.4004
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses cancelled case
+ok 76 - WB05 final proof refuses cancelled case
+  ---
+  duration_ms: 0.7432
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing suite
+ok 77 - WB05 final proof refuses missing suite
+  ---
+  duration_ms: 0.797
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses carried historical readings
+ok 78 - WB05 final proof refuses carried historical readings
+  ---
+  duration_ms: 0.8061
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses unclaimed suite
+ok 79 - WB05 final proof refuses unclaimed suite
+  ---
+  duration_ms: 1.2977
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses remaining test
+ok 80 - WB05 final proof refuses remaining test
+  ---
+  duration_ms: 0.9069
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses new residue
+ok 81 - WB05 final proof refuses new residue
+  ---
+  duration_ms: 0.4405
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses live native child
+ok 82 - WB05 final proof refuses live native child
+  ---
+  duration_ms: 0.3286
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses unattributed temp residue
+ok 83 - WB05 final proof refuses unattributed temp residue
+  ---
+  duration_ms: 0.5943
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses new workspace directory
+ok 84 - WB05 final proof refuses new workspace directory
+  ---
+  duration_ms: 0.8622
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing normal control
+ok 85 - WB05 final proof refuses missing normal control
+  ---
+  duration_ms: 1.3532
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing refusal
+ok 86 - WB05 final proof refuses missing refusal
+  ---
+  duration_ms: 0.7908
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses archive drift
+ok 87 - WB05 final proof refuses archive drift
+  ---
+  duration_ms: 0.3789
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses stale package
+ok 88 - WB05 final proof refuses stale package
+  ---
+  duration_ms: 0.8416
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing signed UI
+ok 89 - WB05 final proof refuses missing signed UI
+  ---
+  duration_ms: 0.38
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing real controls
+ok 90 - WB05 final proof refuses missing real controls
+  ---
+  duration_ms: 0.298
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing actual IPC reply
+ok 91 - WB05 final proof refuses missing actual IPC reply
+  ---
+  duration_ms: 0.2956
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses cross-version signature
+ok 92 - WB05 final proof refuses cross-version signature
+  ---
+  duration_ms: 0.4896
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses failed OCR
+ok 93 - WB05 final proof refuses failed OCR
+  ---
+  duration_ms: 0.3389
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses incomplete package cleanup
+ok 94 - WB05 final proof refuses incomplete package cleanup
+  ---
+  duration_ms: 0.52
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses invented production readiness
+ok 95 - WB05 final proof refuses invented production readiness
+  ---
+  duration_ms: 0.3328
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses power loss substituted
+ok 96 - WB05 final proof refuses power loss substituted
+  ---
+  duration_ms: 0.5729
+  type: 'test'
+  ...
+# Subtest: WB05 frozen v1 receipt is identified as historical rather than current product evidence
+ok 97 - WB05 frozen v1 receipt is identified as historical rather than current product evidence
+  ---
+  duration_ms: 86.5644
+  type: 'test'
+  ...
+# Subtest: WB05 pinned historical receipt rejects even a valid JSON mutation
+ok 98 - WB05 pinned historical receipt rejects even a valid JSON mutation
+  ---
+  duration_ms: 71.6348
+  type: 'test'
+  ...
+# Subtest: WB05 history allowset refuses an unregistered old or current receipt
+ok 99 - WB05 history allowset refuses an unregistered old or current receipt
+  ---
+  duration_ms: 61.403
+  type: 'test'
+  ...
+# Subtest: WB05 frozen accepted closeout remains synthetic and explicitly predates this task
+ok 100 - WB05 frozen accepted closeout remains synthetic and explicitly predates this task
+  ---
+  duration_ms: 60.6022
+  type: 'test'
+  ...
+# Subtest: WB05 original untracked child bytes must match a digest already bound by a pinned receipt
+ok 101 - WB05 original untracked child bytes must match a digest already bound by a pinned receipt
+  ---
+  duration_ms: 666.6096
+  type: 'test'
+  ...
+# Subtest: WB05 historical child reader refuses traversal even with a valid pinned digest
+ok 102 - WB05 historical child reader refuses traversal even with a valid pinned digest
+  ---
+  duration_ms: 0.2479
+  type: 'test'
+  ...
+1..102
+# tests 102
+# suites 0
+# pass 102
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9453.2649

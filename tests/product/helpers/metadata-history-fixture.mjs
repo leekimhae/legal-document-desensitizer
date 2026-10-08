@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import promises from 'node:fs/promises';
 import { syncBuiltinESMExports } from 'node:module';
-import { isAbsolute, relative, resolve } from 'node:path';
+import os from 'node:os';
+import { dirname, isAbsolute, relative, resolve } from 'node:path';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 // Only the historical QA unit cases use this scoped virtual filesystem.
@@ -24,11 +25,15 @@ export async function withMetadataHistory(t, body) {
   }
   const windowRaw = await originalRead(descriptor.windowPath), packagedRaw = await originalRead(descriptor.packagedPath);
   assert.equal(sha(windowRaw), descriptor.windowSha256); assert.equal(sha(packagedRaw), descriptor.packagedSha256);
+  const packaged = JSON.parse(packagedRaw), historicalTempParent = dirname(packaged.cleanup.path);
   const redirect = path => typeof path === 'string' ? redirected.get(resolve(path)) ?? path : path;
   t.mock.method(promises, 'readFile', (path, ...args) => originalRead(redirect(path), ...args));
   t.mock.method(promises, 'lstat', (path, ...args) => originalLstat(redirect(path), ...args));
   t.mock.method(fs, 'createReadStream', (path, ...args) => originalStream(redirect(path), ...args));
+  // Admit the archived report bytes before binding its historical temp parent.
+  // Keep process.env untouched and restore the live validator binding below.
+  t.mock.method(os, 'tmpdir', () => historicalTempParent);
   syncBuiltinESMExports();
-  try { return await body({ window: JSON.parse(windowRaw), packaged: JSON.parse(packagedRaw), repo }); }
+  try { return await body({ window: JSON.parse(windowRaw), packaged, repo }); }
   finally { t.mock.restoreAll(); syncBuiltinESMExports(); }
 }

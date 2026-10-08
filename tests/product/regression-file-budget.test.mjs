@@ -22,6 +22,13 @@ test('both sequential region formats retain their declared hour and cleanup marg
   assert.ok(budget('tests/product/region-case-chain.test.mjs') >= 2 * 60 * 60 * 1000 + 120_000);
 });
 
+test('sequential regroup cases retain their deadlines and native recovery margin', () => {
+  const bodyDeadlines = 2 * 900_000;
+  assert.ok(budget('tests/product/decision-regroup.test.mjs') >= bodyDeadlines + 600_000);
+  assert.equal(budget('tests/product/decision-regroup.test.mjs', ordinary, 60_000), 60_000);
+  assert.equal(budget('tests/product/manual-case-chain.test.mjs'), 900_000);
+});
+
 test('requested run channel stays distinct from deduplicated observed channels', () => {
   assert.equal(typeof processPolicy.regressionChannels, 'function');
   assert.deepEqual(processPolicy.regressionChannels('wb05-final-current', {

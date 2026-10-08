@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: a decision does not survive a regrouping: the runtime reading
+ok 1 - a decision does not survive a regrouping: the runtime reading
+  ---
+  duration_ms: 403391.9984
+  type: 'test'
+  ...
+# {"phase":"test-recovery-start","jobs":1,"budgetMs":600000,"at":"2026-10-08T12:35:14.836Z"}
+# {"phase":"test-recovery-complete","jobs":1,"elapsedMs":55809}
+# Subtest: a regrouping does not bring a withdrawn decision back
+ok 2 - a regrouping does not bring a withdrawn decision back
+  ---
+  duration_ms: 384500.3327
+  type: 'test'
+  ...
+# {"phase":"test-recovery-start","jobs":1,"budgetMs":600000,"at":"2026-10-08T12:36:10.858Z"}
+# {"phase":"test-recovery-complete","jobs":1,"elapsedMs":40858}
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 885445.6489
+{"scope":"targeted-regroup-retest-only","sourceCount":1357,"sourcesUnchanged":true,"receipt":{"startedAt":"2026-10-08T12:22:06.515Z","endedAt":"2026-10-08T12:36:52.047Z","tempRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-SfeSPg","managedCacheRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-SfeSPg\\library-cache-HQTKOg","managedCacheRemoved":true,"childExitCode":0,"signal":null,"removed":true,"exitCode":0,"failure":null}}

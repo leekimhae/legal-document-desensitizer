@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: historical QA uses its admitted temporary environment and restores it on exception
+not ok 1 - historical QA uses its admitted temporary environment and restores it on exception
+  ---
+  duration_ms: 209.5153
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-sign-recovery-metadata-history.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    AssertionError [ERR_ASSERTION]: mutable report must not change the admitted historical environment
+    + actual - expected
+    
+    + 'C:\\Users\\29628\\AppData\\Local\\Temp\\metadata-history-private-environment'
+    - 'C:\\Users\\29628\\AppData\\Local\\Temp'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-sign-recovery-metadata-history.test.mjs:51:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 305.8402

@@ -1,0 +1,376 @@
+TAP version 13
+# Subtest: safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+ok 1 - safe-text case preparation can finish beyond the ordinary eight-minute cutoff
+  ---
+  duration_ms: 0.7608
+  type: 'test'
+  ...
+# Subtest: both sequential region formats retain their declared hour and cleanup margin
+ok 2 - both sequential region formats retain their declared hour and cleanup margin
+  ---
+  duration_ms: 0.0831
+  type: 'test'
+  ...
+# Subtest: requested run channel stays distinct from deduplicated observed channels
+ok 3 - requested run channel stays distinct from deduplicated observed channels
+  ---
+  duration_ms: 0.4768
+  type: 'test'
+  ...
+# Subtest: an invocation keeps its channel before the first measurement exists
+ok 4 - an invocation keeps its channel before the first measurement exists
+  ---
+  duration_ms: 0.0839
+  type: 'test'
+  ...
+# Subtest: failure diagnostics retain actual child stdout and the complete error stack
+ok 5 - failure diagnostics retain actual child stdout and the complete error stack
+  ---
+  duration_ms: 85.3434
+  type: 'test'
+  ...
+# Subtest: six sequential native recovery scenarios fit their existing case deadlines
+ok 6 - six sequential native recovery scenarios fit their existing case deadlines
+  ---
+  duration_ms: 0.1027
+  type: 'test'
+  ...
+# Subtest: ordinary files retain the requested limit and a larger explicit limit is respected
+ok 7 - ordinary files retain the requested limit and a larger explicit limit is respected
+  ---
+  duration_ms: 0.0756
+  type: 'test'
+  ...
+# Subtest: zero explicitly disables a per-file limit even for a long native chain
+ok 8 - zero explicitly disables a per-file limit even for a long native chain
+  ---
+  duration_ms: 0.122
+  type: 'test'
+  ...
+# Subtest: a finite run window still bounds a file with an explicitly unlimited wait
+ok 9 - a finite run window still bounds a file with an explicitly unlimited wait
+  ---
+  duration_ms: 0.077
+  type: 'test'
+  ...
+# Subtest: fixture removal is limited to its created directory and refuses a replacement junction
+not ok 10 - fixture removal is limited to its created directory and refuses a replacement junction
+  ---
+  duration_ms: 6.6206
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: "EPERM: operation not permitted, realpath 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{39fc6964-a71b-4713-84e9-ba8263fc7cfa}\\AC\\Temp\\regression-policy-oMaKF0'"
+  code: 'EPERM'
+  stack: |-
+    async realpath (node:internal/fs/promises:1241:10)
+    async createOwnedTestRoot (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/owned-test-temp.mjs:10:27)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:97:19)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: an isolated child sees a private TEMP and TMP and only its empty root is removed
+not ok 11 - an isolated child sees a private TEMP and TMP and only its empty root is removed
+  ---
+  duration_ms: 6.0516
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: "EPERM: operation not permitted, realpath 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{39fc6964-a71b-4713-84e9-ba8263fc7cfa}\\AC\\Temp\\regression-policy-ostcIj'"
+  code: 'EPERM'
+  stack: |-
+    async realpath (node:internal/fs/promises:1241:10)
+    async createOwnedTestRoot (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/owned-test-temp.mjs:10:27)
+    async runWithIsolatedTemp (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/run-isolated-wb05-final.mjs:11:17)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:113:18)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: isolated launcher preserves child failure and successful child residue as failed evidence
+not ok 12 - isolated launcher preserves child failure and successful child residue as failed evidence
+  ---
+  duration_ms: 1.8786
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: "EPERM: operation not permitted, realpath 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{39fc6964-a71b-4713-84e9-ba8263fc7cfa}\\AC\\Temp\\regression-policy-7qjjCj'"
+  code: 'EPERM'
+  stack: |-
+    async realpath (node:internal/fs/promises:1241:10)
+    async createOwnedTestRoot (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/owned-test-temp.mjs:10:27)
+    async runWithIsolatedTemp (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/run-isolated-wb05-final.mjs:11:17)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:126:20)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: isolated launcher creates and removes only its explicitly owned library cache
+not ok 13 - isolated launcher creates and removes only its explicitly owned library cache
+  ---
+  duration_ms: 1.7104
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:138:1'
+  failureType: 'testCodeFailure'
+  error: "EPERM: operation not permitted, realpath 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{39fc6964-a71b-4713-84e9-ba8263fc7cfa}\\AC\\Temp\\regression-policy-JEt779'"
+  code: 'EPERM'
+  stack: |-
+    async realpath (node:internal/fs/promises:1241:10)
+    async createOwnedTestRoot (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/owned-test-temp.mjs:10:27)
+    async runWithIsolatedTemp (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/run-isolated-wb05-final.mjs:11:17)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:141:18)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: isolated launcher refuses a replaced library-cache junction and preserves unrelated files
+not ok 14 - isolated launcher refuses a replaced library-cache junction and preserves unrelated files
+  ---
+  duration_ms: 3.2665
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\regression-file-budget.test.mjs:153:1'
+  failureType: 'testCodeFailure'
+  error: "EPERM: operation not permitted, realpath 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{39fc6964-a71b-4713-84e9-ba8263fc7cfa}\\AC\\Temp\\regression-policy-jP4XFE'"
+  code: 'EPERM'
+  stack: |-
+    async realpath (node:internal/fs/promises:1241:10)
+    async createOwnedTestRoot (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/owned-test-temp.mjs:10:27)
+    async runWithIsolatedTemp (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/run-isolated-wb05-final.mjs:11:17)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:157:18)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: native recovery budget scales with queued jobs without shortening the original allowance
+ok 15 - native recovery budget scales with queued jobs without shortening the original allowance
+  ---
+  duration_ms: 1.3054
+  type: 'test'
+  ...
+# Subtest: WB05 strict final proof accepts complete synthetic protocol evidence only
+ok 16 - WB05 strict final proof accepts complete synthetic protocol evidence only
+  ---
+  duration_ms: 3.3285
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses another final run channel
+ok 17 - WB05 final proof refuses another final run channel
+  ---
+  duration_ms: 0.9834
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses historical measurement time
+ok 18 - WB05 final proof refuses historical measurement time
+  ---
+  duration_ms: 0.6723
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses future measurement time
+ok 19 - WB05 final proof refuses future measurement time
+  ---
+  duration_ms: 0.5387
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses reported verification failure
+ok 20 - WB05 final proof refuses reported verification failure
+  ---
+  duration_ms: 0.2933
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing OCR policy binding
+ok 21 - WB05 final proof refuses missing OCR policy binding
+  ---
+  duration_ms: 0.5818
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing historical identity
+ok 22 - WB05 final proof refuses missing historical identity
+  ---
+  duration_ms: 0.5091
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history claimed as current
+ok 23 - WB05 final proof refuses history claimed as current
+  ---
+  duration_ms: 0.3963
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history scope relabeled
+ok 24 - WB05 final proof refuses history scope relabeled
+  ---
+  duration_ms: 0.4034
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history frozen commit replaced
+ok 25 - WB05 final proof refuses history frozen commit replaced
+  ---
+  duration_ms: 0.6616
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history digest changed
+ok 26 - WB05 final proof refuses history digest changed
+  ---
+  duration_ms: 0.388
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses source drift
+ok 27 - WB05 final proof refuses source drift
+  ---
+  duration_ms: 0.4333
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing native binding
+ok 28 - WB05 final proof refuses missing native binding
+  ---
+  duration_ms: 0.4061
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses nonzero exit
+ok 29 - WB05 final proof refuses nonzero exit
+  ---
+  duration_ms: 0.3105
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses timeout
+ok 30 - WB05 final proof refuses timeout
+  ---
+  duration_ms: 0.4888
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses skipped case
+ok 31 - WB05 final proof refuses skipped case
+  ---
+  duration_ms: 0.405
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses cancelled case
+ok 32 - WB05 final proof refuses cancelled case
+  ---
+  duration_ms: 0.3195
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing suite
+ok 33 - WB05 final proof refuses missing suite
+  ---
+  duration_ms: 0.3198
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses carried historical readings
+ok 34 - WB05 final proof refuses carried historical readings
+  ---
+  duration_ms: 0.2641
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses unclaimed suite
+ok 35 - WB05 final proof refuses unclaimed suite
+  ---
+  duration_ms: 0.5582
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses remaining test
+ok 36 - WB05 final proof refuses remaining test
+  ---
+  duration_ms: 0.42
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses new residue
+ok 37 - WB05 final proof refuses new residue
+  ---
+  duration_ms: 0.2977
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses live native child
+ok 38 - WB05 final proof refuses live native child
+  ---
+  duration_ms: 0.2299
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses unattributed temp residue
+ok 39 - WB05 final proof refuses unattributed temp residue
+  ---
+  duration_ms: 0.2139
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses new workspace directory
+ok 40 - WB05 final proof refuses new workspace directory
+  ---
+  duration_ms: 0.4071
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing normal control
+ok 41 - WB05 final proof refuses missing normal control
+  ---
+  duration_ms: 0.7901
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing refusal
+ok 42 - WB05 final proof refuses missing refusal
+  ---
+  duration_ms: 0.5675
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses archive drift
+ok 43 - WB05 final proof refuses archive drift
+  ---
+  duration_ms: 0.2931
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses stale package
+ok 44 - WB05 final proof refuses stale package
+  ---
+  duration_ms: 0.6526
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing signed UI
+ok 45 - WB05 final proof refuses missing signed UI
+  ---
+  duration_ms: 0.3507
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing real controls
+ok 46 - WB05 final proof refuses missing real controls
+  ---
+  duration_ms: 0.3042
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing actual IPC reply
+ok 47 - WB05 final proof refuses missing actual IPC reply
+  ---
+  duration_ms: 0.2899
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses cross-version signature
+ok 48 - WB05 final proof refuses cross-version signature
+  ---
+  duration_ms: 0.5058
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses failed OCR
+ok 49 - WB05 final proof refuses failed OCR
+  ---
+  duration_ms: 0.3533
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses incomplete package cleanup
+ok 50 - WB05 final proof refuses incomplete package cleanup
+  ---
+  duration_ms: 0.3079
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses invented production readiness
+ok 51 - WB05 final proof refuses invented production readiness
+  ---
+  duration_ms: 0.168
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses power loss substituted
+ok 52 - WB05 final proof refuses power loss substituted
+  ---
+  duration_ms: 0.1646
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 47
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 200.6626

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
-import { mkdtemp, writeFile, readFile, rm, symlink, lstat, realpath } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, lstat, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { isAbsolute, join, relative } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative } from 'node:path';
 import * as processPolicy from '../../tools/regression/test-process.mjs';
 
 const ordinary = 480_000;
@@ -124,13 +124,43 @@ test('isolated launcher preserves child failure and successful child residue as 
   const parent = await tempParent(t);
   for (const childCode of [0, 7]) {
     const result = await runWithIsolatedTemp({ command: process.execPath, args: ['-e',
-      `require('fs').writeFileSync(require('path').join(require('os').tmpdir(),'keep.txt'),'evidence');process.exit(${childCode})`],
+      `const fs=require('fs'),path=require('path');fs.writeFileSync(path.join(require('os').tmpdir(),'keep.txt'),'evidence');fs.writeFileSync(path.join(process.env.TORCHINDUCTOR_CACHE_DIR,'cache.txt'),'cache evidence');process.exit(${childCode})`],
       parent, env: processPolicy.testEnvironment() });
     assert.equal(result.childExitCode, childCode);
     assert.notEqual(result.exitCode, 0);
     assert.equal(result.removed, false);
     assert.equal(await readFile(join(result.tempRoot, 'keep.txt'), 'utf8'), 'evidence');
+    assert.equal(result.managedCacheRemoved, false);
+    assert.equal(await readFile(join(result.managedCacheRoot, 'cache.txt'), 'utf8'), 'cache evidence');
   }
+});
+
+test('isolated launcher creates and removes only its explicitly owned library cache', async t => {
+  const { runWithIsolatedTemp } = await import('../../tools/regression/run-isolated-wb05-final.mjs');
+  const parent = await tempParent(t), output = join(parent, 'cache-env.json');
+  const result = await runWithIsolatedTemp({ command: process.execPath, args: ['-e',
+    "const fs=require('fs'),path=require('path'),cache=process.env.TORCHINDUCTOR_CACHE_DIR;if(!cache)throw Error('missing owned cache');fs.writeFileSync(path.join(cache,'library.bin'),'synthetic-cache');fs.writeFileSync(process.argv[1],JSON.stringify({cache,entries:fs.readdirSync(require('os').tmpdir())}))", output],
+    parent, env: processPolicy.testEnvironment() });
+  assert.equal(result.childExitCode, 0);assert.equal(result.exitCode, 0);
+  assert.equal(result.managedCacheRemoved, true);assert.equal(result.removed, true);
+  const recorded=JSON.parse(await readFile(output, 'utf8'));
+  assert.equal(recorded.cache, result.managedCacheRoot);
+  assert.equal(dirname(result.managedCacheRoot), result.tempRoot);
+  assert.deepEqual(recorded.entries, [basename(result.managedCacheRoot)]);
+  await assert.rejects(lstat(result.managedCacheRoot), { code: 'ENOENT' });
+});
+
+test('isolated launcher refuses a replaced library-cache junction and preserves unrelated files', async t => {
+  const { runWithIsolatedTemp } = await import('../../tools/regression/run-isolated-wb05-final.mjs');
+  const parent = await tempParent(t), outside=join(parent,'outside-cache');await mkdir(outside);
+  await writeFile(join(outside,'keep.txt'),'unrelated');
+  const result = await runWithIsolatedTemp({ command: process.execPath, args: ['-e',
+    "const fs=require('fs'),cache=process.env.TORCHINDUCTOR_CACHE_DIR;fs.rmSync(cache,{recursive:true});fs.symlinkSync(process.argv[1],cache,process.platform==='win32'?'junction':'dir')", outside],
+    parent, env: processPolicy.testEnvironment() });
+  assert.equal(result.childExitCode, 0);assert.notEqual(result.exitCode, 0);
+  assert.equal(result.managedCacheRemoved, false);assert.equal(result.removed, false);
+  assert.match(result.failure,/owned temp root identity changed/);
+  assert.equal(await readFile(join(outside,'keep.txt'),'utf8'),'unrelated');
 });
 
 test('native recovery budget scales with queued jobs without shortening the original allowance', async () => {

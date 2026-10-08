@@ -1,0 +1,26 @@
+✖ isolated launcher creates and removes only its explicitly owned library cache (8.6632ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.7457
+
+✖ failing tests:
+
+test at tests\product\regression-file-budget.test.mjs:138:1
+✖ isolated launcher creates and removes only its explicitly owned library cache (8.6632ms)
+  Error: EPERM: operation not permitted, realpath 'C:\Users\29628\AppData\Local\Packages\sandbox.{dd17eba5-2cbc-4961-92ae-c1175d71cfeb}\AC\Temp\regression-policy-pNdEX1'
+      at async realpath (node:internal/fs/promises:1241:10)
+      at async createOwnedTestRoot (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/owned-test-temp.mjs:10:27)
+      at async runWithIsolatedTemp (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/run-isolated-wb05-final.mjs:10:17)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/regression-file-budget.test.mjs:141:18)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'realpath',
+    path: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{dd17eba5-2cbc-4961-92ae-c1175d71cfeb}\\AC\\Temp\\regression-policy-pNdEX1'
+  }

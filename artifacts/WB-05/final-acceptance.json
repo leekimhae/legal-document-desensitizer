@@ -1,14 +1,14 @@
 {
   "scope": "wb05-local-windows-synthetic-final",
-  "runId": "9d123c01-a8b0-4783-8ff4-5cb9795e7084",
-  "base": "c6f2f0c83cc3c7ed42f342d26c974d5e04799445",
+  "runId": "9a1d01ce-ca93-4185-8ba5-2aba8a5bc1ba",
+  "base": "cf23d0bfcb07679c100fe872519af4115fae4eee",
   "status": "incomplete",
   "closed": false,
   "productionReady": false,
   "powerLossTested": false,
   "powerLossLimit": "Process termination is measured separately; real power-loss durability remains untested.",
-  "startedAt": "2026-10-08T07:49:50.466Z",
-  "endedAt": "2026-10-08T08:03:29.722Z",
+  "startedAt": "2026-10-08T08:35:06.558Z",
+  "endedAt": "2026-10-08T09:40:58.366Z",
   "sourcesBefore": {
     ".runtime/python/python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
     "contracts/agent/agent-data-policy-v1.json": "2bee0c1d8a82c6875f11dca54f185c6be280df809badb63841cccd7eafa7fb6a",
@@ -844,7 +844,7 @@
     "tests/product/fixtures/safe-markdown-materials.json": "b2abe4829d45f6005425a7ab3b18b475e6da931cd7d3fd7e8ed2c07ee3cb62ee",
     "tests/product/fixtures/wb05-crash-child.mjs": "e98283a0db503517f7ce2f16b723cac43dae1b6782c994dd396eb9af7d92803a",
     "tests/product/fixtures/wb05-final-proof.mjs": "d9fbb1f0edfa63de361af06ae13c0a6852bedb88269b6156fa96e93e2728b6f0",
-    "tests/product/fixtures/wb05-historical-contract.mjs": "aa0c14cb413f3ac258494a6fd8241c525dcecf39f302424f88ad392c3924cdf7",
+    "tests/product/fixtures/wb05-historical-contract.mjs": "7483c0284c8c6d3e7647a2b68aadf2e9bde8fa105e1b1b3be94110f99ca9528b",
     "tests/product/full-regression-acceptance-contract.test.mjs": "c4acf926b3f7b71a7b7975ad447898afb785aed1b60a1fc5ed9a9b219d00710e",
     "tests/product/helpers/metadata-history-fixture.mjs": "98f993dc9ce28ce8f34d8a633f600dd2ae0151f86b929a00e499a3217d07a3a4",
     "tests/product/helpers/recovery-native-child.mjs": "855501216e7f216376343d19ed044bfb41db128055ff1fd38806383e11ebc51a",
@@ -890,7 +890,7 @@
     "tests/product/packaged-ipc-fixture.test.mjs": "8948a78f221479218706322f5408d090d6830c63839f3f9986df2733ade4d037",
     "tests/product/packaged-release-ipc-acceptance-contract.test.mjs": "b14d1b866c27647a315b08274d4e483a3b3e86a969a3df46e25d77b321cac67c",
     "tests/product/packaged-release-ipc-report.test.mjs": "c7ac8c5be1eb6adf2ea2dab7599b13f321ef3c8e23009ea87d66d77b49cc1fa0",
-    "tests/product/packaged-release-ui-acceptance-contract.test.mjs": "c803866a3d486dae15006dc5ccc88eeae5e777763fbbe3d78d3826433753fb5a",
+    "tests/product/packaged-release-ui-acceptance-contract.test.mjs": "79f64425f9cb86fa8174a2976c6b95e0a789c83dd223326731dc213e90559be4",
     "tests/product/packaged-release-ui-report.test.mjs": "a7a22904a36c207bec958cb3848fc761c68b3fd83b886afee8294c7a94237ca5",
     "tests/product/packaged-release-ui-runner.test.mjs": "774c3839c09613cca3bc90f19ac40f9a114129ffc9fa3d80076536dc4a5a8bae",
     "tests/product/packaged-sensitive-report.test.mjs": "4e30da3d4d20fc99855c84bf53b271d6eaa40f46150b47dc08b3bfe013c04903",
@@ -993,7 +993,7 @@
     "tests/product/release-sign-intent.test.mjs": "a9becc9a12c498baf36304246dcc942519725a01379f22c12c01910d67f8fb87",
     "tests/product/release-sign-job.test.mjs": "44bf202149503c0537c5c72d7c340867ab8b6d540a94ced2174c17b67567a759",
     "tests/product/release-sign-process-restart.test.mjs": "1404c650ec1e847e02c42388f6d5d6165357c8bbbc7006071b3839f4ba7a8717",
-    "tests/product/release-sign-recovery-acceptance-contract.test.mjs": "8f1c9b256d9c78e3cc6fd71796daebce17e39064fbadac437dc982de35f52e0b",
+    "tests/product/release-sign-recovery-acceptance-contract.test.mjs": "4f33a9e7a9500ea94355ad67fffa8baa76f5648530c7682b5e859be69a4f989e",
     "tests/product/release-sign-recovery-metadata-history.test.mjs": "eca2f13a9adf06be104b0505aa762ef8d4b7c03dca52efeaa5a5f63a7a26b587",
     "tests/product/release-sign-recovery-window-report.test.mjs": "1fe3d835ab2cb5dcbde5a58e5a970d250910d278dbe522508116baefe06f6018",
     "tests/product/release-status-controller.test.mjs": "1ef1529edf430a9376ae78ef04b534a0d0ab4e17e572ab5001a3649db32c2bc5",
@@ -2203,7 +2203,7 @@
     "tests/product/fixtures/safe-markdown-materials.json": "b2abe4829d45f6005425a7ab3b18b475e6da931cd7d3fd7e8ed2c07ee3cb62ee",
     "tests/product/fixtures/wb05-crash-child.mjs": "e98283a0db503517f7ce2f16b723cac43dae1b6782c994dd396eb9af7d92803a",
     "tests/product/fixtures/wb05-final-proof.mjs": "d9fbb1f0edfa63de361af06ae13c0a6852bedb88269b6156fa96e93e2728b6f0",
-    "tests/product/fixtures/wb05-historical-contract.mjs": "aa0c14cb413f3ac258494a6fd8241c525dcecf39f302424f88ad392c3924cdf7",
+    "tests/product/fixtures/wb05-historical-contract.mjs": "7483c0284c8c6d3e7647a2b68aadf2e9bde8fa105e1b1b3be94110f99ca9528b",
     "tests/product/full-regression-acceptance-contract.test.mjs": "c4acf926b3f7b71a7b7975ad447898afb785aed1b60a1fc5ed9a9b219d00710e",
     "tests/product/helpers/metadata-history-fixture.mjs": "98f993dc9ce28ce8f34d8a633f600dd2ae0151f86b929a00e499a3217d07a3a4",
     "tests/product/helpers/recovery-native-child.mjs": "855501216e7f216376343d19ed044bfb41db128055ff1fd38806383e11ebc51a",
@@ -2249,7 +2249,7 @@
     "tests/product/packaged-ipc-fixture.test.mjs": "8948a78f221479218706322f5408d090d6830c63839f3f9986df2733ade4d037",
     "tests/product/packaged-release-ipc-acceptance-contract.test.mjs": "b14d1b866c27647a315b08274d4e483a3b3e86a969a3df46e25d77b321cac67c",
     "tests/product/packaged-release-ipc-report.test.mjs": "c7ac8c5be1eb6adf2ea2dab7599b13f321ef3c8e23009ea87d66d77b49cc1fa0",
-    "tests/product/packaged-release-ui-acceptance-contract.test.mjs": "c803866a3d486dae15006dc5ccc88eeae5e777763fbbe3d78d3826433753fb5a",
+    "tests/product/packaged-release-ui-acceptance-contract.test.mjs": "79f64425f9cb86fa8174a2976c6b95e0a789c83dd223326731dc213e90559be4",
     "tests/product/packaged-release-ui-report.test.mjs": "a7a22904a36c207bec958cb3848fc761c68b3fd83b886afee8294c7a94237ca5",
     "tests/product/packaged-release-ui-runner.test.mjs": "774c3839c09613cca3bc90f19ac40f9a114129ffc9fa3d80076536dc4a5a8bae",
     "tests/product/packaged-sensitive-report.test.mjs": "4e30da3d4d20fc99855c84bf53b271d6eaa40f46150b47dc08b3bfe013c04903",
@@ -2352,7 +2352,7 @@
     "tests/product/release-sign-intent.test.mjs": "a9becc9a12c498baf36304246dcc942519725a01379f22c12c01910d67f8fb87",
     "tests/product/release-sign-job.test.mjs": "44bf202149503c0537c5c72d7c340867ab8b6d540a94ced2174c17b67567a759",
     "tests/product/release-sign-process-restart.test.mjs": "1404c650ec1e847e02c42388f6d5d6165357c8bbbc7006071b3839f4ba7a8717",
-    "tests/product/release-sign-recovery-acceptance-contract.test.mjs": "8f1c9b256d9c78e3cc6fd71796daebce17e39064fbadac437dc982de35f52e0b",
+    "tests/product/release-sign-recovery-acceptance-contract.test.mjs": "4f33a9e7a9500ea94355ad67fffa8baa76f5648530c7682b5e859be69a4f989e",
     "tests/product/release-sign-recovery-metadata-history.test.mjs": "eca2f13a9adf06be104b0505aa762ef8d4b7c03dca52efeaa5a5f63a7a26b587",
     "tests/product/release-sign-recovery-window-report.test.mjs": "1fe3d835ab2cb5dcbde5a58e5a970d250910d278dbe522508116baefe06f6018",
     "tests/product/release-status-controller.test.mjs": "1ef1529edf430a9376ae78ef04b534a0d0ab4e17e572ab5001a3649db32c2bc5",
@@ -2730,11 +2730,11 @@
   "steps": [
     {
       "name": "full-regression",
-      "exitCode": 4294967295,
+      "exitCode": 1,
       "signal": null,
       "timedOut": false,
-      "log": "artifacts/WB-05/final-full-regression-9d123c01-a8b0-4783-8ff4-5cb9795e7084.log",
-      "logSha256": "e283aefacd86d90d7752cd8b12244eff2d741a1c1d06d62d5984c1adab0e91c3"
+      "log": "artifacts/WB-05/final-full-regression-9a1d01ce-ca93-4185-8ba5-2aba8a5bc1ba.log",
+      "logSha256": "a01d62c4b1eefcbe4a27e5a53f7b3e83804f785c4447891a43c279f08f940930"
     }
   ],
   "artifactBindings": {},
@@ -2742,10 +2742,11 @@
   "cleanup": {
     "nativeBefore": [],
     "nativeAfter": [],
-    "newOwnedRoots": [
-      "wb02-controller-IsECzT"
+    "newOwnedRoots": [],
+    "newUnattributedTempEntries": [
+      "torchinductor_29628",
+      "wb03-review-CfnAS8"
     ],
-    "newUnattributedTempEntries": [],
     "newWorkspaceDirectories": []
   },
   "packageCurrent": true,

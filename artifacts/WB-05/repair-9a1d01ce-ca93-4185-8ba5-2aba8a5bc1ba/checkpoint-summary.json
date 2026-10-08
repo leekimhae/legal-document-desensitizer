@@ -1,0 +1,63 @@
+{
+  "runId": "9a1d01ce-ca93-4185-8ba5-2aba8a5bc1ba",
+  "base": "cf23d0bfcb07679c100fe872519af4115fae4eee",
+  "status": "incomplete",
+  "closed": false,
+  "controlledStop": true,
+  "sourceCount": 1357,
+  "sourceEqual": true,
+  "cleanupAtStop": {
+    "nativeBefore": [],
+    "nativeAfter": [],
+    "newOwnedRoots": [],
+    "newUnattributedTempEntries": [
+      "torchinductor_29628",
+      "wb03-review-CfnAS8"
+    ],
+    "newWorkspaceDirectories": []
+  },
+  "cache": {
+    "path": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-uLOMJM\\torchinductor_29628",
+    "empty": true,
+    "mtime": "2026-10-08T09:05:35.803Z",
+    "observedDuring": [
+      {
+        "file": "python-core/tests/test_mineru_ocr.py",
+        "measuredAt": "2026-10-08T09:05:39.838Z",
+        "durationMs": 25823,
+        "tests": 15,
+        "pass": 15
+      }
+    ]
+  },
+  "measured": {
+    "files": 280,
+    "pass": 2329,
+    "fail": 0,
+    "crashes": 0
+  },
+  "productionReady": false,
+  "powerLossTested": false,
+  "artifacts": [
+    {
+      "name": "formal-after-controlled-stop.json",
+      "bytes": 759412,
+      "sha256": "cc75d47665787bcdf64d5118dd86992eb3171792606cceae63cccac458265548"
+    },
+    {
+      "name": "full-after-controlled-stop.json",
+      "bytes": 203887,
+      "sha256": "ea4f8230a2c05b6db1f918fb13ccc72f670b9344d6ad30e1cd3e25fab0f7bbe2"
+    },
+    {
+      "name": "full-regression-controlled-stop.log",
+      "bytes": 38496,
+      "sha256": "a01d62c4b1eefcbe4a27e5a53f7b3e83804f785c4447891a43c279f08f940930"
+    },
+    {
+      "name": "isolated-launch-after-controlled-stop.json",
+      "bytes": 405,
+      "sha256": "fccb99907c45f3071de803d8e960e861058d19e58af63f549a368dfa37a81576"
+    }
+  ]
+}

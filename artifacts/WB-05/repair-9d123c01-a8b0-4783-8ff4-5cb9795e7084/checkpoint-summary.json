@@ -1,0 +1,49 @@
+{
+  "runId": "9d123c01-a8b0-4783-8ff4-5cb9795e7084",
+  "base": "c6f2f0c83cc3c7ed42f342d26c974d5e04799445",
+  "status": "incomplete",
+  "closed": false,
+  "controlledStop": true,
+  "sourceCount": 1357,
+  "sourceEqual": true,
+  "steps": [
+    {
+      "name": "full-regression",
+      "exitCode": 4294967295,
+      "signal": null
+    }
+  ],
+  "cleanupAtStop": {
+    "nativeBefore": [],
+    "nativeAfter": [],
+    "newOwnedRoots": [
+      "wb02-controller-IsECzT"
+    ],
+    "newUnattributedTempEntries": [],
+    "newWorkspaceDirectories": []
+  },
+  "productionReady": false,
+  "powerLossTested": false,
+  "artifacts": [
+    {
+      "name": "formal-after-controlled-stop.json",
+      "bytes": 759396,
+      "sha256": "b6b3bbffa15d7c3dd4cd62da870784a759d42817622a6b589319b5e5fecf04bd"
+    },
+    {
+      "name": "full-after-controlled-stop.json",
+      "bytes": 178047,
+      "sha256": "d4cbef86db5f245ff879e98af449ab34e33d22a8692fd51be2bbfb393c29a903"
+    },
+    {
+      "name": "full-regression-controlled-stop.log",
+      "bytes": 36670,
+      "sha256": "e283aefacd86d90d7752cd8b12244eff2d741a1c1d06d62d5984c1adab0e91c3"
+    },
+    {
+      "name": "isolated-launch-after-controlled-stop.json",
+      "bytes": 405,
+      "sha256": "203b35aee4953cc2000319bf45326240081d57845e19e396433937f01d7b4c9f"
+    }
+  ]
+}

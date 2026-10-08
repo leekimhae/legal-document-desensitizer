@@ -1,0 +1,328 @@
+TAP version 13
+# Subtest: T02.3 real AppContainer evidence binds minimum access, expiry, cleanup and production sources
+ok 1 - T02.3 real AppContainer evidence binds minimum access, expiry, cleanup and production sources
+  ---
+  duration_ms: 16.6954
+  type: 'test'
+  ...
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 2 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 32.7467
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 3 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 2.1293
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 4 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 1.1443
+  type: 'test'
+  ...
+# Subtest: WB05 package binding protocol accepts complete matching source and delivered bytes
+ok 5 - WB05 package binding protocol accepts complete matching source and delivered bytes
+  ---
+  duration_ms: 1.2201
+  type: 'test'
+  ...
+# Subtest: WB05 package binding protocol refuses source removal and unregistered additions
+ok 6 - WB05 package binding protocol refuses source removal and unregistered additions
+  ---
+  duration_ms: 1.2041
+  type: 'test'
+  ...
+# Subtest: WB05 package binding protocol refuses missing binaries and changed extracted payload
+ok 7 - WB05 package binding protocol refuses missing binaries and changed extracted payload
+  ---
+  duration_ms: 0.3964
+  type: 'test'
+  ...
+# Subtest: WB05 package binding protocol rehashes current source and binaries rather than trusting the report
+ok 8 - WB05 package binding protocol rehashes current source and binaries rather than trusting the report
+  ---
+  duration_ms: 0.2603
+  type: 'test'
+  ...
+# Subtest: WB05 delivered payload selection includes integrity bases and the actual renamed launcher
+ok 9 - WB05 delivered payload selection includes integrity bases and the actual renamed launcher
+  ---
+  duration_ms: 30.0627
+  type: 'test'
+  ...
+# Subtest: WB05 package source selection binds current application identity and dependency/build declarations
+ok 10 - WB05 package source selection binds current application identity and dependency/build declarations
+  ---
+  duration_ms: 7.2276
+  type: 'test'
+  ...
+# Subtest: WB05 strict final proof accepts complete synthetic protocol evidence only
+ok 11 - WB05 strict final proof accepts complete synthetic protocol evidence only
+  ---
+  duration_ms: 3.1751
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses another final run channel
+ok 12 - WB05 final proof refuses another final run channel
+  ---
+  duration_ms: 0.8834
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses historical measurement time
+ok 13 - WB05 final proof refuses historical measurement time
+  ---
+  duration_ms: 0.4945
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses future measurement time
+ok 14 - WB05 final proof refuses future measurement time
+  ---
+  duration_ms: 0.4753
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses reported verification failure
+ok 15 - WB05 final proof refuses reported verification failure
+  ---
+  duration_ms: 0.2861
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing OCR policy binding
+ok 16 - WB05 final proof refuses missing OCR policy binding
+  ---
+  duration_ms: 0.5416
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing historical identity
+ok 17 - WB05 final proof refuses missing historical identity
+  ---
+  duration_ms: 0.4975
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history claimed as current
+ok 18 - WB05 final proof refuses history claimed as current
+  ---
+  duration_ms: 0.3797
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history scope relabeled
+ok 19 - WB05 final proof refuses history scope relabeled
+  ---
+  duration_ms: 0.4427
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history frozen commit replaced
+ok 20 - WB05 final proof refuses history frozen commit replaced
+  ---
+  duration_ms: 0.7476
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses history digest changed
+ok 21 - WB05 final proof refuses history digest changed
+  ---
+  duration_ms: 0.4229
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses source drift
+ok 22 - WB05 final proof refuses source drift
+  ---
+  duration_ms: 0.2864
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing native binding
+ok 23 - WB05 final proof refuses missing native binding
+  ---
+  duration_ms: 0.3049
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses nonzero exit
+ok 24 - WB05 final proof refuses nonzero exit
+  ---
+  duration_ms: 0.2518
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses timeout
+ok 25 - WB05 final proof refuses timeout
+  ---
+  duration_ms: 0.493
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses skipped case
+ok 26 - WB05 final proof refuses skipped case
+  ---
+  duration_ms: 0.4076
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses cancelled case
+ok 27 - WB05 final proof refuses cancelled case
+  ---
+  duration_ms: 0.3324
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing suite
+ok 28 - WB05 final proof refuses missing suite
+  ---
+  duration_ms: 0.3148
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses carried historical readings
+ok 29 - WB05 final proof refuses carried historical readings
+  ---
+  duration_ms: 0.2659
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses unclaimed suite
+ok 30 - WB05 final proof refuses unclaimed suite
+  ---
+  duration_ms: 0.4554
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses remaining test
+ok 31 - WB05 final proof refuses remaining test
+  ---
+  duration_ms: 0.3756
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses new residue
+ok 32 - WB05 final proof refuses new residue
+  ---
+  duration_ms: 0.2808
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses live native child
+ok 33 - WB05 final proof refuses live native child
+  ---
+  duration_ms: 0.2171
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses unattributed temp residue
+ok 34 - WB05 final proof refuses unattributed temp residue
+  ---
+  duration_ms: 0.2027
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses new workspace directory
+ok 35 - WB05 final proof refuses new workspace directory
+  ---
+  duration_ms: 0.419
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing normal control
+ok 36 - WB05 final proof refuses missing normal control
+  ---
+  duration_ms: 0.8229
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing refusal
+ok 37 - WB05 final proof refuses missing refusal
+  ---
+  duration_ms: 0.5941
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses archive drift
+ok 38 - WB05 final proof refuses archive drift
+  ---
+  duration_ms: 0.3196
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses stale package
+ok 39 - WB05 final proof refuses stale package
+  ---
+  duration_ms: 0.5171
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing signed UI
+ok 40 - WB05 final proof refuses missing signed UI
+  ---
+  duration_ms: 0.2999
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing real controls
+ok 41 - WB05 final proof refuses missing real controls
+  ---
+  duration_ms: 0.2801
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses missing actual IPC reply
+ok 42 - WB05 final proof refuses missing actual IPC reply
+  ---
+  duration_ms: 0.283
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses cross-version signature
+ok 43 - WB05 final proof refuses cross-version signature
+  ---
+  duration_ms: 0.4531
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses failed OCR
+ok 44 - WB05 final proof refuses failed OCR
+  ---
+  duration_ms: 0.3436
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses incomplete package cleanup
+ok 45 - WB05 final proof refuses incomplete package cleanup
+  ---
+  duration_ms: 0.2911
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses invented production readiness
+ok 46 - WB05 final proof refuses invented production readiness
+  ---
+  duration_ms: 0.2015
+  type: 'test'
+  ...
+# Subtest: WB05 final proof refuses power loss substituted
+ok 47 - WB05 final proof refuses power loss substituted
+  ---
+  duration_ms: 0.208
+  type: 'test'
+  ...
+# Subtest: WB05 frozen v1 receipt is identified as historical rather than current product evidence
+ok 48 - WB05 frozen v1 receipt is identified as historical rather than current product evidence
+  ---
+  duration_ms: 69.902
+  type: 'test'
+  ...
+# Subtest: WB05 pinned historical receipt rejects even a valid JSON mutation
+ok 49 - WB05 pinned historical receipt rejects even a valid JSON mutation
+  ---
+  duration_ms: 62.4649
+  type: 'test'
+  ...
+# Subtest: WB05 history allowset refuses an unregistered old or current receipt
+ok 50 - WB05 history allowset refuses an unregistered old or current receipt
+  ---
+  duration_ms: 58.2578
+  type: 'test'
+  ...
+# Subtest: WB05 frozen accepted closeout remains synthetic and explicitly predates this task
+ok 51 - WB05 frozen accepted closeout remains synthetic and explicitly predates this task
+  ---
+  duration_ms: 58.4999
+  type: 'test'
+  ...
+# Subtest: WB05 original untracked child bytes must match a digest already bound by a pinned receipt
+ok 52 - WB05 original untracked child bytes must match a digest already bound by a pinned receipt
+  ---
+  duration_ms: 655.3342
+  type: 'test'
+  ...
+# Subtest: WB05 historical child reader refuses traversal even with a valid pinned digest
+ok 53 - WB05 historical child reader refuses traversal even with a valid pinned digest
+  ---
+  duration_ms: 0.262
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1141.6306

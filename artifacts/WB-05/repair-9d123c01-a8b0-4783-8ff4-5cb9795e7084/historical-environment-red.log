@@ -1,0 +1,25 @@
+file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/packaged-release-ui-acceptance-contract.test.mjs:6
+import {historical,historicalPackagedOutcome,frozen,sha,recordedHistoricalBindings,verifyCurrentV2Package} from './fixtures/wb05-historical-contract.mjs';
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module './fixtures/wb05-historical-contract.mjs' does not provide an export named 'historicalPackagedOutcome'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:327:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:431:5)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.19.0
+✖ tests\product\packaged-release-ui-acceptance-contract.test.mjs (84.1074ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.7844
+
+✖ failing tests:
+
+test at tests\product\packaged-release-ui-acceptance-contract.test.mjs:1:1
+✖ tests\product\packaged-release-ui-acceptance-contract.test.mjs (84.1074ms)
+  'test failed'

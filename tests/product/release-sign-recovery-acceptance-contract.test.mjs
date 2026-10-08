@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {resolve} from 'node:path';
 import {reportOutcome} from '../../tools/acceptance/release-sign-recovery-window-report.mjs';
-import {packagedSensitiveOutcome} from '../../tools/portable/packaged-sensitive-report.mjs';
-import {historical,pinnedArtifact,verifyCurrentV2Package} from './fixtures/wb05-historical-contract.mjs';
+import {historical,historicalPackagedOutcome,pinnedArtifact,verifyCurrentV2Package} from './fixtures/wb05-historical-contract.mjs';
 test('historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing',()=>{
  const report=historical('artifacts/WB-04b/sensitive-window-current.json'),result=reportOutcome(report);assert.equal(result.ok,true,result.message);
  for(const phase of report.phases){
@@ -16,6 +15,6 @@ test('historical v1 native sign/recovery window retains four distinct processes,
  pinnedArtifact('artifacts/WB-04b/'+report.closing.outputPath,report.closing.outputSha256);
 });
 test('historical v1 delivered sensitive window retains controls, claims and independent restart refusal',()=>{
- const report=historical('artifacts/WB-04/packaged-release-ui.json'),result=packagedSensitiveOutcome(report);assert.equal(result.ok,true,result.message);
+ const report=historical('artifacts/WB-04/packaged-release-ui.json'),result=historicalPackagedOutcome(report,'sensitive');assert.equal(result.ok,true,result.message);assert.equal(result.currentSource,false);
 });
 test('WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal',async()=>{await verifyCurrentV2Package();});

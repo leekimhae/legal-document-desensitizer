@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: frozen historical package validation uses its recorded temp parent without changing the current isolated environment
+ok 1 - frozen historical package validation uses its recorded temp parent without changing the current isolated environment
+  ---
+  duration_ms: 684.6388
+  type: 'test'
+  ...
+# Subtest: historical v1 actual-control UI journey retains frozen phases and screenshots without claiming current delivery
+ok 2 - historical v1 actual-control UI journey retains frozen phases and screenshots without claiming current delivery
+  ---
+  duration_ms: 613.4629
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 UI package independently requires every publication, signing and controlled reading button
+ok 3 - WB05 current v2 UI package independently requires every publication, signing and controlled reading button
+  ---
+  duration_ms: 3178.4084
+  type: 'test'
+  ...
+# Subtest: historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing
+ok 4 - historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing
+  ---
+  duration_ms: 1385.5034
+  type: 'test'
+  ...
+# Subtest: historical v1 delivered sensitive window retains controls, claims and independent restart refusal
+ok 5 - historical v1 delivered sensitive window retains controls, claims and independent restart refusal
+  ---
+  duration_ms: 333.0315
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal
+ok 6 - WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal
+  ---
+  duration_ms: 3172.281
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5028.564

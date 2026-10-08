@@ -68,7 +68,11 @@ function fixture(onCleanup = () => {}, cleanupFails = true) {
       reportDigest: REPORT, candidateContentDigest: DIGEST, manifestDigest: DIGEST,
       materialByteSizes: [20], reportBytes: 30, indexBytes: 40 };
   };
-  return { facts, caseController, planJob };
+  const store = { async importContext(workspaceId) {
+    assert.equal(workspaceId, CASE);
+    return { caseRoot, publishRoot: join(caseRoot, 'published') };
+  } };
+  return { facts, caseController, planJob, store };
 }
 
 function assertCleanupRan(facts) {
@@ -123,7 +127,7 @@ for (const retired of [false, true]) {
     });
     const session = new CaseSessionRegistry();
     await session.settle(CASE);
-    release = createReleaseController({ ...f, session, store: {},
+    release = createReleaseController({ ...f, session,
       installRoot: 'unused', recoveryRoot: 'unused',
       statusJob: async () => { throw Error('plan must not start an inspector'); } });
     const response = await release.handle(request(), () => alive);

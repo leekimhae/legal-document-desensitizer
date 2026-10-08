@@ -1,0 +1,180 @@
+{
+  "formalRunId": "b63b142a-24cf-4f8b-b7ba-abe279d2f115",
+  "sourceCommit": "444c5f8199a3162927ba1a1af085fb87cb040bf7",
+  "status": "diagnostic-snapshot-source-frozen",
+  "capturedAt": "2026-10-08T04:39:23.4839877Z",
+  "attempted": 397,
+  "planned": 413,
+  "failed": [
+    {
+      "file": "python-core/tests/test_publication_history_witness.py",
+      "tests": 9,
+      "pass": 0,
+      "fail": 9,
+      "status": 1
+    },
+    {
+      "file": "python-core/tests/test_signature_v2.py",
+      "tests": 0,
+      "pass": 0,
+      "fail": 1,
+      "status": 0
+    },
+    {
+      "file": "tests/product/case-failure-diagnostics.test.mjs",
+      "tests": 5,
+      "pass": 4,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/case-session-envelope.test.mjs",
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "status": 1
+    },
+    {
+      "file": "tests/product/checkout-line-endings.test.mjs",
+      "tests": 10,
+      "pass": 7,
+      "fail": 3,
+      "status": 1
+    },
+    {
+      "file": "tests/product/release-plan-cleanup-priority.test.mjs",
+      "tests": 6,
+      "pass": 4,
+      "fail": 2,
+      "status": 1
+    },
+    {
+      "file": "tests/product/release-pointer-intent.test.mjs",
+      "tests": 8,
+      "pass": 7,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/release-session-isolation.test.mjs",
+      "tests": 3,
+      "pass": 2,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/workspace-create-parent.test.mjs",
+      "tests": 5,
+      "pass": 4,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/release-publication-case-contract.test.mjs",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/secret-prompt-contract.test.mjs",
+      "tests": 8,
+      "pass": 7,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/sidecar-integrity.test.mjs",
+      "tests": 3,
+      "pass": 2,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/case-engine-integration.test.mjs",
+      "tests": 12,
+      "pass": 11,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/publisher-acl-windows.test.mjs",
+      "tests": 3,
+      "pass": 1,
+      "fail": 2,
+      "status": 1
+    },
+    {
+      "file": "tests/product/release-locked-plan-cache.test.mjs",
+      "tests": 10,
+      "pass": 4,
+      "fail": 6,
+      "status": 1
+    },
+    {
+      "file": "tests/product/wb05-generation-commit.test.mjs",
+      "tests": 18,
+      "pass": 17,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/wb05-generation-store.test.mjs",
+      "tests": 10,
+      "pass": 9,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/wb05-mapping-race.test.mjs",
+      "tests": 5,
+      "pass": 4,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/findings-list-window.test.mjs",
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "tests/product/production-entry-root.test.mjs",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "status": 1
+    },
+    {
+      "file": "python-core/tests/test_sensitive_io_split.py",
+      "tests": 0,
+      "pass": 0,
+      "fail": 1,
+      "status": 0
+    },
+    {
+      "file": "python-core/tests/test_wb05_remaining_io.py",
+      "tests": 0,
+      "pass": 0,
+      "fail": 1,
+      "status": 1
+    }
+  ],
+  "timedOut": [
+    {
+      "file": "tests/product/region-case-chain.test.mjs",
+      "budgetMs": 2700000,
+      "durationMs": 2700008
+    }
+  ],
+  "repairGroups": [
+    "Python executable entry points and actual promotion fault injection",
+    "Current business-context adapters and v2 creation expectations",
+    "Native test compiler dependency and minimal checked_io test ACL",
+    "Source-bound report channel and bounded native chain budgets",
+    "Owned fixture recovery and teardown; isolated formal temporary directory"
+  ],
+  "productionReady": false,
+  "powerLossTested": false
+}

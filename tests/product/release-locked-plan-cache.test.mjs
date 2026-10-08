@@ -7,6 +7,7 @@ import ts from 'typescript';
 import { uuidSchema } from '../../desktop/shared/ipc-contract.ts';
 import { canonicalDecision } from '../../desktop/electron/review/decision-journal.ts';
 import { EngineRefusal } from '../../desktop/electron/case/engine-session.ts';
+import { registeredCaseStorage } from '../../desktop/electron/case/case-storage.ts';
 import { finalRegionPlanSchema, verifyFinalRegionPlanDigests } from '../../desktop/shared/final-region-contract.ts';
 import { buildSensitivePreview } from '../../desktop/shared/preview-contract.ts';
 import { deriveReadiness, readinessPreviewDigest, REVIEW_READINESS_BLOCKERS } from '../../desktop/shared/review-readiness-contract.ts';
@@ -99,7 +100,8 @@ async function fixture() {
     readCommitted: async (_broker, _root, action) => ({ kind: 'ok', container: {
       payload: action === 'region.render' ? manifest : action === 'scan.run' ? scan : resolution,
     } }),
-    readLedger: async () => ({ ok: true, rows: [] }),
+    readCaseLedger: async () => ({ ok: true, rows: [] }),
+    registeredCaseStorage,
     verifyPreviewWitnessRecord: () => { state.witnessReads++; return witness; },
     parseRegionManifest: value => value,
     verifyRegionManifest: async () => manifest,

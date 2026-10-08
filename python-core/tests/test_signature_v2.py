@@ -112,3 +112,7 @@ class SignatureV2Tests(unittest.TestCase):
             worker._validate({**request, 'caseId': EPOCH})
         with self.assertRaises(worker.EngineError):
             worker.case_signature({**request, 'caseId': EPOCH})
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -51,9 +51,10 @@ for (const kind of ['thrown cleanup failure', 'returned cleanup failure']) {
 
 test('an authority issue already in flight cannot create a lease after the session closes', async (t) => {
   let finishIssue, entered;
+  let issueCalls = 0;
   const started = new Promise((done) => { entered = done; });
   const held = new Promise((done) => { finishIssue = done; });
-  const controller = fixture({ accessIssue: async () => { entered(); return await held; },
+  const controller = fixture({ accessIssue: async () => { issueCalls++; entered(); return await held; },
     statusJob: async () => { throw new SidecarError('PATH_RECOVERY'); } });
   const pending = controller.handle(grantRequest(), () => true);
   t.after(async () => { controller.cancelActive(); finishIssue({ releaseId, manifestSha256 }); await pending; });
@@ -63,5 +64,8 @@ test('an authority issue already in flight cannot create a lease after the sessi
   finishIssue({ releaseId, manifestSha256 });
   const granted = await pending;
   assert.equal(granted.ok, false, 'grant was issued after the session became unsafe');
-  assert.equal(granted.error.code, 'CANCELLED');
+  assert.equal(granted.error.code, 'PATH_REVOKED');
+  assert.equal((await controller.handle(grantRequest(), () => true)).ok, false,
+    'an unsafe session must also refuse a new authority issue');
+  assert.equal(issueCalls, 1, 'the refused request must not call the authority again');
 });

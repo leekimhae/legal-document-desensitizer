@@ -1,0 +1,158 @@
+TAP version 13
+# Subtest: plan deduplicates only final-plan jobs and discards the cache after each lock
+not ok 1 - plan deduplicates only final-plan jobs and discards the cache after each lock
+  ---
+  duration_ms: 43.0986
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-locked-plan-cache.test.mjs:129:3'
+  failureType: 'testCodeFailure'
+  error: 'readCaseLedger is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    previewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:86:20)
+    async Object.verifyPreviewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:161:59)
+    async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:70:21
+    async eval (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:159:24)
+    async Object.withLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:156:44)
+    async runPublicationInLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:68:10)
+    async Object.withReleasePlanSnapshot (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:154:16)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:132:7)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: plan recomputes after safe-text work and refuses changed source with cleanup
+not ok 2 - plan recomputes after safe-text work and refuses changed source with cleanup
+  ---
+  duration_ms: 17.0922
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-locked-plan-cache.test.mjs:142:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    ReferenceError: readCaseLedger is not defined
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:145:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: plan recomputes the final witness and refuses image/preview drift with cleanup
+not ok 3 - plan recomputes the final witness and refuses image/preview drift with cleanup
+  ---
+  duration_ms: 11.7153
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-locked-plan-cache.test.mjs:149:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    ReferenceError: readCaseLedger is not defined
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:152:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: publish deduplicates only final-plan jobs and discards the cache after each lock
+not ok 4 - publish deduplicates only final-plan jobs and discards the cache after each lock
+  ---
+  duration_ms: 12.9056
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-locked-plan-cache.test.mjs:129:3'
+  failureType: 'testCodeFailure'
+  error: 'readCaseLedger is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    previewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:86:20)
+    async Object.verifyPreviewWitnessInLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:212:59)
+    async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:70:21
+    async eval (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:210:24)
+    async Object.withLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:207:44)
+    async runPublicationInLock (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:68:10)
+    async runPublicationWithOutcome (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/desktop/electron/release/publication-lock.ts:116:12)
+    async Object.withPublicationLock (eval at fixture (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:117:19), <anonymous>:206:16)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:132:7)
+    async Test.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: publish recomputes after safe-text work and refuses changed source with cleanup
+not ok 5 - publish recomputes after safe-text work and refuses changed source with cleanup
+  ---
+  duration_ms: 10.283
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-locked-plan-cache.test.mjs:142:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    ReferenceError: readCaseLedger is not defined
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:145:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: publish recomputes the final witness and refuses image/preview drift with cleanup
+not ok 6 - publish recomputes the final witness and refuses image/preview drift with cleanup
+  ---
+  duration_ms: 13.0995
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-locked-plan-cache.test.mjs:149:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    ReferenceError: readCaseLedger is not defined
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-locked-plan-cache.test.mjs:152:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: cache keys cover canonical payloads and still read fresh inputs on every unstaged call
+ok 7 - cache keys cover canonical payloads and still read fresh inputs on every unstaged call
+  ---
+  duration_ms: 16.6675
+  type: 'test'
+  ...
+# Subtest: a throw failure is never cached
+ok 8 - a throw failure is never cached
+  ---
+  duration_ms: 15.7321
+  type: 'test'
+  ...
+# Subtest: a schema failure is never cached
+ok 9 - a schema failure is never cached
+  ---
+  duration_ms: 10.9024
+  type: 'test'
+  ...
+# Subtest: a digest failure is never cached
+ok 10 - a digest failure is never cached
+  ---
+  duration_ms: 9.1881
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 4
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 795.1948

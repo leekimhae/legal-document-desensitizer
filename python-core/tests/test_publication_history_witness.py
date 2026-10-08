@@ -12,9 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from test_atomic_release import ar, fill_candidate, make_root, snapshot
+from desensitizer_core.sensitive import checked_io
 
 class PublicationHistoryWitnessTest(unittest.TestCase):
-    def test_secure_create_new_repairs_ledger_sibling_and_converges_after_retry(self):
+    def test_secure_create_new_reclaims_failed_promotion_and_converges_after_retry(self):
         with tempfile.TemporaryDirectory() as base:
             root = make_root(base)
             def interrupted(point):
@@ -30,23 +31,30 @@ class PublicationHistoryWitnessTest(unittest.TestCase):
             with open(next_file, 'wb') as output:
                 output.write(b'interrupted append; never use as published history')
             before = snapshot(root)
-            actual_replace, failures = ar.os.replace, []
-            def replace_once(source, target):
+            actual_promote, failures, created = checked_io.promote, [], []
+            def create_exclusively(path, sid):
+                if path == next_file:
+                    created.append(path)
+                return open(path, 'xb')
+            def promote_once(source, target, identity, expected_sha256=None):
                 if target == ar._ledger_path(root) and not failures:
+                    self.assertEqual(hashlib.sha256(Path(source).read_bytes()).hexdigest(), expected_sha256)
                     failures.append(target)
                     raise OSError('interrupted after exclusive .next create')
-                return actual_replace(source, target)
+                return actual_promote(source, target, identity, expected_sha256)
             # Exercise the secure branch and CREATE_NEW failure semantics. The
             # SID query and ACL allocation are unit substitutes, not ACL proof.
             with patch.object(ar.windows_acl, 'require_job_sid'), \
-                 patch.object(ar.windows_acl, 'create_file', side_effect=lambda path, sid: open(path, 'xb')), \
-                 patch.object(ar.os, 'replace', side_effect=replace_once):
+                 patch.object(ar.windows_acl, 'create_file', side_effect=create_exclusively), \
+                 patch.object(checked_io, 'promote', side_effect=promote_once):
                 with self.assertRaises(OSError):
                     ar.recover(root, adopt=False, published_witness=witness, secure_sid='synthetic-job-token')
-                self.assertTrue(os.path.isfile(next_file))
+                self.assertFalse(os.path.exists(next_file), 'a failed promotion must reclaim its own temporary file')
                 result = ar.recover(root, adopt=False, published_witness=witness, secure_sid='synthetic-job-token')
+            self.assertEqual(failures, [ar._ledger_path(root)])
+            self.assertEqual(created, [next_file, next_file], 'both attempts must use CREATE_NEW after removing the untrusted sibling')
             self.assertFalse(os.path.exists(next_file))
-            self.assertIn('removed-stray:' + ar.LEDGER_STRAY, result['actions'])
+            self.assertNotIn('removed-stray:' + ar.LEDGER_STRAY, result['actions'], 'the failed writer already reclaimed its sibling')
             self.assertIn('recorded-publication:v1', result['actions'])
             self.assertEqual(snapshot(root), before)
             self.assertEqual(len(ar._read_ledger(root)['entries']), 1)

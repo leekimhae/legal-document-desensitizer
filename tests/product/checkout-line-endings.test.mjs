@@ -42,6 +42,9 @@ async function checkout(t, convert) {
   // resolve, so a new entry must be laid out here too; otherwise this checkout cannot run it.
   await put(directory, 'docs/WorkBuddy交付收口任务书.md',
     convert('[roadmap](产品设计与分阶段任务书.md)\nWB-03 状态：部分完成\n'));
+  for (const path of ['docs/superpowers/specs/2026-10-07-wb05-content-activation-design.md',
+    'docs/superpowers/plans/2026-10-07-wb05-generation-store.md'])
+    await put(directory, path, convert('[roadmap](../../产品设计与分阶段任务书.md)\n'));
   await put(directory, 'docs/verification/WB-03-收口核验.md',
     convert('**结论：部分完成，整项收口未通过。**\n'));
   return directory;
@@ -79,4 +82,34 @@ test('CRLF normalization still rejects content edits and genuine reading-budget 
     assert.match(result.stderr + result.stdout, expected);
     await put(directory, path, original);
   }
+});
+
+test('WB05 bound logs and receipts preserve their exact bytes through Git staging and checkout', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'wb05-evidence-bytes-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const git = (...args) => {
+    const result = spawnSync('git', args, { cwd: directory, windowsHide: true, timeout: 30_000 });
+    assert.equal(result.status, 0, result.stderr.toString());
+    return result.stdout;
+  };
+  git('init', '--quiet');
+  git('config', 'core.autocrlf', 'true');
+  git('config', 'core.safecrlf', 'false');
+  await writeFile(join(directory, '.gitattributes'), await readFile(join(root, '.gitattributes')));
+  const files = new Map([
+    ['artifacts/WB-05/test/raw.log', Buffer.from('native frame\r\n    \r\nexit 0\r\n')],
+    ['artifacts/WB-05/test/receipt.json', Buffer.from('{"status":"passed"}\n')],
+  ]);
+  for (const [path, bytes] of files) {
+    await mkdir(dirname(join(directory, path)), { recursive: true });
+    await writeFile(join(directory, path), bytes);
+  }
+  git('add', '--', '.gitattributes', ...files.keys());
+  for (const [path, bytes] of files) {
+    assert.deepEqual(git('show', `:${path}`), bytes, `${path}: staged bytes changed`);
+    await rm(join(directory, path));
+  }
+  git('checkout-index', '--force', '--', ...files.keys());
+  for (const [path, bytes] of files)
+    assert.deepEqual(await readFile(join(directory, path)), bytes, `${path}: checkout bytes changed`);
 });

@@ -1,0 +1,104 @@
+TAP version 13
+# Subtest: a plan cleanup refusal retains its isolation error while the caller remains current
+ok 1 - a plan cleanup refusal retains its isolation error while the caller remains current
+  ---
+  duration_ms: 5.0612
+  type: 'test'
+  ...
+# Subtest: a concurrent outer cancellation cannot disguise a failed plan cleanup as cancelled
+ok 2 - a concurrent outer cancellation cannot disguise a failed plan cleanup as cancelled
+  ---
+  duration_ms: 0.6462
+  type: 'test'
+  ...
+# Subtest: a retired renderer cannot hide a failed plan cleanup from the outer release controller
+ok 3 - a retired renderer cannot hide a failed plan cleanup from the outer release controller
+  ---
+  duration_ms: 0.3846
+  type: 'test'
+  ...
+# Subtest: an ordinary cancellation remains cancellable after the prepared job was removed
+ok 4 - an ordinary cancellation remains cancellable after the prepared job was removed
+  ---
+  duration_ms: 0.3566
+  type: 'test'
+  ...
+# Subtest: failed plan cleanup closes reclaim even when the release is cancelled
+not ok 5 - failed plan cleanup closes reclaim even when the release is cancelled
+  ---
+  duration_ms: 2.5534
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-plan-cleanup-priority.test.mjs:118:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        cleanupEntered: true,
+    +   plans: 0,
+    -   plans: 1,
+        removeAttempted: true
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    cleanupEntered: true
+    removeAttempted: true
+    plans: 1
+  actual:
+    cleanupEntered: true
+    removeAttempted: true
+    plans: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertCleanupRan (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-plan-cleanup-priority.test.mjs:75:10)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-plan-cleanup-priority.test.mjs:131:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: failed plan cleanup closes reclaim even when the renderer retires
+not ok 6 - failed plan cleanup closes reclaim even when the renderer retires
+  ---
+  duration_ms: 0.6073
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\release-plan-cleanup-priority.test.mjs:118:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        cleanupEntered: true,
+    +   plans: 0,
+    -   plans: 1,
+        removeAttempted: true
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    cleanupEntered: true
+    removeAttempted: true
+    plans: 1
+  actual:
+    cleanupEntered: true
+    removeAttempted: true
+    plans: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    assertCleanupRan (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-plan-cleanup-priority.test.mjs:75:10)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-plan-cleanup-priority.test.mjs:131:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 590.3802

@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).absolute().parent))
 from test_sensitive_signature import _Base, SIGNED_AT, signature
@@ -38,3 +39,7 @@ class PureSignatureTests(_Base):
         with self.assertRaises(signature.SignatureError) as caught:
             signature.prepare_append([record], b'{bad}\n')
         self.assertEqual(caught.exception.code, 'SENSITIVE_SIGN_LEDGER_INVALID')
+
+
+if __name__ == '__main__':
+    unittest.main()

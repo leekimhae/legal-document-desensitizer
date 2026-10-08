@@ -38,3 +38,6 @@ tools/sensitive/sensitive_harness.py text eol=lf
 tests/fixtures/WB-04/synthetic-small-scan.pdf binary -whitespace
 # WB-04 records bind exact child-log, receipt and screenshot bytes.
 artifacts/WB-04/** -text -whitespace
+
+# WB-05 also binds exact receipt, child-log and screenshot bytes.
+artifacts/WB-05/** -text -whitespace

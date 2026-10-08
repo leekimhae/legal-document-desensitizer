@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from desensitizer_core.publish import atomic_release as ar
 from desensitizer_core.sensitive import recovery
 from desensitizer_core.sensitive import checked_io

@@ -1,0 +1,19 @@
+.....F...
+======================================================================
+FAIL: test_secure_create_new_reclaims_failed_promotion_and_converges_after_retry (__main__.PublicationHistoryWitnessTest.test_secure_create_new_reclaims_failed_promotion_and_converges_after_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026案件脱敏软件\python-core\tests\test_publication_history_witness.py", line 54, in test_secure_create_new_reclaims_failed_promotion_and_converges_after_retry
+    self.assertEqual(created, [next_file, next_file], 'both attempts must use CREATE_NEW after removing the untrusted sibling')
+AssertionError: Lists differ: ['C:\[309 chars]next', 'C:\\Users\\29628\\AppData\\Local\\Temp[114 chars]ext'] != ['C:\[309 chars]next']
+
+First list contains 1 additional elements.
+First extra element 2:
+'C:\\Users\\29628\\AppData\\Local\\Temp\\tmp5gtdtgca\\.CaseRedactor.publish-state-1392a22707d7f6426504f39b4f419fc02a461874b100c30dbc9a164b24b39052.json.next'
+
+Diff is 979 characters long. Set self.maxDiff to None to see it. : both attempts must use CREATE_NEW after removing the untrusted sibling
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.906s
+
+FAILED (failures=1)

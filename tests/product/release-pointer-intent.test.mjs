@@ -73,7 +73,7 @@ test('a fabricated scope cannot bypass the actual case-controller lock', async (
   const session = new CaseSessionRegistry();
   await session.settle('case-a');
   const controller = createCaseController({ session,
-    store: { importContext: async () => ({ caseRoot: 'unused' }) },
+    store: { businessContext: async () => ({ caseRoot: 'unused' }) },
     installRoot: '.', recoveryRoot: '.', scanTimeoutMs: 1000 });
   const forged = { workspaceId: 'case-a', signal: new AbortController().signal, broker: {} };
   let entered = false;

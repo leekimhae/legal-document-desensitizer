@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "task": "T09.2",
   "status": "passed",
-  "generatedAt": "2026-10-07T16:03:50.478Z",
-  "elapsedMs": 1844,
+  "generatedAt": "2026-10-09T01:24:34.990Z",
+  "elapsedMs": 1948,
   "plan": {
     "scenarioCellFromTaskBook": "断网、普通用户权限、中文长路径、磁盘不足和杀毒拦截场景",
     "scenarioNamesFromTaskBook": [
@@ -113,8 +113,8 @@
     "channel": "open",
     "integritySid": "S-1-16-8192",
     "longPathsEnabledInRegistry": 1,
-    "freeBytesOnScratchVolume": 174840610816,
-    "scratchRelative": ".runtime/tmp-t092/run-1791389028634"
+    "freeBytesOnScratchVolume": 177945694208,
+    "scratchRelative": ".runtime/tmp-t092/run-1791509073042"
   },
   "readings": [
     {
@@ -581,7 +581,7 @@
         }
       ],
       "observed": {
-        "freeBytes": 174840610816,
+        "freeBytes": 177945694208,
         "blockSize": 4096
       },
       "finished": true,
@@ -847,7 +847,7 @@
       "observed": {
         "threwWhileHeld": true,
         "thrownCode": "EPERM",
-        "elapsedMs": 217,
+        "elapsedMs": 199,
         "renameAttempts": 6,
         "temporaryFilesLeftBehind": 0,
         "targetBytesUnchangedAfterFailedAttempts": true,
@@ -938,7 +938,7 @@
     {
       "id": "the-exclusive-handle-was-really-exclusive",
       "passed": true,
-      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 217 ms 后放弃并保留原字节，释放后同一打开成功"
+      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 199 ms 后放弃并保留原字节，释放后同一打开成功"
     },
     {
       "id": "the-process-holds-no-elevated-rights",

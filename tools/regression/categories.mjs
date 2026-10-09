@@ -125,6 +125,7 @@ export const MEMBERSHIP = {
     'tests/product/ocr-quality.test.mjs',
     'tests/product/project-navigation.test.mjs',
     'tests/product/regression-file-budget.test.mjs',
+    'tests/product/wb06-test-entry.test.mjs',
     'tests/product/native-host-event-wait.test.mjs',
     'tests/product/historical-sidecar-acl-maintenance.test.mjs',
     'tests/product/portable-zip-crc.test.mjs',

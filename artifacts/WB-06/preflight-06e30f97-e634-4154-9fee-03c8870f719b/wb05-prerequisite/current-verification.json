@@ -1,0 +1,301 @@
+{
+  "checkedAt": "2026-10-08T23:08:59.533Z",
+  "current": true,
+  "reason": null,
+  "runId": "6df70263-514d-49f8-a68a-bf1e6c21698f",
+  "base": "39217c0648098006c1973e67c884d78a751fe6e1",
+  "status": "passed-local-synthetic",
+  "closed": true,
+  "startedAt": "2026-10-08T18:55:33.797Z",
+  "endedAt": "2026-10-08T23:07:28.123Z",
+  "elapsedSeconds": 15114.326,
+  "sourceCountBefore": 1357,
+  "sourceCountAfter": 1357,
+  "sourcesEqual": true,
+  "full": {
+    "status": "passed",
+    "filesMeasured": 413,
+    "filesPending": 0,
+    "casesRead": 3485,
+    "casesPassed": 3485,
+    "casesFailed": 0,
+    "crashes": 0,
+    "checks": [
+      {
+        "id": "the-six-category-names-are-the-task-books-own-words",
+        "ok": true,
+        "detail": "任务书 T09.1 验收格按出现顺序给出 6 个词：单元、契约、集成、端到端、隐私、恶意文件，与本板块判据逐词同序"
+      },
+      {
+        "id": "every-test-file-on-disk-is-claimed-by-a-category",
+        "ok": true,
+        "detail": "盘上 408 份测试文件全部被至少一个类别认领（未认领 0 份）"
+      },
+      {
+        "id": "every-claimed-test-file-exists-on-disk",
+        "ok": true,
+        "detail": "类别声明的 408 份文件全部存在于盘上"
+      },
+      {
+        "id": "no-category-is-an-empty-bin",
+        "ok": true,
+        "detail": "6 个类别各自至少认领 1 份文件（最少 8 份）"
+      },
+      {
+        "id": "each-malicious-kind-has-a-witness-inside-the-category",
+        "ok": true,
+        "detail": "任务书 §10 点名的 6 类恶意输入各有一份见证文件，且都在「恶意文件」的成员表里：目录穿越=path-grants.test.mjs、符号链接=native-path-broker.test.mjs、压缩炸弹=safe-import.test.mjs、伪扩展名=import-file-kind.test.mjs、超大页=window-security-policy.test.mjs、损坏PDF=test_pdf_quality.py"
+      },
+      {
+        "id": "the-overlap-between-categories-is-declared-and-small",
+        "ok": true,
+        "detail": "6 份文件同属两个及以上类别（交叉关注点，逐份声明）：python-core/tests/test_pdf_quality.py、python-core/tests/test_publish_sealed_package_worker.py、tests/product/crash-recovery.test.mjs、tests/product/release-safe-text-case.test.mjs、tests/product/release-safe-text-package.test.mjs、tests/product/secret-prompt-contract.test.mjs"
+      },
+      {
+        "id": "the-requested-subset-names-real-categories",
+        "ok": true,
+        "detail": "本轮测量 6 段：单元、契约、集成、端到端、隐私、恶意文件"
+      },
+      {
+        "id": "every-category-has-a-reading",
+        "ok": true,
+        "detail": "6 个类别各有一份完整读数（每份文件都测过，共 413 份文件）"
+      },
+      {
+        "id": "the-red-set-is-exactly-the-declared-set",
+        "ok": true,
+        "detail": "实测红 0 份、登记红 0 份，两者逐份相同"
+      },
+      {
+        "id": "every-declared-red-names-the-command-that-clears-it",
+        "ok": true,
+        "detail": "登记表为空，没有长期豁免"
+      },
+      {
+        "id": "no-category-reported-a-failure-it-did-not-name",
+        "ok": true,
+        "detail": "6 个类别的失败计数与失败清单互相印证"
+      },
+      {
+        "id": "every-category-reported-a-non-zero-reading",
+        "ok": true,
+        "detail": "6 个类别共实测 3485 项用例读数，逐类：单元 1295/1295、契约 647/647、集成 726/726、端到端 69/69、隐私 590/590、恶意文件 158/158"
+      },
+      {
+        "id": "every-executed-command-read-at-least-one-case",
+        "ok": true,
+        "detail": "413 份文件各是一次独立命令，每一份都真的读到了用例"
+      },
+      {
+        "id": "no-suite-was-cancelled-or-skipped-into-a-green",
+        "ok": true,
+        "detail": "六个类别的取消数与跳过数均为 0，没有靠不计分变绿的用例"
+      },
+      {
+        "id": "the-register-is-not-a-place-where-red-goes-to-die",
+        "ok": true,
+        "detail": "登记表为空：本轮六类全部实测通过"
+      },
+      {
+        "id": "every-target-names-the-channel-it-was-run-in",
+        "ok": true,
+        "detail": "已完成测量分布在 1 个执行通道上，逐份文件记录：wb05-final-6df70263-514d-49f8-a68a-bf1e6c21698f"
+      },
+      {
+        "id": "a-file-that-ran-out-of-budget-took-no-reading-and-is-recorded-as-pending",
+        "ok": true,
+        "detail": "413 份已完成文件都给出了读数，没有以超时收场的测量"
+      },
+      {
+        "id": "the-artifact-satisfies-its-own-contract-test",
+        "ok": true,
+        "detail": "tests/product/full-regression-acceptance-contract.test.mjs 在本次运行刚写下的产物上通过（13 项断言）"
+      },
+      {
+        "id": "the-artifact-records-no-corpus-content-and-no-absolute-path",
+        "ok": true,
+        "detail": "产物读数不含语料正文、绝对路径与缓存目录字样，且 10 条已知限制各自不含绝对路径"
+      },
+      {
+        "id": "every-check-explains-itself-in-one-line",
+        "ok": true,
+        "detail": "本轮 19 条检查逐条自述为单行（不超过 400 字）且含实测值"
+      }
+    ],
+    "byCategory": [
+      {
+        "name": "单元",
+        "tests": 1295,
+        "pass": 1295,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "verdict": "passed",
+        "pending": []
+      },
+      {
+        "name": "契约",
+        "tests": 647,
+        "pass": 647,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "verdict": "passed",
+        "pending": []
+      },
+      {
+        "name": "集成",
+        "tests": 726,
+        "pass": 726,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "verdict": "passed",
+        "pending": []
+      },
+      {
+        "name": "端到端",
+        "tests": 69,
+        "pass": 69,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "verdict": "passed",
+        "pending": []
+      },
+      {
+        "name": "隐私",
+        "tests": 590,
+        "pass": 590,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "verdict": "passed",
+        "pending": []
+      },
+      {
+        "name": "恶意文件",
+        "tests": 158,
+        "pass": 158,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "verdict": "passed",
+        "pending": []
+      }
+    ]
+  },
+  "steps": [
+    {
+      "name": "full-regression",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "artifacts/WB-05/final-full-regression-6df70263-514d-49f8-a68a-bf1e6c21698f.log",
+      "logSha256": "19dac7cabfb12cd55bdc8956a2f6496c2ccaa28fb04b1ae539bbc197ad602d3f"
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "artifacts/WB-05/final-typecheck-6df70263-514d-49f8-a68a-bf1e6c21698f.log",
+      "logSha256": "c9203fa6e2a5b8857729e47efdfaf80b6fddcb163bc982961762b35baf12f212"
+    },
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "artifacts/WB-05/final-lint-6df70263-514d-49f8-a68a-bf1e6c21698f.log",
+      "logSha256": "761a33c7c403205cdc42bf0bf51c0f999aede9440fc6e765283517ee71d5d718"
+    },
+    {
+      "name": "schema:check",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "log": "artifacts/WB-05/final-schema-check-6df70263-514d-49f8-a68a-bf1e6c21698f.log",
+      "logSha256": "3efa555a67119f0261b152dc7eb618de162b45b77a93f2909b017655efa1ff6f"
+    }
+  ],
+  "cleanup": {
+    "nativeBefore": [],
+    "nativeAfter": [],
+    "newOwnedRoots": [],
+    "newUnattributedTempEntries": [],
+    "newWorkspaceDirectories": []
+  },
+  "findings": [
+    {
+      "id": "WB05-11",
+      "status": "passed-current-source",
+      "normalControl": true,
+      "mutationRefused": true,
+      "witnesses": [
+        "wb05-native-activation",
+        "wb05-head-fences",
+        "wb05-case-storage"
+      ]
+    },
+    {
+      "id": "WB05-12",
+      "status": "passed-current-source",
+      "normalControl": true,
+      "mutationRefused": true,
+      "witnesses": [
+        "wb05-native-publication",
+        "wb05-publish-controller",
+        "wb05-crash-recovery"
+      ]
+    }
+  ],
+  "package": {
+    "runId": "4ddf7ccc-4179-49e6-86d3-88507507faad",
+    "status": "passed",
+    "sourceCount": 303,
+    "payloadCount": 358,
+    "phases": [
+      {
+        "name": "extract",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      {
+        "name": "first",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      {
+        "name": "publish",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      {
+        "name": "restart",
+        "exitCode": 0,
+        "signal": null,
+        "timedOut": false
+      }
+    ]
+  },
+  "outer": {
+    "startedAt": "2026-10-08T18:55:33.337Z",
+    "endedAt": "2026-10-08T23:07:28.320Z",
+    "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-qNMWHv",
+    "managedCacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-qNMWHv\\library-cache-zrVZDY",
+    "managedCacheRemoved": true,
+    "childExitCode": 0,
+    "signal": null,
+    "removed": true,
+    "exitCode": 0,
+    "failure": null,
+    "base": "39217c0648098006c1973e67c884d78a751fe6e1",
+    "launcherSha256": "8aeb89ee7253b9f35efd100b84de3768c5b335bdc5459b2e76a10b7c913cb8a9"
+  },
+  "productionReady": false,
+  "powerLossTested": false
+}

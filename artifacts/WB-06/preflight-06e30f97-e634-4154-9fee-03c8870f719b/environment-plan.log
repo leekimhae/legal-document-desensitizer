@@ -1,0 +1,103 @@
+{
+  "scenarioCellFromTaskBook": "断网、普通用户权限、中文长路径、磁盘不足和杀毒拦截场景",
+  "scenarioNamesFromTaskBook": [
+    "断网",
+    "普通用户权限",
+    "中文长路径",
+    "磁盘不足",
+    "杀毒拦截"
+  ],
+  "scenarioNamesRequired": [
+    "断网",
+    "普通用户权限",
+    "中文长路径",
+    "磁盘不足",
+    "杀毒拦截"
+  ],
+  "probeIds": [
+    "offline-ambient-network-is-reachable",
+    "offline-python-engine-completes-with-sockets-denied",
+    "offline-node-workspace-completes-with-sockets-denied",
+    "permission-token-holds-no-administrator-rights",
+    "permission-workspace-is-built-and-acl-granted-without-elevation",
+    "permission-denying-ace-is-a-real-condition",
+    "permission-denied-write-is-named-and-leaves-nothing",
+    "longpath-condition-exceeds-the-legacy-limit",
+    "longpath-broker-operations-complete-at-that-path",
+    "longpath-acl-and-tree-walk-hold-at-that-path",
+    "longpath-boundaries-are-refused-by-name",
+    "disk-full-volume-reading",
+    "disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes",
+    "disk-full-atomic-create-leaves-no-target",
+    "disk-full-audit-append-is-named-and-writes-no-partial-line",
+    "disk-full-audit-append-control-succeeds-without-the-injection",
+    "antivirus-exclusive-handle-is-real",
+    "antivirus-broker-names-the-contention",
+    "antivirus-atomic-replace-retries-and-recovers-after-release",
+    "antivirus-readonly-attribute-is-cleared-before-deletion"
+  ],
+  "probesByScenario": {
+    "断网": [
+      "offline-ambient-network-is-reachable",
+      "offline-python-engine-completes-with-sockets-denied",
+      "offline-node-workspace-completes-with-sockets-denied"
+    ],
+    "普通用户权限": [
+      "permission-token-holds-no-administrator-rights",
+      "permission-workspace-is-built-and-acl-granted-without-elevation",
+      "permission-denying-ace-is-a-real-condition",
+      "permission-denied-write-is-named-and-leaves-nothing"
+    ],
+    "中文长路径": [
+      "longpath-condition-exceeds-the-legacy-limit",
+      "longpath-broker-operations-complete-at-that-path",
+      "longpath-acl-and-tree-walk-hold-at-that-path",
+      "longpath-boundaries-are-refused-by-name"
+    ],
+    "磁盘不足": [
+      "disk-full-volume-reading",
+      "disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes",
+      "disk-full-atomic-create-leaves-no-target",
+      "disk-full-audit-append-is-named-and-writes-no-partial-line",
+      "disk-full-audit-append-control-succeeds-without-the-injection"
+    ],
+    "杀毒拦截": [
+      "antivirus-exclusive-handle-is-real",
+      "antivirus-broker-names-the-contention",
+      "antivirus-atomic-replace-retries-and-recovers-after-release",
+      "antivirus-readonly-attribute-is-cleared-before-deletion"
+    ]
+  },
+  "conditionProbesByScenario": {
+    "断网": [
+      "offline-ambient-network-is-reachable"
+    ],
+    "普通用户权限": [
+      "permission-token-holds-no-administrator-rights",
+      "permission-denying-ace-is-a-real-condition"
+    ],
+    "中文长路径": [
+      "longpath-condition-exceeds-the-legacy-limit"
+    ],
+    "磁盘不足": [
+      "disk-full-volume-reading",
+      "disk-full-audit-append-control-succeeds-without-the-injection"
+    ],
+    "杀毒拦截": [
+      "antivirus-exclusive-handle-is-real"
+    ]
+  },
+  "injectedProbeIds": [
+    "disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes",
+    "disk-full-atomic-create-leaves-no-target",
+    "disk-full-audit-append-is-named-and-writes-no-partial-line"
+  ],
+  "comparatorsUsed": [
+    "isTrue",
+    "atLeast",
+    "equals",
+    "oneOf"
+  ],
+  "subset": false
+}
+20 probes over 5 scenarios; plan is read-only and wrote no artifact

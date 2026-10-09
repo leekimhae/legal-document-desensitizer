@@ -14,7 +14,7 @@
     "build": "pnpm typecheck && electron-vite build --config desktop/electron.vite.config.ts",
     "build:native": "node tools/windows/build-path-broker.mjs && node tools/windows/build-sidecar-host.mjs && node tools/windows/build-mineru-host.mjs && node tools/windows/build-secret-prompt.mjs",
     "start": "electron-vite preview --config desktop/electron.vite.config.ts",
-    "test": "pnpm build:native && node --test tests/product/*.test.mjs && pnpm --dir demo test",
+    "test": "pnpm build:native && node --test --test-concurrency=1 tests/product/*.test.mjs && pnpm --dir demo test",
     "lint": "oxlint desktop tools tests/product",
     "typecheck": "tsc --noEmit -p desktop/tsconfig.node.json --composite false && tsc --noEmit -p desktop/tsconfig.web.json --composite false",
     "prepare:python": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/windows/prepare-python-runtime.ps1",

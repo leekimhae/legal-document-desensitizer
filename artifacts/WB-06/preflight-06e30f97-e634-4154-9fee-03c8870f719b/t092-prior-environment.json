@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.2",
+  "status": "passed",
+  "generatedAt": "2026-10-07T16:03:50.478Z",
+  "elapsedMs": 1844,
+  "plan": {
+    "scenarioCellFromTaskBook": "断网、普通用户权限、中文长路径、磁盘不足和杀毒拦截场景",
+    "scenarioNamesFromTaskBook": [
+      "断网",
+      "普通用户权限",
+      "中文长路径",
+      "磁盘不足",
+      "杀毒拦截"
+    ],
+    "scenarioNamesRequired": [
+      "断网",
+      "普通用户权限",
+      "中文长路径",
+      "磁盘不足",
+      "杀毒拦截"
+    ],
+    "probeIds": [
+      "offline-ambient-network-is-reachable",
+      "offline-python-engine-completes-with-sockets-denied",
+      "offline-node-workspace-completes-with-sockets-denied",
+      "permission-token-holds-no-administrator-rights",
+      "permission-workspace-is-built-and-acl-granted-without-elevation",
+      "permission-denying-ace-is-a-real-condition",
+      "permission-denied-write-is-named-and-leaves-nothing",
+      "longpath-condition-exceeds-the-legacy-limit",
+      "longpath-broker-operations-complete-at-that-path",
+      "longpath-acl-and-tree-walk-hold-at-that-path",
+      "longpath-boundaries-are-refused-by-name",
+      "disk-full-volume-reading",
+      "disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes",
+      "disk-full-atomic-create-leaves-no-target",
+      "disk-full-audit-append-is-named-and-writes-no-partial-line",
+      "disk-full-audit-append-control-succeeds-without-the-injection",
+      "antivirus-exclusive-handle-is-real",
+      "antivirus-broker-names-the-contention",
+      "antivirus-atomic-replace-retries-and-recovers-after-release",
+      "antivirus-readonly-attribute-is-cleared-before-deletion"
+    ],
+    "probesByScenario": {
+      "断网": [
+        "offline-ambient-network-is-reachable",
+        "offline-python-engine-completes-with-sockets-denied",
+        "offline-node-workspace-completes-with-sockets-denied"
+      ],
+      "普通用户权限": [
+        "permission-token-holds-no-administrator-rights",
+        "permission-workspace-is-built-and-acl-granted-without-elevation",
+        "permission-denying-ace-is-a-real-condition",
+        "permission-denied-write-is-named-and-leaves-nothing"
+      ],
+      "中文长路径": [
+        "longpath-condition-exceeds-the-legacy-limit",
+        "longpath-broker-operations-complete-at-that-path",
+        "longpath-acl-and-tree-walk-hold-at-that-path",
+        "longpath-boundaries-are-refused-by-name"
+      ],
+      "磁盘不足": [
+        "disk-full-volume-reading",
+        "disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes",
+        "disk-full-atomic-create-leaves-no-target",
+        "disk-full-audit-append-is-named-and-writes-no-partial-line",
+        "disk-full-audit-append-control-succeeds-without-the-injection"
+      ],
+      "杀毒拦截": [
+        "antivirus-exclusive-handle-is-real",
+        "antivirus-broker-names-the-contention",
+        "antivirus-atomic-replace-retries-and-recovers-after-release",
+        "antivirus-readonly-attribute-is-cleared-before-deletion"
+      ]
+    },
+    "conditionProbesByScenario": {
+      "断网": [
+        "offline-ambient-network-is-reachable"
+      ],
+      "普通用户权限": [
+        "permission-token-holds-no-administrator-rights",
+        "permission-denying-ace-is-a-real-condition"
+      ],
+      "中文长路径": [
+        "longpath-condition-exceeds-the-legacy-limit"
+      ],
+      "磁盘不足": [
+        "disk-full-volume-reading",
+        "disk-full-audit-append-control-succeeds-without-the-injection"
+      ],
+      "杀毒拦截": [
+        "antivirus-exclusive-handle-is-real"
+      ]
+    },
+    "injectedProbeIds": [
+      "disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes",
+      "disk-full-atomic-create-leaves-no-target",
+      "disk-full-audit-append-is-named-and-writes-no-partial-line"
+    ],
+    "comparatorsUsed": [
+      "isTrue",
+      "atLeast",
+      "equals",
+      "oneOf"
+    ],
+    "subset": false
+  },
+  "environment": {
+    "platform": "win32",
+    "node": "v24.19.0",
+    "python": "3.12.10",
+    "channel": "open",
+    "integritySid": "S-1-16-8192",
+    "longPathsEnabledInRegistry": 1,
+    "freeBytesOnScratchVolume": 174840610816,
+    "scratchRelative": ".runtime/tmp-t092/run-1791389028634"
+  },
+  "readings": [
+    {
+      "id": "offline-ambient-network-is-reachable",
+      "scenario": "断网",
+      "kind": "condition",
+      "method": "real",
+      "subject": "本机当前会话的对外网络（读数，不是被测量对象）",
+      "declared": [
+        {
+          "key": "nameResolutionSucceeded",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "tcpConnectSucceeded",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "tcpConnectAttempts",
+          "comparator": "atLeast",
+          "value": 1
+        }
+      ],
+      "observed": {
+        "channel": "acceptance-process",
+        "nameResolutionSucceeded": true,
+        "tcpConnectAttempts": 1,
+        "tcpConnectSucceeded": true,
+        "tcpConnectRefusalCodes": []
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "offline-python-engine-completes-with-sockets-denied",
+      "scenario": "断网",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "python-core 敏感引擎（scan／audit）在 socket 被拒的子进程里",
+      "declared": [
+        {
+          "key": "workCompleted",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "connectionAttemptsDuringWork",
+          "comparator": "equals",
+          "value": 0
+        },
+        {
+          "key": "connectionAttemptsAfterControl",
+          "comparator": "equals",
+          "value": 1
+        },
+        {
+          "key": "controlAttemptWasRefused",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "guardCountedTheControlAttempt",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "childExitCode": 0,
+        "conclusionLineReached": true,
+        "appendedLines": 1,
+        "connectionAttemptsAfterControl": 1,
+        "connectionAttemptsDuringWork": 0,
+        "controlAttemptWasRefused": true,
+        "faultMode": "net",
+        "findings": 4,
+        "guardCountedTheControlAttempt": true,
+        "guardSeams": [
+          "socket.getaddrinfo"
+        ],
+        "linesReadBack": 1,
+        "mode": "offline",
+        "python": "3.12.10",
+        "workCompleted": true,
+        "guardFileAttempts": 1,
+        "countsAgree": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "offline-node-workspace-completes-with-sockets-denied",
+      "scenario": "断网",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "desktop/electron 路径代理与原子写（真实 PathBroker.exe）在 socket 被拒的子进程里",
+      "declared": [
+        {
+          "key": "workCompleted",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "connectionAttemptsDuringWork",
+          "comparator": "equals",
+          "value": 0
+        },
+        {
+          "key": "connectionAttemptsAfterControl",
+          "comparator": "equals",
+          "value": 1
+        },
+        {
+          "key": "controlAttemptWasRefused",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "guardCountedTheControlAttempt",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "childExitCode": 0,
+        "conclusionLineReached": true,
+        "mode": "offline-node",
+        "hashMatchesFilesystemHash": true,
+        "identityRoundTripped": true,
+        "atomicCreateAndReplace": true,
+        "workspaceUnderWorkDirectory": true,
+        "connectionAttemptsDuringWork": 0,
+        "connectionAttemptsAfterControl": 1,
+        "controlAttemptWasRefused": true,
+        "guardCountedTheControlAttempt": true,
+        "guardLoaded": true,
+        "guardSeams": [
+          "net.connect"
+        ],
+        "guardPatches": 14,
+        "workCompleted": true,
+        "guardFileAttempts": 1,
+        "countsAgree": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "permission-token-holds-no-administrator-rights",
+      "scenario": "普通用户权限",
+      "kind": "condition",
+      "method": "real",
+      "subject": "本验收台自身的进程令牌（读数）",
+      "declared": [
+        {
+          "key": "integritySid",
+          "comparator": "oneOf",
+          "value": [
+            "S-1-16-4096",
+            "S-1-16-8192"
+          ]
+        },
+        {
+          "key": "writeToProgramFilesRefused",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "whoamiExitCode": 0,
+        "integritySid": "S-1-16-8192",
+        "administratorsSidListed": true,
+        "programFilesRefusalCode": "EPERM",
+        "writeToProgramFilesRefused": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "permission-workspace-is-built-and-acl-granted-without-elevation",
+      "scenario": "普通用户权限",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "desktop/electron/workspace/layout.ts 与 PathBroker 的 mkdir／write／acl",
+      "declared": [
+        {
+          "key": "workspaceCreated",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "fixedLayoutDirectoryCount",
+          "comparator": "equals",
+          "value": 6
+        },
+        {
+          "key": "aclGrantedAndRevoked",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "scratchUnderUserProfile",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "machineWideLocationRefused",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "machineWideRefusalCode",
+          "comparator": "oneOf",
+          "value": [
+            "EPERM",
+            "EACCES"
+          ]
+        }
+      ],
+      "observed": {
+        "workspaceCreated": true,
+        "fixedLayoutDirectoryCount": 6,
+        "aclGrantedAndRevoked": true,
+        "scratchUnderUserProfile": true,
+        "machineWideRefusalCode": "EPERM",
+        "machineWideLocationRefused": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "permission-denying-ace-is-a-real-condition",
+      "scenario": "普通用户权限",
+      "kind": "condition",
+      "method": "real",
+      "subject": "被 icacls 显式拒绝写入的目录（真实 ACL）",
+      "declared": [
+        {
+          "key": "denyAceApplied",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "plainWriteRefused",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "refusalCode",
+          "comparator": "oneOf",
+          "value": [
+            "EACCES",
+            "EPERM"
+          ]
+        }
+      ],
+      "observed": {
+        "denyCommandExitCode": 0,
+        "denyAceApplied": true,
+        "refusalCode": "EPERM",
+        "plainWriteRefused": true,
+        "denyResetExitCode": 0,
+        "denyLifted": true,
+        "denyDirectoryRemoved": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "permission-denied-write-is-named-and-leaves-nothing",
+      "scenario": "普通用户权限",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "atomic-file.ts 在被拒绝写入的目录里",
+      "declared": [
+        {
+          "key": "threwNamedOsError",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "temporaryFilesLeftBehind",
+          "comparator": "equals",
+          "value": 0
+        },
+        {
+          "key": "targetCreated",
+          "comparator": "equals",
+          "value": false
+        }
+      ],
+      "observed": {
+        "threwNamedOsError": true,
+        "errorCode": "EPERM",
+        "temporaryFilesLeftBehind": 0,
+        "targetCreated": false
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "longpath-condition-exceeds-the-legacy-limit",
+      "scenario": "中文长路径",
+      "kind": "condition",
+      "method": "real",
+      "subject": "本次构造的绝对路径与操作系统的长路径开关",
+      "declared": [
+        {
+          "key": "pathLength",
+          "comparator": "atLeast",
+          "value": 261
+        },
+        {
+          "key": "componentsWithChinese",
+          "comparator": "equals",
+          "value": "all"
+        },
+        {
+          "key": "componentCount",
+          "comparator": "atLeast",
+          "value": 4
+        }
+      ],
+      "observed": {
+        "pathLength": 301,
+        "componentCount": 6,
+        "componentsWithChinese": "all",
+        "longPathsEnabledInRegistry": 1
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "longpath-broker-operations-complete-at-that-path",
+      "scenario": "中文长路径",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "PathBroker 在超长中文路径上的 mkdir／write／read／hash／move／删除",
+      "declared": [
+        {
+          "key": "nestedDirectoriesCreated",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "hashMatchesFilesystemHash",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "identityRoundTripped",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "atomicCreateAndReplaceSucceeded",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "removeSucceeded",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "nestedDirectoriesCreated": true,
+        "identityVerified": true,
+        "hashMatchesFilesystemHash": true,
+        "readMatchesWritten": true,
+        "identityRoundTripped": true,
+        "atomicCreateAndReplaceSucceeded": true,
+        "removeSucceeded": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "longpath-acl-and-tree-walk-hold-at-that-path",
+      "scenario": "中文长路径",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "PathBroker 的 ACL 授予与整树校验（.NET 目录枚举）在超长中文路径上",
+      "declared": [
+        {
+          "key": "aclGrantSucceeded",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "aclRevokeSucceeded",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "treeValidationSucceeded",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "aclGrantSucceeded": true,
+        "treeValidationSucceeded": true,
+        "aclRevokeSucceeded": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "longpath-boundaries-are-refused-by-name",
+      "scenario": "中文长路径",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "PathBroker.Validate 的长度与成员名边界",
+      "declared": [
+        {
+          "key": "overLengthRefused",
+          "comparator": "oneOf",
+          "value": [
+            "PATH_INVALID"
+          ]
+        },
+        {
+          "key": "trailingDotRefused",
+          "comparator": "oneOf",
+          "value": [
+            "PATH_INVALID"
+          ]
+        },
+        {
+          "key": "deviceNameRefused",
+          "comparator": "oneOf",
+          "value": [
+            "PATH_INVALID"
+          ]
+        },
+        {
+          "key": "parentTraversalRefused",
+          "comparator": "oneOf",
+          "value": [
+            "PATH_INVALID"
+          ]
+        }
+      ],
+      "observed": {
+        "overLengthRefused": "PATH_INVALID",
+        "trailingDotRefused": "PATH_INVALID",
+        "deviceNameRefused": "PATH_INVALID",
+        "parentTraversalRefused": "PATH_INVALID"
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "disk-full-volume-reading",
+      "scenario": "磁盘不足",
+      "kind": "condition",
+      "method": "real",
+      "subject": "本机暂存卷的可用字节（读数）",
+      "declared": [
+        {
+          "key": "freeBytes",
+          "comparator": "atLeast",
+          "value": 1
+        }
+      ],
+      "observed": {
+        "freeBytes": 174840610816,
+        "blockSize": 4096
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes",
+      "scenario": "磁盘不足",
+      "kind": "behaviour",
+      "method": "injected",
+      "injectedCode": "ENOSPC",
+      "subject": "atomic-file.ts 的 replace 分支在写盘报 ENOSPC 时",
+      "declared": [
+        {
+          "key": "errorCode",
+          "comparator": "equals",
+          "value": "ENOSPC"
+        },
+        {
+          "key": "targetBytesUnchanged",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "temporaryFilesLeftBehind",
+          "comparator": "equals",
+          "value": 0
+        },
+        {
+          "key": "directoryEntriesUnchanged",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "errorCode": "ENOSPC",
+        "targetBytesUnchanged": true,
+        "temporaryFilesLeftBehind": 0,
+        "directoryEntriesUnchanged": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "disk-full-atomic-create-leaves-no-target",
+      "scenario": "磁盘不足",
+      "kind": "behaviour",
+      "method": "injected",
+      "injectedCode": "ENOSPC",
+      "subject": "atomic-file.ts 的 create 分支在写盘报 ENOSPC 时",
+      "declared": [
+        {
+          "key": "errorCode",
+          "comparator": "equals",
+          "value": "ENOSPC"
+        },
+        {
+          "key": "targetCreated",
+          "comparator": "equals",
+          "value": false
+        },
+        {
+          "key": "temporaryFilesLeftBehind",
+          "comparator": "equals",
+          "value": 0
+        }
+      ],
+      "observed": {
+        "errorCode": "ENOSPC",
+        "targetCreated": false,
+        "temporaryFilesLeftBehind": 0
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "disk-full-audit-append-is-named-and-writes-no-partial-line",
+      "scenario": "磁盘不足",
+      "kind": "behaviour",
+      "method": "injected",
+      "injectedCode": "ENOSPC",
+      "subject": "python-core 隐私审计日志的 append 在写盘报 ENOSPC 时",
+      "declared": [
+        {
+          "key": "errorCode",
+          "comparator": "equals",
+          "value": "SENSITIVE_AUDIT_WRITE_FAILED"
+        },
+        {
+          "key": "completeLinesAfterFailure",
+          "comparator": "equals",
+          "value": 0
+        },
+        {
+          "key": "bytesAfterFailure",
+          "comparator": "equals",
+          "value": 0
+        }
+      ],
+      "observed": {
+        "childExitCode": 0,
+        "conclusionLineReached": true,
+        "bytesAfterFailure": 0,
+        "completeLinesAfterFailure": 0,
+        "errorCode": "SENSITIVE_AUDIT_WRITE_FAILED",
+        "faultMode": "write",
+        "injected": true,
+        "mode": "audit-enospc",
+        "python": "3.12.10"
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "disk-full-audit-append-control-succeeds-without-the-injection",
+      "scenario": "磁盘不足",
+      "kind": "condition",
+      "method": "real",
+      "subject": "同一条 append 在没有注入时的读数（对照）",
+      "declared": [
+        {
+          "key": "appendedLines",
+          "comparator": "equals",
+          "value": 1
+        },
+        {
+          "key": "completeLinesOnDisk",
+          "comparator": "equals",
+          "value": 1
+        }
+      ],
+      "observed": {
+        "childExitCode": 0,
+        "conclusionLineReached": true,
+        "appendedLines": 1,
+        "completeLinesOnDisk": 1,
+        "faultMode": "",
+        "mode": "audit-control",
+        "python": "3.12.10"
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "antivirus-exclusive-handle-is-real",
+      "scenario": "杀毒拦截",
+      "kind": "condition",
+      "method": "real",
+      "subject": "另一个进程以 FileShare.None 持有的真实文件句柄",
+      "declared": [
+        {
+          "key": "holderAcquiredHandle",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "plainOpenRefusedWhileHeld",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "refusalCode",
+          "comparator": "oneOf",
+          "value": [
+            "EBUSY",
+            "EPERM",
+            "EACCES"
+          ]
+        },
+        {
+          "key": "plainOpenSucceededAfterRelease",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "holderAcquiredHandle": true,
+        "refusalCode": "EBUSY",
+        "plainOpenRefusedWhileHeld": true,
+        "holderExited": true,
+        "plainOpenSucceededAfterRelease": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "antivirus-broker-names-the-contention",
+      "scenario": "杀毒拦截",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "PathBroker 在文件被独占持有时（读与摘要）",
+      "declared": [
+        {
+          "key": "inspectCode",
+          "comparator": "oneOf",
+          "value": [
+            "PATH_BUSY"
+          ]
+        },
+        {
+          "key": "hashCode",
+          "comparator": "oneOf",
+          "value": [
+            "PATH_BUSY"
+          ]
+        }
+      ],
+      "observed": {
+        "inspectCode": "PATH_BUSY",
+        "hashCode": "PATH_BUSY"
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "antivirus-atomic-replace-retries-and-recovers-after-release",
+      "scenario": "杀毒拦截",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "atomic-file.ts 的 replace 重试循环与被独占持有的目标文件",
+      "declared": [
+        {
+          "key": "threwWhileHeld",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "thrownCode",
+          "comparator": "oneOf",
+          "value": [
+            "EPERM",
+            "EACCES",
+            "EBUSY"
+          ]
+        },
+        {
+          "key": "renameAttempts",
+          "comparator": "atLeast",
+          "value": 6
+        },
+        {
+          "key": "targetBytesUnchangedAfterFailedAttempts",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "temporaryFilesLeftBehind",
+          "comparator": "equals",
+          "value": 0
+        },
+        {
+          "key": "sameWriteSucceededAfterRelease",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "threwWhileHeld": true,
+        "thrownCode": "EPERM",
+        "elapsedMs": 217,
+        "renameAttempts": 6,
+        "temporaryFilesLeftBehind": 0,
+        "targetBytesUnchangedAfterFailedAttempts": true,
+        "sameWriteSucceededAfterRelease": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    },
+    {
+      "id": "antivirus-readonly-attribute-is-cleared-before-deletion",
+      "scenario": "杀毒拦截",
+      "kind": "behaviour",
+      "method": "real",
+      "subject": "PathBroker 的删除路径与被杀毒软件置为只读的文件",
+      "declared": [
+        {
+          "key": "readonlyAttributeSet",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "removalSucceeded",
+          "comparator": "isTrue"
+        },
+        {
+          "key": "entryGone",
+          "comparator": "isTrue"
+        }
+      ],
+      "observed": {
+        "readonlyAttributeSet": true,
+        "removalSucceeded": true,
+        "entryGone": true
+      },
+      "finished": true,
+      "missingKeys": [],
+      "disagreedKeys": [],
+      "agrees": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "the-five-scenario-names-are-the-task-books-own-words",
+      "passed": true,
+      "detail": "场景名与任务书 T09.2 行逐词逐序相同：断网、普通用户权限、中文长路径、磁盘不足、杀毒拦截（来源 docs/产品设计与分阶段任务书.md）"
+    },
+    {
+      "id": "every-scenario-has-a-condition-probe",
+      "passed": true,
+      "detail": "五个场景各有条件探针：断网×1，普通用户权限×2，中文长路径×1，磁盘不足×2，杀毒拦截×1"
+    },
+    {
+      "id": "every-scenario-has-a-behaviour-reading",
+      "passed": true,
+      "detail": "五个场景各有行为读数：断网×2，普通用户权限×2，中文长路径×3，磁盘不足×3，杀毒拦截×3"
+    },
+    {
+      "id": "every-probe-reached-its-own-conclusion",
+      "passed": true,
+      "detail": "20 条探针全部走到自己的结论（没有探针死在半路被当成绿）"
+    },
+    {
+      "id": "every-injected-probe-names-the-os-error-it-injects",
+      "passed": true,
+      "detail": "3 条注入型读数各自写明注入码：disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes=ENOSPC，disk-full-atomic-create-leaves-no-target=ENOSPC，disk-full-audit-append-is-named-and-writes-no-partial-line=ENOSPC"
+    },
+    {
+      "id": "every-declared-key-was-measured",
+      "passed": true,
+      "detail": "声明的 70 条期望全部有对应的实测键"
+    },
+    {
+      "id": "the-declared-expectations-are-exactly-what-was-observed",
+      "passed": true,
+      "detail": "20 条读数与运行前写下的期望逐键相同"
+    },
+    {
+      "id": "the-offline-condition-was-imposed-rather-than-assumed",
+      "passed": true,
+      "detail": "本机对外网络当前可用（DNS 与 TCP 均通），两个子进程在 socket 被拒后仍完成工作：工作期间连接尝试 0／0 次，对照尝试被守卫拒并计数到 1／1"
+    },
+    {
+      "id": "the-long-path-is-actually-longer-than-the-legacy-limit",
+      "passed": true,
+      "detail": "被测路径长 301 个字符（>260），6 个路径成员每一个都含中文"
+    },
+    {
+      "id": "the-exclusive-handle-was-really-exclusive",
+      "passed": true,
+      "detail": "另一个进程以 FileShare.None 持有该文件时，普通打开被系统拒绝（EBUSY），原子替换重试 217 ms 后放弃并保留原字节，释放后同一打开成功"
+    },
+    {
+      "id": "the-process-holds-no-elevated-rights",
+      "passed": true,
+      "detail": "本进程令牌完整性级别为 S-1-16-8192（非 High），写 Program Files 被拒（EPERM）"
+    },
+    {
+      "id": "a-failed-write-left-no-partial-file",
+      "passed": true,
+      "detail": "四处失败写盘（满盘替换、满盘新建、权限拒绝、独占占用）都没有留下临时文件，两次替换的目标字节未变"
+    },
+    {
+      "id": "no-reading-carries-an-absolute-path-or-case-content",
+      "passed": true,
+      "detail": "产物里没有绝对路径、没有语料正文（构造语料仅以计数与字节数出现）"
+    },
+    {
+      "id": "the-artifact-counts-what-it-lists",
+      "passed": true,
+      "detail": "清单里的 20 条探针与 20 条读数逐一对应，且每条都归在一个被点名的场景下"
+    },
+    {
+      "id": "the-artifact-names-the-channel-it-was-run-in",
+      "passed": true,
+      "detail": "本轮执行通道标为 open，20 条读数连同机器与运行时一并记在 environment"
+    },
+    {
+      "id": "every-reading-declares-how-its-condition-was-realized",
+      "passed": true,
+      "detail": "20 条读数中 17 条由操作系统真实产生，3 条是声明式注入（disk-full-atomic-replace-names-failure-and-keeps-the-old-bytes、disk-full-atomic-create-leaves-no-target、disk-full-audit-append-is-named-and-writes-no-partial-line）"
+    },
+    {
+      "id": "the-run-left-no-temporary-directory-behind",
+      "passed": true,
+      "detail": "本轮暂存目录（16 项）已整棵删除，运行没有在这台机器上留下被测产物"
+    },
+    {
+      "id": "every-check-explains-itself-in-one-line",
+      "passed": true,
+      "detail": "18 条检查每条都是单行自述、且失败的检查用的是否定式"
+    }
+  ],
+  "failedCheckIds": [],
+  "redactions": [],
+  "knownLimitations": [
+    "本机无法在不申请管理员权限、不侵占其他卷数据的前提下制造真实的 ENOSPC：磁盘不足一项由被测进程内、最窄接缝上的故障注入实现，注入值使用真实的 ENOSPC（errno 28），并由 artifacts 逐条记录 method=injected 与 injectedCode。真实满盘复现需要专用暂存卷或虚拟机。",
+    "断网一项不依赖本机是否联网：条件读数先记录本机当前**可以**对外连通，再在子进程内拒绝对外 socket 并计数，因此绿的含义是「在被拒绝的网络下完成」，不是「本机恰好没网」。这不是物理断网（拔网线／断网卡）的替代品。",
+    "普通用户权限一项在**本机唯一交互账户的非提升进程**下测得（令牌完整性级别为中等，Administrators 组为仅用于拒绝），这是 UAC 下的常态，也是「无管理员权限」的真实形态；没有第二个标准用户账户可登录，故这不是「另一名标准用户」的读数。另外，本产品的**工作区位置由用户选择**（`workspace-controller.ts` 由对话框取得根目录），不存在「应用固定写在用户目录下」这一可测主张，故本项测的是权限本身而不是落点，并另行测量「机器级位置被拒绝且错误有名」。",
+    "中文长路径一项的路径由本板块构造，长度超过 260；但本机注册表 LongPathsEnabled=1，因此「普通 Win32 调用会失败」这一对照在本机不成立，本项判据落在产品自己的前缀化与身份校验（PATH_CHANGED／PATH_INVALID／PATH_LIMIT）上，而不是落在操作系统阈值上。",
+    "杀毒拦截一项用另一个进程以 FileShare.None 持有的真实句柄与只读属性代表杀毒软件的两种行为，不是与某个真实杀毒产品的联调；被独占持有时的读数取自真实的 ERROR_SHARING_VIOLATION。",
+    "本板块只测量与取证，不改动产品代码。若读数与产品原则（失败即关闭、原件不可变）冲突，本板块登记为限制并把复现命令交给后续任务，不在本任务内改产品。"
+  ],
+  "temporaryRemoved": true,
+  "sourceSha256": {
+    "tools/environment/scenarios.mjs": "42ece4023ff762e3dc389b47129b67f8edeee8d8ebbf5a3553c289223a380fa0",
+    "tools/environment/run-environment-acceptance.mjs": "fe4171b85021c4de6475c08dae3aa256a59b9bec4dabdc6b241ecb3305423c04",
+    "tools/environment/guards/net_guard.cjs": "2546571fb1232ec7405d06095618b433b3d6e6adce70402e9140eb761ae1a76c",
+    "tools/environment/guards/fault_guard.py": "ae099ccd673a8e4c0cba9d2f100f062340e68ac281ee9531010d686d140301ff",
+    "tools/environment/probes/node-work-probe.mjs": "12d53847d0ca7386463063d4a8a10d32021975572b5ba52a35ea6e7ddc4f162b",
+    "tools/environment/probes/python_work_probe.py": "5d858f0d231bf5f3f5ce77136c4c5627f2121b387b9d66cdd4cb4d53b8f37dcd",
+    "tools/environment/probes/hold-exclusive.ps1": "b5ef2c93fb3c6fa101c789de841abfa4222d67993037d52d36e8d63b5168941c",
+    "desktop/electron/workspace/atomic-file.ts": "b5e7a46b2fdd1388c823b14c40b263304e3ff42a982ab5d8a2213e247c3e2bee",
+    "desktop/electron/workspace/layout.ts": "7b75c3874c0b0c78d43e2c44118eccb8e304b52aa635c266a7c9dd623d4d92fc",
+    "desktop/electron/paths/native-broker.ts": "32e2263d49339d37dbd4fa87abe56a1ffe301bd6df54adfb8623fc50b4d446ab",
+    "python-core/desensitizer_core/sensitive/audit.py": "86c54ce7e65226f9001e191d894efff1c52d97a27931f6e70bca3a31d53ef536",
+    "tests/product/environment-acceptance-contract.test.mjs": "e45ef13808b5c1e3c5acee91d611908c9b5d186d78521de20abe75607c1f76be"
+  }
+}

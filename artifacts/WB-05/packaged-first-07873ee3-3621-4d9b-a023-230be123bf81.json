@@ -1,0 +1,281 @@
+{
+  "session": "first",
+  "identity": {
+    "declared": {
+      "name": "legal-document-desensitizer",
+      "version": "0.1.0",
+      "productName": "法律文书脱敏助手"
+    },
+    "package": {
+      "name": "legal-document-desensitizer",
+      "version": "0.1.0",
+      "productName": "法律文书脱敏助手"
+    }
+  },
+  "identityMatchesPackage": true,
+  "electron": {
+    "version": "44.1.1",
+    "node": "24.19.0",
+    "runAsNode": null
+  },
+  "app": {
+    "version": "0.1.0",
+    "name": "法律文书脱敏助手",
+    "appPath": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-g6FkJJ\\wb05-packaged-G7RHMq\\first-driver",
+    "isPackaged": false,
+    "localAppData": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-g6FkJJ\\wb05-packaged-G7RHMq\\local"
+  },
+  "dialogs": [
+    {
+      "title": "选择发布父目录（将新建 02_Agent脱敏材料）",
+      "properties": [
+        "openDirectory",
+        "dontAddToRecent"
+      ],
+      "matched": true,
+      "when": "发布父目录",
+      "answer": {
+        "canceled": false,
+        "filePaths": [
+          "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-g6FkJJ\\wb05-packaged-G7RHMq\\case"
+        ]
+      }
+    },
+    {
+      "title": "选择要安全导入的案件材料",
+      "properties": [
+        "openFile",
+        "multiSelections",
+        "dontAddToRecent"
+      ],
+      "matched": true,
+      "when": "案件材料",
+      "answer": {
+        "canceled": false,
+        "filePaths": [
+          "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-g6FkJJ\\wb05-packaged-G7RHMq\\synthetic-small-scan.pdf"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "step": "identity-compared",
+      "matches": true
+    },
+    {
+      "step": "package-entry-imported",
+      "main": "./out/main/index.js"
+    },
+    {
+      "step": "app-ready",
+      "version": "0.1.0",
+      "name": "法律文书脱敏助手"
+    },
+    {
+      "step": "window-created",
+      "count": 1
+    },
+    {
+      "step": "renderer-observed",
+      "loaded": true,
+      "settled": true,
+      "url": "file:///C:/Users/29628/AppData/Local/Temp/wb05-final-temp-g6FkJJ/wb05-packaged-G7RHMq/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html",
+      "observedAfterMs": 116,
+      "lifecycle": [
+        "did-start-loading",
+        "did-finish-load",
+        "console 2 %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://"
+      ]
+    },
+    {
+      "step": "renderer-bridge-reachable",
+      "bridge": [
+        "request",
+        "getStatus",
+        "cancel"
+      ]
+    },
+    {
+      "step": "create",
+      "request": {
+        "action": "create",
+        "caseLabel": "T09.4 全新目录旅程"
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "7c78aa8d-c21a-4aca-a799-6ab60d232a6a",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "9dba9eab-3345-4d80-a9a9-b12b373fdb6a",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished",
+          "storageFormat": "activation-v2"
+        },
+        "cancelled": false
+      }
+    },
+    {
+      "step": "import-files",
+      "request": {
+        "action": "import-files"
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "0909f760-e7e0-4102-a016-bf11ed170a58",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "9dba9eab-3345-4d80-a9a9-b12b373fdb6a",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished",
+          "storageFormat": "activation-v2"
+        },
+        "cancelled": false,
+        "imports": {
+          "documents": [
+            {
+              "materialId": "499284e9-2c88-42b4-9884-d4b9c05749f8",
+              "name": "synthetic-small-scan.pdf",
+              "bytes": 46383,
+              "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+              "extension": ".pdf",
+              "importedAt": "2026-10-09T14:44:34.977Z"
+            }
+          ],
+          "lastBatch": {
+            "batchId": "bfdee605-a98a-4d0e-9016-2d111062e4f3",
+            "importedAt": "2026-10-09T14:44:34.977Z",
+            "accepted": 1,
+            "rejected": []
+          }
+        }
+      }
+    },
+    {
+      "step": "route-material",
+      "request": {
+        "action": "route-material",
+        "mode": "force-mineru",
+        "timeoutMs": 840000
+      },
+      "ok": true,
+      "response": {
+        "protocolVersion": 1,
+        "requestId": "e6ec0ac9-b7d6-473f-8795-2ad45b9d0a8b",
+        "ok": true,
+        "workspace": {
+          "workspaceId": "9dba9eab-3345-4d80-a9a9-b12b373fdb6a",
+          "caseLabel": "T09.4 全新目录旅程",
+          "revision": 1,
+          "publication": "unpublished",
+          "storageFormat": "activation-v2"
+        },
+        "cancelled": false,
+        "route": {
+          "schemaVersion": 1,
+          "policyVersion": "pdf-route-v1",
+          "workspaceId": "9dba9eab-3345-4d80-a9a9-b12b373fdb6a",
+          "materialId": "499284e9-2c88-42b4-9884-d4b9c05749f8",
+          "routeJobId": "35669db0-fc99-4199-92b9-887c6ae7a28c",
+          "completedAt": "2026-10-09T14:44:42.636Z",
+          "durationMs": 6406,
+          "mode": "force-mineru",
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "3.4.5",
+              "durationMs": 4685,
+              "status": "failed",
+              "jobId": "eea8c1e7-8b01-467d-b67f-770002419f25",
+              "errorCode": "ISOLATION_REQUIRED"
+            }
+          ],
+          "status": "failed",
+          "finalEngine": null,
+          "errorCode": "ISOLATION_REQUIRED",
+          "failureStage": "engine",
+          "productionReady": false,
+          "sample": null,
+          "quality": null
+        }
+      }
+    },
+    {
+      "step": "materials-routed",
+      "count": 1,
+      "routes": [
+        {
+          "name": "synthetic-small-scan.pdf",
+          "materialId": "499284e9-2c88-42b4-9884-d4b9c05749f8",
+          "mode": "force-mineru",
+          "status": "failed",
+          "finalEngine": null,
+          "durationMs": 6406,
+          "attempts": [
+            {
+              "engine": "mineru",
+              "engineVersion": "3.4.5",
+              "status": "failed",
+              "jobId": "eea8c1e7-8b01-467d-b67f-770002419f25",
+              "durationMs": 4685
+            }
+          ],
+          "quality": null
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "phase": "completed",
+  "packageMain": "./out/main/index.js",
+  "renderer": {
+    "loaded": true,
+    "settled": true,
+    "url": "file:///C:/Users/29628/AppData/Local/Temp/wb05-final-temp-g6FkJJ/wb05-packaged-G7RHMq/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/out/renderer/index.html",
+    "observedAfterMs": 116,
+    "lifecycle": [
+      "did-start-loading",
+      "did-finish-load",
+      "console 2 %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://"
+    ],
+    "bridge": [
+      "request",
+      "getStatus",
+      "cancel"
+    ]
+  },
+  "workspaceId": "9dba9eab-3345-4d80-a9a9-b12b373fdb6a",
+  "imported": [
+    {
+      "materialId": "499284e9-2c88-42b4-9884-d4b9c05749f8",
+      "name": "synthetic-small-scan.pdf",
+      "bytes": 46383,
+      "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828",
+      "extension": ".pdf"
+    }
+  ],
+  "routes": [
+    {
+      "name": "synthetic-small-scan.pdf",
+      "materialId": "499284e9-2c88-42b4-9884-d4b9c05749f8",
+      "mode": "force-mineru",
+      "status": "failed",
+      "finalEngine": null,
+      "durationMs": 6406,
+      "attempts": [
+        {
+          "engine": "mineru",
+          "engineVersion": "3.4.5",
+          "status": "failed",
+          "jobId": "eea8c1e7-8b01-467d-b67f-770002419f25",
+          "durationMs": 4685
+        }
+      ],
+      "quality": null
+    }
+  ]
+}

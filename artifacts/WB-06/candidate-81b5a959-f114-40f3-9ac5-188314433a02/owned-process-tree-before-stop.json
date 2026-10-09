@@ -1,0 +1,74 @@
+[
+  {
+    "Name": "node.exe",
+    "ProcessId": 27684,
+    "ParentProcessId": 13160,
+    "CommandLine": "C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe tools/regression/run-full-regression.mjs --fresh --target-timeout-ms=900000 --window-ms=0 --channel=wb06-final-81b5a959-f114-40f3-9ac5-188314433a02"
+  },
+  {
+    "Name": "node.exe",
+    "ProcessId": 27492,
+    "ParentProcessId": 27684,
+    "CommandLine": "C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe --test --test-reporter=tap tests/product/wb05-case-business.test.mjs"
+  },
+  {
+    "Name": "conhost.exe",
+    "ProcessId": 30532,
+    "ParentProcessId": 27492,
+    "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+  },
+  {
+    "Name": "node.exe",
+    "ProcessId": 31196,
+    "ParentProcessId": 27492,
+    "CommandLine": "C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe --use-largepages=off --trace-event-file-pattern=node_trace.${rotation}.log --v8-pool-size=4 --node-snapshot --cpu-prof-interval=1000 --report-signal=SIGUSR2 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --secure-heap=0 --secure-heap-min=2 --stack-trace-limit=10 --test-isolation=process --network-family-autoselection-attempt-timeout=250 --experimental-addon-modules --heapsnapshot-near-heap-limit=0 --heap-prof-interval=524288 --max-http-header-size=16384 --test-concurrency=0 --test-timeout=0 --test-coverage-branches=0 --test-coverage-functions=0 --test-coverage-lines=0 --watch-kill-signal=SIGTERM --inspect-port=127.0.0.1:9229 --inspect-publish-uid=stderr,http tests\\product\\wb05-case-business.test.mjs"
+  },
+  {
+    "Name": "PathBroker.exe",
+    "ProcessId": 30368,
+    "ParentProcessId": 31196,
+    "CommandLine": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\out\\native\\PathBroker.exe"
+  },
+  {
+    "Name": "conhost.exe",
+    "ProcessId": 25520,
+    "ParentProcessId": 30368,
+    "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+  },
+  {
+    "Name": "PathBroker.exe",
+    "ProcessId": 28600,
+    "ParentProcessId": 31196,
+    "CommandLine": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\out\\native\\PathBroker.exe"
+  },
+  {
+    "Name": "conhost.exe",
+    "ProcessId": 27608,
+    "ParentProcessId": 28600,
+    "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+  },
+  {
+    "Name": "PathBroker.exe",
+    "ProcessId": 10548,
+    "ParentProcessId": 31196,
+    "CommandLine": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\out\\native\\PathBroker.exe"
+  },
+  {
+    "Name": "conhost.exe",
+    "ProcessId": 27768,
+    "ParentProcessId": 10548,
+    "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+  },
+  {
+    "Name": "SidecarHost.exe",
+    "ProcessId": 22488,
+    "ParentProcessId": 31196,
+    "CommandLine": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\out\\native\\SidecarHost.exe"
+  },
+  {
+    "Name": "conhost.exe",
+    "ProcessId": 11060,
+    "ParentProcessId": 22488,
+    "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+  }
+]

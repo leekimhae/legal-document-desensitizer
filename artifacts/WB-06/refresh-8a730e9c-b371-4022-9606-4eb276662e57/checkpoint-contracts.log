@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: project entry links resolve inside this checkout without requiring local runtime assets
+ok 1 - project entry links resolve inside this checkout without requiring local runtime assets
+  ---
+  duration_ms: 22.5878
+  type: 'test'
+  ...
+# Subtest: README current stage matches the authoritative roadmap instead of a historical handoff
+ok 2 - README current stage matches the authoritative roadmap instead of a historical handoff
+  ---
+  duration_ms: 1.7441
+  type: 'test'
+  ...
+# Subtest: initial project guidance remains bounded as historical records accumulate
+ok 3 - initial project guidance remains bounded as historical records accumulate
+  ---
+  duration_ms: 0.9855
+  type: 'test'
+  ...
+# Subtest: default product test invocation serializes files before opening shared native hosts
+ok 4 - default product test invocation serializes files before opening shared native hosts
+  ---
+  duration_ms: 0.8518
+  type: 'test'
+  ...
+# Subtest: default test entry builds native hosts and runs Demo after the product suites succeed
+ok 5 - default test entry builds native hosts and runs Demo after the product suites succeed
+  ---
+  duration_ms: 0.0864
+  type: 'test'
+  ...
+# Subtest: Git preserves WB06 receipt and child-log bytes without text conversion
+ok 6 - Git preserves WB06 receipt and child-log bytes without text conversion
+  ---
+  duration_ms: 65.9077
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 265.0059

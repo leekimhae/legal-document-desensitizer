@@ -1,0 +1,45 @@
+{
+  "task": "WB-06",
+  "scope": "local-windows-synthetic-candidate",
+  "runId": "81b5a959-f114-40f3-9ac5-188314433a02",
+  "base": "9b7c6aa0f994254047479aecd55b8febdd69156a",
+  "status": "incomplete",
+  "closed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "startedAt": "2026-10-09T01:32:45.7524571Z",
+  "endedAt": "2026-10-09T01:43:09.6602364Z",
+  "sourceCount": 1212,
+  "steps": [
+    {
+      "isolated": {
+        "startedAt": "2026-10-09T01:32:45.83Z",
+        "endedAt": "2026-10-09T01:43:09.207Z",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-NmpDPc",
+        "managedCacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-NmpDPc\\library-cache-FHwSZG",
+        "managedCacheRemoved": false,
+        "childExitCode": 1,
+        "signal": null,
+        "removed": false,
+        "exitCode": 1,
+        "failure": null
+      },
+      "seconds": 623.4604177,
+      "log": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\candidate-81b5a959-f114-40f3-9ac5-188314433a02\\full-regression.log",
+      "name": "full-regression",
+      "startedAt": "2026-10-09T01:32:45.7640728Z",
+      "exitCode": 1,
+      "logSha256": "e0a6f5345428813b237dcb6d3c99135197b24c34033a71bd0c0add18292b749b",
+      "endedAt": "2026-10-09T01:43:09.2244788Z"
+    }
+  ],
+  "cleanup": {
+    "nativeAfter": [],
+    "newWorkspaceDirectories": [],
+    "nativeBefore": []
+  },
+  "failure": "full-regression failed",
+  "sourcesEqual": true,
+  "sourceDrift": [],
+  "addedSources": []
+}

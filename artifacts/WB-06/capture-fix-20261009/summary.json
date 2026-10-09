@@ -1,0 +1,116 @@
+{
+  "task": "WB-06",
+  "scope": "test-fixture-capture-fix",
+  "checkedAt": "2026-10-09T03:01:55.0976728Z",
+  "base": "c45b54743e5c00213b9321fb3f04dd977746a9b7",
+  "modifiedSources": [
+    {
+      "path": "tests/product/fixtures/migration-electron.cjs",
+      "sha256": "1f0124ade7c283d58f66603453e830a53bceaa5ca59c071cca1ad4e86886bdc1"
+    },
+    {
+      "path": "tests/product/wb05-migration-ui.test.mjs",
+      "sha256": "7d2835ccff66000131250d3b08d28b0e6708e8e5dda3e56d64661953b26c7ad1"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "green.isolated.json",
+      "size": 403,
+      "sha256": "e02ce24126742e97e823530a31b5c7e510bf64fc77bea8a6b195528988cd82c1"
+    },
+    {
+      "path": "green.log",
+      "size": 3178,
+      "sha256": "8f160fff0eded04d5c77e6b1d6e0026da84a6fd9bca5be03d3e5e66bd9d46827"
+    },
+    {
+      "path": "red-corrected.cleanup.json",
+      "size": 410,
+      "sha256": "ba3519be794ffbc016646577fed04415b76cfd2521c73ddd9ac2bf8e9c57c494"
+    },
+    {
+      "path": "red-corrected.isolated.json",
+      "size": 405,
+      "sha256": "09750498195ebe3140695b21f867203fc05e13fa28e2b80109833fd3386ecf8d"
+    },
+    {
+      "path": "red-corrected.log",
+      "size": 5421,
+      "sha256": "012f572b43c2ccfd7393ae68ba7477f19936c4a88b5ca0131468ed28dc1e58be"
+    },
+    {
+      "path": "red.cleanup.json",
+      "size": 400,
+      "sha256": "d85eddc02476da2ead528dcaf6b3da9cae533b0401a9005c1ca93c21c6a31fc2"
+    },
+    {
+      "path": "red.isolated.json",
+      "size": 405,
+      "sha256": "00c6c8bc67794cd8bd8c65be9cdb2258369371785d0450610347c85570722b14"
+    },
+    {
+      "path": "red.log",
+      "size": 6396,
+      "sha256": "aed8b2f5533ccfb71bf0a37cd1cd051a3ff32205c31c4e3da3ad2f7cd59dd12f"
+    }
+  ],
+  "initialRed": {
+    "exitCode": 1,
+    "tests": 3,
+    "pass": 0,
+    "fail": 3,
+    "note": "Initial normal case incorrectly assumed outer window width equals PNG content width; original log retained"
+  },
+  "correctedRed": {
+    "exitCode": 1,
+    "tests": 3,
+    "pass": 1,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "note": "Original one-shot capture: transient fails with UnknownVizError; persistent exit1, no success marker/PNG, and only1 attempt instead of3"
+  },
+  "green": {
+    "exitCode": 0,
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "normalAttempts": 1,
+    "transientAttempts": 3,
+    "persistentAttempts": 3,
+    "expectedPersistentChildExitCode": 1,
+    "normalPng": "1350x935",
+    "transientPng": "1350x935"
+  },
+  "cleanup": {
+    "migrationElectron": [],
+    "roots": [
+      {
+        "receipt": "red.isolated.json",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-EVeBLO",
+        "rootExists": false,
+        "cacheExists": false
+      },
+      {
+        "receipt": "red-corrected.isolated.json",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-bOXRvm",
+        "rootExists": false,
+        "cacheExists": false
+      },
+      {
+        "receipt": "green.isolated.json",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-LkqOMN",
+        "rootExists": false,
+        "cacheExists": false
+      }
+    ]
+  },
+  "limits": [
+    "No formal full regression or pnpm test run by this subtask; root owns those gates",
+    "No product code, GPU flags, deadlines or shared capture helper changed",
+    "No commit created by subagent"
+  ]
+}

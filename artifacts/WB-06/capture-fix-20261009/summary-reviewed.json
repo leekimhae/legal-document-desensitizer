@@ -1,0 +1,59 @@
+{
+  "task": "WB-06",
+  "scope": "reviewed-capture-fixture-fix",
+  "checkedAt": "2026-10-09T03:03:49.9488169Z",
+  "base": "c45b54743e5c00213b9321fb3f04dd977746a9b7",
+  "reviewFinding": "Normal real capture could recover after2/3 attempts but old assertion required exactly1",
+  "reviewedChange": "Normal allows1..3 attempts; transient/persistent injected modes still require exactly3",
+  "sources": [
+    {
+      "path": "tests/product/fixtures/migration-electron.cjs",
+      "sha256": "1f0124ade7c283d58f66603453e830a53bceaa5ca59c071cca1ad4e86886bdc1"
+    },
+    {
+      "path": "tests/product/wb05-migration-ui.test.mjs",
+      "sha256": "bde81024a30d53505fc5dc0fd20d267e0f4342222efbd53b9e0a2d75c2052718"
+    }
+  ],
+  "originalEvidenceUnchanged": true,
+  "evidence": [
+    {
+      "path": "green-reviewed.log",
+      "sha256": "8bb357f36c28cb99eb0f0d62eac7b865e296855c09585acd08f2961b618afee1"
+    },
+    {
+      "path": "green-reviewed.isolated.json",
+      "sha256": "b0ec6caa9fadb65c8c27e1794212e4d16502dc635ca36055c17ac8a216f500c6"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "1b0cb6c1c3a02c99e555ec7fff7b6ffdebb04f45aa0577fcfb0b6676f3275e55"
+    }
+  ],
+  "verification": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "normalAllowedAttempts": [
+      1,
+      2,
+      3
+    ],
+    "normalObservedAttempts": 1,
+    "transientAttempts": 3,
+    "persistentAttempts": 3,
+    "persistentChildExitCode": 1,
+    "persistentScreenshotAbsent": true,
+    "persistentSuccessMarkerAbsent": true
+  },
+  "cleanup": {
+    "receiptRemoved": true,
+    "managedCacheRemoved": true,
+    "rootExists": false,
+    "cacheExists": false
+  },
+  "committed": false
+}

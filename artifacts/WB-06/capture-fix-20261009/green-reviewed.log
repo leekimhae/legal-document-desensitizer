@@ -1,0 +1,68 @@
+TAP version 13
+# Subtest: portable journey screenshot retries a transient Viz capture failure
+ok 1 - portable journey screenshot retries a transient Viz capture failure
+  ---
+  duration_ms: 0.9651
+  type: 'test'
+  ...
+# Subtest: portable journey screenshot keeps a persistent capture failure visible
+ok 2 - portable journey screenshot keeps a persistent capture failure visible
+  ---
+  duration_ms: 0.3764
+  type: 'test'
+  ...
+# migration-ui-stage:load
+# migration-ui-stage:business
+# migration-ui-stage:capture:business-passed
+# migration-capture-attempt:normal:1
+# migration-ui-passed
+# migration-ui-png:1350x935:145923:3f7df05fd45f3abf8b55427b8da5ba63d0777ba1d99b931a5305ac580c0e8798
+# migration-ui-temp-removed:normal
+# Subtest: WB05 migration UI gates legacy stages, requires explicit consent, retains unknown identity and retry token
+ok 3 - WB05 migration UI gates legacy stages, requires explicit consent, retains unknown identity and retry token
+  ---
+  duration_ms: 2504.2569
+  type: 'test'
+  ...
+# migration-ui-stage:load
+# migration-ui-stage:business
+# migration-ui-stage:capture:business-passed
+# migration-capture-attempt:transient:1
+# migration-capture-attempt:transient:2
+# migration-capture-attempt:transient:3
+# migration-ui-passed
+# migration-ui-png:1350x935:22934:aa68946518d956f9a945ae12315c838162fd80b2306064d8aad90fc37b51b5ab
+# migration-ui-temp-removed:transient
+# Subtest: WB05 migration UI retries two transient Viz failures and captures the real window on attempt three
+ok 4 - WB05 migration UI retries two transient Viz failures and captures the real window on attempt three
+  ---
+  duration_ms: 2823.4651
+  type: 'test'
+  ...
+# migration-ui-stage:load
+# migration-ui-stage:business
+# migration-ui-stage:capture:business-passed
+# migration-capture-attempt:persistent:1
+# migration-capture-attempt:persistent:2
+# migration-capture-attempt:persistent:3
+# migration-ui-error:capture Error: UnknownVizError
+#     at Object.capturePage (C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\fixtures\\migration-electron.cjs:21:66)
+#     at capturePagePng (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/portable/journey/capture-page.mjs:7:33)
+#     at async C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\tests\\product\\fixtures\\migration-electron.cjs:25:31
+# migration-ui-temp-removed:persistent
+# Subtest: WB05 migration UI keeps persistent Viz failure visible without a screenshot or success marker
+ok 5 - WB05 migration UI keeps persistent Viz failure visible without a screenshot or success marker
+  ---
+  duration_ms: 2775.5043
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8353.9024
+{"startedAt":"2026-10-09T03:03:15.059Z","endedAt":"2026-10-09T03:03:23.513Z","tempRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-sTChHv","managedCacheRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-sTChHv\\library-cache-HkHejf","managedCacheRemoved":true,"childExitCode":0,"signal":null,"removed":true,"exitCode":0,"failure":null}

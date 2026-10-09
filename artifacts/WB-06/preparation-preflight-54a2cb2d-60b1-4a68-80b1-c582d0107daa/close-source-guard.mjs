@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,access,readdir} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {dirname,join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {captureInventory,sha} from '../prepare-fix-20261009/source-inventory.mjs';
+const here=dirname(fileURLToPath(import.meta.url)),repo=resolve(here,'../../..');
+const json=async path=>JSON.parse(await readFile(path,'utf8'));
+const state=await json(join(here,'status.json')),before=await json(join(here,'sources-before.json'));
+assert.equal(state.status,'incomplete');assert.match(state.failure,/ENOENT.*out/);
+assert.equal(state.steps.length,5);
+for(const step of state.steps){for(const [key,value]of Object.entries({exitCode:0,signal:null,launchError:null}))assert.equal(step[key],value);for(const [key,value]of Object.entries({exitCode:0,childExitCode:0,signal:null,failure:null,removed:true,managedCacheRemoved:true}))assert.equal(step.isolated[key],value);
+  for(const path of [step.isolated.tempRoot,step.isolated.managedCacheRoot])await assert.rejects(access(path),{code:'ENOENT'});
+  assert.equal(sha(await readFile(join(here,step.log))),step.logSha256);
+}
+const after=await captureInventory(repo);assert.equal(Object.keys(after).length,1319);
+const changed=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(path=>before[path]!==after[path]);
+assert.deepEqual(changed.filter(path=>!/^out\/(main|preload|renderer)\//.test(path)),[]);
+const anchor=await json(join(repo,'artifacts/WB-06/resume-a97a0b7d-d9ad-4e53-96d9-11ca5ca6c022/interruption.json'));
+for(const [name,hash]of Object.entries(anchor.originalRawSha256))assert.equal(sha(await readFile(join(repo,'artifacts/WB-06/final-a7ea56d5-6360-44b0-8bf3-08ce510d7d6d',name))),hash);
+const row=spawnSync('powershell.exe',['-NoProfile','-Command',"$ErrorActionPreference='Stop'; @(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(SidecarHost|MineruHost|MarkItDownHost|PathBroker|AppContainerHarness|SecretPrompt)\\.exe$' -or ($_.Name -eq 'python.exe' -and $_.CommandLine -match '2026案件脱敏软件|wb05-final-temp-') } | Select-Object ProcessId,Name) | ConvertTo-Json -Compress"],{encoding:'utf8',windowsHide:true});
+assert.equal(row.error,undefined);assert.equal(row.status,0,row.stderr);const native=row.stdout.trim()?JSON.parse(row.stdout):[];assert.deepEqual(native,[]);
+const directories={};for(const path of Object.keys(state.cleanup.workspaceBefore))directories[path]=(await readdir(join(repo,path),{withFileTypes:true})).filter(e=>e.isDirectory()).map(e=>e.name).sort();
+assert.deepEqual(directories,state.cleanup.workspaceBefore);
+const grantLog=await readFile(join(here,'path-grants.log'),'utf8');assert.match(grantLog,/ℹ pass 33\b/);assert.match(grantLog,/ℹ fail 0\b/);assert.match(grantLog,/ℹ cancelled 0\b/);assert.match(grantLog,/ℹ skipped 0\b/);
+await writeFile(join(here,'sources-after-closure.json'),JSON.stringify(after,null,2)+'\n');
+const receipt={task:'WB-06',scope:'independent closure of preflight source collector failure; original raw retained',at:new Date().toISOString(),status:'targeted-preflight-closure-passed',closed:false,formalAcceptance:false,productionReady:false,powerLossTested:false,originalStatusSha256:sha(await readFile(join(here,'status.json'))),originalOrchestratorSha256:sha(await readFile(join(here,'run-preflight.mjs'))),sourcesBeforeSha256:sha(await readFile(join(here,'sources-before.json'))),sourcesAfterSha256:sha(await readFile(join(here,'sources-after-closure.json'))),sourceCount:1319,inventorySha256:sha(JSON.stringify(after)),productSourcesEqual:true,expectedBuildPayloadChanges:changed,oldRawPreserved:true,nativeAfterCount:0,workspaceDirectoriesEqual:true,ownedTempAbsent:true,commands:state.steps.map(s=>({name:s.name,exitCode:s.exitCode,childExitCode:s.isolated.childExitCode,removed:s.isolated.removed,managedCacheRemoved:s.isolated.managedCacheRemoved,logSha256:s.logSha256})),pathGrantCases:{pass:33,fail:0,cancelled:0,skipped:0},limitation:'This is targeted preflight proof, not complete WB-06 acceptance. The original source guard remains incomplete because it pinned old generated chunk names.'};
+await writeFile(join(here,'preflight-source-closure.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify({status:receipt.status,sourceCount:1319,productSourcesEqual:true,buildPayloadChanges:changed.length,nativeAfterCount:0,pathGrants:33,closed:false}));

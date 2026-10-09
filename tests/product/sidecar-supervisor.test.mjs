@@ -5,6 +5,8 @@ import { FrameDecoder, SidecarConversation, encodeFrame } from '../../desktop/el
 import { EventEmitter } from 'node:events';
 import { superviseConversation } from '../../desktop/electron/sidecar/supervisor.ts';
 import { HostFrameDecoder,hostFrame } from '../../desktop/electron/sidecar/host-transport.ts';
+import * as caseEngineSession from '../../desktop/electron/case/engine-session.ts';
+import { PathError } from '../../desktop/electron/paths/native-broker.ts';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 class ControlledHost extends EventEmitter {
@@ -23,6 +25,133 @@ async function running({timeoutMs=5000,revoke=async()=>{}}={}) {
   const finish=async(exitCode=0,stderrBytes=0)=>{event('exited',{exitCode,stderrBytes,treeReaped:true});await tick();if(!host.killed){event('cleaned',{runtimeAclRemoved:true,profileDeleted:true});await tick();}};
   return {host,input,abort,result,event,finish};
 }
+
+// Exercise real supervision at minute boundaries without sleeping for minutes.
+// Only the external host and time source are controlled; phase transitions,
+// conversation deadlines, cancellation and cleanup use the production code.
+function preparingCase(t, { timeoutMs = 180_000, onPrepared = async () => {}, onExited = async () => {} } = {}) {
+  assert.equal(typeof caseEngineSession.caseEngineBudgets, 'function',
+    'case jobs do not yet expose the bounded preparation policy');
+  const budgets = caseEngineSession.caseEngineBudgets(timeoutMs);
+  let now = 0;
+  t.mock.method(performance, 'now', () => now);
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  const host = new ControlledHost();
+  const input = { ...request(), method: 'core.status', params: {}, timeoutMs };
+  const abort = new AbortController();
+  const result = superviseConversation(host, input, {
+    onPrepared, onExited, workingDirectory: 'C:\\private', signal: abort.signal,
+    prepareTimeoutMs: budgets.prepareTimeoutMs, cleanupTimeoutMs: 120_000,
+  });
+  result.catch(() => {});
+  t.after(() => { if (host.listenerCount('message') > 0) host.terminate(); });
+  const event = async (event, extra = {}) => {
+    host.emit('message', { protocolVersion: 1, type: 'host', event, jobId: input.jobId, ...extra });
+    await tick();
+  };
+  const advance = async (ms) => { now += ms; t.mock.timers.tick(ms); await tick(); };
+  const prepared = () => event('prepared', { sid: 'S-1-15-2-1-2-3-4-5-6-7' });
+  const cleaned = () => event('cleaned', { runtimeAclRemoved: true, profileDeleted: true });
+  const success = async () => {
+    host.emit('message', { protocolVersion: 1, type: 'result', requestId: input.requestId,
+      jobId: input.jobId, caseId: input.caseId, sequence: 1, result: { core: 'ready' } });
+    await tick();
+    await event('exited', { exitCode: 0, stderrBytes: 0, treeReaped: true });
+    await cleaned();
+    return result;
+  };
+  return { host, input, abort, result, event, advance, prepared, cleaned, success };
+}
+
+test('case preparation after 60 seconds but within its bound runs the worker exactly once', async (t) => {
+  const s = preparingCase(t);
+  await s.advance(61_464);
+  assert.deepEqual(s.host.sent, [], 'a worker or termination was requested before preparation');
+  await s.prepared();
+  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.run']);
+  await s.event('started', { pid: 100 });
+  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.run', 'request']);
+  assert.equal((await s.success()).result.core, 'ready');
+  assert.equal(s.host.sent.filter((message) => message.type === 'host.run').length, 1);
+  assert.equal(s.host.sent.filter((message) => message.type === 'request').length, 1);
+});
+
+test('case preparation beyond its bound refuses a late prepared event and waits for cleanup before TIMEOUT', async (t) => {
+  let revoked = 0, settled = false;
+  const s = preparingCase(t, { onExited: async () => { revoked++; } });
+  void s.result.then(() => { settled = true; }, () => { settled = true; });
+  await s.advance(120_000);
+  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.terminate']);
+  await s.prepared();
+  assert.equal(revoked, 1);
+  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.terminate', 'host.cleanup']);
+  assert.equal(settled, false, 'timeout settled while native cleanup was still outstanding');
+  await s.cleaned();
+  await assert.rejects(s.result, { code: 'TIMEOUT' });
+});
+
+test('case worker receives its full timeout from started after a long preparation', async (t) => {
+  const s = preparingCase(t, { timeoutMs: 60_000 });
+  await s.advance(110_000);
+  await s.prepared();
+  await s.advance(5_000);
+  assert.equal(s.host.sent.some((message) => message.type === 'request'), false);
+  await s.event('started', { pid: 100 });
+  await s.advance(59_990);
+  assert.equal(s.host.sent.some((message) => message.type === 'cancel'), false);
+  await s.advance(10);
+  assert.equal(s.host.sent.find((message) => message.type === 'cancel')?.reason, 'TIMEOUT');
+  await s.event('exited', { exitCode: 1, stderrBytes: 0, treeReaped: true });
+  await s.cleaned();
+  await assert.rejects(s.result, { code: 'TIMEOUT' });
+});
+
+test('case cancellation during preparation never starts a worker and cleans before CANCELLED', async (t) => {
+  let revoked = 0;
+  const s = preparingCase(t, { onExited: async () => { revoked++; } });
+  await s.advance(61_464);
+  s.abort.abort();
+  await s.prepared();
+  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.cleanup']);
+  assert.equal(revoked, 1);
+  await s.cleaned();
+  await assert.rejects(s.result, { code: 'CANCELLED' });
+});
+
+test('an expired case grant refused at prepared prevents every worker frame and still cleans', async (t) => {
+  let revoked = 0;
+  const s = preparingCase(t, {
+    onPrepared: async () => { throw new PathError('PATH_EXPIRED'); },
+    onExited: async () => { revoked++; },
+  });
+  await s.advance(61_464);
+  await s.prepared();
+  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.cleanup']);
+  assert.equal(revoked, 1);
+  await s.cleaned();
+  // The existing supervisor reduces an onPrepared refusal to a fixed transport
+  // error; the timing change must not permit work after the grant refused ACLs.
+  await assert.rejects(s.result, { code: 'PROTOCOL_ERROR' });
+});
+
+test('case preparation timeout with failed revoke retains ISOLATION_REQUIRED precedence', async (t) => {
+  const s = preparingCase(t, { onExited: async () => { throw new PathError('PATH_IO'); } });
+  await s.advance(120_000);
+  await s.prepared();
+  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.terminate']);
+  assert.equal(s.host.killed, true);
+  await assert.rejects(s.result, { code: 'ISOLATION_REQUIRED' });
+});
+
+test('case preparation timeout with missing native cleanup cannot report ordinary TIMEOUT', async (t) => {
+  const s = preparingCase(t);
+  await s.advance(120_000);
+  await s.prepared();
+  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.terminate', 'host.cleanup']);
+  await s.advance(120_000);
+  assert.equal(s.host.killed, true);
+  await assert.rejects(s.result, { code: 'ISOLATION_REQUIRED' });
+});
 
 test('cancel has a bounded grace period, terminates the Job, then waits for cleanup',async()=>{
   const s=await running();s.abort.abort();assert.equal(s.host.sent.at(-1).type,'cancel');

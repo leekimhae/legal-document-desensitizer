@@ -105,7 +105,7 @@ export function decodeFrames(buffer) {
 /** Boot the host the way the supervisor does and read the container SID. */
 export function prepareSid(jobId, installRoot, recoveryRoot) {
   const child = spawnSync(host, [], {
-    encoding: 'buffer', timeout: 60_000,
+    encoding: 'buffer', timeout: 120_000,
     input: framed(JSON.stringify({ protocolVersion: 1, type: 'host.prepare', jobId, installRoot, recoveryRoot })),
   });
   if (child.error) throw child.error;

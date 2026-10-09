@@ -1,0 +1,362 @@
+Base: c42e16910e1af52ce8b6e6713dc98088eda755cb
+Head: working tree after pure GREEN
+ desktop/electron/case/engine-session.ts            |  18 ++-
+ .../product/case-engine-refusal-contract.test.mjs  |  30 +++++
+ tests/product/fixtures/case-engine-chain.mjs       |   2 +-
+ tests/product/sidecar-supervisor.test.mjs          | 129 +++++++++++++++++++++
+ 4 files changed, 176 insertions(+), 3 deletions(-)
+
+diff --git a/desktop/electron/case/engine-session.ts b/desktop/electron/case/engine-session.ts
+index aac8076..dcb3d6d 100644
+--- a/desktop/electron/case/engine-session.ts
++++ b/desktop/electron/case/engine-session.ts
+@@ -19,17 +19,17 @@
+ //     at the boundary rather than trusted on one side of it.
+ 
+ import { randomUUID } from 'node:crypto';
+ import { mkdir } from 'node:fs/promises';
+ import { join } from 'node:path';
+ import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
+ import { importedInputs } from '../import/import-store.ts';
+ import { RouteRecordStore } from '../sidecar/route-record-store.ts';
+-import { NativePathBroker } from '../paths/native-broker.ts';
++import { NativePathBroker, PathError } from '../paths/native-broker.ts';
+ import { PathGrantService } from '../paths/path-grant-service.ts';
+ import { SALT_FILE_RELATIVE } from './passphrase-record.ts';
+ import type { WorkspaceStore } from '../workspace/workspace-store.ts';
+ import { NativeHostTransport } from '../sidecar/host-transport.ts';
+ import { SHARED_ACL_CLEANUP_TIMEOUT_MS } from '../sidecar/service.ts';
+ import { SidecarError, superviseConversation } from '../sidecar/supervisor.ts';
+ import { RegionStageError, removeRegionInput, stageRegionInput,
+   type RegionSourceFile, type RegionStagePayload, type RegionIndexReference } from './region-input-stage.ts';
+@@ -88,16 +88,28 @@ export interface CaseEngineDeps {
+   timeoutMs: number;
+   /** The secret-carrying transport.  Injected rather than constructed here so a
+    *  test can drive the same job against a host that records what it was sent -
+    *  and so "the secret went out on the secret channel" is a checkable claim
+    *  rather than a reading of this function's source. */
+   sendSecret?: SecretSender;
+ }
+ 
++/** Preparation and the worker share the existing one-shot module grant ceiling.
++ *  Keep the supported worker maximum and reserve at least its original minute
++ *  for preparation; this does not renew a grant consumed by earlier staging. */
++export function caseEngineBudgets(workerTimeoutMs: number): {
++  prepareTimeoutMs: number; moduleGrantTtlMs: number;
++} {
++  if (!Number.isInteger(workerTimeoutMs) || workerTimeoutMs < 1 || workerTimeoutMs > 840_000)
++    throw new PathError('PATH_INVALID');
++  const prepareTimeoutMs = Math.min(120_000, 900_000 - workerTimeoutMs);
++  return { prepareTimeoutMs, moduleGrantTtlMs: workerTimeoutMs + prepareTimeoutMs };
++}
++
+ /** The narrow slice of `NativeHostTransport` a secret needs: one call, a Buffer,
+  *  and no return value.  `NativeHostTransport` satisfies it structurally. */
+ export interface SecretSender { sendSecret(secret: Buffer): void }
+ 
+ /** The name the seal's envelope travels under, inside the job's own output
+  *  directory.  It is `sidecar_worker.ENVELOPE_PRODUCT_NAME`, spelled again here
+  *  because the two processes cannot share a constant and Main has to know what to
+  *  look for; `tests/product/case-controller-chain.test.mjs` asserts the two
+@@ -171,16 +183,17 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
+   regionStage?: { payload: RegionStagePayload; sources: readonly RegionSourceFile[];
+     planDigest?: string; releaseId?: string; expectedContextDigest?: string };
+   /** The passphrase, already collected natively (C3) and already validated for
+    *  shape by the caller.  `null` for actions that need no secret. */
+   secret: Buffer | null;
+   signal?: AbortSignal;
+   onProgress?: (stage: string, percent: number) => void;
+ }): Promise<CaseEngineResult> {
++  const budgets = caseEngineBudgets(deps.timeoutMs);
+   const broker = new NativePathBroker();
+   const grants = new PathGrantService(deps.store);
+   const jobId = randomUUID();
+   // `owner` is a binding *identity*, and `bindingSchema` pins it to a uuid: it is
+   // there to be compared for equality, not read.  An earlier version put
+   // `case:<action>` here, which compiles and then fails at the first grant with
+   // `PATH_INVALID` - the action name belongs in the binding's meaning, not in a
+   // field whose only job is to be an unguessable id.  It is fresh per job so that
+@@ -205,17 +218,17 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
+     // would be a second reader of a file the first one already vouched for.
+     const materialIds = (await importedInputs(deps.store, request.caseId)).map((record) => record.materialId);
+     // A seal is the only action that reads the passphrase record - it needs the
+     // salt to reproduce the case key, and that file is where the salt lives.  scan
+     // and resolve never open it, so they are not granted it: the reach a job has is
+     // the reach its action needs, not the union of what any action might need.
+     const extraReads = request.action === 'vault.seal'
+       ? [join(request.caseRoot, ...SALT_FILE_RELATIVE.split('/'))] : [];
+-    const grant = await grants.grantModule(binding, materialIds, Math.max(60_000, deps.timeoutMs + 60_000), extraReads);
++    const grant = await grants.grantModule(binding, materialIds, budgets.moduleGrantTtlMs, extraReads);
+     grantId = grant.id;
+     const outputDirectory = join(request.caseRoot, '02_解析中间产物', jobId);
+     const outputInfo = await broker.inspect(outputDirectory);
+     const caseIdentity = await broker.inspect(request.caseRoot);
+     outputDirectoryForCleanup = outputDirectory;
+     outputIdentityForCleanup = outputInfo.identity;
+     if (request.regionStage) {
+       regionReference = await stageRegionInput(broker, outputDirectory, outputInfo.identity,
+@@ -261,16 +274,17 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
+     const host = new NativeHostTransport(deps.installRoot);
+     // The supervisor requires a signal; the caller's is optional because most
+     // callers cancel through the session rather than through this function.  A
+     // job either has a caller-provided signal or its own, never neither.
+     const controller = new AbortController();
+     const signal = request.signal ?? controller.signal;
+     const resultPromise = superviseConversation(host, frame, {
+       workingDirectory: outputDirectory, signal, onProgress: request.onProgress,
++      prepareTimeoutMs: budgets.prepareTimeoutMs,
+       cleanupTimeoutMs: SHARED_ACL_CLEANUP_TIMEOUT_MS,
+       onPrepared: async (sid) => { await grants.applyAcl(grant.id, binding, sid); },
+       // The secret travels after the job exists and before the worker is asked
+       // for anything, and it travels on the transport's own secret channel - not
+       // as a frame field, which is what keeps it out of any transcript of the
+       // conversation.  "The job exists" is the host's `started` event, not the
+       // earlier `host.prepare` acknowledgement: the host refuses a secret that
+       // arrives before the worker process is running - `DeliverSecret` opens
+diff --git a/tests/product/case-engine-refusal-contract.test.mjs b/tests/product/case-engine-refusal-contract.test.mjs
+index 92ea5ac..f31f70e 100644
+--- a/tests/product/case-engine-refusal-contract.test.mjs
++++ b/tests/product/case-engine-refusal-contract.test.mjs
+@@ -30,22 +30,52 @@ import { spawnSync } from 'node:child_process';
+ import {
+   caseErrorCodeSchema, caseErrorMessages,
+ } from '../../desktop/shared/case-contract.ts';
+ import {
+   sensitivePassphraseCodeSchema, sensitivePolicyCodeSchema, sensitiveResolutionCodeSchema,
+   sensitiveScanCodeSchema, sensitiveVaultCodeSchema,
+ } from '../../desktop/shared/sensitive-contract.ts';
+ import { classifyEngineError, EngineRefusal } from '../../desktop/electron/case/engine-session.ts';
++import * as caseEngineSession from '../../desktop/electron/case/engine-session.ts';
++import { PathError } from '../../desktop/electron/paths/native-broker.ts';
+ import { refusalTaskState } from '../../desktop/electron/case/case-controller.ts';
+ import { SidecarError } from '../../desktop/electron/sidecar/supervisor.ts';
+ 
+ const root = process.cwd();
+ const python = join(root, '.runtime', 'python', 'python.exe');
+ 
++// Literal outcomes pin the preparation/one-shot grant relationship without
++// deriving the expectation from the policy under test.
++for (const [workerTimeoutMs, prepareTimeoutMs, moduleGrantTtlMs] of [
++  [1, 120_000, 120_001],
++  [60_000, 120_000, 180_000],
++  [180_000, 120_000, 300_000],
++  [780_000, 120_000, 900_000],
++  [780_001, 119_999, 900_000],
++  [800_000, 100_000, 900_000],
++  [840_000, 60_000, 900_000],
++]) {
++  test(`case timing reserves bounded preparation for worker budget ${workerTimeoutMs}ms`, () => {
++    assert.equal(typeof caseEngineSession.caseEngineBudgets, 'function',
++      'case jobs do not yet compute an aligned preparation and module grant budget');
++    assert.deepEqual(caseEngineSession.caseEngineBudgets(workerTimeoutMs),
++      { prepareTimeoutMs, moduleGrantTtlMs });
++  });
++}
++
++for (const workerTimeoutMs of [840_001, 900_000, 0, -1, 1.5, NaN, Infinity, -Infinity, undefined, null, '60000']) {
++  test(`case timing rejects invalid worker budget ${String(workerTimeoutMs)} as PATH_INVALID`, () => {
++    assert.equal(typeof caseEngineSession.caseEngineBudgets, 'function',
++      'case jobs do not yet validate the supported worker timing range');
++    assert.throws(() => caseEngineSession.caseEngineBudgets(workerTimeoutMs),
++      (error) => error instanceof PathError && error.code === 'PATH_INVALID');
++  });
++}
++
+ /** The refusal vocabulary of each error class the three case ops can raise.
+  *
+  *  Read out of the classes rather than restated, because a restated list agrees
+  *  with itself no matter what the engine does.  `case_scan` catches
+  *  `ScanError` and `CategoryError`, `case_resolve` catches `ResolutionError` and
+  *  `CategoryError`, and `case_vault_seal` catches `PassphraseError` and
+  *  `VaultError`; anything else the worker raises arrives as `WorkerError`, which
+  *  is `INVALID_REQUEST` and carries no engine vocabulary. */
+diff --git a/tests/product/fixtures/case-engine-chain.mjs b/tests/product/fixtures/case-engine-chain.mjs
+index 987dcc8..5bca0b0 100644
+--- a/tests/product/fixtures/case-engine-chain.mjs
++++ b/tests/product/fixtures/case-engine-chain.mjs
+@@ -100,17 +100,17 @@ export function decodeFrames(buffer) {
+     at += 4 + size;
+   }
+   return out;
+ }
+ 
+ /** Boot the host the way the supervisor does and read the container SID. */
+ export function prepareSid(jobId, installRoot, recoveryRoot) {
+   const child = spawnSync(host, [], {
+-    encoding: 'buffer', timeout: 60_000,
++    encoding: 'buffer', timeout: 120_000,
+     input: framed(JSON.stringify({ protocolVersion: 1, type: 'host.prepare', jobId, installRoot, recoveryRoot })),
+   });
+   if (child.error) throw child.error;
+   const events = decodeFrames(child.stdout ?? Buffer.alloc(0));
+   const prepared = events.find((event) => event.event === 'prepared');
+   if (!prepared) throw Error(`no prepared event: ${JSON.stringify(events)}`);
+   return prepared.sid;
+ }
+diff --git a/tests/product/sidecar-supervisor.test.mjs b/tests/product/sidecar-supervisor.test.mjs
+index ead1bc4..2ca6059 100644
+--- a/tests/product/sidecar-supervisor.test.mjs
++++ b/tests/product/sidecar-supervisor.test.mjs
+@@ -1,15 +1,17 @@
+ import assert from 'node:assert/strict';
+ import { randomUUID } from 'node:crypto';
+ import test from 'node:test';
+ import { FrameDecoder, SidecarConversation, encodeFrame } from '../../desktop/electron/ipc/sidecar-codec.ts';
+ import { EventEmitter } from 'node:events';
+ import { superviseConversation } from '../../desktop/electron/sidecar/supervisor.ts';
+ import { HostFrameDecoder,hostFrame } from '../../desktop/electron/sidecar/host-transport.ts';
++import * as caseEngineSession from '../../desktop/electron/case/engine-session.ts';
++import { PathError } from '../../desktop/electron/paths/native-broker.ts';
+ 
+ const tick=()=>new Promise(resolve=>setImmediate(resolve));
+ class ControlledHost extends EventEmitter {
+   sent=[];killed=false;
+   send(message){this.sent.push(message);this.emit('sent',message);}
+   close(){this.emit('close',0);}
+   terminate(){this.killed=true;this.emit('close',1);}
+ }
+@@ -19,16 +21,143 @@ async function running({timeoutMs=5000,revoke=async()=>{}}={}) {
+   // Attach rejection immediately, including tests which deliberately kill the host.
+   result.catch(()=>{});
+   const event=(event,extra={})=>host.emit('message',{protocolVersion:1,type:'host',event,jobId:input.jobId,...extra});
+   event('prepared',{sid:'S-1-15-2-1-2-3-4-5-6-7'});await tick();event('started',{pid:100});await tick();
+   const finish=async(exitCode=0,stderrBytes=0)=>{event('exited',{exitCode,stderrBytes,treeReaped:true});await tick();if(!host.killed){event('cleaned',{runtimeAclRemoved:true,profileDeleted:true});await tick();}};
+   return {host,input,abort,result,event,finish};
+ }
+ 
++// Exercise real supervision at minute boundaries without sleeping for minutes.
++// Only the external host and time source are controlled; phase transitions,
++// conversation deadlines, cancellation and cleanup use the production code.
++function preparingCase(t, { timeoutMs = 180_000, onPrepared = async () => {}, onExited = async () => {} } = {}) {
++  assert.equal(typeof caseEngineSession.caseEngineBudgets, 'function',
++    'case jobs do not yet expose the bounded preparation policy');
++  const budgets = caseEngineSession.caseEngineBudgets(timeoutMs);
++  let now = 0;
++  t.mock.method(performance, 'now', () => now);
++  t.mock.timers.enable({ apis: ['setInterval'] });
++  const host = new ControlledHost();
++  const input = { ...request(), method: 'core.status', params: {}, timeoutMs };
++  const abort = new AbortController();
++  const result = superviseConversation(host, input, {
++    onPrepared, onExited, workingDirectory: 'C:\\private', signal: abort.signal,
++    prepareTimeoutMs: budgets.prepareTimeoutMs, cleanupTimeoutMs: 120_000,
++  });
++  result.catch(() => {});
++  t.after(() => { if (host.listenerCount('message') > 0) host.terminate(); });
++  const event = async (event, extra = {}) => {
++    host.emit('message', { protocolVersion: 1, type: 'host', event, jobId: input.jobId, ...extra });
++    await tick();
++  };
++  const advance = async (ms) => { now += ms; t.mock.timers.tick(ms); await tick(); };
++  const prepared = () => event('prepared', { sid: 'S-1-15-2-1-2-3-4-5-6-7' });
++  const cleaned = () => event('cleaned', { runtimeAclRemoved: true, profileDeleted: true });
++  const success = async () => {
++    host.emit('message', { protocolVersion: 1, type: 'result', requestId: input.requestId,
++      jobId: input.jobId, caseId: input.caseId, sequence: 1, result: { core: 'ready' } });
++    await tick();
++    await event('exited', { exitCode: 0, stderrBytes: 0, treeReaped: true });
++    await cleaned();
++    return result;
++  };
++  return { host, input, abort, result, event, advance, prepared, cleaned, success };
++}
++
++test('case preparation after 60 seconds but within its bound runs the worker exactly once', async (t) => {
++  const s = preparingCase(t);
++  await s.advance(61_464);
++  assert.deepEqual(s.host.sent, [], 'a worker or termination was requested before preparation');
++  await s.prepared();
++  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.run']);
++  await s.event('started', { pid: 100 });
++  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.run', 'request']);
++  assert.equal((await s.success()).result.core, 'ready');
++  assert.equal(s.host.sent.filter((message) => message.type === 'host.run').length, 1);
++  assert.equal(s.host.sent.filter((message) => message.type === 'request').length, 1);
++});
++
++test('case preparation beyond its bound refuses a late prepared event and waits for cleanup before TIMEOUT', async (t) => {
++  let revoked = 0, settled = false;
++  const s = preparingCase(t, { onExited: async () => { revoked++; } });
++  void s.result.then(() => { settled = true; }, () => { settled = true; });
++  await s.advance(120_000);
++  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.terminate']);
++  await s.prepared();
++  assert.equal(revoked, 1);
++  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.terminate', 'host.cleanup']);
++  assert.equal(settled, false, 'timeout settled while native cleanup was still outstanding');
++  await s.cleaned();
++  await assert.rejects(s.result, { code: 'TIMEOUT' });
++});
++
++test('case worker receives its full timeout from started after a long preparation', async (t) => {
++  const s = preparingCase(t, { timeoutMs: 60_000 });
++  await s.advance(110_000);
++  await s.prepared();
++  await s.advance(5_000);
++  assert.equal(s.host.sent.some((message) => message.type === 'request'), false);
++  await s.event('started', { pid: 100 });
++  await s.advance(59_990);
++  assert.equal(s.host.sent.some((message) => message.type === 'cancel'), false);
++  await s.advance(10);
++  assert.equal(s.host.sent.find((message) => message.type === 'cancel')?.reason, 'TIMEOUT');
++  await s.event('exited', { exitCode: 1, stderrBytes: 0, treeReaped: true });
++  await s.cleaned();
++  await assert.rejects(s.result, { code: 'TIMEOUT' });
++});
++
++test('case cancellation during preparation never starts a worker and cleans before CANCELLED', async (t) => {
++  let revoked = 0;
++  const s = preparingCase(t, { onExited: async () => { revoked++; } });
++  await s.advance(61_464);
++  s.abort.abort();
++  await s.prepared();
++  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.cleanup']);
++  assert.equal(revoked, 1);
++  await s.cleaned();
++  await assert.rejects(s.result, { code: 'CANCELLED' });
++});
++
++test('an expired case grant refused at prepared prevents every worker frame and still cleans', async (t) => {
++  let revoked = 0;
++  const s = preparingCase(t, {
++    onPrepared: async () => { throw new PathError('PATH_EXPIRED'); },
++    onExited: async () => { revoked++; },
++  });
++  await s.advance(61_464);
++  await s.prepared();
++  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.cleanup']);
++  assert.equal(revoked, 1);
++  await s.cleaned();
++  // The existing supervisor reduces an onPrepared refusal to a fixed transport
++  // error; the timing change must not permit work after the grant refused ACLs.
++  await assert.rejects(s.result, { code: 'PROTOCOL_ERROR' });
++});
++
++test('case preparation timeout with failed revoke retains ISOLATION_REQUIRED precedence', async (t) => {
++  const s = preparingCase(t, { onExited: async () => { throw new PathError('PATH_IO'); } });
++  await s.advance(120_000);
++  await s.prepared();
++  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.terminate']);
++  assert.equal(s.host.killed, true);
++  await assert.rejects(s.result, { code: 'ISOLATION_REQUIRED' });
++});
++
++test('case preparation timeout with missing native cleanup cannot report ordinary TIMEOUT', async (t) => {
++  const s = preparingCase(t);
++  await s.advance(120_000);
++  await s.prepared();
++  assert.deepEqual(s.host.sent.map((message) => message.type), ['host.terminate', 'host.cleanup']);
++  await s.advance(120_000);
++  assert.equal(s.host.killed, true);
++  await assert.rejects(s.result, { code: 'ISOLATION_REQUIRED' });
++});
++
+ test('cancel has a bounded grace period, terminates the Job, then waits for cleanup',async()=>{
+   const s=await running();s.abort.abort();assert.equal(s.host.sent.at(-1).type,'cancel');
+   await new Promise(resolve=>{const timer=setTimeout(()=>assert.fail('No bounded termination'),2500);s.host.on('sent',m=>{if(m.type==='host.terminate'){clearTimeout(timer);resolve();}});});
+   await s.finish(1);await assert.rejects(s.result,{code:'CANCELLED'});assert.equal(s.host.killed,false);
+ });
+ test('timeout sends a protocol cancellation and reaps an unresponsive worker',async()=>{
+   const s=await running({timeoutMs:30});
+   await new Promise(resolve=>{const timer=setTimeout(()=>assert.fail('No timeout termination'),2500);s.host.on('sent',m=>{if(m.type==='host.terminate'){clearTimeout(timer);resolve();}});});
+

@@ -1,0 +1,42 @@
+✔ publisher grant owns only its parent, publication and exact dynamic artifacts (1524.9819ms)
+✔ rollback grant admits only an existing named version without parent tree write (1145.7744ms)
+✔ recovery lease reads every existing version once when adopt is false (1305.618ms)
+✔ recovery lease reads every existing version once when adopt is true (1337.2928ms)
+✔ recovery grant names old staging and next files, then clears their ACLs (1642.2781ms)
+✔ recovery lease restores after restart from a scoped staging scan (959.587ms)
+✔ recovery lease recovers version reads omitted from a rechecksummed journal (897.5371ms)
+✔ large recovery lease remains readable after restart without widening ordinary record reads (20660.0995ms)
+✔ path lease byte budget rejects multibyte overflow before producing a journal (16.9491ms)
+✔ recovery version reads refuse a junction outside the publication root (1299.2764ms)
+✔ recovery version reads refuse replacement after the Main snapshot (1129.2852ms)
+✔ publisher may read only the safe pages named by Main, with no case subtree grant (1512.9255ms)
+✔ publisher safe-text grant names exact files and never inherits onto later private files (2135.3756ms)
+✔ planner ACL grants only named safe text and page reads, with no publication reach (1444.422ms)
+✔ publisher crash recovery purges safe-text ACL even if a rechecksummed journal omits its inventory (1171.6691ms)
+✔ publisher live revoke isolates selected safe page after it is renamed (1586.5432ms)
+✔ publisher live revoke isolates selected safe page after it is replaced (1308.341ms)
+✔ module capabilities expose only selected input files and one job output directory (1631.2218ms)
+✔ module lease renewal starts a fresh bounded execution window without reviving dead grants (1598.7731ms)
+✔ publisher renewal extends only a live grant with the original Main binding (1534.8986ms)
+✔ Agent grant is read-only, disjoint and revocable; links cannot broaden it (1119.4307ms)
+✔ Agent material reference is bound to one listed document and live pointer (1364.8793ms)
+✔ Agent ACL names only committed files and gives version directories no inheritable read (1242.9523ms)
+✔ Agent file renamed during ACL lease retains journal until identity is restored (1433.0443ms)
+✔ Agent file replaced during ACL lease retains journal until identity is restored (1295.0715ms)
+✔ uncommitted inputs and reused job directories cannot obtain module grants (2129.0735ms)
+✔ unresolved ACL journals block new grants and invalid SID identities cannot change permissions (1503.4906ms)
+✔ concurrent grants cannot reuse one AppContainer SID across cases (1694.789ms)
+✔ Agent data policy rejects unknown files, untrusted instructions and noncurrent versions before returning bytes (1366.3849ms)
+✔ current-release reads reject pointer changes and unlisted linked version paths (1496.9082ms)
+✔ Agent Main read rejects same-byte replacement with a new native file identity (1363.7131ms)
+✔ Agent grant rejects manifest paths outside the Agent data policy before any direct ACL (1469.5015ms)
+✔ cleanup failure retains its journal, revokes other targets and cases, and permits cleanup retry (2042.8423ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66083.2269
+{"startedAt":"2026-10-09T13:13:23.457Z","endedAt":"2026-10-09T13:14:29.680Z","tempRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-U4SsIZ","managedCacheRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-U4SsIZ\\library-cache-leG0Gx","managedCacheRemoved":true,"childExitCode":0,"signal":null,"removed":true,"exitCode":0,"failure":null}

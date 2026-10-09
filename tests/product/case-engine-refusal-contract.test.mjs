@@ -35,11 +35,41 @@ import {
   sensitiveScanCodeSchema, sensitiveVaultCodeSchema,
 } from '../../desktop/shared/sensitive-contract.ts';
 import { classifyEngineError, EngineRefusal } from '../../desktop/electron/case/engine-session.ts';
+import * as caseEngineSession from '../../desktop/electron/case/engine-session.ts';
+import { PathError } from '../../desktop/electron/paths/native-broker.ts';
 import { refusalTaskState } from '../../desktop/electron/case/case-controller.ts';
 import { SidecarError } from '../../desktop/electron/sidecar/supervisor.ts';
 
 const root = process.cwd();
 const python = join(root, '.runtime', 'python', 'python.exe');
+
+// Literal outcomes pin the preparation/one-shot grant relationship without
+// deriving the expectation from the policy under test.
+for (const [workerTimeoutMs, prepareTimeoutMs, moduleGrantTtlMs] of [
+  [1, 120_000, 120_001],
+  [60_000, 120_000, 180_000],
+  [180_000, 120_000, 300_000],
+  [780_000, 120_000, 900_000],
+  [780_001, 119_999, 900_000],
+  [800_000, 100_000, 900_000],
+  [840_000, 60_000, 900_000],
+]) {
+  test(`case timing reserves bounded preparation for worker budget ${workerTimeoutMs}ms`, () => {
+    assert.equal(typeof caseEngineSession.caseEngineBudgets, 'function',
+      'case jobs do not yet compute an aligned preparation and module grant budget');
+    assert.deepEqual(caseEngineSession.caseEngineBudgets(workerTimeoutMs),
+      { prepareTimeoutMs, moduleGrantTtlMs });
+  });
+}
+
+for (const workerTimeoutMs of [840_001, 900_000, 0, -1, 1.5, NaN, Infinity, -Infinity, undefined, null, '60000']) {
+  test(`case timing rejects invalid worker budget ${String(workerTimeoutMs)} as PATH_INVALID`, () => {
+    assert.equal(typeof caseEngineSession.caseEngineBudgets, 'function',
+      'case jobs do not yet validate the supported worker timing range');
+    assert.throws(() => caseEngineSession.caseEngineBudgets(workerTimeoutMs),
+      (error) => error instanceof PathError && error.code === 'PATH_INVALID');
+  });
+}
 
 /** The refusal vocabulary of each error class the three case ops can raise.
  *

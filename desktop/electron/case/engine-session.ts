@@ -24,7 +24,7 @@ import { join } from 'node:path';
 import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { importedInputs } from '../import/import-store.ts';
 import { RouteRecordStore } from '../sidecar/route-record-store.ts';
-import { NativePathBroker } from '../paths/native-broker.ts';
+import { NativePathBroker, PathError } from '../paths/native-broker.ts';
 import { PathGrantService } from '../paths/path-grant-service.ts';
 import { SALT_FILE_RELATIVE } from './passphrase-record.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -91,6 +91,18 @@ export interface CaseEngineDeps {
    *  and so "the secret went out on the secret channel" is a checkable claim
    *  rather than a reading of this function's source. */
   sendSecret?: SecretSender;
+}
+
+/** Preparation and the worker share the existing one-shot module grant ceiling.
+ *  Keep the supported worker maximum and reserve at least its original minute
+ *  for preparation; this does not renew a grant consumed by earlier staging. */
+export function caseEngineBudgets(workerTimeoutMs: number): {
+  prepareTimeoutMs: number; moduleGrantTtlMs: number;
+} {
+  if (!Number.isInteger(workerTimeoutMs) || workerTimeoutMs < 1 || workerTimeoutMs > 840_000)
+    throw new PathError('PATH_INVALID');
+  const prepareTimeoutMs = Math.min(120_000, 900_000 - workerTimeoutMs);
+  return { prepareTimeoutMs, moduleGrantTtlMs: workerTimeoutMs + prepareTimeoutMs };
 }
 
 /** The narrow slice of `NativeHostTransport` a secret needs: one call, a Buffer,
@@ -176,6 +188,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
   signal?: AbortSignal;
   onProgress?: (stage: string, percent: number) => void;
 }): Promise<CaseEngineResult> {
+  const budgets = caseEngineBudgets(deps.timeoutMs);
   const broker = new NativePathBroker();
   const grants = new PathGrantService(deps.store);
   const jobId = randomUUID();
@@ -210,7 +223,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     // the reach its action needs, not the union of what any action might need.
     const extraReads = request.action === 'vault.seal'
       ? [join(request.caseRoot, ...SALT_FILE_RELATIVE.split('/'))] : [];
-    const grant = await grants.grantModule(binding, materialIds, Math.max(60_000, deps.timeoutMs + 60_000), extraReads);
+    const grant = await grants.grantModule(binding, materialIds, budgets.moduleGrantTtlMs, extraReads);
     grantId = grant.id;
     const outputDirectory = join(request.caseRoot, '02_解析中间产物', jobId);
     const outputInfo = await broker.inspect(outputDirectory);
@@ -266,6 +279,7 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
     const signal = request.signal ?? controller.signal;
     const resultPromise = superviseConversation(host, frame, {
       workingDirectory: outputDirectory, signal, onProgress: request.onProgress,
+      prepareTimeoutMs: budgets.prepareTimeoutMs,
       cleanupTimeoutMs: SHARED_ACL_CLEANUP_TIMEOUT_MS,
       onPrepared: async (sid) => { await grants.applyAcl(grant.id, binding, sid); },
       // The secret travels after the job exists and before the worker is asked

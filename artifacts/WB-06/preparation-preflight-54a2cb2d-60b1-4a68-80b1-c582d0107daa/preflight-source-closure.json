@@ -1,0 +1,89 @@
+{
+  "task": "WB-06",
+  "scope": "independent closure of preflight source collector failure; original raw retained",
+  "at": "2026-10-09T13:17:19.072Z",
+  "status": "targeted-preflight-closure-passed",
+  "closed": false,
+  "formalAcceptance": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "originalStatusSha256": "bd113387d32a431f907923e89571729cfbed23df8882edbc420038b506b27c05",
+  "originalOrchestratorSha256": "2002c1b972cef76fb122303e694d4547aeb35a3cf4a583e8def3c5c79dfe00fe",
+  "sourcesBeforeSha256": "fb608b5e6873615cf282064c86842d3eab905b93f15b3d88ef6745780963c9b7",
+  "sourcesAfterSha256": "5af62917f37e2f295e58ad01ea844776ebee6a9368f12436657a4ec8a4429bd9",
+  "sourceCount": 1319,
+  "inventorySha256": "0159a9adb37797f157b76e37960203fe20ee378b90f1e26cce2c6d910df46b55",
+  "productSourcesEqual": true,
+  "expectedBuildPayloadChanges": [
+    "out/main/acceptance.js",
+    "out/main/case-acceptance.js",
+    "out/main/case-ipc-acceptance.js",
+    "out/main/chunks/acceptance-ocr-litD92uE.js",
+    "out/main/chunks/window-CN-WOmpc.js",
+    "out/main/import-acceptance.js",
+    "out/main/index.js",
+    "out/main/ipc-acceptance.js",
+    "out/main/recovery-acceptance.js",
+    "out/main/release-ipc-acceptance.js",
+    "out/main/release-sign-recovery-acceptance.js",
+    "out/main/release-status-acceptance.js",
+    "out/main/security-acceptance.js",
+    "out/main/shell-acceptance.js",
+    "out/main/workspace-acceptance.js",
+    "out/main/chunks/acceptance-ocr-BlMgRvh2.js",
+    "out/main/chunks/window-Bsmbn-rA.js"
+  ],
+  "oldRawPreserved": true,
+  "nativeAfterCount": 0,
+  "workspaceDirectoriesEqual": true,
+  "ownedTempAbsent": true,
+  "commands": [
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "childExitCode": 0,
+      "removed": true,
+      "managedCacheRemoved": true,
+      "logSha256": "03f7046bfb29f604c16281cf9e9686a00c836d5c4aad4ea4a0ac5a5d41841ce8"
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "childExitCode": 0,
+      "removed": true,
+      "managedCacheRemoved": true,
+      "logSha256": "84beb8788c485b0f8b8a73d0ac6c0e8cd631d59b77c6ca6366a3546b0b36180a"
+    },
+    {
+      "name": "schema-check",
+      "exitCode": 0,
+      "childExitCode": 0,
+      "removed": true,
+      "managedCacheRemoved": true,
+      "logSha256": "8ccb9557fb6e0decfa9539eb568bfccf95bc3a581d85248a3f404fcbb9920eee"
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "childExitCode": 0,
+      "removed": true,
+      "managedCacheRemoved": true,
+      "logSha256": "cbfa6aab1577c1065da0c7a7aeaa890329b231facf3dbd90cfc09fb1148cfcb8"
+    },
+    {
+      "name": "path-grants",
+      "exitCode": 0,
+      "childExitCode": 0,
+      "removed": true,
+      "managedCacheRemoved": true,
+      "logSha256": "68ab7437bd659b634c638ea98153d47dfd71e175bde4cd1b3f6a0a6e7f64e0b4"
+    }
+  ],
+  "pathGrantCases": {
+    "pass": 33,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "limitation": "This is targeted preflight proof, not complete WB-06 acceptance. The original source guard remains incomplete because it pinned old generated chunk names."
+}

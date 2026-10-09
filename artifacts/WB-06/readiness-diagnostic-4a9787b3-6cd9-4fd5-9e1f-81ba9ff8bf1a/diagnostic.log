@@ -1,0 +1,71 @@
+{"phase":"region-action-start","action":"scan.run","at":"2026-10-09T11:56:06.053Z"}
+{"phase":"region-action-complete","action":"scan.run","elapsedMs":71966,"ok":true}
+{"phase":"region-action-start","action":"resolve.run","at":"2026-10-09T11:57:18.020Z"}
+{"phase":"region-action-complete","action":"resolve.run","elapsedMs":95213,"ok":true}
+{"phase":"region-action-start","action":"region.plan","at":"2026-10-09T11:58:53.233Z"}
+{"phase":"region-action-complete","action":"region.plan","elapsedMs":114783,"ok":true}
+{"phase":"region-action-start","action":"region.final-plan","at":"2026-10-09T12:00:48.017Z"}
+{"phase":"region-action-complete","action":"region.final-plan","elapsedMs":148671,"ok":true}
+{"phase":"region-action-start","action":"review.list","at":"2026-10-09T12:03:16.689Z"}
+{"phase":"region-action-complete","action":"review.list","elapsedMs":549,"ok":true}
+{"phase":"region-action-start","action":"decisions.state","at":"2026-10-09T12:03:17.237Z"}
+{"phase":"region-action-complete","action":"decisions.state","elapsedMs":557,"ok":true}
+{"phase":"region-action-start","action":"review.decide","at":"2026-10-09T12:03:17.795Z"}
+{"phase":"region-action-complete","action":"review.decide","elapsedMs":921,"ok":true}
+{"phase":"region-action-start","action":"decisions.state","at":"2026-10-09T12:03:18.716Z"}
+{"phase":"region-action-complete","action":"decisions.state","elapsedMs":377,"ok":true}
+{"phase":"region-action-start","action":"review.decide","at":"2026-10-09T12:03:19.095Z"}
+{"phase":"region-action-complete","action":"review.decide","elapsedMs":912,"ok":true}
+{"phase":"region-action-start","action":"region.final-plan","at":"2026-10-09T12:03:20.007Z"}
+{"phase":"region-action-complete","action":"region.final-plan","elapsedMs":148747,"ok":true}
+{"phase":"region-action-start","action":"region.render","at":"2026-10-09T12:05:48.754Z"}
+{"phase":"region-action-complete","action":"region.render","elapsedMs":368529,"ok":true}
+{"phase":"region-action-start","action":"region.render","at":"2026-10-09T12:11:57.283Z"}
+{"phase":"region-action-complete","action":"region.render","elapsedMs":147150,"ok":true}
+{"phase":"region-action-start","action":"region.render","at":"2026-10-09T12:14:24.434Z"}
+{"phase":"region-action-complete","action":"region.render","elapsedMs":226,"ok":false,"code":"IDEMPOTENCY_TOKEN_REUSED"}
+{"phase":"region-action-start","action":"region.render","at":"2026-10-09T12:14:24.661Z"}
+{"phase":"region-action-complete","action":"region.render","elapsedMs":239,"ok":false,"code":"SENSITIVE_REGION_MANIFEST_TAMPERED"}
+{"phase":"region-action-start","action":"review.readiness","at":"2026-10-09T12:14:24.900Z"}
+{"phase":"region-action-complete","action":"review.readiness","elapsedMs":148321,"ok":true}
+{"phase":"region-action-start","action":"region.page","at":"2026-10-09T12:16:53.221Z"}
+{"phase":"region-action-complete","action":"region.page","elapsedMs":148121,"ok":false,"code":"SENSITIVE_REGION_MANIFEST_TAMPERED"}
+{"phase":"region-action-start","action":"region.page","at":"2026-10-09T12:19:21.343Z"}
+{"phase":"region-action-complete","action":"region.page","elapsedMs":147784,"ok":true}
+{"phase":"region-action-start","action":"region.page","at":"2026-10-09T12:21:49.353Z"}
+{"phase":"region-action-complete","action":"region.page","elapsedMs":151427,"ok":true}
+{"phase":"region-action-start","action":"review.readiness","at":"2026-10-09T12:24:20.780Z"}
+{"phase":"region-action-complete","action":"review.readiness","elapsedMs":249205,"ok":false,"code":"TIMEOUT"}
+{"phase":"test-recovery-start","jobs":1,"budgetMs":600000,"at":"2026-10-09T12:28:29.988Z"}
+{"phase":"test-recovery-complete","jobs":1,"elapsedMs":61217}
+✖ final region plan and safe page bind sealed OCR, decisions and restart reads (2042608.8414ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2043403.8325
+
+✖ failing tests:
+
+test at tests\product\region-case-chain.test.mjs:33:35
+✖ final region plan and safe page bind sealed OCR, decisions and restart reads (2042608.8414ms)
+  AssertionError [ERR_ASSERTION]: review.readiness: {"protocolVersion":1,"requestId":"fa0c39fa-5e5f-4e75-b15a-3b9e202515b0","ok":false,"error":{"code":"TIMEOUT","message":"操作已超时。"}}
+  
+  false !== true
+  
+      at successful (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-case-chain.test.mjs:29:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-case-chain.test.mjs:169:23)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+{"status":"diagnostic-incomplete","formalAcceptance":false,"failure":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/readiness-diagnostic-4a9787b3-6cd9-4fd5-9e1f-81ba9ff8bf1a/diagnose-readiness.mjs:74:10"}

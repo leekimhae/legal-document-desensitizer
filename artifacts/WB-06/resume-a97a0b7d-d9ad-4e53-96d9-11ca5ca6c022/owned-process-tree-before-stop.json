@@ -1,0 +1,93 @@
+[
+  {
+    "ProcessId": 9544,
+    "ParentProcessId": 3824,
+    "Name": "node.exe",
+    "CommandLine": "\"C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe\" artifacts/WB-06/resume-a97a0b7d-d9ad-4e53-96d9-11ca5ca6c022/run-resumed.mjs",
+    "CreationDate": "2026-10-09T17:42:26.765886+08:00"
+  },
+  {
+    "ProcessId": 27424,
+    "ParentProcessId": 9544,
+    "Name": "node.exe",
+    "CommandLine": "C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe --input-type=module -e \"import {runWithIsolatedTemp} from \\\"file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/run-isolated-wb05-final.mjs\\\"; import {testEnvironment} from \\\"file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/regression/test-process.mjs\\\"; const r=await runWithIsolatedTemp({command:\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\",args:[\\\"/d\\\",\\\"/s\\\",\\\"/c\\\",\\\"pnpm test\\\"],cwd:\\\"C:\\\\Users\\\\29628\\\\Desktop\\\\2026案件脱敏软件\\\",env:testEnvironment({...process.env,pnpm_config_verify_deps_before_run:'warn'}),receiptPath:\\\"C:\\\\Users\\\\29628\\\\Desktop\\\\2026案件脱敏软件\\\\artifacts\\\\WB-06\\\\resume-a97a0b7d-d9ad-4e53-96d9-11ca5ca6c022\\\\test.isolated.json\\\"}); console.log(JSON.stringify(r)); process.exitCode=r.exitCode;\"",
+    "CreationDate": "2026-10-09T17:42:27.843259+08:00"
+  },
+  {
+    "ProcessId": 37656,
+    "ParentProcessId": 27424,
+    "Name": "cmd.exe",
+    "CommandLine": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c \"pnpm test\"",
+    "CreationDate": "2026-10-09T17:42:27.908522+08:00"
+  },
+  {
+    "ProcessId": 26832,
+    "ParentProcessId": 37656,
+    "Name": "node.exe",
+    "CommandLine": "\"C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\bin\\fallback\\..\\..\\node\\bin\\node.exe\"  \"C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\bin\\fallback\\..\\..\\node\\node_modules\\pnpm\\bin\\pnpm.mjs\" test",
+    "CreationDate": "2026-10-09T17:42:27.929447+08:00"
+  },
+  {
+    "ProcessId": 35460,
+    "ParentProcessId": 26832,
+    "Name": "cmd.exe",
+    "CommandLine": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm build:native && node --test --test-concurrency=1 tests/product/*.test.mjs && pnpm --dir demo test",
+    "CreationDate": "2026-10-09T17:42:28.370278+08:00"
+  },
+  {
+    "ProcessId": 27672,
+    "ParentProcessId": 35460,
+    "Name": "node.exe",
+    "CommandLine": "node  --test --test-concurrency=1 tests/product/*.test.mjs ",
+    "CreationDate": "2026-10-09T17:42:29.820174+08:00"
+  },
+  {
+    "ProcessId": 37348,
+    "ParentProcessId": 27672,
+    "Name": "node.exe",
+    "CommandLine": "C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe --use-largepages=off --trace-event-file-pattern=node_trace.${rotation}.log --v8-pool-size=4 --node-snapshot --cpu-prof-interval=1000 --report-signal=SIGUSR2 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --secure-heap=0 --secure-heap-min=2 --stack-trace-limit=10 --test-isolation=process --network-family-autoselection-attempt-timeout=250 --experimental-addon-modules --heapsnapshot-near-heap-limit=0 --heap-prof-interval=524288 --max-http-header-size=16384 --test-concurrency=1 --test-timeout=0 --test-coverage-branches=0 --test-coverage-functions=0 --test-coverage-lines=0 --watch-kill-signal=SIGTERM --inspect-port=127.0.0.1:9229 --inspect-publish-uid=stderr,http tests\\product\\region-case-chain.test.mjs",
+    "CreationDate": "2026-10-09T18:46:08.82273+08:00"
+  },
+  {
+    "ProcessId": 35984,
+    "ParentProcessId": 37348,
+    "Name": "PathBroker.exe",
+    "CommandLine": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\out\\native\\PathBroker.exe",
+    "CreationDate": "2026-10-09T19:19:58.260146+08:00"
+  },
+  {
+    "ProcessId": 13428,
+    "ParentProcessId": 35984,
+    "Name": "conhost.exe",
+    "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4",
+    "CreationDate": "2026-10-09T19:19:58.263887+08:00"
+  },
+  {
+    "ProcessId": 6756,
+    "ParentProcessId": 37348,
+    "Name": "PathBroker.exe",
+    "CommandLine": null,
+    "CreationDate": "2026-10-09T19:19:59.209716+08:00"
+  },
+  {
+    "ProcessId": 27312,
+    "ParentProcessId": 6756,
+    "Name": "conhost.exe",
+    "CommandLine": null,
+    "CreationDate": "2026-10-09T19:19:59.213552+08:00"
+  },
+  {
+    "ProcessId": 37848,
+    "ParentProcessId": 37348,
+    "Name": "PathBroker.exe",
+    "CommandLine": null,
+    "CreationDate": "2026-10-09T19:19:59.321028+08:00"
+  },
+  {
+    "ProcessId": 36648,
+    "ParentProcessId": 37848,
+    "Name": "conhost.exe",
+    "CommandLine": null,
+    "CreationDate": "2026-10-09T19:19:59.324887+08:00"
+  }
+]

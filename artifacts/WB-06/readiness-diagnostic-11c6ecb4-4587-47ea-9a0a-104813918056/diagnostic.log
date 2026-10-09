@@ -1,0 +1,30 @@
+{"phase":"test-recovery-start","jobs":1,"budgetMs":600000,"at":"2026-10-09T11:36:42.721Z"}
+{"phase":"test-recovery-complete","jobs":1,"elapsedMs":59951}
+✖ final region plan and safe page bind sealed OCR, decisions and restart reads (120995.4564ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121951.5073
+
+✖ failing tests:
+
+test at tests\product\region-case-chain.test.mjs:33:35
+✖ final region plan and safe page bind sealed OCR, decisions and restart reads (120995.4564ms)
+  Error: spawnSync C:\Users\29628\Desktop\2026案件脱敏软件\out\native\SidecarHost.exe ETIMEDOUT
+      at Object.spawnSync (node:internal/child_process:1160:20)
+      at spawnSync (node:child_process:928:24)
+      at prepareSid (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/fixtures/case-engine-chain.mjs:107:17)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/region-case-chain.test.mjs:46:35)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -4039,
+    code: 'ETIMEDOUT',
+    syscall: 'spawnSync C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\out\\native\\SidecarHost.exe',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\out\\native\\SidecarHost.exe',
+    spawnargs: []
+  }
+{"status":"diagnostic-incomplete","formalAcceptance":false,"failure":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/readiness-diagnostic-11c6ecb4-4587-47ea-9a0a-104813918056/diagnose-readiness.mjs:69:10"}

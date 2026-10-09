@@ -1,0 +1,129 @@
+{
+  "task": "WB-06",
+  "scope": "one unchanged original-v1 diagnostic; not formal acceptance or retrospective full attribution",
+  "at": "2026-10-09T12:49:04.956Z",
+  "formalAcceptance": false,
+  "closed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "base": "b10e6efd7154d3b735a2c6d04d0869a93efa7c1e",
+  "instance": 24,
+  "jobId": "87e9b609-1fb9-4d1b-af14-7d2c52ec9106",
+  "method": "sensitive.region-final-plan",
+  "workerBudgetMs": 180000,
+  "observedPrepareTerminateMs": 60014.9301,
+  "observedPreparedMs": 61464.096900000004,
+  "events": [
+    {
+      "utc": "2026-10-09T12:26:26.816Z",
+      "monotonicMs": 1858198.9255,
+      "pid": 14852,
+      "kind": "send",
+      "instance": 24,
+      "jobId": "87e9b609-1fb9-4d1b-af14-7d2c52ec9106",
+      "method": "sensitive.region-final-plan",
+      "timeoutMs": 180000,
+      "type": "host.prepare"
+    },
+    {
+      "utc": "2026-10-09T12:27:26.831Z",
+      "monotonicMs": 1918213.8556,
+      "pid": 14852,
+      "kind": "send",
+      "instance": 24,
+      "jobId": "87e9b609-1fb9-4d1b-af14-7d2c52ec9106",
+      "method": "sensitive.region-final-plan",
+      "timeoutMs": 180000,
+      "type": "host.terminate"
+    },
+    {
+      "utc": "2026-10-09T12:27:28.281Z",
+      "monotonicMs": 1919663.0224,
+      "pid": 14852,
+      "kind": "receive",
+      "instance": 24,
+      "jobId": "87e9b609-1fb9-4d1b-af14-7d2c52ec9106",
+      "method": "sensitive.region-final-plan",
+      "timeoutMs": 180000,
+      "type": "host",
+      "event": "prepared"
+    },
+    {
+      "utc": "2026-10-09T12:27:28.473Z",
+      "monotonicMs": 1919855.7063,
+      "pid": 14852,
+      "kind": "send",
+      "instance": 24,
+      "jobId": "87e9b609-1fb9-4d1b-af14-7d2c52ec9106",
+      "method": "sensitive.region-final-plan",
+      "timeoutMs": 180000,
+      "type": "host.cleanup"
+    },
+    {
+      "utc": "2026-10-09T12:28:29.930Z",
+      "monotonicMs": 1981313.0017,
+      "pid": 14852,
+      "kind": "receive",
+      "instance": 24,
+      "jobId": "87e9b609-1fb9-4d1b-af14-7d2c52ec9106",
+      "method": "sensitive.region-final-plan",
+      "timeoutMs": 180000,
+      "type": "host",
+      "event": "cleaned",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    },
+    {
+      "utc": "2026-10-09T12:28:29.931Z",
+      "monotonicMs": 1981313.545,
+      "pid": 14852,
+      "kind": "close",
+      "instance": 24,
+      "jobId": "87e9b609-1fb9-4d1b-af14-7d2c52ec9106",
+      "method": "sensitive.region-final-plan",
+      "timeoutMs": 180000
+    },
+    {
+      "utc": "2026-10-09T12:28:29.939Z",
+      "monotonicMs": 1981321.8802,
+      "pid": 14852,
+      "kind": "host-close",
+      "instance": 24,
+      "jobId": "87e9b609-1fb9-4d1b-af14-7d2c52ec9106",
+      "method": "sensitive.region-final-plan",
+      "timeoutMs": 180000,
+      "exitCode": 0
+    }
+  ],
+  "workerStarted": false,
+  "workerRequestSent": false,
+  "cleanupCompleted": true,
+  "hostExitCode": 0,
+  "sourceCount": 1319,
+  "sourcesEqual": true,
+  "evidenceEqual": true,
+  "nativeAfterCount": 0,
+  "ownedTempCleanup": {
+    "at": "2026-10-09T12:46:56.3427586Z",
+    "removed": true,
+    "managedCacheRemoved": true,
+    "scope": "only own diagnostic Temp after journal/native/reparse=0; raw failure receipt unchanged",
+    "entriesRemoved": 281,
+    "resolvedTarget": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-xEU65g",
+    "archiveSha256": "3ea437a70084225ce7794f3331a998b706e495da0b6330c05cef6f80b0499837"
+  },
+  "rawSha256": {
+    "host-lifecycle-14852.jsonl": "6915589dc4e376340bd69794beefcffefb4d9c3721499eb6f0bba31f95e38d66",
+    "diagnostic.log": "a00e62daf1fcef2d9d77bd30168c69328f6bdaa0a37138eae85ee7f66ce9ac08",
+    "diagnostic.isolated.json": "e976fd9929ce3a6ef005b4d80dcf7eab463c32a70159490cdbc78fa70e1adb34",
+    "status.json": "7c13c08f7055d313d364521dcd14548005a284317112508d9809e122a5d5b205",
+    "diagnostic-owned-temp-archive.json": "8ba1170cf0f0d68d4ba765ed94587f3cf0a28af0c77034c289c30452d98a2d44",
+    "diagnostic-owned-temp-cleanup.json": "370afcbfa93be35ae5f51fc2c153e388535ee80983dd68bbe90707e98c011464"
+  },
+  "finding": "This reproduction hit the existing 60000ms prepare deadline before prepared arrived. No worker was started. Cleanup completed. This does not prove the exact cause of the earlier pnpm failure at line173; this diagnostic failed at line169.",
+  "limitations": [
+    "Underlying native preparation latency cause remains unproven.",
+    "Product timing change and module grant TTL alignment need a new bounded design approval.",
+    "Old passed full cannot validate changed product source."
+  ]
+}

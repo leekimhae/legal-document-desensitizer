@@ -51,7 +51,7 @@
 - [x] Implement the smallest approved policy and fixture change; keep all other deadlines and security boundaries.
 - [x] Run affected pure suites, existing PathGrant related contract coverage as appropriate, lint/typecheck/schema/build; root executes affected original native flow with separate diagnostics if needed.
 - [x] Independently review spec compliance and quality; fix concrete failures via RED/GREEN.
-- [ ] Update unbound verification/operation records, explicit local candidate commit, record new source inventory before formal acceptance.
+- [x] Update unbound verification/operation records, explicit local candidate commit, record new source inventory before formal acceptance.
 
 ### Task 2: Refresh actual evidence and complete new-source acceptance
 
@@ -79,3 +79,5 @@
 - Ruling: generated payload names must be dynamically enumerated for a rebuilt candidate. The new inventory excludes prior fixed out paths; independent postclosure verifies 1319 current entries, only17 main/preload/renderer build changes, other product/native source stable, oldraw intact, native0/workspaceequal/ownedTempsabsent. Existing passed commands are not repeated.
 - Root native target: original v1 regional chain completed 13:21:24.553–14:03:13.541 UTC, selected/pass1/1, fail/cancel/skip/todo0, child/launcher0, signalnull, owned recovery and Temp/cache cleanup complete. Source1319 equal, oldraw equal, native0/workspaceequal. This binds c42 HEAD plus the scoped working-tree repair bytes, pending same-byte candidate commit; formalAcceptance=false/closed=false.
 - Driver review: corrected the separate closing-contract membership/target count error before execution, RED99!==98, read-only validator GREEN9/9, syntax0, fresh read-only review clear. No new-source full or package success claimed.
+- Candidate: local commit 25c8ba0fb7f13c3ad05472ac21f4b70aac44cb71, 53 explicitly scoped files; staged bytes equal working bytes, navigation3/3, diffcheck0. Source inventory before/after commit remains1319/0159a9ad...46b55, matching the native target. All266 committed WB-06 artifact bytes verified against Git blobs.
+- Package startup a7d684bb: incomplete before archive/build/native, steps=[], no ZIP move. A legitimate historical empty append log was rejected by the artifact path helper's size>0 requirement. All266 protected files/source map unchanged; original status/driver/launch raw retained. New scope7fea9ea2 separates ordinary protected bytes (including zero) from nonempty actual ZIP/JSON/PNG, with final artifact-only9/9 GREEN, syntax0 and independent review passed; root real-input preflight pending. OS-inspection mocks are limited to the unit invocation and have no CLI entry. No product change or native retest is required for this artifact-only correction.

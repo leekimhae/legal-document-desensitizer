@@ -1,0 +1,121 @@
+TAP version 13
+# Subtest: real historical empty raw is accepted with its exact digest and remains unchanged
+not ok 1 - real historical empty raw is accepted with its exact digest and remains unchanged
+  ---
+  duration_ms: 7.2875
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59\\artifact-check.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: "EPERM: operation not permitted, realpath 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\candidate-81b5a959-f114-40f3-9ac5-188314433a02\\failed-case-before-store-recovery\\internal\\9499e49d-0d0b-4b7f-8d87-9ac2610ec1dc\\04_审计与恢复\\state-v2'"
+  code: 'EPERM'
+  stack: |-
+    async realpath (node:internal/fs/promises:1241:10)
+    async safePath (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:65:24)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:19:16)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: wrong digest of that same zero-byte historical raw is refused
+not ok 2 - wrong digest of that same zero-byte historical raw is refused
+  ---
+  duration_ms: 4.3933
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59\\artifact-check.test.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /protected digest mismatch/. Input:
+    
+    "Error: EPERM: operation not permitted, realpath 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\candidate-81b5a959-f114-40f3-9ac5-188314433a02\\failed-case-before-store-recovery\\internal\\9499e49d-0d0b-4b7f-8d87-9ac2610ec1dc\\04_审计与恢复\\state-v2'"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: "EPERM: operation not permitted, realpath 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\candidate-81b5a959-f114-40f3-9ac5-188314433a02\\failed-case-before-store-recovery\\internal\\9499e49d-0d0b-4b7f-8d87-9ac2610ec1dc\\04_审计与恢复\\state-v2'"
+  stack: |-
+    async realpath (node:internal/fs/promises:1241:10)
+    async safePath (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:65:24)
+    async mapHashes (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:127:73)
+    async verifyProtectedMap (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:130:20)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:25:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:25:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: a directory cannot substitute for a regular protected file
+not ok 3 - a directory cannot substitute for a regular protected file
+  ---
+  duration_ms: 4.2215
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59\\artifact-check.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The error is expected to be an instance of "AssertionError". Received "Error"
+    
+    Error message:
+    
+    EPERM: operation not permitted, realpath 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-06\candidate-81b5a959-f114-40f3-9ac5-188314433a02\failed-case-before-store-recovery\internal\9499e49d-0d0b-4b7f-8d87-9ac2610ec1dc\04_审计与恢复'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:28:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: outside-root paths are refused before any reparse inspection
+ok 4 - outside-root paths are refused before any reparse inspection
+  ---
+  duration_ms: 0.6352
+  type: 'test'
+  ...
+# Subtest: actual ZIP, JSON receipt/input and PNG boundaries explicitly refuse zero bytes
+not ok 5 - actual ZIP, JSON receipt/input and PNG boundaries explicitly refuse zero bytes
+  ---
+  duration_ms: 3.0805
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59\\artifact-check.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: 'ZIP'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:36:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: reparse failure remains a refusal for a real protected empty file
+ok 6 - reparse failure remains a refusal for a real protected empty file
+  ---
+  duration_ms: 3.5136
+  type: 'test'
+  ...
+# Subtest: read-only preflight checks the real external candidate and writes no execution status
+not ok 7 - read-only preflight checks the real external candidate and writes no execution status
+  ---
+  duration_ms: 0.7603
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59\\artifact-check.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: 'read-only preflight not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    preflight (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:132:41)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:46:22)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 2
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.5438

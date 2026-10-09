@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: real historical empty raw is accepted with its exact digest and remains unchanged
+not ok 1 - real historical empty raw is accepted with its exact digest and remains unchanged
+  ---
+  duration_ms: 9.2535
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59\\artifact-check.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(info.size>0)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    safePath (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:67:83)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:22:16)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: wrong digest of that same zero-byte historical raw is refused
+not ok 2 - wrong digest of that same zero-byte historical raw is refused
+  ---
+  duration_ms: 3.8422
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59\\artifact-check.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /protected digest mismatch/. Input:
+    
+    'AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n' +
+      '\n' +
+      '  assert.ok(info.size>0)\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(info.size>0)
+    
+  stack: |-
+    safePath (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:67:83)
+    async mapHashes (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:127:73)
+    async verifyProtectedMap (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:130:20)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:28:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:28:3)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: a directory cannot substitute for a regular protected file
+ok 3 - a directory cannot substitute for a regular protected file
+  ---
+  duration_ms: 3.5562
+  type: 'test'
+  ...
+# Subtest: outside-root paths are refused before any reparse inspection
+ok 4 - outside-root paths are refused before any reparse inspection
+  ---
+  duration_ms: 0.3411
+  type: 'test'
+  ...
+# Subtest: actual ZIP, JSON receipt/input and PNG boundaries explicitly refuse zero bytes
+ok 5 - actual ZIP, JSON receipt/input and PNG boundaries explicitly refuse zero bytes
+  ---
+  duration_ms: 10.8267
+  type: 'test'
+  ...
+# Subtest: reparse failure remains a refusal for a real protected empty file
+ok 6 - reparse failure remains a refusal for a real protected empty file
+  ---
+  duration_ms: 2.6845
+  type: 'test'
+  ...
+# Subtest: read-only preflight checks the real external candidate and writes no execution status
+not ok 7 - read-only preflight checks the real external candidate and writes no execution status
+  ---
+  duration_ms: 0.7506
+  type: 'test'
+  location: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59\\artifact-check.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: 'read-only preflight not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    preflight (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/run-package-refresh.mjs:132:41)
+    TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/artifact-check.test.mjs:49:22)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 130.2588

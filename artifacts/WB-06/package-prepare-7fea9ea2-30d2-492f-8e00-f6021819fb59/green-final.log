@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: real historical empty raw is accepted with its exact digest and remains unchanged
+ok 1 - real historical empty raw is accepted with its exact digest and remains unchanged
+  ---
+  duration_ms: 13.1813
+  type: 'test'
+  ...
+# Subtest: wrong digest of that same zero-byte historical raw is refused
+ok 2 - wrong digest of that same zero-byte historical raw is refused
+  ---
+  duration_ms: 4.8932
+  type: 'test'
+  ...
+# Subtest: a directory cannot substitute for a regular protected file
+ok 3 - a directory cannot substitute for a regular protected file
+  ---
+  duration_ms: 3.368
+  type: 'test'
+  ...
+# Subtest: outside-root paths are refused before any reparse inspection
+ok 4 - outside-root paths are refused before any reparse inspection
+  ---
+  duration_ms: 0.4195
+  type: 'test'
+  ...
+# Subtest: actual ZIP, JSON receipt/input and PNG boundaries explicitly refuse zero bytes
+ok 5 - actual ZIP, JSON receipt/input and PNG boundaries explicitly refuse zero bytes
+  ---
+  duration_ms: 10.4994
+  type: 'test'
+  ...
+# Subtest: reparse failure remains a refusal for a real protected empty file
+ok 6 - reparse failure remains a refusal for a real protected empty file
+  ---
+  duration_ms: 3.5184
+  type: 'test'
+  ...
+# Subtest: a different resolved parent remains a refusal
+ok 7 - a different resolved parent remains a refusal
+  ---
+  duration_ms: 2.3478
+  type: 'test'
+  ...
+# Subtest: read-only preflight checks the real external candidate and writes no execution status
+ok 8 - read-only preflight checks the real external candidate and writes no execution status
+  ---
+  duration_ms: 4855.8195
+  type: 'test'
+  ...
+# Subtest: CLI --preflight with missing fresh candidate fails without creating status or moving packages
+ok 9 - CLI --preflight with missing fresh candidate fails without creating status or moving packages
+  ---
+  duration_ms: 111.0546
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5118.0756

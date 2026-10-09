@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: real historical empty raw is accepted with its exact digest and remains unchanged
+ok 1 - real historical empty raw is accepted with its exact digest and remains unchanged
+  ---
+  duration_ms: 14.5488
+  type: 'test'
+  ...
+# Subtest: wrong digest of that same zero-byte historical raw is refused
+ok 2 - wrong digest of that same zero-byte historical raw is refused
+  ---
+  duration_ms: 4.2229
+  type: 'test'
+  ...
+# Subtest: a directory cannot substitute for a regular protected file
+ok 3 - a directory cannot substitute for a regular protected file
+  ---
+  duration_ms: 2.7376
+  type: 'test'
+  ...
+# Subtest: outside-root paths are refused before any reparse inspection
+ok 4 - outside-root paths are refused before any reparse inspection
+  ---
+  duration_ms: 0.422
+  type: 'test'
+  ...
+# Subtest: actual ZIP, JSON receipt/input and PNG boundaries explicitly refuse zero bytes
+ok 5 - actual ZIP, JSON receipt/input and PNG boundaries explicitly refuse zero bytes
+  ---
+  duration_ms: 10.7414
+  type: 'test'
+  ...
+# Subtest: reparse failure remains a refusal for a real protected empty file
+ok 6 - reparse failure remains a refusal for a real protected empty file
+  ---
+  duration_ms: 2.1855
+  type: 'test'
+  ...
+# Subtest: read-only preflight checks the real external candidate and writes no execution status
+ok 7 - read-only preflight checks the real external candidate and writes no execution status
+  ---
+  duration_ms: 4747.9595
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4888.533

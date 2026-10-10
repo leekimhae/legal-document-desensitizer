@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "at": "2026-10-10T14:45:51.062Z",
+  "status": "license-followup-verified-distribution-blocked",
+  "sourceCommit": "605517736b69059f7334940d79f8a0febe511a12",
+  "associationCommit": "373f5f027fe2f0cc0c13dc86bff4e416d20f5971",
+  "packageBuildSource": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+  "sourceCount": 1323,
+  "inventorySha256": "f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b",
+  "changedFromPreviousWb07": [
+    "references/release-licenses/sympy/1.14.0/LICENSE",
+    "references/release-licenses/sympy/1.14.0/LICENSE-latex.txt",
+    "references/release-licenses/sympy/1.14.0/provenance.json",
+    "tests/product/release-supplementary.test.mjs",
+    "tools/regression/categories.mjs",
+    "tools/release/build-release-manifest.mjs",
+    "tools/release/manifest.mjs"
+  ],
+  "checks": [
+    {
+      "id": "protected-historical-receipts-contract-and-three-old-archives",
+      "passed": true
+    },
+    {
+      "id": "core-notice-index-and-package-identities",
+      "passed": true
+    },
+    {
+      "id": "core-index-byte-binding",
+      "passed": true
+    },
+    {
+      "id": "core-raw-external-originals",
+      "passed": true
+    },
+    {
+      "id": "full-notice-index-and-package-identities",
+      "passed": true
+    },
+    {
+      "id": "full-index-byte-binding",
+      "passed": true
+    },
+    {
+      "id": "full-raw-external-originals",
+      "passed": true
+    },
+    {
+      "id": "full-remains-blocked-and-sympy-is-exact",
+      "passed": true
+    },
+    {
+      "id": "four-native-static-gates",
+      "passed": true
+    },
+    {
+      "id": "composite-green.log",
+      "passed": true
+    },
+    {
+      "id": "final-navigation.log",
+      "passed": true
+    },
+    {
+      "id": "focused-test-temp-cleanup",
+      "passed": true
+    }
+  ],
+  "exitCode": 0,
+  "packages": [
+    {
+      "profile": "core",
+      "archive": {
+        "path": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-core-0.1.0.zip",
+        "canonicalPath": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+        "nameAgrees": false,
+        "bytes": 211626954,
+        "sha256": "679e778f86d14c03278467535607130f2b42c185ab7640df5070475dda3f67e2",
+        "entries": 448,
+        "unpackedBytes": 414503194,
+        "storedEntries": 59,
+        "portableManifest": {
+          "declaredEntries": 448,
+          "declaredBytes": 414503194,
+          "listedEntries": 447,
+          "selfDigestExcluded": "便携清单.json",
+          "entriesAgree": true,
+          "bytesAgree": true,
+          "listedAgree": true
+        }
+      },
+      "selectedPayloadsMatched": 448,
+      "attachments": "artifacts/WB-07/license-followup-20261010/release-core",
+      "extraOriginals": 0,
+      "licenseSummary": {
+        "components": 6,
+        "licenseUnits": 6,
+        "byLicense": [
+          {
+            "license": "MIT",
+            "count": 5
+          },
+          {
+            "license": "PSF-2.0",
+            "count": 1
+          }
+        ],
+        "withoutSpdxId": [],
+        "withoutAnyLicenseEvidence": [],
+        "declaredAgreements": 1,
+        "declaredDisagreements": [],
+        "compositeDeclarations": 0,
+        "inArchiveTexts": 4
+      }
+    },
+    {
+      "profile": "full",
+      "archive": {
+        "path": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+        "canonicalPath": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+        "nameAgrees": false,
+        "bytes": 2386286425,
+        "sha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+        "entries": 30447,
+        "unpackedBytes": 3847244916,
+        "storedEntries": 60,
+        "portableManifest": {
+          "declaredEntries": 30447,
+          "declaredBytes": 3847244916,
+          "listedEntries": 30446,
+          "selfDigestExcluded": "便携清单.json",
+          "entriesAgree": true,
+          "bytesAgree": true,
+          "listedAgree": true
+        }
+      },
+      "selectedPayloadsMatched": 30447,
+      "attachments": "artifacts/WB-07/license-followup-20261010/release-full",
+      "extraOriginals": 17,
+      "licenseSummary": {
+        "components": 119,
+        "licenseUnits": 117,
+        "byLicense": [
+          {
+            "license": "MIT",
+            "count": 52
+          },
+          {
+            "license": "BSD-3-Clause",
+            "count": 22
+          },
+          {
+            "license": "Apache-2.0",
+            "count": 21
+          },
+          {
+            "license": "（未归类）",
+            "count": 5
+          },
+          {
+            "license": "BSD-2-Clause",
+            "count": 3
+          },
+          {
+            "license": "PSF-2.0",
+            "count": 3
+          },
+          {
+            "license": "Apache-2.0 OR BSD-2-Clause",
+            "count": 2
+          },
+          {
+            "license": "Apache-2.0 AND CNRI-Python",
+            "count": 1
+          },
+          {
+            "license": "Apache-2.0 OR BSD-3-Clause",
+            "count": 1
+          },
+          {
+            "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+            "count": 1
+          },
+          {
+            "license": "BSD-3-Clause AND MIT",
+            "count": 1
+          },
+          {
+            "license": "LGPL-3.0",
+            "count": 1
+          },
+          {
+            "license": "LicenseRef-MinerU-Open-Source-License",
+            "count": 1
+          },
+          {
+            "license": "MIT OR Apache-2.0",
+            "count": 1
+          },
+          {
+            "license": "MIT-0",
+            "count": 1
+          },
+          {
+            "license": "MIT-CMU",
+            "count": 1
+          },
+          {
+            "license": "MPL-2.0",
+            "count": 1
+          },
+          {
+            "license": "MPL-2.0 AND MIT",
+            "count": 1
+          }
+        ],
+        "withoutSpdxId": [
+          "py-cobble-0.1.4",
+          "py-pypdfium2-5.10.1",
+          "py-pypdfium2-5.13.0"
+        ],
+        "withoutAnyLicenseEvidence": [
+          "py-cobble-0.1.4"
+        ],
+        "declaredAgreements": 79,
+        "declaredDisagreements": [],
+        "compositeDeclarations": 8,
+        "inArchiveTexts": 236
+      }
+    }
+  ],
+  "preserved": [
+    {
+      "path": "artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/final-acceptance.json",
+      "bytes": 11515,
+      "sha256": "ea0c2edb8bd41e38f106ad195adffe9767db707c29a608946d82b57b79cd52b2",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-analysis-core.json",
+      "bytes": 25294,
+      "sha256": "c673b2c457387f25ce74eef9cc038d8f1dc0fff10c555f9db2c4613bbd6c7035",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-analysis-full.json",
+      "bytes": 229794,
+      "sha256": "77d4f69d2ca83d0df9cbb0c3fcf5ee2799ee559d17a84cba293caf12cfbc0931",
+      "agrees": true
+    },
+    {
+      "path": "contracts/release/portable-delivery-v1.json",
+      "bytes": 3979,
+      "sha256": "8436eb4675a85af6c75994021f5e025a3eddfad96d73e7d73750a8c73033f2a9",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/freeze.json",
+      "bytes": 239456,
+      "sha256": "af6a259f9ab47e4225ba6d4c9c48d1a6dc39962e63fa041e69743317e11c23dc",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/final-acceptance.json",
+      "bytes": 16815,
+      "sha256": "84e3131ba3788ad085d3553a7944eca99d5e5a282ad1c81a814dcfdac5eae894",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/current-verification.json",
+      "bytes": 3675,
+      "sha256": "d3ff5c83a2eee9bb947de31e7ffef64f97bdcded53611a168cd94d6f5adafe70",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/T09.3/portable-acceptance.json",
+      "bytes": 41219,
+      "sha256": "f386289482170afa4d45dc932bb2b6d1b932428a859c5ae7b7043bc4216ec5cd",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/T09.5/release-acceptance.json",
+      "bytes": 34154,
+      "sha256": "907d79dab015673c6d57b1543a2af845b6ec1f5259986503b5289aeafbf599bd",
+      "agrees": true
+    },
+    {
+      "path": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+      "bytes": 211541496,
+      "sha256": "00f4140dce82f1972e28fb31ee06440c964aa60a54d4ceada57a81a611545ebd",
+      "agrees": true
+    },
+    {
+      "path": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+      "bytes": 2386200973,
+      "sha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789",
+      "agrees": true
+    },
+    {
+      "path": "releases/portable/legal-redactor-portable-full-wb05-candidate.zip",
+      "bytes": 2386286284,
+      "sha256": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+      "agrees": true
+    }
+  ],
+  "tests": {
+    "focused": 19,
+    "independentFocused": 19,
+    "navigation": 3
+  },
+  "staticGates": [
+    {
+      "gate": "lint",
+      "startedAt": "2026-10-10T14:37:28.7772121Z",
+      "finishedAt": "2026-10-10T14:37:29.4368958Z",
+      "exitCode": 0
+    },
+    {
+      "gate": "typecheck",
+      "startedAt": "2026-10-10T14:37:29.4405431Z",
+      "finishedAt": "2026-10-10T14:37:35.6308534Z",
+      "exitCode": 0
+    },
+    {
+      "gate": "schema:check",
+      "startedAt": "2026-10-10T14:37:35.6309733Z",
+      "finishedAt": "2026-10-10T14:37:36.3805687Z",
+      "exitCode": 0
+    },
+    {
+      "gate": "build",
+      "startedAt": "2026-10-10T14:37:36.3806375Z",
+      "finishedAt": "2026-10-10T14:37:46.9348656Z",
+      "exitCode": 0
+    }
+  ],
+  "resolved": [
+    "loguru-0.7.3 MIT verified supplementary association",
+    "tokenizers-0.22.2 Apache-2.0 verified supplementary association",
+    "sympy-1.14.0 BSD-3-Clause AND MIT exact originals in both runtimes",
+    "PDFium 7891/7999 DLL/build binding",
+    "7891 complete originals delivered outside unchanged ZIP",
+    "FreeType/IJG binary documentation credits",
+    "vendored inflection historical MIT original"
+  ],
+  "remainingGates": [
+    {
+      "id": "cobble-main-original-copyright",
+      "versions": [
+        "0.1.4"
+      ],
+      "requires": "Upstream full BSD-2-Clause original and actual copyright for commit a4f92a3462303c1402c8c55e3b5a45fa3bc2fa37; author/template or vendored MIT does not suffice",
+      "evidence": "artifacts/WB-07/license-followup-20261010/cobble-review/review.md"
+    },
+    {
+      "id": "pdfium-internal-license-scope",
+      "versions": [
+        "pypdfium2 5.10.1 / PDFium 7891",
+        "pypdfium2 5.13.0 / PDFium 7999"
+      ],
+      "requires": "Official build-provider license manifest bound to both actual DLL SHA values: precise PDFium/ICU/LLVM/toolchain revisions, Windows GN source/dependency and embedded ICU data listing, linked runtime objects or response-file-to-license mapping. LicenseRef only indexes evidence.",
+      "evidence": "artifacts/WB-07/license-followup-20261010/attachment-independent-review.json"
+    }
+  ],
+  "cleanup": {
+    "focusedTestTempDirectories": 0,
+    "newRuntimeJourneyProcessesStarted": false
+  },
+  "priorTechnicalPayloadStillMatches": true,
+  "closed": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "advanceToWb08": false,
+  "scope": "Release-generator focused regression, exact upstream/static evidence, current payload consistency and external attachment verification. Prior runtime checks retain their original source/scope; no new whole-regression/native product journey or production acceptance.",
+  "previousFailures": [
+    "artifacts/WB-07/license-followup-20261010/association-category-assumption-failure.log",
+    "artifacts/WB-07/license-followup-20261010/followup-original-count-failure.log",
+    "artifacts/WB-07/license-followup-20261010/static-lint-sandbox-failure.log",
+    "artifacts/WB-07/license-followup-20261010/association-red.log",
+    "artifacts/WB-07/license-followup-20261010/association-red-confirmed.log",
+    "artifacts/WB-07/license-followup-20261010/association-green.log",
+    "artifacts/WB-07/license-followup-20261010/composite-red.log"
+  ]
+}

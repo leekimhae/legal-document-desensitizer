@@ -123,7 +123,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-07：重建并核验便携交付包
 
-状态：技术验证通过、完整包许可未收口（2026-10-10，本机 Windows）。启动器修复 bf3eba3 的两档读包/自检/生产冒烟通过；后续 373f5f0/6055177 修正补充关联、固定 SymPy 组合并交付 17 份包外原文，专项 19/19、四项静态/构建及最终 12 项断言通过，ZIP/负载不变。当前 full 未分类 3 项：cobble 主包原文/版权与两个 pypdfium2 内部许可范围待闭合。见 [WB-07 核验](verification/WB-07-验收.md)、[后续回执](../artifacts/WB-07/license-followup-20261010/final-receipt.json)。closed=false、formalAcceptance=false、distributionAllowed=false、productionReady=false；不推进 WB-08，旧 WB-06 回执保留为历史来源。
+状态：技术验证通过、完整包许可未收口（2026-10-10，本机 Windows）。bf3eba3 的两档读包/自检/生产冒烟及 373f5f0/6055177 的关联/SymPy 修复保留原范围。本轮公开取证核定 ICU 全文、区分 llvm-libc/libc++/compiler-rt，新增 10 个按构建登记的 LLVM 原文坐标；full 共 27 个包外补充原文坐标，ZIP/负载和 1,323 项源码不变。当前未分类 3 项：cobble 的 Conda 候选通知缺权利人对版权/0.1.4 的确认，两个 PDFium 缺构建方完整组件/许可认证。见 [WB-07 核验](verification/WB-07-验收.md)、[本轮回执](../artifacts/WB-07/upstream-resolution-20261010/final-receipt.json)。closed=false、formalAcceptance=false、distributionAllowed=false、productionReady=false；不推进 WB-08，旧 WB-06 回执保留为历史来源。
 
 依赖：WB-06。对应 T09.3/T09.5。
 

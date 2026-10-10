@@ -1,0 +1,15 @@
+[
+  {"name":"repo-python-cobble.json","url":"https://api.github.com/repos/mwilliamson/python-cobble","route":"official repository identity and current metadata"},
+  {"name":"issues-all.json","url":"https://api.github.com/repos/mwilliamson/python-cobble/issues?state=all&per_page=100","route":"all official issue and PR bodies"},
+  {"name":"pulls-all.json","url":"https://api.github.com/repos/mwilliamson/python-cobble/pulls?state=all&per_page=100","route":"all official PR heads and patches"},
+  {"name":"issue-comments-all.json","url":"https://api.github.com/repos/mwilliamson/python-cobble/issues/comments?per_page=100","route":"all official issue and PR comment bodies"},
+  {"name":"releases-all.json","url":"https://api.github.com/repos/mwilliamson/python-cobble/releases?per_page=100","route":"official published release notes and assets"},
+  {"name":"tags-all.json","url":"https://api.github.com/repos/mwilliamson/python-cobble/tags?per_page=100","route":"official tags and immutable version references"},
+  {"name":"commits-through-0.1.4.json","url":"https://api.github.com/repos/mwilliamson/python-cobble/commits?sha=a4f92a3462303c1402c8c55e3b5a45fa3bc2fa37&per_page=100","route":"complete commit listing reachable from frozen 0.1.4 reference"},
+  {"name":"python-mammoth-license-history.json","url":"https://api.github.com/repos/mwilliamson/python-mammoth/commits?path=LICENSE&until=2024-06-01T18%3A10%3A36Z&per_page=100","route":"same-author Mammoth historical license coverage check"},
+  {"name":"mammoth-js-license-history.json","url":"https://api.github.com/repos/mwilliamson/mammoth.js/commits?path=LICENSE&until=2024-06-01T18%3A10%3A36Z&per_page=100","route":"same-author other-language Mammoth license coverage check"},
+  {"name":"conda-forge-cobble-repo.json","url":"https://api.github.com/repos/conda-forge/cobble-feedstock","route":"third-party feedstock potential pointer to upstream notices"},
+  {"name":"conda-forge-cobble-package.json","url":"https://api.anaconda.org/package/conda-forge/cobble","route":"third-party package potential original notice inventory"},
+  {"name":"author-site-home.html","url":"https://mike.zwobble.org/","route":"official author project site and historical license statement discovery"},
+  {"name":"cobble-readthedocs-home.html","url":"https://cobble.readthedocs.io/en/latest/","route":"alleged historical official documentation identity check"}
+]

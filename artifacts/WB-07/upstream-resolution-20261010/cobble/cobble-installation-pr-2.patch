@@ -1,0 +1,62 @@
+From 4c5b78b5e7112b6ba52a70d1db92083272fd0ad2 Mon Sep 17 00:00:00 2001
+From: Sarthak Pati <sarthak.pati@hotmail.com>
+Date: Mon, 16 Dec 2024 06:33:25 -0500
+Subject: [PATCH 1/2] added installation instructions
+
+---
+ README.rst | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/README.rst b/README.rst
+index 29b84ad..47988f0 100644
+--- a/README.rst
++++ b/README.rst
+@@ -4,6 +4,17 @@ Cobble
+ Cobble is a Python library that allows easy creation of data objects,
+ including implementations of common methods such as ``__eq__`` and ``__repr__``.
+ 
++Installation
++------------
++Using pip:
++```bash
++pip install cobble
++```
++Alternatively, using conda:
++```bash
++conda install cobble
++```
++
+ Examples
+ --------
+ 
+
+From 3dbcfa2aabfd5661313e265e7fcaaa91b941bf09 Mon Sep 17 00:00:00 2001
+From: Sarthak Pati <sarthak.pati@hotmail.com>
+Date: Mon, 16 Dec 2024 06:34:38 -0500
+Subject: [PATCH 2/2] Update README.rst
+
+---
+ README.rst | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/README.rst b/README.rst
+index 47988f0..490c69b 100644
+--- a/README.rst
++++ b/README.rst
+@@ -7,13 +7,10 @@ including implementations of common methods such as ``__eq__`` and ``__repr__``.
+ Installation
+ ------------
+ Using pip:
+-```bash
+-pip install cobble
+-```
++``pip install cobble``
++
+ Alternatively, using conda:
+-```bash
+-conda install cobble
+-```
++``conda install cobble``
+ 
+ Examples
+ --------

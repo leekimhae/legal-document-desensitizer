@@ -1,0 +1,73 @@
+{
+  "task": "WB-07",
+  "component": "cobble",
+  "scope": "deep static upstream resolution only",
+  "recordedAt": "2026-10-10T15:07:21.309781+00:00",
+  "runs": [
+    {
+      "script": "inspect-conda.py",
+      "exitCode": 0,
+      "observedToolChunk": "38c39b",
+      "scope": "archive members and raw package extraction only"
+    },
+    {
+      "script": "verify-evidence.py",
+      "exitCode": 0,
+      "observedToolChunk": "2ffbaf",
+      "scope": "raw capture integrity and actual source bindings"
+    },
+    {
+      "script": "test-evidence.py",
+      "exitCode": 0,
+      "observedToolChunk": "823f74",
+      "passed": 13,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 0.026
+    }
+  ],
+  "documentHashBindings": {
+    "reportAndDraftAllSHA256ValuesBoundToCapturedSourceOrOfficialReleaseDigest": true,
+    "checkExitCode": 0
+  },
+  "scriptSha256": {
+    "fetch-public-evidence.ps1": "11dc356fdc417be473c076fdfd55bdf013bc849beff60b54bc542b60e030974c",
+    "inspect-conda.py": "7bba56bbd13834ef0281f96fde6720586b3a8099488b1d1febd3a3b09b5abe68",
+    "verify-evidence.py": "e7c0aa28c0e663d1d9916d46b4856edfce414933084c39f3f0e5ef98344996cf",
+    "test-evidence.py": "523327f59dc0f01441e2794d87488df44e0c320a96d2cbfceecf7e4119c6ebd0",
+    "record-verification.py": "141f1a6d87417659c455a625675f0d263db059aec2e80b102cb220a8b8f7e14d"
+  },
+  "provenanceSha256": "ed1f34bcfb3854bd077582eb23734747d4ed990dfba5de390bdf410f1d639af4",
+  "reportSha256": "5b6459280439c6760c5a00b4052017e6c769ea5b8dfeb8d0f281b61d4e53d83e",
+  "draftSha256": "1e5ff3fad18ad5322ff3cbe70636ff17c679d3e51ee114155930b258e8388bcb",
+  "checks": {
+    "httpCaptureHashes": 34,
+    "http200": 33,
+    "http404": 1,
+    "reusedFrozenCaptureHashes": 4,
+    "derivedCondaCaptureHashes": 12,
+    "condaSourceByteMatches": 2,
+    "condaNoticeCopiesByteEqual": 4,
+    "readmeVersionsCompared": 4,
+    "allDataAssertionsPassed": true
+  },
+  "closed": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "upstreamCodeExecuted": false,
+  "upstreamCodeInstalled": false,
+  "externalMessagesSent": false,
+  "expensiveAcceptanceRun": false,
+  "commitCreatedByThisAgent": false,
+  "limitations": [
+    "No exact main-package rightsholder-origin copyright/version-bound notice or confirmation located.",
+    "Conda notice is actually supplied, but added by a third-party recipe author; rightsholder acknowledged the packages were added without confirming the specific notice."
+  ],
+  "resolvedLocalValidationFailures": [
+    "PowerShell JSON list wrapper flattened before successful static downloads.",
+    "Initial cobble.py import header matched the actual original Git patch rather than an assumed import.",
+    "No-final-newline Git patch marker preserved; 13 focused tests passed after correction.",
+    "Document digest check includes official PyPI release artifact digests, not only downloaded capture hashes."
+  ]
+}

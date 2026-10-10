@@ -1,0 +1,20 @@
+{
+  "task": "WB-07",
+  "reviewer": "/root/upstream_evidence_review",
+  "status": "reviewed-no-unresolved-implementation-findings",
+  "plannedPublicRoutesInvestigated": true,
+  "distributionAllowed": false,
+  "assertionsReported": 107,
+  "assertionGroupsReported": [44, 43, 20],
+  "exitCodesReported": [0, 0, 0],
+  "rawCompletedReport": "独立审查通过，本轮静态取证与新附件交付未发现剩余阻断性错误；完整档许可门禁仍未闭合。\n\ncobble：Conda 0.1.4 确实随附完整 BSD 文本，但版权行由第三方 PR #28581 新增。官方 issue #3 无回复；作者在 python-mammoth #143 的回复没有确认版权行、年份或版本适用性。报告结论准确，主包缺口应保留。\nPDFium／ICU：两份实际 DLL 与官方发布物摘要一致。报告正确区分官方发布、固定 builder／DEPS／GN 声明关联与最终构建输入证明。完整 ICU 通知可保守履行已识别的二进制文本保留条件；无须先取得逐对象映射才能保留全文。行为条件与最终分发可达性仍需履行。\nLLVM：llvm-libc 头配置、静态 libc++ 和 compiler-rt builtins 的范围区分正确；Windows 不使用 libc++abi。完整 LICENSE／CREDITS 与 Ryu 许可头保守附带合理。报告允许官方完整组件／许可声明替代逐对象披露，没有把缺少 linkmap 作为一切结论的前提。\n附件独立读回：107/107 静态断言通过，分三组 44、43、20，均退出 0。core 的 3 份 carried 原文、full 的 4 份 carried／17 份旧补充／10 个新坐标全部摘要吻合；旧 NOTICE 前缀、旧索引及清单基础内容保持一致。10 个新坐标的固定 URL、revision、版本和 DLL 绑定一致，Ryu 附件等于原源文件的完整前导许可块。\n\n此前提出的两项证据绑定缺口已修正：7 来源索引摘要及精确展开验证、旧 NOTICE／索引摘要验证。\n新附件保留 unknown=3、missing=1，六个关闭／分发／就绪门禁均为 false，actualBuildMaterialsComplete=false。本审查未重跑 ZIP 全成员 CRC、产品测试或正式验收，未修改文件、联网、构建、提交或发送外部消息。",
+  "resolvedReviewComments": [
+    "Bind seven-source supplement index by bytes/SHA and exact expansion to ten build coordinates",
+    "Validate previous NOTICE and index bytes/SHA before copying"
+  ],
+  "remainingExternalConditions": [
+    "Cobble rightsholder confirmation of original notice and 0.1.4 applicability",
+    "PDFium complete build-specific component/license/notice attestation or sufficient actual input mapping"
+  ],
+  "limits": "Independent static upstream and attachment review only. Reported assertion counts are the reviewing agent's executed checks; no new whole ZIP CRC or product/runtime acceptance."
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE HTML>
+
+<html lang=en>
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      
+        Mammoth &ndash; 
+      
+      Mike's corner of the web
+    </title>
+    <link rel="stylesheet" type="text/css" href="/static/version/add1d5751ab7b02931eea4cad72398e8e080e896/style.css" title="Basic" />
+    <noscript>
+      <style>
+        .iff-javascript-enabled {
+            display: none;
+        }
+      </style>
+    </noscript>
+    <link href="/feed/" type="application/atom+xml" rel="alternate" title="Latest posts" />
+    <link rel="icon" type="image/png" href="/static/version/5ab001f137cc9e07c305619908a581b09b577dbf/favicon.png" />
+
+    <script defer src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/highlight.min.js"></script>
+    <script defer src="/static/version/8cf4b76ad8ddde7a335eb8c02138ef598f325673/js/main.js"></script>
+  </head>
+
+  <body>
+    <div class="site-heading">
+      <h1><a href="/">Mike's corner of the web.</a></h1>
+      <ul>
+        <li><a href="/archive/">Archive</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/on-software-development/">On software development</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="content">
+      <div class="main">
+        
+          <h2>Mammoth</h2>
+
+<p>
+  Mammoth converts .docx documents, such as those created by Microsoft Word, to HTML.
+  Mammoth aims to produce simple and clean HTML by using semantic information in the document,
+  and ignoring other details.
+  For instance, Mammoth converts any paragraph with the style <code>Heading1</code> to <code>h1</code> elements,
+  rather than attempting to exactly copy the styling (font, text size, colour, etc.) of the heading.
+  If you've defined your own styles in your document,
+  then Mammoth allows you to map those styles to appropriate HTML.
+</p>
+
+<p>
+  There's a large mismatch between the structure used by .docx and the structure of HTML,
+  meaning that the conversion is unlikely to be perfect for more complicated documents.
+  Mammoth works best if you only use styles to semantically mark up your document.
+</p>
+
+<p>
+  The supported platforms are:
+</p>
+
+<ul>
+  <li>
+    <a href="https://github.com/mwilliamson/mammoth.js">JavaScript</a>, both the browser and node.js.
+    Available <a href="https://www.npmjs.com/package/mammoth">on npm</a>.
+  </li>
+  <li>
+    <a href="https://github.com/mwilliamson/python-mammoth">Python</a>.
+    Available <a href="https://pypi.python.org/pypi/mammoth">on PyPI</a>.
+  </li>
+  <li>
+    <a href="https://wordpress.org/plugins/mammoth-docx-converter/">WordPress</a>.
+  </li>
+  <li>
+    <a href="https://github.com/mwilliamson/java-mammoth">Java/JVM</a>.
+    Available <a href="http://search.maven.org/#search|ga|1|g%3A%22org.zwobble.mammoth%22%20AND%20a%3A%22mammoth%22">on Maven Central</a>.
+  </li>
+  <li>
+    <a href="https://github.com/mwilliamson/dotnet-mammoth">.NET</a>.
+    Available <a href="https://www.nuget.org/packages/Mammoth/">on NuGet</a>.
+  </li>
+</ul>
+
+<h3>Links</h3>
+
+<ul>
+  <li><a href="/projects/mammoth/faqs/">Frequently asked questions</a></li>
+  <li><a href="/projects/mammoth/embed-style-map/">Embed style map</a></li>
+</ul>
+
+<h3>Demo</h3>
+
+<p>
+  Try it out by uploading a .docx file.
+  This will run Mammoth using the default style mappings,
+  so it will only expect standard Word styles such as <code>Heading1</code>.
+</p>
+
+<div class="demo">
+  <p>
+    Select a .docx file: <input id="document" type="file" />
+  </p>
+
+  <h4>Output</h4>
+
+  <div id="output">
+  </div>
+
+  <h4>Messages</h4>
+
+  <div id="messages">
+  </div>
+</div>
+
+<script src="/static/projects/mammoth/mammoth.browser.min.js"></script>
+<script src="/static/projects/mammoth/demo.js"></script>
+
+<style>
+.demo {
+    /*margin: 0 -20px;*/
+    padding: 5px 20px;
+    background-color: #e1e3e5;
+}
+
+.demo #output {
+    background-color: #fff;
+    min-height: 200px;
+    margin: 0 -10px;
+    padding: 5px 10px;
+}
+
+.demo #output img {
+    max-width: 100%;
+}
+</style>
+
+        
+      </div>
+    </div>
+  </body>
+</html>

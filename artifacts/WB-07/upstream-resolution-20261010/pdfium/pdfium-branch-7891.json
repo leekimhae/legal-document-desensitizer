@@ -1,0 +1,39 @@
+)]}'
+{
+  "commit": "eee4375737f7647ce69053ae4fc3639c233f2b02",
+  "tree": "997f9084f79bac604c0f4e38c8502bee23e0d620",
+  "parents": [
+    "e878c9636ecbb69d897041b20c006e29ddbe7fcb"
+  ],
+  "author": {
+    "name": "Tom Sepez",
+    "email": "tsepez@google.com",
+    "time": "Thu Jun 11 17:40:51 2026 -0700"
+  },
+  "committer": {
+    "name": "pdfium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+    "email": "pdfium-scoped@luci-project-accounts.iam.gserviceaccount.com",
+    "time": "Thu Jun 11 17:40:51 2026 -0700"
+  },
+  "message": "Make CFX_FolderFontInfo file-reading helpers static methods.\n\nDoing so will allow CFX_AndroidFontInfo to re-use this code in\na subsequent CL. No functional change.\n\nChange-Id: I3ed34ed91581bf46165e3dca215a88b7bc316191\nReviewed-on: https://pdfium-review.googlesource.com/c/pdfium/+/149711\nCommit-Queue: Tom Sepez \u003ctsepez@chromium.org\u003e\nReviewed-by: Lei Zhang \u003cthestig@chromium.org\u003e\n",
+  "tree_diff": [
+    {
+      "type": "modify",
+      "old_id": "8c4af5fbe4e96f67d567793528df84923c90e6fc",
+      "old_mode": 33188,
+      "old_path": "core/fxge/cfx_folderfontinfo.cpp",
+      "new_id": "3660000549b679c051e442a842775a9a6cba47eb",
+      "new_mode": 33188,
+      "new_path": "core/fxge/cfx_folderfontinfo.cpp"
+    },
+    {
+      "type": "modify",
+      "old_id": "98831fae5b0a84d028f69b5a90edc21dbb8f8dd0",
+      "old_mode": 33188,
+      "old_path": "core/fxge/cfx_folderfontinfo.h",
+      "new_id": "e2d6371beb30fa22b1f5c7e4e50cfa04bc3933bc",
+      "new_mode": 33188,
+      "new_path": "core/fxge/cfx_folderfontinfo.h"
+    }
+  ]
+}

@@ -1,0 +1,1309 @@
+<!DOCTYPE HTML>
+
+<html lang=en>
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      
+      Mike's corner of the web
+    </title>
+    <link rel="stylesheet" type="text/css" href="/static/version/add1d5751ab7b02931eea4cad72398e8e080e896/style.css" title="Basic" />
+    <noscript>
+      <style>
+        .iff-javascript-enabled {
+            display: none;
+        }
+      </style>
+    </noscript>
+    <link href="/feed/" type="application/atom+xml" rel="alternate" title="Latest posts" />
+    <link rel="icon" type="image/png" href="/static/version/5ab001f137cc9e07c305619908a581b09b577dbf/favicon.png" />
+
+    <script defer src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/highlight.min.js"></script>
+    <script defer src="/static/version/8cf4b76ad8ddde7a335eb8c02138ef598f325673/js/main.js"></script>
+  </head>
+
+  <body>
+    <div class="site-heading">
+      <h1><a href="/">Mike's corner of the web.</a></h1>
+      <ul>
+        <li><a href="/archive/">Archive</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/on-software-development/">On software development</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="content">
+      <div class="main">
+        
+  
+    <div class="post">
+    <h3><a href="/2023/01/testing-predicates/">The particular awkwardness of testing predicates</a></h3>
+    <p class="date">Sunday 15 January 2023 14:44</p>
+
+    
+    
+    
+
+    <p>Predicates are awkward to test.</p>
+<p>Or, to be more precise,
+predicates are awkward to test such that the test will reliably fail if the behaviour under test stops working.</p>
+<p>To see why, let's look at an example: a permission check.
+Suppose I'm writing a system where only admins should have permission to publish articles.
+I might write the following predicate:</p>
+<pre><code class="javascript">function hasPermissionArticlePublish(user: User): boolean {
+    return user.isAdmin;
+}
+
+test(&quot;admins have permission to publish articles&quot;, () =&gt; {
+    const user = {isAdmin: true};
+
+    const result = hasPermissionArticlePublish(user);
+
+    assert.isTrue(result);
+});
+
+test(&quot;users that aren't admins don't have permission to publish articles&quot;, () =&gt; {
+    const user = {isAdmin: false};
+
+    const result = hasPermissionArticlePublish(user);
+
+    assert.isFalse(result);
+});
+</code></pre>
+
+<p>I then realise that only <strong>active</strong> admins should have permission to publish articles,
+so I update the function (eliding the additional tests for brevity):</p>
+<pre><code class="javascript">function hasPermissionArticlePublish(user: User): boolean {
+    return user.isActive &amp;&amp; user.isAdmin;
+}
+</code></pre>
+
+<p>Since I'm using TypeScript, I'll need to update any existing tests to include the new field to keep the compiler happy:</p>
+<pre><code class="javascript">test(&quot;users that aren't admins don't have permission to publish articles&quot;, () =&gt; {
+    const user = {isActive: false, isAdmin: false};
+
+    const result = hasPermissionArticlePublish(user);
+
+    assert.isFalse(result);
+});
+</code></pre>
+
+<p>Whoops! Although the test still passes, it's actually broken:
+since <code>isActive</code> is false, it'll pass regardless of the value of <code>isAdmin</code>.
+How can we prevent this sort of mistake?</p>
+<h4>Solution #1: Consistent construction of test data</h4>
+<p>The idea here is that we have a set of inputs that we know will make our unit under test behave one way,
+and then we make some minimal change to that set of inputs to make the unit under test behave another way.</p>
+<p>In our example,
+we'd have a test for a user that does have permission:</p>
+<pre><code class="javascript">test(&quot;active admins have permission to publish articles&quot;, () =&gt; {
+    const user = {isActive: true, isAdmin: true};
+
+    const result = hasPermissionArticlePublish(user);
+
+    assert.isTrue(result);
+});
+</code></pre>
+
+<p>We can extract the user from this test into a constant,
+and then make a minimal change to the user to cause the permission check to fail:</p>
+<pre><code class="javascript">const userWithPermission = {isActive: true, isAdmin: true};
+
+test(&quot;active admins have permission to publish articles&quot;, () =&gt; {
+    const result = hasPermissionArticlePublish(userWithPermission);
+
+    assert.isTrue(result);
+});
+
+test(&quot;users that aren't admins don't have permission to publish articles&quot;, () =&gt; {
+    const user = {...userWithPermission, isAdmin: false};
+
+    const result = hasPermissionArticlePublish(user);
+
+    assert.isFalse(result);
+});
+</code></pre>
+
+<p>This is a fairly unintrusive solution: the changes we needed to make were fairly small.
+The downside is that we've effectively coupled two of our tests together:
+our test that non-admins can't publish articles relies on another test to check that <code>userWithPermission</code> can indeed publish an article.
+As the predicate and the data become more complicated, maintaining the tests and the relationships between them becomes more awkward.</p>
+<h4>Solution #2: Testing the counter-case</h4>
+<p>To break the decoupling between test cases that our first solution introduced,
+we can instead test both of the cases we care about in a single test:</p>
+<pre><code class="javascript">test(&quot;users that aren't admins don't have permission to publish articles&quot;, () =&gt; {
+    const admin = {isActive: true, isAdmin: true};
+    const nonAdmin = {...admin, isAdmin: false};
+
+    const adminResult = hasPermissionArticlePublish(admin);
+    const nonAdminResult = hasPermissionArticlePublish(nonAdmin);
+
+    assert.isTrue(adminResult);
+    assert.isFalse(nonAdminResult);
+});
+</code></pre>
+
+<p>If we made the same mistake as before by setting <code>isActive</code> to <code>false</code>,
+then our first assertion would fail.
+Much like our first solution, we can now be more confident that we are indeed testing how the function under test behaves as we vary the <code>isAdmin</code> property,
+except that our confidence in this test no longer relies on another test.</p>
+<p>Both this approach and the previous approach work less well when the predicate itself is more complex.
+When the predicate is checking that a set of conditions are all true,
+it's easy enough to take a user that satisfies all conditions and change one property so that a condition is no longer satisfied.
+When there are more complicated interactions between the inputs, this approach becomes trickier to use.</p>
+<h4>Solution #3: Returning more information from the function under test</h4>
+<p>A fundamental issue here is that there are many reasons why the permission check might fail,
+but we only get out a true or a false.
+In other words, the return value of the function doesn't give us enough information.</p>
+<p>So, another solution would be to extract a function that returns the information we want,
+which can then be used both by the original permission check function and our tests.</p>
+<pre><code class="javascript">function hasPermissionArticlePublish(user: User): boolean {
+    return checkPermissionArticlePublish(user) === &quot;SUCCESS&quot;;
+}
+
+type PermissionCheckResult =
+    | &quot;SUCCESS&quot;
+    | &quot;FAILURE_USER_NOT_ACTIVE&quot;
+    | &quot;FAILURE_USER_NOT_ADMIN&quot;;
+
+function checkPermissionArticlePublish(user: User): PermissionCheckResult {
+    if (!user.isActive) {
+        return &quot;FAILURE_USER_NOT_ACTIVE&quot;;
+    } else if (!user.isAdmin) {
+        return &quot;FAILURE_USER_NOT_ADMIN&quot;;
+    } else {
+        return &quot;SUCCESS&quot;;
+    }
+}
+
+test(&quot;users that aren't admins don't have permission to publish articles&quot;, () =&gt; {
+    const user = {isActive: true, isAdmin: false};
+
+    const result = checkPermissionArticlePublish(user);
+
+    assert.isEqual(result, &quot;FAILURE_NOT_ADMIN&quot;);
+});
+</code></pre>
+
+<p>This requires changing the code under test,
+but it allows us to get the answer we want (why did the permission check fail?) directly,
+rather than having to infer it in the tests.
+You'd probably also want to have a couple of test cases against <code>hasPermissionArticlePublish</code> directly,
+just to check it's using the result of <code>checkPermissionArticlePublish</code> correctly.</p>
+<p>In this simple case, the extra code might not seem worth it,
+but being able to extract this sort of information can be increasingly useful as the condition becomes more complex.
+It's also a case where we might be willing to make our production code a little more complex in exchange for simplifying and having more confidence in our tests.</p>
+<h4>Conclusion</h4>
+<p>I've used them all of these techniques successfully in the past,
+and often switched between them as the problem being solved changes.</p>
+<p>There are certainly other solutions -- for instance, property-based testing --
+but hopefully the ones I've described give some food for thought if you find yourself faced with a similar challenge.</p>
+<p>It's also worth noting that this problem isn't really specific to predicates:
+it happens any time that the function under test returns less information than would you would like to assert on in your test.</p>
+<p>Interestingly, despite having faced this very problem many times,
+I haven't really seen anybody write about these specific techniques or the problem in general.
+It's probably just the case that I've been looking in the wrong places and my search skills are poor:
+pointers to other writing on the topic would be much appreciated!</p>
+    
+    <p class="topics">Topics: <a href="/topic/testing/">Testing</a></p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2023/01/reflections-on-testing-without-mocks/">Reflections on &#34;Testing Without Mocks&#34;</a></h3>
+    <p class="date">Saturday 7 January 2023 18:30</p>
+
+    
+    
+    
+
+    <p>James Shore has written
+<a href="https://www.jamesshore.com/v2/projects/testing-without-mocks/testing-without-mocks">a new draft of his "Testing Without Mocks: A Pattern Language" article</a>
+which I thoroughly recommend reading, or at least <a href="https://mastodon.online/@jamesshore/109560187641736554">the accompanying Mastodon thread</a>.</p>
+<p>To help me understand how this approach differs from a typical "testing with mocks" approach,
+I found it useful to think about three key questions:</p>
+<ol>
+<li>
+<p>Which parts of the system -- whether that be code, data, infrastructure or something else -- do you replace with test doubles?</p>
+</li>
+<li>
+<p>How do you make those test doubles?</p>
+</li>
+<li>
+<p>Who's responsible for making the test doubles?</p>
+</li>
+</ol>
+<p>By investigating the different answers to these questions,
+we can then see how we might mix and match those answers to explore other possible approaches.
+Let's dig in!</p>
+<h4>Question #1: which parts of the system do you replace with test doubles?</h4>
+<p>The typical approach with mocks is to replace an object's immediate dependencies with mocks.
+At the other end of the spectrum, if you're running end-to-end tests,
+you might use production code with non-production config,
+say to point the system at a temporary (but real) database.</p>
+<p>Nullables says that we should run as much of our own code as possible, but avoid using real infrastructure.
+So, we replace those dependencies on infrastructure at the lowest level, for instance by replacing <code>stdout.write()</code>.</p>
+<p>If you're mocking immediate dependencies, then you often end up mocking an awful lot of your interfaces at one point or another.
+I suspect an advantage of replacing dependencies at the lowest level is a much smaller,
+and therefore more manageable, set of interfaces that you have to replace.</p>
+<h4>Question #2: how do we make the test doubles?</h4>
+<p>Rather using a mocking framework, or making the real thing with different config,
+you replace the lowest level of instructure with embedded stubs.
+One way I think of embedded stubs is as in-memory implementations that do just enough to let the code run and the tests pass:
+they don't need to be full implementations.
+For instance, instead of calling <code>random()</code>, just return a constant value.</p>
+<p>We then make the other objects in our system nullable:
+that is, we provide a way to instantiate them with dependencies that are themselves either nullable or embedded stubs.</p>
+<p>(This glosses over a lot of important detail in the original article,
+such as configurable responses and output tracking, which I'm leaving out for brevity.)</p>
+<h4>Question #3: who's responsible for making the test doubles?</h4>
+<p>Or, to put it another way, where does the code that sets up dependencies for tests live?
+The embedded stub pattern means that all of the code that implements an interface,
+whether for production or for testing, is in one place,
+rather than (for instance) each test case mocking an interface and having to correctly simulate how it works.</p>
+<p>By putting this code in the same file as the production code,
+it means the knowledge of how the interface is supposed to work is in one place,
+reducing the risk of inconsistency and improving quality through repeated use.</p>
+<p>Similarly, higher level interfaces have functions to create nullable instances in the same file as the functions that create the production instances.
+So, again, the knowledge of how to create a test instance of X is in one place, which is the same place as X itself, rather than scattered across multiple tests.</p>
+<h4>Mixing and matching</h4>
+<p>Now, I reckon you could pick and choose your answers to these questions.
+For instance, suppose your default is replacing immediate dependencies in the test case using a mocking framework.
+You could:</p>
+<ul>
+<li>keep using a mocking framework (different answer to question #2), but</li>
+<li>choose to mock the lowest level of infrastructure (same answer to question #1), and</li>
+<li>put all of the code that sets up the mocks (directly or indirectly) in one place (same answer to question #3).</li>
+</ul>
+<p>Or you could:</p>
+<ul>
+<li>throw away the mocking framework and hand-write stubs (same answer to question #2), but</li>
+<li>still replace immediate dependencies (different answer to question #1), and</li>
+<li>write a separate implementation in each test case/suite (different answer to question #3).</li>
+</ul>
+<p>These different combinations come with all sorts of different trade-offs, and some will be more useful than others.
+Personally, I've gotten a lot of mileage out of:</p>
+<ul>
+<li>making test doubles without a mocking framework, and</li>
+<li>putting the code to set up testable instances of X in the same place as X itself
+  (so the knowledge of how X should work is in one place, and the code to simulate X isn't duplicated), but</li>
+<li>varying exactly at what level dependencies are replaced:
+  sometimes immediate dependencies, sometimes the lowest level of infrastructure, sometimes somewhere in the middle.
+  I often find that "somewhere in the middle" is where the simplest and most stable interface to replace
+  (and therefore the one that leads to less brittle tests with clearer intent) can be found.
+  It's entirely possible that this is an artefact of poor design choices on my part though!</li>
+</ul>
+<h4>Conclusion</h4>
+<p>These three questions gave me a way to interrogate the approach that James Shore describes,
+as well as more traditional approaches such as end-to-end testing and testing with mocks.
+To be clear, I think these three questions are a way to interrogate and explore approaches,
+not to characterise them entirely.</p>
+<p>Each combination of answers will present its own particular challenges that need solving:
+if you haven't already done so,
+I strongly encourage you to read James Shore's original article to see how he does so.</p>
+<p>We can, to some extent, mix and match the answers of these approaches,
+allowing us to consider and explore alternatives that match our own preferences and context.
+Even if an approach isn't the right choice at a given moment,
+perhaps some aspects of the approach or the underlying thinking can lead us to interesting new thoughts.</p>
+<p>Thanks to James Shore for responding to my ramblings when <a href="https://mastodon.social/@zwobble/109566052290146903">I originally thought about this on Mastodon</a>.</p>
+    
+    <p class="topics">Topics: <a href="/topic/mocking/">Mocking</a>, <a href="/topic/testing/">Testing</a></p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2022/01/the-value-of-company-values/">What&#39;s the value of company values?</a></h3>
+    <p class="date">Monday 3 January 2022 11:00</p>
+
+    
+    
+    
+
+    <p>Integrity, communication, respect, and excellence.
+These were the values of a company that, in 2001, Fortune magazine named "America's Most Innovative Company" for the sixth time in a row.
+In that same year, amid the discovery of massive and sustained accountancy fraud, their share price collapsed.
+In December, they filed for bankruptcy.
+That company was Enron.</p>
+<p>The story of Enron demonstrates it's not enough to write down some pleasant-sounding values and put them on your website.
+The values of an organisation are reflected by the everyday actions of everyone from the CEO to the interns.</p>
+<p>At a previous company, I was heavily involved in the process of trying to set company values.
+We did better than Enron -- to the best of my knowledge, nobody committed fraud -- but I'm also not sure that we used them as effectively as we'd hoped.
+In any case, I thought it might useful to write down some things that I would have found helpful at the start of the process, both from that experience and from trying to influence culture more generally throughout my career.</p>
+<p>The usual caveats of this just being my extremely biased opinion based on my limited experience apply.</p>
+<h4>What do you mean by values?</h4>
+<p>When people talk about company values, they normally mean one of two things:</p>
+<ol>
+<li>
+<p>Principles that are intrinsically good. We should stick to our principles, even if it hurts our profits.</p>
+</li>
+<li>
+<p>Company-wide practices or mindsets that help us accomplish the goals of the company.</p>
+</li>
+</ol>
+<p>Neither one of these is necessarily better than the other, but they are different. My suggestion would be to keep the two lists separate since you'll want to treat them differently.</p>
+<p>For instance, consider the value "Never make a sale that doesn't benefit the customer". What's the rationale for this value?</p>
+<p>If it's a principle, then the point is that you'd rather go out of business than make money getting people to buy something that doesn't actually help them.</p>
+<p>If it's the second type of value, then the rationale might be that such customers are unlikely to be happy in the long-term, and unhappy customers will cause reputational damage.</p>
+<p>Now suppose you could find a way to persuade customers that there was benefit even when there isn't, or you discover that there's little risk of unhappy customers complaining prominently enough for any reputation damage to affect profits.</p>
+<p>How you react to this new information depends on what type of value you have. In the first case, the new information is irrelevant. It changes nothing about the fundamental principle. In the second case, though, there's a logical argument to be made that the company's approach should be changed.</p>
+<p>Being unambiguous about what type of values you're setting will help both in writing them, and in making decisions based on those values.</p>
+<h4>How specific should the values be?</h4>
+<p>Good values should guide decision-making and behaviour in an organisation. Most company's values are so vague as to be useless. For instance, if you have a company value of "communication", what's the situation where the value of "communication" prompts someone to behave differently? Don't all companies value communication, or at least claim to?</p>
+<p>There's a few potential solutions to this.</p>
+<p>The first is to give examples and tell unexpected stories. Nordstrom, the American retailer, explains their culture by telling the story of the Nordie who ironed a shirt for a customer who had a meeting in the afternoon, the Nordie who gift-wrapped presents bought at another retailer, the Nordie who refunded tyre chains -- even though Nordstrom don't sell tyre chains.</p>
+<p>Nordstrom could have just said "We value customer service", but what retailer wouldn't say that? The concreteness and unexpectedness of the stories act as a jolt. If you heard them on your first day, it's much more likely to stick in your mind and actually affect how you do your job.</p>
+<p>The second potential solution is to make the values themselves more specific. For instance, I gave an example above of "Never make a sale that doesn't benefit the customer". That's a value that's tied to how to make a specific decision: before somebody makes a sale, they should be asking themselves this question.</p>
+<p>You won't be able to enumerate all of the values needed to cover every specific decision in the company, but that's okay: values are there to guide, not to direct every last decision. So long as the values are encouraging the behaviour you want to see, then they're doing their job. When someone needs to make a decision, there may not be a directly applicable value, but values can still set the tone, or have second-order effects that influence the decision.</p>
+<p>The third potential solution is to describe the tension between values, and how to resolve them. The <a href="https://agilemanifesto.org/">Agile Manifesto</a> is an example of this:</p>
+<blockquote>
+<p>We are uncovering better ways of developing software by doing it and helping others do it. Through this work we have come to value:</p>
+<ul>
+<li>Individuals and interactions over processes and tools</li>
+<li>Working software over comprehensive documentation</li>
+<li>Customer collaboration over contract negotiation</li>
+<li>Responding to change over following a plan</li>
+</ul>
+<p>That is, while there is value in the items on the right, we value the items on the left more.</p>
+</blockquote>
+<p>In other words, you can describe what you value and what you're willing to give up to get it.</p>
+<h4>How many?</h4>
+<p>If I had to pluck a number out of the air, I'd say something like three to five.
+From experience, that gives a nice balance between being memorable and capturing the important aspects of the culture.
+But I also would happily have fewer or more if I thought doing so was better in a given context.</p>
+<p>Other things being equal, fewer values is better. A shorter list is easier to remember, and more likely to be used.
+On the other hand, being explicit about culture is often useful, especially for new employees.</p>
+<p>Values don't need to be comprehensive, but there's also a tension in acting as a codification of the culture you want to have or retain.
+Do you need to codify a value if everybody in the company already follows it?
+Including the value might not change current behaviour, but it might preserve it.</p>
+<p>If there's some component of your company culture that you consider vital,
+it should be reflected in the values.
+Equally, if there's something in your values that you don't think will actually influence the culture in a positive way,
+get rid of it.</p>
+<h4>How are you actually going to use the values?</h4>
+<p>One of the biggest risks is that you go through a process of setting values for the company, and then they live in some document on Google Drive that only gets looked at once a quarter.</p>
+<p>For values to be useful, people need to remember them, and they need to use them. The goal is to actually live the values: having a written list of values is just a tool.</p>
+<p>For making ideas memorable, I recommend reading <a href="https://heathbrothers.com/books/made-to-stick/">Made to Stick</a> by Chip and Dan Heath (from which I stole the Nordstrom stories from earlier -- concrete, unexpected stories are a good place to start).</p>
+<p>As for using them: be explicit about when you expect or intend to use the values. Are they something you bring up in all one-to-ones across the company? When planning? In retrospectives?</p>
+<p>Speaking of retrospectives: the philosophy of incremental improvement is a familiar one in the context of writing code or creating products, but perhaps less so for company culture. Yet those same forces of risk and uncertainty are at play. So, don't feel like you have to get your values right on the first go. Evaluate them as you go along. Do they still feel right? Are they encouraging the right behaviour? Are they actually being used? Is there anything you want to add, change or remove? Don't let the written values drift apart from reality.</p>
+<h4>Is writing down company values worth it?</h4>
+<p>Maybe. I think writing down company values and sticking them in a drawer never to be used, with ever-increasing dissonance between written and lived company values, is worse than not bothering with them in the first place.</p>
+<p>However, your organisation will develop its own values and its own culture over time, regardless of what you do. Being explicit about those values, and trying to gently steer them in a positive direction seems worth a little effort.</p>
+    
+    <p class="topics">Topics: </p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2021/08/side-projects-vs-industry/">My tiny side project has had more impact than my decade in the software industry</a></h3>
+    <p class="date">Sunday 1 August 2021 12:55</p>
+
+    
+    
+    
+
+    <p>Way back in 2013, I started <a href="https://github.com/mwilliamson/mammoth.js">mammoth.js</a>,
+a library that converts Word documents into HTML.
+It's not a large project - roughly 3,000 lines -
+nor is it particularly exciting.</p>
+<p>I have a strong suspicion, though, that that tiny side project has had more of a positive impact than
+the entirety of the decade I've spent working as a software developer.</p>
+<p>I wrote the original version on a Friday afternoon at work,
+when I realised some of my colleagues were spending hours and hours each week
+painstakingly copying text from a Word document into our CMS and formatting it.
+I wrote a tool to automate the process,
+taking advantage of our consistent in-house styling to map Word styles to the right CSS classes
+rather than producing the soup of HTML that Word would produce.
+It wasn't perfect - my colleagues would normally still have to tweak a few things -
+but I'd guess it saved them over 90% of the time they were spending before on a menial and repetitive task.</p>
+<p>Since it seemed like this was likely a problem that other people had,
+I made an open source implementation on my own time,
+first in JavaScript, later with ports to Python and Java.
+Since then, I've had messages from people telling me how much time it's saved them:
+perhaps the most heartwarming being from someone telling me that the hours they saved each week were being spent with their son instead.</p>
+<p>I don't know what the total amount of time saved is,
+but I'm almost certain that it's at least hundreds of times more than the time I've spent working on the tool.</p>
+<p>Admittedly, I've not really done all that much development on the project in recent years.
+The stability of the docx format means that the core functionality continues to work without changes,
+and most people use the same, small subset of features,
+so adding support for more cases and more features has rapidly diminishing returns.
+The nature of the project means that I don't actually need to support all that much of docx:
+since it tries to preserve semantic information by converting Word styles to CSS classes,
+rather than producing a high fidelity copy in HTML as Word does,
+it can happily ignore most of the actual details of Word formatting.</p>
+<p>By comparison, having worked as a software developer for over a decade,
+the impact of the stuff I actually got paid to do seems underwhelming.</p>
+<p>I've tried to pick companies working on domains that seem useful:
+developer productivity, treating diseases, education.
+While my success in those jobs has been variable -
+in some cases, I'm proud of what I accomplished, in others I'm pretty sure my net effect was, at best, zero -
+I'd have a tough time saying that the cumulative impact was greater than my little side project.</p>
+<p>Sometimes I wonder whether it'd be possible to earn a living off mammoth.
+Although there's an option to donate -
+I currently get a grand total of £1.15 a week from regular donations -
+it's not something I push very hard.
+There are specific use cases that are more involved that I'll probably never be able to support in my spare time -
+for instance, support for equations -
+so potentially there's money to be made there.</p>
+<p>I'm not sure it would make me any happier though.
+If I were a solo developer,
+I'd probably miss working with other people,
+and I'm not sure I really have the temperament to do the work to get enough sales to live off.</p>
+<p>Somehow, though, it feels like a missed opportunity.
+Working on tools where the benefit is immediately visible is extremely satisfying,
+and there's probably plenty of domains where software could still help
+without requiring machine learning or a high-growth startup backed by venture capital.
+I'm just not sure what the best way is for someone like me to actually do so.</p>
+    
+    <p class="topics">Topics: <a href="/topic/software-development/">Software development</a></p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2021/04/adventures-in-webassembly-object-files-and-linking/">Adventures in WebAssembly object files and linking</a></h3>
+    <p class="date">Tuesday 20 April 2021 20:10</p>
+
+    
+    
+    
+
+    <p>I've been tinkering with a toy compiler, and recently added support for compiling to WebAssembly (aka Wasm).
+At first, I compiled to the text format (aka .wat), and also wrote the runtime using the text format.
+I didn't want to write the entire runtime directly in Wasm though,
+so I looked into how to write the runtime in C instead.
+I managed to get things working after a few days of tinkering and some helpful advice,
+but since WebAssembly is comparatively new, guides were a bit thin on the ground.
+This is my attempt, then, to capture what I did in case it's of use to anyone.</p>
+<p>My compiler originally worked by outputting everything
+-- code compiled from my language and the runtime alike --
+into a single .wat file, and then compiling that into a WebAssembly module.
+Since I wanted to use different compilers for different parts of the final code
+-- my compiler for my language, Clang for the runtime written in C --
+outputting everything into one enormous .wat file wasn't possible any more.
+Instead, Clang can produce a WebAssembly object file,
+which meant I needed to change my compiler to similarly produce WebAssembly object files,
+and then link them together using wasm-ld.
+In other words, at a high-level, I wanted to be able do something like this:</p>
+<pre><code>clang --target=wasm32 -c runtime.c -o runtime.o
+my-compiler program.src -o program.o
+wasm-ld runtime.o program.o -o program.wasm
+</code></pre>
+
+<p>WebAssembly object files are structured as WebAssembly modules with custom sections in.
+Since the text format doesn't support custom sections,
+the first step was to change my compiler to output in the binary format instead.
+Fortunately, having previously read <a href="https://webassembly.github.io/spec/core/">the WebAssembly spec</a>
+to understand the structure of WebAssembly and the text format,
+this was reasonably straightforward.
+The only bit I found particularly fiddly was dealing with LEB128 encoding.</p>
+<p>The structure of object files aren't part of the WebAssembly spec itself,
+and so are <a href="https://github.com/WebAssembly/tool-conventions/blob/master/Linking.md">documented separately</a>.
+I'll leave the details to the docs, and just mention at a high level the changes I had to make compared to directly producing a Wasm module:</p>
+<ul>
+<li>
+<p>Instead of defining memory in the module and exporting it,
+  import <code>__linear_memory</code> from the <code>env</code> module.</p>
+</li>
+<li>
+<p>Instead of defining a table in the module,
+  import <code>__indirect_function_table</code> from the <code>env</code> module.</p>
+</li>
+<li>
+<p>Instead of having an immutable global containing a memory address,
+  have a mutable global with the memory address being written as part of the initialisation function.
+  This was necessary since the memory address needs to be relocatable,
+  but relocations aren't valid in the global section.</p>
+</li>
+<li>
+<p>Whenever emitting relocatable data
+  -- in my case, this was type indices, function indices, global indices, table entry indices and memory addresses in the code section --
+  write the data as maximally padded LEB128 encoded integers so that updated values can be written without affecting the position of other bytes.
+  For instance, the function index 3 should be written as <code>0x83 0x80 0x80 0x80 0x00</code>.</p>
+</li>
+<li>
+<p>Add a linking section i.e. a custom section with the name "linking".</p>
+</li>
+<li>
+<p>Make sure all of the data that need to be contiguous are in the same data segment.
+  For instance, my compiler compiles strings to a <code>{length, UTF-8 data}</code> struct.
+  Previously, my compiler was generating this as two data segments,
+  one for the length, and one for the UTF-8 data.
+  Since the linker can, in principle (I think!), rearrange data segments,
+  I changed this to be represented by a single data segment.</p>
+</li>
+<li>
+<p>Write all of the data segments into a <code>WASM_SEGMENT_INFO</code> subsection in the linking section.
+  Since each segment requires a name, I just gave each segment the name <code>"DATA_SEGMENT_${dataSegmentIndex}"</code>.</p>
+</li>
+<li>
+<p>Add a symbol table to the linking section.
+  For my compiler, the symbols I needed to emit were:</p>
+<ul>
+<li>Functions (both imported and defined)</li>
+<li>Globals</li>
+<li>Memory addresses (for my compiler, these have a 1:1 mapping with the data segments, so I just generated the name <code>"DATA_${dataSegmentIndex}"</code>)</li>
+</ul>
+</li>
+<li>
+<p>Instead of emitting a <code>start</code> section that points to the initialisation function,
+  emit a <code>WASM_INIT_FUNCS</code> subsection with a single entry that points to the initialisation function in the linking section.
+  Since the function is referenced by symbol index, not the function index,
+  this section needs to go after the symbol table.</p>
+</li>
+<li>
+<p>Add a relocation custom section for the code section.
+  Anywhere in the code section that references relocatable entities should have a relocation entry.
+  Note that the indices are for symbol entries, not the indices that are used by instructions (such as function indices).
+  For my compiler, I emit relocation entries for:</p>
+<ul>
+<li>Function indices (arguments to <code>call</code> instructions)</li>
+<li>Global indices (arguments to <code>global.set</code> and <code>global.get</code> instructions)</li>
+<li>Type indices (arguments to <code>call_indirect</code> instructions)</li>
+<li>Memory addresses (arguments to <code>i32.const</code> instructions to produce values eventually used by load and store instructions)</li>
+<li>Table entry indices (arguments to <code>i32.const</code> instructions to produce values eventually used by <code>call_indirect</code> instructions).
+  Note that the index in the relocation entry itself should reference the index of function symbol, not a table entry index.</li>
+</ul>
+</li>
+</ul>
+<p>I didn't have any relocatable data in my data section, so I didn't need to worry about that.</p>
+<p>With those changes, I was able to make an object file that could be combined with the object file from Clang to make the final Wasm module.</p>
+<p>One thing worth noting is that a <code>__wasm_call_ctors</code> function is synthesised in the final Wasm module,
+which calls all of the initialisation functions.
+<a href="https://reviews.llvm.org/D81689">LLVM 12 has a change to wasm-ld</a>
+which means that any entry point (considered to be any exported function)
+has a call to <code>__wasm_call_ctors</code> automatically inserted if there isn't an existing explicit call to <code>__wasm_call_ctors</code>.
+In other words, if you're using LLVM 12, you probably don't need to worry about calling <code>__wasm_call_ctors</code> yourself.</p>
+<p>One last thought: I struggled to work out what the right place to ask for advice was,
+such as a mailing list or forum.
+I stumbled across <a href="https://www.reddit.com/r/WebAssembly/comments/c94hjf/webassembly_discord_server/">the WebAssembly Discord server</a>
+after I'd already found answers and gotten some helpful advice on a GitHub issue,
+but it seems pretty active, so that might a good starting place if you have questions or get stuck.
+If there's anywhere else with an active community, I'd love to hear about it!</p>
+    
+    <p class="topics">Topics: <a href="/topic/webassembly/">WebAssembly</a></p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2021/03/graphql-composition-can-radically-simplify-data-query-maintenance/">GraphQL composition can radically simplify data query maintenance</a></h3>
+    <p class="date">Saturday 27 March 2021 12:00</p>
+
+    
+    
+    
+
+    <p>Using GraphQL has plenty of well-documented benefits, avoiding under- and over-fetching, strong typing, and tooling support among them. However, I think the value of the composability of GraphQL tends to be significantly underplayed. This composibility allows the data requirements for a component to be specified alongside the component itself, making the code easier to understand, and radically easier and safer to change.</p>
+
+<p>Let's take an example. Suppose I'm building a music application in React, and I have a page showing a playlist of tracks. I might write a <code>PlaylistPage</code> component, which in turn uses a <code>PlaylistTracks</code> component to render the tracks in a playlist:</p>
+
+<pre><code class="language-javascript">// PlaylistPage.js
+
+const playlistQuery = graphql`
+    query PlaylistQuery($playlistId: ID!) {
+        playlist(id: $playlistId) {
+            name
+            tracks {
+                id
+                title
+            }
+        }
+    }
+`;
+
+function PlaylistPage(props) {
+    const {playlistId} = props;
+    const result = useQuery(playlistQuery, {playlistId: playlistId});
+
+    if (result.type === "loaded") {
+        const {playlist} = result.data;
+        return (
+            &lt;Page&gt;
+                &lt;Heading&gt;{playlist.name}&lt;/Heading&gt;
+                &lt;PlaylistTracks playlist={playlist} /&gt;
+            &lt;/Page&gt;
+        );
+    } else ...
+}
+
+// PlaylistTracks.js
+
+function PlaylistTracks(props) {
+    const {playlist} = props;
+    return (
+        &lt;ul&gt;
+            {playlist.tracks.map(track =&gt; (
+                &lt;li key={track.id}&gt;
+                    {track.title}
+                &lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+
+<p>The query for our page currently includes everything needed to render the page, much the same as if we'd used a REST endpoint to fetch the data. The <code>name</code> field is needed since that's used directly in the <code>PlaylistPage</code> component. The <code>tracks</code> field, with <code>id</code> and <code>title</code> subfields, is also needed since it's used by <code>PlaylistTracks</code>. This seems manageable for the moment: if we stop using <code>PlaylistTracks</code> in <code>PlaylistPage</code>, we should remove the <code>tracks</code> field from the query. If we start using the <code>artist</code> field on a playlist in <code>PlaylistTracks</code>, we should add the <code>artist</code> field to the query for <code>PlaylistPage</code>.</p>
+
+<p>Now imagine that <code>PlaylistPage</code> uses many more components that each take the playlist as a prop, and those components might in turn use other components. If you stopped using a component, would you know which fields were safe to remove from the query? Imagine if a deeply nested component is used on many pages. If you change the component to use another field, are you sure you've updated all of the queries to now include that field?</p>
+
+<p>As an alternative, we can define a fragment for <code>PlaylistTracks</code> that we can then use in <code>PlaylistPage</code>:</p>
+
+<pre><code class="language-javascript">// PlaylistPage.js
+
+const playlistQuery = graphql`
+    query PlaylistQuery($playlistId: ID!) {
+        playlist(id: $playlistId) {
+            name
+            ${PlaylistTracks.playlistFragment}
+        }
+    }
+`;
+
+export default function PlaylistPage(props) {
+    const {playlistId} = props;
+    const result = useQuery(playlistQuery, {playlistId: playlistId});
+
+    if (result.type === "loaded") {
+        return (
+            &lt;Page&gt;
+                &lt;Heading&gt;{playlist.name}&lt;/Heading&gt;
+                &lt;PlaylistTracks playlist={result.data.playlist} /&gt;
+            &lt;/Page&gt;
+        );
+    } else ...
+}
+
+// PlaylistTracks.js
+
+export default function PlaylistTracks(props) {
+    const {playlist} = props;
+    return (
+        &lt;ul&gt;
+            {playlist.tracks.map(track =&gt; (
+                &lt;li key={track.id}&gt;
+                    {track.title}
+                &lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+
+PlaylistTracks.playlistFragment = graphql`
+    ... on Playlist {
+        tracks {
+            id
+            title
+        }
+    }
+`;
+</code></pre>
+
+<p>If we stop using <code>PlaylistTracks</code> in <code>PlaylistPage</code>, it's very clear which part of the query we should also remove: <code>${PlaylistTracks.playlistFragment}</code>. If we start using the <code>artist</code> field on a playlist in <code>PlaylistTracks</code>, we can add the <code>artist</code> field to <code>playlistFragment</code> on <code>PlaylistTracks</code>, without having to directly edit <code>playlistQuery</code>. If the component is used in twenty different pages and therefore twenty different queries need to fetch the data for <code>PlaylistTracks</code>, we still only need to update that one fragment.</p>
+
+<p>On larger codebases, I've found this approach of colocating components with their data requirements radically simplifies data handling. Changes to a single component only require editing that one component, even when the data requirements change, with no worrying about whether the data is available, or why some data is queried and whether it can be safely removed.</p>
+
+    
+    <p class="topics">Topics: <a href="/topic/software-design/">Software design</a></p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2016/10/graphjoiner-implementing-graphql-with-joins/">GraphJoiner: Implementing GraphQL with joins</a></h3>
+    <p class="date">Thursday 27 October 2016 20:23</p>
+
+    
+    
+    
+
+    <p>
+  I've had the chance to play around with GraphQL recently,
+  and so far have found it all quite pleasant.
+  Compared to fixed REST endpoints,
+  being able to describe the data you need has resulted in less churn in the API.
+  It also allows descriptions of the data needed to be co-located with the components actually using the data,
+  making the code easier to understand and change.
+</p>
+
+<p>
+  However, most implementations of GraphQL libraries require some batching logic to behave efficiently.
+  For instance, consider the request:
+</p>
+
+<pre>{
+    books(genre: "comedy") {
+        title
+        author {
+            name
+        }
+    }
+}</pre>
+
+<p>
+  A naive GraphQL implementation would issue one SQL query to get the list of all books in the comedy genre,
+  and then N queries to get the author of each book
+  (where N is the number of books returned by the first query).
+</p>
+
+<p>
+  The standard solution I've seen is to batch together requests.
+  In node.js this is reasonably straightforward using promises and the event loop:
+  don't start fulfiling the promise for each author until other requests in the same tick in the event loop have run,
+  at which point you can fulfil those promises in bulk.
+  The downside?
+  This is trickier to implement in other languages that aren't built around an event loop.
+</p>
+
+<p>
+  Another issue with the standard implementation is performance.
+  Normally, you define a resolver that gets executed on each field.
+  In our example, the resolver for <code>books</code> and <code>author</code>
+  would issue a request to get data from the database,
+  but most resolvers just read a field:
+  for instance, the resolver for <code>title</code> can just read the <code>title</code> field from the <code>book</code> that we got back from the database.
+  The problem?
+  If some resolvers can return asynchronous results,
+  then you always need to handle the possibility of an asynchronous result.
+  When dealing with larger responses,
+  this can mean most of the time is spent in the overhead in invoking resolvers.
+</p>
+
+<p>
+  As an alternative,
+  I suggest that you can get the data you want in three steps.
+  First, get all of the books in the comedy genre with the requested scalar fields (i.e. their titles),
+  along with their author IDs.
+  Next, get all of the authors of books in the comedy genre with the requested scalar fields (i.e. their names),
+  along with their IDs.
+  Finally, using the IDs that we've fetched, join the authors onto the books.
+</p>
+
+<p>
+  In other words: rather than calling resolve for every field in the response,
+  and batching together requests,
+  I suggest that you can execute intermediate queries for each non-trivial field in the request,
+  and then join the results together.
+  As proof that the idea is at least somewhat workable,
+  I've created a library called GraphJoiner,
+  available as
+  <a href="https://github.com/mwilliamson/node-graphjoiner">node-graphjoiner for node.js</a>
+  and
+  <a href="https://github.com/healx/python-graphjoiner">python-graphjoiner for Python</a>.
+  When a response contains arrays with hundreds or thousands of results,
+  I've found not having to call resolvers on every response field has massively reduced execution time
+  (it was previously the majority of time spent handling the request,
+  far exceeding the time to actually execute the SQL query).
+  Hopefully someone else finds it useful!
+</p>
+
+    
+    <p class="topics">Topics: <a href="/topic/software-design/">Software design</a></p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2016/03/power-a-la-carte-fine-grained-control-of-power/">Power à la Carte: fine-grained control of power in programming languages</a></h3>
+    <p class="date">Monday 28 March 2016 11:05</p>
+
+    
+    
+    
+
+    <p>
+  Proposal: general purpose programming languages should provide fine-grained control of the power that a particular module can use. &quot;Power&quot; includes language features, or what modules it is allowed to depend on, whether built into the language, from another package, or within the same codebase.
+</p>
+
+<p>
+  Suppose I'm writing some code to calculate how much tax someone should pay in a given year.
+  I might want to forbid the use of floating point arithmetic in any of these calculations,
+  but this isn't possible in most languages.
+  In this proposal, I can declare what domain a module belongs to.
+  For each domain, I can then declare what language features it's allowed to use.
+  In this case, I'd be able to declare code as belonging to the "tax calculation" domain,
+  and ensure that that domain cannot use floating point.
+</p>
+
+<p>
+  Take mutability as another example.
+  I find most code I write is easier to reason about if it doesn't use mutability,
+  but there are a small set of problems that I find are best expressed with mutable code,
+  either for clarity or performance.
+  By choosing exactly when mutability is permitted,
+  I can still use mutability when needed without introducing its complexity into the rest of my codebase.
+  Provided that the code doesn't mutate its arguments nor global state,
+  the rest of the code doesn't need to know that mutability is being used:
+  the contract of the functions can still be pure.
+</p>
+
+<p>
+  For each domain, I can also declare what other domains that domain is allowed to access.
+  This allows enforcement of separation of concerns
+  i.e. we can ensure that domains aren't intertwined when they shouldn't be.
+  For instance, how tax is calculated shouldn't depend on personal details of an individual, such as their name.
+  This also allows us to see what domains are used without having to read and understand the code of a module.
+</p>
+<p>
+  As another example, suppose I'm writing code to calculate the trajectory of a spacecraft. If I represent values such as distance or speed as integers, then it's possible to do something nonsensical like adding together two distances that use different units, or add together a distance and a speed. Within the domain of the trajectory calculation, I could represent these values with specialised data types preventing the incorrect use of these types. At some point, I may wish to unwrap these values, say to print them, but I can enforce that such unwrapping never happens during calculations. I'll also need to create these wrapped values in the first place, but I can declare and ensure that this value creation only occurs at well-defined boundaries, such as when reading sensors, and never directly within the calculation code.
+</p>
+<p>
+  In other words: the &quot;mechanics&quot; domain uses the &quot;integer arithmetic&quot; domain in its implementation, but that fact is private to the &quot;mechanics&quot; domain. In the &quot;trajectory&quot; domain, I explicitly declare that I can use values from the &quot;mechanics&quot; domain (such as adding together distances or dividing a distance by a time to get a speed), but that doesn't allow me to get their underlying integer representation nor create them from integers. In the &quot;sensor&quot; domain, I explicitly declare that I can create these values, meaning I can read the raw integers from some hardware, and turn them into their appropriate data types.
+</p>
+<p>
+  In the previous example, we saw how we wanted the fact that the &quot;mechanics&quot; domain uses the &quot;integer arithmetic&quot; domain to be private, but there are times when we don't want to allow this hiding. For instance, it's useful to definitively know whether a piece of code might write to disk, even if the write doesn't happen directly in that code.
+</p>
+<p>
+  I might also want to be able to enforce separation of concerns at a much higher level. Being able to enforce this separation is one of the cited benefits of a microservice architecture: it would be nice to be able to get this benefit without having to build a distributed system.
+</p>
+<p>
+  I believe part of the potential benefit of this is from going through the process of declaring what other domains a domain can access. It's often extremely easy to pull in another dependency or to rely on another part of our code without thinking about whether that makes conceptual sense. This is still possible in the system I describe, but by making the programmer be explicit, they are prompted to stop and think. I've made many bad decisions because I didn't even realise I was making a decision.
+</p>
+<p>
+  Some of this separation of domains is already possible: although I can't restrict access to language features, I have some control over what other modules each module can access: for instance, by using separate jars in Java, or assemblies in .NET. However, these are quite coarse and heavyweight: it's hard to use them to express the level of fine-grained control that I've described. The other downside is that by requiring a dependency, you normally end up being able to access its transitive dependencies: again, something that's often undesirable as previously described.
+</p>
+<p>
+  Using something like algebraic effect systems is probably more complex than necessary. The use of a language feature or domain could be modelled as an effect, but tracking this on an expression granularity is probably unhelpful: instead, tracking it by module is both simpler and more appropriate.
+</p>
+<p>
+  In fact, something like Java's annotations, C#'s attributes or Python's decorators are probably sufficient to express what domain each module resides in. You'd then need to separately define what power each domain has, which could be written in a comparatively simple declaration language. I suspect the difficulty comes not in implementing such a checker, but in working out how to use effectively, particularly what granularity is appropriate.
+</p>
+
+    
+    <p class="topics">Topics: <a href="/topic/software-design/">Software design</a>, <a href="/topic/language-design/">Language design</a></p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2015/03/nope-a-statically-typed-subset-of-python-that-compiles-to-javascript-and-csharp/">Nope: a statically-typed subset of Python that compiles to JS and C#</a></h3>
+    <p class="date">Sunday 22 March 2015 15:55</p>
+
+    
+    
+    
+
+    <p>
+  Nope is a statically-typed subset of Python that uses comments as type annotations.
+  For instance, here's the definition of a Fibonacci function:
+</p>
+
+<pre><code class="language-python">#:: int -> int
+def fib(n):
+    seq = [0, 1]
+    for i in range(2, n + 1):
+        seq.append(seq[i - 1] + seq[i - 2])
+    
+    return seq[n]
+
+print(fib(10))</code></pre>
+
+<p>And here's a generic identity function:</p>
+
+<pre><code class="language-python">#:: T => T -> T
+def identity(value):
+    return value</code></pre>
+
+<p>
+  Since the types are just comments,
+  any Nope program is directly executable as a Python program without any extra dependencies.
+</p>
+
+<p>
+  Having written your program with type annotations,
+  you can now compile it to some horrible-looking JavaScript or C# and run it:
+</p>
+
+<pre>$ python3 fib.py
+55
+$ nope compile fib.py --backend=dotnet --output-dir=/tmp/fib
+$ /tmp/fib/fib.exe
+55
+$ nope compile fib.py --backend=node --output-dir=/tmp/fib
+$ node /tmp/fib/fib.js
+55</pre>
+
+<h4>Why?</h4>
+
+<p>
+  A little while ago, I wrote <a href="https://github.com/mwilliamson/mammoth.js">mammoth.js</a>,
+  a library for converting Word documents to HTML.
+  Since some people found it useful,
+  I <a href="https://github.com/mwilliamson/python-mammoth">ported it to Python</a>.
+  Both implementations are extremely similar,
+  and don't heavily exploit the dynamic features of either language.
+  Therefore, a third port, even to a statically-typed language such as C# or Java,
+  is likely to end up looking extremely similar.
+</p>
+
+<p>
+  This led to the question: if I annotated the Python implementation with appropriate types,
+  could I use it to generate vaguely sensible C# or Java code?
+  Nope is an experiment to find out the answer.
+</p>
+
+<h4>Should I use it?</h4>
+
+<p>
+  This project is primarily an experiment and a bit of fun.
+  Feel free to have a play around, but I'd strongly suggest not using it for anything remotely practical.
+  Not that you'd be able to anyway: many essential features are still missing, while existing features are likely to change.
+  The type-checking is sufficiently advanced to allow partial type-checking of the Python port of Mammoth.
+</p>
+
+<p>
+  I discuss a few alternatives a little later on, and explain how Nope differs.
+  In particular, there are a number of existing type checkers for Python,
+  the most prominent being <a href="http://www.mypy-lang.org/">mypy</a>.
+</p>
+
+<h4>Examples</h4>
+
+<h5>Simple functions</h5>
+
+<p>
+  Functions must have a preceding comment as a type annotation.
+</p>
+
+<pre><code class="language-python">#:: int -> int
+def triple(value):
+    return value * 3</code></pre>
+
+<h5>Functions with optional and named arguments</h5>
+
+<p>
+  Optional arguments are indicated with a leading question mark,
+  and must have a default value of <code>None</code>.
+  For instance:
+</p>
+
+<pre><code class="language-python">#:: name: str, ?salutation: str -> str
+def greeting(name, salutation=None):
+    if salutation is None:
+        salutation = "Hello"
+    
+    print(greeting + " " + name)
+
+print(greeting("Alice"))
+print(greeting("Bob", salutation="Hi"))</code></pre>
+
+<p>
+  Note that the type of <code>salutation</code> changes as it is reassigned in a branch of the if-else statement.
+  It is initially of type <code>str | none</code>,
+  which is the union of the formal argument type and <code>none</code> (since it's optional).
+  After the if-else statement, it is of the narrower type <code>str</code>,
+  which allows it to be safely used in the string concatenation.
+</p>
+
+<h5>Variables</h5>
+
+<p>
+  Most of the time, Nope can infer a suitable type for variables.
+  However, there are occasions where an explicit type is required,
+  such as when inferring the type of empty lists.
+  In these cases, an explicit type can be specified in a similar manner to functions:
+</p>
+
+<pre><code class="language-python">#:: list[int]
+x = []</code></pre>
+
+<h5>Classes</h5>
+
+<p>
+  When annotating the <code>self</code> argument of a method,
+  you can use the explicit name of the class:
+</p>
+
+<pre><code class="language-python">class Greeter(object):
+    #:: Greeter, str -> str
+    def hello(self, name):
+        return "Hello " + name</code></pre>
+
+<p>
+  For convenience, Nope also introduces <code>Self</code> into the scope of the class,
+  which can be used instead of referring to the containing class directly:
+</p>
+
+<pre><code class="language-python">class Greeter(object):
+    #:: Self, str -> str
+    def hello(self, name):
+        return "Hello " + name</code></pre>
+
+<p>
+  As with local variables,
+  instance variables assigned in <code>__init__</code> can have type annotations,
+  but will often be fine using the inferred type:
+</p>
+
+<pre><code class="language-python">class Greeter(object):
+    #:: Self, str -> none
+    def __init__(self, salutation):
+        self._salutation = salutation
+
+    #:: Self, str -> str
+    def hello(self, name):
+        return self._salutation + " " + name</code></pre>
+
+<p>
+  Generic classes are also supported, although the exact syntax might change:
+</p>
+
+<pre><code class="language-python">#:generic T
+class Result(object):
+    #:: Self, T, list[str] -> none
+    def __init__(self, value, messages):
+        self.value = value
+        self.messages = messages</code></pre>
+
+<h5>Code transformations</h5>
+
+<p>
+  To preserve some of the advantages of working in a dynamic langauge,
+  Nope supports code transformations: given the AST of a module,
+  a transformation returns an AST that should be used for type-checking and code generation.
+  So long as the transformation and the original runtime behaviour are consistent,
+  this allows you to use code such as <code>collections.namedtuple</code>:
+</p>
+
+<pre><code class="language-python">import collections
+
+User = collections.namedtuple("User", [
+    #:: str
+    "username",
+    #:: str
+    "password",
+])</code></pre>
+
+<p>
+  The current implementation is a bit of a hack,
+  but the ultimate goal is to let a user specify transformations to apply to their code.
+  Ideally, this would allow Python libraries such as SQLAlchemy to be supported in a type-safe manner.
+</p>
+
+<h5>And the rest</h5>
+
+<p>
+  Nope also supports while and for loops,
+  try statements, raise statements, destructuring assignment and plenty more.
+  However, I've left them out of this post since they look the same as they do in Python.
+  The only difference is that Nope will detect when inappropriate types are used,
+  such as when trying to raise a value that isn't an exception.
+</p>
+
+<p>
+  I've started using Nope on <a href="https://github.com/mwilliamson/python-mammoth/tree/nope">a branch of Mammoth</a>.
+  Only some modules are currently being type-checked by Mammoth,
+  such as <a href="https://github.com/mwilliamson/python-mammoth/blob/nope/mammoth/html_generation.py"><code>html_generation</code></a>.
+</p>
+
+<p>
+  If you're feeling brave,
+  Nope has <a href="https://github.com/mwilliamson/nope/blob/master/tests/platforms/execution.py">a set of execution tests</a>
+  that check and compile sample programs.
+  It's the not the greatest codebase in the world with many unhanded or improperly handled cases,
+  but feel free to read the tests if you want to dive in and see exactly what Nope supports.
+  At the moment, Nope compiles to Python (which means just copying the files verbatim),
+  JavaScript and C# with varying degrees of feature-completeness.
+  The C# implementation in particular has huge scope for optimisation
+  (since it currently relies heavily on (ab)using <code>dynamic</code>),
+  but should already be fast enough for many uses.
+</p>
+
+<h4>Type system</h4>
+
+<p>
+  Nope ends up with a few different kinds of type in its type system.
+  It would be nice to be able combine some of these,
+  but for the time being I've preferred to avoid introducing extra complexity into existing types.
+  At the moment, Nope supports:
+</p>
+
+<ul>
+  <li>
+    Ordinary classes, made by using <code>class</code> in the usual way.
+    Since inheritance is not yet supported,
+    a type <code>T</code> is a subclass of itself and no other ordinary classes.
+  </li>
+  
+  <li>
+    Function types, such as:
+    <ul>
+      <li>
+        <code>int, str -> str</code>
+        (Requires two positional arguments of type <code>int</code> and <code>str</code> respectively,
+        and returns a <code>str</code>.)
+      </li>
+      <li>
+        <code>int, x: int, ?y: str -> int</code>
+        (Has two required arguments, the second of which can be passed by the name <code>x</code>.
+        Has an optional third argument called <code>y</code>.)
+      </li>
+    </ul>
+  </li>
+  
+  <li>
+    Structural types.
+    For instance, we might define a structural type <code>HasLength</code> with
+    the attribute <code>__len__</code> of type <code>-> int</code> (takes no arguments, returns an integer).
+    Any type with an appropriately typed attribute <code>__len__</code> would be a subtype of <code>HasLength</code>.
+    Currently not definable by users, but should be.
+  </li>
+  
+  <li>
+    Generic types.
+    Nope currently supports generic functions, generic classes and generic structural types.
+    For instance, the generic structural type <code>Iterable</code> has a single formal type parameter, <code>T</code>,
+    and an attribute <code>__iter__</code> of type <code>-> Iterator[T]</code>,
+    where <code>Iterator</code> is also a generic structural type.
+  </li>
+  
+  <li>
+    Type unions.
+    For instance,
+    a variable of type <code>int | str</code> could hold an <code>int</code> or a <code>str</code> at runtime.
+  </li>
+</ul>
+
+<h4>What about IronPython or Jython?</h4>
+
+<p>
+  Both IronPython and Jython aim to be Python implementations,
+  rather than implementing a restricted subset.
+  This allows them to run plenty of Python code with little to no modification.
+</p>
+
+<p>
+  Nope differs in that it aims to allow the generation of code without any additional
+  runtime dependencies.
+  Since the code is statically typed, it should also allow better integration with the platform,
+  such as auto-complete or Intellisense in IDEs such as Visual Studio, Eclipse and IntelliJ.
+</p>
+
+<h4>What about mypy?</h4>
+
+<p>
+  <a href="http://www.mypy-lang.org/">mypy</a> is an excellent project that can type check Python code.
+  If you want a project that you can practically use, then mypy is by far more appropriate.
+  There are other type checkers that also use Python annotations to specify types,
+  such as <a href="https://pypi.python.org/pypi/obiwan">obiwan</a>.
+</p>
+
+<p>
+  At this point, Nope differs in two main regards.
+  Firstly, Nope's scope is slightly different in that I'm aiming to compile to other languages.
+</p>
+
+<p>
+  The second main difference is that Nope aims to have zero runtime dependencies.
+  Since mypy uses Python annotations to add type information,
+  programs written using mypy have mypy as a runtime dependency.
+  This also allows some meta-programming with somewhat consistent type annotations,
+  as shown in the <code>collections.namedtuple</code> from earlier:
+</p>
+
+<pre><code class="language-python">import collections
+
+User = collections.namedtuple("User", [
+    #:: str
+    "username",
+    #:: str
+    "password",
+])</code></pre>
+
+<h4>What next?</h4>
+
+<p>
+  I'm only working on Nope in my spare time, so progress is a little slow.
+  The aim is to get a C# version of Mammoth working by using Nope in the next
+  few months. Although there might not be feature parity to begin with,
+  I'd be delighted if I got far enough to get the core program working.
+</p>
+
+<p>
+  If, in a surprising turn of events, this turns out to work,
+  I'd be interested to add effects to the type system.
+  <a href="http://research.microsoft.com/en-us/projects/koka/">Koka</a>
+  is the most notable example I know of such a system,
+  although I'll happily admit to being some unknowledgeable in this area.
+  Thoughts welcome!
+</p>
+
+    
+    <p class="topics">Topics: <a href="/topic/software-design/">Software design</a>, <a href="/topic/language-design/">Language design</a></p>
+  </div>
+
+  
+  
+    <div class="post">
+    <h3><a href="/2015/01/code-smears-are-code-smells-that-spread-across-your-codebase/">Code smears: code smells that spread across your codebase</a></h3>
+    <p class="date">Monday 5 January 2015 21:34</p>
+
+    
+    
+    
+
+    <p>
+  The term "code smells" gives us a handy shorthand for signs that our code might not be especially clean.
+  In my experience, the worst sort of code smell are "code smears":
+  those smells that tend to spread their badness across your codebase,
+  which also makes them more difficult to fix as time goes on.
+  For instance, suppose a function has too many arguments,
+  making it difficult to see the purpose of each argument.
+  That code smell isn't confined to the function definition:
+  it's going to appear every time that the function is called.
+</p>
+
+<p>
+  Code smells tell us that there's probably room for improvement.
+  Ideally, we'd avoid all code smells,
+  but there often comes a point where our time is better spent elsewhere.
+  Yet not all code smells are created equal.
+  Some code smells can be fixed later with little or no impact on the rest of the codebase:
+  for instance, if I take an extremely long function and break it up into smaller functions that compose together nicely,
+  nobody who calls the function needs to be aware that anything has changed.
+</p>
+
+<p>
+  On the other hand, some code smells tend to make their presence felt across a codebase:
+  for instance, if a function takes four boolean arguments,
+  this leads to somewhat mysterious function calls such as <code>update(true, false, true, true)</code>.
+  Fixing this requires changing everywhere that calls that function.
+  This task can range from tedious, if the function is called in many places, to impossible, if third parties are calling into our code.
+  As time goes on, it's likely that there will be more callers of the our function, and so more work to clean it up.
+  I'd suggest that this second group of code smells is more severe than the first, and therefore deserves the more severe name of code smears.
+</p>
+
+<p>
+  As a further incentive to avoid code smears moreso than code smells,
+  I've found that code smears are often quicker and easier to fix so long as you do so as soon as they appear.
+  Splitting up a long method can be time-consuming and difficult.
+  Giving a function a better name or grouping together related arguments into a single object can often be accomplished in a couple of minutes
+  provided that the function is only used in one or two places under your control.
+</p>
+
+<p>
+  Sometimes, it's a good trade-off not to fix a code smell.
+  It's rarely a good trade-off to leave behind a code smear.
+</p>
+
+    
+    <p class="topics">Topics: <a href="/topic/software-design/">Software design</a></p>
+  </div>
+
+  
+  
+  
+  
+    <div class="next-page">
+      <a href="/page/2/">
+        Older posts
+      </a>
+    </div>
+  
+
+      </div>
+    </div>
+  </body>
+</html>

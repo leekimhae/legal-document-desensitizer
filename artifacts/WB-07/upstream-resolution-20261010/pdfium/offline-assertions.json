@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-10T15:10:39.813715+00:00",
+  "assertions": 97,
+  "passed": 97,
+  "failed": 0,
+  "exitCode": 0,
+  "scope": "Offline HTTP receipt rehash, original DLL/asset binding, pinned source declarations, complete supplement notice provenance; not product or license-distribution acceptance",
+  "sourceToFinalObjectMapAvailable": false,
+  "gateSatisfied": false,
+  "productionReady": false,
+  "checks": [
+    {
+      "name": "receipt:release-7891.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:release-7999.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-tag-7891.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-tag-7999.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/steps/00-environment.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/steps/02-checkout.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/steps/05-configure.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/steps/08-licenses.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/.github/workflows/build-all.yml",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/.github/workflows/build.yml",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/patches/win/build.patch",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/steps/00-environment.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/steps/02-checkout.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/steps/05-configure.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/steps/08-licenses.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/.github/workflows/build-all.yml",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/.github/workflows/build.yml",
+      "passed": true
+    },
+    {
+      "name": "receipt:jobs-7891.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:jobs-7999.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-tree-7891.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-tree-7999.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:pdfium-branch-7891.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:pdfium-branch-7999.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:pdfium-DEPS-7891.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:pdfium-DEPS-7999.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:actions-runs-7891.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:actions-runs-7999.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7891/config/clang/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7891/config/c++/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:clang-7891/update.py.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7999/config/clang/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7999/config/c++/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:clang-7999/update.py.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:compiler-rt-7891/full-LICENSE.TXT",
+      "passed": true
+    },
+    {
+      "name": "receipt:compiler-rt-7891/full-CREDITS.TXT",
+      "passed": true
+    },
+    {
+      "name": "receipt:compiler-rt-7999/full-LICENSE.TXT",
+      "passed": true
+    },
+    {
+      "name": "receipt:compiler-rt-7999/full-CREDITS.TXT",
+      "passed": true
+    },
+    {
+      "name": "receipt:libcxx/Ryu-common.h.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:llvm-commit-7891.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:llvm-commit-7999.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:compiler-rt-7891/CREDITS.TXT",
+      "passed": true
+    },
+    {
+      "name": "receipt:compiler-rt-7999/CREDITS.TXT",
+      "passed": true
+    },
+    {
+      "name": "receipt:libcxx/src.tar.gz",
+      "passed": true
+    },
+    {
+      "name": "receipt:compiler-rt-7891/LICENSE.TXT",
+      "passed": true
+    },
+    {
+      "name": "receipt:compiler-rt-7999/LICENSE.TXT",
+      "passed": true
+    },
+    {
+      "name": "receipt:source-7891/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:source-7891/third_party/llvm-libc/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:source-7999/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:source-7999/third_party/llvm-libc/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:llvm-7891/LICENSE.TXT.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:llvm-7999/LICENSE.TXT.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:source-7891/build_overrides-build.gni.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:source-7999/build_overrides-build.gni.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:libcxx/LICENSE.TXT.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/steps/03-patch.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/steps/03-patch.sh",
+      "passed": true
+    },
+    {
+      "name": "receipt:libcxx/CREDITS.TXT.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:libcxx/source-header-algorithm.cpp.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:libcxx/source-header-support.cpp.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7891/patches/shared_library.patch",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/patches/clang_rt.patch",
+      "passed": true
+    },
+    {
+      "name": "receipt:builder-7999/patches/win/pdfium.patch",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7891/config/compiler/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7999/config/compiler/BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7891/config/BUILDCONFIG.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7891/config/c++/c++.gni.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:buildtools-7891/libcxx-BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7999/config/BUILDCONFIG.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:build-7999/config/c++/c++.gni.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:buildtools-7999/libcxx-BUILD.gn.base64",
+      "passed": true
+    },
+    {
+      "name": "receipt:llvm-7891/root.json",
+      "passed": true
+    },
+    {
+      "name": "receipt:llvm-7999/root.json",
+      "passed": true
+    },
+    {
+      "name": "official asset:7891",
+      "passed": true
+    },
+    {
+      "name": "matching original archive:7891",
+      "passed": true
+    },
+    {
+      "name": "actual DLL bound:7891",
+      "passed": true
+    },
+    {
+      "name": "builder tag:7891",
+      "passed": true
+    },
+    {
+      "name": "branch/source release notes:7891",
+      "passed": true
+    },
+    {
+      "name": "DEPS pins:7891",
+      "passed": true
+    },
+    {
+      "name": "plain Windows args:7891",
+      "passed": true
+    },
+    {
+      "name": "Windows job success:7891",
+      "passed": true
+    },
+    {
+      "name": "official asset:7999",
+      "passed": true
+    },
+    {
+      "name": "matching original archive:7999",
+      "passed": true
+    },
+    {
+      "name": "actual DLL bound:7999",
+      "passed": true
+    },
+    {
+      "name": "builder tag:7999",
+      "passed": true
+    },
+    {
+      "name": "branch/source release notes:7999",
+      "passed": true
+    },
+    {
+      "name": "DEPS pins:7999",
+      "passed": true
+    },
+    {
+      "name": "plain Windows args:7999",
+      "passed": true
+    },
+    {
+      "name": "Windows job success:7999",
+      "passed": true
+    },
+    {
+      "name": "LLVM header group has no sources",
+      "passed": true
+    },
+    {
+      "name": "Windows intentionally excludes libc++abi",
+      "passed": true
+    },
+    {
+      "name": "GN source header map",
+      "passed": true
+    },
+    {
+      "name": "notice extractor ignores libc++ match",
+      "passed": true
+    },
+    {
+      "name": "fixed compiler license equals short URL:7891",
+      "passed": true
+    },
+    {
+      "name": "fixed compiler CREDITS equals short URL:7891",
+      "passed": true
+    },
+    {
+      "name": "fixed compiler license equals short URL:7999",
+      "passed": true
+    },
+    {
+      "name": "fixed compiler CREDITS equals short URL:7999",
+      "passed": true
+    },
+    {
+      "name": "Ryu full license/disclaimer and object exception",
+      "passed": true
+    }
+  ],
+  "icuSeparateAssertions": {
+    "passed": 66,
+    "exitCode": 0,
+    "report": "icu-scope/offline-assertions.json"
+  }
+}

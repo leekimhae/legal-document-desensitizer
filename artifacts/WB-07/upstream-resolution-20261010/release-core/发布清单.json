@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.5",
+  "product": "法律文书脱敏助手",
+  "version": "0.1.0",
+  "profile": "core",
+  "shipDate": "2026-09-17",
+  "generator": "tools/release/build-release-manifest.mjs",
+  "acceptance": "tools/release/run-release-acceptance.mjs",
+  "taskBook": {
+    "file": "docs/产品设计与分阶段任务书.md",
+    "row": "| T09.5 | 发布清单与 NOTICE | 验证压缩包内容、SHA-256、版本、许可证、无缓存/测试材料/秘密 |",
+    "deliverables": [
+      "发布清单",
+      "NOTICE"
+    ],
+    "axes": [
+      "压缩包内容",
+      "SHA-256",
+      "版本",
+      "许可证",
+      "无缓存/测试材料/秘密"
+    ]
+  },
+  "deliverables": [
+    {
+      "id": "release-manifest",
+      "name": "发布清单",
+      "taskBookName": "发布清单",
+      "path": "发布清单.json",
+      "source": {
+        "file": "docs/产品设计与分阶段任务书.md",
+        "contains": "| T09.5 | 发布清单与 NOTICE |",
+        "part": "task"
+      },
+      "verify": [
+        "压缩包内容",
+        "SHA-256",
+        "版本",
+        "许可证",
+        "无缓存/测试材料/秘密"
+      ],
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "id": "notice",
+      "name": "最终 NOTICE",
+      "taskBookName": "NOTICE",
+      "path": "THIRD_PARTY_NOTICES.md",
+      "source": {
+        "file": "docs/产品设计与分阶段任务书.md",
+        "contains": "| T09.5 | 发布清单与 NOTICE |",
+        "part": "task"
+      },
+      "verify": [
+        "版本",
+        "许可证"
+      ],
+      "bytes": 8247,
+      "sha256": "d742a32d226ac096b342c029dd7c6a2ce9e075366fe40ca332c3f4fd4b97751d"
+    },
+    {
+      "id": "license-directory",
+      "name": "许可证目录",
+      "taskBookName": null,
+      "path": "licenses/",
+      "source": {
+        "file": "docs/research/T00.2-许可证审计.md",
+        "contains": "生成最终 NOTICE、许可证目录和发行清单",
+        "part": "statement"
+      },
+      "verify": [
+        "许可证"
+      ],
+      "bytes": 3704,
+      "sha256": "eb79299edbcff66073d5bd0f2f580cd3462505113ec6705d115b81eee920a057"
+    }
+  ],
+  "archive": {
+    "path": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-core-0.1.0.zip",
+    "canonicalPath": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+    "nameAgrees": false,
+    "bytes": 211626954,
+    "sha256": "679e778f86d14c03278467535607130f2b42c185ab7640df5070475dda3f67e2",
+    "entries": 448,
+    "unpackedBytes": 414503194,
+    "storedEntries": 59,
+    "portableManifest": {
+      "declaredEntries": 448,
+      "declaredBytes": 414503194,
+      "listedEntries": 447,
+      "selfDigestExcluded": "便携清单.json",
+      "entriesAgree": true,
+      "bytesAgree": true,
+      "listedAgree": true
+    }
+  },
+  "archiveRoots": [
+    {
+      "id": "app-bundle",
+      "prefix": "out/",
+      "owner": {
+        "kind": "first-party"
+      },
+      "files": 14,
+      "bytes": 3265978
+    },
+    {
+      "id": "engine",
+      "prefix": "python-core/",
+      "owner": {
+        "kind": "first-party"
+      },
+      "files": 59,
+      "bytes": 1150746
+    },
+    {
+      "id": "tooling",
+      "prefix": "tools/",
+      "owner": {
+        "kind": "first-party"
+      },
+      "files": 1,
+      "bytes": 13500
+    },
+    {
+      "id": "reference-evidence",
+      "prefix": "references/",
+      "owner": {
+        "kind": "first-party"
+      },
+      "files": 3,
+      "bytes": 789258
+    },
+    {
+      "id": "embedded-interpreter",
+      "prefix": ".runtime/python/",
+      "owner": {
+        "kind": "component",
+        "componentId": "runtime-cpython"
+      },
+      "files": 35,
+      "bytes": 22501299
+    },
+    {
+      "id": "app-runtime-dependencies",
+      "prefix": "node_modules/",
+      "owner": {
+        "kind": "node-package"
+      },
+      "files": 258,
+      "bytes": 2190536
+    },
+    {
+      "id": "electron-runtime",
+      "prefix": "runtime/electron/",
+      "owner": {
+        "kind": "component",
+        "componentId": "runtime-electron"
+      },
+      "files": 73,
+      "bytes": 384499427
+    }
+  ],
+  "rootFiles": [
+    {
+      "name": "package.json",
+      "files": 1,
+      "bytes": 183,
+      "declared": true
+    },
+    {
+      "name": "使用说明.txt",
+      "files": 1,
+      "bytes": 2636,
+      "declared": true
+    },
+    {
+      "name": "便携清单.json",
+      "files": 1,
+      "bytes": 89024,
+      "declared": true
+    },
+    {
+      "name": "start-portable.cmd",
+      "files": 1,
+      "bytes": 295,
+      "declared": true
+    },
+    {
+      "name": "自检.cmd",
+      "files": 1,
+      "bytes": 312,
+      "declared": true
+    }
+  ],
+  "unclaimed": [],
+  "components": [
+    {
+      "id": "npm-react",
+      "name": "react",
+      "kind": "bundled-node-package",
+      "version": "19.2.8",
+      "versionSources": null,
+      "versionAgrees": null,
+      "license": "MIT",
+      "licenseReading": "declared-with-bundle-needle",
+      "licenseMarkerHolds": true,
+      "declaredLicense": "MIT",
+      "declaredLicenseRaw": null,
+      "declaredLicenseSource": "workspace package.json",
+      "declaredAgreesWithShipped": null,
+      "expressionIds": null,
+      "expressionIdsWithoutText": null,
+      "outsideTheArchive": true,
+      "bundleNeedle": "react.transitional.element",
+      "files": 0,
+      "bytes": 0,
+      "textIds": [],
+      "licenseTexts": [],
+      "supplementaryTexts": [],
+      "reviewedCompositeLicense": null
+    },
+    {
+      "id": "npm-react-dom",
+      "name": "react-dom",
+      "kind": "bundled-node-package",
+      "version": "19.2.8",
+      "versionSources": null,
+      "versionAgrees": null,
+      "license": "MIT",
+      "licenseReading": "declared-with-bundle-needle",
+      "licenseMarkerHolds": true,
+      "declaredLicense": "MIT",
+      "declaredLicenseRaw": null,
+      "declaredLicenseSource": "workspace package.json",
+      "declaredAgreesWithShipped": null,
+      "expressionIds": null,
+      "expressionIdsWithoutText": null,
+      "outsideTheArchive": true,
+      "bundleNeedle": "__reactContainer",
+      "files": 0,
+      "bytes": 0,
+      "textIds": [],
+      "licenseTexts": [],
+      "supplementaryTexts": [],
+      "reviewedCompositeLicense": null
+    },
+    {
+      "id": "npm-scheduler",
+      "name": "scheduler",
+      "kind": "bundled-node-package",
+      "version": "0.27.0",
+      "versionSources": null,
+      "versionAgrees": null,
+      "license": "MIT",
+      "licenseReading": "declared-with-bundle-needle",
+      "licenseMarkerHolds": true,
+      "declaredLicense": "MIT",
+      "declaredLicenseRaw": null,
+      "declaredLicenseSource": "workspace package.json",
+      "declaredAgreesWithShipped": null,
+      "expressionIds": null,
+      "expressionIdsWithoutText": null,
+      "outsideTheArchive": true,
+      "bundleNeedle": "unstable_scheduleCallback",
+      "files": 0,
+      "bytes": 0,
+      "textIds": [],
+      "licenseTexts": [],
+      "supplementaryTexts": [],
+      "reviewedCompositeLicense": null
+    },
+    {
+      "id": "npm-zod",
+      "name": "zod",
+      "kind": "node-package",
+      "version": "4.5.4",
+      "versionSources": null,
+      "versionAgrees": null,
+      "license": "MIT",
+      "licenseReading": "license-field",
+      "licenseMarkerHolds": null,
+      "declaredLicense": "MIT",
+      "declaredLicenseRaw": "MIT",
+      "declaredLicenseSource": "package.json",
+      "declaredAgreesWithShipped": true,
+      "expressionIds": null,
+      "expressionIdsWithoutText": null,
+      "outsideTheArchive": false,
+      "bundleNeedle": null,
+      "files": 258,
+      "bytes": 2190536,
+      "textIds": [
+        "MIT"
+      ],
+      "licenseTexts": [
+        {
+          "path": "node_modules/zod/LICENSE",
+          "bytes": 1072,
+          "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "declared": true
+        }
+      ],
+      "supplementaryTexts": [],
+      "reviewedCompositeLicense": null
+    },
+    {
+      "id": "runtime-cpython",
+      "name": "CPython（嵌入式发行版）",
+      "kind": "runtime",
+      "version": "3.12.10",
+      "versionSources": [
+        {
+          "kind": "archive-entry-json",
+          "value": "3.12.10",
+          "origin": "core:便携清单.json"
+        },
+        {
+          "kind": "file-name-pattern",
+          "value": "3.12.10",
+          "origin": "references/runtime/python-3.12.10-embed-amd64.files.json"
+        }
+      ],
+      "versionAgrees": true,
+      "license": "PSF-2.0",
+      "licenseReading": "declared-with-marker",
+      "licenseMarkerHolds": true,
+      "declaredLicense": null,
+      "declaredLicenseRaw": null,
+      "declaredLicenseSource": null,
+      "declaredAgreesWithShipped": null,
+      "expressionIds": null,
+      "expressionIdsWithoutText": null,
+      "outsideTheArchive": false,
+      "bundleNeedle": null,
+      "files": 35,
+      "bytes": 22501299,
+      "textIds": [],
+      "licenseTexts": [
+        {
+          "path": ".runtime/python/LICENSE.txt",
+          "role": "psf-license",
+          "inArchive": true,
+          "bytes": 36874,
+          "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+        }
+      ],
+      "supplementaryTexts": [],
+      "reviewedCompositeLicense": null
+    },
+    {
+      "id": "runtime-electron",
+      "name": "Electron",
+      "kind": "runtime",
+      "version": "44.1.1",
+      "versionSources": [
+        {
+          "kind": "archive-entry",
+          "value": "44.1.1",
+          "origin": "core:runtime/electron/version"
+        }
+      ],
+      "versionAgrees": true,
+      "license": "MIT",
+      "licenseReading": "declared-with-marker",
+      "licenseMarkerHolds": true,
+      "declaredLicense": null,
+      "declaredLicenseRaw": null,
+      "declaredLicenseSource": null,
+      "declaredAgreesWithShipped": null,
+      "expressionIds": null,
+      "expressionIdsWithoutText": null,
+      "outsideTheArchive": false,
+      "bundleNeedle": null,
+      "files": 73,
+      "bytes": 384499427,
+      "textIds": [],
+      "licenseTexts": [
+        {
+          "path": "runtime/electron/LICENSE",
+          "role": "electron-license",
+          "inArchive": true,
+          "bytes": 1096,
+          "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+        },
+        {
+          "path": "runtime/electron/LICENSES.chromium.html",
+          "role": "chromium-and-bundled-third-party",
+          "inArchive": true,
+          "bytes": 20472827,
+          "sha256": "f2310820377f4d8f2a5f6bc8744b985d6772cef9ee7d8d197b01fdb330db0bb8"
+        }
+      ],
+      "supplementaryTexts": [],
+      "reviewedCompositeLicense": null
+    }
+  ],
+  "licenseSummary": {
+    "components": 6,
+    "licenseUnits": 6,
+    "byLicense": [
+      {
+        "license": "MIT",
+        "count": 5
+      },
+      {
+        "license": "PSF-2.0",
+        "count": 1
+      }
+    ],
+    "withoutSpdxId": [],
+    "withoutAnyLicenseEvidence": [],
+    "declaredAgreements": 1,
+    "declaredDisagreements": [],
+    "compositeDeclarations": 0,
+    "inArchiveTexts": 4
+  },
+  "licenseDirectory": {
+    "rule": "包内已有的许可证原文不在本目录重复；本目录只收压缩包未携带、但发布必须附上的原文，并逐条给出包内原文的坐标与摘要。",
+    "carried": [
+      {
+        "componentId": "npm-react",
+        "path": "licenses/组件/npm-react/LICENSE",
+        "bytes": 1088,
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+        "repoPath": "node_modules/react/LICENSE",
+        "declaredIn": "package.json"
+      },
+      {
+        "componentId": "npm-react-dom",
+        "path": "licenses/组件/npm-react-dom/LICENSE",
+        "bytes": 1088,
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+        "repoPath": "node_modules/react-dom/LICENSE",
+        "declaredIn": "package.json"
+      },
+      {
+        "componentId": "npm-scheduler",
+        "path": "licenses/组件/npm-scheduler/LICENSE",
+        "bytes": 1088,
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+        "repoPath": "node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler/LICENSE",
+        "declaredIn": "node_modules/react-dom/package.json"
+      }
+    ],
+    "index": "licenses/索引.json",
+    "indexBytes": 5214,
+    "indexSha256": "12808c251ae04baeca33c79f92e3168afc53c69d12d0270c40f2acd7ca9af70b",
+    "verbatimNotices": [
+      {
+        "id": "onnxruntime-third-party",
+        "contains": "onnxruntime/ThirdPartyNotices.txt",
+        "expected": "absent",
+        "observed": "absent",
+        "holds": true,
+        "matches": 0,
+        "files": [],
+        "why": "onnxruntime 的原生库归属清单（345 KB，逐条列出随二进制分发的第三方组件），上游要求原样转交"
+      },
+      {
+        "id": "chromium-third-party",
+        "contains": "runtime/electron/LICENSES.chromium.html",
+        "expected": "present",
+        "observed": "present",
+        "holds": true,
+        "matches": 1,
+        "files": [
+          {
+            "path": "runtime/electron/LICENSES.chromium.html",
+            "bytes": 20472827,
+            "sha256": "f2310820377f4d8f2a5f6bc8744b985d6772cef9ee7d8d197b01fdb330db0bb8"
+          }
+        ],
+        "why": "Chromium 及其随附第三方组件的逐条归属（20 MB），Electron 发行目录原样携带，不得摘录或翻译"
+      },
+      {
+        "id": "numpy-license-files",
+        "contains": "dist-info/licenses/numpy/",
+        "expected": "absent",
+        "observed": "absent",
+        "holds": true,
+        "matches": 0,
+        "files": [],
+        "why": "numpy 的 METADATA 逐条声明 License-File，wheel 已把二十余份嵌套归属放在 dist-info/licenses/numpy/ 下"
+      }
+    ],
+    "supplementary": {
+      "declaration": "references/mineru/supplemental-licenses.json",
+      "directories": [],
+      "rows": [],
+      "unmatchedDirectories": []
+    },
+    "followupOriginals": [],
+    "upstreamResolutionOriginals": []
+  },
+  "bundledPackages": [
+    {
+      "id": "npm-react",
+      "name": "react",
+      "version": "19.2.8",
+      "needles": [
+        "react.transitional.element"
+      ],
+      "found": null,
+      "bundle": "out/renderer",
+      "why": "渲染层由 electron-vite 打包，React 的代码在 out/renderer 的 vendor chunk 里，包里没有它的独立目录"
+    },
+    {
+      "id": "npm-react-dom",
+      "name": "react-dom",
+      "version": "19.2.8",
+      "needles": [
+        "__reactContainer"
+      ],
+      "found": null,
+      "bundle": "out/renderer",
+      "why": "同上；__reactContainer 是 react-dom 自己的标记，react 包里没有这个拼写"
+    },
+    {
+      "id": "npm-scheduler",
+      "name": "scheduler",
+      "version": "0.27.0",
+      "needles": [
+        "unstable_scheduleCallback"
+      ],
+      "found": null,
+      "bundle": "out/renderer",
+      "why": "react-dom 的 dependencies 里点名 scheduler；标记与 react-dom 共享（react-dom 的 cjs 也提到这个 API 名），所以这一条证明的是「这一族的代码在包里」，不是「这些字节来自独立包」——限制如实记在产物里"
+    }
+  ],
+  "versions": {
+    "application": "0.1.0",
+    "rows": [
+      {
+        "id": "repository-package-json",
+        "value": "0.1.0",
+        "origin": "package.json"
+      },
+      {
+        "id": "archive-app-manifest",
+        "value": "0.1.0",
+        "origin": "core:package.json"
+      },
+      {
+        "id": "archive-instructions-fact",
+        "value": "0.1.0",
+        "origin": "core:使用说明.txt"
+      },
+      {
+        "id": "archive-portable-manifest",
+        "value": "0.1.0",
+        "origin": "core:便携清单.json"
+      },
+      {
+        "id": "release-folder-name",
+        "value": "0.1.0",
+        "origin": "发布目录名与压缩包名都以它命名"
+      },
+      {
+        "id": "delivery-pin",
+        "value": null,
+        "origin": "pin-field（由验收台从写出的文件读回）",
+        "pending": true
+      },
+      {
+        "id": "release-manifest",
+        "value": null,
+        "origin": "release-manifest-field（由验收台从写出的文件读回）",
+        "pending": true
+      },
+      {
+        "id": "notice",
+        "value": null,
+        "origin": "notice-line（由验收台从写出的文件读回）",
+        "pending": true
+      },
+      {
+        "id": "license-index",
+        "value": null,
+        "origin": "license-index-field（由验收台从写出的文件读回）",
+        "pending": true
+      }
+    ],
+    "runtimes": [
+      {
+        "id": "electron",
+        "value": "44.1.1",
+        "sources": [
+          {
+            "id": "archive-entry",
+            "value": "44.1.1",
+            "origin": "core:runtime/electron/version",
+            "agrees": true
+          },
+          {
+            "id": "archive-entry-json",
+            "value": "44.1.1",
+            "origin": "core:便携清单.json",
+            "agrees": true
+          },
+          {
+            "id": "instructions-fact",
+            "value": "44.1.1",
+            "origin": "core:使用说明.txt",
+            "agrees": true
+          }
+        ],
+        "agrees": true
+      },
+      {
+        "id": "python",
+        "value": "3.12.10",
+        "sources": [
+          {
+            "id": "archive-entry-json",
+            "value": "3.12.10",
+            "origin": "core:便携清单.json",
+            "agrees": true
+          },
+          {
+            "id": "file-name-pattern",
+            "value": "3.12.10",
+            "origin": "references/runtime/python-3.12.10-embed-amd64.files.json",
+            "agrees": true
+          },
+          {
+            "id": "instructions-fact",
+            "value": "3.12.10",
+            "origin": "core:使用说明.txt",
+            "agrees": true
+          }
+        ],
+        "agrees": true
+      }
+    ]
+  },
+  "runtimeVersions": {
+    "profile": "core",
+    "archive-root": "法律文书脱敏助手-便携版",
+    "entries": "448",
+    "unpacked-bytes": "414503194",
+    "electron-version": "44.1.1",
+    "python-version": "3.12.10",
+    "app-version": "0.1.0"
+  },
+  "notice": {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "bytes": 8247,
+    "sha256": "d742a32d226ac096b342c029dd7c6a2ce9e075366fe40ca332c3f4fd4b97751d"
+  },
+  "residue": {
+    "nameRules": [
+      {
+        "id": "cache",
+        "axis": "无缓存/测试材料/秘密",
+        "what": "解释器缓存",
+        "files": 0,
+        "pathsDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "firstParty": 0,
+        "firstPartySample": [],
+        "unattributed": 0,
+        "byComponent": []
+      },
+      {
+        "id": "test-materials",
+        "axis": "无缓存/测试材料/秘密",
+        "what": "测试材料与夹具",
+        "files": 0,
+        "pathsDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "firstParty": 0,
+        "firstPartySample": [],
+        "unattributed": 0,
+        "byComponent": []
+      },
+      {
+        "id": "secret-names",
+        "axis": "无缓存/测试材料/秘密",
+        "what": "凭据与密钥文件名",
+        "files": 0,
+        "pathsDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "firstParty": 0,
+        "firstPartySample": [],
+        "unattributed": 0,
+        "byComponent": []
+      }
+    ],
+    "contentRules": [
+      {
+        "id": "private-key-block",
+        "axis": "无缓存/测试材料/秘密",
+        "what": "私钥块",
+        "files": 0,
+        "pathsDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "firstParty": 0,
+        "firstPartySample": [],
+        "unattributed": 0,
+        "byComponent": [],
+        "paths": []
+      },
+      {
+        "id": "cloud-credential",
+        "axis": "无缓存/测试材料/秘密",
+        "what": "云与代码托管平台的凭据形状",
+        "files": 0,
+        "pathsDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "firstParty": 0,
+        "firstPartySample": [],
+        "unattributed": 0,
+        "byComponent": [],
+        "paths": []
+      },
+      {
+        "id": "assigned-secret",
+        "axis": "无缓存/测试材料/秘密",
+        "what": "赋值形式的凭据",
+        "files": 0,
+        "pathsDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "firstParty": 0,
+        "firstPartySample": [],
+        "unattributed": 0,
+        "byComponent": [],
+        "paths": []
+      }
+    ],
+    "scope": {
+      "textExtensions": [
+        ".c",
+        ".cfg",
+        ".cmd",
+        ".conf",
+        ".cpp",
+        ".cs",
+        ".css",
+        ".csv",
+        ".env",
+        ".go",
+        ".h",
+        ".hpp",
+        ".htm",
+        ".html",
+        ".in",
+        ".ini",
+        ".java",
+        ".js",
+        ".json",
+        ".json5",
+        ".jsx",
+        ".lock",
+        ".log",
+        ".md",
+        ".mjs",
+        ".ps1",
+        ".py",
+        ".pyi",
+        ".qml",
+        ".rb",
+        ".rs",
+        ".rst",
+        ".sh",
+        ".sql",
+        ".toml",
+        ".ts",
+        ".tsx",
+        ".txt",
+        ".ui",
+        ".vue",
+        ".xml",
+        ".yaml",
+        ".yml"
+      ],
+      "textlikeBasenames": [
+        "AUTHORS",
+        "AUTHORS.txt",
+        "COPYING",
+        "INSTALLER",
+        "LICENCE",
+        "LICENSE",
+        "METADATA",
+        "NOTICE",
+        "NOTICE.txt",
+        "PKG-INFO",
+        "README",
+        "RECORD",
+        "SOURCES.txt",
+        "WHEEL",
+        "dependency_links.txt",
+        "direct_url.json",
+        "entry_points.txt",
+        "namespace_packages.txt",
+        "not-zip-safe",
+        "requested",
+        "top_level.txt",
+        "zip-safe"
+      ],
+      "maxBytes": 67108864,
+      "scannedEntries": 217,
+      "scannedBytes": 26642008,
+      "skippedEntries": 231,
+      "skippedBytes": 387861186,
+      "totalEntries": 448
+    },
+    "attributed": {
+      "names": [
+        {
+          "rule": "secret-names",
+          "path": ".runtime/markitdown-0.1.7/certifi/cacert.pem",
+          "componentId": "py-certifi-2026.7.22",
+          "profiles": [
+            "full"
+          ],
+          "why": "证书包的公开 CA 信任库（Mozilla 汇总），是运行时要读的公共数据，不是私钥"
+        },
+        {
+          "rule": "secret-names",
+          "path": ".runtime/mineru-3.4.5-cpu/packages/certifi/cacert.pem",
+          "componentId": "py-certifi-2026.7.22",
+          "profiles": [
+            "full"
+          ],
+          "why": "同一份公开 CA 信任库，随 OCR 运行时再放了一次"
+        }
+      ],
+      "content": [
+        {
+          "rule": "private-key-block",
+          "path": ".runtime/markitdown-0.1.7/cryptography/hazmat/primitives/serialization/ssh.py",
+          "componentId": "py-cryptography-50.0.1",
+          "profiles": [
+            "full"
+          ],
+          "why": "解析器源码里的 PEM 头常量（它要认出的正是这个形状），不是密钥本体"
+        },
+        {
+          "rule": "private-key-block",
+          "path": ".runtime/mineru-3.4.5-cpu/packages/cryptography/hazmat/primitives/serialization/ssh.py",
+          "componentId": "py-cryptography-50.0.1",
+          "profiles": [
+            "full"
+          ],
+          "why": "同一份上游源码，随 MinerU 运行时再放了一次"
+        },
+        {
+          "rule": "assigned-secret",
+          "path": ".runtime/mineru-3.4.5-cpu/packages/huggingface_hub/inference/_client.py",
+          "componentId": "py-huggingface-hub-1.1.7",
+          "profiles": [
+            "full"
+          ],
+          "why": "库源码里对 token 形参的示例赋值（占位值），不是本产品的凭据"
+        },
+        {
+          "rule": "assigned-secret",
+          "path": ".runtime/mineru-3.4.5-cpu/packages/huggingface_hub/inference/_generated/_async_client.py",
+          "componentId": "py-huggingface-hub-1.1.7",
+          "profiles": [
+            "full"
+          ],
+          "why": "同一份库的异步变体"
+        },
+        {
+          "rule": "assigned-secret",
+          "path": ".runtime/mineru-3.4.5-cpu/packages/transformers/testing_utils.py",
+          "componentId": "py-transformers-5.0.0",
+          "profiles": [
+            "full"
+          ],
+          "why": "测试辅助模块里的占位 token 赋值"
+        }
+      ]
+    }
+  },
+  "baselineGates": [
+    {
+      "id": "reference-main-source",
+      "decision": "blocked",
+      "expect": "absent",
+      "observed": "absent",
+      "matches": 0,
+      "sample": [],
+      "holds": true,
+      "set": null,
+      "evidence": "T00.1 的 sourceCopied: false 与 T00.2 §3.1 的阻断结论；标记取基线自己记录的仓库名"
+    },
+    {
+      "id": "reference-format-converter",
+      "decision": "excluded",
+      "expect": "absent",
+      "observed": "absent",
+      "matches": 0,
+      "sample": [],
+      "holds": true,
+      "set": null,
+      "evidence": "T00.2 §3.2：组件级 MIT 证据只覆盖它自己，产品未采用；标记取基线自己记录的目录名"
+    },
+    {
+      "id": "markitdown",
+      "decision": "conditional",
+      "expect": "absent",
+      "observed": "absent",
+      "matches": 0,
+      "sample": [],
+      "holds": true,
+      "set": null,
+      "evidence": "T00.2 §4 的条件：附 MIT 原文（见 TEXTS_OUTSIDE_THE_ARCHIVE）、保留第三方 NOTICE"
+    },
+    {
+      "id": "mineru-source",
+      "decision": "conditional",
+      "expect": "absent",
+      "observed": "absent",
+      "matches": 0,
+      "sample": [],
+      "holds": true,
+      "set": null,
+      "evidence": "T00.2 §5 的条件：自定义许可证原文与 Apache-2.0 全文都要随包，且不得简写成 Apache-2.0"
+    },
+    {
+      "id": "mineru-vlm-weights",
+      "decision": "conditional",
+      "expect": "absent",
+      "observed": "absent",
+      "matches": 0,
+      "sample": [],
+      "holds": true,
+      "set": null,
+      "evidence": "T00.2 §6.2：模型卡声明 Apache-2.0，逐权重文件哈希由 T04.1 固定"
+    },
+    {
+      "id": "mineru-pipeline-weights",
+      "decision": "blocked",
+      "expect": "absent",
+      "observed": "absent",
+      "matches": 0,
+      "sample": [],
+      "holds": true,
+      "set": null,
+      "evidence": "T00.2 §6.3：AGPL-3.0 声明不完整，禁止打入闭源便携 ZIP"
+    },
+    {
+      "id": "pipeline-repository-absent",
+      "decision": "blocked",
+      "expect": "absent",
+      "observed": "absent",
+      "matches": 0,
+      "sample": [],
+      "holds": true,
+      "set": null,
+      "evidence": "T00.2 §6.1 从 MinerU 下载器读出的七个 pipeline 子路径；按仓库与模型目录名核验，与上一条按权重文件扩展名核验互补，排除 MinerU 源码树（见 MINERU_SOURCE_TREE）"
+    },
+    {
+      "id": "vlm-weight-directory-is-exactly-declared",
+      "decision": "conditional",
+      "expect": "absent",
+      "observed": "absent",
+      "matches": 0,
+      "sample": [],
+      "holds": true,
+      "set": {
+        "appliesTo": "absent",
+        "declared": 0,
+        "declaredInTable": 13,
+        "found": 0,
+        "undeclared": [],
+        "missing": []
+      },
+      "evidence": "上一条只数目录里有没有东西；这一条要求它恰好是 VLM_WEIGHT_FILES 那 13 个文件，多一个少一个都红——权重目录里出现未声明的文件，正是「AGPL 权重混入」的形状"
+    }
+  ],
+  "verificationAxes": [
+    "压缩包内容",
+    "SHA-256",
+    "版本",
+    "许可证",
+    "无缓存/测试材料/秘密"
+  ],
+  "reviewedExceptions": {
+    "licensesWithoutSpdxId": [],
+    "freeTextLicenceValues": []
+  },
+  "environmentComponents": [
+    "runtime-markitdown",
+    "runtime-mineru"
+  ],
+  "archiveRelative": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-core-0.1.0.zip",
+  "notes": [],
+  "followup": {
+    "task": "WB-07",
+    "at": "2026-10-10T14:40:54.416Z",
+    "sourceInventorySha256": "f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b",
+    "closed": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "originalPackageBuildSource": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+    "noticeObligations": null
+  },
+  "upstreamResolution": {
+    "at": "2026-10-10T15:11:57.026Z",
+    "sourceHead": "0666bda0fdab933f1a791e9dfe918ed38fbb819e",
+    "sourceInventorySha256": "f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b",
+    "sourceCount": 1323,
+    "originalPackageBuildSource": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+    "scopeReports": [
+      {
+        "path": "artifacts/WB-07/upstream-resolution-20261010/cobble/report.md",
+        "bytes": 9548,
+        "sha256": "5b6459280439c6760c5a00b4052017e6c769ea5b8dfeb8d0f281b61d4e53d83e"
+      },
+      {
+        "path": "artifacts/WB-07/upstream-resolution-20261010/cobble/provenance.json",
+        "bytes": 83673,
+        "sha256": "ed1f34bcfb3854bd077582eb23734747d4ed990dfba5de390bdf410f1d639af4"
+      },
+      {
+        "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/report.md",
+        "bytes": 11528,
+        "sha256": "e6d5d5793084f8de6ba0207bfe66e17d086c1fcac3992597816738e8ff19ccbc"
+      },
+      {
+        "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/provenance.json",
+        "bytes": 65743,
+        "sha256": "bd3e8d7a6183d3f34c903a05c4045cc2c934e2f08ec440413b494115ecb08764"
+      },
+      {
+        "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/icu-scope/report.json",
+        "bytes": 30905,
+        "sha256": "1264c4174a1eaa69abfcdd85b9cc0e48e1d3146cad5c172900bb59a8e0da543b"
+      }
+    ],
+    "actualBuildMaterialsComplete": false,
+    "packagePayloadChanged": false,
+    "packageRebuilt": false,
+    "closed": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "advanceToWb08": false
+  }
+}

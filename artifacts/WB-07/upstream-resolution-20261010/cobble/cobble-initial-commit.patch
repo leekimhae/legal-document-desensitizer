@@ -1,0 +1,231 @@
+From 7faf725a2e309d17486a8b5f183faea5e490c5cc Mon Sep 17 00:00:00 2001
+From: Michael Williamson <mike@zwobble.org>
+Date: Sat, 8 Aug 2015 11:54:55 +0100
+Subject: [PATCH] Initial commit
+
+---
+ .gitignore            |  4 ++++
+ README.rst            | 28 ++++++++++++++++++++++++++++
+ cobble.py             | 42 ++++++++++++++++++++++++++++++++++++++++++
+ makefile              | 27 +++++++++++++++++++++++++++
+ setup.py              | 34 ++++++++++++++++++++++++++++++++++
+ test-requirements.txt |  1 +
+ tests.py              | 16 ++++++++++++++++
+ tox.ini               |  7 +++++++
+ 8 files changed, 159 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.rst
+ create mode 100644 cobble.py
+ create mode 100644 makefile
+ create mode 100644 setup.py
+ create mode 100644 test-requirements.txt
+ create mode 100644 tests.py
+ create mode 100644 tox.ini
+
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..b273a60
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,4 @@
++/_virtualenv
++*.pyc
++/*.egg-info
++/.tox
+diff --git a/README.rst b/README.rst
+new file mode 100644
+index 0000000..118aac9
+--- /dev/null
++++ b/README.rst
+@@ -0,0 +1,28 @@
++Cobble
++======
++
++Cobble is a Python library that allows easy creation of data objects,
++including implementations of common methods such as `__eq__` and `__repr__`.
++
++Example
++-------
++
++.. code-block:: python
++
++    import cobble
++
++    @cobble.data
++    class Song(object):
++        name = cobble.field()
++        artist = cobble.field()
++        album = cobble.field(default=None)
++
++
++    song = Song("MFEO", artist="Jack's Mannequin")
++
++    print(song) # Prints "Song(name='MFEO', artist="Jack's Mannequin", album=None)"
++
++License
++-------
++
++`2-Clause BSD <http://opensource.org/licenses/BSD-2-Clause>`_
+diff --git a/cobble.py b/cobble.py
+new file mode 100644
+index 0000000..49a28db
+--- /dev/null
++++ b/cobble.py
+@@ -0,0 +1,42 @@
++import itertools
++import functools
++
++
++def data(cls):
++    fields = sorted(
++        filter(
++            None,
++            map(functools.partial(_read_field, cls), dir(cls))
++        ),
++        key=lambda field: field[1]._sort_key
++    )
++    names = [name for name, field in fields]
++    assignments_source = "".join(
++        "\n    self.{0} = {0}".format(name)
++        for name in names
++    )
++    init_source = "def __init__(self, {0}):{1}".format(", ".join(names), assignments_source)
++    exec(init_source)
++    cls.__init__ = __init__
++    
++    return cls
++
++
++_sort_key_count = itertools.count()
++
++
++def field():
++    return _Field(next(_sort_key_count))
++
++
++class _Field(object):
++    def __init__(self, sort_key):
++        self._sort_key = sort_key
++
++
++def _read_field(cls, name):
++    member = getattr(cls, name)
++    if isinstance(member, _Field):
++        return name, member
++    else:
++        return None
+diff --git a/makefile b/makefile
+new file mode 100644
+index 0000000..8ab1d94
+--- /dev/null
++++ b/makefile
+@@ -0,0 +1,27 @@
++.PHONY: test upload clean bootstrap
++
++test:
++	sh -c '. _virtualenv/bin/activate; nosetests tests'
++	
++upload:
++	python setup.py sdist upload
++	make clean
++	
++register:
++	python setup.py register
++
++clean:
++	rm -f MANIFEST
++	rm -rf dist
++	
++bootstrap: _virtualenv
++	_virtualenv/bin/pip install -e .
++ifneq ($(wildcard test-requirements.txt),) 
++	_virtualenv/bin/pip install -r test-requirements.txt
++endif
++	make clean
++
++_virtualenv: 
++	virtualenv _virtualenv
++	_virtualenv/bin/pip install --upgrade pip
++	_virtualenv/bin/pip install --upgrade setuptools
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..420f28f
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,34 @@
++#!/usr/bin/env python
++
++import os
++from setuptools import setup
++import sys
++
++def read(fname):
++    return open(os.path.join(os.path.dirname(__file__), fname)).read()
++
++setup(
++    name='cobble',
++    version='0.1.0',
++    description='Create data objects',
++    long_description=read("README.rst"),
++    author='Michael Williamson',
++    author_email='mike@zwobble.org',
++    url='http://github.com/mwilliamson/python-cobble',
++    keywords="data object case class",
++    py_modules=['cobble'],
++    classifiers=[
++        'Development Status :: 4 - Beta',
++        'Intended Audience :: Developers',
++        'License :: OSI Approved :: BSD License',
++        'Programming Language :: Python',
++        'Programming Language :: Python :: 2',
++        'Programming Language :: Python :: 2.6',
++        'Programming Language :: Python :: 2.7',
++        'Programming Language :: Python :: 3',
++        'Programming Language :: Python :: 3.2',
++        'Programming Language :: Python :: 3.3',
++        'Programming Language :: Python :: 3.4',
++        'Operating System :: OS Independent',
++    ],
++)
+diff --git a/test-requirements.txt b/test-requirements.txt
+new file mode 100644
+index 0000000..934f759
+--- /dev/null
++++ b/test-requirements.txt
+@@ -0,0 +1 @@
++nose>=1.3,<2.0
+diff --git a/tests.py b/tests.py
+new file mode 100644
+index 0000000..204307a
+--- /dev/null
++++ b/tests.py
+@@ -0,0 +1,16 @@
++import cobble
++
++from nose.tools import istest, assert_equal
++
++
++@cobble.data
++class Album(object):
++    name = cobble.field()
++    year = cobble.field()
++
++
++@istest
++def can_instantiate_data_class_with_positional_arguments():
++    album = Album("Everything in Transit", 2005)
++    assert_equal("Everything in Transit", album.name)
++    assert_equal(2005, album.year)
+diff --git a/tox.ini b/tox.ini
+new file mode 100644
+index 0000000..000d8c0
+--- /dev/null
++++ b/tox.ini
+@@ -0,0 +1,7 @@
++[tox]
++envlist = py26,py27,py32,py33,py34,pypy
++[testenv]
++changedir = {envtmpdir}
++deps=-r{toxinidir}/test-requirements.txt
++commands=
++    nosetests {toxinidir}/tests

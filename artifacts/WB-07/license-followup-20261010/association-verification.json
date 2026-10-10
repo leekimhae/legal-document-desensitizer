@@ -1,0 +1,237 @@
+{
+  "task": "WB-07",
+  "phase": "supplementary-association",
+  "startedAt": "2026-10-10T14:31:54.779Z",
+  "sourceHead": "44da96b4e2ef03e9c7b158fea65e96389d3596e9",
+  "sourceCount": 1320,
+  "inventorySha256": "466d5afa6698a6b694d2b682cd0ada11007109cc1a333d61789e878414d6ff2b",
+  "changed": [
+    "tests/product/release-supplementary.test.mjs",
+    "tools/regression/categories.mjs",
+    "tools/release/build-release-manifest.mjs"
+  ],
+  "categoryFiles": 410,
+  "scope": "Reanalyse actual unchanged archives; compare current selected payload SHA/bytes to previously independently CRC-verified payload. No new runtime journey.",
+  "profiles": [
+    {
+      "profile": "core",
+      "archive": {
+        "path": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-core-0.1.0.zip",
+        "canonicalPath": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+        "nameAgrees": false,
+        "bytes": 211626954,
+        "sha256": "679e778f86d14c03278467535607130f2b42c185ab7640df5070475dda3f67e2",
+        "entries": 448,
+        "unpackedBytes": 414503194,
+        "storedEntries": 59,
+        "portableManifest": {
+          "declaredEntries": 448,
+          "declaredBytes": 414503194,
+          "listedEntries": 447,
+          "selfDigestExcluded": "便携清单.json",
+          "entriesAgree": true,
+          "bytesAgree": true,
+          "listedAgree": true
+        }
+      },
+      "selectedPayloadsMatched": 448,
+      "packageBuildSource": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+      "resolved": [],
+      "licenseSummary": {
+        "components": 6,
+        "licenseUnits": 6,
+        "byLicense": [
+          {
+            "license": "MIT",
+            "count": 5
+          },
+          {
+            "license": "PSF-2.0",
+            "count": 1
+          }
+        ],
+        "withoutSpdxId": [],
+        "withoutAnyLicenseEvidence": [],
+        "declaredAgreements": 1,
+        "declaredDisagreements": [],
+        "compositeDeclarations": 0,
+        "inArchiveTexts": 4
+      },
+      "attachments": "artifacts/WB-07/license-followup-20261010/association-release-core",
+      "legacyShipDate": "2026-09-17"
+    },
+    {
+      "profile": "full",
+      "archive": {
+        "path": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+        "canonicalPath": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+        "nameAgrees": false,
+        "bytes": 2386286425,
+        "sha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+        "entries": 30447,
+        "unpackedBytes": 3847244916,
+        "storedEntries": 60,
+        "portableManifest": {
+          "declaredEntries": 30447,
+          "declaredBytes": 3847244916,
+          "listedEntries": 30446,
+          "selfDigestExcluded": "便携清单.json",
+          "entriesAgree": true,
+          "bytesAgree": true,
+          "listedAgree": true
+        }
+      },
+      "selectedPayloadsMatched": 30447,
+      "packageBuildSource": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+      "resolved": [
+        {
+          "id": "py-loguru-0.7.3",
+          "name": "loguru",
+          "version": "0.7.3",
+          "license": "MIT",
+          "supplementary": [
+            {
+              "package": "loguru",
+              "version": "0.7.3",
+              "path": "references/mineru/licenses/loguru/LICENSE",
+              "declaredSha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327",
+              "sha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327",
+              "bytes": 1056,
+              "present": true,
+              "agrees": true,
+              "sourceUrl": "https://raw.githubusercontent.com/Delgan/loguru/ae3bfd1b85b6b4a3db535f69b975687c79498be4/LICENSE",
+              "usableAsLicenseText": true,
+              "license": "MIT",
+              "markers": [
+                "MIT"
+              ],
+              "subsumed": []
+            }
+          ]
+        },
+        {
+          "id": "py-tokenizers-0.22.2",
+          "name": "tokenizers",
+          "version": "0.22.2",
+          "license": "Apache-2.0",
+          "supplementary": [
+            {
+              "package": "tokenizers",
+              "version": "0.22.2",
+              "path": "references/mineru/licenses/tokenizers/LICENSE",
+              "declaredSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+              "bytes": 11357,
+              "present": true,
+              "agrees": true,
+              "sourceUrl": "https://files.pythonhosted.org/packages/73/6f/f80cfef4a312e1fb34baf7d85c72d4411afde10978d4657f8cdd811d3ccc/tokenizers-0.22.2.tar.gz",
+              "usableAsLicenseText": true,
+              "license": "Apache-2.0",
+              "markers": [
+                "Apache-2.0"
+              ],
+              "subsumed": []
+            }
+          ]
+        }
+      ],
+      "licenseSummary": {
+        "components": 119,
+        "licenseUnits": 117,
+        "byLicense": [
+          {
+            "license": "MIT",
+            "count": 52
+          },
+          {
+            "license": "BSD-3-Clause",
+            "count": 22
+          },
+          {
+            "license": "Apache-2.0",
+            "count": 21
+          },
+          {
+            "license": "（未归类）",
+            "count": 6
+          },
+          {
+            "license": "BSD-2-Clause",
+            "count": 3
+          },
+          {
+            "license": "PSF-2.0",
+            "count": 3
+          },
+          {
+            "license": "Apache-2.0 OR BSD-2-Clause",
+            "count": 2
+          },
+          {
+            "license": "Apache-2.0 AND CNRI-Python",
+            "count": 1
+          },
+          {
+            "license": "Apache-2.0 OR BSD-3-Clause",
+            "count": 1
+          },
+          {
+            "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+            "count": 1
+          },
+          {
+            "license": "LGPL-3.0",
+            "count": 1
+          },
+          {
+            "license": "LicenseRef-MinerU-Open-Source-License",
+            "count": 1
+          },
+          {
+            "license": "MIT OR Apache-2.0",
+            "count": 1
+          },
+          {
+            "license": "MIT-0",
+            "count": 1
+          },
+          {
+            "license": "MIT-CMU",
+            "count": 1
+          },
+          {
+            "license": "MPL-2.0",
+            "count": 1
+          },
+          {
+            "license": "MPL-2.0 AND MIT",
+            "count": 1
+          }
+        ],
+        "withoutSpdxId": [
+          "py-cobble-0.1.4",
+          "py-pypdfium2-5.10.1",
+          "py-pypdfium2-5.13.0",
+          "py-sympy-1.14.0"
+        ],
+        "withoutAnyLicenseEvidence": [
+          "py-cobble-0.1.4"
+        ],
+        "declaredAgreements": 79,
+        "declaredDisagreements": [],
+        "compositeDeclarations": 7,
+        "inArchiveTexts": 234
+      },
+      "attachments": "artifacts/WB-07/license-followup-20261010/association-release-full",
+      "legacyShipDate": "2026-09-17"
+    }
+  ],
+  "closed": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "status": "passed",
+  "finishedAt": "2026-10-10T14:32:41.250Z",
+  "exitCode": 0,
+  "preservedEvidenceMatched": 4
+}

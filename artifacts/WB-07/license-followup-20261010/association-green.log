@@ -1,0 +1,57 @@
+✖ loguru same-version verified upstream original determines the delivered license (23.0222ms)
+✖ tokenizers same-version verified upstream original determines the delivered license (11.4755ms)
+✔ supplementary evidence cannot resolve license with different version (11.8428ms)
+✔ supplementary evidence cannot resolve license with different package (10.7061ms)
+✔ supplementary evidence cannot resolve license with wrong digest (10.1936ms)
+✔ supplementary evidence cannot resolve license with missing original (9.7492ms)
+✔ supplementary evidence cannot resolve license with missing source URL (12.3464ms)
+✔ supplementary evidence cannot resolve license with README instead of original (9.6417ms)
+✔ supplementary evidence cannot resolve license with generic copyright placeholders (9.8557ms)
+✔ supplementary evidence cannot resolve license with undeclared LICENSE (9.9954ms)
+✖ normalised distribution spelling still requires the exact declared version (11.1894ms)
+✔ conflicting declarations for the same original cannot resolve license (9.7682ms)
+✔ cobble generic template and README remain evidence of a gap (12.5264ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.7142
+
+✖ failing tests:
+
+test at tests\product\release-supplementary.test.mjs:30:76
+✖ loguru same-version verified upstream original determines the delivered license (23.0222ms)
+  TypeError: Cannot read properties of undefined (reading 'find')
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:35:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests\product\release-supplementary.test.mjs:30:76
+✖ tokenizers same-version verified upstream original determines the delivered license (11.4755ms)
+  TypeError: Cannot read properties of undefined (reading 'find')
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:35:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests\product\release-supplementary.test.mjs:48:1
+✖ normalised distribution spelling still requires the exact declared version (11.1894ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'MIT'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:49:86)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'MIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

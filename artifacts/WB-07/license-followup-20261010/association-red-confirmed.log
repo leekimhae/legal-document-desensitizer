@@ -1,0 +1,79 @@
+✖ loguru same-version verified upstream original determines the delivered license (22.5132ms)
+✖ tokenizers same-version verified upstream original determines the delivered license (13.811ms)
+✔ supplementary evidence cannot resolve license with different version (9.8455ms)
+✔ supplementary evidence cannot resolve license with different package (8.9156ms)
+✔ supplementary evidence cannot resolve license with wrong digest (8.7244ms)
+✔ supplementary evidence cannot resolve license with missing original (9.0237ms)
+✔ supplementary evidence cannot resolve license with missing source URL (10.2394ms)
+✔ supplementary evidence cannot resolve license with README instead of original (9.5998ms)
+✔ supplementary evidence cannot resolve license with generic copyright placeholders (10.6383ms)
+✔ supplementary evidence cannot resolve license with undeclared LICENSE (8.708ms)
+✖ normalised distribution spelling still requires the exact declared version (9.7402ms)
+✔ conflicting declarations for the same original cannot resolve license (8.3974ms)
+✔ cobble generic template and README remain evidence of a gap (11.2029ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.9735
+
+✖ failing tests:
+
+test at tests\product\release-supplementary.test.mjs:30:76
+✖ loguru same-version verified upstream original determines the delivered license (22.5132ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'MIT'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:31:69)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'MIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\release-supplementary.test.mjs:30:76
+✖ tokenizers same-version verified upstream original determines the delivered license (13.811ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'Apache-2.0'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:31:69)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'Apache-2.0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\release-supplementary.test.mjs:48:1
+✖ normalised distribution spelling still requires the exact declared version (9.7402ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'MIT'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:49:86)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'MIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

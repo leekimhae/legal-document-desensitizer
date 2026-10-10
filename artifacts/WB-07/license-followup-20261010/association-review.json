@@ -1,0 +1,10 @@
+{
+  "task": "WB-07",
+  "reviewer": "supplementary_fix_review",
+  "scope": ["tools/release/build-release-manifest.mjs", "tools/regression/categories.mjs", "tests/product/release-supplementary.test.mjs"],
+  "result": "no-actionable-findings",
+  "tests": {"passed": 13, "failed": 0, "cancelled": 0, "skipped": 0, "exitCode": 0},
+  "diffCheckExitCode": 0,
+  "actualSupplementaryOriginals": {"loguru": "0.7.3: declared SHA equals raw original", "tokenizers": "0.22.2: declared SHA equals raw original"},
+  "limits": "Independent source and focused fixture review; no fresh product runtime or whole-regression acceptance."
+}

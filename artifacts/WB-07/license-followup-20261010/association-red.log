@@ -1,0 +1,88 @@
+✖ loguru same-version verified upstream original determines the delivered license (21.1574ms)
+✖ tokenizers same-version verified upstream original determines the delivered license (11.5051ms)
+✔ supplementary evidence cannot resolve license with different version (10.5429ms)
+✔ supplementary evidence cannot resolve license with different package (8.8677ms)
+✔ supplementary evidence cannot resolve license with wrong digest (9.9206ms)
+✔ supplementary evidence cannot resolve license with missing original (8.4981ms)
+✔ supplementary evidence cannot resolve license with missing source URL (8.4254ms)
+✔ supplementary evidence cannot resolve license with README instead of original (10.932ms)
+✔ supplementary evidence cannot resolve license with generic copyright placeholders (8.6473ms)
+✔ supplementary evidence cannot resolve license with undeclared LICENSE (8.4007ms)
+✖ normalised distribution spelling still requires the exact declared version (9.3166ms)
+✔ conflicting declarations for the same original cannot resolve license (8.6955ms)
+✖ cobble generic template and README remain evidence of a gap (9.6594ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.1114
+
+✖ failing tests:
+
+test at tests\product\release-supplementary.test.mjs:28:76
+✖ loguru same-version verified upstream original determines the delivered license (21.1574ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'MIT'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:29:69)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'MIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\release-supplementary.test.mjs:28:76
+✖ tokenizers same-version verified upstream original determines the delivered license (11.5051ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'Apache-2.0'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:29:69)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'Apache-2.0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\release-supplementary.test.mjs:46:1
+✖ normalised distribution spelling still requires the exact declared version (9.3166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'MIT'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:47:86)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'MIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\product\release-supplementary.test.mjs:52:1
+✖ cobble generic template and README remain evidence of a gap (9.6594ms)
+  TypeError: Cannot read properties of null (reading 'raw')
+      at buildManifest (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tools/release/build-release-manifest.mjs:858:20)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:56:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

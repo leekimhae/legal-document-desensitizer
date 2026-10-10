@@ -129,6 +129,7 @@ export const MEMBERSHIP = {
     'tests/product/native-host-event-wait.test.mjs',
     'tests/product/historical-sidecar-acl-maintenance.test.mjs',
     'tests/product/portable-zip-crc.test.mjs',
+    'tests/product/release-supplementary.test.mjs',
     'tests/product/portable-environment.test.mjs',
     'tests/product/portable-capture-page.test.mjs',
     'tests/product/release-client.test.mjs',

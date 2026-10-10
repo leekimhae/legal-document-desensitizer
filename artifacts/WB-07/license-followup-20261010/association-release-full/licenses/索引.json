@@ -1,0 +1,3348 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.5",
+  "product": "法律文书脱敏助手",
+  "version": "0.1.0",
+  "profile": "full",
+  "rule": "包内已有的许可证原文不在本目录重复；本目录只收压缩包未携带、但发布必须附上的原文，并逐条给出包内原文的坐标与摘要。",
+  "archive": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+  "archiveSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+  "carried": [
+    {
+      "componentId": "py-markitdown-0.1.7",
+      "name": "MarkItDown",
+      "license": "MIT",
+      "repoPath": "references/markitdown/licenses/markitdown/LICENSE",
+      "basename": "LICENSE",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "declaredIn": "references/markitdown/offline-bundle.json",
+      "why": "MarkItDown 的 wheel 不带它自己的 MIT 原文，T03.1 把原文固定在 references/markitdown/licenses/ 并由离线制品声明；便携档的选择器只取了 .runtime/markitdown-0.1.7，因此包内没有它",
+      "path": "licenses/组件/py-markitdown-0.1.7/LICENSE"
+    },
+    {
+      "componentId": "npm-react",
+      "name": "react",
+      "license": "MIT",
+      "repoPath": "node_modules/react/LICENSE",
+      "basename": "LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "declaredIn": "package.json",
+      "why": "渲染层由 electron-vite 打包进 out/renderer，包内没有 node_modules/react/ 这个目录，因此没有它的 LICENSE",
+      "path": "licenses/组件/npm-react/LICENSE"
+    },
+    {
+      "componentId": "npm-react-dom",
+      "name": "react-dom",
+      "license": "MIT",
+      "repoPath": "node_modules/react-dom/LICENSE",
+      "basename": "LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "declaredIn": "package.json",
+      "why": "同上：react-dom 的代码同样在 out/renderer 的 vendor chunk 里",
+      "path": "licenses/组件/npm-react-dom/LICENSE"
+    },
+    {
+      "componentId": "npm-scheduler",
+      "name": "scheduler",
+      "license": "MIT",
+      "repoPath": "node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler/LICENSE",
+      "basename": "LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "declaredIn": "node_modules/react-dom/package.json",
+      "why": "scheduler 是 react-dom 声明的运行时依赖，同样被内联，也没有自己的目录",
+      "path": "licenses/组件/npm-scheduler/LICENSE"
+    }
+  ],
+  "inArchive": [
+    {
+      "componentId": "model-mineru-vlm",
+      "name": "MinerU2.5-Pro-2605-1.2B（OCR 权重）",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/models/README.md",
+      "bytes": 15571,
+      "sha256": "8f829b69be518375b02023f795b3898adec98f5ac37208239884ad88e9a21cb7",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "model-mineru-vlm",
+      "name": "MinerU2.5-Pro-2605-1.2B（OCR 权重）",
+      "license": "Apache-2.0",
+      "path": "references/mineru/licenses/mineru-model/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": null,
+      "markers": [],
+      "supplementary": true
+    },
+    {
+      "componentId": "model-mineru-vlm",
+      "name": "MinerU2.5-Pro-2605-1.2B（OCR 权重）",
+      "license": "Apache-2.0",
+      "path": "references/mineru/licenses/mineru-model/UPSTREAM-README.md",
+      "bytes": 15571,
+      "sha256": "8f829b69be518375b02023f795b3898adec98f5ac37208239884ad88e9a21cb7",
+      "detected": null,
+      "markers": [],
+      "supplementary": true
+    },
+    {
+      "componentId": "model-mineru-vlm",
+      "name": "MinerU2.5-Pro-2605-1.2B（OCR 权重）",
+      "license": "Apache-2.0",
+      "path": "references/mineru/licenses/mineru-model/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": null,
+      "markers": [],
+      "supplementary": true,
+      "sourceUrl": null,
+      "declaredSha256": null,
+      "usableAsLicenseText": false
+    },
+    {
+      "componentId": "model-mineru-vlm",
+      "name": "MinerU2.5-Pro-2605-1.2B（OCR 权重）",
+      "license": "Apache-2.0",
+      "path": "references/mineru/licenses/mineru-model/UPSTREAM-README.md",
+      "bytes": 15571,
+      "sha256": "8f829b69be518375b02023f795b3898adec98f5ac37208239884ad88e9a21cb7",
+      "detected": null,
+      "markers": [],
+      "supplementary": true,
+      "sourceUrl": null,
+      "declaredSha256": null,
+      "usableAsLicenseText": false
+    },
+    {
+      "componentId": "npm-zod",
+      "name": "zod",
+      "license": "MIT",
+      "path": "node_modules/zod/LICENSE",
+      "bytes": 1072,
+      "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-accelerate-1.14.0",
+      "name": "accelerate",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/accelerate-1.14.0.dist-info/licenses/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-aiofiles-25.1.0",
+      "name": "aiofiles",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/aiofiles-25.1.0.dist-info/licenses/LICENSE",
+      "bytes": 11325,
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-aiofiles-25.1.0",
+      "name": "aiofiles",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/aiofiles-25.1.0.dist-info/licenses/NOTICE",
+      "bytes": 55,
+      "sha256": "104c58d1d450bd6474c09d8b64bc0182733a60ac3d8c253e334cde8294520ff1",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-annotated-doc-0.0.5",
+      "name": "annotated_doc",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/annotated_doc-0.0.5.dist-info/licenses/LICENSE",
+      "bytes": 1086,
+      "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-annotated-types-0.8.0",
+      "name": "annotated_types",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/annotated_types-0.8.0.dist-info/licenses/LICENSE",
+      "bytes": 1083,
+      "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-anyio-4.15.1",
+      "name": "anyio",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/anyio-4.15.1.dist-info/licenses/LICENSE",
+      "bytes": 1081,
+      "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-autocommand-2.2.2",
+      "name": "autocommand",
+      "license": "LGPL-3.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+      "bytes": 7634,
+      "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+      "detected": "LGPL-3.0",
+      "markers": [
+        "LGPL-3.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-backports-tarfile-1.2.0",
+      "name": "backports.tarfile",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-beautifulsoup4-4.15.0",
+      "name": "beautifulsoup4",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/beautifulsoup4-4.15.0.dist-info/licenses/AUTHORS",
+      "bytes": 2201,
+      "sha256": "b989238918e1fdac1e46717cb405b63e92497a272413af0d989c1df6c8abcb6f",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-beautifulsoup4-4.15.0",
+      "name": "beautifulsoup4",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/beautifulsoup4-4.15.0.dist-info/licenses/LICENSE",
+      "bytes": 1441,
+      "sha256": "55b4d8d4b1e5bc86d10efac91b74c87bcb77526b0f5b9edaf8b9cd2adc7397b2",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-beautifulsoup4-4.15.0",
+      "name": "beautifulsoup4",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/beautifulsoup4-4.15.0.dist-info/licenses/AUTHORS",
+      "bytes": 2201,
+      "sha256": "b989238918e1fdac1e46717cb405b63e92497a272413af0d989c1df6c8abcb6f",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-beautifulsoup4-4.15.0",
+      "name": "beautifulsoup4",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/beautifulsoup4-4.15.0.dist-info/licenses/LICENSE",
+      "bytes": 1441,
+      "sha256": "55b4d8d4b1e5bc86d10efac91b74c87bcb77526b0f5b9edaf8b9cd2adc7397b2",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-certifi-2026.7.22",
+      "name": "certifi",
+      "license": "MPL-2.0",
+      "path": ".runtime/markitdown-0.1.7/certifi-2026.7.22.dist-info/licenses/LICENSE",
+      "bytes": 989,
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-certifi-2026.7.22",
+      "name": "certifi",
+      "license": "MPL-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/certifi-2026.7.22.dist-info/licenses/LICENSE",
+      "bytes": 989,
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cffi-2.1.1",
+      "name": "cffi",
+      "license": "MIT-0",
+      "path": ".runtime/markitdown-0.1.7/cffi-2.1.1.dist-info/licenses/LICENSE",
+      "bytes": 1123,
+      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+      "detected": "MIT-0",
+      "markers": [
+        "MIT-0",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cffi-2.1.1",
+      "name": "cffi",
+      "license": "MIT-0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/cffi-2.1.1.dist-info/licenses/LICENSE",
+      "bytes": 1123,
+      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+      "detected": "MIT-0",
+      "markers": [
+        "MIT-0",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-charset-normalizer-3.5.1",
+      "name": "charset_normalizer",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/charset_normalizer-3.5.1.dist-info/licenses/LICENSE",
+      "bytes": 1092,
+      "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-charset-normalizer-3.5.1",
+      "name": "charset_normalizer",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/charset_normalizer-3.5.1.dist-info/licenses/LICENSE",
+      "bytes": 1092,
+      "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-click-8.5.0",
+      "name": "click",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/click-8.5.0.dist-info/licenses/LICENSE.txt",
+      "bytes": 1475,
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-click-8.5.0",
+      "name": "click",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/click-8.5.0.dist-info/licenses/LICENSE.txt",
+      "bytes": 1475,
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cobble-0.1.4",
+      "name": "cobble",
+      "license": null,
+      "path": "references/mineru/licenses/cobble/BSD-2-Clause-template.txt",
+      "bytes": 1267,
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+      "detected": null,
+      "markers": [],
+      "supplementary": true,
+      "sourceUrl": "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/BSD-2-Clause.txt",
+      "declaredSha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+      "usableAsLicenseText": false
+    },
+    {
+      "componentId": "py-cobble-0.1.4",
+      "name": "cobble",
+      "license": null,
+      "path": "references/mineru/licenses/cobble/UPSTREAM-README.rst",
+      "bytes": 1770,
+      "sha256": "d6d46202db973b560d2f521dced9110b3e0a46d9a75e1428dade8b7608dd0cca",
+      "detected": null,
+      "markers": [],
+      "supplementary": true,
+      "sourceUrl": "https://raw.githubusercontent.com/mwilliamson/python-cobble/a4f92a3462303c1402c8c55e3b5a45fa3bc2fa37/README.rst",
+      "declaredSha256": "d6d46202db973b560d2f521dced9110b3e0a46d9a75e1428dade8b7608dd0cca",
+      "usableAsLicenseText": false
+    },
+    {
+      "componentId": "py-colorama-0.4.6",
+      "name": "colorama",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/colorama-0.4.6.dist-info/licenses/LICENSE.txt",
+      "bytes": 1491,
+      "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-coloredlogs-15.0.1",
+      "name": "coloredlogs",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/coloredlogs-15.0.1.dist-info/LICENSE.txt",
+      "bytes": 1056,
+      "sha256": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-colorlog-6.12.0",
+      "name": "colorlog",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/colorlog-6.12.0.dist-info/licenses/LICENSE",
+      "bytes": 1107,
+      "sha256": "b1d9082bc483623fd59fc7279b457f0e40d942a76426cde257239e04dfe4125a",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cryptography-50.0.1",
+      "name": "cryptography",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/cryptography-50.0.1.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cryptography-50.0.1",
+      "name": "cryptography",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/cryptography-50.0.1.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 11360,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cryptography-50.0.1",
+      "name": "cryptography",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/cryptography-50.0.1.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1532,
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cryptography-50.0.1",
+      "name": "cryptography",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/cryptography-50.0.1.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cryptography-50.0.1",
+      "name": "cryptography",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/cryptography-50.0.1.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 11360,
+      "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-cryptography-50.0.1",
+      "name": "cryptography",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/cryptography-50.0.1.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1532,
+      "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-defusedxml-0.7.1",
+      "name": "defusedxml",
+      "license": "PSF-2.0",
+      "path": ".runtime/markitdown-0.1.7/defusedxml-0.7.1.dist-info/LICENSE",
+      "bytes": 2409,
+      "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8",
+      "detected": "PSF-2.0",
+      "markers": [
+        "PSF-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-distro-1.9.0",
+      "name": "distro",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/distro-1.9.0.dist-info/LICENSE",
+      "bytes": 11325,
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-et-xmlfile-2.0.0",
+      "name": "et_xmlfile",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+      "bytes": 82,
+      "sha256": "7f038029ea5463605dd2278d300099a381bce9e90dda83ccab2042346b6c8107",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-et-xmlfile-2.0.0",
+      "name": "et_xmlfile",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/et_xmlfile-2.0.0.dist-info/LICENCE.python",
+      "bytes": 14688,
+      "sha256": "4ccdaaebc0f44b83720ec0399bb7ab329adce067dd62f73c5535a2dc05628ab2",
+      "detected": null,
+      "markers": [
+        "PSF-2.0",
+        "ISC"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-et-xmlfile-2.0.0",
+      "name": "et_xmlfile",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/et_xmlfile-2.0.0.dist-info/LICENCE.rst",
+      "bytes": 1131,
+      "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-et-xmlfile-2.0.0",
+      "name": "et_xmlfile",
+      "license": "MIT",
+      "path": "references/mineru/licenses/et-xmlfile/LICENCE.python",
+      "bytes": 14688,
+      "sha256": "4ccdaaebc0f44b83720ec0399bb7ab329adce067dd62f73c5535a2dc05628ab2",
+      "detected": null,
+      "markers": [
+        "PSF-2.0",
+        "ISC"
+      ],
+      "supplementary": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/d3/38/af70d7ab1ae9d4da450eeec1fa3918940a5fafb9055e934af8d6eb0c2313/et_xmlfile-2.0.0.tar.gz",
+      "declaredSha256": "4ccdaaebc0f44b83720ec0399bb7ab329adce067dd62f73c5535a2dc05628ab2",
+      "usableAsLicenseText": true
+    },
+    {
+      "componentId": "py-et-xmlfile-2.0.0",
+      "name": "et_xmlfile",
+      "license": "MIT",
+      "path": "references/mineru/licenses/et-xmlfile/LICENCE.rst",
+      "bytes": 1131,
+      "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/d3/38/af70d7ab1ae9d4da450eeec1fa3918940a5fafb9055e934af8d6eb0c2313/et_xmlfile-2.0.0.tar.gz",
+      "declaredSha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "usableAsLicenseText": true
+    },
+    {
+      "componentId": "py-fast-langdetect-0.2.5",
+      "name": "fast_langdetect",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/fast_langdetect-0.2.5.dist-info/licenses/LICENSE",
+      "bytes": 1065,
+      "sha256": "f2edbc2b5b18529f14065ec9729aad3093efb38a693eed4606b972b8ee451fa7",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-fast-langdetect-0.2.5",
+      "name": "fast_langdetect",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/fast_langdetect-0.2.5.dist-info/licenses/NOTICE.MD",
+      "bytes": 186,
+      "sha256": "d6262477338a8bd337571c3c71d30f7ab743c3746c52e7036f17310c4ef84194",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-fastapi-0.141.1",
+      "name": "fastapi",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/fastapi-0.141.1.dist-info/licenses/LICENSE",
+      "bytes": 1086,
+      "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-fasttext-predict-0.9.2.4",
+      "name": "fasttext_predict",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/fasttext_predict-0.9.2.4.dist-info/LICENSE",
+      "bytes": 1101,
+      "sha256": "1743444b5c3e8408c50f8d3590aeb1bdc5242a2531136eb228a054b3d441ca80",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-filelock-3.32.6",
+      "name": "filelock",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/filelock-3.32.6.dist-info/licenses/LICENSE",
+      "bytes": 1088,
+      "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-flatbuffers-25.12.19",
+      "name": "flatbuffers",
+      "license": "Apache-2.0",
+      "path": "references/mineru/licenses/flatbuffers/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": true,
+      "sourceUrl": "https://raw.githubusercontent.com/google/flatbuffers/7e163021e59cca4f8e1e35a7c828b5c6b7915953/LICENSE",
+      "declaredSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "usableAsLicenseText": true
+    },
+    {
+      "componentId": "py-fsspec-2026.7.0",
+      "name": "fsspec",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/fsspec-2026.7.0.dist-info/licenses/LICENSE",
+      "bytes": 1513,
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-h11-0.16.0",
+      "name": "h11",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/h11-0.16.0.dist-info/licenses/LICENSE.txt",
+      "bytes": 1124,
+      "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-httpcore-1.0.9",
+      "name": "httpcore",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+      "bytes": 1518,
+      "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-httpx-0.28.1",
+      "name": "httpx",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/httpx-0.28.1.dist-info/licenses/LICENSE.md",
+      "bytes": 1508,
+      "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-httpx-retries-0.6.0",
+      "name": "httpx_retries",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/httpx_retries-0.6.0.dist-info/licenses/LICENSE",
+      "bytes": 1072,
+      "sha256": "8c1bcf1aa60b002a93644f4c8804602b0575fa15ea5eeb8a15b1819cac6afbab",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-huggingface-hub-0.36.2",
+      "name": "huggingface_hub",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/huggingface_hub-0.36.2.dist-info/licenses/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-humanfriendly-10.0",
+      "name": "humanfriendly",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/humanfriendly-10.0.dist-info/LICENSE.txt",
+      "bytes": 1056,
+      "sha256": "4ac48f4117809f2734066150450f120b3bb110ac1d3b32170795e0560dbbc1f5",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-idna-3.19",
+      "name": "idna",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/idna-3.19.dist-info/licenses/LICENSE.md",
+      "bytes": 1541,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-idna-3.19",
+      "name": "idna",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/idna-3.19.dist-info/licenses/LICENSE.md",
+      "bytes": 1541,
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-importlib-metadata-8.7.1",
+      "name": "importlib_metadata",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+      "bytes": 10278,
+      "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-jaraco-context-6.1.0",
+      "name": "jaraco_context",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-jaraco-functools-4.4.0",
+      "name": "jaraco_functools",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-jaraco-text-4.0.0",
+      "name": "jaraco.text",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-jinja2-3.1.6",
+      "name": "jinja2",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/jinja2-3.1.6.dist-info/licenses/LICENSE.txt",
+      "bytes": 1475,
+      "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-jiter-0.16.0",
+      "name": "jiter",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/jiter-0.16.0.dist-info/licenses/LICENSE",
+      "bytes": 1112,
+      "sha256": "e65c152aa65deaaa52019855bf1bbce4a0d592a048cb523b6ca691965741241e",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-json-repair-0.63.4",
+      "name": "json_repair",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/json_repair-0.63.4.dist-info/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "c2b8d0a3c32136b34289c5ed31edcc1e64be7f1f00990935b9ef004308a2155f",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-loguru-0.7.3",
+      "name": "loguru",
+      "license": "MIT",
+      "path": "references/mineru/licenses/loguru/LICENSE",
+      "bytes": 1056,
+      "sha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": true,
+      "sourceUrl": "https://raw.githubusercontent.com/Delgan/loguru/ae3bfd1b85b6b4a3db535f69b975687c79498be4/LICENSE",
+      "declaredSha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327",
+      "usableAsLicenseText": true
+    },
+    {
+      "componentId": "py-lxml-6.1.3",
+      "name": "lxml",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/lxml-6.1.3.dist-info/licenses/LICENSE.txt",
+      "bytes": 1538,
+      "sha256": "e7c3ce8d76331b0101cc46790ab43958ea90a364bcf962ed8763d5a818340e69",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-lxml-6.1.3",
+      "name": "lxml",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/lxml-6.1.3.dist-info/licenses/LICENSES.txt",
+      "bytes": 6348,
+      "sha256": "df682c668de65321677b5e4861dca4128a8bad8067f230956e9da3f985b3d398",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-lxml-6.1.3",
+      "name": "lxml",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/lxml-6.1.3.dist-info/licenses/LICENSE.txt",
+      "bytes": 1538,
+      "sha256": "e7c3ce8d76331b0101cc46790ab43958ea90a364bcf962ed8763d5a818340e69",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-lxml-6.1.3",
+      "name": "lxml",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/lxml-6.1.3.dist-info/licenses/LICENSES.txt",
+      "bytes": 6348,
+      "sha256": "df682c668de65321677b5e4861dca4128a8bad8067f230956e9da3f985b3d398",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-magika-1.0.3",
+      "name": "magika",
+      "license": "Apache-2.0",
+      "path": "references/mineru/licenses/magika/LICENSE",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": true,
+      "sourceUrl": "https://raw.githubusercontent.com/google/magika/9f225aa480e675af44343b9160f077073ed1b752/LICENSE",
+      "declaredSha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "usableAsLicenseText": true
+    },
+    {
+      "componentId": "py-mammoth-1.11.0",
+      "name": "mammoth",
+      "license": "BSD-2-Clause",
+      "path": ".runtime/markitdown-0.1.7/mammoth-1.11.0.dist-info/licenses/LICENSE",
+      "bytes": 1307,
+      "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1",
+      "detected": "BSD-2-Clause",
+      "markers": [
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-mammoth-1.12.1",
+      "name": "mammoth",
+      "license": "BSD-2-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/mammoth-1.12.1.dist-info/licenses/LICENSE",
+      "bytes": 1307,
+      "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1",
+      "detected": "BSD-2-Clause",
+      "markers": [
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-markdownify-1.2.3",
+      "name": "markdownify",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/markdownify-1.2.3.dist-info/LICENSE",
+      "bytes": 1083,
+      "sha256": "fae8b42db142dabf03b0c5c495831a5d11b9649ead0cf0bd4ab4f52294b263be",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-markupsafe-3.0.3",
+      "name": "markupsafe",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/markupsafe-3.0.3.dist-info/licenses/LICENSE.txt",
+      "bytes": 1503,
+      "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-mineru-3.4.5",
+      "name": "mineru",
+      "license": "LicenseRef-MinerU-Open-Source-License",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/mineru-3.4.5.dist-info/licenses/LICENSE.md",
+      "bytes": 3301,
+      "sha256": "2d9aeb5d15159329a20dd804f251c64860ba954fbd26ec02f802220e6d71cf5c",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-mineru-3.4.5",
+      "name": "mineru",
+      "license": "LicenseRef-MinerU-Open-Source-License",
+      "path": "references/mineru/licenses/mineru/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": null,
+      "markers": [],
+      "supplementary": true,
+      "sourceUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "declaredSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "usableAsLicenseText": false
+    },
+    {
+      "componentId": "py-mineru-3.4.5",
+      "name": "mineru",
+      "license": "LicenseRef-MinerU-Open-Source-License",
+      "path": "references/mineru/licenses/mineru/LICENSE.md",
+      "bytes": 3301,
+      "sha256": "2d9aeb5d15159329a20dd804f251c64860ba954fbd26ec02f802220e6d71cf5c",
+      "detected": null,
+      "markers": [],
+      "supplementary": true,
+      "sourceUrl": "https://raw.githubusercontent.com/opendatalab/MinerU/4fe4bde114a23ee5dd637eae99b767f4669bf58c/LICENSE.md",
+      "declaredSha256": "2d9aeb5d15159329a20dd804f251c64860ba954fbd26ec02f802220e6d71cf5c",
+      "usableAsLicenseText": true
+    },
+    {
+      "componentId": "py-mineru-vl-utils-1.2.1",
+      "name": "mineru_vl_utils",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/mineru_vl_utils-1.2.1.dist-info/licenses/LICENSE.md",
+      "bytes": 11350,
+      "sha256": "0b0c9cbb9e9f032856deef12e761c0661f14fdbaf88753bb1e1c68d1f7e5a3da",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-modelscope-1.40.0",
+      "name": "modelscope",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/modelscope-1.40.0.dist-info/licenses/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-modelscope-hub-0.4.1",
+      "name": "modelscope_hub",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/modelscope_hub-0.4.1.dist-info/licenses/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-more-itertools-10.8.0",
+      "name": "more_itertools",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+      "bytes": 1053,
+      "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-mpmath-1.3.0",
+      "name": "mpmath",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/mpmath-1.3.0.dist-info/LICENSE",
+      "bytes": 1537,
+      "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-mpmath-1.3.0",
+      "name": "mpmath",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/mpmath-1.3.0.dist-info/LICENSE",
+      "bytes": 1537,
+      "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-networkx-3.6.1",
+      "name": "networkx",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/networkx-3.6.1.dist-info/licenses/LICENSE.txt",
+      "bytes": 1763,
+      "sha256": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/LICENSE.txt",
+      "bytes": 45831,
+      "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+      "detected": null,
+      "markers": [
+        "GPL-3.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "bytes": 1039,
+      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+      "detected": "Zlib",
+      "markers": [
+        "Zlib"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "bytes": 704,
+      "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0",
+      "detected": "ISC",
+      "markers": [
+        "ISC"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "bytes": 21155,
+      "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "CC0-1.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "bytes": 1441,
+      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "bytes": 1542,
+      "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "bytes": 1573,
+      "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "bytes": 1523,
+      "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "bytes": 2314,
+      "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/ma/LICENSE",
+      "bytes": 1616,
+      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/random/LICENSE.md",
+      "bytes": 3582,
+      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "bytes": 2805,
+      "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "bytes": 2986,
+      "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "bytes": 1176,
+      "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "bytes": 1540,
+      "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "bytes": 1253,
+      "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/markitdown-0.1.7/numpy-2.5.3.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+      "bytes": 340,
+      "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/LICENSE.txt",
+      "bytes": 45831,
+      "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+      "detected": null,
+      "markers": [
+        "GPL-3.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "bytes": 1039,
+      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+      "detected": "Zlib",
+      "markers": [
+        "Zlib"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "bytes": 704,
+      "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0",
+      "detected": "ISC",
+      "markers": [
+        "ISC"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "bytes": 21155,
+      "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "CC0-1.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "bytes": 1441,
+      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "bytes": 1542,
+      "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "bytes": 1573,
+      "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "bytes": 1523,
+      "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "bytes": 2314,
+      "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/ma/LICENSE",
+      "bytes": 1616,
+      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/random/LICENSE.md",
+      "bytes": 3582,
+      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "bytes": 2805,
+      "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "bytes": 2986,
+      "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "bytes": 1176,
+      "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "bytes": 1540,
+      "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "bytes": 1253,
+      "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-numpy-2.5.3",
+      "name": "numpy",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/numpy-2.5.3.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+      "bytes": 340,
+      "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-openai-2.54.0",
+      "name": "openai",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/openai-2.54.0.dist-info/licenses/LICENSE",
+      "bytes": 11336,
+      "sha256": "636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-opencv-python-5.0.0.93",
+      "name": "opencv_python",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/opencv_python-5.0.0.93.dist-info/LICENSE-3RD-PARTY.txt",
+      "bytes": 183251,
+      "sha256": "c1d60169b55cee56452b227c2fd2a7b9ddda3dd3741065f1c6201072be73fadb",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "LGPL-3.0",
+        "LGPL-2.1",
+        "MPL-2.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "ISC",
+        "MIT",
+        "Zlib"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-opencv-python-5.0.0.93",
+      "name": "opencv_python",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/opencv_python-5.0.0.93.dist-info/LICENSE.txt",
+      "bytes": 1090,
+      "sha256": "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-openpyxl-3.1.5",
+      "name": "openpyxl",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/openpyxl-3.1.5.dist-info/LICENCE.rst",
+      "bytes": 1131,
+      "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-openpyxl-3.1.5",
+      "name": "openpyxl",
+      "license": "MIT",
+      "path": "references/mineru/licenses/openpyxl/LICENCE.rst",
+      "bytes": 1131,
+      "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/3d/f9/88d94a75de065ea32619465d2f77b29a0469500e99012523b91cc4141cd1/openpyxl-3.1.5.tar.gz",
+      "declaredSha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e",
+      "usableAsLicenseText": true
+    },
+    {
+      "componentId": "py-packaging-26.0",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-packaging-26.0",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-packaging-26.0",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "detected": "BSD-2-Clause",
+      "markers": [
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-packaging-26.3",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/markitdown-0.1.7/packaging-26.3.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-packaging-26.3",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/markitdown-0.1.7/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-packaging-26.3",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/markitdown-0.1.7/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "detected": "BSD-2-Clause",
+      "markers": [
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-packaging-26.3",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/packaging-26.3.dist-info/licenses/LICENSE",
+      "bytes": 197,
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-packaging-26.3",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-packaging-26.3",
+      "name": "packaging",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "bytes": 1344,
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "detected": "BSD-2-Clause",
+      "markers": [
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pdfminer-six-20260107",
+      "name": "pdfminer_six",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/pdfminer_six-20260107.dist-info/licenses/LICENSE",
+      "bytes": 1093,
+      "sha256": "f01e5d699a33766b5caf4a5099f2856aba4f3f75ea1df05dc0572b34b4bea8f2",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pdfplumber-0.11.10",
+      "name": "pdfplumber",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/pdfplumber-0.11.10.dist-info/licenses/LICENSE.txt",
+      "bytes": 1086,
+      "sha256": "0d48994da4d1321e395b5e64a724ed4dec63fb96b88ac5b88fc014771e690821",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pdftext-0.7.1",
+      "name": "pdftext",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pdftext-0.7.1.dist-info/licenses/LICENSE",
+      "bytes": 11269,
+      "sha256": "a81dd268c926ed22980d84b303f03846d0eb4d7851e7a0d35a1f978fd7b80f7b",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pillow-12.3.0",
+      "name": "pillow",
+      "license": "MIT-CMU",
+      "path": ".runtime/markitdown-0.1.7/pillow-12.3.0.dist-info/licenses/LICENSE",
+      "bytes": 78016,
+      "sha256": "4f7866a74802c6326f81faff59a56546b6aec2b10b91973e0e9308de95e79857",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "GPL-2.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT-CMU",
+        "MIT",
+        "Zlib"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pillow-12.3.0",
+      "name": "pillow",
+      "license": "MIT-CMU",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pillow-12.3.0.dist-info/licenses/LICENSE",
+      "bytes": 78016,
+      "sha256": "4f7866a74802c6326f81faff59a56546b6aec2b10b91973e0e9308de95e79857",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "GPL-2.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT-CMU",
+        "MIT",
+        "Zlib"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-platformdirs-4.4.0",
+      "name": "platformdirs",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+      "bytes": 1089,
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-protobuf-7.36.1",
+      "name": "protobuf",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/protobuf-7.36.1.dist-info/LICENSE",
+      "bytes": 1732,
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-protobuf-7.36.1",
+      "name": "protobuf",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/protobuf-7.36.1.dist-info/LICENSE",
+      "bytes": 1732,
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-psutil-7.2.2",
+      "name": "psutil",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/psutil-7.2.2.dist-info/LICENSE",
+      "bytes": 1577,
+      "sha256": "c7adc4d5d1337a548b967421f1fbe258b93033a0417708fd6f4e38f8ecbceb80",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pycparser-3.0",
+      "name": "pycparser",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/pycparser-3.0.dist-info/licenses/LICENSE",
+      "bytes": 1543,
+      "sha256": "0c846399369ea76ddd7b5c44fe6d16497415fcf015f5cbb508c24bf98b81c5b1",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pycparser-3.0",
+      "name": "pycparser",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pycparser-3.0.dist-info/licenses/LICENSE",
+      "bytes": 1543,
+      "sha256": "0c846399369ea76ddd7b5c44fe6d16497415fcf015f5cbb508c24bf98b81c5b1",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pydantic-2.13.5",
+      "name": "pydantic",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pydantic-2.13.5.dist-info/licenses/LICENSE",
+      "bytes": 1129,
+      "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pydantic-core-2.46.5",
+      "name": "pydantic_core",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pydantic_core-2.46.5.dist-info/licenses/LICENSE",
+      "bytes": 1101,
+      "sha256": "fbe7f615f18d135c07000e5a86325db27f42c7729699ef166ac1f7a3f4586bf4",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pydantic-settings-2.15.0",
+      "name": "pydantic_settings",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pydantic_settings-2.15.0.dist-info/licenses/LICENSE",
+      "bytes": 1103,
+      "sha256": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pylatexenc-2.11",
+      "name": "pylatexenc",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pylatexenc-2.11.dist-info/licenses/LICENSE.txt",
+      "bytes": 1086,
+      "sha256": "90b6f8fc23cb0328a9678562627fb2ebc5f9c871712fad698d781869eb02862c",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdf-6.18.0",
+      "name": "pypdf",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdf-6.18.0.dist-info/licenses/LICENSE",
+      "bytes": 1605,
+      "sha256": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+      "bytes": 11361,
+      "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+      "bytes": 15140,
+      "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/catapult.txt",
+      "bytes": 1483,
+      "sha256": "f0df289ba9d03d857ad1c2f5918861376b1510b71588ffc60eff5c7a7bfedb09",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/cpu_features.txt",
+      "bytes": 12876,
+      "sha256": "af272c1b4dd08dd61d43e001d3134119d03ca7a2b057a64f7355fdf27fbea3dd",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/libunwind.txt",
+      "bytes": 16706,
+      "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt",
+      "bytes": 35867,
+      "sha256": "b3eeac3d6760b1d49f0f9de1f1004015453d3c5e9671b9ca5b307f2d22cf8bc5",
+      "detected": "GPL-3.0",
+      "markers": [
+        "GPL-3.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+      "bytes": 1079,
+      "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+      "bytes": 6741,
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+      "bytes": 25185,
+      "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+      "bytes": 1354,
+      "sha256": "5132b7530ae5acab7058634da86470d3d38bb01d70c2b67ba10c96bc62ced1af",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+      "bytes": 12799,
+      "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+      "bytes": 5620,
+      "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+      "bytes": 1794,
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+      "detected": "BSD-2-Clause",
+      "markers": [
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+      "bytes": 5345,
+      "sha256": "bf5e22b9dce8464064ae17a48ea1133c3369ac9e1d80ef9e320e5219aa14ea9b",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+      "bytes": 1139,
+      "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+      "bytes": 1177,
+      "sha256": "18f922f766364a25a6327e7b1b8287d7c36cf8bbea80767d014fb453e2fe4a50",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries_musl/musl.txt",
+      "bytes": 6196,
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+      "bytes": 12896,
+      "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/bigint.txt",
+      "bytes": 3367,
+      "sha256": "32759d1397d8f7b9e15ece146e4038b22b90e93b4935b5a840bcef4d2ba5ea55",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fdlibm.txt",
+      "bytes": 250,
+      "sha256": "e7115e18444dae09d17f361ddc365fb1d342640fe500796209c63f7c80dfae10",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fp16.txt",
+      "bytes": 1158,
+      "sha256": "c91377adafa2f498211a4fe017788e20c38892124673860f068f2919c289193d",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/highway.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/inspector_protocol.txt",
+      "bytes": 1537,
+      "sha256": "450ebb9e9e50c2809d9ca581931fc8946d8d5aa0c8c35aae9ac471342fe4a88e",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+      "bytes": 1059,
+      "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/strongtalk.txt",
+      "bytes": 1482,
+      "sha256": "6a585a9f466654abc8fc0829d56b1bc987e3a073d31faa03bba37d33640a23cd",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/v8.txt",
+      "bytes": 1527,
+      "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+      "bytes": 1328,
+      "sha256": "02421fcfbfb1d656ef0b6ff4cd3c39f2946f08c3219fa42db482add7ce1f53ea",
+      "detected": "Zlib",
+      "markers": [
+        "Zlib"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+      "bytes": 1459,
+      "sha256": "a6d11f0694c0137e9b02924b9d33a159f6c72f220fa4655bb2e1ea3654377d39",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+      "bytes": 14527,
+      "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+      "detected": "CC-BY-4.0",
+      "markers": [
+        "CC-BY-4.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+      "bytes": 1485,
+      "sha256": "ad9a9e823df025f42389c1812eae28019f657d1ed7b3a4ebfd5010b0736a0da4",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+      "bytes": 14844,
+      "sha256": "f1b1748301cd4274f46733c218d510929661b4990855de5fc645dacd69c4371c",
+      "detected": "CC-BY-4.0",
+      "markers": [
+        "CC-BY-4.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+      "bytes": 11564,
+      "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+      "bytes": 1106,
+      "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+      "bytes": 6741,
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+      "bytes": 28286,
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+      "bytes": 1353,
+      "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+      "bytes": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+      "bytes": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+      "bytes": 1794,
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+      "detected": "BSD-2-Clause",
+      "markers": [
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+      "bytes": 5479,
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+      "bytes": 1139,
+      "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+      "bytes": 15418,
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+      "bytes": 1184,
+      "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+      "bytes": 12818,
+      "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+      "bytes": 1077,
+      "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+      "bytes": 1332,
+      "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+      "detected": "Zlib",
+      "markers": [
+        "Zlib"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pypptx-with-oxml-1.0.3",
+      "name": "pypptx_with_oxml",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pypptx_with_oxml-1.0.3.dist-info/licenses/LICENSE",
+      "bytes": 1104,
+      "sha256": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pyreadline3-3.5.6",
+      "name": "pyreadline3",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/pyreadline3-3.5.6.dist-info/licenses/LICENSE.md",
+      "bytes": 2250,
+      "sha256": "8fc4d8de61b40533023b16e64528d13371a2e9c68677df79ed5e93ba570471bd",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-python-docx-1.2.0",
+      "name": "python_docx",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/python_docx-1.2.0.dist-info/licenses/LICENSE",
+      "bytes": 1104,
+      "sha256": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-python-dotenv-1.2.3",
+      "name": "python_dotenv",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/markitdown-0.1.7/python_dotenv-1.2.3.dist-info/licenses/LICENSE",
+      "bytes": 1556,
+      "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-python-dotenv-1.2.3",
+      "name": "python_dotenv",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/python_dotenv-1.2.3.dist-info/licenses/LICENSE",
+      "bytes": 1556,
+      "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-python-multipart-0.0.32",
+      "name": "python_multipart",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/python_multipart-0.0.32.dist-info/licenses/LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-pyyaml-6.0.3",
+      "name": "pyyaml",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/pyyaml-6.0.3.dist-info/licenses/LICENSE",
+      "bytes": 1101,
+      "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-regex-2026.9.3",
+      "name": "regex",
+      "license": "Apache-2.0 AND CNRI-Python",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/regex-2026.9.3.dist-info/licenses/LICENSE.txt",
+      "bytes": 11792,
+      "sha256": "3d220c06594b826bbabf110312f60f385f99e57e529fa4b9e536f79091f8b4c7",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-reportlab-5.0.1",
+      "name": "reportlab",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/reportlab-5.0.1.dist-info/licenses/LICENSE",
+      "bytes": 1707,
+      "sha256": "ef831761646313921375fc2cb888e8eeaf7da213d0b92852c10c42f3a0b4d138",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-requests-2.34.2",
+      "name": "requests",
+      "license": "Apache-2.0",
+      "path": ".runtime/markitdown-0.1.7/requests-2.34.2.dist-info/licenses/LICENSE",
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-requests-2.34.2",
+      "name": "requests",
+      "license": "Apache-2.0",
+      "path": ".runtime/markitdown-0.1.7/requests-2.34.2.dist-info/licenses/NOTICE",
+      "bytes": 38,
+      "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-requests-2.34.2",
+      "name": "requests",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/requests-2.34.2.dist-info/licenses/LICENSE",
+      "bytes": 10142,
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-requests-2.34.2",
+      "name": "requests",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/requests-2.34.2.dist-info/licenses/NOTICE",
+      "bytes": 38,
+      "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-robust-downloader-0.0.2",
+      "name": "robust_downloader",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/robust_downloader-0.0.2.dist-info/LICENSE.md",
+      "bytes": 11343,
+      "sha256": "b4b4f6b0d458c2a43af6ab971ebca148c6d3b2a66d3e41a8f15e191ea72435e3",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-safetensors-0.8.0",
+      "name": "safetensors",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/safetensors-0.8.0.dist-info/licenses/LICENSE",
+      "bytes": 11558,
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-setuptools-84.0.0",
+      "name": "setuptools",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools-84.0.0.dist-info/licenses/LICENSE",
+      "bytes": 1023,
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-six-1.17.0",
+      "name": "six",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/six-1.17.0.dist-info/LICENSE",
+      "bytes": 1066,
+      "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-sniffio-1.3.1",
+      "name": "sniffio",
+      "license": "MIT OR Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/sniffio-1.3.1.dist-info/LICENSE",
+      "bytes": 185,
+      "sha256": "652c878488d1456361e08c3f8607fd7ba59892a14103d15cce4ff93c85b5cc8b",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-sniffio-1.3.1",
+      "name": "sniffio",
+      "license": "MIT OR Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/sniffio-1.3.1.dist-info/LICENSE.APACHE2",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-sniffio-1.3.1",
+      "name": "sniffio",
+      "license": "MIT OR Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/sniffio-1.3.1.dist-info/LICENSE.MIT",
+      "bytes": 1046,
+      "sha256": "3e6dae555eb92787fc82d1d48355677f454c7f65aeb38d3f9e72bf9a3daf034b",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-soupsieve-2.9.2",
+      "name": "soupsieve",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/soupsieve-2.9.2.dist-info/licenses/LICENSE.md",
+      "bytes": 1096,
+      "sha256": "76a0acdb98c3a63681e20b6f096699ef8cad5fb35d56eef8387e0fa71d797a9a",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-soupsieve-2.9.2",
+      "name": "soupsieve",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/soupsieve-2.9.2.dist-info/licenses/LICENSE.md",
+      "bytes": 1096,
+      "sha256": "76a0acdb98c3a63681e20b6f096699ef8cad5fb35d56eef8387e0fa71d797a9a",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-starlette-1.6.0",
+      "name": "starlette",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/starlette-1.6.0.dist-info/licenses/LICENSE.md",
+      "bytes": 1518,
+      "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-sympy-1.14.0",
+      "name": "sympy",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/AUTHORS",
+      "bytes": 55779,
+      "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-sympy-1.14.0",
+      "name": "sympy",
+      "license": null,
+      "path": ".runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/LICENSE",
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-sympy-1.14.0",
+      "name": "sympy",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/AUTHORS",
+      "bytes": 55779,
+      "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-sympy-1.14.0",
+      "name": "sympy",
+      "license": null,
+      "path": ".runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/LICENSE",
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "detected": null,
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-tokenizers-0.22.2",
+      "name": "tokenizers",
+      "license": "Apache-2.0",
+      "path": "references/mineru/licenses/tokenizers/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/73/6f/f80cfef4a312e1fb34baf7d85c72d4411afde10978d4657f8cdd811d3ccc/tokenizers-0.22.2.tar.gz",
+      "declaredSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "usableAsLicenseText": true
+    },
+    {
+      "componentId": "py-tomli-2.4.0",
+      "name": "tomli",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+      "bytes": 1072,
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-torch-2.10.0-cpu",
+      "name": "torch",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch-2.10.0+cpu.dist-info/LICENSE",
+      "bytes": 544783,
+      "sha256": "fdebf104aa527ebbdbf378de158ffb2b1dd461a37160d142e4f8ecac9e943b8e",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "LGPL-3.0",
+        "LGPL-2.1",
+        "GPL-3.0",
+        "BSL-1.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "MIT",
+        "Zlib"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-torch-2.10.0-cpu",
+      "name": "torch",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torch-2.10.0+cpu.dist-info/NOTICE",
+      "bytes": 24088,
+      "sha256": "1c3dec6c0342c7ed9e12af59b296c7bb1d394af5cf881db74191cc8299efce5c",
+      "detected": null,
+      "markers": [
+        "Apache-2.0",
+        "BSL-1.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-torchvision-0.25.0-cpu",
+      "name": "torchvision",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/torchvision-0.25.0+cpu.dist-info/LICENSE",
+      "bytes": 1546,
+      "sha256": "c06363f9d33627dc5173b13522444cc85fbb4739f63e16d4587d5c0a165b5b1e",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-tqdm-4.70.0",
+      "name": "tqdm",
+      "license": "MPL-2.0 AND MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/tqdm-4.70.0.dist-info/licenses/LICENCE",
+      "bytes": 1985,
+      "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-transformers-4.57.6",
+      "name": "transformers",
+      "license": "Apache-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/transformers-4.57.6.dist-info/licenses/LICENSE",
+      "bytes": 11418,
+      "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+      "detected": "Apache-2.0",
+      "markers": [
+        "Apache-2.0"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-typing-extensions-4.16.0",
+      "name": "typing_extensions",
+      "license": "PSF-2.0",
+      "path": ".runtime/markitdown-0.1.7/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+      "bytes": 13936,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "detected": null,
+      "markers": [
+        "PSF-2.0",
+        "ISC"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-typing-extensions-4.16.0",
+      "name": "typing_extensions",
+      "license": "PSF-2.0",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+      "bytes": 13936,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "detected": null,
+      "markers": [
+        "PSF-2.0",
+        "ISC"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-typing-inspection-0.4.4",
+      "name": "typing_inspection",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/typing_inspection-0.4.4.dist-info/licenses/LICENSE",
+      "bytes": 1090,
+      "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-urllib3-2.7.0",
+      "name": "urllib3",
+      "license": "MIT",
+      "path": ".runtime/markitdown-0.1.7/urllib3-2.7.0.dist-info/licenses/LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-urllib3-2.7.0",
+      "name": "urllib3",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/urllib3-2.7.0.dist-info/licenses/LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-uvicorn-0.52.4",
+      "name": "uvicorn",
+      "license": "BSD-3-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/uvicorn-0.52.4.dist-info/licenses/LICENSE.md",
+      "bytes": 1526,
+      "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+      "detected": "BSD-3-Clause",
+      "markers": [
+        "BSD-3-Clause",
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-wheel-0.46.3",
+      "name": "wheel",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+      "bytes": 1107,
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-win32-setctime-1.2.0",
+      "name": "win32_setctime",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/win32_setctime-1.2.0.dist-info/LICENSE",
+      "bytes": 1063,
+      "sha256": "2f2d766c4cef27a40d4b3c17d3e02e5b5b9ddffba2544a93f99ffafe05778518",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-xlsxwriter-3.2.9",
+      "name": "xlsxwriter",
+      "license": "BSD-2-Clause",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/xlsxwriter-3.2.9.dist-info/LICENSE.txt",
+      "bytes": 1349,
+      "sha256": "cf08b60a4ded986b58a617cb8304373bda5c4eff42fb4e30d7597b616e116e87",
+      "detected": "BSD-2-Clause",
+      "markers": [
+        "BSD-2-Clause"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "py-zipp-3.23.0",
+      "name": "zipp",
+      "license": "MIT",
+      "path": ".runtime/mineru-3.4.5-cpu/packages/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+      "bytes": 1076,
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "runtime-cpython",
+      "name": "CPython（嵌入式发行版）",
+      "license": "PSF-2.0",
+      "path": ".runtime/python/LICENSE.txt",
+      "bytes": 36874,
+      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "runtime-electron",
+      "name": "Electron",
+      "license": "MIT",
+      "path": "runtime/electron/LICENSE",
+      "bytes": 1096,
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "runtime-electron",
+      "name": "Electron",
+      "license": "MIT",
+      "path": "runtime/electron/LICENSES.chromium.html",
+      "bytes": 20472827,
+      "sha256": "f2310820377f4d8f2a5f6bc8744b985d6772cef9ee7d8d197b01fdb330db0bb8",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    }
+  ],
+  "counts": {
+    "carried": 4,
+    "inArchive": 247,
+    "components": 119
+  }
+}

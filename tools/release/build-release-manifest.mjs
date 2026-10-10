@@ -458,6 +458,11 @@ export function analyseArchive(profileId, archive, archiveRelative = null) {
         license: verdict.id, markers: verdict.matches, subsumed: verdict.subsumed, declared,
       });
     }
+    const supplementalTexts = supplementaryForDistribution(row, supplementary, textOf);
+    for (const text of supplementalTexts) {
+      if (text.license) textIds.add(text.license);
+      for (const marker of text.markers) shippedMarkers.add(marker);
+    }
     const resolved = resolveLicense(
       { value: row.declared.value, source: row.declared.source, text: row.declared.text ?? null },
       [...textIds], [...shippedMarkers],
@@ -474,7 +479,7 @@ export function analyseArchive(profileId, archive, archiveRelative = null) {
         .filter((relative) => relative.startsWith(`${dir}/`))
         .reduce((sum, relative) => sum + (sizes.get(relative) ?? 0), 0), 0),
       licenseTexts, textIds: [...textIds].sort(),
-      supplementary: supplementary.byComponent.get(row.id) ?? [],
+      supplementary: supplementalTexts,
       outsideTheArchive: false, bundleNeedle: null, why: null,
     });
   }
@@ -661,6 +666,28 @@ export function analyseArchive(profileId, archive, archiveRelative = null) {
 // Supplementary texts.
 // ---------------------------------------------------------------------------
 
+const normalisedDistributionName = (name) => String(name ?? '').toLowerCase().replace(/[-_.]+/g, '-');
+
+/** Associate only an original whose declaration names this exact distribution. */
+function supplementaryForDistribution(component, supplementary, textOf) {
+  const candidates = supplementary.byComponent.get(`dist:${normalisedDistributionName(component.name)}`) ?? [];
+  return candidates.flatMap((candidate) => {
+    const declarations = supplementary.rows.filter((row) => row.path === candidate.path);
+    if (declarations.length !== 1) return [];
+    const declared = declarations[0];
+    if (normalisedDistributionName(declared.package) !== normalisedDistributionName(component.name)
+      || declared.version !== component.version || !declared.present || !declared.agrees) return [];
+    try {
+      if (new URL(declared.sourceUrl).protocol !== 'https:') return [];
+    } catch { return []; }
+    const text = textOf(candidate.path);
+    const usableAsLicenseText = /\/(?:LICEN[CS]E|COPYING|COPYRIGHT)(?:\.[^/]+)?$/i.test(candidate.path)
+      && Boolean(text?.trim()) && !/<(?:year|owner|copyright holders?)>/i.test(text);
+    const verdict = usableAsLicenseText ? classifyLicenseText(text) : { id: null, matches: [], subsumed: [] };
+    return [{ ...declared, usableAsLicenseText, license: verdict.id, markers: verdict.matches, subsumed: verdict.subsumed }];
+  });
+}
+
 function readSupplementary(archive, relatives) {
   const declaredBytes = readEntryBytes(archive, `${PREFIX}${SUPPLEMENTARY_DECLARATION}`);
   const declared = declaredBytes ? JSON.parse(declaredBytes.data.toString('utf8')) : [];
@@ -682,7 +709,7 @@ function readSupplementary(archive, relatives) {
   for (const key of dirs) {
     const alias = SUPPLEMENTARY_ALIASES[key];
     if (!alias) { unmatched.push(key); continue; }
-    const id = alias.kind === 'component' ? alias.id : `dist:${alias.name}`;
+    const id = alias.kind === 'component' ? alias.id : `dist:${normalisedDistributionName(alias.name)}`;
     const list = byComponent.get(id) ?? [];
     for (const relative of files.filter((candidate) => candidate.startsWith(`${SUPPLEMENTARY_LICENSE_DIR}${key}/`))) {
       list.push({ path: relative, bytes: read.get(`${PREFIX}${relative}`)?.bytes ?? 0, sha256: read.get(`${PREFIX}${relative}`)?.sha256 ?? null });
@@ -831,7 +858,8 @@ function summariseLicenses(components) {
     // this release's making - a wheel that ships code with no licence text and no
     // declaration is worth stating, and it is not ours to fix.
     withoutAnyLicenseEvidence: units
-      .filter((component) => !component.license && !component.licenseTexts.length && !component.supplementary.length)
+      .filter((component) => !component.license && !component.licenseTexts.length
+        && !component.supplementary.some((text) => text.usableAsLicenseText))
       .map((component) => component.id).sort(),
     declaredAgreements: components.filter((component) => component.agrees === true).length,
     declaredDisagreements: components.filter((component) => component.agrees === false).map((component) => component.id).sort(),
@@ -947,7 +975,9 @@ function buildLicenseIndex(analysis) {
       inArchive.push({
         componentId: component.id, name: component.name, license: component.license ?? null,
         path: text.path, bytes: text.bytes, sha256: text.sha256 ?? null,
-        detected: null, markers: [], supplementary: true,
+        detected: text.license ?? null, markers: text.markers ?? [], supplementary: true,
+        sourceUrl: text.sourceUrl ?? null, declaredSha256: text.declaredSha256 ?? null,
+        usableAsLicenseText: text.usableAsLicenseText ?? false,
       });
     }
   }

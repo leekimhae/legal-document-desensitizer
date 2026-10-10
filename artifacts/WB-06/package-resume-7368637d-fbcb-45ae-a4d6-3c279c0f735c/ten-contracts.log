@@ -1,0 +1,185 @@
+TAP version 13
+# Subtest: IPC acceptance is bound to current sources and real production bridge behavior
+ok 1 - IPC acceptance is bound to current sources and real production bridge behavior
+  ---
+  duration_ms: 8.6056
+  type: 'test'
+  ...
+# Subtest: exported JSON Schemas match their executable runtime contracts
+ok 2 - exported JSON Schemas match their executable runtime contracts
+  ---
+  duration_ms: 516.6372
+  type: 'test'
+  ...
+# Subtest: T09.4 historical v1 the packaged journey recorded all six steps in one fresh directory
+ok 3 - T09.4 historical v1 the packaged journey recorded all six steps in one fresh directory
+  ---
+  duration_ms: 113.2979
+  type: 'test'
+  ...
+# Subtest: T09.4 historical v1 the published case can still be opened, which is what BUG-14 was
+ok 4 - T09.4 historical v1 the published case can still be opened, which is what BUG-14 was
+  ---
+  duration_ms: 98.2896
+  type: 'test'
+  ...
+# Subtest: T09.4 historical v1 package measured had no recorded build drift
+ok 5 - T09.4 historical v1 package measured had no recorded build drift
+  ---
+  duration_ms: 100.503
+  type: 'test'
+  ...
+# Subtest: T09.4 historical v1 the Agent side was refused by name and handed nothing it should not have
+ok 6 - T09.4 historical v1 the Agent side was refused by name and handed nothing it should not have
+  ---
+  duration_ms: 105.3429
+  type: 'test'
+  ...
+# Subtest: T09.4 historical v1 every check explains itself, no two share a name, and the sweep is last
+ok 7 - T09.4 historical v1 every check explains itself, no two share a name, and the sweep is last
+  ---
+  duration_ms: 100.9018
+  type: 'test'
+  ...
+# Subtest: T09.4 historical v1 the artefact carries no material text
+ok 8 - T09.4 historical v1 the artefact carries no material text
+  ---
+  duration_ms: 105.5891
+  type: 'test'
+  ...
+# Subtest: T09.4 historical v1 bound sources match their frozen accepted version
+ok 9 - T09.4 historical v1 bound sources match their frozen accepted version
+  ---
+  duration_ms: 654.7425
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 journey independently requires complete delivered-source binding and real IPC/UI
+ok 10 - WB05 current v2 journey independently requires complete delivered-source binding and real IPC/UI
+  ---
+  duration_ms: 3059.466
+  type: 'test'
+  ...
+# Subtest: historical v1 delivered IPC journey retains the exact accepted publication and restarted isolated reading receipt
+ok 11 - historical v1 delivered IPC journey retains the exact accepted publication and restarted isolated reading receipt
+  ---
+  duration_ms: 110.2534
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 IPC package independently binds the complete current payload, raw evidence and real controls
+ok 12 - WB05 current v2 IPC package independently binds the complete current payload, raw evidence and real controls
+  ---
+  duration_ms: 3162.7777
+  type: 'test'
+  ...
+# Subtest: frozen historical package validation uses its recorded temp parent without changing the current isolated environment
+ok 13 - frozen historical package validation uses its recorded temp parent without changing the current isolated environment
+  ---
+  duration_ms: 571.8389
+  type: 'test'
+  ...
+# Subtest: historical v1 actual-control UI journey retains frozen phases and screenshots without claiming current delivery
+ok 14 - historical v1 actual-control UI journey retains frozen phases and screenshots without claiming current delivery
+  ---
+  duration_ms: 534.962
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 UI package independently requires every publication, signing and controlled reading button
+ok 15 - WB05 current v2 UI package independently requires every publication, signing and controlled reading button
+  ---
+  duration_ms: 3105.9404
+  type: 'test'
+  ...
+# Subtest: T02.5 historical v1 recovery window is pinned to the accepted pre-WB05 run
+ok 16 - T02.5 historical v1 recovery window is pinned to the accepted pre-WB05 run
+  ---
+  duration_ms: 208.2458
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 delivery independently requires real restart, signing and authorized readback
+ok 17 - WB05 current v2 delivery independently requires real restart, signing and authorized readback
+  ---
+  duration_ms: 3117.2211
+  type: 'test'
+  ...
+# Subtest: historical v1 discard window uses the pinned accepted run rather than a mutable latest file
+ok 18 - historical v1 discard window uses the pinned accepted run rather than a mutable latest file
+  ---
+  duration_ms: 715.7056
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 delivery independently requires a signed version to survive restart and controlled access
+ok 19 - WB05 current v2 delivery independently requires a signed version to survive restart and controlled access
+  ---
+  duration_ms: 3171.263
+  type: 'test'
+  ...
+# Subtest: historical v1 adoption matrix retains frozen real-process outcomes and raw evidence
+ok 20 - historical v1 adoption matrix retains frozen real-process outcomes and raw evidence
+  ---
+  duration_ms: 107.4667
+  type: 'test'
+  ...
+# Subtest: historical v1 cancel matrix retains frozen real-process outcomes and raw evidence
+ok 21 - historical v1 cancel matrix retains frozen real-process outcomes and raw evidence
+  ---
+  duration_ms: 1953.5038
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 delivery independently requires real publish/sign/restart and grant/read/revoke controls
+ok 22 - WB05 current v2 delivery independently requires real publish/sign/restart and grant/read/revoke controls
+  ---
+  duration_ms: 3116.3894
+  type: 'test'
+  ...
+# Subtest: historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing
+ok 23 - historical v1 native sign/recovery window retains four distinct processes, raw phases and separate closing
+  ---
+  duration_ms: 1165.2405
+  type: 'test'
+  ...
+# Subtest: historical v1 delivered sensitive window retains controls, claims and independent restart refusal
+ok 24 - historical v1 delivered sensitive window retains controls, claims and independent restart refusal
+  ---
+  duration_ms: 291.5083
+  type: 'test'
+  ...
+# Subtest: WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal
+ok 25 - WB05 current v2 sign/access package independently requires actual signing, isolated read and revoked lease refusal
+  ---
+  duration_ms: 3157.161
+  type: 'test'
+  ...
+# Subtest: T01.2 records real default-deny Electron behavior without machine-local paths
+ok 26 - T01.2 records real default-deny Electron behavior without machine-local paths
+  ---
+  duration_ms: 6.6356
+  type: 'test'
+  ...
+# Subtest: T01.2 security screenshot has the checked production content size
+ok 27 - T01.2 security screenshot has the checked production content size
+  ---
+  duration_ms: 0.6131
+  type: 'test'
+  ...
+# Subtest: T01.2 remains complete with passing security evidence as later stages advance
+ok 28 - T01.2 remains complete with passing security evidence as later stages advance
+  ---
+  duration_ms: 0.904
+  type: 'test'
+  ...
+# Subtest: T01.4 real Electron journeys and screenshots match the current shell sources
+ok 29 - T01.4 real Electron journeys and screenshots match the current shell sources
+  ---
+  duration_ms: 12.4203
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30172.1455
+{"startedAt":"2026-10-10T01:34:16.902Z","endedAt":"2026-10-10T01:34:47.666Z","tempRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\w-gQsRAt","managedCacheRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\w-gQsRAt\\library-cache-Pkwn2S","managedCacheRemoved":true,"childExitCode":0,"signal":null,"removed":true,"exitCode":0,"failure":null,"pathBudget":{"parent":"C:\\Users\\29628\\AppData\\Local\\Temp","ownedRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\w-gQsRAt","ownedPrefix":"w-","packageRoot":"C:\\Users\\29628\\AppData\\Local\\Temp\\w-gQsRAt\\wb05-packaged-XXXXXX\\package\\法律文书脱敏助手-便携版","limitExclusive":260,"fileCount":29975,"maximum":{"length":254,"path":"C:\\Users\\29628\\AppData\\Local\\Temp\\w-gQsRAt\\wb05-packaged-XXXXXX\\package\\法律文书脱敏助手-便携版\\.runtime\\mineru-3.4.5-cpu\\packages\\modelscope\\msdatasets\\dataset_cls\\custom_datasets\\image_quality_assessment_degradation\\image_quality_assessment_degradation_dataset.py","runtime":"mineru","lockedPath":"packages/modelscope/msdatasets/dataset_cls/custom_datasets/image_quality_assessment_degradation/image_quality_assessment_degradation_dataset.py"},"runtimes":[{"name":"markitdown","packagePath":".runtime/markitdown-0.1.7","lockPath":"references/markitdown/runtime-lock.json","lockSha256":"b42a52c39c50b1e0e04d12db2dbff2bc6e77be2cd22ee9bf6eacb1113e7c0b9a","fileCount":4211,"maximumLength":211},{"name":"mineru","packagePath":".runtime/mineru-3.4.5-cpu","lockPath":"references/mineru/runtime-lock.json","lockSha256":"91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa","fileCount":25764,"maximumLength":254}]}}

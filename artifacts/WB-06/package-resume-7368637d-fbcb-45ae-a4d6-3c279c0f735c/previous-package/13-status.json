@@ -1,0 +1,43 @@
+{
+  "task": "WB-06",
+  "phase": "affected-source-evidence-refresh",
+  "base": "9b7c6aa0f994254047479aecd55b8febdd69156a",
+  "status": "passed",
+  "startedAt": "2026-10-09T01:48:34.2947762Z",
+  "steps": [
+    {
+      "exitCode": 0,
+      "name": "run-security-window",
+      "startedAt": "2026-10-09T01:48:34.2998562Z",
+      "command": "node tools/acceptance/run-security-window.mjs",
+      "seconds": 1.4341129,
+      "endedAt": "2026-10-09T01:48:35.7339640Z"
+    },
+    {
+      "exitCode": 0,
+      "name": "run-ipc-window",
+      "startedAt": "2026-10-09T01:48:35.7414902Z",
+      "command": "node tools/acceptance/run-ipc-window.mjs",
+      "seconds": 3.507363,
+      "endedAt": "2026-10-09T01:48:39.2488510Z"
+    },
+    {
+      "exitCode": 0,
+      "name": "run-shell-window",
+      "startedAt": "2026-10-09T01:48:39.2535945Z",
+      "command": "node tools/acceptance/run-shell-window.mjs",
+      "seconds": 18.9094869,
+      "endedAt": "2026-10-09T01:48:58.1630794Z"
+    },
+    {
+      "exitCode": 0,
+      "name": "run-packaged-acceptance",
+      "startedAt": "2026-10-09T01:48:58.1666642Z",
+      "command": "node tools/wb05/run-packaged-acceptance.mjs",
+      "seconds": 1560.6168421,
+      "endedAt": "2026-10-09T02:14:58.7835034Z"
+    }
+  ],
+  "productionReady": false,
+  "endedAt": "2026-10-09T02:14:58.7867696Z"
+}

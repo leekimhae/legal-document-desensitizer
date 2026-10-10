@@ -1,0 +1,18 @@
+node:internal/fs/promises:1241
+  return await PromisePrototypeThen(
+         ^
+
+Error: EPERM: operation not permitted, realpath 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-06\package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c'
+    at async realpath (node:internal/fs/promises:1241:10)
+    at async safePath (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c/run-package-refresh.mjs:74:24)
+    at async json (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c/run-package-refresh.mjs:35:37)
+    at async candidateInput (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c/run-package-refresh.mjs:250:19)
+    at async preflight (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c/run-package-refresh.mjs:266:19)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c/run-package-refresh.mjs:429:56 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'realpath',
+  path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c'
+}
+
+Node.js v24.19.0

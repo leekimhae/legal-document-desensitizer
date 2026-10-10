@@ -1,0 +1,69 @@
+✔ owned recovery accepts only descendants of the named runtime root (1.0694ms)
+✔ root itself cannot be renamed as a runtime file (0.1183ms)
+✔ recovery framing matches the original big endian host contract (0.4823ms)
+✖ temporary names fit the two actual longest runtime parents (3.2964ms)
+✖ a parent beyond the legacy directory limit is refused (0.9887ms)
+✖ temporary nonce cannot escape its parent (0.2495ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 3
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.9522
+
+✖ failing tests:
+
+test at artifacts\WB-06\package-raw-probe-20261010\recover-guard.test.mjs:7:1
+✖ temporary names fit the two actual longest runtime parents (3.2964ms)
+  TypeError: shortRecoveryPath is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:7:320)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-06\package-raw-probe-20261010\recover-guard.test.mjs:8:1
+✖ a parent beyond the legacy directory limit is refused (0.9887ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /too long/. Input:
+  
+  'TypeError: shortRecoveryPath is not a function'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:8:135)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: shortRecoveryPath is not a function
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:8:146
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:8:135)
+        at async Test.run (node:internal/test_runner/test:1389:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    expected: /too long/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-06\package-raw-probe-20261010\recover-guard.test.mjs:9:1
+✖ temporary nonce cannot escape its parent (0.2495ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /nonce/. Input:
+  
+  'TypeError: shortRecoveryPath is not a function'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:9:122)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: shortRecoveryPath is not a function
+        at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:9:133
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:9:122)
+        at async Test.run (node:internal/test_runner/test:1389:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:960:7),
+    expected: /nonce/,
+    operator: 'throws',
+    diff: 'simple'
+  }

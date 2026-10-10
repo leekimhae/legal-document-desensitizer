@@ -1,0 +1,56 @@
+✔ owned recovery accepts only descendants of the named runtime root (1.1252ms)
+✔ root itself cannot be renamed as a runtime file (0.5919ms)
+✔ recovery framing matches the original big endian host contract (0.5202ms)
+✔ temporary names fit the two actual longest runtime parents (3.4061ms)
+✔ a parent beyond the legacy directory limit is refused (0.2346ms)
+✔ temporary nonce cannot escape its parent (0.1679ms)
+✖ exact rename plan is durable before mutation and every rename updates progress (0.3119ms)
+✖ first restore failure still attempts the second and saves an honest receipt (0.1461ms)
+✖ failed plan persistence prevents all mutations and still saves the failure (0.139ms)
+✖ final verification failure cannot prevent receipt persistence or claim success (0.1615ms)
+✖ recovery failure restores both owned names and retains the original failure (0.154ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 6
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.9187
+
+✖ failing tests:
+
+test at artifacts\WB-06\package-raw-probe-20261010\recover-guard.test.mjs:29:1
+✖ exact rename plan is durable before mutation and every rename updates progress (0.3119ms)
+  TypeError: executeRecoveryPlan is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:30:91)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-06\package-raw-probe-20261010\recover-guard.test.mjs:35:1
+✖ first restore failure still attempts the second and saves an honest receipt (0.1461ms)
+  TypeError: executeRecoveryPlan is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:36:117)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-06\package-raw-probe-20261010\recover-guard.test.mjs:42:1
+✖ failed plan persistence prevents all mutations and still saves the failure (0.139ms)
+  TypeError: executeRecoveryPlan is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:43:109)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-06\package-raw-probe-20261010\recover-guard.test.mjs:47:1
+✖ final verification failure cannot prevent receipt persistence or claim success (0.1615ms)
+  TypeError: executeRecoveryPlan is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:48:117)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-06\package-raw-probe-20261010\recover-guard.test.mjs:51:1
+✖ recovery failure restores both owned names and retains the original failure (0.154ms)
+  TypeError: executeRecoveryPlan is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/package-raw-probe-20261010/recover-guard.test.mjs:52:113)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

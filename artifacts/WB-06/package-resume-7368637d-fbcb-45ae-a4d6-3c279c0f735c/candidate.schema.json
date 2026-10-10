@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Post-commit WB-06 package resume candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "task", "rootCandidateCommitted", "head", "createdAt", "sourceCount", "inventorySha256", "sources", "protectedMap"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "task": {"const": "WB-06"},
+    "rootCandidateCommitted": {"const": true},
+    "head": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "sourceCount": {"type": "integer", "const": 1319},
+    "inventorySha256": {"const": "0159a9adb37797f157b76e37960203fe20ee378b90f1e26cce2c6d910df46b55"},
+    "sources": {"type": "object", "minProperties": 1319, "maxProperties": 1319, "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+    "protectedMap": {"type": "object", "minProperties": 283, "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+  }
+}

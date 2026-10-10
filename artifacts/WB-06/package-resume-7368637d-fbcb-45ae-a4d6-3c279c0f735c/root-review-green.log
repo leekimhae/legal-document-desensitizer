@@ -1,0 +1,27 @@
+✔ ordinary archived zero-byte raw retains exact bytes and digest (9.0161ms)
+✔ zero-byte raw with wrong hash is refused (3.1879ms)
+✔ ZIP JSON PNG still require nonzero bytes (5.015ms)
+✔ directory cannot replace ordinary raw (2.2563ms)
+✔ outside parent rejected before OS inspection (0.2536ms)
+✔ reparse failure remains refusal (2.3073ms)
+✔ resolved-parent drift remains refusal (2.0214ms)
+✔ archive identity accepts only exact canonical ZIP bytes and digest (0.1329ms)
+✔ archive identity refuses stale b4 digest (0.1679ms)
+✔ archive identity refuses different size and path (0.2347ms)
+✔ path budget covers every locked file with package nested under short owned temp (0.4921ms)
+✔ real two runtime locks are fully enumerated without ZIP or runtime IO (126.7125ms)
+✔ long parent fails before creating temp or launching package (0.3706ms)
+✔ 260-character full file path is refused (0.22ms)
+✔ runtime absolute or traversal entry refused (0.3216ms)
+✔ wrong prefix and owned-parent escape refused (0.1981ms)
+✔ ten contracts remain exact serial phase after actual package (0.991ms)
+✔ owned wrapper keeps exact cache ownership and success-only cleanup (0.6152ms)
+✔ reuse build gate is an evidence object tied to previous source inventory and successful build step (0.8509ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.5604

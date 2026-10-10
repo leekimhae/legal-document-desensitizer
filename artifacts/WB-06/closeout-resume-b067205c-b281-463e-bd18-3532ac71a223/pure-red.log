@@ -1,0 +1,42 @@
+✔ completed memory launch and isolated cleanup are accepted (0.9243ms)
+✔ nonzero launcher, child exit and termination signal are refused (1ms)
+✔ launch error is refused despite exit zero (0.3283ms)
+✔ claimed cleanup cannot pass with remaining owned Temp or cache (0.447ms)
+✔ backdated completion and unrelated cache roots are refused (0.3349ms)
+✔ TAP totals are derived and cancellation, skip, failure, todo are refused (0.8078ms)
+✔ literal pnpm product and Demo counts need exactly two complete summaries (0.2687ms)
+✔ current source hash, missing file and unregistered file mismatch are refused (0.8914ms)
+✔ exact completed independent review is accepted (0.2183ms)
+✔ missing independent review, arbitrary boolean and review with blocking finding are refused (0.3375ms)
+✔ review must cover exact artifact hashes, checker bytes and candidate source identity (0.3193ms)
+✔ review before final gates and incomplete scope are refused (0.2617ms)
+✖ reused archive accepts actual successful build evidence while old package status stays incomplete (4.9401ms)
+✔ reuse boolean and mismatched immutable build anchors cannot substitute for original build evidence (14.4971ms)
+✔ a forged reused build success cannot hide a failed original build or rewritten old status (10.1947ms)
+✔ reuse rejects candidate source mutation, missing source, count drift and inventory drift (7.5116ms)
+✔ reuse requires the exact built ZIP, original old ZIP and all thirteen original raw rows (7.9352ms)
+✖ resumed package has exactly actual-package and ten-contracts and finds them by name (0.2112ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 16
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.7694
+
+✖ failing tests:
+
+test at artifacts\WB-06\closeout-resume-b067205c-b281-463e-bd18-3532ac71a223\checker-pure.test.mjs:103:1
+✖ reused archive accepts actual successful build evidence while old package status stays incomplete (4.9401ms)
+  TypeError: assertReusedBuildEvidence is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/closeout-resume-b067205c-b281-463e-bd18-3532ac71a223/checker-pure.test.mjs:104:99)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-06\closeout-resume-b067205c-b281-463e-bd18-3532ac71a223\checker-pure.test.mjs:128:1
+✖ resumed package has exactly actual-package and ten-contracts and finds them by name (0.2112ms)
+  TypeError: packageStepsByName is not a function
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-06/closeout-resume-b067205c-b281-463e-bd18-3532ac71a223/checker-pure.test.mjs:130:16)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

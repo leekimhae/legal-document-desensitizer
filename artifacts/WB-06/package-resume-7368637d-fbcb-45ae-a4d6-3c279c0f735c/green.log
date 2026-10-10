@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: ordinary archived zero-byte raw retains exact bytes and digest
+ok 1 - ordinary archived zero-byte raw retains exact bytes and digest
+  ---
+  duration_ms: 9.3461
+  type: 'test'
+  ...
+# Subtest: zero-byte raw with wrong hash is refused
+ok 2 - zero-byte raw with wrong hash is refused
+  ---
+  duration_ms: 2.9645
+  type: 'test'
+  ...
+# Subtest: ZIP JSON PNG still require nonzero bytes
+ok 3 - ZIP JSON PNG still require nonzero bytes
+  ---
+  duration_ms: 4.7049
+  type: 'test'
+  ...
+# Subtest: directory cannot replace ordinary raw
+ok 4 - directory cannot replace ordinary raw
+  ---
+  duration_ms: 2.0683
+  type: 'test'
+  ...
+# Subtest: outside parent rejected before OS inspection
+ok 5 - outside parent rejected before OS inspection
+  ---
+  duration_ms: 0.2344
+  type: 'test'
+  ...
+# Subtest: reparse failure remains refusal
+ok 6 - reparse failure remains refusal
+  ---
+  duration_ms: 1.6293
+  type: 'test'
+  ...
+# Subtest: resolved-parent drift remains refusal
+ok 7 - resolved-parent drift remains refusal
+  ---
+  duration_ms: 1.9947
+  type: 'test'
+  ...
+# Subtest: archive identity accepts only exact canonical ZIP bytes and digest
+ok 8 - archive identity accepts only exact canonical ZIP bytes and digest
+  ---
+  duration_ms: 0.1337
+  type: 'test'
+  ...
+# Subtest: archive identity refuses stale b4 digest
+ok 9 - archive identity refuses stale b4 digest
+  ---
+  duration_ms: 0.1691
+  type: 'test'
+  ...
+# Subtest: archive identity refuses different size and path
+ok 10 - archive identity refuses different size and path
+  ---
+  duration_ms: 0.3345
+  type: 'test'
+  ...
+# Subtest: path budget covers every locked file with package nested under short owned temp
+ok 11 - path budget covers every locked file with package nested under short owned temp
+  ---
+  duration_ms: 0.5017
+  type: 'test'
+  ...
+# Subtest: real two runtime locks are fully enumerated without ZIP or runtime IO
+ok 12 - real two runtime locks are fully enumerated without ZIP or runtime IO
+  ---
+  duration_ms: 127.4219
+  type: 'test'
+  ...
+# Subtest: long parent fails before creating temp or launching package
+ok 13 - long parent fails before creating temp or launching package
+  ---
+  duration_ms: 0.3318
+  type: 'test'
+  ...
+# Subtest: 260-character full file path is refused
+ok 14 - 260-character full file path is refused
+  ---
+  duration_ms: 0.1958
+  type: 'test'
+  ...
+# Subtest: runtime absolute or traversal entry refused
+ok 15 - runtime absolute or traversal entry refused
+  ---
+  duration_ms: 0.2635
+  type: 'test'
+  ...
+# Subtest: wrong prefix and owned-parent escape refused
+ok 16 - wrong prefix and owned-parent escape refused
+  ---
+  duration_ms: 0.3115
+  type: 'test'
+  ...
+# Subtest: ten contracts remain exact serial phase after actual package
+ok 17 - ten contracts remain exact serial phase after actual package
+  ---
+  duration_ms: 1.1037
+  type: 'test'
+  ...
+# Subtest: owned wrapper keeps exact cache ownership and success-only cleanup
+ok 18 - owned wrapper keeps exact cache ownership and success-only cleanup
+  ---
+  duration_ms: 0.6899
+  type: 'test'
+  ...
+# Subtest: reuse build gate is an evidence object tied to previous source inventory and successful build step
+ok 19 - reuse build gate is an evidence object tied to previous source inventory and successful build step
+  ---
+  duration_ms: 0.5562
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 243.1672

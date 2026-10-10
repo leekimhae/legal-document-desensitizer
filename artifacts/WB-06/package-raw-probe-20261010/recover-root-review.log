@@ -1,0 +1,19 @@
+✔ owned recovery accepts only descendants of the named runtime root (1.6672ms)
+✔ root itself cannot be renamed as a runtime file (0.1271ms)
+✔ recovery framing matches the original big endian host contract (0.5239ms)
+✔ temporary names fit the two actual longest runtime parents (3.992ms)
+✔ a parent beyond the legacy directory limit is refused (0.2699ms)
+✔ temporary nonce cannot escape its parent (0.1804ms)
+✔ exact rename plan is durable before mutation and every rename updates progress (1.5697ms)
+✔ first restore failure still attempts the second and saves an honest receipt (0.318ms)
+✔ failed plan persistence prevents all mutations and still saves the failure (0.2416ms)
+✔ final verification failure cannot prevent receipt persistence or claim success (0.2877ms)
+✔ recovery failure restores both owned names and retains the original failure (0.2397ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.1541

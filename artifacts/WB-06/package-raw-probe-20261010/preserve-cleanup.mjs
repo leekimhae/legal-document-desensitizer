@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createReadStream} from 'node:fs';
+import {readFile,writeFile,readdir,lstat,realpath,rm} from 'node:fs/promises';
+import {dirname,join,resolve,relative,isAbsolute} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {measureFile,writeArchive} from '../../../tools/portable/zip-write.mjs';
+import {readCentralDirectory,readEntry} from '../../../tools/portable/zip-read.mjs';
+const here=dirname(fileURLToPath(import.meta.url));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const receipt=JSON.parse(await readFile(join(here,'recovery-receipt.json'),'utf8'));assert.equal(receipt.success,true);assert.equal(receipt.restored,true);
+const prior=JSON.parse(await readFile(join(here,'profile-before.json'),'utf8'));
+const after=JSON.parse(await readFile(join(here,'profile-after-v2.json'),'utf8'));
+assert.ok(after.profiles.every(p=>!p.folderExists&&[0,-2147024894,-2147024893].includes(p.folderErrorCode)));
+const removedProfiles=[];for(const p of prior.profiles){assert.ok(p.folder.toLowerCase().startsWith('c:\\users\\29628\\appdata\\local\\packages\\caseredactor.mineru.job.'));await assert.rejects(lstat(p.folder),{code:'ENOENT'});removedProfiles.push({jobId:p.jobId,folder:p.folder,absent:true});}
+const failedPath=resolve(here,'../package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/actual-package.isolated.json');
+const failedRaw=await readFile(failedPath),failed=JSON.parse(failedRaw);
+const root=resolve('C:/Users/29628/AppData/Local/Temp/wb05-final-temp-g6FkJJ');assert.equal(resolve(failed.tempRoot),root);
+const initial=await lstat(root);assert.ok(initial.isDirectory()&&!initial.isSymbolicLink());assert.equal(await realpath(root),root);
+const cache=resolve(failed.managedCacheRoot);assert.equal(dirname(cache),root);
+const packed=join(root,'wb05-packaged-G7RHMq');assert.deepEqual((await readdir(root)).sort(),['library-cache-Pp7mw7','wb05-packaged-G7RHMq']);
+assert.deepEqual((await readdir(packed)).sort(),['case','first-driver','local','package','profile-first','synthetic-small-scan.pdf','ui-driver']);
+const native=spawnSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',['-NoProfile','-Command',"@(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(MineruHost|SidecarHost|PathBroker)\\.exe$' }).Count"],{windowsHide:true,encoding:'utf8'});assert.equal(native.status,0);assert.equal(native.stdout.trim(),'0');
+const repo=resolve(here,'../../..'),zip=join(repo,'releases/portable/legal-redactor-portable-full-wb05-candidate.zip');
+const h=createHash('sha256');for await(const b of createReadStream(zip))h.update(b);const zipSha=h.digest('hex');assert.equal(zipSha,'ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9');
+const files=[];let treeCount=0,treeBytes=0;
+async function walk(p){const part=relative(root,p);assert.ok(part&&!isAbsolute(part)&&!part.startsWith('..'));const s=await lstat(p);assert.ok(!s.isSymbolicLink(),'reparse point in owned failed temp');if(s.isDirectory()){for(const name of await readdir(p))await walk(join(p,name));return;}assert.ok(s.isFile());treeCount++;treeBytes+=s.size;assert.ok(!p.endsWith('.sidecar.json'),'unrecovered native record');
+  if(p.startsWith(join(packed,'package')+'\\'))return;
+  const name=part.replaceAll('\\','/');const m=measureFile(p,'deflate');assert.ok(m.bytes<50000000,'unexpected large non-runtime evidence');files.push({name,...m});
+}
+for(const name of await readdir(root))await walk(join(root,name));
+const archive=join(here,'failed-package-non-runtime.zip');await assert.rejects(lstat(archive),{code:'ENOENT'});
+const written=await writeArchive(archive,files);const list=readCentralDirectory(archive);assert.deepEqual(list.map(r=>r.name).sort(),files.map(r=>r.name).sort());
+const map={};for(const file of files){const copy=readEntry(archive,file.name);assert.equal(copy.sizeAgrees,true);assert.equal(copy.crcAgrees,true);assert.equal(copy.sha256,file.sha256);map[file.name]={bytes:file.bytes,sha256:file.sha256};}
+const before={scope:'approved-exact-owned-failed-temp-preservation-and-cleanup',root,rootIdentity:{dev:initial.dev,ino:initial.ino},cache,treeCount,treeBytes,archive:{path:archive,bytes:written.bytes,sha256:sha(await readFile(archive)),entries:files.length},files:map,packageRuntimePreservedBy:{path:zip,sha256:zipSha},failedReceiptSha256:sha(failedRaw),removedProfiles,allOwnedJournalsGone:true,nativeBefore:[],removed:false};
+await writeFile(join(here,'cleanup-before.json'),JSON.stringify(before,null,2)+'\n',{flag:'wx'});
+const current=await lstat(root);assert.equal(current.dev,initial.dev);assert.equal(current.ino,initial.ino);assert.equal(await realpath(root),root);
+await rm(root,{recursive:true});await assert.rejects(lstat(root),{code:'ENOENT'});await assert.rejects(lstat(cache),{code:'ENOENT'});
+assert.equal(sha(await readFile(failedPath)),sha(failedRaw));
+await writeFile(join(here,'cleanup-receipt.json'),JSON.stringify({...before,removed:true,cacheRemoved:true,failedReceiptUnchanged:true,completedAt:new Date().toISOString()},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({removed:true,cacheRemoved:true,profilesAbsent:removedProfiles.length,archiveEntries:files.length,archiveBytes:written.bytes,treeCount,treeBytes,failedRawUnchanged:true}));

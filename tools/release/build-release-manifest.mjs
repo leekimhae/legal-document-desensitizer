@@ -44,7 +44,7 @@ import {
   KNOWN_SPDX_IDS, LICENSE_AUDIT, LICENSE_DIR_NAME, LICENSE_FILE_PATTERN, LICENSE_INDEX_NAME,
   LICENSES_WITHOUT_SPDX_ID, MARKITDOWN_BUNDLE, NOTICE_NAME, PIN, PRODUCT, PRODUCT_NAME,
   RELEASE_MANIFEST_NAME,
-  RESIDUE_RULES, RUNTIME_VERSIONS, SCHEMA_VERSION, SHIP_DATE, SPDX_OPERATORS, SPECIAL_COMPONENTS,
+  RESIDUE_RULES, REVIEWED_COMPOSITE_LICENSES, RUNTIME_VERSIONS, SCHEMA_VERSION, SHIP_DATE, SPDX_OPERATORS, SPECIAL_COMPONENTS,
   SUPPLEMENTARY_ALIASES, SUPPLEMENTARY_DECLARATION, SUPPLEMENTARY_LICENSE_DIR, TASK, TASK_BOOK,
   TEXTS_OUTSIDE_THE_ARCHIVE, VERBATIM_NOTICES, VERIFICATION_AXES, VERSION_SOURCES,
   archiveFor, axesFromRow, deliverablesFromRow, nodePackageId, releaseFolderFor,
@@ -463,10 +463,20 @@ export function analyseArchive(profileId, archive, archiveRelative = null) {
       if (text.license) textIds.add(text.license);
       for (const marker of text.markers) shippedMarkers.add(marker);
     }
-    const resolved = resolveLicense(
+    let resolved = resolveLicense(
       { value: row.declared.value, source: row.declared.source, text: row.declared.text ?? null },
       [...textIds], [...shippedMarkers],
     );
+    const reviewedCompositeLicense = resolved.id === null ? reviewedCompositeForDistribution(row, digestOf) : null;
+    if (reviewedCompositeLicense) {
+      const expressionIds = reviewedCompositeLicense.expression.split(/\s+/).filter((token) => !SPDX_OPERATORS.has(token));
+      resolved = { id: reviewedCompositeLicense.expression, reading: 'reviewed-composite-originals', agrees: null, expressionIds, missing: [] };
+      for (const original of reviewedCompositeLicense.originals) {
+        if (licenseTexts.some((text) => text.path === original.path)) continue;
+        const verdict = classifyLicenseText(textOf(original.path));
+        licenseTexts.push({ ...original, license: verdict.id, markers: verdict.matches, subsumed: verdict.subsumed, declared: false });
+      }
+    }
     components.push({
       id: row.id, name: row.name, kind: 'distribution', version: row.version,
       license: resolved.id, licenseReading: resolved.reading, licenseMarkerHolds: null,
@@ -479,7 +489,7 @@ export function analyseArchive(profileId, archive, archiveRelative = null) {
         .filter((relative) => relative.startsWith(`${dir}/`))
         .reduce((sum, relative) => sum + (sizes.get(relative) ?? 0), 0), 0),
       licenseTexts, textIds: [...textIds].sort(),
-      supplementary: supplementalTexts,
+      supplementary: supplementalTexts, reviewedCompositeLicense,
       outsideTheArchive: false, bundleNeedle: null, why: null,
     });
   }
@@ -667,6 +677,18 @@ export function analyseArchive(profileId, archive, archiveRelative = null) {
 // ---------------------------------------------------------------------------
 
 const normalisedDistributionName = (name) => String(name ?? '').toLowerCase().replace(/[-_.]+/g, '-');
+
+function reviewedCompositeForDistribution(component, digestOf) {
+  const review = REVIEWED_COMPOSITE_LICENSES.find((row) => row.name === normalisedDistributionName(component.name) && row.version === component.version);
+  if (!review) return null;
+  const originals = component.units.flatMap((unit) => review.originals.map((original) => {
+    const path = `${original.root === 'distribution' ? unit : unit.slice(0, unit.lastIndexOf('/'))}/${original.path}`;
+    return { ...original, path, measured: digestOf(path) };
+  }));
+  if (originals.some((original) => original.measured?.bytes !== original.bytes || original.measured?.sha256 !== original.sha256)) return null;
+  return { name: review.name, version: review.version, expression: review.expression, evidence: review.evidence,
+    originals: originals.map(({ measured, root, ...original }) => original) };
+}
 
 /** Associate only an original whose declaration names this exact distribution. */
 function supplementaryForDistribution(component, supplementary, textOf) {
@@ -919,6 +941,7 @@ function buildManifest(analysis, context) {
       textIds: component.textIds,
       licenseTexts: component.licenseTexts,
       supplementaryTexts: component.supplementary,
+      reviewedCompositeLicense: component.reviewedCompositeLicense ?? null,
     })),
     licenseSummary: summariseLicenses(components),
     licenseDirectory: {

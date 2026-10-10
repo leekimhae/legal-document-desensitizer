@@ -123,7 +123,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-07：重建并核验便携交付包
 
-状态：技术验证通过、完整包许可未收口（2026-10-10，本机 Windows）。经批准的启动器大文件摘要修复已本地提交 bf3eba3；修复候选两档各 8/8 独立读包，core 四阶段/full 三阶段自检与生产冒烟均通过且自有进程/Temp 无残留。cobble 上游原文/版权、pypdfium2/SymPy 组合许可及旧生成器补充关联仍待闭合。见 [WB-07 核验](verification/WB-07-验收.md) 与 [本轮回执](../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/final-acceptance.json)。closed=false、formalAcceptance=false、distributionAllowed=false、productionReady=false；不推进 WB-08，旧 WB-06 回执保留为历史来源。
+状态：技术验证通过、完整包许可未收口（2026-10-10，本机 Windows）。启动器修复 bf3eba3 的两档读包/自检/生产冒烟通过；后续 373f5f0 修正补充关联，SymPy 精确组合与 17 份包外原文补充已核验，专项 19/19、四项静态/构建通过，ZIP/负载不变。当前 full 未分类 3 项：cobble 主包原文/版权与两个 pypdfium2 内部许可范围待闭合。见 [WB-07 核验](verification/WB-07-验收.md)、[后续复验](../artifacts/WB-07/license-followup-20261010/verification.json)。closed=false、formalAcceptance=false、distributionAllowed=false、productionReady=false；不推进 WB-08，旧 WB-06 回执保留为历史来源。
 
 依赖：WB-06。对应 T09.3/T09.5。
 

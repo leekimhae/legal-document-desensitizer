@@ -1,0 +1,1127 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-10T14:25:40.165Z",
+  "package": {
+    "name": "sympy",
+    "version": "1.14.0"
+  },
+  "result": "passed",
+  "verificationScope": "The complete bundled multipledispatch, parsing/latex, and PyDy-example member sets, plus main LICENSE, AUTHORS, and package METADATA, in both actual runtimes; this is not a whole-package per-file provenance audit.",
+  "aggregateSpdxExpression": "BSD-3-Clause AND MIT",
+  "aggregateExpressionResolved": true,
+  "rationale": "BSD-3-Clause project/components and the MIT LaTeX component are simultaneously shipped under their respective terms; they are not an OR choice.",
+  "actualArchive": {
+    "path": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+    "archiveHashScope": "Whole-archive SHA is supplied by parent acceptance evidence, not recomputed by this focused check"
+  },
+  "officialSources": {
+    "pypi": {
+      "url": "https://pypi.org/pypi/sympy/1.14.0/json",
+      "evidenceFile": "pypi-sympy-1.14.0.json",
+      "bytes": 15089,
+      "sha256": "7f17c97b2d9ccec17969f30bd7e43c58db3de1145cd1cf00773e48991048d176",
+      "infoLicense": "BSD",
+      "infoLicenseExpression": null,
+      "metadataFieldUsedToDetermineLicense": false
+    },
+    "wheel": {
+      "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "evidenceFile": "sympy-1.14.0-py3-none-any.whl",
+      "bytes": 6299353,
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "expectedPyPiSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "expectedPyPiBytes": 6299353,
+      "matchesPyPi": true
+    },
+    "rawLicense": {
+      "url": "https://raw.githubusercontent.com/sympy/sympy/1.14.0/LICENSE",
+      "evidenceFile": "raw-LICENSE.txt",
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "matchesWheel": true,
+      "lineNumberBasis": "Original raw UTF-8 source, one-based; blank lines retained"
+    },
+    "rawLatexLicense": {
+      "url": "https://raw.githubusercontent.com/sympy/sympy/1.14.0/sympy/parsing/latex/LICENSE.txt",
+      "evidenceFile": "raw-latex-LICENSE.txt",
+      "bytes": 1075,
+      "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+      "matchesWheel": true
+    }
+  },
+  "licenseGroups": [
+    {
+      "component": "SymPy main",
+      "license": "BSD-3-Clause",
+      "mainLicenseLines": [
+        1,
+        28
+      ],
+      "conditionLines": [
+        8,
+        15
+      ],
+      "scope": "Default project code, subject to stated subcomponent rules"
+    },
+    {
+      "component": "Diofant patches",
+      "license": "BSD-3-Clause",
+      "mainLicenseLines": [
+        32,
+        63
+      ],
+      "conditionLines": [
+        43,
+        50
+      ],
+      "scope": "Patches taken from Diofant; the license does not enumerate the exact patch files",
+      "fileAttributionResolved": false
+    },
+    {
+      "component": "multipledispatch",
+      "license": "BSD-3-Clause",
+      "mainLicenseLines": [
+        67,
+        97
+      ],
+      "conditionLines": [
+        77,
+        84
+      ],
+      "prefix": "sympy/multipledispatch/"
+    },
+    {
+      "component": "PyDy examples",
+      "license": "BSD-3-Clause",
+      "mainLicenseLines": [
+        101,
+        128
+      ],
+      "conditionLines": [
+        110,
+        117
+      ],
+      "prefix": "sympy/parsing/autolev/tests/pydy-example-repo/"
+    },
+    {
+      "component": "latex2sympy",
+      "license": "MIT",
+      "mainLicenseLines": [
+        132,
+        153
+      ],
+      "conditionLines": [
+        144,
+        145
+      ],
+      "prefix": "sympy/parsing/latex/",
+      "localLicense": {
+        "member": "sympy/parsing/latex/LICENSE.txt",
+        "lines": [
+          1,
+          21
+        ],
+        "conditionLines": [
+          12,
+          13
+        ]
+      }
+    }
+  ],
+  "sourceMembers": [
+    {
+      "member": "sympy-1.14.0.dist-info/METADATA",
+      "bytes": 12816,
+      "sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy-1.14.0.dist-info/licenses/AUTHORS",
+      "bytes": 55779,
+      "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy-1.14.0.dist-info/licenses/LICENSE",
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/__init__.py",
+      "bytes": 259,
+      "sha256": "695d8d0b670efca983e90162c32e280b50fc7e6de916e3db6a24cc79698d59a9",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/conflict.py",
+      "bytes": 2117,
+      "sha256": "ad1ead2a7e7c31f84c30a67866b85576eca55ddf5fe4f8d3d93a7333d2cc07aa",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/core.py",
+      "bytes": 2261,
+      "sha256": "23858e9e6bb556d95a0a79f6a03f51dbec5c92460b4593cd1445ad08e4c061f3",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/dispatcher.py",
+      "bytes": 12226,
+      "sha256": "036238ba9b78a8da259571a9c33aea83b334a0a1c9859c750543080678d1228c",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/tests/test_conflict.py",
+      "bytes": 1786,
+      "sha256": "9ac3554a28a4b8f3aab049bf30c1a68ec35b036080474175159687b24cf3a34e",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/tests/test_core.py",
+      "bytes": 4048,
+      "sha256": "51f1ffedccaf67a3c78dd1fcbe62c6e3d086ec4df45bcbb19b716d86e31cd499",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/tests/test_dispatcher.py",
+      "bytes": 6228,
+      "sha256": "b1a24fa465cba4b3ae45fc3e7a4cd91b363e472b3436c4b991ed27df78bd8f45",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/multipledispatch/utils.py",
+      "bytes": 3097,
+      "sha256": "dfdc01f62f2336194b159c824c59e2a0bc7937f08d5afe2be556702abc6cc081",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/LICENSE.txt",
+      "bytes": 1075,
+      "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/LaTeX.g4",
+      "bytes": 5821,
+      "sha256": "7c6d195103f06103886dcc9a3c30241af71f1acdd9c30301f199ca5b9c875036",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/__init__.py",
+      "bytes": 8968,
+      "sha256": "09f451c19668daa305d8792cca319eafca92c21c744f8c275ec6b61cac42bd41",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/_antlr/__init__.py",
+      "bytes": 384,
+      "sha256": "4c06fbf6c7a7a2b12ca182c22f051af3083c014087ce6999eed2dd8b45c635a1",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/_antlr/latexlexer.py",
+      "bytes": 30502,
+      "sha256": "6358666355462f9153492953a13450c9d3e7c9a2cb372d660d25b1efa1da6303",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/_antlr/latexparser.py",
+      "bytes": 123655,
+      "sha256": "66fa27a6f4d2def2d2395a5ab3cf0cdc27cd9d484f503b0208f3e4e300585061",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/_build_latex_antlr.py",
+      "bytes": 2765,
+      "sha256": "dccc22a7d7ffc9750d862c30513086e4d93c976bb3030f286475341d29798241",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/_parse_latex_antlr.py",
+      "bytes": 20712,
+      "sha256": "b1568ed38a127877bf4da31e33eeada2178247cf06fd1989629508c7e49e7f58",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/errors.py",
+      "bytes": 45,
+      "sha256": "69d4a9bd0c968d32ec6cdff62872781ee5e963bfd4f67a1e5a21b496c9182e01",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/lark/__init__.py",
+      "bytes": 120,
+      "sha256": "86186f7ca4463f738ddfac1127055fc4c5b0fc603aae5d092ac2338ee6945f7f",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+      "bytes": 937,
+      "sha256": "f86f091ab06b79d85603309ababaf5526aa044c46b0097ecfe900db9bf245f20",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/lark/grammar/latex.lark",
+      "bytes": 13221,
+      "sha256": "cb3dc35c81e596f4431877819a9cf8f4fcc3094f76a4a7b1836453297e0a8531",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/lark/latex_parser.py",
+      "bytes": 4430,
+      "sha256": "946144a3f47148a5d89a35446ff1370e267e697979b406727c7925cc4b89f550",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    {
+      "member": "sympy/parsing/latex/lark/transformer.py",
+      "bytes": 25754,
+      "sha256": "46e5def1e9d49cbaf35050bd65f290c90d7f225800faa3c834d9e0e949d8d71e",
+      "crcAgrees": true,
+      "sizeAgrees": true,
+      "sourceUrl": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "sourceWheelSha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    }
+  ],
+  "actualRuntimes": [
+    {
+      "id": "markitdown-0.1.7",
+      "prefix": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/",
+      "version": "1.14.0",
+      "members": [
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/METADATA",
+          "relativeMember": "sympy-1.14.0.dist-info/METADATA",
+          "bytes": 12816,
+          "sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy-1.14.0.dist-info/METADATA",
+          "sourceSha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+          "matchesSource": true,
+          "version": "1.14.0"
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "relativeMember": "sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "bytes": 55779,
+          "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "sourceSha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/LICENSE",
+          "relativeMember": "sympy-1.14.0.dist-info/licenses/LICENSE",
+          "bytes": 7885,
+          "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy-1.14.0.dist-info/licenses/LICENSE",
+          "sourceSha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/__init__.py",
+          "relativeMember": "sympy/multipledispatch/__init__.py",
+          "bytes": 259,
+          "sha256": "695d8d0b670efca983e90162c32e280b50fc7e6de916e3db6a24cc79698d59a9",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/__init__.py",
+          "sourceSha256": "695d8d0b670efca983e90162c32e280b50fc7e6de916e3db6a24cc79698d59a9",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/conflict.py",
+          "relativeMember": "sympy/multipledispatch/conflict.py",
+          "bytes": 2117,
+          "sha256": "ad1ead2a7e7c31f84c30a67866b85576eca55ddf5fe4f8d3d93a7333d2cc07aa",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/conflict.py",
+          "sourceSha256": "ad1ead2a7e7c31f84c30a67866b85576eca55ddf5fe4f8d3d93a7333d2cc07aa",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/core.py",
+          "relativeMember": "sympy/multipledispatch/core.py",
+          "bytes": 2261,
+          "sha256": "23858e9e6bb556d95a0a79f6a03f51dbec5c92460b4593cd1445ad08e4c061f3",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/core.py",
+          "sourceSha256": "23858e9e6bb556d95a0a79f6a03f51dbec5c92460b4593cd1445ad08e4c061f3",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/dispatcher.py",
+          "relativeMember": "sympy/multipledispatch/dispatcher.py",
+          "bytes": 12226,
+          "sha256": "036238ba9b78a8da259571a9c33aea83b334a0a1c9859c750543080678d1228c",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/dispatcher.py",
+          "sourceSha256": "036238ba9b78a8da259571a9c33aea83b334a0a1c9859c750543080678d1228c",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/tests/__init__.py",
+          "relativeMember": "sympy/multipledispatch/tests/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/tests/__init__.py",
+          "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/tests/test_conflict.py",
+          "relativeMember": "sympy/multipledispatch/tests/test_conflict.py",
+          "bytes": 1786,
+          "sha256": "9ac3554a28a4b8f3aab049bf30c1a68ec35b036080474175159687b24cf3a34e",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/tests/test_conflict.py",
+          "sourceSha256": "9ac3554a28a4b8f3aab049bf30c1a68ec35b036080474175159687b24cf3a34e",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/tests/test_core.py",
+          "relativeMember": "sympy/multipledispatch/tests/test_core.py",
+          "bytes": 4048,
+          "sha256": "51f1ffedccaf67a3c78dd1fcbe62c6e3d086ec4df45bcbb19b716d86e31cd499",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/tests/test_core.py",
+          "sourceSha256": "51f1ffedccaf67a3c78dd1fcbe62c6e3d086ec4df45bcbb19b716d86e31cd499",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/tests/test_dispatcher.py",
+          "relativeMember": "sympy/multipledispatch/tests/test_dispatcher.py",
+          "bytes": 6228,
+          "sha256": "b1a24fa465cba4b3ae45fc3e7a4cd91b363e472b3436c4b991ed27df78bd8f45",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/tests/test_dispatcher.py",
+          "sourceSha256": "b1a24fa465cba4b3ae45fc3e7a4cd91b363e472b3436c4b991ed27df78bd8f45",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/multipledispatch/utils.py",
+          "relativeMember": "sympy/multipledispatch/utils.py",
+          "bytes": 3097,
+          "sha256": "dfdc01f62f2336194b159c824c59e2a0bc7937f08d5afe2be556702abc6cc081",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/utils.py",
+          "sourceSha256": "dfdc01f62f2336194b159c824c59e2a0bc7937f08d5afe2be556702abc6cc081",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/LICENSE.txt",
+          "relativeMember": "sympy/parsing/latex/LICENSE.txt",
+          "bytes": 1075,
+          "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/LICENSE.txt",
+          "sourceSha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/LaTeX.g4",
+          "relativeMember": "sympy/parsing/latex/LaTeX.g4",
+          "bytes": 5821,
+          "sha256": "7c6d195103f06103886dcc9a3c30241af71f1acdd9c30301f199ca5b9c875036",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/LaTeX.g4",
+          "sourceSha256": "7c6d195103f06103886dcc9a3c30241af71f1acdd9c30301f199ca5b9c875036",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/__init__.py",
+          "relativeMember": "sympy/parsing/latex/__init__.py",
+          "bytes": 8968,
+          "sha256": "09f451c19668daa305d8792cca319eafca92c21c744f8c275ec6b61cac42bd41",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/__init__.py",
+          "sourceSha256": "09f451c19668daa305d8792cca319eafca92c21c744f8c275ec6b61cac42bd41",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/_antlr/__init__.py",
+          "relativeMember": "sympy/parsing/latex/_antlr/__init__.py",
+          "bytes": 384,
+          "sha256": "4c06fbf6c7a7a2b12ca182c22f051af3083c014087ce6999eed2dd8b45c635a1",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_antlr/__init__.py",
+          "sourceSha256": "4c06fbf6c7a7a2b12ca182c22f051af3083c014087ce6999eed2dd8b45c635a1",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/_antlr/latexlexer.py",
+          "relativeMember": "sympy/parsing/latex/_antlr/latexlexer.py",
+          "bytes": 30502,
+          "sha256": "6358666355462f9153492953a13450c9d3e7c9a2cb372d660d25b1efa1da6303",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_antlr/latexlexer.py",
+          "sourceSha256": "6358666355462f9153492953a13450c9d3e7c9a2cb372d660d25b1efa1da6303",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/_antlr/latexparser.py",
+          "relativeMember": "sympy/parsing/latex/_antlr/latexparser.py",
+          "bytes": 123655,
+          "sha256": "66fa27a6f4d2def2d2395a5ab3cf0cdc27cd9d484f503b0208f3e4e300585061",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_antlr/latexparser.py",
+          "sourceSha256": "66fa27a6f4d2def2d2395a5ab3cf0cdc27cd9d484f503b0208f3e4e300585061",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/_build_latex_antlr.py",
+          "relativeMember": "sympy/parsing/latex/_build_latex_antlr.py",
+          "bytes": 2765,
+          "sha256": "dccc22a7d7ffc9750d862c30513086e4d93c976bb3030f286475341d29798241",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_build_latex_antlr.py",
+          "sourceSha256": "dccc22a7d7ffc9750d862c30513086e4d93c976bb3030f286475341d29798241",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/_parse_latex_antlr.py",
+          "relativeMember": "sympy/parsing/latex/_parse_latex_antlr.py",
+          "bytes": 20712,
+          "sha256": "b1568ed38a127877bf4da31e33eeada2178247cf06fd1989629508c7e49e7f58",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_parse_latex_antlr.py",
+          "sourceSha256": "b1568ed38a127877bf4da31e33eeada2178247cf06fd1989629508c7e49e7f58",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/errors.py",
+          "relativeMember": "sympy/parsing/latex/errors.py",
+          "bytes": 45,
+          "sha256": "69d4a9bd0c968d32ec6cdff62872781ee5e963bfd4f67a1e5a21b496c9182e01",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/errors.py",
+          "sourceSha256": "69d4a9bd0c968d32ec6cdff62872781ee5e963bfd4f67a1e5a21b496c9182e01",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/lark/__init__.py",
+          "relativeMember": "sympy/parsing/latex/lark/__init__.py",
+          "bytes": 120,
+          "sha256": "86186f7ca4463f738ddfac1127055fc4c5b0fc603aae5d092ac2338ee6945f7f",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/__init__.py",
+          "sourceSha256": "86186f7ca4463f738ddfac1127055fc4c5b0fc603aae5d092ac2338ee6945f7f",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+          "relativeMember": "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+          "bytes": 937,
+          "sha256": "f86f091ab06b79d85603309ababaf5526aa044c46b0097ecfe900db9bf245f20",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+          "sourceSha256": "f86f091ab06b79d85603309ababaf5526aa044c46b0097ecfe900db9bf245f20",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/lark/grammar/latex.lark",
+          "relativeMember": "sympy/parsing/latex/lark/grammar/latex.lark",
+          "bytes": 13221,
+          "sha256": "cb3dc35c81e596f4431877819a9cf8f4fcc3094f76a4a7b1836453297e0a8531",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/grammar/latex.lark",
+          "sourceSha256": "cb3dc35c81e596f4431877819a9cf8f4fcc3094f76a4a7b1836453297e0a8531",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/lark/latex_parser.py",
+          "relativeMember": "sympy/parsing/latex/lark/latex_parser.py",
+          "bytes": 4430,
+          "sha256": "946144a3f47148a5d89a35446ff1370e267e697979b406727c7925cc4b89f550",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/latex_parser.py",
+          "sourceSha256": "946144a3f47148a5d89a35446ff1370e267e697979b406727c7925cc4b89f550",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy/parsing/latex/lark/transformer.py",
+          "relativeMember": "sympy/parsing/latex/lark/transformer.py",
+          "bytes": 25754,
+          "sha256": "46e5def1e9d49cbaf35050bd65f290c90d7f225800faa3c834d9e0e949d8d71e",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/transformer.py",
+          "sourceSha256": "46e5def1e9d49cbaf35050bd65f290c90d7f225800faa3c834d9e0e949d8d71e",
+          "matchesSource": true
+        }
+      ],
+      "componentMembership": [
+        {
+          "prefix": "sympy/multipledispatch/",
+          "actualMembers": 9,
+          "sourceMembers": 9,
+          "memberSetsMatch": true,
+          "actualMemberNames": [
+            "sympy/multipledispatch/__init__.py",
+            "sympy/multipledispatch/conflict.py",
+            "sympy/multipledispatch/core.py",
+            "sympy/multipledispatch/dispatcher.py",
+            "sympy/multipledispatch/tests/__init__.py",
+            "sympy/multipledispatch/tests/test_conflict.py",
+            "sympy/multipledispatch/tests/test_core.py",
+            "sympy/multipledispatch/tests/test_dispatcher.py",
+            "sympy/multipledispatch/utils.py"
+          ],
+          "sourceMemberNames": [
+            "sympy/multipledispatch/__init__.py",
+            "sympy/multipledispatch/conflict.py",
+            "sympy/multipledispatch/core.py",
+            "sympy/multipledispatch/dispatcher.py",
+            "sympy/multipledispatch/tests/__init__.py",
+            "sympy/multipledispatch/tests/test_conflict.py",
+            "sympy/multipledispatch/tests/test_core.py",
+            "sympy/multipledispatch/tests/test_dispatcher.py",
+            "sympy/multipledispatch/utils.py"
+          ]
+        },
+        {
+          "prefix": "sympy/parsing/autolev/tests/pydy-example-repo/",
+          "actualMembers": 0,
+          "sourceMembers": 0,
+          "memberSetsMatch": true,
+          "actualMemberNames": [],
+          "sourceMemberNames": []
+        },
+        {
+          "prefix": "sympy/parsing/latex/",
+          "actualMembers": 14,
+          "sourceMembers": 14,
+          "memberSetsMatch": true,
+          "actualMemberNames": [
+            "sympy/parsing/latex/LICENSE.txt",
+            "sympy/parsing/latex/LaTeX.g4",
+            "sympy/parsing/latex/__init__.py",
+            "sympy/parsing/latex/_antlr/__init__.py",
+            "sympy/parsing/latex/_antlr/latexlexer.py",
+            "sympy/parsing/latex/_antlr/latexparser.py",
+            "sympy/parsing/latex/_build_latex_antlr.py",
+            "sympy/parsing/latex/_parse_latex_antlr.py",
+            "sympy/parsing/latex/errors.py",
+            "sympy/parsing/latex/lark/__init__.py",
+            "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+            "sympy/parsing/latex/lark/grammar/latex.lark",
+            "sympy/parsing/latex/lark/latex_parser.py",
+            "sympy/parsing/latex/lark/transformer.py"
+          ],
+          "sourceMemberNames": [
+            "sympy/parsing/latex/LICENSE.txt",
+            "sympy/parsing/latex/LaTeX.g4",
+            "sympy/parsing/latex/__init__.py",
+            "sympy/parsing/latex/_antlr/__init__.py",
+            "sympy/parsing/latex/_antlr/latexlexer.py",
+            "sympy/parsing/latex/_antlr/latexparser.py",
+            "sympy/parsing/latex/_build_latex_antlr.py",
+            "sympy/parsing/latex/_parse_latex_antlr.py",
+            "sympy/parsing/latex/errors.py",
+            "sympy/parsing/latex/lark/__init__.py",
+            "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+            "sympy/parsing/latex/lark/grammar/latex.lark",
+            "sympy/parsing/latex/lark/latex_parser.py",
+            "sympy/parsing/latex/lark/transformer.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mineru-3.4.5-cpu",
+      "prefix": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/",
+      "version": "1.14.0",
+      "members": [
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/METADATA",
+          "relativeMember": "sympy-1.14.0.dist-info/METADATA",
+          "bytes": 12816,
+          "sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy-1.14.0.dist-info/METADATA",
+          "sourceSha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+          "matchesSource": true,
+          "version": "1.14.0"
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "relativeMember": "sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "bytes": 55779,
+          "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "sourceSha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/LICENSE",
+          "relativeMember": "sympy-1.14.0.dist-info/licenses/LICENSE",
+          "bytes": 7885,
+          "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy-1.14.0.dist-info/licenses/LICENSE",
+          "sourceSha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/__init__.py",
+          "relativeMember": "sympy/multipledispatch/__init__.py",
+          "bytes": 259,
+          "sha256": "695d8d0b670efca983e90162c32e280b50fc7e6de916e3db6a24cc79698d59a9",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/__init__.py",
+          "sourceSha256": "695d8d0b670efca983e90162c32e280b50fc7e6de916e3db6a24cc79698d59a9",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/conflict.py",
+          "relativeMember": "sympy/multipledispatch/conflict.py",
+          "bytes": 2117,
+          "sha256": "ad1ead2a7e7c31f84c30a67866b85576eca55ddf5fe4f8d3d93a7333d2cc07aa",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/conflict.py",
+          "sourceSha256": "ad1ead2a7e7c31f84c30a67866b85576eca55ddf5fe4f8d3d93a7333d2cc07aa",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/core.py",
+          "relativeMember": "sympy/multipledispatch/core.py",
+          "bytes": 2261,
+          "sha256": "23858e9e6bb556d95a0a79f6a03f51dbec5c92460b4593cd1445ad08e4c061f3",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/core.py",
+          "sourceSha256": "23858e9e6bb556d95a0a79f6a03f51dbec5c92460b4593cd1445ad08e4c061f3",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/dispatcher.py",
+          "relativeMember": "sympy/multipledispatch/dispatcher.py",
+          "bytes": 12226,
+          "sha256": "036238ba9b78a8da259571a9c33aea83b334a0a1c9859c750543080678d1228c",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/dispatcher.py",
+          "sourceSha256": "036238ba9b78a8da259571a9c33aea83b334a0a1c9859c750543080678d1228c",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/tests/__init__.py",
+          "relativeMember": "sympy/multipledispatch/tests/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/tests/__init__.py",
+          "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/tests/test_conflict.py",
+          "relativeMember": "sympy/multipledispatch/tests/test_conflict.py",
+          "bytes": 1786,
+          "sha256": "9ac3554a28a4b8f3aab049bf30c1a68ec35b036080474175159687b24cf3a34e",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/tests/test_conflict.py",
+          "sourceSha256": "9ac3554a28a4b8f3aab049bf30c1a68ec35b036080474175159687b24cf3a34e",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/tests/test_core.py",
+          "relativeMember": "sympy/multipledispatch/tests/test_core.py",
+          "bytes": 4048,
+          "sha256": "51f1ffedccaf67a3c78dd1fcbe62c6e3d086ec4df45bcbb19b716d86e31cd499",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/tests/test_core.py",
+          "sourceSha256": "51f1ffedccaf67a3c78dd1fcbe62c6e3d086ec4df45bcbb19b716d86e31cd499",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/tests/test_dispatcher.py",
+          "relativeMember": "sympy/multipledispatch/tests/test_dispatcher.py",
+          "bytes": 6228,
+          "sha256": "b1a24fa465cba4b3ae45fc3e7a4cd91b363e472b3436c4b991ed27df78bd8f45",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/tests/test_dispatcher.py",
+          "sourceSha256": "b1a24fa465cba4b3ae45fc3e7a4cd91b363e472b3436c4b991ed27df78bd8f45",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/multipledispatch/utils.py",
+          "relativeMember": "sympy/multipledispatch/utils.py",
+          "bytes": 3097,
+          "sha256": "dfdc01f62f2336194b159c824c59e2a0bc7937f08d5afe2be556702abc6cc081",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/multipledispatch/utils.py",
+          "sourceSha256": "dfdc01f62f2336194b159c824c59e2a0bc7937f08d5afe2be556702abc6cc081",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/LICENSE.txt",
+          "relativeMember": "sympy/parsing/latex/LICENSE.txt",
+          "bytes": 1075,
+          "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/LICENSE.txt",
+          "sourceSha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/LaTeX.g4",
+          "relativeMember": "sympy/parsing/latex/LaTeX.g4",
+          "bytes": 5821,
+          "sha256": "7c6d195103f06103886dcc9a3c30241af71f1acdd9c30301f199ca5b9c875036",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/LaTeX.g4",
+          "sourceSha256": "7c6d195103f06103886dcc9a3c30241af71f1acdd9c30301f199ca5b9c875036",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/__init__.py",
+          "relativeMember": "sympy/parsing/latex/__init__.py",
+          "bytes": 8968,
+          "sha256": "09f451c19668daa305d8792cca319eafca92c21c744f8c275ec6b61cac42bd41",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/__init__.py",
+          "sourceSha256": "09f451c19668daa305d8792cca319eafca92c21c744f8c275ec6b61cac42bd41",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/_antlr/__init__.py",
+          "relativeMember": "sympy/parsing/latex/_antlr/__init__.py",
+          "bytes": 384,
+          "sha256": "4c06fbf6c7a7a2b12ca182c22f051af3083c014087ce6999eed2dd8b45c635a1",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_antlr/__init__.py",
+          "sourceSha256": "4c06fbf6c7a7a2b12ca182c22f051af3083c014087ce6999eed2dd8b45c635a1",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/_antlr/latexlexer.py",
+          "relativeMember": "sympy/parsing/latex/_antlr/latexlexer.py",
+          "bytes": 30502,
+          "sha256": "6358666355462f9153492953a13450c9d3e7c9a2cb372d660d25b1efa1da6303",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_antlr/latexlexer.py",
+          "sourceSha256": "6358666355462f9153492953a13450c9d3e7c9a2cb372d660d25b1efa1da6303",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/_antlr/latexparser.py",
+          "relativeMember": "sympy/parsing/latex/_antlr/latexparser.py",
+          "bytes": 123655,
+          "sha256": "66fa27a6f4d2def2d2395a5ab3cf0cdc27cd9d484f503b0208f3e4e300585061",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_antlr/latexparser.py",
+          "sourceSha256": "66fa27a6f4d2def2d2395a5ab3cf0cdc27cd9d484f503b0208f3e4e300585061",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/_build_latex_antlr.py",
+          "relativeMember": "sympy/parsing/latex/_build_latex_antlr.py",
+          "bytes": 2765,
+          "sha256": "dccc22a7d7ffc9750d862c30513086e4d93c976bb3030f286475341d29798241",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_build_latex_antlr.py",
+          "sourceSha256": "dccc22a7d7ffc9750d862c30513086e4d93c976bb3030f286475341d29798241",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/_parse_latex_antlr.py",
+          "relativeMember": "sympy/parsing/latex/_parse_latex_antlr.py",
+          "bytes": 20712,
+          "sha256": "b1568ed38a127877bf4da31e33eeada2178247cf06fd1989629508c7e49e7f58",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/_parse_latex_antlr.py",
+          "sourceSha256": "b1568ed38a127877bf4da31e33eeada2178247cf06fd1989629508c7e49e7f58",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/errors.py",
+          "relativeMember": "sympy/parsing/latex/errors.py",
+          "bytes": 45,
+          "sha256": "69d4a9bd0c968d32ec6cdff62872781ee5e963bfd4f67a1e5a21b496c9182e01",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/errors.py",
+          "sourceSha256": "69d4a9bd0c968d32ec6cdff62872781ee5e963bfd4f67a1e5a21b496c9182e01",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/lark/__init__.py",
+          "relativeMember": "sympy/parsing/latex/lark/__init__.py",
+          "bytes": 120,
+          "sha256": "86186f7ca4463f738ddfac1127055fc4c5b0fc603aae5d092ac2338ee6945f7f",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/__init__.py",
+          "sourceSha256": "86186f7ca4463f738ddfac1127055fc4c5b0fc603aae5d092ac2338ee6945f7f",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+          "relativeMember": "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+          "bytes": 937,
+          "sha256": "f86f091ab06b79d85603309ababaf5526aa044c46b0097ecfe900db9bf245f20",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+          "sourceSha256": "f86f091ab06b79d85603309ababaf5526aa044c46b0097ecfe900db9bf245f20",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/lark/grammar/latex.lark",
+          "relativeMember": "sympy/parsing/latex/lark/grammar/latex.lark",
+          "bytes": 13221,
+          "sha256": "cb3dc35c81e596f4431877819a9cf8f4fcc3094f76a4a7b1836453297e0a8531",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/grammar/latex.lark",
+          "sourceSha256": "cb3dc35c81e596f4431877819a9cf8f4fcc3094f76a4a7b1836453297e0a8531",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/lark/latex_parser.py",
+          "relativeMember": "sympy/parsing/latex/lark/latex_parser.py",
+          "bytes": 4430,
+          "sha256": "946144a3f47148a5d89a35446ff1370e267e697979b406727c7925cc4b89f550",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/latex_parser.py",
+          "sourceSha256": "946144a3f47148a5d89a35446ff1370e267e697979b406727c7925cc4b89f550",
+          "matchesSource": true
+        },
+        {
+          "member": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy/parsing/latex/lark/transformer.py",
+          "relativeMember": "sympy/parsing/latex/lark/transformer.py",
+          "bytes": 25754,
+          "sha256": "46e5def1e9d49cbaf35050bd65f290c90d7f225800faa3c834d9e0e949d8d71e",
+          "crcAgrees": true,
+          "sizeAgrees": true,
+          "sourceMember": "sympy/parsing/latex/lark/transformer.py",
+          "sourceSha256": "46e5def1e9d49cbaf35050bd65f290c90d7f225800faa3c834d9e0e949d8d71e",
+          "matchesSource": true
+        }
+      ],
+      "componentMembership": [
+        {
+          "prefix": "sympy/multipledispatch/",
+          "actualMembers": 9,
+          "sourceMembers": 9,
+          "memberSetsMatch": true,
+          "actualMemberNames": [
+            "sympy/multipledispatch/__init__.py",
+            "sympy/multipledispatch/conflict.py",
+            "sympy/multipledispatch/core.py",
+            "sympy/multipledispatch/dispatcher.py",
+            "sympy/multipledispatch/tests/__init__.py",
+            "sympy/multipledispatch/tests/test_conflict.py",
+            "sympy/multipledispatch/tests/test_core.py",
+            "sympy/multipledispatch/tests/test_dispatcher.py",
+            "sympy/multipledispatch/utils.py"
+          ],
+          "sourceMemberNames": [
+            "sympy/multipledispatch/__init__.py",
+            "sympy/multipledispatch/conflict.py",
+            "sympy/multipledispatch/core.py",
+            "sympy/multipledispatch/dispatcher.py",
+            "sympy/multipledispatch/tests/__init__.py",
+            "sympy/multipledispatch/tests/test_conflict.py",
+            "sympy/multipledispatch/tests/test_core.py",
+            "sympy/multipledispatch/tests/test_dispatcher.py",
+            "sympy/multipledispatch/utils.py"
+          ]
+        },
+        {
+          "prefix": "sympy/parsing/autolev/tests/pydy-example-repo/",
+          "actualMembers": 0,
+          "sourceMembers": 0,
+          "memberSetsMatch": true,
+          "actualMemberNames": [],
+          "sourceMemberNames": []
+        },
+        {
+          "prefix": "sympy/parsing/latex/",
+          "actualMembers": 14,
+          "sourceMembers": 14,
+          "memberSetsMatch": true,
+          "actualMemberNames": [
+            "sympy/parsing/latex/LICENSE.txt",
+            "sympy/parsing/latex/LaTeX.g4",
+            "sympy/parsing/latex/__init__.py",
+            "sympy/parsing/latex/_antlr/__init__.py",
+            "sympy/parsing/latex/_antlr/latexlexer.py",
+            "sympy/parsing/latex/_antlr/latexparser.py",
+            "sympy/parsing/latex/_build_latex_antlr.py",
+            "sympy/parsing/latex/_parse_latex_antlr.py",
+            "sympy/parsing/latex/errors.py",
+            "sympy/parsing/latex/lark/__init__.py",
+            "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+            "sympy/parsing/latex/lark/grammar/latex.lark",
+            "sympy/parsing/latex/lark/latex_parser.py",
+            "sympy/parsing/latex/lark/transformer.py"
+          ],
+          "sourceMemberNames": [
+            "sympy/parsing/latex/LICENSE.txt",
+            "sympy/parsing/latex/LaTeX.g4",
+            "sympy/parsing/latex/__init__.py",
+            "sympy/parsing/latex/_antlr/__init__.py",
+            "sympy/parsing/latex/_antlr/latexlexer.py",
+            "sympy/parsing/latex/_antlr/latexparser.py",
+            "sympy/parsing/latex/_build_latex_antlr.py",
+            "sympy/parsing/latex/_parse_latex_antlr.py",
+            "sympy/parsing/latex/errors.py",
+            "sympy/parsing/latex/lark/__init__.py",
+            "sympy/parsing/latex/lark/grammar/greek_symbols.lark",
+            "sympy/parsing/latex/lark/grammar/latex.lark",
+            "sympy/parsing/latex/lark/latex_parser.py",
+            "sympy/parsing/latex/lark/transformer.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "noticeRetention": {
+    "completeMainLicenseRequired": true,
+    "removePyDySection": false,
+    "reason": "PyDy examples are absent from actual runtimes and the official wheel, but the shipped full upstream main LICENSE is preserved without deleting its PyDy notice.",
+    "latexIndependentMitNoticeRetained": true
+  },
+  "limitations": [
+    "The upstream main LICENSE identifies Diofant-derived patches without enumerating exact files. No exact Diofant per-file attribution is claimed. Its BSD-3-Clause rule matches the main license class, so this limitation does not prevent the aggregate BSD-3-Clause AND MIT conclusion.",
+    "AUTHORS and package metadata do not establish subcomponent licensing; the conclusion uses actual retained license texts, complete scoped member sets, and official wheel byte comparisons.",
+    "This focused evidence does not substitute for full product acceptance or a legal opinion."
+  ],
+  "execution": {
+    "readOnly": true,
+    "installedDownloads": false,
+    "executedDownloads": false,
+    "productTestsRun": false,
+    "verificationScript": "verify-sympy.mjs"
+  }
+}

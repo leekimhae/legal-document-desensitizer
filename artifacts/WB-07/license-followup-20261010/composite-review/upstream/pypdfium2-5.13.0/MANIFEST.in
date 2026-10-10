@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 geisserml <geisserml@gmail.com>
+# SPDX-License-Identifier: Apache-2.0 OR BSD-3-Clause
+
+# MANIFEST.in defines the files to include in an sdist. sdists are also the starting point for wheels.
+# Additional files may be included using setuptools (e.g. package_data, license_files)
+# We want this to be a tight ruleset, i.e. only include the minimum of files we actually need for packaging/installation.
+# Note: If setuptools-scm is installed, it will include all files checked into version control, and as of this writing, it is not possible to opt out: https://github.com/pypa/setuptools_scm/issues/190
+
+# We do not need to explicitly include anything src/ here - other setup include rules take care of that.
+
+# Prevent pypdfium2_raw's data files from landing in an sdist
+prune src/pypdfium_raw
+recursive-include src/pypdfium2_raw *.py
+exclude src/pypdfium2_raw/bindings.py
+
+recursive-include setupsrc *.py
+recursive-include setupsrc/include *.h
+include autorelease/record.json
+include autorelease/bindings.py
+graft patches
+
+# Include all of licenses in an sdist (also wheel licenses), since we may build a wheel from the sdist
+graft LICENSES/
+graft BUILD_LICENSES/
+include REUSE.toml
+
+# PyPA eagerly includes tests - exclude because we don't use them
+prune tests

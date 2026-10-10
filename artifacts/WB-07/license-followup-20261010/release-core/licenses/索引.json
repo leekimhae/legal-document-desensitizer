@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "task": "T09.5",
+  "product": "法律文书脱敏助手",
+  "version": "0.1.0",
+  "profile": "core",
+  "rule": "包内已有的许可证原文不在本目录重复；本目录只收压缩包未携带、但发布必须附上的原文，并逐条给出包内原文的坐标与摘要。",
+  "archive": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-core-0.1.0.zip",
+  "archiveSha256": "679e778f86d14c03278467535607130f2b42c185ab7640df5070475dda3f67e2",
+  "carried": [
+    {
+      "componentId": "npm-react",
+      "name": "react",
+      "license": "MIT",
+      "repoPath": "node_modules/react/LICENSE",
+      "basename": "LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "declaredIn": "package.json",
+      "why": "渲染层由 electron-vite 打包进 out/renderer，包内没有 node_modules/react/ 这个目录，因此没有它的 LICENSE",
+      "path": "licenses/组件/npm-react/LICENSE"
+    },
+    {
+      "componentId": "npm-react-dom",
+      "name": "react-dom",
+      "license": "MIT",
+      "repoPath": "node_modules/react-dom/LICENSE",
+      "basename": "LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "declaredIn": "package.json",
+      "why": "同上：react-dom 的代码同样在 out/renderer 的 vendor chunk 里",
+      "path": "licenses/组件/npm-react-dom/LICENSE"
+    },
+    {
+      "componentId": "npm-scheduler",
+      "name": "scheduler",
+      "license": "MIT",
+      "repoPath": "node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler/LICENSE",
+      "basename": "LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "declaredIn": "node_modules/react-dom/package.json",
+      "why": "scheduler 是 react-dom 声明的运行时依赖，同样被内联，也没有自己的目录",
+      "path": "licenses/组件/npm-scheduler/LICENSE"
+    }
+  ],
+  "inArchive": [
+    {
+      "componentId": "npm-zod",
+      "name": "zod",
+      "license": "MIT",
+      "path": "node_modules/zod/LICENSE",
+      "bytes": 1072,
+      "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "detected": "MIT",
+      "markers": [
+        "MIT"
+      ],
+      "supplementary": false
+    },
+    {
+      "componentId": "runtime-cpython",
+      "name": "CPython（嵌入式发行版）",
+      "license": "PSF-2.0",
+      "path": ".runtime/python/LICENSE.txt",
+      "bytes": 36874,
+      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "runtime-electron",
+      "name": "Electron",
+      "license": "MIT",
+      "path": "runtime/electron/LICENSE",
+      "bytes": 1096,
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    },
+    {
+      "componentId": "runtime-electron",
+      "name": "Electron",
+      "license": "MIT",
+      "path": "runtime/electron/LICENSES.chromium.html",
+      "bytes": 20472827,
+      "sha256": "f2310820377f4d8f2a5f6bc8744b985d6772cef9ee7d8d197b01fdb330db0bb8",
+      "detected": null,
+      "markers": [],
+      "supplementary": false
+    }
+  ],
+  "counts": {
+    "carried": 3,
+    "inArchive": 4,
+    "components": 6
+  },
+  "followupOriginals": [],
+  "followupRule": "These originals are additional external release attachments; they do not clear missing main-package evidence or unresolved aggregate conditions."
+}

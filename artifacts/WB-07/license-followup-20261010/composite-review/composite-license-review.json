@@ -1,0 +1,2332 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "generatedAt": "2026-10-10T14:30:53.832Z",
+  "reviewScope": "Read-only official originals, exact-version wheels, matching Windows PDFium build archives and selected current fullzip members; no installation/execution of fetched contents",
+  "archive": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+  "pypdfium2": [
+    {
+      "id": "py-pypdfium2-5.10.1",
+      "version": "5.10.1",
+      "pdfiumBuild": "7891",
+      "wheel": {
+        "url": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+        "sha256": "58da5b51fb7884c7d21a05062ab13edb011d1a08dfd9694f3d5d685df62796b9",
+        "bytes": 3812105
+      },
+      "binary": {
+        "name": "bin/pdfium.dll",
+        "localFile": "upstream/pdfium-binaries-7891/selected-members/bin/pdfium.dll",
+        "bytes": 7213568,
+        "sha256": "e66bd5aefc2829f12ef41227f83a6ec6d60673ec77ef64153a05e7ffbae9072e",
+        "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/pdfium.dll",
+        "agreesWithActual": true,
+        "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/pdfium.dll",
+        "actualSha256": "e66bd5aefc2829f12ef41227f83a6ec6d60673ec77ef64153a05e7ffbae9072e",
+        "newlineNormalizedAgreement": null,
+        "addedUniqueLines": []
+      },
+      "target": "Windows x64, pdf_enable_v8=false, pdf_enable_xfa=false",
+      "actualTextCount": 31,
+      "buildNoticeCount": 16,
+      "actualWindowsNoticeCount": 19,
+      "nonWindowsNoticeCount": 12,
+      "noticeInventoryExact": false,
+      "originalCompletenessClosed": false,
+      "standardOnlyExpressionClosed": false,
+      "licenseGateStatus": "unknown-blocked",
+      "distributionAllowed": false,
+      "recordingExpressionWithDefinedRefs": "(Apache-2.0 OR BSD-3-Clause) AND CC-BY-4.0 AND MIT AND FTL AND LicenseRef-WB07-libpng-7891 AND LicenseRef-WB07-LLVM-7891 AND Zlib AND Apache-2.0 AND LicenseRef-WB07-AGG-2.3-7891 AND LicenseRef-WB07-ICU-7891 AND libtiff AND (BSD-3-Clause AND Apache-2.0) AND LicenseRef-WB07-IJG-README-7891 AND LicenseRef-WB07-libjpeg-turbo-7891 AND BSD-2-Clause",
+      "recordingExpressionPurpose": "Evidence inventory only; LicenseRef never clears the distribution gate",
+      "expressionScope": "Matched official Windows build notice inventory, conditional on supplementing originals into a future candidate; current frozen archive not closed",
+      "texts": [
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+          "bytes": 11361,
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "Apache-2.0",
+          "ownership": "Abseil source/license",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/abseil.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/abseil.txt",
+            "bytes": 11564,
+            "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+          "bytes": 725,
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "AGG-2.3",
+          "ownership": "Anti-Grain Geometry 2.3; full custom permissive text retained",
+          "knownIds": [],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/agg23.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/agg23.txt",
+            "bytes": 725,
+            "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+          "bytes": 15140,
+          "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "LLVM",
+          "ownership": "LLVM full Apache v2+LLVM exceptions, third-party qualification and legacy UIUC text retained",
+          "knownIds": [
+            "Apache-2.0 WITH LLVM-exception",
+            "NCSA"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/llvm-libc.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/llvm-libc.txt",
+            "bytes": 15418,
+            "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/catapult.txt",
+          "bytes": 1483,
+          "sha256": "f0df289ba9d03d857ad1c2f5918861376b1510b71588ffc60eff5c7a7bfedb09",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/catapult.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/catapult.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/cpu_features.txt",
+          "bytes": 12876,
+          "sha256": "af272c1b4dd08dd61d43e001d3134119d03ca7a2b057a64f7355fdf27fbea3dd",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/cpu_features.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/cpu_features.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/libunwind.txt",
+          "bytes": 16706,
+          "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/libunwind.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/libunwind.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt",
+          "bytes": 35867,
+          "sha256": "b3eeac3d6760b1d49f0f9de1f1004015453d3c5e9671b9ca5b307f2d22cf8bc5",
+          "license": "GPL-3.0",
+          "markers": [
+            "GPL-3.0"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+          "bytes": 1079,
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "MIT",
+          "ownership": "fast_float",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/fast_float.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/fast_float.txt",
+            "bytes": 1106,
+            "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+          "bytes": 6741,
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "FTL",
+          "ownership": "FreeType; binary documentation acknowledgement L116-119",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/freetype.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/freetype.txt",
+            "bytes": 6741,
+            "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+          "bytes": 25185,
+          "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee",
+          "license": null,
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause",
+            "MIT"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "ICU",
+          "ownership": "ICU Unicode V3 and complete third-party notice bundle; file-specific historical/data/build-script terms preserved",
+          "knownIds": [
+            "Unicode-3.0",
+            "ICU",
+            "BSD-3-Clause",
+            "MIT"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/icu.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/icu.txt",
+            "bytes": 28286,
+            "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": false
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+          "bytes": 1354,
+          "sha256": "5132b7530ae5acab7058634da86470d3d38bb01d70c2b67ba10c96bc62ced1af",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "MIT",
+          "ownership": "Little CMS",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/lcms.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/lcms.txt",
+            "bytes": 1353,
+            "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": false
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "bytes": 12799,
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "IJG-README",
+          "ownership": "Independent JPEG Group full README/LEGAL ISSUES; binary credit L143-145",
+          "knownIds": [
+            "IJG"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libjpeg_turbo.ijg",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.ijg",
+            "bytes": 13059,
+            "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+          "bytes": 5620,
+          "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "libjpeg-turbo",
+          "ownership": "libjpeg-turbo full license discussion and modified BSD text; API-specific IJG/BSD and SIMD Zlib terms preserved",
+          "knownIds": [
+            "IJG",
+            "BSD-3-Clause",
+            "Zlib"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libjpeg_turbo.md",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.md",
+            "bytes": 5755,
+            "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+          "bytes": 1794,
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+          "license": "BSD-2-Clause",
+          "markers": [
+            "BSD-2-Clause"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "BSD-2-Clause",
+          "ownership": "OpenJPEG",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libopenjpeg.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libopenjpeg.txt",
+            "bytes": 1794,
+            "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+          "bytes": 5345,
+          "sha256": "bf5e22b9dce8464064ae17a48ea1133c3369ac9e1d80ef9e320e5219aa14ea9b",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "libpng",
+          "ownership": "PNG reference license v2 plus complete historical v1 notices",
+          "knownIds": [
+            "libpng-2.0",
+            "libpng-1.6.35"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libpng.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libpng.txt",
+            "bytes": 5479,
+            "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": false
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+          "bytes": 1139,
+          "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "libtiff",
+          "ownership": "libtiff: Sam Leffler/Silicon Graphics",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libtiff.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libtiff.txt",
+            "bytes": 1139,
+            "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+          "bytes": 1177,
+          "sha256": "18f922f766364a25a6327e7b1b8287d7c36cf8bbea80767d014fb453e2fe4a50",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "MIT",
+          "ownership": "Benoit Blanchon PDFium binary builder",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "LICENSE",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/LICENSE",
+            "bytes": 1184,
+            "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": false
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries_musl/musl.txt",
+          "bytes": 6196,
+          "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries_musl/musl.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries_musl/musl.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+          "bytes": 12896,
+          "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "BSD-3-Clause AND Apache-2.0",
+          "ownership": "PDFium original notice contains both full BSD and Apache texts; conservative AND follows upstream REUSE comment, not an OR conclusion",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/pdfium.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/pdfium.txt",
+            "bytes": 12818,
+            "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": false
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/bigint.txt",
+          "bytes": 3367,
+          "sha256": "32759d1397d8f7b9e15ece146e4038b22b90e93b4935b5a840bcef4d2ba5ea55",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/bigint.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/bigint.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fdlibm.txt",
+          "bytes": 250,
+          "sha256": "e7115e18444dae09d17f361ddc365fb1d342640fe500796209c63f7c80dfae10",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fdlibm.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fdlibm.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fp16.txt",
+          "bytes": 1158,
+          "sha256": "c91377adafa2f498211a4fe017788e20c38892124673860f068f2919c289193d",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fp16.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fp16.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/highway.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/highway.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/highway.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/inspector_protocol.txt",
+          "bytes": 1537,
+          "sha256": "450ebb9e9e50c2809d9ca581931fc8946d8d5aa0c8c35aae9ac471342fe4a88e",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/inspector_protocol.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/inspector_protocol.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+          "bytes": 1059,
+          "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "MIT",
+          "ownership": "simdutf; included in official regular Windows tar even though 5.10.1 files it under v8_xfa/",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/simdutf.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/simdutf.txt",
+            "bytes": 1077,
+            "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/strongtalk.txt",
+          "bytes": 1482,
+          "sha256": "6a585a9f466654abc8fc0829d56b1bc987e3a073d31faa03bba37d33640a23cd",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/strongtalk.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/strongtalk.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/v8.txt",
+          "bytes": 1527,
+          "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/v8.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/v8.txt",
+          "applicability": "not-declared-by-matched-Windows-build",
+          "ownership": "cross-platform/feature notice shipped by broad upstream glob; absent from matched regular Windows build notice manifest",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+          "bytes": 1328,
+          "sha256": "02421fcfbfb1d656ef0b6ff4cd3c39f2946f08c3219fa42db482add7ce1f53ea",
+          "license": "Zlib",
+          "markers": [
+            "Zlib"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "Zlib",
+          "ownership": "zlib",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+            "tarMember": "licenses/zlib.txt",
+            "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/zlib.txt",
+            "bytes": 1332,
+            "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+            "rawAgrees": false,
+            "newlineNormalizedAgrees": false
+          }
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/Apache-2.0.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/Apache-2.0.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/LICENSES/Apache-2.0.txt",
+          "applicability": "self-original",
+          "expression": "Apache-2.0",
+          "ownership": "pypdfium own dual-license source; these two originals support Apache-2.0 OR BSD-3-Clause",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+          "bytes": 1459,
+          "sha256": "a6d11f0694c0137e9b02924b9d33a159f6c72f220fa4655bb2e1ea3654377d39",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+          "applicability": "self-original",
+          "expression": "BSD-3-Clause",
+          "ownership": "pypdfium own dual-license source; these two originals support Apache-2.0 OR BSD-3-Clause",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+          "bytes": 14527,
+          "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+          "license": "CC-BY-4.0",
+          "markers": [
+            "CC-BY-4.0"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/16/1d/c62bd59dd8345cc4b640f942f465633f6b07b859d01ddb648610a7bf5c7c/pypdfium2-5.10.1-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.10.1.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+          "applicability": "self-original",
+          "expression": "CC-BY-4.0",
+          "ownership": "pypdfium documentation/examples, including bundled METADATA description",
+          "buildOriginal": null
+        }
+      ],
+      "buildLedger": [
+        {
+          "name": "LICENSE",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/LICENSE",
+          "bytes": 1184,
+          "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+          "actualSha256": "18f922f766364a25a6327e7b1b8287d7c36cf8bbea80767d014fb453e2fe4a50",
+          "newlineNormalizedAgreement": false,
+          "addedUniqueLines": [
+            {
+              "line": 1,
+              "text": "Copyright 2014-2025 Benoit Blanchon"
+            }
+          ],
+          "expression": "MIT",
+          "ownership": "Benoit Blanchon PDFium binary builder",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/freetype.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/freetype.txt",
+          "bytes": 6741,
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+          "actualSha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "FTL",
+          "ownership": "FreeType; binary documentation acknowledgement L116-119",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/libpng.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libpng.txt",
+          "bytes": 5479,
+          "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+          "actualSha256": "bf5e22b9dce8464064ae17a48ea1133c3369ac9e1d80ef9e320e5219aa14ea9b",
+          "newlineNormalizedAgreement": false,
+          "addedUniqueLines": [
+            {
+              "line": 7,
+              "text": " * Copyright (c) 1995-2026 The PNG Reference Library Authors."
+            },
+            {
+              "line": 8,
+              "text": " * Copyright (c) 2018-2026 Cosmin Truta."
+            }
+          ],
+          "reference": "libpng",
+          "ownership": "PNG reference license v2 plus complete historical v1 notices",
+          "knownIds": [
+            "libpng-2.0",
+            "libpng-1.6.35"
+          ],
+          "licenseRef": "LicenseRef-WB07-libpng-7891",
+          "expression": "LicenseRef-WB07-libpng-7891"
+        },
+        {
+          "name": "licenses/llvm-libc.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/llvm-libc.txt",
+          "bytes": 15418,
+          "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+          "actualSha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "LLVM",
+          "ownership": "LLVM full Apache v2+LLVM exceptions, third-party qualification and legacy UIUC text retained",
+          "knownIds": [
+            "Apache-2.0 WITH LLVM-exception",
+            "NCSA"
+          ],
+          "licenseRef": "LicenseRef-WB07-LLVM-7891",
+          "expression": "LicenseRef-WB07-LLVM-7891"
+        },
+        {
+          "name": "licenses/zlib.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/zlib.txt",
+          "bytes": 1332,
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+          "actualSha256": "02421fcfbfb1d656ef0b6ff4cd3c39f2946f08c3219fa42db482add7ce1f53ea",
+          "newlineNormalizedAgreement": false,
+          "addedUniqueLines": [
+            {
+              "line": 2,
+              "text": "  version 1.3.2.1, February xxth, 2026"
+            },
+            {
+              "line": 4,
+              "text": "  Copyright (C) 1995-2026 Jean-loup Gailly and Mark Adler"
+            },
+            {
+              "line": 27,
+              "text": "  Comments) 1950 to 1952 at https://datatracker.ietf.org/doc/html/rfc1950"
+            }
+          ],
+          "expression": "Zlib",
+          "ownership": "zlib",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/lcms.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/lcms.txt",
+          "bytes": 1353,
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+          "actualSha256": "5132b7530ae5acab7058634da86470d3d38bb01d70c2b67ba10c96bc62ced1af",
+          "newlineNormalizedAgreement": false,
+          "addedUniqueLines": [
+            {
+              "line": 4,
+              "text": "//  Copyright (c) 1998-2026 Marti Maria Saguer"
+            },
+            {
+              "line": 26,
+              "text": "// Version 2.19"
+            }
+          ],
+          "expression": "MIT",
+          "ownership": "Little CMS",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/abseil.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/abseil.txt",
+          "bytes": 11564,
+          "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+          "actualSha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "Apache-2.0",
+          "ownership": "Abseil source/license",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/agg23.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/agg23.txt",
+          "bytes": 725,
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+          "actualSha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "AGG-2.3",
+          "ownership": "Anti-Grain Geometry 2.3; full custom permissive text retained",
+          "knownIds": [],
+          "licenseRef": "LicenseRef-WB07-AGG-2.3-7891",
+          "expression": "LicenseRef-WB07-AGG-2.3-7891"
+        },
+        {
+          "name": "licenses/icu.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/icu.txt",
+          "bytes": 28286,
+          "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+          "actualSha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee",
+          "newlineNormalizedAgreement": false,
+          "addedUniqueLines": [
+            {
+              "line": 5,
+              "text": "Copyright © 2016-2025 Unicode, Inc."
+            },
+            {
+              "line": 41,
+              "text": "SPDX-License-Identifier: Unicode-3.0"
+            },
+            {
+              "line": 436,
+              "text": "JSON parsing library (nlohmann/json)"
+            },
+            {
+              "line": 438,
+              "text": "File: vendor/json/upstream/single_include/nlohmann/json.hpp (only for ICU4C)"
+            },
+            {
+              "line": 440,
+              "text": "MIT License"
+            },
+            {
+              "line": 442,
+              "text": "Copyright (c) 2013-2022 Niels Lohmann"
+            },
+            {
+              "line": 444,
+              "text": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+            },
+            {
+              "line": 445,
+              "text": "of this software and associated documentation files (the \"Software\"), to deal"
+            },
+            {
+              "line": 446,
+              "text": "in the Software without restriction, including without limitation the rights"
+            },
+            {
+              "line": 447,
+              "text": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+            },
+            {
+              "line": 448,
+              "text": "copies of the Software, and to permit persons to whom the Software is"
+            },
+            {
+              "line": 449,
+              "text": "furnished to do so, subject to the following conditions:"
+            },
+            {
+              "line": 451,
+              "text": "The above copyright notice and this permission notice shall be included in all"
+            },
+            {
+              "line": 452,
+              "text": "copies or substantial portions of the Software."
+            },
+            {
+              "line": 454,
+              "text": "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR"
+            },
+            {
+              "line": 455,
+              "text": "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,"
+            },
+            {
+              "line": 456,
+              "text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE"
+            },
+            {
+              "line": 457,
+              "text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+            },
+            {
+              "line": 458,
+              "text": "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,"
+            },
+            {
+              "line": 459,
+              "text": "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE"
+            },
+            {
+              "line": 460,
+              "text": "SOFTWARE."
+            },
+            {
+              "line": 504,
+              "text": "the Free Software Foundation, either version 3 of the License, or"
+            },
+            {
+              "line": 546,
+              "text": "File: sorttable.js (only for ICU4J)"
+            },
+            {
+              "line": 548,
+              "text": "The MIT Licence, for code from kryogenix.org"
+            },
+            {
+              "line": 550,
+              "text": "Code downloaded from the Browser Experiments section of kryogenix.org is"
+            },
+            {
+              "line": 551,
+              "text": "licenced under the so-called MIT licence. The licence is below."
+            },
+            {
+              "line": 553,
+              "text": "Copyright (c) 1997-date Stuart Langridge"
+            },
+            {
+              "line": 556,
+              "text": "copy of this software and associated documentation files (the \"Software\"),"
+            },
+            {
+              "line": 557,
+              "text": "to deal in the Software without restriction, including without limitation"
+            },
+            {
+              "line": 558,
+              "text": "the rights to use, copy, modify, merge, publish, distribute, sublicense,"
+            },
+            {
+              "line": 559,
+              "text": "and/or sell copies of the Software, and to permit persons to whom the"
+            },
+            {
+              "line": 560,
+              "text": "Software is furnished to do so, subject to the following conditions:"
+            },
+            {
+              "line": 562,
+              "text": "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR"
+            },
+            {
+              "line": 563,
+              "text": "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,"
+            },
+            {
+              "line": 564,
+              "text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE"
+            },
+            {
+              "line": 565,
+              "text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+            },
+            {
+              "line": 566,
+              "text": "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,"
+            },
+            {
+              "line": 567,
+              "text": "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE"
+            },
+            {
+              "line": 568,
+              "text": "SOFTWARE."
+            }
+          ],
+          "reference": "ICU",
+          "ownership": "ICU Unicode V3 and complete third-party notice bundle; file-specific historical/data/build-script terms preserved",
+          "knownIds": [
+            "Unicode-3.0",
+            "ICU",
+            "BSD-3-Clause",
+            "MIT"
+          ],
+          "licenseRef": "LicenseRef-WB07-ICU-7891",
+          "expression": "LicenseRef-WB07-ICU-7891"
+        },
+        {
+          "name": "licenses/libtiff.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libtiff.txt",
+          "bytes": 1139,
+          "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+          "actualSha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "libtiff",
+          "ownership": "libtiff: Sam Leffler/Silicon Graphics",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/fast_float.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/fast_float.txt",
+          "bytes": 1106,
+          "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+          "actualSha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "MIT",
+          "ownership": "fast_float",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/simdutf.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/simdutf.txt",
+          "bytes": 1077,
+          "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+          "actualSha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "MIT",
+          "ownership": "simdutf; included in official regular Windows tar even though 5.10.1 files it under v8_xfa/",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/pdfium.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/pdfium.txt",
+          "bytes": 12818,
+          "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+          "actualSha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9",
+          "newlineNormalizedAgreement": false,
+          "addedUniqueLines": [
+            {
+              "line": 1,
+              "text": "Copyright 2014 The PDFium Authors"
+            },
+            {
+              "line": 3,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            },
+            {
+              "line": 4,
+              "text": "modification, are permitted provided that the following conditions are"
+            },
+            {
+              "line": 5,
+              "text": "met:"
+            },
+            {
+              "line": 7,
+              "text": "   * Redistributions of source code must retain the above copyright"
+            },
+            {
+              "line": 8,
+              "text": "notice, this list of conditions and the following disclaimer."
+            },
+            {
+              "line": 9,
+              "text": "   * Redistributions in binary form must reproduce the above"
+            },
+            {
+              "line": 10,
+              "text": "copyright notice, this list of conditions and the following disclaimer"
+            },
+            {
+              "line": 11,
+              "text": "in the documentation and/or other materials provided with the"
+            },
+            {
+              "line": 12,
+              "text": "distribution."
+            },
+            {
+              "line": 13,
+              "text": "   * Neither the name of Google Inc. nor the names of its"
+            },
+            {
+              "line": 14,
+              "text": "contributors may be used to endorse or promote products derived from"
+            },
+            {
+              "line": 15,
+              "text": "this software without specific prior written permission."
+            },
+            {
+              "line": 17,
+              "text": "THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS"
+            },
+            {
+              "line": 18,
+              "text": "\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT"
+            },
+            {
+              "line": 19,
+              "text": "LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR"
+            },
+            {
+              "line": 20,
+              "text": "A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT"
+            },
+            {
+              "line": 21,
+              "text": "OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,"
+            },
+            {
+              "line": 22,
+              "text": "SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT"
+            },
+            {
+              "line": 23,
+              "text": "LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,"
+            },
+            {
+              "line": 24,
+              "text": "DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY"
+            },
+            {
+              "line": 25,
+              "text": "THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT"
+            },
+            {
+              "line": 26,
+              "text": "(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE"
+            },
+            {
+              "line": 27,
+              "text": "OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+            }
+          ],
+          "expression": "BSD-3-Clause AND Apache-2.0",
+          "ownership": "PDFium original notice contains both full BSD and Apache texts; conservative AND follows upstream REUSE comment, not an OR conclusion",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/libjpeg_turbo.ijg",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.ijg",
+          "bytes": 13059,
+          "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "actualSha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "IJG-README",
+          "ownership": "Independent JPEG Group full README/LEGAL ISSUES; binary credit L143-145",
+          "knownIds": [
+            "IJG"
+          ],
+          "licenseRef": "LicenseRef-WB07-IJG-README-7891",
+          "expression": "LicenseRef-WB07-IJG-README-7891"
+        },
+        {
+          "name": "licenses/libjpeg_turbo.md",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.md",
+          "bytes": 5755,
+          "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+          "agreesWithActual": false,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+          "actualSha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "libjpeg-turbo",
+          "ownership": "libjpeg-turbo full license discussion and modified BSD text; API-specific IJG/BSD and SIMD Zlib terms preserved",
+          "knownIds": [
+            "IJG",
+            "BSD-3-Clause",
+            "Zlib"
+          ],
+          "licenseRef": "LicenseRef-WB07-libjpeg-turbo-7891",
+          "expression": "LicenseRef-WB07-libjpeg-turbo-7891"
+        },
+        {
+          "name": "licenses/libopenjpeg.txt",
+          "localFile": "upstream/pdfium-binaries-7891/selected-members/licenses/libopenjpeg.txt",
+          "bytes": 1794,
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+          "actualSha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "BSD-2-Clause",
+          "ownership": "OpenJPEG",
+          "licenseRef": null
+        }
+      ],
+      "remaining": [
+        "Actual wheel snapshot lacks newer same-DLL ICU notice sections and exact current copyrights/versions; preserve originals and add full official chromium/7891 notice evidence before original-completeness gate can close.",
+        "ICU source/data/build-script inner mapping and LLVM legacy applicability are not proven per object; full notice LicenseRefs preserve these terms instead of inferring every inner license applies to binary code.",
+        "FreeType and IJG binary documentation credits must be checked in final NOTICE; this review does not mark that publishing gate passed.",
+        "No conclusion that libgcc/GPL is linked merely because musl or ICU build-script texts are present."
+      ]
+    },
+    {
+      "id": "py-pypdfium2-5.13.0",
+      "version": "5.13.0",
+      "pdfiumBuild": "7999",
+      "wheel": {
+        "url": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+        "sha256": "47dcca2a8d507b5fd24f94c3c9d48fb379430f097bc20f01beff6c963ffbcedb",
+        "bytes": 3885553
+      },
+      "binary": {
+        "name": "bin/pdfium.dll",
+        "localFile": "upstream/pdfium-binaries-7999/selected-members/bin/pdfium.dll",
+        "bytes": 7260672,
+        "sha256": "fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e",
+        "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2_raw/pdfium.dll",
+        "agreesWithActual": true,
+        "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2_raw/pdfium.dll",
+        "actualSha256": "fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e",
+        "newlineNormalizedAgreement": null,
+        "addedUniqueLines": []
+      },
+      "target": "Windows x64, pdf_enable_v8=false, pdf_enable_xfa=false",
+      "actualTextCount": 19,
+      "buildNoticeCount": 16,
+      "actualWindowsNoticeCount": 19,
+      "nonWindowsNoticeCount": 0,
+      "noticeInventoryExact": true,
+      "originalCompletenessClosed": true,
+      "standardOnlyExpressionClosed": false,
+      "licenseGateStatus": "unknown-blocked",
+      "distributionAllowed": false,
+      "recordingExpressionWithDefinedRefs": "(Apache-2.0 OR BSD-3-Clause) AND CC-BY-4.0 AND MIT AND LicenseRef-WB07-libpng-7999 AND LicenseRef-WB07-IJG-README-7999 AND (BSD-3-Clause AND Apache-2.0) AND BSD-2-Clause AND libtiff AND LicenseRef-WB07-LLVM-7999 AND LicenseRef-WB07-AGG-2.3-7999 AND Apache-2.0 AND FTL AND Zlib AND LicenseRef-WB07-ICU-7999 AND LicenseRef-WB07-libjpeg-turbo-7999",
+      "recordingExpressionPurpose": "Evidence inventory only; LicenseRef never clears the distribution gate",
+      "expressionScope": "Current archive notice inventory, represented without dropping complex original terms",
+      "texts": [
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+          "bytes": 11560,
+          "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+          "applicability": "self-original",
+          "expression": "Apache-2.0",
+          "ownership": "pypdfium own dual-license source; these two originals support Apache-2.0 OR BSD-3-Clause",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+          "bytes": 1485,
+          "sha256": "ad9a9e823df025f42389c1812eae28019f657d1ed7b3a4ebfd5010b0736a0da4",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+          "applicability": "self-original",
+          "expression": "BSD-3-Clause",
+          "ownership": "pypdfium own dual-license source; these two originals support Apache-2.0 OR BSD-3-Clause",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+          "bytes": 14844,
+          "sha256": "f1b1748301cd4274f46733c218d510929661b4990855de5fc645dacd69c4371c",
+          "license": "CC-BY-4.0",
+          "markers": [
+            "CC-BY-4.0"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+          "applicability": "self-original",
+          "expression": "CC-BY-4.0",
+          "ownership": "pypdfium documentation/examples, including bundled METADATA description",
+          "buildOriginal": null
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+          "bytes": 11564,
+          "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "Apache-2.0",
+          "ownership": "Abseil source/license",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/abseil.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/abseil.txt",
+            "bytes": 11564,
+            "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+          "bytes": 725,
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "AGG-2.3",
+          "ownership": "Anti-Grain Geometry 2.3; full custom permissive text retained",
+          "knownIds": [],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/agg23.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/agg23.txt",
+            "bytes": 725,
+            "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+          "bytes": 1106,
+          "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "MIT",
+          "ownership": "fast_float",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/fast_float.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/fast_float.txt",
+            "bytes": 1106,
+            "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+          "bytes": 6741,
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "FTL",
+          "ownership": "FreeType; binary documentation acknowledgement L116-119",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/freetype.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/freetype.txt",
+            "bytes": 6741,
+            "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+          "bytes": 28286,
+          "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+          "license": null,
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause",
+            "MIT"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "ICU",
+          "ownership": "ICU Unicode V3 and complete third-party notice bundle; file-specific historical/data/build-script terms preserved",
+          "knownIds": [
+            "Unicode-3.0",
+            "ICU",
+            "BSD-3-Clause",
+            "MIT"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/icu.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/icu.txt",
+            "bytes": 28286,
+            "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+          "bytes": 1353,
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "MIT",
+          "ownership": "Little CMS",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/lcms.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/lcms.txt",
+            "bytes": 1353,
+            "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "bytes": 13059,
+          "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "IJG-README",
+          "ownership": "Independent JPEG Group full README/LEGAL ISSUES; binary credit L143-145",
+          "knownIds": [
+            "IJG"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libjpeg_turbo.ijg",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.ijg",
+            "bytes": 13059,
+            "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+          "bytes": 5755,
+          "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "libjpeg-turbo",
+          "ownership": "libjpeg-turbo full license discussion and modified BSD text; API-specific IJG/BSD and SIMD Zlib terms preserved",
+          "knownIds": [
+            "IJG",
+            "BSD-3-Clause",
+            "Zlib"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libjpeg_turbo.md",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.md",
+            "bytes": 5755,
+            "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+          "bytes": 1794,
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+          "license": "BSD-2-Clause",
+          "markers": [
+            "BSD-2-Clause"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "BSD-2-Clause",
+          "ownership": "OpenJPEG",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libopenjpeg.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libopenjpeg.txt",
+            "bytes": 1794,
+            "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+          "bytes": 5479,
+          "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "libpng",
+          "ownership": "PNG reference license v2 plus complete historical v1 notices",
+          "knownIds": [
+            "libpng-2.0",
+            "libpng-1.6.35"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libpng.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libpng.txt",
+            "bytes": 5479,
+            "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+          "bytes": 1139,
+          "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "libtiff",
+          "ownership": "libtiff: Sam Leffler/Silicon Graphics",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/libtiff.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libtiff.txt",
+            "bytes": 1139,
+            "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+          "bytes": 15418,
+          "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "reference": "LLVM",
+          "ownership": "LLVM full Apache v2+LLVM exceptions, third-party qualification and legacy UIUC text retained",
+          "knownIds": [
+            "Apache-2.0 WITH LLVM-exception",
+            "NCSA"
+          ],
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/llvm-libc.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/llvm-libc.txt",
+            "bytes": 15418,
+            "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+          "bytes": 1184,
+          "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "MIT",
+          "ownership": "Benoit Blanchon PDFium binary builder",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "LICENSE",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/LICENSE",
+            "bytes": 1184,
+            "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+          "bytes": 12818,
+          "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "BSD-3-Clause AND Apache-2.0",
+          "ownership": "PDFium original notice contains both full BSD and Apache texts; conservative AND follows upstream REUSE comment, not an OR conclusion",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/pdfium.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/pdfium.txt",
+            "bytes": 12818,
+            "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+          "bytes": 1077,
+          "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "MIT",
+          "ownership": "simdutf; included in official regular Windows tar even though 5.10.1 files it under v8_xfa/",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/simdutf.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/simdutf.txt",
+            "bytes": 1077,
+            "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+          "bytes": 1332,
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+          "license": "Zlib",
+          "markers": [
+            "Zlib"
+          ],
+          "subsumed": [],
+          "declared": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+          "sourceWheelUrl": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "sourceWheelMember": "pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+          "applicability": "declared-by-matched-Windows-build",
+          "expression": "Zlib",
+          "ownership": "zlib",
+          "buildOriginal": {
+            "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+            "tarMember": "licenses/zlib.txt",
+            "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/zlib.txt",
+            "bytes": 1332,
+            "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+            "rawAgrees": true,
+            "newlineNormalizedAgrees": true
+          }
+        }
+      ],
+      "buildLedger": [
+        {
+          "name": "LICENSE",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/LICENSE",
+          "bytes": 1184,
+          "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+          "actualSha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "MIT",
+          "ownership": "Benoit Blanchon PDFium binary builder",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/lcms.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/lcms.txt",
+          "bytes": 1353,
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+          "actualSha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "MIT",
+          "ownership": "Little CMS",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/libpng.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libpng.txt",
+          "bytes": 5479,
+          "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+          "actualSha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "libpng",
+          "ownership": "PNG reference license v2 plus complete historical v1 notices",
+          "knownIds": [
+            "libpng-2.0",
+            "libpng-1.6.35"
+          ],
+          "licenseRef": "LicenseRef-WB07-libpng-7999",
+          "expression": "LicenseRef-WB07-libpng-7999"
+        },
+        {
+          "name": "licenses/libjpeg_turbo.ijg",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.ijg",
+          "bytes": 13059,
+          "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "actualSha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "IJG-README",
+          "ownership": "Independent JPEG Group full README/LEGAL ISSUES; binary credit L143-145",
+          "knownIds": [
+            "IJG"
+          ],
+          "licenseRef": "LicenseRef-WB07-IJG-README-7999",
+          "expression": "LicenseRef-WB07-IJG-README-7999"
+        },
+        {
+          "name": "licenses/simdutf.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/simdutf.txt",
+          "bytes": 1077,
+          "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+          "actualSha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "MIT",
+          "ownership": "simdutf; included in official regular Windows tar even though 5.10.1 files it under v8_xfa/",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/pdfium.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/pdfium.txt",
+          "bytes": 12818,
+          "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+          "actualSha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "BSD-3-Clause AND Apache-2.0",
+          "ownership": "PDFium original notice contains both full BSD and Apache texts; conservative AND follows upstream REUSE comment, not an OR conclusion",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/libopenjpeg.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libopenjpeg.txt",
+          "bytes": 1794,
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+          "actualSha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "BSD-2-Clause",
+          "ownership": "OpenJPEG",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/fast_float.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/fast_float.txt",
+          "bytes": 1106,
+          "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+          "actualSha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "MIT",
+          "ownership": "fast_float",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/libtiff.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libtiff.txt",
+          "bytes": 1139,
+          "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+          "actualSha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "libtiff",
+          "ownership": "libtiff: Sam Leffler/Silicon Graphics",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/llvm-libc.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/llvm-libc.txt",
+          "bytes": 15418,
+          "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+          "actualSha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "LLVM",
+          "ownership": "LLVM full Apache v2+LLVM exceptions, third-party qualification and legacy UIUC text retained",
+          "knownIds": [
+            "Apache-2.0 WITH LLVM-exception",
+            "NCSA"
+          ],
+          "licenseRef": "LicenseRef-WB07-LLVM-7999",
+          "expression": "LicenseRef-WB07-LLVM-7999"
+        },
+        {
+          "name": "licenses/agg23.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/agg23.txt",
+          "bytes": 725,
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+          "actualSha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "AGG-2.3",
+          "ownership": "Anti-Grain Geometry 2.3; full custom permissive text retained",
+          "knownIds": [],
+          "licenseRef": "LicenseRef-WB07-AGG-2.3-7999",
+          "expression": "LicenseRef-WB07-AGG-2.3-7999"
+        },
+        {
+          "name": "licenses/abseil.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/abseil.txt",
+          "bytes": 11564,
+          "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+          "actualSha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "Apache-2.0",
+          "ownership": "Abseil source/license",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/freetype.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/freetype.txt",
+          "bytes": 6741,
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+          "actualSha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "FTL",
+          "ownership": "FreeType; binary documentation acknowledgement L116-119",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/zlib.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/zlib.txt",
+          "bytes": 1332,
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+          "actualSha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "expression": "Zlib",
+          "ownership": "zlib",
+          "licenseRef": null
+        },
+        {
+          "name": "licenses/icu.txt",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/icu.txt",
+          "bytes": 28286,
+          "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+          "actualSha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "ICU",
+          "ownership": "ICU Unicode V3 and complete third-party notice bundle; file-specific historical/data/build-script terms preserved",
+          "knownIds": [
+            "Unicode-3.0",
+            "ICU",
+            "BSD-3-Clause",
+            "MIT"
+          ],
+          "licenseRef": "LicenseRef-WB07-ICU-7999",
+          "expression": "LicenseRef-WB07-ICU-7999"
+        },
+        {
+          "name": "licenses/libjpeg_turbo.md",
+          "localFile": "upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.md",
+          "bytes": 5755,
+          "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+          "actualMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+          "agreesWithActual": true,
+          "actualLocalFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+          "actualSha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+          "newlineNormalizedAgreement": true,
+          "addedUniqueLines": [],
+          "reference": "libjpeg-turbo",
+          "ownership": "libjpeg-turbo full license discussion and modified BSD text; API-specific IJG/BSD and SIMD Zlib terms preserved",
+          "knownIds": [
+            "IJG",
+            "BSD-3-Clause",
+            "Zlib"
+          ],
+          "licenseRef": "LicenseRef-WB07-libjpeg-turbo-7999",
+          "expression": "LicenseRef-WB07-libjpeg-turbo-7999"
+        }
+      ],
+      "remaining": [
+        "ICU source/data/build-script inner mapping and LLVM legacy applicability are not proven per object; full notice LicenseRefs preserve these terms instead of inferring every inner license applies to binary code.",
+        "FreeType and IJG binary documentation credits must be checked in final NOTICE; this review does not mark that publishing gate passed.",
+        "No conclusion that libgcc/GPL is linked merely because musl or ICU build-script texts are present."
+      ]
+    }
+  ],
+  "licenseReferences": [
+    {
+      "licenseRef": "LicenseRef-WB07-libpng-7891",
+      "component": "py-pypdfium2-5.10.1",
+      "scope": "PNG reference license v2 plus complete historical v1 notices",
+      "originalPath": "upstream/pdfium-binaries-7891/selected-members/licenses/libpng.txt",
+      "bytes": 5479,
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+      "tarMember": "licenses/libpng.txt",
+      "knownIds": [
+        "libpng-2.0",
+        "libpng-1.6.35"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-LLVM-7891",
+      "component": "py-pypdfium2-5.10.1",
+      "scope": "LLVM full Apache v2+LLVM exceptions, third-party qualification and legacy UIUC text retained",
+      "originalPath": "upstream/pdfium-binaries-7891/selected-members/licenses/llvm-libc.txt",
+      "bytes": 15418,
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+      "tarMember": "licenses/llvm-libc.txt",
+      "knownIds": [
+        "Apache-2.0 WITH LLVM-exception",
+        "NCSA"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-AGG-2.3-7891",
+      "component": "py-pypdfium2-5.10.1",
+      "scope": "Anti-Grain Geometry 2.3; full custom permissive text retained",
+      "originalPath": "upstream/pdfium-binaries-7891/selected-members/licenses/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+      "tarMember": "licenses/agg23.txt",
+      "knownIds": [],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-ICU-7891",
+      "component": "py-pypdfium2-5.10.1",
+      "scope": "ICU Unicode V3 and complete third-party notice bundle; file-specific historical/data/build-script terms preserved",
+      "originalPath": "upstream/pdfium-binaries-7891/selected-members/licenses/icu.txt",
+      "bytes": 28286,
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+      "tarMember": "licenses/icu.txt",
+      "knownIds": [
+        "Unicode-3.0",
+        "ICU",
+        "BSD-3-Clause",
+        "MIT"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-IJG-README-7891",
+      "component": "py-pypdfium2-5.10.1",
+      "scope": "Independent JPEG Group full README/LEGAL ISSUES; binary credit L143-145",
+      "originalPath": "upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.ijg",
+      "bytes": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+      "tarMember": "licenses/libjpeg_turbo.ijg",
+      "knownIds": [
+        "IJG"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-libjpeg-turbo-7891",
+      "component": "py-pypdfium2-5.10.1",
+      "scope": "libjpeg-turbo full license discussion and modified BSD text; API-specific IJG/BSD and SIMD Zlib terms preserved",
+      "originalPath": "upstream/pdfium-binaries-7891/selected-members/licenses/libjpeg_turbo.md",
+      "bytes": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7891/pdfium-win-x64.tgz",
+      "tarMember": "licenses/libjpeg_turbo.md",
+      "knownIds": [
+        "IJG",
+        "BSD-3-Clause",
+        "Zlib"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-libpng-7999",
+      "component": "py-pypdfium2-5.13.0",
+      "scope": "PNG reference license v2 plus complete historical v1 notices",
+      "originalPath": "upstream/pdfium-binaries-7999/selected-members/licenses/libpng.txt",
+      "bytes": 5479,
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+      "tarMember": "licenses/libpng.txt",
+      "knownIds": [
+        "libpng-2.0",
+        "libpng-1.6.35"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-IJG-README-7999",
+      "component": "py-pypdfium2-5.13.0",
+      "scope": "Independent JPEG Group full README/LEGAL ISSUES; binary credit L143-145",
+      "originalPath": "upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.ijg",
+      "bytes": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+      "tarMember": "licenses/libjpeg_turbo.ijg",
+      "knownIds": [
+        "IJG"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-LLVM-7999",
+      "component": "py-pypdfium2-5.13.0",
+      "scope": "LLVM full Apache v2+LLVM exceptions, third-party qualification and legacy UIUC text retained",
+      "originalPath": "upstream/pdfium-binaries-7999/selected-members/licenses/llvm-libc.txt",
+      "bytes": 15418,
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+      "tarMember": "licenses/llvm-libc.txt",
+      "knownIds": [
+        "Apache-2.0 WITH LLVM-exception",
+        "NCSA"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-AGG-2.3-7999",
+      "component": "py-pypdfium2-5.13.0",
+      "scope": "Anti-Grain Geometry 2.3; full custom permissive text retained",
+      "originalPath": "upstream/pdfium-binaries-7999/selected-members/licenses/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+      "tarMember": "licenses/agg23.txt",
+      "knownIds": [],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-ICU-7999",
+      "component": "py-pypdfium2-5.13.0",
+      "scope": "ICU Unicode V3 and complete third-party notice bundle; file-specific historical/data/build-script terms preserved",
+      "originalPath": "upstream/pdfium-binaries-7999/selected-members/licenses/icu.txt",
+      "bytes": 28286,
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+      "tarMember": "licenses/icu.txt",
+      "knownIds": [
+        "Unicode-3.0",
+        "ICU",
+        "BSD-3-Clause",
+        "MIT"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    },
+    {
+      "licenseRef": "LicenseRef-WB07-libjpeg-turbo-7999",
+      "component": "py-pypdfium2-5.13.0",
+      "scope": "libjpeg-turbo full license discussion and modified BSD text; API-specific IJG/BSD and SIMD Zlib terms preserved",
+      "originalPath": "upstream/pdfium-binaries-7999/selected-members/licenses/libjpeg_turbo.md",
+      "bytes": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+      "sourceUrl": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-win-x64.tgz",
+      "tarMember": "licenses/libjpeg_turbo.md",
+      "knownIds": [
+        "IJG",
+        "BSD-3-Clause",
+        "Zlib"
+      ],
+      "interpretation": "Full original is authoritative; identifiers are descriptive, not a declaration that every named sub-file is compiled into the DLL."
+    }
+  ],
+  "sympy": {
+    "report": "sympy/sympy-composite-license-report.json",
+    "expression": "BSD-3-Clause AND MIT",
+    "standardExpressionClosed": true,
+    "limitation": "Diofant patch-by-file map is not claimed; aggregate remains BSD-3-Clause AND MIT because Diofant uses same BSD-3-Clause original"
+  },
+  "verification": {
+    "status": "passed-scoped-evidence-integrity",
+    "verifiedFiles": 137,
+    "wheelActualScopeMembers": 58,
+    "matchingDlls": 2
+  },
+  "limitations": [
+    "LicenseRef expression records exact full originals and applicability scope; it is not a legal opinion or a statement that binary distribution obligations have all been satisfied.",
+    "No frozen product source, contract or accepted ZIP was changed; no acceptance run, Git commit or push."
+  ],
+  "distributionAllowed": false,
+  "formalAcceptance": false,
+  "productionReady": false,
+  "closed": false
+}

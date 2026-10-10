@@ -1,0 +1,20 @@
+{"profile":"core","selectedPayloadsMatched":448,"unknown":[],"missing":[]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+16 !== 17
+
+    at followupOriginals (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/license-followup-20261010/verify-license-followup.mjs:45:10)
+    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/license-followup-20261010/verify-license-followup.mjs:58:60 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 16,
+  expected: 17,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

@@ -439,6 +439,22 @@ export const LICENSE_FILE_PATTERN = /(^|\/)(LICEN[CS]E|COPYING|NOTICE|COPYRIGHT|
  * text reading decides - but `LicenseRef-` prefixes are accepted as written
  * because that is how SPDX spells "an id that is not on the list".
  */
+/** Reviewed simultaneous terms, valid only for these exact original bytes. */
+export const REVIEWED_COMPOSITE_LICENSES = [
+  {
+    name: 'sympy', version: '1.14.0', expression: 'BSD-3-Clause AND MIT',
+    evidence: 'artifacts/WB-07/license-followup-20261010/composite-review/sympy/sympy-composite-license-report.json',
+    originals: [
+      { root: 'distribution', path: 'licenses/LICENSE', bytes: 7885,
+        sha256: '07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286',
+        sourceUrl: 'https://raw.githubusercontent.com/sympy/sympy/1.14.0/LICENSE' },
+      { root: 'environment', path: 'sympy/parsing/latex/LICENSE.txt', bytes: 1075,
+        sha256: '007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1',
+        sourceUrl: 'https://raw.githubusercontent.com/sympy/sympy/1.14.0/sympy/parsing/latex/LICENSE.txt' },
+    ],
+  },
+];
+
 export const SPDX_OPERATORS = new Set(['AND', 'OR', 'WITH']);
 export const KNOWN_SPDX_IDS = new Set([
   '0BSD', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'BSL-1.0', 'CC0-1.0',

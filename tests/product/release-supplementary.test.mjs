@@ -22,6 +22,7 @@ async function fixture(t,options={}){
     [`.runtime/mineru-3.4.5-cpu/${name.replaceAll('-','_')}-${version}.dist-info/METADATA`]:`Metadata-Version: 2.1\nName: ${name}\nVersion: ${version}\n\n`,
     'references/mineru/supplemental-licenses.json':JSON.stringify(rows.map(({text,...r})=>r))};
   if(options.includeText!==false)files['references/mineru/'+path]=text;
+  Object.assign(files,options.extraFiles??{});
   const folder=await mkdtemp(join(tmpdir(),'wb07-release-supplementary-'));t.after(()=>rm(folder,{recursive:true,force:true}));
   const archive=join(folder,'fixture.zip');await writeArchive(archive,Object.entries(files).map(([p,value])=>({name:ARCHIVE_ROOT+'/'+p,...measureBuffer(Buffer.from(value),'deflate')})));
   const analysis=analyseArchive('full',archive),component=analysis.components.find(c=>c.name===name&&c.version===version);
@@ -57,4 +58,27 @@ test('cobble generic template and README remain evidence of a gap',async t=>{
   assert.equal(component.license,null);const {index,carried}=buildLicenseIndex(analysis),notice=buildNotice(analysis,carried);
   const manifest=buildManifest(analysis,{notice,licenseIndex:index,indexBytes:{bytes:0,sha256:'0'.repeat(64)},noticeBytes:{bytes:0,sha256:'0'.repeat(64)},carried,taskRow});
   assert.ok(manifest.licenseSummary.withoutSpdxId.includes(component.id));assert.ok(manifest.licenseSummary.withoutAnyLicenseEvidence.includes(component.id));
+});
+
+const sympyMain=readFileSync(new URL('../../references/release-licenses/sympy/1.14.0/LICENSE',import.meta.url),'utf8');
+const sympyLatex=readFileSync(new URL('../../references/release-licenses/sympy/1.14.0/LICENSE-latex.txt',import.meta.url),'utf8');
+async function sympyFixture(t,options={}){
+  const version=options.version??'1.14.0',root='.runtime/mineru-3.4.5-cpu',dir=`${root}/sympy-${version}.dist-info`;
+  const files={[`${dir}/licenses/LICENSE`]:options.main??sympyMain};
+  if(options.includeLatex!==false)files[`${root}/sympy/parsing/latex/LICENSE.txt`]=options.latex??sympyLatex;
+  if(options.secondRuntime){const second='.runtime/markitdown-0.1.7';files[`${second}/sympy-${version}.dist-info/METADATA`]=`Name: sympy\nVersion: ${version}\n\n`;files[`${second}/sympy-${version}.dist-info/licenses/LICENSE`]=sympyMain;files[`${second}/sympy/parsing/latex/LICENSE.txt`]=options.secondLatex??sympyLatex;}
+  return fixture(t,{name:'sympy',version,rows:[],includeText:false,extraFiles:files});
+}
+test('SymPy exact original bundle expresses simultaneously shipped BSD and MIT with AND',async t=>{
+  const {analysis,component}=await sympyFixture(t,{secondRuntime:true});assert.equal(component.license,'BSD-3-Clause AND MIT');assert.equal(component.licenseReading,'reviewed-composite-originals');
+  assert.equal(component.reviewedCompositeLicense.originals.length,4);assert.equal(component.agrees,null,'upstream free-text metadata is not a verified SPDX agreement');
+  const {index,carried}=buildLicenseIndex(analysis),notice=buildNotice(analysis,carried);assert.match(notice,/BSD-3-Clause AND MIT/);
+  for(const text of component.reviewedCompositeLicense.originals){assert.equal(index.inArchive.find(r=>r.componentId===component.id&&r.path===text.path)?.sha256,text.sha256);}
+});
+for(const [label,patch]of [
+  ['another version',{version:'1.14.1'}],['changed main original',{main:sympyMain+'\n'}],
+  ['missing LaTeX original',{includeLatex:false}],['changed LaTeX original',{latex:sympyLatex+'\n'}],
+  ['one invalid runtime copy',{secondRuntime:true,secondLatex:sympyLatex+'\n'}],
+])test(`SymPy reviewed aggregate is not inherited with ${label}`,async t=>{
+  const {component}=await sympyFixture(t,patch);assert.notEqual(component.license,'BSD-3-Clause AND MIT');assert.equal(component.reviewedCompositeLicense??null,null);
 });

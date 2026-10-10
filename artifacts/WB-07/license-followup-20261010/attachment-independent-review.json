@@ -1,0 +1,13 @@
+{
+  "reviewer": "wb07_composite_licenses",
+  "result": "no-blocking-findings",
+  "attachmentProfiles": ["core", "full"],
+  "checks": ["Manifest NOTICE/index/deliverable hashes and byte lengths independently recomputed", "17 target originals equal indexed source bytes", "No unindexed files in additional-original directory", "4 preflight protected raw files match", "Old package size and recorded identity agree with new digest evidence", "FreeType/IJG credits present", "cobble main and ICU/LLVM gates remain blocked"],
+  "extraOriginals": {"pdfium7891DependencyTexts": 15, "pdfiumBuilderLicense": 1, "inflectionHistoricalMit": 1},
+  "wholeZipRehashRepeatedByReviewer": false,
+  "minimumUpstreamMaterial": "Official build-provider resolved third-party-license manifest bound to both actual DLL SHA values: exact PDFium/ICU/LLVM/toolchain revisions plus Windows GN source/dependency and embedded ICU data listing, final linked runtime objects or response-file-to-license mapping.",
+  "officialReferences": ["https://gn.googlesource.com/gn/+/main/docs/reference.md#gn-desc", "https://llvm.org/docs/DeveloperPolicy.html#legacy-license-structure"],
+  "closed": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

@@ -1,0 +1,37 @@
+[codex-progress-bug-audit-20260918 373f5f0] fix(release): bind verified supplementary licenses by exact distribution
+ 39 files changed, 24615 insertions(+), 4 deletions(-)
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-analysis-core.json
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-analysis-full.json
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-category-assumption-failure.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-green-confirmed.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-green.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-navigation.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-real-packages.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-red-confirmed.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-red.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-release-core/THIRD_PARTY_NOTICES.md
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-core/licenses/\347\264\242\345\274\225.json"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-core/licenses/\347\273\204\344\273\266/npm-react-dom/LICENSE"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-core/licenses/\347\273\204\344\273\266/npm-react/LICENSE"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-core/licenses/\347\273\204\344\273\266/npm-scheduler/LICENSE"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-core/\345\217\221\345\270\203\346\270\205\345\215\225.json"
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-release-full/THIRD_PARTY_NOTICES.md
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-full/licenses/\347\264\242\345\274\225.json"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-full/licenses/\347\273\204\344\273\266/npm-react-dom/LICENSE"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-full/licenses/\347\273\204\344\273\266/npm-react/LICENSE"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-full/licenses/\347\273\204\344\273\266/npm-scheduler/LICENSE"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-full/licenses/\347\273\204\344\273\266/py-markitdown-0.1.7/LICENSE"
+ create mode 100644 "artifacts/WB-07/license-followup-20261010/association-release-full/\345\217\221\345\270\203\346\270\205\345\215\225.json"
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-review.json
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-source-map.json
+ create mode 100644 artifacts/WB-07/license-followup-20261010/association-verification.json
+ create mode 100644 artifacts/WB-07/license-followup-20261010/preflight.json
+ create mode 100644 artifacts/WB-07/license-followup-20261010/static-build.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/static-gates-sandbox-failure.json
+ create mode 100644 artifacts/WB-07/license-followup-20261010/static-gates.json
+ create mode 100644 artifacts/WB-07/license-followup-20261010/static-lint-sandbox-failure.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/static-lint.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/static-schema-check.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/static-typecheck.log
+ create mode 100644 artifacts/WB-07/license-followup-20261010/verify-association.mjs
+ create mode 100644 tests/product/release-supplementary.test.mjs

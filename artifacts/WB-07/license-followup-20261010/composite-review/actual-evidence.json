@@ -1,0 +1,1261 @@
+{
+  "generatedAt": "2026-10-10T14:18:53.494Z",
+  "archive": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+  "archiveReadScope": "central-directory and selected license/metadata/version/DLL members only",
+  "analysisPath": "artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-analysis-full.json",
+  "components": [
+    {
+      "id": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "kind": "distribution",
+      "version": "5.10.1",
+      "license": null,
+      "licenseReading": "multi-license-text",
+      "licenseMarkerHolds": null,
+      "declaredLicense": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "declaredLicenseRaw": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "declaredLicenseSource": "license-field",
+      "agrees": null,
+      "expressionIds": [],
+      "expressionIdsWithoutText": [],
+      "declaredLicenseFiles": 31,
+      "declaredLicenseFilesFound": 31,
+      "files": 36,
+      "bytes": 304356,
+      "licenseTexts": [
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+          "bytes": 11361,
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+          "bytes": 725,
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+          "bytes": 15140,
+          "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/catapult.txt",
+          "bytes": 1483,
+          "sha256": "f0df289ba9d03d857ad1c2f5918861376b1510b71588ffc60eff5c7a7bfedb09",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/cpu_features.txt",
+          "bytes": 12876,
+          "sha256": "af272c1b4dd08dd61d43e001d3134119d03ca7a2b057a64f7355fdf27fbea3dd",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/libunwind.txt",
+          "bytes": 16706,
+          "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt",
+          "bytes": 35867,
+          "sha256": "b3eeac3d6760b1d49f0f9de1f1004015453d3c5e9671b9ca5b307f2d22cf8bc5",
+          "license": "GPL-3.0",
+          "markers": [
+            "GPL-3.0"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+          "bytes": 1079,
+          "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+          "bytes": 6741,
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+          "bytes": 25185,
+          "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee",
+          "license": null,
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause",
+            "MIT"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+          "bytes": 1354,
+          "sha256": "5132b7530ae5acab7058634da86470d3d38bb01d70c2b67ba10c96bc62ced1af",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "bytes": 12799,
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+          "bytes": 5620,
+          "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+          "bytes": 1794,
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+          "license": "BSD-2-Clause",
+          "markers": [
+            "BSD-2-Clause"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+          "bytes": 5345,
+          "sha256": "bf5e22b9dce8464064ae17a48ea1133c3369ac9e1d80ef9e320e5219aa14ea9b",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+          "bytes": 1139,
+          "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+          "bytes": 1177,
+          "sha256": "18f922f766364a25a6327e7b1b8287d7c36cf8bbea80767d014fb453e2fe4a50",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries_musl/musl.txt",
+          "bytes": 6196,
+          "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+          "bytes": 12896,
+          "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/bigint.txt",
+          "bytes": 3367,
+          "sha256": "32759d1397d8f7b9e15ece146e4038b22b90e93b4935b5a840bcef4d2ba5ea55",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fdlibm.txt",
+          "bytes": 250,
+          "sha256": "e7115e18444dae09d17f361ddc365fb1d342640fe500796209c63f7c80dfae10",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fp16.txt",
+          "bytes": 1158,
+          "sha256": "c91377adafa2f498211a4fe017788e20c38892124673860f068f2919c289193d",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/highway.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/inspector_protocol.txt",
+          "bytes": 1537,
+          "sha256": "450ebb9e9e50c2809d9ca581931fc8946d8d5aa0c8c35aae9ac471342fe4a88e",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+          "bytes": 1059,
+          "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/strongtalk.txt",
+          "bytes": 1482,
+          "sha256": "6a585a9f466654abc8fc0829d56b1bc987e3a073d31faa03bba37d33640a23cd",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/v8.txt",
+          "bytes": 1527,
+          "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+          "bytes": 1328,
+          "sha256": "02421fcfbfb1d656ef0b6ff4cd3c39f2946f08c3219fa42db482add7ce1f53ea",
+          "license": "Zlib",
+          "markers": [
+            "Zlib"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/Apache-2.0.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+          "bytes": 1459,
+          "sha256": "a6d11f0694c0137e9b02924b9d33a159f6c72f220fa4655bb2e1ea3654377d39",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+          "bytes": 14527,
+          "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+          "license": "CC-BY-4.0",
+          "markers": [
+            "CC-BY-4.0"
+          ],
+          "subsumed": [],
+          "declared": true
+        }
+      ],
+      "textIds": [
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "CC-BY-4.0",
+        "GPL-3.0",
+        "MIT",
+        "Zlib"
+      ],
+      "supplementary": [],
+      "outsideTheArchive": false,
+      "bundleNeedle": null,
+      "why": null
+    },
+    {
+      "id": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "kind": "distribution",
+      "version": "5.13.0",
+      "license": null,
+      "licenseReading": "multi-license-text",
+      "licenseMarkerHolds": null,
+      "declaredLicense": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "declaredLicenseRaw": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "declaredLicenseSource": "license-field",
+      "agrees": null,
+      "expressionIds": [],
+      "expressionIdsWithoutText": [],
+      "declaredLicenseFiles": 19,
+      "declaredLicenseFilesFound": 19,
+      "files": 24,
+      "bytes": 211520,
+      "licenseTexts": [
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+          "bytes": 11560,
+          "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+          "bytes": 1485,
+          "sha256": "ad9a9e823df025f42389c1812eae28019f657d1ed7b3a4ebfd5010b0736a0da4",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+          "bytes": 14844,
+          "sha256": "f1b1748301cd4274f46733c218d510929661b4990855de5fc645dacd69c4371c",
+          "license": "CC-BY-4.0",
+          "markers": [
+            "CC-BY-4.0"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+          "bytes": 11564,
+          "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+          "license": "Apache-2.0",
+          "markers": [
+            "Apache-2.0"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+          "bytes": 725,
+          "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+          "bytes": 1106,
+          "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+          "bytes": 6741,
+          "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+          "bytes": 28286,
+          "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+          "license": null,
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause",
+            "MIT"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+          "bytes": 1353,
+          "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+          "bytes": 13059,
+          "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+          "bytes": 5755,
+          "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+          "license": "BSD-3-Clause",
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+          "bytes": 1794,
+          "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+          "license": "BSD-2-Clause",
+          "markers": [
+            "BSD-2-Clause"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+          "bytes": 5479,
+          "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+          "bytes": 1139,
+          "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+          "bytes": 15418,
+          "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+          "bytes": 1184,
+          "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+          "bytes": 12818,
+          "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+          "license": null,
+          "markers": [
+            "Apache-2.0",
+            "BSD-3-Clause",
+            "BSD-2-Clause"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+          "bytes": 1077,
+          "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+          "license": "MIT",
+          "markers": [
+            "MIT"
+          ],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+          "bytes": 1332,
+          "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+          "license": "Zlib",
+          "markers": [
+            "Zlib"
+          ],
+          "subsumed": [],
+          "declared": true
+        }
+      ],
+      "textIds": [
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "CC-BY-4.0",
+        "MIT",
+        "Zlib"
+      ],
+      "supplementary": [],
+      "outsideTheArchive": false,
+      "bundleNeedle": null,
+      "why": null
+    },
+    {
+      "id": "py-sympy-1.14.0",
+      "name": "sympy",
+      "kind": "distribution",
+      "version": "1.14.0",
+      "license": null,
+      "licenseReading": "no-license-text",
+      "licenseMarkerHolds": null,
+      "declaredLicense": "BSD",
+      "declaredLicenseRaw": "BSD",
+      "declaredLicenseSource": "license-field",
+      "agrees": null,
+      "expressionIds": [],
+      "expressionIdsWithoutText": [],
+      "declaredLicenseFiles": 2,
+      "declaredLicenseFilesFound": 4,
+      "files": 14,
+      "bytes": 444004,
+      "licenseTexts": [
+        {
+          "path": ".runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "bytes": 55779,
+          "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/LICENSE",
+          "bytes": 7885,
+          "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+          "license": null,
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause",
+            "MIT"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "bytes": 55779,
+          "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+          "license": null,
+          "markers": [],
+          "subsumed": [],
+          "declared": true
+        },
+        {
+          "path": ".runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/LICENSE",
+          "bytes": 7885,
+          "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+          "license": null,
+          "markers": [
+            "BSD-3-Clause",
+            "BSD-2-Clause",
+            "MIT"
+          ],
+          "subsumed": [
+            "BSD-2-Clause"
+          ],
+          "declared": true
+        }
+      ],
+      "textIds": [],
+      "supplementary": [],
+      "outsideTheArchive": false,
+      "bundleNeedle": null,
+      "why": null
+    }
+  ],
+  "entries": [
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/METADATA",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/METADATA",
+      "bytes": 67655,
+      "sha256": "77230dd502a7693f2a713566263247dd13f8749b5677f5050f22d19bbe37ceba",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+      "bytes": 1485,
+      "sha256": "ad9a9e823df025f42389c1812eae28019f657d1ed7b3a4ebfd5010b0736a0da4",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+      "bytes": 14844,
+      "sha256": "f1b1748301cd4274f46733c218d510929661b4990855de5fc645dacd69c4371c",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+      "bytes": 11564,
+      "sha256": "f54fff0b905df5b3464527c652a30e903b172d6dcab4d89b5e6f105d5e4a4603",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+      "bytes": 1106,
+      "sha256": "bf1b57355feca8fce77ee95f48002f8d4789fb71b30ec7599c06cda4901fbb2b",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+      "bytes": 6741,
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+      "bytes": 28286,
+      "sha256": "93679f4389d53b6835d89843f251844fb9bc455b35bab036d3c8e7abe497a47a",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+      "bytes": 1353,
+      "sha256": "7312b68c5b25e9bf2b828706fb4e29588f22705112f411fd42e1f7d84c3d139a",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+      "bytes": 13059,
+      "sha256": "db16a04128171879c60708d171b88d97345a2dd20f9bfc173680a4497c73f704",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+      "bytes": 5755,
+      "sha256": "be2b2b5ab168bce87bc3e31f2a5c5adba4b7f6e9e51d618e958d1d46972ebd95",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+      "bytes": 1794,
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+      "bytes": 5479,
+      "sha256": "452390433ba0f88aa3e2b122c647741b72a0c117cd6ed7a329b49785aecb5511",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+      "bytes": 1139,
+      "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+      "bytes": 15418,
+      "sha256": "3b6226c32e168c83b891d8d6f0d3c29c2116dc3ef93dc93c307b54f279ecf383",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+      "bytes": 1184,
+      "sha256": "8854f4388f1ca13b3ad9baa42e95f5546b4c0b17109c159256d3eca7be39b09b",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+      "bytes": 12818,
+      "sha256": "961eacd9633fff6d051db7208b755e9210e30efac7adec3e6a6d52798f0ccf0e",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+      "bytes": 1077,
+      "sha256": "c172a0ba936ff31230febb5dad869e25cb7c1a07480c7a381be8cf011bb52719",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2-5.13.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt",
+      "bytes": 1332,
+      "sha256": "33fd641c9f3b0e0be64bc78fea9e94807674cdd70c48477599226cb8956565fe",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2/version.json",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2/version.json",
+      "bytes": 171,
+      "sha256": "f78cf951e040056caf785ef3e5fe4bb4e7b9291178e270ce2d1eb1391d2d8cb5",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2/version.py",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2/version.py",
+      "bytes": 2779,
+      "sha256": "722db25612df52d609dc30c0a4aa74dda5210befd723fdf2ac3994effaf66ce8",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2_raw/pdfium.dll",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2_raw/pdfium.dll",
+      "bytes": 7260672,
+      "sha256": "fb898a1f5ace57805834f390407500bdb6ef93eff326a252ad334a8aae809d8e",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2_raw/version.json",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2_raw/version.json",
+      "bytes": 152,
+      "sha256": "2b991c18a17ecbc862e5464aaad30ebdde2d5c9fbd1a65b0e9e2e1e57cf99194",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/pypdfium2_raw/version.py",
+      "localFile": "actual/.runtime/markitdown-0.1.7/pypdfium2_raw/version.py",
+      "bytes": 2664,
+      "sha256": "650422c7beaa6b233576531011a4a478eb3b73dc319febc5acd46c24b55ac241",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/METADATA",
+      "localFile": "actual/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/METADATA",
+      "bytes": 12816,
+      "sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/AUTHORS",
+      "localFile": "actual/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/AUTHORS",
+      "bytes": 55779,
+      "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/LICENSE",
+      "localFile": "actual/.runtime/markitdown-0.1.7/sympy-1.14.0.dist-info/licenses/LICENSE",
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/METADATA",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/METADATA",
+      "bytes": 70259,
+      "sha256": "80f142339fc5b3373d0656ba87931705c8907ccf435dba7f71b72ffc579d9fb8",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/abseil.txt",
+      "bytes": 11361,
+      "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/agg23.txt",
+      "bytes": 725,
+      "sha256": "c110d3ea2ad77467ce0dcff7d3337e6c8be8049a5103f4b9bd5fd911a77972e5",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt",
+      "bytes": 15140,
+      "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/catapult.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/catapult.txt",
+      "bytes": 1483,
+      "sha256": "f0df289ba9d03d857ad1c2f5918861376b1510b71588ffc60eff5c7a7bfedb09",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/cpu_features.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/cpu_features.txt",
+      "bytes": 12876,
+      "sha256": "af272c1b4dd08dd61d43e001d3134119d03ca7a2b057a64f7355fdf27fbea3dd",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/libunwind.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/android/libunwind.txt",
+      "bytes": 16706,
+      "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt",
+      "bytes": 35867,
+      "sha256": "b3eeac3d6760b1d49f0f9de1f1004015453d3c5e9671b9ca5b307f2d22cf8bc5",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/fast_float.txt",
+      "bytes": 1079,
+      "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/freetype.txt",
+      "bytes": 6741,
+      "sha256": "f4b133e25df1f86ad3ffea453aa0e613f0474f34778dbbb3e437e7b2724937d8",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/icu.txt",
+      "bytes": 25185,
+      "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/lcms.txt",
+      "bytes": 1354,
+      "sha256": "5132b7530ae5acab7058634da86470d3d38bb01d70c2b67ba10c96bc62ced1af",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg",
+      "bytes": 12799,
+      "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md",
+      "bytes": 5620,
+      "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt",
+      "bytes": 1794,
+      "sha256": "c5ab0890a737c2dfa7ba675036554f6d17741d98629b0c2a145354d00617e6b2",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libpng.txt",
+      "bytes": 5345,
+      "sha256": "bf5e22b9dce8464064ae17a48ea1133c3369ac9e1d80ef9e320e5219aa14ea9b",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/libtiff.txt",
+      "bytes": 1139,
+      "sha256": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt",
+      "bytes": 1177,
+      "sha256": "18f922f766364a25a6327e7b1b8287d7c36cf8bbea80767d014fb453e2fe4a50",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries_musl/musl.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium-binaries_musl/musl.txt",
+      "bytes": 6196,
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/pdfium.txt",
+      "bytes": 12896,
+      "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/bigint.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/bigint.txt",
+      "bytes": 3367,
+      "sha256": "32759d1397d8f7b9e15ece146e4038b22b90e93b4935b5a840bcef4d2ba5ea55",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fdlibm.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fdlibm.txt",
+      "bytes": 250,
+      "sha256": "e7115e18444dae09d17f361ddc365fb1d342640fe500796209c63f7c80dfae10",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fp16.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/fp16.txt",
+      "bytes": 1158,
+      "sha256": "c91377adafa2f498211a4fe017788e20c38892124673860f068f2919c289193d",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/highway.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/highway.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/inspector_protocol.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/inspector_protocol.txt",
+      "bytes": 1537,
+      "sha256": "450ebb9e9e50c2809d9ca581931fc8946d8d5aa0c8c35aae9ac471342fe4a88e",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/simdutf.txt",
+      "bytes": 1059,
+      "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/strongtalk.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/strongtalk.txt",
+      "bytes": 1482,
+      "sha256": "6a585a9f466654abc8fc0829d56b1bc987e3a073d31faa03bba37d33640a23cd",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/v8.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/v8_xfa/v8.txt",
+      "bytes": 1527,
+      "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/BUILD_LICENSES/zlib.txt",
+      "bytes": 1328,
+      "sha256": "02421fcfbfb1d656ef0b6ff4cd3c39f2946f08c3219fa42db482add7ce1f53ea",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/Apache-2.0.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+      "bytes": 1459,
+      "sha256": "a6d11f0694c0137e9b02924b9d33a159f6c72f220fa4655bb2e1ea3654377d39",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2-5.10.1.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+      "bytes": 14527,
+      "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2/version.json",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2/version.json",
+      "bytes": 161,
+      "sha256": "0dff5295ec9753f8e71571e4b8f53741c6868550c922507ff850ac6e405957fa",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2/version.py",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2/version.py",
+      "bytes": 2707,
+      "sha256": "61a9a45801e7afcf8a59bb4b3a740df5fb782142b11b7fac811302937f56aedf",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/pdfium.dll",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/pdfium.dll",
+      "bytes": 7213568,
+      "sha256": "e66bd5aefc2829f12ef41227f83a6ec6d60673ec77ef64153a05e7ffbae9072e",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/version.json",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/version.json",
+      "bytes": 143,
+      "sha256": "aebe785f5c5dee139b8239083cfef72a09d18030b2d7b247ab2b280eed18c9c3",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/version.py",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/pypdfium2_raw/version.py",
+      "bytes": 2573,
+      "sha256": "873743f830681b1070c5a6e3ad48298ede926ba87e5527e65beafe5cf5409ee4",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/METADATA",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/METADATA",
+      "bytes": 12816,
+      "sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/AUTHORS",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/AUTHORS",
+      "bytes": 55779,
+      "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    },
+    {
+      "archiveMember": "法律文书脱敏助手-便携版/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/LICENSE",
+      "localFile": "actual/.runtime/mineru-3.4.5-cpu/packages/sympy-1.14.0.dist-info/licenses/LICENSE",
+      "bytes": 7885,
+      "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286",
+      "crcAgrees": true,
+      "sizeAgrees": true
+    }
+  ]
+}

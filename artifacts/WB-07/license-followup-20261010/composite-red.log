@@ -1,0 +1,49 @@
+✔ loguru same-version verified upstream original determines the delivered license (28.3923ms)
+✔ tokenizers same-version verified upstream original determines the delivered license (11.4081ms)
+✔ supplementary evidence cannot resolve license with different version (9.6423ms)
+✔ supplementary evidence cannot resolve license with different package (9.4567ms)
+✔ supplementary evidence cannot resolve license with wrong digest (9.3022ms)
+✔ supplementary evidence cannot resolve license with missing original (8.4245ms)
+✔ supplementary evidence cannot resolve license with missing source URL (8.9681ms)
+✔ supplementary evidence cannot resolve license with README instead of original (8.4917ms)
+✔ supplementary evidence cannot resolve license with generic copyright placeholders (12.1896ms)
+✔ supplementary evidence cannot resolve license with undeclared LICENSE (9.1659ms)
+✔ normalised distribution spelling still requires the exact declared version (8.5814ms)
+✔ conflicting declarations for the same original cannot resolve license (9.55ms)
+✔ cobble generic template and README remain evidence of a gap (9.2173ms)
+✖ SymPy exact original bundle expresses simultaneously shipped BSD and MIT with AND (10.755ms)
+✔ SymPy reviewed aggregate is not inherited with another version (10.4632ms)
+✔ SymPy reviewed aggregate is not inherited with changed main original (9.3289ms)
+✔ SymPy reviewed aggregate is not inherited with missing LaTeX original (8.6713ms)
+✔ SymPy reviewed aggregate is not inherited with changed LaTeX original (8.0396ms)
+✔ SymPy reviewed aggregate is not inherited with one invalid runtime copy (9.7123ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.2343
+
+✖ failing tests:
+
+test at tests\product\release-supplementary.test.mjs:72:1
+✖ SymPy exact original bundle expresses simultaneously shipped BSD and MIT with AND (10.755ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'BSD-3-Clause AND MIT'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/release-supplementary.test.mjs:73:80)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'BSD-3-Clause AND MIT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

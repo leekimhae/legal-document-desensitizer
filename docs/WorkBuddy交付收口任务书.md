@@ -109,7 +109,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-06：完成候选源码的全量验证
 
-状态：进行中（2026-10-09）。旧候选 b10e6ef 的 fresh 3,490/3,490、414/414、20/20 自检及另行收口契约 13/13 通过，但独立 pnpm test 出现 readiness TIMEOUT。用户已确认有界准备/授权期限修复；新源码纯行为 41/41、真实授权 33/33、静态/构建及原 v1 原生区域链定点 1/1 通过，退出与清理完成；新包及新源码全量门禁尚待完成，旧读数不继承。见 [WB-06 验收](verification/WB-06-验收.md)。closed=false、productionReady=false、powerLossTested=false，不进入 WB-07。
+状态：已收口（2026-10-10，本机 Windows 合成验收）。新实际包四阶段及十个契约 29/29、当前前置、完整 fresh 3,515/3,515（414/414 目标、20/20 自检及另行 13 项收口断言）、独立 pnpm test 产品 1,928/1,928 与 Demo 81/81、四项静态门禁及最终独立核验全部通过；无失败/取消/跳过，来源 1,319 项一致，自有 Temp/缓存已删除，原生进程 0。旧候选读数与失败回执保留，不继承或回填。见 [WB-06 验收](verification/WB-06-验收.md) 与 [正式回执](../artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/final-acceptance.json)。closed=true、formalAcceptance=true、productionReady=false、powerLossTested=false；WB-07 未开展。
 
 依赖：WB-05。对应 T09.1/T09.2 与各受影响模块。
 

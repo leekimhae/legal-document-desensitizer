@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-06",
+  "kind": "root-current-source-and-metadata-verification",
+  "status": "passed",
+  "current": true,
+  "verifiedAt": "2026-10-10T12:43:54.921Z",
+  "candidateHead": "58dc95719422e60831a9e6cbd9ad4b4f384ba035",
+  "sourceCount": 1319,
+  "inventorySha256": "0159a9adb37797f157b76e37960203fe20ee378b90f1e26cce2c6d910df46b55",
+  "generatedPayloadCount": 30,
+  "sourceEqual": true,
+  "sourceDrift": [],
+  "protectedRawCount": 477,
+  "protectedRawUnchanged": true,
+  "rootFormalReceipt": {
+    "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/final-acceptance.json",
+    "sha256": "84e3131ba3788ad085d3553a7944eca99d5e5a282ad1c81a814dcfdac5eae894"
+  },
+  "evidenceChecker": {
+    "path": "artifacts/WB-06/closeout-resume-b067205c-b281-463e-bd18-3532ac71a223/status.json",
+    "sha256": "124e98e3c9dbec654b349d1d7b17621742a11509eb8e96074a90611b8bb4e37f",
+    "status": "checks-passed",
+    "originalClosed": false,
+    "originalFormalAcceptance": false
+  },
+  "independentReview": {
+    "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/independent-final-review.json",
+    "sha256": "b96270367c5a227b2b2ed3c80dca76d1165126bc8b6ed37be3ba2345e65b2364",
+    "completedAt": "2026-10-10T12:27:45.233Z",
+    "verdict": "no-blocking-findings"
+  },
+  "canonicalReport": {
+    "path": "artifacts/T09.1/full-regression-acceptance.json",
+    "sha256": "8937a9e0edea3bbe1968177570ad36d313376cfbfa23772fc2d7a20f2ee75080"
+  },
+  "metadataFiles": [
+    {
+      "path": "README.md",
+      "sha256": "aae73b38eceee2052cbdfe47b63a913384feb8809dc131a7febf96a9f08176f3",
+      "inSourceMap": false,
+      "inProtectedRaw": false
+    },
+    {
+      "path": "docs/WorkBuddy交付收口任务书.md",
+      "sha256": "6ca42f339dd6278b240d6d894aea543054751df62d633f17972c981c619e36bc",
+      "inSourceMap": false,
+      "inProtectedRaw": false
+    },
+    {
+      "path": "docs/verification/WB-06-验收.md",
+      "sha256": "0e2c456e8cf1848fcaedc5421b8ea1120625bf2cd3cc6fc8838be2eba67df002",
+      "inSourceMap": false,
+      "inProtectedRaw": false
+    },
+    {
+      "path": "docs/操作日志.md",
+      "sha256": "38c38119320a0e80376be2fe131f2e125421d1882d3185110645371938ed330f",
+      "inSourceMap": false,
+      "inProtectedRaw": false
+    }
+  ],
+  "navigationTest": {
+    "path": "tests/product/project-navigation.test.mjs",
+    "exitCode": 0,
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "logPath": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/metadata-navigation.log",
+    "logSha256": "6a141dd5ee629c5f95132bfb8746aae0ef984b1daf2497d70ed267e9a1af3a74"
+  },
+  "currentSourceLog": {
+    "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/metadata-source.log",
+    "sha256": "8d647306a16375ac95d8532e9a4ae23ef4b9d66352db4f44ea9f850f1db23d57",
+    "exitCode": 0
+  },
+  "jsonConsistency": "passed",
+  "diffCheck": {
+    "exitCode": 0,
+    "scope": [
+      "README.md",
+      "docs/WorkBuddy交付收口任务书.md",
+      "docs/verification/WB-06-验收.md",
+      "docs/操作日志.md"
+    ]
+  },
+  "cleanup": {
+    "nativeAfter": [],
+    "workspaceDirectoriesEqualBaseline": true,
+    "addedWorkspaceDirectories": {
+      ".runtime": [],
+      ".runtime/case-engine-recovery": [],
+      ".runtime/t032-native-fixture": []
+    },
+    "isolatedRootsAbsent": true
+  },
+  "closed": true,
+  "formalAcceptance": true,
+  "productionReady": false,
+  "powerLossTested": false,
+  "wb07Started": false,
+  "localCommit": "回滚提交为包含本记录和正式回执的本地 Git commit；提交自身哈希不回写文件。"
+}

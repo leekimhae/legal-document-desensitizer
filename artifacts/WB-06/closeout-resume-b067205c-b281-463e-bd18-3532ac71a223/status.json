@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-06",
+  "runId": "b067205c-b281-463e-bd18-3532ac71a223",
+  "status": "checks-passed",
+  "scope": "independent-evidence-prerequisites-only",
+  "candidateHead": "58dc95719422e60831a9e6cbd9ad4b4f384ba035",
+  "productCandidateHead": "25c8ba0fb7f13c3ad05472ac21f4b70aac44cb71",
+  "sourceCount": 1319,
+  "inventorySha256": "0159a9adb37797f157b76e37960203fe20ee378b90f1e26cce2c6d910df46b55",
+  "manifest": {
+    "path": "artifacts/WB-06/closeout-resume-b067205c-b281-463e-bd18-3532ac71a223/manifest.json",
+    "sha256": "129b3387eb4dbb5eaa3a08d42c6087e0358e9260627ca39e00f23dc80c995994"
+  },
+  "checkerSha256": "78d3253ebf5e2fb7dd8a5e5f746ad733befa1bbca6e9305758df9c0cafd19968",
+  "inputs": {
+    "freeze": {
+      "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/freeze.json",
+      "sha256": "af6a259f9ab47e4225ba6d4c9c48d1a6dc39962e63fa041e69743317e11c23dc"
+    },
+    "fullStatus": {
+      "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/status.json",
+      "sha256": "1bd276d5b6e988d12f2b21dedeb1026780ec3ade893e346952486d2ce609d603"
+    },
+    "packageStatus": {
+      "path": "artifacts/WB-06/package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c/status.json",
+      "sha256": "5848cb4c65864675df863ade563e3f0fef79d99e255a6917008cd77f65f486a4"
+    },
+    "packageCandidate": {
+      "path": "artifacts/WB-06/package-resume-7368637d-fbcb-45ae-a4d6-3c279c0f735c/candidate.json",
+      "sha256": "f519ae95e0204a51ec3983b4f2a54b6e68c933e41a79e44087efff213b76524f"
+    },
+    "nativeStatus": {
+      "path": "artifacts/WB-06/native-prepare-8d278542-dbb3-49fd-b9e0-2b3744c91fc8/status.json",
+      "sha256": "4ee24115d6eaabe71866bc68f509e8fab7f64edf6218cef5ba5ee3935d87e4ad"
+    },
+    "t032Result": {
+      "path": "artifacts/WB-06/preflight-06e30f97-e634-4154-9fee-03c8870f719b/t032-result.json",
+      "sha256": "809ee50483512f2ed5c8dcb5c04ace06a5f29fffc549c166765a347cb3c2671f"
+    },
+    "t032Cleanup": {
+      "path": "artifacts/WB-06/preflight-06e30f97-e634-4154-9fee-03c8870f719b/t032-cleanup.json",
+      "sha256": "4f6a1f4ff8be50903a1ce65bd3e321e17c03d7e59c576e5342a4cb1bb67fd60f"
+    },
+    "t032Log": {
+      "path": "artifacts/WB-06/preflight-06e30f97-e634-4154-9fee-03c8870f719b/t032-native-tree.log",
+      "sha256": "4f042d22c2f0f0f73ff74d3a9d9c6f3ed76564fc4554320cc7a430b28e5979d5"
+    },
+    "t032Contract": {
+      "path": "artifacts/WB-06/preflight-06e30f97-e634-4154-9fee-03c8870f719b/t032-contract.log",
+      "sha256": "9ab1fa31acac76ac77d5a2bfa3067c738b983f506a680167dd30c365c21128d3"
+    },
+    "t032Receipt": {
+      "path": "artifacts/WB-06/closeout-inputs-20261010/t032-current-native-tree.json",
+      "sha256": "803c94a76e9a0b0692f4dd79acede24471bb40a530989e4b843fd151802c30ec"
+    },
+    "t092Result": {
+      "path": "artifacts/WB-06/preflight-06e30f97-e634-4154-9fee-03c8870f719b/t092-result.json",
+      "sha256": "b88dfdd74362197d9a3fb90e415e2f8508c3963f97a666f49bf0c988b0bba730"
+    },
+    "t092Log": {
+      "path": "artifacts/WB-06/preflight-06e30f97-e634-4154-9fee-03c8870f719b/t092-environment.log",
+      "sha256": "7cb687244e0cd3039e4e3bd3bfde1f9cc2124eeae532993b4052ace6e27c2595"
+    },
+    "t092Contract": {
+      "path": "artifacts/WB-06/preflight-06e30f97-e634-4154-9fee-03c8870f719b/t092-contract.log",
+      "sha256": "51e8d09246f505855dde5d899259a911d261c5cb9cd66f072b5d10ef7a5e2c48"
+    },
+    "t092Receipt": {
+      "path": "artifacts/WB-06/closeout-inputs-20261010/t092-current-environment.json",
+      "sha256": "9a94e0fe9896fe474a8ed73e61fafdc0d27af869ab0af4c231ba80626e75f05c"
+    },
+    "preflightStatus": {
+      "path": "artifacts/WB-06/preflight-06e30f97-e634-4154-9fee-03c8870f719b/status.json",
+      "sha256": "23c103c2759c1376ac74f6bcd61f7baf009bf7d71c12211a39402cf441ea9b7f"
+    },
+    "finalReview": {
+      "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/independent-final-review.json",
+      "sha256": "b96270367c5a227b2b2ed3c80dca76d1165126bc8b6ed37be3ba2345e65b2364"
+    }
+  },
+  "nativeTarget": {
+    "runId": "8d278542-dbb3-49fd-b9e0-2b3744c91fc8",
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "actualPackage": {
+    "runId": "a4323641-bd8b-43bb-a436-90df3c40e83d",
+    "reportSha256": "6f187914e934b62426364a1e629a8f6116c8bb256efe32c850df67d3a8c20984",
+    "archive": {
+      "path": "releases/portable/legal-redactor-portable-full-wb05-candidate.zip",
+      "before": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+      "after": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9"
+    },
+    "sourceBindings": 303,
+    "payloadBindings": 358
+  },
+  "full": {
+    "runId": "32fb1e91-3f63-481e-8ad4-5913077ce8f1",
+    "status": "passed",
+    "reportSha256": "8937a9e0edea3bbe1968177570ad36d313376cfbfa23772fc2d7a20f2ee75080",
+    "casesRead": 3515,
+    "casesPassed": 3515,
+    "filesMeasured": 414,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "closingContract": {
+      "checkId": "the-artifact-satisfies-its-own-contract-test",
+      "detail": "tests/product/full-regression-acceptance-contract.test.mjs 在本次运行刚写下的产物上通过（13 项断言）",
+      "assertionsReported": 13
+    },
+    "uniqueTestFiles": 409,
+    "byCategory": [
+      {
+        "name": "单元",
+        "tests": 1305,
+        "pass": 1305,
+        "targets": 125
+      },
+      {
+        "name": "契约",
+        "tests": 665,
+        "pass": 665,
+        "targets": 98
+      },
+      {
+        "name": "集成",
+        "tests": 728,
+        "pass": 728,
+        "targets": 115
+      },
+      {
+        "name": "端到端",
+        "tests": 69,
+        "pass": 69,
+        "targets": 11
+      },
+      {
+        "name": "隐私",
+        "tests": 590,
+        "pass": 590,
+        "targets": 57
+      },
+      {
+        "name": "恶意文件",
+        "tests": 158,
+        "pass": 158,
+        "targets": 8
+      }
+    ]
+  },
+  "literalPnpmTest": {
+    "product": {
+      "tests": 1928,
+      "pass": 1928,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "demo": {
+      "tests": 81,
+      "pass": 81,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "staticGates": [
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "logSha256": "53dd94b5a26641a7a50d2cd99308eef916c3489c48310d1d52d51f8a6a73cd95"
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "logSha256": "37ea9de671927fa03e81263ac6c6a0c3923e389501106b68899ffcbcda065326"
+    },
+    {
+      "name": "schema-check",
+      "exitCode": 0,
+      "logSha256": "072e25fc457b8324b5e078abcbd2967cb96410a29a8476d9cacfdeaa94980f20"
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "logSha256": "187e3a067bca9d9431210af2be0ca651be179321d2e3b744c1ed5f755369dc71"
+    }
+  ],
+  "namedPrerequisites": {
+    "t032": {
+      "modes": [
+        "terminate",
+        "parent-eof",
+        "host-kill",
+        "bad-header",
+        "bad-type"
+      ],
+      "contract": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "t092": {
+      "probes": 20,
+      "checks": 18,
+      "contract": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  },
+  "finalIndependentReview": {
+    "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/independent-final-review.json",
+    "sha256": "b96270367c5a227b2b2ed3c80dca76d1165126bc8b6ed37be3ba2345e65b2364",
+    "reviewer": "Codex independent agent /root/short_package_driver/runtime_budget_review"
+  },
+  "cleanupEvidenceValidated": true,
+  "sourcePayloadIdentityValidated": true,
+  "oldRawHashesValidated": true,
+  "checkedAt": "2026-10-10T12:29:46.666Z",
+  "closed": false,
+  "formalAcceptance": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "wb07Started": false,
+  "remainingGate": "root must decide formal closure, update unbound documentation, verify final current identity, and commit locally"
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-06",
+  "kind": "freeze-assembly-correction",
+  "createdAt": "2026-10-10T03:39:56.515Z",
+  "firstAttempt": {
+    "exitCode": 1,
+    "reason": "own final run directory found in historical maps",
+    "freezeWritten": false,
+    "acceptanceStarted": false
+  },
+  "excluded": [
+    "artifacts/T09.1/full-regression-acceptance.json",
+    "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/draft-review.md",
+    "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/run-frozen.mjs",
+    "docs/verification/WB-06-验收.md",
+    "docs/操作日志.md"
+  ],
+  "driverBoundSeparately": true
+}

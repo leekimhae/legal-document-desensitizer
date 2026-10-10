@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-06",
+  "kind": "root-formal-local-synthetic-acceptance",
+  "runId": "32fb1e91-3f63-481e-8ad4-5913077ce8f1",
+  "status": "passed-local-synthetic",
+  "current": true,
+  "closed": true,
+  "formalAcceptance": true,
+  "productionReady": false,
+  "powerLossTested": false,
+  "wb07Started": false,
+  "scope": "本机 Windows 合成材料的候选源码全量验证收口",
+  "limit": "断网采用子进程 socket 拒绝；普通权限为当前非提升 UAC 令牌；中文长路径使用真实文件系统；磁盘不足为 ENOSPC 注入；杀毒拦截仅真实独占文件锁及只读属性，未声称实际杀毒产品联调、真实满盘、生产语料或真实断电验收。",
+  "acceptedAt": "2026-10-10T12:33:02.000Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.19.0",
+    "pnpm": "11.25.0",
+    "pnpm_config_verify_deps_before_run": "warn"
+  },
+  "sourceIdentity": {
+    "sourceCount": 1319,
+    "inventorySha256": "0159a9adb37797f157b76e37960203fe20ee378b90f1e26cce2c6d910df46b55",
+    "freeze": {
+      "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/freeze.json",
+      "sha256": "af6a259f9ab47e4225ba6d4c9c48d1a6dc39962e63fa041e69743317e11c23dc"
+    },
+    "acceptedCandidateHead": "58dc95719422e60831a9e6cbd9ad4b4f384ba035",
+    "productFixHead": "25c8ba0fb7f13c3ad05472ac21f4b70aac44cb71",
+    "packageCandidateHead": "4ebd898702cb21def389b9c3f3965326d36e03f6",
+    "sourcesEqual": true,
+    "sourceDrift": [],
+    "bindingRule": "原生定点、构建、实际包和六门禁保留各自 HEAD；核对同一完整来源清单及 Git 祖先关系，不要求各层 HEAD 相同。最终本地元数据提交以包含本回执的 Git commit 为回滚依据。"
+  },
+  "sixGates": {
+    "runId": "32fb1e91-3f63-481e-8ad4-5913077ce8f1",
+    "status": "passed",
+    "startedAt": "2026-10-10T03:41:12.993Z",
+    "endedAt": "2026-10-10T12:13:23.835Z",
+    "exitCode": 0,
+    "signal": null,
+    "statusReceipt": {
+      "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/status.json",
+      "sha256": "1bd276d5b6e988d12f2b21dedeb1026780ec3ade893e346952486d2ce609d603"
+    },
+    "steps": [
+      {
+        "name": "full-regression",
+        "status": "passed",
+        "startedAt": "2026-10-10T03:41:14.061Z",
+        "endedAt": "2026-10-10T08:02:28.012Z",
+        "exitCode": 0,
+        "signal": null,
+        "launchError": null,
+        "log": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/full-regression.log",
+          "sha256": "818a3991944db4573c750ace5b0a1c2c79e04a57dd9a7f27c575b677f624077d"
+        },
+        "isolatedReceipt": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/full-regression.isolated.json",
+          "sha256": "77dd98705dcc88cd13e3a97d4bbc189d3f331e3949e9b4a1b2c0d5038462bf54"
+        },
+        "sourceDrift": [],
+        "nativeAfter": []
+      },
+      {
+        "name": "test",
+        "status": "passed",
+        "startedAt": "2026-10-10T08:02:28.612Z",
+        "endedAt": "2026-10-10T12:12:59.727Z",
+        "exitCode": 0,
+        "signal": null,
+        "launchError": null,
+        "log": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/test.log",
+          "sha256": "f77ba16617ee6342569566217ac12d6d6ba75a41253345e89417b21c6d7f4048"
+        },
+        "isolatedReceipt": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/test.isolated.json",
+          "sha256": "5620f43f2ec58063abe32319c946aed3391dabcea95a5a9aac37728f8ca3cec3"
+        },
+        "sourceDrift": [],
+        "nativeAfter": []
+      },
+      {
+        "name": "lint",
+        "status": "passed",
+        "startedAt": "2026-10-10T12:13:00.349Z",
+        "endedAt": "2026-10-10T12:13:01.697Z",
+        "exitCode": 0,
+        "signal": null,
+        "launchError": null,
+        "log": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/lint.log",
+          "sha256": "53dd94b5a26641a7a50d2cd99308eef916c3489c48310d1d52d51f8a6a73cd95"
+        },
+        "isolatedReceipt": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/lint.isolated.json",
+          "sha256": "c2f94536cf549ca14b77913dafc1fb029f3f46409bbcbd86f42a83393e2a7332"
+        },
+        "sourceDrift": [],
+        "nativeAfter": []
+      },
+      {
+        "name": "typecheck",
+        "status": "passed",
+        "startedAt": "2026-10-10T12:13:02.387Z",
+        "endedAt": "2026-10-10T12:13:08.954Z",
+        "exitCode": 0,
+        "signal": null,
+        "launchError": null,
+        "log": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/typecheck.log",
+          "sha256": "37ea9de671927fa03e81263ac6c6a0c3923e389501106b68899ffcbcda065326"
+        },
+        "isolatedReceipt": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/typecheck.isolated.json",
+          "sha256": "d2757f21f887be1d262dfbe52d8e1066d304a6de31047d28f8ab3710c68975db"
+        },
+        "sourceDrift": [],
+        "nativeAfter": []
+      },
+      {
+        "name": "schema-check",
+        "status": "passed",
+        "startedAt": "2026-10-10T12:13:09.578Z",
+        "endedAt": "2026-10-10T12:13:11.3Z",
+        "exitCode": 0,
+        "signal": null,
+        "launchError": null,
+        "log": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/schema-check.log",
+          "sha256": "072e25fc457b8324b5e078abcbd2967cb96410a29a8476d9cacfdeaa94980f20"
+        },
+        "isolatedReceipt": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/schema-check.isolated.json",
+          "sha256": "b339d2b2adf5e351f00592413b7fc25945a7662012756b7d38dc6fb499fbb319"
+        },
+        "sourceDrift": [],
+        "nativeAfter": []
+      },
+      {
+        "name": "build",
+        "status": "passed",
+        "startedAt": "2026-10-10T12:13:11.887Z",
+        "endedAt": "2026-10-10T12:13:22.58Z",
+        "exitCode": 0,
+        "signal": null,
+        "launchError": null,
+        "log": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/build.log",
+          "sha256": "187e3a067bca9d9431210af2be0ca651be179321d2e3b744c1ed5f755369dc71"
+        },
+        "isolatedReceipt": {
+          "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/build.isolated.json",
+          "sha256": "c4a4785387281500823e1acd929ee7a8dc80e1e47f64d53220742b3d535ce14c"
+        },
+        "sourceDrift": [],
+        "nativeAfter": []
+      }
+    ]
+  },
+  "fullRegression": {
+    "runId": "32fb1e91-3f63-481e-8ad4-5913077ce8f1",
+    "status": "passed",
+    "reportSha256": "8937a9e0edea3bbe1968177570ad36d313376cfbfa23772fc2d7a20f2ee75080",
+    "casesRead": 3515,
+    "casesPassed": 3515,
+    "filesMeasured": 414,
+    "checksPassed": 20,
+    "checksTotal": 20,
+    "closingContract": {
+      "checkId": "the-artifact-satisfies-its-own-contract-test",
+      "detail": "tests/product/full-regression-acceptance-contract.test.mjs 在本次运行刚写下的产物上通过（13 项断言）",
+      "assertionsReported": 13
+    },
+    "uniqueTestFiles": 409,
+    "byCategory": [
+      {
+        "name": "单元",
+        "tests": 1305,
+        "pass": 1305,
+        "targets": 125
+      },
+      {
+        "name": "契约",
+        "tests": 665,
+        "pass": 665,
+        "targets": 98
+      },
+      {
+        "name": "集成",
+        "tests": 728,
+        "pass": 728,
+        "targets": 115
+      },
+      {
+        "name": "端到端",
+        "tests": 69,
+        "pass": 69,
+        "targets": 11
+      },
+      {
+        "name": "隐私",
+        "tests": 590,
+        "pass": 590,
+        "targets": 57
+      },
+      {
+        "name": "恶意文件",
+        "tests": 158,
+        "pass": 158,
+        "targets": 8
+      }
+    ],
+    "wrapperRunId": "32fb1e91-3f63-481e-8ad4-5913077ce8f1",
+    "reportIdentity": {
+      "channel": "wb06-final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1",
+      "sha256": "8937a9e0edea3bbe1968177570ad36d313376cfbfa23772fc2d7a20f2ee75080",
+      "reportRunIdPresent": false
+    },
+    "fresh": true,
+    "carried": [],
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "timeouts": 0,
+    "crashes": 0,
+    "pending": 0,
+    "canonicalReport": "artifacts/T09.1/full-regression-acceptance.json"
+  },
+  "literalPnpmTest": {
+    "product": {
+      "tests": 1928,
+      "pass": 1928,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "demo": {
+      "tests": 81,
+      "pass": 81,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "command": "pnpm test",
+    "exitCode": 0,
+    "signal": null
+  },
+  "staticGates": [
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "logSha256": "53dd94b5a26641a7a50d2cd99308eef916c3489c48310d1d52d51f8a6a73cd95"
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "logSha256": "37ea9de671927fa03e81263ac6c6a0c3923e389501106b68899ffcbcda065326"
+    },
+    {
+      "name": "schema-check",
+      "exitCode": 0,
+      "logSha256": "072e25fc457b8324b5e078abcbd2967cb96410a29a8476d9cacfdeaa94980f20"
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "logSha256": "187e3a067bca9d9431210af2be0ca651be179321d2e3b744c1ed5f755369dc71"
+    }
+  ],
+  "nativeTarget": {
+    "runId": "8d278542-dbb3-49fd-b9e0-2b3744c91fc8",
+    "counts": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "actualPackage": {
+    "runId": "a4323641-bd8b-43bb-a436-90df3c40e83d",
+    "reportSha256": "6f187914e934b62426364a1e629a8f6116c8bb256efe32c850df67d3a8c20984",
+    "archive": {
+      "path": "releases/portable/legal-redactor-portable-full-wb05-candidate.zip",
+      "before": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+      "after": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9"
+    },
+    "sourceBindings": 303,
+    "payloadBindings": 358
+  },
+  "namedPrerequisites": {
+    "t032": {
+      "modes": [
+        "terminate",
+        "parent-eof",
+        "host-kill",
+        "bad-header",
+        "bad-type"
+      ],
+      "contract": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "t092": {
+      "probes": 20,
+      "checks": 18,
+      "contract": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  },
+  "evidenceChecker": {
+    "runId": "b067205c-b281-463e-bd18-3532ac71a223",
+    "path": "artifacts/WB-06/closeout-resume-b067205c-b281-463e-bd18-3532ac71a223/status.json",
+    "sha256": "124e98e3c9dbec654b349d1d7b17621742a11509eb8e96074a90611b8bb4e37f",
+    "manifest": {
+      "path": "artifacts/WB-06/closeout-resume-b067205c-b281-463e-bd18-3532ac71a223/manifest.json",
+      "sha256": "129b3387eb4dbb5eaa3a08d42c6087e0358e9260627ca39e00f23dc80c995994"
+    },
+    "checkerSha256": "78d3253ebf5e2fb7dd8a5e5f746ad733befa1bbca6e9305758df9c0cafd19968",
+    "exitCode": 0,
+    "checkedAt": "2026-10-10T12:29:46.666Z",
+    "originalStatus": "checks-passed",
+    "originalClosed": false,
+    "originalFormalAcceptance": false
+  },
+  "finalIndependentReview": {
+    "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/independent-final-review.json",
+    "sha256": "b96270367c5a227b2b2ed3c80dca76d1165126bc8b6ed37be3ba2345e65b2364",
+    "reviewer": "Codex independent agent /root/short_package_driver/runtime_budget_review"
+  },
+  "cleanup": {
+    "validated": true,
+    "nativeAfter": [],
+    "addedWorkspaceDirectories": {
+      ".runtime": [],
+      ".runtime/case-engine-recovery": [],
+      ".runtime/t032-native-fixture": []
+    },
+    "isolatedRuns": [
+      {
+        "name": "full-regression",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-MLkTKN",
+        "cacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-MLkTKN\\library-cache-t9WynR",
+        "tempRemoved": true,
+        "managedCacheRemoved": true,
+        "receiptPath": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/full-regression.isolated.json",
+        "receiptSha256": "77dd98705dcc88cd13e3a97d4bbc189d3f331e3949e9b4a1b2c0d5038462bf54"
+      },
+      {
+        "name": "test",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-Ad2B9V",
+        "cacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-Ad2B9V\\library-cache-bKeIav",
+        "tempRemoved": true,
+        "managedCacheRemoved": true,
+        "receiptPath": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/test.isolated.json",
+        "receiptSha256": "5620f43f2ec58063abe32319c946aed3391dabcea95a5a9aac37728f8ca3cec3"
+      },
+      {
+        "name": "lint",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-Zqe42e",
+        "cacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-Zqe42e\\library-cache-0Kn9CN",
+        "tempRemoved": true,
+        "managedCacheRemoved": true,
+        "receiptPath": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/lint.isolated.json",
+        "receiptSha256": "c2f94536cf549ca14b77913dafc1fb029f3f46409bbcbd86f42a83393e2a7332"
+      },
+      {
+        "name": "typecheck",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-TsVgHu",
+        "cacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-TsVgHu\\library-cache-1uNhNS",
+        "tempRemoved": true,
+        "managedCacheRemoved": true,
+        "receiptPath": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/typecheck.isolated.json",
+        "receiptSha256": "d2757f21f887be1d262dfbe52d8e1066d304a6de31047d28f8ab3710c68975db"
+      },
+      {
+        "name": "schema-check",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-DCZk6x",
+        "cacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-DCZk6x\\library-cache-lNpXzK",
+        "tempRemoved": true,
+        "managedCacheRemoved": true,
+        "receiptPath": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/schema-check.isolated.json",
+        "receiptSha256": "b339d2b2adf5e351f00592413b7fc25945a7662012756b7d38dc6fb499fbb319"
+      },
+      {
+        "name": "build",
+        "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-9kePl9",
+        "cacheRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\wb05-final-temp-9kePl9\\library-cache-dymbET",
+        "tempRemoved": true,
+        "managedCacheRemoved": true,
+        "receiptPath": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/build.isolated.json",
+        "receiptSha256": "c4a4785387281500823e1acd929ee7a8dc80e1e47f64d53220742b3d535ce14c"
+      }
+    ]
+  },
+  "legacyEvidence": {
+    "oldFailedReceiptsRewritten": false,
+    "oldRawHashesValidated": true,
+    "oldPackageStatus": "incomplete",
+    "previousRawCount": 13,
+    "currentPackageRawCount": 11,
+    "reusedBuildAnchors": {
+      "artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/status.json": "fa95ee552545436518cf8803467919eb6e14b6b1bf66f6b247ce7565ebb24cb6",
+      "artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/build-package.log": "7c4afb1b63a01f7cfb4648cd2b9a31f758e714a79b97afa5f84ea25f0ae6258d",
+      "artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/candidate.json": "d6c8e96b6a0cd2b696f71d5a749315328c0afa5d036cc943ca7d4c5de3f34864",
+      "artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/sources-before.json": "5af62917f37e2f295e58ad01ea844776ebee6a9368f12436657a4ec8a4429bd9",
+      "artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/sources-after.json": "5af62917f37e2f295e58ad01ea844776ebee6a9368f12436657a4ec8a4429bd9",
+      "artifacts/WB-06/package-prepare-7fea9ea2-30d2-492f-8e00-f6021819fb59/previous-package-manifest.json": "0b27e0c38cb567b886f0f3e1a7346d3700cf839690acca27e3489189fa8a05bb"
+    },
+    "historicalMetadata": "原 54d6d210 提交中的两份绑定历史文档按原 Git blob 核验；旧失败回执及其 removed=false 未改写。"
+  },
+  "metadataVerification": {
+    "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/current-verification.json"
+  },
+  "remainingGates": [],
+  "localDelivery": {
+    "branch": "codex-progress-bug-audit-20260918",
+    "githubPushed": false,
+    "commitReference": "包含本回执的本地 Git commit"
+  }
+}

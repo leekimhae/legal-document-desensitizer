@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "runId": "85314f90-19d4-473c-a70c-a9b5b8e6c0d8",
+  "profile": "core",
+  "status": "technical-verification-passed",
+  "startedAt": "2026-10-10T13:21:04.284Z",
+  "archive": "releases/portable/wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-core-0.1.0.zip",
+  "productionReady": false,
+  "closed": false,
+  "distributionAllowed": true,
+  "checks": [
+    {
+      "id": "new-archive-is-the-build-result",
+      "passed": true
+    },
+    {
+      "id": "independent-content-crc-size-manifest-and-selection",
+      "passed": true
+    },
+    {
+      "id": "every-selected-current-payload-matches-independent-read",
+      "passed": true
+    },
+    {
+      "id": "candidate-path-and-version-name",
+      "passed": true
+    },
+    {
+      "id": "license-originals-and-supplementary-digests",
+      "passed": true
+    },
+    {
+      "id": "delivered-notice-index-and-carried-originals",
+      "passed": true
+    },
+    {
+      "id": "independent-baseline-and-exact-model-set",
+      "passed": true
+    },
+    {
+      "id": "residue-readings-match-independent-name-and-content-scan",
+      "passed": true
+    }
+  ],
+  "endedAt": "2026-10-10T13:21:06.766Z",
+  "archiveBytes": 211626815,
+  "archiveSha256": "de3a42a10eacecc384a4de741b54fb981e1c918d068416a8f404afe71e75964a",
+  "entryCount": 448,
+  "unpackedBytes": 414502839,
+  "contentsDigest": "d6c5345e22e17eacb04b00eabad6dd764f8a32b7ed834b59169723278f5b5cfd",
+  "measuredScope": {
+    "scannedEntries": 217,
+    "scannedBytes": 26641653,
+    "skippedEntries": 231,
+    "skippedBytes": 387861186
+  },
+  "licenseSummary": {
+    "components": 6,
+    "licenseUnits": 6,
+    "byLicense": [
+      {
+        "license": "MIT",
+        "count": 5
+      },
+      {
+        "license": "PSF-2.0",
+        "count": 1
+      }
+    ],
+    "withoutSpdxId": [],
+    "withoutAnyLicenseEvidence": [],
+    "declaredAgreements": 1,
+    "declaredDisagreements": [],
+    "compositeDeclarations": 0,
+    "inArchiveTexts": 4
+  },
+  "distributionConditions": {
+    "unknownComponents": [],
+    "missingLicenseComponents": [],
+    "failedGates": [],
+    "unattributedResidue": [],
+    "firstPartyResidue": []
+  },
+  "sourceCount": 1319,
+  "inventorySha256": "0159a9adb37797f157b76e37960203fe20ee378b90f1e26cce2c6d910df46b55",
+  "attachments": "releases/portable/wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/release-core-0.1.0",
+  "carried": [
+    {
+      "path": "licenses/组件/npm-react/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/组件/npm-react-dom/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/组件/npm-scheduler/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+  ],
+  "legacyGeneratorLimitations": {
+    "task": "T09.5",
+    "shipDate": "2026-09-17",
+    "nameAgreesAtLegacyPathRule": false,
+    "canonicalPath": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+    "actualPathVerified": true,
+    "requiresWb07OuterReceipt": true
+  },
+  "analysisNotes": []
+}

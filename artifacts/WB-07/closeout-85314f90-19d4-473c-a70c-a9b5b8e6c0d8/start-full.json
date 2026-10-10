@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "runId": "85314f90-19d4-473c-a70c-a9b5b8e6c0d8",
+  "profile": "full",
+  "status": "failed",
+  "startedAt": "2026-10-10T13:25:03.936Z",
+  "archive": "releases/portable/wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+  "archiveSha256": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+  "root": "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-full-Y1LPtg",
+  "phases": [
+    {
+      "name": "extract",
+      "pid": 3532,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "treeCleanup": null,
+      "launchError": null,
+      "abandoned": false,
+      "outputPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-07\\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\start-full-extract.log",
+      "command": "C:\\WINDOWS\\System32\\tar.exe",
+      "args": [
+        "-xf",
+        "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\legal-redactor-portable-full-0.1.0.zip",
+        "-C",
+        "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-full-Y1LPtg\\package"
+      ],
+      "startedAt": "2026-10-10T13:25:03.940Z",
+      "endedAt": "2026-10-10T13:25:35.484Z",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "self-check",
+      "pid": 10732,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "treeCleanup": null,
+      "launchError": null,
+      "abandoned": false,
+      "outputPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-07\\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\start-full-self-check.log",
+      "command": "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-full-Y1LPtg\\package\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+      "args": [
+        "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-full-Y1LPtg\\package\\法律文书脱敏助手-便携版\\tools\\portable-start.mjs",
+        "--self-check"
+      ],
+      "startedAt": "2026-10-10T13:25:35.485Z",
+      "endedAt": "2026-10-10T13:25:37.443Z",
+      "logSha256": "f48ce2645c1b9a13a50cdc23dceb437879ec62cea983512cc7f9556fc1544348"
+    }
+  ],
+  "cleanup": {
+    "removed": false
+  },
+  "productionReady": false,
+  "closed": false,
+  "reusedVerifiedExtractionAndSelfCheck": null,
+  "scope": "本机仓库外中文目录、包内运行时自检与真实生产启动；不代替 WB-08 旅程/干净机器/断网验收",
+  "endedAt": "2026-10-10T13:25:37.444Z",
+  "error": "AssertionError [ERR_ASSERTION]: process exitCode must be an explicit integer zero\n    at assertProcessStep (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.mjs:92:10)\n    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/start-packages.mjs:30:215)\n    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/start-packages.mjs:35:91"
+}

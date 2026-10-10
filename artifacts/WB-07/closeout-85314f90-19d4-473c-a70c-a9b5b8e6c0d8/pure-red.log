@@ -1,0 +1,2270 @@
+node:internal/modules/esm/resolve:271
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.mjs' imported from C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    at #resolve (node:internal/modules/esm/loader:683:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:253:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.mjs'
+}
+
+Node.js v24.19.0
+✖ artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs (100.8347ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.7682
+
+✖ failing tests:
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:1:1
+✖ artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs (100.8347ms)
+  'test failed'
+✔ accepts complete core evidence with empty distribution blockers (1.5448ms)
+✔ accepts complete full evidence with empty distribution blockers (0.1881ms)
+✖ source rejects missing path (0.6873ms)
+✖ source rejects extra path (0.1359ms)
+✖ source rejects same count with different keys (0.1491ms)
+✖ source rejects raw SHA drift (0.2533ms)
+✖ source rejects raw SHA case change (0.1184ms)
+✖ source rejects null SHA (0.099ms)
+✖ source rejects short SHA (0.0987ms)
+✖ source rejects SHA record instead of raw string (0.1459ms)
+✖ source rejects invalid expected SHA (0.1048ms)
+✖ source rejects invalid map shape null (0.1156ms)
+✖ source rejects invalid map shape undefined (0.0617ms)
+✖ source rejects invalid map shape  (0.0549ms)
+✖ source rejects invalid map shape [object Map] (0.0517ms)
+✖ archive rejects profile mismatch (0.1588ms)
+✖ archive rejects version mismatch (0.1018ms)
+✖ archive rejects missing profile (0.1016ms)
+✖ archive rejects missing version (0.1029ms)
+✖ archive rejects invalid expected profile (0.1014ms)
+✖ archive rejects invalid expected version (0.129ms)
+✖ archive rejects declared count mismatch (0.0912ms)
+✖ archive rejects declared bytes mismatch (0.0817ms)
+✖ archive rejects numeric string count (0.0732ms)
+✖ archive rejects missing count (0.0711ms)
+✖ archive rejects NaN count (0.0631ms)
+✖ archive rejects negative count (0.0712ms)
+✖ archive rejects numeric string bytes (0.0688ms)
+✖ archive rejects missing bytes (0.5645ms)
+✖ archive rejects NaN bytes (0.1357ms)
+✖ archive rejects negative bytes (0.0796ms)
+✖ archive rejects missing archive SHA (0.0981ms)
+✖ archive rejects invalid archive SHA (0.0795ms)
+✖ archive rejects digest object instead of Map (0.0851ms)
+✖ archive rejects missing measured digest (0.0823ms)
+✖ archive rejects extra measured digest (0.0924ms)
+✖ archive rejects measured entry bytes drift (0.0874ms)
+✖ archive rejects measured entry SHA drift (0.0682ms)
+✖ archive rejects measured entry null SHA (0.0601ms)
+✖ archive rejects measured entry CRC false (0.0623ms)
+✖ archive rejects measured entry CRC missing (0.0591ms)
+✖ archive rejects manifest bytes string (0.062ms)
+✖ archive rejects manifest bytes negative (0.058ms)
+✖ archive rejects manifest SHA invalid (0.0635ms)
+✖ archive rejects manifest entry duplicate (0.07ms)
+✖ archive rejects manifest entry missing (0.143ms)
+✖ archive rejects manifest entry unknown (0.1071ms)
+✖ archive rejects manifest contains its own digest (0.15ms)
+✖ archive rejects manifest entries missing (0.0772ms)
+✖ archive rejects manifest entries wrong type (0.0755ms)
+✖ archive rejects changed self exclusion (0.0941ms)
+✖ archive rejects missing self exclusion (0.1093ms)
+✖ archive rejects missing manifest in measurement (0.0809ms)
+✖ archive rejects relatives missing (0.0939ms)
+✖ archive rejects relatives wrong type (0.0759ms)
+✖ archive rejects relatives duplicate (0.0666ms)
+✖ archive rejects relatives unknown (0.0615ms)
+✖ archive rejects relatives omitted path (0.0603ms)
+✖ archive rejects selection missing (0.0678ms)
+✖ archive rejects selection wrong type (0.0867ms)
+✖ archive rejects selection duplicate (0.0985ms)
+✖ archive rejects selection missing path (0.0888ms)
+✖ archive rejects selection extra path (0.0834ms)
+✖ archive rejects selection rooted path (0.0974ms)
+✖ archive rejects selection traversal path (0.1346ms)
+✖ archive rejects agreeing forged count (0.0879ms)
+✖ archive rejects agreeing forged bytes (0.0843ms)
+✖ archive rejects unreadable nonempty (0.0854ms)
+✖ archive rejects unreadable missing (0.0798ms)
+✖ archive rejects unreadable wrong type (0.0766ms)
+✖ archive rejects duplicates nonempty (0.0774ms)
+✖ archive rejects duplicates missing (0.0645ms)
+✖ archive rejects duplicates wrong type (0.0581ms)
+✖ archive rejects crcDisagreements nonempty (0.0547ms)
+✖ archive rejects crcDisagreements missing (0.0666ms)
+✖ archive rejects crcDisagreements wrong type (0.059ms)
+✖ archive rejects sizeDisagreements nonempty (0.0518ms)
+✖ archive rejects sizeDisagreements missing (0.582ms)
+✖ archive rejects sizeDisagreements wrong type (0.0726ms)
+✖ process rejects missing exit even with passed status (0.1164ms)
+✖ process rejects exit null even with passed status (0.0508ms)
+✖ process rejects exit 0 even with passed status (0.0382ms)
+✖ process rejects exit NaN even with passed status (0.035ms)
+✖ process rejects exit Infinity even with passed status (0.0451ms)
+✖ process rejects exit 1 even with passed status (0.0368ms)
+✖ process rejects exit -1 even with passed status (0.0393ms)
+✖ process rejects exit 0.5 even with passed status (0.0347ms)
+✖ process rejects exit false even with passed status (0.0379ms)
+✖ process rejects missing signal even with passed status (0.044ms)
+✖ process rejects signal set even with passed status (0.0414ms)
+✖ process rejects empty signal even with passed status (0.0381ms)
+✖ process rejects missing timeout state even with passed status (0.0392ms)
+✖ process rejects timeout true even with passed status (0.0394ms)
+✖ process rejects timeout null even with passed status (0.0394ms)
+✖ process rejects timeout string even with passed status (0.0419ms)
+✖ process rejects missing launch state even with passed status (0.0383ms)
+✖ process rejects launch Error even with passed status (0.0492ms)
+✖ process rejects empty launch string even with passed status (0.0381ms)
+✖ process rejects missing output (0.0677ms)
+✖ process rejects missing marker in output (0.0376ms)
+✖ process rejects empty required marker (0.0491ms)
+✖ process rejects non-string marker (0.0358ms)
+✖ process rejects non-string output (0.0341ms)
+✖ distribution rejects unknownComponents nonempty even with passed status (0.11ms)
+✖ distribution rejects unknownComponents missing even with passed status (0.0431ms)
+✖ distribution rejects unknownComponents wrong type even with passed status (0.0352ms)
+✖ distribution rejects missingLicenseComponents nonempty even with passed status (0.0357ms)
+✖ distribution rejects missingLicenseComponents missing even with passed status (0.0349ms)
+✖ distribution rejects missingLicenseComponents wrong type even with passed status (0.0358ms)
+✖ distribution rejects failedGates nonempty even with passed status (0.0364ms)
+✖ distribution rejects failedGates missing even with passed status (0.034ms)
+✖ distribution rejects failedGates wrong type even with passed status (0.0336ms)
+✖ distribution rejects unattributedResidue nonempty even with passed status (0.0347ms)
+✖ distribution rejects unattributedResidue missing even with passed status (0.0336ms)
+✖ distribution rejects unattributedResidue wrong type even with passed status (0.0333ms)
+✖ distribution rejects firstPartyResidue nonempty even with passed status (0.0348ms)
+✖ distribution rejects firstPartyResidue missing even with passed status (0.0339ms)
+✖ distribution rejects firstPartyResidue wrong type even with passed status (0.0342ms)
+✖ distribution rejects passed status without measured conditions (0.059ms)
+ℹ tests 119
+ℹ suites 0
+ℹ pass 2
+ℹ fail 117
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.7708
+
+✖ failing tests:
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects missing path (0.6873ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects extra path (0.1359ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects same count with different keys (0.1491ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects raw SHA drift (0.2533ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects raw SHA case change (0.1184ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects null SHA (0.099ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects short SHA (0.0987ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects SHA record instead of raw string (0.1459ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:84:3
+✖ source rejects invalid expected SHA (0.1048ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:87:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:91:3
+✖ source rejects invalid map shape null (0.1156ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:92:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:91:3
+✖ source rejects invalid map shape undefined (0.0617ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:92:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:91:3
+✖ source rejects invalid map shape  (0.0549ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:92:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:91:3
+✖ source rejects invalid map shape [object Map] (0.0517ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:92:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects profile mismatch (0.1588ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects version mismatch (0.1018ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects missing profile (0.1016ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects missing version (0.1029ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects invalid expected profile (0.1014ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects invalid expected version (0.129ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects declared count mismatch (0.0912ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects declared bytes mismatch (0.0817ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects numeric string count (0.0732ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects missing count (0.0711ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects NaN count (0.0631ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects negative count (0.0712ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects numeric string bytes (0.0688ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects missing bytes (0.5645ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects NaN bytes (0.1357ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects negative bytes (0.0796ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects missing archive SHA (0.0981ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects invalid archive SHA (0.0795ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects digest object instead of Map (0.0851ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects missing measured digest (0.0823ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects extra measured digest (0.0924ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects measured entry bytes drift (0.0874ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects measured entry SHA drift (0.0682ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects measured entry null SHA (0.0601ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects measured entry CRC false (0.0623ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects measured entry CRC missing (0.0591ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest bytes string (0.062ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest bytes negative (0.058ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest SHA invalid (0.0635ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest entry duplicate (0.07ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest entry missing (0.143ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest entry unknown (0.1071ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest contains its own digest (0.15ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest entries missing (0.0772ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects manifest entries wrong type (0.0755ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects changed self exclusion (0.0941ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects missing self exclusion (0.1093ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects missing manifest in measurement (0.0809ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects relatives missing (0.0939ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects relatives wrong type (0.0759ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects relatives duplicate (0.0666ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects relatives unknown (0.0615ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects relatives omitted path (0.0603ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects selection missing (0.0678ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects selection wrong type (0.0867ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects selection duplicate (0.0985ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects selection missing path (0.0888ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects selection extra path (0.0834ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects selection rooted path (0.0974ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects selection traversal path (0.1346ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects agreeing forged count (0.0879ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects agreeing forged bytes (0.0843ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects unreadable nonempty (0.0854ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects unreadable missing (0.0798ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects unreadable wrong type (0.0766ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects duplicates nonempty (0.0774ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects duplicates missing (0.0645ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects duplicates wrong type (0.0581ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects crcDisagreements nonempty (0.0547ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects crcDisagreements missing (0.0666ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects crcDisagreements wrong type (0.059ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects sizeDisagreements nonempty (0.0518ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects sizeDisagreements missing (0.582ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:157:3
+✖ archive rejects sizeDisagreements wrong type (0.0726ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /archive/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects missing exit even with passed status (0.1164ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects exit null even with passed status (0.0508ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects exit 0 even with passed status (0.0382ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects exit NaN even with passed status (0.035ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects exit Infinity even with passed status (0.0451ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects exit 1 even with passed status (0.0368ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects exit -1 even with passed status (0.0393ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects exit 0.5 even with passed status (0.0347ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects exit false even with passed status (0.0379ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects missing signal even with passed status (0.044ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects signal set even with passed status (0.0414ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects empty signal even with passed status (0.0381ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects missing timeout state even with passed status (0.0392ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects timeout true even with passed status (0.0394ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects timeout null even with passed status (0.0394ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects timeout string even with passed status (0.0419ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects missing launch state even with passed status (0.0383ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects launch Error even with passed status (0.0492ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:178:3
+✖ process rejects empty launch string even with passed status (0.0381ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:180:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:188:3
+✖ process rejects missing output (0.0677ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:189:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:188:3
+✖ process rejects missing marker in output (0.0376ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:189:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:188:3
+✖ process rejects empty required marker (0.0491ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:189:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:188:3
+✖ process rejects non-string marker (0.0358ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:189:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:188:3
+✖ process rejects non-string output (0.0341ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:189:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects unknownComponents nonempty even with passed status (0.11ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects unknownComponents missing even with passed status (0.0431ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects unknownComponents wrong type even with passed status (0.0352ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects missingLicenseComponents nonempty even with passed status (0.0357ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects missingLicenseComponents missing even with passed status (0.0349ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects missingLicenseComponents wrong type even with passed status (0.0358ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects failedGates nonempty even with passed status (0.0364ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects failedGates missing even with passed status (0.034ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects failedGates wrong type even with passed status (0.0336ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects unattributedResidue nonempty even with passed status (0.0347ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects unattributedResidue missing even with passed status (0.0336ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects unattributedResidue wrong type even with passed status (0.0333ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects firstPartyResidue nonempty even with passed status (0.0348ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects firstPartyResidue missing even with passed status (0.0339ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:195:5
+✖ distribution rejects firstPartyResidue wrong type even with passed status (0.0342ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:199:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\checks.test.mjs:203:1
+✖ distribution rejects passed status without measured conditions (0.059ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.test.mjs:204:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /distribution/i,
+    operator: 'throws',
+    diff: 'simple'
+  }

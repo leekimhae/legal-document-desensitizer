@@ -109,7 +109,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-06：完成候选源码的全量验证
 
-状态：已收口（2026-10-10，本机 Windows 合成验收）。新实际包四阶段及十个契约 29/29、当前前置、完整 fresh 3,515/3,515（414/414 目标、20/20 自检及另行 13 项收口断言）、独立 pnpm test 产品 1,928/1,928 与 Demo 81/81、四项静态门禁及最终独立核验全部通过；无失败/取消/跳过，来源 1,319 项一致，自有 Temp/缓存已删除，原生进程 0。旧候选读数与失败回执保留，不继承或回填。见 [WB-06 验收](verification/WB-06-验收.md) 与 [正式回执](../artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/final-acceptance.json)。closed=true、formalAcceptance=true、productionReady=false、powerLossTested=false；WB-07 未开展。
+状态：已收口（2026-10-10，本机 Windows 合成验收）。新实际包四阶段及十个契约 29/29、当前前置、完整 fresh 3,515/3,515（414/414 目标、20/20 自检及另行 13 项收口断言）、独立 pnpm test 产品 1,928/1,928 与 Demo 81/81、四项静态门禁及最终独立核验全部通过；无失败/取消/跳过，来源 1,319 项一致，自有 Temp/缓存已删除，原生进程 0。旧候选读数与失败回执保留，不继承或回填。见 [WB-06 验收](verification/WB-06-验收.md) 与 [正式回执](../artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/final-acceptance.json)。closed=true、formalAcceptance=true、productionReady=false、powerLossTested=false；该回执时点 WB-07 未开展，后续见 WB-07 独立来源与核验。
 
 依赖：WB-05。对应 T09.1/T09.2 与各受影响模块。
 
@@ -122,6 +122,8 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 交付/验收：退出码、通过/失败/跳过数、执行环境、耗时与源码版本齐全；无待解释失败和安全关键跳过。known-red 不能作为正式交付的通过状态。
 
 ### WB-07：重建并核验便携交付包
+
+状态：技术验证通过、完整包许可未收口（2026-10-10，本机 Windows）。经批准的启动器大文件摘要修复已本地提交 bf3eba3；修复候选两档各 8/8 独立读包，core 四阶段/full 三阶段自检与生产冒烟均通过且自有进程/Temp 无残留。cobble 上游原文/版权、pypdfium2/SymPy 组合许可及旧生成器补充关联仍待闭合。见 [WB-07 核验](verification/WB-07-验收.md) 与 [本轮回执](../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/final-acceptance.json)。closed=false、formalAcceptance=false、distributionAllowed=false、productionReady=false；不推进 WB-08，旧 WB-06 回执保留为历史来源。
 
 依赖：WB-06。对应 T09.3/T09.5。
 

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "component": "cobble",
+  "version": "0.1.4",
+  "checkedAt": "2026-10-10T13:36:44.921656+00:00",
+  "method": "Downloaded official same-version PyPI sdist, verified metadata and payload SHA-256, enumerated tar members and decoded selected text in memory only. No extraction, installation, import or execution of archive code.",
+  "metadata": {
+    "url": "https://pypi.org/pypi/cobble/0.1.4/json",
+    "finalUrl": "https://pypi.org/pypi/cobble/0.1.4/json",
+    "sha256": "c440373c86f47f0b156e627d8bc03581270db5fcabbb550a5f0680ac9a222199"
+  },
+  "artifact": {
+    "url": "https://files.pythonhosted.org/packages/54/7a/a507c709be2c96e1bb6102eb7b7f4026c5e5e223ef7d745a17d239e9d844/cobble-0.1.4.tar.gz",
+    "finalUrl": "https://files.pythonhosted.org/packages/54/7a/a507c709be2c96e1bb6102eb7b7f4026c5e5e223ef7d745a17d239e9d844/cobble-0.1.4.tar.gz",
+    "filename": "cobble-0.1.4.tar.gz",
+    "bytes": 3805,
+    "expectedSha256": "de38be1539992c8a06e569630717c485a5f91be2192c461ea2b220607dfa78aa",
+    "sha256": "de38be1539992c8a06e569630717c485a5f91be2192c461ea2b220607dfa78aa",
+    "digestMatches": true,
+    "uploadTime": "2024-06-01T18:11:09.528772Z"
+  },
+  "archiveMembers": [
+    {
+      "name": "cobble-0.1.4",
+      "bytes": 0,
+      "isFile": false,
+      "type": "5"
+    },
+    {
+      "name": "cobble-0.1.4/PKG-INFO",
+      "bytes": 2698,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/README.rst",
+      "bytes": 1770,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/cobble",
+      "bytes": 0,
+      "isFile": false,
+      "type": "5"
+    },
+    {
+      "name": "cobble-0.1.4/cobble/__init__.py",
+      "bytes": 4807,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/cobble/inflection.py",
+      "bytes": 799,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/cobble.egg-info",
+      "bytes": 0,
+      "isFile": false,
+      "type": "5"
+    },
+    {
+      "name": "cobble-0.1.4/cobble.egg-info/PKG-INFO",
+      "bytes": 2698,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/cobble.egg-info/SOURCES.txt",
+      "bytes": 179,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/cobble.egg-info/dependency_links.txt",
+      "bytes": 1,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/cobble.egg-info/top_level.txt",
+      "bytes": 7,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/setup.cfg",
+      "bytes": 38,
+      "isFile": true,
+      "type": "0"
+    },
+    {
+      "name": "cobble-0.1.4/setup.py",
+      "bytes": 1189,
+      "isFile": true,
+      "type": "0"
+    }
+  ],
+  "standaloneLicenseMembers": [],
+  "readTexts": [
+    {
+      "member": "cobble-0.1.4/PKG-INFO",
+      "bytes": 2698,
+      "sha256": "6eb2cf88cfb39b884adde1eff7d8f89f80b256572eb0c6c164d6f99943dbd49f",
+      "text": "Metadata-Version: 2.1\nName: cobble\nVersion: 0.1.4\nSummary: Create data objects\nHome-page: http://github.com/mwilliamson/python-cobble\nAuthor: Michael Williamson\nAuthor-email: mike@zwobble.org\nKeywords: data object case class\nClassifier: Development Status :: 4 - Beta\nClassifier: Intended Audience :: Developers\nClassifier: License :: OSI Approved :: BSD License\nClassifier: Programming Language :: Python\nClassifier: Programming Language :: Python :: 3\nClassifier: Programming Language :: Python :: 3.5\nClassifier: Programming Language :: Python :: 3.6\nClassifier: Programming Language :: Python :: 3.7\nClassifier: Programming Language :: Python :: 3.8\nClassifier: Programming Language :: Python :: 3.9\nClassifier: Programming Language :: Python :: 3.10\nClassifier: Programming Language :: Python :: 3.11\nClassifier: Programming Language :: Python :: 3.12\nClassifier: Operating System :: OS Independent\nRequires-Python: >=3.5\n\nCobble\n======\n\nCobble is a Python library that allows easy creation of data objects,\nincluding implementations of common methods such as ``__eq__`` and ``__repr__``.\n\nExamples\n--------\n\n.. code-block:: python\n\n    import cobble\n\n    @cobble.data\n    class Song(object):\n        name = cobble.field()\n        artist = cobble.field()\n        album = cobble.field(default=None)\n\n\n    song = Song(\"MFEO\", artist=\"Jack's Mannequin\")\n\n    print(song) # Prints \"Song(name='MFEO', artist=\"Jack's Mannequin\", album=None)\"\n\n.. code-block:: python\n\n    class Expression(object):\n        pass\n\n    @cobble.data\n    class Literal(Expression):\n        value = cobble.field()\n\n    @cobble.data\n    class Add(Expression):\n        left = cobble.field()\n        right = cobble.field()\n    \n    class Evaluator(cobble.visitor(Expression)):\n        def visit_literal(self, literal):\n            return literal.value\n        \n        def visit_add(self, add):\n            return self.visit(add.left) + self.visit(add.right)\n\n    Evaluator().visit(Add(Literal(2), Literal(4))) # 6\n\n.. code-block:: python\n\n    class Expression(object):\n        pass\n\n    @cobble.visitable\n    class Literal(Expression):\n        def __init__(self, value):\n            self.value = value\n\n    @cobble.visitable\n    class Add(Expression):\n        def __init__(self, left, right):\n            self.left = left\n            self.right = right\n    \n    class Evaluator(cobble.visitor(Expression)):\n        def visit_literal(self, literal):\n            return literal.value\n        \n        def visit_add(self, add):\n            return self.visit(add.left) + self.visit(add.right)\n\n    Evaluator().visit(Add(Literal(2), Literal(4))) # 6\n\nLicense\n-------\n\n`2-Clause BSD <http://opensource.org/licenses/BSD-2-Clause>`_\n"
+    },
+    {
+      "member": "cobble-0.1.4/README.rst",
+      "bytes": 1770,
+      "sha256": "d6d46202db973b560d2f521dced9110b3e0a46d9a75e1428dade8b7608dd0cca",
+      "text": "Cobble\n======\n\nCobble is a Python library that allows easy creation of data objects,\nincluding implementations of common methods such as ``__eq__`` and ``__repr__``.\n\nExamples\n--------\n\n.. code-block:: python\n\n    import cobble\n\n    @cobble.data\n    class Song(object):\n        name = cobble.field()\n        artist = cobble.field()\n        album = cobble.field(default=None)\n\n\n    song = Song(\"MFEO\", artist=\"Jack's Mannequin\")\n\n    print(song) # Prints \"Song(name='MFEO', artist=\"Jack's Mannequin\", album=None)\"\n\n.. code-block:: python\n\n    class Expression(object):\n        pass\n\n    @cobble.data\n    class Literal(Expression):\n        value = cobble.field()\n\n    @cobble.data\n    class Add(Expression):\n        left = cobble.field()\n        right = cobble.field()\n    \n    class Evaluator(cobble.visitor(Expression)):\n        def visit_literal(self, literal):\n            return literal.value\n        \n        def visit_add(self, add):\n            return self.visit(add.left) + self.visit(add.right)\n\n    Evaluator().visit(Add(Literal(2), Literal(4))) # 6\n\n.. code-block:: python\n\n    class Expression(object):\n        pass\n\n    @cobble.visitable\n    class Literal(Expression):\n        def __init__(self, value):\n            self.value = value\n\n    @cobble.visitable\n    class Add(Expression):\n        def __init__(self, left, right):\n            self.left = left\n            self.right = right\n    \n    class Evaluator(cobble.visitor(Expression)):\n        def visit_literal(self, literal):\n            return literal.value\n        \n        def visit_add(self, add):\n            return self.visit(add.left) + self.visit(add.right)\n\n    Evaluator().visit(Add(Literal(2), Literal(4))) # 6\n\nLicense\n-------\n\n`2-Clause BSD <http://opensource.org/licenses/BSD-2-Clause>`_\n"
+    },
+    {
+      "member": "cobble-0.1.4/cobble.egg-info/PKG-INFO",
+      "bytes": 2698,
+      "sha256": "6eb2cf88cfb39b884adde1eff7d8f89f80b256572eb0c6c164d6f99943dbd49f",
+      "text": "Metadata-Version: 2.1\nName: cobble\nVersion: 0.1.4\nSummary: Create data objects\nHome-page: http://github.com/mwilliamson/python-cobble\nAuthor: Michael Williamson\nAuthor-email: mike@zwobble.org\nKeywords: data object case class\nClassifier: Development Status :: 4 - Beta\nClassifier: Intended Audience :: Developers\nClassifier: License :: OSI Approved :: BSD License\nClassifier: Programming Language :: Python\nClassifier: Programming Language :: Python :: 3\nClassifier: Programming Language :: Python :: 3.5\nClassifier: Programming Language :: Python :: 3.6\nClassifier: Programming Language :: Python :: 3.7\nClassifier: Programming Language :: Python :: 3.8\nClassifier: Programming Language :: Python :: 3.9\nClassifier: Programming Language :: Python :: 3.10\nClassifier: Programming Language :: Python :: 3.11\nClassifier: Programming Language :: Python :: 3.12\nClassifier: Operating System :: OS Independent\nRequires-Python: >=3.5\n\nCobble\n======\n\nCobble is a Python library that allows easy creation of data objects,\nincluding implementations of common methods such as ``__eq__`` and ``__repr__``.\n\nExamples\n--------\n\n.. code-block:: python\n\n    import cobble\n\n    @cobble.data\n    class Song(object):\n        name = cobble.field()\n        artist = cobble.field()\n        album = cobble.field(default=None)\n\n\n    song = Song(\"MFEO\", artist=\"Jack's Mannequin\")\n\n    print(song) # Prints \"Song(name='MFEO', artist=\"Jack's Mannequin\", album=None)\"\n\n.. code-block:: python\n\n    class Expression(object):\n        pass\n\n    @cobble.data\n    class Literal(Expression):\n        value = cobble.field()\n\n    @cobble.data\n    class Add(Expression):\n        left = cobble.field()\n        right = cobble.field()\n    \n    class Evaluator(cobble.visitor(Expression)):\n        def visit_literal(self, literal):\n            return literal.value\n        \n        def visit_add(self, add):\n            return self.visit(add.left) + self.visit(add.right)\n\n    Evaluator().visit(Add(Literal(2), Literal(4))) # 6\n\n.. code-block:: python\n\n    class Expression(object):\n        pass\n\n    @cobble.visitable\n    class Literal(Expression):\n        def __init__(self, value):\n            self.value = value\n\n    @cobble.visitable\n    class Add(Expression):\n        def __init__(self, left, right):\n            self.left = left\n            self.right = right\n    \n    class Evaluator(cobble.visitor(Expression)):\n        def visit_literal(self, literal):\n            return literal.value\n        \n        def visit_add(self, add):\n            return self.visit(add.left) + self.visit(add.right)\n\n    Evaluator().visit(Add(Literal(2), Literal(4))) # 6\n\nLicense\n-------\n\n`2-Clause BSD <http://opensource.org/licenses/BSD-2-Clause>`_\n"
+    },
+    {
+      "member": "cobble-0.1.4/cobble.egg-info/SOURCES.txt",
+      "bytes": 179,
+      "sha256": "052ae19b7aa465de2cd0e748052598ebf8094a74d19bef661dfe9330b9975b59",
+      "text": "README.rst\nsetup.py\ncobble/__init__.py\ncobble/inflection.py\ncobble.egg-info/PKG-INFO\ncobble.egg-info/SOURCES.txt\ncobble.egg-info/dependency_links.txt\ncobble.egg-info/top_level.txt"
+    },
+    {
+      "member": "cobble-0.1.4/setup.py",
+      "bytes": 1189,
+      "sha256": "8854b0d83b3bb9db389d304e0cb5e070c684f40e979828847bd5bb54c21f16c4",
+      "text": "#!/usr/bin/env python\n\nimport os\nfrom setuptools import setup\n\ndef read(fname):\n    return open(os.path.join(os.path.dirname(__file__), fname)).read()\n\nsetup(\n    name='cobble',\n    version='0.1.4',\n    description='Create data objects',\n    long_description=read(\"README.rst\"),\n    author='Michael Williamson',\n    author_email='mike@zwobble.org',\n    url='http://github.com/mwilliamson/python-cobble',\n    keywords=\"data object case class\",\n    packages=['cobble'],\n    python_requires='>=3.5',\n    classifiers=[\n        'Development Status :: 4 - Beta',\n        'Intended Audience :: Developers',\n        'License :: OSI Approved :: BSD License',\n        'Programming Language :: Python',\n        'Programming Language :: Python :: 3',\n        'Programming Language :: Python :: 3.5',\n        'Programming Language :: Python :: 3.6',\n        'Programming Language :: Python :: 3.7',\n        'Programming Language :: Python :: 3.8',\n        'Programming Language :: Python :: 3.9',\n        'Programming Language :: Python :: 3.10',\n        'Programming Language :: Python :: 3.11',\n        'Programming Language :: Python :: 3.12',\n        'Operating System :: OS Independent',\n    ],\n)\n"
+    },
+    {
+      "member": "cobble-0.1.4/cobble/__init__.py",
+      "bytes": 4807,
+      "sha256": "6f42bdb4427190c30a04840a0b172a1ef52d708f49f3ac6e925745eb57c8f836",
+      "text": "import itertools\nimport functools\nimport abc\n\nfrom .inflection import underscore\n\n\ndef data(cls):\n    fields = sorted(\n        filter(\n            None,\n            map(functools.partial(_read_field, cls), dir(cls))\n        ),\n        key=lambda field: field[1].sort_key\n    )\n    _add_methods(cls, _methods(cls, fields))\n    visitable(cls)\n    cls._cobble_fields = fields\n    return cls\n\ndef _add_methods(cls, methods):\n    definitions = _compile_definitions(methods, {cls.__name__: cls})\n    for key, value in definitions.items():\n        setattr(cls, key, value)\n\n\ndef _methods(cls, fields):\n    names = [name for name, field in fields]\n    return [\n        _make_init(cls, fields),\n        _make_repr(cls, names),\n        _make_eq(cls, names),\n        _make_neq(),\n        _make_hash(cls, names),\n    ]\n\n\ndef _make_init(cls, fields):\n    def make_arg(name, field):\n        if field.default == _undefined:\n            return name\n        else:\n            return \"{0}={1}\".format(name, field.default)\n\n    args_source = \", \".join(make_arg(name, field) for name, field in fields)\n    assignments_source = \"\".join(\n        \"\\n    self.{0} = {0}\".format(name)\n        for name, field in fields\n    )\n    return \"def __init__(self, {0}):{1}\\n    super({2}, self).__init__()\\n\".format(args_source, assignments_source, cls.__name__)\n\n\ndef _make_repr(cls, names):\n    return \"def __repr__(self):\\n     return '{0}({1})'.format({2})\\n\".format(\n        cls.__name__,\n        \", \".join(\"{0}={{{1}}}\".format(name, index) for index, name in enumerate(names)),\n        \", \".join(\"repr(self.{0})\".format(name) for name in names)\n    )\n\n\ndef _make_eq(cls, names):\n    conditions = [\"isinstance(other, {0})\".format(cls.__name__)] + \\\n        [\"self.{0} == other.{0}\".format(name) for name in names]\n    return \"def __eq__(self, other):\\n    return {0}\".format(\" and \".join(conditions))\n\n\ndef _make_neq():\n    return \"def __ne__(self, other): return not (self == other)\"\n\n\ndef _make_hash(cls, names):\n    elements = [cls.__name__] + [\"self.{0}\".format(name) for name in names]\n    return \"def __hash__(self): return hash(({0}))\".format(\", \".join(elements))\n\n\ndef _make_accept(cls, args):\n    return \"def _accept{args}(self, visitor{args_signature}): return visitor.{method_name}(self{args_signature})\".format(\n        args=args,\n        args_signature=_args_signature(args),\n        method_name=_visit_method_name(cls),\n    )\n\n\n_sort_key_count = itertools.count()\n_undefined = object()\n\n\ndef field(default=_undefined):\n    if default not in [_undefined, None]:\n        raise TypeError(\"default value must be None\")\n    return _Field(next(_sort_key_count), default=default)\n\n\nclass _Field(object):\n    def __init__(self, sort_key, default):\n        self.sort_key = sort_key\n        self.default = default\n\n\ndef _read_field(cls, name):\n    member = getattr(cls, name)\n    if isinstance(member, _Field):\n        return name, member\n    else:\n        return None\n\n_visitables = set()\n\ndef visitable(cls):\n    _visitables.add(cls)\n    return cls\n\n\ndef visitor(cls, args=None):\n    if args is None:\n        args = 0\n\n    subclasses = set(filter(\n        lambda subclass: subclass in _visitables,\n        _subclasses(cls)\n    ))\n    for subclass in subclasses:\n        _add_methods(subclass, [_make_accept(subclass, args=args)])\n\n    abstract_method_template = \"\"\"\n    @abc.abstractmethod\n    def {0}(self, value):\n        pass\n\"\"\"\n    abstract_methods = (\n        abstract_method_template.format(_visit_method_name(subclass))\n        for subclass in subclasses\n    )\n\n    source = \"\"\"\nclass {name}Visitor(metaclass=abc.ABCMeta):\n\n    def visit(self, value{args_signature}):\n        return value._accept{args}(self{args_signature})\n\n{abstract_methods}\n\"\"\".format(\n    name=cls.__name__,\n    args_signature=_args_signature(args),\n    args=args,\n    abstract_methods=\"\\n\".join(abstract_methods),\n)\n    definition = _compile_definitions([source], {abc: abc})\n    return next(iter(definition.values()))\n\n\ndef _args_signature(args):\n    return \"\".join(\", arg{0}\".format(arg_index) for arg_index in range(0, args))\n\ndef _compile_definitions(definitions, bindings):\n    definition_globals = {\"abc\": abc}\n    definition_globals.update(bindings)\n    stash = {}\n    exec(\"\\n\".join(definitions), definition_globals, stash)\n    return stash\n\ndef _visit_method_name(cls):\n    return \"visit_\" + underscore(cls.__name__)\n\n\ndef _subclasses(cls):\n    subclasses = cls.__subclasses__()\n    index = 0\n    while index < len(subclasses):\n        subclasses += _subclasses(subclasses[index])\n        index += 1\n    return subclasses\n\n\ndef copy(obj, **kwargs):\n    obj_type = type(obj)\n    attrs = dict(\n        (name, getattr(obj, name))\n        for name, field in obj_type._cobble_fields\n    )\n    attrs.update(kwargs)\n    return type(obj)(**attrs)\n"
+    },
+    {
+      "member": "cobble-0.1.4/cobble/inflection.py",
+      "bytes": 799,
+      "sha256": "1967a2342dfae1812636d6e41b8636398f2fb94d96c20a10540faaf941d9bec1",
+      "text": "# -*- coding: utf-8 -*-\n\"\"\"\n    inflection\n    ~~~~~~~~~~~~\n\n    A port of Ruby on Rails' inflector to Python.\n\n    :copyright: (c) 2012-2015 by Janne Vanhala\n\n    :license: MIT, see LICENSE for more details.\n\"\"\"\nimport re\n\n\ndef underscore(word):\n    \"\"\"\n    Make an underscored, lowercase form from the expression in the string.\n\n    Example::\n\n        >>> underscore(\"DeviceType\")\n        \"device_type\"\n\n    As a rule of thumb you can think of :func:`underscore` as the inverse of\n    :func:`camelize`, though there are cases where that does not hold::\n\n        >>> camelize(underscore(\"IOError\"))\n        \"IoError\"\n\n    \"\"\"\n    word = re.sub(r\"([A-Z]+)([A-Z][a-z])\", r'\\1_\\2', word)\n    word = re.sub(r\"([a-z\\d])([A-Z])\", r'\\1_\\2', word)\n    word = word.replace(\"-\", \"_\")\n    return word.lower()\n"
+    }
+  ],
+  "licenseAndAuthorClues": [
+    {
+      "member": "cobble-0.1.4/PKG-INFO",
+      "line": 6,
+      "text": "Author: Michael Williamson"
+    },
+    {
+      "member": "cobble-0.1.4/PKG-INFO",
+      "line": 7,
+      "text": "Author-email: mike@zwobble.org"
+    },
+    {
+      "member": "cobble-0.1.4/PKG-INFO",
+      "line": 11,
+      "text": "Classifier: License :: OSI Approved :: BSD License"
+    },
+    {
+      "member": "cobble-0.1.4/PKG-INFO",
+      "line": 97,
+      "text": "License"
+    },
+    {
+      "member": "cobble-0.1.4/PKG-INFO",
+      "line": 100,
+      "text": "`2-Clause BSD <http://opensource.org/licenses/BSD-2-Clause>`_"
+    },
+    {
+      "member": "cobble-0.1.4/README.rst",
+      "line": 73,
+      "text": "License"
+    },
+    {
+      "member": "cobble-0.1.4/README.rst",
+      "line": 76,
+      "text": "`2-Clause BSD <http://opensource.org/licenses/BSD-2-Clause>`_"
+    },
+    {
+      "member": "cobble-0.1.4/cobble/inflection.py",
+      "line": 8,
+      "text": "    :copyright: (c) 2012-2015 by Janne Vanhala"
+    },
+    {
+      "member": "cobble-0.1.4/cobble/inflection.py",
+      "line": 10,
+      "text": "    :license: MIT, see LICENSE for more details."
+    },
+    {
+      "member": "cobble-0.1.4/cobble.egg-info/PKG-INFO",
+      "line": 6,
+      "text": "Author: Michael Williamson"
+    },
+    {
+      "member": "cobble-0.1.4/cobble.egg-info/PKG-INFO",
+      "line": 7,
+      "text": "Author-email: mike@zwobble.org"
+    },
+    {
+      "member": "cobble-0.1.4/cobble.egg-info/PKG-INFO",
+      "line": 11,
+      "text": "Classifier: License :: OSI Approved :: BSD License"
+    },
+    {
+      "member": "cobble-0.1.4/cobble.egg-info/PKG-INFO",
+      "line": 97,
+      "text": "License"
+    },
+    {
+      "member": "cobble-0.1.4/cobble.egg-info/PKG-INFO",
+      "line": 100,
+      "text": "`2-Clause BSD <http://opensource.org/licenses/BSD-2-Clause>`_"
+    },
+    {
+      "member": "cobble-0.1.4/setup.py",
+      "line": 14,
+      "text": "    author='Michael Williamson',"
+    },
+    {
+      "member": "cobble-0.1.4/setup.py",
+      "line": 15,
+      "text": "    author_email='mike@zwobble.org',"
+    },
+    {
+      "member": "cobble-0.1.4/setup.py",
+      "line": 23,
+      "text": "        'License :: OSI Approved :: BSD License',"
+    }
+  ],
+  "copyrightHits": [
+    {
+      "member": "cobble-0.1.4/cobble/inflection.py",
+      "line": 8,
+      "text": "    :copyright: (c) 2012-2015 by Janne Vanhala"
+    }
+  ],
+  "result": {
+    "standaloneLicenseFound": false,
+    "copyrightNoticeFound": true,
+    "gateStatus": "blocked-insufficient-upstream-original-and-copyright-evidence",
+    "scope": "Finding is about this verified PyPI sdist. It does not assert HTTP 404 or absence of every file in the GitHub commit tree. Author metadata and a BSD link are not substituted for upstream license text or a copyright notice.",
+    "mainPackageCopyrightNoticeFound": false,
+    "thirdPartyFileCopyrightNoticeFound": true,
+    "thirdPartyFileNoticeScope": "cobble-0.1.4/cobble/inflection.py, lines 8 and 10: Janne Vanhala copyright 2012-2015 and MIT declaration; refers to a LICENSE file absent from this verified sdist.",
+    "gateReasons": [
+      "No standalone LICENSE/LICENCE/COPYING/COPYRIGHT member or full license body was found in the verified same-version sdist.",
+      "The cobble README and PKG-INFO declare BSD-2-Clause by link but contain no main-package copyright notice.",
+      "The inflection.py file preserves a third-party Janne Vanhala copyright and MIT declaration, but the referenced LICENSE is not included; this notice does not cover cobble main-package code.",
+      "Author metadata, generic templates and third-party file notices are not used to invent main-package copyright attribution or license original text."
+    ]
+  },
+  "scannedTextMembers": [
+    "cobble-0.1.4/PKG-INFO",
+    "cobble-0.1.4/README.rst",
+    "cobble-0.1.4/cobble/__init__.py",
+    "cobble-0.1.4/cobble/inflection.py",
+    "cobble-0.1.4/cobble.egg-info/PKG-INFO",
+    "cobble-0.1.4/cobble.egg-info/SOURCES.txt",
+    "cobble-0.1.4/cobble.egg-info/dependency_links.txt",
+    "cobble-0.1.4/cobble.egg-info/top_level.txt",
+    "cobble-0.1.4/setup.cfg",
+    "cobble-0.1.4/setup.py"
+  ]
+}

@@ -1,0 +1,42 @@
+✔ portable launcher hashes files above 2 GiB, boundaries and missing files without whole-file allocation (5667.7194ms)
+✖ audit disk-full guard reaches the actual checked handle and preserves normal and unrelated writes (208.6541ms)
+✔ normal build exclusions agree without transient residue, and optional residue is still excluded (16.4174ms)
+✔ Windows PowerShell uses its own module defaults when launched from a PowerShell 7 parent (515.9327ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6517.1227
+
+✖ failing tests:
+
+test at tests\product\portable-environment.test.mjs:42:1
+✖ audit disk-full guard reaches the actual checked handle and preserves normal and unrelated writes (208.6541ms)
+  AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+    File "C:\Users\29628\Desktop\2026案件脱敏软件\tools\environment\probes\python_work_probe.py", line 165, in <module>
+      sys.exit(main(sys.argv[1:]))
+               ^^^^^^^^^^^^^^^^^^
+    File "C:\Users\29628\Desktop\2026案件脱敏软件\tools\environment\probes\python_work_probe.py", line 154, in main
+      document = run_offline(work) if mode == 'offline' else run_audit(work, mode == 'audit-enospc')
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\29628\Desktop\2026案件脱敏软件\tools\environment\probes\python_work_probe.py", line 139, in run_audit
+      with real_open()(target, encoding='utf-8') as handle:
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\29628\\AppData\\Local\\Packages\\sandbox.{0dfd653f-3441-4a85-89a5-25413c832b8e}\\AC\\Temp\\wb05-audit-fault-M2nDfo\\injected\\内部区\\04_审计与恢复\\audit-log.jsonl'
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-environment.test.mjs:51:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'tools/portable-start.mjs',
++   '使用说明.txt',
+    '便携清单.json'
+  ]
+
+    at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/finish-receipt.mjs:33:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'tools/portable-start.mjs', '使用说明.txt', '便携清单.json' ],
+  expected: [ 'tools/portable-start.mjs', '便携清单.json' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

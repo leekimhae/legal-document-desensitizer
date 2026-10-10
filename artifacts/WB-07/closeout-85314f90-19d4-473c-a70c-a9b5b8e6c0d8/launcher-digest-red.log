@@ -1,0 +1,29 @@
+✔ launcher hashes empty, short and chunk boundary files exactly (10.0386ms)
+✔ launcher refuses missing files instead of manufacturing a digest (0.8328ms)
+✖ launcher hashes the actual 2.31 GB pinned model without a whole-file buffer (0.4505ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.4986
+
+✖ failing tests:
+
+test at artifacts\WB-07\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\launcher-digest.test.mjs:22:3
+✖ launcher hashes the actual 2.31 GB pinned model without a whole-file buffer (0.4505ms)
+  RangeError [ERR_FS_FILE_TOO_LARGE]: File size (2312126640) is greater than 2 GiB
+      at tryCreateBuffer (node:fs:401:13)
+      at readFileSync (node:fs:501:14)
+      at sha256 (file:///C:/Users/29628/AppData/Local/Packages/sandbox.%7B8c18abfd-dca6-48d9-aba4-1f93ffa6da90%7D/AC/Temp/wb07-digest-test-Lx4KBm/launcher-module.mjs:99:54)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/launcher-digest.test.mjs:23:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    code: 'ERR_FS_FILE_TOO_LARGE'
+  }

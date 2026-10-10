@@ -1,0 +1,17 @@
+{
+  "task": "WB-07",
+  "at": "2026-10-10T13:46:04.3200066Z",
+  "checkedNative": true,
+  "scope": "本轮 WB07中文 core/full 与启动器大文件回归专属进程/Temp 前缀",
+  "processCount": 1,
+  "processes": [
+    {
+      "ProcessId": 26572,
+      "Name": "pwsh.exe",
+      "CommandLine": "\"C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe\" -Command \"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\n$wb07TempRoot = [System.IO.Path]::GetTempPath(); $wb07Processes = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'WB07中文-(core|full)-|wb07-launcher-digest-' } | Select-Object ProcessId,Name,CommandLine); $wb07TempRoots = @(Get-ChildItem -LiteralPath $wb07TempRoot -Directory -Force | Where-Object { $_.Name -match '^WB07中文-(core|full)-|^wb07-launcher-digest-' } | Select-Object -ExpandProperty FullName); [ordered]@{ task='WB-07'; at=[DateTime]::UtcNow.ToString('o'); checkedNative=$true; scope='本轮 WB07中文 core/full 与启动器大文件回归专属进程/Temp 前缀'; processCount=$wb07Processes.Count; processes=$wb07Processes; tempRootCount=$wb07TempRoots.Count; tempRoots=$wb07TempRoots; tempRoot=$wb07TempRoot } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath 'artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/final-cleanup.json' -Encoding utf8; if ($wb07Processes.Count -ne 0 -or $wb07TempRoots.Count -ne 0) { throw 'WB-07 owned residue remains' }; Get-Content -LiteralPath 'artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/final-cleanup.json'\""
+    }
+  ],
+  "tempRootCount": 0,
+  "tempRoots": [],
+  "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\"
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "at": "2026-10-10T13:30:56.442Z",
+  "status": "evidence-reconciled-distribution-pending",
+  "rule": "按真实包中固定 package/version、路径、bytes 和三方 SHA 关联补充原文；不修改旧生成器或假装解决许可条件",
+  "rows": [
+    {
+      "id": "py-cobble-0.1.4",
+      "name": "cobble",
+      "version": "0.1.4",
+      "originalLicenseReading": "no-license-text",
+      "originalWheelTextCount": 0,
+      "verifiedSupplementary": [
+        {
+          "package": "cobble",
+          "version": "0.1.4",
+          "path": "references/mineru/licenses/cobble/BSD-2-Clause-template.txt",
+          "declaredSha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+          "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+          "bytes": 1267,
+          "present": true,
+          "agrees": true,
+          "sourceUrl": "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/BSD-2-Clause.txt"
+        },
+        {
+          "package": "cobble",
+          "version": "0.1.4",
+          "path": "references/mineru/licenses/cobble/UPSTREAM-README.rst",
+          "declaredSha256": "d6d46202db973b560d2f521dced9110b3e0a46d9a75e1428dade8b7608dd0cca",
+          "sha256": "d6d46202db973b560d2f521dced9110b3e0a46d9a75e1428dade8b7608dd0cca",
+          "bytes": 1770,
+          "present": true,
+          "agrees": true,
+          "sourceUrl": "https://raw.githubusercontent.com/mwilliamson/python-cobble/a4f92a3462303c1402c8c55e3b5a45fa3bc2fa37/README.rst"
+        }
+      ],
+      "hasVerifiedUpstreamLicenseText": false,
+      "limitation": "README 的 BSD 声明和通用 SPDX 模板不能替代缺失的上游版权通知和许可原文"
+    },
+    {
+      "id": "py-loguru-0.7.3",
+      "name": "loguru",
+      "version": "0.7.3",
+      "originalLicenseReading": "no-license-text",
+      "originalWheelTextCount": 0,
+      "verifiedSupplementary": [
+        {
+          "package": "loguru",
+          "version": "0.7.3",
+          "path": "references/mineru/licenses/loguru/LICENSE",
+          "declaredSha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327",
+          "sha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327",
+          "bytes": 1056,
+          "present": true,
+          "agrees": true,
+          "sourceUrl": "https://raw.githubusercontent.com/Delgan/loguru/ae3bfd1b85b6b4a3db535f69b975687c79498be4/LICENSE"
+        }
+      ],
+      "hasVerifiedUpstreamLicenseText": true,
+      "limitation": "原文已在包内并逐字核验；旧生成器 supplementary 别名关联未挂到本组件"
+    },
+    {
+      "id": "py-pypdfium2-5.10.1",
+      "name": "pypdfium2",
+      "version": "5.10.1",
+      "originalLicenseReading": "multi-license-text",
+      "originalWheelTextCount": 31,
+      "verifiedSupplementary": [],
+      "hasVerifiedUpstreamLicenseText": false,
+      "limitation": "多份真实原文已随包；实际 Windows 二进制依赖许可组合尚未闭合"
+    },
+    {
+      "id": "py-pypdfium2-5.13.0",
+      "name": "pypdfium2",
+      "version": "5.13.0",
+      "originalLicenseReading": "multi-license-text",
+      "originalWheelTextCount": 19,
+      "verifiedSupplementary": [],
+      "hasVerifiedUpstreamLicenseText": false,
+      "limitation": "多份真实原文已随包；实际 Windows 二进制依赖许可组合尚未闭合"
+    },
+    {
+      "id": "py-sympy-1.14.0",
+      "name": "sympy",
+      "version": "1.14.0",
+      "originalLicenseReading": "no-license-text",
+      "originalWheelTextCount": 4,
+      "verifiedSupplementary": [],
+      "hasVerifiedUpstreamLicenseText": false,
+      "limitation": "多份真实 BSD/MIT 原文已随包；生成器的许可组合表达尚未闭合"
+    },
+    {
+      "id": "py-tokenizers-0.22.2",
+      "name": "tokenizers",
+      "version": "0.22.2",
+      "originalLicenseReading": "no-license-text",
+      "originalWheelTextCount": 0,
+      "verifiedSupplementary": [
+        {
+          "package": "tokenizers",
+          "version": "0.22.2",
+          "path": "references/mineru/licenses/tokenizers/LICENSE",
+          "declaredSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357,
+          "present": true,
+          "agrees": true,
+          "sourceUrl": "https://files.pythonhosted.org/packages/73/6f/f80cfef4a312e1fb34baf7d85c72d4411afde10978d4657f8cdd811d3ccc/tokenizers-0.22.2.tar.gz"
+        }
+      ],
+      "hasVerifiedUpstreamLicenseText": true,
+      "limitation": "原文已在包内并逐字核验；旧生成器 supplementary 别名关联未挂到本组件"
+    }
+  ],
+  "verifiedOriginalsPreviouslyUnassociated": [
+    "py-loguru-0.7.3",
+    "py-tokenizers-0.22.2"
+  ],
+  "sourceCopyrightGap": [
+    "py-cobble-0.1.4"
+  ],
+  "compositeTermsPending": [
+    "py-pypdfium2-5.10.1",
+    "py-pypdfium2-5.13.0",
+    "py-sympy-1.14.0"
+  ],
+  "distributionAllowed": false,
+  "productionReady": false,
+  "closed": false
+}

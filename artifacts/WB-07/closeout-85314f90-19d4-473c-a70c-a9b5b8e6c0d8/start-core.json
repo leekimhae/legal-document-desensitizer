@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "runId": "85314f90-19d4-473c-a70c-a9b5b8e6c0d8",
+  "profile": "core",
+  "status": "failed",
+  "startedAt": "2026-10-10T13:23:34.351Z",
+  "archive": "releases/portable/wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-core-0.1.0.zip",
+  "archiveSha256": "de3a42a10eacecc384a4de741b54fb981e1c918d068416a8f404afe71e75964a",
+  "root": "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-core-UtJTLZ",
+  "phases": [
+    {
+      "name": "extract",
+      "pid": 6120,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "treeCleanup": null,
+      "launchError": null,
+      "abandoned": false,
+      "outputPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-07\\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\start-core-extract.log",
+      "command": "C:\\WINDOWS\\System32\\tar.exe",
+      "args": [
+        "-xf",
+        "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\legal-redactor-portable-core-0.1.0.zip",
+        "-C",
+        "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-core-UtJTLZ\\package"
+      ],
+      "startedAt": "2026-10-10T13:23:34.354Z",
+      "endedAt": "2026-10-10T13:23:35.434Z",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "self-check",
+      "pid": 2856,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "treeCleanup": null,
+      "launchError": null,
+      "abandoned": false,
+      "outputPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-07\\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\start-core-self-check.log",
+      "command": "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-core-UtJTLZ\\package\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+      "args": [
+        "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-core-UtJTLZ\\package\\法律文书脱敏助手-便携版\\tools\\portable-start.mjs",
+        "--self-check"
+      ],
+      "startedAt": "2026-10-10T13:23:35.435Z",
+      "endedAt": "2026-10-10T13:23:37.145Z",
+      "logSha256": "f4e3712a65407db1e9224765237279b8cecb922630d7afaa4afa4ccfa8db2e68"
+    },
+    {
+      "name": "production-launch",
+      "pid": 14536,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "treeCleanup": null,
+      "launchError": null,
+      "abandoned": false,
+      "outputPath": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-07\\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\start-core-production-launch.log",
+      "command": "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-core-UtJTLZ\\package\\法律文书脱敏助手-便携版\\runtime\\electron\\electron.exe",
+      "args": [
+        "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-core-UtJTLZ\\package\\法律文书脱敏助手-便携版\\tools\\portable-start.mjs"
+      ],
+      "startedAt": "2026-10-10T13:23:37.146Z",
+      "endedAt": "2026-10-10T13:23:37.266Z",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cleanup": {
+    "removed": false
+  },
+  "productionReady": false,
+  "closed": false,
+  "scope": "本机仓库外中文目录、包内运行时自检与真实生产启动；不代替 WB-08 旅程/干净机器/断网验收",
+  "selfCheck": {
+    "conclusion": "PORTABLE-SELF-CHECK-OK",
+    "problems": [],
+    "profile": "core",
+    "appVersion": "0.1.0",
+    "rootIsLauncherParent": true,
+    "counts": {
+      "declaredEntries": 448,
+      "declaredBytes": 414502839,
+      "countedEntries": 448,
+      "countedBytes": 414502839,
+      "verifiedEntries": 447,
+      "missingEntries": 0,
+      "mismatchedEntries": 0,
+      "manifestBytes": 89024
+    },
+    "runtime": {
+      "electron": {
+        "path": "runtime/electron/electron.exe",
+        "insideRoot": true,
+        "status": 0,
+        "version": "v44.1.1"
+      },
+      "python": {
+        "path": ".runtime/python/python.exe",
+        "insideRoot": true,
+        "status": 0,
+        "version": "Python 3.12.10"
+      }
+    },
+    "engine": {
+      "coreInsideRoot": true,
+      "status": 0,
+      "report": {
+        "policyVersion": "sensitive-policy-v2",
+        "ruleSetVersion": "sensitive-rules-v4",
+        "catalogSize": 12,
+        "implementedSize": 12,
+        "findingCount": 1,
+        "verifiedCount": 1,
+        "categoriesFound": [
+          "email"
+        ],
+        "enabledCount": 1,
+        "disabledCount": 11,
+        "elapsedMs": 0.108
+      },
+      "stderrBytes": 0,
+      "stderrTail": "",
+      "stdoutTail": "{\"policyVersion\": \"sensitive-policy-v2\", \"ruleSetVersion\": \"sensitive-rules-v4\", \"catalogSize\": 12, \"implementedSize\": 12, \"findingCount\": 1, \"verifiedCount\": 1, \"categoriesFound\": [\"email\"], \"enabledCount\": 1, \"disabledCount\": 11, \"elapsed"
+    },
+    "launch": {
+      "program": "runtime/electron/electron.exe",
+      "programInsideRoot": true,
+      "argumentsInsideRoot": true,
+      "applicationManifestPresent": true
+    }
+  },
+  "endedAt": "2026-10-10T13:23:37.267Z",
+  "error": "AssertionError [ERR_ASSERTION]: process output lacks the required marker\n    at assertProcessStep (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.mjs:99:12)\n    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/start-packages.mjs:26:215)\n    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/start-packages.mjs:35:3"
+}

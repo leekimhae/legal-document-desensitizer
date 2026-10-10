@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "runId": "85314f90-19d4-473c-a70c-a9b5b8e6c0d8",
+  "profile": "full",
+  "status": "built",
+  "startedAt": "2026-10-10T13:18:22.215Z",
+  "command": [
+    "node",
+    "tools/portable/build-portable.mjs",
+    "--profile",
+    "full",
+    "--out",
+    "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\legal-redactor-portable-full-0.1.0.zip"
+  ],
+  "actualInvocation": "buildPortable(profile,{out}) with the unchanged existing module",
+  "candidateHead": "e03cb74db3d19d3fcfc292f5e87083f569784371",
+  "acceptedSourceHead": "58dc95719422e60831a9e6cbd9ad4b4f384ba035",
+  "sourceCount": 1319,
+  "inventorySha256": "0159a9adb37797f157b76e37960203fe20ee378b90f1e26cce2c6d910df46b55",
+  "productionReady": false,
+  "powerLossTested": false,
+  "closed": false,
+  "exitCode": 0,
+  "endedAt": "2026-10-10T13:20:12.860Z",
+  "archive": "releases/portable/wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+  "archiveBytes": 2386286284,
+  "archiveSha256": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+  "app": {
+    "name": "legal-document-desensitizer",
+    "version": "0.1.0",
+    "entry": "./out/main/index.js"
+  },
+  "runtime": {
+    "electron": "44.1.1",
+    "python": "3.12.10",
+    "pythonLockArtifact": "python-3.12.10-embed-amd64.zip"
+  },
+  "totals": {
+    "entries": 30447,
+    "unpackedBytes": 3847244561
+  },
+  "roles": {
+    "runtime": 30083,
+    "dependency": 258,
+    "app": 10,
+    "native": 4,
+    "engine": 59,
+    "license": 1,
+    "basis": 26,
+    "generated": 5,
+    "launcher": 1
+  },
+  "selectionSha256": "c2786739c0fb7b101cfcdd470ac04991d8c4531363f08dd23de4e955c80bd8b3"
+}

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "runId": "85314f90-19d4-473c-a70c-a9b5b8e6c0d8",
+  "at": "2026-10-10T13:47:45.145Z",
+  "status": "technical-passed-distribution-blocked",
+  "technicalPassed": true,
+  "currentSourceMatchesCandidate": true,
+  "formalAcceptance": false,
+  "closed": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "candidateHead": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+  "acceptedHistoricalSourceHead": "58dc95719422e60831a9e6cbd9ad4b4f384ba035",
+  "sourceCount": 1319,
+  "inventorySha256": "de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62",
+  "sourceDelta": [
+    "tests/product/portable-environment.test.mjs",
+    "tools/portable/portable-start.mjs"
+  ],
+  "unchangedHistoricalSourceCount": 1317,
+  "packages": [
+    {
+      "profile": "core",
+      "path": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-core-0.1.0.zip",
+      "bytes": 211626954,
+      "sha256": "679e778f86d14c03278467535607130f2b42c185ab7640df5070475dda3f67e2",
+      "entryCount": 448,
+      "unpackedBytes": 414503194,
+      "payloadDelta": [
+        "tools/portable-start.mjs",
+        "使用说明.txt",
+        "便携清单.json"
+      ],
+      "candidateHead": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+      "inventorySha256": "de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62",
+      "usageTextChange": "only three occurrences of measured unpacked byte total",
+      "independentTechnicalChecks": {
+        "passed": 8,
+        "total": 8
+      },
+      "runtimePhases": {
+        "passed": 4,
+        "total": 4
+      },
+      "selfCheck": "PORTABLE-SELF-CHECK-OK",
+      "cleanup": {
+        "removed": true,
+        "resolvedOwnedPath": "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-core-tkS9qI"
+      },
+      "distributionAllowed": true,
+      "distributionConditions": {
+        "unknownComponents": [],
+        "missingLicenseComponents": [],
+        "failedGates": [],
+        "unattributedResidue": [],
+        "firstPartyResidue": []
+      },
+      "attachments": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/release-core-0.1.0",
+      "receipts": [
+        "fix-build-core.json",
+        "fix-verify-core.json",
+        "start-core-fix.json"
+      ]
+    },
+    {
+      "profile": "full",
+      "path": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+      "bytes": 2386286425,
+      "sha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+      "entryCount": 30447,
+      "unpackedBytes": 3847244916,
+      "payloadDelta": [
+        "tools/portable-start.mjs",
+        "使用说明.txt",
+        "便携清单.json"
+      ],
+      "candidateHead": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+      "inventorySha256": "de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62",
+      "usageTextChange": "only three occurrences of measured unpacked byte total",
+      "independentTechnicalChecks": {
+        "passed": 8,
+        "total": 8
+      },
+      "runtimePhases": {
+        "passed": 3,
+        "total": 3
+      },
+      "selfCheck": "PORTABLE-SELF-CHECK-OK",
+      "cleanup": {
+        "removed": true,
+        "resolvedOwnedPath": "C:\\Users\\29628\\AppData\\Local\\Temp\\WB07中文-full-k2iAl4"
+      },
+      "distributionAllowed": false,
+      "distributionConditions": {
+        "unknownComponents": [
+          "py-cobble-0.1.4",
+          "py-loguru-0.7.3",
+          "py-pypdfium2-5.10.1",
+          "py-pypdfium2-5.13.0",
+          "py-sympy-1.14.0",
+          "py-tokenizers-0.22.2"
+        ],
+        "missingLicenseComponents": [
+          "py-cobble-0.1.4",
+          "py-loguru-0.7.3",
+          "py-tokenizers-0.22.2"
+        ],
+        "failedGates": [],
+        "unattributedResidue": [],
+        "firstPartyResidue": []
+      },
+      "attachments": "releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/release-full-0.1.0",
+      "receipts": [
+        "fix-build-full.json",
+        "fix-verify-full.json",
+        "start-full-fix.json"
+      ]
+    }
+  ],
+  "staticSteps": [
+    {
+      "name": "lint",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "startedAt": "2026-10-10T13:33:52.0580780Z",
+      "endedAt": "2026-10-10T13:33:52.7638933Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "log": "artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-lint.log"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "startedAt": "2026-10-10T13:33:52.7897195Z",
+      "endedAt": "2026-10-10T13:33:58.9193650Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "log": "artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-typecheck.log"
+    },
+    {
+      "name": "schema:check",
+      "command": [
+        "pnpm",
+        "schema:check"
+      ],
+      "startedAt": "2026-10-10T13:33:58.9229791Z",
+      "endedAt": "2026-10-10T13:33:59.7035468Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "log": "artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-schema-check.log"
+    },
+    {
+      "name": "build",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "startedAt": "2026-10-10T13:33:59.7055540Z",
+      "endedAt": "2026-10-10T13:34:10.2016895Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "launchError": null,
+      "log": "artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-build.log"
+    }
+  ],
+  "tests": {
+    "affectedProduct": {
+      "passed": 4,
+      "total": 4,
+      "log": "product-launcher-native-green.log"
+    },
+    "evidenceChecks": {
+      "passed": 171,
+      "total": 171,
+      "log": "root-pure-checks-final.log"
+    }
+  },
+  "preserved": [
+    {
+      "path": "artifacts/WB-06/final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1/freeze.json",
+      "bytes": 239456,
+      "sha256": "af6a259f9ab47e4225ba6d4c9c48d1a6dc39962e63fa041e69743317e11c23dc",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/final-acceptance.json",
+      "bytes": 16815,
+      "sha256": "84e3131ba3788ad085d3553a7944eca99d5e5a282ad1c81a814dcfdac5eae894",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/WB-06/closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1/current-verification.json",
+      "bytes": 3675,
+      "sha256": "d3ff5c83a2eee9bb947de31e7ffef64f97bdcded53611a168cd94d6f5adafe70",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/T09.3/portable-acceptance.json",
+      "bytes": 41219,
+      "sha256": "f386289482170afa4d45dc932bb2b6d1b932428a859c5ae7b7043bc4216ec5cd",
+      "agrees": true
+    },
+    {
+      "path": "artifacts/T09.5/release-acceptance.json",
+      "bytes": 34154,
+      "sha256": "907d79dab015673c6d57b1543a2af845b6ec1f5259986503b5289aeafbf599bd",
+      "agrees": true
+    },
+    {
+      "path": "contracts/release/portable-delivery-v1.json",
+      "bytes": 3979,
+      "sha256": "8436eb4675a85af6c75994021f5e025a3eddfad96d73e7d73750a8c73033f2a9",
+      "agrees": true
+    },
+    {
+      "path": "releases/portable/legal-redactor-portable-core-0.1.0.zip",
+      "bytes": 211541496,
+      "sha256": "00f4140dce82f1972e28fb31ee06440c964aa60a54d4ceada57a81a611545ebd",
+      "agrees": true
+    },
+    {
+      "path": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+      "bytes": 2386200973,
+      "sha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789",
+      "agrees": true
+    },
+    {
+      "path": "releases/portable/legal-redactor-portable-full-wb05-candidate.zip",
+      "bytes": 2386286284,
+      "sha256": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+      "agrees": true
+    }
+  ],
+  "previousFailures": [
+    {
+      "path": "start-core.json",
+      "sha256": "a676970453fa5d5cbe70fa56e8637ce33c8781700d0be111e2fa49558f76088d",
+      "status": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: process output lacks the required marker\n    at assertProcessStep (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.mjs:99:12)\n    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/start-packages.mjs:26:215)\n    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/start-packages.mjs:35:3"
+    },
+    {
+      "path": "start-full.json",
+      "sha256": "50f95d766bb6a60f7cea9dfadeb75559134ae1d4df602d69ec94eb2928ff1e7d",
+      "status": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: process exitCode must be an explicit integer zero\n    at assertProcessStep (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/checks.mjs:92:10)\n    at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/start-packages.mjs:30:215)\n    at async file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/start-packages.mjs:35:91"
+    }
+  ],
+  "cleanup": {
+    "task": "WB-07",
+    "at": "2026-10-10T13:47:38.1038643Z",
+    "checkedNative": true,
+    "excludedQueryProcessId": 3452,
+    "scope": "本轮 WB07中文 core/full 与启动器大文件回归专属进程/Temp 前缀，排除查询进程自身",
+    "processCount": 0,
+    "processes": [],
+    "tempRootCount": 0,
+    "tempRoots": [],
+    "tempRoot": "C:\\Users\\29628\\AppData\\Local\\Temp\\"
+  },
+  "remainingGates": {
+    "upstreamOriginalAndCopyright": [
+      "py-cobble-0.1.4"
+    ],
+    "compositeTerms": [
+      "py-pypdfium2-5.10.1",
+      "py-pypdfium2-5.13.0",
+      "py-sympy-1.14.0"
+    ],
+    "generatorSupplementaryAssociation": [
+      "py-loguru-0.7.3",
+      "py-tokenizers-0.22.2"
+    ]
+  },
+  "upstreamCobbleEvidence": {
+    "path": "upstream-cobble/provenance.json",
+    "sha256": "b3ebf8760eeafd37058f3b35ce64d9e00a287ec57f8c30b77acc7d73ed8b613c",
+    "available": true
+  },
+  "scope": "本机 Windows 分档重建、完整 ZIP 独立读包、仓库外中文目录包内自检，以及包内 Electron + T011_SMOKE 生产页面 did-finish-load 后退出；完整包分发许可未通过",
+  "limitations": [
+    "WB-06 回执为历史已验收来源；本轮新来源仅运行受影响回归、静态构建及分档包验证，未宣称完整 fresh 回归通过",
+    "生产启动直调包内 Electron；未调用 .cmd 或无参数 launcher 用户入口，不包含 WB-08 干净机器、普通用户断网完整律师旅程与 GUI 全流程验收",
+    "精简档 OCR 拒绝探针只调用包内适配器，不宣称 Renderer/IPC 缺失通道已验收",
+    "旧发布生成器日期及默认路径规则保留，实际日期/候选来源/包路径由本回执绑定",
+    "组合许可及 cobble 上游缺文未解决，两个补充原文已核实在包内但旧生成器未正确关联"
+  ]
+}

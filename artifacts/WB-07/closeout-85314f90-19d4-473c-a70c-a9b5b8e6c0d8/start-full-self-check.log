@@ -1,0 +1,19 @@
+node:fs:401
+      throw new ERR_FS_FILE_TOO_LARGE(size);
+            ^
+
+RangeError [ERR_FS_FILE_TOO_LARGE]: File size (2312126640) is greater than 2 GiB
+    at tryCreateBuffer (node:fs:401:13)
+    at readFileSync (node:fs:501:14)
+    at node:electron/js2c/node_init:2:11049
+    at sha256 (file:///C:/Users/29628/AppData/Local/Temp/WB07%E4%B8%AD%E6%96%87-full-Y1LPtg/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/tools/portable-start.mjs:99:54)
+    at verifyPayload (file:///C:/Users/29628/AppData/Local/Temp/WB07%E4%B8%AD%E6%96%87-full-Y1LPtg/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/tools/portable-start.mjs:127:9)
+    at selfCheck (file:///C:/Users/29628/AppData/Local/Temp/WB07%E4%B8%AD%E6%96%87-full-Y1LPtg/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/tools/portable-start.mjs:212:19)
+    at main (file:///C:/Users/29628/AppData/Local/Temp/WB07%E4%B8%AD%E6%96%87-full-Y1LPtg/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/tools/portable-start.mjs:300:20)
+    at file:///C:/Users/29628/AppData/Local/Temp/WB07%E4%B8%AD%E6%96%87-full-Y1LPtg/package/%E6%B3%95%E5%BE%8B%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%8A%A9%E6%89%8B-%E4%BE%BF%E6%90%BA%E7%89%88/tools/portable-start.mjs:327:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26 {
+  code: 'ERR_FS_FILE_TOO_LARGE'
+}
+
+Node.js v24.19.0

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-07",
+  "runId": "85314f90-19d4-473c-a70c-a9b5b8e6c0d8",
+  "profile": "full",
+  "status": "technical-verification-passed",
+  "startedAt": "2026-10-10T13:22:10.009Z",
+  "archive": "releases/portable/wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip",
+  "productionReady": false,
+  "closed": false,
+  "distributionAllowed": false,
+  "checks": [
+    {
+      "id": "new-archive-is-the-build-result",
+      "passed": true
+    },
+    {
+      "id": "independent-content-crc-size-manifest-and-selection",
+      "passed": true
+    },
+    {
+      "id": "every-selected-current-payload-matches-independent-read",
+      "passed": true
+    },
+    {
+      "id": "candidate-path-and-version-name",
+      "passed": true
+    },
+    {
+      "id": "license-originals-and-supplementary-digests",
+      "passed": true
+    },
+    {
+      "id": "delivered-notice-index-and-carried-originals",
+      "passed": true
+    },
+    {
+      "id": "independent-baseline-and-exact-model-set",
+      "passed": true
+    },
+    {
+      "id": "residue-readings-match-independent-name-and-content-scan",
+      "passed": true
+    }
+  ],
+  "distributionReason": "distribution unknownComponents must be an empty array",
+  "endedAt": "2026-10-10T13:23:11.528Z",
+  "archiveBytes": 2386286284,
+  "archiveSha256": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+  "entryCount": 30447,
+  "unpackedBytes": 3847244561,
+  "contentsDigest": "2ca75666665678a334b4367d7ec7d673f37f6c5b8ffb6453acd8317a04072925",
+  "measuredScope": {
+    "scannedEntries": 29121,
+    "scannedBytes": 372507722,
+    "skippedEntries": 1326,
+    "skippedBytes": 3474736839
+  },
+  "licenseSummary": {
+    "components": 119,
+    "licenseUnits": 117,
+    "byLicense": [
+      {
+        "license": "MIT",
+        "count": 51
+      },
+      {
+        "license": "BSD-3-Clause",
+        "count": 22
+      },
+      {
+        "license": "Apache-2.0",
+        "count": 20
+      },
+      {
+        "license": "（未归类）",
+        "count": 8
+      },
+      {
+        "license": "BSD-2-Clause",
+        "count": 3
+      },
+      {
+        "license": "PSF-2.0",
+        "count": 3
+      },
+      {
+        "license": "Apache-2.0 OR BSD-2-Clause",
+        "count": 2
+      },
+      {
+        "license": "Apache-2.0 AND CNRI-Python",
+        "count": 1
+      },
+      {
+        "license": "Apache-2.0 OR BSD-3-Clause",
+        "count": 1
+      },
+      {
+        "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+        "count": 1
+      },
+      {
+        "license": "LGPL-3.0",
+        "count": 1
+      },
+      {
+        "license": "LicenseRef-MinerU-Open-Source-License",
+        "count": 1
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "count": 1
+      },
+      {
+        "license": "MIT-0",
+        "count": 1
+      },
+      {
+        "license": "MIT-CMU",
+        "count": 1
+      },
+      {
+        "license": "MPL-2.0",
+        "count": 1
+      },
+      {
+        "license": "MPL-2.0 AND MIT",
+        "count": 1
+      }
+    ],
+    "withoutSpdxId": [
+      "py-cobble-0.1.4",
+      "py-loguru-0.7.3",
+      "py-pypdfium2-5.10.1",
+      "py-pypdfium2-5.13.0",
+      "py-sympy-1.14.0",
+      "py-tokenizers-0.22.2"
+    ],
+    "withoutAnyLicenseEvidence": [
+      "py-cobble-0.1.4",
+      "py-loguru-0.7.3",
+      "py-tokenizers-0.22.2"
+    ],
+    "declaredAgreements": 77,
+    "declaredDisagreements": [],
+    "compositeDeclarations": 7,
+    "inArchiveTexts": 234
+  },
+  "distributionConditions": {
+    "unknownComponents": [
+      "py-cobble-0.1.4",
+      "py-loguru-0.7.3",
+      "py-pypdfium2-5.10.1",
+      "py-pypdfium2-5.13.0",
+      "py-sympy-1.14.0",
+      "py-tokenizers-0.22.2"
+    ],
+    "missingLicenseComponents": [
+      "py-cobble-0.1.4",
+      "py-loguru-0.7.3",
+      "py-tokenizers-0.22.2"
+    ],
+    "failedGates": [],
+    "unattributedResidue": [],
+    "firstPartyResidue": []
+  },
+  "sourceCount": 1319,
+  "inventorySha256": "0159a9adb37797f157b76e37960203fe20ee378b90f1e26cce2c6d910df46b55",
+  "attachments": "releases/portable/wb07-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/release-full-0.1.0",
+  "carried": [
+    {
+      "path": "licenses/组件/py-markitdown-0.1.7/LICENSE",
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "path": "licenses/组件/npm-react/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/组件/npm-react-dom/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/组件/npm-scheduler/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+  ],
+  "legacyGeneratorLimitations": {
+    "task": "T09.5",
+    "shipDate": "2026-09-17",
+    "nameAgreesAtLegacyPathRule": false,
+    "canonicalPath": "releases/portable/legal-redactor-portable-full-0.1.0.zip",
+    "actualPathVerified": true,
+    "requiresWb07OuterReceipt": true
+  },
+  "analysisNotes": []
+}

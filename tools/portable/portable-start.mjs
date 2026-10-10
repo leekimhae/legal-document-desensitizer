@@ -41,7 +41,7 @@ process.noAsar = true;
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -96,7 +96,21 @@ function insideRoot(path) {
   return path === ROOT || path.startsWith(prefix);
 }
 
-const sha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
+function sha256(path) {
+  const descriptor = openSync(path, 'r');
+  try {
+    const hash = createHash('sha256');
+    const buffer = Buffer.allocUnsafe(64 * 1024);
+    for (;;) {
+      const count = readSync(descriptor, buffer, 0, buffer.length, null);
+      if (count === 0) break;
+      hash.update(buffer.subarray(0, count));
+    }
+    return hash.digest('hex');
+  } finally {
+    closeSync(descriptor);
+  }
+}
 
 const relativeOrNull = (path) => (insideRoot(path) ? relative(ROOT, path).split(sep).join('/') : null);
 

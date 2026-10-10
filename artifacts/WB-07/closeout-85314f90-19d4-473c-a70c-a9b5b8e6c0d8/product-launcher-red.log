@@ -1,0 +1,24 @@
+✖ portable launcher hashes files above 2 GiB, boundaries and missing files without whole-file allocation (4925.1956ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5040.8526
+
+✖ failing tests:
+
+test at tests\product\portable-environment.test.mjs:13:1
+✖ portable launcher hashes files above 2 GiB, boundaries and missing files without whole-file allocation (4925.1956ms)
+  RangeError [ERR_FS_FILE_TOO_LARGE]: File size (2147483649) is greater than 2 GiB
+      at tryCreateBuffer (node:fs:401:13)
+      at readFileSync (node:fs:501:14)
+      at sha256 (file:///C:/Users/29628/AppData/Local/Packages/sandbox.%7B1da8a9d6-94f1-49b6-8263-59658d18762f%7D/AC/Temp/wb07-launcher-digest-O6dH1S/launcher-test.mjs:99:54)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/portable-environment.test.mjs:39:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'ERR_FS_FILE_TOO_LARGE'
+  }

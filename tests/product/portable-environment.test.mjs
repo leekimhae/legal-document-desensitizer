@@ -1,11 +1,43 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm, open } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join,resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { EXCLUSIONS, EXPECTED_BITING_EXCLUSIONS } from '../../tools/portable/profile.mjs';
 import { selectRoots } from '../../tools/portable/walk.mjs';
+
+test('portable launcher hashes files above 2 GiB, boundaries and missing files without whole-file allocation', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'wb07-launcher-digest-'));
+  t.after(() => rm(root, {recursive:true,force:true}));
+  const source = await readFile(resolve('tools/portable/portable-start.mjs'), 'utf8');
+  assert.equal(source.split('process.exitCode = main();').length, 2,
+    'test changes only the CLI invocation, retaining the real launcher implementation');
+  const modulePath = join(root, 'launcher-test.mjs');
+  await writeFile(modulePath, source.replace('process.exitCode = main();', 'export { sha256 };'));
+  const {sha256} = await import(pathToFileURL(modulePath).href);
+  for (const size of [0, 3, 65535, 65536, 65537, 131091]) {
+    const path = join(root, `small-${size}`), bytes = Buffer.alloc(size, 29);
+    await writeFile(path, bytes);
+    assert.equal(sha256(path), createHash('sha256').update(bytes).digest('hex'));
+  }
+  assert.throws(() => sha256(join(root, 'absent')), {code:'ENOENT'});
+  const large = join(root, 'large.bin'), descriptor = await open(large, 'wx');
+  try {
+    await descriptor.truncate(0x80000001);
+    await descriptor.write(Buffer.from([7]), 0, 1, 0);
+    await descriptor.write(Buffer.from([19]), 0, 1, 0x80000000);
+  } finally { await descriptor.close(); }
+  const expected = await new Promise((done, fail) => {
+    const hash = createHash('sha256');
+    createReadStream(large).on('data', bytes => hash.update(bytes)).on('error', fail)
+      .on('end', () => done(hash.digest('hex')));
+  });
+  assert.equal(sha256(large), expected, 'actual launcher must hash the complete file past 2 GiB');
+});
 
 test('audit disk-full guard reaches the actual checked handle and preserves normal and unrelated writes',async t=>{
  const directory=await mkdtemp(join(tmpdir(),'wb05-audit-fault-'));t.after(()=>rm(directory,{recursive:true,force:true}));

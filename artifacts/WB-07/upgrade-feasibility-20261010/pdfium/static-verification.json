@@ -1,0 +1,174 @@
+{
+  "scope": "static candidate evidence only; no runtime/product acceptance",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "official_latest_is_5.14.0",
+      "passed": true
+    },
+    {
+      "name": "wheel_sha_matches_pypi",
+      "passed": true
+    },
+    {
+      "name": "wheel_not_yanked",
+      "passed": true
+    },
+    {
+      "name": "wheel_pdfium_is_156_0_8076_0",
+      "passed": true
+    },
+    {
+      "name": "wheel_pdfium_binaries_no_v8_flags",
+      "passed": true
+    },
+    {
+      "name": "source_sha:builder-tag-8076.json",
+      "passed": true
+    },
+    {
+      "name": "source_sha:builder-8076-08-licenses.sh",
+      "passed": true
+    },
+    {
+      "name": "source_sha:builder-release-8076.json",
+      "passed": true
+    },
+    {
+      "name": "source_sha:pdfium-win-x64.tgz",
+      "passed": true
+    },
+    {
+      "name": "builder_source_pinned_to_tag_commit",
+      "passed": true
+    },
+    {
+      "name": "archive_sha_matches_official_asset_digest",
+      "passed": true
+    },
+    {
+      "name": "wheel_dll_exactly_matches_official_release_dll",
+      "passed": true
+    },
+    {
+      "name": "wheel_contains_15_build_license_files",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:abseil.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:agg23.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:fast_float.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:freetype.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:icu.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:lcms.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:libjpeg_turbo.ijg",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:libjpeg_turbo.md",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:libopenjpeg.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:libpng.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:llvm-libc.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:pdfium-binaries.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:pdfium.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:simdutf.txt",
+      "passed": true
+    },
+    {
+      "name": "wheel_license_matches_release:zlib.txt",
+      "passed": true
+    },
+    {
+      "name": "parser_truncates_libcxx_to_libc",
+      "passed": true
+    },
+    {
+      "name": "libc_is_in_ignore_branch",
+      "passed": true
+    },
+    {
+      "name": "no_compiler_rt_copy_branch",
+      "passed": true
+    },
+    {
+      "name": "unknown_dependency_only_warns",
+      "passed": true
+    },
+    {
+      "name": "no_added_libcxx_or_compiler_rt_license_names",
+      "passed": true
+    },
+    {
+      "name": "no_build_license_added_vs_5_13_0",
+      "passed": true
+    },
+    {
+      "name": "only_libtiff_license_removed_vs_5_13_0",
+      "passed": true
+    },
+    {
+      "name": "all_retained_license_contents_unchanged",
+      "passed": true
+    },
+    {
+      "name": "pdftext_exact_pin_blocks_5_14_0",
+      "passed": true
+    },
+    {
+      "name": "mineru_range_allows_5_14_0",
+      "passed": true
+    },
+    {
+      "name": "pdfplumber_range_allows_5_14_0",
+      "passed": true
+    },
+    {
+      "name": "project_requirements_still_pin_existing_versions",
+      "passed": true
+    }
+  ],
+  "passed": 40,
+  "failed": 0,
+  "candidate_status": "upgrade-candidate-license-completeness-unverified",
+  "license_problem_solved": false,
+  "installation_performed": false,
+  "distribution_allowed": false,
+  "productionReady": false,
+  "network": false
+}

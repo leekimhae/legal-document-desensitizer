@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {dirname,join,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {sha} from './request-text.mjs';
+const repo=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
+const roots=['artifacts/WB-07/upstream-requests-20261010','artifacts/WB-07/upgrade-feasibility-20261010/pdfium'];
+const run=(args,extra={})=>{const result=spawnSync('git',args,{cwd:repo,windowsHide:true,...extra});assert.equal(result.status,0,result.stderr?.toString());assert.equal(result.error,undefined);return result;};
+const index=run(['ls-files','--stage','-z','--',...roots],{encoding:'utf8'});
+const rows=index.stdout.split('\0').filter(Boolean).map(row=>{const match=row.match(/^100644 ([a-f0-9]{40}) 0\t(.+)$/);assert.ok(match,row);return {objectId:match[1],path:match[2]};});
+assert.ok(rows.length>20,'new task evidence not staged');
+const objects=run(['cat-file','--batch'],{input:rows.map(row=>row.objectId).join('\n')+'\n',maxBuffer:24*1024*1024});
+let cursor=0,total=0;
+for(const row of rows){const end=objects.stdout.indexOf(10,cursor),match=objects.stdout.subarray(cursor,end).toString().match(/^([a-f0-9]{40}) blob (\d+)$/);assert.ok(match);assert.equal(match[1],row.objectId);cursor=end+1;const length=Number(match[2]),bytes=objects.stdout.subarray(cursor,cursor+length);cursor+=length+1;const working=await readFile(join(repo,row.path));assert.equal(working.length,length,row.path);assert.equal(sha(working),sha(bytes),row.path);total+=length;}
+assert.equal(cursor,objects.stdout.length);
+const staged=run(['diff','--cached','--name-only','-z'],{encoding:'utf8'}).stdout.split('\0').filter(Boolean);
+const docs=['docs/操作日志.md','docs/verification/WB-07-验收.md'];
+for(const path of staged)assert.ok(docs.includes(path)||roots.some(root=>path.startsWith(root+'/')),path+' unexpected staged change');
+console.log(JSON.stringify({mode:'read-only-task-index-original-bytes-and-staged-scope',files:rows.length,bytes:total,allOriginalBytesPreserved:true,stagedFiles:staged.length,unexpectedStaged:0}));

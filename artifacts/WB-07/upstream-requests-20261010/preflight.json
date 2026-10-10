@@ -1,0 +1,62 @@
+{
+  "task": "WB-07",
+  "phase": "authorized-upstream-requests",
+  "at": "2026-10-10T15:27:38.025Z",
+  "head": "bfce16f1b1837a7087add26deb709c543747b1cc",
+  "sourceCount": 1323,
+  "inventorySha256": "f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b",
+  "priorReceipt": {
+    "path": "artifacts/WB-07/upstream-resolution-20261010/final-receipt.json",
+    "bytes": 12006,
+    "sha256": "8b581c35f3d536df7d16fbde8891c03c1b99a08da278980ace024ad5b218d265"
+  },
+  "authorization": {
+    "question": "是否授权发送已准备的两份材料请求：在 cobble 官方 issue #3 补充许可确认请求，并向 PDFium 构建仓库提交构建许可材料请求？",
+    "answer": "授权发送两份草稿",
+    "source": "direct-user-reply"
+  },
+  "requests": [
+    {
+      "id": "cobble",
+      "action": "comment",
+      "repository": "mwilliamson/python-cobble",
+      "issueNumber": 3,
+      "destination": "https://github.com/mwilliamson/python-cobble/issues/3",
+      "bodyFile": "cobble-body.md",
+      "bodyBytes": 2169,
+      "bodySha256": "09ec8dbf4c27f76b6ab449cb4c51d814d6850d364f1815fa6927b0697802b88f",
+      "approvedDraft": {
+        "path": "artifacts/WB-07/upstream-resolution-20261010/cobble/maintainer-request-draft.md",
+        "bytes": 4579,
+        "sha256": "1e5ff3fad18ad5322ff3cbe70636ff17c679d3e51ee114155930b258e8388bcb"
+      }
+    },
+    {
+      "id": "pdfium",
+      "action": "create-issue",
+      "repository": "bblanchon/pdfium-binaries",
+      "destination": "https://github.com/bblanchon/pdfium-binaries/issues",
+      "title": "Build and bundled component/license evidence for plain Windows x64 PDFium 7891 and 7999",
+      "bodyFile": "pdfium-body.md",
+      "bodyBytes": 2988,
+      "bodySha256": "633d27f132de543327e10f2b78ded66ce766df9864f3e1a166952ab24980ae32",
+      "approvedDraft": {
+        "path": "artifacts/WB-07/upstream-resolution-20261010/pdfium/upstream-materials-request-draft.md",
+        "bytes": 3248,
+        "sha256": "dead1cc59d6eaf83d804e10c88a6ca30ae0b12b076e18eaa0a01da6933de3d0d"
+      }
+    }
+  ],
+  "postingStatus": "awaiting-github-sign-in",
+  "browserObserved": {
+    "url": "https://github.com/login?return_to=https://github.com/mwilliamson/python-cobble/issues/3",
+    "state": "signed-out; Sign in to comment visible; login page handed off to user"
+  },
+  "postedCount": 0,
+  "closed": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "powerLossTested": false,
+  "advanceToWb08": false
+}

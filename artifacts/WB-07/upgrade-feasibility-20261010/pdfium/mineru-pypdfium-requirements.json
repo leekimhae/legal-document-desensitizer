@@ -1,0 +1,27 @@
+{
+  "source": "references/mineru/runtime-lock.json",
+  "edges": [
+    {
+      "name": "mineru",
+      "version": "3.4.5",
+      "requirements": [
+        "pypdfium2<6.0.0,>=4.30.0"
+      ],
+      "wheel": "mineru-3.4.5-py3-none-any.whl"
+    },
+    {
+      "name": "pdftext",
+      "version": "0.7.1",
+      "requirements": [
+        "pypdfium2 (==5.10.1)"
+      ],
+      "wheel": "pdftext-0.7.1-py3-none-any.whl"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.10.1",
+      "requirements": [],
+      "wheel": "pypdfium2-5.10.1-py3-none-win_amd64.whl"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+✔ existing full ZIP identity remains bound to the original WB-07 candidate (1.7354ms)
+✔ current source differences are reported without inheriting historical acceptance (0.3001ms)
+✖ development-host inventory is never labeled a clean functional acceptance environment (0.497ms)
+✖ all mandatory WB-08 actions remain NOT_RUN with no fabricated screenshots or results (0.7929ms)
+✖ unresolved distribution license does not veto functional testing or become permission to distribute (0.1567ms)
+✖ new status entry points expose the environment blocker and supersede upstream requests (0.71ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.9045
+
+✖ failing tests:
+
+test at artifacts\WB-08\preparation-20261011\preparation-contract.test.mjs:52:1
+✖ development-host inventory is never labeled a clean functional acceptance environment (0.497ms)
+  AssertionError [ERR_ASSERTION]: Preparation evidence missing: environment-preflight.json
+      at json (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/preparation-20261011/preparation-contract.test.mjs:13:10)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/preparation-20261011/preparation-contract.test.mjs:53:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\preparation-20261011\preparation-contract.test.mjs:66:1
+✖ all mandatory WB-08 actions remain NOT_RUN with no fabricated screenshots or results (0.7929ms)
+  AssertionError [ERR_ASSERTION]: Preparation evidence missing: acceptance-plan.json
+      at json (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/preparation-20261011/preparation-contract.test.mjs:13:10)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/preparation-20261011/preparation-contract.test.mjs:67:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\preparation-20261011\preparation-contract.test.mjs:89:1
+✖ unresolved distribution license does not veto functional testing or become permission to distribute (0.1567ms)
+  AssertionError [ERR_ASSERTION]: Preparation evidence missing: acceptance-plan.json
+      at json (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/preparation-20261011/preparation-contract.test.mjs:13:10)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/preparation-20261011/preparation-contract.test.mjs:90:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\preparation-20261011\preparation-contract.test.mjs:101:1
+✖ new status entry points expose the environment blocker and supersede upstream requests (0.71ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /分发许可未核定/. Input:
+  
+  '# WB-07 便携交付包核验\n' +
+    '\n' +
+    '状态：**技术验证通过，完整包许可未收口**（2026-10-10，本机 Windows）。`closed=false`、`formalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`、`powerLossTested=false`。不能将本记录当作正式案件交付或 WB-08 验收。\n' +
+    '\n' +
+    '运行：`85314f90-19d4-473c-a70c-a9b5b8e6c0d8`。见 [本轮回执](../../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/final-acceptance.json)、[执行计划](../superpowers/plans/2026-10-10-wb07-closeout.md)。\n' +
+    '\n' +
+    '## 2026-10-10 上游请求与升级候选核查\n' +
+    '\n' +
+    '用户已明确授权发送 cobble issue #3 评论和 PDFium 构建材料请求。公开正文从已批准草稿逐字提取，两个正文、原草稿及上一轮回执的大小/SHA 均已核对；专项正反例 5/5、exit 0，无失败、取消、跳过。当前 GitHub 浏览器未登录，登录页已交给用户，实际发送仍为 **0/2**；保存 [待登录回执](../../artifacts/WB-07/upstream-requests-20261010/status-receipt.json)，不能将预备包称为已联系上游。现有授权登录后继续有效，无需重复申请发送许可。\n' +
+    '\n' +
+    '用户提出能否升级：cobble 官方 PyPI 最新仍为 0.1.4，尚无更高官方发行版。pypdfium2 5.14.0 已静态下载并核对 Windows x64 wheel 与 PDFium 8076 官方包实际 DLL 一致；新版仍未提供明确的 libc++/compiler-rt 构建许可收集，不能仅凭升级解除门禁。当前 MinerU 链的 pdftext 0.7.1 固定 `pypdfium2==5.10.1`，需要联动解决版本约束；MarkItDown 链的 pdfplumber 允许该候选，但未证明运行兼容性。见 [候选报告](../../artifacts/WB-07/upgrade-feasibility-20261010/pdfium/candidate-report.md)。\n' +
+    '\n' +
+    '本轮仅准备请求及静态候选审查，没有安装/执行上游包、改锁或运行时、重建发布包、推送代码或重新进行产品验收。若后续批准替换依赖，先核定版本绑定许可与依赖解算，再更新锁/SBOM/NOTICE/清单、复验受影响解析与包门禁；当前来源和旧包不能自动作为新版本通过证据。WB-07 及分发门禁仍未收口，六项边界维持 false。\n' +
+    '\n' +
+    '## 来源与修复\n' +
+    '\n' +
+    'WB-06 历史已验收来源为 `58dc95719422e60831a9e6cbd9ad4b4f384ba035`，本轮开始 HEAD 为 `e03cb74db3d19d3fcfc292f5e87083f569784371`；1,319 项原始字节及摘要实查一致。初次两档重建、读包后，完整包自检对实际 2,312,126,640 字节模型触发 `ERR_FS_FILE_TOO_LARGE`。初次包、自检失败回执与日志保留。\n' +
+    '\n' +
+    '用户批准的最小修复已本地提交为 `bf3eba37b71fced6e63605201e47f1f4412a8cf2`：仅将便携启动器的文件摘要读取改为 64 KiB 分块，补原测试文件回归。未改变启动、安全门禁或路径规则。\n' +
+    '\n' +
+    '修复候选 [来源冻结](../../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-candidate.json) 共 1,319 项，摘要 `de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62`。变化仅 `tools/portable/portable-start.mjs` 与 `tests/product/portable-environment.test.mjs`；其余 1,317 项及应用编译产物原字节一致。WB-06 原始回执没有回填为新源码验收。\n' +
+    '\n' +
+    '## 新包身份与独立核验\n' +
+    '\n' +
+    '两档均绑定修复候选，置于 `releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/`，使用现有 `buildPortable(profile,{out})`；生产构建先完成且来源前后不漂移。Node `v24.19.0`，实际 pnpm `11.25.0`（声明 `11.19.0`），Electron `44.1.1`、Python `3.12.10`。\n' +
+    '\n' +
+    '| 档位 | ZIP 字节数 | 文件数 | SHA-256 |\n' +
+    '| --- | ---: | ---: | --- |\n' +
+    '| core | 211,626,954 | 448 | `679e778f86d14c03278467535607130f2b42c185ab7640df5070475dda3f67e2` |\n' +
+    '| full | 2,386,286,425 | 30,447 | `70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9` |\n' +
+    '\n' +
+    '每档独立检查 8/8：整 ZIP 摘要/大小、每项 CRC/长度/摘要、清单及实际选择集合、当前源载荷、版本/档位/运行时、许可证原文与附件、模型精确集合、残留扫描。缓存、测试及秘密名称/内容命中按归属核验，第一方及无法归属残留均为 0；第三方原文中的名称命中不伪称为零。\n' +
+    '\n' +
+    '新旧包载荷仅三项摘要变化：启动器、逐项摘要清单，以及使用说明中的解压总字节数。使用说明逐字比较，仅三处总字节数随启动器体积更新；其余 445/30,444 项载荷与初次包一致。\n' +
+    '\n' +
+    'T09.3/T09.5 对应重建、读包和附件证据保存在本轮目录，不覆盖历史默认路径回执或发布契约。NOTICE、发布清单、原文索引及载入原文在候选包旁 `release-core-0.1.0/`、`release-full-0.1.0/`。旧生成器固定日期和默认路径判定仍保留，实际运行日期、源码、包身份由 WB-07 外层回执绑定。\n' +
+    '\n' +
+    '## 验证与清理\n' +
+    '\n' +
+    '- 实际 2 GiB+1 文件在原启动器打红，修复后受影响产品文件本机 4/4，无失败、取消、跳过或待办；空文件、分块边界及缺失文件也覆盖。沙箱 Python 探针路径失败的 3/4 记录保留，本机定点复验通过。\n' +
+    '- lint、typecheck、schema:check、build 四步均 exit 0；执行证据正反例 171/171。独立审查未发现阻断。导航验证见本轮 `final-navigation.log`。\n' +
+    '- 两包分别在仓库外中文目录解压，PATH 仅系统目录，移除 Node/Python 开发环境路径。包内 Electron 执行 launcher `--self-check` 均为 `PORTABLE-SELF-CHECK-OK`，包含实际完整包大模型摘要验证。\n' +
+    '- 生产启动直调包内 Electron，`T011_SMOKE=1`，生产页面 `did-finish-load` 后正常退出；未调用 `.cmd` 或无参数 launcher 用户入口，不扩大为交互旅程验收。\n' +
+    '- core 四阶段、full 三阶段均 exit 0，无信号、超时、启动错误或放弃。core OCR 路径缺失及说明已实查，包内适配器拒绝非其钉定运行时调用；此探针未经过 Renderer/IPC/隔离初始化。\n' +
+    '- 自有中文临时树已删除；本机定点检查本轮专属进程 0、Temp 根 0。六份历史原始回执/契约及三个旧 ZIP 的大小和摘要仍一致。第一次清理查询误匹配查询进程自身，原记录保留，排除查询 PID 后复核为零；未停止其他进程。\n' +
+    '\n' +
+    '本轮新来源只运行受影响回归、静态构建及分档包验证，不宣称重新完成 WB-06 全量 fresh 回归。不包含 WB-08 干净机器、普通用户断网、完整律师 UI 旅程或断电验收。\n' +
+    '\n' +
+    '## 未满足的许可门禁\n' +
+    '\n' +
+    'core 的本轮生成器条件为空并通过。full 的原始摘要仍有 6 项未分类、3 项缺证据；独立 [补充原文核对](../../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-license-reconciliation.json) 确认 loguru/tokenizers 上游原文已在包内且摘要吻合，但旧生成器未正确关联，不能直接改写其原结论。\n' +
+    '\n' +
+    '剩余门禁：\n' +
+    '\n' +
+    '1. cobble 0.1.4 上游完整原文与主包版权通知不足。官方同版 sdist（3,805 字节、13 成员）SHA 与 PyPI 一致，无独立 LICENSE/LICENCE/COPYING/COPYRIGHT 文件；README/PKG-INFO 只有 BSD-2-Clause 声明及链接。`inflection.py` 有 Janne Vanhala 2012–2015/MIT 通知，但引用的 LICENSE 未附，该通知只覆盖此文件。见 [原始来源证据](../../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/upstream-cobble/provenance.json)。通用模板和作者字段不能补成上游通知。\n' +
+    '2. 两个 pypdfium2 版本（5.10.1/5.13.0）的实际 Windows 二进制依赖许可组合，以及 SymPy 1.14.0 的组合表达仍未闭合。多份真实原文随包，但不能据此假定整包条件已满足。\n' +
+    '3. 发布生成器的 loguru/tokenizers 补充原文关联需单独修复并复验；本轮批准的产品改动只涉及启动器和原测试文件，未改生成器或冻结发布契约。\n' +
+    '\n' +
+    '下一步需取得对应版本可追溯的 cobble 缺失原文/版权证据，核定组合条件，再修正附件关联并复验发布门禁。此前完整包保持不可分发，WB-07 不标记正式收口，不推进 WB-08。\n' +
+    '\n' +
+    '## 许可后续：第一项关联修复\n' +
+    '\n' +
+    '用户另行批准后，生成器已修复规范化包名与精确版本的补充原文关联，并要求唯一声明、实际 SHA 与 HTTPS 来源有效；README、占位模板、错版或缺失材料不清除缺口。新测试及独立复跑各 13/13，四项静态/构建均 exit 0。真实 core/full 包重新解析后，loguru/tokenizers 分别识别 MIT/Apache-2.0；full 剩余未分类 4 项、缺原文 1 项，见 [关联复验](../../artifacts/WB-07/license-followup-20261010/association-verification.json) 和独立生成的 `association-release-core/full/` 附件。上文旧摘要及历史回执保留。\n' +
+    '\n' +
+    '本次解析来源与 bf3eba3 构建来源分开记录；两 ZIP 整体 SHA 与 core 448/full 30,447 个当前选中负载大小/SHA 均一致，未重建 ZIP，未继承当前全产品验收。完整包分发与 WB-07 正式收口继续阻塞。\n' +
+    '\n' +
+    '## 许可后续：最终进展与剩余条件\n' +
+    '\n' +
+    '关联修复已提交 `373f5f0`。SymPy 1.14.0 精确组合规则新增后，专项及独立复跑各 19/19，四项静态/构建均 exit 0；主许可与 LaTeX 原文在每个运行时副本都必须 bytes/SHA 一致。最终 [来源和附件复验](../../artifacts/WB-07/license-followup-20261010/verification.json) 绑定 1,323 项来源，负载和 ZIP 不变；full 当前未分类为 cobble 与两个 pypdfium2（3 项），缺主包许可为 cobble（1 项）。正式收口与完整档分发仍为 false。\n' +
+    '\n' +
+    '- **已解决**：loguru/MIT、tokenizers/Apache-2.0 精确补充关联；SymPy/BSD-3-Clause AND MIT 聚合；实际 PDFium DLL 与 7891/7999 官方 Windows 构建绑定；新包外 `release-full/licenses/附加原文/` 交付 7891 的 16 份完整原文（15 依赖 + builder），另附历史 inflection MIT，共 17 份。最终 NOTICE 已含 FreeType Team/IJG 二进制文档致谢。\n' +
+    '- **PDFium 仍未闭合**：5.10.1 原 ZIP 中旧原文快照保留，更新原文通过上述附件补充；5.13.0 的 16 份构建原文与原包一致。两者 ICU 内部文件/数据/构建脚本适用范围及 LLVM legacy 对象归属仍需权威构建说明；未知项不因 LicenseRef 原文索引转绿。见 [组合核定](../../artifacts/WB-07/license-followup-20261010/composite-review/composite-license-review.md)。\n' +
+    '- **cobble 仍需上游材料**：同版官方 wheel 的 RECORD、冻结 tree 的 9 个 blob、既有 sdist 文本均吻合，未找到主包完整 BSD 原文或真实版权通知。inflection 0.3.1 历史 ref 的原 MIT 已找到，但只证明其附带文件；需适用于 cobble 0.1.4/提交 `a4f92a3462303c1402c8c55e3b5a45fa3bc2fa37` 的维护者原许可/版权材料，不能用 author 字段或通用模板代填。见 [原始证据与材料要求](../../artifacts/WB-07/license-followup-20261010/cobble-review/review.md)。\n' +
+    '\n' +
+    '最终新附件在本轮证据目录 `release-core/`、`release-full/`，不覆盖候选包旁旧附件或历史回执。旧生成器固定 shipDate 和路径规则仍明确保留，由本轮外层来源/包/附件回执记录实际日期和位置。`productionReady=false`、`powerLossTested=false`；不进入 WB-08。当前通过仅限相关回归、许可来源和附件核对，运行冒烟范围仍以上文原构建证据为准。\n' +
+    '\n' +
+    'PDFium 最小补充材料为构建方提供、与两份实际 DLL SHA 绑定的许可适用清单：PDFium/ICU/LLVM/toolchain 精确 revision，以及 Windows GN 实际源文件/依赖、嵌入 ICU 数据和最终链接对象到许可的映射（或链接 response file）。该材料用于区分仅构建脚本/ICU4J 通知与实际二进制范围，并确定 LLVM legacy 对象。见 [附件独立终审与材料要求](../../artifacts/WB-07/license-followup-20261010/attachment-independent-review.json)。\n' +
+    '\n' +
+    '关联源码提交为 `373f5f0`，SymPy 与来源/附件证据提交为 `6055177`。提交后 [最终外层回执](../../artifacts/WB-07/license-followup-20261010/final-receipt.json) 12 项断言退出 0：1,323 项来源仍吻合，12 份受保护历史回执/契约/旧包原摘要一致，附件 NOTICE/索引/原文字节与坐标绑定一致，测试 Temp 无残留；未把这些断言改称完整产品验收。\n' +
+    '\n' +
+    '## 公开上游材料深入取证：2026-10-10\n' +
+    '\n' +
+    '本轮按用户要求继续查公开材料，无维护者私有原链接。见 [本轮外层回执](../../artifacts/WB-07/upstream-resolution-20261010/final-receipt.json)、[cobble 报告](../../artifacts/WB-07/upstream-resolution-20261010/cobble/report.md)、[PDFium 报告](../../artifacts/WB-07/upstream-resolution-20261010/pdfium/report.md)。上文原始状态及回执不回填；当前状态仍为技术通过、完整包许可未收口。\n' +
+    '\n' +
+    '- **cobble**：找到同码 0.1.4 Conda 包的完整 BSD 候选文本，确实随包位于 `info/recipe/LICENSE`、`info/licenses/LICENSE`。1301 字节/SHA `4e07167036490b84ae932218934f5474ec2bf51fb55006e426fd4cfbb2621ee5`。版权行 `Copyright 2024 [mwilliamson]` 由第三方 staged-recipes PR #28581 新增；作者 Mammoth #143 回复仅表明知晓打包，未认证该版权行、全文或 0.1.4 适用性。官方 cobble #3 在保存的查询时点无回复。候选原文保留为取证，不代入正式主包 NOTICE。具体缺口是权利人确认，不是正文无法找到。\n' +
+    '- **ICU**：两版固定 ICU revision 的 LICENSE 与官方随包完整 568 行 `icu.txt` 仅 CRLF/LF 不同。保守保留全文可以满足已识别二进制文本保留要求，不需要逐对象映射来删减通知。GN 对 native runtime、数据及构建脚本的声明范围已核定；未穷尽实际嵌入模型/字典。禁止代言、ICOT 行为条件仍须在最终发布审核落实，不把构建脚本 GPL 条款赋给整个 DLL。\n' +
+    '- **LLVM**：固定 GN 中 llvm-libc-shared 提供头配置；Windows Microsoft ABI 分支无 libc++abi，公开配置声明静态 libc++ 与 `clang_rt.builtins-x86_64.lib`。51 个 Windows libc++ 声明源/版与固定许可头已映射，属于声明源证据，未取得实际最终链接/头依赖清单。官方通知脚本会将 `libc++` 截为 `libc` 并忽略，现存 `llvm-libc.txt` 不能替代另外两库的专属原文。保守补充 libc++、compiler-rt 完整 LICENSE/CREDITS 及 Ryu 完整源内许可头，不断言实际 DLL 含全部 legacy 代码。\n' +
+    '\n' +
+    '本轮新附件为 `upstream-resolution-20261010/release-core/`、`release-full/`，NOTICE、许可索引、发布清单已更新。full 继续保留此前 17 个包外原文，增加 10 个按构建登记的坐标（7 份来源，每版 libc++ LICENSE/CREDITS/Ryu 3 项与 compiler-rt LICENSE/CREDITS 2 项），共 27 个。Ryu 以固定源 `common.h` 的 `#ifndef` 前完整许可注释块保存，索引明载变换、40 位 revision、原始 URL、bytes/SHA 和对应 DLL；未删减例外或免责声明。没有加入 Conda 候选版权行，也没有把原文索引视为未知项已解决。\n' +
+    '\n' +
+    '取证专项 cobble 13/13、PDFium 离线 97/97、ICU 离线 66/66，附件契约正反例 7/7；均退出 0。新附件生成重新解析两个实际 ZIP、重算整体 SHA，并将当前选择的 core 448/full 30,447 项负载逐项与原独立 CRC 读包的 payload 大小/SHA 比较一致；本轮没有再次逐成员 CRC 验证。来源前后仍 1,323 项/SHA `f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b`。只改证据、附件和状态文档；不涉及产品或包内依赖，不重建 ZIP、不重跑同版已通过的产品静态/构建/运行旅程。\n' +
+    '\n' +
+    '剩余门禁：cobble 权利人提供或确认该版本完整通知；PDFium 构建方提供与两个实际 DLL SHA 绑定的完整 component/license/notice 认证，或构建输入/最终对象、头与数据映射。完整认证也可证明保守通知覆盖，并非必须披露每个优化后对象。历史 Actions 日志请求返回 HTTP 403，已保留失败响应，未取得日志。两个可审阅草稿 [cobble](../../artifacts/WB-07/upstream-resolution-20261010/cobble/maintainer-request-draft.md)、[PDFium](../../artifacts/WB-07/upstream-resolution-20261010/pdfium/upstream-materials-request-draft.md) 均未发送。没有外部联系授权，未发表评论、创建 issue 或发送邮件。\n' +
+    '\n' +
+    'full 仍未分类 3 项、缺主包原文认证 1 项；`closed=false`、`formalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`、`powerLossTested=false`、`advanceToWb08=false`。旧生成器日期/默认路径判定保持原状，本轮实际位置和证据身份由外层回执绑定。新增证据通过不等于 WB-07 正式收口。\n'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/preparation-20261011/preparation-contract.test.mjs:103:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# WB-07 便携交付包核验\n\n状态：**技术验证通过，完整包许可未收口**（2026-10-10，本机 Windows）。`closed=false`、`formalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`、`powerLossTested=false`。不能将本记录当作正式案件交付或 WB-08 验收。\n\n运行：`85314f90-19d4-473c-a70c-a9b5b8e6c0d8`。见 [本轮回执](../../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/final-acceptance.json)、[执行计划](../superpowers/plans/2026-10-10-wb07-closeout.md)。\n\n## 2026-10-10 上游请求与升级候选核查\n\n用户已明确授权发送 cobble issue #3 评论和 PDFium 构建材料请求。公开正文从已批准草稿逐字提取，两个正文、原草稿及上一轮回执的大小/SHA 均已核对；专项正反例 5/5、exit 0，无失败、取消、跳过。当前 GitHub 浏览器未登录，登录页已交给用户，实际发送仍为 **0/2**；保存 [待登录回执](../../artifacts/WB-07/upstream-requests-20261010/status-receipt.json)，不能将预备包称为已联系上游。现有授权登录后继续有效，无需重复申请发送许可。\n\n用户提出能否升级：cobble 官方 PyPI 最新仍为 0.1.4，尚无更高官方发行版。pypdfium2 5.14.0 已静态下载并核对 Windows x64 wheel 与 PDFium 8076 官方包实际 DLL 一致；新版仍未提供明确的 libc++/compiler-rt 构建许可收集，不能仅凭升级解除门禁。当前 MinerU 链的 pdftext 0.7.1 固定 `pypdfium2==5.10.1`，需要联动解决版本约束；MarkItDown 链的 pdfplumber 允许该候选，但未证明运行兼容性。见 [候选报告](../../artifacts/WB-07/upgrade-feasibility-20261010/pdfium/candidate-report.md)。\n\n本轮仅准备请求及静态候选审查，没有安装/执行上游包、改锁或运行时、重建发布包、推送代码或重新进行产品验收。若后续批准替换依赖，先核定版本绑定许可与依赖解算，再更新锁/SBOM/NOTICE/清单、复验受影响解析与包门禁；当前来源和旧包不能自动作为新版本通过证据。WB-07 及分发门禁仍未收口，六项边界维持 false。\n\n## 来源与修复\n\nWB-06 历史已验收来源为 `58dc95719422e60831a9e6cbd9ad4b4f384ba035`，本轮开始 HEAD 为 `e03cb74db3d19d3fcfc292f5e87083f569784371`；1,319 项原始字节及摘要实查一致。初次两档重建、读包后，完整包自检对实际 2,312,126,640 字节模型触发 `ERR_FS_FILE_TOO_LARGE`。初次包、自检失败回执与日志保留。\n\n用户批准的最小修复已本地提交为 `bf3eba37b71fced6e63605201e47f1f4412a8cf2`：仅将便携启动器的文件摘要读取改为 64 KiB 分块，补原测试文件回归。未改变启动、安全门禁或路径规则。\n\n修复候选 [来源冻结](../../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-candidate.json) 共 1,319 项，摘要 `de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62`。变化仅 `tools/portable/portable-start.mjs` 与 `tests/product/portable-environment.test.mjs`；其余 1,317 项及应用编译产物原字节一致。WB-06 原始回执没有回填为新源码验收。\n\n## 新包身份与独立核验\n\n两档均绑定修复候选，置于 `releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/`，使用现有 `buildPortable(profile,{out})`；生产构建先完成且来源前后不漂移。Node `v24.19.0`，实际 pnpm `11.25.0`（声明 `11.19.0`），Electron `44.1.1`、Python `3.12.10`。\n\n| 档位 | ZIP 字节数 | 文件数 | SHA-256 |\n| --- | ---: | ---: | --- |\n| core | 211,626,954 | 448 | `679e778f86d14c03278467535607130f2b42c185ab7640df5070475dda3f67e2` |\n| full | 2,386,286,425 | 30,447 | `70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9` |\n\n每档独立检查 8/8：整 ZIP 摘要/大小、每项 CRC/长度/摘要、清单及实际选择集合、当前源载荷、版本/档位/运行时、许可证原文与附件、模型精确集合、残留扫描。缓存、测试及秘密名称/内容命中按归属核验，第一方及无法归属残留均为 0；第三方原文中的名称命中不伪称为零。\n\n新旧包载荷仅三项摘要变化：启动器、逐项摘要清单，以及使用说明中的解压总字节数。使用说明逐字比较，仅三处总字节数随启动器体积更新；其余 445/30,444 项载荷与初次包一致。\n\nT09.3/T09.5 对应重建、读包和附件证据保存在本轮目录，不覆盖历史默认路径回执或发布契约。NOTICE、发布清单、原文索引及载入原文在候选包旁 `release-core-0.1.0/`、`release-full-0.1.0/`。旧生成器固定日期和默认路径判定仍保留，实际运行日期、源码、包身份由 WB-07 外层回执绑定。\n\n## 验证与清理\n\n- 实际 2 GiB+1 文件在原启动器打红，修复后受影响产品文件本机 4/4，无失败、取消、跳过或待办；空文件、分块边界及缺失文件也覆盖。沙箱 Python 探针路径失败的 3/4 记录保留，本机定点复验通过。\n- lint、typecheck、schema:check、build 四步均 exit 0；执行证据正反例 171/171。独立审查未发现阻断。导航验证见本轮 `final-navigation.log`。\n- 两包分别在仓库外中文目录解压，PATH 仅系统目录，移除 Node/Python 开发环境路径。包内 Electron 执行 launcher `--self-check` 均为 `PORTABLE-SELF-CHECK-OK`，包含实际完整包大模型摘要验证。\n- 生产启动直调包内 Electron，`T011_SMOKE=1`，生产页面 `did-finish-load` 后正常退出；未调用 `.cmd` 或无参数 launcher 用户入口，不扩大为交互旅程验收。\n- core 四阶段、full 三阶段均 exit 0，无信号、超时、启动错误或放弃。core OCR 路径缺失及说明已实查，包内适配器拒绝非其钉定运行时调用；此探针未经过 Renderer/IPC/隔离初始化。\n- 自有中文临时树已删除；本机定点检查本轮专属进程 0、Temp 根 0。六份历史原始回执/契约及三个旧 ZIP 的大小和摘要仍一致。第一次清理查询误匹配查询进程自身，原记录保留，排除查询 PID 后复核为零；未停止其他进程。\n\n本轮新来源只运行受影响回归、静态构建及分档包验证，不宣称重新完成 WB-06 全量 fresh 回归。不包含 WB-08 干净机器、普通用户断网、完整律师 UI 旅程或断电验收。\n\n## 未满足的许可门禁\n\ncore 的本轮生成器条件为空并通过。full 的原始摘要仍有 6 项未分类、3 项缺证据；独立 [补充原文核对](../../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/fix-license-reconciliation.json) 确认 loguru/tokenizers 上游原文已在包内且摘要吻合，但旧生成器未正确关联，不能直接改写其原结论。\n\n剩余门禁：\n\n1. cobble 0.1.4 上游完整原文与主包版权通知不足。官方同版 sdist（3,805 字节、13 成员）SHA 与 PyPI 一致，无独立 LICENSE/LICENCE/COPYING/COPYRIGHT 文件；README/PKG-INFO 只有 BSD-2-Clause 声明及链接。`inflection.py` 有 Janne Vanhala 2012–2015/MIT 通知，但引用的 LICENSE 未附，该通知只覆盖此文件。见 [原始来源证据](../../artifacts/WB-07/closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/upstream-cobble/provenance.json)。通用模板和作者字段不能补成上游通知。\n2. 两个 pypdfium2 版本（5.10.1/5.13.0）的实际 Windows 二进制依赖许可组合，以及 SymPy 1.14.0 的组合表达仍未闭合。多份真实原文随包，但不能据此假定整包条件已满足。\n3. 发布生成器的 loguru/tokenizers 补充原文关联需单独修复并复验；本轮批准的产品改动只涉及启动器和原测试文件，未改生成器或冻结发布契约。\n\n下一步需取得对应版本可追溯的 cobble 缺失原文/版权证据，核定组合条件，再修正附件关联并复验发布门禁。此前完整包保持不可分发，WB-07 不标记正式收口，不推进 WB-08。\n\n## 许可后续：第一项关联修复\n\n用户另行批准后，生成器已修复规范化包名与精确版本的补充原文关联，并要求唯一声明、实际 SHA 与 HTTPS 来源有效；README、占位模板、错版或缺失材料不清除缺口。新测试及独立复跑各 13/13，四项静态/构建均 exit 0。真实 core/full 包重新解析后，loguru/tokenizers 分别识别 MIT/Apache-2.0；full 剩余未分类 4 项、缺原文 1 项，见 [关联复验](../../artifacts/WB-07/license-followup-20261010/association-verification.json) 和独立生成的 `association-release-core/full/` 附件。上文旧摘要及历史回执保留。\n\n本次解析来源与 bf3eba3 构建来源分开记录；两 ZIP 整体 SHA 与 core 448/full 30,447 个当前选中负载大小/SHA 均一致，未重建 ZIP，未继承当前全产品验收。完整包分发与 WB-07 正式收口继续阻塞。\n\n## 许可后续：最终进展与剩余条件\n\n关联修复已提交 `373f5f0`。SymPy 1.14.0 精确组合规则新增后，专项及独立复跑各 19/19，四项静态/构建均 exit 0；主许可与 LaTeX 原文在每个运行时副本都必须 bytes/SHA 一致。最终 [来源和附件复验](../../artifacts/WB-07/license-followup-20261010/verification.json) 绑定 1,323 项来源，负载和 ZIP 不变；full 当前未分类为 cobble 与两个 pypdfium2（3 项），缺主包许可为 cobble（1 项）。正式收口与完整档分发仍为 false。\n\n- **已解决**：loguru/MIT、tokenizers/Apache-2.0 精确补充关联；SymPy/BSD-3-Clause AND MIT 聚合；实际 PDFium DLL 与 7891/7999 官方 Windows 构建绑定；新包外 `release-full/licenses/附加原文/` 交付 7891 的 16 份完整原文（15 依赖 + builder），另附历史 inflection MIT，共 17 份。最终 NOTICE 已含 FreeType Team/IJG 二进制文档致谢。\n- **PDFium 仍未闭合**：5.10.1 原 ZIP 中旧原文快照保留，更新原文通过上述附件补充；5.13.0 的 16 份构建原文与原包一致。两者 ICU 内部文件/数据/构建脚本适用范围及 LLVM legacy 对象归属仍需权威构建说明；未知项不因 LicenseRef 原文索引转绿。见 [组合核定](../../artifacts/WB-07/license-followup-20261010/composite-review/composite-license-review.md)。\n- **cobble 仍需上游材料**：同版官方 wheel 的 RECORD、冻结 tree 的 9 个 blob、既有 sdist 文本均吻合，未找到主包完整 BSD 原文或真实版权通知。inflection 0.3.1 历史 ref 的原 MIT 已找到，但只证明其附带文件；需适用于 cobble 0.1.4/提交 `a4f92a3462303c1402c8c55e3b5a45fa3bc2fa37` 的维护者原许可/版权材料，不能用 author 字段或通用模板代填。见 [原始证据与材料要求](../../artifacts/WB-07/license-followup-20261010/cobble-review/review.md)。\n\n最终新附件在本轮证据目录 `release-core/`、`release-full/`，不覆盖候选包旁旧附件或历史回执。旧生成器固定 shipDate 和路径规则仍明确保留，由本轮外层来源/包/附件回执记录实际日期和位置。`productionReady=false`、`powerLossTested=false`；不进入 WB-08。当前通过仅限相关回归、许可来源和附件核对，运行冒烟范围仍以上文原构建证据为准。\n\nPDFium 最小补充材料为构建方提供、与两份实际 DLL SHA 绑定的许可适用清单：PDFium/ICU/LLVM/toolchain 精确 revision，以及 Windows GN 实际源文件/依赖、嵌入 ICU 数据和最终链接对象到许可的映射（或链接 response file）。该材料用于区分仅构建脚本/ICU4J 通知与实际二进制范围，并确定 LLVM legacy 对象。见 [附件独立终审与材料要求](../../artifacts/WB-07/license-followup-20261010/attachment-independent-review.json)。\n\n关联源码提交为 `373f5f0`，SymPy 与来源/附件证据提交为 `6055177`。提交后 [最终外层回执](../../artifacts/WB-07/license-followup-20261010/final-receipt.json) 12 项断言退出 0：1,323 项来源仍吻合，12 份受保护历史回执/契约/旧包原摘要一致，附件 NOTICE/索引/原文字节与坐标绑定一致，测试 Temp 无残留；未把这些断言改称完整产品验收。\n\n## 公开上游材料深入取证：2026-10-10\n\n本轮按用户要求继续查公开材料，无维护者私有原链接。见 [本轮外层回执](../../artifacts/WB-07/upstream-resolution-20261010/final-receipt.json)、[cobble 报告](../../artifacts/WB-07/upstream-resolution-20261010/cobble/report.md)、[PDFium 报告](../../artifacts/WB-07/upstream-resolution-20261010/pdfium/report.md)。上文原始状态及回执不回填；当前状态仍为技术通过、完整包许可未收口。\n\n- **cobble**：找到同码 0.1.4 Conda 包的完整 BSD 候选文本，确实随包位于 `info/recipe/LICENSE`、`info/licenses/LICENSE`。1301 字节/SHA `4e07167036490b84ae932218934f5474ec2bf51fb55006e426fd4cfbb2621ee5`。版权行 `Copyright 2024 [mwilliamson]` 由第三方 staged-recipes PR #28581 新增；作者 Mammoth #143 回复仅表明知晓打包，未认证该版权行、全文或 0.1.4 适用性。官方 cobble #3 在保存的查询时点无回复。候选原文保留为取证，不代入正式主包 NOTICE。具体缺口是权利人确认，不是正文无法找到。\n- **ICU**：两版固定 ICU revision 的 LICENSE 与官方随包完整 568 行 `icu.txt` 仅 CRLF/LF 不同。保守保留全文可以满足已识别二进制文本保留要求，不需要逐对象映射来删减通知。GN 对 native runtime、数据及构建脚本的声明范围已核定；未穷尽实际嵌入模型/字典。禁止代言、ICOT 行为条件仍须在最终发布审核落实，不把构建脚本 GPL 条款赋给整个 DLL。\n- **LLVM**：固定 GN 中 llvm-libc-shared 提供头配置；Windows Microsoft ABI 分支无 libc++abi，公开配置声明静态 libc++ 与 `clang_rt.builtins-x86_64.lib`。51 个 Windows libc++ 声明源/版与固定许可头已映射，属于声明源证据，未取得实际最终链接/头依赖清单。官方通知脚本会将 `libc++` 截为 `libc` 并忽略，现存 `llvm-libc.txt` 不能替代另外两库的专属原文。保守补充 libc++、compiler-rt 完整 LICENSE/CREDITS 及 Ryu 完整源内许可头，不断言实际 DLL 含全部 legacy 代码。\n\n本轮新附件为 `upstream-resolution-20261010/release-core/`、`release-full/`，NOTICE、许可索引、发布清单已更新。full 继续保留此前 17 个包外原文，增加 10 个按构建登记的坐标（7 份来源，每版 libc++ LICENSE/CREDITS/Ryu 3 项与 compiler-rt LICENSE/CREDITS 2 项），共 27 个。Ryu 以固定源 `common.h` 的 `#ifndef` 前完整许可注释块保存，索引明载变换、40 位 revision、原始 URL、bytes/SHA 和对应 DLL；未删减例外或免责声明。没有加入 Conda 候选版权行，也没有把原文索引视为未知项已解决。\n\n取证专项 cobble 13/13、PDFium 离线 97/97、ICU 离线 66/66，附件契约正反例 7/7；均退出 0。新附件生成重新解析两个实际 ZIP、重算整体 SHA，并将当前选择的 core 448/full 30,447 项负载逐项与原独立 CRC 读包的 payload 大小/SHA 比较一致；本轮没有再次逐成员 CRC 验证。来源前后仍 1,323 项/SHA `f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b`。只改证据、附件和状态文档；不涉及产品或包内依赖，不重建 ZIP、不重跑同版已通过的产品静态/构建/运行旅程。\n\n剩余门禁：cobble 权利人提供或确认该版本完整通知；PDFium 构建方提供与两个实际 DLL SHA 绑定的完整 component/license/notice 认证，或构建输入/最终对象、头与数据映射。完整认证也可证明保守通知覆盖，并非必须披露每个优化后对象。历史 Actions 日志请求返回 HTTP 403，已保留失败响应，未取得日志。两个可审阅草稿 [cobble](../../artifacts/WB-07/upstream-resolution-20261010/cobble/maintainer-request-draft.md)、[PDFium](../../artifacts/WB-07/upstream-resolution-20261010/pdfium/upstream-materials-request-draft.md) 均未发送。没有外部联系授权，未发表评论、创建 issue 或发送邮件。\n\nfull 仍未分类 3 项、缺主包原文认证 1 项；`closed=false`、`formalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`、`powerLossTested=false`、`advanceToWb08=false`。旧生成器日期/默认路径判定保持原状，本轮实际位置和证据身份由外层回执绑定。新增证据通过不等于 WB-07 正式收口。\n',
+    expected: /分发许可未核定/,
+    operator: 'match',
+    diff: 'simple'
+  }

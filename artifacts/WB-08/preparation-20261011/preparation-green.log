@@ -1,0 +1,38 @@
+✔ existing full ZIP identity remains bound to the original WB-07 candidate (1.6342ms)
+✔ current source differences are reported without inheriting historical acceptance (0.2996ms)
+✔ development-host inventory is never labeled a clean functional acceptance environment (0.2629ms)
+✔ all mandatory WB-08 actions remain NOT_RUN with no fabricated screenshots or results (1.3889ms)
+✔ unresolved distribution license does not veto functional testing or become permission to distribute (0.2784ms)
+✔ importable synthetic fixtures preserve the original bytes and semantic oracles (2.5581ms)
+✔ new status entry points expose the environment blocker and supersede upstream requests (0.8515ms)
+✔ project entry links resolve inside this checkout without requiring local runtime assets (10.9882ms)
+✔ README current stage matches the authoritative roadmap instead of a historical handoff (1.616ms)
+✖ initial project guidance remains bounded as historical records accumulate (1.006ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.1898
+
+✖ failing tests:
+
+test at tests\product\project-navigation.test.mjs:45:1
+✖ initial project guidance remains bounded as historical records accumulate (1.006ms)
+  AssertionError [ERR_ASSERTION]: README.md exceeds its startup reading budget (6144 bytes)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/tests/product/project-navigation.test.mjs:48:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

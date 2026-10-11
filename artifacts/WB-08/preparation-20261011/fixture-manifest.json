@@ -1,0 +1,394 @@
+{
+  "task": "WB-08",
+  "date": "2026-10-11",
+  "syntheticOnly": true,
+  "functionalTestsRun": false,
+  "productExecuted": false,
+  "status": "PREPARATION_ONLY",
+  "scope": "Exact UTF-8 source text extraction and byte copies. Hash/oracle equality is static preparation, not functional acceptance.",
+  "sourceBase": "repository-relative",
+  "pathBase": "preparation-directory-relative",
+  "caseIsolation": "case-b and case-c must each use a separate fresh subcase. Mixed main case must not inherit isolated corpus entity counts or fixed token numbers.",
+  "files": [
+    {
+      "path": "fixtures/case-b/b1.txt",
+      "source": "python-core/tests/fixtures/sensitive-case-corpus-v1.json",
+      "sourceId": "b1",
+      "transformation": "utf8-exact-text",
+      "bytes": 79,
+      "sha256": "5c945e9d3f5ce966bf788d6aad19ef8f45a12e41d0ad307201d77372aae383f1"
+    },
+    {
+      "path": "fixtures/case-b/b2.txt",
+      "source": "python-core/tests/fixtures/sensitive-case-corpus-v1.json",
+      "sourceId": "b2",
+      "transformation": "utf8-exact-text",
+      "bytes": 73,
+      "sha256": "13e03bde8b641818d95c2043a044ebb6317c340fc2c9a046f1dfc1e5051d629b"
+    },
+    {
+      "path": "fixtures/case-c/c1.txt",
+      "source": "python-core/tests/fixtures/sensitive-case-corpus-v1.json",
+      "sourceId": "c1",
+      "transformation": "utf8-exact-text",
+      "bytes": 52,
+      "sha256": "703549c196f2f1dc50a58d107045879aea01d4c204a5d3be1b844b77339c9bd3"
+    },
+    {
+      "path": "fixtures/case-c/c2.txt",
+      "source": "python-core/tests/fixtures/sensitive-case-corpus-v1.json",
+      "sourceId": "c2",
+      "transformation": "utf8-exact-text",
+      "bytes": 55,
+      "sha256": "e99100107bf0586138f8c0f2a05ac2ada570c94f26d373d3cb447954e0bd4550"
+    },
+    {
+      "path": "fixtures/case-c/c3.txt",
+      "source": "python-core/tests/fixtures/sensitive-case-corpus-v1.json",
+      "sourceId": "c3",
+      "transformation": "utf8-exact-text",
+      "bytes": 33,
+      "sha256": "f39bf768b11b318ce76b50bbed57d844206ddeeda69b914c97603dc1b599b180"
+    },
+    {
+      "path": "fixtures/decoys/doc-08.txt",
+      "source": "python-core/tests/fixtures/sensitive-corpus-v3.json",
+      "sourceId": "doc-08",
+      "transformation": "utf8-exact-text",
+      "bytes": 396,
+      "sha256": "fa26f931cb9e004d5fe44118ee70c8215aabdca82962baac2bb07453c838435c"
+    },
+    {
+      "path": "fixtures/mixed/docx-structure.docx",
+      "source": "tests/fixtures/T03.3/docx-structure.docx",
+      "transformation": "byte-copy",
+      "bytes": 1994,
+      "sha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560"
+    },
+    {
+      "path": "fixtures/mixed/docx-merged-table.docx",
+      "source": "tests/fixtures/T03.3/docx-merged-table.docx",
+      "transformation": "byte-copy",
+      "bytes": 1755,
+      "sha256": "bdd761bb47d36472ab1b536d343f1f483ccb351b9a4f540e4353926848094d77"
+    },
+    {
+      "path": "fixtures/mixed/text-chinese.pdf",
+      "source": "tests/fixtures/T03.4/text-chinese.pdf",
+      "transformation": "byte-copy",
+      "bytes": 2274,
+      "sha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b"
+    },
+    {
+      "path": "fixtures/mixed/synthetic-small-scan.pdf",
+      "source": "tests/fixtures/WB-04/synthetic-small-scan.pdf",
+      "transformation": "byte-copy",
+      "bytes": 46383,
+      "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+    },
+    {
+      "path": "fixtures/mixed/broken.pdf",
+      "source": "tests/fixtures/T03.4/broken.pdf",
+      "transformation": "byte-copy",
+      "bytes": 35,
+      "sha256": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30"
+    },
+    {
+      "path": "fixtures/mixed/docx-truncated.docx",
+      "source": "tests/fixtures/T03.3/docx-truncated.docx",
+      "transformation": "byte-copy",
+      "bytes": 100,
+      "sha256": "9e357d7e1fe133f915ac8f2599f80b55ab06c2068f9fa16f6ba2ce994e94546a"
+    }
+  ],
+  "sources": [
+    {
+      "path": "python-core/tests/fixtures/sensitive-case-corpus-v1.json",
+      "bytes": 11827,
+      "sha256": "e1058ddd2002c94857ae7a397988a1e73d9a27d3bf7e396020c81d11afdac4d2"
+    },
+    {
+      "path": "python-core/tests/fixtures/sensitive-corpus-v3.json",
+      "bytes": 17145,
+      "sha256": "3ed85259735dfb25557714b402a519c06e4b9d75b3eee70c2268b33157882181"
+    },
+    {
+      "path": "tests/fixtures/T03.3/docx-structure.docx",
+      "bytes": 1994,
+      "sha256": "e068a5960ee1813d96a8d94e142efce1b4c779150b1b6081d43357843c614560"
+    },
+    {
+      "path": "tests/fixtures/T03.3/docx-merged-table.docx",
+      "bytes": 1755,
+      "sha256": "bdd761bb47d36472ab1b536d343f1f483ccb351b9a4f540e4353926848094d77"
+    },
+    {
+      "path": "tests/fixtures/T03.4/text-chinese.pdf",
+      "bytes": 2274,
+      "sha256": "338bc42529698becbfcee4773784565b56122a318b9d892fe8508d1d4b549e0b"
+    },
+    {
+      "path": "tests/fixtures/WB-04/synthetic-small-scan.pdf",
+      "bytes": 46383,
+      "sha256": "120ef7e503b72a68b9b9ccfb464853c45136fcd85c96052787da2d4b13c82828"
+    },
+    {
+      "path": "tests/fixtures/T03.4/broken.pdf",
+      "bytes": 35,
+      "sha256": "d63ab23198027f33daf63b59151af6d2687766efdbc78a1336e2a62ce83baa30"
+    },
+    {
+      "path": "tests/fixtures/T03.3/docx-truncated.docx",
+      "bytes": 100,
+      "sha256": "9e357d7e1fe133f915ac8f2599f80b55ab06c2068f9fa16f6ba2ce994e94546a"
+    }
+  ],
+  "expectations": {
+    "case-b": {
+      "expect": {
+        "resolved": true,
+        "entityCount": 4,
+        "unifiedEntityCount": 0,
+        "conflictCount": 0,
+        "unresolvedMentionCount": 0,
+        "entities": [
+          {
+            "categoryId": "name",
+            "anchor": {
+              "documentId": "b1",
+              "text": "张三"
+            },
+            "mentionCount": 1,
+            "documents": [
+              "b1"
+            ],
+            "basis": "anchor",
+            "surfaces": [
+              "张三"
+            ]
+          },
+          {
+            "categoryId": "name",
+            "anchor": {
+              "documentId": "b2",
+              "text": "张三"
+            },
+            "mentionCount": 1,
+            "documents": [
+              "b2"
+            ],
+            "basis": "anchor",
+            "surfaces": [
+              "张三"
+            ]
+          },
+          {
+            "categoryId": "id_card",
+            "anchor": {
+              "documentId": "b1",
+              "text": "110101198503050039"
+            },
+            "mentionCount": 1,
+            "documents": [
+              "b1"
+            ],
+            "basis": "identity",
+            "surfaces": [
+              "110101198503050039"
+            ]
+          },
+          {
+            "categoryId": "id_card",
+            "anchor": {
+              "documentId": "b2",
+              "text": "110101199003070011"
+            },
+            "mentionCount": 1,
+            "documents": [
+              "b2"
+            ],
+            "basis": "identity",
+            "surfaces": [
+              "110101199003070011"
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "documentId": "b1",
+            "text": "张三",
+            "token": "【姓名1】"
+          },
+          {
+            "documentId": "b2",
+            "text": "张三",
+            "token": "【姓名2】"
+          }
+        ],
+        "distinctTokens": [
+          [
+            {
+              "documentId": "b1",
+              "text": "张三"
+            },
+            {
+              "documentId": "b2",
+              "text": "张三"
+            }
+          ]
+        ]
+      }
+    },
+    "case-c": {
+      "expect": {
+        "resolved": false,
+        "entityCount": 4,
+        "unifiedEntityCount": 0,
+        "conflictCount": 1,
+        "unresolvedMentionCount": 1,
+        "entities": [
+          {
+            "categoryId": "name",
+            "anchor": {
+              "documentId": "c1",
+              "text": "张三"
+            },
+            "mentionCount": 1,
+            "documents": [
+              "c1"
+            ],
+            "basis": "anchor",
+            "surfaces": [
+              "张三"
+            ]
+          },
+          {
+            "categoryId": "name",
+            "anchor": {
+              "documentId": "c2",
+              "text": "张三"
+            },
+            "mentionCount": 1,
+            "documents": [
+              "c2"
+            ],
+            "basis": "anchor",
+            "surfaces": [
+              "张三"
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "documentId": "c1",
+            "text": "张三",
+            "token": "【姓名1】"
+          },
+          {
+            "documentId": "c2",
+            "text": "张三",
+            "token": "【姓名2】"
+          },
+          {
+            "documentId": "c3",
+            "text": "张三到",
+            "token": null
+          }
+        ],
+        "conflicts": [
+          {
+            "kind": "ambiguous-name",
+            "mentions": [
+              {
+                "documentId": "c3",
+                "text": "张三到"
+              }
+            ],
+            "candidateGroupCount": 2
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "kind": "partition",
+          "clusters": [
+            [
+              "c1:3"
+            ],
+            [
+              "c2:3",
+              "c3:4"
+            ]
+          ]
+        }
+      ],
+      "expectAfterDecisions": {
+        "resolved": true,
+        "entityCount": 4,
+        "unifiedEntityCount": 1,
+        "conflictCount": 0,
+        "unresolvedMentionCount": 0,
+        "entities": [
+          {
+            "categoryId": "name",
+            "anchor": {
+              "documentId": "c1",
+              "text": "张三"
+            },
+            "mentionCount": 1,
+            "documents": [
+              "c1"
+            ],
+            "basis": "decision",
+            "surfaces": [
+              "张三"
+            ]
+          },
+          {
+            "categoryId": "name",
+            "anchor": {
+              "documentId": "c2",
+              "text": "张三"
+            },
+            "mentionCount": 2,
+            "documents": [
+              "c2",
+              "c3"
+            ],
+            "basis": "decision",
+            "surfaces": [
+              "张三",
+              "张三到"
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "documentId": "c3",
+            "text": "张三到",
+            "token": "【姓名2】"
+          }
+        ],
+        "decisions": 1
+      }
+    },
+    "decoys": {
+      "labels": [],
+      "neverMatch": [
+        "行为",
+        "单位",
+        "南方",
+        "千万",
+        "马路",
+        "长安镇",
+        "李某某",
+        "赵某某",
+        "某某科技有限公司",
+        "深圳市人民政府",
+        "市场监督管理局",
+        "人民法院",
+        "广东省"
+      ]
+    }
+  }
+}

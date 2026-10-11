@@ -123,7 +123,9 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-07：重建并核验便携交付包
 
-状态：技术验证通过、完整包许可未收口（2026-10-10，本机 Windows）。bf3eba3 的两档读包/自检/生产冒烟及 373f5f0/6055177 的关联/SymPy 修复保留原范围。本轮公开取证核定 ICU 全文、区分 llvm-libc/libc++/compiler-rt，新增 10 个按构建登记的 LLVM 原文坐标；full 共 27 个包外补充原文坐标，ZIP/负载和 1,323 项源码不变。当前未分类 3 项：cobble 的 Conda 候选通知缺权利人对版权/0.1.4 的确认，两个 PDFium 缺构建方完整组件/许可认证。见 [WB-07 核验](verification/WB-07-验收.md)、[本轮回执](../artifacts/WB-07/upstream-resolution-20261010/final-receipt.json)。closed=false、formalAcceptance=false、distributionAllowed=false、productionReady=false；不推进 WB-08，旧 WB-06 回执保留为历史来源。
+状态：现有 full 包身份已复核，分发许可未核定（2026-10-11）。full ZIP 2,386,286,425 bytes/SHA `70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9`，绑定 bf3eba3 修复候选。此前读包/自检/冒烟、许可证据保留原范围，不继承为功能验收。见 [WB-07 核验](verification/WB-07-验收.md) 与 [当前身份回执](../artifacts/WB-08/preparation-20261011/package-identity.json)。closed=false、formalAcceptance=false、distributionAllowed=false、productionReady=false。
+
+2026-10-11 用户调整：停止 GitHub 请求、许可追查、Mammoth/PDFium 替换和自建；分发许可未核定不阻止内部功能测试，不改变 distributionAllowed=false。WB-07 原许可回执不改写为正式收口，WB-08 的功能状态单独登记。
 
 依赖：WB-06。对应 T09.3/T09.5。
 
@@ -136,7 +138,9 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-08：从生产包完成真实律师操作验收
 
-依赖：WB-07。对应 T09.4，补足其现有 IPC/UI 缺口。
+状态：WB-08 干净环境缺失，已做包身份核对和验收准备，功能检查 0/24，全部 NOT_RUN（2026-10-11）。用户确认目前没有干净机器/VM；见 [准备记录](verification/WB-08-验收.md)。functionalAcceptance=false，WB-09 尚不能交接。
+
+依赖：WB-07 的现有包/源码身份核对；分发许可状态不阻止功能测试。对应 T09.4，补足其现有 IPC/UI 缺口。
 
 - 在仓库之外的全新中文目录、普通用户、断网环境解压启动；至少在一台没有开发依赖的干净机器或虚拟机验证，记录系统和硬件，未验证的平台不得声称兼容。
 - 从真实窗口完成：建案→混合格式材料导入→文字/OCR 自动路由→实体冲突处理→逐项及批量复核→人工选词/图片处理→发布→签署→退出重启→Agent 授权读取→受控恢复。
@@ -147,6 +151,8 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 交付/验收：生产包哈希、机器信息、完整操作步骤、预期/实际、合成截图及持久化证据一致；发现缺陷回到对应编号修复，并重建受影响包及证据后再验。
 
 ### WB-09：冻结候选版并交给 Codex 独立终验
+
+状态：等待 WB-08 功能链通过；尚未准备候选版独立终验交接，不声明正式交付通过。
 
 依赖：WB-08。
 

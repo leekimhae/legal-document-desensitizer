@@ -1,0 +1,6 @@
+# Preserve measured evidence and synthetic fixture bytes on every checkout.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+fixtures/mixed/*.pdf binary
+fixtures/mixed/*.docx binary
+# Generated failure logs retain their original whitespace as evidence.
+*.log -diff

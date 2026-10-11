@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "date": "2026-10-11",
+  "timezone": "Asia/Shanghai",
+  "role": "development-host-only",
+  "observed": {
+    "os": "Microsoft Windows 11 家庭版",
+    "version": "10.0.26200",
+    "build": "26200",
+    "architecture": "64 位",
+    "ramBytes": 34164097024,
+    "manufacturer": "ASUS",
+    "model": "System Product Name",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+    "gpu": "GameViewer Virtual Display Adapter, NVIDIA GeForce RTX 4070 SUPER",
+    "adminToken": false,
+    "virtualizationFirmwareEnabledReported": false,
+    "windowsSandboxExePresent": false,
+    "getVmCommandAvailable": false,
+    "repositoryDevelopmentDependencies": true,
+    "repositoryPythonRuntime": true,
+    "nodeExecutable": "C:\\Users\\29628\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe"
+  },
+  "initialRestrictedCimProbe": {
+    "status": "access-denied",
+    "queries": ["Win32_OperatingSystem", "Win32_Processor", "Win32_ComputerSystem"],
+    "interpretation": "受限探针未取得机器信息，不作为产品失败或机器属性结论。"
+  },
+  "nativeReadOnlyCimProbe": {
+    "status": "measured",
+    "exitCode": 0,
+    "queries": ["Win32_OperatingSystem", "Win32_Processor", "Win32_ComputerSystem", "Win32_VideoController"],
+    "scope": "只读系统与硬件测量；没有更改虚拟化、权限、网络或安全设置。"
+  },
+  "userReply": "目前没有，先完成包身份核对和验收准备",
+  "cleanMachineOrVmAvailable": false,
+  "cleanEnvironmentVerified": false,
+  "offlineVerified": false,
+  "ordinaryUserJourneyVerified": false,
+  "packageExtracted": false,
+  "packageExecuted": false,
+  "functionalTestsRun": false,
+  "scope": "记录开发主机和缺少干净环境的事实；没有启动应用，不能视为 Windows 11 或所列硬件的功能验收。"
+}

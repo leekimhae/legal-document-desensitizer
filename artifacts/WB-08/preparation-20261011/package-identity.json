@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "kind": "preparation-existing-full-package-identity",
+  "verifiedAt": "2026-10-11T14:33:16.436Z",
+  "repository": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件",
+  "mode": "read-only-measurement-with-one-new-evidence-file",
+  "archive": {
+    "profile": "full",
+    "verifiedAt": "2026-10-11T14:33:11.398Z",
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\legal-redactor-portable-full-0.1.0.zip",
+    "bytes": 2386286425,
+    "sha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+    "matchesHistoricalReceipt": true,
+    "historicalEntryCount": 30447,
+    "historicalUnpackedBytes": 3847244916,
+    "entryMeasurementScope": "Entry count/unpacked bytes are historical receipt fields; this preparation remeasured full ZIP bytes/SHA only."
+  },
+  "originalFinalAcceptance": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-07\\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\final-acceptance.json",
+    "bytes": 11515,
+    "sha256": "ea0c2edb8bd41e38f106ad195adffe9767db707c29a608946d82b57b79cd52b2",
+    "runId": "85314f90-19d4-473c-a70c-a9b5b8e6c0d8",
+    "status": "technical-passed-distribution-blocked",
+    "candidateHead": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+    "acceptedHistoricalSourceHead": "58dc95719422e60831a9e6cbd9ad4b4f384ba035",
+    "sourceCount": 1319,
+    "inventorySha256": "de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62",
+    "currentSourceMatchesCandidateHistorical": true,
+    "scope": "本机 Windows 分档重建、完整 ZIP 独立读包、仓库外中文目录包内自检，以及包内 Electron + T011_SMOKE 生产页面 did-finish-load 后退出；完整包分发许可未通过",
+    "technicalPassedHistorical": true,
+    "formalAcceptance": false,
+    "closed": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false
+  },
+  "fixCandidate": {
+    "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-07\\closeout-85314f90-19d4-473c-a70c-a9b5b8e6c0d8\\fix-candidate.json",
+    "bytes": 165483,
+    "sha256": "f031044be6c493b5cf49b477b28108220ed1423f0f5168b08969cf0f52e81675",
+    "candidateHead": "bf3eba37b71fced6e63605201e47f1f4412a8cf2",
+    "acceptedSourceHead": "58dc95719422e60831a9e6cbd9ad4b4f384ba035",
+    "productFixHead": "25c8ba0fb7f13c3ad05472ac21f4b70aac44cb71",
+    "sourceCount": 1319,
+    "inventorySha256": "de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62",
+    "sourceMapInventoryDigestVerified": true
+  },
+  "currentSourceComparison": {
+    "currentHead": "c33ba81c1c395ea520be972b32f46b77070d9baa",
+    "method": "Existing captureInventory helper reads raw file bytes and enumerates current Git-tracked/nonignored sources plus current generated app payload; no build or tests.",
+    "frozenSourceCount": 1319,
+    "frozenInventorySha256": "de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62",
+    "currentSourceCount": 1323,
+    "currentInventorySha256": "f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b",
+    "commonUnchangedCount": 1316,
+    "addedCount": 4,
+    "changedCount": 3,
+    "removedCount": 0,
+    "differences": [
+      {
+        "path": "references/release-licenses/sympy/1.14.0/LICENSE",
+        "kind": "added",
+        "frozenSha256": null,
+        "currentSha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286"
+      },
+      {
+        "path": "references/release-licenses/sympy/1.14.0/LICENSE-latex.txt",
+        "kind": "added",
+        "frozenSha256": null,
+        "currentSha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1"
+      },
+      {
+        "path": "references/release-licenses/sympy/1.14.0/provenance.json",
+        "kind": "added",
+        "frozenSha256": null,
+        "currentSha256": "639756e891bc4b130498a1be7edf6f349c78df3e1d8e9acf22d36c73969938a4"
+      },
+      {
+        "path": "tests/product/release-supplementary.test.mjs",
+        "kind": "added",
+        "frozenSha256": null,
+        "currentSha256": "635716619ccd181c0f8b8b6c17ea0fa6e9ef932f01c86dc7b549bd81657303d6"
+      },
+      {
+        "path": "tools/regression/categories.mjs",
+        "kind": "changed",
+        "frozenSha256": "f6d9d24dcbe4f3f4e292230c7bb7a7ac17a9f6683a99b3374b77c9b970fc5f00",
+        "currentSha256": "8df5c0ca91c4b08f4ecf74989afd801b31328f642599431bbb3b1abc8302e0d3"
+      },
+      {
+        "path": "tools/release/build-release-manifest.mjs",
+        "kind": "changed",
+        "frozenSha256": "127c8cc02f894b65e2429be1f6cada7356f1c6c1dac675ff4fb5ed77e44cb128",
+        "currentSha256": "2738c16774c2ce28746e3d0bb4c23f67a78552fe45bb1f013376ba6d95d3a4c1"
+      },
+      {
+        "path": "tools/release/manifest.mjs",
+        "kind": "changed",
+        "frozenSha256": "58d9105e8bc1488fae591942903227d6369eaa4eba7fe8b239f1733c3c555b97",
+        "currentSha256": "116e889d45a31ac6754f101ac2e2ea12955b6471f16b5a17031a6e621d664e4c"
+      }
+    ],
+    "currentDesktopPythonAndGeneratedAppPayloadMatchFrozen": true,
+    "generatedPayloadCount": 30,
+    "trackedSourceStatus": "M python-core/desensitizer_core/publish/agent_index.py",
+    "conclusion": "Existing ZIP remains bound to bf3eba3 frozen source. Current HEAD has separately committed release-license/tooling changes; historical currentSourceMatchesCandidate=true is not a current HEAD acceptance claim."
+  },
+  "gitReportedDirtyFile": {
+    "path": "python-core/desensitizer_core/publish/agent_index.py",
+    "gitReportedStatus": " M",
+    "raw": {
+      "bytes": 45422,
+      "sha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee"
+    },
+    "index": {
+      "bytes": 45422,
+      "sha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee"
+    },
+    "head": {
+      "bytes": 45422,
+      "sha256": "7176d54eb31af2f286e77403d8320f919c756d72c987a47ee94fff46b804f6ee"
+    },
+    "rawEqualsIndex": true,
+    "rawEqualsHead": true,
+    "indexEqualsHead": true,
+    "rawEqualsFrozen": true,
+    "gitDiffBytes": 0,
+    "gitDiffNumstatBytes": 0,
+    "rawCrlfCount": 0,
+    "indexCrlfCount": 0,
+    "headCrlfCount": 0,
+    "conclusion": "Git reports M, but raw/index/HEAD/frozen SHA all agree and git diff/numstat are empty; no actual byte or line-ending drift observed."
+  },
+  "protectedHistoricalEvidence": {
+    "count": 9,
+    "allAgree": true,
+    "files": [
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\final-prepare-32fb1e91-3f63-481e-8ad4-5913077ce8f1\\freeze.json",
+        "expectedBytes": 239456,
+        "expectedSha256": "af6a259f9ab47e4225ba6d4c9c48d1a6dc39962e63fa041e69743317e11c23dc",
+        "currentBytes": 239456,
+        "currentSha256": "af6a259f9ab47e4225ba6d4c9c48d1a6dc39962e63fa041e69743317e11c23dc",
+        "agrees": true
+      },
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1\\final-acceptance.json",
+        "expectedBytes": 16815,
+        "expectedSha256": "84e3131ba3788ad085d3553a7944eca99d5e5a282ad1c81a814dcfdac5eae894",
+        "currentBytes": 16815,
+        "currentSha256": "84e3131ba3788ad085d3553a7944eca99d5e5a282ad1c81a814dcfdac5eae894",
+        "agrees": true
+      },
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-06\\closeout-32fb1e91-3f63-481e-8ad4-5913077ce8f1\\current-verification.json",
+        "expectedBytes": 3675,
+        "expectedSha256": "d3ff5c83a2eee9bb947de31e7ffef64f97bdcded53611a168cd94d6f5adafe70",
+        "currentBytes": 3675,
+        "currentSha256": "d3ff5c83a2eee9bb947de31e7ffef64f97bdcded53611a168cd94d6f5adafe70",
+        "agrees": true
+      },
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\T09.3\\portable-acceptance.json",
+        "expectedBytes": 41219,
+        "expectedSha256": "f386289482170afa4d45dc932bb2b6d1b932428a859c5ae7b7043bc4216ec5cd",
+        "currentBytes": 41219,
+        "currentSha256": "f386289482170afa4d45dc932bb2b6d1b932428a859c5ae7b7043bc4216ec5cd",
+        "agrees": true
+      },
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\T09.5\\release-acceptance.json",
+        "expectedBytes": 34154,
+        "expectedSha256": "907d79dab015673c6d57b1543a2af845b6ec1f5259986503b5289aeafbf599bd",
+        "currentBytes": 34154,
+        "currentSha256": "907d79dab015673c6d57b1543a2af845b6ec1f5259986503b5289aeafbf599bd",
+        "agrees": true
+      },
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\contracts\\release\\portable-delivery-v1.json",
+        "expectedBytes": 3979,
+        "expectedSha256": "8436eb4675a85af6c75994021f5e025a3eddfad96d73e7d73750a8c73033f2a9",
+        "currentBytes": 3979,
+        "currentSha256": "8436eb4675a85af6c75994021f5e025a3eddfad96d73e7d73750a8c73033f2a9",
+        "agrees": true
+      },
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\legal-redactor-portable-core-0.1.0.zip",
+        "expectedBytes": 211541496,
+        "expectedSha256": "00f4140dce82f1972e28fb31ee06440c964aa60a54d4ceada57a81a611545ebd",
+        "currentBytes": 211541496,
+        "currentSha256": "00f4140dce82f1972e28fb31ee06440c964aa60a54d4ceada57a81a611545ebd",
+        "agrees": true
+      },
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\legal-redactor-portable-full-0.1.0.zip",
+        "expectedBytes": 2386200973,
+        "expectedSha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789",
+        "currentBytes": 2386200973,
+        "currentSha256": "75752f10b369dcf3ea6355ab089cf347672d421a627c7b309ea78cb89b251789",
+        "agrees": true
+      },
+      {
+        "path": "C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\releases\\portable\\legal-redactor-portable-full-wb05-candidate.zip",
+        "expectedBytes": 2386286284,
+        "expectedSha256": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+        "currentBytes": 2386286284,
+        "currentSha256": "ace66b6d4fead79c49c06ef9ce5a7a5c761ec9d9e7f1cee2ead58a1c040e02f9",
+        "agrees": true
+      }
+    ]
+  },
+  "boundary": {
+    "closed": false,
+    "formalAcceptance": false,
+    "distributionAllowed": false,
+    "productionReady": false,
+    "powerLossTested": false,
+    "functionalAcceptance": false,
+    "functionalTestsRun": false,
+    "packageExecuted": false,
+    "rebuilt": false,
+    "dependenciesChanged": false,
+    "upstreamRequestsSent": false,
+    "licenseInvestigationPerformed": false,
+    "githubPushPerformed": false,
+    "cleanMachineOrVmAvailable": false
+  },
+  "scope": "Package identity and preparation only. No product execution, native-lock tests, rebuild, dependency replacement, upstream request, or changes to historical evidence.",
+  "limitations": [
+    "No current entry-by-entry ZIP reinspection in this preparation; whole ZIP identity matches the historical independently inspected archive.",
+    "No new functional, UI journey, offline ordinary-user, clean-machine/VM, or power-loss acceptance.",
+    "Current HEAD differs from bf3eba3 in 7 source paths (4 additions and 3 tooling changes); ZIP acceptance must bind the frozen package identity."
+  ]
+}

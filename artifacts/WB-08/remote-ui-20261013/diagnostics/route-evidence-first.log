@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: static collector reports missing files and query failures without executing or changing dummy product files
+ok 1 - static collector reports missing files and query failures without executing or changing dummy product files
+  ---
+  duration_ms: 454.4347
+  type: 'test'
+  ...
+# Subtest: received screenshot copies retain their measured bytes and SHA-256
+ok 2 - received screenshot copies retain their measured bytes and SHA-256
+  ---
+  duration_ms: 4.8719
+  type: 'test'
+  ...
+# Subtest: normal text PDF communication failure is retained with its actual evidence scope
+ok 3 - normal text PDF communication failure is retained with its actual evidence scope
+  ---
+  duration_ms: 0.4649
+  type: 'test'
+  ...
+# Subtest: received route binds the exact failed screenshot and prepared normal PDF without proving root cause
+ok 4 - received route binds the exact failed screenshot and prepared normal PDF without proving root cause
+  ---
+  duration_ms: 1.7101
+  type: 'test'
+  ...
+# Subtest: remote online observations do not close clean, offline, functional or distribution gates
+ok 5 - remote online observations do not close clean, offline, functional or distribution gates
+  ---
+  duration_ms: 0.3961
+  type: 'test'
+  ...
+# Subtest: all 24 original actions remain represented without turning UI-only observations into passes
+ok 6 - all 24 original actions remain represented without turning UI-only observations into passes
+  ---
+  duration_ms: 0.5358
+  type: 'test'
+  ...
+# Subtest: current handoff documents identify the observed failure and retain the preparation history
+ok 7 - current handoff documents identify the observed failure and retain the preparation history
+  ---
+  duration_ms: 1.1508
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 537.4613

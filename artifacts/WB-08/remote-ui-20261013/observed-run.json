@@ -4,7 +4,7 @@
   "date": "2026-10-13",
   "timezone": "Asia/Shanghai",
   "status": "BLOCKED_TEXT_PDF_TRANSPORT",
-  "scope": "User-operated real windows on a separate, reportedly clean Windows machine; online remote session. Evidence received as screenshots and user statements, not a direct target-machine inspection.",
+  "scope": "User-operated real windows on a separate, reportedly clean Windows machine; online remote session. Evidence received as screenshots, user statements and a matching raw route.json, not a direct target-machine inspection.",
   "reviewSourceHead": "4a84dd94b0f6f41607014f13d2c04d74f871486d",
   "package": {
     "sha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
@@ -51,9 +51,11 @@
     "finalEngine": null,
     "sample": null,
     "screenshot": "screenshots/09-text-pdf-transport-error.png",
-    "remoteRouteJsonReceived": false,
+    "remoteRouteJsonReceived": true,
+    "routeEvidence": "diagnostics/route-receipt.json",
+    "failureStage": "sampling",
     "rootCause": null,
-    "inferredBoundary": "Based on source flow and the UI showing no sample/final engine, failure occurred during PDF sampling or its prerequisite initialization. Exact failureStage requires the target route.json.",
+    "inferredBoundary": "The received route explicitly records failureStage=sampling and zero conversion attempts. This boundary includes prerequisite recovery and the sample job; its exact internal failure remains unknown.",
     "notEstablished": ["timeout", "MarkItDown conversion defect", "damaged normal PDF", "missing runtime", "security software interception"]
   },
   "steps": [
@@ -83,7 +85,7 @@
     {"id": "exit-cleanup", "status": "NOT_RUN"}
   ],
   "results": {"formalPassed": 0, "observedPartial": 5, "failed": 1, "notRun": 18},
-  "pendingEvidence": ["target route.json and runtime-journal inventory", "target OS/build and extracted executable identities", "dependency/normal-token environment proof", "remaining functional journey and cleanup", "offline execution"],
+  "pendingEvidence": ["target runtime-journal metadata inventory and relevant failure events", "target OS/build and extracted executable identities", "dependency/normal-token environment proof", "remaining functional journey and cleanup", "offline execution"],
   "localActions": {"productCodeChanged": false, "packageRebuilt": false, "targetProcessesStopped": false, "githubRequestsMade": false, "pushed": false},
   "cleanup": {"targetVerified": false, "action": "Preserve the failed case and window; no cleanup or restart claimed."},
   "history": "The 2026-10-11 preparation snapshot and its 24 NOT_RUN rows remain immutable historical evidence. This file records the later observations separately."

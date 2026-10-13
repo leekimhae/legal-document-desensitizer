@@ -34,8 +34,30 @@ test('normal text PDF communication failure is retained with its actual evidence
   assert.equal(run.failure.finalEngine, null);
   assert.equal(run.failure.sample, null);
   assert.equal(run.failure.rootCause, null);
-  assert.equal(run.failure.remoteRouteJsonReceived, false);
+  assert.equal(run.failure.remoteRouteJsonReceived, true);
+  assert.equal(run.failure.failureStage, 'sampling');
   assert.ok(json('screenshot-manifest.json').files.some((file) => file.path === run.failure.screenshot));
+});
+
+test('received route binds the exact failed screenshot and prepared normal PDF without proving root cause', () => {
+  const receipt = json('diagnostics/route-receipt.json');
+  const bytes = read('diagnostics/route.json');
+  assert.equal(bytes.length, receipt.bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), receipt.sha256);
+  const route = JSON.parse(bytes.toString('utf8'));
+  const run = json('observed-run.json');
+  const fixture = json('../preparation-20261011/fixture-manifest.json').files.find((file) => file.path === 'fixtures/mixed/text-chinese.pdf');
+  assert.equal(route.sourceSha256, fixture.sha256);
+  for (const key of ['errorCode', 'durationMs', 'completedAt', 'finalEngine', 'sample', 'failureStage']) {
+    assert.equal(route[key], run.failure[key], key);
+  }
+  assert.equal(route.status, 'failed');
+  assert.deepEqual(route.attempts, []);
+  assert.equal(route.workspaceId, receipt.workspaceId);
+  assert.equal(route.materialId, receipt.materialId);
+  assert.equal(route.routeJobId, receipt.routeJobId);
+  assert.equal(receipt.rootCause, null);
+  assert.equal(receipt.targetDiagnosticsReceived, false);
 });
 
 test('remote online observations do not close clean, offline, functional or distribution gates', () => {

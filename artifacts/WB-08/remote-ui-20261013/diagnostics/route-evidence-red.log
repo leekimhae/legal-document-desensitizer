@@ -1,0 +1,68 @@
+✖ static collector reports missing files and query failures without executing or changing dummy product files (487.4736ms)
+✔ received screenshot copies retain their measured bytes and SHA-256 (5.0512ms)
+✖ normal text PDF communication failure is retained with its actual evidence scope (0.9045ms)
+✖ received route binds the exact failed screenshot and prepared normal PDF without proving root cause (0.8655ms)
+✔ remote online observations do not close clean, offline, functional or distribution gates (0.4367ms)
+✔ all 24 original actions remain represented without turning UI-only observations into passes (0.8509ms)
+✔ current handoff documents identify the observed failure and retain the preparation history (1.1559ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 571.3061
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\diagnostics\collector.test.mjs:14:1
+✖ static collector reports missing files and query failures without executing or changing dummy product files (487.4736ms)
+  TypeError: Cannot read properties of null (reading 'relative')
+      at file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/diagnostics/collector.test.mjs:44:51
+      at Array.find (<anonymous>)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/diagnostics/collector.test.mjs:44:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at artifacts\WB-08\remote-ui-20261013\evidence-contract.test.mjs:26:1
+✖ normal text PDF communication failure is retained with its actual evidence scope (0.9045ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/evidence-contract.test.mjs:37:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\evidence-contract.test.mjs:42:1
+✖ received route binds the exact failed screenshot and prepared normal PDF without proving root cause (0.8655ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\remote-ui-20261013\diagnostics\route-receipt.json'
+      at Object.openSync (node:fs:622:18)
+      at readFileSync (node:fs:488:35)
+      at read (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/evidence-contract.test.mjs:10:24)
+      at json (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/evidence-contract.test.mjs:11:35)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/evidence-contract.test.mjs:43:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\remote-ui-20261013\\diagnostics\\route-receipt.json'
+  }

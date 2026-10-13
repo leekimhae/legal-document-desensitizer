@@ -36,7 +36,7 @@ export function buildSidecarHost({ outDir = join(root, 'out/native') } = {}) {
   // not a general widening.
   const trusted = ['references/runtime/python-3.12.10-embed-amd64.files.json', 'references/markitdown/runtime-lock.json',
     'python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/markitdown_adapter.py',
-    'python-core/desensitizer_core/markitdown_runtime.py',
+    'python-core/desensitizer_core/markitdown_runtime.py', 'python-core/desensitizer_core/stdio_runtime.py',
     ...pythonModules('python-core/desensitizer_core/sensitive'),
     ...pythonModules('python-core/desensitizer_core/publish')].sort();
   const entries = trusted.map(path => `{"${path}","${createHash('sha256').update(readFileSync(join(root, path))).digest('hex')}"}`);

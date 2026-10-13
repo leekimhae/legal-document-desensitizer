@@ -14,6 +14,7 @@ export function buildMineruHost({ outDir = join(root, 'out/native') } = {}) {
     'references/mineru/vulnerability-review.json',
     'python-core/desensitizer_core/mineru_worker.py', 'python-core/desensitizer_core/mineru_adapter.py',
     'python-core/desensitizer_core/mineru_ocr.py', 'python-core/desensitizer_core/sidecar_worker.py',
+    'python-core/desensitizer_core/stdio_runtime.py',
     // T04.5 modules the pinned OCR path imports: re-hashing mineru_ocr.py alone
     // would leave the code it actually executes swappable.
     'python-core/desensitizer_core/ocr_quality.py', 'python-core/desensitizer_core/mineru_scored.py',

@@ -4,6 +4,8 @@ references/markitdown/** -text -whitespace
 artifacts/T03.1/** -text -whitespace
 python-core/desensitizer_core/markitdown_*.py text eol=lf
 python-core/desensitizer_core/sidecar_worker.py text eol=lf
+# WB-08: the shared quiet sink is bound byte-for-byte by both native hosts.
+python-core/desensitizer_core/stdio_runtime.py -text
 artifacts/T03.2/** -text -whitespace
 tests/fixtures/T03.3/** -text -whitespace
 artifacts/T03.3/** -text -whitespace

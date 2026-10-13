@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08InheritedQuietNativeSmoke",
+  "localSynthetic": true,
+  "runId": "13d79630-e948-4bb2-aad8-0f523af9a89e",
+  "jobId": "d5f31421-35a2-4371-806b-7238efe7a131",
+  "passed": true,
+  "failureCode": null,
+  "exitCode": 0,
+  "elapsedMs": 90401,
+  "bootstrapStderrBytes": 0,
+  "treeAndHostCleaned": true,
+  "ownedRootRemoved": true,
+  "events": [
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "prepared",
+      "jobId": "d5f31421-35a2-4371-806b-7238efe7a131"
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "started",
+      "jobId": "d5f31421-35a2-4371-806b-7238efe7a131",
+      "pid": 31132
+    },
+    {
+      "protocolVersion": 1,
+      "caseId": "5f35f5d5-c948-45aa-a18a-9ce3b32085e7",
+      "requestId": "1a24d9c1-76a6-45f8-bb85-c05d4c5a38c3",
+      "jobId": "d5f31421-35a2-4371-806b-7238efe7a131",
+      "type": "progress",
+      "sequence": 1,
+      "stage": "starting",
+      "percent": 0
+    },
+    {
+      "protocolVersion": 1,
+      "caseId": "5f35f5d5-c948-45aa-a18a-9ce3b32085e7",
+      "requestId": "1a24d9c1-76a6-45f8-bb85-c05d4c5a38c3",
+      "jobId": "d5f31421-35a2-4371-806b-7238efe7a131",
+      "type": "progress",
+      "sequence": 2,
+      "stage": "checking",
+      "percent": 10
+    },
+    {
+      "protocolVersion": 1,
+      "caseId": "5f35f5d5-c948-45aa-a18a-9ce3b32085e7",
+      "requestId": "1a24d9c1-76a6-45f8-bb85-c05d4c5a38c3",
+      "jobId": "d5f31421-35a2-4371-806b-7238efe7a131",
+      "type": "result",
+      "sequence": 3,
+      "result": {
+        "core": "ready"
+      }
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "exited",
+      "jobId": "d5f31421-35a2-4371-806b-7238efe7a131",
+      "exitCode": 0,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    {
+      "protocolVersion": 1,
+      "type": "host",
+      "event": "cleaned",
+      "jobId": "d5f31421-35a2-4371-806b-7238efe7a131",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true
+    }
+  ],
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

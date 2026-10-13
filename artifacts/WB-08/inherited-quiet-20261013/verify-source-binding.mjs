@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { release, arch } from 'node:os';
+const root=resolve('.'),dir=join(root,'artifacts/WB-08/inherited-quiet-20261013');
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const file=path=>{const b=readFileSync(join(root,path));return {path,bytes:b.length,sha256:digest(b)};};
+const base=JSON.parse(readFileSync(join(dir,'base-package-binding.json')));
+const changed=new Set(['python-core/desensitizer_core/sidecar_worker.py','python-core/desensitizer_core/mineru_worker.py']);
+assert.equal(base.initialSourceComparison.matched,66);
+for(const row of base.pinInputs)if(!changed.has(row.path))assert.equal(file(row.path).sha256,row.sha256,row.path);
+const native=[];
+for(const [engine,name] of [['markitdown','Sidecar'],['mineru','Mineru']]){
+ const source=readFileSync(join(dir,`native/${name}Integrity.cs`),'utf8');
+ const rows=[...source.matchAll(/\{"([^"]+)","([a-f0-9]{64})"\}/g)].map(m=>({path:m[1],sha256:m[2]}));
+ assert.equal(rows.length,engine==='markitdown'?56:13);
+ for(const row of rows)assert.equal(file(row.path).sha256,row.sha256,row.path);
+ assert.ok(rows.some(row=>row.path==='python-core/desensitizer_core/stdio_runtime.py'));
+ native.push({engine,pins:rows,binary:file(`artifacts/WB-08/inherited-quiet-20261013/native/${name}Host.exe`),integritySource:file(`artifacts/WB-08/inherited-quiet-20261013/native/${name}Integrity.cs`)});
+}
+const smoke=JSON.parse(readFileSync(join(dir,'native-smoke-13d79630-e948-4bb2-aad8-0f523af9a89e.json')));
+assert.equal(smoke.passed,true);assert.equal(smoke.exitCode,0);assert.equal(smoke.bootstrapStderrBytes,0);
+assert.equal(smoke.treeAndHostCleaned,true);assert.equal(smoke.ownedRootRemoved,true);
+assert.equal(existsSync(join(dir,`owned-native-${smoke.runId}`)),false);
+assert.ok(smoke.events.some(e=>e.type==='progress'&&e.stage==='starting'));
+assert.ok(smoke.events.some(e=>e.event==='cleaned'&&e.runtimeAclRemoved&&e.profileDeleted));
+const sources=['desktop/native/SidecarHost.cs','tools/windows/build-sidecar-host.mjs','tools/windows/build-mineru-host.mjs','tools/portable/profile.mjs',...changed,'python-core/desensitizer_core/stdio_runtime.py'].map(file);
+const result={schemaVersion:1,purpose:'WB08InheritedQuietSourceBinding',environment:{platform:process.platform,windowsRelease:release(),arch:arch(),node:process.version},unchangedBasePinsVerified:64,native,sources,smoke:file('artifacts/WB-08/inherited-quiet-20261013/native-smoke-13d79630-e948-4bb2-aad8-0f523af9a89e.json'),verificationScope:'Local developer host; one real AppContainer core.status, no case materials or OCR model; synthetic handle failure/noise tests separately logged',targetUiRetestPassed:false,functionalAcceptance:false,distributionAllowed:false,productionReady:false};
+writeFileSync(join(dir,'source-binding.json'),JSON.stringify(result,null,2)+'\n');
+process.stdout.write('PASS: 64 unchanged base pins, both updated pin tables, exact source/binary digests, local native smoke and owned cleanup.\n');

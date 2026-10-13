@@ -33,6 +33,7 @@ import uuid
 _CORE_ROOT = str(Path(__file__).absolute().parents[1])
 if _CORE_ROOT not in sys.path:
     sys.path.insert(0, _CORE_ROOT)
+from desensitizer_core.stdio_runtime import redirect_standard_output
 MAX_INPUT_BYTES = 16 * 1024 * 1024
 MAX_OUTPUT_BYTES = 32 * 1024 * 1024
 MAX_FRAME_BYTES = 1048576
@@ -2592,18 +2593,7 @@ def main():
     # Protect the real wire before a converter can write to Python streams, CRT
     # descriptors or Win32 standard handles. Reader is unbuffered: a blocked daemon
     # never holds sys.stdin's buffered lock during interpreter finalization.
-    protocol = os.dup(1)
-    null = os.open(os.devnull, os.O_WRONLY)
-    os.dup2(null, 1)
-    os.dup2(null, 2)
-    if os.name == "nt":
-        import ctypes
-        import msvcrt
-        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-        kernel.SetStdHandle.argtypes = [ctypes.c_ulong, ctypes.c_void_p]
-        kernel.SetStdHandle(ctypes.c_ulong(-11), msvcrt.get_osfhandle(1))
-        kernel.SetStdHandle(ctypes.c_ulong(-12), msvcrt.get_osfhandle(2))
-    os.close(null)
+    protocol = redirect_standard_output()
     with os.fdopen(protocol, "wb", buffering=0) as output:
         if len(sys.argv) != 1:
             return 2

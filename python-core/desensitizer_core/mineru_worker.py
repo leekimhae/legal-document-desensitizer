@@ -13,6 +13,7 @@ import time
 _CORE_ROOT = str(Path(__file__).absolute().parents[1])
 if _CORE_ROOT not in sys.path:
     sys.path.insert(0, _CORE_ROOT)
+from desensitizer_core.stdio_runtime import redirect_standard_output
 MAX_FRAME_BYTES = 1048576
 _UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z')
 _IDENTITY = {'protocolVersion', 'requestId', 'caseId', 'jobId'}
@@ -269,19 +270,7 @@ def run_worker(input_stream, output_stream):
 
 
 def main():
-    protocol = os.dup(1)
-    null = os.open(os.devnull, os.O_WRONLY)
-    os.dup2(null, 1)
-    os.dup2(null, 2)
-    if os.name == 'nt':
-        import ctypes
-        import msvcrt
-        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
-        kernel.SetStdHandle.argtypes = [ctypes.c_ulong, ctypes.c_void_p]
-        if (not kernel.SetStdHandle(ctypes.c_ulong(-11), msvcrt.get_osfhandle(1))
-                or not kernel.SetStdHandle(ctypes.c_ulong(-12), msvcrt.get_osfhandle(2))):
-            return 2
-    os.close(null)
+    protocol = redirect_standard_output()
     with os.fdopen(protocol, 'wb', buffering=0) as output:
         if len(sys.argv) != 1:
             return 2

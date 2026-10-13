@@ -1,0 +1,401 @@
+.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"b0ac55a6-[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"requestId":"9930a6[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='0', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"jobId":"3fb5ea23-c[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='0', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"a0183691-[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='-1', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"0de74f52-[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='-1', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"requestId":"50bfd7[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='+4', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"protocolVersion":1[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='+4', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"protocolVersion":1[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value=' 4', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"protocolVersion":1[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value=' 4', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"requestId":"3d1efe[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='4 ', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"jobId":"24b4e45e-5[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='4 ', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"e0da50b1-[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='04', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"jobId":"e1b13189-c[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='04', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"protocolVersion":1[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='0x4', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"requestId":"136210[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='0x4', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"c0c45a57-[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='��', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"protocolVersion":1[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='��', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"jobId":"769e9d34-8[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='18446744073709551616', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"jobId":"2b18edc6-5[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='18446744073709551616', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"ffdf9970-[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='18446744073709551615', worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"2750c9be-[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_bad_decimal_values_fail_closed_without_frames_or_exception_text (__main__.StdioRuntimeTests.test_bad_decimal_values_fail_closed_without_frames_or_exception_text) (value='18446744073709551615', worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 201, in test_bad_decimal_values_fail_closed_without_frames_or_exception_text
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"d9f506d2-[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_each_worker_uses_inherited_nul_when_opening_nul_is_denied_and_keeps_all_noise_private (__main__.StdioRuntimeTests.test_each_worker_uses_inherited_nul_when_opening_nul_is_denied_and_keeps_all_noise_private) (worker='sidecar_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 176, in test_each_worker_uses_inherited_nul_when_opening_nul_is_denied_and_keeps_all_noise_private
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_each_worker_uses_inherited_nul_when_opening_nul_is_denied_and_keeps_all_noise_private (__main__.StdioRuntimeTests.test_each_worker_uses_inherited_nul_when_opening_nul_is_denied_and_keeps_all_noise_private) (worker='mineru_worker')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 176, in test_each_worker_uses_inherited_nul_when_opening_nul_is_denied_and_keeps_all_noise_private
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_pipe_and_disk_handles_are_rejected_by_both_workers (__main__.StdioRuntimeTests.test_pipe_and_disk_handles_are_rejected_by_both_workers) (worker='sidecar_worker', device='pipe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 213, in test_pipe_and_disk_handles_are_rejected_by_both_workers
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"jobId":"d524a69f-e[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pipe_and_disk_handles_are_rejected_by_both_workers (__main__.StdioRuntimeTests.test_pipe_and_disk_handles_are_rejected_by_both_workers) (worker='mineru_worker', device='pipe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 213, in test_pipe_and_disk_handles_are_rejected_by_both_workers
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"requestId":"ff0efd[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pipe_and_disk_handles_are_rejected_by_both_workers (__main__.StdioRuntimeTests.test_pipe_and_disk_handles_are_rejected_by_both_workers) (worker='sidecar_worker', device='disk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 213, in test_pipe_and_disk_handles_are_rejected_by_both_workers
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"caseId":"127a2e2d-[690 chars]"}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 817 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_pipe_and_disk_handles_are_rejected_by_both_workers (__main__.StdioRuntimeTests.test_pipe_and_disk_handles_are_rejected_by_both_workers) (worker='mineru_worker', device='disk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 213, in test_pipe_and_disk_handles_are_rejected_by_both_workers
+    self.assertEqual((code, output), (2, b""))
+AssertionError: Tuples differ: (0, b'\x00\x00\x00\xe5{"requestId":"3c3d3b[1299 chars]e}}') != (2, b'')
+
+First differing element 0:
+0
+2
+
+Diff is 1482 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_rejected_pipe_handle_and_protected_fd_are_closed_and_internal_env_is_removed (__main__.StdioRuntimeTests.test_rejected_pipe_handle_and_protected_fd_are_closed_and_internal_env_is_removed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 246, in test_rejected_pipe_handle_and_protected_fd_are_closed_and_internal_env_is_removed
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_shared_redirection_is_implemented (__main__.StdioRuntimeTests.test_shared_redirection_is_implemented)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 166, in test_shared_redirection_is_implemented
+    self.assertTrue((REPO / "python-core/desensitizer_core/stdio_runtime.py").is_file(),
+AssertionError: False is not true : shared inherited quiet handle runtime is missing
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.623s
+
+FAILED (failures=30)

@@ -1,0 +1,19 @@
+F
+======================================================================
+FAIL: test_failed_setup_closes_inherited_sink_and_temporary_protocol_descriptor (__main__.StdioRuntimeTests.test_failed_setup_closes_inherited_sink_and_temporary_protocol_descriptor) (mode='protocol-dup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\29628\Desktop\2026������������\python-core\tests\test_stdio_runtime.py", line 288, in test_failed_setup_closes_inherited_sink_and_temporary_protocol_descriptor
+    self.assertEqual(json.loads(output), {"closed": True})
+AssertionError: {'closed': False} != {'closed': True}
+- {'closed': False}
+?            ^^^^
+
++ {'closed': True}
+?            ^^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.160s
+
+FAILED (failures=1)

@@ -424,6 +424,7 @@ export const REQUIRED_ENTRIES = [
   'node_modules/zod/index.js',
   'out/native/SidecarHost.exe',
   'python-core/desensitizer_core/sidecar_worker.py',
+  'python-core/desensitizer_core/stdio_runtime.py',
   'python-core/desensitizer_core/sensitive/__init__.py',
   'python-core/desensitizer_core/sensitive/scan.py',
   'python-core/desensitizer_core/sensitive/categories.py',

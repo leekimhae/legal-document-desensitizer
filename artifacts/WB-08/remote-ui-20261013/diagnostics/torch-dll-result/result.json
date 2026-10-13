@@ -1,0 +1,103 @@
+{
+    "schemaVersion":  1,
+    "purpose":  "WB08TorchDllProbe",
+    "runId":  "3a773ca0a94d45dd88ace0723d2deb14",
+    "jobId":  "447c2ac5-e3e9-4497-aec9-b36af99e074f",
+    "atUtc":  "2026-10-13T16:12:39.1020222Z",
+    "status":  "metadata-collected",
+    "stage":  "NATIVE_TORCH_IMPORT",
+    "failureCode":  null,
+    "accountScopeVerified":  true,
+    "targetIdentityVerified":  true,
+    "contractSha256":  "69e28571619513f9ed846d8ea04b8dfcad279f152299ec68639e52a909eab376",
+    "productSourceCommit":  "e51b9c7b851629e024192df327c85ce16019ff7a",
+    "caseAccessed":  false,
+    "runtimeCopied":  false,
+    "modelInstalled":  false,
+    "productModified":  false,
+    "originalRuntimeAclMayHaveChanged":  true,
+    "operation":  {
+                      "events":  [
+                                     {
+                                         "event":  "prepared"
+                                     },
+                                     {
+                                         "event":  "started"
+                                     },
+                                     {
+                                         "event":  "exited",
+                                         "exitCode":  2,
+                                         "treeReaped":  true,
+                                         "stderrBytes":  0
+                                     },
+                                     {
+                                         "event":  "probe-metadata"
+                                     },
+                                     {
+                                         "event":  "probe-acl",
+                                         "ownedSidAceAbsent":  true
+                                     },
+                                     {
+                                         "event":  "cleaned"
+                                     }
+                                 ],
+                      "torchImported":  false,
+                      "metadata":  {
+                                       "schemaVersion":  1,
+                                       "purpose":  "WB08TorchDllProbe",
+                                       "status":  "failed",
+                                       "stage":  "import-torch",
+                                       "error":  {
+                                                     "kind":  "OSError",
+                                                     "errno":  22,
+                                                     "winerror":  1114
+                                                 },
+                                       "exitCode":  2,
+                                       "elapsedMs":  69703,
+                                       "torchImported":  false,
+                                       "initializationCompleted":  false,
+                                       "productionReady":  false,
+                                       "dllAttempts":  [
+                                                           {
+                                                               "dll":  "c10.dll",
+                                                               "api":  "LoadLibraryExW",
+                                                               "succeeded":  false,
+                                                               "winerror":  1114
+                                                           }
+                                                       ],
+                                       "instrumentation":  "ctypes-kernel32-one-call-forwarder"
+                                   },
+                      "metadataCode":  null,
+                      "operationCode":  null,
+                      "workerErrorCode":  null,
+                      "nativeFailureCode":  null,
+                      "workerExitCode":  2,
+                      "workerStderrBytes":  0,
+                      "treeReaped":  true,
+                      "nativeCleaned":  true,
+                      "runtimeAclRemoved":  true,
+                      "ownedSidAceAbsent":  true,
+                      "nativeProfileDeleted":  true,
+                      "hostExited":  true,
+                      "hostExitCode":  0,
+                      "controllerStderrBytes":  0,
+                      "timeoutTerminationAttempted":  false,
+                      "cleanupCode":  null,
+                      "ownedHostPid":  7920
+                  },
+    "recovery":  null,
+    "torchImportPassed":  false,
+    "originalInitializationPassed":  false,
+    "instrumentation":  "ctypes-kernel32-one-call-forwarder",
+    "profileAbsent":  true,
+    "ownedRecoveryEmpty":  true,
+    "ownedRootRemoved":  true,
+    "ownedCleanupVerified":  true,
+    "globalCleanupVerified":  false,
+    "baselineAccessEqual":  null,
+    "functionalAcceptance":  false,
+    "cleanEnvironmentVerified":  false,
+    "distributionAllowed":  false,
+    "productionReady":  false,
+    "limitation":  "Direct diagnostic Torch import only after original AppContainer/runtime/network prechecks; no original full initialization, model, material or GUI acceptance."
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08TorchDllTargetEvidence",
+  "files": [
+    {
+      "source": "C:/Users/29628/Desktop/WB08-torch-dll-3a773ca0a94d45dd88ace0723d2deb14.json",
+      "path": "result.json",
+      "bytes": 5195,
+      "sha256": "d1e082a110b31c96245d3788a4617c67e16adfa082a9bcd65f9a5369a3b8c9a1"
+    },
+    {
+      "source": "C:/Users/29628/Desktop/WB08-torch-dll-intent-3a773ca0a94d45dd88ace0723d2deb14.json",
+      "path": "intent.json",
+      "bytes": 373,
+      "sha256": "8d2068e2eb15d9295837a1ca086fcd27c7d940bd05909b7c8f5b5155c34d76a6"
+    }
+  ],
+  "runId": "3a773ca0a94d45dd88ace0723d2deb14",
+  "jobId": "447c2ac5-e3e9-4497-aec9-b36af99e074f",
+  "atUtc": "2026-10-13T16:12:39.1020222Z",
+  "candidateSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "contractSha256": "69e28571619513f9ed846d8ea04b8dfcad279f152299ec68639e52a909eab376",
+  "identityMatched": true,
+  "currentHelperZipBytes": 85811,
+  "currentHelperZipSha256": "2e1abceb4557eb5cf2f70abf72d30b34858a2d3489ae3879ace71e68d31e2194",
+  "previousFrozenCommit": "c16bde67",
+  "previousFrozenZipBytes": 85774,
+  "previousFrozenZipSha256": "aa726bdaa98cdc436f5be1063971a634fd66c02864026301fa2bcb7c059cfe3c",
+  "previousFrozenContractSha256": "2bbaaf9bd340f1459fbcb0c81efd1313046500525bcdda6ed891097b998cec7c",
+  "handoffDriftDetected": true,
+  "handoffDriftScope": "Post-commit helper-root-equals-product-root preflight rejection plus tests, hashes, logs and repackaging; wrapper/native observer assets unchanged. Old bytes recovered from Git without resetting current files.",
+  "phase": "import-torch",
+  "dllAttempts": [
+    {
+      "dll": "c10.dll",
+      "api": "LoadLibraryExW",
+      "succeeded": false,
+      "winerror": 1114
+    }
+  ],
+  "exception": {
+    "kind": "OSError",
+    "errno": 22,
+    "winerror": 1114
+  },
+  "metadataElapsedMs": 69703,
+  "elapsedScope": "Whole diagnostic observation with integrity checks, not DLL loading time.",
+  "torchImportPassed": false,
+  "originalInitializationPassed": false,
+  "loadedDllOrDependencyFailureLocated": true,
+  "specificFailingDependencyIdentified": false,
+  "underlyingCauseVerified": false,
+  "ordinaryTokenControlRun": false,
+  "modelLoadingReached": false,
+  "caseAccessed": false,
+  "productModified": false,
+  "ownedDiagnosticCleanupVerified": true,
+  "ownedCleanupScope": "3a773ca0a94d45dd88ace0723d2deb14 only: tree/ownSID/profile/root verified; no global or full ACL baseline assertion.",
+  "globalCleanupVerified": false,
+  "baselineAccessEqual": null,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

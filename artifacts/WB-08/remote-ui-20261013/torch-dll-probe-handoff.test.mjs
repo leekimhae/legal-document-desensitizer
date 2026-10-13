@@ -10,7 +10,7 @@ const json=path=>JSON.parse(bytes(path));
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const handoff=json('torch-dll-probe-handoff.json'),contract=json('torch-dll-probe/probe-contract.json');
 test('Torch DLL handoff keeps exact frozen ZIP, assets, passing logs and source failure evidence',()=>{
- const zip=bytes('WB08-torch-dll-probe-e51b9c7b.zip');assert.equal(zip.length,85774);assert.equal(sha(zip),'aa726bdaa98cdc436f5be1063971a634fd66c02864026301fa2bcb7c059cfe3c');
+ const zip=bytes('WB08-torch-dll-probe-e51b9c7b.zip');assert.equal(zip.length,85811);assert.equal(sha(zip),'2e1abceb4557eb5cf2f70abf72d30b34858a2d3489ae3879ace71e68d31e2194');
  assert.equal(handoff.zipBytes,zip.length);assert.equal(handoff.zipSha256,sha(zip));assert.equal(handoff.entries,11);assert.equal(handoff.crcPassed,true);assert.equal(handoff.bytesMatched,true);
  assert.equal(handoff.contractSha256,sha(bytes('torch-dll-probe/probe-contract.json')));assert.deepEqual(handoff.assets,contract.assets);assert.equal(new Set(handoff.assets.map(row=>row.path)).size,10);
  for(const row of handoff.assets){const value=bytes('torch-dll-probe/'+row.path);assert.equal(value.length,row.bytes,row.path);assert.equal(sha(value),row.sha256,row.path);}
@@ -29,7 +29,15 @@ test('fixed source and nine DLL bindings keep instrumented Torch diagnosis separ
  const run=json('observed-run.json');assert.equal(run.initializationProbeObservation.initialized,false);assert.equal(run.initializationProbeObservation.underlyingCauseVerified,false);for(const value of Object.values(run.gates))assert.equal(value,false);
 });
 test('independent review binds the final frozen candidate and only claims read-only source and package checks',()=>{
- const review=json('torch-dll-probe/tests/independent-review.json');assert.equal(review.zipSha256,handoff.zipSha256);assert.equal(review.zipBytes,handoff.zipBytes);assert.equal(review.contractSha256,handoff.contractSha256);assert.equal(review.wrapperSha256,handoff.assets.find(row=>row.path==='torch-dll-probe.py').sha256);
+ const oldHandoff=json('diagnostics/torch-dll-result/handoff-c16bde67/torch-dll-probe-handoff.json');
+ const review=json('torch-dll-probe/tests/independent-review.json');assert.equal(review.zipSha256,oldHandoff.zipSha256);assert.equal(review.zipBytes,oldHandoff.zipBytes);assert.equal(review.contractSha256,oldHandoff.contractSha256);assert.equal(review.wrapperSha256,handoff.assets.find(row=>row.path==='torch-dll-probe.py').sha256);
  assert.deepEqual(review.blockingFindings,[]);assert.equal(review.zipEntriesCompared,11);assert.equal(review.assetsCompared,10);assert.equal(review.productPinsCompared,13);assert.equal(review.originalNativeRunCompared,true);
  for(const key of ['reviewerExecutedTorch','reviewerCreatedNativeProfile','reviewerExecutedOcr','rootCauseVerified','targetDiagnosticRunCompleted','functionalAcceptance','distributionAllowed','productionReady'])assert.equal(review[key],false,key);
+});
+test('post-commit scope correction gets a separate review while previous review and unchanged native observation assets remain bound',()=>{
+ const fix=json('torch-dll-probe/tests/scope-fix-review.json'),old=json('diagnostics/torch-dll-result/handoff-c16bde67/torch-dll-probe-handoff.json');
+ assert.equal(fix.zipSha256,handoff.zipSha256);assert.equal(fix.zipBytes,handoff.zipBytes);assert.equal(fix.contractSha256,handoff.contractSha256);assert.equal(fix.previousFrozenZipSha256,old.zipSha256);assert.equal(fix.handoffDriftReported,true);assert.deepEqual(fix.blockingSourceFindings,[]);
+ for(const row of handoff.assets.filter(row=>row.path!=='runner.ps1'))assert.deepEqual(row,old.assets.find(prior=>prior.path===row.path));
+ assert.notEqual(handoff.assets.find(row=>row.path==='runner.ps1').sha256,old.assets.find(row=>row.path==='runner.ps1').sha256);
+ for(const key of ['reviewerExecutedTorch','reviewerCreatedNativeProfile','reviewerExecutedOcr','functionalAcceptance','distributionAllowed','productionReady'])assert.equal(fix[key],false,key);
 });

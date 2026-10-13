@@ -63,6 +63,9 @@ function Get-ProbeMutexName([string]$Target){
 function Test-ProbeTorchPass($Operation,[bool]$OwnedCleanup){
  return $OwnedCleanup-and$Operation-and$Operation.metadata-and$Operation.metadata.status-ceq'completed'-and$Operation.metadata.stage-ceq'torch-imported'-and$Operation.metadata.torchImported-eq$true-and$Operation.metadata.initializationCompleted-eq$false-and$Operation.metadata.productionReady-eq$false-and$Operation.workerExitCode-eq0-and$Operation.workerStderrBytes-eq0-and$Operation.nativeCleaned-eq$true-and$Operation.hostExited-eq$true-and$Operation.hostExitCode-eq0-and$Operation.controllerStderrBytes-eq0-and$null-eq$Operation.operationCode-and$null-eq$Operation.nativeFailureCode-and$null-eq$Operation.cleanupCode-and$Operation.timeoutTerminationAttempted-eq$false-and$Operation.treeReaped-eq$true
 }
+function Assert-ProbeHelperScope([string]$Helper,[string]$Target){
+ if(-not$Helper.StartsWith('C:\Users\T\Desktop\',[StringComparison]::OrdinalIgnoreCase)-or[StringComparer]::OrdinalIgnoreCase.Equals($Helper,$Target)-or$Helper.StartsWith($Target+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'HELPER_SCOPE'}
+}
 function Write-ProbeReceipt([string]$Path,$Value){Assert-ProbePlain $Path;$json=$Value|ConvertTo-Json -Depth 18;[IO.File]::WriteAllText($Path,$json,[Text.UTF8Encoding]::new($false))}
 if($DefinitionsOnly){return}
 $helper=if($env:WB08_TORCH_PROBE_DIR){[IO.Path]::GetFullPath($env:WB08_TORCH_PROBE_DIR).TrimEnd('\')}else{[IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\')}
@@ -72,7 +75,7 @@ $report=[ordered]@{schemaVersion=1;purpose='WB08TorchDllProbe';runId=$runId;jobI
 $contract=$null;$loaded=$false;$mutex=$null;$locked=$false;$exit=1
 try{
  Write-Host 'Phase: preflight'
- Assert-ProbePlain $helper;if(-not(Test-Path -LiteralPath $helper -PathType Container)-or-not$helper.StartsWith('C:\Users\T\Desktop\',[StringComparison]::OrdinalIgnoreCase)-or$helper.StartsWith($fixedTarget+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'HELPER_SCOPE'}
+ Assert-ProbePlain $helper;Assert-ProbeHelperScope $helper $fixedTarget;if(-not(Test-Path -LiteralPath $helper -PathType Container)){throw 'HELPER_SCOPE'}
  Assert-ProbeAccount;$report.accountScopeVerified=$true;Assert-ProbePlain $fixedTarget
  $contractFile=Join-Path $helper 'probe-contract.json';Assert-ProbePlain $contractFile
  if(-not(Test-Path -LiteralPath $contractFile -PathType Leaf)-or(Get-Item -LiteralPath $contractFile).Length-gt32768){throw 'CONTRACT_INVALID'}

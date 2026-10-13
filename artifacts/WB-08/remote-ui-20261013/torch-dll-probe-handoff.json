@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "purpose": "WB08TorchDllProbeHandoff",
-  "atUtc": "2026-10-13T16:03:08.809Z",
+  "atUtc": "2026-10-13T16:10:16.501Z",
   "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
   "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
-  "contractSha256": "2bbaaf9bd340f1459fbcb0c81efd1313046500525bcdda6ed891097b998cec7c",
+  "contractSha256": "69e28571619513f9ed846d8ea04b8dfcad279f152299ec68639e52a909eab376",
   "priorEvidence": {
     "path": "diagnostics/stage-probe-result/receipt.json",
     "sha256": "487c2c0f2f1796f551901761b1936bef8f8c3e77b0ab3bbc7852ecb235d893b3",
@@ -18,12 +18,12 @@
     {
       "name": "native-controller-green",
       "exitCode": 0,
-      "logSha256": "88608cb2eb0894d52af86e6a2d50bb7195c393c12051e24fe4902d8d0d84199c"
+      "logSha256": "59645efecb4f5b48895df77684e1c9955e224cf93c9e2ffb1b42835d7644757b"
     },
     {
       "name": "python-final-green",
       "exitCode": 0,
-      "logSha256": "a813799f3003786184459d45bbb9b0e966e34aab9549ef7db4dbc948a0791278"
+      "logSha256": "785efc08e633903e02590c2344bc1e16ad4c3e81efa28551fda59f9292a1f240"
     }
   ],
   "nativeControllerTests": 14,
@@ -35,8 +35,8 @@
   "modelInitializationRun": false,
   "scope": "Compilation, synthetic no-request Torch-only controller, bounded native metadata-file read, Python one-call forwarder/LastError/privacy, preflight and package identity only.",
   "instrumentation": "ctypes-kernel32-one-call-forwarder",
-  "zipBytes": 85774,
-  "zipSha256": "aa726bdaa98cdc436f5be1063971a634fd66c02864026301fa2bcb7c059cfe3c",
+  "zipBytes": 85811,
+  "zipSha256": "2e1abceb4557eb5cf2f70abf72d30b34858a2d3489ae3879ace71e68d31e2194",
   "entries": 11,
   "crcPassed": true,
   "bytesMatched": true,
@@ -58,8 +58,8 @@
     },
     {
       "path": "runner.ps1",
-      "bytes": 15989,
-      "sha256": "b965c4f854ba0cfd12182983f81c676c634a7f0a9d77b1a32e346fd5ba1c7ed3"
+      "bytes": 16185,
+      "sha256": "deadc59a31bc4d508b8513f42b5c8be56df341e9d0bca192c535cb49eabf659c"
     },
     {
       "path": "run-probe.cmd",

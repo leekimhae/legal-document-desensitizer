@@ -366,5 +366,21 @@
     "underlyingCauseVerified": false,
     "caseAccessed": false,
     "functionalAcceptance": false
+  },
+  "torchDllProbeObservation": {
+    "status": "TORCH_IMPORT_FAILED",
+    "evidence": "diagnostics/torch-dll-result/receipt.json",
+    "runId": "3a773ca0a94d45dd88ace0723d2deb14",
+    "phase": "import-torch",
+    "dll": "c10.dll",
+    "api": "LoadLibraryExW",
+    "winerror": 1114,
+    "loadedDllOrDependencyFailureLocated": true,
+    "underlyingCauseVerified": false,
+    "torchImportPassed": false,
+    "ownedDiagnosticCleanupVerified": true,
+    "globalCleanupVerified": false,
+    "handoffDriftRecorded": true,
+    "functionalAcceptance": false
   }
 }

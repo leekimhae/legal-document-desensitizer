@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：文字PDF普通入口已显示完成，OCR仍失败。三日志之后的429a初始化探针定位到import torch，OSError/errno22/winerror1114，尚未加载Transformers/模型权重；具体DLL及底层原因未知。本次诊断专用清理确认，raw route/source及完整清理未核定；第二日志缺停止事件，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
+最新状态：文字PDF普通入口已显示完成，OCR仍失败。3a DLL观察首次c10.dll/LoadLibraryExW返回失败/winerror1114，Torch尚未导入；只定位c10或依赖，底层原因未知。3a专用清理确认；真实契约69e对应交接后路径补修版，旧c16冻结件已另存，版本漂移如实记录。raw route/source及完整清理未核定，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -119,4 +119,10 @@ Workerexit2/stderr0/treeReapedtrue，该宿主14:32:21.272Z报告ACL/profile清�
 
 ## 2026-10-14 固定DLL观察诊断准备
 
-[新ZIP](WB08-torch-dll-probe-e51b9c7b.zip)85,774 bytes/SHA aa726bdaa98cdc436f5be1063971a634fd66c02864026301fa2bcb7c059cfe3c及[交接回执](torch-dll-probe-handoff.json)绑定429a原件、原13pin/修复六件/Torch源码和九DLL。原quiet/隔离/完整性/网络guard后直接诊断性importTorch；不执行原完整initialize、协议reader/watchdog或模型，保留原native条件。两DLL加载API同参一次转发，缓存LastError/返回/restype保持，只记录固定叶名/API/数值码；成功旧码与126回退按完整序列判断，不直接指认DLL本体或根因。TorchPass需terminal/正常退出/无错误超时/完整专用清理，running或未知result不升级。14宿主/controller/PS+21Python和11ZIP条目CRC/bytes通过，未本机Torch/profile/模型/OCR；最终独立只读复核无剩余阻塞，30项交接/证据/导航检查通过，可由T机run-probe.cmd一次回传WB08-torch-dll结果及intent。原工具/产品/依赖未改，目标新检查尚未运行，全部功能/许可门禁false。
+[原冻结ZIP](diagnostics/torch-dll-result/handoff-c16bde67/WB08-torch-dll-probe-e51b9c7b.zip)85,774 bytes/SHA aa726bdaa98cdc436f5be1063971a634fd66c02864026301fa2bcb7c059cfe3c及[原交接回执](diagnostics/torch-dll-result/handoff-c16bde67/torch-dll-probe-handoff.json)绑定429a原件、原13pin/修复六件/Torch源码和九DLL。原quiet/隔离/完整性/网络guard后直接诊断性importTorch；不执行原完整initialize、协议reader/watchdog或模型，保留原native条件。两DLL加载API同参一次转发，缓存LastError/返回/restype保持，只记录固定叶名/API/数值码；成功旧码与126回退按完整序列判断，不直接指认DLL本体或根因。TorchPass需terminal/正常退出/无错误超时/完整专用清理，running或未知result不升级。14宿主/controller/PS+21Python和11ZIP条目CRC/bytes通过，未本机Torch/profile/模型/OCR；此段保留c16当时准备范围，后置路径补修和目标结果见下，不将旧review改成当前新版本。
+
+## 3a实收：c10或依赖初始化失败，版本漂移登记
+
+[原件/版本回执](diagnostics/torch-dll-result/receipt.json)绑定contract69e…b376，结果5195/intent373 bytes原样保存。唯一c10.dll/LoadLibraryExW返回false/1114，原Torch OSError errno22/1114，未到后续DLL或模型；69,703ms含完整校验，不作DLL耗时，根因仍未知。本次专用tree/SID/profile/root清理真，全局false。
+
+c16提交后同名工具又补helper==target拒绝，精确8文件变化、ZIP只有runner/contract两成员不同；观察器/native/controller/README/builder及产品/runtime全部未变。新85,811B/SHA2e1abceb4557eb5cf2f70abf72d30b34858a2d3489ae3879ace71e68d31e2194匹配实收，[增量只读审查](torch-dll-probe/tests/scope-fix-review.json)无源码阻塞。旧ZIP/contract/runner/回执按Git原字节另存，旧review未改，已停止旧工具写入。下一个普通token对照使用全新版本路径，父完整runtime校验/Job/句柄/原env/cwd结构保留，PythonAppContainer专用守卫不执行且明确记录；普通用户网络/路径权限不等于原隔离。仅Torch，无材料/模型/OCR/完整初始化，产品不变，功能与分发门禁仍false。

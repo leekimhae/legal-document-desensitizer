@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "purpose": "WB08TargetRepairAndScanFailure",
+  "raw": [
+    {
+      "path": "target-repair.json",
+      "sourcePath": "C:/Users/29628/Desktop/WB08-repair-5d1d5ec7984541a1b037df691143a025.json",
+      "bytes": 2310,
+      "sha256": "da115543a2469f6f8317e82075a267fa9f0fd3e3f0b86afd23f481b79d1064e9"
+    },
+    {
+      "path": "target-cleanup.json",
+      "sourcePath": "C:/Users/29628/Desktop/WB08-bootstrap-cleanup-879b3adfee0a4c91803d0611dadc869a.json",
+      "bytes": 666,
+      "sha256": "a82b69f165bc3717438d3f93bbf8de284cbd67e0e3bf765f08287684f66d5801"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/13-candidate-ocr-busy.png",
+      "sourcePath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-014548bc-e33a-44c6-b7ab-f2f544e4b8bb.png",
+      "bytes": 799533,
+      "sha256": "908c81382cc24f313deebe510433401b3dd40aa341fa63bc35f116bb664c2e57"
+    },
+    {
+      "path": "screenshots/14-scan-candidate-model-failed.png",
+      "sourcePath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-c2865da2-8c5a-4dd3-9dcf-0bdcf9f2db4b.png",
+      "bytes": 721375,
+      "sha256": "96eca2efdaa45b36a57e93b50e9d7aa75ddb7abae85116e515e5297881722d63"
+    }
+  ],
+  "repair": {
+    "runId": "5d1d5ec7984541a1b037df691143a025",
+    "status": "APPLIED",
+    "contractSha256": "d430d971e5b998f1175217cff66658f84d23b286e984397efb90a6af26f67557",
+    "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+    "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+    "matchedTargetReplacementHashes": 6,
+    "targetRepairIdentityVerified": true,
+    "identityScope": "Received application receipt binds the six replacement-file hashes; not a whole installation or original-runtime verification",
+    "backupRetained": true
+  },
+  "diagnosticCleanup": {
+    "runId": "879b3adfee0a4c91803d0611dadc869a",
+    "verified": true,
+    "scope": "Only the fixed879b diagnostic profile, copied runtime and owned processes",
+    "profileResult": "already-absent",
+    "profileDirectoryResult": "confirmed-absent",
+    "ownedRootResult": "removed",
+    "ownedProcessCount": 0,
+    "aclSnapshotRestorationAsserted": false,
+    "wholeAcceptanceCleanupVerified": false
+  },
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

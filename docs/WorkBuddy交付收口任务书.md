@@ -138,7 +138,7 @@ WB-03 状态：已完成（自有范围）。2026-09-25 真实窗口覆盖类别
 
 ### WB-08：从生产包完成真实律师操作验收
 
-状态：WB-08已收到另一台电脑真实窗口截图，干净环境证明待补（2026-10-13）。联网远程操作下原包哈希、窗口/IPC/建案/导入已有观察；原text-chinese.pdf两次TRANSPORT_ERROR及原包24项0完整通过/5部分观察/1失败/18未运行保留。用户确认应用e51b9c7b修复候选后从普通入口自动重试，最新截图显示MarkItDown完成、抽样文字质量通过，总73,348ms；仅局部窗口观察，目标补丁哈希、正文/任务绑定及879b清理JSON待补。见[验收记录](verification/WB-08-验收.md)，functionalAcceptance=false，OCR/后续功能、环境/离线/清理待验，WB-09不能交接。2026-10-11准备快照保留原24项NOT_RUN，不回填。
+状态：WB-08另一台电脑联网远程真实窗口已有原包哈希、窗口/建案/导入观察；原text-chinese.pdf两次TRANSPORT_ERROR和原包24项历史保留。e51b9c7b补丁契约/六件SHA及879b专用清理回执匹配；普通入口文字PDF已有MarkItDown完成截图，正文/任务绑定待补。扫描PDF自动进入MinerU后MODEL_LOAD_FAILED，回退MarkItDown质量失败/INVALID_RESPONSE，功能链被OCR阻塞。见[验收记录](verification/WB-08-验收.md)，functionalAcceptance=false，失败阶段/该OCR与完整清理、后续链及环境/离线待验，WB-09不能交接。2026-10-11原24项NOT_RUN保留不回填。
 
 依赖：WB-07 的现有包/源码身份核对；分发许可状态不阻止功能测试。对应 T09.4，补足其现有 IPC/UI 缺口。
 

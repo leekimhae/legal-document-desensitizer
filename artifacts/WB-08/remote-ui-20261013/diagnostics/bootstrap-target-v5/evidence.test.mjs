@@ -108,11 +108,11 @@ test('current observations distinguish target NUL evidence, local candidate and 
   assert.equal(run.localActions.fullZipRebuilt, false);
   assert.equal(run.localActions.targetCandidateRetested, true);
   assert.equal(run.currentCandidateObservation.status, 'TEXT_PDF_UI_COMPLETED');
-  assert.equal(run.currentCandidateObservation.targetIdentityVerified, false);
+  assert.equal(run.currentCandidateObservation.targetIdentityVerified, true);
   assert.deepEqual(run.results, { formalPassed: 0, observedPartial: 5, failed: 1, notRun: 18 });
   assert.deepEqual(run.cleanup.verifiedDiagnosticRunIds,
-    ['75ed585c6b154765af207a4c275f8a97', 'a6347d8d3a314ad1b5bc1db59d79908f']);
-  assert.deepEqual(run.cleanup.unverifiedDiagnosticRunIds, ['879b3adfee0a4c91803d0611dadc869a']);
+    ['75ed585c6b154765af207a4c275f8a97', 'a6347d8d3a314ad1b5bc1db59d79908f', '879b3adfee0a4c91803d0611dadc869a']);
+  assert.deepEqual(run.cleanup.unverifiedDiagnosticRunIds, []);
   assert.equal(run.cleanup.targetVerified, false);
   assert.equal(run.failure.rootCause, null);
   for (const gate of Object.values(run.gates)) assert.equal(gate, false);

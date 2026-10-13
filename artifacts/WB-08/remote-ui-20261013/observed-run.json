@@ -3,7 +3,7 @@
   "task": "WB-08",
   "date": "2026-10-13",
   "timezone": "Asia/Shanghai",
-  "status": "IN_PROGRESS_REPAIR_CANDIDATE",
+  "status": "BLOCKED_SCAN_OCR",
   "scope": "User-operated real windows on a separate, reportedly clean Windows machine; online remote session. Evidence received as screenshots, user statements, raw route/trace, target static diagnosis and independent bootstrap probe. Local repair tests are recorded separately, with no direct assistant access to the target machine.",
   "reviewSourceHead": "4a84dd94b0f6f41607014f13d2c04d74f871486d",
   "package": {
@@ -148,6 +148,21 @@
         "screenshots/12-text-pdf-candidate-completed.png",
         "diagnostics/pdf-candidate-retest/observation.json"
       ]
+    },
+    {
+      "id": "target-repair-and-879-cleanup-verified",
+      "actual": "修复回执APPLIED、契约与源码提交/原ZIP一致，六件目标SHA匹配，备份五件保留；879b账户通过、专用进程0/副本删除/profile目录不存在，未断言原ACL快照或全部验收清理。",
+      "evidence": [
+        "diagnostics/scan-candidate-failure/receipt.json"
+      ]
+    },
+    {
+      "id": "scan-auto-routed-mineru-failed",
+      "actual": "synthetic-small-scan.pdf自动抽样页1/2为IMAGE_DOMINANT/NO_TEXT_LAYER，MinerU168359ms报MODEL_LOAD_FAILED，回退MarkItDown31978ms质量未通过/INVALID_RESPONSE；总236852ms，完成13:58:43.796Z。故障细阶段、raw route/job及该OCR作业清理未知。",
+      "evidence": [
+        "diagnostics/scan-candidate-failure/observation.json",
+        "screenshots/14-scan-candidate-model-failed.png"
+      ]
     }
   ],
   "failure": {
@@ -280,8 +295,8 @@
     "notRun": 18
   },
   "pendingEvidence": [
-    "target 879b diagnostic owned process/root cleanup and ACL mismatch scope",
-    "target candidate repair/source/hash receipt, successful text-PDF raw route and output content",
+    "failed scan route/job binding, MineruHost progress and owned-job cleanup; model/recognition failure phase",
+    "successful text-PDF raw route/source/job binding and output content",
     "dependency environment proof",
     "remaining functional journey and independent cleanup",
     "offline execution"
@@ -297,14 +312,13 @@
   },
   "cleanup": {
     "targetVerified": false,
-    "action": "Preserve the failed case. Diagnostic runs75ed and a634 have target cleanup receipts without an old ACL-snapshot restoration assertion. New879b reports profileDeleted=true but ACL restoration mismatch and owned process/root state remain unverified; complete functional cleanup is still outstanding.",
+    "action": "Dedicated75ed/a634/879b diagnostic resources have scoped target cleanup receipts. Do not assert original ACL-snapshot restoration, this failed OCR job cleanup or final whole-acceptance cleanup.",
     "verifiedDiagnosticRunIds": [
       "75ed585c6b154765af207a4c275f8a97",
-      "a6347d8d3a314ad1b5bc1db59d79908f"
-    ],
-    "unverifiedDiagnosticRunIds": [
+      "a6347d8d3a314ad1b5bc1db59d79908f",
       "879b3adfee0a4c91803d0611dadc869a"
-    ]
+    ],
+    "unverifiedDiagnosticRunIds": []
   },
   "history": "The 2026-10-11 preparation snapshot and its 24 NOT_RUN rows remain immutable historical evidence. This file records the later observations separately.",
   "resultsScope": "Historical original unpatched full-package observations; text failure and original 24 action statuses preserved. Repaired-candidate UI completion is recorded separately below.",
@@ -314,9 +328,13 @@
     "materialName": "text-chinese.pdf",
     "normalEntryUserConfirmed": true,
     "repairAppliedUserReported": true,
-    "targetIdentityVerified": false,
+    "targetIdentityVerified": true,
     "outputContentVerified": false,
     "targetCleanupVerified": false,
-    "functionalAcceptance": false
+    "functionalAcceptance": false,
+    "targetIdentityScope": "Received application receipt binds the six replacement-file hashes; not a whole installation or original-runtime verification",
+    "targetIdentityEvidence": "diagnostics/scan-candidate-failure/receipt.json",
+    "ocrStatus": "UI_FAILED",
+    "ocrEvidence": "diagnostics/scan-candidate-failure/observation.json"
   }
 }

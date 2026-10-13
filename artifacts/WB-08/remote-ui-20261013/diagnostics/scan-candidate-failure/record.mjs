@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { createHash } from 'node:crypto';
+const root=resolve('.'),remote=join(root,'artifacts/WB-08/remote-ui-20261013'),dir=join(remote,'diagnostics/scan-candidate-failure');
+const json=path=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n');
+mkdirSync(dir,{recursive:true});
+const raw=[];
+for(const [name,source] of [['target-repair.json','C:/Users/29628/Desktop/WB08-repair-5d1d5ec7984541a1b037df691143a025.json'],['target-cleanup.json','C:/Users/29628/Desktop/WB08-bootstrap-cleanup-879b3adfee0a4c91803d0611dadc869a.json']]){
+ const bytes=readFileSync(source);copyFileSync(source,join(dir,name));assert.deepEqual(readFileSync(join(dir,name)),bytes);raw.push({path:name,sourcePath:source,bytes:bytes.length,sha256:sha(bytes)});
+}
+const repair=json(join(dir,'target-repair.json')),cleanup=json(join(dir,'target-cleanup.json'));
+const contractPath=join(root,'artifacts/WB-08/inherited-quiet-20261013/repair-bundle/repair-contract.json'),contract=json(contractPath);
+assert.equal(repair.contractSha256,sha(readFileSync(contractPath)));assert.equal(repair.productSourceCommit,contract.productSourceCommit);assert.equal(repair.baseZipSha256,contract.baseZipSha256);
+assert.equal(repair.stage,'DONE');assert.equal(repair.code,'APPLIED');assert.equal(repair.applied,true);assert.equal(repair.accountScopeVerified,true);assert.equal(repair.localSynthetic,false);
+assert.deepEqual(repair.counts,{backedUp:5,staged:6,written:6,verified:6,rolledBack:0});assert.equal(repair.hashes.length,6);assert.equal(new Set(repair.hashes.map(e=>e.path)).size,6);
+for(const row of contract.entries)assert.equal(repair.hashes.find(e=>e.path===row.path)?.sha256,row.next.sha256,row.path);
+assert.equal(cleanup.runId,'879b3adfee0a4c91803d0611dadc869a');assert.equal(cleanup.status,'cleanup-complete');assert.equal(cleanup.cleanupComplete,true);assert.equal(cleanup.accountScopeVerified,true);assert.equal(cleanup.localSynthetic,false);assert.equal(cleanup.ownedProcessCount,0);assert.equal(cleanup.ownedRootResult,'removed');assert.equal(cleanup.profileDirectoryResult,'confirmed-absent');
+const manifestPath=join(remote,'screenshot-manifest.json'),manifest=json(manifestPath),images=[];
+for(const [path,sourcePath] of [['screenshots/13-candidate-ocr-busy.png','C:/Users/29628/AppData/Local/Temp/codex-clipboard-014548bc-e33a-44c6-b7ab-f2f544e4b8bb.png'],['screenshots/14-scan-candidate-model-failed.png','C:/Users/29628/AppData/Local/Temp/codex-clipboard-c2865da2-8c5a-4dd3-9dcf-0bdcf9f2db4b.png']]){
+ assert.equal(manifest.files.some(e=>e.path===path),false);const bytes=readFileSync(sourcePath);assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');copyFileSync(sourcePath,join(remote,path));assert.deepEqual(readFileSync(join(remote,path)),bytes);
+ const member={path,sourcePath,bytes:bytes.length,sha256:sha(bytes)};manifest.files.push(member);images.push(member);
+}
+save(manifestPath,manifest);
+const receipt={schemaVersion:1,task:'WB-08',purpose:'WB08TargetRepairAndScanFailure',raw,screenshots:images,repair:{runId:repair.runId,status:'APPLIED',contractSha256:repair.contractSha256,productSourceCommit:repair.productSourceCommit,baseZipSha256:repair.baseZipSha256,matchedTargetReplacementHashes:6,targetRepairIdentityVerified:true,identityScope:'Received application receipt binds the six replacement-file hashes; not a whole installation or original-runtime verification',backupRetained:repair.backupRetained},diagnosticCleanup:{runId:cleanup.runId,verified:true,scope:'Only the fixed879b diagnostic profile, copied runtime and owned processes',profileResult:cleanup.profileResult,profileDirectoryResult:cleanup.profileDirectoryResult,ownedRootResult:cleanup.ownedRootResult,ownedProcessCount:cleanup.ownedProcessCount,aclSnapshotRestorationAsserted:false,wholeAcceptanceCleanupVerified:false},functionalAcceptance:false,formalAcceptance:false,distributionAllowed:false,productionReady:false,wb09HandoffReady:false};
+save(join(dir,'receipt.json'),receipt);
+const observation={schemaVersion:1,task:'WB-08',scope:'User-operated real window. Values manually transcribed from visible file card; matching raw route/job/progress trace not received.',screenshot:images[1].path,materialName:'synthetic-small-scan.pdf',mode:'auto',status:'UI_FAILED',completedAt:'2026-10-13T13:58:43.796Z',durationMs:236852,samplePages:[1,2],sampleReasons:['IMAGE_DOMINANT','NO_TEXT_LAYER'],finalEngine:null,attempts:[{engine:'mineru',version:'3.4.5',durationMs:168359,status:'failed',errorCode:'MODEL_LOAD_FAILED'},{engine:'markitdown',version:'0.1.7',durationMs:31978,status:'quality-failed',errorCode:'INVALID_RESPONSE',qualityReasons:['IMAGE_DOMINANT','NO_TEXT_LAYER']}],terminalErrorCode:'INVALID_RESPONSE',routeHistoryCount:1,rawRouteReceived:false,modelFailurePhase:null,modelRootCause:null,sourceSha256:null,routeJobId:null,ocrArtifactsVerified:false,targetOcrJobCleanupVerified:false,busyScreenshot:images[0].path,busyScreenshotScope:'Only global local processing shown; selected file and job phase not visible',functionalAcceptance:false,distributionAllowed:false,productionReady:false};
+save(join(dir,'observation.json'),observation);
+const runPath=join(remote,'observed-run.json'),run=json(runPath);run.status='BLOCKED_SCAN_OCR';
+run.currentCandidateObservation.targetIdentityVerified=true;run.currentCandidateObservation.targetIdentityScope=receipt.repair.identityScope;run.currentCandidateObservation.targetIdentityEvidence='diagnostics/scan-candidate-failure/receipt.json';run.currentCandidateObservation.ocrStatus='UI_FAILED';run.currentCandidateObservation.ocrEvidence='diagnostics/scan-candidate-failure/observation.json';
+run.cleanup.verifiedDiagnosticRunIds.push(cleanup.runId);run.cleanup.unverifiedDiagnosticRunIds=[];run.cleanup.action='Dedicated75ed/a634/879b diagnostic resources have scoped target cleanup receipts. Do not assert original ACL-snapshot restoration, this failed OCR job cleanup or final whole-acceptance cleanup.';
+run.pendingEvidence=run.pendingEvidence.filter(row=>row!=='target 879b diagnostic owned process/root cleanup and ACL mismatch scope').map(row=>row==='target candidate repair/source/hash receipt, successful text-PDF raw route and output content'?'successful text-PDF raw route/source/job binding and output content':row);run.pendingEvidence.unshift('failed scan route/job binding, MineruHost progress and owned-job cleanup; model/recognition failure phase');
+run.observations.push({id:'target-repair-and-879-cleanup-verified',actual:'修复回执APPLIED、契约与源码提交/原ZIP一致，六件目标SHA匹配，备份五件保留；879b账户通过、专用进程0/副本删除/profile目录不存在，未断言原ACL快照或全部验收清理。',evidence:['diagnostics/scan-candidate-failure/receipt.json']},{id:'scan-auto-routed-mineru-failed',actual:'synthetic-small-scan.pdf自动抽样页1/2为IMAGE_DOMINANT/NO_TEXT_LAYER，MinerU168359ms报MODEL_LOAD_FAILED，回退MarkItDown31978ms质量未通过/INVALID_RESPONSE；总236852ms，完成13:58:43.796Z。故障细阶段、raw route/job及该OCR作业清理未知。',evidence:['diagnostics/scan-candidate-failure/observation.json',images[1].path]});
+save(runPath,run);
+process.stdout.write('PASS: target6 replacement hashes and contract match; fixed879b cleanup scoped; scan failure archived without a functional pass.\n');

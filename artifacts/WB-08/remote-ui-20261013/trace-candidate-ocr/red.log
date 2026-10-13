@@ -1,0 +1,226 @@
+✖ MineruHost exposes safe stage/error/exit/cleanup metadata and suppresses every material field (2.9225ms)
+✖ unknown MinerU stages are rejected locally and private error codes reduce to fixed unknown (0.4666ms)
+✖ exact candidate bytes are checked before observation/import and bound into safe receipt (12.5512ms)
+✖ changed candidate python-core/desensitizer_core/sidecar_worker.py refuses import before any observation (9.1922ms)
+✖ changed candidate python-core/desensitizer_core/mineru_worker.py refuses import before any observation (10.0439ms)
+✖ changed candidate python-core/desensitizer_core/stdio_runtime.py refuses import before any observation (8.7659ms)
+✖ changed candidate out/native/SidecarHost.exe refuses import before any observation (7.9455ms)
+✖ changed candidate out/native/MineruHost.exe refuses import before any observation (8.57ms)
+✖ changed candidate 便携清单.json refuses import before any observation (8.8592ms)
+✖ contract digest/source/path set/status mismatches refuse import (8.9439ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.7414
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:31:1
+✖ MineruHost exposes safe stage/error/exit/cleanup metadata and suppresses every material field (2.9225ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'starting',
+  -   'checking',
+  -   'loading-model',
+  -   'rendering',
+  -   'recognizing',
+  -   'writing',
+  -   'complete'
+  - ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'starting', 'checking', 'loading-model', 'rendering', 'recognizing', 'writing', 'complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:54:1
+✖ unknown MinerU stages are rejected locally and private error codes reduce to fixed unknown (0.4666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'error',
+  -     'unknown'
+  -   ],
+  -   [
+  -     'frame-invalid',
+  -     undefined
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:61:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'error', 'unknown' ], [ 'frame-invalid', undefined ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:64:1
+✖ exact candidate bytes are checked before observation/import and bound into safe receipt (12.5512ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'e51b9c7b851629e024192df327c85ce16019ff7a'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:70:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'e51b9c7b851629e024192df327c85ce16019ff7a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:73:27
+✖ changed candidate python-core/desensitizer_core/sidecar_worker.py refuses import before any observation (9.1922ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /TARGET_CANDIDATE/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:73:27
+✖ changed candidate python-core/desensitizer_core/mineru_worker.py refuses import before any observation (10.0439ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /TARGET_CANDIDATE/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:73:27
+✖ changed candidate python-core/desensitizer_core/stdio_runtime.py refuses import before any observation (8.7659ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /TARGET_CANDIDATE/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:73:27
+✖ changed candidate out/native/SidecarHost.exe refuses import before any observation (7.9455ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /TARGET_CANDIDATE/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:73:27
+✖ changed candidate out/native/MineruHost.exe refuses import before any observation (8.57ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /TARGET_CANDIDATE/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:73:27
+✖ changed candidate 便携清单.json refuses import before any observation (8.8592ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /TARGET_CANDIDATE/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\trace-candidate-ocr\candidate.test.mjs:78:1
+✖ contract digest/source/path set/status mismatches refuse import (8.9439ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/trace-candidate-ocr/candidate.test.mjs:82:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /TARGET_CANDIDATE/,
+    operator: 'throws',
+    diff: 'simple'
+  }

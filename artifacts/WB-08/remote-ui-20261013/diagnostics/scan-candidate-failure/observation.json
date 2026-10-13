@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "scope": "User-operated real window. Values manually transcribed from visible file card; matching raw route/job/progress trace not received.",
+  "screenshot": "screenshots/14-scan-candidate-model-failed.png",
+  "materialName": "synthetic-small-scan.pdf",
+  "mode": "auto",
+  "status": "UI_FAILED",
+  "completedAt": "2026-10-13T13:58:43.796Z",
+  "durationMs": 236852,
+  "samplePages": [
+    1,
+    2
+  ],
+  "sampleReasons": [
+    "IMAGE_DOMINANT",
+    "NO_TEXT_LAYER"
+  ],
+  "finalEngine": null,
+  "attempts": [
+    {
+      "engine": "mineru",
+      "version": "3.4.5",
+      "durationMs": 168359,
+      "status": "failed",
+      "errorCode": "MODEL_LOAD_FAILED"
+    },
+    {
+      "engine": "markitdown",
+      "version": "0.1.7",
+      "durationMs": 31978,
+      "status": "quality-failed",
+      "errorCode": "INVALID_RESPONSE",
+      "qualityReasons": [
+        "IMAGE_DOMINANT",
+        "NO_TEXT_LAYER"
+      ]
+    }
+  ],
+  "terminalErrorCode": "INVALID_RESPONSE",
+  "routeHistoryCount": 1,
+  "rawRouteReceived": false,
+  "modelFailurePhase": null,
+  "modelRootCause": null,
+  "sourceSha256": null,
+  "routeJobId": null,
+  "ocrArtifactsVerified": false,
+  "targetOcrJobCleanupVerified": false,
+  "busyScreenshot": "screenshots/13-candidate-ocr-busy.png",
+  "busyScreenshotScope": "Only global local processing shown; selected file and job phase not visible",
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

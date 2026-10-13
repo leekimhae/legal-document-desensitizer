@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：用户确认在验收电脑运行修复包后从原start-portable.cmd普通入口重试；text-chinese.pdf已显示MarkItDown解析完成，抽样文字质量通过。目标补丁身份、正文/任务绑定及879b专用资源清理回执仍缺，后续扫描PDF/OCR和功能链待验，不能登记功能通过。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段的“尚缺/未知/未运行”为当时记录，最新范围见文末。
+最新状态：文字PDF普通入口已有MarkItDown完成截图；扫描合成PDF自动进入MinerU但MODEL_LOAD_FAILED，回退MarkItDown质量失败/INVALID_RESPONSE。补丁契约/六件目标SHA及879b专用清理已实收核对，失败OCR细阶段/任务和完整清理仍未知。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段“尚缺/未知/未运行”为当时记录，最新范围见文末。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -91,4 +91,12 @@ v5只为诊断副本加固定枚举、Attempted/Returned及异常Data附件，�
 
 新图12及[独立观察回执](diagnostics/pdf-candidate-retest/observation.json)已原样绑定：505,584 bytes/SHA3544516a…41b11602。text-chinese.pdf自动重试显示完成于2026-10-13T13:42:37.380Z、总73,348ms，抽样页1/文字质量通过，最终MarkItDown0.1.7、34,193ms、完成，历史3次。用户明确确认修复包后原start-portable.cmd普通入口；没有助手直接控制目标机器。
 
-这一截图记录修复候选的文字PDF完成，支持继续扫描样例验收，不独立证明六件补丁哈希、source/job绑定或完整正文正确。目标普通入口局部复验已观察；修复/879b清理JSON、route及正文复验仍待证据，不再重复解析此PDF。后续只让固定合成扫描样例自动路由一次，预期MinerU/OCR质量报告；整体功能、环境/离线与完整清理未通过，许可继续未核定。
+这一截图记录修复候选文字PDF完成，不独立证明六件补丁哈希、source/job绑定或正文正确。随后修复/879b清理JSON已补并核准如下；目标route和正文复验仍待证据，不再重复解析此文字PDF。整体功能、环境/离线与完整清理未通过，许可继续未核定。
+
+## 扫描 MinerU 失败与已核准的修复回执
+
+[原件及回执](diagnostics/scan-candidate-failure/receipt.json)核准修复run5d1d5ec7984541a1b037df691143a025：APPLIED、契约d430d971…67557、源码e51b9c7b、原ZIP及六件SHA一致，五件备份保留。879b专用资源cleanup-complete、账户通过、进程0/副本删/profile目录不存在；只是该诊断清理，不断言原ACL快照、失败OCR或完整验收清理。
+
+[图14观察](diagnostics/scan-candidate-failure/observation.json)为synthetic-small-scan.pdf自动路由失败，13:58:43.796Z/236,852ms，抽样页1/2及IMAGE_DOMINANT、NO_TEXT_LAYER；MinerU3.4.5整次转换168,359ms报MODEL_LOAD_FAILED，MarkItDown回退31,978ms仍质量不合格/INVALID_RESPONSE。图13只是全局忙态。未收到匹配route/job、完整阶段trace或OCR产物，不把该码当成已定位的模型、Windows或内存根因。
+
+只读源码发现MODEL_LOAD_FAILED可来自mineru_adapter初始化的导入/processor/model/client/联网守卫，也可来自mineru_ocr加载后CPU SDPA切换（rendering50/recognizing60之后）。既有trace-launcher漏记MineruHost，需包外修正后只定点复现扫描一次，保持白名单元数据/无正文异常/原权限门禁。功能链仍被OCR阻塞；不降低质量校验、不安装依赖或替换模型，不推送GitHub。

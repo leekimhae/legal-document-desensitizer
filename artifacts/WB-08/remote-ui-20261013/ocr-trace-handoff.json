@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "preparedDate": "2026-10-13",
+  "purpose": "Single scanned-PDF OCR metadata diagnosis of repaired candidate",
+  "archive": {
+    "path": "WB08-ocr-trace-e51b9c7b.zip",
+    "bytes": 12432,
+    "sha256": "e61e4026996fe343bb96442eb4bfec61cb593604695654b80a8fcbb35406bf76",
+    "files": 11
+  },
+  "target": {
+    "installRoot": "C:\\Users\\T\\Desktop\\WB08验收\\法律文书脱敏助手-便携版",
+    "packageManifestSha256": "0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75",
+    "entrySha256": "b4b40b325563296982a2394636c776cd652e8fe0950b38a23fa51fd48ee478e7",
+    "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+    "candidateContractSha256": "d430d971e5b998f1175217cff66658f84d23b286e984397efb90a6af26f67557",
+    "candidateFiles": [
+      {
+        "path": "python-core/desensitizer_core/sidecar_worker.py",
+        "bytes": 136453,
+        "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc"
+      },
+      {
+        "path": "python-core/desensitizer_core/mineru_worker.py",
+        "bytes": 12203,
+        "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e"
+      },
+      {
+        "path": "python-core/desensitizer_core/stdio_runtime.py",
+        "bytes": 2556,
+        "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072"
+      },
+      {
+        "path": "out/native/SidecarHost.exe",
+        "bytes": 77824,
+        "sha256": "e52aa109d4d7d0f9994bf3a032df2c757c6d1ec6173bff8a56ae1a4ae678d406"
+      },
+      {
+        "path": "out/native/MineruHost.exe",
+        "bytes": 66560,
+        "sha256": "8685c37ae3c9cf343d92b8a91a13c4bd136eaaf6c4c865c40eaa6e4658f2b8ea"
+      },
+      {
+        "path": "便携清单.json",
+        "bytes": 7230776,
+        "sha256": "99b1b9a865b9ac2ebf4ae3f72f8b6667c6edf18fe7859f3eec38cbf7e058c7ad"
+      }
+    ],
+    "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9"
+  },
+  "runtimeAssets": [
+    {
+      "path": "package.json",
+      "bytes": 174,
+      "sha256": "d40a65c28013af3ffc4954d08ac71c60e8436e4f67b938420bacdcfe310d3288"
+    },
+    {
+      "path": "main.mjs",
+      "bytes": 1225,
+      "sha256": "0deac01f8453054df1819f9c3e159b89e53c55a19e889789722a31eabfdaf254"
+    },
+    {
+      "path": "bootstrap.mjs",
+      "bytes": 4891,
+      "sha256": "2a3ed0f54001eba1e29c27e596244cd2b1a061c7936a7552f3d0e27a28d4fcad"
+    },
+    {
+      "path": "observe-host.mjs",
+      "bytes": 8576,
+      "sha256": "c77169a291d48d22de7c5461ac8ba8655fae72b707bdb3fc5f3e8e26923d9750"
+    },
+    {
+      "path": "target.json",
+      "bytes": 439,
+      "sha256": "f206576e7458bbe06f46ef7368831d42f4e9b8b4680b679c84454556cf62149f"
+    },
+    {
+      "path": "candidate-contract.json",
+      "bytes": 2214,
+      "sha256": "d430d971e5b998f1175217cff66658f84d23b286e984397efb90a6af26f67557"
+    },
+    {
+      "path": "start-trace.ps1",
+      "bytes": 657,
+      "sha256": "648de85b3e8103dd052c1685c87922da4b2013e1065f124cc949ff6514aae796"
+    },
+    {
+      "path": "start-trace.cmd",
+      "bytes": 252,
+      "sha256": "c32c853400097266a4eeaa003b68f1624f1638d64223469288d82d298156999c"
+    },
+    {
+      "path": "show-existing.ps1",
+      "bytes": 4492,
+      "sha256": "b53fab66db6219818490f2fe33fab187f6384bb1fa7985134112179d50d0d9b6"
+    },
+    {
+      "path": "show-existing.cmd",
+      "bytes": 238,
+      "sha256": "f65604a2694264b81c09781343b34caaf36dd2e673100994bdd4bc71872b2ca3"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 2429,
+      "sha256": "6cbaa85d8b2459f4d767ff2ef0630af31e8342b98a994f95ac75d030af05d85e"
+    }
+  ],
+  "observedPrograms": [
+    "SidecarHost",
+    "MineruHost",
+    "PathBroker"
+  ],
+  "historicalArchives": [
+    {
+      "path": "WB08-trace-launcher.zip",
+      "bytes": 7491,
+      "sha256": "4c62e8bd353a9652b07f54a3e86262889c4dbb46545f499201d1b0bb102222f3"
+    },
+    {
+      "path": "WB08-trace-launcher-v2.zip",
+      "bytes": 10006,
+      "sha256": "d07ebd9537c362a9363e906c4230bc33c82e892f147ff3e1b5144757916b5b5b"
+    }
+  ],
+  "historicalArchivesPreserved": true,
+  "targetTraceRun": false,
+  "localNativeRun": false,
+  "localModelRun": false,
+  "localGuiRun": false,
+  "productCodeChanged": false,
+  "productArgumentsChanged": false,
+  "originalPackageFilesReplaced": false,
+  "normalLauncherAcceptance": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "validationScope": "Fake host frames and process objects, synthetic six-file identities, mocked PowerShell visible launch, packaged-source byte equality and ZIP CRC. No target-machine OCR result from this diagnostic yet.",
+  "tests": {
+    "red": "trace-candidate-ocr/red.log",
+    "green": "trace-candidate-ocr/green.log",
+    "delivery": "trace-candidate-ocr/delivery-green.log"
+  }
+}

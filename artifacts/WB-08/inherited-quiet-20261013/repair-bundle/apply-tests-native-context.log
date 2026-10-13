@@ -1,0 +1,60 @@
+✖ synthetic success updates exactly six files and keeps verified five-file backup (866.0528ms)
+✔ wrong original SHA and wrong payload SHA both stop before writes (951.6567ms)
+✔ pre-existing new module is refused even when bytes equal candidate (452.2794ms)
+✖ failure after the third write restores old files and removes only newly added module (864.8513ms)
+✔ junction in a target ancestor stops before backup or writes (446.623ms)
+✔ live related process and unknown executable path block with no kill or writes (883.2937ms)
+✔ incomplete set and relative traversal contract are refused (867.9157ms)
+✔ script contains no process kill, native profile operation or runtime replacement (0.4139ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5427.6146
+
+✖ failing tests:
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:44:1
+✖ synthetic success updates exactly six files and keeps verified five-file backup (866.0528ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:46:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:55:1
+✖ failure after the third write restores old files and removes only newly added module (864.8513ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FILE_OPERATION_FAILED'
+  - 'TEST_FAILURE'
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:56:96)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FILE_OPERATION_FAILED',
+    expected: 'TEST_FAILURE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

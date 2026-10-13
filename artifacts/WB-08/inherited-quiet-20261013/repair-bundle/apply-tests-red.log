@@ -1,0 +1,117 @@
+✖ synthetic success updates exactly six files and keeps verified five-file backup (11.9382ms)
+✖ wrong original SHA and wrong payload SHA both stop before writes (9.3783ms)
+✖ pre-existing new module is refused even when bytes equal candidate (9.6751ms)
+✖ failure after the third write restores old files and removes only newly added module (10.454ms)
+✖ junction in a target ancestor stops before backup or writes (10.5402ms)
+✖ live related process and unknown executable path block with no kill or writes (9.4001ms)
+✖ incomplete set and relative traversal contract are refused (9.7672ms)
+✖ script contains no process kill, native profile operation or runtime replacement (0.2372ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.7776
+
+✖ failing tests:
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:44:1
+✖ synthetic success updates exactly six files and keeps verified five-file backup (11.9382ms)
+  TypeError: Cannot read properties of undefined (reading 'SystemRoot')
+      at execute (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:32:42)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:45:36)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:49:1
+✖ wrong original SHA and wrong payload SHA both stop before writes (9.3783ms)
+  TypeError: Cannot read properties of undefined (reading 'SystemRoot')
+      at execute (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:32:42)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:50:204)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:52:1
+✖ pre-existing new module is refused even when bytes equal candidate (9.6751ms)
+  TypeError: Cannot read properties of undefined (reading 'SystemRoot')
+      at execute (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:32:42)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:53:127)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:55:1
+✖ failure after the third write restores old files and removes only newly added module (10.454ms)
+  TypeError: Cannot read properties of undefined (reading 'SystemRoot')
+      at execute (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:32:42)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:56:36)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:58:1
+✖ junction in a target ancestor stops before backup or writes (10.5402ms)
+  TypeError: Cannot read properties of undefined (reading 'SystemRoot')
+      at execute (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:32:42)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:60:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:62:1
+✖ live related process and unknown executable path block with no kill or writes (9.4001ms)
+  TypeError: Cannot read properties of undefined (reading 'SystemRoot')
+      at execute (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:32:42)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:63:77)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:65:1
+✖ incomplete set and relative traversal contract are refused (9.7672ms)
+  TypeError: Cannot read properties of undefined (reading 'SystemRoot')
+      at execute (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:32:42)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:66:253)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.test.mjs:68:1
+✖ script contains no process kill, native profile operation or runtime replacement (0.2372ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\29628\Desktop\2026案件脱敏软件\artifacts\WB-08\inherited-quiet-20261013\repair-bundle\apply-repair.ps1'
+      at readFileSync (node:fs:484:20)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/inherited-quiet-20261013/repair-bundle/apply-repair.test.mjs:69:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\29628\\Desktop\\2026案件脱敏软件\\artifacts\\WB-08\\inherited-quiet-20261013\\repair-bundle\\apply-repair.ps1'
+  }

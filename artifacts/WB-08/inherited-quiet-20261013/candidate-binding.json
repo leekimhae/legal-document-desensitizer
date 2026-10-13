@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08InheritedQuietCandidateBinding",
+  "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+  "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "oldManifest": {
+    "bytes": 7230570,
+    "sha256": "5dcf14701305fddc4af6f3ab4ca2686c90274043ae85c1b5eeebdb1ca9bb12b5"
+  },
+  "nextManifest": {
+    "bytes": 7230776,
+    "sha256": "99b1b9a865b9ac2ebf4ae3f72f8b6667c6edf18fe7859f3eec38cbf7e058c7ad"
+  },
+  "newDeclaredEntries": 30448,
+  "newDeclaredBytes": 3847248936,
+  "unchangedEntries": 30442,
+  "entries": [
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "old": {
+        "bytes": 136825,
+        "sha256": "5991da79906cbd97c7f4be525405bc09f073c5d6d1bf8977ea080e508c6681b9"
+      },
+      "next": {
+        "bytes": 136453,
+        "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc"
+      }
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "old": {
+        "bytes": 12621,
+        "sha256": "411f5bccbbe71acc6beb42c0e48bf95d26682021665bde4be0c7c089d6e1dc70"
+      },
+      "next": {
+        "bytes": 12203,
+        "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e"
+      }
+    },
+    {
+      "path": "python-core/desensitizer_core/stdio_runtime.py",
+      "old": null,
+      "next": {
+        "bytes": 2556,
+        "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072"
+      }
+    },
+    {
+      "path": "out/native/SidecarHost.exe",
+      "old": {
+        "bytes": 76800,
+        "sha256": "d9d1bc44a518744cb2bd8dd9b296dbf9e6b425b6a88f59032543a6f332d61d93"
+      },
+      "next": {
+        "bytes": 77824,
+        "sha256": "e52aa109d4d7d0f9994bf3a032df2c757c6d1ec6173bff8a56ae1a4ae678d406"
+      }
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "old": {
+        "bytes": 65536,
+        "sha256": "be39a11179f44b7ace9d2e4371ee108ad958fccc41d8c43a5fe43d2be7272f25"
+      },
+      "next": {
+        "bytes": 66560,
+        "sha256": "8685c37ae3c9cf343d92b8a91a13c4bd136eaaf6c4c865c40eaa6e4658f2b8ea"
+      }
+    },
+    {
+      "path": "便携清单.json",
+      "old": {
+        "bytes": 7230570,
+        "sha256": "5dcf14701305fddc4af6f3ab4ca2686c90274043ae85c1b5eeebdb1ca9bb12b5"
+      },
+      "next": {
+        "bytes": 7230776,
+        "sha256": "99b1b9a865b9ac2ebf4ae3f72f8b6667c6edf18fe7859f3eec38cbf7e058c7ad"
+      }
+    }
+  ],
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

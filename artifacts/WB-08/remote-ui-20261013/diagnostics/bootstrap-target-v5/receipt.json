@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "raw": [
+    {
+      "path": "target-report.json",
+      "bytes": 12702,
+      "sha256": "09504d97a37c7bc618922ecf602d825cd57bf87da33355d296dadc7a3dec5f9b"
+    },
+    {
+      "path": "target-intent.json",
+      "bytes": 274,
+      "sha256": "851d437e858c260bb2337d12765c5a4bf58c3fa7e69a32931526411621573e58"
+    },
+    {
+      "path": "target-previous-cleanup.json",
+      "bytes": 666,
+      "sha256": "31f90c6c1dc325bd55b8c2a9a9d6245af52c517a525d0666b7f25ee42c61ed06"
+    }
+  ],
+  "runId": "879b3adfee0a4c91803d0611dadc869a",
+  "diagnosticVersion": "v5-partial-result",
+  "reportAtUtc": "2026-10-13T12:30:33.7824471Z",
+  "reportedCopiesVerified": 35,
+  "phase": {
+    "schemaVersion": 1,
+    "purpose": "WB08Bootstrap",
+    "ok": false,
+    "phase": 2,
+    "error": "os",
+    "errno": 13,
+    "winerror": null
+  },
+  "observedBootstrapOperation": "os.open(os.devnull, os.O_WRONLY)",
+  "selfCheckExitCode": 102,
+  "denyProbeExitCode": 13,
+  "capabilitiesGranted": 0,
+  "aclRestored": false,
+  "profileDeleted": true,
+  "operationFailureMetadata": null,
+  "priorRunId": "a6347d8d3a314ad1b5bc1db59d79908f",
+  "priorRunCleanupVerified": true,
+  "newRunCleanupVerified": false,
+  "productStartupSharesOperation": true,
+  "originalPdfRootCauseVerifiedByRetest": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "scope": "Target independent probe confirms NUL-open EACCES and separate ACL boolean mismatch; original product has the same startup operation, but corrected product has not been tested on target."
+}

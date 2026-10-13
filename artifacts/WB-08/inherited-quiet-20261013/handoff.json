@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08InheritedQuietRepairHandoff",
+  "archive": {
+    "path": "WB08-startup-repair-e51b9c7b.zip",
+    "entries": 13,
+    "bytes": 1553289,
+    "sha256": "a65ffde7cb3772668076bee334487cd78c9d5f1dfc7d62d832ddf1557de6a827",
+    "members": [
+      {
+        "path": "README.txt",
+        "bytes": 1966,
+        "sha256": "3c23bdafd4936fb23b508d1f10b63def22d479c9209f382dddbea341a76f1ed4"
+      },
+      {
+        "path": "repair-and-check.cmd",
+        "bytes": 756,
+        "sha256": "a5e4094c7eef6a0c8ce414902f0f51df05c0ecabe85ede272cd6ea577f39aa4a"
+      },
+      {
+        "path": "apply-repair.cmd",
+        "bytes": 344,
+        "sha256": "3dc985edc9e3faf2e4e439a99943f473bf61cd6498de7317ecd3a44915d697a1"
+      },
+      {
+        "path": "apply-repair.ps1",
+        "bytes": 14063,
+        "sha256": "f32c9db60d4a5f0dfe922feec3e1e45dc615d2c0f3833534495ad08a237f71dd"
+      },
+      {
+        "path": "cleanup-existing.cmd",
+        "bytes": 249,
+        "sha256": "61f0aebd6631f5b0012f4ac922862e230094c417e3e435a2fe6562f546463e7a"
+      },
+      {
+        "path": "cleanup-existing.ps1",
+        "bytes": 16057,
+        "sha256": "906e76666d92ce1d81c0461b0e7eb68da0d38b70c287963f209c5155d2a5bdf2"
+      },
+      {
+        "path": "repair-contract.json",
+        "bytes": 2214,
+        "sha256": "d430d971e5b998f1175217cff66658f84d23b286e984397efb90a6af26f67557"
+      },
+      {
+        "path": "payload/python-core/desensitizer_core/sidecar_worker.py",
+        "bytes": 136453,
+        "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc"
+      },
+      {
+        "path": "payload/python-core/desensitizer_core/mineru_worker.py",
+        "bytes": 12203,
+        "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e"
+      },
+      {
+        "path": "payload/python-core/desensitizer_core/stdio_runtime.py",
+        "bytes": 2556,
+        "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072"
+      },
+      {
+        "path": "payload/out/native/SidecarHost.exe",
+        "bytes": 77824,
+        "sha256": "e52aa109d4d7d0f9994bf3a032df2c757c6d1ec6173bff8a56ae1a4ae678d406"
+      },
+      {
+        "path": "payload/out/native/MineruHost.exe",
+        "bytes": 66560,
+        "sha256": "8685c37ae3c9cf343d92b8a91a13c4bd136eaaf6c4c865c40eaa6e4658f2b8ea"
+      },
+      {
+        "path": "payload/便携清单.json",
+        "bytes": 7230776,
+        "sha256": "99b1b9a865b9ac2ebf4ae3f72f8b6667c6edf18fe7859f3eec38cbf7e058c7ad"
+      }
+    ]
+  },
+  "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+  "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "requiredAccount": "T",
+  "targetInstallRoot": "C:\\Users\\T\\Desktop\\WB08验收\\法律文书脱敏助手-便携版",
+  "userEntry": "repair-and-check.cmd",
+  "cleanupRunId": "879b3adfee0a4c91803d0611dadc869a",
+  "cleanupRoot": "C:\\Users\\T\\Desktop\\测试v5\\owned-run-879b3adfee0a4c91803d0611dadc869a",
+  "preserve": [
+    "Original full ZIP",
+    "Original 测试v5 folder and its reports",
+    "Target case/workspace",
+    "Verified old-file backup"
+  ],
+  "targetCleanupVerified": false,
+  "targetRepairApplied": false,
+  "targetPdfRetestPassed": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

@@ -1,0 +1,13 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { measureBuffer, writeArchive } from '../../../tools/portable/zip-write.mjs';
+const dir=resolve('artifacts/WB-08/inherited-quiet-20261013'),bundle=join(dir,'repair-bundle');
+const contract=JSON.parse(readFileSync(join(bundle,'repair-contract.json')));
+const names=['README.txt','repair-and-check.cmd','apply-repair.cmd','apply-repair.ps1','cleanup-existing.cmd','cleanup-existing.ps1','repair-contract.json',...contract.entries.map(e=>'payload/'+e.path)];
+const entries=names.map(name=>({name,...measureBuffer(readFileSync(join(bundle,name)),'deflate')}));
+const archive=join(dir,'WB08-startup-repair-e51b9c7b.zip');
+const result=await writeArchive(archive,entries),bytes=readFileSync(archive);
+const receipt={schemaVersion:1,purpose:'WB08InheritedQuietRepairHandoff',archive:{path:'WB08-startup-repair-e51b9c7b.zip',...result,sha256:createHash('sha256').update(bytes).digest('hex'),members:entries.map(e=>({path:e.name,bytes:e.bytes,sha256:e.sha256}))},baseZipSha256:contract.baseZipSha256,productSourceCommit:contract.productSourceCommit,requiredAccount:'T',targetInstallRoot:'C:\\Users\\T\\Desktop\\WB08验收\\法律文书脱敏助手-便携版',userEntry:'repair-and-check.cmd',cleanupRunId:'879b3adfee0a4c91803d0611dadc869a',cleanupRoot:'C:\\Users\\T\\Desktop\\测试v5\\owned-run-879b3adfee0a4c91803d0611dadc869a',preserve:['Original full ZIP','Original 测试v5 folder and its reports','Target case/workspace','Verified old-file backup'],targetCleanupVerified:false,targetRepairApplied:false,targetPdfRetestPassed:false,functionalAcceptance:false,distributionAllowed:false,productionReady:false};
+writeFileSync(join(dir,'handoff.json'),JSON.stringify(receipt,null,2)+'\n');
+process.stdout.write(`Candidate ZIP: ${result.entries} members, ${result.bytes} bytes, SHA256 ${receipt.archive.sha256}\n`);

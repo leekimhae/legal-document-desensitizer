@@ -1,5 +1,7 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
+最新状态：目标v5独立启动探针已返回阶段2的NUL打开拒绝；a634专用资源清理已确认，新879b的独占副本/进程仍待定点回收核验。共有启动通路已有本机修复候选和零材料原生验证，目标普通入口文字PDF复验仍待完成，不能登记功能通过。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段的“尚缺/未知/未运行”为当时记录，最新范围见文末。
+
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
 同日后续收到原始 route.json：509 bytes，SHA-256 `ba007135860c090bcf94593a9ce3f7a602c42a566b483d78d7952ebf788118ea`。其完成时间、耗时和错误码与截图一致，sourceSha256 与准备材料 text-chinese.pdf 一致。原件与回执见 diagnostics/route.json、diagnostics/route-receipt.json。
@@ -18,7 +20,7 @@
 
 ## 只读源码定位
 
-源码检查基点为 4a84dd94；前次身份核对已将应用源码与 bf3eba37 打包候选绑定。本次未重新构建或启动本机引擎。
+本节历史源码检查基点为 4a84dd94；前次身份核对已将应用源码与 bf3eba37 打包候选绑定。该阶段未重新构建或启动本机引擎；后续修复候选见文末。
 
 - `desktop/electron/sidecar/document-routing-service.ts`：auto PDF 先抽样再决定解析引擎。收到的原始记录已明确 `failureStage=sampling`、`attempts=[]`，证明尚无转换引擎尝试记录；仍不能区分首次恢复与抽样作业内部，也不能据此断言 Python 从未启动。
 - `desktop/electron/sidecar/service.ts`：首次 samplePdf 之前执行 recover，恢复异常统一映射为 TRANSPORT_ERROR。故不能仅凭界面错误认定 PDF 损坏、MarkItDown 转换故障或超时。
@@ -68,3 +70,19 @@ sidecar_worker.py 的 main 启动动作及 run_worker 的首帧读取/验证可�
 以交付v4源码为前提，最终异常出口与795清理布尔门禁相符：791清理异常集合会先抛Aggregate，799执行异常包装会带InnerException。795在执行异常检查前，故没有Win32节点不能排除曾发生执行异常；可能是AclRestored/ProfileDeleted或两者为false，仍不能选择。Python可能已返回，但原Run抛错前没有返回结果，PS因而未保存，不认定为Python未启动。此前116ms退出2的产品根因继续未知。
 
 v5只为诊断副本加固定枚举、Attempted/Returned及异常Data附件，三出口优先级和所有原生动作/短路不改。PS仅白名单投影partialHarness、已返回phase及被遮住的operationFailure数值；未返回exit=null，解析失败固定代码，清理失败仍incomplete。账户与文件守卫原样只换a634/测试V4固定tuple，先定点恢复，成功才执行一次probe。本机31项定点与一次零capability原生检查通过、拥有资源已清理，不作为目标或功能通过。交接见 diagnostics/bootstrap-v5-handoff.json。
+
+## 收到目标 v5：确定探针NUL打开拒绝，原PDF目标复验仍待完成
+
+原始附件及大小/SHA绑定见 [目标v5回执](diagnostics/bootstrap-target-v5/receipt.json)。新run `879b3adfee0a4c91803d0611dadc869a` 在桌面“测试v5”，35项副本钉定值匹配，localSynthetic=false。报告已返回phase2/error=os/errno13/winerror=null、selfExit102；阶段2固定为 `os.open(os.devnull, os.O_WRONLY)`，确认独立隔离探针打开NUL收到EACCES。denyProbe已执行并返回exit13/denied=true、capabilities0，operationStage8/cleanupStage4。其 `AclRestored=false`、`ProfileDeleted=true`，operationFailureMetadata=null，两种元数据投影失败码均null，最终仍HARNESS_RUN_FAILED，不按phase已返回就登记整体成功。
+
+同批收到a634清理回执：T账户门禁通过，profile/物理目录已不存在、副本Python0、独占副本删除，cleanupComplete=true；aclRestorationAsserted=false、caseAccessed=false、originalRuntimeTouched=false、otherProcessesKilled=false。这一证明只覆盖a634专用资源。879b的ownedProcessCount=null、ownedRootRemoved=false、cleanupVerified=false，仍须保留“测试v5”及原报告，通过相同账户/完整身份/哈希/路径/进程守卫定点回收。ProfileDeleted=true不代表完整清理，ACL快照布尔不匹配也未证明原包runtime的ACL被改变。
+
+原sidecar_worker与mineru_worker在首条进度之前使用同一NUL打开操作。结合此前原worker约116ms静默exit2，启动通路故障是有证据支持的修复方向；独立探针的stdin/环境/cwd/预算与产品不同，原PDF根因必须由修复后目标产品复验进一步确认。
+
+## 共有启动句柄修复候选与本机证据边界
+
+父宿主先打开固定 `\\.\NUL`，以第四个显式继承句柄传给两个worker共有启动模块，避免子进程自行打开设备路径。严格检查句柄数值和字符设备类型，协议输出仍独立，stderr门禁、原ACL和零capability保留；新模块同时加入两个native宿主钉定和便携必需成员。该候选不替换Mammoth/PDFium或运行库，不重建原full ZIP，不提高分发许可状态。
+
+[本机真实AppContainer零材料启动回执](../inherited-quiet-20261013/native-smoke-13d79630-e948-4bb2-aad8-0f523af9a89e.json) 仅调用 `core.status`：starting/checking/result(core=ready)，worker exit0/stderrBytes0/treeReaped，宿主报告ACL/profile清理完成，自有目录删除，验证入口exit0。它是localSynthetic=true的本机开发环境启动/自有资源回收证据，不能替代目标Windows10的普通入口、PDF/OCR或真实窗口功能复验。
+
+下一步先完成879b专用资源的定点清理，再核对候选变更与目标旧文件身份、保留备份，使用原普通入口只复验text-chinese.pdf一次。修复后的源代码/负载身份、截图/路由及随后功能链证据仍待收齐。24项继续0完整通过/5部分观察/1失败/18未运行；开发依赖与离线证明、后续完整功能链及独立清理仍未满足，WB-09不可交接，`distributionAllowed=false`、`productionReady=false`。

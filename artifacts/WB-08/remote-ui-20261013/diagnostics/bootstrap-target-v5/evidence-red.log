@@ -1,0 +1,139 @@
+✔ target v5 keeps the three received attachments byte-bound and all 35 copied inputs pinned (2.5912ms)
+✔ returned phase 2 proves probe NUL-open EACCES while preserving the cleanup failure (0.3583ms)
+✔ a634 recovery covers only that diagnostic run and new 879 remains unverified (0.2501ms)
+✔ local native smoke is zero-material startup and owned cleanup evidence, not target PDF acceptance (0.3621ms)
+✖ current observations distinguish target NUL evidence, local candidate and outstanding target functional gates (2.8996ms)
+✖ current documentation names target phase and local candidate without declaring functional acceptance (0.7877ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.6499
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\diagnostics\bootstrap-target-v5\evidence.test.mjs:100:1
+✖ current observations distinguish target NUL evidence, local candidate and outstanding target functional gates (2.8996ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(latest)
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-target-v5/evidence.test.mjs:103:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\diagnostics\bootstrap-target-v5\evidence.test.mjs:120:1
+✖ current documentation names target phase and local candidate without declaring functional acceptance (0.7877ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /879b3adfee0a4c91803d0611dadc869a/. Input:
+  
+  '# WB-08 现有 full 包真实功能验收\n' +
+    '\n' +
+    '## 2026-10-13 远程真实窗口观察：文字 PDF 通信失败\n' +
+    '\n' +
+    '当前状态：**正常文字 PDF 自动解析失败；第二次失败日志将范围缩小到 Python 启动后、首条进度前116ms退出2，具体原因未知。目标v4无材料诊断的最终异常与清理布尔门禁失败相符，但此前执行结果被遮住；75ed专用资源已收到清理确认，a634专用资源尚未确认。v5已补失败回执并准备先恢复a634，再执行一次检查**。用户报告使用无项目开发依赖的另一台 Windows 电脑；本轮联网远程操作。已收到 Windows 10 专业版 18362/x64、i5-10400、约 8 GB、诊断时非管理员令牌及 .NET 4.8 记录；开发依赖清单和离线证据尚缺。`functionalAcceptance=false`、`cleanEnvironmentVerified=false`、`formalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`；WB-09 未就绪。\n' +
+    '\n' +
+    '11 张用户提供的截图已原样归档并核对源/副本 SHA-256，见 [截图清单](../../artifacts/WB-08/remote-ui-20261013/screenshot-manifest.json)、[观察回执](../../artifacts/WB-08/remote-ui-20261013/observed-run.json) 和 [定位说明](../../artifacts/WB-08/remote-ui-20261013/diagnosis.md)。这些是用户操作观察，不是本助手直接控制目标机，也不证明已收齐全部持久化证据。\n' +
+    '\n' +
+    '- 目标机截图中的 ZIP SHA-256 与现有 full 包一致。用户提供解压目录 `C:\\Users\\T\\Desktop\\WB08验收\\法律文书脱敏助手-便携版`；解压后的负载尚未逐项核验。\n' +
+    '- 主窗口显示、桌面 IPC 检查正常、WB08-混合材料验收工作区创建、四份正常 DOCX/PDF 导入已有截图。额外导入 broken.pdf；docx-truncated.docx 以 IMPORT_TYPE 拒绝。新截图已显示 doc-08.txt 已导入，解析结果尚未验证。\n' +
+    '- 用户明确确认失败材料为 text-chinese.pdf。自动重试在 `2026-10-13T03:35:03.391Z`（北京时间 11:35:03.391）结束，33,371 ms，TRANSPORT_ERROR，无抽样和最终引擎；不能记为通过或以损坏样例解释。\n' +
+    '- 24 项动作：完整通过 0、部分观察 5、失败 1、未运行 18。部分观察包括环境/包身份、正常入口、建案、混合导入、损坏输入；尚不等同于这些整项验收完成。\n' +
+    '- 后续收到 [原始路由记录及身份回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/route-receipt.json)，源哈希匹配准备材料；记录明确 failureStage=sampling、attempts=[]。这包含前置初始化及抽样作业，不能进一步认定具体子步骤或 Python 是否启动。顶部“核心运行时：尚未连接”为固定文案，不是状态探针。\n' +
+    '- [目标机静态诊断及九项负载核对](../../artifacts/WB-08/remote-ui-20261013/diagnostics/target-diagnosis-receipt.json) 已归档，九项大小/SHA/ZIP CRC 匹配；不等于全部解压负载验证。限定事件查询未找到匹配项，空运行时目录不证明完整清理；OS/内存/运行库/外部拦截均尚未定因为故障原因。准备 [包外诊断启动器](../../artifacts/WB-08/remote-ui-20261013/trace-launcher/README.txt)，由用户真实窗口仅复现这个 PDF 一次，记录白名单宿主阶段/退出元数据；不改原包文件，不能将诊断入口结果替代普通入口复验。该次准备时尚未运行目标跟踪；随后收到的四份启动日志及 v2 修正见下。\n' +
+    '- 当前未改产品代码、未重建包、未运行本机引擎或全量测试、未关闭目标窗口/网络或清理失败案件；退出清理未验证。不请求 GitHub，不推送。分发许可继续未核定。\n' +
+    '\n' +
+    '### 诊断启动器 v2：纠正首窗被隐藏\n' +
+    '\n' +
+    '后续收到 [四份原始 trace 及回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/trace-startup/receipt.json)，分别 172/172/76/172 条、总计 87,652 bytes。均有 entry-verified/product-entry-loaded，每份两次宿主 recovered(jobs=0) 且 exit/close=0；没有抽样 worker prepared/started/failed/exited/cleaned 或 worker 消息。恢复会随窗口初始化自动执行，不能记为 PDF 重试。四份均无 observer-stopped；第三份三个 PathBroker spawn 无对应结束事件，仅说明快照不完整，不认定目标进程仍存活或清理失败。用户确认始终没有出现新工作台窗口。\n' +
+    '\n' +
+    '诊断脚本的 `-WindowStyle Hidden` 不适用于需要人工操作的窗口。[本地最小对照](../../artifacts/WB-08/remote-ui-20261013/diagnostics/window-probe/comparison.json) 在 Windows 11 build 26200、PowerShell 5.1、Electron 44.1.1 上，不导入产品、不读取案件；同一个 show:true 窗口在 Hidden 下 ready/load/settled 与 Win32 可见性均 false，在 Normal 下均 true（仅取仍存在且 PID 匹配的窗口采样）。两次 exit 0，无超时，自有进程与配置目录清理完成。首次受限环境的 renderer/WMI 失败记录也保留，不算成功对照。\n' +
+    '\n' +
+    'v2 仅将包外启动器改为 Normal，并附带只显示同一目标 EXE 既有主窗口的工具，便于用户逐个正常退出旧诊断实例；不结束进程、不删除案件、不修改原 full 包。旧 v1 ZIP/回执保持原样。v2 的目标 Windows 10 窗口可见性、原 PDF 故障跟踪及普通入口复验仍待完成；本地最小窗口和助手测试均不构成 WB-08 功能通过。\n' +
+    '\n' +
+    '### 第二次文字 PDF 失败（北京时间 13:34）\n' +
+    '\n' +
+    '用户报告工作台已出现，新截图明确显示 text-chinese.pdf 的自动重试于 `2026-10-13T05:34:09.974Z` 结束，32,710 ms，仍为 TRANSPORT_ERROR，无抽样和最终引擎。路由历史同时列出首次 33,371 ms 失败，共两次；下方 doc-08.txt 显示已导入。见 [本次截图观察](../../artifacts/WB-08/remote-ui-20261013/diagnostics/pdf-retry-observation.json)。随后收到匹配 trace，见下；原始 route 的源/作业绑定仍缺，原首次记录保留。功能状态继续失败，退出清理仍未核验；只需正常关闭本次工作台并回传对应日志，不再重复解析。\n' +
+    '### 第二次失败 trace：Python 首条进度前退出\n' +
+    '\n' +
+    '[原始 trace 及回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/pdf-retry-trace/receipt.json) 为 103,273 bytes / SHA `9a1928d2eaf73babb0a57ccc01fcd4fba920dfc0c2a35b978bf3ae3c7fd5615e`，696 条，05:31:59.234Z 至 05:39:07.650Z，末条 observer-stopped。原产品入口/manifest 哈希与钉定值一致；229 个原生进程实例均有 spawn/exit/close 配对且自身 exit0。其中唯一启动 worker 的宿主 instance202/job `fb79d90d-999b-49c5-92d9-2ec375c5a8fb` 于 05:33:58.954Z 启动 Python pid9024，05:33:59.070Z 报退出码2（约116ms）、stderrBytes0、treeReaped=true；05:34:09.932Z 报 runtimeAclRemoved/profileDeleted=true，自身exit0。其清理时间比截图失败完成早42ms。原始 route 尚缺，故按本轮唯一 worker 与时间关联，不冒充完整材料/作业逐项绑定。\n' +
+    '\n' +
+    '没有 worker 进度/错误元数据帧，也没有 observer 帧损坏事件。第一条 starting 进度在 Python 的文档/PDF处理之前；main 的 fd/NUL/ctypes/cwd 初始化、首请求读取/验证或首次输出异常均可静默返回2。因此不能把进程退出码2解读为“文件不存在”，也不能把总32,710ms解读为解析超时或认定PDF依赖损坏。宿主报告的回收/ACL/profile清理只按该作业记入，不提升为整个目标机/案件的独立清理通过。\n' +
+    '\n' +
+    '下一诊断为无材料的隔离启动阶段检查：只对新临时目录中的原包 Python 副本及固定探针授权，原包不改；记录阶段编号及数值错误码，并核对副本/配置/进程清理。该探针不是原宿主的完整等价测试，原工作区 cwd、首请求校验和功能链仍需后续复验。\n' +
+    '### 无材料启动阶段检查 v3（准备时记录，后续结果见下）\n' +
+    '\n' +
+    '[启动检查包](../../artifacts/WB-08/remote-ui-20261013/WB08-bootstrap-probe.zip) 仅9项脚本/契约/说明，不含运行库、案件或本机结果。35项22,501,299 bytes原包Python负载已按实际ZIP成员size/SHA/CRC核对；目标执行时只读校验并复制到独占临时目录，原包/原runtime授权不改。既有AppContainerHarness逐字复制，PowerShell内调用其零capability隔离，只授权副本与两个固定探针；报告仅阶段编号/固定类别/数值码。harness的stdin/环境/cwd/资源预算和产品不同，probe通过仍不能排除原case cwd/首请求。\n' +
+    '\n' +
+    '[本机原生验证](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-local-validation.json) 使用显式 TestInstallRoot、localSynthetic=true：phase14通过/selfExit0，越界sentinel拒读exit13，caps0，ProfileDeleted/AclRestored=true，实验进程0、独占副本删除，源文件哈希复核一致。报告/intent字节绑定及副本完整性、协议隐私、状态/交付/导航定点合计23/23、exit0；初始红测和deny13状态判定修正也保留。目标Windows10报告尚未收到，functionalAcceptance/distributionAllowed/productionReady仍为false。\n' +
+    '### 目标 v3 失败：隔离调用范围仍未定因，先恢复其专用资源\n' +
+    '\n' +
+    '[两份原始目标报告及回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-target-v3/receipt.json) 对应 runId `75ed585c6b154765af207a4c275f8a97`：report 10,369 bytes / SHA `5b215a30788c1f44ae155244181b5e43fd14ae74be63506f9d18d3bd77daa289`，intent 275 bytes / SHA `2b300853ea036f110da6a46d4b0de49fed9514bae4b9955cf2a7c6406f477b69`。目标记录35项副本身份符合钉定值，但失败为 HARNESS_FAILED；phase/harness/ownedProcessCount 均 null、cleanupVerified=false。旧工具把编译、请求对象、原生执行及结果投影归在同一 catch，并丢弃异常详情；不能认定为 Python 某一阶段失败、缺文件或权限错误，也不能证明尚未创建 profile/启动进程。保留桌面“测试 v3”全部原证据，不手动删除未知资源。\n' +
+    '\n' +
+    '[v4 交接包](../../artifacts/WB-08/remote-ui-20261013/WB08-bootstrap-probe-v4.zip) 23,760 bytes / SHA `8092e2e429e61c23a027c9a3c9128a03e2c6c20037d6499f82329a012b8263cc`，仅12项诊断资产；旧v3包不改。一个入口 run-recovery-check.cmd 先将当前Windows SID对应的ProfileList用户目录和系统/环境LocalAppData绑定至验收机T账户，再核对旧intent/report、35项副本及探针、固定路径、无reparse和精确Python进程状态，只回收该run的profile/临时副本；未知或仍存活则停下，不结束其他进程，不触碰原runtime ACL/案件，不补写“ACL已恢复”。清理完成才运行一次新版无材料检查。新版将 HARNESS 分成 COMPILE/REQUEST/RUN/RESULT，保存白名单异常类型及HResult/Win32数值，不保存消息、堆栈或原始stderr。目标两步结果仍待回传，不重复PDF解析。\n' +
+    '\n' +
+    '[本机新版启动验证](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-v4-native-validation.json) phase14/selfExit0、deny13、caps0、profile/ACL恢复及独占副本清理完成；[本机恢复验证](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-v4-cleanup-validation.json) 的首个 PROFILE_IDENTITY 失败保留，同一原生用户上下文证实系统Moniker只差字母大小写，严格SID/完整UUID身份下改用 OrdinalIgnoreCase。加入账户门禁后重新创建同一专用测试profile及35项副本，原生回收与再次已不存在检查均成功，accountScopeVerified=true、ownedProcess0，不改原runtime/案件。门禁前未交付候选包及其源码/回执保留；测试setup类型名错误的固定失败摘要保留，纠正测试调用后只复用同一副本。以上全部 localSynthetic=true。异常投影、真实入口模拟失败、账户/路径/哈希/reparse/未知进程拒绝、原生回执绑定、包CRC/成员、既存证据及导航定点28/28、exit0；不运行全量产品或模型测试，不构成目标功能通过。\n' +
+    '\n' +
+    '### 目标 v4：旧资源清理确认，新的清理出口遮住执行结果\n' +
+    '\n' +
+    '[三份目标原件及回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-target-v4/receipt.json) 已逐字节保存：a634报告11,488 bytes/SHA `1cdf38d5fa7e679b37cb37565e621f93cf490d2912df1e3518e72b82e7d883b6`，intent274 bytes/SHA `65eeb0a918e19e6875f6be97eb0975ac1c5db921fb4c5cac5482372aa23d70d9`，75ed清理报告666 bytes/SHA `6b8a6ea0f2551e88894c3c4c313c5efe895d7fd3d871c41799873a9275b83326`。75ed报告确认T账户门禁、profile已不存在/物理目录不存在、精确副本Python0、独占副本已删；不补写旧ACL快照已恢复，不扩展为完整案件/目标机清理。\n' +
+    '\n' +
+    '新run `a6347d8d3a314ad1b5bc1db59d79908f` 位于桌面“测试V4”（无空格），35副本与钉定值匹配；HARNESS_RUN_FAILED，已越过编译/请求创建，phase/harness为空。异常链只有MethodInvocationException→InvalidOperationException、无nativeErrorCode。以已交付v4源码为前提，这与795行不带InnerException的清理布尔门禁相符，尚不能区分AclRestored/ProfileDeleted哪项为false；该门禁在operationFailure之前，故不能排除被遮住的执行错误，也不能证明Python未运行。a634的副本/进程/profile状态仍未确认，原PDF根因未核定。\n' +
+    '\n' +
+    '[v5交接包](../../artifacts/WB-08/remote-ui-20261013/WB08-bootstrap-probe-v5.zip) 12项/25,347 bytes/SHA `7ffe1b79c03e7ba550b25bef966e9cc5480dc65a4d89695400e9c459355dc75c`。它先以既有账户/身份/35文件/进程/路径守卫定点回收a634，成功才执行一次新probe。诊断C#只增加内存枚举/Attempted与Returned标记及异常Data附件，原三异常出口优先级、全部ACL/cap/句柄/env/cwd/参数/等待及IsRestored短路均保留；不是产品或full包修改。PowerShell对白名单结果作投影，保留已返回phase/数值退出码、清理布尔和被遮住的执行异常数值；未返回的退出码null，原始输出/异常/SDDL/SID均不写入。清理失败仍记为失败。\n' +
+    '\n' +
+    '[本机一次v5原生验证](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-v5-native-validation.json) localSynthetic=true：phase14/selfExit0/deny13/caps0，profile与ACL恢复、ownedProcess0、独占副本删除。真实Run合成控制路径覆盖三种异常优先级与短路，完整runner模拟清理失败仍保留phase且状态失败；未知/注入/未执行元数据拒绝，原始目标字节、当前源码/本机回执、包CRC及导航31/31、exit0。缺实现红测及.NET Data要求Serializable的修正证据保留。以上仅诊断助手验证；目标a634清理与v5結果仍待用户回传，功能/许可状态均不提升。\n' +
+    '\n' +
+    '## 2026-10-11 准备快照（历史保留）\n' +
+    '\n' +
+    '状态：**干净环境缺失，包身份已核对，验收准备已建立；功能验收未执行**（2026-10-11，Asia/Shanghai）。`functionalAcceptance=false`、`cleanEnvironmentVerified=false`、`formalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`、`powerLossTested=false`；WB-09 交接未就绪。\n' +
+    '\n' +
+    '用户确认“目前没有，先完成包身份核对和验收准备”。本轮没有解压或启动产品，没有执行模型/真实窗口旅程、注入失败或产生功能截图。24 项验收检查全部 NOT_RUN：通过 0，实际失败 0，未运行 24；零失败不能解释为通过。许可未核定不阻止功能测试。\n' +
+    '\n' +
+    '## 当前包及源码身份\n' +
+    '\n' +
+    '| 项目 | 本轮实查 |\n' +
+    '| --- | --- |\n' +
+    '| 现有 full ZIP | `releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip` |\n' +
+    '| ZIP 大小 / SHA-256 | 2,386,286,425 bytes / `70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9` |\n' +
+    '| 包绑定修复候选 | `bf3eba37b71fced6e63605201e47f1f4412a8cf2`；1,319 项 / SHA `de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62` |\n' +
+    '| 原 final-acceptance.json | 11,515 bytes / SHA `ea0c2edb8bd41e38f106ad195adffe9767db707c29a608946d82b57b79cd52b2` |\n' +
+    '| 原 fix-candidate.json | 165,483 bytes / SHA `f031044be6c493b5cf49b477b28108220ed1423f0f5168b08969cf0f52e81675` |\n' +
+    '| 本轮开始 HEAD | `c33ba81c1c395ea520be972b32f46b77070d9baa`，与构建候选分别记录 |\n' +
+    '| 当前来源比较 | 1,323 项 / SHA `f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b`；新增 4 项、工具变化 3 项、删除 0 项；应用源码及编译产物字节未漂移 |\n' +
+    '| 既存源码 M 状态 | `agent_index.py` raw/index/HEAD/冻结值摘要一致；git diff/numstat 为空，未覆盖或纳入本轮提交 |\n' +
+    '| 历史保护 | 6 份回执/契约及 3 个旧 ZIP 大小/SHA 全匹配（9/9），原始记录未改写 |\n' +
+    '\n' +
+    '详见 [本轮身份实查](../../artifacts/WB-08/preparation-20261011/package-identity.json)。重新测量的是整 ZIP 大小/SHA 和当前源码映射；30,447 项/解压字节数属于原回执字段，本轮没有重新逐成员 CRC 检查，不继承为本轮功能通过。\n' +
+    '\n' +
+    '## 环境阻塞\n' +
+    '\n' +
+    '[只读环境探针](../../artifacts/WB-08/preparation-20261011/environment-preflight.json) 记录的仅是当前开发主机：Windows 11 家庭版 10.'... 1963 more characters
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-target-v5/evidence.test.mjs:124:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# WB-08 现有 full 包真实功能验收\n\n## 2026-10-13 远程真实窗口观察：文字 PDF 通信失败\n\n当前状态：**正常文字 PDF 自动解析失败；第二次失败日志将范围缩小到 Python 启动后、首条进度前116ms退出2，具体原因未知。目标v4无材料诊断的最终异常与清理布尔门禁失败相符，但此前执行结果被遮住；75ed专用资源已收到清理确认，a634专用资源尚未确认。v5已补失败回执并准备先恢复a634，再执行一次检查**。用户报告使用无项目开发依赖的另一台 Windows 电脑；本轮联网远程操作。已收到 Windows 10 专业版 18362/x64、i5-10400、约 8 GB、诊断时非管理员令牌及 .NET 4.8 记录；开发依赖清单和离线证据尚缺。`functionalAcceptance=false`、`cleanEnvironmentVerified=false`、`formalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`；WB-09 未就绪。\n\n11 张用户提供的截图已原样归档并核对源/副本 SHA-256，见 [截图清单](../../artifacts/WB-08/remote-ui-20261013/screenshot-manifest.json)、[观察回执](../../artifacts/WB-08/remote-ui-20261013/observed-run.json) 和 [定位说明](../../artifacts/WB-08/remote-ui-20261013/diagnosis.md)。这些是用户操作观察，不是本助手直接控制目标机，也不证明已收齐全部持久化证据。\n\n- 目标机截图中的 ZIP SHA-256 与现有 full 包一致。用户提供解压目录 `C:\\Users\\T\\Desktop\\WB08验收\\法律文书脱敏助手-便携版`；解压后的负载尚未逐项核验。\n- 主窗口显示、桌面 IPC 检查正常、WB08-混合材料验收工作区创建、四份正常 DOCX/PDF 导入已有截图。额外导入 broken.pdf；docx-truncated.docx 以 IMPORT_TYPE 拒绝。新截图已显示 doc-08.txt 已导入，解析结果尚未验证。\n- 用户明确确认失败材料为 text-chinese.pdf。自动重试在 `2026-10-13T03:35:03.391Z`（北京时间 11:35:03.391）结束，33,371 ms，TRANSPORT_ERROR，无抽样和最终引擎；不能记为通过或以损坏样例解释。\n- 24 项动作：完整通过 0、部分观察 5、失败 1、未运行 18。部分观察包括环境/包身份、正常入口、建案、混合导入、损坏输入；尚不等同于这些整项验收完成。\n- 后续收到 [原始路由记录及身份回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/route-receipt.json)，源哈希匹配准备材料；记录明确 failureStage=sampling、attempts=[]。这包含前置初始化及抽样作业，不能进一步认定具体子步骤或 Python 是否启动。顶部“核心运行时：尚未连接”为固定文案，不是状态探针。\n- [目标机静态诊断及九项负载核对](../../artifacts/WB-08/remote-ui-20261013/diagnostics/target-diagnosis-receipt.json) 已归档，九项大小/SHA/ZIP CRC 匹配；不等于全部解压负载验证。限定事件查询未找到匹配项，空运行时目录不证明完整清理；OS/内存/运行库/外部拦截均尚未定因为故障原因。准备 [包外诊断启动器](../../artifacts/WB-08/remote-ui-20261013/trace-launcher/README.txt)，由用户真实窗口仅复现这个 PDF 一次，记录白名单宿主阶段/退出元数据；不改原包文件，不能将诊断入口结果替代普通入口复验。该次准备时尚未运行目标跟踪；随后收到的四份启动日志及 v2 修正见下。\n- 当前未改产品代码、未重建包、未运行本机引擎或全量测试、未关闭目标窗口/网络或清理失败案件；退出清理未验证。不请求 GitHub，不推送。分发许可继续未核定。\n\n### 诊断启动器 v2：纠正首窗被隐藏\n\n后续收到 [四份原始 trace 及回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/trace-startup/receipt.json)，分别 172/172/76/172 条、总计 87,652 bytes。均有 entry-verified/product-entry-loaded，每份两次宿主 recovered(jobs=0) 且 exit/close=0；没有抽样 worker prepared/started/failed/exited/cleaned 或 worker 消息。恢复会随窗口初始化自动执行，不能记为 PDF 重试。四份均无 observer-stopped；第三份三个 PathBroker spawn 无对应结束事件，仅说明快照不完整，不认定目标进程仍存活或清理失败。用户确认始终没有出现新工作台窗口。\n\n诊断脚本的 `-WindowStyle Hidden` 不适用于需要人工操作的窗口。[本地最小对照](../../artifacts/WB-08/remote-ui-20261013/diagnostics/window-probe/comparison.json) 在 Windows 11 build 26200、PowerShell 5.1、Electron 44.1.1 上，不导入产品、不读取案件；同一个 show:true 窗口在 Hidden 下 ready/load/settled 与 Win32 可见性均 false，在 Normal 下均 true（仅取仍存在且 PID 匹配的窗口采样）。两次 exit 0，无超时，自有进程与配置目录清理完成。首次受限环境的 renderer/WMI 失败记录也保留，不算成功对照。\n\nv2 仅将包外启动器改为 Normal，并附带只显示同一目标 EXE 既有主窗口的工具，便于用户逐个正常退出旧诊断实例；不结束进程、不删除案件、不修改原 full 包。旧 v1 ZIP/回执保持原样。v2 的目标 Windows 10 窗口可见性、原 PDF 故障跟踪及普通入口复验仍待完成；本地最小窗口和助手测试均不构成 WB-08 功能通过。\n\n### 第二次文字 PDF 失败（北京时间 13:34）\n\n用户报告工作台已出现，新截图明确显示 text-chinese.pdf 的自动重试于 `2026-10-13T05:34:09.974Z` 结束，32,710 ms，仍为 TRANSPORT_ERROR，无抽样和最终引擎。路由历史同时列出首次 33,371 ms 失败，共两次；下方 doc-08.txt 显示已导入。见 [本次截图观察](../../artifacts/WB-08/remote-ui-20261013/diagnostics/pdf-retry-observation.json)。随后收到匹配 trace，见下；原始 route 的源/作业绑定仍缺，原首次记录保留。功能状态继续失败，退出清理仍未核验；只需正常关闭本次工作台并回传对应日志，不再重复解析。\n### 第二次失败 trace：Python 首条进度前退出\n\n[原始 trace 及回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/pdf-retry-trace/receipt.json) 为 103,273 bytes / SHA `9a1928d2eaf73babb0a57ccc01fcd4fba920dfc0c2a35b978bf3ae3c7fd5615e`，696 条，05:31:59.234Z 至 05:39:07.650Z，末条 observer-stopped。原产品入口/manifest 哈希与钉定值一致；229 个原生进程实例均有 spawn/exit/close 配对且自身 exit0。其中唯一启动 worker 的宿主 instance202/job `fb79d90d-999b-49c5-92d9-2ec375c5a8fb` 于 05:33:58.954Z 启动 Python pid9024，05:33:59.070Z 报退出码2（约116ms）、stderrBytes0、treeReaped=true；05:34:09.932Z 报 runtimeAclRemoved/profileDeleted=true，自身exit0。其清理时间比截图失败完成早42ms。原始 route 尚缺，故按本轮唯一 worker 与时间关联，不冒充完整材料/作业逐项绑定。\n\n没有 worker 进度/错误元数据帧，也没有 observer 帧损坏事件。第一条 starting 进度在 Python 的文档/PDF处理之前；main 的 fd/NUL/ctypes/cwd 初始化、首请求读取/验证或首次输出异常均可静默返回2。因此不能把进程退出码2解读为“文件不存在”，也不能把总32,710ms解读为解析超时或认定PDF依赖损坏。宿主报告的回收/ACL/profile清理只按该作业记入，不提升为整个目标机/案件的独立清理通过。\n\n下一诊断为无材料的隔离启动阶段检查：只对新临时目录中的原包 Python 副本及固定探针授权，原包不改；记录阶段编号及数值错误码，并核对副本/配置/进程清理。该探针不是原宿主的完整等价测试，原工作区 cwd、首请求校验和功能链仍需后续复验。\n### 无材料启动阶段检查 v3（准备时记录，后续结果见下）\n\n[启动检查包](../../artifacts/WB-08/remote-ui-20261013/WB08-bootstrap-probe.zip) 仅9项脚本/契约/说明，不含运行库、案件或本机结果。35项22,501,299 bytes原包Python负载已按实际ZIP成员size/SHA/CRC核对；目标执行时只读校验并复制到独占临时目录，原包/原runtime授权不改。既有AppContainerHarness逐字复制，PowerShell内调用其零capability隔离，只授权副本与两个固定探针；报告仅阶段编号/固定类别/数值码。harness的stdin/环境/cwd/资源预算和产品不同，probe通过仍不能排除原case cwd/首请求。\n\n[本机原生验证](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-local-validation.json) 使用显式 TestInstallRoot、localSynthetic=true：phase14通过/selfExit0，越界sentinel拒读exit13，caps0，ProfileDeleted/AclRestored=true，实验进程0、独占副本删除，源文件哈希复核一致。报告/intent字节绑定及副本完整性、协议隐私、状态/交付/导航定点合计23/23、exit0；初始红测和deny13状态判定修正也保留。目标Windows10报告尚未收到，functionalAcceptance/distributionAllowed/productionReady仍为false。\n### 目标 v3 失败：隔离调用范围仍未定因，先恢复其专用资源\n\n[两份原始目标报告及回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-target-v3/receipt.json) 对应 runId `75ed585c6b154765af207a4c275f8a97`：report 10,369 bytes / SHA `5b215a30788c1f44ae155244181b5e43fd14ae74be63506f9d18d3bd77daa289`，intent 275 bytes / SHA `2b300853ea036f110da6a46d4b0de49fed9514bae4b9955cf2a7c6406f477b69`。目标记录35项副本身份符合钉定值，但失败为 HARNESS_FAILED；phase/harness/ownedProcessCount 均 null、cleanupVerified=false。旧工具把编译、请求对象、原生执行及结果投影归在同一 catch，并丢弃异常详情；不能认定为 Python 某一阶段失败、缺文件或权限错误，也不能证明尚未创建 profile/启动进程。保留桌面“测试 v3”全部原证据，不手动删除未知资源。\n\n[v4 交接包](../../artifacts/WB-08/remote-ui-20261013/WB08-bootstrap-probe-v4.zip) 23,760 bytes / SHA `8092e2e429e61c23a027c9a3c9128a03e2c6c20037d6499f82329a012b8263cc`，仅12项诊断资产；旧v3包不改。一个入口 run-recovery-check.cmd 先将当前Windows SID对应的ProfileList用户目录和系统/环境LocalAppData绑定至验收机T账户，再核对旧intent/report、35项副本及探针、固定路径、无reparse和精确Python进程状态，只回收该run的profile/临时副本；未知或仍存活则停下，不结束其他进程，不触碰原runtime ACL/案件，不补写“ACL已恢复”。清理完成才运行一次新版无材料检查。新版将 HARNESS 分成 COMPILE/REQUEST/RUN/RESULT，保存白名单异常类型及HResult/Win32数值，不保存消息、堆栈或原始stderr。目标两步结果仍待回传，不重复PDF解析。\n\n[本机新版启动验证](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-v4-native-validation.json) phase14/selfExit0、deny13、caps0、profile/ACL恢复及独占副本清理完成；[本机恢复验证](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-v4-cleanup-validation.json) 的首个 PROFILE_IDENTITY 失败保留，同一原生用户上下文证实系统Moniker只差字母大小写，严格SID/完整UUID身份下改用 OrdinalIgnoreCase。加入账户门禁后重新创建同一专用测试profile及35项副本，原生回收与再次已不存在检查均成功，accountScopeVerified=true、ownedProcess0，不改原runtime/案件。门禁前未交付候选包及其源码/回执保留；测试setup类型名错误的固定失败摘要保留，纠正测试调用后只复用同一副本。以上全部 localSynthetic=true。异常投影、真实入口模拟失败、账户/路径/哈希/reparse/未知进程拒绝、原生回执绑定、包CRC/成员、既存证据及导航定点28/28、exit0；不运行全量产品或模型测试，不构成目标功能通过。\n\n### 目标 v4：旧资源清理确认，新的清理出口遮住执行结果\n\n[三份目标原件及回执](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-target-v4/receipt.json) 已逐字节保存：a634报告11,488 bytes/SHA `1cdf38d5fa7e679b37cb37565e621f93cf490d2912df1e3518e72b82e7d883b6`，intent274 bytes/SHA `65eeb0a918e19e6875f6be97eb0975ac1c5db921fb4c5cac5482372aa23d70d9`，75ed清理报告666 bytes/SHA `6b8a6ea0f2551e88894c3c4c313c5efe895d7fd3d871c41799873a9275b83326`。75ed报告确认T账户门禁、profile已不存在/物理目录不存在、精确副本Python0、独占副本已删；不补写旧ACL快照已恢复，不扩展为完整案件/目标机清理。\n\n新run `a6347d8d3a314ad1b5bc1db59d79908f` 位于桌面“测试V4”（无空格），35副本与钉定值匹配；HARNESS_RUN_FAILED，已越过编译/请求创建，phase/harness为空。异常链只有MethodInvocationException→InvalidOperationException、无nativeErrorCode。以已交付v4源码为前提，这与795行不带InnerException的清理布尔门禁相符，尚不能区分AclRestored/ProfileDeleted哪项为false；该门禁在operationFailure之前，故不能排除被遮住的执行错误，也不能证明Python未运行。a634的副本/进程/profile状态仍未确认，原PDF根因未核定。\n\n[v5交接包](../../artifacts/WB-08/remote-ui-20261013/WB08-bootstrap-probe-v5.zip) 12项/25,347 bytes/SHA `7ffe1b79c03e7ba550b25bef966e9cc5480dc65a4d89695400e9c459355dc75c`。它先以既有账户/身份/35文件/进程/路径守卫定点回收a634，成功才执行一次新probe。诊断C#只增加内存枚举/Attempted与Returned标记及异常Data附件，原三异常出口优先级、全部ACL/cap/句柄/env/cwd/参数/等待及IsRestored短路均保留；不是产品或full包修改。PowerShell对白名单结果作投影，保留已返回phase/数值退出码、清理布尔和被遮住的执行异常数值；未返回的退出码null，原始输出/异常/SDDL/SID均不写入。清理失败仍记为失败。\n\n[本机一次v5原生验证](../../artifacts/WB-08/remote-ui-20261013/diagnostics/bootstrap-v5-native-validation.json) localSynthetic=true：phase14/selfExit0/deny13/caps0，profile与ACL恢复、ownedProcess0、独占副本删除。真实Run合成控制路径覆盖三种异常优先级与短路，完整runner模拟清理失败仍保留phase且状态失败；未知/注入/未执行元数据拒绝，原始目标字节、当前源码/本机回执、包CRC及导航31/31、exit0。缺实现红测及.NET Data要求Serializable的修正证据保留。以上仅诊断助手验证；目标a634清理与v5結果仍待用户回传，功能/许可状态均不提升。\n\n## 2026-10-11 准备快照（历史保留）\n\n状态：**干净环境缺失，包身份已核对，验收准备已建立；功能验收未执行**（2026-10-11，Asia/Shanghai）。`functionalAcceptance=false`、`cleanEnvironmentVerified=false`、`formalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`、`powerLossTested=false`；WB-09 交接未就绪。\n\n用户确认“目前没有，先完成包身份核对和验收准备”。本轮没有解压或启动产品，没有执行模型/真实窗口旅程、注入失败或产生功能截图。24 项验收检查全部 NOT_RUN：通过 0，实际失败 0，未运行 24；零失败不能解释为通过。许可未核定不阻止功能测试。\n\n## 当前包及源码身份\n\n| 项目 | 本轮实查 |\n| --- | --- |\n| 现有 full ZIP | `releases/portable/wb07-fix-85314f90-19d4-473c-a70c-a9b5b8e6c0d8/legal-redactor-portable-full-0.1.0.zip` |\n| ZIP 大小 / SHA-256 | 2,386,286,425 bytes / `70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9` |\n| 包绑定修复候选 | `bf3eba37b71fced6e63605201e47f1f4412a8cf2`；1,319 项 / SHA `de3cf5968e2807e0a9f83acad76ac11e80b0ccd0ba80840c3e466595c0223e62` |\n| 原 final-acceptance.json | 11,515 bytes / SHA `ea0c2edb8bd41e38f106ad195adffe9767db707c29a608946d82b57b79cd52b2` |\n| 原 fix-candidate.json | 165,483 bytes / SHA `f031044be6c493b5cf49b477b28108220ed1423f0f5168b08969cf0f52e81675` |\n| 本轮开始 HEAD | `c33ba81c1c395ea520be972b32f46b77070d9baa`，与构建候选分别记录 |\n| 当前来源比较 | 1,323 项 / SHA `f6001033b00dc7bf67739fa98ba5e0931634fca5cdc6cd6e8252939438a8a52b`；新增 4 项、工具变化 3 项、删除 0 项；应用源码及编译产物字节未漂移 |\n| 既存源码 M 状态 | `agent_index.py` raw/index/HEAD/冻结值摘要一致；git diff/numstat 为空，未覆盖或纳入本轮提交 |\n| 历史保护 | 6 份回执/契约及 3 个旧 ZIP 大小/SHA 全匹配（9/9），原始记录未改写 |\n\n详见 [本轮身份实查](../../artifacts/WB-08/preparation-20261011/package-identity.json)。重新测量的是整 ZIP 大小/SHA 和当前源码映射；30,447 项/解压字节数属于原回执字段，本轮没有重新逐成员 CRC 检查，不继承为本轮功能通过。\n\n## 环境阻塞\n\n[只读环境探针](../../artifacts/WB-08/preparation-20261011/environment-preflight.json) 记录的仅是当前开发主机：Windows 11 家庭版 10.'... 1963 more characters,
+    expected: /879b3adfee0a4c91803d0611dadc869a/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08Bootstrap-local-validation",
+  "environment": {
+    "osVersion": "10.0.26200.0",
+    "powershell": "5.1",
+    "executor": "Windows PowerShell native AppContainer harness",
+    "localSynthetic": true,
+    "cleanEnvironmentVerified": false
+  },
+  "report": {
+    "path": "../bootstrap-probe/WB08-bootstrap-ac68c1144b364ef381717ba91133a82d.json",
+    "bytes": 11085,
+    "sha256": "7fff472f96cd21369411f946d7c1ca889906682db8e28575b9a43ac22a7e089d"
+  },
+  "intent": {
+    "path": "../bootstrap-probe/WB08-bootstrap-intent-ac68c1144b364ef381717ba91133a82d.json",
+    "bytes": 348,
+    "sha256": "34fedfe202c7177b3652bfcfe3257fbd0c3d80cf706d63e83c2742acfba979a1"
+  },
+  "runnerSha256": "d4c9dde3b971365f4b1a11f0111c7a0134273255d480a9e6e5ea983e5686990c",
+  "productImported": false,
+  "caseAccessed": false,
+  "originalRuntimeAclChanged": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "scope": "One local independent bootstrap AppContainer run on copied original runtime, not the production host, target Windows 10 run or PDF acceptance."
+}

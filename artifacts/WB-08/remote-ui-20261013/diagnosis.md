@@ -52,3 +52,11 @@ v2 将诊断启动改为 Normal，新增仅显示固定目标 EXE 已有主窗�
 新 trace 原件为 diagnostics/pdf-retry-trace/target-trace.jsonl，103,273 bytes、696 条，身份哈希/逐实例配对及阶段回执见同目录 receipt.json。原入口加载正常，唯一 worker 在 native prepared/started 成功后约116ms退出2；宿主报告 treeReaped/runtimeAclRemoved/profileDeleted=true，自身exit0，观察器正常退出。没有 starting/其他worker元数据帧；退出码2不是 GetLastError=2，stderrBytes0不证明没有异常，因为 worker 会重定向/吞掉异常。
 
 sidecar_worker.py 的 main 启动动作及 run_worker 的首帧读取/验证可在首进度前静默返回2。该进度位于文档读取/第三方引擎前，因此目前优先检查启动或首请求通路，尚未证明任何具体系统函数是根因。下一步用无案件材料的原Python副本在AppContainer内执行固定启动阶段探针；不修改原包，不把该探针通过当作真实PDF或WB-08验收通过。
+
+## 目标 v3 检查失败与 v4 定点恢复
+
+两份目标原件保存在 diagnostics/bootstrap-target-v3/，run75ed585c6b154765af207a4c275f8a97。35项副本身份匹配，但 HARNESS_FAILED、phase/harness null，专用进程及临时目录/profile清理未确认。旧catch没有保存异常，涵盖编译/请求/执行/投影，无法进一步定位，也不能用这个失败反推Python未启动。
+
+保留“测试 v3”目录及原报告。v4仅处理它的固定独占目录/profile；必须先核准当前Windows SID对应的用户目录/本地应用目录属于T、intent/report、35文件SHA、固定探针/哨兵、无异常链接、无该副本Python，再调用精确profile删除API、验证映射和物理目录已不存在、删除验证过的独占副本。账户/进程状态未知、仍在或身份不符就停止，不强杀，不删除案件/原包，不虚构旧ACL快照恢复。新版单入口清理完成后才运行一次无材料探针，将异常细分成COMPILE/REQUEST/RUN/RESULT并投影安全类型和数值码。见 diagnostics/bootstrap-v4-handoff.json。
+
+本机原生probe与账户绑定后的清理/已不存在重入通过，首个大小写规范化身份检查失败及修正证据保留；28项助手/证据/交付定点通过。它们均是本机合成诊断验证，目标cleanup和v4结果仍缺。原文字PDF根因及功能验收继续失败，distributionAllowed/productionReady=false，WB-09未就绪。

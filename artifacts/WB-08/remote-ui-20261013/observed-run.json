@@ -111,6 +111,13 @@
       "evidence": [
         "diagnostics/pdf-retry-trace/receipt.json"
       ]
+    },
+    {
+      "id": "target-bootstrap-harness-incomplete",
+      "actual": "目标无材料启动探针35副本校验完成，但HARNESS_FAILED且phase/harness为空；无法区别诊断C#编译/请求对象/原生运行/结果投影，退出码2的具体根因仍未知。本次临时root/profile清理未确认，保留intent用于定点恢复。",
+      "evidence": [
+        "diagnostics/bootstrap-target-v3/receipt.json"
+      ]
     }
   ],
   "failure": {
@@ -243,6 +250,7 @@
     "notRun": 18
   },
   "pendingEvidence": [
+    "target legacy bootstrap run75ed cleanup and one v4 harness-detail result",
     "fixed-stage startup/request diagnostic to distinguish worker early exit",
     "dependency environment proof",
     "remaining functional journey and independent cleanup",

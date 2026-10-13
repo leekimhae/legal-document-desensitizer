@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08Bootstrap-v4-local-cleanup-validation",
+  "localSynthetic": true,
+  "helperSha256": "dae034ba0adb7b9c7bd6a3533bcace549a792fc0083a13a496a0baad4a0408d6",
+  "records": [
+    {
+      "kind": "firstFailure",
+      "path": "native-cleanup-present-red.json",
+      "bytes": 671,
+      "sha256": "6ad41567be2a903bb88bcc7d8e56ae8a68678742757ff3dd694ba606999664f7"
+    },
+    {
+      "kind": "present",
+      "path": "native-cleanup-account-present-green.json",
+      "bytes": 655,
+      "sha256": "cbf104abe577e13183970fee50adb04f0b76b435c47abbce25defaa06c2d6f4d"
+    },
+    {
+      "kind": "absent",
+      "path": "native-cleanup-account-absent-green.json",
+      "bytes": 672,
+      "sha256": "87fc8fb75e8c33ef3c1d1aed059a4dbc7616acb095b7dae92205fb837f312c4c"
+    }
+  ],
+  "accountScope": "Current Windows token SID-bound HKLM ProfileList user root and system/environment LocalAppData must agree; target fixed to C:\\Users\\T. Tests explicitly bound to local current user.",
+  "normalizationObservation": "Native same-user context: mapping present; exact Moniker differed only in letter case; OrdinalIgnoreCase equals true. Default sandbox HKCU was not the same user view.",
+  "targetCleanupVerified": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

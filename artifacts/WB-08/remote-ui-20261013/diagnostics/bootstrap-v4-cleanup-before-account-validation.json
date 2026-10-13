@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08Bootstrap-v4-local-cleanup-validation",
+  "localSynthetic": true,
+  "helperSha256": "91fd06bdf523baca72d60d4fa65f88f1a332d93052e7207db9dfb9ae3934d9f6",
+  "records": [
+    {
+      "kind": "firstFailure",
+      "path": "native-cleanup-present-red.json",
+      "bytes": 671,
+      "sha256": "6ad41567be2a903bb88bcc7d8e56ae8a68678742757ff3dd694ba606999664f7"
+    },
+    {
+      "kind": "present",
+      "path": "native-cleanup-present-green.json",
+      "bytes": 619,
+      "sha256": "4eec63a2cfadd27dcb57e3d744bf0ed1919f4c07d8fbd77c3d6f299bca2952e1"
+    },
+    {
+      "kind": "absent",
+      "path": "native-cleanup-absent-green.json",
+      "bytes": 636,
+      "sha256": "73e709546e9c79c44e0047970b6faab683493f46916ed957720f61a5b7e88eef"
+    }
+  ],
+  "normalizationObservation": "Native same-user context: mapping present; exact Moniker differed only in letter case; OrdinalIgnoreCase equals true. Default sandbox HKCU was not the same user view.",
+  "targetCleanupVerified": false,
+  "functionalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}

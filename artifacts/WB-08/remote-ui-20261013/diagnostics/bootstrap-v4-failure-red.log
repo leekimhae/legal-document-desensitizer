@@ -1,0 +1,54 @@
+✖ nested Win32 errors preserve only fixed type and numeric metadata (1538.7944ms)
+✖ exception graphs are bounded even when deeply nested (342.8554ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1962.8146
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\bootstrap-probe-v4\failure.test.mjs:15:1
+✖ nested Win32 errors preserve only fixed type and numeric metadata (1538.7944ms)
+  AssertionError [ERR_ASSERTION]: failure metadata projection must run
+  
+  1 !== 0
+  
+      at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/bootstrap-probe-v4/failure.test.mjs:11:10)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/bootstrap-probe-v4/failure.test.mjs:16:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\bootstrap-probe-v4\failure.test.mjs:26:1
+✖ exception graphs are bounded even when deeply nested (342.8554ms)
+  AssertionError [ERR_ASSERTION]: failure metadata projection must run
+  
+  1 !== 0
+  
+      at run (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/bootstrap-probe-v4/failure.test.mjs:11:10)
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/bootstrap-probe-v4/failure.test.mjs:27:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

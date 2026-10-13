@@ -143,6 +143,28 @@ test('complete retry trace binds worker early exit and reported cleanup without 
     'distributionAllowed', 'productionReady']) assert.equal(receipt[key], false);
 });
 
+test('target bootstrap harness failure retains its raw report and cannot become a Python phase or cleanup result', () => {
+  const receipt = json('diagnostics/bootstrap-target-v3/receipt.json');
+  for (const file of receipt.raw) {
+    const bytes = read('diagnostics/bootstrap-target-v3/' + file.path);
+    assert.equal(bytes.length, file.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256);
+  }
+  const report = json('diagnostics/bootstrap-target-v3/target-report.json');
+  const intent = json('diagnostics/bootstrap-target-v3/target-intent.json');
+  assert.equal(report.runId, receipt.runId); assert.equal(intent.runId, receipt.runId);
+  assert.equal(report.profileName, receipt.profileName); assert.equal(report.ownedRoot, receipt.ownedRoot);
+  assert.equal(intent.status, 'intent'); assert.equal(intent.cleanupVerified, false);
+  assert.equal(report.localSynthetic, false); assert.equal(report.status, 'incomplete');
+  assert.equal(report.failureCode, 'HARNESS_FAILED'); assert.equal(report.phase, null); assert.equal(report.harness, null);
+  assert.equal(report.ownedProcessCount, null); assert.equal(report.ownedRootRemoved, false);
+  const manifest = json('bootstrap-probe/runtime-manifest.json');
+  assert.deepEqual(report.copiedFiles, manifest.entries);
+  assert.equal(receipt.rootCause, null);
+  for (const key of ['pythonPhaseDetermined', 'exceptionDetailsReceived', 'cleanupVerified',
+    'functionalAcceptance', 'distributionAllowed', 'productionReady']) assert.equal(receipt[key], false);
+});
+
 test('four target startup traces retain raw bytes and never become PDF or cleanup passes', () => {
   const receipt = json('diagnostics/trace-startup/receipt.json');
   assert.equal(receipt.files.length, 4);

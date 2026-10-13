@@ -1,0 +1,72 @@
+✔ cleanup rejects wrong run ID, profile and resolved owned path (372.724ms)
+✔ unknown Python paths block cleanup and exact live copied Python is detected (341.4548ms)
+✖ Windows normalized Moniker accepts only the same profile ignoring case (1418.968ms)
+✖ copied file hash mismatch and reparse ancestors are refused (376.0226ms)
+✔ cleanup wrapper uses UTF8 and never kills, creates profiles, or changes runtime ACL (0.9604ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2592.4422
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\bootstrap-probe-v4\cleanup-existing.test.mjs:22:1
+✖ Windows normalized Moniker accepts only the same profile ignoring case (1418.968ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '�޷�����Assert-LegacyMoniker����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyMoniker����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyMoniker����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyMoniker����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�'
+  -   'accepted',
+  -   'accepted',
+  -   'PROFILE_IDENTITY',
+  -   'PROFILE_IDENTITY'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/bootstrap-probe-v4/cleanup-existing.test.mjs:24:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '�޷�����Assert-LegacyMoniker����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyMoniker����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyMoniker����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyMoniker����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�' ],
+    expected: [ 'accepted', 'accepted', 'PROFILE_IDENTITY', 'PROFILE_IDENTITY' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\bootstrap-probe-v4\cleanup-existing.test.mjs:26:1
+✖ copied file hash mismatch and reparse ancestors are refused (376.0226ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '�޷�����Get-FileHash����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  -   'HASH_MISMATCH',
+      'PATH_REPARSE'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/bootstrap-probe-v4/cleanup-existing.test.mjs:33:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '�޷�����Get-FileHash����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', 'PATH_REPARSE' ],
+    expected: [ 'HASH_MISMATCH', 'PATH_REPARSE' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

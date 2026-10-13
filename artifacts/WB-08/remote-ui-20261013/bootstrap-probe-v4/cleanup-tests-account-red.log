@@ -1,0 +1,79 @@
+✔ cleanup rejects wrong run ID, profile and resolved owned path (366.5852ms)
+✔ unknown Python paths block cleanup and exact live copied Python is detected (343.8137ms)
+✔ Windows normalized Moniker accepts only the same profile ignoring case (340.1587ms)
+✖ account profile and both LocalAppData sources must match the intended user (1411.8219ms)
+✖ test owned root is bound to the actual current account profile boundary (1388.7675ms)
+✔ copied file hash mismatch and reparse ancestors are refused (375.9624ms)
+✔ cleanup wrapper uses UTF8 and never kills, creates profiles, or changes runtime ACL (0.5556ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4313.3714
+
+✖ failing tests:
+
+test at artifacts\WB-08\remote-ui-20261013\bootstrap-probe-v4\cleanup-existing.test.mjs:26:1
+✖ account profile and both LocalAppData sources must match the intended user (1411.8219ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�'
+  -   'accepted',
+  -   'ACCOUNT_SCOPE_MISMATCH',
+  -   'ACCOUNT_SCOPE_MISMATCH',
+  -   'ACCOUNT_SCOPE_MISMATCH',
+  -   'ACCOUNT_SCOPE_MISMATCH'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/bootstrap-probe-v4/cleanup-existing.test.mjs:28:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyAccountScope����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�' ],
+    expected: [ 'accepted', 'ACCOUNT_SCOPE_MISMATCH', 'ACCOUNT_SCOPE_MISMATCH', 'ACCOUNT_SCOPE_MISMATCH', 'ACCOUNT_SCOPE_MISMATCH' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at artifacts\WB-08\remote-ui-20261013\bootstrap-probe-v4\cleanup-existing.test.mjs:30:1
+✖ test owned root is bound to the actual current account profile boundary (1388.7675ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '�޷�����Assert-LegacyOwnedAccountRoot����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyOwnedAccountRoot����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�',
+  +   '�޷�����Assert-LegacyOwnedAccountRoot����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�'
+  -   'accepted',
+  -   'ACCOUNT_SCOPE_MISMATCH',
+  -   'ACCOUNT_SCOPE_MISMATCH'
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/29628/Desktop/2026%E6%A1%88%E4%BB%B6%E8%84%B1%E6%95%8F%E8%BD%AF%E4%BB%B6/artifacts/WB-08/remote-ui-20261013/bootstrap-probe-v4/cleanup-existing.test.mjs:32:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '�޷�����Assert-LegacyOwnedAccountRoot����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyOwnedAccountRoot����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�', '�޷�����Assert-LegacyOwnedAccountRoot����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�' ],
+    expected: [ 'accepted', 'ACCOUNT_SCOPE_MISMATCH', 'ACCOUNT_SCOPE_MISMATCH' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

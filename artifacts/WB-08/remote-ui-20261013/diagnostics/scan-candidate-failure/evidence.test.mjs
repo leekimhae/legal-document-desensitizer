@@ -9,7 +9,7 @@ const json=path=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));con
 const receipt=json(join(dir,'receipt.json')),observation=json(join(dir,'observation.json'));
 test('two raw reports and both PNGs preserve received bytes and digests',()=>{
  for(const row of receipt.raw){const raw=readFileSync(join(dir,row.path));assert.equal(raw.length,row.bytes);assert.equal(digest(raw),row.sha256);}
- const manifest=json(join(remote,'screenshot-manifest.json'));assert.equal(manifest.files.length,14);
+ const manifest=json(join(remote,'screenshot-manifest.json'));assert.equal(manifest.files.length,15);
  for(const row of receipt.screenshots){const raw=readFileSync(join(remote,row.path));assert.equal(raw.length,row.bytes);assert.equal(digest(raw),row.sha256);assert.deepEqual(manifest.files.find(e=>e.path===row.path),row);}
 });
 test('application receipt binds exactly the six candidate replacements and retained backup',()=>{

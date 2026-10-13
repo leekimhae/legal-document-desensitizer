@@ -163,6 +163,14 @@
         "diagnostics/scan-candidate-failure/observation.json",
         "screenshots/14-scan-candidate-model-failed.png"
       ]
+    },
+    {
+      "id": "ocr-trace-initialization-failure",
+      "actual": "三日志均候选身份一致；前两份无材料处理，第二份缺observer-stopped。第三份只记录一个OCR作业，starting/checking/loading-model后658ms报MODEL_LOAD_FAILED，无rendering/recognizing；退出2/stderr0/treeReaped、该作业ACL/profile清理true。用户误多开不能当作根因，具体初始化异常未知。",
+      "evidence": [
+        "diagnostics/scan-ocr-trace/receipt.json",
+        "screenshots/15-scan-diagnostic-load-failed.png"
+      ]
     }
   ],
   "failure": {
@@ -295,7 +303,7 @@
     "notRun": 18
   },
   "pendingEvidence": [
-    "failed scan route/job binding, MineruHost progress and owned-job cleanup; model/recognition failure phase",
+    "failed scan raw route/source/job binding; underlying initialization exception; second observer/window and final independent cleanup",
     "successful text-PDF raw route/source/job binding and output content",
     "dependency environment proof",
     "remaining functional journey and independent cleanup",
@@ -335,6 +343,10 @@
     "targetIdentityScope": "Received application receipt binds the six replacement-file hashes; not a whole installation or original-runtime verification",
     "targetIdentityEvidence": "diagnostics/scan-candidate-failure/receipt.json",
     "ocrStatus": "UI_FAILED",
-    "ocrEvidence": "diagnostics/scan-candidate-failure/observation.json"
+    "ocrEvidence": "diagnostics/scan-candidate-failure/observation.json",
+    "modelFailurePhase": "initialization-before-rendering",
+    "modelRootCause": null,
+    "ocrTraceEvidence": "diagnostics/scan-ocr-trace/receipt.json",
+    "targetOcrJobCleanupReported": true
   }
 }

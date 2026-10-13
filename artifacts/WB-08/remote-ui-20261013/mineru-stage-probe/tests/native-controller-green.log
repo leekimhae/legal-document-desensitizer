@@ -1,0 +1,22 @@
+✔ whole-host transformations bind exact source and alter Run only at fixed entry (2.3343ms)
+✔ product pins all 13 inputs are preserved without private source addition (0.7344ms)
+✔ private host initializes only, never writes full ACL descriptors, bounds and validates profile metadata (1.0585ms)
+✔ model failure phase metadata survives normal owned cleanup (186.2903ms)
+✔ cleanup failure preserves earlier model metadata and owned ACL failure (162.9475ms)
+✔ missing profile metadata stays missing while cleanup remains usable (154.6363ms)
+✔ preparation failure remains bounded and emits no invented worker metadata (163.188ms)
+✔ recovery controller uses constrained native recovery and retains SID absence proof (159.5257ms)
+✔ successful full initialization sequence passes private metadata validator without acceptance promotion (170.3191ms)
+✔ native import crash running snapshot survives exit and cleanup as diagnostic metadata (159.7703ms)
+✔ native metadata validation accepts only bounded primitives and the fixed schema (671.6385ms)
+✔ actual private native metadata read rejects missing, oversized, duplicate, private and directory leaves (615.5117ms)
+✔ PowerShell preflight rejects live, unknown, traversal and unbound identities without mutations (401.6879ms)
+✔ contract bytes bind all shipped assets, six installed repair rows and false acceptance flags (1.5205ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3485.059

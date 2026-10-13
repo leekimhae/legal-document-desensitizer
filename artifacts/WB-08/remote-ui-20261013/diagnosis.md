@@ -1,6 +1,6 @@
 # WB-08 文字 PDF 通信失败：已知事实与待取证
 
-最新状态：文字PDF普通入口已有MarkItDown完成截图；扫描合成PDF自动进入MinerU但MODEL_LOAD_FAILED，回退MarkItDown质量失败/INVALID_RESPONSE。补丁契约/六件目标SHA及879b专用清理已实收核对，失败OCR细阶段/任务和完整清理仍未知。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段“尚缺/未知/未运行”为当时记录，最新范围见文末。
+最新状态：文字PDF普通入口已显示完成，OCR仍失败。三份新日志的第三份有效，唯一OCR作业在loading-model后658ms报MODEL_LOAD_FAILED，无rendering/recognizing；故已定位到初始化，原始异常仍未知。六件候选身份一致，该作业宿主报告清理，raw route/source及完整清理未核定；第二日志缺停止事件，多开不能当根因。`functionalAcceptance=false`、`distributionAllowed=false`、`productionReady=false`，WB-09未就绪。以下旧阶段是当时记录，最新范围见文末。
 
 日期：2026-10-13，Asia/Shanghai。证据来自用户在另一台 Windows 电脑手工操作并提供的截图。11 张原图已原样复制，源/副本 SHA-256 一致，见 screenshot-manifest.json。原图中失败卡片未包含文件名，用户在本聊天明确确认是 text-chinese.pdf。
 
@@ -100,3 +100,13 @@ v5只为诊断副本加固定枚举、Attempted/Returned及异常Data附件，�
 [图14观察](diagnostics/scan-candidate-failure/observation.json)为synthetic-small-scan.pdf自动路由失败，13:58:43.796Z/236,852ms，抽样页1/2及IMAGE_DOMINANT、NO_TEXT_LAYER；MinerU3.4.5整次转换168,359ms报MODEL_LOAD_FAILED，MarkItDown回退31,978ms仍质量不合格/INVALID_RESPONSE。图13只是全局忙态。未收到匹配route/job、完整阶段trace或OCR产物，不把该码当成已定位的模型、Windows或内存根因。
 
 只读源码发现MODEL_LOAD_FAILED可来自mineru_adapter初始化的导入/processor/model/client/联网守卫，也可来自mineru_ocr加载后CPU SDPA切换（rendering50/recognizing60之后）。既有trace-launcher漏记MineruHost，需包外修正后只定点复现扫描一次，保持白名单元数据/无正文异常/原权限门禁。功能链仍被OCR阻塞；不降低质量校验、不安装依赖或替换模型，不推送GitHub。
+
+## 三日志定位到初始化（不重复OCR）
+
+[原件和回执](diagnostics/scan-ocr-trace/receipt.json)明确：前两份无worker；第一份停止，第二份没有停止事件，完整窗口关闭不作断言。第三份捕获instance271/job fe77596b-e6e2-4e08-97eb-f9b4486f8cb4的唯一OCR作业，starting/checking→loading-model(14:31:52.670Z)→MODEL_LOAD_FAILED(14:31:53.328Z)，658ms；未到渲染/识别，排除这次处于后续SDPA配置阶段的说法。仍不能从658ms猜DLL、内存或Windows根因。
+
+Workerexit2/stderr0/treeReapedtrue，该宿主14:32:21.272Z报告ACL/profile清理true、父进程exit/close0；仅本作业报告。三个入口验证字段与e51b9c7b一致，其中packageManifestSha256是package.json，六件便携清单另按契约绑定。用户误多开保留为操作事实，不用它解释失败或要求重做日志。新图228,784ms/MinerU162,377ms/MarkItDown32,113ms/14:32:54.489Z失败与时序相关，精确raw route/source仍缺。
+
+下一步改为同隔离、无案件的分段初始化探针，记录原_adapter._load_client实际停点与白名单系统错误编号，不改原函数、guard或运行时；暂不重复OCR或进行依赖/许可追查。
+
+已准备[初始化诊断包](WB08-mineru-stage-probe-e51b9c7b.zip)及[交接回执](mineru-stage-probe-handoff.json)：82,318 bytes/SHA256 ccf01d4c85ea54f8ba9fac48f545503d622b55aee3fea4a5d52fc694ddd6c005。私有宿主保留原4句柄/AppContainer/Job/环境/资源限制和13pin；只运行原初始化空参数，阶段元数据限定白名单及数字错误号，不读取案件或记录原异常内容。14宿主/控制器/PS及17Python检查通过、11ZIP条目字节/CRC匹配，独立审查无阻塞；未执行目标或本机模型初始化、OCR、诊断AppContainer。T机正常退出全部工作台后，解压桌面新目录并双击一次run-probe.cmd，回传结果与intent；不重复执行，未核实清理时保留owned-run-*。仅移除本次SID权限，不覆盖原ACL或清理其他运行。具体初始化原因和功能链仍待验证，许可未核定。

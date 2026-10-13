@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "task": "WB-08",
+  "purpose": "WB08ScanOcrTraceReceived",
+  "files": [
+    {
+      "path": "trace-1.jsonl",
+      "sourcePath": "C:/Users/29628/Desktop/WB08-trace-2026-10-13T14-26-25-211Z-9cb5a8c4-701a-41c8-9a35-69344e488d5f.jsonl",
+      "bytes": 88568,
+      "sha256": "d26f991540b36d7187700ff0c3b10ab3f7c215c89dd54e3f853d76be63c56abe",
+      "records": 597,
+      "firstAtUtc": "2026-10-13T14:26:25.212Z",
+      "lastAtUtc": "2026-10-13T14:27:30.467Z",
+      "observerStopped": 1,
+      "workerFrames": 0,
+      "ocrJobs": 0
+    },
+    {
+      "path": "trace-2.jsonl",
+      "sourcePath": "C:/Users/29628/Desktop/WB08-trace-2026-10-13T14-27-32-849Z-5b5c83e7-6ab4-416c-9fa7-69585428e715.jsonl",
+      "bytes": 26276,
+      "sha256": "86bc144d8c6c8ca96f1bbab66268a93dde75fa1a2765bbffa96141ccc42615ce",
+      "records": 176,
+      "firstAtUtc": "2026-10-13T14:27:32.850Z",
+      "lastAtUtc": "2026-10-13T14:27:40.596Z",
+      "observerStopped": 0,
+      "workerFrames": 0,
+      "ocrJobs": 0
+    },
+    {
+      "path": "trace-3.jsonl",
+      "sourcePath": "C:/Users/29628/Desktop/WB08-trace-2026-10-13T14-28-00-401Z-8d0b31b4-2855-49a0-b407-70f97258bcca.jsonl",
+      "bytes": 159847,
+      "sha256": "ddb986ef9b2fe157430b9381005a40f680f98ad979a835b30a6dd73bdcf70a3c",
+      "records": 1072,
+      "firstAtUtc": "2026-10-13T14:28:00.402Z",
+      "lastAtUtc": "2026-10-13T14:33:26.973Z",
+      "observerStopped": 1,
+      "workerFrames": 11,
+      "ocrJobs": 1
+    }
+  ],
+  "screenshot": {
+    "path": "screenshots/15-scan-diagnostic-load-failed.png",
+    "sourcePath": "C:/Users/29628/AppData/Local/Temp/codex-clipboard-afbebd7b-6f45-4b08-a04f-5aa6632a536f.png",
+    "bytes": 343373,
+    "sha256": "69a9e700d55c787ca7c3135b94298fb1af4f5dcb870af50a32b28782663307cd"
+  },
+  "userReportedMultipleStarts": true,
+  "userReport": "Original workbench initially left open; diagnostic entry accidentally opened more than once; three files supplied.",
+  "candidateSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "candidateContractSha256": "d430d971e5b998f1175217cff66658f84d23b286e984397efb90a6af26f67557",
+  "packageJsonSha256": "0dd1b0328d3fc8d7d8d31251484de77bf0ba8c9de0802a2ddccf9be9b4d04f75",
+  "packageJsonScope": "Installation package.json; not the full portable manifest",
+  "candidateFilesVerifiedReported": 6,
+  "selectedTrace": "trace-3.jsonl",
+  "ocr": {
+    "instanceId": 271,
+    "jobId": "fe77596b-e6e2-4e08-97eb-f9b4486f8cb4",
+    "progress": [
+      {
+        "stage": "starting",
+        "atUtc": "2026-10-13T14:30:43.619Z",
+        "sequence": 825
+      },
+      {
+        "stage": "checking",
+        "atUtc": "2026-10-13T14:30:43.630Z",
+        "sequence": 828
+      },
+      {
+        "stage": "loading-model",
+        "atUtc": "2026-10-13T14:31:52.670Z",
+        "sequence": 829
+      }
+    ],
+    "failure": {
+      "code": "MODEL_LOAD_FAILED",
+      "atUtc": "2026-10-13T14:31:53.328Z",
+      "sequence": 830
+    },
+    "millisecondsAfterLoadingStage": 658,
+    "phase": "initialization-before-rendering",
+    "rootCause": null,
+    "exit": {
+      "atUtc": "2026-10-13T14:31:53.465Z",
+      "exitCode": 2,
+      "stderrBytes": 0,
+      "treeReaped": true
+    },
+    "cleanup": {
+      "atUtc": "2026-10-13T14:32:21.272Z",
+      "runtimeAclRemoved": true,
+      "profileDeleted": true,
+      "scope": "Host-reported cleanup of this one OCR job; no whole-machine or original ACL snapshot assertion"
+    }
+  },
+  "screenshotObservation": {
+    "materialName": "synthetic-small-scan.pdf",
+    "mode": "auto",
+    "completedAt": "2026-10-13T14:32:54.489Z",
+    "durationMs": 228784,
+    "samplePages": [
+      1,
+      2
+    ],
+    "sampleReasons": [
+      "IMAGE_DOMINANT",
+      "NO_TEXT_LAYER"
+    ],
+    "attempts": [
+      {
+        "engine": "mineru",
+        "version": "3.4.5",
+        "durationMs": 162377,
+        "errorCode": "MODEL_LOAD_FAILED"
+      },
+      {
+        "engine": "markitdown",
+        "version": "0.1.7",
+        "durationMs": 32113,
+        "errorCode": "INVALID_RESPONSE",
+        "qualityPassed": false
+      }
+    ],
+    "historyCount": 2
+  },
+  "routeReceived": false,
+  "exactSourceJobBindingVerified": false,
+  "capturedOcrJobs": 1,
+  "duplicateStartCausationProven": false,
+  "allWindowsClosedVerified": false,
+  "allProcessCleanupVerified": false,
+  "rawExceptionReceived": false,
+  "normalLauncherAcceptance": false,
+  "functionalAcceptance": false,
+  "formalAcceptance": false,
+  "distributionAllowed": false,
+  "productionReady": false,
+  "wb09HandoffReady": false
+}

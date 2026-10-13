@@ -12,8 +12,8 @@ const json = (path) => JSON.parse(read(path).toString('utf8').replace(/^\uFEFF/,
 
 test('received screenshot copies retain their measured bytes and SHA-256', () => {
   const manifest = json('screenshot-manifest.json');
-  assert.equal(manifest.files.length, 14);
-  assert.equal(new Set(manifest.files.map((file) => file.path)).size, 14);
+  assert.equal(manifest.files.length, 15);
+  assert.equal(new Set(manifest.files.map((file) => file.path)).size, 15);
   for (const file of manifest.files) {
     assert.match(file.path, /^screenshots\/[a-z0-9-]+\.png$/);
     const bytes = read(file.path);

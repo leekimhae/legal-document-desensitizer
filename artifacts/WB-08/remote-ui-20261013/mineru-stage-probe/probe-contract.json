@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WB08MineruStageProbe",
+  "productSourceCommit": "e51b9c7b851629e024192df327c85ce16019ff7a",
+  "baseZipSha256": "70604f73e9869b69c779de99c9910d1caf70c1a1a669fdca74c37e8d132661b9",
+  "adapterSha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+  "productHostSourceSha256": "71e1a7998f4e8c84d08e0f8db0505478ff5fb56dfa33d8a0e2af3e33b042f6a5",
+  "target": [
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "bytes": 136453,
+      "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc"
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "bytes": 12203,
+      "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e"
+    },
+    {
+      "path": "python-core/desensitizer_core/stdio_runtime.py",
+      "bytes": 2556,
+      "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072"
+    },
+    {
+      "path": "out/native/SidecarHost.exe",
+      "bytes": 77824,
+      "sha256": "e52aa109d4d7d0f9994bf3a032df2c757c6d1ec6173bff8a56ae1a4ae678d406"
+    },
+    {
+      "path": "out/native/MineruHost.exe",
+      "bytes": 66560,
+      "sha256": "8685c37ae3c9cf343d92b8a91a13c4bd136eaaf6c4c865c40eaa6e4658f2b8ea"
+    },
+    {
+      "path": "便携清单.json",
+      "bytes": 7230776,
+      "sha256": "99b1b9a865b9ac2ebf4ae3f72f8b6667c6edf18fe7859f3eec38cbf7e058c7ad"
+    }
+  ],
+  "productPins": [
+    {
+      "path": "references/mineru/runtime-lock.json",
+      "sha256": "91bea46a14b3650b23ccda1a113ff7563526b6b61bbc42ef3eb944101b2297fa",
+      "bytes": 5223939
+    },
+    {
+      "path": "references/mineru/advisory-policy.json",
+      "sha256": "bea96b4c2cc6b9018b0e860684f9b9734d5e8fc39b7f885280cc1ab4829ec630",
+      "bytes": 2079
+    },
+    {
+      "path": "references/mineru/vulnerability-review.json",
+      "sha256": "6f97c3772995352f97a9698b39e20850c68990bd3ce4aa6742aa5af189ebad9c",
+      "bytes": 34172
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_worker.py",
+      "sha256": "a1948c957fd8da9114dabffffd3e8172b7e61dca87ce74ce9cc96318b18a129e",
+      "bytes": 12203
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_adapter.py",
+      "sha256": "c774ca534a587cadab833a9cbe733f6ac2d579cb1bf73bc3cb9a401bc21f9d86",
+      "bytes": 11082
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_ocr.py",
+      "sha256": "36a301c8a3c14082f8fa52bd47bfdc0f37251f37d2181a8cb57f55340a8211dd",
+      "bytes": 28572
+    },
+    {
+      "path": "python-core/desensitizer_core/sidecar_worker.py",
+      "sha256": "f661210d16604856f5870a41b7dd209cc15c8e703d6cdd6d2ed5f55c84823acc",
+      "bytes": 136453
+    },
+    {
+      "path": "python-core/desensitizer_core/stdio_runtime.py",
+      "sha256": "bef7e5435c65be6875f7b5d24867fedf11f72de415bf55dc2153d4ddf9a57072",
+      "bytes": 2556
+    },
+    {
+      "path": "python-core/desensitizer_core/ocr_quality.py",
+      "sha256": "ed259b8cf775dca2c0ccac57eabdc51bd7673be1e955f6bb78ccd75298bec176",
+      "bytes": 12284
+    },
+    {
+      "path": "python-core/desensitizer_core/mineru_scored.py",
+      "sha256": "e82d06cf0011a02069c8f90fa5d95c9b89cf01094a7483ab5f2b599659b0ed43",
+      "bytes": 11100
+    },
+    {
+      "path": "references/mineru/ocr-policy.json",
+      "sha256": "bbb3184e1699223fcf89f365fa46859a234a1baa113becd52094fc46da80b8cb",
+      "bytes": 341
+    },
+    {
+      "path": "tools/mineru/integrity.py",
+      "sha256": "2837a384312b7795c1b38a8b1df20399fb913af5638f70bd7f506c2c6a194c95",
+      "bytes": 12730
+    },
+    {
+      "path": "tools/mineru/model_policy.py",
+      "sha256": "e88a7cc22385cc850b89c47c12cc3942eae2a99affad48f7a515f1317145a1c3",
+      "bytes": 2007
+    }
+  ],
+  "assets": [
+    {
+      "path": "MineruProbeHost.exe",
+      "bytes": 71168,
+      "sha256": "abff79dd92b4b5bef5b872e95c4a8b7ddb6eb3de87a2fbbde7e4f7ed49748da3"
+    },
+    {
+      "path": "ProbeController.dll",
+      "bytes": 18432,
+      "sha256": "81515265dfab9a3c0e3ed17ae62baae9e74b2907b816fd4b8f906f0804b583a4"
+    },
+    {
+      "path": "mineru-stage-probe.py",
+      "bytes": 11377,
+      "sha256": "3472cc68e1feea820a8b47a8c8909c5f3f62b323440a5a22b88aa41bc3f4c466"
+    },
+    {
+      "path": "runner.ps1",
+      "bytes": 13019,
+      "sha256": "205cc71827b6dd7b5d055edea48f9f4218406f77fb35420625171092d897d35f"
+    },
+    {
+      "path": "run-probe.cmd",
+      "bytes": 245,
+      "sha256": "76a03420d03e73ff02768f2c50297b9f3e1f9596dab7a2248d323bd0750877e5"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1301,
+      "sha256": "c34408b6a9f3ab71d63c73cb68d947c4daabb72efa3fc0d2c3f3e089158de8a1"
+    },
+    {
+      "path": "ProbeMetadata.cs",
+      "bytes": 3324,
+      "sha256": "8935696146deeb4b0b3a430ca248c581f3e71bfc05b3e55243a1701f8f82658a"
+    },
+    {
+      "path": "ProbeController.cs",
+      "bytes": 12244,
+      "sha256": "81ff8f02570bcd96896d8ac81e10c4b63b25a559dee4c6dcebdb6d0029b92215"
+    },
+    {
+      "path": "MineruProbeHost.cs",
+      "bytes": 96397,
+      "sha256": "b59eb2293a3c44295e928393eb434bc91a13e7fef10c0833ecbb29395b528706"
+    },
+    {
+      "path": "MineruIntegrity.cs",
+      "bytes": 1706,
+      "sha256": "fda4deea6e1bdcbc201bcb46b069cbe2f6d636d7542be644a7ceb27903ab88fd"
+    }
+  ],
+  "caseAccessed": false,
+  "functionalAcceptance": false,
+  "cleanEnvironmentVerified": false,
+  "distributionAllowed": false,
+  "productionReady": false
+}
